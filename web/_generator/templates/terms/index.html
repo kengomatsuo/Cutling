@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="{{LANG_CODE}}"{{DIR_ATTR}}>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{page_title_terms}}</title>
+    <link rel="icon" type="image/x-icon" href="{{ROOT}}/favicon.ico">
+    <link rel="stylesheet" href="{{ROOT}}/style.css">
+    <script src="{{ROOT}}/locale-router.js"></script>
+</head>
+<body>
+    <nav class="site-nav">
+        <a href="{{LANG_PREFIX}}/" class="nav-brand">
+            <img src="{{ROOT}}/icon.png" alt="{{app_name}}" width="28" height="28">
+            {{app_name}}
+        </a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle">
+        <label for="nav-toggle" class="nav-toggle-label">
+            <span></span><span></span><span></span>
+        </label>
+        <ul class="nav-links">
+            <li><a href="{{LANG_PREFIX}}/">{{nav_home}}</a></li>
+            <li><a href="{{LANG_PREFIX}}/mac/">{{nav_mac}}</a></li>
+            <li><a href="{{LANG_PREFIX}}/download/">{{nav_download}}</a></li>
+            <li><a href="{{LANG_PREFIX}}/faq/">{{nav_faq}}</a></li>
+            <li><a href="{{LANG_PREFIX}}/support/">{{nav_support}}</a></li>
+            <li><a href="{{LANG_PREFIX}}/privacy/">{{nav_privacy}}</a></li>
+            {{LANGUAGE_PICKER}}
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>{{terms_title}}</h1>
+            <p class="page-subtitle">{{terms_effective}}</p>
+        </div>
+
+        <div class="legal-content">
+            <p class="emphasis-block">{{terms_intro}}</p>
+
+            <h2>{{terms_license_title}}</h2>
+            <p>{{terms_license_text}}</p>
+
+            <h2>{{terms_appstore_title}}</h2>
+            <p>{{terms_appstore_text}}</p>
+
+            <h2>{{terms_direct_title}}</h2>
+            <p>{{terms_direct_text}}</p>
+
+            <h2>{{terms_payment_title}}</h2>
+            <p>{{terms_payment_text}}</p>
+
+            <h2>{{terms_warranty_title}}</h2>
+            <p>{{terms_warranty_text}}</p>
+
+            <h2>{{terms_liability_title}}</h2>
+            <p>{{terms_liability_text}}</p>
+
+            <h2>{{terms_changes_title}}</h2>
+            <p>{{terms_changes_text}}</p>
+
+            <h2>{{terms_contact_title}}</h2>
+            <p>{{terms_contact_text}}</p>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <ul class="footer-links">
+            <li><a href="{{LANG_PREFIX}}/">{{nav_home}}</a></li>
+            <li><a href="{{LANG_PREFIX}}/mac/">{{nav_mac}}</a></li>
+            <li><a href="{{LANG_PREFIX}}/download/">{{nav_download}}</a></li>
+            <li><a href="{{LANG_PREFIX}}/faq/">{{nav_faq}}</a></li>
+            <li><a href="{{LANG_PREFIX}}/support/">{{nav_support}}</a></li>
+            <li><a href="{{LANG_PREFIX}}/privacy/">{{nav_privacy}}</a></li>
+            <li><a href="{{LANG_PREFIX}}/terms/">{{nav_terms}}</a></li>
+        </ul>
+        <p class="copyright">{{footer_copyright}}</p>
+    </footer>
+</body>
+</html>
