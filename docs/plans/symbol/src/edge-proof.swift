@@ -1,6 +1,7 @@
-// Proof that no layer is cut: draws every symbol through AppKit at 13, 14, 15, 16 pt (2x) and 400 pt (1x), monochrome and
-// hierarchical, at every weight and scale, onto a canvas of exactly the image's size, and reports any render whose
-// ink reaches the outermost row or column of pixels (ink there means the canvas cut it, or it would be cut).
+// Proof that no layer is cut: draws every symbol through AppKit at the sizes it is used at (12 to 16 pt for the menu bar
+// and the hint, 22 pt for the welcome row, 25 pt for a control) and at 400 pt, all at 2 pixels per point, monochrome
+// and hierarchical, at every weight and scale, onto a canvas of exactly the image's size, and reports any render
+// whose ink reaches the outermost row or column of pixels (ink there means the canvas cut it, or it would be cut).
 //   swift edge-proof.swift <Assets.car> [verbose]
 import AppKit
 let car = CommandLine.arguments[1], verbose = CommandLine.arguments.count > 2
@@ -14,7 +15,7 @@ let scales: [(String, NSImage.SymbolScale)] = [("S", .small), ("M", .medium), ("
 var renders = 0, cut = 0, least = 1e9
 for name in ["cutling", "cutling.fill", "cutling.badge.plus", "cutling.fill.badge.plus"] {
   let base = bundle.image(forResource: name)!
-  for (pt, k) in [(13.0, 2), (14, 2), (15, 2), (16, 2), (400, 1)] { for (wn, w) in weights { for (sn, s) in scales { for mode in ["monochrome", "hierarchical"] {
+  for (pt, k) in [(12.0, 2), (13, 2), (14, 2), (15, 2), (16, 2), (22, 2), (25, 2), (400, 2)] { for (wn, w) in weights { for (sn, s) in scales { for mode in ["monochrome", "hierarchical"] {
     let size = NSImage.SymbolConfiguration(pointSize: pt, weight: w, scale: s)
     let img = base.withSymbolConfiguration(size.applying(mode == "monochrome" ? .preferringMonochrome() : .preferringHierarchical()))!
     let sz = img.size, W = Int(ceil(sz.width)) * k, H = Int(ceil(sz.height)) * k

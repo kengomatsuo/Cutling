@@ -3,35 +3,21 @@
 // "sf:<name>" is Apple's symbol (a tile in sym/); anything else is one of ours from glyphs.js.
 window.PLACES = {
   menuBar: {
-    // measured from a capture of this Mac's menu bar, macOS 27.2.1, 2 px per point (measure-capture.swift, weight-ruler.swift)
-    real: { before: "real/menubar-before.png", clean: "real/menubar-clean.png", width: 430, height: 30, glyphCentre: [105.5, 14.5], zoom: 3 },
-    // opacity levels: measure-layers.swift on the same capture (coverage of the glyph colour over the bar; flat pixels only)
-    neighbours: [
-      { item: "Third-party app (a burst of lines)", size: "16.0 × 16.0", levels: "0.90", style: "one level: monochrome" },
-      { item: "Third-party app (rounded square)", size: "16.0 × 16.0", levels: "0.30 to 0.87, a gradient", style: "a picture with a soft fill; no symbol mode" },
-      { item: "Cutling today (doc.on.clipboard)", size: "13.0 × 16.0", levels: "0.90", style: "one level: monochrome, 13 pt Medium (the bar did not layer it)" },
-      { item: "Input source (Apple)", size: "22.0 × 16.0", levels: "0.90", style: "one level: monochrome" },
-      { item: "Battery, charging (Apple)", size: "25.5 × 14.0", levels: "0.94 and 0.50", style: "two levels: hierarchical (0.50 / 0.94 = 0.53; AppKit's secondary is 0.50)" },
-      { item: "Wi-Fi (Apple)", size: "16.5 × 12.0", levels: "0.90", style: "one level in this capture (full signal)" },
-      { item: "Control Centre (Apple)", size: "13.5 × 13.5", levels: "0.90", style: "one level: filled knobs and outlines in one opacity" },
-      { item: "Focus, Siri, Spotlight", size: "n/a", levels: "n/a", style: "not in this Mac's bar" },
-    ],
-    match: "filled and hierarchical: the front tag at the bar's full level, the back tags stepping down as AppKit steps a symbol's layers (1.00, 0.50, 0.30), at the bar's own 13 pt",
-    // AppKit's own levels for our symbol (hier-proof.swift) and the bar's full level in this capture
-    levels: [1, 0.5, 0.3], barLevel: 0.9,
-    afterImage: { src: "real/hier-cutling.fill-13.png", size: [17, 18] },
-    barHeight: 24, pointSize: 13, weight: "Medium", itemGap: 17, zoom: 3,
-    before: "sf:doc.on.clipboard@medium", after: "cutling.fill", mode: "hierarchical",
-    left: ["sf:key.fill", "sf:shippingbox.fill", "sf:timer"],
-    right: ["sf:moon.fill", "sf:display", "sf:speaker.wave.2.fill", "sf:wifi", "sf:battery.75percent", "sf:magnifyingglass", "sf:switch.2"],
-    clock: "Sun 29 Nov  14:08", menus: ["Finder", "File", "Edit", "View", "Go", "Window", "Help"],
-    walls: [["light", "Drawn: light appearance"], ["dark", "Drawn: dark appearance"]],
+    // What the real bar measures is not written here: bar-shoot.mjs captures this Mac's bar, measures every glyph and
+    // writes bar.data.js (window.BAR), and match.mjs measures the symbol against Apple's and writes match.data.js.
+    // The bar draws its own symbols at 14 pt Medium (Control Centre is Apple's switch.2 at that size, pixel for pixel);
+    // a status item whose symbol carries no size is drawn at 13 pt. Cutling's item is set to the bar's own size.
+    pointSize: 14, weight: "Medium", todayPointSize: 13, after: "cutling.fill", mode: "hierarchical",
+    // AppKit's levels for the symbol's layers, front tag first (params.mjs LEVELS: primary, secondary, secondary)
+    levels: [1, 0.5, 0.5],
+    zoom: 4, groundZoom: 3,
+    match: "filled, hierarchical in two levels (the front tag at the bar's full level, both tags behind it at half, as AppKit draws Apple's own stacks), at the bar's own 14 pt Medium: 15.0 by 16.0 pt of ink, as tall as the input source frame beside it",
   },
   controlCenter: {
-    neighbours: "Cutling's own two controls beside it are Apple's text.badge.plus and photo.badge.plus: an outline with a solid plus badge. Today's doc.on.clipboard is an outline in front of a solid shape.",
+    neighbours: "Cutling's own two controls beside it are Apple's text.badge.plus and photo.badge.plus: an outline with a solid plus badge. Cutling's is the outline fan with the same badge; the stroke, the tag's corner and the badge are Apple's at every weight.",
     match: "outline with Apple's solid plus badge, monochrome, the same construction as its two siblings; the system sets size and weight",
     control: 72, pointSize: 25, weight: "Medium",
-    before: "sf:doc.on.clipboard@medium", after: "cutling.badge.plus",
+    before: "shipped:cutling.badge.plus", after: "cutling.badge.plus",
     text: "sf:text.badge.plus@medium", image: "sf:photo.badge.plus@medium",
     names: ["Add from Clipboard", "New Text Cutling", "New Image Cutling"],
   },
@@ -47,7 +33,7 @@ window.PLACES = {
     ],
     match: "outline, monochrome, at Regular: how iOS 27 draws every glyph measured in its toolbar; its height set against Copy's in the same list",
     rowHeight: 52, pointSize: 20, afterPointSize: 21, weight: "Regular", actionName: "Add to Cutling",
-    before: "sf:doc.on.clipboard.fill", after: "cutling",
+    before: "shipped:cutling", after: "cutling",
     actions: [["Copy", "sf:doc.on.doc"], ["Add to Cutling", null], ["Add to Reading List", "sf:eyeglasses"], ["Add Bookmark", "sf:book"], ["Add to Favourites", "sf:star"], ["Find on Page", "sf:magnifyingglass"]],
     appIcon: 60, appGlyph: 26, favGlyph: 22, closeGlyph: 11,
   },
@@ -57,14 +43,12 @@ window.PLACES = {
     after: { "Open Cutling": "arrow.up.forward.app" },
   },
   welcome: {
-    neighbours: "The drawn bar's other items are Apple's wifi, battery.75percent and switch.2 at 12 pt Regular: outlines, part filled. Cutling's is 12 pt Semibold in brand green (WelcomeWindow.swift:214).",
-    match: "the same filled, hierarchical glyph as the real menu bar's, at the 12 pt Semibold and brand tint the code already sets",
-    window: [520, 460], pointSize: 12, weight: "Semibold", barGlyph: 12, arrow: 36, hintArrow: 24, hintClose: 16,
-    before: "sf:doc.on.clipboard@semibold", after: "cutling.fill", mode: "hierarchical",
-    title: "Look up. Cutling lives in your menu bar",
-    body: { before: "The clipboard icon at the top of your screen opens Cutling any time. Click it to see your saved cutlings and recent clipboard history.", after: "The <mark>Cutling icon</mark> at the top of your screen opens Cutling any time. Click it to see your saved cutlings and recent clipboard history." },
-    hintTitle: "Cutling is up here",
-    hint: { before: "Click the clipboard icon, or press ⌘⇧V from any app to open the picker.", after: "Click the <mark>Cutling icon</mark>, or press ⌘⇧V from any app to open the picker." },
+    // read from the code: WelcomeWindow.swift `feature(glyph:)` (22 pt Regular in a 28 pt frame, accent green) and
+    // MenuBarHintWindow.swift (14 pt Medium in a 26 pt tile, white on brand green); both ask for hierarchical.
+    // What the captures measure is in win.data.js (window.WIN), written by window-shoot.mjs.
+    row: { pointSize: 22, weight: "Regular", frame: 28 }, hint: { pointSize: 14, weight: "Medium", tile: 26 },
+    after: "cutling.fill", mode: "hierarchical", zoom: 3,
+    match: "the same filled, two-level glyph as the menu bar's, at the sizes the code already sets: 22 pt Regular in the welcome row, between Apple's command and tray glyphs, and 14 pt Medium in the hint's tile",
   },
-  sheet: { hero: 180, icon: 180, weights: 60, small: [13, 16, 22], glance: [96, 48, 28, 16], glanceScale: 0.92, scales: 60, dark: [13, 16, 22, 28, 44, 64], miniGlyph: 17, playSmall: 18, playBig: 24, appleLogo: 14 },
+  sheet: { hero: 180, icon: 180, weights: 60, small: [14, 16, 22], glance: [96, 48, 28, 16], glanceScale: 0.92, scales: 60, dark: [14, 16, 22, 28, 44, 64], miniGlyph: 17, playSmall: 18, playBig: 24, appleLogo: 14 },
 };

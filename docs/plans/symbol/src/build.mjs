@@ -1,13 +1,13 @@
 // Writes everything drawn from params.mjs:
 //   ../templates/<name>.svg                      SF Symbols templates, 9 weights by 3 scales
 //   ../Symbols/<name>.symbolset/                 the same file with Contents.json, ready for an asset catalog
-//   ../action-icon/AppIcon.svg                   the action extension's icon art (cutling.fill, black on clear, 1024)
+//   ../action-icon/AppIcon.svg                   the action extension's icon art (cutling, Regular, black on clear, 1024)
 //   spec.json                                    every number (params per weight and scale, ink boxes, margins)
 //   glyphs.js                                    path data for the mock pages
 //   bun build.mjs
 import { draw } from "./symbols.mjs";
 import { round, paper } from "./geom.mjs";
-import { params, WEIGHTS, SCALES, CAP, STROKE, GAP, BADGE, SCALE, TAG, FAN } from "./params.mjs";
+import { params, WEIGHTS, SCALES, CAP, STROKE, GAP, CORNER, PIN, APPLE_TAG, BADGE, SCALE, SIZE, TAG, FAN, LEVELS, LEVEL_OPACITY } from "./params.mjs";
 import { writeFileSync, mkdirSync } from "node:fs";
 
 export const FAMILY = ["cutling", "cutling.fill", "cutling.badge.plus", "cutling.fill.badge.plus"];
@@ -24,7 +24,7 @@ export function placed(name, weight, scale) {
   return { p, layers, inkW: f(box.width), inkH: f(box.height), advance: f(box.width + 2 * p.margin), pin: [f(dx), f(dy)] };
 }
 
-const HIER = ["tertiary", "secondary", "primary", "primary"];
+const HIER = [LEVELS[2], LEVELS[1], LEVELS[0], "primary"];        // file order, bottom to top: back tag, middle tag, front tag, badge
 const cls = (l) => `monochrome-${l} multicolor-${l}:tintColor hierarchical-${l}:${HIER[l]}`;
 
 function template(name) {
@@ -59,8 +59,8 @@ function template(name) {
     const m = (id, x) => `  <line id="${id}-margin-${w}-${s}" style="fill:none;stroke:#00AEEF;stroke-width:0.5;opacity:1.0;" x1="${x}" x2="${x}" y1="${f(y - CAP - 24.756)}" y2="${f(y + 24.121)}"/>`;
     guides.push(m("left", x0), m("right", f(x0 + v.advance)));
     symbols.push(`  <g id="${w}-${s}" transform="matrix(1 0 0 1 ${x0} ${y})">\n${v.layers.map((l) => `   <path class="${cls(l.layer)}" d="${l.d}"/>`).join("\n")}\n  </g>`);
-    spec[`${w}-${s}`] = { stroke: v.p.t, gap: v.p.gap, tag: { w: v.p.w, h: v.p.h, endRadius: v.p.r, pinBelowTop: v.p.drop }, dot: v.p.dot, hole: v.p.hole, angles: v.p.angles, minCounter: v.p.minCounter,
-      badge: name.endsWith("badge.plus") ? v.p.badge : undefined, ink: [v.inkW, v.inkH], margin: v.p.margin, advance: v.advance, layers: v.layers.length };
+    spec[`${w}-${s}`] = { stroke: v.p.t, gap: v.p.gap, tag: { w: v.p.w, h: v.p.h, cornerRadius: v.p.r, cornerPerStroke: +(v.p.r / v.p.t).toFixed(3), pinBelowTop: v.p.drop }, pin: +(2 * v.p.dot).toFixed(3), angles: v.p.angles, minCounter: v.p.minCounter,
+      badge: name.endsWith("badge.plus") ? v.p.badge : undefined, ink: [v.inkW, v.inkH], diagonal: f(Math.hypot(v.inkW, v.inkH)), margin: v.p.margin, advance: v.advance, layers: v.layers.length };
   });
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE svg
@@ -83,7 +83,7 @@ ${symbols.join("\n")}
 }
 
 if (import.meta.main) {
-  const spec = { units: "SF Symbols template units: the symbol typeset at 100 pt, cap height 70.459", measuredFromApple: { stroke: Object.fromEntries(WEIGHTS.map((w, i) => [w, STROKE[i]])), gap: Object.fromEntries(WEIGHTS.map((w, i) => [w, GAP[i]])), badge: BADGE, scale: SCALE }, tag: TAG, fan: FAN, symbols: {} };
+  const spec = { units: "SF Symbols template units: the symbol typeset at 100 pt, cap height 70.459", weights: WEIGHTS, measuredFromApple: { stroke: STROKE, gap: GAP, corner: CORNER, pin: PIN, tagFillBox: APPLE_TAG, badge: BADGE, scale: SCALE, levelOpacity: LEVEL_OPACITY }, size: SIZE, tag: TAG, fan: FAN, levels: { frontTag: LEVELS[0], middleTag: LEVELS[1], backTag: LEVELS[2], badge: "primary" }, symbols: {} };
   mkdirSync("../templates", { recursive: true });
   for (const name of FAMILY) {
     const t = template(name);

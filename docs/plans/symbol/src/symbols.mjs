@@ -7,9 +7,9 @@ const P = (x, y) => new paper.Point(x, y);
 function badge(parts, p) {
   const b = bounds(parts), B = p.badge;
   const c = P(b.right - B.r * p.badgeAt[0], b.bottom - B.r * p.badgeAt[1]);
-  const cut = circle(c.x, c.y, B.r + p.gap);
+  const cut = circle(c.x, c.y, B.r + B.gap);
   const kept = parts.map((q) => ({ ...q, item: q.item.subtract(cut, NO) })).filter((q) => q.item.pathData);
-  const arm = (w, h) => rrect(c.x - w / 2, c.y - h / 2, w, h, B.arm * 0.22);
+  const arm = (w, h) => rrect(c.x - w / 2, c.y - h / 2, w, h, B.arm * B.cap);
   const disc = circle(c.x, c.y, B.r).subtract(arm(B.plus, B.arm).unite(arm(B.arm, B.plus), NO), NO);
   return [...kept, { item: disc, layer: "badge" }];
 }

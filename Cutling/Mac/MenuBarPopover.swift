@@ -51,10 +51,10 @@ final class MenuBarPopoverController: NSObject, NSPopoverDelegate {
         let wanted = UserDefaults.standard.bool(forKey: "showMenuBarIcon")
         if wanted, item == nil {
             let made = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-            // Cutling's own symbol, drawn at the size and weight the bar gives its neighbours (13 pt Medium) and layered
+            // Cutling's own symbol, drawn at the size and weight the bar gives its neighbours (14 pt Medium, as its own Control Centre glyph) and layered
             // the way they are (AppKit's NSImage.h:585: hierarchical, tinted by the bar).
             let glyph = NSImage(named: "cutling.fill")?.withSymbolConfiguration(
-                NSImage.SymbolConfiguration(pointSize: 13, weight: .medium).applying(.preferringHierarchical()))
+                NSImage.SymbolConfiguration(pointSize: 14, weight: .medium).applying(.preferringHierarchical()))
             glyph?.accessibilityDescription = "Cutling"
             made.button?.image = glyph
             #if DEBUG

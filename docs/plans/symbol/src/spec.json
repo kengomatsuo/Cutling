@@ -1,62 +1,415 @@
 {
  "units": "SF Symbols template units: the symbol typeset at 100 pt, cap height 70.459",
+ "weights": [
+  "Ultralight",
+  "Thin",
+  "Light",
+  "Regular",
+  "Medium",
+  "Semibold",
+  "Bold",
+  "Heavy",
+  "Black"
+ ],
  "measuredFromApple": {
   "stroke": {
-   "Ultralight": 2.38,
-   "Thin": 3.62,
-   "Light": 6,
-   "Regular": 7.88,
-   "Medium": 9.5,
-   "Semibold": 10.88,
-   "Bold": 12.62,
-   "Heavy": 15.12,
-   "Black": 17.38
+   "S": [
+    2.2,
+    3.29,
+    5.42,
+    7.03,
+    8.31,
+    9.3,
+    10.59,
+    12.48,
+    14.16
+   ],
+   "M": [
+    2.39,
+    3.61,
+    6.03,
+    7.85,
+    9.55,
+    10.86,
+    12.59,
+    15.1,
+    17.34
+   ],
+   "L": [
+    2.54,
+    3.91,
+    6.61,
+    8.64,
+    10.72,
+    12.33,
+    14.44,
+    17.5,
+    19.98
+   ]
   },
   "gap": {
-   "Ultralight": 3.5,
-   "Thin": 4.17,
-   "Light": 5.5,
-   "Regular": 6.5,
-   "Medium": 6.95,
-   "Semibold": 7.3,
-   "Bold": 7.75,
-   "Heavy": 8.4,
-   "Black": 9.03
+   "S": [
+    3.01,
+    3.6,
+    4.76,
+    5.64,
+    5.94,
+    6.17,
+    6.47,
+    6.91,
+    7.3
+   ],
+   "M": [
+    3.61,
+    4.28,
+    5.6,
+    6.59,
+    7.05,
+    7.4,
+    7.88,
+    8.56,
+    9.16
+   ],
+   "L": [
+    4.37,
+    5.12,
+    6.59,
+    7.7,
+    8.36,
+    8.86,
+    9.53,
+    10.5,
+    11.22
+   ]
+  },
+  "corner": {
+   "S": [
+    8.69,
+    9.11,
+    9.91,
+    10.53,
+    11.1,
+    11.55,
+    12.14,
+    12.99,
+    13.75
+   ],
+   "M": [
+    10.94,
+    11.4,
+    12.32,
+    13.01,
+    13.76,
+    14.34,
+    15.11,
+    16.22,
+    17.21
+   ],
+   "L": [
+    13.91,
+    14.43,
+    15.45,
+    16.22,
+    17.12,
+    17.82,
+    18.74,
+    20.06,
+    21.15
+   ]
+  },
+  "pin": {
+   "S": [
+    7.24,
+    8.14,
+    9.88,
+    11.2,
+    11.6,
+    11.9,
+    12.3,
+    12.88,
+    13.4
+   ],
+   "M": [
+    8.9,
+    9.91,
+    11.89,
+    13.38,
+    14.01,
+    14.5,
+    15.14,
+    16.06,
+    16.89
+   ],
+   "L": [
+    11.06,
+    12.18,
+    14.38,
+    16.05,
+    16.97,
+    17.69,
+    18.62,
+    19.98,
+    20.99
+   ]
+  },
+  "tagFillBox": {
+   "S": [
+    [
+     82.6,
+     82.46
+    ],
+    [
+     83.39,
+     83.29
+    ],
+    [
+     84.95,
+     84.92
+    ],
+    [
+     86.14,
+     86.14
+    ],
+    [
+     87.66,
+     87.7
+    ],
+    [
+     88.84,
+     88.9
+    ],
+    [
+     90.39,
+     90.48
+    ],
+    [
+     92.64,
+     92.78
+    ],
+    [
+     94.64,
+     94.84
+    ]
+   ],
+   "M": [
+    [
+     105.07,
+     104.91
+    ],
+    [
+     105.98,
+     105.85
+    ],
+    [
+     107.75,
+     107.66
+    ],
+    [
+     109.08,
+     109.05
+    ],
+    [
+     111.03,
+     111.04
+    ],
+    [
+     112.51,
+     112.57
+    ],
+    [
+     114.48,
+     114.58
+    ],
+    [
+     117.32,
+     117.5
+    ],
+    [
+     119.87,
+     120.1
+    ]
+   ],
+   "L": [
+    [
+     135.24,
+     135
+    ],
+    [
+     136.25,
+     136.05
+    ],
+    [
+     138.22,
+     138.09
+    ],
+    [
+     139.71,
+     139.62
+    ],
+    [
+     141.95,
+     141.93
+    ],
+    [
+     143.66,
+     143.67
+    ],
+    [
+     145.91,
+     146
+    ],
+    [
+     149.2,
+     149.36
+    ],
+    [
+     151.95,
+     152.17
+    ]
+   ]
   },
   "badge": {
-   "d": [
-    46.5,
-    47.2,
-    48.7,
-    49.5,
-    50.3,
-    50.7,
-    51.5,
-    52.3,
-    53.2
-   ],
-   "plus": [
-    30.2,
-    30.3,
-    30.7,
-    31,
-    31.8,
-    32.3,
-    33.2,
-    34.2,
-    35.3
-   ],
-   "arm": [
-    6.8,
-    7.3,
-    8.5,
-    9.3,
-    10.2,
-    10.7,
-    11.3,
-    12.3,
-    13.2
-   ]
+   "d": {
+    "S": [
+     36.54,
+     37.17,
+     38.42,
+     39.33,
+     39.83,
+     40.17,
+     40.67,
+     41.33,
+     41.92
+    ],
+    "M": [
+     46.42,
+     47.13,
+     48.5,
+     49.58,
+     50.25,
+     50.75,
+     51.42,
+     52.33,
+     53.17
+    ],
+    "L": [
+     59.54,
+     60.38,
+     61.96,
+     63.13,
+     63.96,
+     64.67,
+     65.54,
+     66.79,
+     67.83
+    ]
+   },
+   "plus": {
+    "S": [
+     23.75,
+     23.83,
+     24.25,
+     24.5,
+     25.08,
+     25.58,
+     26.17,
+     27.17,
+     27.92
+    ],
+    "M": [
+     30.25,
+     30.42,
+     30.75,
+     31.08,
+     31.83,
+     32.42,
+     33.17,
+     34.25,
+     35.25
+    ],
+    "L": [
+     38.92,
+     39.17,
+     39.5,
+     39.92,
+     40.67,
+     41.33,
+     42.17,
+     43.33,
+     44.42
+    ]
+   },
+   "arm": {
+    "S": [
+     3,
+     3.5,
+     4.42,
+     5.08,
+     5.58,
+     6,
+     6.5,
+     7.17,
+     7.75
+    ],
+    "M": [
+     3.75,
+     4.17,
+     5.25,
+     6,
+     6.67,
+     7.17,
+     7.83,
+     8.83,
+     9.67
+    ],
+    "L": [
+     4.5,
+     5.08,
+     6.25,
+     7.08,
+     7.92,
+     8.58,
+     9.42,
+     10.58,
+     11.58
+    ]
+   },
+   "gap": {
+    "S": [
+     3.05,
+     3.63,
+     4.77,
+     5.64,
+     5.76,
+     5.86,
+     5.98,
+     6.16,
+     6.32
+    ],
+    "M": [
+     3.66,
+     4.32,
+     5.63,
+     6.6,
+     6.86,
+     7.05,
+     7.31,
+     7.68,
+     8.02
+    ],
+    "L": [
+     4.45,
+     5.19,
+     6.63,
+     7.73,
+     8.17,
+     8.51,
+     8.96,
+     9.61,
+     10.05
+    ]
+   },
+   "cap": 0.46
   },
   "scale": {
    "S": {
@@ -74,2993 +427,3255 @@
     "stroke": 1.094,
     "margin": 16
    }
+  },
+  "levelOpacity": {
+   "primary": 1,
+   "secondary": 0.502,
+   "tertiary": 0.302
   }
  },
+ "size": {
+  "S": [
+   0.7716,
+   0.7772,
+   0.7796,
+   0.7786,
+   0.7824,
+   0.7853,
+   0.7893,
+   0.7949,
+   0.7999
+  ],
+  "M": [
+   0.9824,
+   0.9889,
+   0.9953,
+   0.9941,
+   0.9986,
+   1.0019,
+   1.0064,
+   1.0127,
+   1.0183
+  ],
+  "L": [
+   1.2653,
+   1.2725,
+   1.2855,
+   1.2842,
+   1.2886,
+   1.2917,
+   1.296,
+   1.3023,
+   1.308
+  ]
+ },
  "tag": {
-  "w": 52,
-  "h": 96
+  "w": 51.2,
+  "h": 94.4
  },
  "fan": {
-  "front": 54,
-  "step": 23,
+  "front": 50,
+  "step": 21,
   "count": 3
+ },
+ "levels": {
+  "frontTag": "primary",
+  "middleTag": "secondary",
+  "backTag": "secondary",
+  "badge": "primary"
  },
  "symbols": {
   "cutling": {
    "Ultralight-S": {
-    "stroke": 2.142,
-    "gap": 3.15,
+    "stroke": 2.2,
+    "gap": 3.01,
     "tag": {
-     "w": 44.428,
-     "h": 80.209,
-     "endRadius": 22.214,
-     "pinBelowTop": 10.028
+     "w": 41.706,
+     "h": 75.039,
+     "cornerRadius": 8.69,
+     "cornerPerStroke": 3.95,
+     "pinBelowTop": 8.83
     },
-    "dot": 4.32,
-    "hole": 6.305,
+    "pin": 7.24,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "ink": [
-     81.542,
-     84.77
+     79.514,
+     85.441
     ],
+    "diagonal": 116.716,
     "margin": 9.9,
-    "advance": 101.342,
+    "advance": 99.314,
     "layers": 3
    },
    "Thin-S": {
-    "stroke": 3.258,
-    "gap": 3.753,
+    "stroke": 3.29,
+    "gap": 3.6,
     "tag": {
-     "w": 45.39,
-     "h": 81.04,
-     "endRadius": 22.695,
-     "pinBelowTop": 11.266
+     "w": 43.083,
+     "h": 76.658,
+     "cornerRadius": 9.11,
+     "cornerPerStroke": 2.769,
+     "pinBelowTop": 10.96
     },
-    "dot": 4.554,
-    "hole": 6.271,
+    "pin": 8.14,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "ink": [
-     81.892,
-     85.297
+     79.828,
+     86.701
     ],
+    "diagonal": 117.854,
     "margin": 9.9,
-    "advance": 101.692,
+    "advance": 99.628,
     "layers": 3
    },
    "Light-S": {
-    "stroke": 5.4,
-    "gap": 4.95,
+    "stroke": 5.42,
+    "gap": 4.76,
     "tag": {
-     "w": 47.235,
-     "h": 82.633,
-     "endRadius": 23.617,
-     "pinBelowTop": 13.644
+     "w": 45.336,
+     "h": 79.014,
+     "cornerRadius": 9.91,
+     "cornerPerStroke": 1.828,
+     "pinBelowTop": 15.12
     },
-    "dot": 5.004,
-    "hole": 6.206,
+    "pin": 9.88,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "ink": [
-     81.364,
-     86.308
+     81.567,
+     88.178
     ],
+    "diagonal": 120.119,
     "margin": 9.9,
-    "advance": 101.164,
+    "advance": 101.367,
     "layers": 3
    },
    "Regular-S": {
-    "stroke": 7.092,
-    "gap": 5.85,
+    "stroke": 7.03,
+    "gap": 5.64,
     "tag": {
-     "w": 48.692,
-     "h": 83.892,
-     "endRadius": 24.346,
-     "pinBelowTop": 15.522
+     "w": 46.894,
+     "h": 80.53,
+     "cornerRadius": 10.53,
+     "cornerPerStroke": 1.498,
+     "pinBelowTop": 18.27
     },
-    "dot": 5.359,
-    "hole": 6.155,
+    "pin": 11.2,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "ink": [
-     81.3,
-     87.106
+     83.223,
+     88.956
     ],
+    "diagonal": 121.816,
     "margin": 9.9,
-    "advance": 101.1,
+    "advance": 103.023,
     "layers": 3
    },
    "Medium-S": {
-    "stroke": 8.55,
-    "gap": 6.255,
+    "stroke": 8.31,
+    "gap": 5.94,
     "tag": {
-     "w": 49.948,
-     "h": 84.977,
-     "endRadius": 24.974,
-     "pinBelowTop": 17.141
+     "w": 48.369,
+     "h": 82.169,
+     "cornerRadius": 11.1,
+     "cornerPerStroke": 1.336,
+     "pinBelowTop": 20.05
     },
-    "dot": 5.665,
-    "hole": 6.111,
+    "pin": 11.6,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "ink": [
-     81.448,
-     87.794
+     84.961,
+     90.321
     ],
+    "diagonal": 124.001,
     "margin": 9.9,
-    "advance": 101.248,
+    "advance": 104.761,
     "layers": 3
    },
    "Semibold-S": {
-    "stroke": 9.792,
-    "gap": 6.57,
+    "stroke": 9.3,
+    "gap": 6.17,
     "tag": {
-     "w": 51.018,
-     "h": 85.901,
-     "endRadius": 25.509,
-     "pinBelowTop": 18.519
+     "w": 49.507,
+     "h": 83.432,
+     "cornerRadius": 11.55,
+     "cornerPerStroke": 1.242,
+     "pinBelowTop": 21.42
     },
-    "dot": 5.926,
-    "hole": 6.073,
+    "pin": 11.9,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "ink": [
-     81.585,
-     88.38
+     86.292,
+     91.369
     ],
+    "diagonal": 125.677,
     "margin": 9.9,
-    "advance": 101.385,
+    "advance": 106.092,
     "layers": 3
    },
    "Bold-S": {
-    "stroke": 11.358,
-    "gap": 6.975,
+    "stroke": 10.59,
+    "gap": 6.47,
     "tag": {
-     "w": 52.366,
-     "h": 87.066,
-     "endRadius": 26.183,
-     "pinBelowTop": 20.257
+     "w": 51.002,
+     "h": 85.1,
+     "cornerRadius": 12.14,
+     "cornerPerStroke": 1.146,
+     "pinBelowTop": 23.21
     },
-    "dot": 6.255,
-    "hole": 6.025,
+    "pin": 12.3,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "ink": [
-     81.754,
-     89.119
+     88.048,
+     92.758
     ],
+    "diagonal": 127.893,
     "margin": 9.9,
-    "advance": 101.554,
+    "advance": 107.848,
     "layers": 3
    },
    "Heavy-S": {
-    "stroke": 13.608,
-    "gap": 7.56,
+    "stroke": 12.48,
+    "gap": 6.91,
     "tag": {
-     "w": 54.304,
-     "h": 88.74,
-     "endRadius": 27.152,
-     "pinBelowTop": 22.755
+     "w": 53.179,
+     "h": 87.519,
+     "cornerRadius": 12.99,
+     "cornerPerStroke": 1.041,
+     "pinBelowTop": 25.83
     },
-    "dot": 6.728,
-    "hole": 5.957,
+    "pin": 12.88,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "ink": [
-     82.167,
-     90.18
+     90.605,
+     94.771
     ],
+    "diagonal": 131.114,
     "margin": 9.9,
-    "advance": 101.967,
+    "advance": 110.405,
     "layers": 3
    },
    "Black-S": {
-    "stroke": 15.642,
-    "gap": 8.127,
+    "stroke": 14.16,
+    "gap": 7.3,
     "tag": {
-     "w": 56.056,
-     "h": 90.253,
-     "endRadius": 28.028,
-     "pinBelowTop": 25.013
+     "w": 55.115,
+     "h": 89.671,
+     "cornerRadius": 13.75,
+     "cornerPerStroke": 0.971,
+     "pinBelowTop": 28.16
     },
-    "dot": 7.155,
-    "hole": 5.896,
+    "pin": 13.4,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "ink": [
-     83.726,
-     91.127
+     92.877,
+     96.56
     ],
+    "diagonal": 133.978,
     "margin": 9.9,
-    "advance": 103.526,
+    "advance": 112.677,
     "layers": 3
    },
    "Ultralight-M": {
-    "stroke": 2.38,
-    "gap": 3.5,
+    "stroke": 2.39,
+    "gap": 3.61,
     "tag": {
-     "w": 55.238,
-     "h": 99.964,
-     "endRadius": 27.619,
-     "pinBelowTop": 11.142
+     "w": 52.689,
+     "h": 95.129,
+     "cornerRadius": 10.94,
+     "cornerPerStroke": 4.577,
+     "pinBelowTop": 10.45
     },
-    "dot": 4.8,
-    "hole": 6.929,
+    "pin": 8.9,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "ink": [
-     102.465,
-     106.166
+     101.336,
+     108.532
     ],
+    "diagonal": 148.486,
     "margin": 12.5,
-    "advance": 127.465,
+    "advance": 126.336,
     "layers": 3
    },
    "Thin-M": {
-    "stroke": 3.62,
-    "gap": 4.17,
+    "stroke": 3.61,
+    "gap": 4.28,
     "tag": {
-     "w": 56.285,
-     "h": 100.847,
-     "endRadius": 28.142,
-     "pinBelowTop": 12.518
+     "w": 54.242,
+     "h": 96.962,
+     "cornerRadius": 11.4,
+     "cornerPerStroke": 3.158,
+     "pinBelowTop": 12.845
     },
-    "dot": 5.06,
-    "hole": 6.891,
+    "pin": 9.91,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "ink": [
-     102.808,
-     106.708
+     101.705,
+     109.971
     ],
+    "diagonal": 149.792,
     "margin": 12.5,
-    "advance": 127.808,
+    "advance": 126.705,
     "layers": 3
    },
    "Light-M": {
-    "stroke": 6,
-    "gap": 5.5,
+    "stroke": 6.03,
+    "gap": 5.6,
     "tag": {
-     "w": 58.293,
-     "h": 102.541,
-     "endRadius": 29.147,
-     "pinBelowTop": 15.16
+     "w": 56.989,
+     "h": 99.986,
+     "cornerRadius": 12.32,
+     "cornerPerStroke": 2.043,
+     "pinBelowTop": 17.575
     },
-    "dot": 5.56,
-    "hole": 6.82,
+    "pin": 11.89,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "ink": [
-     103.088,
-     107.745
+     103.152,
+     112.07
     ],
+    "diagonal": 152.316,
     "margin": 12.5,
-    "advance": 128.088,
+    "advance": 128.152,
     "layers": 3
    },
    "Regular-M": {
-    "stroke": 7.88,
-    "gap": 6.5,
+    "stroke": 7.85,
+    "gap": 6.59,
     "tag": {
-     "w": 59.88,
-     "h": 103.88,
-     "endRadius": 29.94,
-     "pinBelowTop": 17.247
+     "w": 58.748,
+     "h": 101.693,
+     "cornerRadius": 13.01,
+     "cornerPerStroke": 1.657,
+     "pinBelowTop": 21.13
     },
-    "dot": 5.955,
-    "hole": 6.764,
+    "pin": 13.38,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "ink": [
-     102.37,
-     108.566
+     105.027,
+     112.95
     ],
+    "diagonal": 154.235,
     "margin": 12.5,
-    "advance": 127.37,
+    "advance": 130.027,
     "layers": 3
    },
    "Medium-M": {
-    "stroke": 9.5,
-    "gap": 6.95,
+    "stroke": 9.55,
+    "gap": 7.05,
     "tag": {
-     "w": 61.247,
-     "h": 105.033,
-     "endRadius": 30.624,
-     "pinBelowTop": 19.045
+     "w": 60.678,
+     "h": 103.818,
+     "cornerRadius": 13.76,
+     "cornerPerStroke": 1.441,
+     "pinBelowTop": 23.605
     },
-    "dot": 6.295,
-    "hole": 6.715,
+    "pin": 14.01,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "ink": [
-     102.41,
-     109.273
+     107.282,
+     114.664
     ],
+    "diagonal": 157.026,
     "margin": 12.5,
-    "advance": 127.41,
+    "advance": 132.282,
     "layers": 3
    },
    "Semibold-M": {
-    "stroke": 10.88,
-    "gap": 7.3,
+    "stroke": 10.86,
+    "gap": 7.4,
     "tag": {
-     "w": 62.412,
-     "h": 106.016,
-     "endRadius": 31.206,
-     "pinBelowTop": 20.577
+     "w": 62.157,
+     "h": 105.439,
+     "cornerRadius": 14.34,
+     "cornerPerStroke": 1.32,
+     "pinBelowTop": 25.51
     },
-    "dot": 6.585,
-    "hole": 6.674,
+    "pin": 14.5,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "ink": [
-     102.502,
-     109.876
+     109,
+     115.965
     ],
+    "diagonal": 159.15,
     "margin": 12.5,
-    "advance": 127.502,
+    "advance": 134,
     "layers": 3
    },
    "Bold-M": {
-    "stroke": 12.62,
-    "gap": 7.75,
+    "stroke": 12.59,
+    "gap": 7.88,
     "tag": {
-     "w": 63.881,
-     "h": 107.255,
-     "endRadius": 31.94,
-     "pinBelowTop": 22.508
+     "w": 64.118,
+     "h": 107.594,
+     "cornerRadius": 15.11,
+     "cornerPerStroke": 1.2,
+     "pinBelowTop": 28.04
     },
-    "dot": 6.95,
-    "hole": 6.621,
+    "pin": 15.14,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "ink": [
-     102.629,
-     110.636
+     111.282,
+     117.693
     ],
+    "diagonal": 161.973,
     "margin": 12.5,
-    "advance": 127.629,
+    "advance": 136.282,
     "layers": 3
    },
    "Heavy-M": {
-    "stroke": 15.12,
-    "gap": 8.4,
+    "stroke": 15.1,
+    "gap": 8.56,
     "tag": {
-     "w": 65.991,
-     "h": 109.035,
-     "endRadius": 32.995,
-     "pinBelowTop": 25.283
+     "w": 66.95,
+     "h": 110.699,
+     "cornerRadius": 16.22,
+     "cornerPerStroke": 1.074,
+     "pinBelowTop": 31.69
     },
-    "dot": 7.475,
-    "hole": 6.546,
+    "pin": 16.06,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "ink": [
-     102.809,
-     111.727
+     114.573,
+     120.184
     ],
+    "diagonal": 166.046,
     "margin": 12.5,
-    "advance": 127.809,
+    "advance": 139.573,
     "layers": 3
    },
    "Black-M": {
-    "stroke": 17.38,
-    "gap": 9.03,
+    "stroke": 17.34,
+    "gap": 9.16,
     "tag": {
-     "w": 67.898,
-     "h": 110.644,
-     "endRadius": 33.949,
-     "pinBelowTop": 27.792
+     "w": 69.477,
+     "h": 113.468,
+     "cornerRadius": 17.21,
+     "cornerPerStroke": 0.993,
+     "pinBelowTop": 34.945
     },
-    "dot": 7.95,
-    "hole": 6.479,
+    "pin": 16.89,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "ink": [
-     102.956,
-     112.713
+     117.509,
+     122.406
     ],
+    "diagonal": 169.681,
     "margin": 12.5,
-    "advance": 127.956,
+    "advance": 142.509,
     "layers": 3
    },
    "Ultralight-L": {
-    "stroke": 2.604,
-    "gap": 3.829,
+    "stroke": 2.54,
+    "gap": 4.37,
     "tag": {
-     "w": 69.733,
-     "h": 126.535,
-     "endRadius": 34.867,
-     "pinBelowTop": 12.189
+     "w": 67.323,
+     "h": 121.984,
+     "cornerRadius": 13.91,
+     "cornerPerStroke": 5.476,
+     "pinBelowTop": 12.44
     },
-    "dot": 5.251,
-    "hole": 7.77,
+    "pin": 11.06,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "ink": [
-     130.884,
-     135.116
+     130.635,
+     139.46
     ],
+    "diagonal": 191.088,
     "margin": 16,
-    "advance": 162.884,
+    "advance": 162.635,
     "layers": 3
    },
    "Thin-L": {
-    "stroke": 3.96,
-    "gap": 4.562,
+    "stroke": 3.91,
+    "gap": 5.12,
     "tag": {
-     "w": 70.844,
-     "h": 127.438,
-     "endRadius": 35.422,
-     "pinBelowTop": 13.695
+     "w": 69.062,
+     "h": 124.034,
+     "cornerRadius": 14.43,
+     "cornerPerStroke": 3.691,
+     "pinBelowTop": 15.12
     },
-    "dot": 5.536,
-    "hole": 7.729,
+    "pin": 12.18,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "ink": [
-     131.19,
-     135.639
+     131.046,
+     141.066
     ],
+    "diagonal": 192.543,
     "margin": 16,
-    "advance": 163.19,
+    "advance": 163.046,
     "layers": 3
    },
    "Light-L": {
-    "stroke": 6.564,
-    "gap": 6.017,
+    "stroke": 6.61,
+    "gap": 6.59,
     "tag": {
-     "w": 72.976,
-     "h": 129.172,
-     "endRadius": 36.488,
-     "pinBelowTop": 16.585
+     "w": 72.428,
+     "h": 127.961,
+     "cornerRadius": 15.45,
+     "cornerPerStroke": 2.337,
+     "pinBelowTop": 20.39
     },
-    "dot": 6.083,
-    "hole": 7.649,
+    "pin": 14.38,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "ink": [
-     131.779,
-     136.643
+     131.947,
+     144.098
     ],
+    "diagonal": 195.382,
     "margin": 16,
-    "advance": 163.779,
+    "advance": 163.947,
     "layers": 3
    },
    "Regular-L": {
-    "stroke": 8.621,
-    "gap": 7.111,
+    "stroke": 8.64,
+    "gap": 7.7,
     "tag": {
-     "w": 74.661,
-     "h": 130.541,
-     "endRadius": 37.33,
-     "pinBelowTop": 18.868
+     "w": 74.391,
+     "h": 129.868,
+     "cornerRadius": 16.22,
+     "cornerPerStroke": 1.877,
+     "pinBelowTop": 24.365
     },
-    "dot": 6.515,
-    "hole": 7.585,
+    "pin": 16.05,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "ink": [
-     132.175,
-     137.436
+     134.041,
+     145.079
     ],
+    "diagonal": 197.522,
     "margin": 16,
-    "advance": 164.175,
+    "advance": 166.041,
     "layers": 3
    },
    "Medium-L": {
-    "stroke": 10.393,
-    "gap": 7.603,
+    "stroke": 10.72,
+    "gap": 8.36,
     "tag": {
-     "w": 76.112,
-     "h": 131.72,
-     "endRadius": 38.056,
-     "pinBelowTop": 20.835
+     "w": 76.696,
+     "h": 132.364,
+     "cornerRadius": 17.12,
+     "cornerPerStroke": 1.597,
+     "pinBelowTop": 27.565
     },
-    "dot": 6.887,
-    "hole": 7.531,
+    "pin": 16.97,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "ink": [
-     131.214,
-     138.117
+     136.698,
+     146.998
     ],
+    "diagonal": 200.736,
     "margin": 16,
-    "advance": 163.214,
+    "advance": 168.698,
     "layers": 3
    },
    "Semibold-L": {
-    "stroke": 11.903,
-    "gap": 7.986,
+    "stroke": 12.33,
+    "gap": 8.86,
     "tag": {
-     "w": 77.348,
-     "h": 132.725,
-     "endRadius": 38.674,
-     "pinBelowTop": 22.511
+     "w": 78.465,
+     "h": 134.266,
+     "cornerRadius": 17.82,
+     "cornerPerStroke": 1.445,
+     "pinBelowTop": 30.035
     },
-    "dot": 7.204,
-    "hole": 7.484,
+    "pin": 17.69,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "ink": [
-     131.056,
-     138.699
+     138.72,
+     148.447
     ],
+    "diagonal": 203.174,
     "margin": 16,
-    "advance": 163.056,
+    "advance": 170.72,
     "layers": 3
    },
    "Bold-L": {
-    "stroke": 13.806,
-    "gap": 8.479,
+    "stroke": 14.44,
+    "gap": 9.53,
     "tag": {
-     "w": 78.907,
-     "h": 133.993,
-     "endRadius": 39.454,
-     "pinBelowTop": 24.624
+     "w": 80.795,
+     "h": 136.782,
+     "cornerRadius": 18.74,
+     "cornerPerStroke": 1.298,
+     "pinBelowTop": 33.28
     },
-    "dot": 7.604,
-    "hole": 7.426,
+    "pin": 18.62,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "ink": [
-     130.987,
-     139.433
+     141.393,
+     150.371
     ],
+    "diagonal": 206.406,
     "margin": 16,
-    "advance": 162.987,
+    "advance": 173.393,
     "layers": 3
    },
    "Heavy-L": {
-    "stroke": 16.541,
-    "gap": 9.19,
+    "stroke": 17.5,
+    "gap": 10.5,
     "tag": {
-     "w": 81.147,
-     "h": 135.813,
-     "endRadius": 40.573,
-     "pinBelowTop": 27.66
+     "w": 84.178,
+     "h": 140.437,
+     "cornerRadius": 20.06,
+     "cornerPerStroke": 1.146,
+     "pinBelowTop": 37.99
     },
-    "dot": 8.178,
-    "hole": 7.342,
+    "pin": 19.98,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "ink": [
-     131.006,
-     140.487
+     145.288,
+     153.174
     ],
+    "diagonal": 211.118,
     "margin": 16,
-    "advance": 163.006,
+    "advance": 177.288,
     "layers": 3
    },
    "Black-L": {
-    "stroke": 19.014,
-    "gap": 9.879,
+    "stroke": 19.98,
+    "gap": 11.22,
     "tag": {
-     "w": 83.172,
-     "h": 137.459,
-     "endRadius": 41.586,
-     "pinBelowTop": 30.404
+     "w": 86.95,
+     "h": 143.455,
+     "cornerRadius": 21.15,
+     "cornerPerStroke": 1.059,
+     "pinBelowTop": 41.695
     },
-    "dot": 8.697,
-    "hole": 7.266,
+    "pin": 20.99,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "ink": [
-     131.039,
-     141.439
+     148.491,
+     155.544
     ],
+    "diagonal": 215.043,
     "margin": 16,
-    "advance": 163.039,
+    "advance": 180.491,
     "layers": 3
    }
   },
   "cutling.fill": {
    "Ultralight-S": {
-    "stroke": 2.142,
-    "gap": 3.15,
+    "stroke": 2.2,
+    "gap": 3.01,
     "tag": {
-     "w": 44.428,
-     "h": 80.209,
-     "endRadius": 22.214,
-     "pinBelowTop": 10.028
+     "w": 41.706,
+     "h": 75.039,
+     "cornerRadius": 8.69,
+     "cornerPerStroke": 3.95,
+     "pinBelowTop": 8.83
     },
-    "dot": 4.32,
-    "hole": 6.305,
+    "pin": 7.24,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "ink": [
-     81.542,
-     84.77
+     79.514,
+     85.441
     ],
+    "diagonal": 116.716,
     "margin": 9.9,
-    "advance": 101.342,
+    "advance": 99.314,
     "layers": 3
    },
    "Thin-S": {
-    "stroke": 3.258,
-    "gap": 3.753,
+    "stroke": 3.29,
+    "gap": 3.6,
     "tag": {
-     "w": 45.39,
-     "h": 81.04,
-     "endRadius": 22.695,
-     "pinBelowTop": 11.266
+     "w": 43.083,
+     "h": 76.658,
+     "cornerRadius": 9.11,
+     "cornerPerStroke": 2.769,
+     "pinBelowTop": 10.96
     },
-    "dot": 4.554,
-    "hole": 6.271,
+    "pin": 8.14,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "ink": [
-     81.892,
-     85.297
+     79.828,
+     86.701
     ],
+    "diagonal": 117.854,
     "margin": 9.9,
-    "advance": 101.692,
+    "advance": 99.628,
     "layers": 3
    },
    "Light-S": {
-    "stroke": 5.4,
-    "gap": 4.95,
+    "stroke": 5.42,
+    "gap": 4.76,
     "tag": {
-     "w": 47.235,
-     "h": 82.633,
-     "endRadius": 23.617,
-     "pinBelowTop": 13.644
+     "w": 45.336,
+     "h": 79.014,
+     "cornerRadius": 9.91,
+     "cornerPerStroke": 1.828,
+     "pinBelowTop": 15.12
     },
-    "dot": 5.004,
-    "hole": 6.206,
+    "pin": 9.88,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "ink": [
-     81.364,
-     86.308
+     81.567,
+     88.178
     ],
+    "diagonal": 120.119,
     "margin": 9.9,
-    "advance": 101.164,
+    "advance": 101.367,
     "layers": 3
    },
    "Regular-S": {
-    "stroke": 7.092,
-    "gap": 5.85,
+    "stroke": 7.03,
+    "gap": 5.64,
     "tag": {
-     "w": 48.692,
-     "h": 83.892,
-     "endRadius": 24.346,
-     "pinBelowTop": 15.522
+     "w": 46.894,
+     "h": 80.53,
+     "cornerRadius": 10.53,
+     "cornerPerStroke": 1.498,
+     "pinBelowTop": 18.27
     },
-    "dot": 5.359,
-    "hole": 6.155,
+    "pin": 11.2,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "ink": [
-     81.3,
-     87.106
+     83.223,
+     88.956
     ],
+    "diagonal": 121.816,
     "margin": 9.9,
-    "advance": 101.1,
+    "advance": 103.023,
     "layers": 3
    },
    "Medium-S": {
-    "stroke": 8.55,
-    "gap": 6.255,
+    "stroke": 8.31,
+    "gap": 5.94,
     "tag": {
-     "w": 49.948,
-     "h": 84.977,
-     "endRadius": 24.974,
-     "pinBelowTop": 17.141
+     "w": 48.369,
+     "h": 82.169,
+     "cornerRadius": 11.1,
+     "cornerPerStroke": 1.336,
+     "pinBelowTop": 20.05
     },
-    "dot": 5.665,
-    "hole": 6.111,
+    "pin": 11.6,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "ink": [
-     81.448,
-     87.794
+     84.961,
+     90.321
     ],
+    "diagonal": 124.001,
     "margin": 9.9,
-    "advance": 101.248,
+    "advance": 104.761,
     "layers": 3
    },
    "Semibold-S": {
-    "stroke": 9.792,
-    "gap": 6.57,
+    "stroke": 9.3,
+    "gap": 6.17,
     "tag": {
-     "w": 51.018,
-     "h": 85.901,
-     "endRadius": 25.509,
-     "pinBelowTop": 18.519
+     "w": 49.507,
+     "h": 83.432,
+     "cornerRadius": 11.55,
+     "cornerPerStroke": 1.242,
+     "pinBelowTop": 21.42
     },
-    "dot": 5.926,
-    "hole": 6.073,
+    "pin": 11.9,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "ink": [
-     81.585,
-     88.38
+     86.292,
+     91.369
     ],
+    "diagonal": 125.677,
     "margin": 9.9,
-    "advance": 101.385,
+    "advance": 106.092,
     "layers": 3
    },
    "Bold-S": {
-    "stroke": 11.358,
-    "gap": 6.975,
+    "stroke": 10.59,
+    "gap": 6.47,
     "tag": {
-     "w": 52.366,
-     "h": 87.066,
-     "endRadius": 26.183,
-     "pinBelowTop": 20.257
+     "w": 51.002,
+     "h": 85.1,
+     "cornerRadius": 12.14,
+     "cornerPerStroke": 1.146,
+     "pinBelowTop": 23.21
     },
-    "dot": 6.255,
-    "hole": 6.025,
+    "pin": 12.3,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "ink": [
-     81.754,
-     89.119
+     88.048,
+     92.758
     ],
+    "diagonal": 127.893,
     "margin": 9.9,
-    "advance": 101.554,
+    "advance": 107.848,
     "layers": 3
    },
    "Heavy-S": {
-    "stroke": 13.608,
-    "gap": 7.56,
+    "stroke": 12.48,
+    "gap": 6.91,
     "tag": {
-     "w": 54.304,
-     "h": 88.74,
-     "endRadius": 27.152,
-     "pinBelowTop": 22.755
+     "w": 53.179,
+     "h": 87.519,
+     "cornerRadius": 12.99,
+     "cornerPerStroke": 1.041,
+     "pinBelowTop": 25.83
     },
-    "dot": 6.728,
-    "hole": 5.957,
+    "pin": 12.88,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "ink": [
-     82.167,
-     90.18
+     90.605,
+     94.771
     ],
+    "diagonal": 131.114,
     "margin": 9.9,
-    "advance": 101.967,
+    "advance": 110.405,
     "layers": 3
    },
    "Black-S": {
-    "stroke": 15.642,
-    "gap": 8.127,
+    "stroke": 14.16,
+    "gap": 7.3,
     "tag": {
-     "w": 56.056,
-     "h": 90.253,
-     "endRadius": 28.028,
-     "pinBelowTop": 25.013
+     "w": 55.115,
+     "h": 89.671,
+     "cornerRadius": 13.75,
+     "cornerPerStroke": 0.971,
+     "pinBelowTop": 28.16
     },
-    "dot": 7.155,
-    "hole": 5.896,
+    "pin": 13.4,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "ink": [
-     83.726,
-     91.127
+     92.877,
+     96.56
     ],
+    "diagonal": 133.978,
     "margin": 9.9,
-    "advance": 103.526,
+    "advance": 112.677,
     "layers": 3
    },
    "Ultralight-M": {
-    "stroke": 2.38,
-    "gap": 3.5,
+    "stroke": 2.39,
+    "gap": 3.61,
     "tag": {
-     "w": 55.238,
-     "h": 99.964,
-     "endRadius": 27.619,
-     "pinBelowTop": 11.142
+     "w": 52.689,
+     "h": 95.129,
+     "cornerRadius": 10.94,
+     "cornerPerStroke": 4.577,
+     "pinBelowTop": 10.45
     },
-    "dot": 4.8,
-    "hole": 6.929,
+    "pin": 8.9,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "ink": [
-     102.465,
-     106.166
+     101.336,
+     108.532
     ],
+    "diagonal": 148.486,
     "margin": 12.5,
-    "advance": 127.465,
+    "advance": 126.336,
     "layers": 3
    },
    "Thin-M": {
-    "stroke": 3.62,
-    "gap": 4.17,
+    "stroke": 3.61,
+    "gap": 4.28,
     "tag": {
-     "w": 56.285,
-     "h": 100.847,
-     "endRadius": 28.142,
-     "pinBelowTop": 12.518
+     "w": 54.242,
+     "h": 96.962,
+     "cornerRadius": 11.4,
+     "cornerPerStroke": 3.158,
+     "pinBelowTop": 12.845
     },
-    "dot": 5.06,
-    "hole": 6.891,
+    "pin": 9.91,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "ink": [
-     102.808,
-     106.708
+     101.705,
+     109.971
     ],
+    "diagonal": 149.792,
     "margin": 12.5,
-    "advance": 127.808,
+    "advance": 126.705,
     "layers": 3
    },
    "Light-M": {
-    "stroke": 6,
-    "gap": 5.5,
+    "stroke": 6.03,
+    "gap": 5.6,
     "tag": {
-     "w": 58.293,
-     "h": 102.541,
-     "endRadius": 29.147,
-     "pinBelowTop": 15.16
+     "w": 56.989,
+     "h": 99.986,
+     "cornerRadius": 12.32,
+     "cornerPerStroke": 2.043,
+     "pinBelowTop": 17.575
     },
-    "dot": 5.56,
-    "hole": 6.82,
+    "pin": 11.89,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "ink": [
-     103.088,
-     107.745
+     103.152,
+     112.07
     ],
+    "diagonal": 152.316,
     "margin": 12.5,
-    "advance": 128.088,
+    "advance": 128.152,
     "layers": 3
    },
    "Regular-M": {
-    "stroke": 7.88,
-    "gap": 6.5,
+    "stroke": 7.85,
+    "gap": 6.59,
     "tag": {
-     "w": 59.88,
-     "h": 103.88,
-     "endRadius": 29.94,
-     "pinBelowTop": 17.247
+     "w": 58.748,
+     "h": 101.693,
+     "cornerRadius": 13.01,
+     "cornerPerStroke": 1.657,
+     "pinBelowTop": 21.13
     },
-    "dot": 5.955,
-    "hole": 6.764,
+    "pin": 13.38,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "ink": [
-     102.37,
-     108.566
+     105.027,
+     112.95
     ],
+    "diagonal": 154.235,
     "margin": 12.5,
-    "advance": 127.37,
+    "advance": 130.027,
     "layers": 3
    },
    "Medium-M": {
-    "stroke": 9.5,
-    "gap": 6.95,
+    "stroke": 9.55,
+    "gap": 7.05,
     "tag": {
-     "w": 61.247,
-     "h": 105.033,
-     "endRadius": 30.624,
-     "pinBelowTop": 19.045
+     "w": 60.678,
+     "h": 103.818,
+     "cornerRadius": 13.76,
+     "cornerPerStroke": 1.441,
+     "pinBelowTop": 23.605
     },
-    "dot": 6.295,
-    "hole": 6.715,
+    "pin": 14.01,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "ink": [
-     102.41,
-     109.273
+     107.282,
+     114.664
     ],
+    "diagonal": 157.026,
     "margin": 12.5,
-    "advance": 127.41,
+    "advance": 132.282,
     "layers": 3
    },
    "Semibold-M": {
-    "stroke": 10.88,
-    "gap": 7.3,
+    "stroke": 10.86,
+    "gap": 7.4,
     "tag": {
-     "w": 62.412,
-     "h": 106.016,
-     "endRadius": 31.206,
-     "pinBelowTop": 20.577
+     "w": 62.157,
+     "h": 105.439,
+     "cornerRadius": 14.34,
+     "cornerPerStroke": 1.32,
+     "pinBelowTop": 25.51
     },
-    "dot": 6.585,
-    "hole": 6.674,
+    "pin": 14.5,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "ink": [
-     102.502,
-     109.876
+     109,
+     115.965
     ],
+    "diagonal": 159.15,
     "margin": 12.5,
-    "advance": 127.502,
+    "advance": 134,
     "layers": 3
    },
    "Bold-M": {
-    "stroke": 12.62,
-    "gap": 7.75,
+    "stroke": 12.59,
+    "gap": 7.88,
     "tag": {
-     "w": 63.881,
-     "h": 107.255,
-     "endRadius": 31.94,
-     "pinBelowTop": 22.508
+     "w": 64.118,
+     "h": 107.594,
+     "cornerRadius": 15.11,
+     "cornerPerStroke": 1.2,
+     "pinBelowTop": 28.04
     },
-    "dot": 6.95,
-    "hole": 6.621,
+    "pin": 15.14,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "ink": [
-     102.629,
-     110.636
+     111.282,
+     117.693
     ],
+    "diagonal": 161.973,
     "margin": 12.5,
-    "advance": 127.629,
+    "advance": 136.282,
     "layers": 3
    },
    "Heavy-M": {
-    "stroke": 15.12,
-    "gap": 8.4,
+    "stroke": 15.1,
+    "gap": 8.56,
     "tag": {
-     "w": 65.991,
-     "h": 109.035,
-     "endRadius": 32.995,
-     "pinBelowTop": 25.283
+     "w": 66.95,
+     "h": 110.699,
+     "cornerRadius": 16.22,
+     "cornerPerStroke": 1.074,
+     "pinBelowTop": 31.69
     },
-    "dot": 7.475,
-    "hole": 6.546,
+    "pin": 16.06,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "ink": [
-     102.809,
-     111.727
+     114.573,
+     120.184
     ],
+    "diagonal": 166.046,
     "margin": 12.5,
-    "advance": 127.809,
+    "advance": 139.573,
     "layers": 3
    },
    "Black-M": {
-    "stroke": 17.38,
-    "gap": 9.03,
+    "stroke": 17.34,
+    "gap": 9.16,
     "tag": {
-     "w": 67.898,
-     "h": 110.644,
-     "endRadius": 33.949,
-     "pinBelowTop": 27.792
+     "w": 69.477,
+     "h": 113.468,
+     "cornerRadius": 17.21,
+     "cornerPerStroke": 0.993,
+     "pinBelowTop": 34.945
     },
-    "dot": 7.95,
-    "hole": 6.479,
+    "pin": 16.89,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "ink": [
-     102.956,
-     112.713
+     117.509,
+     122.406
     ],
+    "diagonal": 169.681,
     "margin": 12.5,
-    "advance": 127.956,
+    "advance": 142.509,
     "layers": 3
    },
    "Ultralight-L": {
-    "stroke": 2.604,
-    "gap": 3.829,
+    "stroke": 2.54,
+    "gap": 4.37,
     "tag": {
-     "w": 69.733,
-     "h": 126.535,
-     "endRadius": 34.867,
-     "pinBelowTop": 12.189
+     "w": 67.323,
+     "h": 121.984,
+     "cornerRadius": 13.91,
+     "cornerPerStroke": 5.476,
+     "pinBelowTop": 12.44
     },
-    "dot": 5.251,
-    "hole": 7.77,
+    "pin": 11.06,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "ink": [
-     130.884,
-     135.116
+     130.635,
+     139.46
     ],
+    "diagonal": 191.088,
     "margin": 16,
-    "advance": 162.884,
+    "advance": 162.635,
     "layers": 3
    },
    "Thin-L": {
-    "stroke": 3.96,
-    "gap": 4.562,
+    "stroke": 3.91,
+    "gap": 5.12,
     "tag": {
-     "w": 70.844,
-     "h": 127.438,
-     "endRadius": 35.422,
-     "pinBelowTop": 13.695
+     "w": 69.062,
+     "h": 124.034,
+     "cornerRadius": 14.43,
+     "cornerPerStroke": 3.691,
+     "pinBelowTop": 15.12
     },
-    "dot": 5.536,
-    "hole": 7.729,
+    "pin": 12.18,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "ink": [
-     131.19,
-     135.639
+     131.046,
+     141.066
     ],
+    "diagonal": 192.543,
     "margin": 16,
-    "advance": 163.19,
+    "advance": 163.046,
     "layers": 3
    },
    "Light-L": {
-    "stroke": 6.564,
-    "gap": 6.017,
+    "stroke": 6.61,
+    "gap": 6.59,
     "tag": {
-     "w": 72.976,
-     "h": 129.172,
-     "endRadius": 36.488,
-     "pinBelowTop": 16.585
+     "w": 72.428,
+     "h": 127.961,
+     "cornerRadius": 15.45,
+     "cornerPerStroke": 2.337,
+     "pinBelowTop": 20.39
     },
-    "dot": 6.083,
-    "hole": 7.649,
+    "pin": 14.38,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "ink": [
-     131.779,
-     136.643
+     131.947,
+     144.098
     ],
+    "diagonal": 195.382,
     "margin": 16,
-    "advance": 163.779,
+    "advance": 163.947,
     "layers": 3
    },
    "Regular-L": {
-    "stroke": 8.621,
-    "gap": 7.111,
+    "stroke": 8.64,
+    "gap": 7.7,
     "tag": {
-     "w": 74.661,
-     "h": 130.541,
-     "endRadius": 37.33,
-     "pinBelowTop": 18.868
+     "w": 74.391,
+     "h": 129.868,
+     "cornerRadius": 16.22,
+     "cornerPerStroke": 1.877,
+     "pinBelowTop": 24.365
     },
-    "dot": 6.515,
-    "hole": 7.585,
+    "pin": 16.05,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "ink": [
-     132.175,
-     137.436
+     134.041,
+     145.079
     ],
+    "diagonal": 197.522,
     "margin": 16,
-    "advance": 164.175,
+    "advance": 166.041,
     "layers": 3
    },
    "Medium-L": {
-    "stroke": 10.393,
-    "gap": 7.603,
+    "stroke": 10.72,
+    "gap": 8.36,
     "tag": {
-     "w": 76.112,
-     "h": 131.72,
-     "endRadius": 38.056,
-     "pinBelowTop": 20.835
+     "w": 76.696,
+     "h": 132.364,
+     "cornerRadius": 17.12,
+     "cornerPerStroke": 1.597,
+     "pinBelowTop": 27.565
     },
-    "dot": 6.887,
-    "hole": 7.531,
+    "pin": 16.97,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "ink": [
-     131.214,
-     138.117
+     136.698,
+     146.998
     ],
+    "diagonal": 200.736,
     "margin": 16,
-    "advance": 163.214,
+    "advance": 168.698,
     "layers": 3
    },
    "Semibold-L": {
-    "stroke": 11.903,
-    "gap": 7.986,
+    "stroke": 12.33,
+    "gap": 8.86,
     "tag": {
-     "w": 77.348,
-     "h": 132.725,
-     "endRadius": 38.674,
-     "pinBelowTop": 22.511
+     "w": 78.465,
+     "h": 134.266,
+     "cornerRadius": 17.82,
+     "cornerPerStroke": 1.445,
+     "pinBelowTop": 30.035
     },
-    "dot": 7.204,
-    "hole": 7.484,
+    "pin": 17.69,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "ink": [
-     131.056,
-     138.699
+     138.72,
+     148.447
     ],
+    "diagonal": 203.174,
     "margin": 16,
-    "advance": 163.056,
+    "advance": 170.72,
     "layers": 3
    },
    "Bold-L": {
-    "stroke": 13.806,
-    "gap": 8.479,
+    "stroke": 14.44,
+    "gap": 9.53,
     "tag": {
-     "w": 78.907,
-     "h": 133.993,
-     "endRadius": 39.454,
-     "pinBelowTop": 24.624
+     "w": 80.795,
+     "h": 136.782,
+     "cornerRadius": 18.74,
+     "cornerPerStroke": 1.298,
+     "pinBelowTop": 33.28
     },
-    "dot": 7.604,
-    "hole": 7.426,
+    "pin": 18.62,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "ink": [
-     130.987,
-     139.433
+     141.393,
+     150.371
     ],
+    "diagonal": 206.406,
     "margin": 16,
-    "advance": 162.987,
+    "advance": 173.393,
     "layers": 3
    },
    "Heavy-L": {
-    "stroke": 16.541,
-    "gap": 9.19,
+    "stroke": 17.5,
+    "gap": 10.5,
     "tag": {
-     "w": 81.147,
-     "h": 135.813,
-     "endRadius": 40.573,
-     "pinBelowTop": 27.66
+     "w": 84.178,
+     "h": 140.437,
+     "cornerRadius": 20.06,
+     "cornerPerStroke": 1.146,
+     "pinBelowTop": 37.99
     },
-    "dot": 8.178,
-    "hole": 7.342,
+    "pin": 19.98,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "ink": [
-     131.006,
-     140.487
+     145.288,
+     153.174
     ],
+    "diagonal": 211.118,
     "margin": 16,
-    "advance": 163.006,
+    "advance": 177.288,
     "layers": 3
    },
    "Black-L": {
-    "stroke": 19.014,
-    "gap": 9.879,
+    "stroke": 19.98,
+    "gap": 11.22,
     "tag": {
-     "w": 83.172,
-     "h": 137.459,
-     "endRadius": 41.586,
-     "pinBelowTop": 30.404
+     "w": 86.95,
+     "h": 143.455,
+     "cornerRadius": 21.15,
+     "cornerPerStroke": 1.059,
+     "pinBelowTop": 41.695
     },
-    "dot": 8.697,
-    "hole": 7.266,
+    "pin": 20.99,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "ink": [
-     131.039,
-     141.439
+     148.491,
+     155.544
     ],
+    "diagonal": 215.043,
     "margin": 16,
-    "advance": 163.039,
+    "advance": 180.491,
     "layers": 3
    }
   },
   "cutling.badge.plus": {
    "Ultralight-S": {
-    "stroke": 2.142,
-    "gap": 3.15,
+    "stroke": 2.2,
+    "gap": 3.01,
     "tag": {
-     "w": 44.428,
-     "h": 80.209,
-     "endRadius": 22.214,
-     "pinBelowTop": 10.028
+     "w": 41.706,
+     "h": 75.039,
+     "cornerRadius": 8.69,
+     "cornerPerStroke": 3.95,
+     "pinBelowTop": 8.83
     },
-    "dot": 4.32,
-    "hole": 6.305,
+    "pin": 7.24,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "badge": {
-     "r": 20.925,
-     "plus": 27.18,
-     "arm": 6.12
+     "r": 18.27,
+     "plus": 23.75,
+     "arm": 3,
+     "gap": 3.05,
+     "cap": 0.46
     },
     "ink": [
-     96.19,
-     96.906
+     92.303,
+     96.037
     ],
+    "diagonal": 133.203,
     "margin": 9.9,
-    "advance": 115.99,
+    "advance": 112.103,
     "layers": 4
    },
    "Thin-S": {
-    "stroke": 3.258,
-    "gap": 3.753,
+    "stroke": 3.29,
+    "gap": 3.6,
     "tag": {
-     "w": 45.39,
-     "h": 81.04,
-     "endRadius": 22.695,
-     "pinBelowTop": 11.266
+     "w": 43.083,
+     "h": 76.658,
+     "cornerRadius": 9.11,
+     "cornerPerStroke": 2.769,
+     "pinBelowTop": 10.96
     },
-    "dot": 4.554,
-    "hole": 6.271,
+    "pin": 8.14,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "badge": {
-     "r": 21.24,
-     "plus": 27.27,
-     "arm": 6.57
+     "r": 18.585,
+     "plus": 23.83,
+     "arm": 3.5,
+     "gap": 3.63,
+     "cap": 0.46
     },
     "ink": [
-     96.76,
-     97.617
+     92.838,
+     97.48
     ],
+    "diagonal": 134.615,
     "margin": 9.9,
-    "advance": 116.56,
+    "advance": 112.638,
     "layers": 4
    },
    "Light-S": {
-    "stroke": 5.4,
-    "gap": 4.95,
+    "stroke": 5.42,
+    "gap": 4.76,
     "tag": {
-     "w": 47.235,
-     "h": 82.633,
-     "endRadius": 23.617,
-     "pinBelowTop": 13.644
+     "w": 45.336,
+     "h": 79.014,
+     "cornerRadius": 9.91,
+     "cornerPerStroke": 1.828,
+     "pinBelowTop": 15.12
     },
-    "dot": 5.004,
-    "hole": 6.206,
+    "pin": 9.88,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "badge": {
-     "r": 21.915,
-     "plus": 27.63,
-     "arm": 7.65
+     "r": 19.21,
+     "plus": 24.25,
+     "arm": 4.42,
+     "gap": 4.77,
+     "cap": 0.46
     },
     "ink": [
-     96.705,
-     99.018
+     95.014,
+     99.32
     ],
+    "diagonal": 137.449,
     "margin": 9.9,
-    "advance": 116.505,
+    "advance": 114.814,
     "layers": 4
    },
    "Regular-S": {
-    "stroke": 7.092,
-    "gap": 5.85,
+    "stroke": 7.03,
+    "gap": 5.64,
     "tag": {
-     "w": 48.692,
-     "h": 83.892,
-     "endRadius": 24.346,
-     "pinBelowTop": 15.522
+     "w": 46.894,
+     "h": 80.53,
+     "cornerRadius": 10.53,
+     "cornerPerStroke": 1.498,
+     "pinBelowTop": 18.27
     },
-    "dot": 5.359,
-    "hole": 6.155,
+    "pin": 11.2,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "badge": {
-     "r": 22.275,
-     "plus": 27.9,
-     "arm": 8.37
+     "r": 19.665,
+     "plus": 24.5,
+     "arm": 5.08,
+     "gap": 5.64,
+     "cap": 0.46
     },
     "ink": [
-     96.892,
-     100.025
+     96.988,
+     100.362
     ],
+    "diagonal": 139.568,
     "margin": 9.9,
-    "advance": 116.692,
+    "advance": 116.788,
     "layers": 4
    },
    "Medium-S": {
-    "stroke": 8.55,
-    "gap": 6.255,
+    "stroke": 8.31,
+    "gap": 5.94,
     "tag": {
-     "w": 49.948,
-     "h": 84.977,
-     "endRadius": 24.974,
-     "pinBelowTop": 17.141
+     "w": 48.369,
+     "h": 82.169,
+     "cornerRadius": 11.1,
+     "cornerPerStroke": 1.336,
+     "pinBelowTop": 20.05
     },
-    "dot": 5.665,
-    "hole": 6.111,
+    "pin": 11.6,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "badge": {
-     "r": 22.635,
-     "plus": 28.62,
-     "arm": 9.18
+     "r": 19.915,
+     "plus": 25.08,
+     "arm": 5.58,
+     "gap": 5.76,
+     "cap": 0.46
     },
     "ink": [
-     97.292,
-     100.922
+     98.901,
+     101.872
     ],
+    "diagonal": 141.983,
     "margin": 9.9,
-    "advance": 117.092,
+    "advance": 118.701,
     "layers": 4
    },
    "Semibold-S": {
-    "stroke": 9.792,
-    "gap": 6.57,
+    "stroke": 9.3,
+    "gap": 6.17,
     "tag": {
-     "w": 51.018,
-     "h": 85.901,
-     "endRadius": 25.509,
-     "pinBelowTop": 18.519
+     "w": 49.507,
+     "h": 83.432,
+     "cornerRadius": 11.55,
+     "cornerPerStroke": 1.242,
+     "pinBelowTop": 21.42
     },
-    "dot": 5.926,
-    "hole": 6.073,
+    "pin": 11.9,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "badge": {
-     "r": 22.815,
-     "plus": 29.07,
-     "arm": 9.63
+     "r": 20.085,
+     "plus": 25.58,
+     "arm": 6,
+     "gap": 5.86,
+     "cap": 0.46
     },
     "ink": [
-     97.556,
-     101.613
+     100.351,
+     103.018
     ],
+    "diagonal": 143.816,
     "margin": 9.9,
-    "advance": 117.356,
+    "advance": 120.151,
     "layers": 4
    },
    "Bold-S": {
-    "stroke": 11.358,
-    "gap": 6.975,
+    "stroke": 10.59,
+    "gap": 6.47,
     "tag": {
-     "w": 52.366,
-     "h": 87.066,
-     "endRadius": 26.183,
-     "pinBelowTop": 20.257
+     "w": 51.002,
+     "h": 85.1,
+     "cornerRadius": 12.14,
+     "cornerPerStroke": 1.146,
+     "pinBelowTop": 23.21
     },
-    "dot": 6.255,
-    "hole": 6.025,
+    "pin": 12.3,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "badge": {
-     "r": 23.175,
-     "plus": 29.88,
-     "arm": 10.17
+     "r": 20.335,
+     "plus": 26.17,
+     "arm": 6.5,
+     "gap": 5.98,
+     "cap": 0.46
     },
     "ink": [
-     97.977,
-     102.56
+     102.282,
+     104.552
     ],
+    "diagonal": 146.263,
     "margin": 9.9,
-    "advance": 117.777,
+    "advance": 122.082,
     "layers": 4
    },
    "Heavy-S": {
-    "stroke": 13.608,
-    "gap": 7.56,
+    "stroke": 12.48,
+    "gap": 6.91,
     "tag": {
-     "w": 54.304,
-     "h": 88.74,
-     "endRadius": 27.152,
-     "pinBelowTop": 22.755
+     "w": 53.179,
+     "h": 87.519,
+     "cornerRadius": 12.99,
+     "cornerPerStroke": 1.041,
+     "pinBelowTop": 25.83
     },
-    "dot": 6.728,
-    "hole": 5.957,
+    "pin": 12.88,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "badge": {
-     "r": 23.535,
-     "plus": 30.78,
-     "arm": 11.07
+     "r": 20.665,
+     "plus": 27.17,
+     "arm": 7.17,
+     "gap": 6.16,
+     "cap": 0.46
     },
     "ink": [
-     98.642,
-     103.83
+     105.071,
+     106.757
     ],
+    "diagonal": 149.79,
     "margin": 9.9,
-    "advance": 118.442,
+    "advance": 124.871,
     "layers": 4
    },
    "Black-S": {
-    "stroke": 15.642,
-    "gap": 8.127,
+    "stroke": 14.16,
+    "gap": 7.3,
     "tag": {
-     "w": 56.056,
-     "h": 90.253,
-     "endRadius": 28.028,
-     "pinBelowTop": 25.013
+     "w": 55.115,
+     "h": 89.671,
+     "cornerRadius": 13.75,
+     "cornerPerStroke": 0.971,
+     "pinBelowTop": 28.16
     },
-    "dot": 7.155,
-    "hole": 5.896,
+    "pin": 13.4,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "badge": {
-     "r": 23.94,
-     "plus": 31.77,
-     "arm": 11.88
+     "r": 20.96,
+     "plus": 27.92,
+     "arm": 7.75,
+     "gap": 6.32,
+     "cap": 0.46
     },
     "ink": [
-     100.484,
-     105.012
+     107.549,
+     108.716
     ],
+    "diagonal": 152.925,
     "margin": 9.9,
-    "advance": 120.284,
+    "advance": 127.349,
     "layers": 4
    },
    "Ultralight-M": {
-    "stroke": 2.38,
-    "gap": 3.5,
+    "stroke": 2.39,
+    "gap": 3.61,
     "tag": {
-     "w": 55.238,
-     "h": 99.964,
-     "endRadius": 27.619,
-     "pinBelowTop": 11.142
+     "w": 52.689,
+     "h": 95.129,
+     "cornerRadius": 10.94,
+     "cornerPerStroke": 4.577,
+     "pinBelowTop": 10.45
     },
-    "dot": 4.8,
-    "hole": 6.929,
+    "pin": 8.9,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "badge": {
-     "r": 23.25,
-     "plus": 30.2,
-     "arm": 6.8
+     "r": 23.21,
+     "plus": 30.25,
+     "arm": 3.75,
+     "gap": 3.66,
+     "cap": 0.46
     },
     "ink": [
-     118.74,
-     119.651
+     117.583,
+     121.994
     ],
+    "diagonal": 169.435,
     "margin": 12.5,
-    "advance": 143.74,
+    "advance": 142.583,
     "layers": 4
    },
    "Thin-M": {
-    "stroke": 3.62,
-    "gap": 4.17,
+    "stroke": 3.61,
+    "gap": 4.28,
     "tag": {
-     "w": 56.285,
-     "h": 100.847,
-     "endRadius": 28.142,
-     "pinBelowTop": 12.518
+     "w": 54.242,
+     "h": 96.962,
+     "cornerRadius": 11.4,
+     "cornerPerStroke": 3.158,
+     "pinBelowTop": 12.845
     },
-    "dot": 5.06,
-    "hole": 6.891,
+    "pin": 9.91,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "badge": {
-     "r": 23.6,
-     "plus": 30.3,
-     "arm": 7.3
+     "r": 23.565,
+     "plus": 30.42,
+     "arm": 4.17,
+     "gap": 4.32,
+     "cap": 0.46
     },
     "ink": [
-     119.328,
-     120.396
+     118.201,
+     123.638
     ],
+    "diagonal": 171.049,
     "margin": 12.5,
-    "advance": 144.328,
+    "advance": 143.201,
     "layers": 4
    },
    "Light-M": {
-    "stroke": 6,
-    "gap": 5.5,
+    "stroke": 6.03,
+    "gap": 5.6,
     "tag": {
-     "w": 58.293,
-     "h": 102.541,
-     "endRadius": 29.147,
-     "pinBelowTop": 15.16
+     "w": 56.989,
+     "h": 99.986,
+     "cornerRadius": 12.32,
+     "cornerPerStroke": 2.043,
+     "pinBelowTop": 17.575
     },
-    "dot": 5.56,
-    "hole": 6.82,
+    "pin": 11.89,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "badge": {
-     "r": 24.35,
-     "plus": 30.7,
-     "arm": 8.5
+     "r": 24.25,
+     "plus": 30.75,
+     "arm": 5.25,
+     "gap": 5.63,
+     "cap": 0.46
     },
     "ink": [
-     120.133,
-     121.868
+     120.127,
+     126.135
     ],
+    "diagonal": 174.185,
     "margin": 12.5,
-    "advance": 145.133,
+    "advance": 145.127,
     "layers": 4
    },
    "Regular-M": {
-    "stroke": 7.88,
-    "gap": 6.5,
+    "stroke": 7.85,
+    "gap": 6.59,
     "tag": {
-     "w": 59.88,
-     "h": 103.88,
-     "endRadius": 29.94,
-     "pinBelowTop": 17.247
+     "w": 58.748,
+     "h": 101.693,
+     "cornerRadius": 13.01,
+     "cornerPerStroke": 1.657,
+     "pinBelowTop": 21.13
     },
-    "dot": 5.955,
-    "hole": 6.764,
+    "pin": 13.38,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "badge": {
-     "r": 24.75,
-     "plus": 31,
-     "arm": 9.3
+     "r": 24.79,
+     "plus": 31.08,
+     "arm": 6,
+     "gap": 6.6,
+     "cap": 0.46
     },
     "ink": [
-     119.695,
-     122.921
+     122.38,
+     127.328
     ],
+    "diagonal": 176.605,
     "margin": 12.5,
-    "advance": 144.695,
+    "advance": 147.38,
     "layers": 4
    },
    "Medium-M": {
-    "stroke": 9.5,
-    "gap": 6.95,
+    "stroke": 9.55,
+    "gap": 7.05,
     "tag": {
-     "w": 61.247,
-     "h": 105.033,
-     "endRadius": 30.624,
-     "pinBelowTop": 19.045
+     "w": 60.678,
+     "h": 103.818,
+     "cornerRadius": 13.76,
+     "cornerPerStroke": 1.441,
+     "pinBelowTop": 23.605
     },
-    "dot": 6.295,
-    "hole": 6.715,
+    "pin": 14.01,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "badge": {
-     "r": 25.15,
-     "plus": 31.8,
-     "arm": 10.2
+     "r": 25.125,
+     "plus": 31.83,
+     "arm": 6.67,
+     "gap": 6.86,
+     "cap": 0.46
     },
     "ink": [
-     120.015,
-     123.86
+     124.869,
+     129.237
     ],
+    "diagonal": 179.707,
     "margin": 12.5,
-    "advance": 145.015,
+    "advance": 149.869,
     "layers": 4
    },
    "Semibold-M": {
-    "stroke": 10.88,
-    "gap": 7.3,
+    "stroke": 10.86,
+    "gap": 7.4,
     "tag": {
-     "w": 62.412,
-     "h": 106.016,
-     "endRadius": 31.206,
-     "pinBelowTop": 20.577
+     "w": 62.157,
+     "h": 105.439,
+     "cornerRadius": 14.34,
+     "cornerPerStroke": 1.32,
+     "pinBelowTop": 25.51
     },
-    "dot": 6.585,
-    "hole": 6.674,
+    "pin": 14.5,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "badge": {
-     "r": 25.35,
-     "plus": 32.3,
-     "arm": 10.7
+     "r": 25.375,
+     "plus": 32.42,
+     "arm": 7.17,
+     "gap": 7.05,
+     "cap": 0.46
     },
     "ink": [
-     120.247,
-     124.579
+     126.763,
+     130.682
     ],
+    "diagonal": 182.062,
     "margin": 12.5,
-    "advance": 145.247,
+    "advance": 151.763,
     "layers": 4
    },
    "Bold-M": {
-    "stroke": 12.62,
-    "gap": 7.75,
+    "stroke": 12.59,
+    "gap": 7.88,
     "tag": {
-     "w": 63.881,
-     "h": 107.255,
-     "endRadius": 31.94,
-     "pinBelowTop": 22.508
+     "w": 64.118,
+     "h": 107.594,
+     "cornerRadius": 15.11,
+     "cornerPerStroke": 1.2,
+     "pinBelowTop": 28.04
     },
-    "dot": 6.95,
-    "hole": 6.621,
+    "pin": 15.14,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "badge": {
-     "r": 25.75,
-     "plus": 33.2,
-     "arm": 11.3
+     "r": 25.71,
+     "plus": 33.17,
+     "arm": 7.83,
+     "gap": 7.31,
+     "cap": 0.46
     },
     "ink": [
-     120.654,
-     125.571
+     129.279,
+     132.605
     ],
+    "diagonal": 185.195,
     "margin": 12.5,
-    "advance": 145.654,
+    "advance": 154.279,
     "layers": 4
    },
    "Heavy-M": {
-    "stroke": 15.12,
-    "gap": 8.4,
+    "stroke": 15.1,
+    "gap": 8.56,
     "tag": {
-     "w": 65.991,
-     "h": 109.035,
-     "endRadius": 32.995,
-     "pinBelowTop": 25.283
+     "w": 66.95,
+     "h": 110.699,
+     "cornerRadius": 16.22,
+     "cornerPerStroke": 1.074,
+     "pinBelowTop": 31.69
     },
-    "dot": 7.475,
-    "hole": 6.546,
+    "pin": 16.06,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "badge": {
-     "r": 26.15,
-     "plus": 34.2,
-     "arm": 12.3
+     "r": 26.165,
+     "plus": 34.25,
+     "arm": 8.83,
+     "gap": 7.68,
+     "cap": 0.46
     },
     "ink": [
-     121.114,
-     126.894
+     132.889,
+     135.359
     ],
+    "diagonal": 189.688,
     "margin": 12.5,
-    "advance": 146.114,
+    "advance": 157.889,
     "layers": 4
    },
    "Black-M": {
-    "stroke": 17.38,
-    "gap": 9.03,
+    "stroke": 17.34,
+    "gap": 9.16,
     "tag": {
-     "w": 67.898,
-     "h": 110.644,
-     "endRadius": 33.949,
-     "pinBelowTop": 27.792
+     "w": 69.477,
+     "h": 113.468,
+     "cornerRadius": 17.21,
+     "cornerPerStroke": 0.993,
+     "pinBelowTop": 34.945
     },
-    "dot": 7.95,
-    "hole": 6.479,
+    "pin": 16.89,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "badge": {
-     "r": 26.6,
-     "plus": 35.3,
-     "arm": 13.2
+     "r": 26.585,
+     "plus": 35.25,
+     "arm": 9.67,
+     "gap": 8.02,
+     "cap": 0.46
     },
     "ink": [
-     121.576,
-     128.141
+     136.119,
+     137.825
     ],
+    "diagonal": 193.711,
     "margin": 12.5,
-    "advance": 146.576,
+    "advance": 161.119,
     "layers": 4
    },
    "Ultralight-L": {
-    "stroke": 2.604,
-    "gap": 3.829,
+    "stroke": 2.54,
+    "gap": 4.37,
     "tag": {
-     "w": 69.733,
-     "h": 126.535,
-     "endRadius": 34.867,
-     "pinBelowTop": 12.189
+     "w": 67.323,
+     "h": 121.984,
+     "cornerRadius": 13.91,
+     "cornerPerStroke": 5.476,
+     "pinBelowTop": 12.44
     },
-    "dot": 5.251,
-    "hole": 7.77,
+    "pin": 11.06,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "badge": {
-     "r": 26.389,
-     "plus": 34.277,
-     "arm": 7.439
+     "r": 29.77,
+     "plus": 38.92,
+     "arm": 4.5,
+     "gap": 4.45,
+     "cap": 0.46
     },
     "ink": [
-     149.356,
-     150.422
+     151.474,
+     156.726
     ],
+    "diagonal": 217.962,
     "margin": 16,
-    "advance": 181.356,
+    "advance": 183.474,
     "layers": 4
    },
    "Thin-L": {
-    "stroke": 3.96,
-    "gap": 4.562,
+    "stroke": 3.91,
+    "gap": 5.12,
     "tag": {
-     "w": 70.844,
-     "h": 127.438,
-     "endRadius": 35.422,
-     "pinBelowTop": 13.695
+     "w": 69.062,
+     "h": 124.034,
+     "cornerRadius": 14.43,
+     "cornerPerStroke": 3.691,
+     "pinBelowTop": 15.12
     },
-    "dot": 5.536,
-    "hole": 7.729,
+    "pin": 12.18,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "badge": {
-     "r": 26.786,
-     "plus": 34.391,
-     "arm": 7.986
+     "r": 30.19,
+     "plus": 39.17,
+     "arm": 5.08,
+     "gap": 5.19,
+     "cap": 0.46
     },
     "ink": [
-     149.94,
-     151.175
+     152.179,
+     158.576
     ],
+    "diagonal": 219.784,
     "margin": 16,
-    "advance": 181.94,
+    "advance": 184.179,
     "layers": 4
    },
    "Light-L": {
-    "stroke": 6.564,
-    "gap": 6.017,
+    "stroke": 6.61,
+    "gap": 6.59,
     "tag": {
-     "w": 72.976,
-     "h": 129.172,
-     "endRadius": 36.488,
-     "pinBelowTop": 16.585
+     "w": 72.428,
+     "h": 127.961,
+     "cornerRadius": 15.45,
+     "cornerPerStroke": 2.337,
+     "pinBelowTop": 20.39
     },
-    "dot": 6.083,
-    "hole": 7.649,
+    "pin": 14.38,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "badge": {
-     "r": 27.637,
-     "plus": 34.844,
-     "arm": 9.299
+     "r": 30.98,
+     "plus": 39.5,
+     "arm": 6.25,
+     "gap": 6.63,
+     "cap": 0.46
     },
     "ink": [
-     151.124,
-     152.672
+     153.633,
+     162.066
     ],
+    "diagonal": 223.313,
     "margin": 16,
-    "advance": 183.124,
+    "advance": 185.633,
     "layers": 4
    },
    "Regular-L": {
-    "stroke": 8.621,
-    "gap": 7.111,
+    "stroke": 8.64,
+    "gap": 7.7,
     "tag": {
-     "w": 74.661,
-     "h": 130.541,
-     "endRadius": 37.33,
-     "pinBelowTop": 18.868
+     "w": 74.391,
+     "h": 129.868,
+     "cornerRadius": 16.22,
+     "cornerPerStroke": 1.877,
+     "pinBelowTop": 24.365
     },
-    "dot": 6.515,
-    "hole": 7.585,
+    "pin": 16.05,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "badge": {
-     "r": 28.091,
-     "plus": 35.185,
-     "arm": 10.174
+     "r": 31.565,
+     "plus": 39.92,
+     "arm": 7.08,
+     "gap": 7.73,
+     "cap": 0.46
     },
     "ink": [
-     151.839,
-     153.728
+     156.136,
+     163.387
     ],
+    "diagonal": 225.995,
     "margin": 16,
-    "advance": 183.839,
+    "advance": 188.136,
     "layers": 4
    },
    "Medium-L": {
-    "stroke": 10.393,
-    "gap": 7.603,
+    "stroke": 10.72,
+    "gap": 8.36,
     "tag": {
-     "w": 76.112,
-     "h": 131.72,
-     "endRadius": 38.056,
-     "pinBelowTop": 20.835
+     "w": 76.696,
+     "h": 132.364,
+     "cornerRadius": 17.12,
+     "cornerPerStroke": 1.597,
+     "pinBelowTop": 27.565
     },
-    "dot": 6.887,
-    "hole": 7.531,
+    "pin": 16.97,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "badge": {
-     "r": 28.545,
-     "plus": 36.093,
-     "arm": 11.159
+     "r": 31.98,
+     "plus": 40.67,
+     "arm": 7.92,
+     "gap": 8.17,
+     "cap": 0.46
     },
     "ink": [
-     151.196,
-     154.674
+     159.084,
+     165.547
     ],
+    "diagonal": 229.594,
     "margin": 16,
-    "advance": 183.196,
+    "advance": 191.084,
     "layers": 4
    },
    "Semibold-L": {
-    "stroke": 11.903,
-    "gap": 7.986,
+    "stroke": 12.33,
+    "gap": 8.86,
     "tag": {
-     "w": 77.348,
-     "h": 132.725,
-     "endRadius": 38.674,
-     "pinBelowTop": 22.511
+     "w": 78.465,
+     "h": 134.266,
+     "cornerRadius": 17.82,
+     "cornerPerStroke": 1.445,
+     "pinBelowTop": 30.035
     },
-    "dot": 7.204,
-    "hole": 7.484,
+    "pin": 17.69,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "badge": {
-     "r": 28.772,
-     "plus": 36.66,
-     "arm": 11.706
+     "r": 32.335,
+     "plus": 41.33,
+     "arm": 8.58,
+     "gap": 8.51,
+     "cap": 0.46
     },
     "ink": [
-     151.196,
-     155.387
+     161.355,
+     167.202
     ],
+    "diagonal": 232.362,
     "margin": 16,
-    "advance": 183.196,
+    "advance": 193.355,
     "layers": 4
    },
    "Bold-L": {
-    "stroke": 13.806,
-    "gap": 8.479,
+    "stroke": 14.44,
+    "gap": 9.53,
     "tag": {
-     "w": 78.907,
-     "h": 133.993,
-     "endRadius": 39.454,
-     "pinBelowTop": 24.624
+     "w": 80.795,
+     "h": 136.782,
+     "cornerRadius": 18.74,
+     "cornerPerStroke": 1.298,
+     "pinBelowTop": 33.28
     },
-    "dot": 7.604,
-    "hole": 7.426,
+    "pin": 18.62,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "badge": {
-     "r": 29.226,
-     "plus": 37.682,
-     "arm": 12.362
+     "r": 32.77,
+     "plus": 42.17,
+     "arm": 9.42,
+     "gap": 8.96,
+     "cap": 0.46
     },
     "ink": [
-     151.445,
-     156.384
+     164.332,
+     169.377
     ],
+    "diagonal": 235.995,
     "margin": 16,
-    "advance": 183.445,
+    "advance": 196.332,
     "layers": 4
    },
    "Heavy-L": {
-    "stroke": 16.541,
-    "gap": 9.19,
+    "stroke": 17.5,
+    "gap": 10.5,
     "tag": {
-     "w": 81.147,
-     "h": 135.813,
-     "endRadius": 40.573,
-     "pinBelowTop": 27.66
+     "w": 84.178,
+     "h": 140.437,
+     "cornerRadius": 20.06,
+     "cornerPerStroke": 1.146,
+     "pinBelowTop": 37.99
     },
-    "dot": 8.178,
-    "hole": 7.342,
+    "pin": 19.98,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "badge": {
-     "r": 29.68,
-     "plus": 38.817,
-     "arm": 13.456
+     "r": 33.395,
+     "plus": 43.33,
+     "arm": 10.58,
+     "gap": 9.61,
+     "cap": 0.46
     },
     "ink": [
-     151.782,
-     157.701
+     168.665,
+     172.543
     ],
+    "diagonal": 241.286,
     "margin": 16,
-    "advance": 183.782,
+    "advance": 200.665,
     "layers": 4
    },
    "Black-L": {
-    "stroke": 19.014,
-    "gap": 9.879,
+    "stroke": 19.98,
+    "gap": 11.22,
     "tag": {
-     "w": 83.172,
-     "h": 137.459,
-     "endRadius": 41.586,
-     "pinBelowTop": 30.404
+     "w": 86.95,
+     "h": 143.455,
+     "cornerRadius": 21.15,
+     "cornerPerStroke": 1.059,
+     "pinBelowTop": 41.695
     },
-    "dot": 8.697,
-    "hole": 7.266,
+    "pin": 20.99,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "badge": {
-     "r": 30.191,
-     "plus": 40.066,
-     "arm": 14.441
+     "r": 33.915,
+     "plus": 44.42,
+     "arm": 11.58,
+     "gap": 10.05,
+     "cap": 0.46
     },
     "ink": [
-     152.173,
-     158.95
+     172.231,
+     175.214
     ],
+    "diagonal": 245.69,
     "margin": 16,
-    "advance": 184.173,
+    "advance": 204.231,
     "layers": 4
    }
   },
   "cutling.fill.badge.plus": {
    "Ultralight-S": {
-    "stroke": 2.142,
-    "gap": 3.15,
+    "stroke": 2.2,
+    "gap": 3.01,
     "tag": {
-     "w": 44.428,
-     "h": 80.209,
-     "endRadius": 22.214,
-     "pinBelowTop": 10.028
+     "w": 41.706,
+     "h": 75.039,
+     "cornerRadius": 8.69,
+     "cornerPerStroke": 3.95,
+     "pinBelowTop": 8.83
     },
-    "dot": 4.32,
-    "hole": 6.305,
+    "pin": 7.24,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "badge": {
-     "r": 20.925,
-     "plus": 27.18,
-     "arm": 6.12
+     "r": 18.27,
+     "plus": 23.75,
+     "arm": 3,
+     "gap": 3.05,
+     "cap": 0.46
     },
     "ink": [
-     96.19,
-     96.906
+     92.303,
+     96.037
     ],
+    "diagonal": 133.203,
     "margin": 9.9,
-    "advance": 115.99,
+    "advance": 112.103,
     "layers": 4
    },
    "Thin-S": {
-    "stroke": 3.258,
-    "gap": 3.753,
+    "stroke": 3.29,
+    "gap": 3.6,
     "tag": {
-     "w": 45.39,
-     "h": 81.04,
-     "endRadius": 22.695,
-     "pinBelowTop": 11.266
+     "w": 43.083,
+     "h": 76.658,
+     "cornerRadius": 9.11,
+     "cornerPerStroke": 2.769,
+     "pinBelowTop": 10.96
     },
-    "dot": 4.554,
-    "hole": 6.271,
+    "pin": 8.14,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "badge": {
-     "r": 21.24,
-     "plus": 27.27,
-     "arm": 6.57
+     "r": 18.585,
+     "plus": 23.83,
+     "arm": 3.5,
+     "gap": 3.63,
+     "cap": 0.46
     },
     "ink": [
-     96.76,
-     97.617
+     92.838,
+     97.48
     ],
+    "diagonal": 134.615,
     "margin": 9.9,
-    "advance": 116.56,
+    "advance": 112.638,
     "layers": 4
    },
    "Light-S": {
-    "stroke": 5.4,
-    "gap": 4.95,
+    "stroke": 5.42,
+    "gap": 4.76,
     "tag": {
-     "w": 47.235,
-     "h": 82.633,
-     "endRadius": 23.617,
-     "pinBelowTop": 13.644
+     "w": 45.336,
+     "h": 79.014,
+     "cornerRadius": 9.91,
+     "cornerPerStroke": 1.828,
+     "pinBelowTop": 15.12
     },
-    "dot": 5.004,
-    "hole": 6.206,
+    "pin": 9.88,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "badge": {
-     "r": 21.915,
-     "plus": 27.63,
-     "arm": 7.65
+     "r": 19.21,
+     "plus": 24.25,
+     "arm": 4.42,
+     "gap": 4.77,
+     "cap": 0.46
     },
     "ink": [
-     96.705,
-     99.018
+     95.014,
+     99.32
     ],
+    "diagonal": 137.449,
     "margin": 9.9,
-    "advance": 116.505,
+    "advance": 114.814,
     "layers": 4
    },
    "Regular-S": {
-    "stroke": 7.092,
-    "gap": 5.85,
+    "stroke": 7.03,
+    "gap": 5.64,
     "tag": {
-     "w": 48.692,
-     "h": 83.892,
-     "endRadius": 24.346,
-     "pinBelowTop": 15.522
+     "w": 46.894,
+     "h": 80.53,
+     "cornerRadius": 10.53,
+     "cornerPerStroke": 1.498,
+     "pinBelowTop": 18.27
     },
-    "dot": 5.359,
-    "hole": 6.155,
+    "pin": 11.2,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "badge": {
-     "r": 22.275,
-     "plus": 27.9,
-     "arm": 8.37
+     "r": 19.665,
+     "plus": 24.5,
+     "arm": 5.08,
+     "gap": 5.64,
+     "cap": 0.46
     },
     "ink": [
-     96.892,
-     100.025
+     96.988,
+     100.362
     ],
+    "diagonal": 139.568,
     "margin": 9.9,
-    "advance": 116.692,
+    "advance": 116.788,
     "layers": 4
    },
    "Medium-S": {
-    "stroke": 8.55,
-    "gap": 6.255,
+    "stroke": 8.31,
+    "gap": 5.94,
     "tag": {
-     "w": 49.948,
-     "h": 84.977,
-     "endRadius": 24.974,
-     "pinBelowTop": 17.141
+     "w": 48.369,
+     "h": 82.169,
+     "cornerRadius": 11.1,
+     "cornerPerStroke": 1.336,
+     "pinBelowTop": 20.05
     },
-    "dot": 5.665,
-    "hole": 6.111,
+    "pin": 11.6,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "badge": {
-     "r": 22.635,
-     "plus": 28.62,
-     "arm": 9.18
+     "r": 19.915,
+     "plus": 25.08,
+     "arm": 5.58,
+     "gap": 5.76,
+     "cap": 0.46
     },
     "ink": [
-     97.292,
-     100.922
+     98.901,
+     101.872
     ],
+    "diagonal": 141.983,
     "margin": 9.9,
-    "advance": 117.092,
+    "advance": 118.701,
     "layers": 4
    },
    "Semibold-S": {
-    "stroke": 9.792,
-    "gap": 6.57,
+    "stroke": 9.3,
+    "gap": 6.17,
     "tag": {
-     "w": 51.018,
-     "h": 85.901,
-     "endRadius": 25.509,
-     "pinBelowTop": 18.519
+     "w": 49.507,
+     "h": 83.432,
+     "cornerRadius": 11.55,
+     "cornerPerStroke": 1.242,
+     "pinBelowTop": 21.42
     },
-    "dot": 5.926,
-    "hole": 6.073,
+    "pin": 11.9,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "badge": {
-     "r": 22.815,
-     "plus": 29.07,
-     "arm": 9.63
+     "r": 20.085,
+     "plus": 25.58,
+     "arm": 6,
+     "gap": 5.86,
+     "cap": 0.46
     },
     "ink": [
-     97.556,
-     101.613
+     100.351,
+     103.018
     ],
+    "diagonal": 143.816,
     "margin": 9.9,
-    "advance": 117.356,
+    "advance": 120.151,
     "layers": 4
    },
    "Bold-S": {
-    "stroke": 11.358,
-    "gap": 6.975,
+    "stroke": 10.59,
+    "gap": 6.47,
     "tag": {
-     "w": 52.366,
-     "h": 87.066,
-     "endRadius": 26.183,
-     "pinBelowTop": 20.257
+     "w": 51.002,
+     "h": 85.1,
+     "cornerRadius": 12.14,
+     "cornerPerStroke": 1.146,
+     "pinBelowTop": 23.21
     },
-    "dot": 6.255,
-    "hole": 6.025,
+    "pin": 12.3,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "badge": {
-     "r": 23.175,
-     "plus": 29.88,
-     "arm": 10.17
+     "r": 20.335,
+     "plus": 26.17,
+     "arm": 6.5,
+     "gap": 5.98,
+     "cap": 0.46
     },
     "ink": [
-     97.977,
-     102.56
+     102.282,
+     104.552
     ],
+    "diagonal": 146.263,
     "margin": 9.9,
-    "advance": 117.777,
+    "advance": 122.082,
     "layers": 4
    },
    "Heavy-S": {
-    "stroke": 13.608,
-    "gap": 7.56,
+    "stroke": 12.48,
+    "gap": 6.91,
     "tag": {
-     "w": 54.304,
-     "h": 88.74,
-     "endRadius": 27.152,
-     "pinBelowTop": 22.755
+     "w": 53.179,
+     "h": 87.519,
+     "cornerRadius": 12.99,
+     "cornerPerStroke": 1.041,
+     "pinBelowTop": 25.83
     },
-    "dot": 6.728,
-    "hole": 5.957,
+    "pin": 12.88,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "badge": {
-     "r": 23.535,
-     "plus": 30.78,
-     "arm": 11.07
+     "r": 20.665,
+     "plus": 27.17,
+     "arm": 7.17,
+     "gap": 6.16,
+     "cap": 0.46
     },
     "ink": [
-     98.642,
-     103.83
+     105.071,
+     106.757
     ],
+    "diagonal": 149.79,
     "margin": 9.9,
-    "advance": 118.442,
+    "advance": 124.871,
     "layers": 4
    },
    "Black-S": {
-    "stroke": 15.642,
-    "gap": 8.127,
+    "stroke": 14.16,
+    "gap": 7.3,
     "tag": {
-     "w": 56.056,
-     "h": 90.253,
-     "endRadius": 28.028,
-     "pinBelowTop": 25.013
+     "w": 55.115,
+     "h": 89.671,
+     "cornerRadius": 13.75,
+     "cornerPerStroke": 0.971,
+     "pinBelowTop": 28.16
     },
-    "dot": 7.155,
-    "hole": 5.896,
+    "pin": 13.4,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 2.7,
+    "minCounter": 3.6,
     "badge": {
-     "r": 23.94,
-     "plus": 31.77,
-     "arm": 11.88
+     "r": 20.96,
+     "plus": 27.92,
+     "arm": 7.75,
+     "gap": 6.32,
+     "cap": 0.46
     },
     "ink": [
-     100.484,
-     105.012
+     107.549,
+     108.716
     ],
+    "diagonal": 152.925,
     "margin": 9.9,
-    "advance": 120.284,
+    "advance": 127.349,
     "layers": 4
    },
    "Ultralight-M": {
-    "stroke": 2.38,
-    "gap": 3.5,
+    "stroke": 2.39,
+    "gap": 3.61,
     "tag": {
-     "w": 55.238,
-     "h": 99.964,
-     "endRadius": 27.619,
-     "pinBelowTop": 11.142
+     "w": 52.689,
+     "h": 95.129,
+     "cornerRadius": 10.94,
+     "cornerPerStroke": 4.577,
+     "pinBelowTop": 10.45
     },
-    "dot": 4.8,
-    "hole": 6.929,
+    "pin": 8.9,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "badge": {
-     "r": 23.25,
-     "plus": 30.2,
-     "arm": 6.8
+     "r": 23.21,
+     "plus": 30.25,
+     "arm": 3.75,
+     "gap": 3.66,
+     "cap": 0.46
     },
     "ink": [
-     118.74,
-     119.651
+     117.583,
+     121.994
     ],
+    "diagonal": 169.435,
     "margin": 12.5,
-    "advance": 143.74,
+    "advance": 142.583,
     "layers": 4
    },
    "Thin-M": {
-    "stroke": 3.62,
-    "gap": 4.17,
+    "stroke": 3.61,
+    "gap": 4.28,
     "tag": {
-     "w": 56.285,
-     "h": 100.847,
-     "endRadius": 28.142,
-     "pinBelowTop": 12.518
+     "w": 54.242,
+     "h": 96.962,
+     "cornerRadius": 11.4,
+     "cornerPerStroke": 3.158,
+     "pinBelowTop": 12.845
     },
-    "dot": 5.06,
-    "hole": 6.891,
+    "pin": 9.91,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "badge": {
-     "r": 23.6,
-     "plus": 30.3,
-     "arm": 7.3
+     "r": 23.565,
+     "plus": 30.42,
+     "arm": 4.17,
+     "gap": 4.32,
+     "cap": 0.46
     },
     "ink": [
-     119.328,
-     120.396
+     118.201,
+     123.638
     ],
+    "diagonal": 171.049,
     "margin": 12.5,
-    "advance": 144.328,
+    "advance": 143.201,
     "layers": 4
    },
    "Light-M": {
-    "stroke": 6,
-    "gap": 5.5,
+    "stroke": 6.03,
+    "gap": 5.6,
     "tag": {
-     "w": 58.293,
-     "h": 102.541,
-     "endRadius": 29.147,
-     "pinBelowTop": 15.16
+     "w": 56.989,
+     "h": 99.986,
+     "cornerRadius": 12.32,
+     "cornerPerStroke": 2.043,
+     "pinBelowTop": 17.575
     },
-    "dot": 5.56,
-    "hole": 6.82,
+    "pin": 11.89,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "badge": {
-     "r": 24.35,
-     "plus": 30.7,
-     "arm": 8.5
+     "r": 24.25,
+     "plus": 30.75,
+     "arm": 5.25,
+     "gap": 5.63,
+     "cap": 0.46
     },
     "ink": [
-     120.133,
-     121.868
+     120.127,
+     126.135
     ],
+    "diagonal": 174.185,
     "margin": 12.5,
-    "advance": 145.133,
+    "advance": 145.127,
     "layers": 4
    },
    "Regular-M": {
-    "stroke": 7.88,
-    "gap": 6.5,
+    "stroke": 7.85,
+    "gap": 6.59,
     "tag": {
-     "w": 59.88,
-     "h": 103.88,
-     "endRadius": 29.94,
-     "pinBelowTop": 17.247
+     "w": 58.748,
+     "h": 101.693,
+     "cornerRadius": 13.01,
+     "cornerPerStroke": 1.657,
+     "pinBelowTop": 21.13
     },
-    "dot": 5.955,
-    "hole": 6.764,
+    "pin": 13.38,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "badge": {
-     "r": 24.75,
-     "plus": 31,
-     "arm": 9.3
+     "r": 24.79,
+     "plus": 31.08,
+     "arm": 6,
+     "gap": 6.6,
+     "cap": 0.46
     },
     "ink": [
-     119.695,
-     122.921
+     122.38,
+     127.328
     ],
+    "diagonal": 176.605,
     "margin": 12.5,
-    "advance": 144.695,
+    "advance": 147.38,
     "layers": 4
    },
    "Medium-M": {
-    "stroke": 9.5,
-    "gap": 6.95,
+    "stroke": 9.55,
+    "gap": 7.05,
     "tag": {
-     "w": 61.247,
-     "h": 105.033,
-     "endRadius": 30.624,
-     "pinBelowTop": 19.045
+     "w": 60.678,
+     "h": 103.818,
+     "cornerRadius": 13.76,
+     "cornerPerStroke": 1.441,
+     "pinBelowTop": 23.605
     },
-    "dot": 6.295,
-    "hole": 6.715,
+    "pin": 14.01,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "badge": {
-     "r": 25.15,
-     "plus": 31.8,
-     "arm": 10.2
+     "r": 25.125,
+     "plus": 31.83,
+     "arm": 6.67,
+     "gap": 6.86,
+     "cap": 0.46
     },
     "ink": [
-     120.015,
-     123.86
+     124.869,
+     129.237
     ],
+    "diagonal": 179.707,
     "margin": 12.5,
-    "advance": 145.015,
+    "advance": 149.869,
     "layers": 4
    },
    "Semibold-M": {
-    "stroke": 10.88,
-    "gap": 7.3,
+    "stroke": 10.86,
+    "gap": 7.4,
     "tag": {
-     "w": 62.412,
-     "h": 106.016,
-     "endRadius": 31.206,
-     "pinBelowTop": 20.577
+     "w": 62.157,
+     "h": 105.439,
+     "cornerRadius": 14.34,
+     "cornerPerStroke": 1.32,
+     "pinBelowTop": 25.51
     },
-    "dot": 6.585,
-    "hole": 6.674,
+    "pin": 14.5,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "badge": {
-     "r": 25.35,
-     "plus": 32.3,
-     "arm": 10.7
+     "r": 25.375,
+     "plus": 32.42,
+     "arm": 7.17,
+     "gap": 7.05,
+     "cap": 0.46
     },
     "ink": [
-     120.247,
-     124.579
+     126.763,
+     130.682
     ],
+    "diagonal": 182.062,
     "margin": 12.5,
-    "advance": 145.247,
+    "advance": 151.763,
     "layers": 4
    },
    "Bold-M": {
-    "stroke": 12.62,
-    "gap": 7.75,
+    "stroke": 12.59,
+    "gap": 7.88,
     "tag": {
-     "w": 63.881,
-     "h": 107.255,
-     "endRadius": 31.94,
-     "pinBelowTop": 22.508
+     "w": 64.118,
+     "h": 107.594,
+     "cornerRadius": 15.11,
+     "cornerPerStroke": 1.2,
+     "pinBelowTop": 28.04
     },
-    "dot": 6.95,
-    "hole": 6.621,
+    "pin": 15.14,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "badge": {
-     "r": 25.75,
-     "plus": 33.2,
-     "arm": 11.3
+     "r": 25.71,
+     "plus": 33.17,
+     "arm": 7.83,
+     "gap": 7.31,
+     "cap": 0.46
     },
     "ink": [
-     120.654,
-     125.571
+     129.279,
+     132.605
     ],
+    "diagonal": 185.195,
     "margin": 12.5,
-    "advance": 145.654,
+    "advance": 154.279,
     "layers": 4
    },
    "Heavy-M": {
-    "stroke": 15.12,
-    "gap": 8.4,
+    "stroke": 15.1,
+    "gap": 8.56,
     "tag": {
-     "w": 65.991,
-     "h": 109.035,
-     "endRadius": 32.995,
-     "pinBelowTop": 25.283
+     "w": 66.95,
+     "h": 110.699,
+     "cornerRadius": 16.22,
+     "cornerPerStroke": 1.074,
+     "pinBelowTop": 31.69
     },
-    "dot": 7.475,
-    "hole": 6.546,
+    "pin": 16.06,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "badge": {
-     "r": 26.15,
-     "plus": 34.2,
-     "arm": 12.3
+     "r": 26.165,
+     "plus": 34.25,
+     "arm": 8.83,
+     "gap": 7.68,
+     "cap": 0.46
     },
     "ink": [
-     121.114,
-     126.894
+     132.889,
+     135.359
     ],
+    "diagonal": 189.688,
     "margin": 12.5,
-    "advance": 146.114,
+    "advance": 157.889,
     "layers": 4
    },
    "Black-M": {
-    "stroke": 17.38,
-    "gap": 9.03,
+    "stroke": 17.34,
+    "gap": 9.16,
     "tag": {
-     "w": 67.898,
-     "h": 110.644,
-     "endRadius": 33.949,
-     "pinBelowTop": 27.792
+     "w": 69.477,
+     "h": 113.468,
+     "cornerRadius": 17.21,
+     "cornerPerStroke": 0.993,
+     "pinBelowTop": 34.945
     },
-    "dot": 7.95,
-    "hole": 6.479,
+    "pin": 16.89,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3,
+    "minCounter": 4,
     "badge": {
-     "r": 26.6,
-     "plus": 35.3,
-     "arm": 13.2
+     "r": 26.585,
+     "plus": 35.25,
+     "arm": 9.67,
+     "gap": 8.02,
+     "cap": 0.46
     },
     "ink": [
-     121.576,
-     128.141
+     136.119,
+     137.825
     ],
+    "diagonal": 193.711,
     "margin": 12.5,
-    "advance": 146.576,
+    "advance": 161.119,
     "layers": 4
    },
    "Ultralight-L": {
-    "stroke": 2.604,
-    "gap": 3.829,
+    "stroke": 2.54,
+    "gap": 4.37,
     "tag": {
-     "w": 69.733,
-     "h": 126.535,
-     "endRadius": 34.867,
-     "pinBelowTop": 12.189
+     "w": 67.323,
+     "h": 121.984,
+     "cornerRadius": 13.91,
+     "cornerPerStroke": 5.476,
+     "pinBelowTop": 12.44
     },
-    "dot": 5.251,
-    "hole": 7.77,
+    "pin": 11.06,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "badge": {
-     "r": 26.389,
-     "plus": 34.277,
-     "arm": 7.439
+     "r": 29.77,
+     "plus": 38.92,
+     "arm": 4.5,
+     "gap": 4.45,
+     "cap": 0.46
     },
     "ink": [
-     149.356,
-     150.422
+     151.474,
+     156.726
     ],
+    "diagonal": 217.962,
     "margin": 16,
-    "advance": 181.356,
+    "advance": 183.474,
     "layers": 4
    },
    "Thin-L": {
-    "stroke": 3.96,
-    "gap": 4.562,
+    "stroke": 3.91,
+    "gap": 5.12,
     "tag": {
-     "w": 70.844,
-     "h": 127.438,
-     "endRadius": 35.422,
-     "pinBelowTop": 13.695
+     "w": 69.062,
+     "h": 124.034,
+     "cornerRadius": 14.43,
+     "cornerPerStroke": 3.691,
+     "pinBelowTop": 15.12
     },
-    "dot": 5.536,
-    "hole": 7.729,
+    "pin": 12.18,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "badge": {
-     "r": 26.786,
-     "plus": 34.391,
-     "arm": 7.986
+     "r": 30.19,
+     "plus": 39.17,
+     "arm": 5.08,
+     "gap": 5.19,
+     "cap": 0.46
     },
     "ink": [
-     149.94,
-     151.175
+     152.179,
+     158.576
     ],
+    "diagonal": 219.784,
     "margin": 16,
-    "advance": 181.94,
+    "advance": 184.179,
     "layers": 4
    },
    "Light-L": {
-    "stroke": 6.564,
-    "gap": 6.017,
+    "stroke": 6.61,
+    "gap": 6.59,
     "tag": {
-     "w": 72.976,
-     "h": 129.172,
-     "endRadius": 36.488,
-     "pinBelowTop": 16.585
+     "w": 72.428,
+     "h": 127.961,
+     "cornerRadius": 15.45,
+     "cornerPerStroke": 2.337,
+     "pinBelowTop": 20.39
     },
-    "dot": 6.083,
-    "hole": 7.649,
+    "pin": 14.38,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "badge": {
-     "r": 27.637,
-     "plus": 34.844,
-     "arm": 9.299
+     "r": 30.98,
+     "plus": 39.5,
+     "arm": 6.25,
+     "gap": 6.63,
+     "cap": 0.46
     },
     "ink": [
-     151.124,
-     152.672
+     153.633,
+     162.066
     ],
+    "diagonal": 223.313,
     "margin": 16,
-    "advance": 183.124,
+    "advance": 185.633,
     "layers": 4
    },
    "Regular-L": {
-    "stroke": 8.621,
-    "gap": 7.111,
+    "stroke": 8.64,
+    "gap": 7.7,
     "tag": {
-     "w": 74.661,
-     "h": 130.541,
-     "endRadius": 37.33,
-     "pinBelowTop": 18.868
+     "w": 74.391,
+     "h": 129.868,
+     "cornerRadius": 16.22,
+     "cornerPerStroke": 1.877,
+     "pinBelowTop": 24.365
     },
-    "dot": 6.515,
-    "hole": 7.585,
+    "pin": 16.05,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "badge": {
-     "r": 28.091,
-     "plus": 35.185,
-     "arm": 10.174
+     "r": 31.565,
+     "plus": 39.92,
+     "arm": 7.08,
+     "gap": 7.73,
+     "cap": 0.46
     },
     "ink": [
-     151.839,
-     153.728
+     156.136,
+     163.387
     ],
+    "diagonal": 225.995,
     "margin": 16,
-    "advance": 183.839,
+    "advance": 188.136,
     "layers": 4
    },
    "Medium-L": {
-    "stroke": 10.393,
-    "gap": 7.603,
+    "stroke": 10.72,
+    "gap": 8.36,
     "tag": {
-     "w": 76.112,
-     "h": 131.72,
-     "endRadius": 38.056,
-     "pinBelowTop": 20.835
+     "w": 76.696,
+     "h": 132.364,
+     "cornerRadius": 17.12,
+     "cornerPerStroke": 1.597,
+     "pinBelowTop": 27.565
     },
-    "dot": 6.887,
-    "hole": 7.531,
+    "pin": 16.97,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "badge": {
-     "r": 28.545,
-     "plus": 36.093,
-     "arm": 11.159
+     "r": 31.98,
+     "plus": 40.67,
+     "arm": 7.92,
+     "gap": 8.17,
+     "cap": 0.46
     },
     "ink": [
-     151.196,
-     154.674
+     159.084,
+     165.547
     ],
+    "diagonal": 229.594,
     "margin": 16,
-    "advance": 183.196,
+    "advance": 191.084,
     "layers": 4
    },
    "Semibold-L": {
-    "stroke": 11.903,
-    "gap": 7.986,
+    "stroke": 12.33,
+    "gap": 8.86,
     "tag": {
-     "w": 77.348,
-     "h": 132.725,
-     "endRadius": 38.674,
-     "pinBelowTop": 22.511
+     "w": 78.465,
+     "h": 134.266,
+     "cornerRadius": 17.82,
+     "cornerPerStroke": 1.445,
+     "pinBelowTop": 30.035
     },
-    "dot": 7.204,
-    "hole": 7.484,
+    "pin": 17.69,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "badge": {
-     "r": 28.772,
-     "plus": 36.66,
-     "arm": 11.706
+     "r": 32.335,
+     "plus": 41.33,
+     "arm": 8.58,
+     "gap": 8.51,
+     "cap": 0.46
     },
     "ink": [
-     151.196,
-     155.387
+     161.355,
+     167.202
     ],
+    "diagonal": 232.362,
     "margin": 16,
-    "advance": 183.196,
+    "advance": 193.355,
     "layers": 4
    },
    "Bold-L": {
-    "stroke": 13.806,
-    "gap": 8.479,
+    "stroke": 14.44,
+    "gap": 9.53,
     "tag": {
-     "w": 78.907,
-     "h": 133.993,
-     "endRadius": 39.454,
-     "pinBelowTop": 24.624
+     "w": 80.795,
+     "h": 136.782,
+     "cornerRadius": 18.74,
+     "cornerPerStroke": 1.298,
+     "pinBelowTop": 33.28
     },
-    "dot": 7.604,
-    "hole": 7.426,
+    "pin": 18.62,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "badge": {
-     "r": 29.226,
-     "plus": 37.682,
-     "arm": 12.362
+     "r": 32.77,
+     "plus": 42.17,
+     "arm": 9.42,
+     "gap": 8.96,
+     "cap": 0.46
     },
     "ink": [
-     151.445,
-     156.384
+     164.332,
+     169.377
     ],
+    "diagonal": 235.995,
     "margin": 16,
-    "advance": 183.445,
+    "advance": 196.332,
     "layers": 4
    },
    "Heavy-L": {
-    "stroke": 16.541,
-    "gap": 9.19,
+    "stroke": 17.5,
+    "gap": 10.5,
     "tag": {
-     "w": 81.147,
-     "h": 135.813,
-     "endRadius": 40.573,
-     "pinBelowTop": 27.66
+     "w": 84.178,
+     "h": 140.437,
+     "cornerRadius": 20.06,
+     "cornerPerStroke": 1.146,
+     "pinBelowTop": 37.99
     },
-    "dot": 8.178,
-    "hole": 7.342,
+    "pin": 19.98,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "badge": {
-     "r": 29.68,
-     "plus": 38.817,
-     "arm": 13.456
+     "r": 33.395,
+     "plus": 43.33,
+     "arm": 10.58,
+     "gap": 9.61,
+     "cap": 0.46
     },
     "ink": [
-     151.782,
-     157.701
+     168.665,
+     172.543
     ],
+    "diagonal": 241.286,
     "margin": 16,
-    "advance": 183.782,
+    "advance": 200.665,
     "layers": 4
    },
    "Black-L": {
-    "stroke": 19.014,
-    "gap": 9.879,
+    "stroke": 19.98,
+    "gap": 11.22,
     "tag": {
-     "w": 83.172,
-     "h": 137.459,
-     "endRadius": 41.586,
-     "pinBelowTop": 30.404
+     "w": 86.95,
+     "h": 143.455,
+     "cornerRadius": 21.15,
+     "cornerPerStroke": 1.059,
+     "pinBelowTop": 41.695
     },
-    "dot": 8.697,
-    "hole": 7.266,
+    "pin": 20.99,
     "angles": [
-     54,
-     31,
+     50,
+     29,
      8
     ],
-    "minCounter": 3.282,
+    "minCounter": 4.376,
     "badge": {
-     "r": 30.191,
-     "plus": 40.066,
-     "arm": 14.441
+     "r": 33.915,
+     "plus": 44.42,
+     "arm": 11.58,
+     "gap": 10.05,
+     "cap": 0.46
     },
     "ink": [
-     152.173,
-     158.95
+     172.231,
+     175.214
     ],
+    "diagonal": 245.69,
     "margin": 16,
-    "advance": 184.173,
+    "advance": 204.231,
     "layers": 4
    }
   }

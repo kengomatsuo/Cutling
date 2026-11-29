@@ -72,27 +72,20 @@ struct MacPickerFillInBar: View {
         (NSApp.keyWindow?.firstResponder as? NSTextView)?.selectAll(nil)
     }
 
-    @Namespace private var glassNamespace
+    /// The picker's own toolbar namespace: Back and the field sit in the list's `GlassEffectContainer`, so the search field
+    /// morphs into this field and Back materialises beside it.
+    let glassNamespace: Namespace.ID
 
     var body: some View {
         Group {
             if #available(macOS 26.0, *) {
-                // The same glass as the list's top bar, so Back and the field morph out of New and the search field.
-                GlassEffectContainer(spacing: Style.Circle.gap) {
-                    HStack(spacing: Style.Circle.gap) {
-                        back.glassEffectID("plus", in: glassNamespace)
-                        field.glassEffect(.regular, in: .capsule).glassEffectID("field", in: glassNamespace)
-                    }
-                }
+                back.glassEffectID("back", in: glassNamespace)
+                field.glassEffect(.regular, in: .capsule).glassEffectID("field", in: glassNamespace)
             } else {
-                HStack(spacing: Style.Circle.gap) {
-                    back
-                    field.background(Style.Palette.control, in: Capsule())
-                }
+                back
+                field.background(Style.Palette.control, in: Capsule())
             }
         }
-        .padding(.horizontal, Style.Panel.pad)
-        .padding(.top, Style.Panel.pad)
         // The field keeps focus for the whole form, and again on each blank.
         .onAppear { DispatchQueue.main.async { focused = true; selectSuggested() } }
         .onChange(of: session.step) { _, _ in focused = true; DispatchQueue.main.async { selectSuggested() } }

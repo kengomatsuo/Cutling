@@ -1,18 +1,24 @@
 templates: 4 symbols, 108 variants checked against spec.json
-ends, drawn: 788 straight pieces of outline, every one along a tag's side; no tag has a straight edge across its end
-edges, drawn: every layer inside its margins; the longest flat run of ink along the ink box is 11% of the box (limit 14%)
-pictures: 36 glyph names resolved
-pictures: 37 glyph calls in places.js, 0 with a size not from places.data.js
+corners, drawn: 216 corner arcs of the front tag read from the paths, every one the spec's radius (Apple's card corner at that weight and scale)
+edges, drawn: every layer inside its margins; the longest flat run of ink along the ink box is 8% of the box (limit 14%)
+pictures: 24 glyph names resolved
+pictures: 27 glyph calls in places.js, 0 with a size not from places.data.js
 pictures 01-symbol.png: 182 glyphs, 0 with ink on the edge of their box (most edge pixels with ink on any glyph: 0, limit 2)
-pictures 02-mac-menu-bar.png: 6 glyphs, 0 with ink on the edge of their box (most edge pixels with ink on any glyph: 0, limit 2)
-pictures 03-control-center-iphone.png: 4 glyphs, 0 with ink on the edge of their box (most edge pixels with ink on any glyph: 0, limit 2)
-pictures 04-share-sheet-iphone.png: 2 glyphs, 0 with ink on the edge of their box (most edge pixels with ink on any glyph: 0, limit 2)
-pictures 05-mac-welcome-window.png: 2 glyphs, 0 with ink on the edge of their box (most edge pixels with ink on any glyph: 0, limit 2)
-pictures: 196 glyphs in 6 pictures, none in a box that can cut it (clipping ancestor, see-through layer, tight viewport)
+pictures 02-mac-menu-bar.png: 4 glyphs, 0 with ink on the edge of their box (most edge pixels with ink on any glyph: 0, limit 2)
+pictures 03-control-center-iphone.png: 8 glyphs, 0 with ink on the edge of their box (most edge pixels with ink on any glyph: 0, limit 2)
+pictures 04-share-sheet-iphone.png: 4 glyphs, 0 with ink on the edge of their box (most edge pixels with ink on any glyph: 0, limit 2)
+pictures 05-mac-welcome-window.png: 4 glyphs, 0 with ink on the edge of their box (most edge pixels with ink on any glyph: 0, limit 2)
+pictures: 202 glyphs in 6 pictures, none in a box that can cut it (clipping ancestor, see-through layer, tight viewport)
+catalogs: 7 shipped files (three symbolsets, the action icon) are byte for byte this folder's
+action icon: 1024 px, black on clear, ink 744 by 800 px, clear room 140, 112, 140, 112 px (left, top, right, bottom)
+menu bar, this Mac's (captured 2026-11-29 19:52): the bar draws its Control Centre glyph at 14 pt Medium (Apple's switch.2 at that size, mean pixel difference 0.0013); the new glyph live in it is 14.99 x 16.04 pt, 0.04 pt from the input source frame's height, 0.54 pt from the width of Apple's tag at that size, diagonal -0.0%, levels 1.00 / 0.50
+windows: in the real welcome row the glyph is 23.5 x 25 pt beside Apple's command (20.5 x 20.5) and tray.and.arrow.down.fill (25.5 x 25); in the hint tile 15.5 x 16.5 pt; least clear room to a frame 1 pt
 actool macosx: compiled, 0 warnings, 0 errors
 actool iphoneos: compiled, 0 warnings, 0 errors
-AppKit edges: 1080 renders, 0 cut by the canvas; least clear margin 6.2 units
-AppKit layers: 4 symbols draw 1.00 / 0.50 / 0.30 by default and 1.00 in monochrome; cutling.fill keeps all three levels at 13, 14, 15 and 16 pt
+AppKit edges: 1728 renders, 0 cut by the canvas; least clear margin 6.0 units
+AppKit layers: 4 symbols draw 1.00 / 0.50 by default and 1.00 in monochrome; cutling.fill keeps both levels at 13, 14, 15 and 16 pt
 AppKit: 48 weight and scale renders match spec.json within 0.4 units (drawn at 400 pt); hierarchical and 13 pt renders written to src/out/sys
+AppKit, against Apple over 27 variants, worst: stroke 0.4%, gap 0.6%, corner radius 0.3%, corner / stroke 0.5%, pin hole 0.3%, pin dot 0.5%, ink-box diagonal 0.0%, badge disc 0.1%, badge plus 0.0%, plus arm 1.6%, badge gap 0.8%
+AppKit levels: cutling.fill hierarchical 1.000 / 0.502 | by default 1.000 / 0.502 | monochrome 1.000 | Apple's person.3.fill 1.000 / 0.502, square.stack.3d.up.fill 1.000 / 0.502
 all checks pass
 exit 0
