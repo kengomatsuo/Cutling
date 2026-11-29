@@ -116,6 +116,11 @@ final class PictureShareUITests: XCTestCase {
         XCTAssertTrue(isSelected("Fill", in: app), "A chat screenshot did not open on Fill")
         let row = app.buttons["fillRow-Order shipped"].firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 10), "No Order shipped row")
+        // An iPad screenshot can hold two apps side by side: its values are listed and no row is drawn filled.
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            XCTAssertFalse(row.label.contains("Copy"), "An iPad screenshot drew Order shipped filled")
+            return
+        }
         XCTAssertTrue(row.label.contains("Budi") && row.label.contains("A-20517"), "Order shipped is not drawn filled: \(row.label)")
         XCTAssertTrue(row.label.contains("Copy"), "Order shipped has no Copy")
         XCTAssertFalse(app.buttons["fillRow-Refund sent"].firstMatch.label.contains("Copy"), "Refund sent has Copy with its Amount blank empty")
