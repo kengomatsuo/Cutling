@@ -1,0 +1,107 @@
+# Cutling code read for this research, file:line: text (git HEAD dfc61c6b0 plus the uncommitted tree, 2026-11-29)
+Cutling/Placeholders.swift:21:    struct Field: Hashable, Codable, Sendable {
+Cutling/Placeholders.swift:22:        let label: String
+Cutling/Placeholders.swift:24:        let options: [String]
+Cutling/Placeholders.swift:25:        var key: String { Self.key(label) }
+Cutling/Placeholders.swift:453:            let label = attributes["name"] ?? "Text"
+Cutling/FillInKinds.swift:91:            soon("myName", .contacts, "person.crop.circle", String(localized: "My Name"), String(localized: "Your name")),
+Cutling/FillInKinds.swift:92:            soon("myEmail", .contacts, "envelope", String(localized: "My Email"), String(localized: "Your email")),
+Cutling/FillInKinds.swift:95:            soon("person", .contacts, "person.2", String(localized: "Saved Person"), String(localized: "A contact you chose")),
+Cutling/FillInKinds.swift:97:            soon("city", .places, "mappin.and.ellipse", String(localized: "City"), String(localized: "Where you are")),
+Cutling/FillInKinds.swift:101:            soon("nextEvent", .calendar, "calendar.badge.exclamationmark", String(localized: "Next Event"), clock.string(from: calendar.date(bySettingHour: 10, minute: 30, second: 
+Cutling/FillInKinds.swift:108:            soon("selection", .clipboardText, "text.badge.checkmark", String(localized: "Selected Text"), String(localized: "Text you selected")),
+Cutling/FillInKinds.swift:118:            soon("shortcut", .mathOther, "square.stack.3d.up", String(localized: "Value from a Shortcut"), String(localized: "A shortcut’s result")),
+Cutling/FillIn.swift:101:enum FillInMemory {
+Cutling/FillIn.swift:103:    static let perField = 5
+Cutling/FillIn.swift:109:    static func choices(for field: Placeholders.Field) -> [String] {
+Cutling/FillIn.swift:122:    static func remember(_ values: [String: String]) {
+Cutling/FillInForm.swift:118:        let choices = FillInMemory.choices(for: field)
+Cutling/FillInForm.swift:144:    private func start() {
+Cutling/FillInForm.swift:162:    private func finish() {
+Cutling/FillInForm.swift:168:        FillInMemory.remember(out)
+Cutling/Mac/PasteService.swift:28:        AXIsProcessTrusted()
+Cutling/Mac/PasteService.swift:36:        let options = unsafe [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary
+Cutling/Mac/PasteService.swift:37:        return AXIsProcessTrustedWithOptions(options)
+Cutling/Mac/PasteService.swift:47:        let down = CGEvent(keyboardEventSource: src, virtualKey: vKeyCode, keyDown: true)
+Cutling/Mac/PasteService.swift:49:        down?.post(tap: .cghidEventTap)
+Cutling/Mac/PasteService.swift:50:        let up = CGEvent(keyboardEventSource: src, virtualKey: vKeyCode, keyDown: false)
+Cutling/Mac/PasteService.swift:52:        up?.post(tap: .cghidEventTap)
+Cutling/Mac/PasteService.swift:57:                CGEvent(keyboardEventSource: src, virtualKey: self.leftArrowKeyCode, keyDown: true)?.post(tap: .cghidEventTap)
+Cutling/Mac/PasteService.swift:58:                CGEvent(keyboardEventSource: src, virtualKey: self.leftArrowKeyCode, keyDown: false)?.post(tap: .cghidEventTap)
+Cutling/Mac/PasteService.swift:68:        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
+Cutling/Mac/PickerPanel.swift:101:    private func handleDidPick(cursorBack: Int = 0) {
+Cutling/Mac/PickerPanel.swift:105:        guard UserDefaults.standard.bool(forKey: "pasteDirectly") else {
+Cutling/Mac/PickerPanel.swift:108:        guard PasteService.shared.isTrusted else {
+Cutling/Mac/PickerPanel.swift:148:        previousFrontmostBundleID = NSWorkspace.shared.frontmostApplication?.bundleIdentifier
+Cutling/Mac/MacPickerView.swift:114:            filling = (cutling, false)
+Cutling/Mac/MacPickerView.swift:156:                    FillInForm(
+Cutling/Mac/MacPickerView.swift:645:                filling = (cutling, plain)
+Cutling/Mac/MacPickerView.swift:662:    private func copyText(_ cutling: Cutling, values: [String: String], plainOnly: Bool) {
+Cutling/Mac/MacPickerView.swift:665:            clipboard = NSPasteboard.general.string(forType: .string)
+CutlingKeyboard/KeyboardViewController.swift:59:    @Published var hasFullAccess: Bool = false
+CutlingKeyboard/KeyboardViewController.swift:62:    @Published var textContentType: UITextContentType?
+CutlingKeyboard/KeyboardViewController.swift:374:        let fullAccess = hasFullAccess
+CutlingKeyboard/KeyboardViewController.swift:375:        UserDefaults(suiteName: "group.com.matsuokengo.Cutling")?.set(fullAccess, forKey: "hasFullAccess")
+CutlingKeyboard/KeyboardViewController.swift:376:        keyboardState.hasFullAccess = fullAccess
+CutlingKeyboard/KeyboardViewController.swift:380:        let contentType: UITextContentType? = textDocumentProxy.textContentType
+CutlingKeyboard/KeyboardViewController.swift:381:        keyboardState.textContentType = contentType
+CutlingKeyboard/KeyboardViewController.swift:528:                        guard let before = proxy.documentContextBeforeInput, !before.isEmpty else { break }
+CutlingKeyboard/KeyboardViewController.swift:612:        let newContentType: UITextContentType? = textDocumentProxy.textContentType
+CutlingKeyboard/KeyboardViewController.swift:613:        if keyboardState.textContentType != newContentType {
+CutlingKeyboard/KeyboardViewController.swift:614:            keyboardState.textContentType = newContentType
+CutlingKeyboard/KeyboardViewController.swift:622:        let word = Self.trailingWord(in: textDocumentProxy.documentContextBeforeInput ?? "")
+CutlingKeyboard/KeyboardViewController.swift:644:        let clipboard = template.usesClipboard && hasFullAccess ? UIPasteboard.general.string : nil
+CutlingKeyboard/KeyboardViewController.swift:656:           let typed = FillSession.wordTypedFirst(in: proxy.documentContextBeforeInput ?? "") {
+CutlingKeyboard/KeyboardViewController.swift:660:                session.typed = String((proxy.documentContextBeforeInput ?? "").suffix(typed.length))
+CutlingKeyboard/KeyboardViewController.swift:688:        let before = proxy.documentContextBeforeInput ?? ""
+CutlingKeyboard/KeyboardViewController.swift:689:        let spaced = smartSpacing ? Self.spaced(text, after: before, keyboardType: proxy.keyboardType ?? .default, contentType: proxy.textContentType) : text
+CutlingKeyboard/KeyboardViewController.swift:717:        guard let text = UIPasteboard.general.string, !text.isEmpty else { return }
+CutlingKeyboard/KeyboardViewController.swift:740:        if !session.typed.isEmpty, (proxy.documentContextBeforeInput ?? "").hasSuffix(session.typed) {
+CutlingKeyboard/KeyboardViewController.swift:767:                                       before: proxy.documentContextBeforeInput ?? "", after: proxy.documentContextAfterInput ?? "")
+CutlingKeyboard/KeyboardViewController.swift:803:        session.anchor = String((textDocumentProxy.documentContextBeforeInput ?? "").suffix(40))
+CutlingKeyboard/KeyboardViewController.swift:813:        let context = textDocumentProxy.documentContextBeforeInput ?? ""
+CutlingKeyboard/KeyboardViewController.swift:1208:                    FillInKeys(session: session, canPaste: state.hasFullAccess, bundle: snapshotBundle, keyHeight: keyHeight, keySpacing: keySpacing,
+CutlingKeyboard/KeyboardViewController.swift:1233:                } else if state.hasFullAccess {
+CutlingKeyboard/KeyboardViewController.swift:1364:            textContentType: state.textContentType
+CutlingKeyboard/KeyboardViewController.swift:1514:              state.hasFullAccess, !CutlingPasteboard.alwaysPastesPlain
+CutlingKeyboard/KeyboardViewController.swift:1533:            if !state.hasFullAccess {
+CutlingKeyboard/KeyboardViewController.swift:1575:        guard let rawText = UIPasteboard.general.string, !rawText.isEmpty else {
+CutlingKeyboard/FillInPanel.swift:23:struct FillSession: Codable, Equatable {
+CutlingKeyboard/FillInPanel.swift:77:    static func wordTypedFirst(in context: String) -> (word: String, length: Int)? {
+CutlingKeyboard/Info.plist:15:			<key>RequestsOpenAccess</key>
+Cutling/Cutling.entitlements:19:	<key>com.apple.security.application-groups</key>
+Cutling/Cutling.entitlements:23:	<key>com.apple.security.files.user-selected.read-write</key>
+Cutling/Cutling.entitlements:27:	<key>com.apple.security.network.client</key>
+Cutling.xcodeproj/project.pbxproj:420:			name = "Cutling (Direct)";
+Cutling.xcodeproj/project.pbxproj:853:				MACOSX_DEPLOYMENT_TARGET = 14.6;
+Cutling.xcodeproj/project.pbxproj:924:				MACOSX_DEPLOYMENT_TARGET = 14.6;
+Cutling.xcodeproj/project.pbxproj:948:				ENABLE_APP_SANDBOX = YES;
+Cutling.xcodeproj/project.pbxproj:975:				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+Cutling.xcodeproj/project.pbxproj:978:				MACOSX_DEPLOYMENT_TARGET = 15.0;
+Cutling.xcodeproj/project.pbxproj:1017:				ENABLE_APP_SANDBOX = YES;
+Cutling.xcodeproj/project.pbxproj:1044:				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+Cutling.xcodeproj/project.pbxproj:1047:				MACOSX_DEPLOYMENT_TARGET = 15.0;
+Cutling.xcodeproj/project.pbxproj:1086:				ENABLE_APP_SANDBOX = YES;
+Cutling.xcodeproj/project.pbxproj:1097:				INFOPLIST_FILE = CutlingDirect/Info.plist;
+Cutling.xcodeproj/project.pbxproj:1113:				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+Cutling.xcodeproj/project.pbxproj:1116:				MACOSX_DEPLOYMENT_TARGET = 15.0;
+Cutling.xcodeproj/project.pbxproj:1154:				ENABLE_APP_SANDBOX = YES;
+Cutling.xcodeproj/project.pbxproj:1165:				INFOPLIST_FILE = CutlingDirect/Info.plist;
+Cutling.xcodeproj/project.pbxproj:1181:				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+Cutling.xcodeproj/project.pbxproj:1184:				MACOSX_DEPLOYMENT_TARGET = 15.0;
+Cutling.xcodeproj/project.pbxproj:1217:				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+Cutling.xcodeproj/project.pbxproj:1239:				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+Cutling.xcodeproj/project.pbxproj:1267:				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+Cutling.xcodeproj/project.pbxproj:1304:				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+Cutling.xcodeproj/project.pbxproj:1342:				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+Cutling.xcodeproj/project.pbxproj:1375:				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+Cutling.xcodeproj/project.pbxproj:1409:				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+Cutling.xcodeproj/project.pbxproj:1442:				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+Cutling.xcodeproj/project.pbxproj:1477:				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+Cutling.xcodeproj/project.pbxproj:1511:				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+CutlingDirect/Info.plist:5:	<!-- Direct-download (Developer ID) macOS build only. These Sparkle keys
+CutlingDirect/Info.plist:8:	     `Cutling (Direct)` target is the only one that links Sparkle. -->
+CutlingDirect/Info.plist:9:	<key>SUFeedURL</key>
+CutlingDirect/Info.plist:14:	     Settings. This also suppresses Sparkle's own second-launch permission
+# usage-description keys in Cutling/Info.plist (none means the app asks for no Contacts, Calendar or Location today):
+0

@@ -1,0 +1,96 @@
+// Source: /Users/hafang/Repositories/_mac/Xcode/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks/AppIntents.framework/Versions/A/Modules/AppIntents.swiftmodule/arm64e-apple-macos.swiftinterface (MacOSX27.2.sdk), excerpts copied 2026-11-29; line numbers are the file's
+// ---- lines 14103-14160 IntentPerson
+@available(macOS 13.0, iOS 16.0, watchOS 9.0, tvOS 16.0, *)
+public struct IntentPerson : Swift::Sendable {
+  public var name: AppIntents::IntentPerson.AppIntents::Name
+  public var isMe: Swift::Bool
+  public var identifier: AppIntents::IntentPerson.AppIntents::Identifier
+  public var handle: AppIntents::IntentPerson.AppIntents::Handle?
+  public var aliases: [AppIntents::IntentPerson.AppIntents::Handle]
+  public var image: AppIntents::DisplayRepresentation.AppIntents::Image?
+  public init(identifier: AppIntents::IntentPerson.AppIntents::Identifier, name: AppIntents::IntentPerson.AppIntents::Name, handle: AppIntents::IntentPerson.AppIntents::Handle?, aliases: [AppIntents::IntentPerson.AppIntents::Handle] = [], i
+  @available(macOS 15.0, iOS 18.0, watchOS 11.0, tvOS 18.0, visionOS 2.0, *)
+  public init(handle: AppIntents::IntentPerson.AppIntents::Handle)
+}
+@available(macOS 13.0, iOS 16.0, watchOS 9.0, tvOS 16.0, *)
+extension AppIntents::IntentPerson {
+  public enum ParameterMode : Swift::String {
+    case contact
+    case email
+    case phone
+    case emailOrPhone
+    public init?(rawValue: Swift::String)
+    @available(macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, *)
+    public typealias RawValue = Swift::String
+    public var rawValue: Swift::String {
+      get
+    }
+  }
+  public enum Identifier : Swift::Equatable, Swift::Hashable, Swift::Sendable {
+    case contact(Swift::String)
+    case applicationDefined(Swift::String)
+    case unknown
+    public static func == (a: AppIntents::IntentPerson.AppIntents::Identifier, b: AppIntents::IntentPerson.AppIntents::Identifier) -> Swift::Bool
+    public func hash(into hasher: inout Swift::Hasher)
+    public var hashValue: Swift::Int {
+      get
+    }
+  }
+  public enum Name : Swift::Equatable, Swift::Sendable {
+    case displayName(Swift::String)
+    case components(Foundation::PersonNameComponents)
+    case unknown
+    public static func == (a: AppIntents::IntentPerson.AppIntents::Name, b: AppIntents::IntentPerson.AppIntents::Name) -> Swift::Bool
+  }
+  public struct Handle : Swift::Equatable, Swift::Hashable, Swift::Sendable {
+    public enum Value : Swift::Sendable, Swift::Equatable, Swift::Hashable {
+      case phoneNumber(Swift::String)
+      case emailAddress(Swift::String)
+      case applicationDefined(Swift::String)
+      public static func == (a: AppIntents::IntentPerson.AppIntents::Handle.AppIntents::Value, b: AppIntents::IntentPerson.AppIntents::Handle.AppIntents::Value) -> Swift::Bool
+      public func hash(into hasher: inout Swift::Hasher)
+      public var hashValue: Swift::Int {
+        get
+      }
+    }
+    public enum Label : Swift::Sendable, Swift::Equatable, Swift::Hashable {
+      case home
+      case work
+      case iPhone
+      case mobile
+// ---- lines 1515-1530 and 1870-1885 (schema names for Mail and Messages: these are for the Mail and Messages apps' own intents)
+extension AppIntents::AppSchema.AppIntents::Intent : AppIntents::AppSchema.AppIntents::MailIntent {
+}
+@available(iOS 18.0, macOS 15.0, visionOS 2.0, *)
+@available(watchOS, unavailable)
+@available(tvOS, unavailable)
+extension AppIntents::AppSchemaIntent where Self == AppIntents::AppSchema.AppIntents::Intent {
+  @_alwaysEmitIntoClient public static var mail: some AppIntents::AppSchema.AppIntents::MailIntent {
+    get {
+        AppSchema.Intent("mail")
+    }
+  }
+}
+@available(iOS 18.0, macOS 15.0, visionOS 2.0, *)
+@available(watchOS, unavailable)
+@available(tvOS, unavailable)
+extension AppIntents::AppSchema.AppIntents::MailIntent {
+extension AppIntents::AppSchema.AppIntents::Intent : AppIntents::AppSchema.AppIntents::MessagesIntent {
+}
+@available(anyAppleOS 27.0, *)
+@available(watchOS, unavailable)
+@available(tvOS, unavailable)
+extension AppIntents::AppSchemaIntent where Self == AppIntents::AppSchema.AppIntents::Intent {
+  @_alwaysEmitIntoClient public static var messages: some AppIntents::AppSchema.AppIntents::MessagesIntent {
+    get {
+        AppSchema.Intent("messages")
+    }
+  }
+}
+@available(anyAppleOS 27.0, *)
+@available(watchOS, unavailable)
+// ---- NSUserActivity appEntityIdentifier
+14486:public protocol AppEntityAnnotatable {
+14487:  var appEntityIdentifier: AppIntents::EntityIdentifier? { get set }
+14518:extension Foundation::NSUserActivity : AppIntents::AppEntityAnnotatable {
+14519:  public var appEntityIdentifier: AppIntents::EntityIdentifier? {

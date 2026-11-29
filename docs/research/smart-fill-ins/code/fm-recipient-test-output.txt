@@ -1,0 +1,25 @@
+# fm-recipient-test.swift on macOS 27.2.1, 2026-11-29
+availability: available supportsLocale: true
+ 1 sari.wulandari@example.com model: call=Sari group=false  4.45s   baseline: Sari
+ 2 Sari Wulandari <sari@example.com> model: call=Sari Wulandari group=false  1.61s   baseline: Sari
+ 3 Bu Sari (Kantor) model: call=Bu Sari (Kantor) group=false  1.54s   baseline: Sari
+ 4 Budi Santoso model: call=Budi Santoso group=false  1.35s   baseline: Budi
+ 5 Mom model: call=Mom group=false  1.36s   baseline: Mom
+ 6 Tim Pemasaran – Marketing Team model: call=Tim Pemasaran – Marketing Team group=true  1.39s   baseline: Tim
+ 7 Dr. Kenji Tanaka model: call=Dr. Kenji Tanaka group=false  1.59s   baseline: Kenji
+ 8 john_doe_1987@gmail.com model: call=john_doe_1987@gmail.com group=false  1.85s   baseline: John
+ 9 +62 812-3456-7890 model: call=+62 812-3456-7890 group=false  2.51s   baseline: +62
+10 Anna, Tom, Lee model: call=Anna group=false  1.43s   baseline: Anna
+
+# pass 2: tuned instructions with three examples
+availability: available supportsLocale: true
+ 1 sari.wulandari@example.com model: call=Sari group=false  3.14s   baseline: Sari
+ 2 Sari Wulandari <sari@example.com> model: call=Sari group=false  1.28s   baseline: Sari
+ 3 Bu Sari (Kantor) model: call=Sari group=false  0.93s   baseline: Sari
+ 4 Budi Santoso model: call=Budi group=false  1.06s   baseline: Budi
+ 5 Mom model: call=Mom group=false  1.41s   baseline: Mom
+ 6 Tim Pemasaran – Marketing Team model: call=Tim group=false  1.00s   baseline: Tim
+ 7 Dr. Kenji Tanaka model: call=Kenji group=false  1.10s   baseline: Kenji
+ 8 john_doe_1987@gmail.com model: call=John group=false  1.14s   baseline: John
+ 9 +62 812-3456-7890 model: call= group=false  1.22s   baseline: +62
+10 Anna, Tom, Lee model: call=Anna, Tom, Lee group=true  1.18s   baseline: Anna

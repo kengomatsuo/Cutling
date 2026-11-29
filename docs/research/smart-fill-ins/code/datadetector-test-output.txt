@@ -1,0 +1,12 @@
+# datadetector-test.swift, macOS 27.2.1, system language/region of this Mac, 2026-11-29; today is Sun 2026-11-29
+(    "en-GB",    "ja-ID",    "id-ID",    "zh-Hans-ID")
+Let's meet next Friday at 3pm -> Fri 2026-12-04 15:00  (40.7 ms)
+See you on 3 Dec -> Thu 2026-12-03 12:00  (2.5 ms)
+Besok jam 3 sore ya -> Mon 2026-11-30 03:00  (34.6 ms)
+Jumat depan jam 10 -> Fri 2026-12-04 12:00 | Sun 2026-11-29 10:00  (1.0 ms)
+Rapat tanggal 5 Desember 2026 -> Sat 2026-12-05 12:00  (1.8 ms)
+Call me tomorrow morning -> Mon 2026-11-30 09:00  (0.8 ms)
+Invoice due in 2 weeks -> Sun 2026-11-29 12:00  (0.5 ms)
+Treffen wir uns am Montag um 9 Uhr? -> none  (4.2 ms)
+明日の午後3時に会いましょう -> Mon 2026-11-30 15:00  (155.1 ms)
+note: NSDataDetector.matches has no referenceDate option; relative words resolve against the real clock ( Sun 2026-11-29 13:12 )
