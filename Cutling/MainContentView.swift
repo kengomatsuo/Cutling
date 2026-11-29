@@ -1118,6 +1118,9 @@ struct MainContentView: View {
                 .animation(reduceMotion ? .easeOut(duration: 0.15) : .spring(duration: 0.35, bounce: 0.2), value: filtered.map(\.id))
             }
         }
+        #if os(iOS)
+        .background { LegacyDragEnd(ended: dragCancelled) }
+        #endif
         // A card lands only on a card's own cell. Let go anywhere else on the grid (over the title, in a margin) the drag is
         // cancelled as Apple's collection views do: the order the card passed through is dropped and the card flies back.
         .modifier(LegacyGridDrop(delegate: GridDropDelegate(accepts: { canReorder }, entered: {}, landed: { dragCancelled(); return false })))
@@ -1935,6 +1938,56 @@ private struct GridDropDelegate: DropDelegate {
     func dropUpdated(info: DropInfo) -> DropProposal? { entered(); return DropProposal(operation: .move) }
     func performDrop(info: DropInfo) -> Bool { landed() }
 }
+
+#if os(iOS)
+/// Before iOS 27 nothing tells the grid that a drag of its own card is over when it is let go where no drop handler of the
+/// grid is (over the title, in the navigation bar): the cards the held card passed would stay in the order it left them.
+/// A drop interaction on the whole window hears every drag session end (`dropInteraction(_:sessionDidEnd:)`, UIKit), and
+/// takes only the app's own `.cutling` drags, so what other apps drop in is not touched. A landed card has been saved
+/// by then, so ending again changes nothing.
+private struct LegacyDragEnd: UIViewRepresentable {
+    let ended: () -> Void
+
+    func makeUIView(context: Context) -> DragEndView { DragEndView(ended: ended) }
+    func updateUIView(_ view: DragEndView, context: Context) { view.ended = ended }
+
+    final class DragEndView: UIView, UIDropInteractionDelegate {
+        var ended: () -> Void
+        private var interaction: UIDropInteraction?
+        private weak var host: UIView?
+
+        init(ended: @escaping () -> Void) {
+            self.ended = ended
+            super.init(frame: .zero)
+            isUserInteractionEnabled = false
+        }
+        required init?(coder: NSCoder) { fatalError() }
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            if let interaction, let host { host.removeInteraction(interaction) }
+            interaction = nil
+            guard #unavailable(iOS 27), let window else { return }
+            let drop = UIDropInteraction(delegate: self)
+            window.addInteraction(drop)
+            interaction = drop
+            host = window
+        }
+
+        func dropInteraction(_ interaction: UIDropInteraction, canHandle session: UIDropSession) -> Bool {
+            session.localDragSession != nil && session.hasItemsConforming(toTypeIdentifiers: [UTType.cutling.identifier])
+        }
+
+        func dropInteraction(_ interaction: UIDropInteraction, sessionDidUpdate session: UIDropSession) -> UIDropProposal {
+            UIDropProposal(operation: .cancel)
+        }
+
+        func dropInteraction(_ interaction: UIDropInteraction, sessionDidEnd session: UIDropSession) {
+            ended()
+        }
+    }
+}
+#endif
 
 // MARK: - Dropped Item Transferable
 
