@@ -27,6 +27,11 @@ check("own word: warehouse", index.rank("is it still in the warehouse", limit: 2
 check("spanish own word", index.rank("¿dónde está mi pedido?", limit: 1).first == ids[4])
 check("japanese own word", index.rank("注文はいつ届きますか", limit: 1).first == ids[5], "\(index.rank("注文はいつ届きますか", limit: 1))")
 check("thai own word", index.rank("สั่งซื้อ", limit: 1).first == ids[6], "\(index.rank("สั่งซื้อ", limit: 1))")
+let phone = UUID()
+let withPhone = texts + [(phone, "Phone Number +62 812 5550 142")]
+let copiedIndex = CutlingWordIndex(texts: withPhone, entries: [:])
+let copiedMsg = "Hi, I ordered a rice cooker and it still hasn't arrived from your warehouse. The order number is A-20481."
+check("copied message: order reply, not the phone number", copiedIndex.rank(copiedMsg, limit: 3, minWords: 2) == [ids[0]], "\(copiedIndex.rank(copiedMsg, limit: 3, minWords: 2))")
 check("nothing for unrelated words", index.rank("lovely weather", limit: 2).isEmpty)
 check("late finds nothing before learning", index.rank("late", limit: 2).isEmpty)
 

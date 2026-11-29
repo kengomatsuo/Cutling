@@ -233,9 +233,9 @@ final class MacPickerModel {
     }
 
     /// Saved cutlings whose words fit the text, best first (CutlingWords.swift).
-    private func about(_ text: String, limit: Int, excluding: Set<UUID>) -> [Cutling] {
+    private func about(_ text: String, limit: Int, excluding: Set<UUID>, minWords: Int = 1) -> [Cutling] {
         let byID = Dictionary(store.cutlings.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
-        return CutlingWordsLive.shared.rank(text, limit: limit + excluding.count)
+        return CutlingWordsLive.shared.rank(text, limit: limit + excluding.count, minWords: minWords)
             .compactMap { byID[$0] }.filter { !excluding.contains($0.id) }.prefix(limit).map { $0 }
     }
 
@@ -251,7 +251,7 @@ final class MacPickerModel {
         let history = filter(store.historyCutlings)
         if !isSearching, tab == .saved, let copied = copiedText {
             let copiedValue = copied.plainValue.trimmingCharacters(in: .whitespacesAndNewlines)
-            let suggested = about(String(copiedValue.prefix(2_000)), limit: 3, excluding: [])
+            let suggested = about(String(copiedValue.prefix(2_000)), limit: 3, excluding: [], minWords: 2)
                 .filter { $0.plainValue.trimmingCharacters(in: .whitespacesAndNewlines) != copiedValue }
             if !suggested.isEmpty {
                 let ids = Set(suggested.map(\.id))

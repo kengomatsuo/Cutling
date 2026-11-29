@@ -196,17 +196,25 @@ nonisolated struct CutlingWordIndex: Sendable {
     }
 
     /// The cutlings that fit the text, best first, at most `limit`. A word in more than a third of the cutlings (once there are
-    /// six or more) says nothing about any of them and is skipped; the rest count by how rare they are.
-    func rank(_ text: String, limit: Int) -> [UUID] {
+    /// six or more) says nothing about any of them and is skipped; the rest count by how rare they are. A cutling must share
+    /// `minWords` words with the text (two for a copied message, where one shared word such as "number" is chance), and score at
+    /// least half the best one's, so a weak match never rides along under a strong one.
+    func rank(_ text: String, limit: Int, minWords: Int = 1) -> [UUID] {
         guard count > 0, limit > 0 else { return [] }
-        var scores: [Int32: Float] = [:]
+        var scores: [Int32: (score: Float, words: Int)] = [:]
         for word in CutlingWords.tokens(text) {
             guard let hits = postings[word] else { continue }
             if count >= 6, hits.count * 3 > count { continue }
             let rarity = log(1 + Float(count) / Float(hits.count))
-            for hit in hits { scores[hit.slot, default: 0] += rarity * hit.weight }
+            for hit in hits {
+                let old = scores[hit.slot] ?? (0, 0)
+                scores[hit.slot] = (old.score + rarity * hit.weight, old.words + 1)
+            }
         }
-        return scores.sorted { $0.value != $1.value ? $0.value > $1.value : $0.key < $1.key }
+        let kept = scores.filter { $0.value.words >= minWords }
+        guard let best = kept.values.map(\.score).max() else { return [] }
+        return kept.filter { $0.value.score >= best / 2 }
+            .sorted { $0.value.score != $1.value.score ? $0.value.score > $1.value.score : $0.key < $1.key }
             .prefix(limit).map { ids[Int($0.key)] }
     }
 }
@@ -248,9 +256,9 @@ final class CutlingWordsLive: ObservableObject {
     }
 
     /// The cutlings that fit the text, best first.
-    func rank(_ text: String, limit: Int) -> [UUID] {
+    func rank(_ text: String, limit: Int, minWords: Int = 1) -> [UUID] {
         guard CutlingWords.enabled, !text.isEmpty else { return [] }
-        return index.rank(text, limit: limit)
+        return index.rank(text, limit: limit, minWords: minWords)
     }
 
     func rebuild() {
