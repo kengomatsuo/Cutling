@@ -169,10 +169,7 @@ struct MainContentView: View {
     /// What the grid shows, in pinned-first order (`Cutling.pinnedFirst`, the rule every list shares).
     private var shown: (pinned: [Cutling], rest: [Cutling]) {
         let live = store.cutlings.filter { !$0.isExpired }
-        return searchText.isEmpty ? Cutling.pinnedFirst(live) : Cutling.pinnedFirst(live.filter {
-            $0.name.localizedCaseInsensitiveContains(searchText) ||
-            $0.plainValue.localizedCaseInsensitiveContains(searchText)
-        })
+        return searchText.isEmpty ? Cutling.pinnedFirst(live) : Cutling.pinnedFirst(live.filter { $0.matchesSearch(searchText) })
     }
 
     /// Cross-platform accessor for the current selected IDs.

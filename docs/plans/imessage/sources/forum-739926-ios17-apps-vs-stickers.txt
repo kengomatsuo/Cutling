@@ -1,0 +1,2 @@
+Saved excerpt (Chrome get_page_text, 2026-11-29) https://developer.apple.com/forums/thread/739926 (Oct 2023)
+- iOS 17 splits iMessage apps into "Stickers" apps and "Messages" apps. An extension with MSSupportedPresentationContexts = [MSMessagesAppPresentationContextMessages, MSMessagesAppPresentationContextMedia], MSMessagesAppViewController, bundled with a main app, "shows up when the More button is pressed" and not in the keyboard Stickers app (answer marked accepted by Molanda; the answer text itself was not shown in the page text).

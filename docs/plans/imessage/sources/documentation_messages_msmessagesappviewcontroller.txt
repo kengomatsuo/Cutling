@@ -1,0 +1,8 @@
+The principal view controller for iMessage apps.
+
+Use this class to manage your extension. For more information on app extensions, see `App Extension Programming Guide`.
+
+
+## Managing the Extension’s State ['activeConversation', 'dismiss()', 'willBecomeActive(with:)', 'didBecomeActive(with:)', 'willResignActive(with:)', 'didResignActive(with:)']
+## Tracking Messages ['willSelect(_:conversation:)', 'didSelect(_:conversation:)', 'didReceive(_:conversation:)', 'didStartSending(_:conversation:)', 'didCancelSending(_:conversation:)']
+## Working with Presentation Styles and Contexts ['presentationStyle', 'requestPresentationStyle(_:)', 'willTransition(to:)', 'didTransition(to:)', 'MSMessagesAppPresentationStyle', 'presentationContext', 'MSMessagesAppPresentationContext']

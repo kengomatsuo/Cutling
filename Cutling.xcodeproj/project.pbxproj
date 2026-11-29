@@ -19,6 +19,7 @@
 		CFC7CC9C2FA7AFD10046275C /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CFC7CC752FA7AE730046275C /* WidgetKit.framework */; };
 		CFC7CC9D2FA7AFD10046275C /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CFC7CC772FA7AE730046275C /* SwiftUI.framework */; };
 		CFC7CCAE2FA7AFD20046275C /* CutlingWidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CFC7CC9B2FA7AFD10046275C /* CutlingWidgetsExtension.appex */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		CFE7A0022FFF90000000D78E6 /* CutlingMessages.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CFE7A0012FFF90000000D78E6 /* CutlingMessages.appex */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -85,6 +86,13 @@
 			remoteGlobalIDString = CFC7CC9A2FA7AFD10046275C;
 			remoteInfo = CutlingWidgetsExtension;
 		};
+		CFE7A0032FFF90000000D78E6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CF1F45EF2F457B3C00582E62 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CFE7A00C2FFF90000000D78E6;
+			remoteInfo = CutlingMessages;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -105,6 +113,7 @@
 			dstPath = "";
 			dstSubfolder = PlugIns;
 			files = (
+				CFE7A0022FFF90000000D78E6 /* CutlingMessages.appex in Embed Foundation Extensions */,
 				CFA9316F2FA66CA200A4ABB6 /* CutlingAction.appex in Embed Foundation Extensions */,
 				CFA06CAB2F45AD10005CD274 /* CutlingKeyboard.appex in Embed Foundation Extensions */,
 				CFA931332FA65E7700A4ABB6 /* CutlingShare.appex in Embed Foundation Extensions */,
@@ -126,6 +135,7 @@
 		CFC7CC772FA7AE730046275C /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		CFC7CC9B2FA7AFD10046275C /* CutlingWidgetsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CutlingWidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		CFC7CCC32FA7B1E50046275C /* CutlingWidgetsExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CutlingWidgetsExtension.entitlements; sourceTree = "<group>"; };
+		CFE7A0012FFF90000000D78E6 /* CutlingMessages.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CutlingMessages.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -141,16 +151,16 @@
 			membershipExceptions = (
 				Cutling.swift,
 				CutlingStore.swift,
-				FreeLimit.swift,
-				FillIn.swift,
-				FillInPills.swift,
-				Placeholders.swift,
-				FillInValueKind.swift,
-				FillInFinder.swift,
-				FillInSuggestions.swift,
-				FillInShared.swift,
-				RichText.swift,
 				DisplayText.swift,
+				FillIn.swift,
+				FillInFinder.swift,
+				FillInPills.swift,
+				FillInShared.swift,
+				FillInSuggestions.swift,
+				FillInValueKind.swift,
+				FreeLimit.swift,
+				Placeholders.swift,
+				RichText.swift,
 			);
 			target = CFA06CA32F45AD10005CD274 /* CutlingKeyboard */;
 		};
@@ -174,16 +184,16 @@
 				ColorPaletteSection.swift,
 				Cutling.swift,
 				CutlingStore.swift,
-				FreeLimit.swift,
-				FillInPills.swift,
-				Placeholders.swift,
-				FillInValueKind.swift,
-				RichText.swift,
-				DisplayText.swift,
 				DisplayImage.swift,
+				DisplayText.swift,
 				ExpirationPicker.swift,
+				FillInPills.swift,
+				FillInValueKind.swift,
+				FreeLimit.swift,
 				IconPickerView.swift,
 				InputTypePickerSection.swift,
+				Placeholders.swift,
+				RichText.swift,
 				SfSymbolCatalog.swift,
 			);
 			target = CFA931282FA65E7600A4ABB6 /* CutlingShare */;
@@ -201,23 +211,23 @@
 				ColorPaletteSection.swift,
 				Cutling.swift,
 				CutlingStore.swift,
-				FreeLimit.swift,
-				FillInPills.swift,
-				Placeholders.swift,
-				FillInValueKind.swift,
+				DisplayImage.swift,
+				DisplayText.swift,
+				ExpirationPicker.swift,
 				FillIn.swift,
 				FillInEdit.swift,
-				FillInForm.swift,
 				FillInFinder.swift,
-				FillInSuggestions.swift,
-				FillInShared.swift,
+				FillInForm.swift,
 				FillInNameModel.swift,
-				RichText.swift,
-				DisplayText.swift,
-				DisplayImage.swift,
-				ExpirationPicker.swift,
+				FillInPills.swift,
+				FillInShared.swift,
+				FillInSuggestions.swift,
+				FillInValueKind.swift,
+				FreeLimit.swift,
 				IconPickerView.swift,
 				InputTypePickerSection.swift,
+				Placeholders.swift,
+				RichText.swift,
 				SfSymbolCatalog.swift,
 			);
 			target = CFA9315F2FA66CA200A4ABB6 /* CutlingAction */;
@@ -242,15 +252,48 @@
 				AddFromClipboardIntent.swift,
 				Cutling.swift,
 				CutlingStore.swift,
-				FreeLimit.swift,
-				FillInPills.swift,
-				Placeholders.swift,
-				FillInValueKind.swift,
-				RichText.swift,
 				DisplayText.swift,
+				FillInPills.swift,
+				FillInValueKind.swift,
+				FreeLimit.swift,
 				OpenCutlingIntent.swift,
+				Placeholders.swift,
+				RichText.swift,
 			);
 			target = CFC7CC9A2FA7AFD10046275C /* CutlingWidgetsExtension */;
+		};
+		CFE7A0062FFF90000000D78E6 /* Exceptions for "CutlingMessages" folder in "CutlingMessages" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = CFE7A00C2FFF90000000D78E6 /* CutlingMessages */;
+		};
+		CFE7A0072FFF90000000D78E6 /* Exceptions for "Cutling" folder in "CutlingMessages" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Cutling.swift,
+				CutlingStore.swift,
+				DisplayText.swift,
+				FillIn.swift,
+				FillInFinder.swift,
+				FillInPills.swift,
+				FillInShared.swift,
+				FillInSuggestions.swift,
+				FillInValueKind.swift,
+				FreeLimit.swift,
+				Placeholders.swift,
+				RichText.swift,
+			);
+			target = CFE7A00C2FFF90000000D78E6 /* CutlingMessages */;
+		};
+		CFE7A0082FFF90000000D78E6 /* Exceptions for "CutlingKeyboard" folder in "CutlingMessages" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				CutlingKeyGrid.swift,
+				FillInRules.swift,
+			);
+			target = CFE7A00C2FFF90000000D78E6 /* CutlingMessages */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -263,6 +306,7 @@
 				CFA9313C2FA65F9500A4ABB6 /* Exceptions for "Cutling" folder in "CutlingShare" target */,
 				CFA931762FA66D1500A4ABB6 /* Exceptions for "Cutling" folder in "CutlingAction" target */,
 				CFC7CCBF2FA7B0B70046275C /* Exceptions for "Cutling" folder in "CutlingWidgetsExtension" target */,
+				CFE7A0072FFF90000000D78E6 /* Exceptions for "Cutling" folder in "CutlingMessages" target */,
 			);
 			path = Cutling;
 			sourceTree = "<group>";
@@ -276,6 +320,7 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				CFA06CAC2F45AD10005CD274 /* Exceptions for "CutlingKeyboard" folder in "CutlingKeyboard" target */,
+				CFE7A0082FFF90000000D78E6 /* Exceptions for "CutlingKeyboard" folder in "CutlingMessages" target */,
 			);
 			path = CutlingKeyboard;
 			sourceTree = "<group>";
@@ -303,6 +348,14 @@
 				CFC7CCB22FA7AFD20046275C /* Exceptions for "CutlingWidgets" folder in "CutlingWidgetsExtension" target */,
 			);
 			path = CutlingWidgets;
+			sourceTree = "<group>";
+		};
+		CFE7A0052FFF90000000D78E6 /* CutlingMessages */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				CFE7A0062FFF90000000D78E6 /* Exceptions for "CutlingMessages" folder in "CutlingMessages" target */,
+			);
+			path = CutlingMessages;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -347,6 +400,11 @@
 				CFC7CC9C2FA7AFD10046275C /* WidgetKit.framework in Frameworks */,
 			);
 		};
+		CFE7A00A2FFF90000000D78E6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -360,6 +418,7 @@
 				CFA9312A2FA65E7600A4ABB6 /* CutlingShare */,
 				CFA931642FA66CA200A4ABB6 /* CutlingAction */,
 				CFC7CC9E2FA7AFD10046275C /* CutlingWidgets */,
+				CFE7A0052FFF90000000D78E6 /* CutlingMessages */,
 				CFA931612FA66CA200A4ABB6 /* Frameworks */,
 				CF1F45F82F457B3C00582E62 /* Products */,
 			);
@@ -374,6 +433,7 @@
 				CFA931292FA65E7600A4ABB6 /* CutlingShare.appex */,
 				CFA931602FA66CA200A4ABB6 /* CutlingAction.appex */,
 				CFC7CC9B2FA7AFD10046275C /* CutlingWidgetsExtension.appex */,
+				CFE7A0012FFF90000000D78E6 /* CutlingMessages.appex */,
 				CF259C3E2FFF68A0000D78E6 /* Cutling.app */,
 			);
 			name = Products;
@@ -408,6 +468,7 @@
 				CFA931322FA65E7700A4ABB6 /* PBXTargetDependency */,
 				CFA9316E2FA66CA200A4ABB6 /* PBXTargetDependency */,
 				CFC7CCAD2FA7AFD20046275C /* PBXTargetDependency */,
+				CFE7A0042FFF90000000D78E6 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				CF1F45F92F457B3C00582E62 /* Cutling */,
@@ -538,6 +599,24 @@
 			productReference = CFC7CC9B2FA7AFD10046275C /* CutlingWidgetsExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		CFE7A00C2FFF90000000D78E6 /* CutlingMessages */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CFE7A00D2FFF90000000D78E6 /* Build configuration list for PBXNativeTarget "CutlingMessages" */;
+			buildPhases = (
+				CFE7A0092FFF90000000D78E6 /* Sources */,
+				CFE7A00A2FFF90000000D78E6 /* Frameworks */,
+				CFE7A00B2FFF90000000D78E6 /* Resources */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				CFE7A0052FFF90000000D78E6 /* CutlingMessages */,
+			);
+			name = CutlingMessages;
+			productName = CutlingMessages;
+			productReference = CFE7A0012FFF90000000D78E6 /* CutlingMessages.appex */;
+			productType = "com.apple.product-type.app-extension.messages";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -567,6 +646,9 @@
 					};
 					CFC7CC9A2FA7AFD10046275C = {
 						CreatedOnToolsVersion = 26.4.1;
+					};
+					CFE7A00C2FFF90000000D78E6 = {
+						CreatedOnToolsVersion = 27.2;
 					};
 				};
 			};
@@ -669,6 +751,7 @@
 				CFA9315F2FA66CA200A4ABB6 /* CutlingAction */,
 				CFC7CC9A2FA7AFD10046275C /* CutlingWidgetsExtension */,
 				CF259C272FFF68A0000D78E6 /* Cutling (Direct) */,
+				CFE7A00C2FFF90000000D78E6 /* CutlingMessages */,
 			);
 		};
 /* End PBXProject section */
@@ -709,6 +792,11 @@
 			files = (
 			);
 		};
+		CFE7A00B2FFF90000000D78E6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -743,6 +831,11 @@
 			);
 		};
 		CFC7CC972FA7AFD10046275C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		CFE7A0092FFF90000000D78E6 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
 			);
@@ -802,6 +895,12 @@
 			platformFilter = ios;
 			target = CFC7CC9A2FA7AFD10046275C /* CutlingWidgetsExtension */;
 			targetProxy = CFC7CCAC2FA7AFD20046275C /* PBXContainerItemProxy */;
+		};
+		CFE7A0042FFF90000000D78E6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			platformFilter = ios;
+			target = CFE7A00C2FFF90000000D78E6 /* CutlingMessages */;
+			targetProxy = CFE7A0032FFF90000000D78E6 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -1100,6 +1199,7 @@
 				AUTOMATION_APPLE_EVENTS = NO;
 				CODE_SIGN_ENTITLEMENTS = CutlingDirect/CutlingDirect.entitlements;
 				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 21;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = PM3K35YS39;
 				ENABLE_APP_SANDBOX = NO;
@@ -1133,7 +1233,6 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				CURRENT_PROJECT_VERSION = 21;
 				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.matsuokengo.Cutling;
 				PRODUCT_NAME = Cutling;
@@ -1168,6 +1267,7 @@
 				AUTOMATION_APPLE_EVENTS = NO;
 				CODE_SIGN_ENTITLEMENTS = CutlingDirect/CutlingDirect.entitlements;
 				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 21;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = PM3K35YS39;
 				ENABLE_APP_SANDBOX = NO;
@@ -1201,7 +1301,6 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				CURRENT_PROJECT_VERSION = 21;
 				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.matsuokengo.Cutling;
 				PRODUCT_NAME = Cutling;
@@ -1550,6 +1649,81 @@
 			};
 			name = Release;
 		};
+		CFE7A00E2FFF90000000D78E6 /* Debug configuration for PBXNativeTarget "CutlingMessages" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "iMessage App Icon";
+				CODE_SIGN_ENTITLEMENTS = CutlingMessages/CutlingMessages.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 21;
+				DEVELOPMENT_TEAM = PM3K35YS39;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = CutlingMessages/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Cutling;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "2026 Kenneth Johannes Fang";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 2.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.matsuokengo.Cutling.CutlingMessages;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) MESSAGES_EXTENSION";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		CFE7A00F2FFF90000000D78E6 /* Release configuration for PBXNativeTarget "CutlingMessages" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "iMessage App Icon";
+				CODE_SIGN_ENTITLEMENTS = CutlingMessages/CutlingMessages.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 21;
+				DEVELOPMENT_TEAM = PM3K35YS39;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = CutlingMessages/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Cutling;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "2026 Kenneth Johannes Fang";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 2.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.matsuokengo.Cutling.CutlingMessages;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) MESSAGES_EXTENSION";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -1614,6 +1788,14 @@
 			buildConfigurations = (
 				CFC7CCB02FA7AFD20046275C /* Debug configuration for PBXNativeTarget "CutlingWidgetsExtension" */,
 				CFC7CCB12FA7AFD20046275C /* Release configuration for PBXNativeTarget "CutlingWidgetsExtension" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		CFE7A00D2FFF90000000D78E6 /* Build configuration list for PBXNativeTarget "CutlingMessages" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CFE7A00E2FFF90000000D78E6 /* Debug configuration for PBXNativeTarget "CutlingMessages" */,
+				CFE7A00F2FFF90000000D78E6 /* Release configuration for PBXNativeTarget "CutlingMessages" */,
 			);
 			defaultConfigurationName = Release;
 		};

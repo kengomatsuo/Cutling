@@ -1,0 +1,3 @@
+Saved excerpt (Chrome get_page_text, 2026-11-29) https://medium.com/vishal-v-shekkar/imessage-app-sending-audio-files-81b2aabf09be (Jan 2017)
+- MSMessageTemplateLayout.mediaFileURL data "must conform to kUTTypeImage or kUTTypeMovie" (audio shows a plain bubble).
+- A .m4a in the shared app group container sent fine via insertAttachment(_:withAlternateFilename:completionHandler:); attachment shows no app icon, no caption/metadata.

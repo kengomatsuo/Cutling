@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" width="900" height="700" font-family="-apple-system, 'SF Pro Text', Helvetica, Arial, sans-serif"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CC7EA"/><stop offset="1" stop-color="#E9F1F5"/></linearGradient></defs>
+  <rect width="900" height="700" fill="url(#sky)"/><rect x="0" y="560" width="900" height="140" fill="#B9B4AA"/>
+  <rect x="150" y="150" width="600" height="420" fill="#E8DCC6"/><rect x="150" y="150" width="600" height="70" fill="#1F6F5E"/>
+  <text x="450" y="200" font-size="42" font-weight="700" text-anchor="middle" fill="#F5EDE0" letter-spacing="3">LINDEN STUDIO</text>
+  <path d="M130 220h640l30 70H100z" fill="#298C78"/><path d="M100 290h700v18H100z" fill="#1F6F5E"/>
+  <rect x="200" y="340" width="230" height="230" fill="#33444f"/><rect x="214" y="354" width="202" height="202" fill="#7fa3b5"/>
+  <rect x="500" y="340" width="130" height="230" fill="#6b4a32"/><circle cx="612" cy="460" r="7" fill="#e8c56a"/>
+  <rect x="660" y="340" width="60" height="120" fill="#33444f"/><rect x="668" y="348" width="44" height="104" fill="#7fa3b5"/>
+  <circle cx="110" cy="520" r="52" fill="#3C8D5A"/><rect x="100" y="540" width="20" height="50" fill="#6b4a32"/></svg>

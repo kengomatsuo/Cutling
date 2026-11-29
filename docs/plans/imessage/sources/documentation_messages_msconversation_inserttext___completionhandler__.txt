@@ -1,0 +1,19 @@
+The text to be inserted.
+A block that is called as soon as the insertion is complete. This block is passed the following parameter:
+An error object. If an error occurred, this object contains information about the error; otherwise, it is set to 
+.
+error
+
+ 
+You can call this method from synchronous code using a completion handler, as shown on this page, or you can call it as an asynchronous method that has the following declaration:
+For information about concurrency and asynchronous code in Swift, see 
+.
+Use this method to insert text into the Message app’s input field. Users can then send the text by tapping Send. iMessage apps suport this method only in the 
+ context. If called in the 
+ context, the method fails with an 
+ error.
+This method operates asynchronously. Although the method returns immediately, the actual work is deferred and performed in the background. As soon as the attachment is inserted, the system calls the completion block on a background queue.
+
+ 
+This method does not send the text message. It inserts the text into the Messages app’s input field. The text is not sent until the user taps Send.
+Inserts text into the Messages app’s input field.

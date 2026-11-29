@@ -1,0 +1,2 @@
+Saved excerpt (Chrome get_page_text, 2026-11-29) https://developer.apple.com/forums/thread/50394 (Jun 2016)
+- Apple (accepted answer): the 500 KB sticker limit "is enforced by the asset compiler at build time. It is also enforced at runtime by MSConversation's insert(_:completionHandler:), so it applies to stickers created at runtime as well. The limit is for the entire file, not an individual frame." insert(_:completionHandler:) calls back with MSMessageErrorCode.stickerFileImproperFileSize.

@@ -43,7 +43,10 @@
             </BuildableReference>
             <SelectedTests>
                <Test
-                  Identifier = "TryItFrameUITests/testMainGridFrame()">
+                  Identifier = "MessagesAppUITests/testCompactExpandedAndInserts()">
+               </Test>
+               <Test
+                  Identifier = "MessagesAppUITests/testEmptyCreatesInApp()">
                </Test>
             </SelectedTests>
          </TestableReference>

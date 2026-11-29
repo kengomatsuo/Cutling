@@ -1,0 +1,2 @@
+Saved excerpt (Chrome get_page_text, 2026-11-29) https://developer.apple.com/forums/thread/49293 (Jun-Aug 2016)
+- Apple Documentation Engineer: "Yes, you can insert audio attachments as well" via insertAttachment. Posters: mediaFileURL in MSMessageTemplateLayout did not attach audio, but insertAttachment:withAlternateFilename: worked on iOS 9 and iOS 10 devices.

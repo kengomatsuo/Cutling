@@ -1,0 +1,2 @@
+Saved excerpt (Chrome get_page_text, 2026-11-29) https://developer.apple.com/forums/thread/61229 (Aug 2016)
+- Archive validation error "must contain the MSMessagesExtensionStoreIconName key" means no iMessage app icon is set. Apple Documentation Engineer: you do not set the key; "it'll be set automatically after you set an app icon in the asset catalog" (iMessage App Icon set).

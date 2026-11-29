@@ -1,0 +1,2 @@
+Saved excerpt (Chrome get_page_text, 2026-11-29) https://developer.apple.com/forums/thread/740873 (Nov 2023)
+- iOS 17 simulator: an MSMessage inserted and sent does not appear in the thread, didStartSending fires, no error. A reply (Jeanno): MSConversation.sendText and insertText "completely broken for me since iOS17", also extensionContext.open; no errors. UNSURE whether fixed in later iOS; state unknown.

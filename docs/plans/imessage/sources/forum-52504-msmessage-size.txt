@@ -1,0 +1,3 @@
+Saved excerpt (Chrome get_page_text, 2026-11-29) https://developer.apple.com/forums/thread/52504 "Data size limit in MSMessage?" Jul 2016
+- insertAttachment sends files fine but the file cannot be opened by the app from Messages (OP).
+- MSMessage url query item longer than 5114 chars makes insert(message:) fail with com.apple.messages.messagesapp-error error 8. Apple Documentation Engineer: "there is an upper limit on the length of the URL". ekurutepe: they upload to a backend and put the URL in the MSMessage.

@@ -631,6 +631,11 @@ struct Cutling: Identifiable, Codable, Hashable, Sendable {
         let groups = pinnedFirst(cutlings)
         return groups.pinned + groups.rest
     }
+
+    /// The search every list runs: the name or the plain text holds the query, in the person's language.
+    func matchesSearch(_ query: String) -> Bool {
+        name.localizedCaseInsensitiveContains(query) || plainValue.localizedCaseInsensitiveContains(query)
+    }
 }
 
 // MARK: - Recently Deleted Wrapper

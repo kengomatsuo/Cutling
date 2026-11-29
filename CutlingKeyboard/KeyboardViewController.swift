@@ -745,21 +745,7 @@ class KeyboardViewController: UIInputViewController {
 
     /// The cutling's text with these values, and how many characters follow `{cursor}`.
     static func render(_ chunks: [Placeholders.Chunk], values: [String: String]) -> (text: String, afterCursor: Int?) {
-        var text = ""
-        var afterCursor: Int?
-        for chunk in chunks {
-            let piece: String
-            switch chunk {
-            case .text(let t): piece = t
-            case .field(let field): piece = values[field.key] ?? field.options.first ?? ""
-            case .cursor:
-                if afterCursor == nil { afterCursor = 0 }
-                continue
-            }
-            text += piece
-            if let after = afterCursor { afterCursor = after + cursorLength(piece) }
-        }
-        return (text, afterCursor)
+        FillInText.render(chunks, values: values)
     }
 
     /// Types finished text, spaced from the text before, and puts the cursor where `{cursor}` was.
@@ -784,15 +770,14 @@ class KeyboardViewController: UIInputViewController {
     }
 
     /// The `adjustTextPosition(byCharacterOffset:)` offset that steps back over `text`.
-    static func cursorLength(_ text: String) -> Int { text.utf16.count }
+    static func cursorLength(_ text: String) -> Int { FillInText.cursorLength(text) }
 
     /// A choice, a value used before or the clipboard fills the waiting blank, and the next one comes up.
     fileprivate func fillPick(_ value: String) {
         guard var session = keyboardState.fill, let field = session.field else { return }
         session.values[field.key] = value
         // The clock's dates are suggestions: used, not remembered. Anything else the person picked or typed is theirs.
-        let isSuggestion = (field.valueKind == .date && FillInKeys.clockDates(bundle: nil).contains { $0.value == value })
-            || keyboardState.lookedValues.contains { $0.value == value } || keyboardState.sharedValues.contains { $0.value == value }
+        let isSuggestion = FillInValues.isSuggestion(value, for: field, looked: keyboardState.lookedValues, shared: keyboardState.sharedValues)
         var suggested = session.suggested ?? []
         if isSuggestion { suggested.insert(field.key) } else { suggested.remove(field.key) }
         session.suggested = suggested

@@ -1,0 +1,231 @@
+//
+//  FillInRules.swift
+//  CutlingKeyboard, CutlingMessages
+//
+//  The rules of a fill-in that the keyboard and the Messages app share, so both run one copy: the session, how the
+//  sentence trims to fit, the finished text, and the values offered for a blank. Each surface draws them its own way
+//  (FillInPanel.swift for the keyboard, CutlingMessages/MessagesFill.swift for Messages).
+//  Full account: docs/fill-ins.md
+//
+//  Copyright (c) 2026 Kenneth Johannes Fang. All rights reserved.
+//
+
+import Foundation
+
+/// One cutling waiting for its blanks. Saved in the App Group, because iOS may tear the keyboard
+/// down while the person types in their own keyboard.
+struct FillSession: Codable, Equatable {
+    var cutlingID: UUID
+    /// The cutling's text in pieces, stamps already dated.
+    var chunks: [Placeholders.Chunk]
+    /// Each blank once, in order.
+    var fields: [Placeholders.Field]
+    var index = 0
+    var values: [String: String] = [:]
+    /// Everything the person typed into the app for these blanks, in order, removed when the text goes in.
+    var typed = ""
+    /// The text before the cursor when the person left to type on their own keyboard.
+    var anchor: String?
+    var smartSpacing: Bool
+    var startedAt = Date()
+    /// Blanks whose value came from a suggestion (the clock's dates): never remembered as a recent value. nil in a session
+    /// saved by an earlier keyboard, which still decodes.
+    var suggested: Set<String>? = nil
+
+    var field: Placeholders.Field? { fields.indices.contains(index) ? fields[index] : nil }
+    var isLast: Bool { index >= fields.count - 1 }
+
+    /// In the App Group so a test seed can clear a session left from an earlier run.
+    static let storeKey = "keyboardFillSession"
+    private static var defaults: UserDefaults? { UserDefaults(suiteName: "group.com.matsuokengo.Cutling") }
+    /// A session older than this is dropped rather than resumed.
+    static let lifetime: TimeInterval = 15 * 60
+
+    static func load() -> FillSession? {
+        guard let data = defaults?.data(forKey: storeKey),
+              let session = try? JSONDecoder().decode(FillSession.self, from: data),
+              Date().timeIntervalSince(session.startedAt) < lifetime
+        else { return nil }
+        return session
+    }
+
+    static func save(_ session: FillSession?) {
+        if let session, let data = try? JSONEncoder().encode(session) {
+            defaults?.set(data, forKey: storeKey)
+        } else {
+            defaults?.removeObject(forKey: storeKey)
+        }
+    }
+
+    /// What was typed after `anchor`, read from the text before the cursor.
+    static func typed(after anchor: String, in context: String) -> String? {
+        if anchor.isEmpty { return context }
+        // The app may hand over only part of the text; a shorter end still finds the spot.
+        for length in stride(from: anchor.count, through: min(anchor.count, 4), by: -4) {
+            let probe = String(anchor.suffix(length))
+            if let range = context.range(of: probe, options: .backwards) {
+                return String(context[range.upperBound...])
+            }
+        }
+        return nil
+    }
+
+    /// The word just before the cursor, allowing one space after it, and the characters it takes up.
+    static func wordTypedFirst(in context: String) -> (word: String, length: Int)? {
+        var text = Substring(context)
+        var length = 0
+        if text.last == " " { text = text.dropLast(); length = 1 }
+        let word = String(text.reversed().prefix { $0.isLetter || $0.isNumber || $0 == "-" || $0 == "'" || $0 == "’" }.reversed())
+        guard !word.isEmpty, word.count <= FillInMemory.maxValueLength else { return nil }
+        return (word, length + word.count)
+    }
+}
+
+/// The sentence of a fill-in as a row shows it: the waiting blank always whole, whole words dropped from the far
+/// end of the longer side when it does not fit.
+enum FillInSentence {
+    /// A word of the sentence, or another blank, kept whole.
+    enum Piece {
+        case word(String)
+        case field(Placeholders.Field)
+        case ellipsis
+    }
+
+    /// One way to show the sentence: some words dropped before and after the blank.
+    struct Trim {
+        var before: [Piece]
+        var after: [Piece]
+    }
+
+    /// Where the waiting blank first appears in the sentence.
+    private static func activeIndex(_ session: FillSession) -> Int? {
+        guard let key = session.field?.key else { return nil }
+        return session.chunks.firstIndex { if case .field(let f) = $0 { return f.key == key }; return false }
+    }
+
+    private static func pieces(_ chunks: ArraySlice<Placeholders.Chunk>) -> [Piece] {
+        var out: [Piece] = []
+        for chunk in chunks {
+            switch chunk {
+            case .text(let run):
+                // Words keep the space after them, so dropping one never glues its neighbours.
+                var word = ""
+                for character in run.replacingOccurrences(of: "\n", with: " ") {
+                    word.append(character)
+                    if character == " " { out.append(.word(word)); word = "" }
+                }
+                if !word.isEmpty { out.append(.word(word)) }
+            case .field(let field): out.append(.field(field))
+            case .cursor: break
+            }
+        }
+        return out
+    }
+
+    /// Every way to show the sentence, from whole to shortest, dropping one word at a time from the far
+    /// end of the longer side; ViewThatFits takes the first that fits the row.
+    static func trims(_ session: FillSession) -> [Trim] {
+        let index = activeIndex(session)
+        let fullBefore = pieces(index.map { session.chunks[..<$0] } ?? session.chunks[...])
+        let fullAfter = pieces(index.map { session.chunks[($0 + 1)...] } ?? [])
+        var before = fullBefore
+        var after = fullAfter
+        var out = [Trim(before: before, after: after)]
+        while !before.isEmpty || !after.isEmpty {
+            if before.count >= after.count, !before.isEmpty { before.removeFirst() } else if !after.isEmpty { after.removeLast() } else { before.removeFirst() }
+            // An ellipsis marks only a side that lost words, and sits right against the last word kept.
+            let cutBefore = before.count < fullBefore.count
+            let cutAfter = after.count < fullAfter.count
+            var shownAfter = after
+            if cutAfter, case .word(let last)? = shownAfter.last {
+                shownAfter[shownAfter.count - 1] = .word(last.trimmingCharacters(in: .whitespaces))
+            }
+            out.append(Trim(before: (cutBefore ? [.ellipsis] : []) + before,
+                            after: shownAfter + (cutAfter ? [.ellipsis] : [])))
+        }
+        return out
+    }
+
+    /// The whole sentence as VoiceOver reads it, values in place.
+    static func spoken(_ session: FillSession) -> String {
+        session.chunks.map { chunk -> String in
+            switch chunk {
+            case .text(let text): return text
+            case .field(let field): return session.values[field.key] ?? field.label
+            case .cursor: return ""
+            }
+        }.joined()
+    }
+}
+
+enum FillInText {
+    /// The finished text, and how many UTF-16 units come after `{cursor}` (nil when there is none).
+    static func render(_ chunks: [Placeholders.Chunk], values: [String: String]) -> (text: String, afterCursor: Int?) {
+        var text = ""
+        var afterCursor: Int?
+        for chunk in chunks {
+            let piece: String
+            switch chunk {
+            case .text(let t): piece = t
+            case .field(let field): piece = values[field.key] ?? field.options.first ?? ""
+            case .cursor:
+                if afterCursor == nil { afterCursor = 0 }
+                continue
+            }
+            text += piece
+            if let after = afterCursor { afterCursor = after + cursorLength(piece) }
+        }
+        return (text, afterCursor)
+    }
+
+    /// The `adjustTextPosition(byCharacterOffset:)` offset that steps back over `text`.
+    static func cursorLength(_ text: String) -> Int { text.utf16.count }
+}
+
+/// A value offered for the waiting blank.
+struct FillInValueChoice: Identifiable {
+    let text: String
+    var chosen = false
+    /// A suggestion's mark, drawn before the value: the calendar for the clock's dates.
+    var mark: String? = nil
+    var id: String { text }
+}
+
+enum FillInValues {
+    /// The clock's dates a Date blank offers: Today, Tomorrow and In a Week.
+    static func clockDates() -> [FillInSuggestion] {
+        FillInSuggestions.clockDates(now: FillInClock.now, locale: .autoupdatingCurrent, timeZone: .autoupdatingCurrent)
+    }
+
+    /// What the waiting blank offers, at most `room` values: a choice's options, or the current value, values found in
+    /// copied text, values Fill a Cutling shared, the clock's dates, the blank's options, then values used before.
+    static func choices(for session: FillSession, room: Int, looked: [FillInCandidate] = [], shared: [FillInSharedValues.Entry] = []) -> [FillInValueChoice] {
+        guard let field = session.field else { return [] }
+        let current = session.values[field.key]
+        if field.options.count > 1 {
+            let chosen = current ?? field.options[0]
+            var out = field.options.map { FillInValueChoice(text: $0, chosen: $0 == chosen) }
+            if let current, !field.options.contains(current) { out.insert(FillInValueChoice(text: current, chosen: true), at: 0) }
+            return out
+        }
+        // A Date blank offers Today, Tomorrow and In a Week first, as the date each types.
+        let clock = field.valueKind == .date && FillInShared.suggestDates ? clockDates() : []
+        let kind = field.valueKind
+        let fromCopied = looked.filter { $0.kind == kind }.map(\.value)
+        let fromShared = shared.filter { $0.kind == kind }.map(\.value)
+        var texts: [String] = []
+        for text in [current].compactMap({ $0 }) + fromCopied + fromShared + clock.map(\.value) + field.options + FillInMemory.recent(for: field) where !texts.contains(text) {
+            texts.append(text)
+        }
+        return texts.prefix(room).map { text in
+            let mark = fromCopied.contains(text) ? "doc.on.clipboard" : fromShared.contains(text) ? "square.and.arrow.up" : clock.contains { $0.value == text } ? "calendar" : nil
+            return FillInValueChoice(text: text, chosen: text == current, mark: mark)
+        }
+    }
+
+    /// Whether `value` for the waiting blank is a suggestion (a clock date, a found or shared value), used but never remembered.
+    static func isSuggestion(_ value: String, for field: Placeholders.Field, looked: [FillInCandidate] = [], shared: [FillInSharedValues.Entry] = []) -> Bool {
+        (field.valueKind == .date && clockDates().contains { $0.value == value })
+            || looked.contains { $0.value == value } || shared.contains { $0.value == value }
+    }
+}

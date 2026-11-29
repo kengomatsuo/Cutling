@@ -1,0 +1,2 @@
+Saved excerpt (Chrome get_page_text, 2026-11-29) https://developer.apple.com/forums/thread/115259 (Apr 2019 - Jan 2025)
+- Action extension killed: "EXC_RESOURCE RESOURCE_TYPE_MEMORY (limit=120 MB, unused=0x0)" decoding a >8 MB photo (not an iMessage extension). Shows extension limits are ~120 MB for that extension point; no iMessage-specific number found.

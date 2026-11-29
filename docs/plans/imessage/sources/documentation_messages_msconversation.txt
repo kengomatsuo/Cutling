@@ -1,0 +1,9 @@
+An object that represents a conversation in the Messages app.
+
+The `MSConversation` class represents a conversation in the Messages app. Use conversation objects to access information about the currently selected message or the conversation participants, or to send text, stickers, attachments, or message objects.
+
+
+## Accessing the Selected Message ['selectedMessage']
+## Accessing Participants ['localParticipantIdentifier', 'remoteParticipantIdentifiers']
+## Inserting Content into the Input Field ['insertAttachment(_:withAlternateFilename:completionHandler:)', 'insert(_:completionHandler:)', 'insert(_:completionHandler:)', 'insertText(_:completionHandler:)']
+## Directly Sending a Message ['sendAttachment(_:withAlternateFilename:completionHandler:)', 'send(_:completionHandler:)', 'send(_:completionHandler:)', 'sendText(_:completionHandler:)']

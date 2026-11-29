@@ -1,0 +1,2 @@
+Saved excerpt (Chrome get_page_text, 2026-11-29) https://developer.apple.com/forums/thread/775137 (Feb 2025)
+- Messages-extension console error "Using kCFPreferencesAnyUser with a container is only allowed for System Containers, detaching from cfprefsd" while using UserDefaults(suiteName:) with an App Group. Apple DTS: "pretty sure that is a noise that can be ignored" (see On Log Noise); asks for a minimal project if UserDefaults+App Group truly fails. (The thread then drifts into Message Filter extensions, a different extension point.)

@@ -1,0 +1,4 @@
+Presentation styles that describe your iMessage app’s appearance.
+
+## Presentation Styles ['MSMessagesAppPresentationStyle.compact', 'MSMessagesAppPresentationStyle.expanded', 'MSMessagesAppPresentationStyle.transcript']
+## Initializers ['init(rawValue:)']

@@ -1,0 +1,71 @@
+/* Cutling's own surface in Messages. Every size and colour is a variable written from spec.json by product.js;
+   check.mjs fails on any other number or colour in this file. */
+.sym { display: inline-block; flex: none; background: currentColor; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+
+.cv { position: absolute; inset: 0; display: flex; flex-direction: column; gap: var(--layout-gap); padding: var(--layout-topInset) var(--layout-side) 0; color: var(--c-label); overflow: hidden; }
+
+/* Row A: the scope and Search, or the search field and Close, or Cancel, the sentence and Next or Insert. */
+.rowa { position: relative; flex: none; height: var(--layout-rowA); display: flex; align-items: center; gap: var(--layout-gap); }
+.scope { flex: 1; min-width: 0; height: 100%; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: var(--scope-inset); border-radius: var(--layout-rowA); background: var(--c-control); font-size: var(--scope-font); font-weight: var(--scope-weight); }
+.scope span { display: grid; place-items: center; border-radius: var(--layout-rowA); }
+.scope span.on { background: var(--c-thumb); box-shadow: 0 1px 2px var(--c-thumbShadow); font-weight: var(--scope-onWeight); }
+.circ { flex: none; width: var(--circle-size); height: var(--circle-size); border-radius: 50%; background: var(--c-control); display: grid; place-items: center; }
+.circ .sym { width: var(--circle-glyph); height: var(--circle-glyph); }
+.circ.go { background: var(--c-green); color: var(--c-onGreen); }
+.sfield { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: var(--search-gap); padding: 0 var(--search-padX); border-radius: var(--layout-rowA); background: var(--c-control); font-size: var(--search-font); color: var(--c-previewInk); white-space: nowrap; }
+.sfield .sym { width: var(--search-icon); height: var(--search-icon); }
+.sfield .typed { color: var(--c-label); }
+.sfield .caret { width: var(--search-caretW); height: var(--search-caretH); background: var(--c-green); margin-left: calc(0px - var(--search-gap) + 1px); }
+.sfield .clear { margin-left: auto; width: var(--search-clear); height: var(--search-clear); }
+
+/* The grid. */
+.grid { display: grid; grid-template-columns: repeat(var(--tile-columns), 1fr); gap: var(--tile-gap); align-content: start; }
+.grid.images { grid-template-columns: repeat(var(--image-columns), 1fr); gap: var(--image-gap); }
+.tile { position: relative; min-width: 0; height: var(--tile-h); padding: var(--tile-pad); border-radius: var(--tile-radius); background: var(--c-tile); overflow: hidden; }
+.tile .hd { display: flex; align-items: center; gap: var(--tile-iconGap); font-size: var(--tile-name); line-height: var(--tile-nameLine); font-weight: var(--tile-nameWeight); }
+.tile .hd .sym { width: var(--tile-icon); height: var(--tile-icon); }
+.tile .hd span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile .hd .pin { margin-left: auto; width: var(--tile-pin); height: var(--tile-pin); color: var(--c-secondary); }
+.tile .pv { margin-top: var(--tile-rowGap); font-size: var(--tile-preview); line-height: var(--tile-previewLine); font-weight: var(--tile-previewWeight); color: var(--c-previewInk); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--tile-previewLines); overflow: hidden; }
+.pillx { padding: 0 var(--tile-pillPadX); border-radius: var(--tile-pillRadius); background: var(--c-pill); color: var(--c-greenText); }
+.tile.pic { display: flex; gap: var(--image-thumbGap); }
+.tile.pic .th { position: relative; flex: none; width: var(--image-thumb); height: var(--image-thumb); border-radius: var(--image-thumbRadius); background: var(--c-placeholder); overflow: hidden; }
+.tile.pic .tx { flex: 1; min-width: 0; }
+.tile.pic img, .sq img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sq { position: relative; min-width: 0; aspect-ratio: 1; border-radius: var(--image-radius); background: var(--c-placeholder); overflow: hidden; }
+.sq .ph, .tile.pic .ph { position: absolute; inset: 0; display: grid; place-items: center; color: var(--c-secondary); }
+.sq .ph .sym, .tile.pic .ph .sym { width: var(--image-placeholderIcon); height: var(--image-placeholderIcon); }
+.badge { position: absolute; left: var(--image-badgeInset); bottom: var(--image-badgeInset); height: var(--image-badgeH); padding: 0 var(--image-badgePadX); border-radius: var(--image-badgeRadius); background: var(--c-badge); color: var(--c-onBadge); font-size: var(--image-badgeFont); font-weight: var(--image-badgeWeight); display: grid; place-items: center; }
+.blocked { opacity: var(--tile-blockedOpacity); }
+.pressed::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--c-press); }
+
+/* The Inserted mark. */
+.veil { position: absolute; inset: 0; border-radius: inherit; background: var(--c-veil); -webkit-backdrop-filter: blur(var(--mark-blur)); backdrop-filter: blur(var(--mark-blur)); display: flex; align-items: center; justify-content: center; gap: var(--mark-gap); font-size: var(--mark-font); font-weight: var(--mark-weight); color: var(--c-label); }
+.veil .sym { width: var(--mark-icon); height: var(--mark-icon); }
+.veil.only .sym { width: var(--mark-iconOnly); height: var(--mark-iconOnly); }
+
+/* A toast over row A. */
+.toast { position: absolute; inset: 0; border-radius: var(--layout-rowA); background: var(--c-toast); display: flex; align-items: center; justify-content: center; gap: var(--toast-gap); padding: 0 var(--toast-padX); font-size: var(--toast-font); font-weight: var(--toast-weight); white-space: nowrap; }
+.toast .sym { width: var(--toast-icon); height: var(--toast-icon); }
+
+/* A fill-in. */
+.bar { flex: 1; min-width: 0; padding: 0 var(--fill-barPadX); text-align: center; font-size: var(--fill-barFont); font-weight: var(--fill-barWeight); white-space: nowrap; overflow: hidden; }
+.bar .blank { color: var(--c-previewInk); text-decoration: underline; text-decoration-thickness: var(--fill-idleUnderline); text-underline-offset: var(--fill-underlineDrop); text-decoration-color: var(--c-tertiary); }
+.bar .blank.now { color: var(--c-greenText); text-decoration-thickness: var(--fill-underline); text-decoration-color: var(--c-green); }
+.ffield { flex: none; height: var(--fill-fieldH); display: flex; align-items: center; padding: 0 var(--fill-fieldPadX); border-radius: var(--tile-radius); background: var(--c-tile); font-size: var(--fill-fieldFont); font-weight: var(--fill-fieldWeight); color: var(--c-previewInk); }
+.ffield .typed { color: var(--c-label); }
+.ffield .caret { width: var(--fill-caretW); height: var(--fill-caretH); background: var(--c-green); margin-right: 1px; }
+.ffield .end { margin-left: auto; width: var(--fill-fieldIcon); height: var(--fill-fieldIcon); color: var(--c-secondary); }
+.values { display: grid; grid-template-columns: repeat(var(--fill-valueCols), 1fr); gap: var(--tile-gap); }
+.vkey { position: relative; min-width: 0; height: var(--fill-valueH); display: flex; align-items: center; justify-content: center; gap: var(--fill-valueGap); padding: 0 var(--fill-valuePadX); border-radius: var(--tile-radius); background: var(--c-tile); font-size: var(--fill-valueFont); font-weight: var(--fill-valueWeight); overflow: hidden; }
+.vkey span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vkey .sym { width: var(--fill-markIcon); height: var(--fill-markIcon); color: var(--c-greenText); }
+.vkey .sym.sec { color: var(--c-secondary); }
+
+/* Nothing saved yet, and nothing found. */
+.emptyv { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.emptyv .sym { width: var(--empty-icon); height: var(--empty-icon); color: var(--c-secondary); }
+.emptyv .t { margin-top: var(--empty-gap); font-size: var(--empty-title); line-height: var(--empty-titleLine); font-weight: var(--empty-titleWeight); }
+.emptyv .s { font-size: var(--empty-sub); line-height: var(--empty-subLine); color: var(--c-previewInk); }
+.emptyv .btn { margin-top: var(--empty-buttonGap); height: var(--empty-buttonH); padding: 0 var(--empty-buttonPadX); border-radius: var(--empty-buttonH); background: var(--c-green); color: var(--c-onGreen); font-size: var(--empty-buttonFont); font-weight: var(--empty-buttonWeight); display: grid; place-items: center; }
+.emptyv.top { justify-content: flex-start; padding-top: var(--empty-title); }

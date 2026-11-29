@@ -14,6 +14,7 @@ import Foundation
 
 #if DEBUG
 #if os(iOS)
+import ImageIO
 import UIKit
 #endif
 
@@ -223,7 +224,18 @@ extension CutlingStore {
         }
         #endif
         seeded.append(Cutling(name: copy.thanks.name, value: copy.thanks.value, icon: "sparkles", sortOrder: seeded.count, color: "pink"))
-        cutlings = seeded
+        #if os(iOS)
+        // `-MESSAGES_TEST`: an animated picture too, for the Messages app's GIF badge and its insert (MessagesAppUITests).
+        if ProcessInfo.processInfo.arguments.contains("-MESSAGES_TEST") {
+            let gifID = UUID()
+            if let filename = Self.celebrationGIF().flatMap({ saveImageData($0, for: gifID) }) {
+                seeded.append(Cutling(id: gifID, name: "Yay", value: "", icon: "photo", kind: .image, imageFilename: filename,
+                                      sortOrder: seeded.count, color: "purple"))
+            }
+        }
+        #endif
+        // `-MESSAGES_EMPTY`: nothing saved, for the Messages app's empty state.
+        cutlings = ProcessInfo.processInfo.arguments.contains("-MESSAGES_EMPTY") ? [] : seeded
         save()
         let group = UserDefaults(suiteName: "group.com.matsuokengo.Cutling")
         group?.set([Placeholders.Field.key(copy.blank): copy.names], forKey: FillInMemory.defaultsKey)
@@ -327,6 +339,33 @@ extension CutlingStore {
             context.fill(CGRect(x: 60, y: 378, width: 800, height: 3))
         }
         return image.pngData()
+    }
+    #endif
+
+    #if os(iOS)
+    /// A small looping GIF: "Yay!" on a background that shifts through Cutling's purples, eight frames.
+    static func celebrationGIF() -> Data? {
+        let data = NSMutableData()
+        guard let destination = CGImageDestinationCreateWithData(data, "com.compuserve.gif" as CFString, 8, nil) else { return nil }
+        CGImageDestinationSetProperties(destination, [kCGImagePropertyGIFDictionary: [kCGImagePropertyGIFLoopCount: 0]] as CFDictionary)
+        let size = CGSize(width: 320, height: 320)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        for frame in 0..<8 {
+            let image = UIGraphicsImageRenderer(size: size, format: format).image { context in
+                UIColor(hue: 0.78 + CGFloat(frame) * 0.02, saturation: 0.7, brightness: 0.85, alpha: 1).setFill()
+                context.fill(CGRect(origin: .zero, size: size))
+                let attributes: [NSAttributedString.Key: Any] = [
+                    .font: UIFont.systemFont(ofSize: 84 + CGFloat(frame % 4) * 6, weight: .black), .foregroundColor: UIColor.white,
+                ]
+                let text = "Yay!" as NSString
+                let measured = text.size(withAttributes: attributes)
+                text.draw(at: CGPoint(x: (size.width - measured.width) / 2, y: (size.height - measured.height) / 2), withAttributes: attributes)
+            }
+            guard let cgImage = image.cgImage else { return nil }
+            CGImageDestinationAddImage(destination, cgImage, [kCGImagePropertyGIFDictionary: [kCGImagePropertyGIFDelayTime: 0.12]] as CFDictionary)
+        }
+        return CGImageDestinationFinalize(destination) ? data as Data : nil
     }
     #endif
 

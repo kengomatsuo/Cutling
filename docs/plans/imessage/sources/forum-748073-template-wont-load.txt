@@ -1,0 +1,2 @@
+Saved excerpt (Chrome get_page_text, 2026-11-29) https://developer.apple.com/forums/thread/748073 (Mar-Aug 2024, Xcode 15.3)
+- Messages template builds but does not load. Workaround: create a new scheme for the base (container) app, build and run it once (shows an error dialog, does nothing), then the extension scheme runs. Another poster: extension changes are not propagated unless the main app target is rerun. Another: downgrade to Xcode 15.0 works. An Apple Frameworks Engineer replied in July 2024 (text not shown).

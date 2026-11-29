@@ -1,0 +1,2 @@
+Saved excerpt (Chrome get_page_text, 2026-11-29) https://developer.apple.com/forums/thread/797781 (Aug 2025, Xcode 16.4, iOS 18.6 sim)
+- Sticker pack extension not in the sim's Messages; "Application ... is unknown to FrontBoard". Run log shows param_runnable_productType = com.apple.product-type.application.messages (a standalone Messages app/sticker product type). One DTS reply (text not shown).
