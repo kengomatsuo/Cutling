@@ -1,0 +1,2257 @@
+{
+ "units": "SF Symbols template units: the symbol typeset at 100 pt, cap height 70.459",
+ "measuredFromApple": {
+  "stroke": {
+   "Ultralight": 2.38,
+   "Thin": 3.62,
+   "Light": 6,
+   "Regular": 7.88,
+   "Medium": 9.5,
+   "Semibold": 10.88,
+   "Bold": 12.62,
+   "Heavy": 15.12,
+   "Black": 17.38
+  },
+  "gap": {
+   "Ultralight": 3.5,
+   "Thin": 4.17,
+   "Light": 5.5,
+   "Regular": 6.5,
+   "Medium": 6.95,
+   "Semibold": 7.3,
+   "Bold": 7.75,
+   "Heavy": 8.4,
+   "Black": 9.03
+  },
+  "badge": {
+   "d": [
+    46.5,
+    47.2,
+    48.7,
+    49.5,
+    50.3,
+    50.7,
+    51.5,
+    52.3,
+    53.2
+   ],
+   "plus": [
+    30.2,
+    30.3,
+    30.7,
+    31,
+    31.8,
+    32.3,
+    33.2,
+    34.2,
+    35.3
+   ],
+   "arm": [
+    6.8,
+    7.3,
+    8.5,
+    9.3,
+    10.2,
+    10.7,
+    11.3,
+    12.3,
+    13.2
+   ]
+  },
+  "scale": {
+   "S": {
+    "size": 0.8,
+    "stroke": 0.9,
+    "margin": 9.9
+   },
+   "M": {
+    "size": 1,
+    "stroke": 1,
+    "margin": 12.5
+   },
+   "L": {
+    "size": 1.27,
+    "stroke": 1.094,
+    "margin": 16
+   }
+  }
+ },
+ "tag": {
+  "w": 52,
+  "h": 88,
+  "r": 12.2
+ },
+ "fan": {
+  "front": 50,
+  "step": 20,
+  "count": 3
+ },
+ "symbols": {
+  "cutling": {
+   "Ultralight-S": {
+    "stroke": 2.142,
+    "gap": 3.15,
+    "tag": {
+     "w": 44.428,
+     "h": 73.704,
+     "r": 10.992,
+     "pinBelowTop": 10.028
+    },
+    "dot": 4.32,
+    "hole": 6.305,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": false,
+    "ink": [
+     78.161,
+     83.795
+    ],
+    "margin": 9.9,
+    "advance": 97.961,
+    "layers": 3
+   },
+   "Thin-S": {
+    "stroke": 3.258,
+    "gap": 3.753,
+    "tag": {
+     "w": 45.39,
+     "h": 74.558,
+     "r": 11.514,
+     "pinBelowTop": 11.266
+    },
+    "dot": 4.554,
+    "hole": 6.271,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": false,
+    "ink": [
+     78.115,
+     84.369
+    ],
+    "margin": 9.9,
+    "advance": 97.915,
+    "layers": 3
+   },
+   "Light-S": {
+    "stroke": 5.4,
+    "gap": 4.95,
+    "tag": {
+     "w": 47.235,
+     "h": 76.197,
+     "r": 12.515,
+     "pinBelowTop": 13.644
+    },
+    "dot": 5.004,
+    "hole": 6.206,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": false,
+    "ink": [
+     78.5,
+     85.469
+    ],
+    "margin": 9.9,
+    "advance": 98.3,
+    "layers": 3
+   },
+   "Regular-S": {
+    "stroke": 7.092,
+    "gap": 5.85,
+    "tag": {
+     "w": 48.692,
+     "h": 77.492,
+     "r": 13.306,
+     "pinBelowTop": 15.522
+    },
+    "dot": 5.359,
+    "hole": 6.155,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": false,
+    "ink": [
+     79.782,
+     86.338
+    ],
+    "margin": 9.9,
+    "advance": 99.582,
+    "layers": 3
+   },
+   "Medium-S": {
+    "stroke": 8.55,
+    "gap": 6.255,
+    "tag": {
+     "w": 49.948,
+     "h": 78.608,
+     "r": 13.988,
+     "pinBelowTop": 17.141
+    },
+    "dot": 5.665,
+    "hole": 6.111,
+    "angles": [
+     50,
+     29.32,
+     8.64
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     80.886,
+     87.011
+    ],
+    "margin": 9.9,
+    "advance": 100.686,
+    "layers": 3
+   },
+   "Semibold-S": {
+    "stroke": 9.792,
+    "gap": 6.57,
+    "tag": {
+     "w": 51.018,
+     "h": 79.558,
+     "r": 14.568,
+     "pinBelowTop": 18.519
+    },
+    "dot": 5.926,
+    "hole": 6.073,
+    "angles": [
+     50,
+     28.74,
+     7.48
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     81.828,
+     87.559
+    ],
+    "margin": 9.9,
+    "advance": 101.628,
+    "layers": 3
+   },
+   "Bold-S": {
+    "stroke": 11.358,
+    "gap": 6.975,
+    "tag": {
+     "w": 52.366,
+     "h": 80.757,
+     "r": 15.3,
+     "pinBelowTop": 20.257
+    },
+    "dot": 6.255,
+    "hole": 6.025,
+    "angles": [
+     50,
+     28.01,
+     6.02
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     83.014,
+     88.217
+    ],
+    "margin": 9.9,
+    "advance": 102.814,
+    "layers": 3
+   },
+   "Heavy-S": {
+    "stroke": 13.608,
+    "gap": 7.56,
+    "tag": {
+     "w": 54.304,
+     "h": 82.479,
+     "r": 16.352,
+     "pinBelowTop": 22.755
+    },
+    "dot": 6.728,
+    "hole": 5.957,
+    "angles": [
+     50,
+     26.96,
+     3.92
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     84.719,
+     89.103
+    ],
+    "margin": 9.9,
+    "advance": 104.519,
+    "layers": 3
+   },
+   "Black-S": {
+    "stroke": 15.642,
+    "gap": 8.127,
+    "tag": {
+     "w": 56.056,
+     "h": 84.036,
+     "r": 17.303,
+     "pinBelowTop": 25.013
+    },
+    "dot": 7.155,
+    "hole": 5.896,
+    "angles": [
+     50,
+     26.01,
+     2.02
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     86.26,
+     89.98
+    ],
+    "margin": 9.9,
+    "advance": 106.06,
+    "layers": 3
+   },
+   "Ultralight-M": {
+    "stroke": 2.38,
+    "gap": 3.5,
+    "tag": {
+     "w": 55.238,
+     "h": 91.832,
+     "r": 13.591,
+     "pinBelowTop": 11.142
+    },
+    "dot": 4.8,
+    "hole": 6.929,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": false,
+    "ink": [
+     98.586,
+     104.872
+    ],
+    "margin": 12.5,
+    "advance": 123.586,
+    "layers": 3
+   },
+   "Thin-M": {
+    "stroke": 3.62,
+    "gap": 4.17,
+    "tag": {
+     "w": 56.285,
+     "h": 92.745,
+     "r": 14.166,
+     "pinBelowTop": 12.518
+    },
+    "dot": 5.06,
+    "hole": 6.891,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": false,
+    "ink": [
+     98.492,
+     105.466
+    ],
+    "margin": 12.5,
+    "advance": 123.492,
+    "layers": 3
+   },
+   "Light-M": {
+    "stroke": 6,
+    "gap": 5.5,
+    "tag": {
+     "w": 58.293,
+     "h": 94.496,
+     "r": 15.269,
+     "pinBelowTop": 15.16
+    },
+    "dot": 5.56,
+    "hole": 6.82,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": false,
+    "ink": [
+     98.287,
+     106.605
+    ],
+    "margin": 12.5,
+    "advance": 123.287,
+    "layers": 3
+   },
+   "Regular-M": {
+    "stroke": 7.88,
+    "gap": 6.5,
+    "tag": {
+     "w": 59.88,
+     "h": 95.88,
+     "r": 16.14,
+     "pinBelowTop": 17.247
+    },
+    "dot": 5.955,
+    "hole": 6.764,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": false,
+    "ink": [
+     98.742,
+     107.506
+    ],
+    "margin": 12.5,
+    "advance": 123.742,
+    "layers": 3
+   },
+   "Medium-M": {
+    "stroke": 9.5,
+    "gap": 6.95,
+    "tag": {
+     "w": 61.247,
+     "h": 97.072,
+     "r": 16.891,
+     "pinBelowTop": 19.045
+    },
+    "dot": 6.295,
+    "hole": 6.715,
+    "angles": [
+     50,
+     29.32,
+     8.64
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     99.92,
+     108.194
+    ],
+    "margin": 12.5,
+    "advance": 124.92,
+    "layers": 3
+   },
+   "Semibold-M": {
+    "stroke": 10.88,
+    "gap": 7.3,
+    "tag": {
+     "w": 62.412,
+     "h": 98.088,
+     "r": 17.53,
+     "pinBelowTop": 20.577
+    },
+    "dot": 6.585,
+    "hole": 6.674,
+    "angles": [
+     50,
+     28.74,
+     7.48
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     100.925,
+     108.748
+    ],
+    "margin": 12.5,
+    "advance": 125.925,
+    "layers": 3
+   },
+   "Bold-M": {
+    "stroke": 12.62,
+    "gap": 7.75,
+    "tag": {
+     "w": 63.881,
+     "h": 99.369,
+     "r": 18.337,
+     "pinBelowTop": 22.508
+    },
+    "dot": 6.95,
+    "hole": 6.621,
+    "angles": [
+     50,
+     28.01,
+     6.02
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     102.19,
+     109.406
+    ],
+    "margin": 12.5,
+    "advance": 127.19,
+    "layers": 3
+   },
+   "Heavy-M": {
+    "stroke": 15.12,
+    "gap": 8.4,
+    "tag": {
+     "w": 65.991,
+     "h": 101.209,
+     "r": 19.495,
+     "pinBelowTop": 25.283
+    },
+    "dot": 7.475,
+    "hole": 6.546,
+    "angles": [
+     50,
+     26.96,
+     3.92
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     104.009,
+     110.276
+    ],
+    "margin": 12.5,
+    "advance": 129.009,
+    "layers": 3
+   },
+   "Black-M": {
+    "stroke": 17.38,
+    "gap": 9.03,
+    "tag": {
+     "w": 67.898,
+     "h": 102.872,
+     "r": 20.542,
+     "pinBelowTop": 27.792
+    },
+    "dot": 7.95,
+    "hole": 6.479,
+    "angles": [
+     50,
+     26.01,
+     2.02
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     105.653,
+     110.992
+    ],
+    "margin": 12.5,
+    "advance": 130.653,
+    "layers": 3
+   },
+   "Ultralight-L": {
+    "stroke": 2.604,
+    "gap": 3.829,
+    "tag": {
+     "w": 69.733,
+     "h": 116.208,
+     "r": 17.052,
+     "pinBelowTop": 12.189
+    },
+    "dot": 5.251,
+    "hole": 7.77,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": false,
+    "ink": [
+     126.452,
+     133.367
+    ],
+    "margin": 16,
+    "advance": 158.452,
+    "layers": 3
+   },
+   "Thin-L": {
+    "stroke": 3.96,
+    "gap": 4.562,
+    "tag": {
+     "w": 70.844,
+     "h": 117.149,
+     "r": 17.672,
+     "pinBelowTop": 13.695
+    },
+    "dot": 5.536,
+    "hole": 7.729,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": false,
+    "ink": [
+     126.278,
+     133.949
+    ],
+    "margin": 16,
+    "advance": 158.278,
+    "layers": 3
+   },
+   "Light-L": {
+    "stroke": 6.564,
+    "gap": 6.017,
+    "tag": {
+     "w": 72.976,
+     "h": 118.954,
+     "r": 18.863,
+     "pinBelowTop": 16.585
+    },
+    "dot": 6.083,
+    "hole": 7.649,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": false,
+    "ink": [
+     125.923,
+     135.065
+    ],
+    "margin": 16,
+    "advance": 157.923,
+    "layers": 3
+   },
+   "Regular-L": {
+    "stroke": 8.621,
+    "gap": 7.111,
+    "tag": {
+     "w": 74.661,
+     "h": 120.381,
+     "r": 19.804,
+     "pinBelowTop": 18.868
+    },
+    "dot": 6.515,
+    "hole": 7.585,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": false,
+    "ink": [
+     125.673,
+     135.947
+    ],
+    "margin": 16,
+    "advance": 157.673,
+    "layers": 3
+   },
+   "Medium-L": {
+    "stroke": 10.393,
+    "gap": 7.603,
+    "tag": {
+     "w": 76.112,
+     "h": 121.61,
+     "r": 20.615,
+     "pinBelowTop": 20.835
+    },
+    "dot": 6.887,
+    "hole": 7.531,
+    "angles": [
+     50,
+     29.32,
+     8.64
+    ],
+    "backTagsSolid": false,
+    "ink": [
+     126.579,
+     136.606
+    ],
+    "margin": 16,
+    "advance": 158.579,
+    "layers": 3
+   },
+   "Semibold-L": {
+    "stroke": 11.903,
+    "gap": 7.986,
+    "tag": {
+     "w": 77.348,
+     "h": 122.657,
+     "r": 21.306,
+     "pinBelowTop": 22.511
+    },
+    "dot": 7.204,
+    "hole": 7.484,
+    "angles": [
+     50,
+     28.74,
+     7.48
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     127.398,
+     137.124
+    ],
+    "margin": 16,
+    "advance": 159.398,
+    "layers": 3
+   },
+   "Bold-L": {
+    "stroke": 13.806,
+    "gap": 8.479,
+    "tag": {
+     "w": 78.907,
+     "h": 123.977,
+     "r": 22.177,
+     "pinBelowTop": 24.624
+    },
+    "dot": 7.604,
+    "hole": 7.426,
+    "angles": [
+     50,
+     28.01,
+     6.02
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     128.46,
+     137.726
+    ],
+    "margin": 16,
+    "advance": 160.46,
+    "layers": 3
+   },
+   "Heavy-L": {
+    "stroke": 16.541,
+    "gap": 9.19,
+    "tag": {
+     "w": 81.147,
+     "h": 125.874,
+     "r": 23.428,
+     "pinBelowTop": 27.66
+    },
+    "dot": 8.178,
+    "hole": 7.342,
+    "angles": [
+     50,
+     26.96,
+     3.92
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     130.047,
+     138.495
+    ],
+    "margin": 16,
+    "advance": 162.047,
+    "layers": 3
+   },
+   "Black-L": {
+    "stroke": 19.014,
+    "gap": 9.879,
+    "tag": {
+     "w": 83.172,
+     "h": 127.589,
+     "r": 24.559,
+     "pinBelowTop": 30.404
+    },
+    "dot": 8.697,
+    "hole": 7.266,
+    "angles": [
+     50,
+     26.01,
+     2.02
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     131.531,
+     139.1
+    ],
+    "margin": 16,
+    "advance": 163.531,
+    "layers": 3
+   }
+  },
+  "cutling.fill": {
+   "Ultralight-S": {
+    "stroke": 2.142,
+    "gap": 3.15,
+    "tag": {
+     "w": 44.428,
+     "h": 73.704,
+     "r": 10.992,
+     "pinBelowTop": 10.028
+    },
+    "dot": 4.32,
+    "hole": 6.305,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     78.161,
+     83.795
+    ],
+    "margin": 9.9,
+    "advance": 97.961,
+    "layers": 3
+   },
+   "Thin-S": {
+    "stroke": 3.258,
+    "gap": 3.753,
+    "tag": {
+     "w": 45.39,
+     "h": 74.558,
+     "r": 11.514,
+     "pinBelowTop": 11.266
+    },
+    "dot": 4.554,
+    "hole": 6.271,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     78.115,
+     84.369
+    ],
+    "margin": 9.9,
+    "advance": 97.915,
+    "layers": 3
+   },
+   "Light-S": {
+    "stroke": 5.4,
+    "gap": 4.95,
+    "tag": {
+     "w": 47.235,
+     "h": 76.197,
+     "r": 12.515,
+     "pinBelowTop": 13.644
+    },
+    "dot": 5.004,
+    "hole": 6.206,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     78.5,
+     85.469
+    ],
+    "margin": 9.9,
+    "advance": 98.3,
+    "layers": 3
+   },
+   "Regular-S": {
+    "stroke": 7.092,
+    "gap": 5.85,
+    "tag": {
+     "w": 48.692,
+     "h": 77.492,
+     "r": 13.306,
+     "pinBelowTop": 15.522
+    },
+    "dot": 5.359,
+    "hole": 6.155,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     79.782,
+     86.338
+    ],
+    "margin": 9.9,
+    "advance": 99.582,
+    "layers": 3
+   },
+   "Medium-S": {
+    "stroke": 8.55,
+    "gap": 6.255,
+    "tag": {
+     "w": 49.948,
+     "h": 78.608,
+     "r": 13.988,
+     "pinBelowTop": 17.141
+    },
+    "dot": 5.665,
+    "hole": 6.111,
+    "angles": [
+     50,
+     29.32,
+     8.64
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     80.886,
+     87.011
+    ],
+    "margin": 9.9,
+    "advance": 100.686,
+    "layers": 3
+   },
+   "Semibold-S": {
+    "stroke": 9.792,
+    "gap": 6.57,
+    "tag": {
+     "w": 51.018,
+     "h": 79.558,
+     "r": 14.568,
+     "pinBelowTop": 18.519
+    },
+    "dot": 5.926,
+    "hole": 6.073,
+    "angles": [
+     50,
+     28.74,
+     7.48
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     81.828,
+     87.559
+    ],
+    "margin": 9.9,
+    "advance": 101.628,
+    "layers": 3
+   },
+   "Bold-S": {
+    "stroke": 11.358,
+    "gap": 6.975,
+    "tag": {
+     "w": 52.366,
+     "h": 80.757,
+     "r": 15.3,
+     "pinBelowTop": 20.257
+    },
+    "dot": 6.255,
+    "hole": 6.025,
+    "angles": [
+     50,
+     28.01,
+     6.02
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     83.014,
+     88.217
+    ],
+    "margin": 9.9,
+    "advance": 102.814,
+    "layers": 3
+   },
+   "Heavy-S": {
+    "stroke": 13.608,
+    "gap": 7.56,
+    "tag": {
+     "w": 54.304,
+     "h": 82.479,
+     "r": 16.352,
+     "pinBelowTop": 22.755
+    },
+    "dot": 6.728,
+    "hole": 5.957,
+    "angles": [
+     50,
+     26.96,
+     3.92
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     84.719,
+     89.103
+    ],
+    "margin": 9.9,
+    "advance": 104.519,
+    "layers": 3
+   },
+   "Black-S": {
+    "stroke": 15.642,
+    "gap": 8.127,
+    "tag": {
+     "w": 56.056,
+     "h": 84.036,
+     "r": 17.303,
+     "pinBelowTop": 25.013
+    },
+    "dot": 7.155,
+    "hole": 5.896,
+    "angles": [
+     50,
+     26.01,
+     2.02
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     86.26,
+     89.98
+    ],
+    "margin": 9.9,
+    "advance": 106.06,
+    "layers": 3
+   },
+   "Ultralight-M": {
+    "stroke": 2.38,
+    "gap": 3.5,
+    "tag": {
+     "w": 55.238,
+     "h": 91.832,
+     "r": 13.591,
+     "pinBelowTop": 11.142
+    },
+    "dot": 4.8,
+    "hole": 6.929,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     98.586,
+     104.872
+    ],
+    "margin": 12.5,
+    "advance": 123.586,
+    "layers": 3
+   },
+   "Thin-M": {
+    "stroke": 3.62,
+    "gap": 4.17,
+    "tag": {
+     "w": 56.285,
+     "h": 92.745,
+     "r": 14.166,
+     "pinBelowTop": 12.518
+    },
+    "dot": 5.06,
+    "hole": 6.891,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     98.492,
+     105.466
+    ],
+    "margin": 12.5,
+    "advance": 123.492,
+    "layers": 3
+   },
+   "Light-M": {
+    "stroke": 6,
+    "gap": 5.5,
+    "tag": {
+     "w": 58.293,
+     "h": 94.496,
+     "r": 15.269,
+     "pinBelowTop": 15.16
+    },
+    "dot": 5.56,
+    "hole": 6.82,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     98.287,
+     106.605
+    ],
+    "margin": 12.5,
+    "advance": 123.287,
+    "layers": 3
+   },
+   "Regular-M": {
+    "stroke": 7.88,
+    "gap": 6.5,
+    "tag": {
+     "w": 59.88,
+     "h": 95.88,
+     "r": 16.14,
+     "pinBelowTop": 17.247
+    },
+    "dot": 5.955,
+    "hole": 6.764,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     98.742,
+     107.506
+    ],
+    "margin": 12.5,
+    "advance": 123.742,
+    "layers": 3
+   },
+   "Medium-M": {
+    "stroke": 9.5,
+    "gap": 6.95,
+    "tag": {
+     "w": 61.247,
+     "h": 97.072,
+     "r": 16.891,
+     "pinBelowTop": 19.045
+    },
+    "dot": 6.295,
+    "hole": 6.715,
+    "angles": [
+     50,
+     29.32,
+     8.64
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     99.92,
+     108.194
+    ],
+    "margin": 12.5,
+    "advance": 124.92,
+    "layers": 3
+   },
+   "Semibold-M": {
+    "stroke": 10.88,
+    "gap": 7.3,
+    "tag": {
+     "w": 62.412,
+     "h": 98.088,
+     "r": 17.53,
+     "pinBelowTop": 20.577
+    },
+    "dot": 6.585,
+    "hole": 6.674,
+    "angles": [
+     50,
+     28.74,
+     7.48
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     100.925,
+     108.748
+    ],
+    "margin": 12.5,
+    "advance": 125.925,
+    "layers": 3
+   },
+   "Bold-M": {
+    "stroke": 12.62,
+    "gap": 7.75,
+    "tag": {
+     "w": 63.881,
+     "h": 99.369,
+     "r": 18.337,
+     "pinBelowTop": 22.508
+    },
+    "dot": 6.95,
+    "hole": 6.621,
+    "angles": [
+     50,
+     28.01,
+     6.02
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     102.19,
+     109.406
+    ],
+    "margin": 12.5,
+    "advance": 127.19,
+    "layers": 3
+   },
+   "Heavy-M": {
+    "stroke": 15.12,
+    "gap": 8.4,
+    "tag": {
+     "w": 65.991,
+     "h": 101.209,
+     "r": 19.495,
+     "pinBelowTop": 25.283
+    },
+    "dot": 7.475,
+    "hole": 6.546,
+    "angles": [
+     50,
+     26.96,
+     3.92
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     104.009,
+     110.276
+    ],
+    "margin": 12.5,
+    "advance": 129.009,
+    "layers": 3
+   },
+   "Black-M": {
+    "stroke": 17.38,
+    "gap": 9.03,
+    "tag": {
+     "w": 67.898,
+     "h": 102.872,
+     "r": 20.542,
+     "pinBelowTop": 27.792
+    },
+    "dot": 7.95,
+    "hole": 6.479,
+    "angles": [
+     50,
+     26.01,
+     2.02
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     105.653,
+     110.992
+    ],
+    "margin": 12.5,
+    "advance": 130.653,
+    "layers": 3
+   },
+   "Ultralight-L": {
+    "stroke": 2.604,
+    "gap": 3.829,
+    "tag": {
+     "w": 69.733,
+     "h": 116.208,
+     "r": 17.052,
+     "pinBelowTop": 12.189
+    },
+    "dot": 5.251,
+    "hole": 7.77,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     126.452,
+     133.367
+    ],
+    "margin": 16,
+    "advance": 158.452,
+    "layers": 3
+   },
+   "Thin-L": {
+    "stroke": 3.96,
+    "gap": 4.562,
+    "tag": {
+     "w": 70.844,
+     "h": 117.149,
+     "r": 17.672,
+     "pinBelowTop": 13.695
+    },
+    "dot": 5.536,
+    "hole": 7.729,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     126.278,
+     133.949
+    ],
+    "margin": 16,
+    "advance": 158.278,
+    "layers": 3
+   },
+   "Light-L": {
+    "stroke": 6.564,
+    "gap": 6.017,
+    "tag": {
+     "w": 72.976,
+     "h": 118.954,
+     "r": 18.863,
+     "pinBelowTop": 16.585
+    },
+    "dot": 6.083,
+    "hole": 7.649,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     125.923,
+     135.065
+    ],
+    "margin": 16,
+    "advance": 157.923,
+    "layers": 3
+   },
+   "Regular-L": {
+    "stroke": 8.621,
+    "gap": 7.111,
+    "tag": {
+     "w": 74.661,
+     "h": 120.381,
+     "r": 19.804,
+     "pinBelowTop": 18.868
+    },
+    "dot": 6.515,
+    "hole": 7.585,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     125.673,
+     135.947
+    ],
+    "margin": 16,
+    "advance": 157.673,
+    "layers": 3
+   },
+   "Medium-L": {
+    "stroke": 10.393,
+    "gap": 7.603,
+    "tag": {
+     "w": 76.112,
+     "h": 121.61,
+     "r": 20.615,
+     "pinBelowTop": 20.835
+    },
+    "dot": 6.887,
+    "hole": 7.531,
+    "angles": [
+     50,
+     29.32,
+     8.64
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     126.579,
+     136.606
+    ],
+    "margin": 16,
+    "advance": 158.579,
+    "layers": 3
+   },
+   "Semibold-L": {
+    "stroke": 11.903,
+    "gap": 7.986,
+    "tag": {
+     "w": 77.348,
+     "h": 122.657,
+     "r": 21.306,
+     "pinBelowTop": 22.511
+    },
+    "dot": 7.204,
+    "hole": 7.484,
+    "angles": [
+     50,
+     28.74,
+     7.48
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     127.398,
+     137.124
+    ],
+    "margin": 16,
+    "advance": 159.398,
+    "layers": 3
+   },
+   "Bold-L": {
+    "stroke": 13.806,
+    "gap": 8.479,
+    "tag": {
+     "w": 78.907,
+     "h": 123.977,
+     "r": 22.177,
+     "pinBelowTop": 24.624
+    },
+    "dot": 7.604,
+    "hole": 7.426,
+    "angles": [
+     50,
+     28.01,
+     6.02
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     128.46,
+     137.726
+    ],
+    "margin": 16,
+    "advance": 160.46,
+    "layers": 3
+   },
+   "Heavy-L": {
+    "stroke": 16.541,
+    "gap": 9.19,
+    "tag": {
+     "w": 81.147,
+     "h": 125.874,
+     "r": 23.428,
+     "pinBelowTop": 27.66
+    },
+    "dot": 8.178,
+    "hole": 7.342,
+    "angles": [
+     50,
+     26.96,
+     3.92
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     130.047,
+     138.495
+    ],
+    "margin": 16,
+    "advance": 162.047,
+    "layers": 3
+   },
+   "Black-L": {
+    "stroke": 19.014,
+    "gap": 9.879,
+    "tag": {
+     "w": 83.172,
+     "h": 127.589,
+     "r": 24.559,
+     "pinBelowTop": 30.404
+    },
+    "dot": 8.697,
+    "hole": 7.266,
+    "angles": [
+     50,
+     26.01,
+     2.02
+    ],
+    "backTagsSolid": true,
+    "ink": [
+     131.531,
+     139.1
+    ],
+    "margin": 16,
+    "advance": 163.531,
+    "layers": 3
+   }
+  },
+  "cutling.fill.badge.plus": {
+   "Ultralight-S": {
+    "stroke": 2.142,
+    "gap": 3.15,
+    "tag": {
+     "w": 44.428,
+     "h": 73.704,
+     "r": 10.992,
+     "pinBelowTop": 10.028
+    },
+    "dot": 4.32,
+    "hole": 6.305,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": true,
+    "badge": {
+     "r": 20.925,
+     "plus": 27.18,
+     "arm": 6.12
+    },
+    "ink": [
+     92.808,
+     95.932
+    ],
+    "margin": 9.9,
+    "advance": 112.608,
+    "layers": 4
+   },
+   "Thin-S": {
+    "stroke": 3.258,
+    "gap": 3.753,
+    "tag": {
+     "w": 45.39,
+     "h": 74.558,
+     "r": 11.514,
+     "pinBelowTop": 11.266
+    },
+    "dot": 4.554,
+    "hole": 6.271,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": true,
+    "badge": {
+     "r": 21.24,
+     "plus": 27.27,
+     "arm": 6.57
+    },
+    "ink": [
+     92.983,
+     96.688
+    ],
+    "margin": 9.9,
+    "advance": 112.783,
+    "layers": 4
+   },
+   "Light-S": {
+    "stroke": 5.4,
+    "gap": 4.95,
+    "tag": {
+     "w": 47.235,
+     "h": 76.197,
+     "r": 12.515,
+     "pinBelowTop": 13.644
+    },
+    "dot": 5.004,
+    "hole": 6.206,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": true,
+    "badge": {
+     "r": 21.915,
+     "plus": 27.63,
+     "arm": 7.65
+    },
+    "ink": [
+     93.84,
+     98.18
+    ],
+    "margin": 9.9,
+    "advance": 113.64,
+    "layers": 4
+   },
+   "Regular-S": {
+    "stroke": 7.092,
+    "gap": 5.85,
+    "tag": {
+     "w": 48.692,
+     "h": 77.492,
+     "r": 13.306,
+     "pinBelowTop": 15.522
+    },
+    "dot": 5.359,
+    "hole": 6.155,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": true,
+    "badge": {
+     "r": 22.275,
+     "plus": 27.9,
+     "arm": 8.37
+    },
+    "ink": [
+     95.374,
+     99.257
+    ],
+    "margin": 9.9,
+    "advance": 115.174,
+    "layers": 4
+   },
+   "Medium-S": {
+    "stroke": 8.55,
+    "gap": 6.255,
+    "tag": {
+     "w": 49.948,
+     "h": 78.608,
+     "r": 13.988,
+     "pinBelowTop": 17.141
+    },
+    "dot": 5.665,
+    "hole": 6.111,
+    "angles": [
+     50,
+     29.32,
+     8.64
+    ],
+    "backTagsSolid": true,
+    "badge": {
+     "r": 22.635,
+     "plus": 28.62,
+     "arm": 9.18
+    },
+    "ink": [
+     96.731,
+     100.14
+    ],
+    "margin": 9.9,
+    "advance": 116.531,
+    "layers": 4
+   },
+   "Semibold-S": {
+    "stroke": 9.792,
+    "gap": 6.57,
+    "tag": {
+     "w": 51.018,
+     "h": 79.558,
+     "r": 14.568,
+     "pinBelowTop": 18.519
+    },
+    "dot": 5.926,
+    "hole": 6.073,
+    "angles": [
+     50,
+     28.74,
+     7.48
+    ],
+    "backTagsSolid": true,
+    "badge": {
+     "r": 22.815,
+     "plus": 29.07,
+     "arm": 9.63
+    },
+    "ink": [
+     97.798,
+     100.791
+    ],
+    "margin": 9.9,
+    "advance": 117.598,
+    "layers": 4
+   },
+   "Bold-S": {
+    "stroke": 11.358,
+    "gap": 6.975,
+    "tag": {
+     "w": 52.366,
+     "h": 80.757,
+     "r": 15.3,
+     "pinBelowTop": 20.257
+    },
+    "dot": 6.255,
+    "hole": 6.025,
+    "angles": [
+     50,
+     28.01,
+     6.02
+    ],
+    "backTagsSolid": true,
+    "badge": {
+     "r": 23.175,
+     "plus": 29.88,
+     "arm": 10.17
+    },
+    "ink": [
+     99.237,
+     101.658
+    ],
+    "margin": 9.9,
+    "advance": 119.037,
+    "layers": 4
+   },
+   "Heavy-S": {
+    "stroke": 13.608,
+    "gap": 7.56,
+    "tag": {
+     "w": 54.304,
+     "h": 82.479,
+     "r": 16.352,
+     "pinBelowTop": 22.755
+    },
+    "dot": 6.728,
+    "hole": 5.957,
+    "angles": [
+     50,
+     26.96,
+     3.92
+    ],
+    "backTagsSolid": true,
+    "badge": {
+     "r": 23.535,
+     "plus": 30.78,
+     "arm": 11.07
+    },
+    "ink": [
+     101.193,
+     102.753
+    ],
+    "margin": 9.9,
+    "advance": 120.993,
+    "layers": 4
+   },
+   "Black-S": {
+    "stroke": 15.642,
+    "gap": 8.127,
+    "tag": {
+     "w": 56.056,
+     "h": 84.036,
+     "r": 17.303,
+     "pinBelowTop": 25.013
+    },
+    "dot": 7.155,
+    "hole": 5.896,
+    "angles": [
+     50,
+     26.01,
+     2.02
+    ],
+    "backTagsSolid": true,
+    "badge": {
+     "r": 23.94,
+     "plus": 31.77,
+     "arm": 11.88
+    },
+    "ink": [
+     103.018,
+     103.865
+    ],
+    "margin": 9.9,
+    "advance": 122.818,
+    "layers": 4
+   },
+   "Ultralight-M": {
+    "stroke": 2.38,
+    "gap": 3.5,
+    "tag": {
+     "w": 55.238,
+     "h": 91.832,
+     "r": 13.591,
+     "pinBelowTop": 11.142
+    },
+    "dot": 4.8,
+    "hole": 6.929,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": true,
+    "badge": {
+     "r": 23.25,
+     "plus": 30.2,
+     "arm": 6.8
+    },
+    "ink": [
+     114.861,
+     118.357
+    ],
+    "margin": 12.5,
+    "advance": 139.861,
+    "layers": 4
+   },
+   "Thin-M": {
+    "stroke": 3.62,
+    "gap": 4.17,
+    "tag": {
+     "w": 56.285,
+     "h": 92.745,
+     "r": 14.166,
+     "pinBelowTop": 12.518
+    },
+    "dot": 5.06,
+    "hole": 6.891,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": true,
+    "badge": {
+     "r": 23.6,
+     "plus": 30.3,
+     "arm": 7.3
+    },
+    "ink": [
+     115.012,
+     119.154
+    ],
+    "margin": 12.5,
+    "advance": 140.012,
+    "layers": 4
+   },
+   "Light-M": {
+    "stroke": 6,
+    "gap": 5.5,
+    "tag": {
+     "w": 58.293,
+     "h": 94.496,
+     "r": 15.269,
+     "pinBelowTop": 15.16
+    },
+    "dot": 5.56,
+    "hole": 6.82,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": true,
+    "badge": {
+     "r": 24.35,
+     "plus": 30.7,
+     "arm": 8.5
+    },
+    "ink": [
+     115.332,
+     120.728
+    ],
+    "margin": 12.5,
+    "advance": 140.332,
+    "layers": 4
+   },
+   "Regular-M": {
+    "stroke": 7.88,
+    "gap": 6.5,
+    "tag": {
+     "w": 59.88,
+     "h": 95.88,
+     "r": 16.14,
+     "pinBelowTop": 17.247
+    },
+    "dot": 5.955,
+    "hole": 6.764,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": true,
+    "badge": {
+     "r": 24.75,
+     "plus": 31,
+     "arm": 9.3
+    },
+    "ink": [
+     116.067,
+     121.861
+    ],
+    "margin": 12.5,
+    "advance": 141.067,
+    "layers": 4
+   },
+   "Medium-M": {
+    "stroke": 9.5,
+    "gap": 6.95,
+    "tag": {
+     "w": 61.247,
+     "h": 97.072,
+     "r": 16.891,
+     "pinBelowTop": 19.045
+    },
+    "dot": 6.295,
+    "hole": 6.715,
+    "angles": [
+     50,
+     29.32,
+     8.64
+    ],
+    "backTagsSolid": true,
+    "badge": {
+     "r": 25.15,
+     "plus": 31.8,
+     "arm": 10.2
+    },
+    "ink": [
+     117.525,
+     122.781
+    ],
+    "margin": 12.5,
+    "advance": 142.525,
+    "layers": 4
+   },
+   "Semibold-M": {
+    "stroke": 10.88,
+    "gap": 7.3,
+    "tag": {
+     "w": 62.412,
+     "h": 98.088,
+     "r": 17.53,
+     "pinBelowTop": 20.577
+    },
+    "dot": 6.585,
+    "hole": 6.674,
+    "angles": [
+     50,
+     28.74,
+     7.48
+    ],
+    "backTagsSolid": true,
+    "badge": {
+     "r": 25.35,
+     "plus": 32.3,
+     "arm": 10.7
+    },
+    "ink": [
+     118.67,
+     123.451
+    ],
+    "margin": 12.5,
+    "advance": 143.67,
+    "layers": 4
+   },
+   "Bold-M": {
+    "stroke": 12.62,
+    "gap": 7.75,
+    "tag": {
+     "w": 63.881,
+     "h": 99.369,
+     "r": 18.337,
+     "pinBelowTop": 22.508
+    },
+    "dot": 6.95,
+    "hole": 6.621,
+    "angles": [
+     50,
+     28.01,
+     6.02
+    ],
+    "backTagsSolid": true,
+    "badge": {
+     "r": 25.75,
+     "plus": 33.2,
+     "arm": 11.3
+    },
+    "ink": [
+     120.215,
+     124.341
+    ],
+    "margin": 12.5,
+    "advance": 145.215,
+    "layers": 4
+   },
+   "Heavy-M": {
+    "stroke": 15.12,
+    "gap": 8.4,
+    "tag": {
+     "w": 65.991,
+     "h": 101.209,
+     "r": 19.495,
+     "pinBelowTop": 25.283
+    },
+    "dot": 7.475,
+    "hole": 6.546,
+    "angles": [
+     50,
+     26.96,
+     3.92
+    ],
+    "backTagsSolid": true,
+    "badge": {
+     "r": 26.15,
+     "plus": 34.2,
+     "arm": 12.3
+    },
+    "ink": [
+     122.314,
+     125.443
+    ],
+    "margin": 12.5,
+    "advance": 147.314,
+    "layers": 4
+   },
+   "Black-M": {
+    "stroke": 17.38,
+    "gap": 9.03,
+    "tag": {
+     "w": 67.898,
+     "h": 102.872,
+     "r": 20.542,
+     "pinBelowTop": 27.792
+    },
+    "dot": 7.95,
+    "hole": 6.479,
+    "angles": [
+     50,
+     26.01,
+     2.02
+    ],
+    "backTagsSolid": true,
+    "badge": {
+     "r": 26.6,
+     "plus": 35.3,
+     "arm": 13.2
+    },
+    "ink": [
+     124.273,
+     126.42
+    ],
+    "margin": 12.5,
+    "advance": 149.273,
+    "layers": 4
+   },
+   "Ultralight-L": {
+    "stroke": 2.604,
+    "gap": 3.829,
+    "tag": {
+     "w": 69.733,
+     "h": 116.208,
+     "r": 17.052,
+     "pinBelowTop": 12.189
+    },
+    "dot": 5.251,
+    "hole": 7.77,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": true,
+    "badge": {
+     "r": 26.389,
+     "plus": 34.277,
+     "arm": 7.439
+    },
+    "ink": [
+     144.924,
+     148.673
+    ],
+    "margin": 16,
+    "advance": 176.924,
+    "layers": 4
+   },
+   "Thin-L": {
+    "stroke": 3.96,
+    "gap": 4.562,
+    "tag": {
+     "w": 70.844,
+     "h": 117.149,
+     "r": 17.672,
+     "pinBelowTop": 13.695
+    },
+    "dot": 5.536,
+    "hole": 7.729,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": true,
+    "badge": {
+     "r": 26.786,
+     "plus": 34.391,
+     "arm": 7.986
+    },
+    "ink": [
+     145.028,
+     149.485
+    ],
+    "margin": 16,
+    "advance": 177.028,
+    "layers": 4
+   },
+   "Light-L": {
+    "stroke": 6.564,
+    "gap": 6.017,
+    "tag": {
+     "w": 72.976,
+     "h": 118.954,
+     "r": 18.863,
+     "pinBelowTop": 16.585
+    },
+    "dot": 6.083,
+    "hole": 7.649,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": true,
+    "badge": {
+     "r": 27.637,
+     "plus": 34.844,
+     "arm": 9.299
+    },
+    "ink": [
+     145.269,
+     151.094
+    ],
+    "margin": 16,
+    "advance": 177.269,
+    "layers": 4
+   },
+   "Regular-L": {
+    "stroke": 8.621,
+    "gap": 7.111,
+    "tag": {
+     "w": 74.661,
+     "h": 120.381,
+     "r": 19.804,
+     "pinBelowTop": 18.868
+    },
+    "dot": 6.515,
+    "hole": 7.585,
+    "angles": [
+     50,
+     30,
+     10
+    ],
+    "backTagsSolid": true,
+    "badge": {
+     "r": 28.091,
+     "plus": 35.185,
+     "arm": 10.174
+    },
+    "ink": [
+     145.337,
+     152.24
+    ],
+    "margin": 16,
+    "advance": 177.337,
+    "layers": 4
+   },
+   "Medium-L": {
+    "stroke": 10.393,
+    "gap": 7.603,
+    "tag": {
+     "w": 76.112,
+     "h": 121.61,
+     "r": 20.615,
+     "pinBelowTop": 20.835
+    },
+    "dot": 6.887,
+    "hole": 7.531,
+    "angles": [
+     50,
+     29.32,
+     8.64
+    ],
+    "backTagsSolid": true,
+    "badge": {
+     "r": 28.545,
+     "plus": 36.093,
+     "arm": 11.159
+    },
+    "ink": [
+     146.561,
+     153.162
+    ],
+    "margin": 16,
+    "advance": 178.561,
+    "layers": 4
+   },
+   "Semibold-L": {
+    "stroke": 11.903,
+    "gap": 7.986,
+    "tag": {
+     "w": 77.348,
+     "h": 122.657,
+     "r": 21.306,
+     "pinBelowTop": 22.511
+    },
+    "dot": 7.204,
+    "hole": 7.484,
+    "angles": [
+     50,
+     28.74,
+     7.48
+    ],
+    "backTagsSolid": true,
+    "badge": {
+     "r": 28.772,
+     "plus": 36.66,
+     "arm": 11.706
+    },
+    "ink": [
+     147.539,
+     153.812
+    ],
+    "margin": 16,
+    "advance": 179.539,
+    "layers": 4
+   },
+   "Bold-L": {
+    "stroke": 13.806,
+    "gap": 8.479,
+    "tag": {
+     "w": 78.907,
+     "h": 123.977,
+     "r": 22.177,
+     "pinBelowTop": 24.624
+    },
+    "dot": 7.604,
+    "hole": 7.426,
+    "angles": [
+     50,
+     28.01,
+     6.02
+    ],
+    "backTagsSolid": true,
+    "badge": {
+     "r": 29.226,
+     "plus": 37.682,
+     "arm": 12.362
+    },
+    "ink": [
+     148.918,
+     154.677
+    ],
+    "margin": 16,
+    "advance": 180.918,
+    "layers": 4
+   },
+   "Heavy-L": {
+    "stroke": 16.541,
+    "gap": 9.19,
+    "tag": {
+     "w": 81.147,
+     "h": 125.874,
+     "r": 23.428,
+     "pinBelowTop": 27.66
+    },
+    "dot": 8.178,
+    "hole": 7.342,
+    "angles": [
+     50,
+     26.96,
+     3.92
+    ],
+    "backTagsSolid": true,
+    "badge": {
+     "r": 29.68,
+     "plus": 38.817,
+     "arm": 13.456
+    },
+    "ink": [
+     150.823,
+     155.71
+    ],
+    "margin": 16,
+    "advance": 182.823,
+    "layers": 4
+   },
+   "Black-L": {
+    "stroke": 19.014,
+    "gap": 9.879,
+    "tag": {
+     "w": 83.172,
+     "h": 127.589,
+     "r": 24.559,
+     "pinBelowTop": 30.404
+    },
+    "dot": 8.697,
+    "hole": 7.266,
+    "angles": [
+     50,
+     26.01,
+     2.02
+    ],
+    "backTagsSolid": true,
+    "badge": {
+     "r": 30.191,
+     "plus": 40.066,
+     "arm": 14.441
+    },
+    "ink": [
+     152.665,
+     156.611
+    ],
+    "margin": 16,
+    "advance": 184.665,
+    "layers": 4
+   }
+  }
+ }
+}
