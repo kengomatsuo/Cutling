@@ -13,6 +13,9 @@
 //
 
 import Foundation
+#if canImport(UIKit)
+import UIKit
+#endif
 
 nonisolated enum ShortcutResults {
     struct Entry: Codable, Equatable, Sendable {
@@ -129,4 +132,17 @@ nonisolated enum ShortcutRun: Equatable, Sendable {
     case notAllowed
     /// iOS: the person cancelled it in Shortcuts.
     case cancelled
+}
+
+extension ShortcutRun {
+    /// "No shortcut named … on this Mac / iPhone / iPad": the device the person holds.
+    @MainActor static func missingText(_ name: String) -> String {
+        #if os(macOS)
+        String(localized: "No shortcut named \(name) on this Mac")
+        #else
+        UIDevice.current.userInterfaceIdiom == .pad
+            ? String(localized: "No shortcut named \(name) on this iPad")
+            : String(localized: "No shortcut named \(name) on this iPhone")
+        #endif
+    }
 }

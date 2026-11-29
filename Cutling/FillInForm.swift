@@ -281,11 +281,10 @@ struct FillInForm: View {
         case .timedOut: String(localized: "No answer from Shortcuts")
         case .cancelled: String(localized: "Stopped in Shortcuts")
         case .nothing: String(localized: "\(name) returned nothing")
+        case .missing: ShortcutRun.missingText(name)
         #if os(macOS)
-        case .missing: String(localized: "No shortcut named \(name) on this Mac")
         case .notAllowed: String(localized: "Needs permission to run shortcuts")
         #else
-        case .missing: String(localized: "No shortcut named \(name) on this iPhone")
         case .notAllowed: String(localized: "No answer from Shortcuts")
         #endif
         case .failed, .value: String(localized: "\(name) didn’t finish")

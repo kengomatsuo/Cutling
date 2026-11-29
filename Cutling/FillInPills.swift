@@ -167,6 +167,23 @@ enum FillInPills {
             return date.formatted(date: .omitted, time: .shortened)
         }
         let subject = condition.subject
+        /// The day's words in the person's language: Weekend, Weekdays, or the weekday's own name.
+        func day(_ value: String) -> String {
+            switch value.lowercased() {
+            case "weekend": return String(localized: "Weekend")
+            case "weekday": return String(localized: "Weekdays")
+            case let name:
+                let english = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"]
+                return english.firstIndex(of: name).map { Calendar.current.weekdaySymbols[$0] } ?? value
+            }
+        }
+        if condition.isClock, subject.lowercased() == "day" {
+            switch condition.test {
+            case .equals(let value): return String(localized: "the day is \(day(value))")
+            case .notEquals(let value): return String(localized: "the day is not \(day(value))")
+            default: break
+            }
+        }
         switch condition.test {
         case .equals(let value): return String(localized: "\(subject) is \(value)")
         case .notEquals(let value): return String(localized: "\(subject) is not \(value)")

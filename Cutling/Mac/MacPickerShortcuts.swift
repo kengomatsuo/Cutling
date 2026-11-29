@@ -111,10 +111,11 @@ extension MacPickerModel {
     /// A run that gave nothing lists the latest value with its age; it is never put in for the person.
     private func offerLatest(_ field: Placeholders.Field) {
         guard let entry = ShortcutResults.latest(for: field, values: fill?.values ?? [:]) else { return }
+        let age = ShortcutResults.age(of: entry)
         update {
             $0.suggestions[field.key, default: []].removeAll { $0.value == entry.value }
             $0.suggestions[field.key, default: []].insert(
-                FillInSuggestion(value: entry.value, detail: String(localized: "Latest value · \(ShortcutResults.age(of: entry))"),
+                FillInSuggestion(value: entry.value, detail: String(localized: "Latest value · \(age)"),
                                  route: .clock, glyph: "square.stack.3d.up"), at: 0)
         }
     }
