@@ -22,7 +22,9 @@ import CoreGraphics
 let pid = Int32(CommandLine.arguments[1])!
 let list = CGWindowListCopyWindowInfo([.optionAll], kCGNullWindowID) as! [[String: Any]]
 let mine = list.filter { ($0[kCGWindowOwnerPID as String] as? Int32) == pid && ($0[kCGWindowLayer as String] as? Int ?? 0) != 25 }
-let sized = mine.filter { let b = $0[kCGWindowBounds as String] as! [String: Double]; return b["Width"]! > 200 && b["Height"]! > 300 }
+// The picker panel: on screen and taller than wide (the app also keeps a hidden 500 pt square window).
+let sized = mine.filter { let b = $0[kCGWindowBounds as String] as! [String: Double]
+  return ($0[kCGWindowIsOnscreen as String] as? Bool ?? false) && b["Width"]! > 200 && b["Height"]! > b["Width"]! }
 if let w = sized.first { print(w[kCGWindowNumber as String] as! Int) }
 ' "$1" 2>/dev/null; }
 
