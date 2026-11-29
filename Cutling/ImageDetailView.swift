@@ -158,6 +158,9 @@ struct ImageDetailView: View {
 
     var isEditing: Bool { existingItem != nil }
 
+    /// A picture is attached but its bytes are no image (a corrupt or empty file, or a file gone missing).
+    private var imageIsUnreadable: Bool { imageData != nil || existingItem?.imageFilename != nil }
+
     var body: some View {
         #if os(macOS)
         if presentedAsSheet {
@@ -408,8 +411,8 @@ struct ImageDetailView: View {
                 }
             } else {
                 Spacer(minLength: 0)
-                Image(systemName: "photo.badge.plus").font(.system(size: 34)).foregroundStyle(MacPickerStyle.Palette.tertiary)
-                Text("No image selected").font(.system(size: 13)).foregroundStyle(MacPickerStyle.Palette.secondary)
+                Image(systemName: imageIsUnreadable ? "exclamationmark.triangle" : "photo.badge.plus").font(.system(size: 34)).foregroundStyle(MacPickerStyle.Palette.tertiary)
+                Text(imageIsUnreadable ? "This image can't be read." : "No image selected").font(.system(size: 13)).foregroundStyle(MacPickerStyle.Palette.secondary)
                 Text("Drop an image here").font(.system(size: 11.5)).foregroundStyle(MacPickerStyle.Palette.tertiary)
                 HStack(spacing: 8) { wellButtons }.padding(.top, 4)
                 Spacer(minLength: 0)
@@ -606,14 +609,14 @@ struct ImageDetailView: View {
                 .frame(height: 120)
                 .overlay {
                     VStack(spacing: 6) {
-                        Image(systemName: "photo.badge.plus")
+                        Image(systemName: imageIsUnreadable ? "exclamationmark.triangle" : "photo.badge.plus")
                             .font(.title2)
-                        Text("No image selected")
+                        Text(imageIsUnreadable ? "This image can't be read." : "No image selected")
                             .font(.caption)
                     }
                     .foregroundStyle(.secondary)
                 }
-                .accessibilityLabel(String(localized: "No image selected"))
+                .accessibilityLabel(imageIsUnreadable ? String(localized: "This image can't be read.") : String(localized: "No image selected"))
         }
     }
 

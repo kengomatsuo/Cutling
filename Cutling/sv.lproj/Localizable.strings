@@ -90,7 +90,6 @@
 "Image Cutlings" = "Bild-Cutlings";
 "Total Cutlings" = "Totalt Cutlings";
 "Disk Usage" = "Diskanvändning";
-"Status" = "Status";
 "Syncing…" = "Synkar…";
 "Up to date" = "Uppdaterad";
 "Sync Now" = "Synka nu";
@@ -111,6 +110,7 @@
 
 /* MARK: - Image Picker */
 "No image selected" = "Ingen bild vald";
+"This image can't be read." = "Den här bilden kan inte öppnas.";
 
 /* MARK: - Footer Texts */
 "This will replace the current text with whatever is in your clipboard." = "Det här ersätter den nuvarande texten med det som finns i ditt urklipp.";
@@ -196,16 +196,11 @@
 "Turn on iCloud Sync to keep your cutlings up to date on every device signed in to your Apple Account." = "Slå på iCloud-synkronisering för att hålla dina cutlings uppdaterade på varje enhet som är inloggad på ditt Apple-konto.";
 "Tap the text field above, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Tryck på textfältet ovan och använd sedan 🌐 globtangenten för att byta till **Cutling**. Detta bekräftar att allt är korrekt inställt.";
 "Set Up Cutling Keyboard" = "Konfigurera Cutling-tangentbord";
-"What You Can Do" = "Vad du kan göra";
-"Smart Field Suggestions" = "Smarta fältförslag";
 "Cutling spots email, URL, phone, and address fields, then floats matching cutlings to the top of the keyboard." = "Cutling känner igen fält för e-post, URL, telefon och adress och visar matchande cutlings högst upp på tangentbordet.";
-"Save from Anywhere" = "Spara var som helst";
 "Send text, links, or images to Cutling straight from any app's Share Sheet or the Action extension." = "Skicka text, länkar eller bilder till Cutling direkt från delningsmenyn eller åtgärdstillägget i valfri app.";
-"Find with Spotlight" = "Hitta med Spotlight";
 "Search your saved cutlings right from Spotlight and copy them in a single tap." = "Sök bland dina sparade cutlings direkt från Spotlight och kopiera dem med ett enda tryck.";
 "Sync Across Devices" = "Synkronisera mellan enheter";
 "Turn on iCloud Sync to keep your cutlings up to date on every device signed in to your Apple Account." = "Aktivera iCloud-synkronisering för att hålla dina cutlings uppdaterade på alla enheter som är inloggade på ditt Apple-konto.";
-"Tap the text field above, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Tryck på textfältet ovan och använd sedan 🌐 globtangenten för att byta till **Cutling**. Detta bekräftar att allt är korrekt inställt.";
 
 /* MARK: - What's New Sheet */
 "What's New in Cutling" = "Nyheter i Cutling";
@@ -765,8 +760,6 @@
 "Drop an image here" = "Släpp en bild här";
 "It may have been deleted on another device." = "Den kan ha raderats på en annan enhet.";
 "Search" = "Sök";
-"None" = "None";
-"Drop an image here" = "Drop an image here";
 
 /* Mac picker: the one tip on History, the tip on More, the History-off state (ui-copy pass). */
 "Press + on a copy to keep it" = "Tryck på + vid en kopia för att behålla den";

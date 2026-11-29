@@ -90,7 +90,6 @@
 "Image Cutlings" = "ಚಿತ್ರ ಕಟ್ಲಿಂಗ್‌ಗಳು";
 "Total Cutlings" = "ಒಟ್ಟು ಕಟ್ಲಿಂಗ್‌ಗಳು";
 "Disk Usage" = "ಡಿಸ್ಕ್ ಬಳಕೆ";
-"Status" = "ಸ್ಥಿತಿ";
 "Syncing…" = "ಸಿಂಕ್ ಆಗುತ್ತಿದೆ…";
 "Up to date" = "ನವೀಕೃತ";
 "Sync Now" = "ಈಗಲೇ ಸಿಂಕ್ ಮಾಡಿ";
@@ -111,6 +110,7 @@
 
 /* MARK: - Image Picker */
 "No image selected" = "ಯಾವುದೇ ಚಿತ್ರ ಆಯ್ಕೆಯಾಗಿಲ್ಲ";
+"This image can't be read." = "ಈ ಚಿತ್ರವನ್ನು ತೆರೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ.";
 
 /* MARK: - Footer Texts */
 "This will replace the current text with whatever is in your clipboard." = "ಇದು ಪ್ರಸ್ತುತ ಪಠ್ಯವನ್ನು ನಿಮ್ಮ ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ನಲ್ಲಿರುವದರೊಂದಿಗೆ ಬದಲಾಯಿಸುತ್ತದೆ.";
@@ -754,29 +754,6 @@
 "Drop an image here" = "ಇಲ್ಲಿ ಚಿತ್ರವನ್ನು ಬಿಡಿ";
 "It may have been deleted on another device." = "ಇದು ಬೇರೊಂದು ಸಾಧನದಲ್ಲಿ ಅಳಿಸಲ್ಪಟ್ಟಿರಬಹುದು.";
 "Search" = "ಹುಡುಕಿ";
-"Clipboard" = "Clipboard";
-"Waiting for you to allow Cutling in Login Items." = "Waiting for you to allow Cutling in Login Items.";
-"Login Items…" = "Login Items…";
-"macOS may ask you to allow this." = "macOS may ask you to allow this.";
-"Another app uses that shortcut. Cutling kept %@." = "Another app uses that shortcut. Cutling kept %@.";
-"Opens Cutling beside the pointer, from any app." = "Opens Cutling beside the pointer, from any app.";
-"If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision." = "If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision.";
-"When off, Cutling keeps running and opens with %@." = "When off, Cutling keeps running and opens with %@.";
-"Show Again" = "Show Again";
-"Show the picker's tips once more." = "Show the picker's tips once more.";
-"Picking a cutling with %@ pastes it where you were typing. When off, Cutling copies it and you paste with ⌘V." = "Picking a cutling with %@ pastes it where you were typing. When off, Cutling copies it and you paste with ⌘V.";
-"Where Save as File puts an image cutling." = "Where Save as File puts an image cutling.";
-"No images stored" = "No images stored";
-"Recently deleted images are kept until they leave Recently Deleted." = "Recently deleted images are kept until they leave Recently Deleted.";
-"It lives in your menu bar" = "It lives in your menu bar";
-"Press %@ from any app" = "Press %@ from any app";
-"Cutling opens beside the pointer. Pick a cutling and it is ready to paste." = "Cutling opens beside the pointer. Pick a cutling and it is ready to paste.";
-"Save what you reuse" = "Save what you reuse";
-"Show Cutling" = "Show Cutling";
-"Tips" = "Tips";
-"Version %@" = "Version %@";
-"None" = "None";
-"Drop an image here" = "Drop an image here";
 
 /* Mac picker: the one tip on History, the tip on More, the History-off state (ui-copy pass). */
 "Press + on a copy to keep it" = "ಉಳಿಸಲು ನಕಲಿನ ಮೇಲೆ + ಒತ್ತಿ";

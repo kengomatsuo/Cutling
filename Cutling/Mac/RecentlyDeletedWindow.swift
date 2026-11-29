@@ -250,8 +250,8 @@ private struct DeletedRow: View {
                 .font(.system(size: Style.Row.title, weight: .medium)).lineLimit(1).frame(height: 16, alignment: .leading)
             HStack(spacing: 4) {
                 if isSelected { daysText.fixedSize() }
-                if isSelected, !line.isEmpty { Text(verbatim: "·") }
-                Text(verbatim: line).lineLimit(1)
+                if isSelected { Text(verbatim: "·") }
+                line.lineLimit(1)
             }
             .font(.system(size: Style.Row.sub))
             .foregroundStyle(isSelected ? Style.Selection.secondaryInk : Style.Palette.secondary)
@@ -260,13 +260,11 @@ private struct DeletedRow: View {
         .foregroundStyle(isSelected ? Style.Palette.onAccent : Style.Palette.label)
     }
 
-    /// The text on the cutling's second line: its value, "Empty", or "Image".
-    private var line: String {
+    /// The cutling's second line: its value with each blank drawn as the picker draws it, "Empty", or "Image".
+    private var line: Text {
         switch deleted.cutling.kind {
-        case .text:
-            let shown = MacPickerLogic.oneLine(Cutling.previewSource(deleted.cutling.plainValue))
-            return shown.isEmpty ? String(localized: "Empty") : shown
-        case .image: return String(localized: "Image")
+        case .text: MacPickerRow.valueLine(deleted.cutling, pillSize: 11, selected: isSelected)
+        case .image: Text("Image")
         }
     }
 

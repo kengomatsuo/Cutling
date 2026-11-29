@@ -99,7 +99,6 @@
 "Image Cutlings" = "Image Cutlings";
 "Total Cutlings" = "Total Cutlings";
 "Disk Usage" = "Disk Usage";
-"Status" = "Status";
 "Syncing…" = "Syncing…";
 "Up to date" = "Up to date";
 "Sync Now" = "Sync Now";
@@ -120,6 +119,7 @@
 
 /* MARK: - Image Picker */
 "No image selected" = "No image selected";
+"This image can't be read." = "This image can’t be read.";
 
 /* MARK: - Footer Texts */
 "This will replace the current text with whatever is in your clipboard." = "This will replace the current text with whatever is in your clipboard.";
@@ -338,7 +338,6 @@
 "Nothing to save." = "Nothing to save.";
 "That doesn't look like an image." = "That doesn't look like an image.";
 "Failed to save image." = "Failed to save image.";
-"Siri & Shortcuts" = "Siri & Shortcuts";
 "Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app.";
 
 /* MARK: - TipKit (macOS menu-bar popover tour) */

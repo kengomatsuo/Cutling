@@ -90,7 +90,6 @@
 "Image Cutlings" = "Afbeelding-Cutlings";
 "Total Cutlings" = "Totaal Cutlings";
 "Disk Usage" = "Schijfgebruik";
-"Status" = "Status";
 "Syncing…" = "Bezig met synchroniseren…";
 "Up to date" = "Bijgewerkt";
 "Sync Now" = "Synchroniseer nu";
@@ -111,6 +110,7 @@
 
 /* MARK: - Image Picker */
 "No image selected" = "Geen afbeelding geselecteerd";
+"This image can't be read." = "Deze afbeelding kan niet worden geopend.";
 
 /* MARK: - Footer Texts */
 "This will replace the current text with whatever is in your clipboard." = "Hiermee wordt de huidige tekst vervangen door wat er in je klembord staat.";
@@ -754,9 +754,6 @@
 "Drop an image here" = "Zet hier een afbeelding neer";
 "It may have been deleted on another device." = "Mogelijk is hij op een ander apparaat verwijderd.";
 "Search" = "Zoek";
-"Version %@" = "Version %@";
-"None" = "None";
-"Drop an image here" = "Drop an image here";
 
 /* Mac picker: the one tip on History, the tip on More, the History-off state (ui-copy pass). */
 "Press + on a copy to keep it" = "Klik op + bij een kopie om die te bewaren";

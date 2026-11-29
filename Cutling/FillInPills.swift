@@ -86,7 +86,8 @@ enum FillInPills {
         dark ? PillColor(red: 90 / 255, green: 225 / 255, blue: 170 / 255, alpha: 1)
              : PillColor(red: 0, green: 115 / 255, blue: 80 / 255, alpha: 1)
     }
-    private static let tokenPattern = try! NSRegularExpression(pattern: "\\{\u{2060}[^{}\\n\\r]*\\}")
+    /// A marked brace with something in it: an empty one is ordinary text to `Placeholders`, so it draws as text, not as a blank pill.
+    private static let tokenPattern = try! NSRegularExpression(pattern: "\\{\u{2060}(?=[^{}\\n\\r]*[^{}\\s])[^{}\\n\\r]*\\}")
 
     /// What a pill reads: the blank's label (with ▾ for a choice), or the stamp's name.
     static func title(of token: String) -> String {

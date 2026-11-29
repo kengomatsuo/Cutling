@@ -90,7 +90,6 @@
 "Image Cutlings" = "Bild-Cutlings";
 "Total Cutlings" = "Cutlings insgesamt";
 "Disk Usage" = "Speichernutzung";
-"Status" = "Status";
 "Syncing…" = "Wird synchronisiert…";
 "Up to date" = "Aktuell";
 "Sync Now" = "Jetzt synchronisieren";
@@ -111,6 +110,7 @@
 
 /* MARK: - Image Picker */
 "No image selected" = "Kein Bild ausgewählt";
+"This image can't be read." = "Dieses Bild kann nicht geöffnet werden.";
 
 /* MARK: - Footer Texts */
 "This will replace the current text with whatever is in your clipboard." = "Damit wird der aktuelle Text durch den Inhalt deiner Zwischenablage ersetzt.";
@@ -754,8 +754,6 @@
 "Drop an image here" = "Bild hier ablegen";
 "It may have been deleted on another device." = "Möglicherweise auf einem anderen Gerät gelöscht.";
 "Search" = "Suchen";
-"None" = "None";
-"Drop an image here" = "Drop an image here";
 
 /* Mac picker: the one tip on History, the tip on More, the History-off state (ui-copy pass). */
 "Press + on a copy to keep it" = "Klicke bei einer Kopie auf +, um sie zu behalten";
