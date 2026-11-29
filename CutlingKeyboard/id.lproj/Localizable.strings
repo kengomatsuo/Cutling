@@ -40,3 +40,6 @@
 "%lld of %lld free · Unlock to save this" = "%lld dari %lld terisi. Simpan di versi lengkap";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "Tersemat";
+
+"Look in Copied Text" = "Cari di Teks yang Disalin";
+"Nothing Found in Copied Text" = "Tidak Ada yang Ditemukan di Teks yang Disalin";

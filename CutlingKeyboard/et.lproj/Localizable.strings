@@ -39,3 +39,6 @@
 "%lld of %lld free · Unlock to save this" = "%1$lld/%2$lld täis. Avage kõik ja see salvestub";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "Kinnitatud";
+
+"Look in Copied Text" = "Otsi kopeeritud tekstist";
+"Nothing Found in Copied Text" = "Kopeeritud tekstist ei leitud midagi";

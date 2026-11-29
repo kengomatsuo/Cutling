@@ -40,3 +40,6 @@
 "%lld of %lld free · Unlock to save this" = "%1$lld/%2$lld ಉಚಿತ ಜಾಗ ತುಂಬಿದೆ, ಅನ್‌ಲಾಕ್ ಮಾಡಿ ಇದನ್ನೂ ಉಳಿಸಿ";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "ಪಿನ್ ಮಾಡಿದವು";
+
+"Look in Copied Text" = "ನಕಲಿಸಿದ ಪಠ್ಯದಲ್ಲಿ ಹುಡುಕಿ";
+"Nothing Found in Copied Text" = "ನಕಲಿಸಿದ ಪಠ್ಯದಲ್ಲಿ ಏನೂ ಸಿಗಲಿಲ್ಲ";

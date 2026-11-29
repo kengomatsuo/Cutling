@@ -40,3 +40,6 @@
 "%lld of %lld free · Unlock to save this" = "Využili ste %lld z %lld. Odomknúť a uložiť";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "Pripnuté";
+
+"Look in Copied Text" = "Hľadať v skopírovanom texte";
+"Nothing Found in Copied Text" = "V skopírovanom texte sa nič nenašlo";

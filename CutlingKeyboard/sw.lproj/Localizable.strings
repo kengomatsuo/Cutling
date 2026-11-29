@@ -39,3 +39,6 @@
 "%lld of %lld free · Unlock to save this" = "Nafasi %lld/%lld zimejaa. Fungua ili uihifadhi";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "Zilizobandikwa";
+
+"Look in Copied Text" = "Tafuta kwenye Maandishi Yaliyonakiliwa";
+"Nothing Found in Copied Text" = "Hakuna Kilichopatikana kwenye Maandishi Yaliyonakiliwa";

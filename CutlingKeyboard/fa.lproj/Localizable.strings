@@ -39,3 +39,6 @@
 "%lld of %lld free · Unlock to save this" = "%1$lld از %2$lld پر؛ با خرید ذخیره می‌شود";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "سنجاق‌شده‌ها";
+
+"Look in Copied Text" = "جستجو در متن کپی‌شده";
+"Nothing Found in Copied Text" = "چیزی در متن کپی‌شده پیدا نشد";

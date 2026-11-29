@@ -1,0 +1,64 @@
+# Group D back-check (hu, el, ca, et, lt, lv, fil, sw)
+
+Five cards per language, each string translated back into English literally. Cards: A consent offer (19 to 22), B macOS permission step (23, 24), C screenshot question (28, 29, 30), D screenshot setting (33, 34), E keyboard (46, 47, 50). Every back-translation keeps the meaning of the brief: read on this Mac, nothing saved or sent, off any time in Cutling Settings. Apple's macOS pane names for Swahili stay in English because macOS has no Swahili.
+
+## hu
+A. "Do you fill this reply from the other window?" / "When you open a reply containing fields to fill, Cutling reads the text of the window you typed in, on this Mac, and enters the names, dates and numbers it finds. What it reads it does not save and does not send. You can turn it off any time in Cutling Settings under Fill from Other Windows." / "It never reads fields marked as password fields." / "Turn On"
+B. "After this macOS will ask for permission" / "macOS will say Cutling 'wants to steer this computer'. macOS words it that way for every app that reads other windows. Cutling uses it only to read the window you typed in and to paste. Turn Cutling on in Privacy & Security › Accessibility."
+C. "Read a screenshot from: %@?" / "The app (%@) does not let other apps read its text, so Cutling may use one screenshot of its window instead, which it reads on this Mac, to list what it finds. It does not save or send the screenshot. Turn off any time in Cutling Settings under Fill from Other Windows." / "Cutling does not see password fields in the screenshot. It never captures password managers or apps on the Never Read list."
+D. "Use a screenshot when the app shares no text" / "Takes one screenshot of the window when you open a reply with fields to fill and reads it on this Mac. It does not save the screenshot. The Screen & System Audio Recording permission is needed."
+E. "Search in the copied text" / "No result in the copied text" / "Offering on the keyboard for 10 minutes"
+
+## el
+A. "Fill this reply from the other window?" / "When you open a reply with blanks to fill, Cutling reads the words in the window where you were typing, on this Mac, and puts in the names, dates and numbers it finds. Whatever it reads is neither saved nor sent. Turn it off whenever you like in Cutling Settings, under 'Fill from Other Windows'." / "Fields set as passwords are never read." / "Enable"
+B. "Then macOS will ask you for permission" / "macOS will say Cutling wants to 'control this computer'. That is how macOS puts it for any app that reads other windows. Cutling uses it only to read the window where you were typing and to paste. Turn Cutling on in Privacy & Security › Accessibility."
+C. "Read %@ from a screenshot?" / "%@ does not let other apps read its text, so Cutling can use one screenshot of its window, read on this Mac, to record what it finds. The screenshot is neither saved nor sent. Turn off any time in Cutling Settings under 'Fill from Other Windows'." / "Cutling does not see password fields in a screenshot. Password managers and the other apps on the 'Never Read' list are never captured."
+D. "Use a screenshot when an app does not share text" / "Takes one screenshot of the window when you open a reply with blanks to fill and reads it on this Mac. The screenshot is not saved. Requires 'Screen & System Audio Recording'."
+E. "Search in the copied text" / "Nothing found in the copied text" / "Offer on the keyboard for 10 minutes"
+
+## ca
+A. "Do you want to fill this reply from the other window?" / "When you open a reply with fields to fill, Cutling reads the words of the window where you were typing, on this Mac, and puts in the names, dates and numbers it finds. It saves or sends nothing of what it reads. You can turn it off whenever you want in Cutling Settings, under Fill from Other Windows." / "Fields marked as passwords are never read." / "Turn on"
+B. "Next, macOS will ask you for permission" / "macOS will say Cutling wants to 'control this computer'. That is how macOS speaks of any app that reads other windows. Cutling uses it only to read the window where you were typing and to paste. Turn Cutling on in Privacy & Security › Accessibility."
+C. "Do you want to read a screenshot of %@?" / "%@ does not let other apps read its text, so Cutling can use a screenshot of its window, read on this Mac, to list what it finds there. The screenshot is not saved or sent. Turn off whenever you want in Cutling Settings, under Fill from Other Windows." / "Cutling cannot see password fields in a screenshot. Password managers and the rest of the apps on your Never Read list are never captured."
+D. "Use a screenshot if the app does not share text" / "Takes a screenshot of this window when you open a reply with fields to fill and reads it on this Mac. The screenshot is not saved. Screen & System Audio Recording is required."
+E. "Search in the copied text" / "Nothing found in the copied text" / "Offer it on the keyboard for 10 minutes"
+
+## et
+A. "Fill this reply from your other window?" / "When you open a reply that has fields waiting to be filled, Cutling reads the words in the window where you were writing, on this Mac, and adds the names, dates and numbers it finds. What is read is neither saved nor sent. You can turn this off any time in Cutling's settings under Fill from Other Windows." / "Fields marked as passwords are never read." / "Turn on"
+B. "Next macOS will ask you for permission" / "macOS says that Cutling wants to 'steer this computer'. That is how macOS puts it for every app that reads other windows. Cutling uses it only to read the window where you were writing and to paste. Turn Cutling on in Privacy & Security › Accessibility."
+C. "Read from the screenshot: %@?" / "%@ does not let other apps read its text, so Cutling may use instead one screenshot of that window, read on this Mac, to list what was found. The screenshot is neither saved nor sent. Turn off any time in Cutling's settings under Fill from Other Windows." / "Cutling does not see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured."
+D. "Use a screenshot when the app does not share text" / "Takes one screenshot of that window when you open a reply with fields to fill, and reads it on this Mac. The screenshot is not saved. Needs the Screen & System Audio Recording permission."
+E. "Search in the copied text" / "Nothing was found in the copied text" / "Offer on the keyboard for 10 minutes"
+
+## lt
+A. "Fill this reply from another window?" / "When you open a reply with fields that need filling, Cutling reads, on this Mac, the window you were writing in and enters the names, dates and numbers it found. Nothing that was read is saved or sent. Turn it off any time in Cutling settings, in the section Fill from Other Windows." / "Fields marked as passwords are never read." / "Turn on"
+B. "Next macOS will ask for your permission" / "macOS will say Cutling wants to 'control this computer'. That is what macOS calls any app that reads other windows. Cutling uses it only to read the window you were writing in and to paste. Turn Cutling on in Privacy & Security › Accessibility."
+C. "Read from a screenshot: %@?" / "The app %@ does not allow other apps to read its text, so Cutling can use one screenshot of its window, read on this Mac, to list what was found. The screenshot is not saved or sent. Turn off any time in Cutling settings, in Fill from Other Windows." / "Cutling does not see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured."
+D. "Use a screenshot when an app does not share text" / "When you open a reply with fields to fill, takes one screenshot of that window and reads it on this Mac. The screenshot is not saved. Screen & System Audio Recording permission is needed."
+E. "Search in the copied text" / "Nothing found in the copied text" / "Offer on the keyboard for 10 minutes"
+
+## lv
+A. "Fill this reply from another window?" / "When you open a reply with fields to fill, Cutling on this Mac reads the words in the window you were writing in and puts in the names, dates and numbers it found. Nothing read is saved or sent. Turn it off any time in Cutling settings, in the section Fill from Other Windows." / "Fields marked as passwords are never read." / "Turn on"
+B. "Next macOS will ask for your permission" / "macOS will say Cutling wants to 'steer this computer'. That is how macOS phrases it for any app that reads other windows. Cutling uses it only to read the window you were writing in and to paste. Turn Cutling on in Privacy & Security › Accessibility."
+C. "Read from a screenshot: %@?" / "%@ does not let other apps read its text, so Cutling can use one screenshot of its window, read on this Mac, to list what was found. The screenshot is not saved or sent. Turn off any time in Cutling settings, in Fill from Other Windows." / "Cutling does not see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured."
+D. "Use a screenshot if the app does not share text" / "When you open a reply with fields to fill, takes one screenshot of this window and reads it on this Mac. The screenshot is not saved. Screen & System Audio Recording is needed."
+E. "Search in the copied text" / "Nothing found in the copied text" / "Offer on the keyboard for 10 minutes"
+
+## fil
+A. "Fill this reply from your other window?" / "When you open a reply with blanks to fill, Cutling reads the words in the window you were typing in, on this Mac, and puts in the names, dates and numbers it found. Nothing it reads is saved or sent. Turn it off any time in Cutling settings, under Fill from Other Window." / "Fields marked as password are never read." / "Turn on"
+B. "Next, macOS will ask for permission" / "macOS will say Cutling wants to 'control this computer'. That is how macOS speaks of any app that reads other windows. Cutling only uses it to read the window you were typing in and to paste. Turn Cutling on in Privacy and Security › Accessibility."
+C. "Read %@ from a screenshot?" / "%@ does not allow other apps to read its words, so Cutling can use one screenshot of its window, read on this Mac, to list what it found. The screenshot is not saved or sent. Turn off any time in Cutling settings, under Fill from Other Window." / "Cutling cannot see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured."
+D. "Use a Screenshot When the App Shares No Text" / "Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot is not saved. Screen & System Audio Recording is required."
+E. "Search in Copied Text" / "Nothing Found in Copied Text" / "Offer on the Keyboard for 10 Minutes"
+
+## sw
+A. "Would you like to fill this reply from your other window?" / "When you open a reply with spaces to fill, Cutling reads the words in the window you were writing in, on this Mac, and puts in the names, dates and numbers it finds. Whatever it reads is neither saved nor sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." / "Fields marked as passwords are never read." / "Turn on"
+B. "Then macOS will ask you for permission" / "macOS will say Cutling wants to 'control this computer'. That is how macOS describes any app that reads other windows. Cutling uses that only to read the window you were writing in and to paste. Turn Cutling on in Privacy & Security › Accessibility."
+C. "Reading the screenshot of %@?" / "%@ does not allow other apps to read its words, so Cutling can use one screenshot of its window, read on this Mac, to list what it finds. The screenshot is neither saved nor sent. Turn off any time in Cutling Settings, under Fill from Other Windows." / "Cutling cannot see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured."
+D. "Use a Screenshot When an App Does Not Share Text" / "Takes one screenshot of that window when you open a reply with spaces to fill and reads it on this Mac. The screenshot is not saved. Needs Screen & System Audio Recording."
+E. "Search in Copied Text" / "Nothing Found in Copied Text" / "Offer on the Keyboard for 10 Minutes"
+
+## Items to have a native glance at
+- fil: macOS Filipino pane names ("Privacy at Seguridad", "Pag-record ng Screen at System Audio") are from memory, not read on a Filipino Mac. "Punan" for fill follows the Filipino UI convention; "blangko" for blank.
+- et, lt, lv, el, ca, hu: macOS pane names are from memory of each language's macOS. Check them on a Mac set to that language before shipping.
+- hu "Sosem olvasott" and sw "Kamwe Usisome" are list titles for the Never Read list; both are reasonable but not measured against Apple wording.

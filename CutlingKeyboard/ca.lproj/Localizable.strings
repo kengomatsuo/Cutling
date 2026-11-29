@@ -40,3 +40,6 @@
 "%lld of %lld free · Unlock to save this" = "%lld de %lld gratuïts. Desbloqueja i es desarà";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "Fixats";
+
+"Look in Copied Text" = "Cerca al text copiat";
+"Nothing Found in Copied Text" = "No s’ha trobat res al text copiat";

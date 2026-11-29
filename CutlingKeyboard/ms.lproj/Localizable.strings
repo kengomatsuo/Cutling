@@ -40,3 +40,6 @@
 "%lld of %lld free · Unlock to save this" = "%lld/%lld percuma. Buka kunci untuk simpan ini";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "Disemat";
+
+"Look in Copied Text" = "Cari dalam Teks yang Disalin";
+"Nothing Found in Copied Text" = "Tiada Apa-apa Ditemui dalam Teks yang Disalin";

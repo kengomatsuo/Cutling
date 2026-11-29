@@ -39,3 +39,6 @@
 "%lld of %lld free · Unlock to save this" = "Puno na, %lld sa %lld. I-unlock para ma-save.";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "Naka-pin";
+
+"Look in Copied Text" = "Hanapin sa Kinopyang Teksto";
+"Nothing Found in Copied Text" = "Walang Nakita sa Kinopyang Teksto";

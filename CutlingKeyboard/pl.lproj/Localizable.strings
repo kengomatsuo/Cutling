@@ -40,3 +40,6 @@
 "%lld of %lld free · Unlock to save this" = "Masz %lld z %lld. Odblokuj, a ten się zapisze";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "Przypięte";
+
+"Look in Copied Text" = "Szukaj w skopiowanym tekście";
+"Nothing Found in Copied Text" = "Nic nie znaleziono w skopiowanym tekście";

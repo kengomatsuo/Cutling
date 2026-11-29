@@ -40,3 +40,6 @@
 "%lld of %lld free · Unlock to save this" = "%lld από %lld. Ξεκλειδώστε για να αποθηκευτεί";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "Καρφιτσωμένα";
+
+"Look in Copied Text" = "Αναζήτηση στο αντιγραμμένο κείμενο";
+"Nothing Found in Copied Text" = "Δεν βρέθηκε τίποτα στο αντιγραμμένο κείμενο";

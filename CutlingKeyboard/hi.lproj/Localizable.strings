@@ -40,3 +40,6 @@
 "%lld of %lld free · Unlock to save this" = "%1$lld/%2$lld मुफ़्त जगहें भरीं, अनलॉक करके इसे सहेजें";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "पिन किए गए";
+
+"Look in Copied Text" = "कॉपी किए टेक्स्ट में देखें";
+"Nothing Found in Copied Text" = "कॉपी किए टेक्स्ट में कुछ नहीं मिला";

@@ -40,3 +40,6 @@
 "%lld of %lld free · Unlock to save this" = "Polno: %lld od %lld. Odklenite, da se shrani.";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "Pripeto";
+
+"Look in Copied Text" = "Poišči v kopiranem besedilu";
+"Nothing Found in Copied Text" = "V kopiranem besedilu ni nič najdeno";

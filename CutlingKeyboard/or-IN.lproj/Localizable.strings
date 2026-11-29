@@ -40,3 +40,6 @@
 "%lld of %lld free · Unlock to save this" = "ମାଗଣା %1$lld/%2$lld ପୂରିଗଲା। ଅନଲକ୍ କଲେ ଏହା ସାଇତା ହେବ";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "ପିନ୍ କରାଯାଇଥିବା";
+
+"Look in Copied Text" = "କପି କରାଯାଇଥିବା ଟେକ୍ସଟରେ ଖୋଜନ୍ତୁ";
+"Nothing Found in Copied Text" = "କପି କରାଯାଇଥିବା ଟେକ୍ସଟରେ କିଛି ମିଳିଲା ନାହିଁ";

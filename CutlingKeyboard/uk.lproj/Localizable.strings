@@ -40,3 +40,6 @@
 "%lld of %lld free · Unlock to save this" = "Зайнято %lld з %lld. Розблокувати й зберегти";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "Закріплені";
+
+"Look in Copied Text" = "Шукати у скопійованому тексті";
+"Nothing Found in Copied Text" = "У скопійованому тексті нічого не знайдено";

@@ -40,3 +40,6 @@
 "%lld of %lld free · Unlock to save this" = "സൗജന്യ ഇടം നിറഞ്ഞു, %2$lld-ൽ %1$lld. അൺലോക്ക് ചെയ്താൽ ഇതും സൂക്ഷിക്കും";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "പിൻ ചെയ്തവ";
+
+"Look in Copied Text" = "പകർത്തിയ വാചകത്തിൽ തിരയുക";
+"Nothing Found in Copied Text" = "പകർത്തിയ വാചകത്തിൽ ഒന്നും കണ്ടെത്തിയില്ല";

@@ -40,3 +40,6 @@
 "%lld of %lld free · Unlock to save this" = "%1$lld от %2$lld заети. Отключете, за да се запази";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "Закачени";
+
+"Look in Copied Text" = "Потърси в копирания текст";
+"Nothing Found in Copied Text" = "Нищо не е намерено в копирания текст";
