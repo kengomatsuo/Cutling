@@ -17,6 +17,7 @@ struct FillInSuggestionsSettings: View {
     @AppStorage(FillInShared.suggestDatesKey, store: group) private var suggestDates = true
     @AppStorage(FillInShared.lookAutoKey, store: group) private var lookAuto = false
     @AppStorage(FillInNameModel.enabledKey, store: FillInNameModel.defaults) private var findNames = true
+    @AppStorage(CutlingWords.enabledKey, store: group) private var suggestByWords = true
     @State private var offerShared = FillInShared.enabled
 
     var body: some View {
@@ -42,6 +43,11 @@ struct FillInSuggestionsSettings: View {
                     LabeledContent("Fill from the Screen", value: ScreenFill.hasRun && offerShared ? String(localized: "On") : String(localized: "Off"))
                 }
                 .accessibilityIdentifier("screenFillRow")
+            }
+            Section {
+                Toggle("Suggest for Words", isOn: $suggestByWords)
+            } footer: {
+                Text("A cutling comes first when you type words it is about. The words stay on this device.")
             }
             if FillInNameModel.available {
                 Section {

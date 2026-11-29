@@ -16,6 +16,15 @@ check(GridReorder.moved([a, b, c], sources: [b], before: b) == [a, b, c], "dropp
 check(GridReorder.moved([a, b, c], sources: [e], before: a) == nil, "a source outside the group is refused")
 check(GridReorder.moved([a, b, c], sources: [a], before: e) == nil, "a target outside the group is refused")
 
+// A drop reports the place the card takes once it is out of its old one.
+check(GridReorder.before([a, b, c, d], moving: a, atIndex: 1) == c, "a to index 1 lands before c: b stays first")
+check(GridReorder.before([a, b, c, d], moving: a, atIndex: 0) == b, "a to index 0 stays first, before b")
+check(GridReorder.before([a, b, c, d], moving: d, atIndex: 1) == b, "d to index 1 lands before b")
+check(GridReorder.before([a, b, c, d], moving: a, atIndex: 3) == nil, "past the others is the end")
+check(GridReorder.before([a, b, c, d], moving: a, atIndex: 99) == nil, "far past is the end")
+check(GridReorder.before([a, b, c, d], moving: a, atIndex: -1) == nil, "below zero is the end")
+check(GridReorder.moved([a, b, c, d], sources: [a], before: GridReorder.before([a, b, c, d], moving: a, atIndex: 1)) == [b, a, c, d], "across a row: a trades with b")
+
 // Writing back: ids a..e at sortOrder 0..4, the group {a, c, e} (pinned, say) reordered to [e, a, c].
 let all: [(id: UUID, sortOrder: Int)] = [(a, 0), (b, 1), (c, 2), (d, 3), (e, 4)]
 let wrote = GridReorder.sortOrders(all: all, group: [e, a, c])

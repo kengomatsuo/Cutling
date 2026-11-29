@@ -2,3 +2,4 @@ CFBundleDisplayName = "कटलिंग";
 
 "New Text Cutling" = "नया टेक्स्ट कटलिंग";
 "New Image Cutling" = "नया इमेज कटलिंग";
+NSAppleEventsUsageDescription = "कटलिंग उन शॉर्टकट को चलाता है जिनका नाम आपके कटलिंग में है, और जो वे लौटाते हैं उसे टाइप करता है।";

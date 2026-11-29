@@ -19,7 +19,7 @@
 import SwiftUI
 import UIKit
 
-/// The top bar during a fill-in: the sentence with its blanks, and a close button where the open-app button sits.
+/// The top row during a fill-in: the sentence with its blanks, and a close button at its right end. The row opens for the fill-in and keeps its place until the keyboard hides.
 struct FillInBar: View {
     let session: FillSession
     let keyHeight: CGFloat

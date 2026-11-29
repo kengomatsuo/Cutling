@@ -26,6 +26,12 @@ each new session until they close.
    build and submits both; the iOS submission also carries every custom product page version still being prepared:
    v2 of Personal details and Quick replies (both approved and live as v1) and v1 of Text expander, Clipboard
    history and Notes you paste, all continuous sets (ASG250). Submitting waits for the owner's yes.
+6. **Open: the keyboard capture shows the old top bar (board ASG298).** Since commit e3c839ce3 the keyboard has no
+   Add from Clipboard bar at rest: the grid takes its row and a small Add key sits beside delete
+   (docs/plans/keyboard-bar). The raw `01_KeyboardInMessages` and every frame built on it (iPhone, iPad and iPhone Duo,
+   all 50 store languages, the main page and the custom product pages that use it) still show the bar. Time one
+   locale's capture first and state the total, then capture `01_KeyboardInMessages` again everywhere, rebuild the
+   frames and page sets, upload and read back with `fastlane/readback.rb`.
 
 ## What a screenshot run costs
 

@@ -110,3 +110,32 @@
 "Card" = "Kortti";
 "Selected Text" = "Valittu teksti";
 "Not Now" = "Ehkä myöhemmin";
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Jos %@";
+"Otherwise If %@" = "Muuten jos %@";
+"Otherwise" = "Muussa tapauksessa";
+"End If" = "Loppu (Jos)";
+"%@ → Table" = "%@ → taulukko";
+"%@ is %@" = "%1$@ on %2$@";
+"%@ is not %@" = "%1$@ ei ole %2$@";
+"%@ contains %@" = "%1$@ sisältää tekstin %2$@";
+"%@ is empty" = "%@ on tyhjä";
+"%@ is not empty" = "%@ ei ole tyhjä";
+"time is before %@" = "kellonaika on ennen %@";
+"time is after %@" = "kellonaika on %@ jälkeen";
+"Running %@…" = "Suoritetaan: %@…";
+"Run Again" = "Suorita uudelleen";
+"No answer from Shortcuts" = "Pikakomennot ei vastannut";
+"Stopped in Shortcuts" = "Pysäytetty Pikakomennoissa";
+"%@ returned nothing" = "%@ ei palauttanut mitään";
+"No shortcut named %@ on this Mac" = "Tällä Macilla ei ole pikakomentoa %@";
+"Needs permission to run shortcuts" = "Tarvitsee luvan pikakomentojen suorittamiseen";
+"No shortcut named %@ on this iPhone" = "Tällä iPhonella ei ole pikakomentoa %@";
+"%@ didn’t finish" = "%@ ei valmistunut";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "tänään on %@";
+"the day is not %@" = "tänään ei ole %@";
+"Weekend" = "Viikonloppu";
+"Weekdays" = "Arkipäivä";
+"No shortcut named %@ on this iPad" = "Tällä iPadilla ei ole pikakomentoa %@";

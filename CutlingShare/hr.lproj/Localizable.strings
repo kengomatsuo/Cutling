@@ -124,3 +124,25 @@
 "Free Cutling holds %lld cutlings. Unlock Cutling once to save as many as you like." = "Besplatna verzija prima %lld cutlinga. Otključajte Cutling jednom i spremajte koliko god želite.";
 "Today" = "Danas";
 "Nothing" = "Ništa";
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Ako %@";
+"Otherwise If %@" = "U suprotnom, ako %@";
+"Otherwise" = "U suprotnome";
+"End If" = "Završi ako";
+"%@ → Table" = "%@ → tablica";
+"%@ is %@" = "je %1$@ %2$@";
+"%@ is not %@" = "%1$@ nije %2$@";
+"%@ contains %@" = "%1$@ sadrži %2$@";
+"%@ is empty" = "je polje %@ prazno";
+"%@ is not empty" = "polje %@ nije prazno";
+"time is before %@" = "je prije %@";
+"time is after %@" = "je nakon %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "je danas %@";
+"the day is not %@" = "danas nije %@";
+"Weekend" = "Vikend";
+"Weekdays" = "Radni dan";
+"No shortcut named %@ on this Mac" = "Na ovom Macu nema prečaca %@";
+"No shortcut named %@ on this iPhone" = "Na ovom iPhoneu nema prečaca %@";
+"No shortcut named %@ on this iPad" = "Na ovom iPadu nema prečaca %@";

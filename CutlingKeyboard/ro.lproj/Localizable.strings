@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "Adaugă din clipboard";
 "Enable Full Access for Clipboard" = "Activează acces complet pentru clipboard";
+"Open Cutling" = "Deschide Cutling";
+"Add" = "Adaugă";
 
 /* MARK: - Toast Messages */
 "Added!" = "Adăugat!";
-"Full Access Required" = "Acces complet necesar";
 "Clipboard Empty" = "Clipboard gol";
 "Image Limit: %lld" = "Limită imagini: %lld";
 "Text Limit: %lld" = "Limită text: %lld";
@@ -43,3 +44,28 @@
 
 "Look in Copied Text" = "Caută în textul copiat";
 "Nothing Found in Copied Text" = "Nimic găsit în textul copiat";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Dacă %@";
+"Otherwise If %@" = "În caz contrar, dacă %@";
+"Otherwise" = "În caz contrar";
+"End If" = "Sfârșit Dacă";
+"%@ → Table" = "%@ → tabel";
+"%@ is %@" = "%1$@ este %2$@";
+"%@ is not %@" = "%1$@ nu este %2$@";
+"%@ contains %@" = "%1$@ conține %2$@";
+"%@ is empty" = "%@ este gol";
+"%@ is not empty" = "%@ nu este gol";
+"time is before %@" = "ora este înainte de %@";
+"time is after %@" = "ora este după %@";
+"No Value Yet" = "Nicio valoare încă";
+"No Value for %@" = "Nicio valoare pentru %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "azi este %@";
+"the day is not %@" = "azi nu este %@";
+"Weekend" = "Weekend";
+"Weekdays" = "Zi lucrătoare";
+"No shortcut named %@ on this Mac" = "Nicio scurtătură numită %@ pe acest Mac";
+"No shortcut named %@ on this iPhone" = "Nicio scurtătură numită %@ pe acest iPhone";
+"No shortcut named %@ on this iPad" = "Nicio scurtătură numită %@ pe acest iPad";

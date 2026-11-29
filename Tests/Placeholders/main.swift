@@ -265,6 +265,17 @@ for body in [#"shortcut name="X""#, "#if A is b", ":else", "/if", "#lookup A: b 
     check("old: \(body) is no label", Placeholders.isLabel(body), false)
 }
 
+// The editor's programmable parts (FillInEdit.swift) round-trip through their tokens.
+let scEdit = FillInEdit.shortcut(.init(name: "Track", input: "Order number", fresh: 1800))
+check("edit: shortcut round trip", FillInEdit(token: scEdit.token), scEdit)
+let ifEdit = FillInEdit.condition(.init(subject: "Plan", test: .notEquals("Pro")))
+check("edit: if round trip", FillInEdit(token: ifEdit.token), ifEdit)
+check("edit: a new If types Otherwise and End If", Placeholders(ifEdit.insertion, marked: true).pieces.count == 1 && Placeholders(ifEdit.insertion, marked: true).decides, true)
+let lkEdit = FillInEdit.lookup(.init(subject: "Courier", rows: [.init(key: "J=T", value: "a|b")], fallback: "c"))
+check("edit: lookup round trip with = and |", FillInEdit(token: lkEdit.token), lkEdit)
+check("edit: time if round trip", FillInEdit(token: FillInEdit.condition(.init(subject: "time", test: .before(570))).token), .condition(.init(subject: "time", test: .before(570))))
+check("edit: a shortcut needs a name", FillInEdit.shortcut(.init(name: " ")).isValid, false)
+
 
 print(fails == 0 ? "ALL PASS" : "\(fails) FAILED"); exit(fails == 0 ? 0 : 1)
 

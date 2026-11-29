@@ -2,3 +2,4 @@ CFBundleDisplayName = "Cutling";
 
 "New Text Cutling" = "Uusi tekstileike";
 "New Image Cutling" = "Uusi kuvaleike";
+NSAppleEventsUsageDescription = "Cutling suorittaa cutlingeissasi nimetyt pikakomennot ja kirjoittaa sen, mitä ne palauttavat.";

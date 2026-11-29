@@ -403,19 +403,6 @@ extension CutlingStore {
         group?.removeObject(forKey: "keyboardFillSession")
         // `-FILLIN_OFF` leaves the switch off, to check that shipped builds type braces as written.
         group?.set(ProcessInfo.processInfo.arguments.contains("-FILLIN_OFF"), forKey: FillIns.offKey)
-        #if os(iOS)
-        // `-SMARTFILL` adds the smart fill-in story (docs/plans/smart-fill-ins/mocks/spec.json "seed"): a reply with a name, an order
-        // number and a date, and a screenshot of the customer's chat to share.
-        if ProcessInfo.processInfo.arguments.contains("-SMARTFILL") {
-            let id = UUID()
-            cutlings.insert(Cutling(name: "Order shipped", value: "Hi {\u{2060}Name}, order {\u{2060}Order number} ships on {\u{2060}Delivery date}. Thanks!", icon: "shippingbox.fill", sortOrder: 0, color: "blue"), at: 0)
-            cutlings.append(Cutling(name: "Message", value: "Hi, this is Sari Wulandari. Where is my order A-20481? I need it by 4 December 2026.", icon: "text.bubble", sortOrder: 0))
-            if let filename = Self.chatScreenshot().flatMap({ saveImageData($0, for: id) }) {
-                cutlings.append(Cutling(id: id, name: "Chat", value: "", icon: "photo", kind: .image, imageFilename: filename, sortOrder: cutlings.count))
-            }
-            for index in cutlings.indices { cutlings[index].sortOrder = index }
-            save()
-        }
         // `-PROGRAMMABLE` adds programmable cutlings (docs/plans/programmable-cutlings): a Shortcut result with a fresh latest
         // value, a choice that decides an If, a lookup table, and a Shortcut result that reads a blank with a 3-hour-old value.
         if ProcessInfo.processInfo.arguments.contains("-PROGRAMMABLE") {
@@ -426,9 +413,27 @@ extension CutlingStore {
                 Cutling(name: "Courier link", value: "Track it at {\(m)#lookup Courier: JNE = jne.co.id/track | J&T = jet.co.id/track | * = our tracking page}", icon: "shippingbox", sortOrder: 0, color: "blue"),
                 Cutling(name: "Parcel update", value: "Order {\(m)Order number} is {\(m)shortcut name=\"Tracking status\" input=\"Order number\"}.", icon: "truck.box", sortOrder: 0, color: "purple"),
             ], at: 0)
+            #if os(iOS)
             ShortcutResults.save("Rp 16.245", name: "Today's rate", input: nil)
             ShortcutResults.save("Delivered", name: "Tracking status", input: "A-20517", now: Date().addingTimeInterval(-3 * 3600))
             FillInMemory.remember(["order number": "A-20517"])
+            #else
+            // The Mac runs shortcuts live: "Cutling Test signed" is a throwaway shortcut that returns "Rate <input>".
+            cutlings.insert(Cutling(name: "Rate check", value: "Rate check: {\(m)Currency: USD | EUR} = {\(m)shortcut name=\"Cutling Test signed\" input=\"Currency\"}.", icon: "bolt", sortOrder: 0, color: "green"), at: 0)
+            #endif
+            for index in cutlings.indices { cutlings[index].sortOrder = index }
+            save()
+        }
+        #if os(iOS)
+        // `-SMARTFILL` adds the smart fill-in story (docs/plans/smart-fill-ins/mocks/spec.json "seed"): a reply with a name, an order
+        // number and a date, and a screenshot of the customer's chat to share.
+        if ProcessInfo.processInfo.arguments.contains("-SMARTFILL") {
+            let id = UUID()
+            cutlings.insert(Cutling(name: "Order shipped", value: "Hi {\u{2060}Name}, order {\u{2060}Order number} ships on {\u{2060}Delivery date}. Thanks!", icon: "shippingbox.fill", sortOrder: 0, color: "blue"), at: 0)
+            cutlings.append(Cutling(name: "Message", value: "Hi, this is Sari Wulandari. Where is my order A-20481? I need it by 4 December 2026.", icon: "text.bubble", sortOrder: 0))
+            if let filename = Self.chatScreenshot().flatMap({ saveImageData($0, for: id) }) {
+                cutlings.append(Cutling(id: id, name: "Chat", value: "", icon: "photo", kind: .image, imageFilename: filename, sortOrder: cutlings.count))
+            }
             for index in cutlings.indices { cutlings[index].sortOrder = index }
             save()
         }
@@ -668,6 +673,25 @@ extension CutlingStore {
                   let time = calendar.date(bySettingHour: seed.hour, minute: seed.minute, second: 0, of: day),
                   let index = historyCutlings.firstIndex(where: { $0.value == seed.text }) else { continue }
             historyCutlings[index].createdDate = time
+        }
+        // Walker's clone only: an unnamed reply (editor) and blanks labelled in German / Spanish (ASG121 items 2 and 4).
+        let argv = ProcessInfo.processInfo.arguments
+        if argv.contains("-WALK_REPLY") {
+            cutlings.insert(Cutling(name: "", value: "Hi Sari, thanks for your message. I\u{2019}ve checked order A-20481: it left our warehouse on Nov 29 and should reach you within three days.", icon: "document", sortOrder: 0), at: 0)
+            save()
+        }
+        if argv.contains("-WALK_DE") {
+            cutlings.insert(Cutling(name: "Lieferung", value: "Ihre Bestellung kommt am {\u{2060}Lieferdatum} an.", icon: "shippingbox", sortOrder: 0), at: 0); save()
+        }
+        if argv.contains("-WALK_ES") {
+            cutlings.insert(Cutling(name: "Entrega", value: "Su pedido llega el {\u{2060}Fecha del pedido}.", icon: "box.truck", sortOrder: 0), at: 0); save()
+        }
+        // Walker's clone only: a customer's message copied just now (ASG121 item 3).
+        if ProcessInfo.processInfo.arguments.contains("-WALK_COPIED") {
+            cutlings.insert(Cutling(name: "Order shipped", value: "Hi {\u{2060}Name}, thanks for your message. I\u{2019}ve checked order {\u{2060}Order number}: it left our warehouse today and should reach you within three days.", icon: "shippingbox.fill", sortOrder: 0, color: "blue"), at: 0)
+            for index in cutlings.indices { cutlings[index].sortOrder = index }
+            save()
+            appendHistoryText("Hi, I ordered a rice cooker and it still hasn't arrived. The order number is A-20481.")
         }
     }
     #endif

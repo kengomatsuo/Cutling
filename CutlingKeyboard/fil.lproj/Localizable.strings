@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "Idagdag mula sa Clipboard";
 "Enable Full Access for Clipboard" = "I-enable ang Full Access para sa Clipboard";
+"Open Cutling" = "Buksan ang Cutling";
+"Add" = "Idagdag";
 
 /* MARK: - Toast Messages */
 "Added!" = "Naidagdag!";
-"Full Access Required" = "Kailangan ng Full Access";
 "Clipboard Empty" = "Walang Laman ang Clipboard";
 "Image Limit: %lld" = "Limit ng Larawan: %lld";
 "Text Limit: %lld" = "Limit ng Text: %lld";
@@ -42,3 +43,28 @@
 
 "Look in Copied Text" = "Hanapin sa Kinopyang Teksto";
 "Nothing Found in Copied Text" = "Walang Nakita sa Kinopyang Teksto";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Kung %@";
+"Otherwise If %@" = "Kung hindi, kung %@";
+"Otherwise" = "Kung Hindi";
+"End If" = "Wakas ng Kung";
+"%@ → Table" = "%@ → Table";
+"%@ is %@" = "ang %1$@ ay %2$@";
+"%@ is not %@" = "ang %1$@ ay hindi %2$@";
+"%@ contains %@" = "ang %1$@ ay may %2$@";
+"%@ is empty" = "walang laman ang %@";
+"%@ is not empty" = "may laman ang %@";
+"time is before %@" = "bago mag-%@ ang oras";
+"time is after %@" = "lampas %@ na ang oras";
+"No Value Yet" = "Wala Pang Value";
+"No Value for %@" = "Walang Value para sa %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "%@ ngayon";
+"the day is not %@" = "hindi %@ ngayon";
+"Weekend" = "Weekend";
+"Weekdays" = "Lunes Hanggang Biyernes";
+"No shortcut named %@ on this Mac" = "Walang shortcut na %@ sa Mac na ito";
+"No shortcut named %@ on this iPhone" = "Walang shortcut na %@ sa iPhone na ito";
+"No shortcut named %@ on this iPad" = "Walang shortcut na %@ sa iPad na ito";

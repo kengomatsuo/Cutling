@@ -84,8 +84,10 @@ final class StressUITests: XCTestCase {
         clearSearch(app)
         search.tap()
         search.typeText(query)
-        let card = app.descendants(matching: .any)["cutlingCard"].firstMatch
-        guard card.waitForExistence(timeout: 10) else { shot("editor_\(name)_nocard"); clearSearch(app); return }
+        // The card the query names (a card's label is its name): the list can still show the unfiltered grid just after typing.
+        let card = app.descendants(matching: .any).matching(identifier: "cutlingCard")
+            .matching(NSPredicate(format: "label CONTAINS[c] %@", query)).firstMatch
+        guard card.waitForExistence(timeout: 15) else { shot("editor_\(name)_nocard"); clearSearch(app); return }
         shot("results_\(name)")
         let edit = app.buttons.matching(NSPredicate(format: "identifier == 'editButton' OR label == 'Edit'")).firstMatch
         for _ in 0..<3 where !edit.exists {
@@ -98,18 +100,28 @@ final class StressUITests: XCTestCase {
             shot("editor_\(name)")
             // The text page, where one exists, is the full-screen editor.
             let row = app.descendants(matching: .any)["textPageRow"].firstMatch
-            if row.exists { row.tap(); sleep(2); shot("textpage_\(name)"); app.buttons["Done"].firstMatch.tap(); sleep(1) }
+            if row.exists { row.tap(); sleep(2); shot("textpage_\(name)"); app.buttons["Done"].firstMatch.tapIfExists(); sleep(1) }
             app.swipeUp(velocity: .slow)
             sleep(1)
             shot("editor2_\(name)")
-            let close = sheetCloseButton(in: app)
-            if close.exists { close.tap() } else { app.swipeDown(velocity: .fast) }
-            sleep(1)
+            returnToGrid(app)
         } else {
             shot("editor_\(name)_noedit")
             app.tap()
         }
         clearSearch(app)
+    }
+
+    /// Back out of an editor (a pushed page or a sheet) until the grid's search field shows again.
+    @MainActor
+    private func returnToGrid(_ app: XCUIApplication) {
+        let search = app.searchFields.firstMatch
+        for _ in 0..<4 where !search.exists {
+            let back = app.navigationBars.buttons.element(boundBy: 0)
+            if back.exists { back.tap() } else { app.swipeDown(velocity: .fast) }
+            sleep(1)
+            if !search.exists { app.swipeDown() }
+        }
     }
 
     /// Empties the search field with its own clear button, as a person does (the field may hold the last query).

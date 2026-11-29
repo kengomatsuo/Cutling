@@ -219,6 +219,12 @@ struct FillInForm: View {
     /// Runs the next Shortcut result that has its input and no value, one at a time; copies afterwards when Copy waits.
     private func runNextShortcut() {
         guard let runShortcut, running == nil else { return }
+        // A result put in for one input goes when its input changes, and runs again for the new one.
+        for field in fields where field.shortcut != nil && suggested.contains(field.key) && !(values[field.key] ?? "").isEmpty
+            && !tried.contains(field.key + "\u{1F}" + (ShortcutResults.input(of: field, values: values) ?? "")) {
+            values[field.key] = nil
+            suggested.remove(field.key)
+        }
         let ready = fields.first { field in
             guard let ref = field.shortcut, (values[field.key] ?? "").isEmpty else { return false }
             let input = ShortcutResults.input(of: field, values: values)
@@ -275,11 +281,10 @@ struct FillInForm: View {
         case .timedOut: String(localized: "No answer from Shortcuts")
         case .cancelled: String(localized: "Stopped in Shortcuts")
         case .nothing: String(localized: "\(name) returned nothing")
+        case .missing: ShortcutRun.missingText(name)
         #if os(macOS)
-        case .missing: String(localized: "No shortcut named \(name) on this Mac")
         case .notAllowed: String(localized: "Needs permission to run shortcuts")
         #else
-        case .missing: String(localized: "No shortcut named \(name) on this iPhone")
         case .notAllowed: String(localized: "No answer from Shortcuts")
         #endif
         case .failed, .value: String(localized: "\(name) didn’t finish")

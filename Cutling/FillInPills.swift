@@ -121,7 +121,8 @@ enum FillInPills {
         if lower.hasPrefix("#lookup "), let lookup = Placeholders.lookup(String(body.dropFirst("#lookup ".count))) {
             return String(localized: "\(lookup.subject) → Table")
         }
-        if lower.hasPrefix("shortcut "), let field = Placeholders(token, marked: true).fields.first, field.shortcut != nil {
+        // The shortcut's own field: one that reads a blank lists that blank first.
+        if lower.hasPrefix("shortcut "), let field = Placeholders(token, marked: true).fields.first(where: { $0.shortcut != nil }) {
             return field.label
         }
         let head = body.split(whereSeparator: { $0 == ":" || $0 == " " }).first.map(String.init)?.lowercased() ?? ""
@@ -166,6 +167,23 @@ enum FillInPills {
             return date.formatted(date: .omitted, time: .shortened)
         }
         let subject = condition.subject
+        /// The day's words in the person's language: Weekend, Weekdays, or the weekday's own name.
+        func day(_ value: String) -> String {
+            switch value.lowercased() {
+            case "weekend": return String(localized: "Weekend")
+            case "weekday": return String(localized: "Weekdays")
+            case let name:
+                let english = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"]
+                return english.firstIndex(of: name).map { Calendar.current.weekdaySymbols[$0] } ?? value
+            }
+        }
+        if condition.isClock, subject.lowercased() == "day" {
+            switch condition.test {
+            case .equals(let value): return String(localized: "the day is \(day(value))")
+            case .notEquals(let value): return String(localized: "the day is not \(day(value))")
+            default: break
+            }
+        }
         switch condition.test {
         case .equals(let value): return String(localized: "\(subject) is \(value)")
         case .notEquals(let value): return String(localized: "\(subject) is not \(value)")
@@ -313,7 +331,10 @@ enum FillInPills {
         let shown = previewValue(of: token) ?? title(of: token)
         let key = "\(token)|\(shown)|\(size)|\(dark)" as NSString
         let image = inlineCache.object(forKey: key) ?? {
-            let made = Self.image(shown, font: font).0
+            var look = PillLook(font: font)
+            look.logic = isLogic(token)
+            look.symbol = isShortcut(token) ? "square.stack.3d.up" : nil
+            let made = Self.image(shown, look: look).0
             inlineCache.setObject(made, forKey: key)
             return made
         }()

@@ -19,3 +19,26 @@
 "Create Cutling" = "Utwórz Cutlinga";
 "Open Cutling to load this image" = "Otwórz Cutling, aby wczytać obraz";
 "Couldn’t add this to your message" = "Nie udało się dodać do wiadomości";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Jeśli %@";
+"Otherwise If %@" = "W przeciwnym razie, jeśli %@";
+"Otherwise" = "W przeciwnym razie";
+"End If" = "Jeśli (koniec)";
+"%@ → Table" = "%@ → tabela";
+"%@ is %@" = "%1$@ to %2$@";
+"%@ is not %@" = "%1$@ to nie %2$@";
+"%@ contains %@" = "%1$@ zawiera %2$@";
+"%@ is empty" = "pole %@ jest puste";
+"%@ is not empty" = "pole %@ nie jest puste";
+"time is before %@" = "jest przed %@";
+"time is after %@" = "jest po %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "dziś jest %@";
+"the day is not %@" = "dziś nie jest %@";
+"Weekend" = "Weekend";
+"Weekdays" = "Dzień roboczy";
+"No shortcut named %@ on this Mac" = "Na tym Macu nie ma skrótu %@";
+"No shortcut named %@ on this iPhone" = "Na tym iPhonie nie ma skrótu %@";
+"No shortcut named %@ on this iPad" = "Na tym iPadzie nie ma skrótu %@";

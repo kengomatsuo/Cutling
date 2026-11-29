@@ -62,6 +62,8 @@ final class KeyboardState: ObservableObject {
     @Published var textContentType: UITextContentType?
     /// Letters/digits typed right before the cursor.
     @Published var wordBeforeCursor: String = ""
+    /// The cutlings whose words fit the words before the cursor, best first (CutlingWords.swift).
+    @Published var wordSuggested: [UUID] = []
     /// A cutling with fill-ins waiting at a blank.
     @Published var fill: FillSession?
     /// The Look in Copied Text key for this fill-in: absent, ready, or tapped and nothing found.
@@ -74,6 +76,12 @@ final class KeyboardState: ObservableObject {
     /// The free limit stopped a clip: the suggestion bar shows the hand-off to the app's unlock sheet until the
     /// keyboard hides or a cutling is typed.
     @Published var handOff = false
+    /// An image cutling was tapped with Full Access off: the top row shows "Enable Full Access for Clipboard" until the
+    /// keyboard hides, a cutling is typed or Full Access is turned on. Held in memory only.
+    @Published var needsFullAccess = false
+    /// The top row was shown since the keyboard last appeared. Its place stays, empty, after its content leaves, so the
+    /// grid never moves up under the thumb; the place closes when the keyboard hides.
+    @Published var topRowHeld = false
 }
 
 // MARK: - Keyboard Sound
@@ -268,6 +276,29 @@ struct SpaceTrackpad: ViewModifier {
 // MARK: - Keyboard Button Style
 
 /// Shared button style for keyboard elements - matches InstantPress visual feedback
+/// The Add key's press: lights on touch-down with the bottom row's overlay (black 25 % light, white 30 % dark, as the
+/// space bar) and clicks as a modifier key; the menu then opens from the system.
+struct AddKeyStyle: ButtonStyle {
+    @Environment(\.colorScheme) private var colorScheme
+    private let haptic = UIImpactFeedbackGenerator(style: .light)
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .overlay(
+                RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous)
+                    .fill(colorScheme == .dark ? Color.white.opacity(0.3) : Color.black.opacity(0.25))
+                    .opacity(configuration.isPressed ? 1 : 0)
+                    .transaction { $0.animation = nil }
+            )
+            .onChange(of: configuration.isPressed) {
+                if configuration.isPressed {
+                    haptic.impactOccurred()
+                    KeyboardSound.modifier.play()
+                }
+            }
+    }
+}
+
 struct KeyboardButtonStyle: ButtonStyle {
     let cornerRadius: CGFloat
     
@@ -379,6 +410,7 @@ class KeyboardViewController: UIInputViewController {
         let fullAccess = hasFullAccess
         UserDefaults(suiteName: "group.com.matsuokengo.Cutling")?.set(fullAccess, forKey: "hasFullAccess")
         keyboardState.hasFullAccess = fullAccess
+        if fullAccess { keyboardState.needsFullAccess = false }
         keyboardState.returnKeyType = textDocumentProxy.returnKeyType ?? .default
         keyboardState.needsInputModeSwitchKey = needsInputModeSwitchKey
         keyboardState.keyboardType = textDocumentProxy.keyboardType ?? .default
@@ -401,6 +433,7 @@ class KeyboardViewController: UIInputViewController {
         super.viewDidLoad()
         launchLog.log("viewDidLoad at \(msSinceProcessStart()) ms")
         installKeyboardView()
+        watchWords()
         heightConstraint = view.heightAnchor.constraint(equalToConstant: currentHeight)
         // Below required, so the system's own height constraint wins for a moment when it must.
         heightConstraint?.priority = UILayoutPriority(999)
@@ -427,6 +460,8 @@ class KeyboardViewController: UIInputViewController {
         super.viewDidDisappear(animated)
         // The clip stays in Pending/ (the bar's link may have just opened the app); only the bar goes.
         keyboardState.handOff = false
+        keyboardState.needsFullAccess = false
+        keyboardState.topRowHeld = false
     }
 
     /// Debug: whether the host app handed the keyboard a conversation context (iOS 18.4, for Smart Reply), as booleans and counts only.
@@ -642,9 +677,35 @@ class KeyboardViewController: UIInputViewController {
     // MARK: - Completion
 
     fileprivate func refreshWordBeforeCursor() {
-        let word = Self.trailingWord(in: textDocumentProxy.documentContextBeforeInput ?? "")
+        let before = textDocumentProxy.documentContextBeforeInput ?? ""
+        let word = Self.trailingWord(in: before)
         if keyboardState.wordBeforeCursor != word {
             keyboardState.wordBeforeCursor = word
+        }
+        refreshWordSuggestions(before)
+    }
+
+    /// The words before the cursor, last read: the ranking runs again only when they change or the index does.
+    private var rankedContext: String?
+    private var wordsWatch: AnyCancellable?
+
+    /// At most one row of cutlings whose words fit what is being written. The word being typed counts only once it is finished,
+    /// so the row does not jump on every letter.
+    private func refreshWordSuggestions(_ before: String, force: Bool = false) {
+        let finished = before.last.map { !($0.isLetter || $0.isNumber) } ?? true
+        let context = CutlingWords.lastWords(of: finished ? before : String(before.dropLast(Self.trailingWord(in: before).count)))
+        guard force || context != rankedContext else { return }
+        rankedContext = context
+        let ranked = CutlingWordsLive.shared.rank(context, limit: Self.wordSuggestionLimit)
+        if keyboardState.wordSuggested != ranked { keyboardState.wordSuggested = ranked }
+    }
+
+    static let wordSuggestionLimit = 2
+
+    private func watchWords() {
+        wordsWatch = CutlingWordsLive.shared.$index.dropFirst().sink { [weak self] _ in
+            guard let self else { return }
+            DispatchQueue.main.async { self.refreshWordSuggestions(self.textDocumentProxy.documentContextBeforeInput ?? "", force: true) }
         }
     }
 
@@ -656,6 +717,10 @@ class KeyboardViewController: UIInputViewController {
     /// Stamps and the clipboard are filled in; a cutling with blanks asks for them first (FillInPanel.swift).
     fileprivate func use(_ cutling: Cutling, replacingCount: Int, smartSpacing: Bool) {
         let proxy = textDocumentProxy
+        // The words typed before it, less a name being completed, are what this cutling answers next time.
+        if cutling.kind == .text, let before = proxy.documentContextBeforeInput {
+            CutlingWords.learn(String(before.dropLast(replacingCount)), for: cutling.id, in: store.listsDirectory)
+        }
         for _ in 0..<replacingCount { proxy.deleteBackward() }
         guard let template = cutling.placeholders else {
             // filled(_:) types the text as written, less Cutling's invisible fill-in markers when fill-ins are off.
@@ -843,6 +908,7 @@ class KeyboardViewController: UIInputViewController {
     private func markApplied(_ id: UUID) {
         keyboardState.applied = id
         keyboardState.handOff = false
+        keyboardState.needsFullAccess = false
         Task { @MainActor [keyboardState] in
             try? await Task.sleep(for: .seconds(1.2))
             if keyboardState.applied == id { keyboardState.applied = nil }
@@ -1249,7 +1315,6 @@ struct KeyboardView: View {
     /// "Added!", or how many free saves are left once the free limit is near.
     @State private var addedText = ""
     @State private var copiedStyledID: UUID? = nil
-    @State private var showNoAccessToast = false
     @State private var showEmptyClipboardToast = false
     @State private var showLimitToast = false
     @State private var limitToastMessage = ""
@@ -1278,19 +1343,41 @@ struct KeyboardView: View {
         KeyStyle.keySpacing(for: horizontalSizeClass)
     }
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private var fillActive: Bool { state.fill?.field != nil }
+
+    /// What the top row has to say: a fill-in, the free-limit hand-off, or the Full Access line. At rest it says
+    /// nothing and the grid takes its place.
+    private var topRowHasContent: Bool { fillActive || state.handOff || state.needsFullAccess }
+
+    /// The top row's place is open while it has content, and stays open, empty, until the keyboard hides.
+    private var topRowShown: Bool { topRowHasContent || state.topRowHeld }
+
+    /// The grid's height: today's, or with the top row's place (its top pad, its slot and the gap under it) when the
+    /// row is not shown, so the keyboard's height never changes.
+    private var shownGridHeight: CGFloat {
+        topRowShown ? gridHeight : gridHeight + keyHeight + keySpacing * 3
+    }
+
+    private static let topRowSpring = Animation.spring(duration: 0.35, bounce: 0.2)
+
     var body: some View {
         let _ = LaunchMarks.once("first keyboard body")
         VStack(spacing: keySpacing) {
-            Group {
-                if let session = state.fill, session.field != nil {
-                    FillInBar(session: session, keyHeight: keyHeight, bundle: snapshotBundle, onCancel: onFillCancel)
-                } else {
-                    suggestionBar
+            if topRowShown {
+                Group {
+                    if let session = state.fill, session.field != nil {
+                        FillInBar(session: session, keyHeight: keyHeight, bundle: snapshotBundle, onCancel: onFillCancel)
+                    } else {
+                        topRow
+                    }
                 }
+                    .padding(.horizontal, KeyStyle.horizontalPadding)
+                    .frame(height: keyHeight + keySpacing)
+                    .padding(.top, keySpacing)
+                    .transition(.opacity)
             }
-                .padding(.horizontal, KeyStyle.horizontalPadding)
-                .frame(height: keyHeight + keySpacing)
-                .padding(.top, keySpacing)
 
             Group {
                 // The fill-in screen replaces the grid at once, as Apple's keyboard swaps layouts.
@@ -1302,11 +1389,18 @@ struct KeyboardView: View {
                     cutlingGrid
                 }
             }
-            .frame(height: gridHeight)
+            .frame(height: shownGridHeight)
+            // Under Reduce Motion the row fades and the grid takes its new place at once.
+            .transaction(value: topRowShown) { if reduceMotion { $0.animation = nil } }
 
             bottomRow
                 .padding(.horizontal, KeyStyle.horizontalPadding)
                 .frame(height: keyHeight)
+        }
+        .animation(reduceMotion ? .easeInOut(duration: 0.2) : Self.topRowSpring, value: topRowShown)
+        .overlay(alignment: .top) { toasts }
+        .onChange(of: topRowHasContent, initial: true) { _, has in
+            if has { state.topRowHeld = true }
         }
         .accessibilityIdentifier("CutlingKeyboardView")
         .padding(.bottom, 2)
@@ -1314,63 +1408,30 @@ struct KeyboardView: View {
         .background(Color.clear)
     }
 
-    // MARK: - Suggestion Bar
+    // MARK: - Top Row
 
-    private var suggestionBar: some View {
+    /// The hand-off, or the Full Access line with today's open-app arrow; empty once its content has gone.
+    private var topRow: some View {
         HStack(spacing: keySpacing) {
-            Group {
-                if state.handOff {
-                    handOffBar
-                } else if state.hasFullAccess {
-                    // Always-active clipboard button — checks clipboard at tap time
+            if state.handOff {
+                handOffBar
+            } else if state.needsFullAccess {
+                Link(destination: URL(string: "cutling://settings")!) {
                     HStack(spacing: 6) {
-                        Image(systemName: "doc.on.clipboard")
-                            .font(.system(size: KeyStyle.iconSize(for: horizontalSizeClass) + 2, weight: .medium))
-                        Text("Add from Clipboard", bundle: snapshotBundle)
-                            .font(.system(size: KeyStyle.buttonTextSize(for: horizontalSizeClass)))
+                        Image(systemName: "lock.fill")
+                            .font(.system(size: KeyStyle.iconSize(for: horizontalSizeClass), weight: .medium))
+                            .foregroundStyle(.secondary)
+                        Text("Enable Full Access for Clipboard", bundle: snapshotBundle)
+                            .font(.system(size: KeyStyle.buttonTextSize(for: horizontalSizeClass) - 2))
+                            .foregroundStyle(.secondary)
                     }
                     .frame(maxWidth: .infinity)
                     .frame(height: keyHeight)
-                    .instantPress(cornerRadius: 99) {
-                        addFromClipboard()
-                    }
-                } else {
-                    // No full access — show disabled state that opens settings
-                    Link(destination: URL(string: "cutling://settings")!) {
-                        HStack(spacing: 6) {
-                            Image(systemName: "lock.fill")
-                                .font(.system(size: KeyStyle.iconSize(for: horizontalSizeClass), weight: .medium))
-                                .foregroundStyle(.secondary)
-                            Text("Enable Full Access for Clipboard", bundle: snapshotBundle)
-                                .font(.system(size: KeyStyle.buttonTextSize(for: horizontalSizeClass) - 2))
-                                .foregroundStyle(.secondary)
-                        }
-                        .frame(maxWidth: .infinity)
-                        .frame(height: keyHeight)
-                    }
-                    .buttonStyle(.plain)
                 }
-            }
-            .overlay {
-                if showAddedToast {
-                    toastOverlay(icon: "checkmark", text: addedText)
-                }
-                if showNoAccessToast {
-                    toastOverlay(icon: "lock.fill", text: String(localized: "Full Access Required", bundle: snapshotBundle))
-                }
-                if showEmptyClipboardToast {
-                    toastOverlay(icon: "doc.on.clipboard", text: String(localized: "Clipboard Empty", bundle: snapshotBundle))
-                }
-                if showLimitToast {
-                    toastOverlay(icon: "exclamationmark.triangle", text: limitToastMessage)
-                }
-            }
-            .animation(.spring(duration: 0.35, bounce: 0.2), value: showAddedToast)
-            .animation(.spring(duration: 0.35, bounce: 0.2), value: showNoAccessToast)
-            .animation(.spring(duration: 0.35, bounce: 0.2), value: showEmptyClipboardToast)
-            .animation(.spring(duration: 0.35, bounce: 0.2), value: showLimitToast)
+                .buttonStyle(.plain)
+                .transition(AsymmetricTransition(insertion: .scale(0.85).combined(with: .opacity), removal: .opacity))
+                .accessibilityIdentifier("keyboardFullAccessBar")
 
-            if !state.handOff {
                 Link(destination: URL(string: "cutling://open")!) {
                     Image(systemName: "arrow.up.forward.square")
                         .font(.system(size: KeyStyle.buttonIconSize(for: horizontalSizeClass), weight: .medium))
@@ -1380,9 +1441,14 @@ struct KeyboardView: View {
                         .contentShape(Circle())
                 }
                 .buttonStyle(.plain)
+                .transition(.opacity)
+            } else {
+                // A typed cutling cleared the row; its place stays until the keyboard hides.
+                Color.clear.frame(maxWidth: .infinity)
             }
         }
-        .animation(.spring(duration: 0.35, bounce: 0.2), value: state.handOff)
+        .animation(Self.topRowSpring, value: state.handOff)
+        .animation(Self.topRowSpring, value: state.needsFullAccess)
     }
 
     /// The keyboard cannot buy: at the free limit the clip waits in Pending/ and this bar opens the app's unlock sheet.
@@ -1412,25 +1478,51 @@ struct KeyboardView: View {
         .accessibilityIdentifier("keyboardUnlockBar")
     }
 
+    // MARK: - Toasts
+
+    /// The toasts float over the first row, where today's sat, as wide as their words; touches pass through them.
+    private var toasts: some View {
+        ZStack {
+            if showAddedToast {
+                toastOverlay(icon: "checkmark", text: addedText)
+            }
+            if showEmptyClipboardToast {
+                toastOverlay(icon: "doc.on.clipboard", text: String(localized: "Clipboard Empty", bundle: snapshotBundle))
+            }
+            if showLimitToast {
+                toastOverlay(icon: "exclamationmark.triangle", text: limitToastMessage)
+            }
+        }
+        .padding(.top, keySpacing * 1.5)
+        .padding(.horizontal, KeyStyle.horizontalPadding)
+        .animation(.spring(duration: 0.35, bounce: 0.2), value: showAddedToast)
+        .animation(.spring(duration: 0.35, bounce: 0.2), value: showEmptyClipboardToast)
+        .animation(.spring(duration: 0.35, bounce: 0.2), value: showLimitToast)
+        .allowsHitTesting(false)
+    }
+
     private func toastOverlay(icon: String, text: String) -> some View {
         HStack(spacing: 5) {
             Image(systemName: icon)
                 .font(.system(size: 13, weight: .semibold))
             Text(text)
                 .font(.system(size: 15, weight: .semibold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
         }
         .foregroundStyle(.primary)
-        .frame(maxWidth: .infinity)
+        .padding(.horizontal, 18)
+        .frame(minWidth: 132)
         .frame(height: keyHeight)
-        .background(
-            .thinMaterial,
-            in: RoundedRectangle(cornerRadius: 99, style: .continuous)
-        )
-        .transition(AsymmetricTransition(
-            insertion: .scale(0.85).combined(with: .opacity),
+        .background(.regularMaterial, in: Capsule())
+        .overlay(Capsule().strokeBorder(Color.black.opacity(0.08), lineWidth: 0.5))
+        .shadow(color: .black.opacity(0.16), radius: 11, y: 6)
+        .transition(reduceMotion ? AnyTransition.opacity : AnyTransition.asymmetric(
+            insertion: .scale(scale: 0.85).combined(with: .opacity),
             removal: .opacity
         ))
-        .allowsHitTesting(false)
+        .onAppear { AccessibilityNotification.Announcement(text).post() }
+        .accessibilityIdentifier("keyboardToast")
     }
 
     // MARK: - Input Type Suggestion
@@ -1468,13 +1560,17 @@ struct KeyboardView: View {
         let liveCutlings = store.cutlings.filter { !$0.isExpired }
         let matches = wordMatches(from: liveCutlings)
         let matchIDs = Set(matches.map(\.id))
-        let suggested = matches + suggestedCutlings(from: liveCutlings).filter { !matchIDs.contains($0.id) }
+        let byID = Dictionary(liveCutlings.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        let about = state.wordSuggested.compactMap { byID[$0] }.filter { !matchIDs.contains($0.id) }
+        let aboutIDs = matchIDs.union(about.map(\.id))
+        let suggested = matches + about + suggestedCutlings(from: liveCutlings).filter { !aboutIDs.contains($0.id) }
         let suggestedIDs = Set(suggested.map(\.id))
         let remaining = Cutling.pinnedOrdered(liveCutlings.filter { !suggestedIDs.contains($0.id) })
 
         // Reused cells, not a lazy stack: a lazy stack keeps every key it has built, and the keyboard has 77 MB.
         return Group {
             if liveCutlings.isEmpty {
+                Link(destination: URL(string: "cutling://open")!) {
                 VStack(spacing: 8) {
                     Image(systemName: "rectangle.on.rectangle.slash")
                         .font(.system(size: 28))
@@ -1488,6 +1584,12 @@ struct KeyboardView: View {
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .padding(.vertical, 16)
+                .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityElement(children: .combine)
+                .accessibilityAddTraits(.isButton)
+                .accessibilityIdentifier("keyboardEmptyOpen")
             } else {
                 CutlingKeyGrid(
                     sections: [
@@ -1531,12 +1633,28 @@ struct KeyboardView: View {
         let info = state.fill.flatMap { $0.field == nil ? nil : ReturnKeyInfo(icon: $0.isLast ? "checkmark" : "arrow.right", isAction: true) }
             ?? ReturnKeyInfo.from(state.returnKeyType)
 
-        return HStack(spacing: keySpacing) {
+        return GeometryReader { geo in
+            let widths = bottomRowWidths(for: geo.size.width)
+            bottomRowKeys(info: info, smallKey: widths.small, returnWidth: widths.return)
+                .frame(width: geo.size.width, height: geo.size.height)
+        }
+    }
+
+    /// The small keys' and the return key's widths. They are today's unless the space bar would fall under 76 pt
+    /// (a 320 pt wide iPhone with Cutling's own globe), where the small keys go to 44 and return to 76.
+    private func bottomRowWidths(for width: CGFloat) -> (small: CGFloat, return: CGFloat) {
+        let smallKeys: CGFloat = state.needsInputModeSwitchKey ? 3 : 2
+        let space = width - smallKeys * smallKeyWidth - 92 - keySpacing * smallKeys
+        return space < 76 ? (44, 76) : (smallKeyWidth, 92)
+    }
+
+    private func bottomRowKeys(info: ReturnKeyInfo, smallKey: CGFloat, returnWidth: CGFloat) -> some View {
+        HStack(spacing: keySpacing) {
             // Next Keyboard (Globe) - only shown when needed
             if state.needsInputModeSwitchKey {
                 Image(systemName: "globe")
                     .font(.system(size: 20, weight: .light))
-                    .frame(width: smallKeyWidth, height: keyHeight)
+                    .frame(width: smallKey, height: keyHeight)
                     .background(KeyStyle.keyColor, in: RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous))
                     .accessibilityLabel("Next keyboard")
                     .accessibilityAddTraits(.isButton)
@@ -1549,9 +1667,11 @@ struct KeyboardView: View {
             // Backspace
             Image(systemName: "delete.left")
                 .font(.system(size: 20, weight: .light))
-                .frame(width: smallKeyWidth, height: keyHeight)
+                .frame(width: smallKey, height: keyHeight)
                 .background(KeyStyle.keyColor, in: RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous))
                 .backspaceRepeat(onDelete: onBackspace, onDeleteWord: onDeleteWord)
+
+            addKey(width: smallKey)
 
             // Space
             Text("")
@@ -1571,7 +1691,7 @@ struct KeyboardView: View {
             Image(systemName: info.icon)
                 .font(.system(size: 18, weight: info.isAction ? .semibold : .light))
                 .foregroundStyle(info.isAction ? .white : .primary)
-                .frame(width: 92, height: keyHeight)
+                .frame(width: returnWidth, height: keyHeight)
                 .background(
                     info.isAction
                         ? AnyShapeStyle(Color(hex: 0x01be86))
@@ -1586,6 +1706,40 @@ struct KeyboardView: View {
                 }
                 .animation(.easeInOut(duration: 0.15), value: state.returnKeyType)
         }
+    }
+
+    /// Cutling's add symbol on a small key beside delete. A tap opens a menu and saves nothing: Add from Clipboard (or,
+    /// with Full Access off, the way to turn it on) and Open Cutling. Dimmed during a fill-in.
+    private func addKey(width: CGFloat) -> some View {
+        Menu {
+            if state.hasFullAccess {
+                Button {
+                    addFromClipboard()
+                } label: {
+                    Label { Text("Add from Clipboard", bundle: snapshotBundle) } icon: { Image(systemName: "doc.on.clipboard") }
+                }
+            } else {
+                Link(destination: URL(string: "cutling://settings")!) {
+                    Label { Text("Enable Full Access for Clipboard", bundle: snapshotBundle) } icon: { Image(systemName: "lock.fill") }
+                }
+            }
+            Link(destination: URL(string: "cutling://open")!) {
+                Label { Text("Open Cutling", bundle: snapshotBundle) } icon: { Image(systemName: "arrow.up.forward.square") }
+            }
+        } label: {
+            Image("cutling.badge.plus")
+                .font(.system(size: 20, weight: .light))
+                .foregroundStyle(.primary)
+                .frame(width: width, height: keyHeight)
+                .background(KeyStyle.keyColor, in: RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous))
+        }
+        .menuStyle(.button)
+        .buttonStyle(AddKeyStyle())
+        .menuOrder(.fixed)
+        .disabled(fillActive)
+        .opacity(fillActive ? 0.4 : 1)
+        .accessibilityLabel(Text("Add", bundle: snapshotBundle))
+        .accessibilityIdentifier("addKey")
     }
 
     // MARK: - Actions
@@ -1622,7 +1776,9 @@ struct KeyboardView: View {
             incrementPasteCount()
         case .image:
             if !state.hasFullAccess {
-                flashToast($showNoAccessToast, warning: true)
+                // Nothing is copied; the top row asks for Full Access until the keyboard hides or a cutling is typed.
+                UINotificationFeedbackGenerator().notificationOccurred(.warning)
+                state.needsFullAccess = true
                 return
             }
             if let filename = cutling.imageFilename,
@@ -1758,6 +1914,8 @@ struct KeyboardView: View {
         }
 
         store.add(cutling)
+        // Named by the clock: Apple's model may give it a real name the next time the app is open (CutlingSense.swift).
+        CutlingWords.change(in: store.listsDirectory) { $0[cutling.id, default: CutlingWordEntry()].autoNamed = true }
         if let added = store.cutlings.first(where: { $0.id == cutling.id }) {
             KeyboardSyncHelper.upload(added, imagesDirectory: store.imagesDirectory)
         }

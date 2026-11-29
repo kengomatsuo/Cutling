@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "從剪貼板新增";
 "Enable Full Access for Clipboard" = "為剪貼板啟用完整存取";
+"Open Cutling" = "打開 Cutling";
+"Add" = "新增";
 
 /* MARK: - Toast Messages */
 "Added!" = "已新增！";
-"Full Access Required" = "需要完整存取";
 "Clipboard Empty" = "剪貼板為空";
 "Image Limit: %lld" = "圖片上限：%lld";
 "Text Limit: %lld" = "文字上限：%lld";
@@ -43,3 +44,28 @@
 
 "Look in Copied Text" = "查看已拷貝的文字";
 "Nothing Found in Copied Text" = "在已拷貝的文字中找不到內容";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "如果%@";
+"Otherwise If %@" = "否則如果%@";
+"Otherwise" = "否則";
+"End If" = "結束如果";
+"%@ → Table" = "%@ → 對照表";
+"%@ is %@" = "%1$@是%2$@";
+"%@ is not %@" = "%1$@不是%2$@";
+"%@ contains %@" = "%1$@包含%2$@";
+"%@ is empty" = "%@為空";
+"%@ is not empty" = "%@不為空";
+"time is before %@" = "時間早於%@";
+"time is after %@" = "時間晚於%@";
+"No Value Yet" = "尚無數值";
+"No Value for %@" = "沒有「%@」的數值";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "今天是%@";
+"the day is not %@" = "今天不是%@";
+"Weekend" = "週末";
+"Weekdays" = "平日";
+"No shortcut named %@ on this Mac" = "這部 Mac 上沒有名為「%@」的捷徑";
+"No shortcut named %@ on this iPhone" = "這支 iPhone 上沒有名為「%@」的捷徑";
+"No shortcut named %@ on this iPad" = "這台 iPad 上沒有名為「%@」的捷徑";

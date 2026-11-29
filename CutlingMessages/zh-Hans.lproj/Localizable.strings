@@ -19,3 +19,26 @@
 "Create Cutling" = "创建剪切片段";
 "Open Cutling to load this image" = "打开“剪切片段”以加载此图片";
 "Couldn’t add this to your message" = "无法添加到信息";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "如果%@";
+"Otherwise If %@" = "否则如果%@";
+"Otherwise" = "否则";
+"End If" = "结束如果";
+"%@ → Table" = "%@ → 对照表";
+"%@ is %@" = "%1$@是%2$@";
+"%@ is not %@" = "%1$@不是%2$@";
+"%@ contains %@" = "%1$@包含%2$@";
+"%@ is empty" = "%@为空";
+"%@ is not empty" = "%@不为空";
+"time is before %@" = "时间早于%@";
+"time is after %@" = "时间晚于%@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "今天是%@";
+"the day is not %@" = "今天不是%@";
+"Weekend" = "周末";
+"Weekdays" = "工作日";
+"No shortcut named %@ on this Mac" = "这台 Mac 上没有名为“%@”的快捷指令";
+"No shortcut named %@ on this iPhone" = "这部 iPhone 上没有名为“%@”的快捷指令";
+"No shortcut named %@ on this iPad" = "这台 iPad 上没有名为“%@”的快捷指令";

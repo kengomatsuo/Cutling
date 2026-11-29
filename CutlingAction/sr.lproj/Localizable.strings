@@ -110,3 +110,32 @@
 "Card" = "Картица";
 "Selected Text" = "Изабрани текст";
 "Not Now" = "Можда касније";
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Ако %@";
+"Otherwise If %@" = "У супротном, ако %@";
+"Otherwise" = "У супротном";
+"End If" = "Крај услова";
+"%@ → Table" = "%@ → табела";
+"%@ is %@" = "је %1$@ %2$@";
+"%@ is not %@" = "%1$@ није %2$@";
+"%@ contains %@" = "%1$@ садржи %2$@";
+"%@ is empty" = "је поље %@ празно";
+"%@ is not empty" = "поље %@ није празно";
+"time is before %@" = "је пре %@";
+"time is after %@" = "је после %@";
+"Running %@…" = "Покрећем %@…";
+"Run Again" = "Покрени поново";
+"No answer from Shortcuts" = "Пречице нису одговориле";
+"Stopped in Shortcuts" = "Заустављено у Пречицама";
+"%@ returned nothing" = "%@ није ништа вратила";
+"No shortcut named %@ on this Mac" = "На овом Mac-у нема пречице %@";
+"Needs permission to run shortcuts" = "Потребна је дозвола за покретање пречица";
+"No shortcut named %@ on this iPhone" = "На овом iPhone-у нема пречице %@";
+"%@ didn’t finish" = "%@ није довршена";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "је данас %@";
+"the day is not %@" = "данас није %@";
+"Weekend" = "Викенд";
+"Weekdays" = "Радни дан";
+"No shortcut named %@ on this iPad" = "На овом iPad-у нема пречице %@";

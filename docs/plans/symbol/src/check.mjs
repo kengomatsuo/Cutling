@@ -91,7 +91,7 @@ console.log(`edges, drawn: every layer inside its margins; the longest flat run 
 
 // what the app ships is this folder's: the symbolsets in the asset catalogs and the action icon are byte for byte the ones here
 { const repo = join(root, "..", "..", ".."), same = (a, b) => existsSync(a) && existsSync(b) && readFileSync(a).equals(readFileSync(b)); let n = 0;
-  for (const [name, cat] of [["cutling", "Cutling/Assets.xcassets"], ["cutling.fill", "Cutling/Assets.xcassets"], ["cutling.badge.plus", "CutlingWidgets/Assets.xcassets"]]) for (const f of [`${name}.svg`, "Contents.json"]) { n++; if (!same(join(root, "Symbols", `${name}.symbolset`, f), join(repo, cat, `${name}.symbolset`, f))) fail(`catalogs: ${cat}/${name}.symbolset/${f} is not Symbols/${name}.symbolset/${f}`); }
+  for (const [name, cat] of [["cutling", "Cutling/Assets.xcassets"], ["cutling.fill", "Cutling/Assets.xcassets"], ["cutling.badge.plus", "CutlingWidgets/Assets.xcassets"], ["cutling.badge.plus", "CutlingKeyboard/Assets.xcassets"]]) for (const f of [`${name}.svg`, "Contents.json"]) { n++; if (!same(join(root, "Symbols", `${name}.symbolset`, f), join(repo, cat, `${name}.symbolset`, f))) fail(`catalogs: ${cat}/${name}.symbolset/${f} is not Symbols/${name}.symbolset/${f}`); }
   n++; if (!same(join(root, "action-icon", "AppIcon.png"), join(repo, "CutlingAction/Media.xcassets/AppIcon.appiconset/AppIcon.png"))) fail("catalogs: the action extension's AppIcon.png is not action-icon/AppIcon.png");
   // the action icon is the outline at Regular drawn from the template now in Symbols/ (its svg is written by build.mjs; the png is that svg at 1024)
   console.log(`catalogs: ${n} shipped files (three symbolsets, the action icon) are byte for byte this folder's`); }

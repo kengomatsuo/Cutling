@@ -124,3 +124,25 @@
 "Free Cutling holds %lld cutlings. Unlock Cutling once to save as many as you like." = "ఉచిత వెర్షన్‌లో %lld కట్లింగ్‌లు మాత్రమే దాచుకోవచ్చు. కట్లింగ్ యాప్‌ను ఒక్కసారి అన్‌లాక్ చేస్తే, ఎన్నైనా దాచుకోవచ్చు.";
 "Today" = "ఈ రోజు";
 "Nothing" = "ఏదీ లేదు";
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "ఒకవేళ %@";
+"Otherwise If %@" = "లేకపోతే, ఒకవేళ %@";
+"Otherwise" = "లేకపోతే";
+"End If" = "ఒకవేళ ముగింపు";
+"%@ → Table" = "%@ → పట్టిక";
+"%@ is %@" = "%1$@ %2$@ అయితే";
+"%@ is not %@" = "%1$@ %2$@ కాకపోతే";
+"%@ contains %@" = "%1$@లో %2$@ ఉంటే";
+"%@ is empty" = "%@ ఖాళీగా ఉంటే";
+"%@ is not empty" = "%@ ఖాళీగా లేకపోతే";
+"time is before %@" = "సమయం %@ కంటే ముందైతే";
+"time is after %@" = "సమయం %@ తర్వాతైతే";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "ఈరోజు %@ అయితే";
+"the day is not %@" = "ఈరోజు %@ కాకపోతే";
+"Weekend" = "వారాంతం";
+"Weekdays" = "పని దినం";
+"No shortcut named %@ on this Mac" = "ఈ Mac లో %@ పేరుతో షార్ట్‌కట్ లేదు";
+"No shortcut named %@ on this iPhone" = "ఈ iPhone లో %@ పేరుతో షార్ట్‌కట్ లేదు";
+"No shortcut named %@ on this iPad" = "ఈ iPad లో %@ పేరుతో షార్ట్‌కట్ లేదు";

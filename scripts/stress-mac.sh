@@ -17,6 +17,9 @@ run() {
   "$@"
   pkill -f "$mac_app"; while pgrep -f "$mac_app" >/dev/null; do sleep 0.5; done
 }
+# The owner's clipboard is never written (a snapshot run picks onto a private pasteboard); say so if it changed during the run.
+clip_before="$(pbpaste | shasum)"
+trap '[ "$(pbpaste | shasum)" = "$clip_before" ] || echo "WARNING: the general pasteboard changed during this run (another app may have copied)" >&2' EXIT
 aqua=YES; dark=NO; [ "$tag" = dark ] && { dark=YES; aqua=NO; }
 # The Mac itself may be dark: light needs the app pinned to Aqua, as win-shots.sh does.
 seed=(-NSRequiresAquaSystemAppearance "$aqua" -SNAPSHOT_STRESS -SNAPSHOT_DARK "$dark")

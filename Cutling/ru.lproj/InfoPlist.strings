@@ -2,3 +2,4 @@ CFBundleDisplayName = "Катлинг";
 
 "New Text Cutling" = "Новый текстовый Катлинг";
 "New Image Cutling" = "Новый Катлинг с изображением";
+NSAppleEventsUsageDescription = "Cutling запускает быстрые команды, указанные в ваших катлингах, и вводит то, что они возвращают.";

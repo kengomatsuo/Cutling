@@ -49,50 +49,6 @@ final class AppleFeedbackClipsUITests: XCTestCase {
         cutling.terminate()
     }
 
-    /// Sets Allow Full Access for Cutling's keyboard through Settings.
-    private func setFullAccess(_ on: Bool) {
-        let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
-        settings.terminate()
-        settings.launch()
-        // Settings reopens on the page it was left on: back out to the list.
-        let general = settings.cells.staticTexts["General"].firstMatch
-        for _ in 0..<6 where !general.waitForExistence(timeout: 3) {
-            let back = settings.navigationBars.buttons.firstMatch
-            guard back.exists else { break }
-            back.tap()
-        }
-        for label in ["General", "Keyboard", "Keyboards"] {
-            let cell = settings.cells.staticTexts[label].firstMatch
-            XCTAssertTrue(cell.waitForExistence(timeout: 10), "Settings: '\(label)' not found")
-            cell.tap()
-            sleep(1)
-        }
-        let row = settings.cells.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'Cutling'")).firstMatch
-        if !row.waitForExistence(timeout: 5) {
-            let addNew = settings.cells["AddNewKeyboard"].firstMatch
-            if !addNew.exists { settings.swipeUp() }
-            addNew.tap()
-            let option = settings.cells.staticTexts["Cutling"].firstMatch
-            if !option.waitForExistence(timeout: 3) { settings.swipeUp() }
-            option.tap()
-            sleep(1)
-        }
-        XCTAssertTrue(row.waitForExistence(timeout: 5), "Cutling keyboard is not in the list")
-        row.tap()
-        let access = settings.switches.matching(NSPredicate(format: "label CONTAINS[c] 'Allow Full Access'")).firstMatch
-        XCTAssertTrue(access.waitForExistence(timeout: 5), "No Allow Full Access switch")
-        if (access.value as? String == "1") != on {
-            settingsSwitch(access).tap()
-            sleep(1)
-            for allow in [settings.alerts.buttons["Allow"].firstMatch, settings.sheets.buttons["Allow"].firstMatch] where allow.waitForExistence(timeout: 2) {
-                allow.tap()
-            }
-            sleep(1)
-        }
-        XCTAssertEqual(access.value as? String, on ? "1" : "0", "Full Access is not \(on ? "on" : "off")")
-        settings.terminate()
-    }
-
     /// A new message with its field focused and the Cutling keyboard up, showing the image key.
     private func openMessagesWithCutling() {
         // Messages keeps the last draft, an image pasted by an earlier run included: close the sheet and delete the draft.
@@ -207,7 +163,7 @@ final class AppleFeedbackClipsUITests: XCTestCase {
         mark("clip02 end")
     }
 
-    /// Draft 05: with Full Access off, the keyboard's links into its app (the open arrow, then the Full Access bar).
+    /// Draft 05: with Full Access off, the keyboard's links into its app (the Add key's Open Cutling, then its Full Access line).
     func testClip05OpenApp() {
         seed()
         setFullAccess(false)
@@ -216,19 +172,16 @@ final class AppleFeedbackClipsUITests: XCTestCase {
         shot("05-before")
         mark("clip05 start")
         sleep(2)
-        // The links are not buttons in the keyboard's accessibility tree, so they are found from the key grid under
-        // them: the suggestion bar sits 38 pt above the top key row; the open arrow is its right end, the Full Access
-        // link its middle.
-        let keys = cutlingKeys(in: messages) ?? []
-        let top = keys.map(\.frame.minY).min() ?? 0
-        let right = keys.map(\.frame.maxX).max() ?? 0
-        let middle = ((keys.map(\.frame.minX).min() ?? 0) + right) / 2
-        let barY = top - 38
-        for (name, x) in [("arrow", right - 23), ("full-access-bar", middle)] {
+        // The links into the app are lines of the Add key's menu (docs/plans/keyboard-bar): Open Cutling, then the
+        // Full Access line, which leads to Cutling's settings page.
+        for (name, line) in [("open-cutling", "Open Cutling"), ("full-access", "Enable Full Access for Clipboard")] {
             mark("clip05 tap \(name)")
-            screenPoint(x, barY, in: messages).press(forDuration: 0.15)
+            tapKeyboardElement("Add", in: messages)
+            sleep(1)
+            shot("05-menu-\(name)")
+            tapKeyboardElement(line, in: messages)
             let opened = cutling.wait(for: .runningForeground, timeout: 6)
-            print("CLIP-LINK \(name) at \(x),\(barY) cutlingOpened=\(opened) cutling=\(cutling.state.rawValue) messages=\(messages.state.rawValue)")
+            print("CLIP-LINK \(name) cutlingOpened=\(opened) cutling=\(cutling.state.rawValue) messages=\(messages.state.rawValue)")
             sleep(3)
             shot("05-after-\(name)")
             if opened { break }

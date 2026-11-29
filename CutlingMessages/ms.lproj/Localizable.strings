@@ -19,3 +19,26 @@
 "Create Cutling" = "Buat cutling";
 "Open Cutling to load this image" = "Buka Cutling untuk memuatkan imej ini";
 "Couldn’t add this to your message" = "Gagal menambah pada mesej";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Jika %@";
+"Otherwise If %@" = "Sebaliknya jika %@";
+"Otherwise" = "Jika Tidak";
+"End If" = "Tamat Jika";
+"%@ → Table" = "%@ → Jadual";
+"%@ is %@" = "%1$@ ialah %2$@";
+"%@ is not %@" = "%1$@ bukan %2$@";
+"%@ contains %@" = "%1$@ mengandungi %2$@";
+"%@ is empty" = "%@ kosong";
+"%@ is not empty" = "%@ tidak kosong";
+"time is before %@" = "masa sebelum %@";
+"time is after %@" = "masa selepas %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "hari ini %@";
+"the day is not %@" = "hari ini bukan %@";
+"Weekend" = "Hujung Minggu";
+"Weekdays" = "Hari Bekerja";
+"No shortcut named %@ on this Mac" = "Tiada pintasan bernama %@ pada Mac ini";
+"No shortcut named %@ on this iPhone" = "Tiada pintasan bernama %@ pada iPhone ini";
+"No shortcut named %@ on this iPad" = "Tiada pintasan bernama %@ pada iPad ini";

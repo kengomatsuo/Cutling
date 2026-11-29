@@ -436,10 +436,19 @@ enum InputTypeCategory: String, CaseIterable, Identifiable, Codable, Sendable {
     #endif
 }
 
-struct Cutling: Identifiable, Codable, Hashable, Sendable {
-    var id: UUID
+/// What a card, a row or a key draws of a cutling, made when the cutling is stored so no surface cuts or parses its value
+/// while it draws: the one-line name, the start of the value (markup closed, fill-ins whole) and the format it is read in.
+/// Derived from `name`, `value` and `format`; never synced (a record builds a cutling, whose init makes it).
+struct CutlingPreview: Codable, Hashable, Sendable {
     var name: String
     var value: String
+    var format: TextFormat
+}
+
+struct Cutling: Identifiable, Codable, Hashable, Sendable {
+    var id: UUID
+    var name: String { didSet { refreshPreview() } }
+    var value: String { didSet { refreshPreview() } }
     var icon: String
     var kind: CutlingKind
     var imageFilename: String?
@@ -454,7 +463,9 @@ struct Cutling: Identifiable, Codable, Hashable, Sendable {
     /// over `value` and replace `inputTypeTriggers`.
     var userSetInputType: Bool
     /// nil on cutlings saved before formats existed; read via `textFormat`.
-    var format: TextFormat?
+    var format: TextFormat? { didSet { refreshPreview() } }
+    /// Made again whenever the name, value or format changes, and read from a stored list that lacks it (a store from before it).
+    private(set) var preview: CutlingPreview?
     /// nil on cutlings saved before pinning existed; read via `isPinned`.
     var pinned: Bool?
 
@@ -582,6 +593,7 @@ struct Cutling: Identifiable, Codable, Hashable, Sendable {
         self.userSetInputType = userSetInputType
         self.format = format
         self.pinned = pinned
+        refreshPreview()
     }
     
     /// Decodes gracefully from older data that may lack sortOrder/lastModifiedDate/expiresAt/color.
@@ -603,7 +615,18 @@ struct Cutling: Identifiable, Codable, Hashable, Sendable {
         userSetInputType = try container.decodeIfPresent(Bool.self, forKey: .userSetInputType) ?? false
         format = try container.decodeIfPresent(TextFormat.self, forKey: .format)
         pinned = try container.decodeIfPresent(Bool.self, forKey: .pinned)
+        preview = try container.decodeIfPresent(CutlingPreview.self, forKey: .preview)
+        if preview == nil { refreshPreview() }
     }
+
+    /// Makes `preview` from the name, value and format. Runs when one of them changes, never while a surface draws.
+    mutating func refreshPreview() {
+        let resolved = format ?? (kind == .text && TextFormat.looksLikeCode(value) ? .code : .plain)
+        preview = CutlingPreview(name: DisplayPreview.name(name), value: DisplayPreview.value(value, rich: resolved == .rich), format: resolved)
+    }
+
+    /// The name as a read-only line draws it.
+    nonisolated var shownName: String { preview?.name ?? DisplayPreview.name(name) }
 
     /// A remote copy merged onto the local one. Records saved by older
     /// builds lack the newer fields, so the local values survive.

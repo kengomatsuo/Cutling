@@ -110,3 +110,32 @@
 "Card" = "Kartu";
 "Selected Text" = "Teks terpilih";
 "Not Now" = "Nanti saja";
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Jika %@";
+"Otherwise If %@" = "Atau jika %@";
+"Otherwise" = "Jika Tidak";
+"End If" = "Akhiri Jika";
+"%@ → Table" = "%@ → Tabel";
+"%@ is %@" = "%1$@ adalah %2$@";
+"%@ is not %@" = "%1$@ bukan %2$@";
+"%@ contains %@" = "%1$@ berisi %2$@";
+"%@ is empty" = "%@ kosong";
+"%@ is not empty" = "%@ tidak kosong";
+"time is before %@" = "waktu sebelum %@";
+"time is after %@" = "waktu setelah %@";
+"Running %@…" = "Menjalankan %@…";
+"Run Again" = "Jalankan Lagi";
+"No answer from Shortcuts" = "Tidak ada jawaban dari Pintasan";
+"Stopped in Shortcuts" = "Dihentikan di Pintasan";
+"%@ returned nothing" = "%@ tidak mengembalikan apa pun";
+"No shortcut named %@ on this Mac" = "Tidak ada pintasan bernama %@ di Mac ini";
+"Needs permission to run shortcuts" = "Perlu izin untuk menjalankan pintasan";
+"No shortcut named %@ on this iPhone" = "Tidak ada pintasan bernama %@ di iPhone ini";
+"%@ didn’t finish" = "%@ tidak selesai";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "hari ini %@";
+"the day is not %@" = "hari ini bukan %@";
+"Weekend" = "Akhir Pekan";
+"Weekdays" = "Hari Kerja";
+"No shortcut named %@ on this iPad" = "Tidak ada pintasan bernama %@ di iPad ini";

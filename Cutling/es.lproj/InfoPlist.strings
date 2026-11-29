@@ -2,3 +2,4 @@ CFBundleDisplayName = "Cutling";
 
 "New Text Cutling" = "Nuevo Cutling de texto";
 "New Image Cutling" = "Nuevo Cutling de imagen";
+NSAppleEventsUsageDescription = "Cutling ejecuta los atajos que nombran tus cutlings y escribe lo que devuelven.";

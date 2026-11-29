@@ -2,3 +2,4 @@ CFBundleDisplayName = "Cutling";
 
 "New Text Cutling" = "Jauns teksta Cutling";
 "New Image Cutling" = "Jauns attēla Cutling";
+NSAppleEventsUsageDescription = "Cutling izpilda īsceļus, kas nosaukti tavos cutlings, un ieraksta to, ko tie atgriež.";

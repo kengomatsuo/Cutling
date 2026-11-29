@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "Додати з буфера обміну";
 "Enable Full Access for Clipboard" = "Увімкніть повний доступ для буфера обміну";
+"Open Cutling" = "Відкрити Cutling";
+"Add" = "Додати";
 
 /* MARK: - Toast Messages */
 "Added!" = "Додано!";
-"Full Access Required" = "Потрібен повний доступ";
 "Clipboard Empty" = "Буфер обміну порожній";
 "Image Limit: %lld" = "Ліміт зображень: %lld";
 "Text Limit: %lld" = "Ліміт тексту: %lld";
@@ -43,3 +44,28 @@
 
 "Look in Copied Text" = "Шукати у скопійованому тексті";
 "Nothing Found in Copied Text" = "У скопійованому тексті нічого не знайдено";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Якщо %@";
+"Otherwise If %@" = "Інакше, якщо %@";
+"Otherwise" = "Інакше";
+"End If" = "Закінчити, якщо";
+"%@ → Table" = "%@ → таблиця";
+"%@ is %@" = "%1$@ — %2$@";
+"%@ is not %@" = "%1$@ — не %2$@";
+"%@ contains %@" = "%1$@ містить %2$@";
+"%@ is empty" = "поле «%@» порожнє";
+"%@ is not empty" = "поле «%@» не порожнє";
+"time is before %@" = "зараз до %@";
+"time is after %@" = "зараз після %@";
+"No Value Yet" = "Значення ще немає";
+"No Value for %@" = "Немає значення для %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "сьогодні %@";
+"the day is not %@" = "сьогодні не %@";
+"Weekend" = "Вихідні";
+"Weekdays" = "Будні";
+"No shortcut named %@ on this Mac" = "На цьому Mac немає швидкої команди «%@»";
+"No shortcut named %@ on this iPhone" = "На цьому iPhone немає швидкої команди «%@»";
+"No shortcut named %@ on this iPad" = "На цьому iPad немає швидкої команди «%@»";

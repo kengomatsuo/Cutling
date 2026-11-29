@@ -14,3 +14,26 @@
 "Clipboard is empty." = "El porta-retalls és buit.";
 "Cannot add more text cutlings." = "No es poden afegir més cutlings de text.";
 "Cannot add more image cutlings." = "No es poden afegir més cutlings d'imatge.";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Si %@";
+"Otherwise If %@" = "En cas contrari, si %@";
+"Otherwise" = "En cas contrari";
+"End If" = "Acaba si";
+"%@ → Table" = "%@ → taula";
+"%@ is %@" = "%1$@ és %2$@";
+"%@ is not %@" = "%1$@ no és %2$@";
+"%@ contains %@" = "%1$@ conté %2$@";
+"%@ is empty" = "%@ és buit";
+"%@ is not empty" = "%@ no és buit";
+"time is before %@" = "l’hora és anterior a %@";
+"time is after %@" = "l’hora és posterior a %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "avui és %@";
+"the day is not %@" = "avui no és %@";
+"Weekend" = "Cap de setmana";
+"Weekdays" = "Entre setmana";
+"No shortcut named %@ on this Mac" = "Cap drecera anomenada %@ en aquest Mac";
+"No shortcut named %@ on this iPhone" = "Cap drecera anomenada %@ en aquest iPhone";
+"No shortcut named %@ on this iPad" = "Cap drecera anomenada %@ en aquest iPad";

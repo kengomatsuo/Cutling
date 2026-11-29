@@ -253,11 +253,7 @@ struct LogicEditorForm: View {
         case .nothing: String(localized: "\(name) returned nothing")
         case .cancelled: String(localized: "Stopped in Shortcuts")
         case .notAllowed: String(localized: "Needs permission to run shortcuts")
-        #if os(macOS)
-        case .missing: String(localized: "No shortcut named \(name) on this Mac")
-        #else
-        case .missing: String(localized: "No shortcut named \(name) on this iPhone")
-        #endif
+        case .missing: ShortcutRun.missingText(name)
         case .failed: String(localized: "\(name) didn’t finish")
         }
     }
@@ -289,9 +285,9 @@ struct LogicEditorForm: View {
                     Text("is").tag(Test.equals)
                     Text("is not").tag(Test.notEquals)
                 }
-                Picker("Day", selection: $value) {
+                Picker("Which Day", selection: $value) {
                     Text("Weekend").tag("weekend")
-                    Text("Weekday").tag("weekday")
+                    Text("Weekdays").tag("weekday")
                     ForEach(Array(Calendar(identifier: .gregorian).weekdaySymbols.enumerated()), id: \.offset) { index, _ in
                         Text(Calendar.current.weekdaySymbols[index]).tag(["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"][index])
                     }
@@ -301,7 +297,7 @@ struct LogicEditorForm: View {
                     Text("is before").tag(Test.before)
                     Text("is after").tag(Test.after)
                 }
-                DatePicker("Time", selection: $clock, displayedComponents: .hourAndMinute)
+                DatePicker("Time of Day", selection: $clock, displayedComponents: .hourAndMinute)
             }
         } footer: {
             Text("The text between If and Otherwise is typed only when this is true.")

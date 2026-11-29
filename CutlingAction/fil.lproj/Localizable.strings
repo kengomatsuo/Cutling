@@ -110,3 +110,32 @@
 "Card" = "Card";
 "Selected Text" = "Napiling text";
 "Not Now" = "Saka na lang";
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Kung %@";
+"Otherwise If %@" = "Kung hindi, kung %@";
+"Otherwise" = "Kung Hindi";
+"End If" = "Wakas ng Kung";
+"%@ → Table" = "%@ → Table";
+"%@ is %@" = "ang %1$@ ay %2$@";
+"%@ is not %@" = "ang %1$@ ay hindi %2$@";
+"%@ contains %@" = "ang %1$@ ay may %2$@";
+"%@ is empty" = "walang laman ang %@";
+"%@ is not empty" = "may laman ang %@";
+"time is before %@" = "bago mag-%@ ang oras";
+"time is after %@" = "lampas %@ na ang oras";
+"Running %@…" = "Pinapatakbo ang %@…";
+"Run Again" = "Patakbuhin Ulit";
+"No answer from Shortcuts" = "Walang sagot mula sa Shortcuts";
+"Stopped in Shortcuts" = "Itinigil sa Shortcuts";
+"%@ returned nothing" = "Walang ibinalik ang %@";
+"No shortcut named %@ on this Mac" = "Walang shortcut na %@ sa Mac na ito";
+"Needs permission to run shortcuts" = "Kailangan ng pahintulot para sa mga shortcut";
+"No shortcut named %@ on this iPhone" = "Walang shortcut na %@ sa iPhone na ito";
+"%@ didn’t finish" = "Hindi natapos ang %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "%@ ngayon";
+"the day is not %@" = "hindi %@ ngayon";
+"Weekend" = "Weekend";
+"Weekdays" = "Lunes Hanggang Biyernes";
+"No shortcut named %@ on this iPad" = "Walang shortcut na %@ sa iPad na ito";

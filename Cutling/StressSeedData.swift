@@ -91,13 +91,10 @@ extension CutlingStore {
             seeded.append(Cutling(name: text.name, value: text.value, icon: "doc.text", sortOrder: seeded.count,
                                   color: colors[index % colors.count], format: text.format))
         }
-        var firstFile: URL?
         for (index, image) in Self.stressImages.enumerated() {
             let id = UUID()
             let filename = id.uuidString + "." + image.ext
-            let url = imagesDirectory.appendingPathComponent(filename)
-            if image.writeFile, let data = image.data { try? data.write(to: url) }
-            if firstFile == nil, image.writeFile, image.data?.isEmpty == false { firstFile = url }
+            if image.writeFile, let data = image.data { storeImage(data, named: filename) }
             seeded.append(Cutling(id: id, name: image.name, value: "", icon: "photo", kind: .image, imageFilename: filename,
                                   sortOrder: seeded.count, color: colors[index % colors.count]))
         }
@@ -106,7 +103,7 @@ extension CutlingStore {
             let photo = Self.stressPNG(width: 1200, height: 800)
             let photoID = UUID()
             let photoName = photoID.uuidString + ".png"
-            if let photo { try? photo.write(to: imagesDirectory.appendingPathComponent(photoName)) }
+            if let photo { storeImage(photo, named: photoName) }
             let words = String(repeating: "Filler text for the store's caps. ", count: 285).prefix(Self.maxTextLength - 1)
             while seeded.filter({ $0.kind == .text }).count < Self.maxTextCutlings {
                 let n = seeded.count
@@ -114,7 +111,7 @@ extension CutlingStore {
             }
             while seeded.filter({ $0.kind == .image }).count < Self.maxImageCutlings {
                 let id = UUID(), name = id.uuidString + ".png"
-                try? FileManager.default.copyItem(at: imagesDirectory.appendingPathComponent(photoName), to: imagesDirectory.appendingPathComponent(name))
+                storeImage(copying: imagesDirectory.appendingPathComponent(photoName), named: name)
                 seeded.append(Cutling(id: id, name: "Photo \(seeded.count)", value: "", icon: "photo", kind: .image, imageFilename: name, sortOrder: seeded.count))
             }
         }

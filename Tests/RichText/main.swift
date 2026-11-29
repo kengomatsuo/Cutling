@@ -89,14 +89,14 @@ check("html without lists unchanged", RichText.html("a\n**b**"), "<meta charset=
 // Existing cutlings read as before
 check("existing rich unchanged", RichText.markdown(from: RichText.nsAttributed(md, editorColors: true)), md)
 
-// A preview cut to its first 400 characters never shows a marker: the cut is made after parsing
-let longRich = String(repeating: "word ", count: 76) + "^[an underlined phrase](underline: true) and **bold words** then ^[a highlight](highlight: true)\n• Milk\n• Eggs"
+// A preview cut to its first 150 characters never shows a marker: the raw cut closes its markup, then the visible cut follows parsing
+let longRich = String(repeating: "word ", count: 28) + "^[an underlined phrase](underline: true) and **bold words** then ^[a highlight](highlight: true)\n• Milk\n• Eggs"
 let previewText = Cutling.previewPieces(longRich, format: .rich).map { piece -> String in
     if case .text(let run) = piece { return String(run.characters) }
     return ""
 }.joined()
 check("cut preview shows no markers", previewText.contains("^[") || previewText.contains("](") || previewText.contains("**") ? previewText.suffix(40).description : "clean", "clean")
-check("cut preview length", String(previewText.count), "400")
+check("cut preview length", String(previewText.count), "150")
 check("cut preview keeps underline", Cutling.previewPieces(longRich, format: .rich).contains { piece in
     if case .text(let run) = piece { return run.runs.contains { $0.swiftUI.underlineStyle != nil } }
     return false

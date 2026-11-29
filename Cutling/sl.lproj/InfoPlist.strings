@@ -2,3 +2,4 @@ CFBundleDisplayName = "Cutling";
 
 "New Text Cutling" = "Nov besedilni Cutling";
 "New Image Cutling" = "Nov slikovni Cutling";
+NSAppleEventsUsageDescription = "Cutling zaganja bližnjice, ki jih navajajo vaši cutlingi, in vtipka, kar vrnejo.";

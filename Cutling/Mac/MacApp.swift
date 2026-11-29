@@ -146,6 +146,10 @@ final class CutlingAppDelegate: NSObject, NSApplicationDelegate {
         MenuBarPopoverController.shared.start()
         let store = CutlingStore.shared
         store.load()
+        // Pictures stored before thumbnails were made at storing get theirs, in the background.
+        store.makeMissingThumbnails()
+        store.backfillPreviewsIfNeeded()
+        CutlingSenseRunner.shared.start(store: store)
         PurchaseManager.shared.start()
 
         #if DEBUG

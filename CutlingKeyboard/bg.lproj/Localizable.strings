@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "Добави от клипборда";
 "Enable Full Access for Clipboard" = "Активирай пълен достъп за клипборда";
+"Open Cutling" = "Отвори Cutling";
+"Add" = "Добави";
 
 /* MARK: - Toast Messages */
 "Added!" = "Добавено!";
-"Full Access Required" = "Необходим е пълен достъп";
 "Clipboard Empty" = "Клипбордът е празен";
 "Image Limit: %lld" = "Лимит на изображения: %lld";
 "Text Limit: %lld" = "Лимит на текст: %lld";
@@ -43,3 +44,28 @@
 
 "Look in Copied Text" = "Потърси в копирания текст";
 "Nothing Found in Copied Text" = "Нищо не е намерено в копирания текст";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Ако %@";
+"Otherwise If %@" = "В противен случай, ако %@";
+"Otherwise" = "В противен случай";
+"End If" = "Край на „Ако“";
+"%@ → Table" = "%@ → таблица";
+"%@ is %@" = "%1$@ е %2$@";
+"%@ is not %@" = "%1$@ не е %2$@";
+"%@ contains %@" = "%1$@ съдържа %2$@";
+"%@ is empty" = "полето %@ е празно";
+"%@ is not empty" = "полето %@ не е празно";
+"time is before %@" = "часът е преди %@";
+"time is after %@" = "часът е след %@";
+"No Value Yet" = "Още няма стойност";
+"No Value for %@" = "Няма стойност за %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "днес е %@";
+"the day is not %@" = "днес не е %@";
+"Weekend" = "Уикенд";
+"Weekdays" = "Делничен ден";
+"No shortcut named %@ on this Mac" = "На този Mac няма бърза команда %@";
+"No shortcut named %@ on this iPhone" = "На този iPhone няма бърза команда %@";
+"No shortcut named %@ on this iPad" = "На този iPad няма бърза команда %@";

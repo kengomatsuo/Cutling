@@ -2,3 +2,4 @@ CFBundleDisplayName = "Cutling";
 
 "New Text Cutling" = "Cutling Teks Baru";
 "New Image Cutling" = "Cutling Gambar Baru";
+NSAppleEventsUsageDescription = "Cutling menjalankan pintasan yang disebut cutling Anda dan mengetik hasilnya.";

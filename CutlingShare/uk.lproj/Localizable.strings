@@ -124,3 +124,25 @@
 "Free Cutling holds %lld cutlings. Unlock Cutling once to save as many as you like." = "Безплатна версія вміщує %lld Катлінгів. Розблокуйте Катлінг один раз і зберігайте скільки завгодно.";
 "Today" = "Сьогодні";
 "Nothing" = "Нічого";
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Якщо %@";
+"Otherwise If %@" = "Інакше, якщо %@";
+"Otherwise" = "Інакше";
+"End If" = "Закінчити, якщо";
+"%@ → Table" = "%@ → таблиця";
+"%@ is %@" = "%1$@ — %2$@";
+"%@ is not %@" = "%1$@ — не %2$@";
+"%@ contains %@" = "%1$@ містить %2$@";
+"%@ is empty" = "поле «%@» порожнє";
+"%@ is not empty" = "поле «%@» не порожнє";
+"time is before %@" = "зараз до %@";
+"time is after %@" = "зараз після %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "сьогодні %@";
+"the day is not %@" = "сьогодні не %@";
+"Weekend" = "Вихідні";
+"Weekdays" = "Будні";
+"No shortcut named %@ on this Mac" = "На цьому Mac немає швидкої команди «%@»";
+"No shortcut named %@ on this iPhone" = "На цьому iPhone немає швидкої команди «%@»";
+"No shortcut named %@ on this iPad" = "На цьому iPad немає швидкої команди «%@»";

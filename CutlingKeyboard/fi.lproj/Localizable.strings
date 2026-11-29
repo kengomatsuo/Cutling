@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "Lisää leikepöydältä";
 "Enable Full Access for Clipboard" = "Ota täysi käyttöoikeus käyttöön leikepöydälle";
+"Open Cutling" = "Avaa Cutling";
+"Add" = "Lisää";
 
 /* MARK: - Toast Messages */
 "Added!" = "Lisätty!";
-"Full Access Required" = "Täysi käyttöoikeus vaaditaan";
 "Clipboard Empty" = "Leikepöytä tyhjä";
 "Image Limit: %lld" = "Kuvaraja: %lld";
 "Text Limit: %lld" = "Tekstiraja: %lld";
@@ -43,3 +44,28 @@
 
 "Look in Copied Text" = "Katso kopioidusta tekstistä";
 "Nothing Found in Copied Text" = "Kopioidusta tekstistä ei löytynyt mitään";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Jos %@";
+"Otherwise If %@" = "Muuten jos %@";
+"Otherwise" = "Muussa tapauksessa";
+"End If" = "Loppu (Jos)";
+"%@ → Table" = "%@ → taulukko";
+"%@ is %@" = "%1$@ on %2$@";
+"%@ is not %@" = "%1$@ ei ole %2$@";
+"%@ contains %@" = "%1$@ sisältää tekstin %2$@";
+"%@ is empty" = "%@ on tyhjä";
+"%@ is not empty" = "%@ ei ole tyhjä";
+"time is before %@" = "kellonaika on ennen %@";
+"time is after %@" = "kellonaika on %@ jälkeen";
+"No Value Yet" = "Ei vielä arvoa";
+"No Value for %@" = "Ei arvoa: %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "tänään on %@";
+"the day is not %@" = "tänään ei ole %@";
+"Weekend" = "Viikonloppu";
+"Weekdays" = "Arkipäivä";
+"No shortcut named %@ on this Mac" = "Tällä Macilla ei ole pikakomentoa %@";
+"No shortcut named %@ on this iPhone" = "Tällä iPhonella ei ole pikakomentoa %@";
+"No shortcut named %@ on this iPad" = "Tällä iPadilla ei ole pikakomentoa %@";

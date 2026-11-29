@@ -105,7 +105,11 @@ final class CutlingGridController: UIViewController {
     private var collectionView: UICollectionView!
     private var dataSource: UICollectionViewDiffableDataSource<GridSection, GridItemID>!
     private var cutlings: [UUID: Cutling] = [:]
-    private var cardStates: [UUID: CardState] = [:]
+    private var lastLayout: Layout?
+    /// The card being carried: its place is empty while it is away, as in Shortcuts.
+    private var carriedID: UUID?
+    /// The last place a card was proposed to land, for a release where UIKit reports none.
+    private var lastProposed: IndexPath?
     private var lastScrollToken: UUID?
     /// The ••• button's frame inside the walkthrough's target card, reported by the card.
     private var ellipsisFrame: CGRect?
@@ -114,8 +118,17 @@ final class CutlingGridController: UIViewController {
     private static let inset: CGFloat = 16
     private static let tapHaptic = UIImpactFeedbackGenerator(style: .light)
 
-    /// What a card shows beyond its cutling and its selection, so a change redraws only that card.
-    private struct CardState: Equatable {
+    /// The order and grouping of what the collection view holds, compared to see whether its snapshot must be applied again.
+    private struct Layout: Equatable {
+        var pinned: [UUID]
+        var rest: [UUID]
+        var showsGroups: Bool
+        var pinnedFolded: Bool
+        var showsTip: Bool
+    }
+
+    /// What a card shows beyond its cutling and its selection.
+    private struct CardState {
         var isSelecting: Bool
         var isCopied: Bool
         var tutorialMode: CardTutorialMode
@@ -168,7 +181,7 @@ final class CutlingGridController: UIViewController {
             controller.collectionView.collectionViewLayout.invalidateLayout()
         }
 
-        render(replacing: nil)
+        render()
     }
 
     /// The navigation bar's large title and its search field follow this scroll view, not the hosting controller's own.
@@ -255,13 +268,12 @@ final class CutlingGridController: UIViewController {
     // MARK: Update from SwiftUI
 
     func update(_ new: CutlingGridView) {
-        let old = props
         props = new
-        if isViewLoaded { render(replacing: old) }
+        if isViewLoaded { render() }
     }
 
     /// Puts what the screen gave the grid on the collection view: the cards that changed are redrawn, the rest move or stay.
-    private func render(replacing old: CutlingGridView?) {
+    private func render() {
         let new = props!
 
         cutlings = Dictionary((new.pinned + new.rest).map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
@@ -271,47 +283,35 @@ final class CutlingGridController: UIViewController {
         if !new.isSelecting { collectionView.allowsMultipleSelection = false }
         collectionView.dragInteractionEnabled = !new.isSelecting
 
-        var snapshot = NSDiffableDataSourceSnapshot<GridSection, GridItemID>()
-        if new.showsTip {
-            snapshot.appendSections([.tip])
-            snapshot.appendItems([.tip])
-        }
-        if new.showsGroups {
-            snapshot.appendSections([.pinnedHeader])
-            snapshot.appendItems([.pinnedHeader])
-            if !new.pinnedFolded {
-                snapshot.appendSections([.pinned])
-                snapshot.appendItems(new.pinned.map { .card($0.id) })
+        // The cards and headers are re-applied only when their order or the groups changed, which is the only part that
+        // costs time with thousands of cards; what a card shows is read again by the cells on screen.
+        let layout = Layout(pinned: new.pinned.map(\.id), rest: new.rest.map(\.id), showsGroups: new.showsGroups, pinnedFolded: new.pinnedFolded, showsTip: new.showsTip)
+        if layout != lastLayout {
+            lastLayout = layout
+            var snapshot = NSDiffableDataSourceSnapshot<GridSection, GridItemID>()
+            if new.showsTip {
+                snapshot.appendSections([.tip])
+                snapshot.appendItems([.tip])
             }
-            snapshot.appendSections([.restHeader])
-            snapshot.appendItems([.restHeader])
-            snapshot.appendSections([.rest])
-            snapshot.appendItems(new.rest.map { .card($0.id) })
-        } else {
-            snapshot.appendSections([.rest])
-            snapshot.appendItems((new.pinned + new.rest).map { .card($0.id) })
+            if new.showsGroups {
+                snapshot.appendSections([.pinnedHeader])
+                snapshot.appendItems([.pinnedHeader])
+                if !new.pinnedFolded {
+                    snapshot.appendSections([.pinned])
+                    snapshot.appendItems(layout.pinned.map { .card($0) })
+                }
+                snapshot.appendSections([.restHeader])
+                snapshot.appendItems([.restHeader])
+                snapshot.appendSections([.rest])
+                snapshot.appendItems(layout.rest.map { .card($0) })
+            } else {
+                snapshot.appendSections([.rest])
+                snapshot.appendItems((layout.pinned + layout.rest).map { .card($0) })
+            }
+            let animate = view.window != nil && !(unsafe UIAccessibility.isReduceMotionEnabled)
+            dataSource.apply(snapshot, animatingDifferences: animate) { [weak self] in self?.publishTutorialFrames() }
         }
-
-        // A card is redrawn when its cutling changed or what it shows beside the cutling did; the headers and the tip always.
-        let oldCutlings = old.map { Dictionary(($0.pinned + $0.rest).map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first }) } ?? [:]
-        var reconfigure = snapshot.itemIdentifiers.filter { $0.cardID == nil }
-        var states: [UUID: CardState] = [:]
-        for item in snapshot.itemIdentifiers {
-            guard let id = item.cardID else { continue }
-            let state = CardState(
-                isSelecting: new.isSelecting,
-                isCopied: new.copiedID == id,
-                tutorialMode: new.tutorial.mode(of: id),
-                isAnchor: new.tutorial.isActive && id == new.tutorial.targetID
-            )
-            states[id] = state
-            if let before = oldCutlings[id], before != cutlings[id] || cardStates[id] != state { reconfigure.append(item) }
-        }
-        cardStates = states
-        snapshot.reconfigureItems(reconfigure)
-
-        let animate = view.window != nil && !(unsafe UIAccessibility.isReduceMotionEnabled)
-        dataSource.apply(snapshot, animatingDifferences: animate) { [weak self] in self?.publishTutorialFrames() }
+        for cell in collectionView.visibleCells { cell.setNeedsUpdateConfiguration() }
 
         syncSelection(new.selectedIDs)
         if let request = new.scrollRequest, request.token != lastScrollToken {
@@ -362,7 +362,13 @@ final class CutlingGridController: UIViewController {
         case .restHeader:
             GroupHeaderRow(title: "Cutlings")
         case .card(let id):
-            if let cutling = cutlings[id], let state = cardStates[id] {
+            if let cutling = cutlings[id] {
+                let state = CardState(
+                    isSelecting: props.isSelecting,
+                    isCopied: props.copiedID == id,
+                    tutorialMode: props.tutorial.mode(of: id),
+                    isAnchor: props.tutorial.isActive && id == props.tutorial.targetID
+                )
                 CardView(
                     item: cutling,
                     isSelecting: state.isSelecting,
@@ -373,6 +379,7 @@ final class CutlingGridController: UIViewController {
                     tutorialMode: state.tutorialMode,
                     onEllipsisFrame: ellipsisReporter(isAnchor: state.isAnchor)
                 )
+                .opacity(carriedID == id ? 0 : 1)
                 .environmentObject(props.store)
             }
         }
@@ -489,8 +496,8 @@ extension CutlingGridController: UICollectionViewDelegate {
             UIAction(title: String(localized: "Copy"), image: UIImage(systemName: "doc.on.doc")) { _ in actions.copy(cutling) },
             UIAction(title: String(localized: "Share"), image: UIImage(systemName: "square.and.arrow.up")) { _ in actions.share(cutling) },
             cutling.isPinned
-                ? UIAction(title: String(localized: "Unpin"), image: UIImage(systemName: "pin.slash.fill")) { _ in actions.togglePin(cutling) }
-                : UIAction(title: String(localized: "Pin"), image: UIImage(systemName: "pin.fill")) { _ in actions.togglePin(cutling) },
+                ? UIAction(title: String(localized: "Unpin"), image: UIImage(systemName: "pin.slash")) { _ in actions.togglePin(cutling) }
+                : UIAction(title: String(localized: "Pin"), image: UIImage(systemName: "pin")) { _ in actions.togglePin(cutling) },
         ])
         row.preferredElementSize = .medium
 
@@ -523,6 +530,17 @@ extension CutlingGridController: UICollectionViewDragDelegate {
         return [item]
     }
 
+    func collectionView(_ collectionView: UICollectionView, dragSessionWillBegin session: UIDragSession) {
+        carriedID = session.items.first?.localObject as? UUID
+        for cell in collectionView.visibleCells { cell.setNeedsUpdateConfiguration() }
+    }
+
+    func collectionView(_ collectionView: UICollectionView, dragSessionDidEnd session: UIDragSession) {
+        carriedID = nil
+        lastProposed = nil
+        for cell in collectionView.visibleCells { cell.setNeedsUpdateConfiguration() }
+    }
+
     func collectionView(_ collectionView: UICollectionView, dragPreviewParametersForItemAt indexPath: IndexPath) -> UIDragPreviewParameters? {
         let parameters = UIDragPreviewParameters()
         parameters.backgroundColor = .clear
@@ -545,18 +563,19 @@ extension CutlingGridController: UICollectionViewDropDelegate {
               let destination, destination.section == source.section else {
             return UICollectionViewDropProposal(operation: .cancel)
         }
+        lastProposed = destination
         return UICollectionViewDropProposal(operation: .move, intent: .insertAtDestinationIndexPath)
     }
 
     func collectionView(_ collectionView: UICollectionView, performDropWith coordinator: UICollectionViewDropCoordinator) {
+        // A release over a gap between cards reports no destination; the last place the drag proposed stands.
         guard let dropped = coordinator.items.first, let id = dropped.dragItem.localObject as? UUID,
-              let destination = coordinator.destinationIndexPath else { return }
+              let destination = coordinator.destinationIndexPath ?? lastProposed else { return }
         var snapshot = dataSource.snapshot()
         guard let section = snapshot.sectionIdentifier(containingItem: .card(id)) else { return }
         let group = snapshot.itemIdentifiers(inSection: section).compactMap(\.cardID)
         // The index is where the card ends up once it is taken out of its old place.
-        let others = group.filter { $0 != id }
-        let before = destination.item < others.count ? others[destination.item] : nil
+        let before = GridReorder.before(group, moving: id, atIndex: destination.item)
         guard let order = GridReorder.moved(group, sources: [id], before: before), order != group else {
             coordinator.drop(dropped.dragItem, toItemAt: destination)
             return

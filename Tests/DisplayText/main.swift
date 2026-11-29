@@ -26,4 +26,23 @@ check("before\u{0000}after\u{0007}\u{001B}\u{007F}end".droppingControlCharacters
 check("a\tb\nc\r\nd".droppingControlCharacters == "a\tb\nc\r\nd", "tab and line breaks stay")
 check("👨‍👩‍👧‍👦 \u{200B}\u{202E}x".droppingControlCharacters == "👨‍👩‍👧‍👦 \u{200B}\u{202E}x", "joiners and bidi marks stay")
 
+// A preview is stored when a cutling is saved: about 150 visible characters, cut where its markup is closed.
+let marker = "\u{2060}"
+check(DisplayPreview.value(String(repeating: "a", count: 10_000), rich: false).count == DisplayPreview.visibleLimit, "plain 10,000 is cut to the limit")
+check(DisplayPreview.value("short", rich: false) == "short", "short text is whole")
+check(DisplayPreview.value("", rich: false) == "", "empty is empty")
+let blanks = String(repeating: "word ", count: 28) + "{\(marker)Customer name}"
+check(DisplayPreview.value(blanks, rich: false) == String(repeating: "word ", count: 28), "a fill-in cut in two goes whole: \(DisplayPreview.value(blanks, rich: false).suffix(12))")
+check(!DisplayPreview.value(String(repeating: "x", count: 149) + "{\(marker)Name}", rich: false).hasSuffix("{"), "a brace alone at the cut goes")
+let bold = String(repeating: "plain ", count: 20) + "**" + String(repeating: "bold ", count: 100) + "** after"
+check(DisplayPreview.value(bold, rich: true) == String(repeating: "plain ", count: 20), "a rich cut inside bold stops before its marker")
+let link = String(repeating: "word ", count: 40) + "^[underlined phrase](underline: true) tail " + String(repeating: "more ", count: 50)
+let cutLink = DisplayPreview.value(link, rich: true)
+check(cutLink.contains("^[underlined phrase](underline: true)"), "a closed link stays whole")
+let openLink = String(repeating: "word ", count: 58) + "^[underlined phrase](underline: true) tail " + String(repeating: "more ", count: 50)
+check(!DisplayPreview.value(openLink, rich: true).contains("^"), "a link the cut would split is dropped with its caret")
+check(DisplayPreview.value("**bold** and *italic*", rich: true) == "**bold** and *italic*", "short rich text is whole")
+check(DisplayPreview.name("Name\nwith\u{0000}breaks") == "Name withbreaks", "a name is one line without controls")
+check(DisplayPreview.name(String(repeating: "N", count: 500)).count == DisplayPreview.nameLimit, "a name is cut to the limit")
+
 if failures == 0 { print("all passed") } else { print("\(failures) failed"); exit(1) }

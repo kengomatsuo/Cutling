@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "କ୍ଲିପବୋର୍ଡରୁ ଯୋଡନ୍ତୁ";
 "Enable Full Access for Clipboard" = "କ୍ଲିପବୋର୍ଡ ପାଇଁ ପୂର୍ଣ୍ଣ ଆକ୍ସେସ୍ ସକ୍ରିୟ କରନ୍ତୁ";
+"Open Cutling" = "Cutling ଖୋଲନ୍ତୁ";
+"Add" = "ଯୋଡନ୍ତୁ";
 
 /* MARK: - Toast Messages */
 "Added!" = "ଯୋଡା ହେଲା!";
-"Full Access Required" = "ପୂର୍ଣ୍ଣ ଆକ୍ସେସ୍ ଆବଶ୍ୟକ";
 "Clipboard Empty" = "କ୍ଲିପବୋର୍ଡ ଖାଲି";
 "Image Limit: %lld" = "ଚିତ୍ର ସୀମା: %lld";
 "Text Limit: %lld" = "ଟେକ୍ସଟ୍ ସୀମା: %lld";
@@ -43,3 +44,28 @@
 
 "Look in Copied Text" = "କପି କରାଯାଇଥିବା ଟେକ୍ସଟରେ ଖୋଜନ୍ତୁ";
 "Nothing Found in Copied Text" = "କପି କରାଯାଇଥିବା ଟେକ୍ସଟରେ କିଛି ମିଳିଲା ନାହିଁ";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "ଯଦି %@";
+"Otherwise If %@" = "ନଚେତ୍ ଯଦି %@";
+"Otherwise" = "ନଚେତ୍";
+"End If" = "ଯଦି ଶେଷ";
+"%@ → Table" = "%@ → ସାରଣୀ";
+"%@ is %@" = "%1$@ %2$@ ହୋଇଥାଏ";
+"%@ is not %@" = "%1$@ %2$@ ନ ହୋଇଥାଏ";
+"%@ contains %@" = "%1$@ ରେ %2$@ ଥାଏ";
+"%@ is empty" = "%@ ଖାଲି ଥାଏ";
+"%@ is not empty" = "%@ ଖାଲି ନ ଥାଏ";
+"time is before %@" = "ସମୟ %@ ପୂର୍ବରୁ ହୋଇଥାଏ";
+"time is after %@" = "ସମୟ %@ ପରେ ହୋଇଥାଏ";
+"No Value Yet" = "ଏଯାଏଁ କୌଣସି ମୂଲ୍ୟ ନାହିଁ";
+"No Value for %@" = "%@ ପାଇଁ କୌଣସି ମୂଲ୍ୟ ନାହିଁ";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "ଆଜି %@ ହୋଇଥାଏ";
+"the day is not %@" = "ଆଜି %@ ନ ହୋଇଥାଏ";
+"Weekend" = "ସପ୍ତାହାନ୍ତ";
+"Weekdays" = "କାର୍ଯ୍ୟ ଦିବସ";
+"No shortcut named %@ on this Mac" = "ଏହି Mac ରେ %@ ନାମର କୌଣସି ସର୍ଟକଟ ନାହିଁ";
+"No shortcut named %@ on this iPhone" = "ଏହି iPhone ରେ %@ ନାମର କୌଣସି ସର୍ଟକଟ ନାହିଁ";
+"No shortcut named %@ on this iPad" = "ଏହି iPad ରେ %@ ନାମର କୌଣସି ସର୍ଟକଟ ନାହିଁ";

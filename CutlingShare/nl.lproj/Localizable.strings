@@ -124,3 +124,25 @@
 "Free Cutling holds %lld cutlings. Unlock Cutling once to save as many as you like." = "De gratis versie bewaart %lld Cutlings. Ontgrendel Cutling eenmalig en bewaar er zoveel als je wilt.";
 "Today" = "Vandaag";
 "Nothing" = "Niets";
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Als %@";
+"Otherwise If %@" = "Anders als %@";
+"Otherwise" = "Anders";
+"End If" = "Einde als";
+"%@ → Table" = "%@ → tabel";
+"%@ is %@" = "%1$@ %2$@ is";
+"%@ is not %@" = "%1$@ niet %2$@ is";
+"%@ contains %@" = "%1$@ %2$@ bevat";
+"%@ is empty" = "%@ leeg is";
+"%@ is not empty" = "%@ niet leeg is";
+"time is before %@" = "het vóór %@ is";
+"time is after %@" = "het na %@ is";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "het vandaag %@ is";
+"the day is not %@" = "het vandaag niet %@ is";
+"Weekend" = "Weekend";
+"Weekdays" = "Doordeweeks";
+"No shortcut named %@ on this Mac" = "Geen opdracht genaamd %@ op deze Mac";
+"No shortcut named %@ on this iPhone" = "Geen opdracht genaamd %@ op deze iPhone";
+"No shortcut named %@ on this iPad" = "Geen opdracht genaamd %@ op deze iPad";

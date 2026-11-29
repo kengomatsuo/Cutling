@@ -124,3 +124,25 @@
 "Free Cutling holds %lld cutlings. Unlock Cutling once to save as many as you like." = "Hanggang %lld cutling sa libreng bersyon. I-unlock ang Cutling nang isang beses at mag-save kahit ilan.";
 "Today" = "Ngayong araw";
 "Nothing" = "Wala";
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Kung %@";
+"Otherwise If %@" = "Kung hindi, kung %@";
+"Otherwise" = "Kung Hindi";
+"End If" = "Wakas ng Kung";
+"%@ → Table" = "%@ → Table";
+"%@ is %@" = "ang %1$@ ay %2$@";
+"%@ is not %@" = "ang %1$@ ay hindi %2$@";
+"%@ contains %@" = "ang %1$@ ay may %2$@";
+"%@ is empty" = "walang laman ang %@";
+"%@ is not empty" = "may laman ang %@";
+"time is before %@" = "bago mag-%@ ang oras";
+"time is after %@" = "lampas %@ na ang oras";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "%@ ngayon";
+"the day is not %@" = "hindi %@ ngayon";
+"Weekend" = "Weekend";
+"Weekdays" = "Lunes Hanggang Biyernes";
+"No shortcut named %@ on this Mac" = "Walang shortcut na %@ sa Mac na ito";
+"No shortcut named %@ on this iPhone" = "Walang shortcut na %@ sa iPhone na ito";
+"No shortcut named %@ on this iPad" = "Walang shortcut na %@ sa iPad na ito";

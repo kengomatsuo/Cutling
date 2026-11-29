@@ -110,3 +110,32 @@
 "Card" = "カード";
 "Selected Text" = "選択中のテキスト";
 "Not Now" = "今はしない";
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "%@なら";
+"Otherwise If %@" = "そうでなく%@なら";
+"Otherwise" = "その他の場合";
+"End If" = "If文の終了";
+"%@ → Table" = "%@ → 対応表";
+"%@ is %@" = "%1$@が%2$@";
+"%@ is not %@" = "%1$@が%2$@以外";
+"%@ contains %@" = "%1$@が%2$@を含む";
+"%@ is empty" = "%@が空";
+"%@ is not empty" = "%@が空でない";
+"time is before %@" = "時刻が%@より前";
+"time is after %@" = "時刻が%@より後";
+"Running %@…" = "%@を実行中…";
+"Run Again" = "もう一度実行";
+"No answer from Shortcuts" = "ショートカットから応答がありません";
+"Stopped in Shortcuts" = "ショートカットで中止されました";
+"%@ returned nothing" = "%@は何も返しませんでした";
+"No shortcut named %@ on this Mac" = "このMacに%@というショートカットはありません";
+"Needs permission to run shortcuts" = "ショートカットを実行する許可が必要です";
+"No shortcut named %@ on this iPhone" = "このiPhoneに%@というショートカットはありません";
+"%@ didn’t finish" = "%@は完了しませんでした";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "今日が%@";
+"the day is not %@" = "今日が%@以外";
+"Weekend" = "週末";
+"Weekdays" = "平日";
+"No shortcut named %@ on this iPad" = "このiPadに%@というショートカットはありません";

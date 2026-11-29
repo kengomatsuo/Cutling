@@ -110,3 +110,32 @@
 "Card" = "Kortelė";
 "Selected Text" = "Pažymėtas tekstas";
 "Not Now" = "Ne dabar";
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Jei %@";
+"Otherwise If %@" = "Kitu atveju, jei %@";
+"Otherwise" = "Kitu atveju";
+"End If" = "Jei pabaiga";
+"%@ → Table" = "%@ → lentelė";
+"%@ is %@" = "%1$@ yra %2$@";
+"%@ is not %@" = "%1$@ nėra %2$@";
+"%@ contains %@" = "%1$@ turi tekstą %2$@";
+"%@ is empty" = "laukas %@ tuščias";
+"%@ is not empty" = "laukas %@ netuščias";
+"time is before %@" = "laikas iki %@";
+"time is after %@" = "laikas po %@";
+"Running %@…" = "Vykdoma: %@…";
+"Run Again" = "Vykdyti dar kartą";
+"No answer from Shortcuts" = "„Shortcuts“ neatsakė";
+"Stopped in Shortcuts" = "Sustabdyta programoje „Shortcuts“";
+"%@ returned nothing" = "%@ nieko negrąžino";
+"No shortcut named %@ on this Mac" = "Šiame „Mac“ nėra nuorodos %@";
+"Needs permission to run shortcuts" = "Reikia leidimo vykdyti nuorodas";
+"No shortcut named %@ on this iPhone" = "Šiame „iPhone“ nėra nuorodos %@";
+"%@ didn’t finish" = "%@ nebaigta";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "šiandien %@";
+"the day is not %@" = "šiandien ne %@";
+"Weekend" = "Savaitgalis";
+"Weekdays" = "Darbo diena";
+"No shortcut named %@ on this iPad" = "Šiame „iPad“ nėra nuorodos %@";

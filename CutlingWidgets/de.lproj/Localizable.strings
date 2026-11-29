@@ -14,3 +14,26 @@
 "Clipboard is empty." = "Zwischenablage ist leer.";
 "Cannot add more text cutlings." = "Keine weiteren Text-Cutlings können hinzugefügt werden.";
 "Cannot add more image cutlings." = "Keine weiteren Bild-Cutlings können hinzugefügt werden.";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Wenn %@";
+"Otherwise If %@" = "Sonst wenn %@";
+"Otherwise" = "Sonst";
+"End If" = "Ende von „Wenn“";
+"%@ → Table" = "%@ → Tabelle";
+"%@ is %@" = "%1$@ %2$@ ist";
+"%@ is not %@" = "%1$@ nicht %2$@ ist";
+"%@ contains %@" = "%1$@ %2$@ enthält";
+"%@ is empty" = "%@ leer ist";
+"%@ is not empty" = "%@ nicht leer ist";
+"time is before %@" = "es vor %@ ist";
+"time is after %@" = "es nach %@ ist";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "heute %@ ist";
+"the day is not %@" = "heute nicht %@ ist";
+"Weekend" = "Wochenende";
+"Weekdays" = "Montag bis Freitag";
+"No shortcut named %@ on this Mac" = "Kein Kurzbefehl namens %@ auf diesem Mac";
+"No shortcut named %@ on this iPhone" = "Kein Kurzbefehl namens %@ auf diesem iPhone";
+"No shortcut named %@ on this iPad" = "Kein Kurzbefehl namens %@ auf diesem iPad";

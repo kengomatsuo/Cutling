@@ -76,6 +76,17 @@ struct TextDetailView: View {
     @State private var showFillInPicker = false
     @State private var pillEdit: PillEditRequest?
     @State private var pillReplacement: PillReplacement?
+    /// Suggested Blanks: values found in the text, the offer hidden for good, and the tasks that look.
+    @State private var blankChips: [BlankChip] = []
+    @State private var blanksHiddenNow = false
+    @State private var blanksTask: Task<Void, Never>?
+    /// Apple's model's name and icon for the text, grey in the empty Name field until the person types one.
+    @State private var suggestedName: String?
+    @State private var senseTask: Task<Void, Never>?
+    /// Suggest for Words: the person's changes, folded, written on Save with the rest.
+    @ObservedObject private var wordsLive = CutlingWordsLive.shared
+    @State private var wordsAdded: [String] = []
+    @State private var wordsRemoved: [String] = []
 
     /// Lets the Name field's Return key move focus to the Text field.
     private enum Field: Hashable { case name, value }
@@ -152,6 +163,18 @@ struct TextDetailView: View {
 
     var isEditing: Bool { existingItem != nil }
 
+    /// What Save keeps as the name: the person's, or the one Apple's model suggested.
+    private var savedName: String { name.isEmpty ? (suggestedName ?? "") : name }
+    private var canSave: Bool { !savedName.isEmpty && !value.isEmpty }
+    private var namePrompt: Text { suggestedName.map { Text(verbatim: $0) } ?? Text("e.g. Email") }
+
+    private var wordsEntry: CutlingWordEntry? { existingItem.flatMap { wordsLive.entries[$0.id] } }
+    private var shownWords: [String] {
+        (wordsEntry?.shown ?? []).filter { !wordsRemoved.contains(CutlingWords.fold($0)) } + wordsAdded
+    }
+    private var blanksOffered: Bool { FillIns.isOn && format != .code && !blanksHiddenNow && wordsEntry?.blanksDismissed != true }
+    private var visibleBlankChips: [BlankChip] { blanksOffered ? blankChips.filter { value.contains($0.text) } : [] }
+
     var body: some View { page.readsDismiss(into: dismiss) }
 
     @ViewBuilder private var page: some View {
@@ -207,13 +230,13 @@ struct TextDetailView: View {
                                 }
                                 .buttonStyle(.borderedProminent).tint(.brandGreen)
                                 .accessibilityLabel("Save")
-                                .disabled(name.isEmpty || value.isEmpty)
+                                .disabled(!canSave)
                                 .popoverTip(editorSaveTip, arrowEdge: .top)
                             } else {
                                 Button("Done") {
                                     saveAndDismiss()
                                 }
-                                .disabled(name.isEmpty || value.isEmpty)
+                                .disabled(!canSave)
                                 .popoverTip(editorSaveTip, arrowEdge: .top)
                             }
                         }
@@ -324,6 +347,8 @@ struct TextDetailView: View {
         } else if hasClipboardText {
             canPaste = true
         }
+        scheduleBlankSuggestions()
+        scheduleSuggestedName()
     }
 
     // MARK: - Mac layout
@@ -360,6 +385,8 @@ struct TextDetailView: View {
             checkClipboard()
             canPaste = hasClipboardText
             if !value.isEmpty && !isEditing { scheduleAutoDetect() }
+            scheduleBlankSuggestions()
+            scheduleSuggestedName()
             if !value.isEmpty { sensitiveContentTypes = SensitiveContentType.detect(in: visibleText) }
             if !value.isEmpty, format == .code || (!userPickedFormat && format != .rich) { detectCodeFormat() }
         }
@@ -407,7 +434,7 @@ struct TextDetailView: View {
 
     private var nameField: some View {
         HStack(spacing: 6) {
-            TextField("e.g. Email", text: undoHandler.binding($name, actionName: String(localized: "Change Name")))
+            TextField("Name", text: undoHandler.binding($name, actionName: String(localized: "Change Name")), prompt: namePrompt)
                 .textFieldStyle(.plain)
                 .font(.system(size: 17, weight: .semibold))
                 .focused($focusedField, equals: .name)
@@ -431,6 +458,12 @@ struct TextDetailView: View {
                 .font(format == .code ? .system(size: 12, design: .monospaced) : .system(size: 13))
                 .padding(12)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+            if !visibleBlankChips.isEmpty {
+                Rectangle().fill(MacPickerStyle.Palette.separator).frame(height: MacPickerStyle.hairline)
+                SuggestedBlanksStrip(chips: visibleBlankChips, inline: true, pick: makeBlank, hide: hideBlanks)
+                    .padding(.horizontal, 12).padding(.vertical, 8)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
             HStack(spacing: 4) {
                 if format != .code, FillIns.isOn {
                     placeholderMenu
@@ -474,6 +507,13 @@ struct TextDetailView: View {
 
     private var optionsCard: some View {
         SettingsCard {
+            if CutlingWords.enabled {
+                VStack(alignment: .leading, spacing: 0) {
+                    SettingsRow(title: "Suggest for Words", desc: Text("Type one of these words and this cutling comes first."))
+                    WordChips(words: shownWords, compact: true, add: addWord, remove: removeWord)
+                        .padding(.horizontal, 14).padding(.bottom, 9)
+                }
+            }
             SettingsRow(title: "Suggest for Input Types", desc: Text("When you focus a text field of a matching type, this cutling will appear at the top of the keyboard.")) {
                 Button { showSuggest = true } label: {
                     HStack(spacing: 4) {
@@ -551,7 +591,7 @@ struct TextDetailView: View {
             .keyboardShortcut(.cancelAction)
             Button("Save") { saveAndDismiss() }
                 .macButton(prominent: true)
-                .disabled(name.isEmpty || value.isEmpty)
+                .disabled(!canSave)
         }
         .padding(.horizontal, 16)
         .frame(height: 60)
@@ -572,7 +612,8 @@ struct TextDetailView: View {
             }
             #endif
             Section {
-                TextField("e.g. Email", text: undoHandler.binding($name, actionName: String(localized: "Change Name")))
+                TextField("", text: undoHandler.binding($name, actionName: String(localized: "Change Name")), prompt: namePrompt)
+                    .accessibilityLabel("Name")
                     .focused($focusedField, equals: .name)
                     .submitLabel(.next)
                     .onSubmit { handleNameSubmit() }
@@ -676,6 +717,10 @@ struct TextDetailView: View {
                     Spacer()
                 }
                 #else
+                if !visibleBlankChips.isEmpty {
+                    SuggestedBlanksStrip(chips: visibleBlankChips, pick: makeBlank, hide: hideBlanks)
+                        .padding(.vertical, 4)
+                }
                 pasteButton
                 #endif
             } header: {
@@ -697,6 +742,16 @@ struct TextDetailView: View {
                     }
                 }
                 .font(.caption)
+            }
+            if CutlingWords.enabled {
+                Section {
+                    WordChips(words: shownWords, add: addWord, remove: removeWord)
+                        .padding(.vertical, 4)
+                } header: {
+                    Text("Suggest for Words")
+                } footer: {
+                    Text("Type one of these words and this cutling comes first.")
+                }
             }
             InputTypePickerSection(selectedTriggers: undoHandler.binding($inputTypeTriggers, actionName: String(localized: "Change Input Types")), userSetInputType: $userSetInputType)
             ExpirationPickerSection(autoDeleteEnabled: undoHandler.binding($autoDeleteEnabled, actionName: String(localized: "Change Expiration")), deleteAt: undoHandler.binding($deleteAt, actionName: String(localized: "Change Expiration")))
@@ -741,6 +796,8 @@ struct TextDetailView: View {
             if !value.isEmpty && !isEditing {
                 scheduleAutoDetect()
             }
+            scheduleBlankSuggestions()
+            scheduleSuggestedName()
             if !value.isEmpty {
                 sensitiveContentTypes = SensitiveContentType.detect(in: visibleText)
             }
@@ -905,7 +962,7 @@ struct TextDetailView: View {
     private func saveAndDismiss() {
         if let existing = existingItem {
             var updated = existing
-            updated.name = name
+            updated.name = savedName
             updated.value = value
             updated.icon = icon
             updated.expiresAt = autoDeleteEnabled ? deleteAt : nil
@@ -914,23 +971,24 @@ struct TextDetailView: View {
             updated.userSetInputType = userSetInputType
             updated.format = formatToSave
             store.update(updated)
+            writeWordEntry(for: updated.id)
             postMacSaveNotification()
             dismiss()
         } else {
             let canAdd = store.canAdd(.text)
             if canAdd.allowed {
-                store.add(
-                    Cutling(
-                        name: name,
-                        value: value,
-                        icon: icon,
-                        expiresAt: autoDeleteEnabled ? deleteAt : nil,
-                        color: Cutling.hexString(from: pickedColor),
-                        inputTypeTriggers: inputTypeTriggers.isEmpty ? nil : Array(inputTypeTriggers),
-                        userSetInputType: userSetInputType,
-                        format: formatToSave
-                    )
+                let new = Cutling(
+                    name: savedName,
+                    value: value,
+                    icon: icon,
+                    expiresAt: autoDeleteEnabled ? deleteAt : nil,
+                    color: Cutling.hexString(from: pickedColor),
+                    inputTypeTriggers: inputTypeTriggers.isEmpty ? nil : Array(inputTypeTriggers),
+                    userSetInputType: userSetInputType,
+                    format: formatToSave
                 )
+                store.add(new)
+                writeWordEntry(for: new.id)
                 postMacSaveNotification()
                 dismiss()
             } else {
@@ -949,7 +1007,7 @@ struct TextDetailView: View {
     private func autoSave() {
         if let existing = existingItem {
             var updated = existing
-            if !name.isEmpty { updated.name = name }
+            if !savedName.isEmpty { updated.name = savedName }
             if !value.isEmpty { updated.value = value }
             updated.icon = icon
             updated.expiresAt = autoDeleteEnabled ? deleteAt : nil
@@ -958,23 +1016,121 @@ struct TextDetailView: View {
             updated.userSetInputType = userSetInputType
             updated.format = formatToSave
             store.update(updated)
+            writeWordEntry(for: updated.id)
         } else {
-            guard !name.isEmpty, !value.isEmpty else { return }
+            guard canSave else { return }
             let canAdd = store.canAdd(.text)
             guard canAdd.allowed else { return }
-            store.add(
-                Cutling(
-                    name: name,
-                    value: value,
-                    icon: icon,
-                    expiresAt: autoDeleteEnabled ? deleteAt : nil,
-                    color: Cutling.hexString(from: pickedColor),
-                    inputTypeTriggers: inputTypeTriggers.isEmpty ? nil : Array(inputTypeTriggers),
-                    userSetInputType: userSetInputType,
-                    format: formatToSave
-                )
+            let new = Cutling(
+                name: savedName,
+                value: value,
+                icon: icon,
+                expiresAt: autoDeleteEnabled ? deleteAt : nil,
+                color: Cutling.hexString(from: pickedColor),
+                inputTypeTriggers: inputTypeTriggers.isEmpty ? nil : Array(inputTypeTriggers),
+                userSetInputType: userSetInputType,
+                format: formatToSave
             )
+            store.add(new)
+            writeWordEntry(for: new.id)
         }
+    }
+
+    // MARK: - Suggestions
+
+    /// Looks for values that should be blanks once the text has paused; the name arrives later and joins the end.
+    private func scheduleBlankSuggestions() {
+        blanksTask?.cancel()
+        guard blanksOffered, !value.isEmpty else { blankChips = []; return }
+        let snapshot = visibleText
+        let ownerID = existingItem?.id
+        let own = FillInFinder.own(fromCutlingTexts: store.cutlings.filter { $0.kind == .text && $0.id != ownerID && $0.plainValue.count < 200 }.map(\.plainValue))
+        blanksTask = Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(900))
+            guard !Task.isCancelled else { return }
+            let found = await FillInFinder.find(in: snapshot, route: .text, own: own)
+            guard !Task.isCancelled else { return }
+            let kept = blankChips.filter { $0.kind == .name && snapshot.contains($0.text) }
+            blankChips = BlankSuggestions.chips(found: found, in: snapshot) + kept
+            guard kept.isEmpty, FillInNameModel.enabled, FillInNameModel.available else { return }
+            let names = await FillInNameModel.names(in: snapshot)
+            guard !Task.isCancelled, let addressed = names?.addressed,
+                  let chip = BlankSuggestions.nameChip(addressed, in: snapshot, own: own),
+                  !blankChips.contains(where: { $0.text == chip.text }) else { return }
+            blankChips.append(chip)
+        }
+    }
+
+    /// Apple's model's name and icon for the text, asked once per pause and only while the Name field is empty.
+    private func scheduleSuggestedName() {
+        senseTask?.cancel()
+        guard name.isEmpty, !value.isEmpty else { suggestedName = nil; return }
+        let snapshot = visibleText
+        senseTask = Task { @MainActor in
+            // After the rule-based name's own pause, which fills the field first when it can.
+            try? await Task.sleep(for: .milliseconds(900))
+            guard !Task.isCancelled, name.isEmpty else { return }
+            let reading = await CutlingSense.read(snapshot, wantsName: true)
+            guard !Task.isCancelled, name.isEmpty else { return }
+            suggestedName = reading?.name
+            if reading?.name != nil, !userDidPickIcon, let suggested = reading?.icon { icon = suggested }
+        }
+    }
+
+    /// Every occurrence of the value becomes a blank of its kind, as one undoable step.
+    private func makeBlank(_ chip: BlankChip) {
+        let old = value
+        let new = BlankSuggestions.replacing(chip, in: old)
+        guard new != old, new.count <= (format == .rich ? RichText.maxStoredLength : textLimit) else { return }
+        usesNativeEditor = true
+        value = new
+        blankChips.removeAll { $0.text == chip.text }
+        undoHandler.registerUndo(from: old, to: new, actionName: String(localized: "Add Blank")) { value = $0 }
+    }
+
+    /// The ✕: an existing cutling remembers it now, a new one when it is saved.
+    private func hideBlanks() {
+        blanksHiddenNow = true
+        if let id = existingItem?.id { writeWordEntry(for: id) }
+    }
+
+    private func addWord(_ word: String) {
+        let folded = CutlingWords.fold(word)
+        guard !folded.isEmpty else { return }
+        wordsRemoved.removeAll { $0 == folded }
+        if !shownWords.contains(where: { CutlingWords.fold($0) == folded }) { wordsAdded.append(folded) }
+    }
+
+    private func removeWord(_ word: String) {
+        let folded = CutlingWords.fold(word)
+        wordsAdded.removeAll { CutlingWords.fold($0) == folded }
+        if !wordsRemoved.contains(folded) { wordsRemoved.append(folded) }
+    }
+
+    /// Writes the person's word changes, the hidden offer and how the name came about into this cutling's entry.
+    private func writeWordEntry(for id: UUID) {
+        let modelNamed = name.isEmpty && suggestedName != nil
+        let typedName = !name.isEmpty && name != lastAutoName && name != existingItem?.name
+        let hidden = blanksHiddenNow
+        let added = wordsAdded, removed = wordsRemoved
+        guard hidden || modelNamed || typedName || !added.isEmpty || !removed.isEmpty else { return }
+        CutlingWordsLive.shared.change { all in
+            var entry = all[id] ?? CutlingWordEntry()
+            for word in removed {
+                let spellings = Set([word] + (entry.model + entry.learned + entry.added).filter { CutlingWords.fold($0) == word })
+                entry.removed.append(contentsOf: spellings.filter { !entry.removed.contains($0) })
+                entry.added.removeAll { CutlingWords.fold($0) == word }
+            }
+            for word in added {
+                entry.removed.removeAll { CutlingWords.fold($0) == word }
+                if !entry.added.contains(word) { entry.added.append(word) }
+            }
+            if hidden { entry.blanksDismissed = true }
+            if modelNamed { entry.autoNamed = false; entry.modelNamed = true } else if typedName { entry.autoNamed = false }
+            all[id] = entry
+        }
+        wordsAdded = []
+        wordsRemoved = []
     }
     
     // MARK: - Auto-Detection

@@ -1,7 +1,1 @@
-{"name": ["name", "first name", "full name", "customer", "client", "recipient", "contact", "to", "guest", "buyer"],
- "phone": ["phone", "mobile", "cell", "telephone", "whatsapp", "number to call", "phone number", "mobile number"],
- "email": ["email", "e-mail", "mail", "email address"],
- "address": ["address", "street", "deliver to", "ship to", "shipping", "shipping address", "delivery address", "postcode", "zip code"],
- "date": ["date", "deadline", "due date", "when", "day", "order date", "delivery date", "appointment"],
- "order": ["order", "invoice", "ticket", "booking", "reservation", "reference", "ref", "tracking", "case", "receipt", "order number", "tracking number"],
- "amount": ["amount", "total", "price", "sum", "balance", "refund", "fee", "cost", "payment", "order total"]}
+{"name": ["name", "first name", "full name", "customer", "client", "recipient", "contact", "to", "guest", "buyer"], "phone": ["phone", "mobile", "cell", "telephone", "whatsapp", "number to call", "phone number", "mobile number"], "email": ["email", "e-mail", "mail", "email address"], "address": ["address", "street", "deliver to", "ship to", "shipping", "shipping address", "delivery address", "postcode", "zip code"], "date": ["date", "deadline", "due date", "when", "day", "order date", "delivery date", "appointment", "birthday", "date of birth", "birth date"], "order": ["order", "invoice", "ticket", "booking", "reservation", "reference", "ref", "tracking", "case", "receipt", "order number", "tracking number"], "amount": ["amount", "total", "price", "sum", "balance", "refund", "fee", "cost", "payment", "order total"]}

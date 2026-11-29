@@ -264,9 +264,13 @@ struct CutlingApp: App {
                     store.seedIfEmpty()
                     #endif
                     runMigrationsIfNeeded()
+                    // Pictures stored before thumbnails were made at storing get theirs, in the background.
+                    store.makeMissingThumbnails()
+                    store.backfillPreviewsIfNeeded()
                     configureSyncIfNeeded()
                     syncPreferencesToAppGroup()
                     SpotlightIndexer.shared.reindexAll(from: store)
+                    CutlingSenseRunner.shared.start(store: store)
                     let previousVersion = lastVersionOpened
                     #if os(macOS)
                     lastVersionOpened = currentAppVersion

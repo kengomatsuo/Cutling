@@ -124,3 +124,25 @@
 "Free Cutling holds %lld cutlings. Unlock Cutling once to save as many as you like." = "मुफ़्त में %lld कटलिंग तक सहेजे जा सकते हैं। कटलिंग एक बार अनलॉक करें, फिर जितने चाहें उतने सहेजें।";
 "Today" = "आज";
 "Nothing" = "कोई नहीं";
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "यदि %@";
+"Otherwise If %@" = "अन्यथा यदि %@";
+"Otherwise" = "अन्यथा";
+"End If" = "यदि समाप्त";
+"%@ → Table" = "%@ → तालिका";
+"%@ is %@" = "%1$@ %2$@ है";
+"%@ is not %@" = "%1$@ %2$@ नहीं है";
+"%@ contains %@" = "%1$@ में %2$@ शामिल है";
+"%@ is empty" = "%@ खाली है";
+"%@ is not empty" = "%@ खाली नहीं है";
+"time is before %@" = "समय %@ से पहले है";
+"time is after %@" = "समय %@ के बाद है";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "आज %@ है";
+"the day is not %@" = "आज %@ नहीं है";
+"Weekend" = "सप्ताहांत";
+"Weekdays" = "कार्य दिवस";
+"No shortcut named %@ on this Mac" = "इस Mac पर %@ नाम का शॉर्टकट नहीं";
+"No shortcut named %@ on this iPhone" = "इस iPhone पर %@ नाम का शॉर्टकट नहीं";
+"No shortcut named %@ on this iPad" = "इस iPad पर %@ नाम का शॉर्टकट नहीं";

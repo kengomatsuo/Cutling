@@ -124,3 +124,25 @@
 "Free Cutling holds %lld cutlings. Unlock Cutling once to save as many as you like." = "Ücretsiz sürüm %lld Cutling saklar. Cutling’in kilidini bir kez açarak dilediğiniz kadar saklayın.";
 "Today" = "Bugün";
 "Nothing" = "Hiçbiri";
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Eğer %@";
+"Otherwise If %@" = "Yok, eğer %@";
+"Otherwise" = "Aksi halde";
+"End If" = "Son Eğer";
+"%@ → Table" = "%@ → tablo";
+"%@ is %@" = "%1$@ %2$@ ise";
+"%@ is not %@" = "%1$@ %2$@ değilse";
+"%@ contains %@" = "%1$@ %2$@ içeriyorsa";
+"%@ is empty" = "%@ boşsa";
+"%@ is not empty" = "%@ boş değilse";
+"time is before %@" = "saat %@ öncesiyse";
+"time is after %@" = "saat %@ sonrasıysa";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "bugün %@ ise";
+"the day is not %@" = "bugün %@ değilse";
+"Weekend" = "Hafta Sonu";
+"Weekdays" = "Hafta İçi";
+"No shortcut named %@ on this Mac" = "Bu Mac’te %@ adlı bir kestirme yok";
+"No shortcut named %@ on this iPhone" = "Bu iPhone’da %@ adlı bir kestirme yok";
+"No shortcut named %@ on this iPad" = "Bu iPad’de %@ adlı bir kestirme yok";

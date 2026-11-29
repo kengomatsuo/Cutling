@@ -75,6 +75,8 @@ struct PickerHeader {
     let id: String
     let title: Title
     var count: Int?
+    /// Where a group came from, on the header's trailing side: Suggestions says "From copied text".
+    var source: LocalizedStringKey?
     /// Clear History sits in the first day's header.
     var hasClear = false
 }
@@ -184,6 +186,8 @@ final class MacPickerModel {
         var history: [Cutling]
         var search: String
         var tab: MacPickerTab
+        var words: Int
+        var copied: UUID?
     }
     @ObservationIgnored private var cached: (key: ListKey, entries: [PickerEntry], savedCount: Int)?
     /// Lower-cased name and text by cutling, for search; rebuilt for a cutling when it is edited.
@@ -205,7 +209,8 @@ final class MacPickerModel {
     var isSearching: Bool { !searchText.isEmpty }
 
     private var derived: (entries: [PickerEntry], savedCount: Int) {
-        let key = ListKey(cutlings: store.cutlings, history: store.historyCutlings, search: searchText, tab: tab)
+        let key = ListKey(cutlings: store.cutlings, history: store.historyCutlings, search: searchText, tab: tab,
+                          words: CutlingWordsLive.shared.version, copied: copiedText?.id)
         if let cached, cached.key == key { return (cached.entries, cached.savedCount) }
         let made = derive()
         cached = (key, made.entries, made.savedCount)
@@ -217,12 +222,53 @@ final class MacPickerModel {
     /// Saved's count in the scope bar: what matches the search.
     var savedCount: Int { derived.savedCount }
 
+    /// How long a copy counts as what the person is answering: the picker opens with the cutlings that fit it on top.
+    static let copiedWindow: TimeInterval = 10 * 60
+
+    /// The text copied in the last ten minutes, as History kept it; nil with History off, so nothing new is read.
+    private var copiedText: Cutling? {
+        guard let newest = store.historyCutlings.max(by: { $0.createdDate < $1.createdDate }),
+              newest.kind == .text, Date().timeIntervalSince(newest.createdDate) < Self.copiedWindow else { return nil }
+        return newest
+    }
+
+    /// Saved cutlings whose words fit the text, best first (CutlingWords.swift).
+    private func about(_ text: String, limit: Int, excluding: Set<UUID>, minWords: Int = 1) -> [Cutling] {
+        let byID = Dictionary(store.cutlings.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        return CutlingWordsLive.shared.rank(text, limit: limit + excluding.count, minWords: minWords)
+            .compactMap { byID[$0] }.filter { !excluding.contains($0.id) }.prefix(limit).map { $0 }
+    }
+
     private func derive() -> (entries: [PickerEntry], savedCount: Int) {
         let groups = Cutling.pinnedFirst(store.cutlings)
-        let pinned = filter(groups.pinned)
-        let rest = filter(groups.rest)
+        var pinned = filter(groups.pinned)
+        var rest = filter(groups.rest)
+        if isSearching {
+            // A cutling whose words answer the search follows those that hold it.
+            rest += about(searchText, limit: 12, excluding: Set((pinned + rest).map(\.id)))
+        }
         let saved = pinned + rest
         let history = filter(store.historyCutlings)
+        if !isSearching, tab == .saved, let copied = copiedText {
+            let copiedValue = copied.plainValue.trimmingCharacters(in: .whitespacesAndNewlines)
+            let suggested = about(String(copiedValue.prefix(2_000)), limit: 3, excluding: [], minWords: 2)
+                .filter { $0.plainValue.trimmingCharacters(in: .whitespacesAndNewlines) != copiedValue }
+            if !suggested.isEmpty {
+                let ids = Set(suggested.map(\.id))
+                pinned.removeAll { ids.contains($0.id) }
+                rest.removeAll { ids.contains($0.id) }
+                var entries: [PickerEntry] = [.header(PickerHeader(id: "suggestions", title: .key("Suggestions"), count: suggested.count,
+                                                                    source: "From copied text"))]
+                entries += suggested.map { .row(PickerRow(cutling: $0, isHistory: false)) }
+                if !pinned.isEmpty {
+                    entries += [.header(PickerHeader(id: "pinned", title: .key("Pinned"), count: pinned.count))]
+                        + pinned.map { .row(PickerRow(cutling: $0, isHistory: false)) }
+                }
+                entries += [.header(PickerHeader(id: "cutlings", title: .key("Cutlings"), count: rest.count))]
+                    + rest.map { .row(PickerRow(cutling: $0, isHistory: false)) }
+                return (entries, saved.count)
+            }
+        }
         if isSearching {
             var sections: [(PickerHeader, [PickerRow])] = []
             if !saved.isEmpty {
@@ -321,6 +367,10 @@ final class MacPickerModel {
     func activate(_ cutling: Cutling, plainOnly: Bool = false) {
         guard copied == nil else { return }
         clearArmed = false
+        // What was searched for is what this cutling answers next time.
+        if isSearching, cutling.kind == .text, store.cutlings.contains(where: { $0.id == cutling.id }) {
+            CutlingWords.learn(searchText, for: cutling.id, in: store.listsDirectory)
+        }
         switch cutling.kind {
         case .text:
             // ⌥ pastes without formatting.

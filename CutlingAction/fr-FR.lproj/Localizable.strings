@@ -110,3 +110,32 @@
 "Card" = "Carte";
 "Selected Text" = "Texte sélectionné";
 "Not Now" = "Plus tard";
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Si %@";
+"Otherwise If %@" = "Sinon, si %@";
+"Otherwise" = "Sinon";
+"End If" = "Terminer si";
+"%@ → Table" = "%@ → table";
+"%@ is %@" = "%1$@ est %2$@";
+"%@ is not %@" = "%1$@ n’est pas %2$@";
+"%@ contains %@" = "%1$@ contient %2$@";
+"%@ is empty" = "%@ est vide";
+"%@ is not empty" = "%@ n’est pas vide";
+"time is before %@" = "l’heure est avant %@";
+"time is after %@" = "l’heure est après %@";
+"Running %@…" = "Exécution de %@…";
+"Run Again" = "Relancer";
+"No answer from Shortcuts" = "Aucune réponse de Raccourcis";
+"Stopped in Shortcuts" = "Arrêté dans Raccourcis";
+"%@ returned nothing" = "%@ n’a rien renvoyé";
+"No shortcut named %@ on this Mac" = "Aucun raccourci nommé %@ sur ce Mac";
+"Needs permission to run shortcuts" = "Autorisation requise pour exécuter des raccourcis";
+"No shortcut named %@ on this iPhone" = "Aucun raccourci nommé %@ sur cet iPhone";
+"%@ didn’t finish" = "%@ ne s’est pas terminé";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "c’est %@";
+"the day is not %@" = "ce n’est pas %@";
+"Weekend" = "Week-end";
+"Weekdays" = "En semaine";
+"No shortcut named %@ on this iPad" = "Aucun raccourci nommé %@ sur cet iPad";

@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "Pievienot no starpliktuves";
 "Enable Full Access for Clipboard" = "Iespējot pilnu piekļuvi starpliktuvei";
+"Open Cutling" = "Atvērt Cutling";
+"Add" = "Pievienot";
 
 /* MARK: - Toast Messages */
 "Added!" = "Pievienots!";
-"Full Access Required" = "Nepieciešama pilna piekļuve";
 "Clipboard Empty" = "Starpliktuve ir tukša";
 "Image Limit: %lld" = "Attēlu limits: %lld";
 "Text Limit: %lld" = "Teksta limits: %lld";
@@ -42,3 +43,28 @@
 
 "Look in Copied Text" = "Meklēt nokopētajā tekstā";
 "Nothing Found in Copied Text" = "Nokopētajā tekstā nekas nav atrasts";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Ja %@";
+"Otherwise If %@" = "Citādi, ja %@";
+"Otherwise" = "Citādi";
+"End If" = "Ja beigas";
+"%@ → Table" = "%@ → tabula";
+"%@ is %@" = "%1$@ ir %2$@";
+"%@ is not %@" = "%1$@ nav %2$@";
+"%@ contains %@" = "%1$@ satur %2$@";
+"%@ is empty" = "lauks %@ ir tukšs";
+"%@ is not empty" = "lauks %@ nav tukšs";
+"time is before %@" = "pulkstenis ir pirms %@";
+"time is after %@" = "pulkstenis ir pēc %@";
+"No Value Yet" = "Vērtības vēl nav";
+"No Value for %@" = "Nav vērtības: %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "šodien ir %@";
+"the day is not %@" = "šodien nav %@";
+"Weekend" = "Nedēļas nogale";
+"Weekdays" = "Darbdiena";
+"No shortcut named %@ on this Mac" = "Šajā Mac datorā nav īsceļa %@";
+"No shortcut named %@ on this iPhone" = "Šajā iPhone nav īsceļa %@";
+"No shortcut named %@ on this iPad" = "Šajā iPad nav īsceļa %@";

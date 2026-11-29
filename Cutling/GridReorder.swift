@@ -22,6 +22,13 @@ enum GridReorder {
         return rest
     }
 
+    /// The card `moving` lands before when a drop reports `index`, the place it takes once it is out of its old one
+    /// (UIKit's destination for a reorder inside one section); nil is the end. An index past the group is the end.
+    static func before(_ ids: [UUID], moving: UUID, atIndex index: Int) -> UUID? {
+        let others = ids.filter { $0 != moving }
+        return index >= 0 && index < others.count ? others[index] : nil
+    }
+
     /// The sortOrder values to write when one group (pinned or not) is put in the order `group`:
     /// the group's members take its own places in the whole list, the others stay, and only values that
     /// differ are returned, so a move uploads only the cutlings it touched. `all` is in store order;

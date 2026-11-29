@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "Ajouter depuis le presse-papiers";
 "Enable Full Access for Clipboard" = "Activer l'accès complet au presse-papiers";
+"Open Cutling" = "Ouvrir Cutling";
+"Add" = "Ajouter";
 
 /* MARK: - Toast Messages */
 "Added!" = "Ajouté!";
-"Full Access Required" = "Accès complet requis";
 "Clipboard Empty" = "Presse-papiers vide";
 "Image Limit: %lld" = "Limite image: %lld";
 "Text Limit: %lld" = "Limite texte: %lld";
@@ -43,3 +44,28 @@
 
 "Look in Copied Text" = "Chercher dans le texte copié";
 "Nothing Found in Copied Text" = "Rien trouvé dans le texte copié";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Si %@";
+"Otherwise If %@" = "Sinon, si %@";
+"Otherwise" = "Sinon";
+"End If" = "Fin si";
+"%@ → Table" = "%@ → table";
+"%@ is %@" = "%1$@ est %2$@";
+"%@ is not %@" = "%1$@ n’est pas %2$@";
+"%@ contains %@" = "%1$@ contient %2$@";
+"%@ is empty" = "%@ est vide";
+"%@ is not empty" = "%@ n’est pas vide";
+"time is before %@" = "l’heure est avant %@";
+"time is after %@" = "l’heure est après %@";
+"No Value Yet" = "Pas encore de valeur";
+"No Value for %@" = "Aucune valeur pour %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "c’est %@";
+"the day is not %@" = "ce n’est pas %@";
+"Weekend" = "Fin de semaine";
+"Weekdays" = "Jour de semaine";
+"No shortcut named %@ on this Mac" = "Aucun raccourci nommé %@ sur ce Mac";
+"No shortcut named %@ on this iPhone" = "Aucun raccourci nommé %@ sur cet iPhone";
+"No shortcut named %@ on this iPad" = "Aucun raccourci nommé %@ sur cet iPad";

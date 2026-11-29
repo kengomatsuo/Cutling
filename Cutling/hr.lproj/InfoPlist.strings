@@ -2,3 +2,4 @@ CFBundleDisplayName = "Cutling";
 
 "New Text Cutling" = "Novi tekstualni Cutling";
 "New Image Cutling" = "Novi slikovni Cutling";
+NSAppleEventsUsageDescription = "Cutling pokreće prečace koje navode vaši cutlinzi i upisuje ono što vrate.";

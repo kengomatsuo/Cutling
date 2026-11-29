@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "Tambah dari Papan Klip";
 "Enable Full Access for Clipboard" = "Aktifkan Akses Penuh untuk Papan Klip";
+"Open Cutling" = "Buka Cutling";
+"Add" = "Tambah";
 
 /* MARK: - Toast Messages */
 "Added!" = "Ditambahkan!";
-"Full Access Required" = "Akses Penuh Diperlukan";
 "Clipboard Empty" = "Papan Klip Kosong";
 "Image Limit: %lld" = "Batas Gambar: %lld";
 "Text Limit: %lld" = "Batas Teks: %lld";
@@ -43,3 +44,28 @@
 
 "Look in Copied Text" = "Cari di Teks yang Disalin";
 "Nothing Found in Copied Text" = "Tidak Ada yang Ditemukan di Teks yang Disalin";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Jika %@";
+"Otherwise If %@" = "Atau jika %@";
+"Otherwise" = "Jika Tidak";
+"End If" = "Akhiri Jika";
+"%@ → Table" = "%@ → Tabel";
+"%@ is %@" = "%1$@ adalah %2$@";
+"%@ is not %@" = "%1$@ bukan %2$@";
+"%@ contains %@" = "%1$@ berisi %2$@";
+"%@ is empty" = "%@ kosong";
+"%@ is not empty" = "%@ tidak kosong";
+"time is before %@" = "waktu sebelum %@";
+"time is after %@" = "waktu setelah %@";
+"No Value Yet" = "Belum Ada Nilai";
+"No Value for %@" = "Tidak Ada Nilai untuk %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "hari ini %@";
+"the day is not %@" = "hari ini bukan %@";
+"Weekend" = "Akhir Pekan";
+"Weekdays" = "Hari Kerja";
+"No shortcut named %@ on this Mac" = "Tidak ada pintasan bernama %@ di Mac ini";
+"No shortcut named %@ on this iPhone" = "Tidak ada pintasan bernama %@ di iPhone ini";
+"No shortcut named %@ on this iPad" = "Tidak ada pintasan bernama %@ di iPad ini";

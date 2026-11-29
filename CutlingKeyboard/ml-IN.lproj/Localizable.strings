@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "ക്ലിപ്‌ബോർഡിൽ നിന്ന് ചേർക്കുക";
 "Enable Full Access for Clipboard" = "ക്ലിപ്‌ബോർഡിന് പൂർണ്ണ ആക്‌സസ് പ്രവർത്തനക്ഷമമാക്കുക";
+"Open Cutling" = "Cutling തുറക്കുക";
+"Add" = "ചേർക്കുക";
 
 /* MARK: - Toast Messages */
 "Added!" = "ചേർത്തു!";
-"Full Access Required" = "പൂർണ്ണ ആക്‌സസ് ആവശ്യമാണ്";
 "Clipboard Empty" = "ക്ലിപ്‌ബോർഡ് ശൂന്യമാണ്";
 "Image Limit: %lld" = "ചിത്ര പരിധി: %lld";
 "Text Limit: %lld" = "ടെക്സ്റ്റ് പരിധി: %lld";
@@ -43,3 +44,28 @@
 
 "Look in Copied Text" = "പകർത്തിയ വാചകത്തിൽ തിരയുക";
 "Nothing Found in Copied Text" = "പകർത്തിയ വാചകത്തിൽ ഒന്നും കണ്ടെത്തിയില്ല";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "%@";
+"Otherwise If %@" = "അല്ലാത്തപക്ഷം, %@";
+"Otherwise" = "അല്ലാത്തപക്ഷം";
+"End If" = "നിബന്ധന അവസാനം";
+"%@ → Table" = "%@ → പട്ടിക";
+"%@ is %@" = "%1$@ %2$@ ആണെങ്കിൽ";
+"%@ is not %@" = "%1$@ %2$@ അല്ല എങ്കിൽ";
+"%@ contains %@" = "%1$@-ൽ %2$@ ഉണ്ടെങ്കിൽ";
+"%@ is empty" = "%@ ശൂന്യമാണെങ്കിൽ";
+"%@ is not empty" = "%@ ശൂന്യമല്ല എങ്കിൽ";
+"time is before %@" = "സമയം %@-ന് മുമ്പാണെങ്കിൽ";
+"time is after %@" = "സമയം %@-ന് ശേഷമാണെങ്കിൽ";
+"No Value Yet" = "ഇതുവരെ മൂല്യമില്ല";
+"No Value for %@" = "%@ എന്നതിന് മൂല്യമില്ല";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "ഇന്ന് %@ ആണെങ്കിൽ";
+"the day is not %@" = "ഇന്ന് %@ അല്ല എങ്കിൽ";
+"Weekend" = "വാരാന്ത്യം";
+"Weekdays" = "പ്രവൃത്തിദിവസം";
+"No shortcut named %@ on this Mac" = "ഈ Mac-ൽ %@ എന്ന പേരിൽ കുറുക്കുവഴിയില്ല";
+"No shortcut named %@ on this iPhone" = "ഈ iPhone-ൽ %@ എന്ന പേരിൽ കുറുക്കുവഴിയില്ല";
+"No shortcut named %@ on this iPad" = "ഈ iPad-ൽ %@ എന്ന പേരിൽ കുറുക്കുവഴിയില്ല";

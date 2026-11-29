@@ -110,3 +110,32 @@
 "Card" = "कार्ड";
 "Selected Text" = "चुना गया टेक्स्ट";
 "Not Now" = "अभी नहीं";
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "यदि %@";
+"Otherwise If %@" = "अन्यथा यदि %@";
+"Otherwise" = "अन्यथा";
+"End If" = "यदि समाप्त";
+"%@ → Table" = "%@ → तालिका";
+"%@ is %@" = "%1$@ %2$@ है";
+"%@ is not %@" = "%1$@ %2$@ नहीं है";
+"%@ contains %@" = "%1$@ में %2$@ शामिल है";
+"%@ is empty" = "%@ खाली है";
+"%@ is not empty" = "%@ खाली नहीं है";
+"time is before %@" = "समय %@ से पहले है";
+"time is after %@" = "समय %@ के बाद है";
+"Running %@…" = "%@ चलाया जा रहा है…";
+"Run Again" = "फिर से चलाएँ";
+"No answer from Shortcuts" = "शॉर्टकट ऐप से कोई जवाब नहीं मिला";
+"Stopped in Shortcuts" = "शॉर्टकट ऐप में रोका गया";
+"%@ returned nothing" = "%@ ने कुछ नहीं लौटाया";
+"No shortcut named %@ on this Mac" = "इस Mac पर %@ नाम का शॉर्टकट नहीं";
+"Needs permission to run shortcuts" = "शॉर्टकट चलाने की अनुमति चाहिए";
+"No shortcut named %@ on this iPhone" = "इस iPhone पर %@ नाम का शॉर्टकट नहीं";
+"%@ didn’t finish" = "%@ पूरा नहीं हुआ";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "आज %@ है";
+"the day is not %@" = "आज %@ नहीं है";
+"Weekend" = "सप्ताहांत";
+"Weekdays" = "कार्य दिवस";
+"No shortcut named %@ on this iPad" = "इस iPad पर %@ नाम का शॉर्टकट नहीं";

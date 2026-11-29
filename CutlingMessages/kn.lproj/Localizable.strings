@@ -19,3 +19,26 @@
 "Create Cutling" = "ಕಟ್ಲಿಂಗ್ ರಚಿಸಿ";
 "Open Cutling to load this image" = "ಈ ಚಿತ್ರ ಲೋಡ್ ಮಾಡಲು ಕಟ್ಲಿಂಗ್ ತೆರೆಯಿರಿ";
 "Couldn’t add this to your message" = "ಸಂದೇಶಕ್ಕೆ ಸೇರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "ಒಂದು ವೇಳೆ %@";
+"Otherwise If %@" = "ಇಲ್ಲವಾದರೆ, ಒಂದು ವೇಳೆ %@";
+"Otherwise" = "ಇಲ್ಲವಾದರೆ";
+"End If" = "ಒಂದು ವೇಳೆ ಮುಕ್ತಾಯ";
+"%@ → Table" = "%@ → ಕೋಷ್ಟಕ";
+"%@ is %@" = "%1$@ %2$@ ಆಗಿದ್ದರೆ";
+"%@ is not %@" = "%1$@ %2$@ ಆಗಿರದಿದ್ದರೆ";
+"%@ contains %@" = "%1$@ ನಲ್ಲಿ %2$@ ಇದ್ದರೆ";
+"%@ is empty" = "%@ ಖಾಲಿಯಿದ್ದರೆ";
+"%@ is not empty" = "%@ ಖಾಲಿಯಿಲ್ಲದಿದ್ದರೆ";
+"time is before %@" = "ಸಮಯ %@ ಕ್ಕಿಂತ ಮೊದಲಿದ್ದರೆ";
+"time is after %@" = "ಸಮಯ %@ ನಂತರವಿದ್ದರೆ";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "ಇಂದು %@ ಆಗಿದ್ದರೆ";
+"the day is not %@" = "ಇಂದು %@ ಆಗಿರದಿದ್ದರೆ";
+"Weekend" = "ವಾರಾಂತ್ಯ";
+"Weekdays" = "ಕೆಲಸದ ದಿನ";
+"No shortcut named %@ on this Mac" = "ಈ Mac ನಲ್ಲಿ %@ ಹೆಸರಿನ ಶಾರ್ಟ್‌ಕಟ್ ಇಲ್ಲ";
+"No shortcut named %@ on this iPhone" = "ಈ iPhone ನಲ್ಲಿ %@ ಹೆಸರಿನ ಶಾರ್ಟ್‌ಕಟ್ ಇಲ್ಲ";
+"No shortcut named %@ on this iPad" = "ಈ iPad ನಲ್ಲಿ %@ ಹೆಸರಿನ ಶಾರ್ಟ್‌ಕಟ್ ಇಲ್ಲ";

@@ -24,20 +24,24 @@ final class MessagesAppUITests: XCTestCase {
         XCUIDevice.shared.appearance = .light
     }
 
-    private func shot(_ name: String) {
+    /// A screenshot, and with `tree` Messages' whole element tree (a full snapshot, slow on a loaded Mac, so only where a frame is measured).
+    private func shot(_ name: String, tree: Bool = false) {
         let screen = XCUIScreen.main.screenshot()
         let attachment = XCTAttachment(screenshot: screen)
         attachment.name = name
         attachment.lifetime = .keepAlways
         add(attachment)
-        let tree = XCTAttachment(string: messages.debugDescription)
-        tree.name = name + ".tree"
-        tree.lifetime = .keepAlways
-        add(tree)
+        let dump = tree ? messages.debugDescription : nil
+        if let dump {
+            let text = XCTAttachment(string: dump)
+            text.name = name + ".tree"
+            text.lifetime = .keepAlways
+            add(text)
+        }
         guard let dir else { return }
         try? FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
         try? screen.pngRepresentation.write(to: URL(fileURLWithPath: "\(dir)/messages-\(name).png"))
-        try? messages.debugDescription.write(toFile: "\(dir)/messages-\(name).tree.txt", atomically: true, encoding: .utf8)
+        try? dump?.write(toFile: "\(dir)/messages-\(name).tree.txt", atomically: true, encoding: .utf8)
     }
 
     private func seed(_ extra: [String] = []) {
@@ -51,7 +55,7 @@ final class MessagesAppUITests: XCTestCase {
     /// The message field: Messages names it messageBodyField; its element type has changed across iOS versions.
     private func messageField() -> XCUIElement {
         let named = messages.descendants(matching: .any).matching(identifier: "messageBodyField").firstMatch
-        if named.waitForExistence(timeout: 5) { return named }
+        if named.waitForExistence(timeout: 20) { return named }
         return messages.textViews.firstMatch.exists ? messages.textViews.firstMatch : messages.textFields.firstMatch
     }
 
@@ -60,18 +64,26 @@ final class MessagesAppUITests: XCTestCase {
         return (field.value as? String) ?? ""
     }
 
-    /// A new message to a number, the field focused, then + and Cutling (on its More page when it is not in the list).
+    /// A conversation (the first one listed, else a new message to a number), the field focused, then + and Cutling
+    /// (on its More page when it is not in the list). Messages keeps + greyed while a new recipient is still being looked up.
     private func openCutling() {
-        messages.open(URL(string: "sms:5555550123")!)
+        messages.terminate()
+        messages.activate()
         XCTAssertTrue(messages.wait(for: .runningForeground, timeout: 20))
+        sleep(3)
+        let existing = messages.cells.matching(NSPredicate(format: "NOT (label CONTAINS 'New Message')")).firstMatch
+        if existing.waitForExistence(timeout: 4) {
+            existing.tap()
+        } else {
+            messages.open(URL(string: "sms:5555550123")!)
+        }
         sleep(3)
         let field = messageField()
         if field.exists { field.tap() }
-        sleep(1)
+        let add = messages.buttons.matching(NSPredicate(format: "label == 'add'")).firstMatch
+        for _ in 0..<20 where add.exists && !add.isEnabled { sleep(1) }
         shot("00-conversation")
-        let plusLabels = ["Apps", "Add", "Plus", "More", "App Store", "add"]
-        let plus = messages.buttons.matching(NSPredicate(format: "label IN %@ OR identifier IN %@", plusLabels, ["appsButton", "plusButton", "AppStoreButton"])).firstMatch
-        if plus.waitForExistence(timeout: 5) { plus.tap() } else {
+        if add.waitForExistence(timeout: 5), add.isEnabled { add.tap() } else {
             // The + sits at the field's leading edge.
             let frame = field.frame
             messages.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: max(20, frame.minX - 26), dy: frame.midY)).tap()
@@ -96,7 +108,7 @@ final class MessagesAppUITests: XCTestCase {
     func testCompactExpandedAndInserts() {
         seed()
         openCutling()
-        shot("02-compact-all")
+        shot("02-compact-all", tree: true)
         XCTAssertTrue(element("Order update").waitForExistence(timeout: 8), "No cutlings in the Messages app")
 
         element("Images").tap()
@@ -130,7 +142,7 @@ final class MessagesAppUITests: XCTestCase {
 
         element("Search").tap()
         sleep(3)
-        shot("09-expanded-search")
+        shot("09-expanded-search", tree: true)
         messages.typeText("size")
         sleep(1)
         shot("10-search-results")

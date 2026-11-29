@@ -2,3 +2,4 @@ CFBundleDisplayName = "Cutling";
 
 "New Text Cutling" = "新建文本剪贴";
 "New Image Cutling" = "新建图片剪贴";
+NSAppleEventsUsageDescription = "Cutling 会运行你的剪切片段中指定的快捷指令，并输入返回的内容。";

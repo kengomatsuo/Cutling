@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "Dodaj z odložišča";
 "Enable Full Access for Clipboard" = "Omogoči poln dostop za odložišče";
+"Open Cutling" = "Odpri Cutling";
+"Add" = "Dodaj";
 
 /* MARK: - Toast Messages */
 "Added!" = "Dodano!";
-"Full Access Required" = "Potreben poln dostop";
 "Clipboard Empty" = "Odložišče je prazno";
 "Image Limit: %lld" = "Omejitev slik: %lld";
 "Text Limit: %lld" = "Omejitev besedila: %lld";
@@ -43,3 +44,28 @@
 
 "Look in Copied Text" = "Poišči v kopiranem besedilu";
 "Nothing Found in Copied Text" = "V kopiranem besedilu ni nič najdeno";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Če %@";
+"Otherwise If %@" = "Drugače, če %@";
+"Otherwise" = "Drugače";
+"End If" = "Končaj če";
+"%@ → Table" = "%@ → tabela";
+"%@ is %@" = "je %1$@ %2$@";
+"%@ is not %@" = "%1$@ ni %2$@";
+"%@ contains %@" = "%1$@ vsebuje %2$@";
+"%@ is empty" = "je polje %@ prazno";
+"%@ is not empty" = "polje %@ ni prazno";
+"time is before %@" = "je pred %@";
+"time is after %@" = "je po %@";
+"No Value Yet" = "Vrednosti še ni";
+"No Value for %@" = "Ni vrednosti za %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "je danes %@";
+"the day is not %@" = "danes ni %@";
+"Weekend" = "Vikend";
+"Weekdays" = "Delovni dan";
+"No shortcut named %@ on this Mac" = "V tem Macu ni bližnjice %@";
+"No shortcut named %@ on this iPhone" = "V tem iPhonu ni bližnjice %@";
+"No shortcut named %@ on this iPad" = "V tem iPadu ni bližnjice %@";

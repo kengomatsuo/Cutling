@@ -2,3 +2,4 @@ CFBundleDisplayName = "Cutling";
 
 "New Text Cutling" = "Yeni Metin Cutling";
 "New Image Cutling" = "Yeni Görsel Cutling";
+NSAppleEventsUsageDescription = "Cutling, cutling’lerinizde adı geçen kestirmeleri çalıştırır ve döndürdüklerini yazar.";

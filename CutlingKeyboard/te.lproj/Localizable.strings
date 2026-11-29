@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "క్లిప్‌బోర్డ్ నుండి జోడించు";
 "Enable Full Access for Clipboard" = "క్లిప్‌బోర్డ్ కోసం పూర్తి యాక్సెస్ ప్రారంభించండి";
+"Open Cutling" = "Cutling తెరువు";
+"Add" = "జోడించు";
 
 /* MARK: - Toast Messages */
 "Added!" = "జోడించబడింది!";
-"Full Access Required" = "పూర్తి యాక్సెస్ అవసరం";
 "Clipboard Empty" = "క్లిప్‌బోర్డ్ ఖాళీగా ఉంది";
 "Image Limit: %lld" = "చిత్రం పరిమితి: %lld";
 "Text Limit: %lld" = "టెక్స్ట్ పరిమితి: %lld";
@@ -43,3 +44,28 @@
 
 "Look in Copied Text" = "కాపీ చేసిన వచనంలో వెతకండి";
 "Nothing Found in Copied Text" = "కాపీ చేసిన వచనంలో ఏమీ దొరకలేదు";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "ఒకవేళ %@";
+"Otherwise If %@" = "లేకపోతే, ఒకవేళ %@";
+"Otherwise" = "లేకపోతే";
+"End If" = "ఒకవేళ ముగింపు";
+"%@ → Table" = "%@ → పట్టిక";
+"%@ is %@" = "%1$@ %2$@ అయితే";
+"%@ is not %@" = "%1$@ %2$@ కాకపోతే";
+"%@ contains %@" = "%1$@లో %2$@ ఉంటే";
+"%@ is empty" = "%@ ఖాళీగా ఉంటే";
+"%@ is not empty" = "%@ ఖాళీగా లేకపోతే";
+"time is before %@" = "సమయం %@ కంటే ముందైతే";
+"time is after %@" = "సమయం %@ తర్వాతైతే";
+"No Value Yet" = "ఇంకా విలువ లేదు";
+"No Value for %@" = "%@ కోసం విలువ లేదు";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "ఈరోజు %@ అయితే";
+"the day is not %@" = "ఈరోజు %@ కాకపోతే";
+"Weekend" = "వారాంతం";
+"Weekdays" = "పని దినం";
+"No shortcut named %@ on this Mac" = "ఈ Mac లో %@ పేరుతో షార్ట్‌కట్ లేదు";
+"No shortcut named %@ on this iPhone" = "ఈ iPhone లో %@ పేరుతో షార్ట్‌కట్ లేదు";
+"No shortcut named %@ on this iPad" = "ఈ iPad లో %@ పేరుతో షార్ట్‌కట్ లేదు";

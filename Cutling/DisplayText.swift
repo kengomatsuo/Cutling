@@ -46,3 +46,76 @@ extension String {
         return String(kept)
     }
 }
+
+/// The preview of a cutling a card, a row or a key draws, made once when the cutling is stored (`Cutling.preview`) so no surface
+/// cuts, cleans or parses a 10,000-character value while it draws.
+enum DisplayPreview {
+    /// Visible characters a preview keeps: two or three lines on any card, key or row.
+    nonisolated static let visibleLimit = 150
+    /// Characters of a name a one-line title can show.
+    nonisolated static let nameLimit = 100
+    /// Raw characters of a formatted value kept before its markup is closed off: markers add to the visible ones.
+    nonisolated static let richRawLimit = 320
+
+    /// The name as a read-only line draws it: one line, no control characters, at most six combining marks to a letter.
+    nonisolated static func name(_ raw: String) -> String {
+        String(raw.prefix(nameLimit)).droppingControlCharacters.onOneLine.limitingCombiningMarks()
+    }
+
+    /// The start of a value a preview draws. A cut never lands inside a fill-in or, in a formatted value, inside markup; the
+    /// cut is taken before the value is parsed, so a long formatted value is never parsed whole to draw two lines.
+    nonisolated static func value(_ raw: String, rich: Bool) -> String {
+        var head = String(raw.prefix(rich ? richRawLimit : visibleLimit))
+        if head.utf8.count < raw.utf8.count {
+            if rich { head = balancedPrefix(head) }
+            let open = "{\u{2060}"
+            if let start = head.range(of: open, options: .backwards), head[start.upperBound...].firstIndex(of: "}") == nil {
+                head = String(head[..<start.lowerBound])
+            } else if head.hasSuffix("{") {
+                head.removeLast()
+            }
+        }
+        return head.droppingControlCharacters.limitingCombiningMarks()
+    }
+
+    /// The longest start of `text` with no markup left open: no `[`, `(` of a link, `**`, `*`, `_` or backtick unclosed.
+    nonisolated static func balancedPrefix(_ text: String) -> String {
+        var square = 0, paren = 0
+        var bold = false, star = false, under = false, tick = false, escaped = false
+        var previous: Character = " "
+        var lastBalanced = text.startIndex
+        var i = text.startIndex
+        while i < text.endIndex {
+            let c = text[i]
+            var next = text.index(after: i)
+            if escaped {
+                escaped = false
+            } else if c == "\\" {
+                escaped = true
+            } else if c == "`" {
+                tick.toggle()
+            } else if !tick {
+                switch c {
+                case "[": square += 1
+                case "]": square = max(0, square - 1)
+                case "(": if previous == "]" { paren += 1 }
+                case ")": paren = max(0, paren - 1)
+                case "*":
+                    if next < text.endIndex, text[next] == "*" { bold.toggle(); next = text.index(after: next) } else { star.toggle() }
+                case "_": under.toggle()
+                default: break
+                }
+            }
+            previous = c
+            // Between a link's `]` and its `(` the link is still open.
+            let linkOpens = c == "]" && next < text.endIndex && text[next] == "("
+            if square == 0, paren == 0, !bold, !star, !under, !tick, !escaped, !linkOpens { lastBalanced = next }
+            i = next
+        }
+        // A link's caret goes with its bracket.
+        if lastBalanced > text.startIndex, lastBalanced < text.endIndex, text[lastBalanced] == "[", text[text.index(before: lastBalanced)] == "^" {
+            lastBalanced = text.index(before: lastBalanced)
+        }
+        return String(text[..<lastBalanced])
+    }
+}

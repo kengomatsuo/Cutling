@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "クリップボードから追加";
 "Enable Full Access for Clipboard" = "クリップボードのフルアクセスを有効にする";
+"Open Cutling" = "Cutling を開く";
+"Add" = "追加";
 
 /* MARK: - Toast Messages */
 "Added!" = "追加しました！";
-"Full Access Required" = "フルアクセスが必要です";
 "Clipboard Empty" = "クリップボードが空です";
 "Image Limit: %lld" = "画像の上限：%lld";
 "Text Limit: %lld" = "テキストの上限：%lld";
@@ -43,3 +44,28 @@
 
 "Look in Copied Text" = "コピーしたテキストを調べる";
 "Nothing Found in Copied Text" = "コピーしたテキストには見つかりませんでした";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "%@なら";
+"Otherwise If %@" = "そうでなく%@なら";
+"Otherwise" = "その他の場合";
+"End If" = "If文の終了";
+"%@ → Table" = "%@ → 対応表";
+"%@ is %@" = "%1$@が%2$@";
+"%@ is not %@" = "%1$@が%2$@以外";
+"%@ contains %@" = "%1$@が%2$@を含む";
+"%@ is empty" = "%@が空";
+"%@ is not empty" = "%@が空でない";
+"time is before %@" = "時刻が%@より前";
+"time is after %@" = "時刻が%@より後";
+"No Value Yet" = "値はまだありません";
+"No Value for %@" = "%@の値はありません";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "今日が%@";
+"the day is not %@" = "今日が%@以外";
+"Weekend" = "週末";
+"Weekdays" = "平日";
+"No shortcut named %@ on this Mac" = "このMacに%@というショートカットはありません";
+"No shortcut named %@ on this iPhone" = "このiPhoneに%@というショートカットはありません";
+"No shortcut named %@ on this iPad" = "このiPadに%@というショートカットはありません";

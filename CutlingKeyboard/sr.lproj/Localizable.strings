@@ -1,28 +1,29 @@
 /* MARK: - Suggestion Bar */
-"Add from Clipboard" = "Dodaj iz klipborda";
-"Enable Full Access for Clipboard" = "Omogući potpuni pristup za klipbord";
+"Add from Clipboard" = "Додај из привремене меморије";
+"Enable Full Access for Clipboard" = "Омогући пуни приступ за привремену меморију";
+"Open Cutling" = "Отвори Cutling";
+"Add" = "Додај";
 
 /* MARK: - Toast Messages */
-"Added!" = "Dodato!";
-"Full Access Required" = "Potreban potpuni pristup";
-"Clipboard Empty" = "Klipbord je prazan";
-"Image Limit: %lld" = "Ograničenje slika: %lld";
-"Text Limit: %lld" = "Ograničenje teksta: %lld";
-"Limit Reached" = "Dostignuto ograničenje";
+"Added!" = "Додато!";
+"Clipboard Empty" = "Привремена меморија је празна";
+"Image Limit: %lld" = "Ограничење слика: %lld";
+"Text Limit: %lld" = "Ограничење текста: %lld";
+"Limit Reached" = "Достигнут лимит";
 
 /* MARK: - Card Feedback */
-"Inserted" = "Umetnuto";
-"Copied" = "Kopirano";
-"Suggestions" = "Predlozi";
+"Inserted" = "Уметнуто";
+"Copied" = "Копирано";
+"Suggestions" = "Предлози";
 
 /* MARK: - Empty State */
-"No Cutlings Yet" = "Još nema Катлинзи";
-"Open Cutling to add snippets" = "Otvorite Cutling da dodate Катлинзи";
+"No Cutlings Yet" = "Још нема Катлинга";
+"Open Cutling to add snippets" = "Отворите Катлинг да додате катлинге";
 
 /* MARK: - Auto-generated Cutling Names */
-"Image: %@" = "Slika: %@";
-"Clip: %@" = "Isečak: %@";
-"Copy" = "Kopiraj";
+"Image: %@" = "Слика: %@";
+"Clip: %@" = "Исечак: %@";
+"Copy" = "Копирај";
 
 /* MARK: - Fill-ins (docs/fill-ins-strings-brief.md) */
 "Type with Your Keyboard" = "Куцај на обичној тастатури";
@@ -42,3 +43,28 @@
 
 "Look in Copied Text" = "Потражи у копираном тексту";
 "Nothing Found in Copied Text" = "Ништа није пронађено у копираном тексту";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Ако %@";
+"Otherwise If %@" = "У супротном, ако %@";
+"Otherwise" = "У супротном";
+"End If" = "Крај услова";
+"%@ → Table" = "%@ → табела";
+"%@ is %@" = "је %1$@ %2$@";
+"%@ is not %@" = "%1$@ није %2$@";
+"%@ contains %@" = "%1$@ садржи %2$@";
+"%@ is empty" = "је поље %@ празно";
+"%@ is not empty" = "поље %@ није празно";
+"time is before %@" = "је пре %@";
+"time is after %@" = "је после %@";
+"No Value Yet" = "Још нема вредности";
+"No Value for %@" = "Нема вредности за %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "је данас %@";
+"the day is not %@" = "данас није %@";
+"Weekend" = "Викенд";
+"Weekdays" = "Радни дан";
+"No shortcut named %@ on this Mac" = "На овом Mac-у нема пречице %@";
+"No shortcut named %@ on this iPhone" = "На овом iPhone-у нема пречице %@";
+"No shortcut named %@ on this iPad" = "На овом iPad-у нема пречице %@";
