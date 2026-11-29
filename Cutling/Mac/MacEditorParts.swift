@@ -207,7 +207,10 @@ struct MacVariablesPopover: View {
         case .choice?:
             close()
             onEdit(.newChoice())
-        case nil:
+        case let action? where PillEditRequest.new(action) != nil:
+            close()
+            onEdit(PillEditRequest.new(action)!)
+        case nil, .some:
             break
         }
     }

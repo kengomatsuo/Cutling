@@ -382,8 +382,8 @@ struct TextDetailView: View {
         .background {
             // ⌘S and ⌘Return save from either field; Esc cancels.
             Group {
-                Button("") { if !(name.isEmpty || value.isEmpty) { saveAndDismiss() } }.keyboardShortcut("s", modifiers: .command)
-                Button("") { if !(name.isEmpty || value.isEmpty) { saveAndDismiss() } }.keyboardShortcut(.return, modifiers: .command)
+                Button("") { if canSave { saveAndDismiss() } }.keyboardShortcut("s", modifiers: .command)
+                Button("") { if canSave { saveAndDismiss() } }.keyboardShortcut(.return, modifiers: .command)
             }
             .opacity(0).frame(width: 0, height: 0).allowsHitTesting(false)
         }
@@ -393,15 +393,15 @@ struct TextDetailView: View {
     @ViewBuilder
     private func macPillEditor(_ request: PillEditRequest) -> some View {
         let save: (FillInEdit) -> Void = { edit in
-            if let range = request.range { pillReplacement = PillReplacement(range: range, token: edit.token) } else { insertPlaceholder(edit.token) }
+            if let range = request.range { pillReplacement = PillReplacement(range: range, token: edit.token) } else { insertPlaceholder(edit.insertion) }
         }
         if case .blank = request.edit {
             MacAskEachTimePopover(initial: request.edit, onSave: save, close: { pillEdit = nil })
         } else {
             NavigationStack {
-                FillInEditorForm(initial: request.edit, showsCancel: true, onSave: save)
+                FillInEditorView(initial: request.edit, showsCancel: true, onSave: save)
             }
-            .frame(width: 340, height: 420)
+            .frame(width: 380, height: 480)
         }
     }
 

@@ -14,11 +14,12 @@ import Foundation
 
 struct FillInKind: Identifiable {
     enum Group: CaseIterable {
-        case blanks, dates, contacts, places, calendar, clipboardText, device, mathOther
+        case blanks, logic, dates, contacts, places, calendar, clipboardText, device, mathOther
 
         var title: String {
             switch self {
             case .blanks: String(localized: "Filled In When Used")
+            case .logic: String(localized: "Shortcuts and Logic")
             case .dates: String(localized: "Dates and Times")
             case .contacts: String(localized: "Me and Contacts")
             case .places: String(localized: "Places")
@@ -33,6 +34,8 @@ struct FillInKind: Identifiable {
     enum Action {
         /// Opens the editor on a new blank, then types it.
         case blank, choice
+        /// Opens the programmable parts' form on a new one (LogicEditorForm.swift), then types it.
+        case shortcut, ifBlock, lookup
         /// Types this marked token at the cursor.
         case token(String)
     }
@@ -77,6 +80,10 @@ struct FillInKind: Identifiable {
             ready("blank", .blanks, "character.textbox", String(localized: "Ask Each Time"), String(localized: "Name"), .blank),
             ready("choice", .blanks, "filemenu.and.selection", String(localized: "Choice"), String(localized: "Plan ▾"), .choice),
 
+            ready("shortcut", .logic, "square.stack.3d.up", String(localized: "Shortcut Result"), String(localized: "What a shortcut returns"), .shortcut),
+            ready("if", .logic, "arrow.triangle.branch", String(localized: "If"), String(localized: "Text typed only when…"), .ifBlock),
+            ready("lookup", .logic, "tablecells", String(localized: "Lookup Table"), String(localized: "JNE → jne.co.id/track"), .lookup),
+
             ready("date", .dates, "calendar", String(localized: "Today’s Date"), stamp("date"), .token(Placeholders.marked("date"))),
             ready("time", .dates, "clock", String(localized: "Time"), stamp("time"), .token(Placeholders.marked("time"))),
             ready("datetime", .dates, "calendar.badge.clock", String(localized: "Date and Time"), stamp("datetime"), .token(Placeholders.marked("datetime"))),
@@ -115,7 +122,6 @@ struct FillInKind: Identifiable {
 
             soon("words", .mathOther, "textformat.123", String(localized: "Number in Words"), spelled.string(from: 42) ?? "42"),
             ready("counter", .mathOther, "plus.forwardslash.minus", String(localized: "Counter"), stamp("counter"), .token(Placeholders.marked("counter"))),
-            soon("shortcut", .mathOther, "square.stack.3d.up", String(localized: "Value from a Shortcut"), String(localized: "A shortcut’s result")),
         ]
     }
 }

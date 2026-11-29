@@ -22,6 +22,16 @@ struct PillEditRequest: Identifiable {
         PillEditRequest(edit: .blank(label: String(localized: "Name"), choices: []), range: nil)
     }
 
+    /// A new Shortcut result, If or lookup table, as Add Variable's Shortcuts and Logic rows open them.
+    static func new(_ action: FillInKind.Action) -> PillEditRequest? {
+        switch action {
+        case .shortcut: PillEditRequest(edit: .shortcut(.init(name: "")), range: nil)
+        case .ifBlock: PillEditRequest(edit: .condition(.init(subject: "", test: .equals(""))), range: nil)
+        case .lookup: PillEditRequest(edit: .lookup(.init(subject: "", rows: [], fallback: nil)), range: nil)
+        default: nil
+        }
+    }
+
     static func newChoice() -> PillEditRequest {
         PillEditRequest(edit: .blank(label: String(localized: "Plan"), choices: [String(localized: "Option 1"), String(localized: "Option 2")]), range: nil)
     }
@@ -37,8 +47,8 @@ extension View {
         }
         .sheet(item: editing) { request in
             NavigationStack {
-                FillInEditorForm(initial: request.edit, showsCancel: true) { edit in
-                    if let range = request.range { replace(range, edit.token) } else { insert(edit.token) }
+                FillInEditorView(initial: request.edit, showsCancel: true) { edit in
+                    if let range = request.range { replace(range, edit.token) } else { insert(edit.insertion) }
                 }
             }
             .presentationDetents([.medium, .large])
@@ -103,8 +113,8 @@ struct FillInPicker: View {
             }
             .navigationDestination(isPresented: Binding(get: { pushed != nil }, set: { if !$0 { pushed = nil } })) {
                 if let edit = pushed {
-                    FillInEditorForm(initial: edit, showsCancel: false) { saved in
-                        onInsert(saved.token)
+                    FillInEditorView(initial: edit, showsCancel: false) { saved in
+                        onInsert(saved.insertion)
                         dismiss()
                     }
                 }
@@ -147,7 +157,9 @@ struct FillInPicker: View {
             pushed = .blank(label: String(localized: "Name"), choices: [])
         case .choice?:
             pushed = .blank(label: String(localized: "Plan"), choices: [String(localized: "Option 1"), String(localized: "Option 2")])
-        case nil:
+        case let action? where PillEditRequest.new(action) != nil:
+            pushed = PillEditRequest.new(action)?.edit
+        case nil, .some:
             break
         }
     }
@@ -187,6 +199,16 @@ struct FillInEditorForm: View {
             _suggest = State(initialValue: suggest)
             _label = State(initialValue: label)
             _choices = State(initialValue: choices.map { Choice(text: $0) })
+            _stamp = State(initialValue: Placeholders.Stamp(kind: .date))
+            _customFormat = State(initialValue: false)
+            _customMoment = State(initialValue: false)
+            _pattern = State(initialValue: "")
+        case .shortcut, .condition, .lookup:
+            // Edited in LogicEditorForm; FillInEditorView never opens this form on them.
+            isBlank = true
+            _suggest = State(initialValue: nil)
+            _label = State(initialValue: "")
+            _choices = State(initialValue: [])
             _stamp = State(initialValue: Placeholders.Stamp(kind: .date))
             _customFormat = State(initialValue: false)
             _customMoment = State(initialValue: false)
