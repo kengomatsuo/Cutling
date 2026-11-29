@@ -52,3 +52,26 @@
 "Unlock" = "解锁";
 "You've used your %lld free cutlings. Unlock Cutling and this one is saved for you." = "%lld 个免费剪切片段已存满。解锁“剪切片段”后，就会帮你存下这一个。";
 "Kept for you. Open Cutling to unlock and save it." = "这个剪切片段已帮你先留着。打开“剪切片段”解锁，它就会存好。";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "如果%@";
+"Otherwise If %@" = "否则如果%@";
+"Otherwise" = "否则";
+"End If" = "结束如果";
+"%@ → Table" = "%@ → 对照表";
+"%@ is %@" = "%1$@是%2$@";
+"%@ is not %@" = "%1$@不是%2$@";
+"%@ contains %@" = "%1$@包含%2$@";
+"%@ is empty" = "%@为空";
+"%@ is not empty" = "%@不为空";
+"time is before %@" = "时间早于%@";
+"time is after %@" = "时间晚于%@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "今天是%@";
+"the day is not %@" = "今天不是%@";
+"Weekend" = "周末";
+"Weekdays" = "工作日";
+"No shortcut named %@ on this Mac" = "这台 Mac 上没有名为“%@”的快捷指令";
+"No shortcut named %@ on this iPhone" = "这部 iPhone 上没有名为“%@”的快捷指令";
+"No shortcut named %@ on this iPad" = "这台 iPad 上没有名为“%@”的快捷指令";

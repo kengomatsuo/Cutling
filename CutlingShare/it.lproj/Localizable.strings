@@ -52,3 +52,26 @@
 "Unlock" = "Sblocca";
 "You've used your %lld free cutlings. Unlock Cutling and this one is saved for you." = "Hai usato tutti i %lld cutling gratuiti. Sblocca Cutling per salvare anche questo.";
 "Kept for you. Open Cutling to unlock and save it." = "Questo cutling ti aspetta: verrà salvato quando apri Cutling e lo sblocchi.";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Se %@";
+"Otherwise If %@" = "Altrimenti, se %@";
+"Otherwise" = "Altrimenti";
+"End If" = "Fine del blocco “se”";
+"%@ → Table" = "%@ → tabella";
+"%@ is %@" = "%1$@ è %2$@";
+"%@ is not %@" = "%1$@ non è %2$@";
+"%@ contains %@" = "%1$@ contiene %2$@";
+"%@ is empty" = "%@ è vuoto";
+"%@ is not empty" = "%@ non è vuoto";
+"time is before %@" = "l’ora è prima di %@";
+"time is after %@" = "l’ora è dopo %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "oggi è %@";
+"the day is not %@" = "oggi non è %@";
+"Weekend" = "Fine settimana";
+"Weekdays" = "Giorno infrasettimanale";
+"No shortcut named %@ on this Mac" = "Nessun comando rapido «%@» su questo Mac";
+"No shortcut named %@ on this iPhone" = "Nessun comando rapido «%@» su questo iPhone";
+"No shortcut named %@ on this iPad" = "Nessun comando rapido «%@» su questo iPad";

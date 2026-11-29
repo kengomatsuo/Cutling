@@ -83,3 +83,33 @@
 "Nothing here fits a blank" = "এখানে কোনো শূন্যস্থানে বসানোর মতো কিছু নেই";
 "Offer in the Keyboard for 10 Minutes" = "কীবোর্ডে ১০ মিনিটের জন্য দেখান";
 "Fill a Cutling" = "কাটলিং পূরণ করুন";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "যদি %@";
+"Otherwise If %@" = "নইলে যদি %@";
+"Otherwise" = "নইলে";
+"End If" = "যদি শেষ";
+"%@ → Table" = "%@ → টেবিল";
+"%@ is %@" = "%1$@ %2$@ হয়";
+"%@ is not %@" = "%1$@ %2$@ না হয়";
+"%@ contains %@" = "%1$@-এ %2$@ থাকে";
+"%@ is empty" = "%@ খালি থাকে";
+"%@ is not empty" = "%@ খালি না থাকে";
+"time is before %@" = "সময় %@-এর আগে হয়";
+"time is after %@" = "সময় %@-এর পরে হয়";
+"Running %@…" = "%@ চালানো হচ্ছে…";
+"Run Again" = "আবার চালান";
+"No answer from Shortcuts" = "Shortcuts থেকে কোনো উত্তর আসেনি";
+"Stopped in Shortcuts" = "Shortcuts-এ থামানো হয়েছে";
+"%@ returned nothing" = "%@ কিছু ফেরত দেয়নি";
+"No shortcut named %@ on this Mac" = "এই Mac-এ %@ নামে কোনো শর্টকাট নেই";
+"Needs permission to run shortcuts" = "শর্টকাট চালানোর অনুমতি দরকার";
+"No shortcut named %@ on this iPhone" = "এই iPhone-এ %@ নামে কোনো শর্টকাট নেই";
+"%@ didn’t finish" = "%@ শেষ হয়নি";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "আজ %@ হয়";
+"the day is not %@" = "আজ %@ না হয়";
+"Weekend" = "সপ্তাহান্ত";
+"Weekdays" = "কর্মদিবস";
+"No shortcut named %@ on this iPad" = "এই iPad-এ %@ নামে কোনো শর্টকাট নেই";

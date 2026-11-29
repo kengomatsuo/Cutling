@@ -83,3 +83,33 @@
 "Nothing here fits a blank" = "لا شيء هنا يناسب حقلًا";
 "Offer in the Keyboard for 10 Minutes" = "عرضها في لوحة المفاتيح لمدة 10 دقائق";
 "Fill a Cutling" = "تعبئة كاتلينج";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "إذا %@";
+"Otherwise If %@" = "وإلا إذا %@";
+"Otherwise" = "وإلا";
+"End If" = "إنهاء الشرط";
+"%@ → Table" = "‏%@ ← جدول";
+"%@ is %@" = "كان %1$@ يساوي %2$@";
+"%@ is not %@" = "كان %1$@ لا يساوي %2$@";
+"%@ contains %@" = "كان %1$@ يحتوي على %2$@";
+"%@ is empty" = "كان %@ فارغًا";
+"%@ is not empty" = "لم يكن %@ فارغًا";
+"time is before %@" = "كان الوقت قبل %@";
+"time is after %@" = "كان الوقت بعد %@";
+"Running %@…" = "جارٍ تشغيل %@…";
+"Run Again" = "تشغيل مجددًا";
+"No answer from Shortcuts" = "لا رد من الاختصارات";
+"Stopped in Shortcuts" = "تم الإيقاف في الاختصارات";
+"%@ returned nothing" = "لم يُرجع %@ شيئًا";
+"No shortcut named %@ on this Mac" = "لا يوجد اختصار باسم %@ على هذا Mac";
+"Needs permission to run shortcuts" = "يحتاج إذنًا لتشغيل الاختصارات";
+"No shortcut named %@ on this iPhone" = "لا يوجد اختصار باسم %@ على هذا iPhone";
+"%@ didn’t finish" = "لم يكتمل %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "كان اليوم %@";
+"the day is not %@" = "لم يكن اليوم %@";
+"Weekend" = "عطلة نهاية الأسبوع";
+"Weekdays" = "يوم عمل";
+"No shortcut named %@ on this iPad" = "لا يوجد اختصار باسم %@ على هذا iPad";

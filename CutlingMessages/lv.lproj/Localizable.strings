@@ -19,3 +19,26 @@
 "Create Cutling" = "Izveidot cutlingu";
 "Open Cutling to load this image" = "Atveriet Cutling, lai ielādētu attēlu";
 "Couldn’t add this to your message" = "Neizdevās pievienot ziņai";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Ja %@";
+"Otherwise If %@" = "Citādi, ja %@";
+"Otherwise" = "Citādi";
+"End If" = "Ja beigas";
+"%@ → Table" = "%@ → tabula";
+"%@ is %@" = "%1$@ ir %2$@";
+"%@ is not %@" = "%1$@ nav %2$@";
+"%@ contains %@" = "%1$@ satur %2$@";
+"%@ is empty" = "lauks %@ ir tukšs";
+"%@ is not empty" = "lauks %@ nav tukšs";
+"time is before %@" = "pulkstenis ir pirms %@";
+"time is after %@" = "pulkstenis ir pēc %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "šodien ir %@";
+"the day is not %@" = "šodien nav %@";
+"Weekend" = "Nedēļas nogale";
+"Weekdays" = "Darbdiena";
+"No shortcut named %@ on this Mac" = "Šajā Mac datorā nav īsceļa %@";
+"No shortcut named %@ on this iPhone" = "Šajā iPhone nav īsceļa %@";
+"No shortcut named %@ on this iPad" = "Šajā iPad nav īsceļa %@";

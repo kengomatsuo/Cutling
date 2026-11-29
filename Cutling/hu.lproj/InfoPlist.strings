@@ -2,3 +2,4 @@ CFBundleDisplayName = "Cutling";
 
 "New Text Cutling" = "Új szöveges Cutling";
 "New Image Cutling" = "Új képes Cutling";
+NSAppleEventsUsageDescription = "A Cutling futtatja a cutlingokban megnevezett parancsokat, és beírja, amit visszaadnak.";

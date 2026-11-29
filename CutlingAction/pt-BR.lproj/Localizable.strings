@@ -83,3 +83,33 @@
 "Nothing here fits a blank" = "Nada aqui cabe em um espaço";
 "Offer in the Keyboard for 10 Minutes" = "Oferecer no teclado por 10 minutos";
 "Fill a Cutling" = "Preencher um Cutling";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Se %@";
+"Otherwise If %@" = "Caso contrário, se %@";
+"Otherwise" = "Caso contrário";
+"End If" = "Terminar Se";
+"%@ → Table" = "%@ → tabela";
+"%@ is %@" = "%1$@ é %2$@";
+"%@ is not %@" = "%1$@ não é %2$@";
+"%@ contains %@" = "%1$@ contém %2$@";
+"%@ is empty" = "%@ está vazio";
+"%@ is not empty" = "%@ não está vazio";
+"time is before %@" = "a hora é anterior a %@";
+"time is after %@" = "a hora é posterior a %@";
+"Running %@…" = "Executando %@…";
+"Run Again" = "Executar de novo";
+"No answer from Shortcuts" = "Sem resposta do Atalhos";
+"Stopped in Shortcuts" = "Interrompido no Atalhos";
+"%@ returned nothing" = "%@ não retornou nada";
+"No shortcut named %@ on this Mac" = "Nenhum atalho chamado %@ neste Mac";
+"Needs permission to run shortcuts" = "Precisa de permissão para executar atalhos";
+"No shortcut named %@ on this iPhone" = "Nenhum atalho chamado %@ neste iPhone";
+"%@ didn’t finish" = "%@ não terminou";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "hoje é %@";
+"the day is not %@" = "hoje não é %@";
+"Weekend" = "Fim de semana";
+"Weekdays" = "Dia de semana";
+"No shortcut named %@ on this iPad" = "Nenhum atalho chamado %@ neste iPad";

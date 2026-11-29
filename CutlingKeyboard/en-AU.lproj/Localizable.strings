@@ -40,3 +40,28 @@
 "%lld of %lld free · Unlock to save this" = "%lld of %lld free used. Unlock to save this.";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "Pinned";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "If %@";
+"Otherwise If %@" = "Otherwise If %@";
+"Otherwise" = "Otherwise";
+"End If" = "End If";
+"%@ → Table" = "%@ → Table";
+"%@ is %@" = "%@ is %@";
+"%@ is not %@" = "%@ is not %@";
+"%@ contains %@" = "%@ contains %@";
+"%@ is empty" = "%@ is empty";
+"%@ is not empty" = "%@ is not empty";
+"time is before %@" = "time is before %@";
+"time is after %@" = "time is after %@";
+"No Value Yet" = "No Value Yet";
+"No Value for %@" = "No Value for %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "the day is %@";
+"the day is not %@" = "the day is not %@";
+"Weekend" = "Weekend";
+"Weekdays" = "Weekdays";
+"No shortcut named %@ on this Mac" = "No shortcut named %@ on this Mac";
+"No shortcut named %@ on this iPhone" = "No shortcut named %@ on this iPhone";
+"No shortcut named %@ on this iPad" = "No shortcut named %@ on this iPad";

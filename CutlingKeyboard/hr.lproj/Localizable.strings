@@ -43,3 +43,28 @@
 
 "Look in Copied Text" = "Potraži u kopiranom tekstu";
 "Nothing Found in Copied Text" = "Ništa nije pronađeno u kopiranom tekstu";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Ako %@";
+"Otherwise If %@" = "U suprotnom, ako %@";
+"Otherwise" = "U suprotnome";
+"End If" = "Završi ako";
+"%@ → Table" = "%@ → tablica";
+"%@ is %@" = "je %1$@ %2$@";
+"%@ is not %@" = "%1$@ nije %2$@";
+"%@ contains %@" = "%1$@ sadrži %2$@";
+"%@ is empty" = "je polje %@ prazno";
+"%@ is not empty" = "polje %@ nije prazno";
+"time is before %@" = "je prije %@";
+"time is after %@" = "je nakon %@";
+"No Value Yet" = "Još nema vrijednosti";
+"No Value for %@" = "Nema vrijednosti za %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "je danas %@";
+"the day is not %@" = "danas nije %@";
+"Weekend" = "Vikend";
+"Weekdays" = "Radni dan";
+"No shortcut named %@ on this Mac" = "Na ovom Macu nema prečaca %@";
+"No shortcut named %@ on this iPhone" = "Na ovom iPhoneu nema prečaca %@";
+"No shortcut named %@ on this iPad" = "Na ovom iPadu nema prečaca %@";

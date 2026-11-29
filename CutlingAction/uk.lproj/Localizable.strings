@@ -83,3 +83,33 @@
 "Nothing here fits a blank" = "Тут нічого не пасує до поля";
 "Offer in the Keyboard for 10 Minutes" = "Пропонувати на клавіатурі 10 хвилин";
 "Fill a Cutling" = "Заповнити Катлінг";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Якщо %@";
+"Otherwise If %@" = "Інакше, якщо %@";
+"Otherwise" = "Інакше";
+"End If" = "Закінчити, якщо";
+"%@ → Table" = "%@ → таблиця";
+"%@ is %@" = "%1$@ — %2$@";
+"%@ is not %@" = "%1$@ — не %2$@";
+"%@ contains %@" = "%1$@ містить %2$@";
+"%@ is empty" = "поле «%@» порожнє";
+"%@ is not empty" = "поле «%@» не порожнє";
+"time is before %@" = "зараз до %@";
+"time is after %@" = "зараз після %@";
+"Running %@…" = "Виконую «%@»…";
+"Run Again" = "Запустити ще раз";
+"No answer from Shortcuts" = "Швидкі команди не відповіли";
+"Stopped in Shortcuts" = "Зупинено у Швидких командах";
+"%@ returned nothing" = "«%@» нічого не повернула";
+"No shortcut named %@ on this Mac" = "На цьому Mac немає швидкої команди «%@»";
+"Needs permission to run shortcuts" = "Потрібен дозвіл на запуск швидких команд";
+"No shortcut named %@ on this iPhone" = "На цьому iPhone немає швидкої команди «%@»";
+"%@ didn’t finish" = "«%@» не завершилася";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "сьогодні %@";
+"the day is not %@" = "сьогодні не %@";
+"Weekend" = "Вихідні";
+"Weekdays" = "Будні";
+"No shortcut named %@ on this iPad" = "На цьому iPad немає швидкої команди «%@»";

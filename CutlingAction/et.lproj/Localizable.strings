@@ -83,3 +83,33 @@
 "Nothing here fits a blank" = "Siin pole midagi, mis väljale sobiks";
 "Offer in the Keyboard for 10 Minutes" = "Paku klaviatuuril 10 minutit";
 "Fill a Cutling" = "Täida Cutling";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Kui %@";
+"Otherwise If %@" = "Muidu, kui %@";
+"Otherwise" = "Muidu";
+"End If" = "Kui lõpp";
+"%@ → Table" = "%@ → tabel";
+"%@ is %@" = "%1$@ on %2$@";
+"%@ is not %@" = "%1$@ ei ole %2$@";
+"%@ contains %@" = "%1$@ sisaldab teksti %2$@";
+"%@ is empty" = "%@ on tühi";
+"%@ is not empty" = "%@ ei ole tühi";
+"time is before %@" = "kell on enne %@";
+"time is after %@" = "kell on pärast %@";
+"Running %@…" = "Käivitan: %@…";
+"Run Again" = "Käivita uuesti";
+"No answer from Shortcuts" = "Otseteed ei vastanud";
+"Stopped in Shortcuts" = "Peatati rakenduses Otseteed";
+"%@ returned nothing" = "%@ ei tagastanud midagi";
+"No shortcut named %@ on this Mac" = "Selles Macis pole otseteed nimega %@";
+"Needs permission to run shortcuts" = "Otseteede käivitamiseks on vaja luba";
+"No shortcut named %@ on this iPhone" = "Selles iPhone’is pole otseteed nimega %@";
+"%@ didn’t finish" = "%@ ei jõudnud lõpuni";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "täna on %@";
+"the day is not %@" = "täna ei ole %@";
+"Weekend" = "Nädalavahetus";
+"Weekdays" = "Tööpäev";
+"No shortcut named %@ on this iPad" = "Selles iPadis pole otseteed nimega %@";

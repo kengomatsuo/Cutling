@@ -14,3 +14,26 @@
 "Clipboard is empty." = "Το πρόχειρο είναι κενό.";
 "Cannot add more text cutlings." = "Δεν είναι δυνατή η προσθήκη περισσότερων cutlings κειμένου.";
 "Cannot add more image cutlings." = "Δεν είναι δυνατή η προσθήκη περισσότερων cutlings εικόνας.";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Αν %@";
+"Otherwise If %@" = "Διαφορετικά αν %@";
+"Otherwise" = "Διαφορετικά";
+"End If" = "Τέλος αν";
+"%@ → Table" = "%@ → πίνακας";
+"%@ is %@" = "%1$@ είναι %2$@";
+"%@ is not %@" = "%1$@ δεν είναι %2$@";
+"%@ contains %@" = "%1$@ περιέχει %2$@";
+"%@ is empty" = "%@ είναι κενό";
+"%@ is not empty" = "%@ δεν είναι κενό";
+"time is before %@" = "η ώρα είναι πριν από %@";
+"time is after %@" = "η ώρα είναι μετά από %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "σήμερα είναι %@";
+"the day is not %@" = "σήμερα δεν είναι %@";
+"Weekend" = "Σαββατοκύριακο";
+"Weekdays" = "Καθημερινή";
+"No shortcut named %@ on this Mac" = "Καμία συντόμευση «%@» σε αυτό το Mac";
+"No shortcut named %@ on this iPhone" = "Καμία συντόμευση «%@» σε αυτό το iPhone";
+"No shortcut named %@ on this iPad" = "Καμία συντόμευση «%@» σε αυτό το iPad";

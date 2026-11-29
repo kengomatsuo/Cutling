@@ -83,3 +83,33 @@
 "Nothing here fits a blank" = "這裡沒有適合空白的內容";
 "Offer in the Keyboard for 10 Minutes" = "在鍵盤中提供 10 分鐘";
 "Fill a Cutling" = "填寫 Cutling";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "如果%@";
+"Otherwise If %@" = "否則如果%@";
+"Otherwise" = "否則";
+"End If" = "結束如果";
+"%@ → Table" = "%@ → 對照表";
+"%@ is %@" = "%1$@是%2$@";
+"%@ is not %@" = "%1$@不是%2$@";
+"%@ contains %@" = "%1$@包含%2$@";
+"%@ is empty" = "%@為空";
+"%@ is not empty" = "%@不為空";
+"time is before %@" = "時間早於%@";
+"time is after %@" = "時間晚於%@";
+"Running %@…" = "正在執行「%@」…";
+"Run Again" = "再次執行";
+"No answer from Shortcuts" = "「捷徑」沒有回應";
+"Stopped in Shortcuts" = "已在「捷徑」中停止";
+"%@ returned nothing" = "「%@」沒有回傳內容";
+"No shortcut named %@ on this Mac" = "這部 Mac 上沒有名為「%@」的捷徑";
+"Needs permission to run shortcuts" = "需要執行捷徑的權限";
+"No shortcut named %@ on this iPhone" = "這支 iPhone 上沒有名為「%@」的捷徑";
+"%@ didn’t finish" = "「%@」未執行完成";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "今天是%@";
+"the day is not %@" = "今天不是%@";
+"Weekend" = "週末";
+"Weekdays" = "平日";
+"No shortcut named %@ on this iPad" = "這台 iPad 上沒有名為「%@」的捷徑";

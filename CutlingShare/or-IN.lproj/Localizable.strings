@@ -52,3 +52,26 @@
 "Unlock" = "ଅନଲକ୍ କରନ୍ତୁ";
 "You've used your %lld free cutlings. Unlock Cutling and this one is saved for you." = "ଆପଣ ମାଗଣା %lld କଟ୍‌ଲିଂ ସାଇତି ସାରିଛନ୍ତି। କଟ୍‌ଲିଂ ଅନଲକ୍ କଲେ ଏହା ଆପେ ସାଇତା ହୋଇଯିବ।";
 "Kept for you. Open Cutling to unlock and save it." = "ଏହାକୁ ଆପଣଙ୍କ ପାଇଁ ଅଲଗା କରି ରଖାଯାଇଛି। କଟ୍‌ଲିଂ ଖୋଲି ଅନଲକ୍ କଲେ ଏହା ସାଇତା ହୋଇଯିବ।";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "ଯଦି %@";
+"Otherwise If %@" = "ନଚେତ୍ ଯଦି %@";
+"Otherwise" = "ନଚେତ୍";
+"End If" = "ଯଦି ଶେଷ";
+"%@ → Table" = "%@ → ସାରଣୀ";
+"%@ is %@" = "%1$@ %2$@ ହୋଇଥାଏ";
+"%@ is not %@" = "%1$@ %2$@ ନ ହୋଇଥାଏ";
+"%@ contains %@" = "%1$@ ରେ %2$@ ଥାଏ";
+"%@ is empty" = "%@ ଖାଲି ଥାଏ";
+"%@ is not empty" = "%@ ଖାଲି ନ ଥାଏ";
+"time is before %@" = "ସମୟ %@ ପୂର୍ବରୁ ହୋଇଥାଏ";
+"time is after %@" = "ସମୟ %@ ପରେ ହୋଇଥାଏ";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "ଆଜି %@ ହୋଇଥାଏ";
+"the day is not %@" = "ଆଜି %@ ନ ହୋଇଥାଏ";
+"Weekend" = "ସପ୍ତାହାନ୍ତ";
+"Weekdays" = "କାର୍ଯ୍ୟ ଦିବସ";
+"No shortcut named %@ on this Mac" = "ଏହି Mac ରେ %@ ନାମର କୌଣସି ସର୍ଟକଟ ନାହିଁ";
+"No shortcut named %@ on this iPhone" = "ଏହି iPhone ରେ %@ ନାମର କୌଣସି ସର୍ଟକଟ ନାହିଁ";
+"No shortcut named %@ on this iPad" = "ଏହି iPad ରେ %@ ନାମର କୌଣସି ସର୍ଟକଟ ନାହିଁ";

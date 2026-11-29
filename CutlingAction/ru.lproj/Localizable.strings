@@ -83,3 +83,33 @@
 "Nothing here fits a blank" = "Здесь нет ничего для пустых полей";
 "Offer in the Keyboard for 10 Minutes" = "Предлагать на клавиатуре 10 минут";
 "Fill a Cutling" = "Заполнить Cutling";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Если %@";
+"Otherwise If %@" = "Иначе, если %@";
+"Otherwise" = "Иначе";
+"End If" = "Закончить при условии";
+"%@ → Table" = "%@ → таблица";
+"%@ is %@" = "%1$@ — %2$@";
+"%@ is not %@" = "%1$@ — не %2$@";
+"%@ contains %@" = "%1$@ содержит %2$@";
+"%@ is empty" = "поле «%@» пустое";
+"%@ is not empty" = "поле «%@» не пустое";
+"time is before %@" = "сейчас раньше %@";
+"time is after %@" = "сейчас позже %@";
+"Running %@…" = "Выполняется «%@»…";
+"Run Again" = "Запустить снова";
+"No answer from Shortcuts" = "Нет ответа от «Быстрых команд»";
+"Stopped in Shortcuts" = "Остановлено в «Быстрых командах»";
+"%@ returned nothing" = "«%@» ничего не вернула";
+"No shortcut named %@ on this Mac" = "На этом Mac нет быстрой команды «%@»";
+"Needs permission to run shortcuts" = "Нужно разрешение на запуск быстрых команд";
+"No shortcut named %@ on this iPhone" = "На этом iPhone нет быстрой команды «%@»";
+"%@ didn’t finish" = "«%@» не завершилась";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "сегодня %@";
+"the day is not %@" = "сегодня не %@";
+"Weekend" = "Выходные";
+"Weekdays" = "Будни";
+"No shortcut named %@ on this iPad" = "На этом iPad нет быстрой команды «%@»";

@@ -14,3 +14,26 @@
 "Clipboard is empty." = "Utklippstavlen er tom.";
 "Cannot add more text cutlings." = "Kan ikke legge til flere tekst-cutlings.";
 "Cannot add more image cutlings." = "Kan ikke legge til flere bilde-cutlings.";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Hvis %@";
+"Otherwise If %@" = "Ellers hvis %@";
+"Otherwise" = "Hvis ikke";
+"End If" = "Avslutt hvis";
+"%@ → Table" = "%@ → tabell";
+"%@ is %@" = "%1$@ er %2$@";
+"%@ is not %@" = "%1$@ ikke er %2$@";
+"%@ contains %@" = "%1$@ inneholder %2$@";
+"%@ is empty" = "%@ er tomt";
+"%@ is not empty" = "%@ ikke er tomt";
+"time is before %@" = "klokken er før %@";
+"time is after %@" = "klokken er etter %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "det er %@";
+"the day is not %@" = "det ikke er %@";
+"Weekend" = "Helg";
+"Weekdays" = "Hverdag";
+"No shortcut named %@ on this Mac" = "Ingen snarvei med navnet %@ på denne Macen";
+"No shortcut named %@ on this iPhone" = "Ingen snarvei med navnet %@ på denne iPhonen";
+"No shortcut named %@ on this iPad" = "Ingen snarvei med navnet %@ på denne iPaden";

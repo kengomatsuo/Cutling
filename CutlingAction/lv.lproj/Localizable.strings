@@ -83,3 +83,33 @@
 "Nothing here fits a blank" = "Nekas šeit neder laukam";
 "Offer in the Keyboard for 10 Minutes" = "Piedāvāt tastatūrā 10 minūtes";
 "Fill a Cutling" = "Aizpildīt Cutling";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Ja %@";
+"Otherwise If %@" = "Citādi, ja %@";
+"Otherwise" = "Citādi";
+"End If" = "Ja beigas";
+"%@ → Table" = "%@ → tabula";
+"%@ is %@" = "%1$@ ir %2$@";
+"%@ is not %@" = "%1$@ nav %2$@";
+"%@ contains %@" = "%1$@ satur %2$@";
+"%@ is empty" = "lauks %@ ir tukšs";
+"%@ is not empty" = "lauks %@ nav tukšs";
+"time is before %@" = "pulkstenis ir pirms %@";
+"time is after %@" = "pulkstenis ir pēc %@";
+"Running %@…" = "Izpilda: %@…";
+"Run Again" = "Izpildīt vēlreiz";
+"No answer from Shortcuts" = "Īsceļi neatbildēja";
+"Stopped in Shortcuts" = "Apturēts lietotnē Īsceļi";
+"%@ returned nothing" = "%@ neko neatgrieza";
+"No shortcut named %@ on this Mac" = "Šajā Mac datorā nav īsceļa %@";
+"Needs permission to run shortcuts" = "Nepieciešama atļauja izpildīt īsceļus";
+"No shortcut named %@ on this iPhone" = "Šajā iPhone nav īsceļa %@";
+"%@ didn’t finish" = "%@ netika pabeigts";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "šodien ir %@";
+"the day is not %@" = "šodien nav %@";
+"Weekend" = "Nedēļas nogale";
+"Weekdays" = "Darbdiena";
+"No shortcut named %@ on this iPad" = "Šajā iPad nav īsceļa %@";

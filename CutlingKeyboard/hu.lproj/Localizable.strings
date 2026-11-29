@@ -43,3 +43,28 @@
 
 "Look in Copied Text" = "Keresés a másolt szövegben";
 "Nothing Found in Copied Text" = "Nincs találat a másolt szövegben";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Ha %@";
+"Otherwise If %@" = "Egyébként, ha %@";
+"Otherwise" = "Egyébként";
+"End If" = "Ha befejezése";
+"%@ → Table" = "%@ → táblázat";
+"%@ is %@" = "%1$@ értéke %2$@";
+"%@ is not %@" = "%1$@ értéke nem %2$@";
+"%@ contains %@" = "%1$@ tartalmazza: %2$@";
+"%@ is empty" = "%@ üres";
+"%@ is not empty" = "%@ nem üres";
+"time is before %@" = "az idő korábbi, mint %@";
+"time is after %@" = "az idő későbbi, mint %@";
+"No Value Yet" = "Még nincs érték";
+"No Value for %@" = "Nincs érték ehhez: %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "ma %@ van";
+"the day is not %@" = "ma nem %@ van";
+"Weekend" = "Hétvége";
+"Weekdays" = "Hétköznap";
+"No shortcut named %@ on this Mac" = "Ezen a Macen nincs %@ nevű parancs";
+"No shortcut named %@ on this iPhone" = "Ezen az iPhone-on nincs %@ nevű parancs";
+"No shortcut named %@ on this iPad" = "Ezen az iPaden nincs %@ nevű parancs";

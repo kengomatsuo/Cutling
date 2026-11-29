@@ -42,3 +42,28 @@
 
 "Look in Copied Text" = "Otsi kopeeritud tekstist";
 "Nothing Found in Copied Text" = "Kopeeritud tekstist ei leitud midagi";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Kui %@";
+"Otherwise If %@" = "Muidu, kui %@";
+"Otherwise" = "Muidu";
+"End If" = "Kui lõpp";
+"%@ → Table" = "%@ → tabel";
+"%@ is %@" = "%1$@ on %2$@";
+"%@ is not %@" = "%1$@ ei ole %2$@";
+"%@ contains %@" = "%1$@ sisaldab teksti %2$@";
+"%@ is empty" = "%@ on tühi";
+"%@ is not empty" = "%@ ei ole tühi";
+"time is before %@" = "kell on enne %@";
+"time is after %@" = "kell on pärast %@";
+"No Value Yet" = "Väärtust veel pole";
+"No Value for %@" = "Väärtust pole: %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "täna on %@";
+"the day is not %@" = "täna ei ole %@";
+"Weekend" = "Nädalavahetus";
+"Weekdays" = "Tööpäev";
+"No shortcut named %@ on this Mac" = "Selles Macis pole otseteed nimega %@";
+"No shortcut named %@ on this iPhone" = "Selles iPhone’is pole otseteed nimega %@";
+"No shortcut named %@ on this iPad" = "Selles iPadis pole otseteed nimega %@";

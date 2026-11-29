@@ -83,3 +83,33 @@
 "Nothing here fits a blank" = "אין כאן דבר שמתאים לשדה";
 "Offer in the Keyboard for 10 Minutes" = "הצעה במקלדת למשך 10 דקות";
 "Fill a Cutling" = "מילוי קאטלינג";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "אם %@";
+"Otherwise If %@" = "אחרת אם %@";
+"Otherwise" = "אחרת";
+"End If" = "סיום אם";
+"%@ → Table" = "‏%@ ← טבלה";
+"%@ is %@" = "%1$@ הוא %2$@";
+"%@ is not %@" = "%1$@ אינו %2$@";
+"%@ contains %@" = "%1$@ מכיל %2$@";
+"%@ is empty" = "%@ ריק";
+"%@ is not empty" = "%@ אינו ריק";
+"time is before %@" = "השעה לפני %@";
+"time is after %@" = "השעה אחרי %@";
+"Running %@…" = "מפעיל את %@…";
+"Run Again" = "הפעל שוב";
+"No answer from Shortcuts" = "אין תשובה מ״קיצורים״";
+"Stopped in Shortcuts" = "נעצר ב״קיצורים״";
+"%@ returned nothing" = "%@ לא החזיר דבר";
+"No shortcut named %@ on this Mac" = "אין קיצור בשם %@ ב-Mac הזה";
+"Needs permission to run shortcuts" = "נדרשת הרשאה להפעלת קיצורים";
+"No shortcut named %@ on this iPhone" = "אין קיצור בשם %@ ב-iPhone הזה";
+"%@ didn’t finish" = "%@ לא הסתיים";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "היום %@";
+"the day is not %@" = "היום אינו %@";
+"Weekend" = "סוף שבוע";
+"Weekdays" = "יום חול";
+"No shortcut named %@ on this iPad" = "אין קיצור בשם %@ ב-iPad הזה";

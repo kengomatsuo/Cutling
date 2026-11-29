@@ -52,3 +52,26 @@
 "Unlock" = "Lås op";
 "You've used your %lld free cutlings. Unlock Cutling and this one is saved for you." = "Du har brugt dine %lld gratis Cutlings. Lås Cutling op, så bliver den her gemt.";
 "Kept for you. Open Cutling to unlock and save it." = "Den her er lagt til side. Åbn Cutling og lås op, så bliver den gemt.";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Hvis %@";
+"Otherwise If %@" = "Ellers hvis %@";
+"Otherwise" = "Ellers";
+"End If" = "Slut hvis";
+"%@ → Table" = "%@ → tabel";
+"%@ is %@" = "%1$@ er %2$@";
+"%@ is not %@" = "%1$@ ikke er %2$@";
+"%@ contains %@" = "%1$@ indeholder %2$@";
+"%@ is empty" = "%@ er tomt";
+"%@ is not empty" = "%@ ikke er tomt";
+"time is before %@" = "klokken er før %@";
+"time is after %@" = "klokken er efter %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "det er %@";
+"the day is not %@" = "det ikke er %@";
+"Weekend" = "Weekend";
+"Weekdays" = "Hverdag";
+"No shortcut named %@ on this Mac" = "Ingen genvej med navnet %@ på denne Mac";
+"No shortcut named %@ on this iPhone" = "Ingen genvej med navnet %@ på denne iPhone";
+"No shortcut named %@ on this iPad" = "Ingen genvej med navnet %@ på denne iPad";

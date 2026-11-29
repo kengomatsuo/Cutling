@@ -14,3 +14,26 @@
 "Clipboard is empty." = "クリップボードは空です。";
 "Cannot add more text cutlings." = "これ以上テキストカットリングを追加できません。";
 "Cannot add more image cutlings." = "これ以上画像カットリングを追加できません。";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "%@なら";
+"Otherwise If %@" = "そうでなく%@なら";
+"Otherwise" = "その他の場合";
+"End If" = "If文の終了";
+"%@ → Table" = "%@ → 対応表";
+"%@ is %@" = "%1$@が%2$@";
+"%@ is not %@" = "%1$@が%2$@以外";
+"%@ contains %@" = "%1$@が%2$@を含む";
+"%@ is empty" = "%@が空";
+"%@ is not empty" = "%@が空でない";
+"time is before %@" = "時刻が%@より前";
+"time is after %@" = "時刻が%@より後";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "今日が%@";
+"the day is not %@" = "今日が%@以外";
+"Weekend" = "週末";
+"Weekdays" = "平日";
+"No shortcut named %@ on this Mac" = "このMacに%@というショートカットはありません";
+"No shortcut named %@ on this iPhone" = "このiPhoneに%@というショートカットはありません";
+"No shortcut named %@ on this iPad" = "このiPadに%@というショートカットはありません";

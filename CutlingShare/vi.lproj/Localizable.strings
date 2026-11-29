@@ -52,3 +52,26 @@
 "Unlock" = "Mở khóa";
 "You've used your %lld free cutlings. Unlock Cutling and this one is saved for you." = "Bạn đã dùng hết %lld cutling miễn phí. Mở khóa Cutling để lưu cutling này.";
 "Kept for you. Open Cutling to unlock and save it." = "Cutling này vẫn được giữ cho bạn. Vào Cutling và mở khóa để lưu.";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Nếu %@";
+"Otherwise If %@" = "Hoặc nếu %@";
+"Otherwise" = "Nếu không";
+"End If" = "Kết thúc nếu";
+"%@ → Table" = "%@ → Bảng";
+"%@ is %@" = "%1$@ là %2$@";
+"%@ is not %@" = "%1$@ không phải là %2$@";
+"%@ contains %@" = "%1$@ chứa %2$@";
+"%@ is empty" = "%@ trống";
+"%@ is not empty" = "%@ không trống";
+"time is before %@" = "bây giờ trước %@";
+"time is after %@" = "bây giờ sau %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "hôm nay là %@";
+"the day is not %@" = "hôm nay không phải là %@";
+"Weekend" = "Cuối tuần";
+"Weekdays" = "Ngày thường";
+"No shortcut named %@ on this Mac" = "Máy Mac này không có phím tắt %@";
+"No shortcut named %@ on this iPhone" = "iPhone này không có phím tắt %@";
+"No shortcut named %@ on this iPad" = "iPad này không có phím tắt %@";

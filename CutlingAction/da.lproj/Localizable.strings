@@ -83,3 +83,33 @@
 "Nothing here fits a blank" = "Intet her passer i et felt";
 "Offer in the Keyboard for 10 Minutes" = "Tilbyd i tastaturet i 10 minutter";
 "Fill a Cutling" = "Udfyld en Cutling";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Hvis %@";
+"Otherwise If %@" = "Ellers hvis %@";
+"Otherwise" = "Ellers";
+"End If" = "Slut hvis";
+"%@ → Table" = "%@ → tabel";
+"%@ is %@" = "%1$@ er %2$@";
+"%@ is not %@" = "%1$@ ikke er %2$@";
+"%@ contains %@" = "%1$@ indeholder %2$@";
+"%@ is empty" = "%@ er tomt";
+"%@ is not empty" = "%@ ikke er tomt";
+"time is before %@" = "klokken er før %@";
+"time is after %@" = "klokken er efter %@";
+"Running %@…" = "Afvikler %@…";
+"Run Again" = "Start igen";
+"No answer from Shortcuts" = "Intet svar fra Genveje";
+"Stopped in Shortcuts" = "Stoppet i Genveje";
+"%@ returned nothing" = "%@ returnerede intet";
+"No shortcut named %@ on this Mac" = "Ingen genvej med navnet %@ på denne Mac";
+"Needs permission to run shortcuts" = "Har brug for tilladelse til at afvikle genveje";
+"No shortcut named %@ on this iPhone" = "Ingen genvej med navnet %@ på denne iPhone";
+"%@ didn’t finish" = "%@ blev ikke færdig";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "det er %@";
+"the day is not %@" = "det ikke er %@";
+"Weekend" = "Weekend";
+"Weekdays" = "Hverdag";
+"No shortcut named %@ on this iPad" = "Ingen genvej med navnet %@ på denne iPad";

@@ -43,3 +43,28 @@
 
 "Look in Copied Text" = "Buscar en el texto copiado";
 "Nothing Found in Copied Text" = "Nada encontrado en el texto copiado";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Si %@";
+"Otherwise If %@" = "Si no, si %@";
+"Otherwise" = "De lo contrario";
+"End If" = "Terminar si";
+"%@ → Table" = "%@ → tabla";
+"%@ is %@" = "%1$@ es %2$@";
+"%@ is not %@" = "%1$@ no es %2$@";
+"%@ contains %@" = "%1$@ contiene %2$@";
+"%@ is empty" = "%@ está vacío";
+"%@ is not empty" = "%@ no está vacío";
+"time is before %@" = "la hora es anterior a %@";
+"time is after %@" = "la hora es posterior a %@";
+"No Value Yet" = "Todavía no hay valor";
+"No Value for %@" = "Sin valor para %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "hoy es %@";
+"the day is not %@" = "hoy no es %@";
+"Weekend" = "Fin de semana";
+"Weekdays" = "Entre semana";
+"No shortcut named %@ on this Mac" = "Ningún atajo llamado %@ en este Mac";
+"No shortcut named %@ on this iPhone" = "Ningún atajo llamado %@ en este iPhone";
+"No shortcut named %@ on this iPad" = "Ningún atajo llamado %@ en este iPad";

@@ -2,3 +2,4 @@ CFBundleDisplayName = "カットリング";
 
 "New Text Cutling" = "新しいテキストカットリング";
 "New Image Cutling" = "新しい画像カットリング";
+NSAppleEventsUsageDescription = "Cutlingは、カットリングで指定したショートカットを実行し、その結果を入力します。";

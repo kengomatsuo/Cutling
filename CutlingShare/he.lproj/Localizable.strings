@@ -52,3 +52,26 @@
 "Unlock" = "שדרוג";
 "You've used your %lld free cutlings. Unlock Cutling and this one is saved for you." = "כל %lld הקאטלינגים החינמיים בשימוש. אחרי שדרוג, גם הקאטלינג הזה יישמר.";
 "Kept for you. Open Cutling to unlock and save it." = "הקאטלינג הזה מחכה לכם. פתחו את האפליקציה ושדרגו, והוא יישמר.";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "אם %@";
+"Otherwise If %@" = "אחרת אם %@";
+"Otherwise" = "אחרת";
+"End If" = "סיום אם";
+"%@ → Table" = "‏%@ ← טבלה";
+"%@ is %@" = "%1$@ הוא %2$@";
+"%@ is not %@" = "%1$@ אינו %2$@";
+"%@ contains %@" = "%1$@ מכיל %2$@";
+"%@ is empty" = "%@ ריק";
+"%@ is not empty" = "%@ אינו ריק";
+"time is before %@" = "השעה לפני %@";
+"time is after %@" = "השעה אחרי %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "היום %@";
+"the day is not %@" = "היום אינו %@";
+"Weekend" = "סוף שבוע";
+"Weekdays" = "יום חול";
+"No shortcut named %@ on this Mac" = "אין קיצור בשם %@ ב-Mac הזה";
+"No shortcut named %@ on this iPhone" = "אין קיצור בשם %@ ב-iPhone הזה";
+"No shortcut named %@ on this iPad" = "אין קיצור בשם %@ ב-iPad הזה";

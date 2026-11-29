@@ -83,3 +83,33 @@
 "Nothing here fits a blank" = "ഒരു ശൂന്യസ്ഥലത്തിനും ഇവിടെ ഒന്നും ചേരുന്നില്ല";
 "Offer in the Keyboard for 10 Minutes" = "കീബോർഡിൽ 10 മിനിറ്റ് നിർദ്ദേശിക്കുക";
 "Fill a Cutling" = "കട്ട്‌ലിംഗ് പൂരിപ്പിക്കുക";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "%@";
+"Otherwise If %@" = "അല്ലാത്തപക്ഷം, %@";
+"Otherwise" = "അല്ലാത്തപക്ഷം";
+"End If" = "നിബന്ധന അവസാനം";
+"%@ → Table" = "%@ → പട്ടിക";
+"%@ is %@" = "%1$@ %2$@ ആണെങ്കിൽ";
+"%@ is not %@" = "%1$@ %2$@ അല്ല എങ്കിൽ";
+"%@ contains %@" = "%1$@-ൽ %2$@ ഉണ്ടെങ്കിൽ";
+"%@ is empty" = "%@ ശൂന്യമാണെങ്കിൽ";
+"%@ is not empty" = "%@ ശൂന്യമല്ല എങ്കിൽ";
+"time is before %@" = "സമയം %@-ന് മുമ്പാണെങ്കിൽ";
+"time is after %@" = "സമയം %@-ന് ശേഷമാണെങ്കിൽ";
+"Running %@…" = "%@ പ്രവർത്തിക്കുന്നു…";
+"Run Again" = "വീണ്ടും പ്രവർത്തിപ്പിക്കുക";
+"No answer from Shortcuts" = "Shortcuts-ൽ നിന്ന് മറുപടിയില്ല";
+"Stopped in Shortcuts" = "Shortcuts-ൽ നിർത്തി";
+"%@ returned nothing" = "%@ ഒന്നും തിരികെ നൽകിയില്ല";
+"No shortcut named %@ on this Mac" = "ഈ Mac-ൽ %@ എന്ന പേരിൽ കുറുക്കുവഴിയില്ല";
+"Needs permission to run shortcuts" = "കുറുക്കുവഴികൾ പ്രവർത്തിപ്പിക്കാൻ അനുമതി വേണം";
+"No shortcut named %@ on this iPhone" = "ഈ iPhone-ൽ %@ എന്ന പേരിൽ കുറുക്കുവഴിയില്ല";
+"%@ didn’t finish" = "%@ പൂർത്തിയായില്ല";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "ഇന്ന് %@ ആണെങ്കിൽ";
+"the day is not %@" = "ഇന്ന് %@ അല്ല എങ്കിൽ";
+"Weekend" = "വാരാന്ത്യം";
+"Weekdays" = "പ്രവൃത്തിദിവസം";
+"No shortcut named %@ on this iPad" = "ഈ iPad-ൽ %@ എന്ന പേരിൽ കുറുക്കുവഴിയില്ല";

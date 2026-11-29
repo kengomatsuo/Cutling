@@ -43,3 +43,28 @@
 
 "Look in Copied Text" = "Kig i kopieret tekst";
 "Nothing Found in Copied Text" = "Intet fundet i kopieret tekst";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Hvis %@";
+"Otherwise If %@" = "Ellers hvis %@";
+"Otherwise" = "Ellers";
+"End If" = "Slut hvis";
+"%@ → Table" = "%@ → tabel";
+"%@ is %@" = "%1$@ er %2$@";
+"%@ is not %@" = "%1$@ ikke er %2$@";
+"%@ contains %@" = "%1$@ indeholder %2$@";
+"%@ is empty" = "%@ er tomt";
+"%@ is not empty" = "%@ ikke er tomt";
+"time is before %@" = "klokken er før %@";
+"time is after %@" = "klokken er efter %@";
+"No Value Yet" = "Ingen værdi endnu";
+"No Value for %@" = "Ingen værdi for %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "det er %@";
+"the day is not %@" = "det ikke er %@";
+"Weekend" = "Weekend";
+"Weekdays" = "Hverdag";
+"No shortcut named %@ on this Mac" = "Ingen genvej med navnet %@ på denne Mac";
+"No shortcut named %@ on this iPhone" = "Ingen genvej med navnet %@ på denne iPhone";
+"No shortcut named %@ on this iPad" = "Ingen genvej med navnet %@ på denne iPad";

@@ -14,3 +14,26 @@
 "Clipboard is empty." = "Ubao wa kunakili ni tupu.";
 "Cannot add more text cutlings." = "Haiwezi kuongeza cutlings zaidi za maandishi.";
 "Cannot add more image cutlings." = "Haiwezi kuongeza cutlings zaidi za picha.";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Ikiwa %@";
+"Otherwise If %@" = "Vinginevyo, ikiwa %@";
+"Otherwise" = "Vinginevyo";
+"End If" = "Mwisho wa Ikiwa";
+"%@ → Table" = "%@ → Jedwali";
+"%@ is %@" = "%1$@ ni %2$@";
+"%@ is not %@" = "%1$@ si %2$@";
+"%@ contains %@" = "%1$@ ina %2$@";
+"%@ is empty" = "%@ ni tupu";
+"%@ is not empty" = "%@ si tupu";
+"time is before %@" = "saa ni kabla ya %@";
+"time is after %@" = "saa ni baada ya %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "leo ni %@";
+"the day is not %@" = "leo si %@";
+"Weekend" = "Wikendi";
+"Weekdays" = "Siku ya Kazi";
+"No shortcut named %@ on this Mac" = "Hakuna njia ya mkato %@ kwenye Mac hii";
+"No shortcut named %@ on this iPhone" = "Hakuna njia ya mkato %@ kwenye iPhone hii";
+"No shortcut named %@ on this iPad" = "Hakuna njia ya mkato %@ kwenye iPad hii";

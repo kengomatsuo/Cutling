@@ -52,3 +52,26 @@
 "Unlock" = "خرید";
 "You've used your %lld free cutlings. Unlock Cutling and this one is saved for you." = "هر %lld جای رایگان را پر کرده‌اید. با خرید نسخه‌ی کامل، این یکی هم برایتان ذخیره می‌شود.";
 "Kept for you. Open Cutling to unlock and save it." = "این یکی منتظر شماست. کاتلینگ را باز کنید و نسخه‌ی کامل را بخرید تا ذخیره شود.";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "اگر %@";
+"Otherwise If %@" = "وگرنه اگر %@";
+"Otherwise" = "وگرنه";
+"End If" = "پایان اگر";
+"%@ → Table" = "‏%@ ← جدول";
+"%@ is %@" = "%1$@ برابر %2$@ باشد";
+"%@ is not %@" = "%1$@ برابر %2$@ نباشد";
+"%@ contains %@" = "%1$@ شامل %2$@ باشد";
+"%@ is empty" = "%@ خالی باشد";
+"%@ is not empty" = "%@ خالی نباشد";
+"time is before %@" = "ساعت قبل از %@ باشد";
+"time is after %@" = "ساعت بعد از %@ باشد";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "امروز %@ باشد";
+"the day is not %@" = "امروز %@ نباشد";
+"Weekend" = "آخر هفته";
+"Weekdays" = "روز کاری";
+"No shortcut named %@ on this Mac" = "میان‌بری به نام %@ روی این Mac نیست";
+"No shortcut named %@ on this iPhone" = "میان‌بری به نام %@ روی این iPhone نیست";
+"No shortcut named %@ on this iPad" = "میان‌بری به نام %@ روی این iPad نیست";

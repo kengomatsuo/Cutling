@@ -2,3 +2,4 @@ CFBundleDisplayName = "Cutling";
 
 "New Text Cutling" = "Ny tekst-Cutling";
 "New Image Cutling" = "Ny billed-Cutling";
+NSAppleEventsUsageDescription = "Cutling afvikler de genveje, dine cutlings nævner, og skriver det, de returnerer.";

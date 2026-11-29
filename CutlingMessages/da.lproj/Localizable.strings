@@ -19,3 +19,26 @@
 "Create Cutling" = "Opret en cutling";
 "Open Cutling to load this image" = "Åbn Cutling for at hente billedet";
 "Couldn’t add this to your message" = "Kunne ikke tilføje det til beskeden";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Hvis %@";
+"Otherwise If %@" = "Ellers hvis %@";
+"Otherwise" = "Ellers";
+"End If" = "Slut hvis";
+"%@ → Table" = "%@ → tabel";
+"%@ is %@" = "%1$@ er %2$@";
+"%@ is not %@" = "%1$@ ikke er %2$@";
+"%@ contains %@" = "%1$@ indeholder %2$@";
+"%@ is empty" = "%@ er tomt";
+"%@ is not empty" = "%@ ikke er tomt";
+"time is before %@" = "klokken er før %@";
+"time is after %@" = "klokken er efter %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "det er %@";
+"the day is not %@" = "det ikke er %@";
+"Weekend" = "Weekend";
+"Weekdays" = "Hverdag";
+"No shortcut named %@ on this Mac" = "Ingen genvej med navnet %@ på denne Mac";
+"No shortcut named %@ on this iPhone" = "Ingen genvej med navnet %@ på denne iPhone";
+"No shortcut named %@ on this iPad" = "Ingen genvej med navnet %@ på denne iPad";

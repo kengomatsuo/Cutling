@@ -83,3 +83,33 @@
 "Nothing here fits a blank" = "Res d’aquí encaixa en un camp";
 "Offer in the Keyboard for 10 Minutes" = "Ofereix-ho al teclat durant 10 minuts";
 "Fill a Cutling" = "Omple un Cutling";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Si %@";
+"Otherwise If %@" = "En cas contrari, si %@";
+"Otherwise" = "En cas contrari";
+"End If" = "Acaba si";
+"%@ → Table" = "%@ → taula";
+"%@ is %@" = "%1$@ és %2$@";
+"%@ is not %@" = "%1$@ no és %2$@";
+"%@ contains %@" = "%1$@ conté %2$@";
+"%@ is empty" = "%@ és buit";
+"%@ is not empty" = "%@ no és buit";
+"time is before %@" = "l’hora és anterior a %@";
+"time is after %@" = "l’hora és posterior a %@";
+"Running %@…" = "Executant %@…";
+"Run Again" = "Torna a executar";
+"No answer from Shortcuts" = "Sense resposta de Dreceres";
+"Stopped in Shortcuts" = "Aturat a Dreceres";
+"%@ returned nothing" = "%@ no ha retornat res";
+"No shortcut named %@ on this Mac" = "Cap drecera anomenada %@ en aquest Mac";
+"Needs permission to run shortcuts" = "Cal permís per executar dreceres";
+"No shortcut named %@ on this iPhone" = "Cap drecera anomenada %@ en aquest iPhone";
+"%@ didn’t finish" = "%@ no ha acabat";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "avui és %@";
+"the day is not %@" = "avui no és %@";
+"Weekend" = "Cap de setmana";
+"Weekdays" = "Entre setmana";
+"No shortcut named %@ on this iPad" = "Cap drecera anomenada %@ en aquest iPad";

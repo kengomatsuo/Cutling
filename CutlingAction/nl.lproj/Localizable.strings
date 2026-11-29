@@ -83,3 +83,33 @@
 "Nothing here fits a blank" = "Hier past niets in een lege plek";
 "Offer in the Keyboard for 10 Minutes" = "10 minuten aanbieden op het toetsenbord";
 "Fill a Cutling" = "Cutling invullen";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Als %@";
+"Otherwise If %@" = "Anders als %@";
+"Otherwise" = "Anders";
+"End If" = "Einde als";
+"%@ → Table" = "%@ → tabel";
+"%@ is %@" = "%1$@ %2$@ is";
+"%@ is not %@" = "%1$@ niet %2$@ is";
+"%@ contains %@" = "%1$@ %2$@ bevat";
+"%@ is empty" = "%@ leeg is";
+"%@ is not empty" = "%@ niet leeg is";
+"time is before %@" = "het vóór %@ is";
+"time is after %@" = "het na %@ is";
+"Running %@…" = "%@ uitvoeren…";
+"Run Again" = "Voer opnieuw uit";
+"No answer from Shortcuts" = "Geen antwoord van Opdrachten";
+"Stopped in Shortcuts" = "Gestopt in Opdrachten";
+"%@ returned nothing" = "%@ gaf niets terug";
+"No shortcut named %@ on this Mac" = "Geen opdracht genaamd %@ op deze Mac";
+"Needs permission to run shortcuts" = "Toestemming nodig om opdrachten uit te voeren";
+"No shortcut named %@ on this iPhone" = "Geen opdracht genaamd %@ op deze iPhone";
+"%@ didn’t finish" = "%@ is niet afgerond";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "het vandaag %@ is";
+"the day is not %@" = "het vandaag niet %@ is";
+"Weekend" = "Weekend";
+"Weekdays" = "Doordeweeks";
+"No shortcut named %@ on this iPad" = "Geen opdracht genaamd %@ op deze iPad";

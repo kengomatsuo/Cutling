@@ -19,3 +19,26 @@
 "Create Cutling" = "Gumawa ng cutling";
 "Open Cutling to load this image" = "Buksan ang Cutling para ma-load ito";
 "Couldn’t add this to your message" = "Hindi ito maidagdag sa mensahe";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Kung %@";
+"Otherwise If %@" = "Kung hindi, kung %@";
+"Otherwise" = "Kung Hindi";
+"End If" = "Wakas ng Kung";
+"%@ → Table" = "%@ → Table";
+"%@ is %@" = "ang %1$@ ay %2$@";
+"%@ is not %@" = "ang %1$@ ay hindi %2$@";
+"%@ contains %@" = "ang %1$@ ay may %2$@";
+"%@ is empty" = "walang laman ang %@";
+"%@ is not empty" = "may laman ang %@";
+"time is before %@" = "bago mag-%@ ang oras";
+"time is after %@" = "lampas %@ na ang oras";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "%@ ngayon";
+"the day is not %@" = "hindi %@ ngayon";
+"Weekend" = "Weekend";
+"Weekdays" = "Lunes Hanggang Biyernes";
+"No shortcut named %@ on this Mac" = "Walang shortcut na %@ sa Mac na ito";
+"No shortcut named %@ on this iPhone" = "Walang shortcut na %@ sa iPhone na ito";
+"No shortcut named %@ on this iPad" = "Walang shortcut na %@ sa iPad na ito";

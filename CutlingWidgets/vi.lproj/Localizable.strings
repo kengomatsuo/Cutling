@@ -14,3 +14,26 @@
 "Clipboard is empty." = "Bảng nhớ tạm trống.";
 "Cannot add more text cutlings." = "Không thể thêm cutling văn bản nữa.";
 "Cannot add more image cutlings." = "Không thể thêm cutling hình ảnh nữa.";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Nếu %@";
+"Otherwise If %@" = "Hoặc nếu %@";
+"Otherwise" = "Nếu không";
+"End If" = "Kết thúc nếu";
+"%@ → Table" = "%@ → Bảng";
+"%@ is %@" = "%1$@ là %2$@";
+"%@ is not %@" = "%1$@ không phải là %2$@";
+"%@ contains %@" = "%1$@ chứa %2$@";
+"%@ is empty" = "%@ trống";
+"%@ is not empty" = "%@ không trống";
+"time is before %@" = "bây giờ trước %@";
+"time is after %@" = "bây giờ sau %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "hôm nay là %@";
+"the day is not %@" = "hôm nay không phải là %@";
+"Weekend" = "Cuối tuần";
+"Weekdays" = "Ngày thường";
+"No shortcut named %@ on this Mac" = "Máy Mac này không có phím tắt %@";
+"No shortcut named %@ on this iPhone" = "iPhone này không có phím tắt %@";
+"No shortcut named %@ on this iPad" = "iPad này không có phím tắt %@";

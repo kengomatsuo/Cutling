@@ -83,3 +83,33 @@
 "Nothing here fits a blank" = "ఏ ఖాళీకీ ఇక్కడ ఏదీ సరిపోదు";
 "Offer in the Keyboard for 10 Minutes" = "కీబోర్డ్‌లో 10 నిమిషాలు సూచించు";
 "Fill a Cutling" = "కట్లింగ్ నింపండి";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "ఒకవేళ %@";
+"Otherwise If %@" = "లేకపోతే, ఒకవేళ %@";
+"Otherwise" = "లేకపోతే";
+"End If" = "ఒకవేళ ముగింపు";
+"%@ → Table" = "%@ → పట్టిక";
+"%@ is %@" = "%1$@ %2$@ అయితే";
+"%@ is not %@" = "%1$@ %2$@ కాకపోతే";
+"%@ contains %@" = "%1$@లో %2$@ ఉంటే";
+"%@ is empty" = "%@ ఖాళీగా ఉంటే";
+"%@ is not empty" = "%@ ఖాళీగా లేకపోతే";
+"time is before %@" = "సమయం %@ కంటే ముందైతే";
+"time is after %@" = "సమయం %@ తర్వాతైతే";
+"Running %@…" = "%@ రన్ అవుతోంది…";
+"Run Again" = "మళ్లీ రన్ చేయి";
+"No answer from Shortcuts" = "Shortcuts నుండి జవాబు రాలేదు";
+"Stopped in Shortcuts" = "Shortcuts లో ఆపివేయబడింది";
+"%@ returned nothing" = "%@ ఏమీ తిరిగి ఇవ్వలేదు";
+"No shortcut named %@ on this Mac" = "ఈ Mac లో %@ పేరుతో షార్ట్‌కట్ లేదు";
+"Needs permission to run shortcuts" = "షార్ట్‌కట్‌లను రన్ చేయడానికి అనుమతి కావాలి";
+"No shortcut named %@ on this iPhone" = "ఈ iPhone లో %@ పేరుతో షార్ట్‌కట్ లేదు";
+"%@ didn’t finish" = "%@ పూర్తి కాలేదు";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "ఈరోజు %@ అయితే";
+"the day is not %@" = "ఈరోజు %@ కాకపోతే";
+"Weekend" = "వారాంతం";
+"Weekdays" = "పని దినం";
+"No shortcut named %@ on this iPad" = "ఈ iPad లో %@ పేరుతో షార్ట్‌కట్ లేదు";

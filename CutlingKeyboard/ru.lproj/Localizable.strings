@@ -43,3 +43,28 @@
 
 "Look in Copied Text" = "Посмотреть в скопированном тексте";
 "Nothing Found in Copied Text" = "В скопированном тексте ничего не найдено";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Если %@";
+"Otherwise If %@" = "Иначе, если %@";
+"Otherwise" = "Иначе";
+"End If" = "Закончить при условии";
+"%@ → Table" = "%@ → таблица";
+"%@ is %@" = "%1$@ — %2$@";
+"%@ is not %@" = "%1$@ — не %2$@";
+"%@ contains %@" = "%1$@ содержит %2$@";
+"%@ is empty" = "поле «%@» пустое";
+"%@ is not empty" = "поле «%@» не пустое";
+"time is before %@" = "сейчас раньше %@";
+"time is after %@" = "сейчас позже %@";
+"No Value Yet" = "Значения пока нет";
+"No Value for %@" = "Нет значения для %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "сегодня %@";
+"the day is not %@" = "сегодня не %@";
+"Weekend" = "Выходные";
+"Weekdays" = "Будни";
+"No shortcut named %@ on this Mac" = "На этом Mac нет быстрой команды «%@»";
+"No shortcut named %@ on this iPhone" = "На этом iPhone нет быстрой команды «%@»";
+"No shortcut named %@ on this iPad" = "На этом iPad нет быстрой команды «%@»";

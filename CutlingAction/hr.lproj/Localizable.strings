@@ -83,3 +83,33 @@
 "Nothing here fits a blank" = "Ništa ovdje ne odgovara polju";
 "Offer in the Keyboard for 10 Minutes" = "Ponudi na tipkovnici 10 minuta";
 "Fill a Cutling" = "Popuni Cutling";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Ako %@";
+"Otherwise If %@" = "U suprotnom, ako %@";
+"Otherwise" = "U suprotnome";
+"End If" = "Završi ako";
+"%@ → Table" = "%@ → tablica";
+"%@ is %@" = "je %1$@ %2$@";
+"%@ is not %@" = "%1$@ nije %2$@";
+"%@ contains %@" = "%1$@ sadrži %2$@";
+"%@ is empty" = "je polje %@ prazno";
+"%@ is not empty" = "polje %@ nije prazno";
+"time is before %@" = "je prije %@";
+"time is after %@" = "je nakon %@";
+"Running %@…" = "Pokrećem %@…";
+"Run Again" = "Pokreni ponovno";
+"No answer from Shortcuts" = "Prečaci nisu odgovorili";
+"Stopped in Shortcuts" = "Zaustavljeno u Prečacima";
+"%@ returned nothing" = "%@ nije ništa vratio";
+"No shortcut named %@ on this Mac" = "Na ovom Macu nema prečaca %@";
+"Needs permission to run shortcuts" = "Potrebno je dopuštenje za pokretanje prečaca";
+"No shortcut named %@ on this iPhone" = "Na ovom iPhoneu nema prečaca %@";
+"%@ didn’t finish" = "%@ nije dovršen";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "je danas %@";
+"the day is not %@" = "danas nije %@";
+"Weekend" = "Vikend";
+"Weekdays" = "Radni dan";
+"No shortcut named %@ on this iPad" = "Na ovom iPadu nema prečaca %@";

@@ -83,3 +83,33 @@
 "Nothing here fits a blank" = "Nič tu nepasuje do poľa";
 "Offer in the Keyboard for 10 Minutes" = "Ponúkať na klávesnici 10 minút";
 "Fill a Cutling" = "Vyplniť Cutling";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Ak %@";
+"Otherwise If %@" = "Inak, ak %@";
+"Otherwise" = "Inak";
+"End If" = "Koniec časti Ak";
+"%@ → Table" = "%@ → tabuľka";
+"%@ is %@" = "je %1$@ %2$@";
+"%@ is not %@" = "%1$@ nie je %2$@";
+"%@ contains %@" = "%1$@ obsahuje %2$@";
+"%@ is empty" = "je pole %@ prázdne";
+"%@ is not empty" = "pole %@ nie je prázdne";
+"time is before %@" = "je pred %@";
+"time is after %@" = "je po %@";
+"Running %@…" = "Spúšťa sa %@…";
+"Run Again" = "Spustiť znova";
+"No answer from Shortcuts" = "Skratky neodpovedali";
+"Stopped in Shortcuts" = "Zastavené v Skratkách";
+"%@ returned nothing" = "%@ nič nevrátila";
+"No shortcut named %@ on this Mac" = "Na tomto Macu nie je skratka %@";
+"Needs permission to run shortcuts" = "Vyžaduje povolenie spúšťať skratky";
+"No shortcut named %@ on this iPhone" = "Na tomto iPhone nie je skratka %@";
+"%@ didn’t finish" = "%@ sa nedokončila";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "je dnes %@";
+"the day is not %@" = "dnes nie je %@";
+"Weekend" = "Víkend";
+"Weekdays" = "Pracovný deň";
+"No shortcut named %@ on this iPad" = "Na tomto iPade nie je skratka %@";

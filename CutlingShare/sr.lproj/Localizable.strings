@@ -52,3 +52,26 @@
 "Unlock" = "Откључај";
 "You've used your %lld free cutlings. Unlock Cutling and this one is saved for you." = "Искористили сте свих %lld бесплатних катлинга. Откључајте Катлинг и овај ће бити сачуван.";
 "Kept for you. Open Cutling to unlock and save it." = "Ваш нови катлинг чека. Отворите Катлинг и откључајте га, па ће бити сачуван.";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Ако %@";
+"Otherwise If %@" = "У супротном, ако %@";
+"Otherwise" = "У супротном";
+"End If" = "Крај услова";
+"%@ → Table" = "%@ → табела";
+"%@ is %@" = "је %1$@ %2$@";
+"%@ is not %@" = "%1$@ није %2$@";
+"%@ contains %@" = "%1$@ садржи %2$@";
+"%@ is empty" = "је поље %@ празно";
+"%@ is not empty" = "поље %@ није празно";
+"time is before %@" = "је пре %@";
+"time is after %@" = "је после %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "је данас %@";
+"the day is not %@" = "данас није %@";
+"Weekend" = "Викенд";
+"Weekdays" = "Радни дан";
+"No shortcut named %@ on this Mac" = "На овом Mac-у нема пречице %@";
+"No shortcut named %@ on this iPhone" = "На овом iPhone-у нема пречице %@";
+"No shortcut named %@ on this iPad" = "На овом iPad-у нема пречице %@";

@@ -2,3 +2,4 @@ CFBundleDisplayName = "Cutling";
 
 "New Text Cutling" = "Uus teksti-Cutling";
 "New Image Cutling" = "Uus pildi-Cutling";
+NSAppleEventsUsageDescription = "Cutling käivitab sinu cutlingutes nimetatud otseteid ja trükib, mida need tagastavad.";

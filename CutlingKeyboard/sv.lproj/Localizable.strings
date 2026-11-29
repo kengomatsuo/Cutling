@@ -43,3 +43,28 @@
 
 "Look in Copied Text" = "Titta i kopierad text";
 "Nothing Found in Copied Text" = "Inget hittades i kopierad text";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Om %@";
+"Otherwise If %@" = "Annars om %@";
+"Otherwise" = "Annars";
+"End If" = "Avsluta om";
+"%@ → Table" = "%@ → tabell";
+"%@ is %@" = "%1$@ är %2$@";
+"%@ is not %@" = "%1$@ inte är %2$@";
+"%@ contains %@" = "%1$@ innehåller %2$@";
+"%@ is empty" = "%@ är tomt";
+"%@ is not empty" = "%@ inte är tomt";
+"time is before %@" = "klockan är före %@";
+"time is after %@" = "klockan är efter %@";
+"No Value Yet" = "Inget värde än";
+"No Value for %@" = "Inget värde för %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "det är %@";
+"the day is not %@" = "det inte är %@";
+"Weekend" = "Helg";
+"Weekdays" = "Vardag";
+"No shortcut named %@ on this Mac" = "Ingen genväg heter %@ på den här Macen";
+"No shortcut named %@ on this iPhone" = "Ingen genväg heter %@ på den här iPhonen";
+"No shortcut named %@ on this iPad" = "Ingen genväg heter %@ på den här iPaden";

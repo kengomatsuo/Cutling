@@ -19,3 +19,26 @@
 "Create Cutling" = "Luo cutling";
 "Open Cutling to load this image" = "Lataa kuva avaamalla Cutling";
 "Couldn’t add this to your message" = "Viestiin lisääminen epäonnistui";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Jos %@";
+"Otherwise If %@" = "Muuten jos %@";
+"Otherwise" = "Muussa tapauksessa";
+"End If" = "Loppu (Jos)";
+"%@ → Table" = "%@ → taulukko";
+"%@ is %@" = "%1$@ on %2$@";
+"%@ is not %@" = "%1$@ ei ole %2$@";
+"%@ contains %@" = "%1$@ sisältää tekstin %2$@";
+"%@ is empty" = "%@ on tyhjä";
+"%@ is not empty" = "%@ ei ole tyhjä";
+"time is before %@" = "kellonaika on ennen %@";
+"time is after %@" = "kellonaika on %@ jälkeen";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "tänään on %@";
+"the day is not %@" = "tänään ei ole %@";
+"Weekend" = "Viikonloppu";
+"Weekdays" = "Arkipäivä";
+"No shortcut named %@ on this Mac" = "Tällä Macilla ei ole pikakomentoa %@";
+"No shortcut named %@ on this iPhone" = "Tällä iPhonella ei ole pikakomentoa %@";
+"No shortcut named %@ on this iPad" = "Tällä iPadilla ei ole pikakomentoa %@";

@@ -2,3 +2,4 @@ CFBundleDisplayName = "คัตลิง";
 
 "New Text Cutling" = "คัตลิง ข้อความใหม่";
 "New Image Cutling" = "คัตลิง รูปภาพใหม่";
+NSAppleEventsUsageDescription = "คัตลิงสั่งทำงานคำสั่งลัดที่ระบุไว้ในคัตลิงของคุณ แล้วพิมพ์สิ่งที่ส่งกลับมา";

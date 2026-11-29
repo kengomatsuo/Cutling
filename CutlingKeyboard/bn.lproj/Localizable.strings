@@ -43,3 +43,28 @@
 
 "Look in Copied Text" = "কপি করা লেখায় খুঁজুন";
 "Nothing Found in Copied Text" = "কপি করা লেখায় কিছু পাওয়া যায়নি";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "যদি %@";
+"Otherwise If %@" = "নইলে যদি %@";
+"Otherwise" = "নইলে";
+"End If" = "যদি শেষ";
+"%@ → Table" = "%@ → টেবিল";
+"%@ is %@" = "%1$@ %2$@ হয়";
+"%@ is not %@" = "%1$@ %2$@ না হয়";
+"%@ contains %@" = "%1$@-এ %2$@ থাকে";
+"%@ is empty" = "%@ খালি থাকে";
+"%@ is not empty" = "%@ খালি না থাকে";
+"time is before %@" = "সময় %@-এর আগে হয়";
+"time is after %@" = "সময় %@-এর পরে হয়";
+"No Value Yet" = "এখনো কোনো মান নেই";
+"No Value for %@" = "%@-এর জন্য কোনো মান নেই";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "আজ %@ হয়";
+"the day is not %@" = "আজ %@ না হয়";
+"Weekend" = "সপ্তাহান্ত";
+"Weekdays" = "কর্মদিবস";
+"No shortcut named %@ on this Mac" = "এই Mac-এ %@ নামে কোনো শর্টকাট নেই";
+"No shortcut named %@ on this iPhone" = "এই iPhone-এ %@ নামে কোনো শর্টকাট নেই";
+"No shortcut named %@ on this iPad" = "এই iPad-এ %@ নামে কোনো শর্টকাট নেই";

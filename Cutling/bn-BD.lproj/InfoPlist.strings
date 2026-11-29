@@ -2,3 +2,4 @@ CFBundleDisplayName = "কাটলিং";
 
 "New Text Cutling" = "নতুন টেক্সট কাটলিং";
 "New Image Cutling" = "নতুন ছবি কাটলিং";
+NSAppleEventsUsageDescription = "কাটলিং আপনার কাটলিংগুলোতে যে শর্টকাটের নাম আছে সেগুলো চালায় এবং সেগুলো যা ফেরত দেয় তা টাইপ করে।";

@@ -52,3 +52,26 @@
 "Unlock" = "Deblochează";
 "You've used your %lld free cutlings. Unlock Cutling and this one is saved for you." = "Ai folosit cele %lld cutling-uri gratuite. Deblochează Cutling și se salvează și acesta.";
 "Kept for you. Open Cutling to unlock and save it." = "Am păstrat ce voiai să salvezi. Deschide Cutling, deblochează-l și se salvează.";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Dacă %@";
+"Otherwise If %@" = "În caz contrar, dacă %@";
+"Otherwise" = "În caz contrar";
+"End If" = "Sfârșit Dacă";
+"%@ → Table" = "%@ → tabel";
+"%@ is %@" = "%1$@ este %2$@";
+"%@ is not %@" = "%1$@ nu este %2$@";
+"%@ contains %@" = "%1$@ conține %2$@";
+"%@ is empty" = "%@ este gol";
+"%@ is not empty" = "%@ nu este gol";
+"time is before %@" = "ora este înainte de %@";
+"time is after %@" = "ora este după %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "azi este %@";
+"the day is not %@" = "azi nu este %@";
+"Weekend" = "Weekend";
+"Weekdays" = "Zi lucrătoare";
+"No shortcut named %@ on this Mac" = "Nicio scurtătură numită %@ pe acest Mac";
+"No shortcut named %@ on this iPhone" = "Nicio scurtătură numită %@ pe acest iPhone";
+"No shortcut named %@ on this iPad" = "Nicio scurtătură numită %@ pe acest iPad";

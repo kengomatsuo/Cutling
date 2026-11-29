@@ -52,3 +52,26 @@
 "Unlock" = "Odemknout";
 "You've used your %lld free cutlings. Unlock Cutling and this one is saved for you." = "Využili jste všech %lld cutlingů zdarma. Odemkněte Cutling a uloží se i tento.";
 "Kept for you. Open Cutling to unlock and save it." = "Tento cutling na vás počká. Až Cutling otevřete a odemknete, uloží se.";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Když %@";
+"Otherwise If %@" = "Jinak, když %@";
+"Otherwise" = "Jinak";
+"End If" = "Konec části Když";
+"%@ → Table" = "%@ → tabulka";
+"%@ is %@" = "je %1$@ %2$@";
+"%@ is not %@" = "%1$@ není %2$@";
+"%@ contains %@" = "%1$@ obsahuje %2$@";
+"%@ is empty" = "je pole %@ prázdné";
+"%@ is not empty" = "pole %@ není prázdné";
+"time is before %@" = "je před %@";
+"time is after %@" = "je po %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "je dnes %@";
+"the day is not %@" = "dnes není %@";
+"Weekend" = "Víkend";
+"Weekdays" = "Všední den";
+"No shortcut named %@ on this Mac" = "Na tomto Macu není zkratka %@";
+"No shortcut named %@ on this iPhone" = "Na tomto iPhonu není zkratka %@";
+"No shortcut named %@ on this iPad" = "Na tomto iPadu není zkratka %@";

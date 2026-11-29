@@ -83,3 +83,33 @@
 "Nothing here fits a blank" = "Không có gì phù hợp với chỗ trống nào";
 "Offer in the Keyboard for 10 Minutes" = "Gợi ý trên bàn phím trong 10 phút";
 "Fill a Cutling" = "Điền Cutling";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Nếu %@";
+"Otherwise If %@" = "Hoặc nếu %@";
+"Otherwise" = "Nếu không";
+"End If" = "Kết thúc nếu";
+"%@ → Table" = "%@ → Bảng";
+"%@ is %@" = "%1$@ là %2$@";
+"%@ is not %@" = "%1$@ không phải là %2$@";
+"%@ contains %@" = "%1$@ chứa %2$@";
+"%@ is empty" = "%@ trống";
+"%@ is not empty" = "%@ không trống";
+"time is before %@" = "bây giờ trước %@";
+"time is after %@" = "bây giờ sau %@";
+"Running %@…" = "Đang chạy %@…";
+"Run Again" = "Chạy lại";
+"No answer from Shortcuts" = "Phím tắt không phản hồi";
+"Stopped in Shortcuts" = "Đã dừng trong Phím tắt";
+"%@ returned nothing" = "%@ không trả về gì";
+"No shortcut named %@ on this Mac" = "Máy Mac này không có phím tắt %@";
+"Needs permission to run shortcuts" = "Cần quyền để chạy phím tắt";
+"No shortcut named %@ on this iPhone" = "iPhone này không có phím tắt %@";
+"%@ didn’t finish" = "%@ chưa chạy xong";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "hôm nay là %@";
+"the day is not %@" = "hôm nay không phải là %@";
+"Weekend" = "Cuối tuần";
+"Weekdays" = "Ngày thường";
+"No shortcut named %@ on this iPad" = "iPad này không có phím tắt %@";

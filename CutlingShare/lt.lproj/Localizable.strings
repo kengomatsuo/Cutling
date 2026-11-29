@@ -52,3 +52,26 @@
 "Unlock" = "Atrakinti";
 "You've used your %lld free cutlings. Unlock Cutling and this one is saved for you." = "Panaudojote visus %lld nemokamus Cutlingus. Atrakinę Cutling, išsaugosite ir šį.";
 "Kept for you. Open Cutling to unlock and save it." = "Šis Cutlingas jūsų palauks. Atidarę ir atrakinę Cutling, jį išsaugosite.";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Jei %@";
+"Otherwise If %@" = "Kitu atveju, jei %@";
+"Otherwise" = "Kitu atveju";
+"End If" = "Jei pabaiga";
+"%@ → Table" = "%@ → lentelė";
+"%@ is %@" = "%1$@ yra %2$@";
+"%@ is not %@" = "%1$@ nėra %2$@";
+"%@ contains %@" = "%1$@ turi tekstą %2$@";
+"%@ is empty" = "laukas %@ tuščias";
+"%@ is not empty" = "laukas %@ netuščias";
+"time is before %@" = "laikas iki %@";
+"time is after %@" = "laikas po %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "šiandien %@";
+"the day is not %@" = "šiandien ne %@";
+"Weekend" = "Savaitgalis";
+"Weekdays" = "Darbo diena";
+"No shortcut named %@ on this Mac" = "Šiame „Mac“ nėra nuorodos %@";
+"No shortcut named %@ on this iPhone" = "Šiame „iPhone“ nėra nuorodos %@";
+"No shortcut named %@ on this iPad" = "Šiame „iPad“ nėra nuorodos %@";

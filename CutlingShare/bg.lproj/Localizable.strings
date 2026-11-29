@@ -52,3 +52,26 @@
 "Unlock" = "Отключи";
 "You've used your %lld free cutlings. Unlock Cutling and this one is saved for you." = "Използвахте всичките %lld безплатни Кътлинга. Отключете Кътлинг и този ще се запази.";
 "Kept for you. Open Cutling to unlock and save it." = "Този Кътлинг ви чака. Отворете приложението, отключете го и той ще се запази.";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Ако %@";
+"Otherwise If %@" = "В противен случай, ако %@";
+"Otherwise" = "В противен случай";
+"End If" = "Край на „Ако“";
+"%@ → Table" = "%@ → таблица";
+"%@ is %@" = "%1$@ е %2$@";
+"%@ is not %@" = "%1$@ не е %2$@";
+"%@ contains %@" = "%1$@ съдържа %2$@";
+"%@ is empty" = "полето %@ е празно";
+"%@ is not empty" = "полето %@ не е празно";
+"time is before %@" = "часът е преди %@";
+"time is after %@" = "часът е след %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "днес е %@";
+"the day is not %@" = "днес не е %@";
+"Weekend" = "Уикенд";
+"Weekdays" = "Делничен ден";
+"No shortcut named %@ on this Mac" = "На този Mac няма бърза команда %@";
+"No shortcut named %@ on this iPhone" = "На този iPhone няма бърза команда %@";
+"No shortcut named %@ on this iPad" = "На този iPad няма бърза команда %@";

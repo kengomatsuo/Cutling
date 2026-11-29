@@ -83,3 +83,33 @@
 "Nothing here fits a blank" = "Qui non c’è nulla che entri in uno spazio";
 "Offer in the Keyboard for 10 Minutes" = "Offri nella tastiera per 10 minuti";
 "Fill a Cutling" = "Compila un Cutling";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "Se %@";
+"Otherwise If %@" = "Altrimenti, se %@";
+"Otherwise" = "Altrimenti";
+"End If" = "Fine del blocco “se”";
+"%@ → Table" = "%@ → tabella";
+"%@ is %@" = "%1$@ è %2$@";
+"%@ is not %@" = "%1$@ non è %2$@";
+"%@ contains %@" = "%1$@ contiene %2$@";
+"%@ is empty" = "%@ è vuoto";
+"%@ is not empty" = "%@ non è vuoto";
+"time is before %@" = "l’ora è prima di %@";
+"time is after %@" = "l’ora è dopo %@";
+"Running %@…" = "Esecuzione di %@…";
+"Run Again" = "Esegui di nuovo";
+"No answer from Shortcuts" = "Nessuna risposta da Comandi Rapidi";
+"Stopped in Shortcuts" = "Interrotto in Comandi Rapidi";
+"%@ returned nothing" = "%@ non ha restituito nulla";
+"No shortcut named %@ on this Mac" = "Nessun comando rapido «%@» su questo Mac";
+"Needs permission to run shortcuts" = "Serve il permesso di eseguire i comandi rapidi";
+"No shortcut named %@ on this iPhone" = "Nessun comando rapido «%@» su questo iPhone";
+"%@ didn’t finish" = "%@ non è terminato";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "oggi è %@";
+"the day is not %@" = "oggi non è %@";
+"Weekend" = "Fine settimana";
+"Weekdays" = "Giorno infrasettimanale";
+"No shortcut named %@ on this iPad" = "Nessun comando rapido «%@» su questo iPad";

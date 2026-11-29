@@ -2,3 +2,4 @@ CFBundleDisplayName = "컷링";
 
 "New Text Cutling" = "새 텍스트 컷링";
 "New Image Cutling" = "새 이미지 컷링";
+NSAppleEventsUsageDescription = "Cutling은 컷링에 지정된 단축어를 실행하고 그 결과를 입력합니다.";

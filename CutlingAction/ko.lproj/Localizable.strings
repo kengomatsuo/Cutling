@@ -83,3 +83,33 @@
 "Nothing here fits a blank" = "빈칸에 맞는 항목이 없습니다";
 "Offer in the Keyboard for 10 Minutes" = "10분 동안 키보드에 표시";
 "Fill a Cutling" = "Cutling 채우기";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "%@ 경우";
+"Otherwise If %@" = "그렇지 않고 %@ 경우";
+"Otherwise" = "그렇지 않으면";
+"End If" = "조건문 종료";
+"%@ → Table" = "%@ → 표";
+"%@ is %@" = "%1$@이(가) %2$@인";
+"%@ is not %@" = "%1$@이(가) %2$@이(가) 아닌";
+"%@ contains %@" = "%1$@에 %2$@이(가) 포함된";
+"%@ is empty" = "%@이(가) 비어 있는";
+"%@ is not empty" = "%@이(가) 비어 있지 않은";
+"time is before %@" = "시간이 %@ 이전인";
+"time is after %@" = "시간이 %@ 이후인";
+"Running %@…" = "%@ 실행 중…";
+"Run Again" = "다시 실행";
+"No answer from Shortcuts" = "단축어 앱에서 응답이 없습니다";
+"Stopped in Shortcuts" = "단축어 앱에서 중단됨";
+"%@ returned nothing" = "%@에서 반환된 값이 없습니다";
+"No shortcut named %@ on this Mac" = "이 Mac에 %@ 단축어가 없습니다";
+"Needs permission to run shortcuts" = "단축어를 실행할 권한이 필요합니다";
+"No shortcut named %@ on this iPhone" = "이 iPhone에 %@ 단축어가 없습니다";
+"%@ didn’t finish" = "%@이(가) 완료되지 않았습니다";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "오늘이 %@인";
+"the day is not %@" = "오늘이 %@이(가) 아닌";
+"Weekend" = "주말";
+"Weekdays" = "평일";
+"No shortcut named %@ on this iPad" = "이 iPad에 %@ 단축어가 없습니다";

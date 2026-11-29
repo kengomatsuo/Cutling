@@ -14,3 +14,26 @@
 "Clipboard is empty." = "คลิปบอร์ดว่างเปล่า";
 "Cannot add more text cutlings." = "ไม่สามารถเพิ่ม คัตลิง ข้อความได้อีก";
 "Cannot add more image cutlings." = "ไม่สามารถเพิ่ม คัตลิง รูปภาพได้อีก";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "ถ้า %@";
+"Otherwise If %@" = "หรือถ้า %@";
+"Otherwise" = "มิฉะนั้น";
+"End If" = "สิ้นสุดถ้า";
+"%@ → Table" = "%@ → ตาราง";
+"%@ is %@" = "%1$@ คือ %2$@";
+"%@ is not %@" = "%1$@ ไม่ใช่ %2$@";
+"%@ contains %@" = "%1$@ ประกอบด้วย %2$@";
+"%@ is empty" = "%@ ว่าง";
+"%@ is not empty" = "%@ ไม่ว่าง";
+"time is before %@" = "เวลาก่อน %@";
+"time is after %@" = "เวลาหลัง %@";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "วันนี้เป็น%@";
+"the day is not %@" = "วันนี้ไม่ใช่%@";
+"Weekend" = "วันสุดสัปดาห์";
+"Weekdays" = "วันธรรมดา";
+"No shortcut named %@ on this Mac" = "ไม่มีคำสั่งลัดชื่อ %@ บน Mac เครื่องนี้";
+"No shortcut named %@ on this iPhone" = "ไม่มีคำสั่งลัดชื่อ %@ บน iPhone เครื่องนี้";
+"No shortcut named %@ on this iPad" = "ไม่มีคำสั่งลัดชื่อ %@ บน iPad เครื่องนี้";

@@ -42,3 +42,28 @@
 
 "Look in Copied Text" = "جستجو در متن کپی‌شده";
 "Nothing Found in Copied Text" = "چیزی در متن کپی‌شده پیدا نشد";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"If %@" = "اگر %@";
+"Otherwise If %@" = "وگرنه اگر %@";
+"Otherwise" = "وگرنه";
+"End If" = "پایان اگر";
+"%@ → Table" = "‏%@ ← جدول";
+"%@ is %@" = "%1$@ برابر %2$@ باشد";
+"%@ is not %@" = "%1$@ برابر %2$@ نباشد";
+"%@ contains %@" = "%1$@ شامل %2$@ باشد";
+"%@ is empty" = "%@ خالی باشد";
+"%@ is not empty" = "%@ خالی نباشد";
+"time is before %@" = "ساعت قبل از %@ باشد";
+"time is after %@" = "ساعت بعد از %@ باشد";
+"No Value Yet" = "هنوز مقداری نیست";
+"No Value for %@" = "مقداری برای %@ نیست";
+
+/* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
+"the day is %@" = "امروز %@ باشد";
+"the day is not %@" = "امروز %@ نباشد";
+"Weekend" = "آخر هفته";
+"Weekdays" = "روز کاری";
+"No shortcut named %@ on this Mac" = "میان‌بری به نام %@ روی این Mac نیست";
+"No shortcut named %@ on this iPhone" = "میان‌بری به نام %@ روی این iPhone نیست";
+"No shortcut named %@ on this iPad" = "میان‌بری به نام %@ روی این iPad نیست";
