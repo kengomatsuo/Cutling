@@ -818,3 +818,15 @@
 "Fill from Other Windows…" = "Заповнення з інших вікон…";
 "Fill from a Screenshot of the Window…" = "Заповнення зі знімка вікна…";
 "Cutling Settings…" = "Налаштування Катлінга…";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "Запропоновані поля";
+"Suggest for Words" = "Пропонувати для слів";
+"Type one of these words and this cutling comes first." = "Введіть одне з цих слів, і цей катлінг буде першим.";
+"Add a word" = "Додати слово";
+"Add Blank" = "додавання поля";
+"Hide Suggested Blanks" = "Сховати запропоновані поля";
+"%@: %@" = "%@: %@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "Катлінг з'являється першим, коли ви вводите слова на його тему. Слова залишаються на цьому пристрої.";
+"From copied text" = "Зі скопійованого тексту";
+"Suggestions" = "Пропозиції";

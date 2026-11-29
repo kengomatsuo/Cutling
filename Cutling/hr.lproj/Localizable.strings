@@ -818,3 +818,15 @@
 "Fill from Other Windows…" = "Popunjavanje iz drugih prozora…";
 "Fill from a Screenshot of the Window…" = "Popunjavanje iz snimke prozora…";
 "Cutling Settings…" = "Postavke Cutlinga…";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "Predložena polja";
+"Suggest for Words" = "Predloži za riječi";
+"Type one of these words and this cutling comes first." = "Unesite jednu od ovih riječi i ovaj će se cutling prikazati prvi.";
+"Add a word" = "Dodaj riječ";
+"Add Blank" = "dodavanje polja";
+"Hide Suggested Blanks" = "Sakrij predložena polja";
+"%@: %@" = "%@: %@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "Kada upisujete riječi na koje se cutling odnosi, on se prikazuje prvi. Riječi ostaju na ovom uređaju.";
+"From copied text" = "Iz kopiranog teksta";
+"Suggestions" = "Prijedlozi";

@@ -818,3 +818,15 @@
 "Fill from Other Windows…" = "Completare din alte ferestre…";
 "Fill from a Screenshot of the Window…" = "Completare din captura ferestrei…";
 "Cutling Settings…" = "Setări Cutling…";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "Câmpuri sugerate";
+"Suggest for Words" = "Sugerează pentru cuvinte";
+"Type one of these words and this cutling comes first." = "Scrie unul dintre aceste cuvinte și acest cutling apare primul.";
+"Add a word" = "Adaugă un cuvânt";
+"Add Blank" = "Adaugă un câmp";
+"Hide Suggested Blanks" = "Ascunde câmpurile sugerate";
+"%@: %@" = "%@: %@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "Un cutling apare primul când scrii cuvinte legate de el. Cuvintele rămân pe acest dispozitiv.";
+"From copied text" = "Din textul copiat";
+"Suggestions" = "Sugestii";

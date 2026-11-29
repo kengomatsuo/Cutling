@@ -819,3 +819,15 @@
 "Fill from Other Windows…" = "Попълване от други прозорци…";
 "Fill from a Screenshot of the Window…" = "Попълване от снимка на прозореца…";
 "Cutling Settings…" = "Настройки на Кътлинг…";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "Предложени полета";
+"Suggest for Words" = "Предложи за думи";
+"Type one of these words and this cutling comes first." = "Въведете една от тези думи и този кътлинг ще се покаже пръв.";
+"Add a word" = "Добави дума";
+"Add Blank" = "добавяне на поле";
+"Hide Suggested Blanks" = "Скрий предложените полета";
+"%@: %@" = "%@: %@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "Кътлингът се показва пръв, когато въвеждате думи, свързани с него. Думите остават на това устройство.";
+"From copied text" = "От копирания текст";
+"Suggestions" = "Предложения";

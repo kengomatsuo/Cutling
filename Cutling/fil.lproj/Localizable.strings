@@ -826,3 +826,15 @@
 "Fill from Other Windows…" = "Punan mula sa Ibang Window…";
 "Fill from a Screenshot of the Window…" = "Punan mula sa Screenshot ng Window…";
 "Cutling Settings…" = "Mga setting ng Cutling…";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "Mga Iminumungkahing Patlang";
+"Suggest for Words" = "Imungkahi para sa Mga Salita";
+"Type one of these words and this cutling comes first." = "Mag-type ng isa sa mga salitang ito at mauuna ang cutling na ito.";
+"Add a word" = "Magdagdag ng salita";
+"Add Blank" = "Pagdagdag ng patlang";
+"Hide Suggested Blanks" = "Itago ang mga iminumungkahing patlang";
+"%@: %@" = "%@: %@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "Nauuna ang isang cutling kapag nag-type ka ng mga salitang tungkol dito. Nananatili lang sa device na ito ang mga salita.";
+"From copied text" = "Mula sa kinopyang teksto";
+"Suggestions" = "Mga Mungkahi";

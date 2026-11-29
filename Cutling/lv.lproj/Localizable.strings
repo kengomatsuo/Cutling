@@ -818,3 +818,15 @@
 "Fill from Other Windows…" = "Aizpildīt no citiem logiem…";
 "Fill from a Screenshot of the Window…" = "Aizpildīt no loga ekrānuzņēmuma…";
 "Cutling Settings…" = "Cutling iestatījumi…";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "Ieteiktie lauki";
+"Suggest for Words" = "Ieteikt vārdiem";
+"Type one of these words and this cutling comes first." = "Ierakstiet kādu no šiem vārdiem, un šis cutling tiks rādīts pirmais.";
+"Add a word" = "Pievienot vārdu";
+"Add Blank" = "lauka pievienošana";
+"Hide Suggested Blanks" = "Paslēpt ieteiktos laukus";
+"%@: %@" = "%@: %@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "Kad rakstāt vārdus, kas saistīti ar cutling saturu, tas tiek rādīts pirmais. Vārdi paliek šajā ierīcē.";
+"From copied text" = "No nokopētā teksta";
+"Suggestions" = "Ieteikumi";

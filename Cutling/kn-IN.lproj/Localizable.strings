@@ -816,3 +816,15 @@
 "Fill from Other Windows…" = "ಇತರ ವಿಂಡೋಗಳಿಂದ ತುಂಬಿ…";
 "Fill from a Screenshot of the Window…" = "ವಿಂಡೋದ ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ನಿಂದ ತುಂಬಿ…";
 "Cutling Settings…" = "ಕಟ್ಲಿಂಗ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು…";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "ಸೂಚಿಸಿದ ಖಾಲಿ ಜಾಗಗಳು";
+"Suggest for Words" = "ಪದಗಳಿಗೆ ಸಲಹೆ";
+"Type one of these words and this cutling comes first." = "ಇವುಗಳಲ್ಲಿ ಒಂದು ಪದವನ್ನು ಟೈಪ್ ಮಾಡಿದರೆ ಈ ಕಟ್ಲಿಂಗ್ ಮೊದಲು ಬರುತ್ತದೆ.";
+"Add a word" = "ಪದವನ್ನು ಸೇರಿಸಿ";
+"Add Blank" = "ಖಾಲಿ ಜಾಗ ಸೇರ್ಪಡೆ";
+"Hide Suggested Blanks" = "ಸೂಚಿಸಿದ ಖಾಲಿ ಜಾಗಗಳನ್ನು ಮರೆಮಾಡಿ";
+"%@: %@" = "%@: %@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "ಕಟ್ಲಿಂಗ್ ಯಾವುದರ ಬಗ್ಗೆ ಇದೆಯೋ ಆ ಪದಗಳನ್ನು ಟೈಪ್ ಮಾಡಿದಾಗ ಅದು ಮೊದಲು ಬರುತ್ತದೆ. ಪದಗಳು ಈ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತವೆ.";
+"From copied text" = "ನಕಲಿಸಿದ ಪಠ್ಯದಿಂದ";
+"Suggestions" = "ಸಲಹೆಗಳು";

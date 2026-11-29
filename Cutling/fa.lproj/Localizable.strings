@@ -818,3 +818,15 @@
 "Fill from Other Windows…" = "پر کردن از پنجره‌های دیگر…";
 "Fill from a Screenshot of the Window…" = "پر کردن از اسکرین‌شات پنجره…";
 "Cutling Settings…" = "تنظیمات کاتلینگ…";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "جاهای خالی پیشنهادی";
+"Suggest for Words" = "پیشنهاد برای کلمات";
+"Type one of these words and this cutling comes first." = "یکی از این کلمات را تایپ کنید تا این کاتلینگ اول بیاید.";
+"Add a word" = "افزودن کلمه";
+"Add Blank" = "افزودن جای خالی";
+"Hide Suggested Blanks" = "پنهان کردن جاهای خالی پیشنهادی";
+"%@: %@" = "%@: %@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "وقتی کلماتی را تایپ کنید که کاتلینگ درباره‌شان است، آن کاتلینگ اول می‌آید. کلمات روی همین دستگاه می‌مانند.";
+"From copied text" = "از متن کپی‌شده";
+"Suggestions" = "پیشنهادات";

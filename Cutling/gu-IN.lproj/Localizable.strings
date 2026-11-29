@@ -816,3 +816,15 @@
 "Fill from Other Windows…" = "બીજી વિન્ડોમાંથી ભરો…";
 "Fill from a Screenshot of the Window…" = "વિન્ડોના સ્ક્રીનશૉટમાંથી ભરો…";
 "Cutling Settings…" = "કટલિંગ સેટિંગ્સ…";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "સૂચવેલી જગ્યાઓ";
+"Suggest for Words" = "શબ્દો માટે સૂચન";
+"Type one of these words and this cutling comes first." = "આમાંથી કોઈ એક શબ્દ ટાઇપ કરો અને આ કટલિંગ સૌથી ઉપર આવશે.";
+"Add a word" = "શબ્દ ઉમેરો";
+"Add Blank" = "જગ્યા ઉમેરવી";
+"Hide Suggested Blanks" = "સૂચવેલી જગ્યાઓ છુપાવો";
+"%@: %@" = "%@: %@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "કટલિંગ જે શબ્દો વિશે હોય તે ટાઇપ કરો ત્યારે તે સૌથી ઉપર આવે છે. શબ્દો આ ઉપકરણ પર જ રહે છે.";
+"From copied text" = "કૉપિ કરેલા લખાણમાંથી";
+"Suggestions" = "સૂચનો";

@@ -823,3 +823,15 @@
 "Fill from Other Windows…" = "Udfyld fra andre vinduer…";
 "Fill from a Screenshot of the Window…" = "Udfyld fra et skærmbillede af vinduet…";
 "Cutling Settings…" = "Cutling-indstillinger…";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "Foreslåede felter";
+"Suggest for Words" = "Foreslå for ord";
+"Type one of these words and this cutling comes first." = "Skriv et af disse ord, så vises denne cutling først.";
+"Add a word" = "Tilføj et ord";
+"Add Blank" = "Tilføj felt";
+"Hide Suggested Blanks" = "Skjul foreslåede felter";
+"%@: %@" = "%@: %@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "En cutling vises først, når du skriver ord, den handler om. Ordene bliver på denne enhed.";
+"From copied text" = "Fra kopieret tekst";
+"Suggestions" = "Forslag";

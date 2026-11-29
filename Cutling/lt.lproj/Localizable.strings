@@ -818,3 +818,15 @@
 "Fill from Other Windows…" = "Pildyti iš kitų langų…";
 "Fill from a Screenshot of the Window…" = "Pildyti iš lango ekrano kopijos…";
 "Cutling Settings…" = "„Cutling“ nustatymai…";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "Siūlomi laukai";
+"Suggest for Words" = "Siūlyti pagal žodžius";
+"Type one of these words and this cutling comes first." = "Įveskite vieną iš šių žodžių ir šis cutlingas bus rodomas pirmas.";
+"Add a word" = "Pridėti žodį";
+"Add Blank" = "Pridėti lauką";
+"Hide Suggested Blanks" = "Slėpti siūlomus laukus";
+"%@: %@" = "%@: %@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "Kai rašote žodžius, susijusius su cutlingo tema, jis rodomas pirmas. Žodžiai lieka šiame įrenginyje.";
+"From copied text" = "Iš nukopijuoto teksto";
+"Suggestions" = "Pasiūlymai";

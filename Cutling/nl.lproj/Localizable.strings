@@ -818,3 +818,15 @@
 "Fill from Other Windows…" = "Invullen vanuit andere vensters…";
 "Fill from a Screenshot of the Window…" = "Invullen vanuit een schermafbeelding van het venster…";
 "Cutling Settings…" = "Cutling-instellingen…";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "Voorgestelde invoervelden";
+"Suggest for Words" = "Voorstellen voor woorden";
+"Type one of these words and this cutling comes first." = "Typ een van deze woorden en deze cutling komt bovenaan.";
+"Add a word" = "Voeg een woord toe";
+"Add Blank" = "Invoerveld toevoegen";
+"Hide Suggested Blanks" = "Verberg voorgestelde invoervelden";
+"%@: %@" = "%@: %@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "Een cutling komt bovenaan als je woorden typt die erbij passen. De woorden blijven op dit apparaat.";
+"From copied text" = "Uit gekopieerde tekst";
+"Suggestions" = "Suggesties";

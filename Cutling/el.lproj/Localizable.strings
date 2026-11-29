@@ -818,3 +818,15 @@
 "Fill from Other Windows…" = "Συμπλήρωση από άλλα παράθυρα…";
 "Fill from a Screenshot of the Window…" = "Συμπλήρωση από στιγμιότυπο του παραθύρου…";
 "Cutling Settings…" = "Ρυθμίσεις του Cutling…";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "Προτεινόμενα πεδία";
+"Suggest for Words" = "Πρόταση για λέξεις";
+"Type one of these words and this cutling comes first." = "Πληκτρολογήστε μία από αυτές τις λέξεις και αυτό το cutling θα εμφανιστεί πρώτο.";
+"Add a word" = "Προσθήκη λέξης";
+"Add Blank" = "προσθήκη πεδίου";
+"Hide Suggested Blanks" = "Απόκρυψη προτεινόμενων πεδίων";
+"%@: %@" = "%@: %@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "Ένα cutling εμφανίζεται πρώτο όταν πληκτρολογείτε λέξεις σχετικές με αυτό. Οι λέξεις παραμένουν σε αυτήν τη συσκευή.";
+"From copied text" = "Από το αντιγραμμένο κείμενο";
+"Suggestions" = "Προτάσεις";

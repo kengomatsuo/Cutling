@@ -818,3 +818,15 @@
 "Fill from Other Windows…" = "เติมจากหน้าต่างอื่น…";
 "Fill from a Screenshot of the Window…" = "เติมจากภาพหน้าจอของหน้าต่าง…";
 "Cutling Settings…" = "การตั้งค่าคัตลิง…";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "ช่องกรอกที่แนะนำ";
+"Suggest for Words" = "แนะนำสำหรับคำ";
+"Type one of these words and this cutling comes first." = "พิมพ์คำใดคำหนึ่งเหล่านี้ แล้วคัตลิงนี้จะขึ้นมาเป็นอันดับแรก";
+"Add a word" = "เพิ่มคำ";
+"Add Blank" = "เพิ่มช่องกรอก";
+"Hide Suggested Blanks" = "ซ่อนช่องกรอกที่แนะนำ";
+"%@: %@" = "%@: %@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "เมื่อคุณพิมพ์คำที่เกี่ยวกับคัตลิงใด คัตลิงนั้นจะขึ้นมาเป็นอันดับแรก คำเหล่านี้อยู่บนอุปกรณ์เครื่องนี้เท่านั้น";
+"From copied text" = "จากข้อความที่คัดลอก";
+"Suggestions" = "คำแนะนำ";

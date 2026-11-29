@@ -823,3 +823,15 @@
 "Fill from Other Windows…" = "Isi daripada Tetingkap Lain…";
 "Fill from a Screenshot of the Window…" = "Isi daripada Tangkapan Skrin Tetingkap…";
 "Cutling Settings…" = "Tetapan Cutling…";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "Medan Dicadangkan";
+"Suggest for Words" = "Cadangkan untuk perkataan";
+"Type one of these words and this cutling comes first." = "Taip salah satu perkataan ini dan cutling ini muncul di atas sekali.";
+"Add a word" = "Tambah perkataan";
+"Add Blank" = "Tambah Medan";
+"Hide Suggested Blanks" = "Sembunyikan Medan Dicadangkan";
+"%@: %@" = "%@: %@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "Cutling muncul di atas sekali apabila anda menaip perkataan yang berkaitan dengannya. Perkataan itu kekal pada peranti ini sahaja.";
+"From copied text" = "Daripada teks yang disalin";
+"Suggestions" = "Cadangan";

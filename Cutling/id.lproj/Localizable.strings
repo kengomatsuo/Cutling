@@ -825,3 +825,15 @@
 "Fill from Other Windows…" = "Isi dari Jendela Lain…";
 "Fill from a Screenshot of the Window…" = "Isi dari Tangkapan Layar Jendela…";
 "Cutling Settings…" = "Pengaturan Cutling…";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "Isian yang Disarankan";
+"Suggest for Words" = "Sarankan untuk Kata";
+"Type one of these words and this cutling comes first." = "Ketik salah satu kata ini dan cutling ini muncul paling atas.";
+"Add a word" = "Tambahkan kata";
+"Add Blank" = "Tambah Isian";
+"Hide Suggested Blanks" = "Sembunyikan Isian yang Disarankan";
+"%@: %@" = "%@: %@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "Cutling muncul paling atas saat Anda mengetik kata yang berkaitan dengannya. Kata-kata ini tetap di perangkat ini.";
+"From copied text" = "Dari teks yang disalin";
+"Suggestions" = "Saran";

@@ -818,3 +818,15 @@
 "Fill from Other Windows…" = "Täida teistest akendest…";
 "Fill from a Screenshot of the Window…" = "Täida akna ekraanipildist…";
 "Cutling Settings…" = "Cutlingi sätted…";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "Soovitatud väljad";
+"Suggest for Words" = "Soovita sõnadele";
+"Type one of these words and this cutling comes first." = "Kui kirjutad ühe neist sõnadest, kuvatakse see cutling esimesena.";
+"Add a word" = "Lisa sõna";
+"Add Blank" = "välja lisamine";
+"Hide Suggested Blanks" = "Peida soovitatud väljad";
+"%@: %@" = "%@: %@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "Kui kirjutad sõnu, millest cutling räägib, kuvatakse see esimesena. Sõnad jäävad sellesse seadmesse.";
+"From copied text" = "Kopeeritud tekstist";
+"Suggestions" = "Soovitused";

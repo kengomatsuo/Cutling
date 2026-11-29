@@ -818,3 +818,15 @@
 "Fill from Other Windows…" = "Rellenar desde otras ventanas…";
 "Fill from a Screenshot of the Window…" = "Rellenar desde una captura de la ventana…";
 "Cutling Settings…" = "Ajustes de Cutling…";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "Campos sugeridos";
+"Suggest for Words" = "Sugerir para palabras";
+"Type one of these words and this cutling comes first." = "Escribe una de estas palabras y este cutling aparecerá primero.";
+"Add a word" = "Añadir una palabra";
+"Add Blank" = "Añadir campo";
+"Hide Suggested Blanks" = "Ocultar campos sugeridos";
+"%@: %@" = "%@: %@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "Un cutling aparece primero cuando escribes palabras relacionadas con él. Las palabras no salen de este dispositivo.";
+"From copied text" = "Del texto copiado";
+"Suggestions" = "Sugerencias";

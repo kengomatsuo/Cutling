@@ -818,3 +818,15 @@
 "Fill from Other Windows…" = "Kitöltés más ablakokból…";
 "Fill from a Screenshot of the Window…" = "Kitöltés az ablak képernyőképéből…";
 "Cutling Settings…" = "Cutling-beállítások…";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "Javasolt mezők";
+"Suggest for Words" = "Javaslat szavakhoz";
+"Type one of these words and this cutling comes first." = "Ha beírod valamelyik szót, ez a cutling jelenik meg elsőként.";
+"Add a word" = "Szó hozzáadása";
+"Add Blank" = "mező hozzáadása";
+"Hide Suggested Blanks" = "Javasolt mezők elrejtése";
+"%@: %@" = "%@: %@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "Ha olyan szavakat írsz, amelyekről egy cutling szól, az jelenik meg elsőként. A szavak ezen az eszközön maradnak.";
+"From copied text" = "A másolt szövegből";
+"Suggestions" = "Javaslatok";

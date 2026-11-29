@@ -819,3 +819,15 @@
 "Fill from Other Windows…" = "অন্য উইন্ডো থেকে পূরণ…";
 "Fill from a Screenshot of the Window…" = "উইন্ডোর স্ক্রিনশট থেকে পূরণ…";
 "Cutling Settings…" = "কাটলিং সেটিংস…";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "প্রস্তাবিত শূন্যস্থান";
+"Suggest for Words" = "শব্দের জন্য পরামর্শ";
+"Type one of these words and this cutling comes first." = "এই শব্দগুলোর যেকোনো একটি টাইপ করলে এই কাটলিং সবার আগে আসবে।";
+"Add a word" = "শব্দ যোগ করুন";
+"Add Blank" = "শূন্যস্থান যোগ";
+"Hide Suggested Blanks" = "প্রস্তাবিত শূন্যস্থান লুকান";
+"%@: %@" = "%@: %@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "যে শব্দগুলো নিয়ে কাটলিং, সেগুলো টাইপ করলে কাটলিংটি সবার আগে আসে। শব্দগুলো এই ডিভাইসেই থাকে।";
+"From copied text" = "কপি করা লেখা থেকে";
+"Suggestions" = "পরামর্শ";

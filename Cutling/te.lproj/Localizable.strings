@@ -818,3 +818,15 @@
 "Fill from Other Windows…" = "ఇతర విండోల నుండి నింపండి…";
 "Fill from a Screenshot of the Window…" = "విండో స్క్రీన్‌షాట్ నుండి నింపండి…";
 "Cutling Settings…" = "కట్లింగ్ సెట్టింగ్‌లు…";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "సూచించిన ఖాళీలు";
+"Suggest for Words" = "పదాలకు సూచన";
+"Type one of these words and this cutling comes first." = "వీటిలో ఒక పదాన్ని టైప్ చేస్తే ఈ కట్లింగ్ ముందుగా వస్తుంది.";
+"Add a word" = "పదాన్ని జోడించు";
+"Add Blank" = "ఖాళీ జోడింపు";
+"Hide Suggested Blanks" = "సూచించిన ఖాళీలను దాచు";
+"%@: %@" = "%@: %@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "కట్లింగ్ దేని గురించో ఆ పదాలు టైప్ చేసినప్పుడు అది ముందుగా వస్తుంది. పదాలు ఈ పరికరంలోనే ఉంటాయి.";
+"From copied text" = "కాపీ చేసిన వచనం నుండి";
+"Suggestions" = "సూచనలు";

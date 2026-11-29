@@ -819,3 +819,15 @@
 "Fill from Other Windows…" = "Заполнять из других окон…";
 "Fill from a Screenshot of the Window…" = "Заполнять по снимку окна…";
 "Cutling Settings…" = "Настройки Cutling…";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "Предлагаемые поля";
+"Suggest for Words" = "Предлагать для слов";
+"Type one of these words and this cutling comes first." = "Введите одно из этих слов, и этот катлинг окажется первым.";
+"Add a word" = "Добавить слово";
+"Add Blank" = "добавление поля";
+"Hide Suggested Blanks" = "Скрыть предлагаемые поля";
+"%@: %@" = "%@: %@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "Катлинг появляется первым, когда вы вводите слова по его теме. Слова не покидают это устройство.";
+"From copied text" = "Из скопированного текста";
+"Suggestions" = "Предложения";

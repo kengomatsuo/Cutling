@@ -824,3 +824,15 @@
 "Fill from Other Windows…" = "Fyll i från andra fönster…";
 "Fill from a Screenshot of the Window…" = "Fyll i från en skärmdump av fönstret…";
 "Cutling Settings…" = "Cutlings inställningar…";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "Föreslagna fält";
+"Suggest for Words" = "Föreslå för ord";
+"Type one of these words and this cutling comes first." = "Skriv något av de här orden så visas den här cutlingen först.";
+"Add a word" = "Lägg till ett ord";
+"Add Blank" = "Lägg till fält";
+"Hide Suggested Blanks" = "Göm föreslagna fält";
+"%@: %@" = "%@: %@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "En cutling visas först när du skriver ord som den handlar om. Orden stannar på den här enheten.";
+"From copied text" = "Från kopierad text";
+"Suggestions" = "Förslag";

@@ -818,3 +818,15 @@
 "Fill from Other Windows…" = "Vypĺňanie z iných okien…";
 "Fill from a Screenshot of the Window…" = "Vypĺňanie zo snímky okna…";
 "Cutling Settings…" = "Nastavenia Cutlingu…";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "Navrhované polia";
+"Suggest for Words" = "Navrhovať pre slová";
+"Type one of these words and this cutling comes first." = "Zadajte jedno z týchto slov a tento cutling sa zobrazí ako prvý.";
+"Add a word" = "Pridať slovo";
+"Add Blank" = "Pridanie poľa";
+"Hide Suggested Blanks" = "Skryť navrhované polia";
+"%@: %@" = "%@: %@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "Keď píšete slová, ktorých sa cutling týka, zobrazí sa ako prvý. Slová zostávajú v tomto zariadení.";
+"From copied text" = "Zo skopírovaného textu";
+"Suggestions" = "Návrhy";

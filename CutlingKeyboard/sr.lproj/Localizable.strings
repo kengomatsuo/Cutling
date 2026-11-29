@@ -1,28 +1,28 @@
 /* MARK: - Suggestion Bar */
-"Add from Clipboard" = "Dodaj iz klipborda";
-"Enable Full Access for Clipboard" = "Omogući potpuni pristup za klipbord";
+"Add from Clipboard" = "Додај из привремене меморије";
+"Enable Full Access for Clipboard" = "Омогући пуни приступ за привремену меморију";
 
 /* MARK: - Toast Messages */
-"Added!" = "Dodato!";
-"Full Access Required" = "Potreban potpuni pristup";
-"Clipboard Empty" = "Klipbord je prazan";
-"Image Limit: %lld" = "Ograničenje slika: %lld";
-"Text Limit: %lld" = "Ograničenje teksta: %lld";
-"Limit Reached" = "Dostignuto ograničenje";
+"Added!" = "Додато!";
+"Full Access Required" = "Потребан је пуни приступ";
+"Clipboard Empty" = "Привремена меморија је празна";
+"Image Limit: %lld" = "Ограничење слика: %lld";
+"Text Limit: %lld" = "Ограничење текста: %lld";
+"Limit Reached" = "Достигнут лимит";
 
 /* MARK: - Card Feedback */
-"Inserted" = "Umetnuto";
-"Copied" = "Kopirano";
-"Suggestions" = "Predlozi";
+"Inserted" = "Уметнуто";
+"Copied" = "Копирано";
+"Suggestions" = "Предлози";
 
 /* MARK: - Empty State */
-"No Cutlings Yet" = "Još nema Катлинзи";
-"Open Cutling to add snippets" = "Otvorite Cutling da dodate Катлинзи";
+"No Cutlings Yet" = "Још нема Катлинга";
+"Open Cutling to add snippets" = "Отворите Катлинг да додате катлинге";
 
 /* MARK: - Auto-generated Cutling Names */
-"Image: %@" = "Slika: %@";
-"Clip: %@" = "Isečak: %@";
-"Copy" = "Kopiraj";
+"Image: %@" = "Слика: %@";
+"Clip: %@" = "Исечак: %@";
+"Copy" = "Копирај";
 
 /* MARK: - Fill-ins (docs/fill-ins-strings-brief.md) */
 "Type with Your Keyboard" = "Куцај на обичној тастатури";

@@ -822,3 +822,15 @@
 "Fill from Other Windows…" = "Täytä muista ikkunoista…";
 "Fill from a Screenshot of the Window…" = "Täytä ikkunan kuvakaappauksesta…";
 "Cutling Settings…" = "Cutlingin asetukset…";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "Ehdotetut kentät";
+"Suggest for Words" = "Ehdota sanoille";
+"Type one of these words and this cutling comes first." = "Kirjoita jokin näistä sanoista, niin tämä cutling näkyy ensimmäisenä.";
+"Add a word" = "Lisää sana";
+"Add Blank" = "Lisää kenttä";
+"Hide Suggested Blanks" = "Piilota ehdotetut kentät";
+"%@: %@" = "%@: %@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "Cutling näkyy ensimmäisenä, kun kirjoitat sanoja, joista se kertoo. Sanat pysyvät tällä laitteella.";
+"From copied text" = "Kopioidusta tekstistä";
+"Suggestions" = "Ehdotukset";

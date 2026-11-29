@@ -818,3 +818,15 @@
 "Fill from Other Windows…" = "从其他窗口填写…";
 "Fill from a Screenshot of the Window…" = "从窗口的屏幕截图填写…";
 "Cutling Settings…" = "Cutling 设置…";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "建议的填写项";
+"Suggest for Words" = "为词语建议";
+"Type one of these words and this cutling comes first." = "输入其中任一词语，此剪切片段就会排在最前面。";
+"Add a word" = "添加词语";
+"Add Blank" = "添加填写项";
+"Hide Suggested Blanks" = "隐藏建议的填写项";
+"%@: %@" = "%@：%@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "输入与某个剪切片段相关的词语时，该剪切片段会排在最前面。这些词语只保留在这台设备上。";
+"From copied text" = "来自已拷贝的文本";
+"Suggestions" = "建议";

@@ -818,3 +818,15 @@
 "Fill from Other Windows…" = "다른 윈도우에서 채우기…";
 "Fill from a Screenshot of the Window…" = "윈도우 스크린샷에서 채우기…";
 "Cutling Settings…" = "Cutling 설정…";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "제안된 입력란";
+"Suggest for Words" = "단어에 제안";
+"Type one of these words and this cutling comes first." = "이 단어 중 하나를 입력하면 이 컷링이 맨 앞에 표시됩니다.";
+"Add a word" = "단어 추가";
+"Add Blank" = "입력란 추가";
+"Hide Suggested Blanks" = "제안된 입력란 가리기";
+"%@: %@" = "%@: %@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "컷링과 관련된 단어를 입력하면 그 컷링이 맨 앞에 표시됩니다. 단어는 이 기기에만 남습니다.";
+"From copied text" = "복사한 텍스트에서";
+"Suggestions" = "제안";

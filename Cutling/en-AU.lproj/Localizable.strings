@@ -659,3 +659,16 @@
 "Press + on a copy to keep it" = "Press + on a copy to keep it";
 "Deleted cutlings stay here for 30 days." = "Deleted cutlings stay here for 30 days.";
 "Clipboard history is off" = "Clipboard history is off";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "Suggested Blanks";
+"Suggest for Words" = "Suggest for Words";
+"Type one of these words and this cutling comes first." = "Type one of these words and this cutling comes first.";
+"Add a word" = "Add a word";
+"Add Blank" = "Add Blank";
+"Hide Suggested Blanks" = "Hide Suggested Blanks";
+"Remove %@" = "Remove %@";
+"%@: %@" = "%@: %@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "A cutling comes first when you type words it is about. The words stay on this device.";
+"From copied text" = "From copied text";
+"Suggestions" = "Suggestions";

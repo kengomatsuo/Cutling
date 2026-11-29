@@ -824,3 +824,15 @@
 "Fill from Other Windows…" = "Jaza kutoka Madirisha Mengine…";
 "Fill from a Screenshot of the Window…" = "Jaza kutoka Picha ya Skrini ya Dirisha…";
 "Cutling Settings…" = "Mipangilio ya Cutling…";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "Nafasi za kujaza zinazopendekezwa";
+"Suggest for Words" = "Pendekeza kwa Maneno";
+"Type one of these words and this cutling comes first." = "Andika mojawapo ya maneno haya na Cutling hii itaonekana kwanza.";
+"Add a word" = "Ongeza neno";
+"Add Blank" = "Kuongeza nafasi ya kujaza";
+"Hide Suggested Blanks" = "Ficha nafasi za kujaza zinazopendekezwa";
+"%@: %@" = "%@: %@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "Cutling huonekana kwanza unapoandika maneno yanayoihusu. Maneno hayo yanabaki kwenye kifaa hiki pekee.";
+"From copied text" = "Kutoka maandishi yaliyonakiliwa";
+"Suggestions" = "Mapendekezo";

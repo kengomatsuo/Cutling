@@ -818,3 +818,15 @@
 "Fill from Other Windows…" = "التعبئة من النوافذ الأخرى…";
 "Fill from a Screenshot of the Window…" = "التعبئة من لقطة شاشة للنافذة…";
 "Cutling Settings…" = "إعدادات كاتلينج…";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "حقول مقترحة";
+"Suggest for Words" = "اقتراح للكلمات";
+"Type one of these words and this cutling comes first." = "اكتب إحدى هذه الكلمات ليظهر هذا الكاتلينج أولًا.";
+"Add a word" = "إضافة كلمة";
+"Add Blank" = "إضافة حقل";
+"Hide Suggested Blanks" = "إخفاء الحقول المقترحة";
+"%@: %@" = "%@: %@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "يظهر الكاتلينج أولًا عندما تكتب كلمات تتعلق به. تبقى الكلمات على هذا الجهاز.";
+"From copied text" = "من النص المنسوخ";
+"Suggestions" = "اقتراحات";

@@ -828,3 +828,15 @@
 "Fill from Other Windows…" = "Điền từ cửa sổ khác…";
 "Fill from a Screenshot of the Window…" = "Điền từ ảnh chụp cửa sổ…";
 "Cutling Settings…" = "Cài đặt Cutling…";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "Chỗ trống được gợi ý";
+"Suggest for Words" = "Gợi ý cho từ";
+"Type one of these words and this cutling comes first." = "Nhập một trong các từ này để cutling này hiện lên đầu tiên.";
+"Add a word" = "Thêm từ";
+"Add Blank" = "Thêm chỗ trống";
+"Hide Suggested Blanks" = "Ẩn chỗ trống được gợi ý";
+"%@: %@" = "%@: %@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "Khi bạn nhập những từ liên quan đến một cutling, cutling đó sẽ hiện lên đầu tiên. Các từ này chỉ nằm trên thiết bị này.";
+"From copied text" = "Từ văn bản đã sao chép";
+"Suggestions" = "Gợi ý";

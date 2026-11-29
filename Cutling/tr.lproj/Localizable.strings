@@ -818,3 +818,15 @@
 "Fill from Other Windows…" = "Diğer Pencerelerden Doldur…";
 "Fill from a Screenshot of the Window…" = "Pencerenin Ekran Görüntüsünden Doldur…";
 "Cutling Settings…" = "Cutling Ayarları…";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "Önerilen boşluklar";
+"Suggest for Words" = "Kelimeler için öner";
+"Type one of these words and this cutling comes first." = "Bu kelimelerden birini yazdığınızda bu cutling en üstte çıkar.";
+"Add a word" = "Kelime ekle";
+"Add Blank" = "Boşluk Ekleme";
+"Hide Suggested Blanks" = "Önerilen boşlukları gizle";
+"%@: %@" = "%@: %@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "Bir cutling, onunla ilgili kelimeleri yazdığınızda en üstte çıkar. Kelimeler bu cihazda kalır.";
+"From copied text" = "Kopyalanan metinden";
+"Suggestions" = "Öneriler";

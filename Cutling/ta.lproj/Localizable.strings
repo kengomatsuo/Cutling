@@ -818,3 +818,15 @@
 "Fill from Other Windows…" = "பிற சாளரங்களிலிருந்து நிரப்பு…";
 "Fill from a Screenshot of the Window…" = "சாளரத்தின் ஸ்கிரீன்ஷாட்டிலிருந்து நிரப்பு…";
 "Cutling Settings…" = "கட்லிங் அமைப்புகள்…";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "பரிந்துரைக்கப்பட்ட காலியிடங்கள்";
+"Suggest for Words" = "சொற்களுக்குப் பரிந்துரை";
+"Type one of these words and this cutling comes first." = "இவற்றில் ஒரு சொல்லைத் தட்டச்சு செய்தால் இந்தக் கட்லிங் முதலில் வரும்.";
+"Add a word" = "சொல்லைச் சேர்";
+"Add Blank" = "காலியிடம் சேர்த்தல்";
+"Hide Suggested Blanks" = "பரிந்துரைக்கப்பட்ட காலியிடங்களை மறை";
+"%@: %@" = "%@: %@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "ஒரு கட்லிங் எதைப் பற்றியதோ அந்தச் சொற்களைத் தட்டச்சு செய்யும்போது அது முதலில் வரும். சொற்கள் இந்தச் சாதனத்திலேயே இருக்கும்.";
+"From copied text" = "நகலெடுத்த உரையிலிருந்து";
+"Suggestions" = "பரிந்துரைகள்";

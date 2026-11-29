@@ -819,3 +819,15 @@
 "Fill from Other Windows…" = "他のウインドウから入力…";
 "Fill from a Screenshot of the Window…" = "ウインドウのスクリーンショットから入力…";
 "Cutling Settings…" = "Cutling設定…";
+
+/* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
+"Suggested Blanks" = "入力項目の候補";
+"Suggest for Words" = "単語に候補を設定";
+"Type one of these words and this cutling comes first." = "これらの単語のどれかを入力すると、このカットリングが先頭に表示されます。";
+"Add a word" = "単語を追加";
+"Add Blank" = "入力項目の追加";
+"Hide Suggested Blanks" = "入力項目の候補を非表示";
+"%@: %@" = "%@: %@";
+"A cutling comes first when you type words it is about. The words stay on this device." = "カットリングに関連する単語を入力すると、そのカットリングが先頭に表示されます。単語はこのデバイス内にとどまります。";
+"From copied text" = "コピーしたテキストから";
+"Suggestions" = "候補";
