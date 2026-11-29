@@ -157,14 +157,18 @@ final class MessagesModel {
             return
         }
         let clipboard = template.usesClipboard ? UIPasteboard.general.string : nil
-        let chunks = template.chunks(.now(clipboard: clipboard ?? ""))
-        guard !template.fields.isEmpty else {
-            insert(FillInText.render(chunks, values: [:]).text, for: cutling)
+        // As the keyboard starts one (FillInRules.swift): Ifs ask only for their arm's blanks, and a Shortcut result types
+        // its latest value while it is fresh and is asked for like any blank once it is old or missing.
+        var session = FillSession(cutlingID: cutling.id, chunks: [], fields: [], smartSpacing: false,
+                                  source: cutling.plainValue, clipboard: clipboard ?? "", auto: [])
+        session.refresh()
+        guard !session.fields.isEmpty else {
+            insert(FillInText.render(session.chunks, values: template.effectiveValues(session.values)).text, for: cutling)
             return
         }
         fillStartedExpanded = style == .expanded
         draft = ""
-        fill = FillSession(cutlingID: cutling.id, chunks: chunks, fields: template.fields, smartSpacing: false)
+        fill = session
         announceBlank()
     }
 
@@ -259,6 +263,8 @@ final class MessagesModel {
 
     private func advance(_ start: FillSession) {
         var session = start
+        // Ifs and Shortcut results follow the value just given.
+        session.refresh()
         if session.isLast {
             finish(session)
         } else {
@@ -271,10 +277,7 @@ final class MessagesModel {
     private func finish(_ session: FillSession) {
         guard let cutling = cutlings.first(where: { $0.id == session.cutlingID }) else { cancelFill(); return }
         fill = session
-        var values = session.values
-        for field in session.fields where values[field.key] == nil { values[field.key] = field.options.first ?? "" }
-        let remembered = values.filter { !$0.value.isEmpty && !(session.suggested ?? []).contains($0.key) }
-        insert(FillInText.render(session.chunks, values: values).text, for: cutling, values: remembered)
+        insert(FillInText.render(session.chunks, values: session.finishedValues).text, for: cutling, values: session.rememberedValues)
     }
 
     func cancelFill() {
