@@ -29,6 +29,8 @@ struct FillInCandidate: Equatable, Sendable {
     var route: Route
     /// The day a date value means, for its weekday.
     var date: Date? = nil
+    /// The SF Symbol of the app it was read from, for the row's disc; nil takes the route's.
+    var glyph: String? = nil
 }
 
 enum FillInFinder {

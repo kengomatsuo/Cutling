@@ -150,9 +150,16 @@ final class CutlingPickerController {
         // NSWindow captured in MacPickerView.
         AppActivationManager.shared.dismissMenuBarPopover()
         previousFrontmostBundleID = NSWorkspace.shared.frontmostApplication?.bundleIdentifier
+        #if DIRECT_BUILD
+        model.noteFront(NSWorkspace.shared.frontmostApplication)
+        #endif
         let panel = panel ?? makePanel()
         self.panel = panel
         model.opened()
+        #if DIRECT_BUILD
+        // A fill-in kept across macOS's prompt, System Settings or a relaunch comes back for the app it was for.
+        if let restored = model.restoreSavedFill() { previousFrontmostBundleID = restored }
+        #endif
         positionNearCursor(panel)
         NSApp.activate(ignoringOtherApps: true)
         panel.makeKeyAndOrderFront(nil)

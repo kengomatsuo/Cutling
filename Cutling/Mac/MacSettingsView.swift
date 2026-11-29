@@ -264,6 +264,11 @@ private struct ClipboardSettingsPane: View {
     let isTrusted: Bool
     @AppStorage("pasteDirectly") private var pasteDirectly = false
     @AppStorage("captureClipboardHistory") private var captureClipboardHistory = true
+    /// Follows History until the person sets it (FillInSuggestSettings).
+    @State private var suggestCopied = FillInSuggestSettings.copied
+    #if DIRECT_BUILD
+    @AppStorage(FrontWindowReader.enabledKey) private var suggestFront = false
+    #endif
     @AppStorage("imageSaveBehavior") private var imageSaveBehaviorRaw = ImageSaveService.Behavior.ask.rawValue
     @AppStorage(CutlingPasteboard.alwaysPlainKey, store: UserDefaults(suiteName: "group.com.matsuokengo.Cutling"))
     private var alwaysPastePlainText = false
@@ -295,6 +300,15 @@ private struct ClipboardSettingsPane: View {
         }
     }
 
+    /// The direct download reads the window too, so its sentence says so; the App Store build's stays true there (README, W8).
+    private var accessibilityNote: Text {
+        #if DIRECT_BUILD
+        Text("Accessibility lets Cutling paste into the app you were using and, with Suggest from the App in Front on, read that window.")
+        #else
+        Text("Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer.")
+        #endif
+    }
+
     var body: some View {
         SettingsPane {
             SettingsCard {
@@ -308,7 +322,7 @@ private struct ClipboardSettingsPane: View {
                 }
                 if pasteDirectly {
                     SettingsRow(title: "Accessibility access",
-                                desc: Text("Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer.")) {
+                                desc: accessibilityNote) {
                         HStack(spacing: 5) {
                             Image(systemName: isTrusted ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
                                 .foregroundStyle(isTrusted ? MacDesign.Palette.ok : MacDesign.Palette.warn)
@@ -347,6 +361,31 @@ private struct ClipboardSettingsPane: View {
                             desc: Text("Automatically save everything you copy to the History tab. Items flagged as concealed by password managers are ignored.")) {
                     Toggle("", isOn: $captureClipboardHistory).labelsHidden().toggleStyle(.switch)
                 }
+            }
+
+            #if DIRECT_BUILD
+            SettingsCard {
+                SettingsRow(title: "Suggest from the App in Front",
+                            desc: Text("Reads the window you were in when you open a fill-in. Read on this Mac, not saved or sent.")) {
+                    Toggle("", isOn: $suggestFront).labelsHidden().toggleStyle(.switch)
+                }
+                if suggestFront && !isTrusted {
+                    SettingsRow(desc: Text("Needs Accessibility access")) {
+                        Button("Open System Settings") { PasteService.shared.openAccessibilitySettings() }
+                            .buttonStyle(MacCapsuleButtonStyle(prominent: true))
+                    }
+                }
+            }
+            #endif
+
+            SettingsCard {
+                SettingsRow(title: "Suggest from Copied Text") {
+                    Toggle("", isOn: Binding(get: { suggestCopied }, set: {
+                        suggestCopied = $0
+                        UserDefaults.standard.set($0, forKey: FillInSuggestSettings.copiedKey)
+                    })).labelsHidden().toggleStyle(.switch)
+                }
+                .onChange(of: captureClipboardHistory) { _, _ in suggestCopied = FillInSuggestSettings.copied }
             }
 
             SettingsCard {

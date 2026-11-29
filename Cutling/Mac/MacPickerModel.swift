@@ -22,10 +22,30 @@ struct FillSession {
     let fields: [Placeholders.Field]
     var values: [String: String]
     var step = 0
+    /// What each blank lists above its recent values, by `Field.key` (smart fill-ins).
+    var suggestions: [String: [FillInSuggestion]] = [:]
+    /// Blanks whose value came from a suggestion and has not been typed over: never remembered as a recent value.
+    var suggested: Set<String> = []
+    /// What was read, under the text; nil draws nothing.
+    var line: FillInLine?
+    #if DIRECT_BUILD
+    /// The card standing in the list's place, if one is due.
+    var card: FillInCard?
+    #endif
 
     var field: Placeholders.Field { fields[step] }
     var isLast: Bool { step == fields.count - 1 }
     var text: String { values[field.key] ?? "" }
+    /// Some blank has a kind of value Cutling looks for: Return then finishes when no blank is empty.
+    var isSmart: Bool { fields.contains { $0.valueKind != nil } }
+    /// Return would paste: no other blank is empty.
+    var returnFinishes: Bool { !isSmart ? isLast : FillInSuggestions.nextEmptyBlank(fields: fields, values: values, after: step) == nil }
+    /// The rows of the current blank: suggestions first, then its options and recent values.
+    var listed: [String] {
+        var out = (suggestions[field.key] ?? []).map(\.value)
+        for value in FillInMemory.choices(for: field) where !out.contains(value) { out.append(value) }
+        return out
+    }
 }
 
 /// One line of the list: a group header or a row.
@@ -78,6 +98,10 @@ final class MacPickerModel {
     /// The row that says Copied for a moment (menu bar popover only).
     var copied: UUID?
     var fill: FillSession?
+    #if DIRECT_BUILD
+    /// The app that was in front at the shortcut (direct download only); nothing of its window was read.
+    var frontTarget: FrontTarget?
+    #endif
     var accessTrusted = PasteService.shared.isTrusted
     /// Why a debug capture shows the access bar: `-SNAPSHOT_ACCESS_BAR`.
     var forcesAccessBar = false
@@ -315,14 +339,14 @@ final class MacPickerModel {
     }
 
     /// Copies a text cutling with its stamps dated and its blanks filled.
-    func copyText(_ cutling: Cutling, values: [String: String], plainOnly: Bool) {
+    func copyText(_ cutling: Cutling, values: [String: String], plainOnly: Bool, transient: Bool = false) {
         var clipboard: String?
         if cutling.placeholders?.usesClipboard == true {
             clipboard = NSPasteboard.general.string(forType: .string)
         }
         let filled = cutling.filled(.now(values: values, clipboard: clipboard ?? ""))
         FillInCounters.advance(after: cutling)
-        CutlingPasteboard.copy(filled.cutling, plainOnly: plainOnly)
+        CutlingPasteboard.copy(filled.cutling, plainOnly: plainOnly, transient: transient)
         didPick(cutling, cursorBack: filled.charactersAfterCursor ?? 0)
     }
 
@@ -452,19 +476,36 @@ final class MacPickerModel {
 
     // MARK: Fill-in
 
-    private func startFill(_ cutling: Cutling, plainOnly: Bool, values initial: [String: String] = [:]) {
+    func startFill(_ cutling: Cutling, plainOnly: Bool, values initial: [String: String] = [:]) {
         var session = FillSession(cutling: cutling, plainOnly: plainOnly, fields: cutling.fillInFields, values: initial)
         // A choice field starts on its first option, so Return alone takes it.
         for field in session.fields where session.values[field.key] == nil && field.options.count > 1 {
             session.values[field.key] = field.options[0]
         }
+        // The clock's dates are listed at once; what the copied text holds is read in the same breath and fills untouched blanks.
+        for field in session.fields {
+            let rows = FillInSuggestions.rows(for: field, candidates: [])
+            if !rows.isEmpty { session.suggestions[field.key] = rows }
+        }
         fill = session
         previewing = nil
+        beginReading(cutling)
     }
 
+    /// The person typed (or picked a recent value): the blank's value is theirs now.
     func setFillText(_ text: String) {
         guard var session = fill else { return }
         session.values[session.field.key] = text
+        session.suggested.remove(session.field.key)
+        fill = session
+    }
+
+    /// A suggestion row chosen or walked to: written into the field, and not remembered unless typed over.
+    func setFillSuggestion(_ value: String) {
+        guard var session = fill else { return }
+        let isSuggestion = session.suggestions[session.field.key]?.contains { $0.value == value } == true
+        session.values[session.field.key] = value
+        if isSuggestion { session.suggested.insert(session.field.key) } else { session.suggested.remove(session.field.key) }
         fill = session
     }
 
@@ -483,15 +524,24 @@ final class MacPickerModel {
     /// Return: takes the blank and moves on; on the last, finishes.
     func fillAdvance() {
         guard let session = fill else { return }
-        if session.isLast { fillFinish() } else { fillGo(1) }
+        guard session.isSmart else {
+            if session.isLast { fillFinish() } else { fillGo(1) }
+            return
+        }
+        // With suggestions Return pastes when nothing is empty, and otherwise goes to the next empty blank.
+        if let next = FillInSuggestions.nextEmptyBlank(fields: session.fields, values: session.values, after: session.step) {
+            fillJump(to: next)
+        } else {
+            fillFinish()
+        }
     }
 
     /// ↑ ↓ walk the options and saved values of the blank and write the one under them into the field.
     func fillWalk(_ step: Int) {
         guard let session = fill,
-              let next = MacPickerLogic.choice(after: session.text, step: step, in: FillInMemory.choices(for: session.field))
+              let next = MacPickerLogic.choice(after: session.text, step: step, in: session.listed)
         else { return }
-        setFillText(next)
+        setFillSuggestion(next)
     }
 
     func fillFinish() {
@@ -501,12 +551,17 @@ final class MacPickerModel {
         for field in session.fields where (out[field.key] ?? "").isEmpty {
             out[field.key] = field.options.first ?? ""
         }
-        FillInMemory.remember(out)
+        FillInMemory.remember(out.filter { !session.suggested.contains($0.key) })
         fill = nil
-        copyText(session.cutling, values: out, plainOnly: session.plainOnly)
+        copyText(session.cutling, values: out, plainOnly: session.plainOnly, transient: !session.suggested.isEmpty)
     }
 
-    func fillCancel() { fill = nil }
+    func fillCancel() {
+        fill = nil
+        #if DIRECT_BUILD
+        SavedFillIn.clear()
+        #endif
+    }
 
     // MARK: Keys
 
@@ -704,9 +759,14 @@ final class MacPickerModel {
 
     /// `-SNAPSHOT_SCREEN fillin`: the first cutling with blanks, filled the way a person would.
     func snapshotFill() -> Cutling? {
-        guard let cutling = store.cutlings.first(where: { !$0.fillInFields.isEmpty }) else { return nil }
-        let values = Dictionary(uniqueKeysWithValues: cutling.fillInFields.map { ($0.key, $0.options.last ?? "Sarah") })
+        guard let cutling = suggestSeedCutling() ?? store.cutlings.first(where: { !$0.fillInFields.isEmpty }) else { return nil }
+        let seeded = ProcessInfo.processInfo.arguments.contains("-SNAPSHOT_SUGGEST") || ProcessInfo.processInfo.arguments.contains("-SNAPSHOT_FILL_CUTLING")
+        #if DIRECT_BUILD
+        if let id = UserDefaults.standard.string(forKey: "SNAPSHOT_FRONT") { noteFront(NSRunningApplication.runningApplications(withBundleIdentifier: id).first) }
+        #endif
+        let values = seeded ? [:] : Dictionary(uniqueKeysWithValues: cutling.fillInFields.map { ($0.key, $0.options.last ?? "Sarah") })
         startFill(cutling, plainOnly: false, values: values)
+        applyDebugSuggestions()
         return cutling
     }
     #endif

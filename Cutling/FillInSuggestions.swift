@@ -16,10 +16,23 @@ struct FillInSuggestion: Identifiable, Equatable, Sendable {
     /// The row's second line: where it was found, or the day it is.
     var detail: String
     var route: FillInCandidate.Route
+    var glyph: String?
     var id: String { "\(route.rawValue)|\(value)" }
 }
 
 enum FillInSuggestions {
+    /// The SF Symbol on a row's disc: the app's, else the route's.
+    static func symbol(_ suggestion: FillInSuggestion) -> String {
+        if let glyph = suggestion.glyph { return glyph }
+        switch suggestion.route {
+        case .clock: return "calendar"
+        case .copied: return "doc.on.clipboard"
+        case .picture: return "viewfinder"
+        case .shared: return "square.and.arrow.up"
+        case .text, .selection, .structure: return "text.alignleft"
+        }
+    }
+
     /// The rows for one blank: what was found of its kind (stronger readings first, then in the order found), and for a
     /// Date blank always Today, Tomorrow and In a Week under them, written out as the date each will type.
     static func rows(for field: Placeholders.Field, candidates: [FillInCandidate], now: Date = Date(),
@@ -29,7 +42,7 @@ enum FillInSuggestions {
         let found = candidates.enumerated().filter { $0.element.kind == kind }
             .sorted { ($0.element.rank, $0.offset) < ($1.element.rank, $1.offset) }.map(\.element)
         for candidate in found where !out.contains(where: { $0.value == candidate.value }) {
-            out.append(FillInSuggestion(value: candidate.value, detail: detail(candidate, locale: locale, timeZone: timeZone), route: candidate.route))
+            out.append(FillInSuggestion(value: candidate.value, detail: detail(candidate, locale: locale, timeZone: timeZone), route: candidate.route, glyph: candidate.glyph))
         }
         if kind == .date {
             for row in clockDates(now: now, locale: locale, timeZone: timeZone) where !out.contains(where: { $0.value == row.value }) { out.append(row) }
@@ -43,10 +56,10 @@ enum FillInSuggestions {
         return days.map { name, body in
             let context = Placeholders.Context(values: nil, now: now, locale: locale, timeZone: timeZone, clipboard: nil)
             let template = Placeholders(Placeholders.marked(body), marked: true)
-            guard case .stamp(var stamp)? = template.pieces.first else { return FillInSuggestion(value: "", detail: name, route: .clock) }
+            guard case .stamp(var stamp)? = template.pieces.first else { return FillInSuggestion(value: "", detail: name, route: .clock, glyph: nil) }
             let value = Placeholders.format(stamp, context)
             stamp.kind = .day
-            return FillInSuggestion(value: value, detail: "\(name) · \(Placeholders.format(stamp, context))", route: .clock)
+            return FillInSuggestion(value: value, detail: "\(name) · \(Placeholders.format(stamp, context))", route: .clock, glyph: nil)
         }
     }
 
