@@ -23,6 +23,8 @@ struct FillInForm: View {
     let actionTitle: LocalizedStringKey
     /// Values already in the fields when the form opens, by `Field.key`.
     var initialValues: [String: String] = [:]
+    /// Values found in what was shared, offered as chips first, filled or not: a screenshot's values are listed here, never filled.
+    var offered: [FillInCandidate] = []
     let onDone: (_ values: [String: String]) -> Void
     let onCancel: () -> Void
 
@@ -155,6 +157,9 @@ struct FillInForm: View {
         #if canImport(UIKit)
         for entry in FillInShared.read() ?? [] where entry.kind == kind { out[entry.value] = ("square.and.arrow.up", out.count) }
         #endif
+        for candidate in offered where candidate.kind == kind && out[candidate.value] == nil {
+            out[candidate.value] = (candidate.route == .picture ? "viewfinder" : "text.alignleft", out.count)
+        }
         if kind == .date, FillInShared.suggestDates {
             for row in FillInSuggestions.clockDates(now: FillInClock.now, locale: .autoupdatingCurrent, timeZone: .autoupdatingCurrent) where out[row.value] == nil {
                 out[row.value] = ("calendar", out.count)
