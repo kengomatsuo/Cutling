@@ -334,7 +334,7 @@ private struct ClipboardSettingsPane: View {
     /// The direct download reads the window too, so its sentence says so; the App Store build's stays true there (README, W8).
     private var accessibilityNote: Text {
         #if DIRECT_BUILD
-        Text("Accessibility lets Cutling paste into the app you were using and, with Suggest from the App in Front on, read that window.")
+        Text("Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window.")
         #else
         Text("Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer.")
         #endif
@@ -360,17 +360,17 @@ private struct ClipboardSettingsPane: View {
 
     private var pictureTitle: LocalizedStringKey {
         #if DIRECT_BUILD
-        "Read Windows That Share No Text"
+        "Read Windows From a Screenshot"
         #else
-        "Suggest from a Picture of the Window in Front"
+        "Fill from a Screenshot of the Window"
         #endif
     }
 
     private var pictureNote: Text {
         #if DIRECT_BUILD
-        Text("Takes one picture of that window when you open a fill-in and reads it on this Mac. The picture isn’t saved. Needs Screen & System Audio Recording.")
+        Text("Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording.")
         #else
-        Text("Takes one picture of the window in front when you open a fill-in and reads it on this Mac. The picture isn’t saved or sent. Needs Screen & System Audio Recording.")
+        Text("Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording.")
         #endif
     }
 
@@ -430,12 +430,12 @@ private struct ClipboardSettingsPane: View {
 
             #if DIRECT_BUILD
             SettingsCard {
-                SettingsRow(title: "Suggest from the App in Front",
-                            desc: Text("Reads the window you were in when you open a fill-in. Read on this Mac, not saved or sent.")) {
-                    Toggle("", isOn: $suggestFront).labelsHidden().toggleStyle(.switch)
+                SettingsRow(title: "Fill from Other Windows",
+                            desc: Text("Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent.")) {
+                    Toggle("", isOn: $suggestFront).labelsHidden().toggleStyle(.switch).disabled(FillInManaged.blocked)
                 }
                 if suggestFront && !isTrusted {
-                    SettingsRow(desc: Text("Needs Accessibility access")) {
+                    SettingsRow(desc: Text("Needs permission to read windows")) {
                         Button("Open System Settings") { PasteService.shared.openAccessibilitySettings() }
                             .buttonStyle(MacCapsuleButtonStyle(prominent: true))
                     }
@@ -443,14 +443,14 @@ private struct ClipboardSettingsPane: View {
             }
             SettingsCard {
                 SettingsRow(title: pictureTitle, desc: pictureNote) {
-                    Toggle("", isOn: $suggestPicture).labelsHidden().toggleStyle(.switch)
+                    Toggle("", isOn: $suggestPicture).labelsHidden().toggleStyle(.switch).disabled(FillInManaged.blocked)
                 }
                 .onChange(of: suggestPicture) { _, on in
                     // Turning it on here is the yes; macOS's own prompt follows at the first read.
                     if on { UserDefaults.standard.set(true, forKey: MacPickerModel.pictureAskedKey) }
                 }
                 if suggestPicture && !WindowPictureReader.allowed {
-                    SettingsRow(desc: Text("Needs Screen Recording access")) {
+                    SettingsRow(desc: Text("Needs permission to see the window")) {
                         Button("Open System Settings") { WindowPictureReader.openSettings() }
                             .buttonStyle(MacCapsuleButtonStyle(prominent: true))
                     }
@@ -459,10 +459,10 @@ private struct ClipboardSettingsPane: View {
             #else
             SettingsCard {
                 SettingsRow(title: pictureTitle, desc: pictureNote) {
-                    Toggle("", isOn: $suggestPicture).labelsHidden().toggleStyle(.switch)
+                    Toggle("", isOn: $suggestPicture).labelsHidden().toggleStyle(.switch).disabled(FillInManaged.blocked)
                 }
                 if suggestPicture && !WindowPictureReader.allowed {
-                    SettingsRow(desc: Text("Needs Screen Recording access")) {
+                    SettingsRow(desc: Text("Needs permission to see the window")) {
                         Button("Open System Settings") { WindowPictureReader.openSettings() }
                             .buttonStyle(MacCapsuleButtonStyle(prominent: true))
                     }
@@ -492,7 +492,7 @@ private struct ClipboardSettingsPane: View {
             }
 
             SettingsCard {
-                SettingsRow(title: "Suggest from Copied Text") {
+                SettingsRow(title: "Fill from Copied Text") {
                     Toggle("", isOn: Binding(get: { suggestCopied }, set: {
                         suggestCopied = $0
                         UserDefaults.standard.set($0, forKey: FillInSuggestSettings.copiedKey)

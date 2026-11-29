@@ -62,3 +62,16 @@ the card was not compared pixel by pixel.
 `built/`: `sf3-mail-light|dark`, `sf3-date-light|dark` (date step), `sf3-line-<off|access|recording|reopen|warming|reading|nothing|picture>-light`,
 `sf3-line-access-dark`, `sf4-mail-read-light` (the real reader), `sf4-card-<offer|ax>-<light|dark>`. The tablet size and iPhone
 captures do not exist: no iOS screen was shot.
+
+## Words changed after the five-persona read-back (strings version 4)
+
+`user-tests/sf12/*.md` (five personas) found that nobody understood "fill-in", "blanks", "Accessibility access", "control this computer" or
+"the app in front"; that nobody could see where to turn it off; that "From a picture of" and "Getting ready to read pictures" confused everyone;
+that "Fill blanks" and "Suggestions" read as two switches; and that the administrator could not check "not saved or sent".
+Changed in `mocks/spec.json`, `Cutling/en.lproj/Localizable.strings` and the Swift: plain words (a reply with blanks to fill, the window you were
+typing in, screenshot), the clause "You can turn this off in Settings." on each question (the copy check no longer bans "You can"; body limit
+now 52 words), macOS's "control this computer" explained on its card, one name (Fill from Other Windows, Fill from a Screenshot of the Window,
+Fill from Copied Text), the lines "Filling from other windows is off", "Needs permission to read windows", "Needs permission to see the window",
+"Read from a screenshot of WhatsApp", "Setting up screenshot reading, about 2 minutes". A managed preference `BlockFillFromOtherWindows` keeps both
+switches off and disabled, and `docs/help/fill-from-other-windows.md` says how to check what is read. Recaptured: `built/v4-*.png` (offer, macOS card,
+Mail read, five line states, the App Store question and recording card, the warming line). The words are not yet in the other 75 languages.
