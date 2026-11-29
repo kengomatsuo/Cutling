@@ -18,7 +18,6 @@ final class PromoOrganicFilmsUITests: XCTestCase {
     private let env = ProcessInfo.processInfo.environment
     private let cutling = XCUIApplication(bundleIdentifier: "com.matsuokengo.Cutling")
     private let messages = XCUIApplication(bundleIdentifier: "com.apple.MobileSMS")
-    private let notes = XCUIApplication(bundleIdentifier: "com.apple.mobilenotes")
     private let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
 
     private var language: String { env["ORGANIC_LANG"] ?? "en" }
@@ -174,48 +173,34 @@ final class PromoOrganicFilmsUITests: XCTestCase {
 
     // MARK: - Takes
 
-    /// A note copied whole in Notes, then one saved prompt in ChatGPT's message box in Safari takes it for {clipboard}.
+    /// A long message copied in Messages (the pool simulator has no Notes), then one saved prompt in ChatGPT's message box
+    /// in Safari takes it for {clipboard}.
     func testPrompt() throws {
         seed()
         let note = words["note"] as? String ?? ""
+        let contact = words["contact"] as? String ?? ""
         let prompt = (words["sends"] as? [[String: Any]])?.first?["key"] as? String
             ?? seedList.first { ($0["value"] as? String ?? "").contains("{clipboard}") }?["name"] as? String ?? ""
-        // The note is written before the camera's part: a new note, its text pasted in.
-        notes.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", locale]
-        notes.launch()
-        sleep(3)
-        clearWelcome(notes)
-        let compose = notes.buttons.matching(NSPredicate(format: "identifier == 'com.apple.notes.toolbar.compose' OR label IN %@",
-                                                         ["New note", "Catatan baru", "新規メモ", "Compose"])).firstMatch
-        XCTAssertTrue(compose.waitForExistence(timeout: 15), "No New note button")
-        compose.tap()
-        sleep(2)
-        UIPasteboard.general.string = note
-        let body = notes.textViews.firstMatch
-        XCTAssertTrue(body.waitForExistence(timeout: 10), "No note body")
-        body.press(forDuration: 1.0)
-        let paste = notes.menuItems.matching(NSPredicate(format: "label IN %@", ["Paste", "Tempel", "ペースト"])).firstMatch
-        XCTAssertTrue(paste.waitForExistence(timeout: 5), "No Paste")
-        paste.tap()
-        sleep(2)
-        notes.keyboards.firstMatch.exists ? notes.buttons.matching(NSPredicate(format: "label IN %@", ["Done", "Selesai", "完了"])).firstMatch.tap() : ()
-        sleep(1)
         UIPasteboard.general.string = ""
-        shot("note")
+        thread(contact)
+        // The keyboard down, so the whole message shows.
+        messages.swipeDown(velocity: .fast)
+        sleep(1)
+        let start = String(note.prefix(24))
+        let bubble = messages.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", start)).firstMatch
+        XCTAssertTrue(bubble.waitForExistence(timeout: 10), "No message bubble")
+        shot("message")
         mark("ready")
         sleep(2)
-        // Select All and Copy from the edit menu, as a person copies a whole note.
-        let text = notes.textViews.firstMatch
-        press("hold note", text.frame.insetBy(dx: 40, dy: text.frame.height * 0.3), in: notes, hold: 1.0)
-        let selectAll = notes.menuItems.matching(NSPredicate(format: "label IN %@", ["Select All", "Pilih Semua", "すべてを選択"])).firstMatch
-        XCTAssertTrue(selectAll.waitForExistence(timeout: 5), "No Select All")
+        let f = bubble.frame
+        press("hold message", CGRect(x: f.minX + 40, y: f.midY - 10, width: 20, height: 20), in: messages, hold: 1.0)
         sleep(1)
-        press("select all", selectAll, in: notes)
-        sleep(1)
-        let copy = notes.menuItems.matching(NSPredicate(format: "label IN %@", ["Copy", "Salin", "コピー"])).firstMatch
+        let copy = messages.descendants(matching: .any).matching(NSPredicate(format: "label IN %@ AND (elementType == %d OR elementType == %d)",
+            ["Copy", "Salin", "コピー"], XCUIElement.ElementType.button.rawValue, XCUIElement.ElementType.menuItem.rawValue)).firstMatch
         XCTAssertTrue(copy.waitForExistence(timeout: 5), "No Copy")
+        shot("menu")
         sleep(1)
-        press("copy", copy, in: notes)
+        press("copy", copy, in: messages)
         sleep(2)
         shot("copied")
         // ChatGPT in Safari: its message box, the Cutling keyboard, the prompt.
