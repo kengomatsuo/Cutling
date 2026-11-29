@@ -1,0 +1,64 @@
+# Smart fill-ins: what is built (ASG273)
+
+Built in `~/Builds/cutling-fillins` on macOS 27.2.1 (this Mac). Captures are in `~/Downloads/Claude/cutling-smart-fill-ins/built/`
+beside the v3 and first-version pictures. The Mac panel is captured with `scripts/mac-picker-shot.sh` (its own throwaway store, the
+owner's data untouched), so the glass sits on a grey desktop; compare layout, type and colour, not the backdrop.
+Every probe read only windows made for the run (a TextEdit file, a local web page in Safari, a Mail compose window from a `mailto:`
+with a made-up address, closed without saving).
+
+Legend: **done** = built and checked here; **partly** = what is said; **not done** = nothing built, reason given.
+
+## Cards
+
+| Card | State | What is true |
+|---|---|---|
+| SF0 settle the unknowns | **partly** | `docs/research/smart-fill-ins/code/sf0-output.md`: item 1 yes (sandboxed signed process captured another app's window, 128 ms), Vision's first run 238 s on a loaded Mac, finder on NSDataDetector equals the newer detector on the corpus. Items 2, 3, 4, 6 to 12 not run: they need accounts, a device, the prompts or the Developer ID build |
+| SF1 the finder | **done** | `Cutling/FillInFinder.swift`, `FillInSuggestions.swift`; `bash Tests/FillInFinder/run.sh`: 84 checks on the newer detector and on `NSDataDetector`; one message 2 to 13 ms, 8,000 characters 38 to 187 ms. Gaps pinned: Indonesian address stops at "RT", Japanese landline missed. Names from the model are SF6 |
+| SF2 a blank's kind | **done** (Mac and iOS compile; editor not shot) | token `{⁠argument name="Order number" suggest="order"}`, the previous parser reads it as a plain blank (compiled from `git show HEAD:Cutling/Placeholders.swift` and run); `Tests/Placeholders`. Label words exist for English, Indonesian and Japanese only; the rest are SF10 |
+| SF3 Mac picker with suggestions and its line | **done** for the clock's dates and copied text, the line, rows, hint, Return rule, rule 9, transient paste; **not done**: VoiceOver check by ear, 76-language fit, right-to-left, 12-row and 200-character cases, pixel-equal check of "feature off" |
+| SF4 direct download reads the window | **partly** | reader `Cutling/Mac/FrontWindowReader.swift` (Mail compose To/Subject/body, Safari, TextEdit; 3,000 elements, 300 ms, 8,000 characters, password fields skipped, Never Read bundle IDs, `AXManualAccessibility` only when a fill-in opens on Chromium or Electron), the question card, the "macOS will ask" card, the saved fill-in (10 minutes), the Settings switch and the Paste Directly footer. **Not done**: the UI test that clicks through macOS's own dialog, the log grep, the Chrome 3 s first-read line, WhatsApp, Slack, Telegram, Messages (SF0 item 2), the Never Read list's Settings editor, the stale-grant help |
+| SF5 pictures | **not done** | the one new fact is SF0 item 1 (the App Store build can capture); no capture code, cards or Vision call beyond the probe |
+| SF6 names with Apple's model | **not done** | no `FoundationModels` code |
+| SF7 iPhone keyboard | **partly** | Today, Tomorrow, In a Week on a Date blank with the calendar mark, not remembered (rule 9), a session saved by the old keyboard still decodes. **Not done**: Look in Copied Text, shared values, shots |
+| SF8 Fill a Cutling | **not done** | |
+| SF9 iPhone app sheet and Settings | **not done** | |
+| SF10 76 languages | **not done** | waits for SF12; English keys are in `Cutling/en.lproj/Localizable.strings`, other languages fall back to English |
+| SF11 direct download unsandboxed | **partly** | `ENABLE_APP_SANDBOX = NO`, `CutlingDirect/CutlingDirect.entitlements`, `DIRECT_BUILD`, one-time settings migration with `Tests/LegacyPrefs`; the App Store target's settings are untouched. **Not done**: the Sparkle update from the last sandboxed build, the App Group prompt check on macOS 15, whether the Accessibility grant survives (SF0 item 9) |
+| SF12 read the words back | **not done** | needs five people |
+
+## The done-sentence, on this Mac
+
+- The direct build filled a reply's **name and order number from a test Mail compose window** and named the source:
+  `built/sf4-mail-read-light.png` ("From Mail · Re: Where is my order?", Name Sari with Sari Wulandari under it, order A-20481).
+  The reader on the corpus and on a test Safari page: `bash Tests/FrontWindowReader/run.sh com.apple.mail` (223 ms read, 17 ms find),
+  `com.apple.Safari` (75 ms, 7 ms), `com.apple.TextEdit` (90 ms, 38 ms).
+- Not done: a WhatsApp window, the macOS prompts and the relaunch with the fill-in kept (the save and restore code exists; the
+  walk through the real prompt was not run), the App Store build's behaviour per SF0 (SF5 not built), the iOS 27 simulator checks.
+
+## Measured against the mock (SF3, SF4)
+
+Mock values from `docs/plans/smart-fill-ins/mocks/spec.json`; built values from the accessibility frames of the running panel
+(`~/Builds/sf0/ax-frames.swift`, points).
+
+| Element | Mock | Built |
+|---|---|---|
+| Suggestion row height | `sug.h` 44 | 44 |
+| Row inset from the panel edge | list inset 8 + `sug.padX` 8 | 8 (row frame x 543, panel x 535) |
+| Line box | `cap.h` 26, `cap.top` 4 | box 288 to 314 (text frame 294, h 14), the list starts at 314: 4 + 26 |
+| Line text size | `cap.font` 11.5 | 11.5 (code, `Style.Cap`) |
+| Question card width | panel 400 minus 2 x pad 10 | 380 |
+| Card top gap | `offer.top` 8 | 8 (card 292, text card ends 284) |
+| Card buttons | `offer.button` 28 | 28 high; Turn On 76.5 wide = label + 2 x 14 |
+| Card pad, radius, icon, type | 14, 14, 30 / 15 / 9, 14 / 13 / 18 / 11.5 | the same, from `Style.Offer` |
+| Return key cap, Tab key cap | `Trailing.keycap` 18 | 18 |
+
+Differences found and left: the card's "Not Now" reads "Not now" because the app already ships that string with a lowercase n
+(the picture and the spec want "Not Now"); the line for copied text reads "From Copied text" (spec has `srcCopied` "Copied text"
+and no line wording for it); the mock's Mail glyph is Mail's icon, the build draws an SF Symbol envelope. The body text weight of
+the card was not compared pixel by pixel.
+
+## Captures
+
+`built/`: `sf3-mail-light|dark`, `sf3-date-light|dark` (date step), `sf3-line-<off|access|recording|reopen|warming|reading|nothing|picture>-light`,
+`sf3-line-access-dark`, `sf4-mail-read-light` (the real reader), `sf4-card-<offer|ax>-<light|dark>`. The tablet size and iPhone
+captures do not exist: no iOS screen was shot.
