@@ -573,7 +573,7 @@ enum CutlingPasteboard {
             UIPasteboard.general.string = plain
         }
         #elseif canImport(AppKit)
-        let pasteboard = NSPasteboard.general
+        let pasteboard = NSPasteboard.cutlingTarget
         pasteboard.clearContents()
         if rich {
             let item = NSPasteboardItem()
@@ -714,6 +714,21 @@ extension RichText {
             }
         }
         return text
+    }
+}
+#endif
+
+#if canImport(AppKit) && os(macOS)
+import AppKit
+
+extension NSPasteboard {
+    /// The pasteboard a pick is written to: the general one, except in a Mac snapshot run, whose picks land on a private
+    /// pasteboard so a capture or film take never replaces what the owner has copied.
+    static var cutlingTarget: NSPasteboard {
+        #if DEBUG
+        if CutlingStore.isMacSnapshotMode { return NSPasteboard(name: NSPasteboard.Name("com.matsuokengo.Cutling.snapshot")) }
+        #endif
+        return .general
     }
 }
 #endif

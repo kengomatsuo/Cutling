@@ -304,7 +304,7 @@ final class MacPickerModel {
                 startFill(cutling, plainOnly: plain)
             }
         case .image:
-            let pb = NSPasteboard.general
+            let pb = NSPasteboard.cutlingTarget
             pb.clearContents()
             if let filename = cutling.imageFilename,
                let image = NSImage(contentsOf: store.imagesDirectory.appendingPathComponent(filename)) {
@@ -698,7 +698,7 @@ final class MacPickerModel {
             try? await Task.sleep(for: .milliseconds(gap))
             let entries = entries
             let selected = selectedID(in: entries).flatMap { id in entries.compactMap { e -> String? in if case .row(let r) = e, r.cutling.id == id { r.cutling.name } else { nil } }.first }
-            log("\(token) | tab=\(tab) search=\"\(searchText)\" selected=\(selected ?? "-") preview=\(previewing != nil) armed=\(clearArmed) copied=\(copied != nil) fill=\(fill.map { "\($0.step + 1)/\($0.fields.count) text=\($0.text)" } ?? "-") clipboard=\(NSPasteboard.general.string(forType: .string) ?? "-") saved=\(store.cutlings.count) history=\(store.historyCutlings.count)")
+            log("\(token) | tab=\(tab) search=\"\(searchText)\" selected=\(selected ?? "-") preview=\(previewing != nil) armed=\(clearArmed) copied=\(copied != nil) fill=\(fill.map { "\($0.step + 1)/\($0.fields.count) text=\($0.text)" } ?? "-") clipboard=\(NSPasteboard.cutlingTarget.string(forType: .string) ?? "-") saved=\(store.cutlings.count) history=\(store.historyCutlings.count)")
         }
     }
 
