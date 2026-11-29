@@ -1,0 +1,51 @@
+//
+//  FillInSuggestionsSettings.swift
+//  Cutling
+//
+//  The iPhone and iPad page of the fill-in switches (v3 picture 06): each one's footer says what off means or the one
+//  constraint, never what on does. The switches are App Group keys the keyboard reads on its next appearance.
+//  Full account: docs/plans/smart-fill-ins/README.md (SF9)
+//
+//  Copyright (c) 2026 Kenneth Johannes Fang. All rights reserved.
+//
+
+#if os(iOS)
+import SwiftUI
+
+struct FillInSuggestionsSettings: View {
+    private static let group = UserDefaults(suiteName: "group.com.matsuokengo.Cutling")
+    @AppStorage(FillInShared.suggestDatesKey, store: group) private var suggestDates = true
+    @AppStorage(FillInShared.lookAutoKey, store: group) private var lookAuto = false
+    @AppStorage(FillInNameModel.enabledKey, store: FillInNameModel.defaults) private var findNames = true
+    @State private var offerShared = FillInShared.enabled
+
+    var body: some View {
+        Form {
+            Section {
+                Toggle("Suggest Dates", isOn: $suggestDates)
+            }
+            Section {
+                Toggle("Look in Copied Text Automatically", isOn: $lookAuto)
+            } footer: {
+                Text("Off: only when you tap Look in Copied Text. Needs Full Access.")
+            }
+            Section {
+                Toggle("Offer Shared Values in the Keyboard", isOn: $offerShared)
+                    .onChange(of: offerShared) { _, on in FillInShared.setEnabled(on) }
+            } footer: {
+                Text("For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.")
+            }
+            if FillInNameModel.available {
+                Section {
+                    Toggle("Find Names with Apple Intelligence", isOn: $findNames)
+                } footer: {
+                    Text("Runs on this iPhone. Nothing is sent to Apple or used to train a model.")
+                }
+            }
+        }
+        .navigationTitle("Fill-In Suggestions")
+        .navigationBarTitleDisplayMode(.inline)
+        .accessibilityIdentifier("fillInSuggestionsSettings")
+    }
+}
+#endif

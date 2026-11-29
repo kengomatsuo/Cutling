@@ -17,7 +17,7 @@ import Vision
 enum WindowPictureReader {
     /// The person's yes to the picture question (set by Turn On, cleared by the Settings switch).
     static let enabledKey = "suggestFromPicture"
-    static var enabled: Bool { UserDefaults.standard.bool(forKey: enabledKey) }
+    static var enabled: Bool { UserDefaults.standard.bool(forKey: enabledKey) && !FillInManaged.blocked }
 
     /// A capture that takes longer than this adds no rows.
     static let deadline: Duration = .seconds(2)
@@ -49,6 +49,9 @@ enum WindowPictureReader {
         }
         var request = RecognizeTextRequest()
         request.recognitionLevel = .accurate
+        request.automaticallyDetectsLanguage = true
+        let supported = request.supportedRecognitionLanguages.map(\.maximalIdentifier)
+        request.recognitionLanguages = FillInFinder.readingLanguages(supported: supported).map { Locale.Language(identifier: $0) }
         let observations = try await request.perform(on: image)
         warm = true
         return observations.compactMap { $0.topCandidates(1).first?.string }

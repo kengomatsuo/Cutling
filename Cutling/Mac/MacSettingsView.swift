@@ -21,10 +21,22 @@ private enum Pane {
     static let title: CGFloat = 13, desc: CGFloat = 11.5, descGap: CGFloat = 2
 }
 
+/// What a pane's content wants to be tall, up to 640 pt: the Settings window animates to it when the tab changes.
+private struct PaneHeightKey: PreferenceKey {
+    static let defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = max(value, nextValue()) }
+}
+
+private extension EnvironmentValues {
+    /// The height the Settings window is showing now, which follows the tab's wish through an animation.
+    @Entry var settingsShownHeight: CGFloat = 400
+}
+
 /// A pane: its cards stacked 12 pt apart, 500 pt wide, as tall as the content up to 640 pt, then it scrolls.
 private struct SettingsPane<Content: View>: View {
     @ViewBuilder var content: Content
-    @State private var height: CGFloat = 400
+    @State private var height: CGFloat = 0
+    @Environment(\.settingsShownHeight) private var shown
 
     var body: some View {
         ScrollView {
@@ -36,7 +48,8 @@ private struct SettingsPane<Content: View>: View {
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
         }
         .scrollBounceBehavior(.basedOnSize)
-        .frame(width: Pane.w, height: min(height, Pane.maxH))
+        .frame(width: Pane.w, height: shown)
+        .preference(key: PaneHeightKey.self, value: min(height, Pane.maxH))
     }
 }
 
@@ -129,6 +142,8 @@ struct MacSettingsView: View {
     }()
     @State private var isTrusted: Bool = PasteService.shared.isTrusted
     @State private var trustTimer: Timer?
+    @State private var shown: CGFloat = 400
+    @State private var didSettle = false
 
     var body: some View {
         tabs
@@ -166,6 +181,14 @@ struct MacSettingsView: View {
             StorageSettingsPane()
                 .tabItem { Label("Storage", systemImage: "internaldrive") }
                 .tag(MacSettingsTab.storage)
+        }
+        .environment(\.settingsShownHeight, shown)
+        // Apple's Settings windows (Safari, Finder, Calendar, Preview) resize to the tab and animate it, the top edge fixed,
+        // over about 150 ms plus 0.4 ms for every point of change; docs/plans/mac-windows/settings-height.md has the traces.
+        .onPreferenceChange(PaneHeightKey.self) { wanted in
+            guard wanted > 0, wanted != shown else { return }
+            if shown == 400 && !didSettle { shown = wanted; didSettle = true; return }
+            withAnimation(.easeInOut(duration: 0.15 + 0.0004 * abs(wanted - shown))) { shown = wanted }
         }
         .onAppear {
             isTrusted = PasteService.shared.isTrusted
@@ -334,7 +357,7 @@ private struct ClipboardSettingsPane: View {
     /// The direct download reads the window too, so its sentence says so; the App Store build's stays true there (README, W8).
     private var accessibilityNote: Text {
         #if DIRECT_BUILD
-        Text("Accessibility lets Cutling paste into the app you were using and, with Suggest from the App in Front on, read that window.")
+        Text("Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window.")
         #else
         Text("Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer.")
         #endif
@@ -360,17 +383,17 @@ private struct ClipboardSettingsPane: View {
 
     private var pictureTitle: LocalizedStringKey {
         #if DIRECT_BUILD
-        "Read Windows That Share No Text"
+        "Use a Screenshot When an App Shares No Text"
         #else
-        "Suggest from a Picture of the Window in Front"
+        "Fill from a Screenshot of the Window"
         #endif
     }
 
     private var pictureNote: Text {
         #if DIRECT_BUILD
-        Text("Takes one picture of that window when you open a fill-in and reads it on this Mac. The picture isn’t saved. Needs Screen & System Audio Recording.")
+        Text("Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording.")
         #else
-        Text("Takes one picture of the window in front when you open a fill-in and reads it on this Mac. The picture isn’t saved or sent. Needs Screen & System Audio Recording.")
+        Text("Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording.")
         #endif
     }
 
@@ -405,7 +428,7 @@ private struct ClipboardSettingsPane: View {
                                 // The system prompt may already have been used; offer the System Settings link as well.
                                 PasteService.shared.openAccessibilitySettings()
                             }
-                            .buttonStyle(MacCapsuleButtonStyle(prominent: true))
+                            .buttonStyle(.borderedProminent)
                         }
                         if isDebugBuild {
                             SettingsRow(desc: Text("Debug build detected. macOS treats each rebuild as a different app, so Accessibility access has to be granted to *this* .app bundle. Click \u{201C}Show Cutling.app in Finder\u{201D}, then drag it into System Settings → Privacy & Security → Accessibility and tick the box. For a permanent setup, run the Release build (⌘R → Product › Scheme › Edit Scheme → Run → Release)."))
@@ -430,41 +453,41 @@ private struct ClipboardSettingsPane: View {
 
             #if DIRECT_BUILD
             SettingsCard {
-                SettingsRow(title: "Suggest from the App in Front",
-                            desc: Text("Reads the window you were in when you open a fill-in. Read on this Mac, not saved or sent.")) {
-                    Toggle("", isOn: $suggestFront).labelsHidden().toggleStyle(.switch)
+                SettingsRow(title: "Fill from Other Windows",
+                            desc: Text("Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent.")) {
+                    Toggle("", isOn: $suggestFront).labelsHidden().toggleStyle(.switch).disabled(FillInManaged.blocked)
                 }
                 if suggestFront && !isTrusted {
-                    SettingsRow(desc: Text("Needs Accessibility access")) {
+                    SettingsRow(desc: Text("Needs permission to read windows")) {
                         Button("Open System Settings") { PasteService.shared.openAccessibilitySettings() }
-                            .buttonStyle(MacCapsuleButtonStyle(prominent: true))
+                            .buttonStyle(.borderedProminent)
                     }
                 }
             }
             SettingsCard {
                 SettingsRow(title: pictureTitle, desc: pictureNote) {
-                    Toggle("", isOn: $suggestPicture).labelsHidden().toggleStyle(.switch)
+                    Toggle("", isOn: $suggestPicture).labelsHidden().toggleStyle(.switch).disabled(FillInManaged.blocked || !suggestFront)
                 }
                 .onChange(of: suggestPicture) { _, on in
                     // Turning it on here is the yes; macOS's own prompt follows at the first read.
                     if on { UserDefaults.standard.set(true, forKey: MacPickerModel.pictureAskedKey) }
                 }
                 if suggestPicture && !WindowPictureReader.allowed {
-                    SettingsRow(desc: Text("Needs Screen Recording access")) {
+                    SettingsRow(desc: Text("Needs permission to see the window")) {
                         Button("Open System Settings") { WindowPictureReader.openSettings() }
-                            .buttonStyle(MacCapsuleButtonStyle(prominent: true))
+                            .buttonStyle(.borderedProminent)
                     }
                 }
             }
             #else
             SettingsCard {
                 SettingsRow(title: pictureTitle, desc: pictureNote) {
-                    Toggle("", isOn: $suggestPicture).labelsHidden().toggleStyle(.switch)
+                    Toggle("", isOn: $suggestPicture).labelsHidden().toggleStyle(.switch).disabled(FillInManaged.blocked)
                 }
                 if suggestPicture && !WindowPictureReader.allowed {
-                    SettingsRow(desc: Text("Needs Screen Recording access")) {
+                    SettingsRow(desc: Text("Needs permission to see the window")) {
                         Button("Open System Settings") { WindowPictureReader.openSettings() }
-                            .buttonStyle(MacCapsuleButtonStyle(prominent: true))
+                            .buttonStyle(.borderedProminent)
                     }
                 }
             }
@@ -480,7 +503,10 @@ private struct ClipboardSettingsPane: View {
 
             SettingsCard {
                 SettingsRow(title: "Never Read", desc: neverNote) {
-                    Button("Add App…") { addNeverReadApp() }.buttonStyle(MacCapsuleButtonStyle(prominent: false))
+                    Button("Add App…") { addNeverReadApp() }
+                }
+                ForEach(FillInNeverRead.managed, id: \.self) { bundleID in
+                    SettingsRow(title: LocalizedStringKey(FillInNeverRead.name(bundleID))) { Image(systemName: "lock.fill").foregroundStyle(.secondary) }
                 }
                 ForEach(neverRead, id: \.self) { bundleID in
                     SettingsRow(title: LocalizedStringKey(FillInNeverRead.name(bundleID))) {
@@ -492,7 +518,7 @@ private struct ClipboardSettingsPane: View {
             }
 
             SettingsCard {
-                SettingsRow(title: "Suggest from Copied Text") {
+                SettingsRow(title: "Fill from Copied Text") {
                     Toggle("", isOn: Binding(get: { suggestCopied }, set: {
                         suggestCopied = $0
                         UserDefaults.standard.set($0, forKey: FillInSuggestSettings.copiedKey)
@@ -591,9 +617,15 @@ private struct StorageSettingsPane: View {
                 SettingsRow(title: "Entries") {
                     HStack(spacing: 10) {
                         value("\(store.historyCutlings.count) / \(CutlingStore.maxHistoryCutlings)")
-                        Button(clearArmed ? "Clear History?" : "Clear History") { clear() }
-                            .buttonStyle(MacCapsuleButtonStyle(prominent: clearArmed, destructive: !clearArmed))
-                            .disabled(store.historyCutlings.isEmpty)
+                        // The first click arms it: the system's red default button asks once more.
+                        Group {
+                            if clearArmed {
+                                Button("Clear History?", role: .destructive) { clear() }.buttonStyle(.borderedProminent).tint(.red)
+                            } else {
+                                Button("Clear History", role: .destructive) { clear() }
+                            }
+                        }
+                        .disabled(store.historyCutlings.isEmpty)
                     }
                 }
             }

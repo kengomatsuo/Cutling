@@ -238,6 +238,9 @@ struct FillInBar: View {
     }
 }
 
+/// The Look in Copied Text key's state for one fill-in.
+enum LookKeyState { case hidden, available, nothing }
+
 /// The grid during a fill-in. Its first key sends the person to their own keyboard to type the blank;
 /// below it, the blank's choices, values used before and Paste. Same surface, radius and press as
 /// Cutling's cards (`KeyStyle`, `KeyboardButtonStyle`).
@@ -247,9 +250,13 @@ struct FillInKeys: View {
     let bundle: Bundle?
     let keyHeight: CGFloat
     let keySpacing: CGFloat
+    var look: LookKeyState = .hidden
+    var looked: [FillInCandidate] = []
+    var shared: [FillInSharedValues.Entry] = []
     let onYourKeyboard: () -> Void
     let onPick: (String) -> Void
     let onPaste: () -> Void
+    var onLook: () -> Void = {}
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     private let green = Color(hex: 0x00be86)
 
@@ -271,13 +278,19 @@ struct FillInKeys: View {
             return out
         }
         // A Date blank offers Today, Tomorrow and In a Week first, as the date each types.
-        let clock = field.valueKind == .date ? Self.clockDates(bundle: bundle) : []
+        let clock = field.valueKind == .date && FillInShared.suggestDates ? Self.clockDates(bundle: bundle) : []
+        let kind = field.valueKind
+        let fromCopied = looked.filter { $0.kind == kind }.map(\.value)
+        let fromShared = shared.filter { $0.kind == kind }.map(\.value)
         var texts: [String] = []
-        for text in [current].compactMap({ $0 }) + clock.map(\.value) + field.options + FillInMemory.recent(for: field) where !texts.contains(text) {
+        for text in [current].compactMap({ $0 }) + fromCopied + fromShared + clock.map(\.value) + field.options + FillInMemory.recent(for: field) where !texts.contains(text) {
             texts.append(text)
         }
-        return texts.prefix(canPaste ? 5 : 6).map { text in
-            Value(text: text, chosen: text == current, mark: clock.contains { $0.value == text } ? "calendar" : nil)
+        // The grid holds six value keys; with the Look key shown it holds three, and Paste is last.
+        let room = look != .hidden ? 3 : (canPaste ? 5 : 6)
+        return texts.prefix(room).map { text in
+            let mark = fromCopied.contains(text) ? "doc.on.clipboard" : fromShared.contains(text) ? "square.and.arrow.up" : clock.contains { $0.value == text } ? "calendar" : nil
+            return Value(text: text, chosen: text == current, mark: mark)
         }
     }
 
@@ -288,6 +301,7 @@ struct FillInKeys: View {
     var body: some View {
         VStack(spacing: keySpacing) {
             yourKeyboardKey
+            if look != .hidden { lookKey }
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: keySpacing), count: 3), spacing: keySpacing) {
                 ForEach(values) { value in
                     key(value.text, mark: value.mark, chosen: value.chosen) { onPick(value.text) }
@@ -299,6 +313,26 @@ struct FillInKeys: View {
             Spacer(minLength: 0)
         }
         .padding(.horizontal, KeyStyle.horizontalPadding)
+    }
+
+    /// Same height, surface, radius, weight and colour as Type with Your Keyboard; after a tap that found nothing it is not tappable.
+    private var lookKey: some View {
+        Button(action: onLook) {
+            HStack(spacing: 8) {
+                Image(systemName: "doc.text.magnifyingglass")
+                    .font(.system(size: KeyStyle.buttonIconSize(for: horizontalSizeClass), weight: .medium))
+                Text(look == .nothing ? "Nothing Found in Copied Text" : "Look in Copied Text", bundle: bundle)
+                    .font(.system(size: KeyStyle.buttonTextSize(for: horizontalSizeClass), weight: .semibold))
+                    .lineLimit(1)
+            }
+            .foregroundStyle(look == .nothing ? Color.secondary : green)
+            .frame(maxWidth: .infinity, minHeight: keyHeight + 8)
+            .background(KeyStyle.keyColor, in: RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous))
+        }
+        .buttonStyle(KeyboardButtonStyle(cornerRadius: KeyStyle.cornerRadius))
+        .disabled(look == .nothing)
+        .accessibilityIdentifier("fillInLook")
     }
 
     private var yourKeyboardKey: some View {

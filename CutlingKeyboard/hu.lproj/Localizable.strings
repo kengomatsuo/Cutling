@@ -40,3 +40,6 @@
 "%lld of %lld free · Unlock to save this" = "%1$lld/%2$lld betelt. Oldd fel, és ez is bekerül.";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "Kitűzöttek";
+
+"Look in Copied Text" = "Keresés a másolt szövegben";
+"Nothing Found in Copied Text" = "Nincs találat a másolt szövegben";

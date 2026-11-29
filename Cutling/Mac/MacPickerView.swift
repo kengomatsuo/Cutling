@@ -213,6 +213,11 @@ struct MacPickerView: View {
             Button("Clear History") { model.choose(.history); model.pressClearHistory() }
                 .disabled(store.historyCutlings.isEmpty)
             Divider()
+            #if DIRECT_BUILD
+            Button("Fill from Other Windows\u{2026}") { model.showSettings() }
+            #else
+            Button("Fill from a Screenshot of the Window\u{2026}") { model.showSettings() }
+            #endif
             Button("Settings\u{2026}") { model.showSettings() }
                 .keyboardShortcut(",", modifiers: .command)
             Button("Help") { model.showHelp() }

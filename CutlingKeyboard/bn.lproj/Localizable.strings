@@ -40,3 +40,6 @@
 "%lld of %lld free · Unlock to save this" = "ফ্রি %lld/%lld পূর্ণ। আনলক করলে এটাও রাখা হবে";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "পিন করা";
+
+"Look in Copied Text" = "কপি করা লেখায় খুঁজুন";
+"Nothing Found in Copied Text" = "কপি করা লেখায় কিছু পাওয়া যায়নি";

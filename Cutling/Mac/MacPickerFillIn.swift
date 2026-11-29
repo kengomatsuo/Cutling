@@ -111,7 +111,8 @@ struct MacPickerFillInBody: View {
             card
             if let line = session.line { MacPickerFillInLine(line: line) { model.openLine($0) } }
             if let card = session.card {
-                MacPickerFillInCard(card: card, onNotNow: { model.cardNotNow(card) }, onPrimary: { model.cardPrimary(card) })
+                MacPickerFillInCard(card: card, onNotNow: { model.cardNotNow(card) }, onPrimary: { model.cardPrimary(card) },
+                                    onSettings: { model.showSettings() })
                 Spacer(minLength: 0)
             } else { choices }
             Spacer(minLength: 0)

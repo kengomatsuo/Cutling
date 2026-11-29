@@ -40,3 +40,6 @@
 "%lld of %lld free · Unlock to save this" = "%lld von %lld · Zum Speichern freischalten";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "Angeheftet";
+
+"Look in Copied Text" = "Im kopierten Text suchen";
+"Nothing Found in Copied Text" = "Nichts im kopierten Text gefunden";

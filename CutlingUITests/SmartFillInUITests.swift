@@ -1,0 +1,202 @@
+//
+//  SmartFillInUITests.swift
+//  CutlingUITests
+//
+//  The smart fill-ins on the iPhone and iPad (docs/plans/smart-fill-ins, SF7 to SF9): the keyboard's dates and Look in
+//  Copied Text, the app's fill-in sheet chips, the Fill-In Suggestions page, and Fill a Cutling from shared text and a
+//  screenshot. Seed: `-FILLIN_TEST -SMARTFILL`. Shots go to $FORMAT_TEST_SHOTS as smart_<tag><name>.png, the tag being
+//  $FILLIN_SHOT_TAG (light, dark, ...). Every state the test passes is a shot; assertions name what the card promises.
+//
+//  Copyright (c) 2026 Kenneth Johannes Fang. All rights reserved.
+//
+
+import XCTest
+
+final class SmartFillInUITests: XCTestCase {
+    private let env = ProcessInfo.processInfo.environment
+    private static let message = "Hi, this is Sari Wulandari. Where is my order A-20481? I need it by 4 December 2026."
+
+    override func setUpWithError() throws { continueAfterFailure = false }
+
+    private func shot(_ name: String) {
+        let data = XCUIScreen.main.screenshot().pngRepresentation
+        let attachment = XCTAttachment(data: data, uniformTypeIdentifier: "public.png")
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+        if let dir = env["FORMAT_TEST_SHOTS"] {
+            try? data.write(to: URL(fileURLWithPath: dir).appendingPathComponent("smart_\(env["FILLIN_SHOT_TAG"] ?? "")\(name).png"))
+        }
+    }
+
+    private func launch(_ extra: [String] = []) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments += ["-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-FILLIN_TEST", "-SMARTFILL", "-hasCompletedSetup", "YES",
+                                "-hasSeenInteractiveTutorial", "YES"] + extra
+        app.launch()
+        return app
+    }
+
+    private func card(_ name: String, in app: XCUIApplication) -> XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "identifier == 'cutlingCard' AND label CONTAINS %@", name)).firstMatch
+    }
+
+    /// Taps an iOS paste prompt if one covers the screen (the keyboard's read of the copied text raises it).
+    private func allowPaste() {
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        for label in ["Allow Paste", "Allow"] {
+            let button = springboard.buttons[label].firstMatch
+            if button.waitForExistence(timeout: 2) { button.tap(); return }
+        }
+    }
+
+    /// SF7: Date blank starts with Today, Tomorrow and In a Week with the calendar mark; Look in Copied Text reads only on its tap.
+    @MainActor
+    func testKeyboardDatesAndLook() throws {
+        let app = XCUIApplication()
+        app.launchArguments += ["-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-FILLIN_TEST", "-SMARTFILL"]
+        app.launch(); app.terminate()
+        addCutlingKeyboardInSettings()
+        app.launch()
+        UIPasteboard.general.string = Self.message
+        let field = openKeyboardTestField(in: app)
+        continueAfterFailure = true
+        switchToCutlingKeyboard(in: app, showing: "Order shipped")
+        continueAfterFailure = false
+        if !cutlingKeyboardIsUp(in: app, showing: "Order shipped") {
+            app.terminate(); app.launch(); _ = openKeyboardTestField(in: app)
+            switchToCutlingKeyboard(in: app, showing: "Order shipped")
+        }
+        func tap(_ label: String) {
+            var frame: CGRect?
+            for _ in 0..<10 { frame = cutlingKeys(in: app)?.first { $0.label == label || $0.label.hasPrefix(label) }?.frame; if frame != nil { break }; usleep(500_000) }
+            XCTAssertNotNil(frame, "No \(label) key (keys: \(cutlingKeys(in: app)?.map(\.label) ?? []))")
+            sleep(2)
+            let f = frame ?? .zero
+            screenPoint(f.midX, f.midY, in: app).tap()
+        }
+        tap("Order shipped")
+        sleep(2)
+        let nameKeys = cutlingKeys(in: app)?.map(\.label) ?? []
+        print("KEYS name step: \(nameKeys)")
+        XCTAssertTrue(nameKeys.contains { $0.hasPrefix("Look in Copied Text") }, "Look key missing with a message copied: \(nameKeys)")
+        shot("kb-1-name")
+        tap("Look in Copied Text")
+        allowPaste()
+        sleep(3)
+        let afterLook = cutlingKeys(in: app)?.map(\.label) ?? []
+        print("KEYS after Look: \(afterLook)")
+        XCTAssertFalse(afterLook.contains { $0.hasPrefix("Look in Copied Text") }, "Look key stays after its tap")
+        XCTAssertTrue(afterLook.contains { $0.contains("Sari") }, "No Sari after Look: \(afterLook)")
+        shot("kb-2-looked")
+        tap("Next")
+        sleep(1)
+        let orderKeys = cutlingKeys(in: app)?.map(\.label) ?? []
+        XCTAssertTrue(orderKeys.contains { $0.contains("A-20481") }, "No order number: \(orderKeys)")
+        shot("kb-3-order")
+        tap("Next")
+        sleep(1)
+        let dateKeys = cutlingKeys(in: app)?.map(\.label) ?? []
+        print("KEYS date step: \(dateKeys)")
+        XCTAssertTrue(dateKeys.contains { $0.contains("Today") }, "No Today: \(dateKeys)")
+        shot("kb-4-date")
+        _ = field
+    }
+
+    /// SF7 neighbour: with nothing copied the Look key is absent.
+    @MainActor
+    func testKeyboardWithNothingCopied() throws {
+        let app = XCUIApplication()
+        app.launchArguments += ["-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-FILLIN_TEST", "-SMARTFILL"]
+        app.launch(); app.terminate()
+        addCutlingKeyboardInSettings()
+        app.launch()
+        UIPasteboard.general.items = []
+        _ = openKeyboardTestField(in: app)
+        continueAfterFailure = true
+        switchToCutlingKeyboard(in: app, showing: "Order shipped")
+        continueAfterFailure = false
+        let frame = cutlingKeys(in: app)?.first { $0.label.hasPrefix("Order shipped") }?.frame ?? .zero
+        sleep(2)
+        screenPoint(frame.midX, frame.midY, in: app).tap()
+        sleep(2)
+        let keys = cutlingKeys(in: app)?.map(\.label) ?? []
+        XCTAssertFalse(keys.contains { $0.hasPrefix("Look in Copied Text") }, "Look key with nothing copied: \(keys)")
+        shot("kb-5-nothing-copied")
+    }
+
+    /// SF9: the app's fill-in sheet lists the clock's dates first on a Date blank.
+    @MainActor
+    func testAppSheetChips() throws {
+        let app = launch()
+        let order = card("Order shipped", in: app)
+        XCTAssertTrue(order.waitForExistence(timeout: 30), "No Order shipped card")
+        order.press(forDuration: 1.2)
+        let copy = app.buttons["Copy"].firstMatch
+        XCTAssertTrue(copy.waitForExistence(timeout: 5), "No Copy in the card's menu")
+        copy.tap()
+        let fields = app.textFields.matching(identifier: "fillInField")
+        XCTAssertTrue(fields.firstMatch.waitForExistence(timeout: 10), "No fill-in sheet")
+        shot("app-1-sheet")
+        let date = fields.element(boundBy: 2)
+        XCTAssertTrue(date.exists, "No third blank")
+        date.tap()
+        sleep(1)
+        shot("app-2-date")
+        let today = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Today'")).firstMatch
+        XCTAssertTrue(today.exists, "No Today chip on the Date blank")
+        today.tap()
+        sleep(1)
+        shot("app-3-filled")
+    }
+
+    /// SF9: the Settings page holds the four switches; Look in Copied Text Automatically and Offer Shared Values start off.
+    @MainActor
+    func testSettingsPage() throws {
+        let app = launch()
+        XCTAssertTrue(card("Order shipped", in: app).waitForExistence(timeout: 30))
+        app.buttons["keyboardToolbarButton"].firstMatch.tap()
+        let link = app.buttons["fillInSuggestionsLink"].firstMatch
+        if !link.waitForExistence(timeout: 5) { app.swipeUp() }
+        XCTAssertTrue(link.waitForExistence(timeout: 5), "No Fill-In Suggestions row")
+        shot("set-1-keyboard-page")
+        link.tap()
+        XCTAssertTrue(app.switches["Suggest Dates"].firstMatch.waitForExistence(timeout: 5), "No Suggest Dates switch")
+        XCTAssertEqual(app.switches["Suggest Dates"].firstMatch.value as? String, "1")
+        XCTAssertEqual(app.switches["Look in Copied Text Automatically"].firstMatch.value as? String, "0")
+        XCTAssertEqual(app.switches["Offer Shared Values in the Keyboard"].firstMatch.value as? String, "0")
+        shot("set-2-page")
+    }
+
+    /// SF8: share a cutling's text to Fill a Cutling; with a name, order and date in it, the sheet shows chips and the fill.
+    @MainActor
+    func testFillACutlingFromText() throws {
+        let app = launch()
+        XCTAssertTrue(card("Message", in: app).waitForExistence(timeout: 30))
+        openFillACutling(from: "Message", in: app, shotName: "share-text")
+    }
+
+    /// SF8: share a screenshot of the chat.
+    @MainActor
+    func testFillACutlingFromScreenshot() throws {
+        let app = launch()
+        XCTAssertTrue(card("Chat", in: app).waitForExistence(timeout: 30))
+        openFillACutling(from: "Chat", in: app, shotName: "share-screenshot")
+    }
+
+    @MainActor
+    private func openFillACutling(from name: String, in app: XCUIApplication, shotName: String) {
+        card(name, in: app).press(forDuration: 1.2)
+        let share = app.buttons["Share"].firstMatch
+        XCTAssertTrue(share.waitForExistence(timeout: 5), "No Share in the card's menu")
+        share.tap()
+        sleep(3)
+        shot("\(shotName)-0-sheet")
+        let action = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Fill a Cutling'")).firstMatch
+        if !action.waitForExistence(timeout: 5) { app.swipeUp(); sleep(1) }
+        XCTAssertTrue(action.waitForExistence(timeout: 5), "No Fill a Cutling in the share sheet")
+        action.tap()
+        sleep(6)
+        shot("\(shotName)-1-fill")
+    }
+}

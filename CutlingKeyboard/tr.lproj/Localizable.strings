@@ -40,3 +40,6 @@
 "%lld of %lld free · Unlock to save this" = "%lld/%lld dolu · Kilidi açın, bu da saklansın";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "Sabitlenenler";
+
+"Look in Copied Text" = "Kopyalanan Metne Bak";
+"Nothing Found in Copied Text" = "Kopyalanan Metinde Bir Şey Bulunamadı";

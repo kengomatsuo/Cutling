@@ -40,3 +40,6 @@
 "%lld of %lld free · Unlock to save this" = "ఉచిత చోటు %1$lld/%2$lld నిండింది, అన్‌లాక్ చేసి ఇదీ దాచుకోండి";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "పిన్ చేసినవి";
+
+"Look in Copied Text" = "కాపీ చేసిన వచనంలో వెతకండి";
+"Nothing Found in Copied Text" = "కాపీ చేసిన వచనంలో ఏమీ దొరకలేదు";

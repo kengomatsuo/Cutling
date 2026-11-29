@@ -27,6 +27,8 @@ struct FillInForm: View {
     let onCancel: () -> Void
 
     @State private var values: [String: String] = [:]
+    /// Blanks whose value came from a suggestion (the clock's dates, values Fill a Cutling shared): never remembered as recent values.
+    @State private var suggested: Set<String> = []
     @FocusState private var focused: String?
 
     private var fields: [Placeholders.Field] { cutling.fillInFields }
@@ -107,7 +109,7 @@ struct FillInForm: View {
 
     @ViewBuilder
     private func fieldEditor(_ field: Placeholders.Field) -> some View {
-        let binding = Binding(get: { values[field.key] ?? "" }, set: { values[field.key] = $0 })
+        let binding = Binding(get: { values[field.key] ?? "" }, set: { values[field.key] = $0; suggested.remove(field.key) })
         TextField(field.label, text: binding)
             .focused($focused, equals: field.key)
             .onSubmit { advance(from: field) }
@@ -115,18 +117,22 @@ struct FillInForm: View {
             .textFieldStyle(.roundedBorder)
             #endif
             .accessibilityIdentifier("fillInField")
-        let choices = FillInMemory.choices(for: field)
+        let marks = suggestionMarks(for: field)
+        let choices = Array(marks.keys.sorted { marks[$0]!.order < marks[$1]!.order }) + FillInMemory.choices(for: field).filter { marks[$0] == nil }
         if !choices.isEmpty {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 6) {
                     ForEach(choices, id: \.self) { choice in
                         Button {
                             values[field.key] = choice
+                            if marks[choice] != nil { suggested.insert(field.key) } else { suggested.remove(field.key) }
                             advance(from: field)
                         } label: {
                             let chosen = values[field.key] == choice
-                            Text(choice)
-                                .lineLimit(1)
+                            HStack(spacing: 4) {
+                                if let mark = marks[choice]?.symbol { Image(systemName: mark).font(.footnote) }
+                                Text(choice).lineLimit(1)
+                            }
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 4)
                                 // Black on Cutling's green reads at about 8:1; white on it fell short of 4.5:1 in Apple's audit.
@@ -141,8 +147,26 @@ struct FillInForm: View {
         }
     }
 
+    /// Suggestions in front of the recent values: the clock's dates for a Date blank, then what Fill a Cutling shared in the last 10 minutes.
+    /// The value maps to its mark and its place in the row.
+    private func suggestionMarks(for field: Placeholders.Field) -> [String: (symbol: String, order: Int)] {
+        guard field.options.count < 2, let kind = field.valueKind else { return [:] }
+        var out: [String: (symbol: String, order: Int)] = [:]
+        #if canImport(UIKit)
+        for entry in FillInShared.read() ?? [] where entry.kind == kind { out[entry.value] = ("square.and.arrow.up", out.count) }
+        #endif
+        if kind == .date, FillInShared.suggestDates {
+            for row in FillInSuggestions.clockDates(now: FillInClock.now, locale: .autoupdatingCurrent, timeZone: .autoupdatingCurrent) where out[row.value] == nil {
+                out[row.value] = ("calendar", out.count)
+            }
+        }
+        return out
+    }
+
     private func start() {
         values.merge(initialValues) { current, _ in current }
+        // Values handed in by Fill a Cutling were found, not typed.
+        suggested.formUnion(initialValues.keys)
         // A choice field starts on its first option, so Return alone takes it.
         for field in fields where values[field.key] == nil {
             if field.options.count > 1 { values[field.key] = field.options[0] }
@@ -165,7 +189,7 @@ struct FillInForm: View {
         for field in fields where (out[field.key] ?? "").isEmpty {
             out[field.key] = field.options.first ?? ""
         }
-        FillInMemory.remember(out)
+        FillInMemory.remember(out.filter { !suggested.contains($0.key) })
         onDone(out)
     }
 }

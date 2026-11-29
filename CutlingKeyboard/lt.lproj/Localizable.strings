@@ -40,3 +40,6 @@
 "%lld of %lld free · Unlock to save this" = "Panaudota %1$lld iš %2$lld. Atrakinti ir išsaugoti";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "Prisegtieji";
+
+"Look in Copied Text" = "Ieškoti nukopijuotame tekste";
+"Nothing Found in Copied Text" = "Nukopijuotame tekste nieko nerasta";

@@ -40,3 +40,6 @@
 "%lld of %lld free · Unlock to save this" = "ฟรีครบ %lld จาก %lld แตะปลดล็อกเพื่อเก็บไว้";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "ที่ปักหมุด";
+
+"Look in Copied Text" = "ค้นหาในข้อความที่คัดลอก";
+"Nothing Found in Copied Text" = "ไม่พบอะไรในข้อความที่คัดลอก";

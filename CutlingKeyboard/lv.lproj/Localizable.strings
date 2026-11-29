@@ -39,3 +39,6 @@
 "%lld of %lld free · Unlock to save this" = "Aizņemtas %1$lld no %2$lld. Atbloķēt un saglabāt";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "Piespraustie";
+
+"Look in Copied Text" = "Meklēt nokopētajā tekstā";
+"Nothing Found in Copied Text" = "Nokopētajā tekstā nekas nav atrasts";

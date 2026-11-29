@@ -29,7 +29,7 @@ enum FillInLine: Equatable {
 
     var link: (title: String, action: Link)? {
         switch self {
-        case .off: (String(localized: "Settings…"), .settings)
+        case .off, .from, .fromPicture, .nothingFound: (String(localized: "Cutling Settings…"), .settings)
         case .needsAccessibility: (String(localized: "Open System Settings"), .accessibility)
         case .needsRecording: (String(localized: "Open System Settings"), .screenRecording)
         case .reopen: (String(localized: "Reopen"), .reopen)
@@ -52,13 +52,13 @@ enum FillInLine: Equatable {
     var text: AttributedString {
         let (words, app): (String, String?) = switch self {
         case .from(let app, let detail, _): (String(localized: "From \(app)") + (detail.map { " · \($0)" } ?? ""), app)
-        case .fromPicture(let app): (String(localized: "From a picture of \(app)"), app)
+        case .fromPicture(let app): (String(localized: "Read from a screenshot of \(app)"), app)
         case .nothingFound(let app): (String(localized: "Nothing found in \(app)"), app)
-        case .off: (String(localized: "Suggestions are off"), nil)
-        case .needsAccessibility: (String(localized: "Needs Accessibility access"), nil)
-        case .needsRecording: (String(localized: "Needs Screen Recording access"), nil)
+        case .off: (String(localized: "Filling from other windows is off"), nil)
+        case .needsAccessibility: (String(localized: "Needs permission to read windows"), nil)
+        case .needsRecording: (String(localized: "Needs permission to see the window"), nil)
         case .reopen: (String(localized: "On after Cutling reopens"), nil)
-        case .warming: (String(localized: "Getting ready to read pictures, about 2 minutes"), nil)
+        case .warming: (String(localized: "Getting Apple’s text reader ready, about 2 minutes"), nil)
         case .reading(let app): (String(localized: "Reading \(app)…"), app)
         }
         var out = AttributedString(words)
@@ -236,6 +236,14 @@ extension MacPickerModel {
     }
 }
 
+/// A managed preference lets an administrator switch reading other windows off for a Mac: when `BlockFillFromOtherWindows` is forced
+/// true (a configuration profile), no window is read or pictured, no question is asked and the Settings switches are off and disabled.
+/// Without it the default is already off until the person says yes.
+enum FillInManaged {
+    static let key = "BlockFillFromOtherWindows"
+    static var blocked: Bool { UserDefaults.standard.objectIsForced(forKey: key) && UserDefaults.standard.bool(forKey: key) }
+}
+
 /// The app that was in front, noted when the shortcut was pressed. Nothing of its window is read until a fill-in opens.
 struct FrontTarget: Equatable, Sendable {
     let pid: pid_t
@@ -252,7 +260,13 @@ enum FillInNeverRead {
         get { UserDefaults.standard.stringArray(forKey: key) ?? defaults }
         set { UserDefaults.standard.set(newValue, forKey: key) }
     }
-    static func contains(_ bundleID: String) -> Bool { list.contains(bundleID) }
+    /// Bundle IDs an administrator forces through a configuration profile (`NeverReadBundleIDs`, an array of strings): always on the list,
+    /// shown locked in Settings, and not removable by the person.
+    static let managedKey = "NeverReadBundleIDs"
+    static var managed: [String] {
+        UserDefaults.standard.objectIsForced(forKey: managedKey) ? (UserDefaults.standard.stringArray(forKey: managedKey) ?? []) : []
+    }
+    static func contains(_ bundleID: String) -> Bool { list.contains(bundleID) || managed.contains(bundleID) }
 
     /// The app's name for the Settings row; the bundle ID when the app is not installed.
     static func name(_ bundleID: String) -> String {
@@ -297,6 +311,7 @@ struct MacPickerFillInCard: View {
     let card: FillInCard
     let onNotNow: () -> Void
     let onPrimary: () -> Void
+    let onSettings: () -> Void
 
     private var symbol: String {
         switch card {
@@ -323,11 +338,11 @@ struct MacPickerFillInCard: View {
     @ViewBuilder private var title: some View {
         switch card {
         #if DIRECT_BUILD
-        case .offer: Text("Fill blanks from the app in front?")
+        case .offer: Text("Fill this reply from your other window?")
         case .accessibilityNext: Text("Next, macOS will ask you")
         #endif
-        case .pictureOffer(let app): Text("Read \(app) from a picture?")
-        case .storeOffer: Text("Fill blanks from the window in front?")
+        case .pictureOffer(let app): Text("Read \(app) from a screenshot?")
+        case .storeOffer: Text("Fill this reply from your other window?")
         case .recordingNext: Text("Next, macOS will ask you")
         }
     }
@@ -336,28 +351,41 @@ struct MacPickerFillInCard: View {
         switch card {
         #if DIRECT_BUILD
         case .offer:
-            Text("When you open a fill-in, Cutling can read the window you were in and fill the names, dates and numbers it finds. It is read **on this Mac**. What it reads isn’t saved or sent.")
+            Text("When you open a reply with blanks to fill, Cutling reads the words in the window you were typing in, **on this Mac**, and puts in the names, dates and numbers it finds. Nothing it reads is saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows.")
         case .accessibilityNext:
-            Text("It will say Cutling wants to control this computer. Cutling uses that only to read the window in front and to paste. Turn Cutling on in the list.")
+            Text("macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility.")
         #endif
         case .pictureOffer(let app):
-            Text("\(app) shares no text with other apps. Cutling can take one picture of its window when you open a fill-in, read it **on this Mac**, and list what it finds. The picture isn’t saved or sent.")
+            Text("\(app) doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows.")
         case .storeOffer:
-            Text("When you open a fill-in, Cutling can take one picture of the window you were in, read it **on this Mac**, and list the names, dates and numbers it finds. The picture isn’t saved or sent.")
+            Text("When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window.")
         case .recordingNext:
-            Text("It calls this Screen & System Audio Recording and warns about your whole screen. Cutling takes one picture, of the window you were in, and no sound. macOS will ask to reopen Cutling, and may ask again each month.")
+            Text("macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready.")
         }
     }
 
+    /// The exception each question owes, and the way to the list it names.
     @ViewBuilder private var foot: some View {
         switch card {
         #if DIRECT_BUILD
-        case .offer:
-            Label("Fields marked as passwords are never read.", systemImage: "lock.fill")
+        case .offer: footRow("Fields marked as passwords are never read.")
+        case .pictureOffer: footRow("When Cutling can see a password field has the cursor, it takes no screenshot. Apps on your Never Read list are never captured.")
+        #else
+        case .pictureOffer: EmptyView()
         #endif
-        case .pictureOffer, .storeOffer:
-            Label("Apps on your Never Read list are never pictured.", systemImage: "lock.fill")
+        case .storeOffer: footRow("Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured.")
         default: EmptyView()
+        }
+    }
+
+    private func footRow(_ text: LocalizedStringKey) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: Style.Cap.gap) {
+            Label(text, systemImage: "lock.fill").labelStyle(.titleAndIcon)
+            Spacer(minLength: 0)
+            Button("Never Read…", action: onSettings)
+                .buttonStyle(.plain)
+                .foregroundStyle(Style.Palette.accentText)
+                .fixedSize()
         }
     }
 
@@ -378,7 +406,6 @@ struct MacPickerFillInCard: View {
             foot
                 .font(.system(size: Style.Offer.foot))
                 .foregroundStyle(Style.Palette.secondary)
-                .labelStyle(.titleAndIcon)
             HStack(spacing: Style.Offer.buttonGap) {
                 Spacer(minLength: 0)
                 if asksQuestion {
@@ -462,7 +489,7 @@ extension MacPickerModel {
 
     /// The App Store build's only route, and the direct build's for an app that shared no text: one picture, listed never filled.
     func beginPictureReading(_ target: FrontTarget, afterNoText: Bool) {
-        guard !FillInNeverRead.contains(target.bundleID) else { return }
+        guard !FillInNeverRead.contains(target.bundleID), !FillInManaged.blocked else { return }
         if !UserDefaults.standard.bool(forKey: Self.pictureAskedKey) {
             #if DIRECT_BUILD
             update { $0.card = .pictureOffer(app: target.name) }
@@ -479,6 +506,10 @@ extension MacPickerModel {
     func readPicture(_ target: FrontTarget) {
         guard let id = fill?.cutling.id else { return }
         guard WindowPictureReader.allowed else { update { $0.line = .needsRecording }; return }
+        #if DIRECT_BUILD
+        // Where Accessibility can see it, a password field with the cursor stops the capture. The sandboxed build cannot tell.
+        if FrontWindowReader.passwordFieldFocused(pid: target.pid) { update { $0.line = nil }; return }
+        #endif
         update { $0.line = WindowPictureReader.warm ? .reading(app: target.name) : .warming }
         Task { @MainActor in
             do {
@@ -534,7 +565,7 @@ extension MacPickerModel {
 extension MacPickerModel {
     /// A fill-in opened on a cutling with a blank of a known kind, in the direct download: ask once, then read the window.
     func beginFrontReading() {
-        guard let target = frontTarget, !FillInNeverRead.contains(target.bundleID), fill?.isSmart == true else { return }
+        guard let target = frontTarget, !FillInNeverRead.contains(target.bundleID), !FillInManaged.blocked, fill?.isSmart == true else { return }
         if !UserDefaults.standard.bool(forKey: Self.askedKey) {
             update { $0.card = .offer }
         } else if FrontWindowReader.enabled {
@@ -545,9 +576,20 @@ extension MacPickerModel {
     func readFront(_ target: FrontTarget) {
         guard AXIsProcessTrusted() else { update { $0.line = .needsAccessibility }; return }
         guard let id = fill?.cutling.id else { return }
+        // Chrome and apps built like Slack build their accessibility tree only once asked: the first read can take about 3 s, so the line
+        // says Reading and the rows arrive late, as rows.
+        let slow = FrontWindowReader.buildsTreeOnRequest(pid: target.pid)
+        if slow { update { $0.line = .reading(app: target.name) } }
         Task { @MainActor in
-            let read = await Task.detached(priority: .userInitiated) { FrontWindowReader.read(target) }.value
-            guard fill?.cutling.id == id, let read else { return }
+            var read = await Task.detached(priority: .userInitiated) { FrontWindowReader.read(target) }.value
+            var tries = 0
+            while slow, let r = read, r.text.isEmpty, r.recipients.isEmpty, r.selection == nil, tries < 6, fill?.cutling.id == id {
+                try? await Task.sleep(for: .milliseconds(500))
+                read = await Task.detached(priority: .userInitiated) { FrontWindowReader.read(target) }.value
+                tries += 1
+            }
+            guard fill?.cutling.id == id else { return }
+            guard let read else { if slow { update { $0.line = nil } }; return }
             var candidates: [FillInCandidate] = []
             let glyph = FrontWindowReader.glyph(target.bundleID)
             let own = FillInFinder.own(fromCutlingTexts: CutlingStore.shared.cutlings.filter { $0.kind == .text && $0.plainValue.count < 200 }.map(\.plainValue))
@@ -562,7 +604,6 @@ extension MacPickerModel {
             candidates += await FillInFinder.find(in: read.text, route: .text, own: own).map { var c = $0; c.glyph = glyph; return c }
             // An app that shared no text at all is read from a picture, if the person allows it.
             if read.text.isEmpty, read.recipients.isEmpty, read.selection == nil {
-                if read.askedForTree { try? await Task.sleep(for: .seconds(1.5)) }
                 beginPictureReading(target, afterNoText: true)
                 return
             }

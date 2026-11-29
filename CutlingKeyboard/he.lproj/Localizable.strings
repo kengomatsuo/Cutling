@@ -40,3 +40,6 @@
 "%lld of %lld free · Unlock to save this" = "%lld מתוך %lld חינמיים. הקישו לשדרוג וזה יישמר";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "מוצמדים";
+
+"Look in Copied Text" = "חיפוש בטקסט שהועתק";
+"Nothing Found in Copied Text" = "לא נמצא דבר בטקסט שהועתק";

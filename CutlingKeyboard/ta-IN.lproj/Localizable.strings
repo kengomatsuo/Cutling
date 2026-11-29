@@ -40,3 +40,6 @@
 "%lld of %lld free · Unlock to save this" = "%2$lld இலவச இடங்களில் %1$lld நிறைந்தன. அன்லாக் செய்தால் சேமிக்கப்படும்";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "பின் செய்யப்பட்டவை";
+
+"Look in Copied Text" = "நகலெடுத்த உரையில் தேடு";
+"Nothing Found in Copied Text" = "நகலெடுத்த உரையில் எதுவும் கிடைக்கவில்லை";

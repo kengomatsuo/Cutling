@@ -40,3 +40,6 @@
 "%lld of %lld free · Unlock to save this" = "Gratis: %lld di %lld. Sblocca per salvarlo";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "Fissati";
+
+"Look in Copied Text" = "Cerca nel testo copiato";
+"Nothing Found in Copied Text" = "Nulla trovato nel testo copiato";

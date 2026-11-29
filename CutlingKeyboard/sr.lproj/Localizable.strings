@@ -39,3 +39,6 @@
 "%lld of %lld free · Unlock to save this" = "Заузето %1$lld од %2$lld. Откључајте да се сачува";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "Закачено";
+
+"Look in Copied Text" = "Потражи у копираном тексту";
+"Nothing Found in Copied Text" = "Ништа није пронађено у копираном тексту";

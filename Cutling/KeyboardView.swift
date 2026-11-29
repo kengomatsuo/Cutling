@@ -179,6 +179,15 @@ struct KeyboardView: View {
 
                 #if os(iOS)
                 Section {
+                    NavigationLink {
+                        FillInSuggestionsSettings()
+                    } label: {
+                        Label("Fill-In Suggestions", systemImage: "text.badge.plus")
+                    }
+                    .accessibilityIdentifier("fillInSuggestionsLink")
+                }
+
+                Section {
                     Button {
                         store.importTextReplacements()
                         refreshTextReplacements()

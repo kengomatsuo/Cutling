@@ -40,3 +40,6 @@
 "%lld of %lld free · Unlock to save this" = "%lld من %lld. احفظه بالنسخة الكاملة";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "المثبّتة";
+
+"Look in Copied Text" = "البحث في النص المنسوخ";
+"Nothing Found in Copied Text" = "لا شيء في النص المنسوخ";

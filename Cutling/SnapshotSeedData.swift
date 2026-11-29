@@ -364,7 +364,36 @@ extension CutlingStore {
         group?.removeObject(forKey: "keyboardFillSession")
         // `-FILLIN_OFF` leaves the switch off, to check that shipped builds type braces as written.
         group?.set(ProcessInfo.processInfo.arguments.contains("-FILLIN_OFF"), forKey: FillIns.offKey)
+        #if os(iOS)
+        // `-SMARTFILL` adds the smart fill-in story (docs/plans/smart-fill-ins/mocks/spec.json "seed"): a reply with a name, an order
+        // number and a date, and a screenshot of the customer's chat to share.
+        if ProcessInfo.processInfo.arguments.contains("-SMARTFILL") {
+            let id = UUID()
+            cutlings.insert(Cutling(name: "Order shipped", value: "Hi {\u{2060}Name}, order {\u{2060}Order number} ships on {\u{2060}Date}. Thanks!", icon: "shippingbox.fill", sortOrder: 0, color: "blue"), at: 0)
+            cutlings.append(Cutling(name: "Message", value: "Hi, this is Sari Wulandari. Where is my order A-20481? I need it by 4 December 2026.", icon: "text.bubble", sortOrder: 0))
+            if let filename = Self.chatScreenshot().flatMap({ saveImageData($0, for: id) }) {
+                cutlings.append(Cutling(id: id, name: "Chat", value: "", icon: "photo", kind: .image, imageFilename: filename, sortOrder: cutlings.count))
+            }
+            for index in cutlings.indices { cutlings[index].sortOrder = index }
+            save()
+        }
+        #endif
     }
+
+    #if os(iOS)
+    /// A made-up chat with one customer, drawn as a screenshot of 1170 x 1500 pixels.
+    static func chatScreenshot() -> Data? {
+        let size = CGSize(width: 390, height: 500)
+        let format = UIGraphicsImageRendererFormat(); format.scale = 3
+        return UIGraphicsImageRenderer(size: size, format: format).pngData { context in
+            UIColor.systemBackground.setFill(); context.fill(CGRect(origin: .zero, size: size))
+            let lines = ["Sari Wulandari", "Hi, where is my order A-20481?", "I need it by 4 December 2026.", "Thank you, Sari"]
+            for (index, line) in lines.enumerated() {
+                line.draw(at: CGPoint(x: 20, y: 40 + CGFloat(index) * 60), withAttributes: [.font: UIFont.systemFont(ofSize: 22), .foregroundColor: UIColor.label])
+            }
+        }
+    }
+    #endif
 
     /// A promo take's seed, in the language its viewer reads: `-PROMO_LANG id|en|ja`.
     /// `-PROMO_WITHOUT_BANK` leaves the bank card out and keeps the grid short, for the take that saves it.

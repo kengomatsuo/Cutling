@@ -729,8 +729,16 @@ final class MacPickerModel {
                 continue
             }
             if token.hasPrefix("type:") {
+                // A snapshot run never makes the panel key (the owner's focus stays where it is), so a typed key event
+                // reaches no field: each letter goes into the field the way typing puts it there, the blank's when a
+                // fill-in is open (replacing a suggestion, as the first key does), else the search.
                 for ch in token.dropFirst(5) {
-                    send(letters[ch] ?? 0, String(ch), [])
+                    if let session = fill {
+                        let typed = session.suggested.contains(session.field.key) ? "" : (session.values[session.field.key] ?? "")
+                        setFillText(typed + String(ch))
+                    } else {
+                        searchText.append(ch)
+                    }
                     if pace > 0 { try? await Task.sleep(for: .milliseconds(pace)) }
                 }
             } else {

@@ -40,3 +40,6 @@
 "%lld of %lld free · Unlock to save this" = "無料 %lld/%lld 個。アンロックして保存";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "ピン留め";
+
+"Look in Copied Text" = "コピーしたテキストを調べる";
+"Nothing Found in Copied Text" = "コピーしたテキストには見つかりませんでした";

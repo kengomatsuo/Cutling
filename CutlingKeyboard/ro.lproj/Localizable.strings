@@ -40,3 +40,6 @@
 "%lld of %lld free · Unlock to save this" = "%lld din %lld gratis. Deblochează și-l salvezi";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "Fixate";
+
+"Look in Copied Text" = "Caută în textul copiat";
+"Nothing Found in Copied Text" = "Nimic găsit în textul copiat";

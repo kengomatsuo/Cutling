@@ -19,7 +19,15 @@ import FoundationModels
 enum FillInNameModel {
     /// The Settings switch: on, and shown only where the model is available.
     static let enabledKey = "findNamesWithModel"
-    static var enabled: Bool { UserDefaults.standard.object(forKey: enabledKey) as? Bool ?? true }
+    /// Where the switch lives: the App Group on iPhone and iPad, so the Fill a Cutling extension reads what Settings set; this Mac's own defaults on the Mac.
+    static var defaults: UserDefaults {
+        #if os(iOS)
+        UserDefaults(suiteName: "group.com.matsuokengo.Cutling") ?? .standard
+        #else
+        .standard
+        #endif
+    }
+    static var enabled: Bool { defaults.object(forKey: enabledKey) as? Bool ?? true }
 
     /// A request is given up after this long.
     static let giveUp: Duration = .seconds(8)

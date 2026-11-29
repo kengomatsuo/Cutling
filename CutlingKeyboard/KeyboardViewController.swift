@@ -64,6 +64,11 @@ final class KeyboardState: ObservableObject {
     @Published var wordBeforeCursor: String = ""
     /// A cutling with fill-ins waiting at a blank.
     @Published var fill: FillSession?
+    /// The Look in Copied Text key for this fill-in: absent, ready, or tapped and nothing found.
+    @Published var look: LookKeyState = .hidden
+    /// Values Look in Copied Text found, and values Fill a Cutling shared in the last 10 minutes.
+    @Published var lookedValues: [FillInCandidate] = []
+    @Published var sharedValues: [FillInSharedValues.Entry] = []
     /// The cutling whose text was just typed, for the Inserted mark on its key.
     @Published var applied: UUID?
     /// The free limit stopped a clip: the suggestion bar shows the hand-off to the app's unlock sheet until the
@@ -492,6 +497,7 @@ class KeyboardViewController: UIInputViewController {
                 onUseCutling: { inputVC.use($0, replacingCount: $1, smartSpacing: $2) },
                 onFillPick: { inputVC.fillPick($0) },
                 onFillPaste: { inputVC.fillPaste() },
+                onFillLook: { inputVC.fillLook() },
                 onFillNext: { inputVC.fillNext() },
                 onFillTypeOnOwnKeyboard: { inputVC.fillTypeOnOwnKeyboard() },
                 onFillCancel: { inputVC.fillCancel() },
@@ -661,6 +667,48 @@ class KeyboardViewController: UIInputViewController {
             }
         }
         show(session)
+        beginSuggesting(session)
+    }
+
+    /// What is on offer for this fill-in without reading anything the person copied: values Fill a Cutling shared in the last 10 minutes,
+    /// and whether the Look in Copied Text key shows. Only `hasStrings` and `detectPatterns` look at the pasteboard here: neither exposes
+    /// the text and neither shows iOS's paste notice; the text is read on the tap (`fillLook`).
+    private func beginSuggesting(_ session: FillSession) {
+        keyboardState.lookedValues = []
+        keyboardState.look = .hidden
+        keyboardState.sharedValues = FillInShared.read() ?? []
+        guard hasFullAccess, session.fields.contains(where: { $0.valueKind != nil }), UIPasteboard.general.hasStrings else { return }
+        Task { @MainActor in
+            let patterns: Set<UIPasteboard.DetectionPattern> = [.number]
+            let matched: Set<UIPasteboard.DetectionPattern> = await withCheckedContinuation { continuation in
+                UIPasteboard.general.detectPatterns(for: patterns) { result in continuation.resume(returning: (try? result.get()) ?? []) }
+            }
+            let wantsName = session.fields.contains { $0.valueKind == .name }
+            if keyboardState.fill?.cutlingID == session.cutlingID, !matched.isEmpty || wantsName {
+                keyboardState.look = .available
+                if FillInShared.lookAuto { fillLook() }
+            }
+        }
+    }
+
+    /// Look in Copied Text: the one place the copied text is read, once, on the person's tap. Values found come first with a clipboard mark;
+    /// the sure ones fill their blanks. Nothing found turns the key into Nothing Found in Copied Text for this fill-in. No setting changes.
+    fileprivate func fillLook() {
+        guard var session = keyboardState.fill, let text = UIPasteboard.general.string, !text.isEmpty else { keyboardState.look = .nothing; return }
+        Task { @MainActor in
+            let found = await FillInFinder.find(in: text, route: .copied)
+            guard keyboardState.fill?.cutlingID == session.cutlingID else { return }
+            guard !found.isEmpty else { keyboardState.look = .nothing; return }
+            keyboardState.lookedValues = found
+            var suggested = session.suggested ?? []
+            for (key, value) in FillInFinder.fill(session.fields, with: found) where (session.values[key] ?? "").isEmpty {
+                session.values[key] = value
+                suggested.insert(key)
+            }
+            session.suggested = suggested
+            keyboardState.look = .hidden
+            show(session)
+        }
     }
 
     /// The cutling's text with these values, and how many characters follow `{cursor}`.
@@ -711,7 +759,8 @@ class KeyboardViewController: UIInputViewController {
         guard var session = keyboardState.fill, let field = session.field else { return }
         session.values[field.key] = value
         // The clock's dates are suggestions: used, not remembered. Anything else the person picked or typed is theirs.
-        let isSuggestion = field.valueKind == .date && FillInKeys.clockDates(bundle: nil).contains { $0.value == value }
+        let isSuggestion = (field.valueKind == .date && FillInKeys.clockDates(bundle: nil).contains { $0.value == value })
+            || keyboardState.lookedValues.contains { $0.value == value } || keyboardState.sharedValues.contains { $0.value == value }
         var suggested = session.suggested ?? []
         if isSuggestion { suggested.insert(field.key) } else { suggested.remove(field.key) }
         session.suggested = suggested
@@ -1149,6 +1198,7 @@ struct KeyboardView: View {
     let onUseCutling: (Cutling, Int, Bool) -> Void
     let onFillPick: (String) -> Void
     let onFillPaste: () -> Void
+    let onFillLook: () -> Void
     let onFillNext: () -> Void
     let onFillTypeOnOwnKeyboard: () -> Void
     let onFillCancel: () -> Void
@@ -1211,7 +1261,8 @@ struct KeyboardView: View {
                 // The fill-in screen replaces the grid at once, as Apple's keyboard swaps layouts.
                 if let session = state.fill, session.field != nil {
                     FillInKeys(session: session, canPaste: state.hasFullAccess, bundle: snapshotBundle, keyHeight: keyHeight, keySpacing: keySpacing,
-                               onYourKeyboard: onFillTypeOnOwnKeyboard, onPick: onFillPick, onPaste: onFillPaste)
+                               look: state.look, looked: state.lookedValues, shared: state.sharedValues,
+                               onYourKeyboard: onFillTypeOnOwnKeyboard, onPick: onFillPick, onPaste: onFillPaste, onLook: onFillLook)
                 } else {
                     cutlingGrid
                 }
