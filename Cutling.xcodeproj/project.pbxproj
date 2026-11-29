@@ -146,6 +146,8 @@
 				FillInPills.swift,
 				Placeholders.swift,
 				FillInValueKind.swift,
+				FillInFinder.swift,
+				FillInSuggestions.swift,
 				RichText.swift,
 			);
 			target = CFA06CA32F45AD10005CD274 /* CutlingKeyboard */;

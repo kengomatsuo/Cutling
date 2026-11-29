@@ -710,6 +710,11 @@ class KeyboardViewController: UIInputViewController {
     fileprivate func fillPick(_ value: String) {
         guard var session = keyboardState.fill, let field = session.field else { return }
         session.values[field.key] = value
+        // The clock's dates are suggestions: used, not remembered. Anything else the person picked or typed is theirs.
+        let isSuggestion = field.valueKind == .date && FillInKeys.clockDates(bundle: nil).contains { $0.value == value }
+        var suggested = session.suggested ?? []
+        if isSuggestion { suggested.insert(field.key) } else { suggested.remove(field.key) }
+        session.suggested = suggested
         advance(session)
     }
 
@@ -742,7 +747,7 @@ class KeyboardViewController: UIInputViewController {
         }
         var values = session.values
         for field in session.fields where values[field.key] == nil { values[field.key] = field.options.first ?? "" }
-        FillInMemory.remember(values.filter { !$0.value.isEmpty })
+        FillInMemory.remember(values.filter { !$0.value.isEmpty && !(session.suggested ?? []).contains($0.key) })
         let rendered = Self.render(session.chunks, values: values)
         show(nil)
         insert(rendered.text, smartSpacing: session.smartSpacing, charactersAfterCursor: rendered.afterCursor)
