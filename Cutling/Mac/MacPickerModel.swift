@@ -560,6 +560,7 @@ final class MacPickerModel {
         session.values[session.field.key] = text
         session.suggested.remove(session.field.key)
         fill = session
+        refreshLiveFields()
     }
 
     /// A suggestion row chosen or walked to: written into the field, and not remembered unless typed over.
@@ -569,20 +570,19 @@ final class MacPickerModel {
         session.values[session.field.key] = value
         if isSuggestion { session.suggested.insert(session.field.key) } else { session.suggested.remove(session.field.key) }
         fill = session
+        refreshLiveFields()
     }
 
     func fillGo(_ step: Int) {
         guard var session = fill else { return }
         session.step = max(0, min(session.fields.count - 1, session.step + step))
         fill = session
-        refreshLiveFields()
     }
 
     func fillJump(to index: Int) {
         guard var session = fill, session.fields.indices.contains(index) else { return }
         session.step = index
         fill = session
-        refreshLiveFields()
     }
 
     /// Return: takes the blank and moves on; on the last, finishes.
