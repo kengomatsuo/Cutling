@@ -818,3 +818,27 @@
 "Fill from Other Windows…" = "Compila da altre finestre…";
 "Fill from a Screenshot of the Window…" = "Compila da uno screenshot della finestra…";
 "Cutling Settings…" = "Impostazioni di Cutling…";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Fill" = "Compila";
+"All Text" = "Tutto il testo";
+"Select Text" = "Seleziona testo";
+"Tracking Number" = "Codice di tracking";
+"QR Code" = "Codice QR";
+"Select" = "Seleziona";
+"Deselect" = "Deseleziona";
+"Fill from the Screen" = "Compila dallo schermo";
+"One press reads the chat you’re in." = "Basta una pressione per leggere la chat in cui ti trovi.";
+"Add the shortcut." = "Aggiungi il comando rapido.";
+"In Settings, choose it for the Action button or Back Tap." = "In Impostazioni, assegnalo al tasto Azione o a “Tocco posteriore”.";
+"In a chat, press. Then tap a cutling in the keyboard." = "In una chat, premi il tasto. Poi tocca un cutling nella tastiera.";
+"The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Lo screenshot viene letto su questo iPhone e non viene salvato. Ciò che viene trovato resta nella tastiera per 10 minuti.";
+"Add Shortcut" = "Aggiungi comando rapido";
+"Fill from Screenshot" = "Compila da screenshot";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "In Comandi Rapidi, aggiungi “Fai uno screenshot” e poi “Compila da screenshot”.";
+"Found %@." = "Trovato: %@.";
+"On" = "Sì";
+"Off" = "No";
+"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "Legge uno screenshot su questo iPhone e compila i tuoi cutling con ciò che trova. Lo screenshot non viene salvato.";
+"Copy Filled Cutling" = "Copia cutling compilato";
+"Card" = "Scheda";

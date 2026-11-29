@@ -83,3 +83,30 @@
 "Nothing here fits a blank" = "빈칸에 맞는 항목이 없습니다";
 "Offer in the Keyboard for 10 Minutes" = "10분 동안 키보드에 표시";
 "Fill a Cutling" = "Cutling 채우기";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Fill" = "채우기";
+"All Text" = "전체 텍스트";
+"Select Text" = "텍스트 선택";
+"Already Saved" = "이미 저장됨";
+"Tracking Number" = "운송장 번호";
+"QR Code" = "QR 코드";
+"Select" = "선택";
+"Deselect" = "선택 해제";
+"Fill from the Screen" = "화면에서 채우기";
+"One press reads the chat you’re in." = "한 번 누르면 보고 있는 채팅을 읽습니다.";
+"Add the shortcut." = "단축어를 추가합니다.";
+"In Settings, choose it for the Action button or Back Tap." = "설정에서 동작 버튼이나 뒷면 탭에 지정합니다.";
+"In a chat, press. Then tap a cutling in the keyboard." = "채팅에서 버튼을 누릅니다. 그런 다음 키보드에서 컷링을 탭합니다.";
+"The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "스크린샷은 이 iPhone에서 읽히며 저장되지 않습니다. 찾은 내용은 10분 동안 키보드에 남아 있습니다.";
+"Add Shortcut" = "단축어 추가";
+"Fill from Screenshot" = "스크린샷에서 채우기";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "단축어에서 ‘스크린샷 찍기’를 추가한 다음 ‘스크린샷에서 채우기’를 추가합니다.";
+"Found %@." = "찾음: %@.";
+"On" = "켬";
+"Off" = "끔";
+"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "이 iPhone에서 스크린샷을 읽고 찾은 내용으로 컷링을 채웁니다. 스크린샷은 저장되지 않습니다.";
+"Copy Filled Cutling" = "채운 컷링 복사";
+"Card" = "카드";
+"Selected Text" = "선택한 텍스트";
+"Not Now" = "나중에 하기";

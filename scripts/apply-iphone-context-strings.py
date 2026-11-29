@@ -25,7 +25,9 @@ def esc(s):
 
 def append(path, pairs):
     have = read(path)
-    add = [(k, v) for k, v in pairs if k not in have]
+    add, seen = [], set(have)
+    for k, v in pairs:
+        if k not in seen: add.append((k, v)); seen.add(k)
     if not add: return 0
     with open(path, 'a', encoding='utf-8') as f:
         f.write('\n/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */\n')

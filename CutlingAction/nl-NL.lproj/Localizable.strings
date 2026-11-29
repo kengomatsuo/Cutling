@@ -83,3 +83,30 @@
 "Nothing here fits a blank" = "Hier past niets in een lege plek";
 "Offer in the Keyboard for 10 Minutes" = "10 minuten aanbieden op het toetsenbord";
 "Fill a Cutling" = "Cutling invullen";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Fill" = "Invullen";
+"All Text" = "Alle tekst";
+"Select Text" = "Selecteer tekst";
+"Already Saved" = "Al bewaard";
+"Tracking Number" = "Trackingcode";
+"QR Code" = "QR-code";
+"Select" = "Selecteer";
+"Deselect" = "Deselecteer";
+"Fill from the Screen" = "Invullen vanaf scherm";
+"One press reads the chat you’re in." = "Eén druk leest de chat waarin je zit.";
+"Add the shortcut." = "Voeg de opdracht toe.";
+"In Settings, choose it for the Action button or Back Tap." = "Kies hem in Instellingen voor de actieknop of ‘Tik op achterkant’.";
+"In a chat, press. Then tap a cutling in the keyboard." = "Druk in een chat op de knop. Tik daarna op een cutling in het toetsenbord.";
+"The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "De schermafbeelding wordt op deze iPhone gelezen en niet bewaard. Wat er gevonden wordt, blijft 10 minuten in het toetsenbord.";
+"Add Shortcut" = "Voeg opdracht toe";
+"Fill from Screenshot" = "Vul in vanuit schermafbeelding";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "Voeg in Opdrachten ‘Maak schermafbeelding’ toe en daarna ‘Vul in vanuit schermafbeelding’.";
+"Found %@." = "Gevonden: %@.";
+"On" = "Aan";
+"Off" = "Uit";
+"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "Leest een schermafbeelding op deze iPhone en vult je cutlings in met wat hij vindt. De schermafbeelding wordt niet bewaard.";
+"Copy Filled Cutling" = "Kopieer ingevulde cutling";
+"Card" = "Kaart";
+"Selected Text" = "Geselecteerde tekst";
+"Not Now" = "Niet nu";

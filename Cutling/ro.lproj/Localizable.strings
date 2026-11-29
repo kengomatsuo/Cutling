@@ -818,3 +818,27 @@
 "Fill from Other Windows…" = "Completare din alte ferestre…";
 "Fill from a Screenshot of the Window…" = "Completare din captura ferestrei…";
 "Cutling Settings…" = "Setări Cutling…";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Fill" = "Completează";
+"All Text" = "Tot textul";
+"Select Text" = "Selectează text";
+"Tracking Number" = "Număr de urmărire";
+"QR Code" = "Cod QR";
+"Select" = "Selectează";
+"Deselect" = "Deselectează";
+"Fill from the Screen" = "Completează din ecran";
+"One press reads the chat you’re in." = "O apăsare citește conversația în care ești.";
+"Add the shortcut." = "Adaugă scurtătura.";
+"In Settings, choose it for the Action button or Back Tap." = "În Setări, alege-o pentru butonul de acțiune sau pentru Atingere spate.";
+"In a chat, press. Then tap a cutling in the keyboard." = "Într-o conversație, apasă butonul. Apoi atinge un cutling în tastatură.";
+"The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Captura de ecran este citită pe acest iPhone și nu este salvată. Ce se găsește rămâne în tastatură 10 minute.";
+"Add Shortcut" = "Adaugă scurtătura";
+"Fill from Screenshot" = "Completează din captură de ecran";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "În Scurtături, adaugă „Fă o captură de ecran”, apoi „Completează din captură de ecran”.";
+"Found %@." = "Găsit: %@.";
+"On" = "Activat";
+"Off" = "Dezactivat";
+"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "Citește o captură de ecran pe acest iPhone și completează cutlingurile tale cu ce găsește. Captura de ecran nu este salvată.";
+"Copy Filled Cutling" = "Copiază cutlingul completat";
+"Card" = "Card";

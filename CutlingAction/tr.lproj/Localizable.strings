@@ -83,3 +83,30 @@
 "Nothing here fits a blank" = "Burada boşluğa uyan bir şey yok";
 "Offer in the Keyboard for 10 Minutes" = "Klavyede 10 Dakika Sun";
 "Fill a Cutling" = "Cutling Doldur";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Fill" = "Doldur";
+"All Text" = "Tüm Metin";
+"Select Text" = "Metin Seç";
+"Already Saved" = "Zaten Kaydedildi";
+"Tracking Number" = "Kargo Takip Numarası";
+"QR Code" = "QR Kod";
+"Select" = "Seç";
+"Deselect" = "Seçimi Kaldır";
+"Fill from the Screen" = "Ekrandan Doldur";
+"One press reads the chat you’re in." = "Tek basış, içinde olduğun sohbeti okur.";
+"Add the shortcut." = "Kestirmeyi ekle.";
+"In Settings, choose it for the Action button or Back Tap." = "Ayarlar’da onu Eylem düğmesine veya Arkaya Dokunma’ya ata.";
+"In a chat, press. Then tap a cutling in the keyboard." = "Bir sohbette düğmeye bas. Sonra klavyede bir cutling’e dokun.";
+"The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Ekran görüntüsü bu iPhone’da okunur ve kaydedilmez. Bulunanlar klavyede 10 dakika kalır.";
+"Add Shortcut" = "Kestirme Ekle";
+"Fill from Screenshot" = "Ekran Görüntüsünden Doldur";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "Kestirmeler’de “Ekran Görüntüsü Al” ve ardından “Ekran Görüntüsünden Doldur” eylemini ekle.";
+"Found %@." = "Bulundu: %@.";
+"On" = "Açık";
+"Off" = "Kapalı";
+"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "Bu iPhone’da bir ekran görüntüsünü okur ve cutling’lerini bulduklarıyla doldurur. Ekran görüntüsü kaydedilmez.";
+"Copy Filled Cutling" = "Doldurulmuş Cutling’i Kopyala";
+"Card" = "Kart";
+"Selected Text" = "Seçili Metin";
+"Not Now" = "Şimdi değil";

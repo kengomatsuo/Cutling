@@ -83,3 +83,30 @@
 "Nothing here fits a blank" = "یہاں کوئی چیز کسی خانے میں نہیں بیٹھتی";
 "Offer in the Keyboard for 10 Minutes" = "کی بورڈ میں ۱۰ منٹ کے لیے پیش کریں";
 "Fill a Cutling" = "کٹلنگ بھریں";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Fill" = "بھریں";
+"All Text" = "تمام ٹیکسٹ";
+"Select Text" = "ٹیکسٹ منتخب کریں";
+"Already Saved" = "پہلے سے محفوظ";
+"Tracking Number" = "ٹریکنگ نمبر";
+"QR Code" = "QR کوڈ";
+"Select" = "منتخب کریں";
+"Deselect" = "انتخاب ختم کریں";
+"Fill from the Screen" = "اسکرین سے بھریں";
+"One press reads the chat you’re in." = "ایک بار دبانے سے کھلی ہوئی چیٹ پڑھ لی جاتی ہے۔";
+"Add the shortcut." = "شارٹ کٹ شامل کریں۔";
+"In Settings, choose it for the Action button or Back Tap." = "ترتیبات میں اسے ایکشن بٹن یا بیک ٹیپ کے لیے منتخب کریں۔";
+"In a chat, press. Then tap a cutling in the keyboard." = "چیٹ میں بٹن دبائیں۔ پھر کی بورڈ میں کسی کٹلنگ پر ٹیپ کریں۔";
+"The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "اسکرین شاٹ اسی iPhone پر پڑھا جاتا ہے اور محفوظ نہیں ہوتا۔ جو ملے وہ ۱۰ منٹ تک کی بورڈ میں رہتا ہے۔";
+"Add Shortcut" = "شارٹ کٹ شامل کریں";
+"Fill from Screenshot" = "اسکرین شاٹ سے بھریں";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "شارٹ کٹس میں “اسکرین شاٹ لیں” اور پھر “اسکرین شاٹ سے بھریں” شامل کریں۔";
+"Found %@." = "ملا: %@۔";
+"On" = "آن";
+"Off" = "آف";
+"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "اسی iPhone پر اسکرین شاٹ پڑھتا ہے اور جو ملے اس سے آپ کے کٹلنگ بھرتا ہے۔ اسکرین شاٹ محفوظ نہیں ہوتا۔";
+"Copy Filled Cutling" = "بھری ہوئی کٹلنگ کاپی کریں";
+"Card" = "کارڈ";
+"Selected Text" = "منتخب متن";
+"Not Now" = "ابھی نہیں";

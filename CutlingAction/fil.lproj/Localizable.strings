@@ -83,3 +83,30 @@
 "Nothing here fits a blank" = "Walang akma sa blangko rito";
 "Offer in the Keyboard for 10 Minutes" = "I-alok sa Keyboard sa Loob ng 10 Minuto";
 "Fill a Cutling" = "Punan ang Cutling";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Fill" = "Punan";
+"All Text" = "Lahat ng Text";
+"Select Text" = "Pumili ng Text";
+"Already Saved" = "Naka-save Na";
+"Tracking Number" = "Tracking Number";
+"QR Code" = "QR Code";
+"Select" = "Piliin";
+"Deselect" = "Alisin sa Pagpili";
+"Fill from the Screen" = "Punan mula sa Screen";
+"One press reads the chat you’re in." = "Isang pindot lang, nababasa na ang chat na bukas mo.";
+"Add the shortcut." = "Idagdag ang shortcut.";
+"In Settings, choose it for the Action button or Back Tap." = "Sa Settings, piliin ito para sa Action button o Back Tap.";
+"In a chat, press. Then tap a cutling in the keyboard." = "Sa isang chat, pindutin ang button. Pagkatapos, i-tap ang isang cutling sa keyboard.";
+"The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Binabasa ang screenshot sa iPhone na ito at hindi ito sine-save. Mananatili sa keyboard nang 10 minuto ang nakita.";
+"Add Shortcut" = "Idagdag ang Shortcut";
+"Fill from Screenshot" = "Punan mula sa Screenshot";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "Sa Shortcuts, idagdag ang “Take Screenshot”, pagkatapos ang “Punan mula sa Screenshot”.";
+"Found %@." = "Nakita: %@.";
+"On" = "Naka-on";
+"Off" = "Naka-off";
+"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "Binabasa ang screenshot sa iPhone na ito at pinupunan ang mga cutling mo ng nakita nito. Hindi sine-save ang screenshot.";
+"Copy Filled Cutling" = "Kopyahin ang Napunang Cutling";
+"Card" = "Card";
+"Selected Text" = "Napiling text";
+"Not Now" = "Saka na lang";

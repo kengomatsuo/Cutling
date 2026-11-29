@@ -816,3 +816,27 @@
 "Fill from Other Windows…" = "इतर विंडोमधून भरा…";
 "Fill from a Screenshot of the Window…" = "विंडोच्या स्क्रीनशॉटमधून भरा…";
 "Cutling Settings…" = "कटलिंग सेटिंग्ज…";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Fill" = "भरा";
+"All Text" = "सर्व मजकूर";
+"Select Text" = "मजकूर निवडा";
+"Tracking Number" = "ट्रॅकिंग नंबर";
+"QR Code" = "QR कोड";
+"Select" = "निवडा";
+"Deselect" = "निवड काढा";
+"Fill from the Screen" = "स्क्रीनवरून भरा";
+"One press reads the chat you’re in." = "एकदा दाबताच उघडी चॅट वाचली जाते.";
+"Add the shortcut." = "शॉर्टकट जोडा.";
+"In Settings, choose it for the Action button or Back Tap." = "सेटिंग्जमध्ये ते ॲक्शन बटण किंवा बॅक टॅपसाठी निवडा.";
+"In a chat, press. Then tap a cutling in the keyboard." = "चॅटमध्ये बटण दाबा. मग कीबोर्डमधील एखाद्या कटलिंगवर टॅप करा.";
+"The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "स्क्रीनशॉट याच iPhone वर वाचला जातो आणि सेव्ह होत नाही. जे सापडते ते १० मिनिटे कीबोर्डमध्ये राहते.";
+"Add Shortcut" = "शॉर्टकट जोडा";
+"Fill from Screenshot" = "स्क्रीनशॉटवरून भरा";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "शॉर्टकट्समध्ये “स्क्रीनशॉट घ्या” आणि मग “स्क्रीनशॉटवरून भरा” जोडा.";
+"Found %@." = "सापडले: %@.";
+"On" = "चालू";
+"Off" = "बंद";
+"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "याच iPhone वर स्क्रीनशॉट वाचते आणि जे सापडते त्याने तुमची कटलिंग भरते. स्क्रीनशॉट सेव्ह होत नाही.";
+"Copy Filled Cutling" = "भरलेले कटलिंग कॉपी करा";
+"Card" = "कार्ड";

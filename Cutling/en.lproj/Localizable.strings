@@ -736,3 +736,28 @@
 "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.";
 "Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "Runs on this iPhone. Nothing is sent to Apple or used to train a model.";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text.";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Fill" = "Fill";
+"All Text" = "All Text";
+"Select Text" = "Select Text";
+"Already Saved" = "Already Saved";
+"Tracking Number" = "Tracking Number";
+"QR Code" = "QR Code";
+"Select" = "Select";
+"Deselect" = "Deselect";
+"Fill from the Screen" = "Fill from the Screen";
+"One press reads the chat you’re in." = "One press reads the chat you’re in.";
+"Add the shortcut." = "Add the shortcut.";
+"In Settings, choose it for the Action button or Back Tap." = "In Settings, choose it for the Action button or Back Tap.";
+"In a chat, press. Then tap a cutling in the keyboard." = "In a chat, press. Then tap a cutling in the keyboard.";
+"The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes.";
+"Add Shortcut" = "Add Shortcut";
+"Fill from Screenshot" = "Fill from Screenshot";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "In Shortcuts, add Take Screenshot, then Fill from Screenshot.";
+"Found %@." = "Found %@.";
+"On" = "On";
+"Off" = "Off";
+"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved.";
+"Copy Filled Cutling" = "Copy Filled Cutling";
+"Card" = "Card";

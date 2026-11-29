@@ -819,3 +819,27 @@
 "Fill from Other Windows…" = "Попълване от други прозорци…";
 "Fill from a Screenshot of the Window…" = "Попълване от снимка на прозореца…";
 "Cutling Settings…" = "Настройки на Кътлинг…";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Fill" = "Попълни";
+"All Text" = "Целият текст";
+"Select Text" = "Избор на текст";
+"Tracking Number" = "Номер на пратка";
+"QR Code" = "QR код";
+"Select" = "Избери";
+"Deselect" = "Премахни избора";
+"Fill from the Screen" = "Попълване от екрана";
+"One press reads the chat you’re in." = "Едно натискане прочита чата, в който си.";
+"Add the shortcut." = "Добави прекия път.";
+"In Settings, choose it for the Action button or Back Tap." = "В Настройки го задай на бутона за действие или на докосването отзад.";
+"In a chat, press. Then tap a cutling in the keyboard." = "В чат натисни бутона. После докосни кътлинг в клавиатурата.";
+"The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Снимката на екрана се прочита на този iPhone и не се запазва. Намереното остава в клавиатурата 10 минути.";
+"Add Shortcut" = "Добави пряк път";
+"Fill from Screenshot" = "Попълване от снимка на екрана";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "В Преки пътища добави „Направи снимка на екрана“, а после „Попълване от снимка на екрана“.";
+"Found %@." = "Намерено: %@.";
+"On" = "Вкл.";
+"Off" = "Изкл.";
+"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "Прочита снимка на екрана на този iPhone и попълва кътлингите ти с намереното. Снимката на екрана не се запазва.";
+"Copy Filled Cutling" = "Копирай попълнения кътлинг";
+"Card" = "Карта";

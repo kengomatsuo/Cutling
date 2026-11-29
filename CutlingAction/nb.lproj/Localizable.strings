@@ -83,3 +83,30 @@
 "Nothing here fits a blank" = "Ingenting her passer i et felt";
 "Offer in the Keyboard for 10 Minutes" = "Tilby i tastaturet i 10 minutter";
 "Fill a Cutling" = "Fyll ut en Cutling";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Fill" = "Fyll ut";
+"All Text" = "All tekst";
+"Select Text" = "Marker tekst";
+"Already Saved" = "Allerede lagret";
+"Tracking Number" = "Sporingsnummer";
+"QR Code" = "QR-kode";
+"Select" = "Marker";
+"Deselect" = "Fjern markering";
+"Fill from the Screen" = "Fyll ut fra skjermen";
+"One press reads the chat you’re in." = "Ett trykk leser chatten du er i.";
+"Add the shortcut." = "Legg til snarveien.";
+"In Settings, choose it for the Action button or Back Tap." = "Velg den i Innstillinger for handlingsknappen eller Trykk på baksiden.";
+"In a chat, press. Then tap a cutling in the keyboard." = "Trykk på knappen i en chat. Trykk deretter på en cutling i tastaturet.";
+"The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Skjermbildet leses på denne iPhonen og lagres ikke. Det som blir funnet, blir værende i tastaturet i 10 minutter.";
+"Add Shortcut" = "Legg til snarvei";
+"Fill from Screenshot" = "Fyll ut fra skjermbilde";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "Legg til «Ta skjermbilde» og deretter «Fyll ut fra skjermbilde» i Snarveier.";
+"Found %@." = "Funnet: %@.";
+"On" = "På";
+"Off" = "Av";
+"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "Leser et skjermbilde på denne iPhonen og fyller ut cutlingene dine med det den finner. Skjermbildet lagres ikke.";
+"Copy Filled Cutling" = "Kopier utfylt cutling";
+"Card" = "Kort";
+"Selected Text" = "Markert tekst";
+"Not Now" = "Ikke nå";

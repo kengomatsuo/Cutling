@@ -83,3 +83,30 @@
 "Nothing here fits a blank" = "Тут нічого не пасує до поля";
 "Offer in the Keyboard for 10 Minutes" = "Пропонувати на клавіатурі 10 хвилин";
 "Fill a Cutling" = "Заповнити Катлінг";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Fill" = "Заповнити";
+"All Text" = "Увесь текст";
+"Select Text" = "Вибір тексту";
+"Already Saved" = "Уже збережено";
+"Tracking Number" = "Номер відстеження";
+"QR Code" = "QR-код";
+"Select" = "Вибрати";
+"Deselect" = "Скасувати вибір";
+"Fill from the Screen" = "Заповнити з екрана";
+"One press reads the chat you’re in." = "Одне натискання читає відкритий чат.";
+"Add the shortcut." = "Додай швидку команду.";
+"In Settings, choose it for the Action button or Back Tap." = "У Налаштуваннях признач її кнопці дії або торканню ззаду.";
+"In a chat, press. Then tap a cutling in the keyboard." = "У чаті натисни кнопку. Потім торкнися катлінга на клавіатурі.";
+"The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Знімок екрана читається на цьому iPhone і не зберігається. Знайдене лишається на клавіатурі 10 хвилин.";
+"Add Shortcut" = "Додати швидку команду";
+"Fill from Screenshot" = "Заповнити зі знімка екрана";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "У Швидких командах додай «Зробити знімок екрана», потім «Заповнити зі знімка екрана».";
+"Found %@." = "Знайдено: %@.";
+"On" = "Увімк.";
+"Off" = "Вимк.";
+"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "Читає знімок екрана на цьому iPhone і заповнює твої катлінги знайденим. Знімок екрана не зберігається.";
+"Copy Filled Cutling" = "Скопіювати заповнений катлінг";
+"Card" = "Картка";
+"Selected Text" = "Виділений текст";
+"Not Now" = "Не зараз";

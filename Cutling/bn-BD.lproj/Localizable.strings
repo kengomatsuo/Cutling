@@ -817,3 +817,27 @@
 "Fill from Other Windows…" = "অন্য উইন্ডো থেকে পূরণ…";
 "Fill from a Screenshot of the Window…" = "উইন্ডোর স্ক্রিনশট থেকে পূরণ…";
 "Cutling Settings…" = "কাটলিং সেটিংস…";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Fill" = "পূরণ";
+"All Text" = "সব টেক্সট";
+"Select Text" = "টেক্সট নির্বাচন";
+"Tracking Number" = "ট্র্যাকিং নম্বর";
+"QR Code" = "QR কোড";
+"Select" = "নির্বাচন করুন";
+"Deselect" = "নির্বাচন বাতিল করুন";
+"Fill from the Screen" = "স্ক্রিন থেকে পূরণ";
+"One press reads the chat you’re in." = "একবার চাপলেই খোলা চ্যাটটি পড়ে নেয়।";
+"Add the shortcut." = "শর্টকাটটি যোগ করুন।";
+"In Settings, choose it for the Action button or Back Tap." = "সেটিংসে এটিকে অ্যাকশন বাটন বা ব্যাক ট্যাপের জন্য বেছে নিন।";
+"In a chat, press. Then tap a cutling in the keyboard." = "চ্যাটে বাটনটি চাপুন। তারপর কীবোর্ডে একটি কাটলিংয়ে ট্যাপ করুন।";
+"The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "স্ক্রিনশটটি এই iPhone-এই পড়া হয় এবং সেভ হয় না। যা পাওয়া যায় তা ১০ মিনিট কীবোর্ডে থাকে।";
+"Add Shortcut" = "শর্টকাট যোগ করুন";
+"Fill from Screenshot" = "স্ক্রিনশট থেকে পূরণ";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "শর্টকাটসে “স্ক্রিনশট নিন” এবং তারপর “স্ক্রিনশট থেকে পূরণ” যোগ করুন।";
+"Found %@." = "পাওয়া গেছে: %@।";
+"On" = "চালু";
+"Off" = "বন্ধ";
+"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "এই iPhone-এ একটি স্ক্রিনশট পড়ে এবং যা পায় তা দিয়ে আপনার কাটলিং পূরণ করে। স্ক্রিনশটটি সেভ হয় না।";
+"Copy Filled Cutling" = "পূরণ করা কাটলিং কপি করুন";
+"Card" = "কার্ড";

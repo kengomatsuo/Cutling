@@ -83,3 +83,30 @@
 "Nothing here fits a blank" = "這裡沒有適合空白的內容";
 "Offer in the Keyboard for 10 Minutes" = "在鍵盤中提供 10 分鐘";
 "Fill a Cutling" = "填寫 Cutling";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Fill" = "填寫";
+"All Text" = "全部文字";
+"Select Text" = "選取文字";
+"Already Saved" = "已儲存";
+"Tracking Number" = "物流追蹤碼";
+"QR Code" = "QR Code";
+"Select" = "選取";
+"Deselect" = "取消選取";
+"Fill from the Screen" = "從螢幕填寫";
+"One press reads the chat you’re in." = "按一下即可讀取目前的聊天。";
+"Add the shortcut." = "加入捷徑。";
+"In Settings, choose it for the Action button or Back Tap." = "在「設定」中，將它指定給動作按鈕或「背面輕點」。";
+"In a chat, press. Then tap a cutling in the keyboard." = "在聊天中按下按鈕，然後在鍵盤中點一下剪切片段。";
+"The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "螢幕截圖會在這部 iPhone 上讀取，不會儲存。找到的內容會在鍵盤中保留 10 分鐘。";
+"Add Shortcut" = "加入捷徑";
+"Fill from Screenshot" = "從螢幕截圖填寫";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "在「捷徑」中加入「截取螢幕畫面」，再加入「從螢幕截圖填寫」。";
+"Found %@." = "已找到：%@。";
+"On" = "開啟";
+"Off" = "關閉";
+"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "在這部 iPhone 上讀取螢幕截圖，並用找到的內容填寫你的剪切片段。螢幕截圖不會儲存。";
+"Copy Filled Cutling" = "拷貝已填寫的剪切片段";
+"Card" = "卡片";
+"Selected Text" = "選取的文字";
+"Not Now" = "稍後再說";

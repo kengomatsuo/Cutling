@@ -83,3 +83,30 @@
 "Nothing here fits a blank" = "אין כאן דבר שמתאים לשדה";
 "Offer in the Keyboard for 10 Minutes" = "הצעה במקלדת למשך 10 דקות";
 "Fill a Cutling" = "מילוי קאטלינג";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Fill" = "מילוי";
+"All Text" = "כל הטקסט";
+"Select Text" = "בחירת טקסט";
+"Already Saved" = "כבר נשמר";
+"Tracking Number" = "מספר מעקב";
+"QR Code" = "קוד QR";
+"Select" = "בחירה";
+"Deselect" = "ביטול בחירה";
+"Fill from the Screen" = "מילוי מהמסך";
+"One press reads the chat you’re in." = "לחיצה אחת קוראת את הצ׳אט הפתוח.";
+"Add the shortcut." = "הוסף את הקיצור.";
+"In Settings, choose it for the Action button or Back Tap." = "ב״הגדרות״, בחר בו עבור כפתור הפעולה או ״הקשה על הגב״.";
+"In a chat, press. Then tap a cutling in the keyboard." = "בצ׳אט, לחץ על הכפתור. אחר כך הקש על קאטלינג במקלדת.";
+"The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "צילום המסך נקרא ב-iPhone הזה ולא נשמר. מה שנמצא נשאר במקלדת למשך 10 דקות.";
+"Add Shortcut" = "הוסף קיצור";
+"Fill from Screenshot" = "מילוי מצילום מסך";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "ב״קיצורים״, הוסף את ״צלם מסך״ ואחר כך את ״מילוי מצילום מסך״.";
+"Found %@." = "נמצא: %@.";
+"On" = "פועל";
+"Off" = "כבוי";
+"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "קורא צילום מסך ב-iPhone הזה וממלא את הקאטלינגים שלך במה שהוא מוצא. צילום המסך לא נשמר.";
+"Copy Filled Cutling" = "העתק קאטלינג ממולא";
+"Card" = "כרטיס";
+"Selected Text" = "הטקסט שנבחר";
+"Not Now" = "אולי מאוחר יותר";
