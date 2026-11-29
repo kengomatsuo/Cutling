@@ -385,7 +385,9 @@ struct MacPickerFillInCard: View {
             Button("Never Read…", action: onSettings)
                 .buttonStyle(.plain)
                 .foregroundStyle(Style.Palette.accentText)
+                .lineLimit(1)
                 .fixedSize()
+                .layoutPriority(1)
         }
     }
 
@@ -397,7 +399,7 @@ struct MacPickerFillInCard: View {
                     .foregroundStyle(Style.Palette.onAccent)
                     .frame(width: Style.Offer.icon, height: Style.Offer.icon)
                     .background(Style.Palette.accent, in: RoundedRectangle(cornerRadius: Style.Offer.iconRadius, style: .continuous))
-                title.font(.system(size: Style.Offer.title, weight: .semibold))
+                title.font(.system(size: Style.Offer.title, weight: .semibold)).fixedSize(horizontal: false, vertical: true)
             }
             body_
                 .font(.system(size: Style.Offer.body))
@@ -517,7 +519,13 @@ extension MacPickerModel {
                 guard fill?.cutling.id == id else { return }
                 let glyph = "viewfinder"
                 let own = FillInFinder.own(fromCutlingTexts: CutlingStore.shared.cutlings.filter { $0.kind == .text && $0.plainValue.count < 200 }.map(\.plainValue))
-                let found = await FillInFinder.find(in: lines.joined(separator: "\n"), route: .picture, own: own).map { var c = $0; c.glyph = glyph; return c }
+                var found = await FillInFinder.find(in: lines.joined(separator: "\n"), route: .picture, own: own).map { var c = $0; c.glyph = glyph; return c }
+                // The top lines of a window's picture hold the conversation's header: the person or group it is with.
+                if let chat = lines.prefix(3).lazy.compactMap(FillInFinder.chatName).first {
+                    for name in [chat.first, chat.full] where !found.contains(where: { $0.value == name }) && !own.contains(FillInFinder.normal(name)) {
+                        found.insert(FillInCandidate(kind: .name, value: name, quote: String(localized: "To"), route: .picture, glyph: glyph), at: 0)
+                    }
+                }
                 applyFound(found, line: found.isEmpty ? .nothingFound(app: target.name) : .fromPicture(app: target.name), prefill: false)
             } catch WindowPictureReader.Failure.notYetReopened {
                 update { $0.line = .reopen }
@@ -593,9 +601,13 @@ extension MacPickerModel {
             var candidates: [FillInCandidate] = []
             let glyph = FrontWindowReader.glyph(target.bundleID)
             let own = FillInFinder.own(fromCutlingTexts: CutlingStore.shared.cutlings.filter { $0.kind == .text && $0.plainValue.count < 200 }.map(\.plainValue))
-            if let to = read.recipients.compactMap(FillInFinder.recipientName).first {
+            // The person: Mail's To line, else the conversation's header or the window's title, in any app.
+            let toLine = read.recipients.compactMap(FillInFinder.recipientName).first
+            let chat = (read.header + (read.isWeb ? [] : [read.title].compactMap { $0 })).lazy.compactMap(FillInFinder.chatName).first
+            if let to = toLine ?? chat {
+                // Mail's To line is sure; a header or a title is a guess, listed and never filled.
                 for name in [to.first, to.full] where !candidates.contains(where: { $0.value == name }) && !own.contains(FillInFinder.normal(name)) {
-                    candidates.append(FillInCandidate(kind: .name, value: name, quote: String(localized: "To"), route: .structure, glyph: glyph))
+                    candidates.append(FillInCandidate(kind: .name, value: name, quote: String(localized: "To"), rank: toLine == nil ? 2 : 0, route: .structure, glyph: glyph))
                 }
             }
             if let selection = read.selection, !selection.isEmpty {
