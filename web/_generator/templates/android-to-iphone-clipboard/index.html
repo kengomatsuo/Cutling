@@ -1,0 +1,120 @@
+<!--
+  English only. Facts read on 2026-11-29 from:
+  iPhone keeps one copied item, no clipboard history (Apple Community answers): https://discussions.apple.com/thread/254793683
+  Copy and paste on iPhone (Copy and Paste in the editing menu, pinch open with three fingers to paste):
+                      https://support.apple.com/en-us/guide/iphone/select-and-edit-text-iph1a9cae52c/16.0
+  Gboard clipboard (unpinned clips kept one hour, pinned until removed), Samsung Keyboard clipboard (One UI, pinned items kept):
+                      https://popsci.com/diy/clipboard-android-phone
+  Move to iOS (contacts, messages, call history, calendars, photos and videos, files, bookmarks, email accounts and more;
+  no clipboard on the list): https://support.apple.com/en-us/118670
+  Universal Clipboard (near each other, same Apple Account, Bluetooth, Wi-Fi and Handoff on; "remains there briefly,
+  or until you replace it by copying something else on either device"): https://support.apple.com/en-us/102430
+  The Allow Paste prompt when an app reads the clipboard on its own: https://discussions.apple.com/thread/254831744
+  Cutling (Swift source, read 2026-11-29): the keyboard types into the field where the cursor is and does not paste, so no
+  Allow Paste prompt; cutlings hold paragraphs with line breaks, formatting and links, or an image; expiry dates; Shortcuts
+  actions Save Text, Save Image, Add From Clipboard, Get Text, Search; share sheet; iCloud sync to iPad and the Mac app (⌘⇧V);
+  Recently Deleted 30 days; privacy label Data Not Collected; iOS swaps in its own keyboard in password fields and phone-number
+  pads, and an app can refuse custom keyboards (Apple names banking apps):
+  https://developer.apple.com/library/archive/documentation/General/Conceptual/ExtensibilityPG/CustomKeyboard.html
+  Spotlight fallback where no custom keyboard works: the site's own page, templates/iphone-keyboard-address-bank-details.
+  Price: a one-time purchase until 2026-12-10; from 2026-12-10 free to download with 5 cutlings, a one-time unlock of
+  US $4.99 saves the rest (owner's brief, 2026-11-29). Caps filled at build time. No rival apps named, per the brief.
+-->
+    <main class="container container-compare">
+        <div class="page-header">
+            <h1>New iPhone after Android: where did the clipboard go?</h1>
+            <p class="page-subtitle">What an iPhone keeps when you copy, and how to bring your pinned clips across.</p>
+        </div>
+
+        <div class="summary-box">
+            <p>An iPhone has no clipboard history and no clipboard screen to open. It holds the last thing you copied, and the next copy replaces it. Your pinned clips from Gboard or Samsung Keyboard are still on the Android phone, because Move to iOS doesn't move the clipboard. While you still have that phone, paste them into a note or an email you can open on the iPhone.</p>
+        </div>
+
+        <div class="section">
+            <h2>How copy and paste work on an iPhone</h2>
+            <ul>
+                <li>To copy, select the text and tap Copy in the menu above it.</li>
+                <li>To paste, tap where the text should go and tap Paste, or pinch open with three fingers.</li>
+                <li>What you copied stays until you copy something else. There is no list of earlier copies and nothing to pin, and Apple's keyboard has no clipboard button.</li>
+                <li>If an app tries to read what you copied on its own, iOS asks first with an Allow Paste prompt. Tapping Paste yourself never asks.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>What happened to your Android clips</h2>
+            <p>On Android the clipboard lived in your keyboard. Gboard keeps a clip for one hour unless you pin it, and pinned clips stay until you remove them. Samsung Keyboard's clipboard belongs to One UI and keeps pinned items too. Apple's list of what Move to iOS carries across, from contacts and messages to photos and files, has no clipboard on it.</p>
+        </div>
+
+        <div class="section">
+            <h2>Bring your pinned clips across</h2>
+            <ol>
+                <li>On the Android phone, start a new note in Google Keep, or a new email to yourself.</li>
+                <li>Tap into the note, open the clipboard from your keyboard's toolbar, and tap each pinned clip to paste it in. Leave a blank line between them.</li>
+                <li>Save the note, or send the email.</li>
+                <li>On the iPhone, open the email, or install Google Keep and open the note. Copy each clip from there when you need it.</li>
+            </ol>
+            <p>Do this before you reset the Android phone or hand it in.</p>
+        </div>
+
+        <div class="section">
+            <h2>Copy on the iPhone, paste on your Mac or iPad</h2>
+            <p>Universal Clipboard moves what you just copied to your other Apple devices: copy on the iPhone, then paste on a Mac or iPad as usual. The devices have to be near each other, signed in to the same Apple Account, with Bluetooth, Wi-Fi and Handoff on. The copy stays on the other device only briefly, or until you copy something else, so it is one item at a time here too.</p>
+        </div>
+
+        <div class="section">
+            <h2>Keep your pinned clips on the iPhone</h2>
+            <p>An iPhone keeps what you save, not a history of what you copied. Cutling, the app I make, is where the clips you used to pin can live: your address, your bank details, a reply you send every week, a QR code. Its keyboard types any of them into the field you are in, in any app.</p>
+            <ol>
+                <li>Get Cutling from the App Store. <span data-until-free>It is a one-time purchase, with no subscription.</span><span data-from-free>It is free to download and holds 5 cutlings. A one-time unlock, US $4.99, makes room for up to {{MAX_TEXT_CUTLINGS}} text cutlings.</span></li>
+                <li>Open it and save each pinned clip as a cutling: copy it from the note you made and paste it in. Line breaks, formatting and links stay, and an image can be a cutling too.</li>
+                <li>Add the keyboard: go to Settings, General, Keyboard, Keyboards, Add New Keyboard, and choose Cutling. Then tap Cutling in that list and turn on Allow Full Access.</li>
+                <li>In any app, switch to Cutling with the globe key and tap a cutling. It is typed where your cursor is, so no Allow Paste prompt appears. The globe key takes you back to your usual keyboard.</li>
+            </ol>
+            <h3>Once it is set up</h3>
+            <ul>
+                <li>Start typing a cutling's name and it shows up as a suggestion, ready to tap.</li>
+                <li>You can also save from the share sheet in other apps, or with the Add From Clipboard action in Shortcuts, which saves whatever you just copied.</li>
+                <li>A code you only need this week can get a date, and it deletes itself then. A cutling you delete by mistake waits in Recently Deleted for 30 days.</li>
+                <li>Turn on iCloud sync and the same cutlings are on your iPad, and on your Mac behind ⌘⇧V. They live in your own iCloud.</li>
+                <li>The App Store privacy label says Data Not Collected. There is no account and no server.</li>
+            </ul>
+            <p>iOS puts its own keyboard back in password fields and phone-number pads, and some apps, often banking apps, refuse custom keyboards. There, search for the cutling with Spotlight from the Home Screen, copy it, and paste.</p>
+        </div>
+
+        <div class="section">
+            <h2>Questions</h2>
+            <details class="faq-item">
+                <summary>Does the iPhone have a clipboard history?</summary>
+                <div class="faq-answer"><p>No. It holds one item, the last thing you copied, and copying again replaces it. To keep things you reuse, save them somewhere, such as a note or a keyboard app.</p></div>
+            </details>
+            <details class="faq-item">
+                <summary>Where is the clipboard on my iPhone?</summary>
+                <div class="faq-answer"><p>There is no screen for it. To see what you copied, tap in a text field, such as a new note, and tap Paste.</p></div>
+            </details>
+            <details class="faq-item">
+                <summary>Can I move my Gboard clipboard to my new iPhone?</summary>
+                <div class="faq-answer"><p>Not with Move to iOS, which doesn't carry the clipboard. On the Android phone, paste each pinned clip into a Google Keep note or an email to yourself, then open it on the iPhone.</p></div>
+            </details>
+            <details class="faq-item">
+                <summary>Why does my iPhone keep asking to Allow Paste?</summary>
+                <div class="faq-answer"><p>iOS asks when an app reads what you copied without you tapping Paste. Allow it if you meant the app to read it. Tapping Paste in the menu yourself doesn't bring the prompt up.</p></div>
+            </details>
+            <details class="faq-item">
+                <summary>Can I copy on my iPhone and paste on my Mac?</summary>
+                <div class="faq-answer"><p>Yes, with Universal Clipboard, when both are near each other on the same Apple Account with Bluetooth, Wi-Fi and Handoff on. It carries the one item you just copied, for a short time.</p></div>
+            </details>
+            <div class="cta-row">
+                <a href="{{STORE_IOS}}" class="cta-button">{{cta_button}}</a>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>More from this site</h2>
+            <ul>
+                <li><a href="{{LANG_PREFIX}}/back-up-iphone-text-replacements/">Back up your iPhone text replacements, even without a Mac</a></li>
+                <li><a href="{{LANG_PREFIX}}/iphone-keyboard-address-bank-details/">Paste your address and bank details from the iPhone keyboard</a></li>
+                <li><a href="{{LANG_PREFIX}}/best-clipboard-managers-mac-iphone/">Clipboard managers for Mac that work with an iPhone</a></li>
+                <li><a href="{{LANG_PREFIX}}/faq/">Cutling's FAQ</a></li>
+            </ul>
+        </div>
+    </main>

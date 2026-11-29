@@ -1,0 +1,141 @@
+<!--
+  English only. Facts read on 2026-11-29 from:
+  Text replacement on iPhone (create, iCloud Drive sync path, Reset Keyboard Dictionary), iOS 27:
+                      https://support.apple.com/guide/iphone/use-text-replacements-iph6d01d862/ios
+  Text replacements on Mac (Keyboard, Text Replacements, Edit > Select All, drag to the desktop makes
+  "property list.plist", drag it back and click Done; iCloud Drive and the same Apple Account keep devices in step):
+                      https://support.apple.com/guide/mac-help/mchl2a7bd795/mac
+  Mac export as the only answer people are given: https://discussions.apple.com/thread/254506778
+  Re-importing a large file is unreliable (about 100 entries usually worked, about 1,000 did not, list sometimes emptied),
+  TidBITS, 2026-05-04: https://tidbits.com/2026/05/04/macos-text-replacement-export-import-works-great-until-it-doesnt/
+  People who lost them or saw them stop syncing: https://discussions.apple.com/thread/256265774,
+                      https://discussions.apple.com/thread/253163462,
+                      https://forums.macrumors.com/threads/text-replacement-not-syncing.2344200
+  No iPhone-only export or import was found (searches on 2026-11-29); writing them into a note by hand is the no-app fallback.
+  Cutling (Swift source, read 2026-11-29): the keyboard reads the iPhone's Text Replacement list through
+  requestSupplementaryLexicon, which iOS gives only to keyboards; Keyboard screen > Text Replacement > Import shows the count,
+  names each cutling after its shortcut, skips ones already imported and entries whose shortcut equals the phrase;
+  before the keyboard has opened once the section reads "Switch to the Cutling keyboard once to find yours."
+  One way only: Cutling cannot write into iOS's list. iCloud sync to iPad and the Mac app (⌘⇧V); Recently Deleted 30 days;
+  privacy label Data Not Collected; no account, no server, no analytics.
+  Price: a one-time purchase until 2026-12-10; from 2026-12-10 free to download with 5 cutlings, a one-time unlock of
+  US $4.99 saves the rest, and copies bought before then stay unlocked (owner's brief, 2026-11-29). Caps filled at build time.
+-->
+    <main class="container container-compare">
+        <div class="page-header">
+            <h1>How to back up your iPhone text replacements, even without a Mac</h1>
+            <p class="page-subtitle">Checked against Apple's iPhone and Mac guides on 29 November 2026.</p>
+        </div>
+
+        <div class="summary-box">
+            <p>An iPhone has no export button for Text Replacement. Your list syncs through iCloud, which keeps the same list on every device signed in to your Apple Account, so a shortcut you delete on one is gone from all of them: sync is not a copy you can go back to. To keep a copy, export the list from a Mac's Keyboard settings to a file. With no Mac, write each one into a note, or use the one kind of app iOS hands the list to, a keyboard. Cutling, the app I make, has a keyboard that reads the whole list and copies it in one tap.</p>
+        </div>
+
+        <div class="section">
+            <h2>First, check whether they are really gone</h2>
+            <ol>
+                <li>Touch and hold the globe or emoji key on your keyboard, tap Keyboard Settings, then Text Replacement. You can also get there from Settings, General, Keyboard.</li>
+                <li>Check that the list can sync: go to Settings, tap your name, then iCloud, See All, iCloud Drive, and turn on Sync this iPhone. With it off, the list on your other devices doesn't come across.</li>
+                <li>If you have a Mac signed in to the same Apple Account, look under System Settings, Keyboard, Text Replacements. If they are there, export them to a file now, with the steps below, before you change anything else.</li>
+            </ol>
+        </div>
+
+        <div class="section">
+            <h2>Three ways to keep a copy</h2>
+            <ul>
+                <li>On a Mac, as a file. You can drag it back in later, and it goes back into Apple's own list. You need a Mac.</li>
+                <li>By hand, in a note. No app and nothing to set up, but slow once you have more than a handful, and there is no way to load the note back in.</li>
+                <li>With a keyboard app, on the iPhone itself. The whole list in one tap, and you can run it again whenever you add more. It copies one way: no app can write them back into Apple's list.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Back them up on a Mac</h2>
+            <ol>
+                <li>On the Mac, open System Settings and click Keyboard in the sidebar. You may need to scroll down to see it.</li>
+                <li>Click Text Replacements.</li>
+                <li>Click any entry, then choose Edit, Select All in the menu bar.</li>
+                <li>Drag the selected entries to the desktop. macOS saves them in a file called property list.plist.</li>
+                <li>Keep that file somewhere other than the Mac: an external drive, iCloud Drive, or an email to yourself.</li>
+            </ol>
+            <p>To put them back, open Text Replacements again, drag the file into the window and click Done. With iCloud Drive on and the same Apple Account on both, your iPhone gets them from the Mac.</p>
+            <p>A long list may not go back in cleanly. TidBITS tried it in May 2026: files of about 100 entries usually imported, files of about 1,000 imported unpredictably, and sometimes the list came out empty. Keep the file, and check the list on your iPhone after each import.</p>
+        </div>
+
+        <div class="section">
+            <h2>Without a Mac: copy them into a note</h2>
+            <p>Open Text Replacement, tap the first entry, copy the phrase and paste it into a note with its shortcut beside it. Do the same for each one. It costs nothing and needs no app. If you lose the list, the note is what you retype from, one entry at a time, because nothing on an iPhone loads a note into Text Replacement.</p>
+        </div>
+
+        <div class="section">
+            <h2>Without a Mac: import them into a keyboard app</h2>
+            <p>iOS gives your Text Replacement list to keyboards, so that a keyboard you install can use your shortcuts the way Apple's does, and to no other kind of app. That is why I found no iPhone app that just exports the list, and why a keyboard app can keep a copy of it. With Cutling it takes five steps, once:</p>
+            <ol>
+                <li>Get Cutling from the App Store. <span data-until-free>It is a one-time purchase, with no subscription.</span><span data-from-free>It is free to download.</span></li>
+                <li>Add the keyboard: go to Settings, General, Keyboard, Keyboards, Add New Keyboard, and choose Cutling. Then tap Cutling in that list and turn on Allow Full Access.</li>
+                <li>Tap into any text field, a new note for instance, and switch to the Cutling keyboard with the globe key. Once is enough: Cutling can only see your list after its keyboard has opened.</li>
+                <li>Open the Cutling app and tap the keyboard button in the toolbar. The Keyboard screen opens.</li>
+                <li>In the Text Replacement section, tap Import. It shows how many are waiting.</li>
+            </ol>
+            <p>Each text replacement becomes a cutling named after its shortcut, with the phrase as its text. Ones you already imported are skipped, so tap Import again after you add new shortcuts and only the new ones come in. An entry whose shortcut is the same as its phrase is left out. If the section says "Switch to the Cutling keyboard once to find yours.", go back to step 3.</p>
+            <p><span data-until-free>Your whole list comes in, up to {{MAX_TEXT_CUTLINGS}} text cutlings.</span><span data-from-free>A free copy holds 5 cutlings. If your list is longer, Import asks for the one-time unlock, US $4.99, and the rest wait until you unlock. A copy bought before 10 December 2026 is already unlocked.</span></p>
+            <h3>Where your copy lives</h3>
+            <ul>
+                <li>With iCloud sync on, the cutlings are in your own iCloud, on your iPad, and on your Mac behind ⌘⇧V.</li>
+                <li>A cutling you delete by mistake waits in Recently Deleted for 30 days.</li>
+                <li>Reset Keyboard Dictionary empties Apple's list and leaves your cutlings as they are.</li>
+                <li>Cutling's App Store privacy label says Data Not Collected. There is no account, no server and no analytics.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>If your text replacements are already gone</h2>
+            <p>An import copies what iOS still holds. If the list is empty on your iPhone and on every device it syncs with, no app can read it back, so make the copy while you still have them.</p>
+            <p>If you made a copy in Cutling and the list vanishes later, you have two ways back. Cutling can't write into Apple's list, so either:</p>
+            <ul>
+                <li>type them from the Cutling keyboard: switch to it with the globe key and tap the cutling, or start typing its name and it shows up as a suggestion, or</li>
+                <li>retype them into Text Replacement, reading each phrase and shortcut from Cutling.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Questions</h2>
+            <details class="faq-item">
+                <summary>Are iPhone text replacements backed up to iCloud?</summary>
+                <div class="faq-answer"><p>They sync through iCloud Drive, which keeps one list on every device signed in to your Apple Account. Sync keeps your devices the same; it doesn't keep an earlier copy, so a deletion reaches every device. Keep your own copy as a file from a Mac, in a note, or in a keyboard app.</p></div>
+            </details>
+            <details class="faq-item">
+                <summary>Why did my text replacements disappear?</summary>
+                <div class="faq-answer"><p>Reset Keyboard Dictionary, under Settings, General, Transfer or Reset iPhone, Reset, deletes every custom word and shortcut. If Sync this iPhone is off under iCloud Drive, a new or restored iPhone doesn't get the list from your other devices. People on Apple's forums and on MacRumors also describe lists that vanished or stopped syncing after an update, with no clear cause.</p></div>
+            </details>
+            <details class="faq-item">
+                <summary>Can I export text replacements from an iPhone without a Mac?</summary>
+                <div class="faq-answer"><p>Not from Settings, which has no export. You can copy them into a note by hand, or install a keyboard app that reads the list. Cutling's keyboard imports all of them at once.</p></div>
+            </details>
+            <details class="faq-item">
+                <summary>Can I import the .plist file on my iPhone?</summary>
+                <div class="faq-answer"><p>I found no way to. Apple's way back is on a Mac: drag the file into Text Replacements, and with iCloud Drive on, your iPhone gets the list from there.</p></div>
+            </details>
+            <details class="faq-item">
+                <summary>Can Cutling put my text replacements back into Settings?</summary>
+                <div class="faq-answer"><p>No. iOS lets a keyboard read the list but not change it. Cutling keeps each one as a cutling you type from its keyboard, and you can retype any of them into Text Replacement.</p></div>
+            </details>
+            <details class="faq-item">
+                <summary>Does Cutling send my text replacements anywhere?</summary>
+                <div class="faq-answer"><p>No. Its privacy label says Data Not Collected, and it has no account and no server. The cutlings stay on your iPhone, or in your own iCloud if you turn sync on.</p></div>
+            </details>
+            <div class="cta-row">
+                <a href="{{STORE_IOS}}" class="cta-button">{{cta_button}}</a>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>More from this site</h2>
+            <ul>
+                <li><a href="{{LANG_PREFIX}}/iphone-keyboard-address-bank-details/">Paste your address and bank details from the iPhone keyboard</a></li>
+                <li><a href="{{LANG_PREFIX}}/android-to-iphone-clipboard/">New iPhone after Android: where the clipboard went</a></li>
+                <li><a href="{{LANG_PREFIX}}/best-snippet-keyboards-iphone/">Snippet keyboards for iPhone without a subscription</a></li>
+                <li><a href="{{LANG_PREFIX}}/faq/">Cutling's FAQ</a></li>
+            </ul>
+        </div>
+    </main>

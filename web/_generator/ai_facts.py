@@ -101,6 +101,8 @@ When something does not work:
             ("Support", "fixes for the keyboard, sync, images and direct paste, and how to reach the developer", "en-us/support/"),
             ("Privacy", "what Cutling stores, where, and what it never collects", "en-us/privacy/"),
             ("Terms", "the licence, purchases and the direct download", "en-us/terms/"),
+            ("Back up text replacements", "how to keep a copy of iPhone text replacements without a Mac", "en-us/back-up-iphone-text-replacements/"),
+            ("Android to iPhone clipboard", "where the Android clipboard history went on iPhone and how to keep pinned clips", "en-us/android-to-iphone-clipboard/"),
         ],
         "skill": {
             "name": "cutling",

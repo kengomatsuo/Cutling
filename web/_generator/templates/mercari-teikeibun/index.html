@@ -1,0 +1,256 @@
+<!--
+  日本語のみ。2026-11-29 に次の資料を読んで書いた。
+  メルカリ公式のお知らせ（2026-06-29 公開、2026-10-16 更新）「取引時のスタンプ＆評価コメントのテンプレートができました」:
+      https://jp-news.mercari.com/info/54196
+      取引メッセージに mercari CLUB のスタンプ（挨拶・感謝・発送連絡・受け取り報告）、
+      評価コメントにテンプレート（取引への感謝、丁寧な梱包、スムーズな対応）。商品説明・購入前コメントの定型文機能はなし。
+  定型文をユーザ辞書に登録する方法の紹介、ユーザ辞書は改行を保存できない:
+      https://library.libecity.com/articles/01JXQCMQVKXD7A8KW7W9CA1VMB
+      https://www.nojima.co.jp/support/koneta/223002/
+  禁止行為（SNSなど外部サービスへの誘導、直接取引、個人情報の公開）:
+      https://help.jp.mercari.com/guide/articles/prohibited_conduct/
+  コメントは購入前に公開、取引メッセージは購入後に2人だけ: 上記メルカリガイドと公式のお知らせ。
+  ユーザ辞書（iPhoneのテキスト置換と同じ一覧）: https://support.apple.com/guide/iphone/use-text-replacements-iph6d01d862/ios
+  カットリング（Swiftのソースと ja.lproj/Localizable.strings、2026-11-29）: キーボードはカーソル位置に入力する（貼り付けではない）、
+      改行ごと保存できる、キーボード画面の「ユーザ辞書」の「読み込む」で取り込める、iCloud同期でiPadとMac、
+      「最近削除した項目」に30日、プライバシー表示「データの収集なし」、アカウント・サーバーなし。
+      パスワード欄と電話番号の入力欄ではiOSが標準キーボードに切り替える。App Store名「カットリング - コピペ・定型文キーボード」。
+      メルカリのApp内で入力できることは 2026-11-29 時点で確認中（オーナーの指示により、できる前提で記載）。
+  価格: 2026-12-10 までは買い切りの有料App、2026-12-10 から無料でダウンロードでき5個まで、アンロックは一度の購入
+      （日本語ページには金額を書かない、オーナーの指示）。
+  例文はこのページのために日本語で書き下ろしたもの。連絡先や外部での取引に触れる文は入れていない。
+-->
+    <main class="container container-compare">
+        <div class="page-header">
+            <h1>メルカリで使える定型文の例文集</h1>
+            <p class="page-subtitle">出品から評価まで、場面ごとにまとめました。「コピー」をタップして、〇〇を書き換えてお使いください。</p>
+        </div>
+
+        <div class="summary-box">
+            <p>メルカリのアプリには、取引メッセージで送れるスタンプと、評価コメントのテンプレートがあります（2026年6月に追加）。ただ、商品説明や購入前のコメントへの返信には、定型文を登録する機能がありません。このページの例文は「コピー」をタップするとそのままコピーできるので、メルカリの入力欄に貼り付けて、〇〇の部分を書き換えてください。</p>
+        </div>
+
+        <div class="section">
+            <h2>場面から選ぶ</h2>
+            <ul>
+                <li><a href="#setsumei">商品説明</a></li>
+                <li><a href="#comment">コメントへの返信（購入前）</a></li>
+                <li><a href="#torihiki">購入されたら（取引メッセージ）</a></li>
+                <li><a href="#hassou">発送と受取評価</a></li>
+                <li><a href="#hyouka">評価コメント</a></li>
+                <li><a href="#keyboard">毎回コピーせずに入力する</a></li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2 id="setsumei">商品説明</h2>
+            <h3>商品説明のひな形</h3>
+            <div class="phrase-list">
+                <div class="phrase"><p class="phrase-text">ご覧いただきありがとうございます。
+
+【商品名】〇〇
+【ブランド】〇〇
+【サイズ】〇〇
+【購入時期】〇〇年〇月ごろ
+【状態】〇〇
+
+自宅で保管していた中古品です。写真もあわせてご確認ください。
+気になる点があれば、ご購入前にコメントでお気軽にお尋ねください。</p><button type="button" class="phrase-copy">コピー</button></div>
+            </div>
+            <h3>状態（使用回数が少ないとき）</h3>
+            <div class="phrase-list">
+                <div class="phrase"><p class="phrase-text">〇回ほど使用しました。目立つ傷や汚れはありませんが、中古品であることをご理解のうえご購入ください。</p><button type="button" class="phrase-copy">コピー</button></div>
+            </div>
+            <h3>状態（傷や汚れがあるとき）</h3>
+            <div class="phrase-list">
+                <div class="phrase"><p class="phrase-text">〇〇に小さな傷があります（〇枚目の写真をご覧ください）。そのほかに目立つ傷や汚れはありません。</p><button type="button" class="phrase-copy">コピー</button></div>
+            </div>
+            <h3>保管していた環境</h3>
+            <div class="phrase-list">
+                <div class="phrase"><p class="phrase-text">ペットのいない禁煙の家で保管していました。</p><button type="button" class="phrase-copy">コピー</button></div>
+            </div>
+            <h3>即購入OK</h3>
+            <div class="phrase-list">
+                <div class="phrase"><p class="phrase-text">即購入OKです。コメントなしでそのままご購入ください。</p><button type="button" class="phrase-copy">コピー</button></div>
+            </div>
+            <h3>梱包と発送方法</h3>
+            <div class="phrase-list">
+                <div class="phrase"><p class="phrase-text">雨に濡れないよう袋に入れて、〇〇で発送します。簡易包装になりますので、ご了承ください。</p><button type="button" class="phrase-copy">コピー</button></div>
+            </div>
+            <h3>値下げについて（相談を受けるとき）</h3>
+            <div class="phrase-list">
+                <div class="phrase"><p class="phrase-text">お値下げのご相談は、コメントでお気軽にどうぞ。</p><button type="button" class="phrase-copy">コピー</button></div>
+            </div>
+            <h3>値下げについて（受けないとき）</h3>
+            <div class="phrase-list">
+                <div class="phrase"><p class="phrase-text">こちらの価格からのお値下げは考えておりません。ご了承ください。</p><button type="button" class="phrase-copy">コピー</button></div>
+            </div>
+            <h3>締めの一文</h3>
+            <div class="phrase-list">
+                <div class="phrase"><p class="phrase-text">最後までご覧いただきありがとうございます。どうぞよろしくお願いいたします。</p><button type="button" class="phrase-copy">コピー</button></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 id="comment">コメントへの返信（購入前）</h2>
+            <p>コメントは、出品ページを見た人ならだれでも読めます。メルカリでは、個人情報を公開することや、SNSなど外部のサービスに誘導すること、直接取引が禁止されています。電話番号やメールアドレス、SNSのアカウントは書かず、やり取りはメルカリの中で済ませましょう。</p>
+            <h3>質問に答えるとき</h3>
+            <div class="phrase-list">
+                <div class="phrase"><p class="phrase-text">コメントありがとうございます。
+〇〇です。
+ほかにも気になる点があれば、お気軽にお尋ねください。</p><button type="button" class="phrase-copy">コピー</button></div>
+            </div>
+            <h3>サイズを聞かれたとき</h3>
+            <div class="phrase-list">
+                <div class="phrase"><p class="phrase-text">コメントありがとうございます。
+平置きで測ったところ、〇〇は約〇〇cmでした。
+素人の採寸のため、多少の誤差はご容赦ください。</p><button type="button" class="phrase-copy">コピー</button></div>
+            </div>
+            <h3>値下げに応じるとき</h3>
+            <div class="phrase-list">
+                <div class="phrase"><p class="phrase-text">コメントありがとうございます。
+〇〇円でしたらお値下げできます。
+価格を変更しますので、変更後にご購入ください。</p><button type="button" class="phrase-copy">コピー</button></div>
+            </div>
+            <h3>ご希望より少し高い額で応じるとき</h3>
+            <div class="phrase-list">
+                <div class="phrase"><p class="phrase-text">コメントありがとうございます。
+ご希望の〇〇円は難しいのですが、〇〇円でしたらお値下げできます。
+いかがでしょうか。</p><button type="button" class="phrase-copy">コピー</button></div>
+            </div>
+            <h3>値下げをお断りするとき</h3>
+            <div class="phrase-list">
+                <div class="phrase"><p class="phrase-text">コメントありがとうございます。
+申し訳ありませんが、こちらの価格からのお値下げは難しいです。
+ご検討いただけるとうれしいです。</p><button type="button" class="phrase-copy">コピー</button></div>
+            </div>
+            <h3>価格を変更したと伝えるとき</h3>
+            <div class="phrase-list">
+                <div class="phrase"><p class="phrase-text">お待たせしました。〇〇円に変更しました。
+先にほかの方がご購入された場合は、ご了承ください。
+よろしくお願いいたします。</p><button type="button" class="phrase-copy">コピー</button></div>
+            </div>
+            <h3>取り置きをお断りするとき</h3>
+            <div class="phrase-list">
+                <div class="phrase"><p class="phrase-text">コメントありがとうございます。
+申し訳ありませんが、お取り置きはしておりません。
+先にご購入いただいた方とのお取引になりますので、ご了承ください。</p><button type="button" class="phrase-copy">コピー</button></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 id="torihiki">購入されたら（取引メッセージ）</h2>
+            <p>購入後の取引メッセージは、購入者と出品者の2人だけが読めます。挨拶や発送連絡はメルカリのスタンプでも送れますが、発送日を伝えたいときは文章のほうが確実です。</p>
+            <h3>購入のお礼</h3>
+            <div class="phrase-list">
+                <div class="phrase"><p class="phrase-text">ご購入ありがとうございます。
+〇月〇日までに発送いたします。
+到着まで、もうしばらくお待ちください。
+よろしくお願いいたします。</p><button type="button" class="phrase-copy">コピー</button></div>
+            </div>
+            <h3>発送が遅れるとき</h3>
+            <div class="phrase-list">
+                <div class="phrase"><p class="phrase-text">お待たせしてしまい申し訳ありません。
+都合により、発送が〇月〇日になります。
+到着までいましばらくお待ちいただけますと幸いです。</p><button type="button" class="phrase-copy">コピー</button></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 id="hassou">発送と受取評価</h2>
+            <h3>発送の連絡</h3>
+            <div class="phrase-list">
+                <div class="phrase"><p class="phrase-text">本日、〇〇で発送いたしました。
+お手元に届きましたら、商品をご確認のうえ受取評価をお願いいたします。
+このたびはありがとうございました。</p><button type="button" class="phrase-copy">コピー</button></div>
+            </div>
+            <h3>受取評価のお願い</h3>
+            <div class="phrase-list">
+                <div class="phrase"><p class="phrase-text">お世話になっております。
+商品はお手元に届きましたでしょうか。
+届いておりましたら、お手数ですが受取評価をお願いいたします。</p><button type="button" class="phrase-copy">コピー</button></div>
+            </div>
+            <h3>まだ届かないと言われたとき</h3>
+            <div class="phrase-list">
+                <div class="phrase"><p class="phrase-text">ご連絡ありがとうございます。
+〇月〇日に〇〇で発送しており、配送状況は「〇〇」となっています。
+お手数ですが、宅配ボックスや郵便受けもご確認いただけますでしょうか。</p><button type="button" class="phrase-copy">コピー</button></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 id="hyouka">評価コメント</h2>
+            <p>評価コメントには、メルカリのテンプレート（取引への感謝、丁寧な梱包、スムーズな対応）もあります。自分の言葉で書きたいときはこちらをどうぞ。</p>
+            <h3>購入者を評価するとき</h3>
+            <div class="phrase-list">
+                <div class="phrase"><p class="phrase-text">このたびはご購入いただきありがとうございました。
+スムーズにお取引できました。
+またご縁がありましたら、よろしくお願いいたします。</p><button type="button" class="phrase-copy">コピー</button></div>
+            </div>
+            <h3>短く済ませるとき</h3>
+            <div class="phrase-list">
+                <div class="phrase"><p class="phrase-text">迅速なお取引をありがとうございました。またよろしくお願いいたします。</p><button type="button" class="phrase-copy">コピー</button></div>
+            </div>
+            <h3>自分が購入者のとき</h3>
+            <div class="phrase-list">
+                <div class="phrase"><p class="phrase-text">丁寧に梱包していただき、きれいな状態で届きました。ありがとうございました。</p><button type="button" class="phrase-copy">コピー</button></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 id="keyboard">毎回コピーせずに、メルカリの中で入力する</h2>
+            <p>よく使う文をiPhoneに保存しておけば、このページを開かなくて済みます。よく紹介されるのはユーザ辞書に登録する方法ですが、ユーザ辞書には改行を入れられません。【】で項目を分けた商品説明のように、何行にもわたる文には向いていません。</p>
+            <p>カットリングは、改行も含めて文をそのまま保存できるキーボードのAppで、私がひとりで作っています。メルカリの入力欄でカットリングのキーボードに切り替えて定型文をタップすると、カーソルの位置にそのまま入力されます。</p>
+            <ol>
+                <li>App Storeで「カットリング - コピペ・定型文キーボード」を入手します。<span data-until-free>買い切りのAppで、サブスクリプションはありません。</span><span data-from-free>無料でダウンロードでき、5個まで保存できます。それ以上は、一度の購入でアンロックすると保存できます。</span></li>
+                <li>このページで使いたい例文の「コピー」をタップします。カットリングを開いて「+」からテキストカットリングを追加し、貼り付けて保存します。「発送の連絡」のように場面の名前を付けておくと、あとで探しやすくなります。</li>
+                <li>キーボードを追加します。「設定」＞「一般」＞「キーボード」＞「キーボード」＞「新しいキーボードを追加」でカットリングを選び、一覧に加わったカットリングをタップして「フルアクセスを許可」をオンにします。</li>
+                <li>メルカリで入力欄をタップし、地球儀キーでカットリングのキーボードに切り替えます。定型文をタップしたら、いつものキーボードに戻して〇〇を書き換えます。</li>
+            </ol>
+            <h3>使い始めてから</h3>
+            <ul>
+                <li>ユーザ辞書に登録してある定型文は、まとめて取り込めます。一度カットリングのキーボードに切り替えてから、カットリングのツールバーにあるキーボードのボタンを押し、「ユーザ辞書」の「読み込む」をタップします。</li>
+                <li data-from-free>無料版に入りきらない分は、アンロックするまで取り込まれずに待っています。</li>
+                <li>iCloud同期をオンにすると、iPadとMacでも同じ定型文を使えます。保存先はご自身のiCloudです。</li>
+                <li>間違えて削除したカットリングは、「最近削除した項目」に30日間残ります。</li>
+                <li>App Storeのプライバシー表示は「データの収集なし」です。アカウントの登録もサーバーもありません。</li>
+                <li>パスワードや電話番号の入力欄では、iOSが自動で標準のキーボードに切り替えます。</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>よくある質問</h2>
+            <details class="faq-item">
+                <summary>メルカリに定型文を登録する機能はありますか？</summary>
+                <div class="faq-answer"><p>2026年6月29日のお知らせで、取引メッセージで送れるスタンプ（挨拶・感謝・発送連絡・受け取り報告）と、評価コメントのテンプレート（取引への感謝、丁寧な梱包、スムーズな対応）が加わりました。商品説明やコメントへの返信に使える定型文の機能はないため、ユーザ辞書に登録する方法がよく紹介されています。ただしユーザ辞書には改行を入れられません。</p></div>
+            </details>
+            <details class="faq-item">
+                <summary>ユーザ辞書の定型文に改行は入れられますか？</summary>
+                <div class="faq-answer"><p>入れられません。改行のある文は1行にまとめて登録するか、改行ごと保存できるキーボードのAppを使います。</p></div>
+            </details>
+            <details class="faq-item">
+                <summary>コメントと取引メッセージは何が違いますか？</summary>
+                <div class="faq-answer"><p>コメントは購入前のやり取りで、出品ページを見た人ならだれでも読めます。取引メッセージは購入後に、購入者と出品者の2人だけでやり取りします。</p></div>
+            </details>
+            <details class="faq-item">
+                <summary>値下げ交渉にはどう返せばいいですか？</summary>
+                <div class="faq-answer"><p>応じるなら、いくらまで下げられるかと「価格を変更しますので、変更後にご購入ください」を伝えます。断るなら、お詫びを一言添えると角が立ちません。例文は「コメントへの返信」にあります。</p></div>
+            </details>
+            <details class="faq-item">
+                <summary>定型文に連絡先を書いてもいいですか？</summary>
+                <div class="faq-answer"><p>書かないでください。メルカリでは、個人情報の公開、SNSなど外部のサービスへの誘導、直接取引が禁止されています。</p></div>
+            </details>
+            <div class="cta-row">
+                <a href="{{STORE_IOS}}" class="cta-button">{{cta_button}}</a>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>このサイトのほかのページ</h2>
+            <ul>
+                <li><a href="{{LANG_PREFIX}}/">カットリングについて</a></li>
+                <li><a href="{{LANG_PREFIX}}/faq/">カットリングのよくある質問</a></li>
+                <li><a href="{{LANG_PREFIX}}/mac/">Mac版カットリング</a></li>
+            </ul>
+        </div>
+    </main>

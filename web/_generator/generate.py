@@ -394,7 +394,7 @@ INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow"
 # footer. One per search intent; each template is templates/<slug>/index.html, and every rival fact in
 # it names the page it was read from and the date (the HTML comment at the top of the template).
 # campaign is the App Store ct= of the page's buttons (30 characters at most, "-mac" added for the Mac).
-EN_ONLY_PAGES = [
+GUIDE_PAGES = [
     {"slug": "compare", "link": "Compare", "campaign": "web-compare", "type": "WebPage",
      "published": "2026-11-07", "crumb": "Compare",
      "title": "Cutling vs Paste, Clipboard++ and iOS text replacement",
@@ -423,14 +423,43 @@ EN_ONLY_PAGES = [
      "title": "Best clipboard managers for Mac that sync with iPhone",
      "description": ("Paste, PastePal, Cutling, Raycast, Maccy and ClipBook: which keep your clipboard history "
                      "or snippets in step with an iPhone, what each costs, and what macOS does on its own.")},
+    {"slug": "back-up-iphone-text-replacements", "link": "Back up text replacements",
+     "campaign": "web-textrep-backup", "type": "Article", "published": "2026-11-29",
+     "crumb": "Back up text replacements",
+     "title": "Back up iPhone text replacements, with or without a Mac",
+     "description": ("An iPhone has no export for Text Replacement. How to keep a copy from a Mac, in a note, or in "
+                     "one tap on the iPhone, and what to do if yours vanished.")},
+    {"slug": "android-to-iphone-clipboard", "link": "Clipboard after Android",
+     "campaign": "web-android-switch", "type": "Article", "published": "2026-11-29",
+     "crumb": "Android to iPhone clipboard",
+     "title": "Android to iPhone: where did my clipboard history go?",
+     "description": ("An iPhone keeps only the last thing you copied. Where your Gboard and Samsung clips went, how to "
+                     "bring pinned ones across, and how to keep them one tap away.")},
+    {"slug": "mercari-teikeibun", "locale": "ja", "link": "メルカリの定型文",
+     "campaign": "web-ja-mercari", "type": "Article", "published": "2026-11-29",
+     "crumb": "メルカリの定型文",
+     "title": "メルカリの定型文 例文集｜タップでコピーしてそのまま使える",
+     "description": ("商品説明、値下げ交渉への返信、購入のお礼、発送連絡、受取評価のお願い、評価コメントまで。"
+                     "メルカリで使う定型文を場面ごとにまとめ、タップひとつでコピーできるようにしました。")},
 ]
-# Layout the English-only pages need beyond style.css: numbered steps, smaller tables, sub-headings.
-EN_ONLY_CSS = """<style>
+# Layout the guide pages need beyond style.css: numbered steps, smaller tables, sub-headings, one-tap phrases.
+GUIDE_CSS = """<style>
         .section ol { padding-inline-start: 22px; margin-bottom: 16px; }
         .section ol li { font-size: 15px; color: var(--ink-2); margin-bottom: 8px; padding-inline-start: 4px; }
         .section h3 { font-size: 16px; font-weight: 600; color: var(--ink); margin: 24px 0 8px; }
         .compare.compare-narrow { min-width: 620px; }
         .container-compare .faq-item { max-width: 640px; margin-inline: auto; }
+        [hidden] { display: none !important; }
+        .phrase-list { display: grid; gap: 12px; margin: 12px 0 20px; }
+        .phrase { display: flex; align-items: flex-start; gap: 12px; padding: 14px 14px 14px 16px;
+                  border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+        .phrase-text { flex: 1; margin: 0; white-space: pre-wrap; font-size: 15px; line-height: 1.6; color: var(--ink); }
+        .phrase-copy { flex: none; min-width: 72px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px;
+                       font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+                       background: var(--accent); color: var(--on-accent); }
+        .phrase-copy:hover { background: var(--accent-hover); }
+        .phrase-copy.is-copied { background: var(--tint); color: var(--accent); }
+        @media (max-width: 480px) { .phrase { flex-direction: column; } .phrase-copy { align-self: stretch; } }
     </style>"""
 APP_ID = "6759476314"
 PROVIDER_TOKEN = "127609326"  # the developer account's pt=, the same on every campaign link
@@ -445,15 +474,51 @@ def store_url(campaign, mac=False):
 
 
 def page_campaign(template_rel):
-    """One campaign per page: web-home, web-download, web-mac; an English-only page names its own."""
+    """One campaign per page: web-home, web-download, web-mac; a guide page names its own."""
     slug = template_rel.removesuffix("index.html").strip("/")
-    page = next((p for p in EN_ONLY_PAGES if p["slug"] == slug), None)
+    page = next((p for p in GUIDE_PAGES if p["slug"] == slug), None)
     return page["campaign"] if page else "web-" + (slug or "home")
 
 
-def en_only_links(indent):
-    """The footer links to every English-only page, one <li> each."""
-    return "\n".join(f'{indent}<li><a href="/en-us/{p["slug"]}/">{p["link"]}</a></li>' for p in EN_ONLY_PAGES)
+def guide_locale(page):
+    return page.get("locale", DEFAULT_LOCALE)
+
+
+def guide_links(indent, locale=DEFAULT_LOCALE):
+    """The footer links to every guide page written in this locale, one <li> each."""
+    return "\n".join(f'{indent}<li><a href="/{web_code(locale)}/{p["slug"]}/">{p["link"]}</a></li>'
+                     for p in GUIDE_PAGES if guide_locale(p) == locale)
+
+
+# Cutling is free to download from Unlock.freeSince (Cutling/CutlingStore.swift), read here so the site
+# and the app switch on the same instant. A page marks what differs with data-until-free / data-from-free:
+# the build hides the one that is not true yet, and FREE_SWITCH_JS flips them for a reader on the day.
+FREE_SINCE = datetime.datetime.fromtimestamp(int(re.search(
+    r"freeSince = Date\(timeIntervalSince1970: ([\d_]+)\)",
+    (REPO_ROOT / "Cutling" / "CutlingStore.swift").read_text(encoding="utf-8")).group(1).replace("_", "")),
+    datetime.timezone.utc)
+FREE_SWITCH_JS = ("<script>(function(){var f=Date.now()>=" + str(int(FREE_SINCE.timestamp() * 1000)) +
+                  ";document.querySelectorAll('[data-until-free],[data-from-free]').forEach(function(e)"
+                  "{e.hidden=f===e.hasAttribute('data-until-free')})})()</script>")
+# Each .phrase-copy button copies its .phrase-text, line breaks kept and source indentation dropped.
+PHRASE_COPY_JS = """<script>document.addEventListener('click',function(e){var b=e.target.closest('.phrase-copy');if(!b)return;
+var t=b.parentNode.querySelector('.phrase-text').textContent.split('\\n').map(function(l){return l.trim()}).join('\\n').trim(),
+label=b.dataset.label||(b.dataset.label=b.textContent),done=document.documentElement.lang.indexOf('ja')===0?'コピーしました':'Copied';
+function ok(){b.textContent=done;b.classList.add('is-copied');setTimeout(function(){b.textContent=label;b.classList.remove('is-copied')},1600)}
+function old(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';
+document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(_){}a.remove()}
+navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).then(ok,old):old()})</script>"""
+
+
+def free_switch(html, now=None):
+    """Hides, in the built page, whichever side of the free-to-download switch is not true at build time,
+    and adds the script that re-decides it in the reader's browser."""
+    if "data-until-free" not in html and "data-from-free" not in html:
+        return html
+    free = (now or datetime.datetime.now(datetime.timezone.utc)) >= FREE_SINCE
+    stale = "data-until-free" if free else "data-from-free"
+    html = re.sub(r"<([a-z0-9]+)([^>]*\s" + stale + r")(?=[\s>])", r"<\1\2 hidden", html)
+    return html.replace("</body>", f"    {FREE_SWITCH_JS}\n</body>", 1)
 METADATA_DIR = REPO_ROOT / "fastlane" / "metadata"
 
 # hreflang takes ISO 639-1 language codes (Google: localized-versions). Filipino has
@@ -639,22 +704,24 @@ def item_list(page_html):
             for n, (url, name) in enumerate(re.findall(r'<h2 data-item="([^"]+)"[^>]*>(.*?)</h2>', page_html, re.S), 1)]
 
 
-def en_only_ld(page, url, template):
+def guide_ld(page, url, template):
     """The page's own schema.org nodes: WebPage or Article, its breadcrumb, and an ItemList or FAQPage
     when the page carries ranked items or questions."""
     modified = git_date(TEMPLATES_DIR / page["slug"] / "index.html") or datetime.date.today().isoformat()
-    main = {"@context": "https://schema.org", "@type": page["type"], "url": url, "inLanguage": "en",
+    home = f"{SITE}/{web_code(guide_locale(page))}/"
+    main = {"@context": "https://schema.org", "@type": page["type"], "url": url,
+            "inLanguage": hreflang(guide_locale(page)).split("-")[0],
             "datePublished": page["published"], "dateModified": max(modified, page["published"])}
     if page["type"] == "Article":
         main.update({"headline": page["title"], "description": page["description"],
                      "image": f"{SITE}/og.png", "mainEntityOfPage": url,
-                     "author": {"@type": "Person", "name": "Kenneth Johannes Fang", "url": f"{SITE}/en-us/"},
-                     "about": {"@type": "SoftwareApplication", "name": "Cutling", "url": f"{SITE}/en-us/",
+                     "author": {"@type": "Person", "name": "Kenneth Johannes Fang", "url": home},
+                     "about": {"@type": "SoftwareApplication", "name": "Cutling", "url": home,
                                "applicationCategory": "UtilitiesApplication", "operatingSystem": "iOS, iPadOS, macOS"}})
     else:
         main["name"] = page["title"]
     ld = [main, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Cutling", "item": f"{SITE}/en-us/"},
+        {"@type": "ListItem", "position": 1, "name": "Cutling", "item": home},
         {"@type": "ListItem", "position": 2, "name": page["crumb"], "item": url}]}]
     items = item_list(template)
     if items:
@@ -667,27 +734,30 @@ def en_only_ld(page, url, template):
     return ld
 
 
-def write_en_only_pages(en_translation, locales, available_codes, price):
-    """Every page in EN_ONLY_PAGES at /en-us/<slug>/: English only, not part of the locale loop."""
-    for page in EN_ONLY_PAGES:
-        write_en_only_page(page, en_translation, locales, available_codes, price)
+def write_guide_pages(en_translation, locales, available_codes, price):
+    """Every page in GUIDE_PAGES at /<locale>/<slug>/: written in one language, not part of the locale loop."""
+    for page in GUIDE_PAGES:
+        write_guide_page(page, en_translation, locales, available_codes, price)
 
 
-def write_en_only_page(page, en_translation, locales, available_codes, price):
-    """templates/<slug>/index.html holds the page's <main>; _en_only_frame.html gives every such page
-    the same head, nav and footer."""
-    template = (TEMPLATES_DIR / "_en_only_frame.html").read_text(encoding="utf-8").replace(
+def write_guide_page(page, en_translation, locales, available_codes, price):
+    """templates/<slug>/index.html holds the page's <main>; _guide_frame.html gives every such page
+    the same head, nav and footer, in the page's own language."""
+    locale = guide_locale(page)
+    translation = load_translation(locale) if locale != DEFAULT_LOCALE else en_translation
+    template = (TEMPLATES_DIR / "_guide_frame.html").read_text(encoding="utf-8").replace(
         "{{PAGE_MAIN}}", (TEMPLATES_DIR / page["slug"] / "index.html").read_text(encoding="utf-8").rstrip())
-    url = f"{SITE}/en-us/{page['slug']}/"
+    template = template.replace('<html lang="en-US">', f'<html lang="{locale}">', 1)
+    url = f"{SITE}/{web_code(locale)}/{page['slug']}/"
     title, description = page["title"], page["description"]
     usd = price[0] and price[1] == "USD"
     price_cell = (f"One-time purchase, ${price[0]} in the US store. No subscription or in-app purchases"
                   if usd else "One-time purchase. No subscription or in-app purchases")
     price_once = f"${price[0]}, paid once" if usd else "paid once"
-    template = fill_caps({"faq_a6": en_translation.get("faq_a6", ""), "page": template})["page"].replace("{{SITE}}", SITE)
-    ld = en_only_ld(page, url, template)
+    template = fill_caps({"faq_a6": translation.get("faq_a6", ""), "page": template})["page"].replace("{{SITE}}", SITE)
+    ld = guide_ld(page, url, template)
     tags = [f'<link rel="canonical" href="{url}">',
-            f'<link rel="alternate" hreflang="en" href="{url}">',
+            f'<link rel="alternate" hreflang="{hreflang(locale).split("-")[0]}" href="{url}">',
             f'<link rel="alternate" hreflang="x-default" href="{url}">',
             f'<meta name="description" content="{esc_attr(description)}">',
             '<meta property="og:type" content="website">',
@@ -699,21 +769,24 @@ def write_en_only_page(page, en_translation, locales, available_codes, price):
             '<meta property="og:image:height" content="630">',
             '<meta name="twitter:card" content="summary_large_image">']
     tags += ['<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("</", "<\\/") + "</script>" for x in ld]
-    tags.append(EN_ONLY_CSS)
+    tags.append(GUIDE_CSS)
     template = (template.replace("</head>", "    " + "\n    ".join(tags) + "\n</head>", 1)
                 .replace("{{PAGE_TITLE}}", esc_attr(title))
                 .replace("{{CUTLING_PRICE_CELL}}", price_cell).replace("{{CUTLING_PRICE_ONCE}}", price_once)
-                .replace("{{EN_ONLY_LINKS}}", en_only_links("            ").lstrip()))
+                .replace("{{GUIDE_LINKS}}", guide_links("            ", locale).lstrip()))
     root, prefix = compute_root(1, False), compute_lang_prefix(1)
-    html = generate_page(template, en_translation, en_translation, DEFAULT_LOCALE, False, root, prefix,
-                         build_language_picker(locales, available_codes, DEFAULT_LOCALE, root, "index.html"),
+    html = generate_page(template, translation, en_translation, locale, False, root, prefix,
+                         build_language_picker(locales, available_codes, locale, root, "index.html"),
                          f"{page['slug']}/index.html")
+    html = free_switch(html)
+    if "phrase-copy" in html:
+        html = html.replace("</body>", f"    {PHRASE_COPY_JS}\n</body>", 1)
     left = sorted(set(re.findall(r"\{\{[A-Za-z_]+\}\}", html)))
     assert not left, f"{page['slug']}: placeholders left unfilled: {left}"
-    out = DOCS_DIR / "en-us" / page["slug"] / "index.html"
+    out = DOCS_DIR / web_code(locale) / page["slug"] / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
-    print(f"  Generated en-us/{page['slug']}/")
+    print(f"  Generated {web_code(locale)}/{page['slug']}/")
 
 
 def write_indexnow_key():
@@ -759,14 +832,14 @@ def write_sitemap_and_robots(locales, available_codes):
             lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{page_url(DEFAULT_LOCALE, t)}"/>')
             lines.append("  </url>")
     today = datetime.date.today().isoformat()
-    for page in EN_ONLY_PAGES:
-        url = f"{SITE}/en-us/{page['slug']}/"
+    for page in GUIDE_PAGES:
+        url = f"{SITE}/{web_code(guide_locale(page))}/{page['slug']}/"
         lines += ["  <url>", f"    <loc>{url}</loc>", f"    <lastmod>{git_date(TEMPLATES_DIR / page['slug']) or today}</lastmod>",
-                  f'    <xhtml:link rel="alternate" hreflang="en" href="{url}"/>',
+                  f'    <xhtml:link rel="alternate" hreflang="{hreflang(guide_locale(page)).split("-")[0]}" href="{url}"/>',
                   f'    <xhtml:link rel="alternate" hreflang="x-default" href="{url}"/>', "  </url>"]
     lines.append("</urlset>")
     (DOCS_DIR / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"  Generated sitemap.xml ({len(codes) * len(TEMPLATES) + len(EN_ONLY_PAGES)} URLs)")
+    print(f"  Generated sitemap.xml ({len(codes) * len(TEMPLATES) + len(GUIDE_PAGES)} URLs)")
 
 
 def write_ai_files(en_translation, available_codes, price):
@@ -864,10 +937,11 @@ def main():
             )
 
             page_template = template_content
-            if is_default:
+            links = guide_links("            ", code)
+            if links:
                 page_template = page_template.replace(
                     '</ul>\n        <p class="copyright">',
-                    "    " + en_only_links("            ").lstrip() + '\n        </ul>\n        <p class="copyright">')
+                    "    " + links.lstrip() + '\n        </ul>\n        <p class="copyright">')
             if template_rel == "index.html":
                 page_template = page_template.replace("{{page_title_home}}", esc_attr(home_title(code, translation)))
                 # Every home page carries the directory badges: a directory's checker may land on
@@ -921,7 +995,7 @@ def main():
         write_sitemap_and_robots(locales, available_codes)
         write_lang_suggest(locales, available_codes)
         write_store_source()
-        write_en_only_pages(en_translation, locales, available_codes, price)
+        write_guide_pages(en_translation, locales, available_codes, price)
         write_ai_files(en_translation, available_codes, price)
         write_indexnow_key()
 
