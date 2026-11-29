@@ -213,7 +213,10 @@ struct CutlingApp: App {
                     if !ProcessInfo.processInfo.arguments.contains("-SNAPSHOT_MODE") {
                         UserDefaults(suiteName: "group.com.matsuokengo.Cutling")?.removeObject(forKey: "snapshotLanguage")
                     }
-                    if ProcessInfo.processInfo.arguments.contains("-MEMORY_TEST") {
+                    if ProcessInfo.processInfo.arguments.contains("-PROMO_SEED"), store.seedFromPromoArgument() {
+                        UserDefaults(suiteName: "group.com.matsuokengo.Cutling")?.set(true, forKey: "hasFullAccess")
+                        UserDefaults.standard.removeObject(forKey: "setupWelcomeSeen")
+                    } else if ProcessInfo.processInfo.arguments.contains("-MEMORY_TEST") {
                         store.seedForMemoryTest()
                         UserDefaults.standard.removeObject(forKey: "setupWelcomeSeen")
                     } else if ProcessInfo.processInfo.arguments.contains("-STRESS_TEST") {
@@ -594,7 +597,7 @@ struct CutlingApp: App {
             return
         }
         // UI test seeds start on the grid with no sheet over it, whatever the release ID.
-        let testSeeds: Set<String> = ["-FILLIN_TEST", "-FILLIN_MOCK", "-FORMAT_TEST", "-MEMORY_TEST", "-PROMO_MODE", "-PROMO_RELEASE", "-PROMO_NAMES", "-UNLOCK_TEST", "-UITEST"]
+        let testSeeds: Set<String> = ["-PROMO_SEED", "-FILLIN_TEST", "-FILLIN_MOCK", "-FORMAT_TEST", "-MEMORY_TEST", "-PROMO_MODE", "-PROMO_RELEASE", "-PROMO_NAMES", "-UNLOCK_TEST", "-UITEST"]
         if ProcessInfo.processInfo.arguments.contains(where: testSeeds.contains) {
             lastWhatsNewSeen = WhatsNewKind.releaseID
             return
