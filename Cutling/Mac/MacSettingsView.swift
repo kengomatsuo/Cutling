@@ -317,9 +317,9 @@ private struct ClipboardSettingsPane: View {
     /// Follows History until the person sets it (FillInSuggestSettings).
     @State private var suggestCopied = FillInSuggestSettings.copied
     #if DIRECT_BUILD
-    @AppStorage(FrontWindowReader.enabledKey) private var suggestFront = false
+    @AppStorage(FrontWindowReader.enabledKey, store: FillInDefaults.store) private var suggestFront = false
     #endif
-    @AppStorage(WindowPictureReader.enabledKey) private var suggestPicture = false
+    @AppStorage(WindowPictureReader.enabledKey, store: FillInDefaults.store) private var suggestPicture = false
     @State private var neverRead = FillInNeverRead.list
     @AppStorage(FillInNameModel.enabledKey) private var findNames = true
     @AppStorage("imageSaveBehavior") private var imageSaveBehaviorRaw = ImageSaveService.Behavior.ask.rawValue
@@ -470,7 +470,7 @@ private struct ClipboardSettingsPane: View {
                 }
                 .onChange(of: suggestPicture) { _, on in
                     // Turning it on here is the yes; macOS's own prompt follows at the first read.
-                    if on { UserDefaults.standard.set(true, forKey: MacPickerModel.pictureAskedKey) }
+                    if on { FillInDefaults.store.set(true, forKey: MacPickerModel.pictureAskedKey) }
                 }
                 if suggestPicture && !WindowPictureReader.allowed {
                     SettingsRow(desc: Text("Needs permission to see the window")) {
@@ -521,7 +521,7 @@ private struct ClipboardSettingsPane: View {
                 SettingsRow(title: "Fill from Copied Text") {
                     Toggle("", isOn: Binding(get: { suggestCopied }, set: {
                         suggestCopied = $0
-                        UserDefaults.standard.set($0, forKey: FillInSuggestSettings.copiedKey)
+                        FillInDefaults.store.set($0, forKey: FillInSuggestSettings.copiedKey)
                     })).labelsHidden().toggleStyle(.switch)
                 }
                 .onChange(of: captureClipboardHistory) { _, _ in suggestCopied = FillInSuggestSettings.copied }

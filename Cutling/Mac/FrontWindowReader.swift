@@ -21,6 +21,10 @@ struct WindowRead: Sendable {
     var recipients: [String] = []
     var selection: String?
     var text = ""
+    /// Short texts near the top of the window (a conversation's header), for the person or group a chat is with.
+    var header: [String] = []
+    /// The window holds a web page: its title is the page's, not a conversation's, and its header is read inside the page only.
+    var isWeb = false
 }
 
 enum FrontWindowReader {
@@ -32,7 +36,7 @@ enum FrontWindowReader {
 
     /// Reading needs the person's yes (the question card) and Accessibility.
     static let enabledKey = "suggestFromFrontApp"
-    static var enabled: Bool { UserDefaults.standard.bool(forKey: enabledKey) && !FillInManaged.blocked }
+    static var enabled: Bool { FillInDefaults.store.bool(forKey: enabledKey) && !FillInManaged.blocked }
 
     /// The SF Symbol the app's row and line wear.
     static func glyph(_ bundleID: String) -> String {
@@ -87,6 +91,14 @@ enum FrontWindowReader {
         guard let window = (attribute(root, kAXFocusedWindowAttribute) ?? attribute(root, kAXMainWindowAttribute)) else { return nil }
         let windowElement = window as! AXUIElement
         out.title = string(windowElement, [kAXTitleAttribute])
+        var windowTop: CGFloat = 0, windowHeight: CGFloat = 0
+        if let position = attribute(windowElement, kAXPositionAttribute), let size = attribute(windowElement, kAXSizeAttribute) {
+            var point = CGPoint.zero, extent = CGSize.zero
+            if AXValueGetValue(position as! AXValue, .cgPoint, &point), AXValueGetValue(size as! AXValue, .cgSize, &extent) { windowTop = point.y; windowHeight = extent.height }
+        }
+        // Inside a web page the header is measured from the page's top, not the window's (the tab strip and toolbar sit above it).
+        var regionTop = windowTop, regionHeight = windowHeight
+        var webHeader: [String] = [], windowHeader: [String] = []
         var nodes = 0
         var seen = Set<String>()
         var pieces: [String] = []
@@ -115,6 +127,12 @@ enum FrontWindowReader {
             nodes += 1
             let role = attribute(element, kAXRoleAttribute) as? String ?? ""
             if role == "AXSecureTextField" || (attribute(element, kAXSubroleAttribute) as? String) == "AXSecureTextField" { return }
+            if role == "AXWebArea", !out.isWeb, let position = attribute(element, kAXPositionAttribute), let size = attribute(element, kAXSizeAttribute) {
+                var point = CGPoint.zero, extent = CGSize.zero
+                if AXValueGetValue(position as! AXValue, .cgPoint, &point), AXValueGetValue(size as! AXValue, .cgSize, &extent), extent.height > 100 {
+                    out.isWeb = true; regionTop = point.y; regionHeight = extent.height
+                }
+            }
             let identifier = attribute(element, kAXIdentifierAttribute) as? String ?? ""
             // Mail's compose window names its fields: the To line gives the name, the subject names the window.
             if identifier == "Mail.toField" { recipients(in: element); return }
@@ -122,10 +140,18 @@ enum FrontWindowReader {
             if identifier == "Mail.subjectField" { out.subject = string(element, [kAXValueAttribute]); return }
             if textRoles.contains(role), let text = string(element, [kAXValueAttribute, kAXTitleAttribute, kAXDescriptionAttribute]), seen.insert(text).inserted {
                 pieces.append(text)
+                // A short text in the top sixth of the window may be the conversation's header.
+                if text.count <= 40, regionHeight > 0, (out.isWeb ? webHeader : windowHeader).count < 8, let position = attribute(element, kAXPositionAttribute) {
+                    var point = CGPoint.zero
+                    if AXValueGetValue(position as! AXValue, .cgPoint, &point), point.y >= regionTop, point.y - regionTop < regionHeight / 6 {
+                        if out.isWeb { webHeader.append(text) } else { windowHeader.append(text) }
+                    }
+                }
             }
             for child in (attribute(element, kAXChildrenAttribute) as? [AXUIElement]) ?? [] { walk(child, depth + 1) }
         }
         walk(windowElement, 0)
+        out.header = out.isWeb ? webHeader : windowHeader
         out.text = String(pieces.joined(separator: "\n").prefix(characterCap))
         return out
     }

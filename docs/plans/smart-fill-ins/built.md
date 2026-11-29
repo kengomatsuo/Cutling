@@ -101,3 +101,41 @@ German, French, Spanish, Italian, Portuguese, Dutch, Swedish, Danish, Norwegian,
 et, fa, fil, gu, he, hi, hr, hu, id, kn, lt, lv, ml, mr, ms, or, pa, pl, ro, sk, sl, sr, sw, ta, te, th, uk, ur, vi and their regional folders), which show these keys in English
 until written; the blind read-back, the length-fit check at 380 pt and right-to-left have not been run for any language; the action extension's own strings and its
 `InfoPlist.strings` name are untouched.
+
+
+## Round 4 (ASG273 finish): what is checked and what is open
+
+**Checked, with proof**
+- [x] **SF8 name and strings:** `scripts/apply-action-strings.py` wrote `CutlingAction/*/InfoPlist.strings` (each language's own "Fill a Cutling": 71 of 77 folders differ from English because
+  every language now has it) and `CutlingAction/*/Localizable.strings` (85 keys the extension uses). On the iOS 27.2 simulator the share sheet listed **Fill a Cutling** and opened the sheet
+  (`built/ios27-iphone/smart_light-share-text-1-fill.png`, test `testFillACutlingFromText` passed).
+- [x] **Privacy manifests** for `CutlingAction` and `CutlingShare` (UserDefaults CA92.1, the only required-reason API those targets use: grep of file times, disk space and uptime found none).
+- [x] **SF9 iPhone page:** `Cutling/FillInSuggestionsSettings.swift` (Suggest Dates on, Look in Copied Text Automatically off, Offer Shared Values off, Find Names where the model exists), reached from the Keyboard page;
+  `testSettingsPage` passed on iOS 27.2 (`built/ios27-iphone/smart_light-set-2-page.png`; fresh values 1, 0, 0). The Full Access clause is in the About Full Access sheet (English only until translated).
+- [x] **Chrome first read:** "Reading Chrome…" while the tree builds, re-read every 0.5 s up to 6 times (`readFront`); on a test page it was not timed against a real 3 s first read.
+- [x] **Real read paths** (App Store build with Screen Recording granted; direct build with Accessibility): store build listed `INV-2026-0042` and the tracking number from a screenshot of a TextEdit test file and filled nothing
+  (`built/sf5-store-picture-real-order-dark.png`); direct build filled the order number and listed Sari and Budi Santoso, "From TextEdit" (`built/sf4-direct-text-real-dark.png`). The macOS prompt was raised by launching the build through LaunchServices (`open -n -a`);
+  launched as a child of a shell it raised none.
+- [x] **Chat header as a person:** `FillInFinder.chatName` (14 checks in `Tests/FillInFinder`), a header text from the top sixth of the window or page, never a web page's title, rank 2 so it is listed and never fills.
+  Probe (`bash Tests/FrontWindowReader/run.sh <bundle id> --summary`, booleans only): Mail compose yes (To line, order x1); WhatsApp yes (title and header, value not checked against the screen, no kinds: the open chat had no values); TextEdit no recipient
+  (address, amount, date x2, email, order x2, phone found); Chrome: its one window was not Instagram or TikTok, so **not proven there**. Not running, so not probed: Discord, Messages, Notes, Telegram, Slack. Instagram and TikTok need the owner to open a thread.
+  The probe set `AXManualAccessibility` on Chrome, which stays on until Chrome quits.
+- [x] **Languages, from runs** (`Tests/FillInLanguages/last-run.txt`): of 76 folders, dates are read in 51 (with the process's locale set to the language: NSDataDetector follows the system language), phones in 76 (international form), picture text in 55 (Vision's 33
+  languages; not read: bn, el, fa, gu, he, kn, ml, or, pa, ta, te, ur), the Apple model supports 28. Addresses are not tested per language (no samples exist outside en, id, ja). Not read as dates: ar-SA, bn, et, fa, fil, gu, kn, lv, ml, mr, or, pa, sw, ta, te, ur.
+- [x] **380 pt cards in the longest languages** (bg, pl, uk, ro, kn, ml, ta, te, ar, he, fa, ur, five cards each, `built/lang/sheet-*.png`): two defects, the title cut with an ellipsis (bg) and the password line cut after four lines (ml, ta); both wrap now and nine languages were shot again, nothing clipped. Arabic, Hebrew, Persian and Urdu mirror and fit.
+
+**Open**
+- [ ] **iOS 27 keyboard dates and Look in Copied Text:** the first run found no Look key with a message copied. The keyboard now waits a second for `detectPatterns` and logs booleans in Debug; re-run queued as tickets in `/tmp/sf-ticket-27b` (iOS 27.2) and `/tmp/sf-ticket-17b` (iOS 17.2), out folders `built/ios27-iphone-r2` and `built/ios17-iphone`.
+- [ ] **App's fill-in sheet chips:** the seed's date blank was a built-in stamp, now "Delivery date"; re-run with the jobs above.
+- [ ] **Fill a Cutling from a screenshot:** the action row had not loaded in 5 s for an image; the test now waits 25 s. Text sharing: the first run shared text as data and found nothing, fixed in `FillACutlingView.string(from:)`, to be confirmed in the re-run.
+- [ ] **iPad (1180 x 820) and iPhone captures beside v3/v6 with pixel measurement:** not done. The Mac card captures are in `built/lang/`.
+- [ ] **SF11:** not run. No Developer ID identity is in the keychain, the last sandboxed direct build is only the published 1.5.4 DMG (downloading it needs the owner's yes), and an in-place update would touch the owner's real container and App Group. `bash Tests/LegacyPrefs/run.sh`: ALL PASS. The debug direct build is now signed with team PM3K35YS39 and unsandboxed with the App Group entitlement; the snapshot run opened no App Group container, so "opens with no prompt on macOS 27" is not proven, and macOS 15 was not available.
+- [ ] Instagram and TikTok in Chrome, Messages, Discord, Slack, Telegram, Notes (see above).
+
+### Update after the iOS 27.2 run (`built/ios27-iphone-r2/`)
+- [x] **Keyboard Look in Copied Text on iOS 27.2:** the key shows under Type with Your Keyboard with a message copied (`smart_light-kb-1-name.png`) and not with nothing copied (`testKeyboardWithNothingCopied` passed). The first run had no key because `detectPatterns` did not answer in the extension; it now waits one second (log: `matched=0 wantsName=true`).
+  Open: the tap turned the key into "Nothing Found in Copied Text", so the text read on the tap came back empty in the simulator (iOS's paste permission); not shown to work yet.
+- [x] **App's fill-in sheet:** the Delivery date blank lists the clock's dates first with the calendar mark (`smart_light-app-2-date.png`: Nov 29, Nov 30, Dec …, chips scroll sideways).
+- [x] **Settings page:** passes in light (fresh values 1, 0, 0); the dark run failed because the keyboard process crashed (`CutlingKeyboard` aborts in an ExtensionKit host callback, no Cutling frame in the stack; seven such reports since 18:44 on the shared simulator).
+- [ ] **Picture share:** the actions of an image share sit under View More; the test now opens it. Text share passes (`Fill a Cutling` opens and ran).
+- [ ] Re-runs queued after these test fixes: iOS 27.2 `t1795956686646-24fa` (`built/ios27-iphone-r3`), iOS 17.2 `t1795956686707-5006` (`built/ios17-iphone`).

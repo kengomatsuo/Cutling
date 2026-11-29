@@ -71,6 +71,20 @@ for (line, first, full) in [("sari.wulandari@example.com", "Sari", "Sari Wulanda
 check("recipient: a phone number has no name", FillInFinder.recipientName("+62 812-3456-7890")?.first, nil)
 check("recipient: a list has no one name", FillInFinder.recipientName("Anna, Tom, Lee")?.first, nil)
 
+// The person or group a conversation is with, from a window title or a header: titles of apps and lists name no one.
+for (title, first) in [("Sari Wulandari - Workspace - Slack", "Sari"), ("@sari | Discord", "sari"), ("Sari • Chats", "Sari"), ("Budi Santoso", "Budi"),
+                       ("田中健二", "田中健二"), ("Mom", "Mom")] {
+    check("chat name: \(title)", FillInFinder.chatName(title)?.first, first)
+}
+for title in ["Instagram • Chats", "WhatsApp", "Inbox", "Search", "Where is my order A-20481?", "3 unread", "Messages", "+62 812-3456-7890", "", "Untitled"] {
+    check("no chat name: \(title)", FillInFinder.chatName(title)?.first, nil)
+}
+
+// A name guessed from a header is listed and never fills a blank.
+let headerGuess = [FillInCandidate(kind: .name, value: "Sari", quote: "To", rank: 2, route: .structure)]
+check("a header's name never fills", FillInFinder.fill([field("Name")], with: headerGuess), [:])
+check("a To line's name fills", FillInFinder.fill([field("Name")], with: [FillInCandidate(kind: .name, value: "Sari", quote: "To", route: .structure)]).values.first, "Sari")
+
 // The fill rule.
 func field(_ label: String, _ options: [String] = [], suggest: FillInValueKind? = nil) -> Placeholders.Field { .init(label: label, options: options, suggest: suggest) }
 func cand(_ kind: FillInValueKind, _ value: String, rank: Int = 0, route: FillInCandidate.Route = .shared) -> FillInCandidate { .init(kind: kind, value: value, quote: "", rank: rank, route: route) }

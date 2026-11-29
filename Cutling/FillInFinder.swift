@@ -24,7 +24,8 @@ struct FillInCandidate: Equatable, Sendable {
     var value: String
     /// The words it was found in, for the row's second line.
     var quote: String
-    /// 0 is a value the text labels as its kind; 1 is a weaker reading of it (a tracking number for an order number).
+    /// 0 is a value the text labels as its kind; 1 is a weaker reading of it (a tracking number for an order number); 2 is a guess from a
+    /// window's header or title, listed and never filled (a web page's heading is not always a person).
     var rank = 0
     var route: Route
     /// The day a date value means, for its weekday.
@@ -246,6 +247,24 @@ enum FillInFinder {
         return (first, words.joined(separator: " "))
     }
 
+    /// The words that are an app's or a list's own and never a person: a header or a title that is one of these names no one.
+    private static let notAChat: Set<String> = ["whatsapp", "telegram", "instagram", "tiktok", "messages", "message", "messenger", "discord", "slack", "chats", "chat",
+        "inbox", "direct", "new message", "search", "mail", "notes", "untitled", "home", "settings", "all", "unread", "archived", "requests", "primary",
+        "general", "threads", "activity", "friends", "for you", "following", "profile", "calls", "status", "channels", "people", "meetings", "back"]
+
+    /// The person or group a conversation is with, from a window title or a header: "Sari Wulandari - Workspace - Slack",
+    /// "@sari | Discord", "Sari • Chats" give Sari. nil when what the header holds is an app's or a list's name, a sentence, or a count.
+    static func chatName(_ header: String) -> (first: String, full: String)? {
+        var text = header.trimmingCharacters(in: .whitespacesAndNewlines)
+        for separator in [" • ", " | ", " – ", " — ", " - ", " · "] {
+            if let range = text.range(of: separator) { text = String(text[..<range.lowerBound]) }
+        }
+        text = text.trimmingCharacters(in: CharacterSet(charactersIn: "@# \n"))
+        guard !text.isEmpty, text.count <= 40, !notAChat.contains(text.lowercased()), !text.contains("?"), !text.contains("@"),
+              text.split(whereSeparator: \.isWhitespace).count <= 4, !text.unicodeScalars.contains(where: { $0.properties.numericType == .decimal }) else { return nil }
+        return recipientName(text)
+    }
+
     // MARK: Filling
 
     /// The blanks (by `Field.key`) a value may fill: one whose kind has exactly one sure candidate. Candidates read from a
@@ -259,7 +278,7 @@ enum FillInFinder {
         }
         var out: [String: String] = [:]
         for (kind, keys) in wanting where keys.count == 1 {
-            let usable = candidates.filter { $0.kind == kind && $0.route != .picture }
+            let usable = candidates.filter { $0.kind == kind && $0.route != .picture && $0.rank < 2 }
             guard let best = usable.map(\.rank).min() else { continue }
             var values = usable.filter { $0.rank == best }.map(\.value)
             if kind == .name { values = distinctNames(values) }

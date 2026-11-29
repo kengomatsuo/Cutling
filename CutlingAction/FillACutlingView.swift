@@ -152,7 +152,7 @@ struct FillACutlingView: View {
         for item in extensionContext.inputItems.compactMap({ $0 as? NSExtensionItem }) {
             for provider in item.attachments ?? [] {
                 if provider.hasItemConformingToTypeIdentifier(UTType.plainText.identifier),
-                   let shared = try? await provider.loadItem(forTypeIdentifier: UTType.plainText.identifier) as? String { text += shared + "\n" }
+                   let shared = await Self.string(from: provider) { text += shared + "\n" }
                 else if provider.hasItemConformingToTypeIdentifier(UTType.image.identifier), text.isEmpty,
                         let image = await Self.image(from: provider) { text = await Self.recognise(image); route = .picture }
             }
@@ -167,6 +167,15 @@ struct FillACutlingView: View {
             }
             if offer { writeShared() }
         }
+    }
+
+    /// The text a provider holds: an app that registers text as an object hands it over as data, not as a string.
+    private static func string(from provider: NSItemProvider) async -> String? {
+        guard let item = try? await provider.loadItem(forTypeIdentifier: UTType.plainText.identifier) else { return nil }
+        if let text = item as? String { return text }
+        if let data = item as? Data { return String(data: data, encoding: .utf8) }
+        if let text = item as? NSAttributedString { return text.string }
+        return nil
     }
 
     private static func image(from provider: NSItemProvider) async -> UIImage? {

@@ -124,6 +124,9 @@ struct TryField: View {
                 .padding(14)
                 .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 .accessibilityIdentifier("keyboardTestField")
+                #if DEBUG
+                .background(ConversationContextProbe())
+                #endif
             if worked {
                 Label("Cutling typed it. You're set.", systemImage: "checkmark.circle.fill")
                     .font(.subheadline.weight(.semibold))

@@ -369,7 +369,7 @@ extension CutlingStore {
         // number and a date, and a screenshot of the customer's chat to share.
         if ProcessInfo.processInfo.arguments.contains("-SMARTFILL") {
             let id = UUID()
-            cutlings.insert(Cutling(name: "Order shipped", value: "Hi {\u{2060}Name}, order {\u{2060}Order number} ships on {\u{2060}Date}. Thanks!", icon: "shippingbox.fill", sortOrder: 0, color: "blue"), at: 0)
+            cutlings.insert(Cutling(name: "Order shipped", value: "Hi {\u{2060}Name}, order {\u{2060}Order number} ships on {\u{2060}Delivery date}. Thanks!", icon: "shippingbox.fill", sortOrder: 0, color: "blue"), at: 0)
             cutlings.append(Cutling(name: "Message", value: "Hi, this is Sari Wulandari. Where is my order A-20481? I need it by 4 December 2026.", icon: "text.bubble", sortOrder: 0))
             if let filename = Self.chatScreenshot().flatMap({ saveImageData($0, for: id) }) {
                 cutlings.append(Cutling(id: id, name: "Chat", value: "", icon: "photo", kind: .image, imageFilename: filename, sortOrder: cutlings.count))

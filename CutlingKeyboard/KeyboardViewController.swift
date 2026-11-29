@@ -429,10 +429,26 @@ class KeyboardViewController: UIInputViewController {
         keyboardState.handOff = false
     }
 
+    /// Debug: whether the host app handed the keyboard a conversation context (iOS 18.4, for Smart Reply), as booleans and counts only.
+    private func logConversationContext(_ place: String) {
+        #if DEBUG
+        if #available(iOS 18.4, *) {
+            let context = textDocumentProxy.conversationContext.flatMap { $0 }
+            let participants = context.map { $0.participantNameByIdentifier.count } ?? 0
+            let entries = context.map { $0.entries.count } ?? 0
+            let recipients = context.map { $0.responsePrimaryRecipientIdentifiers.count } ?? 0
+            Logger(subsystem: "com.matsuokengo.Cutling.fillin", category: "context").notice("\(place): conversationContext nil=\(context == nil) participants=\(participants) entries=\(entries) recipients=\(recipients)")
+        } else {
+            Logger(subsystem: "com.matsuokengo.Cutling.fillin", category: "context").notice("\(place): iOS older than 18.4, no conversationContext")
+        }
+        #endif
+    }
+
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         launchLog.log("viewDidAppear at \(msSinceProcessStart()) ms, height \(self.view.bounds.height)")
         deliverTouchesAtOnce()
+        logConversationContext("viewDidAppear")
     }
 
     /// The keyboard window's system gesture gates (_UISystemGestureGate, _UIHomeAffordanceGate) hold a touch's start
@@ -606,6 +622,7 @@ class KeyboardViewController: UIInputViewController {
     // Called every time the text input context changes — new text field,
     // keyboard type change, return key type change, etc.
     override func textDidChange(_ textInput: UITextInput?) {
+        logConversationContext("textDidChange")
         super.textDidChange(textInput)
         let newReturnType = textDocumentProxy.returnKeyType ?? .default
         if keyboardState.returnKeyType != newReturnType {
@@ -677,13 +694,28 @@ class KeyboardViewController: UIInputViewController {
         keyboardState.lookedValues = []
         keyboardState.look = .hidden
         keyboardState.sharedValues = FillInShared.read() ?? []
-        guard hasFullAccess, session.fields.contains(where: { $0.valueKind != nil }), UIPasteboard.general.hasStrings else { return }
+        let hasStrings = UIPasteboard.general.hasStrings
+        #if DEBUG
+        Logger(subsystem: "com.matsuokengo.Cutling.fillin", category: "look").notice("begin: fullAccess=\(self.hasFullAccess) blanksWithKind=\(session.fields.contains { $0.valueKind != nil }) hasStrings=\(hasStrings)")
+        #endif
+        guard hasFullAccess, session.fields.contains(where: { $0.valueKind != nil }), hasStrings else { return }
         Task { @MainActor in
-            let patterns: Set<UIPasteboard.DetectionPattern> = [.number]
-            let matched: Set<UIPasteboard.DetectionPattern> = await withCheckedContinuation { continuation in
-                UIPasteboard.general.detectPatterns(for: patterns) { result in continuation.resume(returning: (try? result.get()) ?? []) }
+            // detectPatterns can answer late or not at all in an extension: a second is waited, then the blanks alone decide.
+            let matched: Set<UIPasteboard.DetectionPattern> = await withTaskGroup(of: Set<UIPasteboard.DetectionPattern>.self) { group in
+                group.addTask {
+                    await withCheckedContinuation { continuation in
+                        UIPasteboard.general.detectPatterns(for: [.number]) { result in continuation.resume(returning: (try? result.get()) ?? []) }
+                    }
+                }
+                group.addTask { try? await Task.sleep(for: .seconds(1)); return [] }
+                let first = await group.next() ?? []
+                group.cancelAll()
+                return first
             }
             let wantsName = session.fields.contains { $0.valueKind == .name }
+            #if DEBUG
+            Logger(subsystem: "com.matsuokengo.Cutling.fillin", category: "look").notice("matched=\(matched.count) wantsName=\(wantsName) sameFill=\(self.keyboardState.fill?.cutlingID == session.cutlingID)")
+            #endif
             if keyboardState.fill?.cutlingID == session.cutlingID, !matched.isEmpty || wantsName {
                 keyboardState.look = .available
                 if FillInShared.lookAuto { fillLook() }

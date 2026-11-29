@@ -21,7 +21,7 @@ paths:
 - Widgets communicate with the main app via a `pendingControlAction` key in shared `UserDefaults`.
 
 **Main app views.**
-- `MainContentView.swift`: primary grid/list browsing with 3 modes (browse/select/reorder), search, sort.
+- `MainContentView.swift`: the main screen on iPhone and iPad: title, search, toolbars, sheets, the tutorial, two modes (browse/select), sort in the More menu. Its grid is `CutlingGrid.swift`, a `UICollectionView` (diffable data source, compositional layout) whose cells host the SwiftUI `CardView`; the collection view's own drag and drop carries and reorders the cards (a card moves only within its Pinned or Cutlings group), its multiple selection is Select mode (tap, and the two-finger slide of Photos), and the card's menu is a UIContextMenu. What a card does (copy, share, pin, duplicate, info, delete) is `MainContentView+Cards.swift`. The Mac has its own windows and picker and uses none of this.
 - `TextDetailView.swift` / `ImageDetailView.swift`: editors with undo/redo.
 - `KeyboardSetupView.swift`: opens the setup guide, `SetupGuide` in `SetupFlows.swift`: Welcome, Add the Keyboard (the real Settings video, `SettingsDemoVideo.swift`, recorded by `scripts/record-settings-demo.sh`), Try It, then What You Can Do, Sync Across Devices and You're All Set (`SetupPages.swift`). Every page and sheet uses one layout, `AppleSheetPage` (`AppleSheet.swift`); Full Access is optional. What's New and Welcome Back (`WhatsNewSheet`) show once per `WhatsNewKind.releaseID` and after 30 days away.
 - `CardView.swift`: cutling card display component.

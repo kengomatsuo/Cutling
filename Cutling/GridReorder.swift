@@ -2,7 +2,7 @@
 //  GridReorder.swift
 //  Cutling
 //
-//  The order rules of dragging a card to a new place in the grid: where the others slide to while it is held,
+//  The order rules of dragging a card to a new place in the grid: where a dropped card lands in its group,
 //  and which cutlings' sortOrder change when it lands. Pure, so Tests/GridReorder checks it without a simulator.
 //
 //  Copyright (c) 2026 Kenneth Johannes Fang. All rights reserved.
@@ -11,18 +11,6 @@
 import Foundation
 
 enum GridReorder {
-    /// `ids` with `moving` placed where `target` is: dragged forward it lands after the cards it passes,
-    /// dragged back it lands before them, so entering a neighbour swaps with it.
-    static func moved(_ ids: [UUID], moving: UUID, over target: UUID) -> [UUID] {
-        guard moving != target,
-              let from = ids.firstIndex(of: moving),
-              let to = ids.firstIndex(of: target) else { return ids }
-        var result = ids
-        result.remove(at: from)
-        result.insert(moving, at: to)
-        return result
-    }
-
     /// `ids` with `sources` taken out and put, in their own order, just before `before` (at the end when nil): what the system's
     /// reorder container reports on release. Nil when a source or the target is not one of `ids`, the group the drag was in.
     static func moved(_ ids: [UUID], sources: [UUID], before: UUID?) -> [UUID]? {
@@ -32,14 +20,6 @@ enum GridReorder {
         var rest = ids.filter { !moving.contains($0) }
         rest.insert(contentsOf: sources, at: before.flatMap { rest.firstIndex(of: $0) } ?? rest.endIndex)
         return rest
-    }
-
-    /// `items` in the live order of a drag, only when that order is exactly this group's cards.
-    static func shown<Item: Identifiable>(_ items: [Item], by order: [UUID]?) -> [Item] where Item.ID == UUID {
-        guard let order, order.count == items.count else { return items }
-        let byID = Dictionary(items.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
-        let result = order.compactMap { byID[$0] }
-        return result.count == items.count ? result : items
     }
 
     /// The sortOrder values to write when one group (pinned or not) is put in the order `group`:
