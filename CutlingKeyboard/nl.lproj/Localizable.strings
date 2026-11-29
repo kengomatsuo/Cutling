@@ -40,3 +40,6 @@
 "%lld of %lld free · Unlock to save this" = "%lld van %lld gratis · Ontgrendel en bewaar";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "Vastgezet";
+
+"Look in Copied Text" = "Zoek in gekopieerde tekst";
+"Nothing Found in Copied Text" = "Niets gevonden in gekopieerde tekst";

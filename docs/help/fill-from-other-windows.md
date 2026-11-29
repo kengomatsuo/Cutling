@@ -26,3 +26,6 @@ Accessibility (and Screen & System Audio Recording for screenshots), then switch
 **For administrators.** Both switches are off by default. To keep them off, deploy a configuration profile that forces the managed preference
 `BlockFillFromOtherWindows` (boolean, true) for the domain `com.matsuokengo.Cutling`: Cutling then asks no question, reads and captures nothing,
 and shows its switches off and disabled. You can also withhold the Accessibility and Screen Recording permissions with a PPPC profile.
+
+To fix apps onto the Never Read list for everyone, force the managed preference `NeverReadBundleIDs` (an array of bundle IDs) for the domain
+`com.matsuokengo.Cutling`: those apps are never read or captured, appear locked in Cutling Settings, and the person cannot remove them.

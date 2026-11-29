@@ -29,7 +29,7 @@ enum FillInLine: Equatable {
 
     var link: (title: String, action: Link)? {
         switch self {
-        case .off, .from, .fromPicture, .nothingFound: (String(localized: "Settings…"), .settings)
+        case .off, .from, .fromPicture, .nothingFound: (String(localized: "Cutling Settings…"), .settings)
         case .needsAccessibility: (String(localized: "Open System Settings"), .accessibility)
         case .needsRecording: (String(localized: "Open System Settings"), .screenRecording)
         case .reopen: (String(localized: "Reopen"), .reopen)
@@ -260,7 +260,13 @@ enum FillInNeverRead {
         get { UserDefaults.standard.stringArray(forKey: key) ?? defaults }
         set { UserDefaults.standard.set(newValue, forKey: key) }
     }
-    static func contains(_ bundleID: String) -> Bool { list.contains(bundleID) }
+    /// Bundle IDs an administrator forces through a configuration profile (`NeverReadBundleIDs`, an array of strings): always on the list,
+    /// shown locked in Settings, and not removable by the person.
+    static let managedKey = "NeverReadBundleIDs"
+    static var managed: [String] {
+        UserDefaults.standard.objectIsForced(forKey: managedKey) ? (UserDefaults.standard.stringArray(forKey: managedKey) ?? []) : []
+    }
+    static func contains(_ bundleID: String) -> Bool { list.contains(bundleID) || managed.contains(bundleID) }
 
     /// The app's name for the Settings row; the bundle ID when the app is not installed.
     static func name(_ bundleID: String) -> String {
@@ -345,16 +351,16 @@ struct MacPickerFillInCard: View {
         switch card {
         #if DIRECT_BUILD
         case .offer:
-            Text("When you open a reply with blanks to fill, Cutling reads the words in the window you were typing in, **on this Mac**, and puts in the names, dates and numbers it finds. Nothing it reads is saved or sent. Turn it off any time in Settings, under Fill from Other Windows.")
+            Text("When you open a reply with blanks to fill, Cutling reads the words in the window you were typing in, **on this Mac**, and puts in the names, dates and numbers it finds. Nothing it reads is saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows.")
         case .accessibilityNext:
-            Text("macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in the list.")
+            Text("macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility.")
         #endif
         case .pictureOffer(let app):
-            Text("\(app) doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Settings, under Read Windows From a Screenshot.")
+            Text("\(app) doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows.")
         case .storeOffer:
-            Text("When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Settings, under Fill from a Screenshot of the Window.")
+            Text("When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window.")
         case .recordingNext:
-            Text("macOS calls this “Screen & System Audio Recording” and warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready.")
+            Text("macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready.")
         }
     }
 
@@ -363,11 +369,11 @@ struct MacPickerFillInCard: View {
         switch card {
         #if DIRECT_BUILD
         case .offer: footRow("Fields marked as passwords are never read.")
-        case .pictureOffer: footRow("A window with a password field in focus is never captured, nor is any app on your Never Read list.")
+        case .pictureOffer: footRow("When Cutling can see a password field has the cursor, it takes no screenshot. Apps on your Never Read list are never captured.")
         #else
         case .pictureOffer: EmptyView()
         #endif
-        case .storeOffer: footRow("Password managers and other apps on your Never Read list are never captured.")
+        case .storeOffer: footRow("Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured.")
         default: EmptyView()
         }
     }

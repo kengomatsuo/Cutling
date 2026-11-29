@@ -40,3 +40,6 @@
 "%lld of %lld free · Unlock to save this" = "%1$lld/%2$lld täynnä. Avaa lukitus ja tallenna tämä";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "Kiinnitetyt";
+
+"Look in Copied Text" = "Katso kopioidusta tekstistä";
+"Nothing Found in Copied Text" = "Kopioidusta tekstistä ei löytynyt mitään";

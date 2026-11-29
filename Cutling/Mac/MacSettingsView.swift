@@ -383,7 +383,7 @@ private struct ClipboardSettingsPane: View {
 
     private var pictureTitle: LocalizedStringKey {
         #if DIRECT_BUILD
-        "Read Windows From a Screenshot"
+        "Use a Screenshot When an App Shares No Text"
         #else
         "Fill from a Screenshot of the Window"
         #endif
@@ -466,7 +466,7 @@ private struct ClipboardSettingsPane: View {
             }
             SettingsCard {
                 SettingsRow(title: pictureTitle, desc: pictureNote) {
-                    Toggle("", isOn: $suggestPicture).labelsHidden().toggleStyle(.switch).disabled(FillInManaged.blocked)
+                    Toggle("", isOn: $suggestPicture).labelsHidden().toggleStyle(.switch).disabled(FillInManaged.blocked || !suggestFront)
                 }
                 .onChange(of: suggestPicture) { _, on in
                     // Turning it on here is the yes; macOS's own prompt follows at the first read.
@@ -504,6 +504,9 @@ private struct ClipboardSettingsPane: View {
             SettingsCard {
                 SettingsRow(title: "Never Read", desc: neverNote) {
                     Button("Add App…") { addNeverReadApp() }.buttonStyle(MacCapsuleButtonStyle(prominent: false))
+                }
+                ForEach(FillInNeverRead.managed, id: \.self) { bundleID in
+                    SettingsRow(title: LocalizedStringKey(FillInNeverRead.name(bundleID))) { Image(systemName: "lock.fill").foregroundStyle(.secondary) }
                 }
                 ForEach(neverRead, id: \.self) { bundleID in
                     SettingsRow(title: LocalizedStringKey(FillInNeverRead.name(bundleID))) {

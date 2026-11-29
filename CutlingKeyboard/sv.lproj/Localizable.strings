@@ -40,3 +40,6 @@
 "%lld of %lld free · Unlock to save this" = "%lld av %lld använda. Lås upp, så sparas den";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "Fästa";
+
+"Look in Copied Text" = "Titta i kopierad text";
+"Nothing Found in Copied Text" = "Inget hittades i kopierad text";
