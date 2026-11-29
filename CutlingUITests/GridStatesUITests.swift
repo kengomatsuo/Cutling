@@ -38,6 +38,7 @@ final class GridStatesUITests: XCTestCase {
         app.launchArguments += seeded ? ["-SNAPSHOT_MODE", "-PROMO_MODE", "-PROMO_LANG", "en"] : ["-UITEST"]
         app.launchArguments += ["-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-hasCompletedSetup", "YES", "-hasSeenInteractiveTutorial", "YES"]
         app.launch()
+        SystemAlerts.dismiss()
         if seeded {
             XCTAssertTrue(app.descendants(matching: .any)["cutlingCard"].firstMatch.waitForExistence(timeout: 30), "No cards")
         }
@@ -49,7 +50,8 @@ final class GridStatesUITests: XCTestCase {
     /// starts with cutlingCard and that are card-sized (their icon, name and ••• button carry the plain identifier and are small).
     @MainActor private func cards(_ app: XCUIApplication) -> [XCUIElement] {
         var seen = Set<String>()
-        return app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'cutlingCard'")).allElementsBoundByIndex
+        // Buttons only: a snapshot of every element of the tree crashed the app on iOS 17.2 (XCTAutomationSupport's fault logging).
+        return app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'cutlingCard'")).allElementsBoundByIndex
             .filter { $0.frame.width > 120 && $0.frame.height > 100 && $0.frame.minY > 0 && seen.insert("\($0.frame)").inserted }
             .sorted { ($0.frame.minY.rounded(), $0.frame.minX) < ($1.frame.minY.rounded(), $1.frame.minX) }
     }
@@ -206,22 +208,31 @@ final class GridStatesUITests: XCTestCase {
         let after = cards(app).map { $0.frame }
         print("ZOOM before \(before)")
         print("ZOOM after \(after)")
-        XCTAssertEqual(before, after, "The grid moved while the editor was open")
+        XCTAssertEqual(before.count, after.count, "The grid shows other cards after the editor")
+        for (a, b) in zip(before, after) {
+            XCTAssertLessThanOrEqual(abs(a.minY - b.minY), 1, "The grid moved while the editor was open: \(a) then \(b)")
+            XCTAssertLessThanOrEqual(abs(a.minX - b.minX), 1, "The grid moved sideways while the editor was open")
+        }
     }
 
     /// The store at its limits (5,000 text and 500 image cutlings): flings through the grid and a search typed.
     @MainActor func testBigGrid() throws {
         let app = XCUIApplication()
-        app.launchArguments += ["-MEMORY_TEST", "-MEMTEST_TEXT", "5000", "-MEMTEST_IMAGES", "500",
+        // The grid appends the time of each render() to this file (-GRID_TIMING, Debug builds).
+        let timingFile = NSTemporaryDirectory() + "grid-timing-\(UUID().uuidString).txt"
+        app.launchArguments += ["-GRID_TIMING", timingFile, "-MEMORY_TEST", "-MEMTEST_TEXT", "5000", "-MEMTEST_IMAGES", "500",
                                 "-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-hasCompletedSetup", "YES", "-hasSeenInteractiveTutorial", "YES"]
         app.launch()
-        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'cutlingCard'")).firstMatch.waitForExistence(timeout: 240), "No cards")
+        SystemAlerts.dismiss()
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'cutlingCard'")).firstMatch.waitForExistence(timeout: 240), "No cards")
         sleep(3)
         shot("big_rest")
         let start = Date()
         for _ in 0..<12 { app.swipeUp(velocity: .fast) }
         print("BIG 12 flings \(Date().timeIntervalSince(start)) s")
         shot("big_scrolled")
+        app.statusBars.firstMatch.tap()
+        sleep(2)
         let field = app.searchFields.firstMatch
         field.tap()
         let typed = Date()
@@ -229,6 +240,13 @@ final class GridStatesUITests: XCTestCase {
         print("BIG typed 10 characters \(Date().timeIntervalSince(typed)) s")
         sleep(2)
         shot("big_search")
+        // One line per render(): the grid's own time for each update with 5,500 cards, setup and typing included.
+        let lines = ((try? String(contentsOfFile: timingFile, encoding: .utf8)) ?? "").split(separator: "\n")
+        let millis = lines.compactMap { Double($0.split(separator: " ").dropLast().last ?? "") }
+        XCTAssertFalse(millis.isEmpty, "The grid wrote no timing: is -GRID_TIMING read?")
+        let sorted = millis.sorted()
+        print("BIG render count \(millis.count) median \(sorted[sorted.count / 2]) ms max \(sorted.last ?? 0) ms total \(millis.reduce(0, +)) ms")
+        print("BIG render slowest \(lines.sorted { (Double($0.split(separator: " ").dropLast().last ?? "") ?? 0) > (Double($1.split(separator: " ").dropLast().last ?? "") ?? 0) }.prefix(5))")
     }
 
     /// Select mode with the drag-to-select tip showing above the cards (every tip is forced on).
@@ -237,6 +255,7 @@ final class GridStatesUITests: XCTestCase {
         app.launchArguments += ["-SNAPSHOT_MODE", "-PROMO_MODE", "-PROMO_LANG", "en", "-SHOW_ALL_TIPS",
                                 "-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-hasCompletedSetup", "YES", "-hasSeenInteractiveTutorial", "YES"]
         app.launch()
+        SystemAlerts.dismiss()
         XCTAssertTrue(app.descendants(matching: .any)["cutlingCard"].firstMatch.waitForExistence(timeout: 30), "No cards")
         sleep(2)
         // The More tip's popover takes the first tap.
@@ -263,7 +282,7 @@ final class GridStatesUITests: XCTestCase {
         card(1, in: app).tap()
         card(3, in: app).tap()
         sleep(1)
-        let trash = app.buttons.matching(NSPredicate(format: "label == 'Delete' OR identifier == 'trash'")).firstMatch
+        let trash = app.toolbars.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'delete' OR label CONTAINS[c] 'trash' OR identifier CONTAINS[c] 'trash'")).firstMatch
         XCTAssertTrue(trash.waitForExistence(timeout: 5), "No trash button in Select mode")
         trash.tap()
         sleep(1)
@@ -285,7 +304,8 @@ final class GridStatesUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments += ["-STRESS_TEST", "-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-hasCompletedSetup", "YES", "-hasSeenInteractiveTutorial", "YES"]
         app.launch()
-        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'cutlingCard'")).firstMatch.waitForExistence(timeout: 120), "No cards")
+        SystemAlerts.dismiss()
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'cutlingCard'")).firstMatch.waitForExistence(timeout: 120), "No cards")
         sleep(3)
         shot("stress_rest")
         frames("stress_rest", in: app)

@@ -94,11 +94,13 @@ struct MacPickerRow: View, Equatable {
                 }
             }
             .frame(height: 16)
+            .containingGlyphs()
             subtitle
                 .font(.system(size: Style.Row.sub))
                 .foregroundStyle(isSelected ? AnyShapeStyle(Style.Selection.secondaryInk) : AnyShapeStyle(.secondary))
                 .lineLimit(1)
                 .frame(height: 14, alignment: .leading)
+                .containingGlyphs()
         }
         .foregroundStyle(.primary)
     }

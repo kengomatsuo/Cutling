@@ -243,6 +243,7 @@ struct CardView: View {
             Text(item.shownName)
                 .font(.headline)
                 .lineLimit(1)
+                .containingGlyphs()
             TextPreviewView(text: item.value, format: item.textFormat, style: .subheadline, secondary: true, maxLines: 3, hidesCursor: true)
             if let expiresAt = item.expiresAt, expiresAt > Date() {
                 Spacer(minLength: 0)
@@ -292,6 +293,7 @@ struct CardView: View {
                             .foregroundStyle(.white)
                             .shadow(color: .black.opacity(0.5), radius: 4, y: 2)
                             .lineLimit(1)
+                            .containingGlyphs()
                         if let expiresAt = item.expiresAt, expiresAt > Date() {
                             Spacer()
                             Label {

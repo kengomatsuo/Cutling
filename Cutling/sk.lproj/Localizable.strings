@@ -942,3 +942,7 @@
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "In Control Center, add it as a control." = "V ovládacom centre ju pridaj ako ovládací prvok.";
 "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Snímka obrazovky sa prečíta v tomto iPade a neukladá sa. Čo sa nájde, zostane na klávesnici 10 minút.";
+
+/* MARK: - Find Names footer on iPhone and iPad (ASG121) */
+"Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "Beží v tomto iPhone. Nič sa neposiela Applu ani nepoužíva na trénovanie modelu.";
+"Runs on this iPad. Nothing is sent to Apple or used to train a model." = "Beží v tomto iPade. Nič sa neposiela Applu ani nepoužíva na trénovanie modelu.";

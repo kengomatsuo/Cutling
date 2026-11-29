@@ -943,3 +943,7 @@
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "In Control Center, add it as a control." = "コントロールセンターで、コントロールとして追加します。";
 "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "スクリーンショットはこのiPad上で読み取られ、保存されません。見つかったものは10分間キーボードに残ります。";
+
+/* MARK: - Find Names footer on iPhone and iPad (ASG121) */
+"Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "このiPhone上で動作します。Appleには何も送信されず、モデルの学習にも使われません。";
+"Runs on this iPad. Nothing is sent to Apple or used to train a model." = "このiPad上で動作します。Appleには何も送信されず、モデルの学習にも使われません。";

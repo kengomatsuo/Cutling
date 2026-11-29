@@ -9,6 +9,9 @@
 //
 
 import Foundation
+#if canImport(SwiftUI)
+import SwiftUI
+#endif
 
 extension String {
     /// Keeps at most `limit` combining marks on a letter. Zalgo text stacks dozens, which a line draws far above and below
@@ -119,3 +122,14 @@ enum DisplayPreview {
         return String(text[..<lastBalanced])
     }
 }
+
+#if canImport(SwiftUI)
+extension View {
+    /// Keeps the glyphs of a line of a cutling's text inside the line: stacked combining marks (Zalgo text) draw far above and
+    /// below their letter and would cross into the row beside it. The cut is a few points outside the line box, so tall scripts
+    /// (Thai, Tibetan, Devanagari) keep their marks, which sit just outside the font's own line height.
+    func containingGlyphs(slack: CGFloat = 3) -> some View {
+        padding(.vertical, slack).clipped().padding(.vertical, -slack)
+    }
+}
+#endif

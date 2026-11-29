@@ -942,3 +942,7 @@
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "In Control Center, add it as a control." = "Lisa see juhtimiskeskuses juhtnupuna.";
 "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Ekraanipilti loetakse selles iPadis ja seda ei salvestata. Leitu jääb klaviatuuri 10 minutiks.";
+
+/* MARK: - Find Names footer on iPhone and iPad (ASG121) */
+"Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "Töötab selles iPhone’is. Apple’ile ei saadeta midagi ja mudelit sellega ei treenita.";
+"Runs on this iPad. Nothing is sent to Apple or used to train a model." = "Töötab selles iPadis. Apple’ile ei saadeta midagi ja mudelit sellega ei treenita.";

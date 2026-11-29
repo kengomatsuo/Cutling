@@ -940,3 +940,7 @@
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "In Control Center, add it as a control." = "ਕੰਟਰੋਲ ਸੈਂਟਰ ਵਿੱਚ ਇਸ ਨੂੰ ਕੰਟਰੋਲ ਵਜੋਂ ਸ਼ਾਮਲ ਕਰੋ।";
 "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "ਸਕਰੀਨਸ਼ਾਟ ਇਸੇ iPad ’ਤੇ ਪੜ੍ਹਿਆ ਜਾਂਦਾ ਹੈ ਅਤੇ ਸੇਵ ਨਹੀਂ ਹੁੰਦਾ। ਜੋ ਮਿਲਦਾ ਹੈ ਉਹ 10 ਮਿੰਟ ਕੀਬੋਰਡ ਵਿੱਚ ਰਹਿੰਦਾ ਹੈ।";
+
+/* MARK: - Find Names footer on iPhone and iPad (ASG121) */
+"Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "ਇਸੇ iPhone ਉੱਤੇ ਚੱਲਦਾ ਹੈ। Apple ਨੂੰ ਕੁਝ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ ਅਤੇ ਕਿਸੇ ਮਾਡਲ ਨੂੰ ਸਿਖਾਉਣ ਲਈ ਨਹੀਂ ਵਰਤਿਆ ਜਾਂਦਾ।";
+"Runs on this iPad. Nothing is sent to Apple or used to train a model." = "ਇਸੇ iPad ਉੱਤੇ ਚੱਲਦਾ ਹੈ। Apple ਨੂੰ ਕੁਝ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ ਅਤੇ ਕਿਸੇ ਮਾਡਲ ਨੂੰ ਸਿਖਾਉਣ ਲਈ ਨਹੀਂ ਵਰਤਿਆ ਜਾਂਦਾ।";

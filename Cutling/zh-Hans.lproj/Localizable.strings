@@ -942,3 +942,7 @@
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "In Control Center, add it as a control." = "在控制中心中，将它添加为控制。";
 "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "屏幕截图在这台 iPad 上读取，不会存储。找到的内容会在键盘中保留 10 分钟。";
+
+/* MARK: - Find Names footer on iPhone and iPad (ASG121) */
+"Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "在这台 iPhone 上运行。不会向 Apple 发送任何内容，也不会用于训练模型。";
+"Runs on this iPad. Nothing is sent to Apple or used to train a model." = "在这台 iPad 上运行。不会向 Apple 发送任何内容，也不会用于训练模型。";

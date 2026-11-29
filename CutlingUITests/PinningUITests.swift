@@ -33,6 +33,7 @@ final class PinningUITests: SetupMockTestCase {
         let app = XCUIApplication()
         app.launchArguments += ["-SNAPSHOT_MODE", "-hasSeenInteractiveTutorial", "YES"]
         app.launch()
+        SystemAlerts.dismiss()
         XCTAssertTrue(card(0, in: app).waitForExistence(timeout: 30), "Seeded cards did not appear")
         sleep(2)
         XCTAssertFalse(app.staticTexts["Pinned"].exists, "A Pinned header shows with nothing pinned")

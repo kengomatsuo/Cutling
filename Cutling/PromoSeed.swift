@@ -37,6 +37,9 @@ extension CutlingStore {
             return Cutling(name: entry.name, value: entry.value, icon: entry.icon, sortOrder: index, expiresAt: expires, color: entry.color)
         }
         save()
+        // Words learned or written in an earlier run would rank this run's cutlings (CutlingWords.swift).
+        try? FileManager.default.removeItem(at: CutlingWords.url(in: listsDirectory))
+        CutlingWords.post()
         let group = UserDefaults(suiteName: "group.com.matsuokengo.Cutling")
         group?.removeObject(forKey: FillInMemory.defaultsKey)
         group?.removeObject(forKey: "keyboardFillSession")

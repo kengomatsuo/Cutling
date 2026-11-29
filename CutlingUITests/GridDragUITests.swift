@@ -33,11 +33,14 @@ final class GridDragUITests: XCTestCase {
     }
 
     /// The first launch seeds the promo set (eleven cutlings); a relaunch keeps what the first one stored.
-    @MainActor private func launch(seeded: Bool) -> XCUIApplication {
+    /// `stress` launches with the stress seed (43 cutlings, docs/stress-test.md): more cards than any screen shows, so the
+    /// grid scrolls on an iPad too.
+    @MainActor private func launch(seeded: Bool, stress: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments += seeded ? ["-SNAPSHOT_MODE", "-PROMO_MODE", "-PROMO_LANG", "en"] : ["-UITEST"]
+        app.launchArguments += stress ? ["-STRESS_TEST"] : (seeded ? ["-SNAPSHOT_MODE", "-PROMO_MODE", "-PROMO_LANG", "en"] : ["-UITEST"])
         app.launchArguments += ["-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-hasCompletedSetup", "YES", "-hasSeenInteractiveTutorial", "YES"]
         app.launch()
+        SystemAlerts.dismiss()
         XCTAssertTrue(app.descendants(matching: .any)["cutlingCard"].firstMatch.waitForExistence(timeout: 30), "No cards")
         sleep(2)
         return app
@@ -160,7 +163,8 @@ final class GridDragUITests: XCTestCase {
 
     /// Held at the bottom edge the grid scrolls.
     @MainActor func testEdgeScroll() throws {
-        let app = launch(seeded: true)
+        // The stress seed's 43 cards scroll on every screen; the eleven of the promo seed fit an iPad.
+        let app = launch(seeded: true, stress: true)
         let firstBefore = cards(app)[0].frame.minY
         let bottom = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.9))
         drag(cards(app)[0], to: bottom, hold: 4.0)
@@ -217,7 +221,7 @@ final class GridDragUITests: XCTestCase {
     }
 
     /// Apple's Shortcuts library with six tiles (Duplicate in a tile's menu until there are six), in reading order.
-    @MainActor private func shortcutsTiles(_ app: XCUIApplication) -> [XCUIElement] {
+    @MainActor private func shortcutsTiles(_ app: XCUIApplication) throws -> [XCUIElement] {
         func tileList() -> [XCUIElement] {
             // The tree lists each cell twice, so tiles are told apart by their frames.
             var seen = Set<String>()
@@ -227,21 +231,17 @@ final class GridDragUITests: XCTestCase {
         }
         app.launch()
         sleep(3)
-        // A fresh simulator has no shortcut: the + makes one (iOS 17's editor closes with its back button).
-        if tileList().isEmpty {
-            app.buttons["main.button.newshortcut"].firstMatch.tap()
-            sleep(2)
-            let done = app.buttons["Done"].firstMatch
-            if done.waitForExistence(timeout: 3) { done.tap() } else { app.navigationBars.buttons.firstMatch.tap() }
-            sleep(2)
-        }
+        // Six tiles are made with the + (round 1: the tile's menu offered no Duplicate on the integration seats, which is
+        // Shortcuts' own state, so the tiles no longer depend on it; iOS 17's editor closes with its back button).
         var guardCount = 0
         while tileList().count < 6 && guardCount < 8 {
             guardCount += 1
-            tileList()[0].press(forDuration: 1.2)
-            let duplicate = app.buttons["Duplicate"].firstMatch
-            XCTAssertTrue(duplicate.waitForExistence(timeout: 5), "No Duplicate in the tile's menu")
-            duplicate.tap()
+            let plus = app.buttons["main.button.newshortcut"].firstMatch
+            guard plus.waitForExistence(timeout: 5) else { throw XCTSkip("No + in the Shortcuts library: its state is not the one this comparison needs") }
+            plus.tap()
+            sleep(2)
+            let done = app.buttons["Done"].firstMatch
+            if done.waitForExistence(timeout: 3) { done.tap() } else { app.navigationBars.buttons.firstMatch.tap() }
             sleep(2)
         }
         return tileList()
@@ -250,7 +250,7 @@ final class GridDragUITests: XCTestCase {
     /// The same gesture on Apple's own tiles, for the side-by-side.
     @MainActor func testShortcutsDragThreePlaces() throws {
         let app = XCUIApplication(bundleIdentifier: "com.apple.shortcuts")
-        let tiles = shortcutsTiles(app)
+        let tiles = try shortcutsTiles(app)
         shot("shortcuts_0_rest")
         XCTAssertGreaterThanOrEqual(tiles.count, 4)
         drag(tiles[0], to: centre(tiles[3]), lift: 0.45)
@@ -259,21 +259,21 @@ final class GridDragUITests: XCTestCase {
 
     @MainActor func testShortcutsFlick() throws {
         let app = XCUIApplication(bundleIdentifier: "com.apple.shortcuts")
-        let tiles = shortcutsTiles(app)
+        let tiles = try shortcutsTiles(app)
         drag(tiles[0], to: centre(tiles[5]), velocity: .fast, hold: 0.3, lift: 0.45)
         shot("shortcuts_flick_settled")
     }
 
     @MainActor func testShortcutsReleaseInPlace() throws {
         let app = XCUIApplication(bundleIdentifier: "com.apple.shortcuts")
-        let tiles = shortcutsTiles(app)
+        let tiles = try shortcutsTiles(app)
         drag(tiles[2], to: tiles[2].coordinate(withNormalizedOffset: CGVector(dx: 0.55, dy: 0.55)), hold: 0.5, lift: 0.45)
         shot("shortcuts_inplace_after")
     }
 
     @MainActor func testShortcutsCancelOffTheGrid() throws {
         let app = XCUIApplication(bundleIdentifier: "com.apple.shortcuts")
-        let tiles = shortcutsTiles(app)
+        let tiles = try shortcutsTiles(app)
         drag(tiles[3], to: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.02)), lift: 0.45)
         shot("shortcuts_cancel_after")
     }

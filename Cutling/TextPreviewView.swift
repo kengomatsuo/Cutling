@@ -107,6 +107,9 @@ extension TextPreviewView: UIViewRepresentable {
         view.isScrollEnabled = false
         view.isUserInteractionEnabled = false
         view.backgroundColor = .clear
+        // Marks stacked above or below a letter (Zalgo text) stay inside the preview, not over the name above it.
+        view.clipsToBounds = true
+        view.layer.masksToBounds = true
         view.textContainerInset = .zero
         view.textContainer.lineFragmentPadding = 0
         view.textContainer.lineBreakMode = .byTruncatingTail
@@ -150,6 +153,8 @@ extension TextPreviewView: NSViewRepresentable {
         view.isEditable = false
         view.isSelectable = selectable
         view.drawsBackground = false
+        view.wantsLayer = true
+        view.layer?.masksToBounds = true
         view.textContainerInset = .zero
         view.textContainer?.lineFragmentPadding = 0
         view.textContainer?.lineBreakMode = .byTruncatingTail

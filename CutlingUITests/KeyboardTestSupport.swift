@@ -108,15 +108,17 @@ extension XCTestCase {
             let kbButton = app.buttons["keyboardToolbarButton"].firstMatch
             XCTAssertTrue(kbButton.waitForExistence(timeout: 5))
             let guide = app.buttons["keyboardSetupGuide"].firstMatch
+            // With 5,500 cutlings in the store each query of the app's UI takes many seconds, so every wait is longer.
+            let patience: TimeInterval = seeded ? 45 : 5
             // A tap while a large seeded store is still loading can open nothing; tap again.
             for _ in 0..<3 where !guide.exists {
                 kbButton.tap()
-                if guide.waitForExistence(timeout: 4) { break }
+                if guide.waitForExistence(timeout: patience) { break }
             }
-            if !guide.waitForExistence(timeout: 3) { app.swipeUp() }
-            XCTAssertTrue(guide.waitForExistence(timeout: 5))
+            if !guide.waitForExistence(timeout: patience) { app.swipeUp() }
+            XCTAssertTrue(guide.waitForExistence(timeout: patience))
             // The sheet can still be animating in; retry until the guide opens.
-            for _ in 0..<3 where !app.buttons["continueButton"].firstMatch.waitForExistence(timeout: 3) {
+            for _ in 0..<3 where !app.buttons["continueButton"].firstMatch.waitForExistence(timeout: patience) {
                 guide.tap()
             }
         }

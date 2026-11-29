@@ -531,8 +531,7 @@ struct ShareView: View {
                 let title = providerName ?? itemTitle
 
                 if provider.hasItemConformingToTypeIdentifier(UTType.cutling.identifier) {
-                    if let result = try? await provider.loadItem(forTypeIdentifier: UTType.cutling.identifier),
-                       let data = result as? Data,
+                    if let data = await Self.data(from: provider, type: .cutling),
                        let payload = try? JSONDecoder().decode(CutlingPayload.self, from: data) {
                         let original = payload.cutling
                         let resolvedColor = Cutling.color(fromHex: original.color ?? "") ?? Cutling.palette[original.color ?? ""] ?? Cutling.defaultTint
@@ -569,8 +568,7 @@ struct ShareView: View {
                 }
 
                 if provider.hasItemConformingToTypeIdentifier(UTType.image.identifier) {
-                    if let result = try? await provider.loadItem(forTypeIdentifier: UTType.image.identifier),
-                       let data = imageData(from: result) {
+                    if let data = await Self.imageBytes(from: provider) {
                         extracted.append(SharedItem(
                             name: title ?? String(localized: "Shared Image"),
                             icon: "photo",
@@ -667,15 +665,28 @@ struct ShareView: View {
         items[index].needsTitleFetch = false
     }
 
-    private func imageData(from item: NSSecureCoding) -> Data? {
-        if let url = item as? URL {
-            return try? Data(contentsOf: url)
+    /// A type's bytes however the sharing app registered them: an object (Data, a file URL) or only a data representation,
+    /// which is all `loadItem` cannot always coerce on iOS 17.
+    private static func data(from provider: NSItemProvider, type: UTType) async -> Data? {
+        if let item = try? await provider.loadItem(forTypeIdentifier: type.identifier) {
+            if let data = item as? Data { return data }
+            if let url = item as? URL, let data = try? Data(contentsOf: url) { return data }
         }
-        if let image = item as? UIImage {
-            return image.pngData()
+        return await withCheckedContinuation { continuation in
+            _ = provider.loadDataRepresentation(forTypeIdentifier: type.identifier) { data, _ in continuation.resume(returning: data) }
         }
-        if let data = item as? Data {
-            return data
+    }
+
+    /// A picture's bytes: as `public.image` in whatever form it comes, else from the first image type the provider lists.
+    private static func imageBytes(from provider: NSItemProvider) async -> Data? {
+        if let item = try? await provider.loadItem(forTypeIdentifier: UTType.image.identifier) {
+            if let url = item as? URL, let data = try? Data(contentsOf: url) { return data }
+            if let data = item as? Data { return data }
+            if let image = item as? UIImage, let data = image.pngData() { return data }
+        }
+        for id in provider.registeredTypeIdentifiers {
+            guard let type = UTType(id), type.conforms(to: .image) else { continue }
+            if let data = await data(from: provider, type: type) { return data }
         }
         return nil
     }

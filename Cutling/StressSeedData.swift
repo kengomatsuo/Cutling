@@ -104,7 +104,12 @@ extension CutlingStore {
             let photoID = UUID()
             let photoName = photoID.uuidString + ".png"
             if let photo { storeImage(photo, named: photoName) }
-            let words = String(repeating: "Filler text for the store's caps. ", count: 285).prefix(Self.maxTextLength - 1)
+            // 5,000 texts that together stay inside the store's 5,000,000-character cap, as a real full store does (the add paths
+            // refuse more); a store of 5,000 full-length texts is 10 times the cap.
+            let used = seeded.reduce(0) { $0 + ($1.kind == .text ? $1.value.count : 0) }
+            let fillerCount = Self.maxTextCutlings - seeded.filter({ $0.kind == .text }).count
+            let fillerLength = Swift.max(1, (Self.maxTotalTextCharacters - used) / Swift.max(1, fillerCount) - 1)
+            let words = String(String(repeating: "Filler text for the store's caps. ", count: fillerLength / 34 + 1).prefix(fillerLength))
             while seeded.filter({ $0.kind == .text }).count < Self.maxTextCutlings {
                 let n = seeded.count
                 seeded.append(Cutling(name: "Filler \(n)", value: String(words) + "\(n % 10)", icon: "doc.text", sortOrder: n))

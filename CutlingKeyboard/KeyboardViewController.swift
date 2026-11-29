@@ -405,6 +405,10 @@ class KeyboardViewController: UIInputViewController {
         super.viewWillAppear(animated)
         LaunchMarks.once("viewWillAppear")
         defer { LaunchMarks.once("viewWillAppear done") }
+        // iOS keeps a keyboard suspended between uses, and a suspended keyboard misses the change notice: what the app or a
+        // test saved meanwhile is read here, only when the file changed.
+        store.reloadIfChangedOnDisk()
+        CutlingWordsLive.shared.rebuildIfChangedOnDisk()
 
         // Sync full-access state to shared UserDefaults AND observable state
         let fullAccess = hasFullAccess
@@ -807,7 +811,11 @@ class KeyboardViewController: UIInputViewController {
     /// Look in Copied Text: the one place the copied text is read, once, on the person's tap. Values found come first with a clipboard mark;
     /// the sure ones fill their blanks. Nothing found turns the key into Nothing Found in Copied Text for this fill-in. No setting changes.
     fileprivate func fillLook() {
-        guard var session = keyboardState.fill, let text = UIPasteboard.general.string, !text.isEmpty else { keyboardState.look = .nothing; return }
+        // `string` can come back empty where `strings` and the first item provider's text still answer (iOS 27.2 simulator): the text is read once, on the tap.
+        let board = UIPasteboard.general
+        guard var session = keyboardState.fill, let text = [board.string, board.strings?.first].compactMap({ $0 }).first(where: { !$0.isEmpty }) else {
+            keyboardState.look = .nothing; return
+        }
         Task { @MainActor in
             let found = await FillInFinder.find(in: text, route: .copied)
             guard keyboardState.fill?.cutlingID == session.cutlingID else { return }
@@ -2107,6 +2115,7 @@ struct CutlingKeyView: View {
                 Text(cutling.shownName)
                     .font(.system(size: KeyStyle.titleSize(for: horizontalSizeClass), weight: .semibold))
                     .lineLimit(1)
+                    .containingGlyphs()
                 if cutling.isPinned {
                     Spacer(minLength: 0)
                     pinMark(.secondary)
@@ -2117,6 +2126,7 @@ struct CutlingKeyView: View {
                 .foregroundStyle(.secondary)
                 .lineLimit(2)
                 .multilineTextAlignment(.leading)
+                .containingGlyphs()
                 // A Formatted cutling's link is drawn, not followed: a tap anywhere on the key types it.
                 .allowsHitTesting(false)
         }

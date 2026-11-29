@@ -942,3 +942,7 @@
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "In Control Center, add it as a control." = "Vadības centrā pievieno to kā vadīklu.";
 "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Ekrānuzņēmums tiek nolasīts šajā iPad planšetdatorā un netiek saglabāts. Atrastais paliek tastatūrā 10 minūtes.";
+
+/* MARK: - Find Names footer on iPhone and iPad (ASG121) */
+"Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "Darbojas šajā iPhone datorā. Nekas netiek sūtīts Apple vai izmantots modeļa apmācībai.";
+"Runs on this iPad. Nothing is sent to Apple or used to train a model." = "Darbojas šajā iPad datorā. Nekas netiek sūtīts Apple vai izmantots modeļa apmācībai.";

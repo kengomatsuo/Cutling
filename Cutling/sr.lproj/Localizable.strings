@@ -943,3 +943,7 @@
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "In Control Center, add it as a control." = "У Контролном центру је додај као контролу.";
 "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Снимак екрана се чита на овом iPad уређају и не чува се. Оно што се пронађе остаје на тастатури 10 минута.";
+
+/* MARK: - Find Names footer on iPhone and iPad (ASG121) */
+"Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "Ради на овом iPhone рачунару. Ништа се не шаље компанији Apple нити користи за обуку модела.";
+"Runs on this iPad. Nothing is sent to Apple or used to train a model." = "Ради на овом iPad рачунару. Ништа се не шаље компанији Apple нити користи за обуку модела.";

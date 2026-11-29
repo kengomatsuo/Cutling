@@ -388,6 +388,19 @@ class CutlingStore: ObservableObject {
         }
     }
 
+    /// The list file's date when it was last read here, so a process that slept through the change notice (a keyboard iOS kept
+    /// suspended between uses) can tell on waking whether another process saved since, without reading the file.
+    private var listFileDate: Date?
+
+    /// Reads the list again only when its file changed on disk since this process last looked.
+    func reloadIfChangedOnDisk() {
+        let url = listsDirectory.appendingPathComponent(StoredList.cutlings.rawValue)
+        let date = (try? url.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate
+        guard date != listFileDate else { return }
+        listFileDate = date
+        loadIfChanged()
+    }
+
     private func loadIfChanged() {
         guard let data = read(.cutlings) else {
             // No file — do NOT clear in-memory cutlings.

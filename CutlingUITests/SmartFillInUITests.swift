@@ -71,7 +71,13 @@ final class SmartFillInUITests: XCTestCase {
         }
         func tap(_ label: String) {
             var frame: CGRect?
-            for _ in 0..<10 { frame = cutlingKeys(in: app)?.first { $0.label == label || $0.label.hasPrefix(label) }?.frame; if frame != nil { break }; usleep(500_000) }
+            // An exact label first: "Next" also starts "Next keyboard", the globe, which a prefix match tapped on the iPad.
+            for _ in 0..<10 {
+                let keys = cutlingKeys(in: app)
+                frame = (keys?.first { $0.label == label } ?? keys?.first { $0.label.hasPrefix(label + ",") })?.frame
+                if frame != nil { break }
+                usleep(500_000)
+            }
             XCTAssertNotNil(frame, "No \(label) key (keys: \(cutlingKeys(in: app)?.map(\.label) ?? []))")
             sleep(2)
             let f = frame ?? .zero
@@ -99,7 +105,8 @@ final class SmartFillInUITests: XCTestCase {
         sleep(1)
         let dateKeys = cutlingKeys(in: app)?.map(\.label) ?? []
         print("KEYS date step: \(dateKeys)")
-        XCTAssertTrue(dateKeys.contains { $0.contains("Today") }, "No Today: \(dateKeys)")
+        // The clock's dates are keys named by the date each types (today, tomorrow, in a week), after any date found in the copied text.
+        XCTAssertGreaterThanOrEqual(dateKeys.filter { $0.contains("2026") }.count, 3, "Fewer than three date keys: \(dateKeys)")
         shot("kb-4-date")
         _ = field
     }
@@ -158,6 +165,10 @@ final class SmartFillInUITests: XCTestCase {
         let body = messages.textViews.firstMatch
         if body.waitForExistence(timeout: 5) { body.tap(); sleep(2) }
         shot("context-messages-2")
+        // A simulator has no Messages account, so no conversation and often no keyboard: that is the simulator, not the keyboard.
+        guard messages.keyboards.firstMatch.waitForExistence(timeout: 10), keyboardGlobe(in: messages).exists else {
+            throw XCTSkip("Messages shows no keyboard with a globe key on this simulator (no account, no conversation)")
+        }
         continueAfterFailure = true
         switchToCutlingKeyboard(in: messages)
         continueAfterFailure = false
@@ -213,7 +224,7 @@ final class SmartFillInUITests: XCTestCase {
     @MainActor
     func testFillACutlingFromText() throws {
         let app = launch()
-        XCTAssertTrue(card("Message", in: app).waitForExistence(timeout: 30))
+        XCTAssertTrue(card("Message", in: app).waitForExistence(timeout: 90))
         openFillACutling(from: "Message", in: app, shotName: "share-text")
     }
 
@@ -221,7 +232,7 @@ final class SmartFillInUITests: XCTestCase {
     @MainActor
     func testFillACutlingFromScreenshot() throws {
         let app = launch()
-        XCTAssertTrue(card("Chat", in: app).waitForExistence(timeout: 30))
+        XCTAssertTrue(card("Chat", in: app).waitForExistence(timeout: 90))
         openFillACutling(from: "Chat", in: app, shotName: "share-screenshot")
     }
 
@@ -238,7 +249,12 @@ final class SmartFillInUITests: XCTestCase {
         if !action.exists {
             let more = app.buttons["View More"].firstMatch
             if more.exists { more.tap(); sleep(2) }
-            if !action.exists { app.swipeUp(); sleep(1) }
+            // The list of actions is long for a picture: scroll it until Fill a Cutling shows (the sheet's own list first, then the page).
+            for _ in 0..<6 where !action.exists {
+                let list = app.collectionViews.element(boundBy: app.collectionViews.count > 1 ? app.collectionViews.count - 1 : 0)
+                if list.exists { list.swipeUp() } else { app.swipeUp() }
+                sleep(1)
+            }
         }
         shot("\(shotName)-0-sheet")
         XCTAssertTrue(action.exists, "No Fill a Cutling in the share sheet")

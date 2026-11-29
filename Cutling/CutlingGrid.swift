@@ -272,8 +272,34 @@ final class CutlingGridController: UIViewController {
         if isViewLoaded { render() }
     }
 
+    #if DEBUG
+    /// `-GRID_TIMING <file>` (Debug builds) appends one line per `render()`: the cards it held and its milliseconds.
+    private static let timingFile: String? = {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard let index = arguments.firstIndex(of: "-GRID_TIMING"), index + 1 < arguments.count else { return nil }
+        return arguments[index + 1]
+    }()
+    #endif
+
     /// Puts what the screen gave the grid on the collection view: the cards that changed are redrawn, the rest move or stay.
     private func render() {
+        #if DEBUG
+        guard let file = Self.timingFile else { return renderNow() }
+        let start = CACurrentMediaTime()
+        renderNow()
+        let line = String(format: "render %d cards %.1f ms\n", props.pinned.count + props.rest.count, (CACurrentMediaTime() - start) * 1000)
+        if !FileManager.default.fileExists(atPath: file) { FileManager.default.createFile(atPath: file, contents: nil) }
+        if let handle = FileHandle(forWritingAtPath: file) {
+            handle.seekToEndOfFile()
+            handle.write(Data(line.utf8))
+            try? handle.close()
+        }
+        #else
+        renderNow()
+        #endif
+    }
+
+    private func renderNow() {
         let new = props!
 
         cutlings = Dictionary((new.pinned + new.rest).map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })

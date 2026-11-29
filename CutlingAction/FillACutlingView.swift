@@ -214,9 +214,18 @@ struct FillACutlingView: View {
 
     /// The picture's bytes; the reader cuts it down while decoding (a screenshot 30,000 points tall would be 140 MB decoded).
     private static func imageData(from provider: NSItemProvider) async -> Data? {
-        guard let item = try? await provider.loadItem(forTypeIdentifier: UTType.image.identifier) else { return nil }
-        if let url = item as? URL { return try? Data(contentsOf: url, options: .alwaysMapped) }
-        if let data = item as? Data { return data }
-        return (item as? UIImage)?.pngData()
+        // The types the provider registered, in its order: asking for `public.image` itself fails when only `public.png` is registered (iOS 17.2).
+        let identifiers = provider.registeredTypeIdentifiers.filter { UTType($0)?.conforms(to: .image) == true } + [UTType.image.identifier]
+        for identifier in identifiers {
+            guard let item = try? await provider.loadItem(forTypeIdentifier: identifier) else { continue }
+            if let url = item as? URL, let data = try? Data(contentsOf: url, options: .alwaysMapped) { return data }
+            if let data = item as? Data { return data }
+            if let data = (item as? UIImage)?.pngData() { return data }
+        }
+        guard provider.canLoadObject(ofClass: UIImage.self) else { return nil }
+        let image: UIImage? = await withCheckedContinuation { continuation in
+            _ = provider.loadObject(ofClass: UIImage.self) { object, _ in continuation.resume(returning: object as? UIImage) }
+        }
+        return image?.pngData()
     }
 }

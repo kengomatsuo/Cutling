@@ -179,7 +179,7 @@ nonisolated struct CutlingWordIndex: Sendable {
     init(texts: [(id: UUID, text: String)], entries: [UUID: CutlingWordEntry]) {
         count = texts.count
         ids = texts.map(\.id)
-        for (slot, item) in texts.enumerated() {
+        for (slot, item) in texts.enumerated() { autoreleasepool {
             let entry = entries[item.id]
             var best: [String: Float] = [:]
             func put(_ words: [String], _ source: Source) {
@@ -192,7 +192,7 @@ nonisolated struct CutlingWordIndex: Sendable {
                 put(entry.added.map(CutlingWords.fold), .added)
             }
             for (word, weight) in best { postings[word, default: []].append(Hit(slot: Int32(slot), weight: weight)) }
-        }
+        } }
     }
 
     /// The cutlings that fit the text, best first, at most `limit`. A word in more than a third of the cutlings (once there are
@@ -236,6 +236,7 @@ final class CutlingWordsLive: ObservableObject {
     private let store: CutlingStore
     private var watch: AnyCancellable?
     private var generation = 0
+    private static let rebuildQueue = DispatchQueue(label: "com.matsuokengo.Cutling.words", qos: .utility)
 
     init(store: CutlingStore) {
         self.store = store
@@ -255,6 +256,17 @@ final class CutlingWordsLive: ObservableObject {
         rebuild()
     }
 
+    private var wordsFileDate: Date?
+
+    /// Builds again when the words file changed on disk since the last build here: a keyboard woken from suspension missed the
+    /// notice another process posted.
+    func rebuildIfChangedOnDisk() {
+        let date = (try? CutlingWords.url(in: listsDirectory).resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate
+        guard date != wordsFileDate else { return }
+        wordsFileDate = date
+        rebuild()
+    }
+
     /// The cutlings that fit the text, best first.
     func rank(_ text: String, limit: Int, minWords: Int = 1) -> [UUID] {
         guard CutlingWords.enabled, !text.isEmpty else { return [] }
@@ -265,12 +277,15 @@ final class CutlingWordsLive: ObservableObject {
         generation += 1
         let mine = generation
         let texts = store.cutlings.filter { $0.kind == .text && !$0.isExpired }
-            .map { (id: $0.id, text: $0.name + " " + String($0.plainValue.prefix(2_000))) }
+            .map { (id: $0.id, text: $0.name + " " + $0.wordsSource) }
         let directory = listsDirectory
-        DispatchQueue.global(qos: .utility).async { [weak self] in
+        // One build at a time: rebuilds queued by a burst of changes would otherwise run side by side, each holding every text's
+        // working copies (the keyboard has 77 MB).
+        Self.rebuildQueue.async { [weak self] in
             let entries = CutlingWords.load(from: directory)
-            // A card number, a key or a recovery phrase is never offered by its words.
-            let safe = texts.filter { SensitiveContentType.detect(in: $0.text).isEmpty }
+            // A card number, a key or a recovery phrase is never offered by its words. Each text's Foundation work is autoreleased:
+            // without a pool per text, 5,000 of them hold their copies until the whole loop ends.
+            let safe = texts.filter { text in autoreleasepool { SensitiveContentType.detect(in: text.text).isEmpty } }
             let index = CutlingWordIndex(texts: safe, entries: entries)
             DispatchQueue.main.async {
                 guard let self, self.generation == mine else { return }
@@ -287,9 +302,18 @@ final class CutlingWordsLive: ObservableObject {
     }
 }
 
+extension Cutling {
+    /// The start of the text the words are read from: 2,000 characters, cut before any formatting is parsed (a long formatted
+    /// value parsed whole costs milliseconds, once for each of thousands of cutlings).
+    var wordsSource: String {
+        let head = String(value.prefix(2_000))
+        return textFormat == .rich ? RichText.plainText(head) : head
+    }
+}
+
 extension CutlingWordIndex {
     @MainActor init(cutlings: [Cutling], entries: [UUID: CutlingWordEntry]) {
-        self.init(texts: cutlings.filter { $0.kind == .text }.map { ($0.id, $0.name + " " + String($0.plainValue.prefix(2_000))) }, entries: entries)
+        self.init(texts: cutlings.filter { $0.kind == .text }.map { ($0.id, $0.name + " " + $0.wordsSource) }, entries: entries)
     }
 }
 #endif

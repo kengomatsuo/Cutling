@@ -946,3 +946,7 @@
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "In Control Center, add it as a control." = "Lisää se säätimeksi Ohjauskeskuksessa.";
 "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Kuvakaappaus luetaan tällä iPadilla, eikä sitä tallenneta. Löydetyt tiedot pysyvät näppäimistössä 10 minuuttia.";
+
+/* MARK: - Find Names footer on iPhone and iPad (ASG121) */
+"Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "Toimii tällä iPhonella. Mitään ei lähetetä Applelle eikä käytetä mallin kouluttamiseen.";
+"Runs on this iPad. Nothing is sent to Apple or used to train a model." = "Toimii tällä iPadilla. Mitään ei lähetetä Applelle eikä käytetä mallin kouluttamiseen.";

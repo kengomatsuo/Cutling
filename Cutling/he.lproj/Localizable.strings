@@ -943,3 +943,7 @@
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "In Control Center, add it as a control." = "ב״מרכז הבקרה״, הוסף אותו כפקד.";
 "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "צילום המסך נקרא ב-iPad הזה ולא נשמר. מה שנמצא נשאר במקלדת למשך 10 דקות.";
+
+/* MARK: - Find Names footer on iPhone and iPad (ASG121) */
+"Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "פועל ב-iPhone הזה. שום דבר לא נשלח ל-Apple ולא משמש לאימון מודל.";
+"Runs on this iPad. Nothing is sent to Apple or used to train a model." = "פועל ב-iPad הזה. שום דבר לא נשלח ל-Apple ולא משמש לאימון מודל.";

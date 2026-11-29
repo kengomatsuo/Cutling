@@ -942,3 +942,7 @@
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "In Control Center, add it as a control." = "ในศูนย์ควบคุม ให้เพิ่มคำสั่งลัดนี้เป็นตัวควบคุม";
 "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "ภาพหน้าจอจะถูกอ่านบน iPad เครื่องนี้และไม่ถูกบันทึก สิ่งที่พบจะอยู่ในคีย์บอร์ดเป็นเวลา 10 นาที";
+
+/* MARK: - Find Names footer on iPhone and iPad (ASG121) */
+"Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "ทำงานบน iPhone เครื่องนี้ ไม่มีสิ่งใดถูกส่งไปยัง Apple หรือใช้ฝึกโมเดล";
+"Runs on this iPad. Nothing is sent to Apple or used to train a model." = "ทำงานบน iPad เครื่องนี้ ไม่มีสิ่งใดถูกส่งไปยัง Apple หรือใช้ฝึกโมเดล";

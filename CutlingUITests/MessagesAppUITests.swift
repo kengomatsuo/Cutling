@@ -64,26 +64,35 @@ final class MessagesAppUITests: XCTestCase {
         return (field.value as? String) ?? ""
     }
 
-    /// A conversation (the first one listed, else a new message to a number), the field focused, then + and Cutling
-    /// (on its More page when it is not in the list). Messages keeps + greyed while a new recipient is still being looked up.
+    /// Messages' first-run sheets (Shared with You and What's New on a fresh simulator) and the simulator's Apple ID alert
+    /// (SystemAlerts) stand over the conversation.
+    private func dismissFirstRun() {
+        SystemAlerts.dismiss()
+        for _ in 0..<4 {
+            guard let button = ["OK", "Continue", "Not Now", "Done", "Get Started"].lazy.map({ self.messages.buttons[$0] }).first(where: { $0.exists }) else { return }
+            button.tap()
+            sleep(1)
+        }
+    }
+
+    /// The conversation with +1 888 555 1212 by its sms: link (the thread a seeded simulator already holds, else a new one,
+    /// so no list cell is tapped: on a loaded iPad a cell went stale while the test acted), the field focused, then + and
+    /// Cutling (on its More page when it is not in the list). Messages keeps + greyed while a new recipient is looked up.
     private func openCutling() {
         messages.terminate()
         messages.activate()
         XCTAssertTrue(messages.wait(for: .runningForeground, timeout: 20))
         sleep(3)
-        let existing = messages.cells.matching(NSPredicate(format: "NOT (label CONTAINS 'New Message')")).firstMatch
-        if existing.waitForExistence(timeout: 4) {
-            existing.tap()
-        } else {
-            messages.open(URL(string: "sms:5555550123")!)
-        }
+        dismissFirstRun()
+        messages.open(URL(string: "sms:+18885551212")!)
         sleep(3)
+        dismissFirstRun()
         let field = messageField()
         if field.exists { field.tap() }
         let add = messages.buttons.matching(NSPredicate(format: "label == 'add'")).firstMatch
         for _ in 0..<20 where add.exists && !add.isEnabled { sleep(1) }
         shot("00-conversation")
-        if add.waitForExistence(timeout: 5), add.isEnabled { add.tap() } else {
+        if add.waitForExistence(timeout: 5), add.isEnabled { add.tap() } else if field.exists {
             // The + sits at the field's leading edge.
             let frame = field.frame
             messages.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: max(20, frame.minX - 26), dy: frame.midY)).tap()

@@ -17,6 +17,16 @@ final class ProgrammableUITests: XCTestCase {
 
     override func setUpWithError() throws { continueAfterFailure = false }
 
+    /// Leaves the store as the plain fill-in seed has it, so no later test sees these cutlings, their latest values or the
+    /// remembered order number, whatever the run order.
+    override func tearDownWithError() throws {
+        let app = XCUIApplication()
+        app.terminate()
+        app.launchArguments = ["-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-FILLIN_TEST"]
+        app.launch()
+        app.terminate()
+    }
+
     private func shot(_ name: String) {
         let data = XCUIScreen.main.screenshot().pngRepresentation
         let attachment = XCTAttachment(data: data, uniformTypeIdentifier: "public.png")
@@ -49,8 +59,10 @@ final class ProgrammableUITests: XCTestCase {
             for _ in 0..<10 { frame = cutlingKeys(in: app)?.first { $0.label == label || $0.label.hasPrefix(label) }?.frame; if frame != nil { break }; usleep(500_000) }
             XCTAssertNotNil(frame, "No \(label) key (keys: \(keys()))")
             sleep(2)
+            // The top of the key: a key the grid shows only partly (under Suggestions, above the bottom bar) is tapped
+            // where it shows, never through to the bar beneath it.
             let f = frame ?? .zero
-            screenPoint(f.midX, f.midY, in: app).tap()
+            screenPoint(f.midX, f.minY + min(12, f.height / 3), in: app).tap()
             sleep(2)
         }
         func text() -> String { (field.value as? String) ?? "" }
@@ -60,6 +72,16 @@ final class ProgrammableUITests: XCTestCase {
         tap("Today's rate")
         XCTAssertTrue(text().contains("USD 1 = Rp 16.245 right now."), "Shortcut result not typed: \(text())")
         shot("2-rate-typed")
+
+        // A Shortcut result that reads a blank: its old value is offered on one key with its age, never typed on its own.
+        tap("Parcel update")
+        tap("A-20517")
+        let tracking = keys()
+        shot("5-old-value")
+        XCTAssertTrue(tracking.contains { $0.hasPrefix("Delivered ·") }, "Old value not offered with its age: \(tracking)")
+        tap("Delivered ·")
+        if keys().contains(where: { $0.hasPrefix("Insert") }) { tap("Insert") }
+        XCTAssertTrue(text().contains("Order A-20517 is Delivered."), "Old value not typed when chosen: \(text())")
 
         // An If follows the choice.
         tap("Plan reply")
@@ -76,15 +98,6 @@ final class ProgrammableUITests: XCTestCase {
         if keys().contains(where: { $0.hasPrefix("Insert") }) { tap("Insert") }
         XCTAssertTrue(text().contains("Track it at jne.co.id/track"), "Lookup not typed: \(text())")
 
-        // A Shortcut result that reads a blank: its old value is offered on one key with its age, never typed on its own.
-        tap("Parcel update")
-        tap("A-20517")
-        let tracking = keys()
-        shot("5-old-value")
-        XCTAssertTrue(tracking.contains { $0.hasPrefix("Delivered ·") }, "Old value not offered with its age: \(tracking)")
-        tap("Delivered ·")
-        if keys().contains(where: { $0.hasPrefix("Insert") }) { tap("Insert") }
-        XCTAssertTrue(text().contains("Order A-20517 is Delivered."), "Old value not typed when chosen: \(text())")
         shot("6-done")
     }
 }

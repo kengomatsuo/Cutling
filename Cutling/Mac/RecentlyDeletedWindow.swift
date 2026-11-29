@@ -247,7 +247,7 @@ private struct DeletedRow: View {
     private var texts: some View {
         VStack(alignment: .leading, spacing: Style.Row.lineGap) {
             Text(verbatim: deleted.cutling.shownName)
-                .font(.system(size: Style.Row.title, weight: .medium)).lineLimit(1).frame(height: 16, alignment: .leading)
+                .font(.system(size: Style.Row.title, weight: .medium)).lineLimit(1).frame(height: 16, alignment: .leading).containingGlyphs()
             HStack(spacing: 4) {
                 if isSelected { daysText.fixedSize() }
                 if isSelected { Text(verbatim: "·") }
@@ -256,6 +256,7 @@ private struct DeletedRow: View {
             .font(.system(size: Style.Row.sub))
             .foregroundStyle(isSelected ? Style.Selection.secondaryInk : Style.Palette.secondary)
             .frame(height: 14, alignment: .leading)
+            .containingGlyphs()
         }
         .foregroundStyle(isSelected ? Style.Palette.onAccent : Style.Palette.label)
     }

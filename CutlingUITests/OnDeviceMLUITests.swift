@@ -133,13 +133,16 @@ final class OnDeviceMLUITests: XCTestCase {
         let c = app.buttons["Continue"].firstMatch
         if c.waitForExistence(timeout: 3) { c.tap() }
         tv.typeText("Hi Sari, thanks for your message. I've checked order A-20481: it left our warehouse on Nov 29 and should reach you within three days.")
-        sleep(6)
-        shot("ed1_page_chips")
-        let chip = app.buttons.matching(NSPredicate(format: "label CONTAINS 'A-20481'")).firstMatch
-        print("CHIPS: \(app.buttons.allElementsBoundByIndex.map(\.label).filter { $0.contains(":") })")
-        if chip.exists { chip.tap(); sleep(2); shot("ed2_chip_tapped") }
-        app.buttons["Done"].firstMatch.tap(); sleep(2)
-        shot("ed3_form_top")
+        shot("ed1_page_typed")
+        // The suggested blanks sit in the form's Text section, under the text, not on the full-page editor.
+        app.buttons["Done"].firstMatch.tap()
+        let chip = app.buttons.matching(NSPredicate(format: "label CONTAINS ': A-20481'")).firstMatch
+        XCTAssertTrue(chip.waitForExistence(timeout: 10), "No Suggested Blanks chip for A-20481")
+        shot("ed2_form_chips")
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS ': Nov 29'")).firstMatch.exists, "No chip for the date")
+        chip.tap(); sleep(2)
+        shot("ed3_chip_tapped")
+        XCTAssertFalse(app.buttons.matching(NSPredicate(format: "label CONTAINS ': A-20481'")).firstMatch.exists, "The chip stayed after its blank was made")
         app.swipeUp(); sleep(1)
         shot("ed4_form_words")
         let add = app.textFields["Add a word"].firstMatch

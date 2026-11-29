@@ -240,6 +240,8 @@ extension CutlingStore {
         let group = UserDefaults(suiteName: "group.com.matsuokengo.Cutling")
         group?.set([Placeholders.Field.key(copy.blank): copy.names], forKey: FillInMemory.defaultsKey)
         group?.removeObject(forKey: "keyboardFillSession")
+        // Shortcut results' latest values belong to the run that seeds them (`-PROGRAMMABLE` writes its own).
+        if let url = ShortcutResults.url { try? FileManager.default.removeItem(at: url) }
     }
 
     /// The 2.0 release film's seed (`-PROMO_RELEASE`), in `-PROMO_LANG en|ja`: six keys, one with a date that fills itself in
@@ -300,6 +302,8 @@ extension CutlingStore {
         if ProcessInfo.processInfo.arguments.contains("-PROMO_NO_RECENT") { group?.removeObject(forKey: FillInMemory.defaultsKey) }
         else { group?.set([Placeholders.Field.key(copy.blank): copy.names], forKey: FillInMemory.defaultsKey) }
         group?.removeObject(forKey: "keyboardFillSession")
+        // Shortcut results' latest values belong to the run that seeds them (`-PROGRAMMABLE` writes its own).
+        if let url = ShortcutResults.url { try? FileManager.default.removeItem(at: url) }
         // `-PROMO_TODAY yyyy-MM-dd`: the day the film's post goes out, which the date stamps type (FillInClock).
         if let today = UserDefaults.standard.string(forKey: "PROMO_TODAY") { group?.set(today, forKey: "promoToday") } else { group?.removeObject(forKey: "promoToday") }
     }
@@ -401,6 +405,8 @@ extension CutlingStore {
         let group = UserDefaults(suiteName: "group.com.matsuokengo.Cutling")
         group?.removeObject(forKey: FillInMemory.defaultsKey)
         group?.removeObject(forKey: "keyboardFillSession")
+        // Shortcut results' latest values belong to the run that seeds them (`-PROGRAMMABLE` writes its own).
+        if let url = ShortcutResults.url { try? FileManager.default.removeItem(at: url) }
         // `-FILLIN_OFF` leaves the switch off, to check that shipped builds type braces as written.
         group?.set(ProcessInfo.processInfo.arguments.contains("-FILLIN_OFF"), forKey: FillIns.offKey)
         // `-PROGRAMMABLE` adds programmable cutlings (docs/plans/programmable-cutlings): a Shortcut result with a fresh latest

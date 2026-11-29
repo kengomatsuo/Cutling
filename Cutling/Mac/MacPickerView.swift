@@ -57,6 +57,8 @@ struct MacPickerView: View {
             .clipped()
         }
         .frame(width: Style.Panel.w, height: Style.Panel.h)
+        // The panel mirrors for a right-to-left language even when its window was not told: Back, the field, the step and the buttons swap sides.
+        .environment(\.layoutDirection, Locale.Language(identifier: Locale.preferredLanguages.first ?? "en").characterDirection == .rightToLeft ? .rightToLeft : .leftToRight)
         .modifier(PanelContainerShape())
         .clipped()
         .animation(animation, value: model.fill != nil)

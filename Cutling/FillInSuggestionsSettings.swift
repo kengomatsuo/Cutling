@@ -53,7 +53,9 @@ struct FillInSuggestionsSettings: View {
                 Section {
                     Toggle("Find Names with Apple Intelligence", isOn: $findNames)
                 } footer: {
-                    Text("Runs on this iPhone. Nothing is sent to Apple or used to train a model.")
+                    UIDevice.current.userInterfaceIdiom == .pad
+                        ? Text("Runs on this iPad. Nothing is sent to Apple or used to train a model.")
+                        : Text("Runs on this iPhone. Nothing is sent to Apple or used to train a model.")
                 }
             }
         }

@@ -942,3 +942,7 @@
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "In Control Center, add it as a control." = "Na Central de Controle, adicione-o como controle.";
 "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "A captura de tela é lida neste iPad e não é salva. O que for encontrado fica no teclado por 10 minutos.";
+
+/* MARK: - Find Names footer on iPhone and iPad (ASG121) */
+"Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "Roda neste iPhone. Nada é enviado à Apple nem usado para treinar um modelo.";
+"Runs on this iPad. Nothing is sent to Apple or used to train a model." = "Roda neste iPad. Nada é enviado à Apple nem usado para treinar um modelo.";

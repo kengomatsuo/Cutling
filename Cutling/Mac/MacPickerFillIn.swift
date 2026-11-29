@@ -20,7 +20,7 @@ struct MacPickerFillInBack: View {
     var body: some View {
         if #available(macOS 26.0, *) {
             Button { model.fillCancel() } label: {
-                Image(systemName: "chevron.left")
+                Image(systemName: "chevron.backward")
                     .font(.system(size: Style.Circle.icon, weight: .semibold))
                     .frame(width: Style.Circle.size, height: Style.Circle.size)
                     .glassEffect(.regular.interactive(), in: .circle)
@@ -29,7 +29,7 @@ struct MacPickerFillInBack: View {
             .accessibilityLabel("Back")
         } else {
             Button { model.fillCancel() } label: {
-                Image(systemName: "chevron.left")
+                Image(systemName: "chevron.backward")
                     .font(.system(size: Style.Circle.icon, weight: .semibold))
                     .foregroundStyle(Style.Palette.label)
                     .frame(width: Style.Circle.size, height: Style.Circle.size)
