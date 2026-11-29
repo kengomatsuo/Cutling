@@ -62,7 +62,7 @@ struct PictureSegmentControl: View {
             Text("Image").tag(PictureReading.Segment.image)
             if reading {
                 // Still reading: Text is there and says so.
-                Label { Text("Text") } icon: { Image(systemName: "circle.dotted") }.tag(PictureReading.Segment.text)
+                Text("\(Image(systemName: "circle.dotted")) \(String(localized: "Text"))").tag(PictureReading.Segment.text)
             } else {
                 Text("Text").tag(PictureReading.Segment.text)
             }
@@ -143,7 +143,7 @@ struct PictureValueRow: View {
                     .foregroundStyle(ticked ? AnyShapeStyle(Cutling.defaultTint) : AnyShapeStyle(.tertiary))
                     .frame(width: 24, height: 24)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.borderless)
             .disabled(saved)
             .opacity(saved ? 0.4 : 1)
             Image(systemName: value.kind.icon)

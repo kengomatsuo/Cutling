@@ -62,6 +62,7 @@ struct ShareView: View {
     /// One picture shared: what it holds and which of Image, Text or Fill is chosen (iphone-context IC2).
     @State private var picture: PictureChoice?
     @State private var pictureImage: UIImage?
+    @State private var selectingText = false
 
     private let store = CutlingStore.shared
 
@@ -318,6 +319,10 @@ struct ShareView: View {
         }
         .scrollDismissesKeyboard(.interactively)
         .formStyle(.grouped)
+        // Outside the form: a destination inside a lazy list is ignored.
+        .navigationDestination(isPresented: $selectingText) {
+            if let image = pictureImage { SelectTextPage(image: image) { words in addSelected(words) } }
+        }
         .sheet(isPresented: $showIconPicker) {
             IconPickerView(selectedIcon: $items[0].icon)
         }
@@ -375,8 +380,8 @@ struct ShareView: View {
             let boxes = choice.rows.filter { choice.ticked.contains($0.id) || $0.kind != .allText }.flatMap(\.boxes)
             if let image = pictureImage {
                 Section {
-                    NavigationLink {
-                        SelectTextPage(image: image) { words in addSelected(words) }
+                    Button {
+                        selectingText = true
                     } label: {
                         PictureStrip(image: image, boxes: boxes)
                             .overlay(alignment: .bottomTrailing) {
