@@ -432,8 +432,15 @@ class KeyboardViewController: UIInputViewController {
     /// Debug: whether the host app handed the keyboard a conversation context (iOS 18.4, for Smart Reply), as booleans and counts only.
     private func logConversationContext(_ place: String) {
         #if DEBUG
-        let context = textDocumentProxy.conversationContext
-        Logger(subsystem: "com.matsuokengo.Cutling.fillin", category: "context").notice("\(place): conversationContext nil=\(context == nil) participants=\(context?.participantNameByIdentifier.count ?? 0) entries=\(context?.entries.count ?? 0) recipients=\(context?.responsePrimaryRecipientIdentifiers.count ?? 0)")
+        if #available(iOS 18.4, *) {
+            let context = textDocumentProxy.conversationContext.flatMap { $0 }
+            let participants = context.map { $0.participantNameByIdentifier.count } ?? 0
+            let entries = context.map { $0.entries.count } ?? 0
+            let recipients = context.map { $0.responsePrimaryRecipientIdentifiers.count } ?? 0
+            Logger(subsystem: "com.matsuokengo.Cutling.fillin", category: "context").notice("\(place): conversationContext nil=\(context == nil) participants=\(participants) entries=\(entries) recipients=\(recipients)")
+        } else {
+            Logger(subsystem: "com.matsuokengo.Cutling.fillin", category: "context").notice("\(place): iOS older than 18.4, no conversationContext")
+        }
         #endif
     }
 

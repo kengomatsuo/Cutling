@@ -26,7 +26,7 @@ struct ConversationContextProbe: UIViewRepresentable {
                     if view is UITextField || view is UITextView { return view }
                     return view.subviews.lazy.compactMap(input(in:)).first
                 }
-                guard let field = input(in: root) else { return }
+                guard #available(iOS 18.4, *), let field = input(in: root) else { return }
                 let context = UIMessageConversationContext()
                 context.threadIdentifier = "cutling-test-thread"
                 context.selfIdentifiers = ["me"]
@@ -34,7 +34,7 @@ struct ConversationContextProbe: UIViewRepresentable {
                 var me = PersonNameComponents(); me.givenName = "Owner"
                 var other = PersonNameComponents(); other.givenName = "Sari"; other.familyName = "Wulandari"
                 context.participantNameByIdentifier = ["me": me, "p1": other]
-                let entry = UIMessageConversationEntry()
+                let entry = UIMessageConversationContext.MessageEntry()
                 entry.text = "Where is my order?"
                 entry.senderIdentifier = "p1"
                 entry.sentDate = Date()
