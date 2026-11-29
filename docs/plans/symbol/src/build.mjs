@@ -90,7 +90,7 @@ if (import.meta.main) {
     writeFileSync(`../templates/${name}.svg`, t.svg);
     mkdirSync(`../Symbols/${name}.symbolset`, { recursive: true });
     writeFileSync(`../Symbols/${name}.symbolset/${name}.svg`, t.svg);
-    writeFileSync(`../Symbols/${name}.symbolset/Contents.json`, JSON.stringify({ info: { author: "xcode", version: 1 }, symbols: [{ filename: `${name}.svg`, idiom: "universal" }] }, null, 2) + "\n");
+    writeFileSync(`../Symbols/${name}.symbolset/Contents.json`, JSON.stringify({ info: { author: "xcode", version: 1 }, properties: { "symbol-rendering-intent": "hierarchical" }, symbols: [{ filename: `${name}.svg`, idiom: "universal" }] }, null, 2) + "\n");
     spec.symbols[name] = t.spec;
   }
   writeFileSync("../Symbols/Contents.json", JSON.stringify({ info: { author: "xcode", version: 1 }, properties: { "provides-namespace": false } }, null, 2) + "\n");

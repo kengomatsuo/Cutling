@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../mac-picker/mocks/picker.css">
+<link rel="stylesheet" href="product.css">
+<link rel="stylesheet" href="scene.css">
+</head>
+<body>
+<script src="spec.js"></script>
+<script src="product.js"></script>
+<script src="scene.js"></script>
+<script src="flows.js"></script>
+<script>
+  const flow = window.FLOWS.find((f) => f.id === new URLSearchParams(location.search).get("id"));
+  window.SCENE.page(flow);
+  window.READY_WAIT = 500;
+</script>
+<script src="../../mac-picker/mocks/ready.js"></script>
+</body>
+</html>

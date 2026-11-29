@@ -1,0 +1,493 @@
+Article
+                                                                                                                             Social Psychological and
+                                                                                                                             Personality Science
+Misplaced Confidences: Privacy and the                                                                                       4(3) 340-347
+                                                                                                                             ª The Author(s) 2012
+                                                                                                                             Reprints and permission:
+Control Paradox                                                                                                              sagepub.com/journalsPermissions.nav
+                                                                                                                             DOI: 10.1177/1948550612455931
+                                                                                                                             spps.sagepub.com
+
+
+
+Laura Brandimarte1, Alessandro Acquisti1 and
+George Loewenstein2
+
+
+
+Abstract
+We test the hypothesis that increasing individuals’ perceived control over the release and access of private information—even
+information that allows them to be personally identified––will increase their willingness to disclose sensitive information. If their
+willingness to divulge increases sufficiently, such an increase in control can, paradoxically, end up leaving them more vulnerable.
+Our findings highlight how, if people respond in a sufficiently offsetting fashion, technologies designed to protect them can end up
+exacerbating the risks they face.
+
+Keywords
+privacy, control, paradox, behavioral economics of privacy, Web 2.0 applications
+
+
+
+A key concern in debates about privacy is whether people are                     consumers are increasingly concerned about their privacy, par-
+able to navigate issues of sharing and protecting personal                       ticularly in today’s Internet age, industry organizations, policy
+information to their own advantage. The general assumption,                      makers, and even privacy advocates have promoted solutions
+which we endorse, is that policy intervention is motivated to the                that involve giving individuals more control over their personal
+extent that people are poor navigators. Much as seat belts in cars               information. Consistent with a Peltzman effect, however, we
+are justified by the fact that people’s natural driving habits (as               document a ‘‘control paradox’’ such that people who experi-
+well as those of other drivers) create an unacceptable level of                  ence more perceived control over limited aspects of privacy
+risk, privacy interventions can be justified by similar limitations              sometimes respond by revealing more information, to the point
+of individuals’ abilities to manage privacy-related risks. Indeed,               where they end up more vulnerable as a result of measures
+in recent years, considerable evidence has emerged that individ-                 ostensibly meant to protect them. On the other hand, lower per-
+uals’ privacy decision making is far from optimal and is subject                 ceived control can result in lower disclosure, even if the asso-
+to various nonnormative influences. For example, privacy                         ciated risks of disclosure are lower.
+assurances can have the perverse effect of causing people to                        Prior research has identified control as a determinant of risk
+‘‘clam up,’’ whereas cues that divulgence could be risky, such                   perception and risk taking (e.g., Harris, 1996; Klein & Kunda,
+as a survey’s informal feel, can cause them to reveal information                1994; Nordgren, Van der Pligt, & Van Harreveld, 2007; Slovic,
+exactly when the situation warrants self-protective concealment                  1987; Weinstein, 1984): people are more willing to take risks,
+of information (John, Acquisti, & Loewenstein, 2011).                            and judge those risks as less severe, when they feel in control.
+    The analogy to seatbelts, however, raises an important                       For example, people feel safer driving than flying, and as a
+caveat, which is the central focus of the current article.                       result substitute road for air travel, in part based on the feeling
+Although seatbelts certainly save lives, they do not save as                     that they have more control when driving. Such feelings are, in
+many lives as would be expected based on the effectiveness                       fact, often merited; people do have greater control over the
+of the technology itself, and, research suggests, they have                      risks they face in driving than they do over the risks they face
+increased fatalities among pedestrians and bicyclists (Sem-
+mens, 1992; Wardlaw, 2000). The reason is that people who
+wear seatbelts tend to drive more recklessly. More generally,                    1
+                                                                                  H. John Heinz III College, Carnegie Mellon University, Pittsburgh, PA, USA
+people often respond to safety measures intended to protect                      2
+                                                                                  Department of Social and Decision Sciences, Carnegie Mellon University,
+them in ways that counteract the protection—a phenomenon                         Pittsburgh, PA, USA
+known as risk homeostasis or, more colloquially, the Peltzman
+                                                                                 Corresponding Author:
+effect (Peltzman, 1975).                                                         Laura Brandimarte, H. John Heinz III College, Carnegie Mellon University, 4800
+    In this article, we explore an analogous phenomenon in the                   Forbes Avenue, Pittsburgh, PA 15213, USA.
+realm of privacy. In response to the common perception that                      Email: lbrandim@andrew.cmu.edu
+
+
+
+                                        Downloaded from spp.sagepub.com at CARNEGIE MELLON UNIV LIBRARY on May 13, 2014
+Brandimarte et al.                                                                                                                             341
+
+
+in flying. However, driving is much more dangerous than fly-                     of willingly sharing some private information with a set of reci-
+ing, even for those who take exceptional measures to control                     pients), access to it, and usage by others. Disclosure––releasing
+their driving risks, because there are sources of risk that cannot               personal information––is a necessary precondition for the
+be controlled, such as the larger number of vehicles driven and                  access, use, and potential misuse of personal information by
+the behavior of other drivers. The ability to control some risks,                others. However, the actual costs associated with the release
+therefore, seems to, in effect, obscure people’s awareness of or                 of personal information depend on whether other people
+attention to other risks that they cannot control.                               actually access the information, and, if so, what they do with
+   We argue that a similar misleading feeling of control under-                  the information they access. Like the proverbial tree that falls
+lies many instances of problematic divulgence of information,                    in a forest, a violation of privacy on the Internet requires more
+such as the publication of embarrassing or even self-                            than the posting of information: someone has to actually access
+incriminating information by users of online social networks,                    and use it. For example, Facebook provides a strong feeling of
+the use of social network sites by employees to denigrate their                  control, because users can change every detail of their default
+employers, and the sharing of compromising pictures on Twit-                     privacy settings, including what type of information will be
+ter (including the notorious case of one politician). Providing                  available to whom. However, users have very little control over
+control over personal information allows one to choose how                       the way in which information, once posted, will be used by a
+much to reveal about oneself and to whom. However, much                          third-party application or by their friends. The third-party
+as drivers may underestimate sources of risk that do not depend                  application could, for instance, use that information to send
+on their behavior, people who feel in control of their disclo-                   invasive targeted advertising to the user, or perhaps for price
+sures may underestimate the level of risk that arises from other                 discrimination (Acquisti & Varian, 2005); a friend could post
+people’s access and uncontrollable usage of their disclosed                      the information somewhere else, making it accessible to unin-
+information, and respond by disclosing more. On the other                        tended third parties.
+hand, people who feel less in control of their disclosures may                       Logically, the aspect of control that should be most relevant
+overestimate those risks and respond by disclosing less.                         for a decision to reveal information is control over the usage of
+   To investigate the relationship between control, disclosure,                  information, since once information is released, this is the form
+and privacy concerns, we conducted three survey-based experi-                    of control that would enable the divulger to limit any negative
+ments in which respondents were asked questions that varied in                   consequences. That is, logically people should ask themselves,
+sensitivity. In these experiments, we decreased (Studies 1 and                   ‘‘If I release the information, what is likely to happen to it?’’
+2) or increased (Study 3) participants’ control over the release                 However, research on bounded rationality (Simon, 1982) and
+or accessibility of personal information. We found that percep-                  level-k thinking (Crawford, 2003; Ho, Camerer, & Weigelt,
+tion of control affected individuals’ concern about privacy to                   1998; Nagel, 1995; Stahl & Wilson, 1994) shows that people
+the point that their willingness to disclose sensitive information               often fail to engage in conditional thinking. To the degree that
+increased, even in cases where objective risks of disclosure                     people fail to do so (i.e., not asking themselves the question of
+increased. Vice versa, lack of perceived control raised privacy                  what might happen to information if they were to release it), they
+concerns and caused individuals to withhold information, even                    may focus on the most proximate level of control they have—
+in cases where objective risks of disclosure decreased.                          control over release––at the expense of contemplating the actual
+   Prior empirical studies of privacy that address issues of con-                consequences of information access and usage. Based on this
+trol have shown that lower perceived control over personal                       logic, we predicted that people who had not yet decided whether
+information is associated with higher privacy concerns (Hoad-                    to reveal information would fail to appreciate that control over
+ley, Xu, Lee, & Rosson, 2010; Xu, 2007) and that individuals                     access and usage is much more relevant than control over release
+who are unconcerned about privacy often explain their lack                       once information has, in fact, been released.
+of concern by noting that they feel in control of the information                    Moreover, research on limited attention (e.g., Broadbent,
+they reveal (Acquisti & Gross, 2006). However, to the best of                    1957, 1982; Dukas, 2004; Johnston & Dark, 1986; Lachter,
+our knowledge, this article is the first to demonstrate that pro-                Forster, & Ruthruff, 2004; Neisser, 1967; Pashler, 1998) sug-
+vision of control can have a paradoxical effect: Providing users                 gests that the human cognitive system has limited capacity and
+of modern information-sharing technologies with more granu-                      is unable to process the vast amount of information that it con-
+lar privacy controls may lead them to share more sensitive                       stantly receives. Information processing has to be selective, so
+information with larger, and possibly riskier, audiences.                        when emphasis is put on a primary task, attention to secondary
+                                                                                 tasks tends to decline (Kahneman, 1973). This logic suggests
+                                                                                 that focusing people’s attention on information about their
+Background and Hypotheses                                                        level of control (or lack thereof) over release of personal data
+In the privacy literature, ‘‘control’’ is construed as instrumental              is likely to distract them from the lack of control they have over
+to privacy protection––so much so that privacy itself is often                   the usage that other people make of the information.
+defined as the control over personal information flows (e.g.,                        Finally, the release of information, and the choice of recipi-
+Kang, 1998; Solove, 2006; Tavani & Moor, 2001). To under-                        ents originally intended to access it, is what people have control
+stand the paradox of control, however, a distinction must be                     over, whereas actual usage involves actions by others. If people
+drawn between the release of personal information (the action                    tend to overestimate the importance of their own actions
+
+                                        Downloaded from spp.sagepub.com at CARNEGIE MELLON UNIV LIBRARY on May 13, 2014
+342                                                                                                       Social Psychological and Personality Science 4(3)
+
+
+relative to others’, a phenomenon documented by a large body                    a profile would be automatically created for them, containing
+of psychological research on ‘‘egocentrism’’ and perspective                    the information they provided, and that this profile would be
+taking (e.g., Gilovich, Medvec, & Savitsky, 2000; Epley, Key-                   published online once the website was completed. Participants
+sar, Van Boven, & Gilovich, 2004; Galinsky, 2002; Galinsky,                     in the uncertain publication condition were told that only half
+Magee, Inesi, & Gruenfeld, 2006), they will, again, focus on                    of the profiles created would be randomly selected to be pub-
+their perceived control over release and access, rather than the                lished online. By inserting a random element in the publication
+more compelling source of risk introduced by the uncontrolla-                   process, the uncertain publication condition was intended to
+ble actions of others.                                                          decrease participants’ feeling of control over the public release
+   In three studies, we test whether these three effects can pro-               of their survey answers, while actually reducing the probability
+duce the kind of ‘‘control paradox’’ defined in the introduction.               of access by others. According to our hypotheses, the effect of
+Studies 1 and 2 manipulate control over the release of informa-                 decreased control would reduce willingness to disclose in the
+tion, and Study 3 manipulates control over access (but not                      uncertain publication condition, even though objective costs
+usage) of information. The three studies show that perceived                    or risks associated with disclosure were actually lower.
+control over release or access of personal information can
+cause people to experience an illusory sense of security and,
+thus, release more information. Vice versa, lack of perceived
+                                                                                Results
+control can generate paradoxically high privacy concerns and                    Sixty-seven participants were assigned to the certain publica-
+decrease willingness to disclose, even if the associated risks                  tion condition, and 65 to the uncertain publication condition
+of disclosure may be lower. In addition, Study 2 tests whether,                 (overall, 53% female; average age ¼ 21.5, SD ¼ 2.85).
+by focusing scarce attention on issues of control over release,                    Figure 1 shows the average response rate (percentage of ques-
+individuals become less sensitive to other normatively relevant                 tions answered averaged across participants) by level of intru-
+factors that serve as cues to objective privacy risks.                          siveness of the questions. Across conditions, subjects were less
+   All three studies employ a paradigm that is almost ubiqui-                   likely to answer the more intrusive questions than the less intru-
+tous in the experimental literature on privacy and information                  sive ones, t(130) ¼ 11.41, p < .001. Supporting our hypotheses,
+disclosure (e.g., see Joinson, Woodley, & Reips, 2007; Phelps,                  the main effect of control was significant, F(1, 130) ¼ 7.71, p <
+Nowak, & Ferrell, 2000, including most of the 39 studies                        .001. Moreover, as one would expect if control specifically influ-
+reviewed in a meta-analysis by Weisband & Kiesler, 1996):                       ences concern about privacy, the two-way interaction between
+they measure concern for privacy by people’s propensity to                      Condition and Question Intrusiveness was significant, F(1,
+answer personal questions in a survey (see, e.g. Frey, 1986;                    130) ¼ 32.43, p < 0.001; participants with lower control over
+Singer, Hippler, & Schwarz, 1992).                                              information release were significantly less willing to answer per-
+                                                                                sonal questions but especially so for more intrusive questions.
+                                                                                The average response rate for intrusive questions was 80.8%
+Study 1                                                                         in the certain publication condition and 61.5% in the uncertain
+Study 1 examines the impact of decreasing control over the                      publication condition, t(130) ¼ 4.16, p < .001.
+release of personal information on willingness to disclose, when                   A lower response rate in the uncertain publication condition
+this decrease is actually associated with lower probability of                  could also be attributable to diminished motivation to reveal
+access or use of the information by others (and therefore, condi-               information when it is less likely that the information will be
+tional on disclosure, lower objective benefits but also lower                   publicly viewed; halving the probability of publication reduced
+objective risks). Students at a North American university were                  not just the risks but also the benefits of disclosure. However,
+recruited to participate in a survey, with the promise of snacks.               contrary to such an alternative account of the findings, intru-
+Participants were invited to become members of a new campus-                    siveness had a negative effect on willingness to reveal. This
+wide networking website that was supposedly slated to be                        suggests that participants were motivated to protect their
+launched at the end of the semester and populated with profiles                 sensitive information. Also, in the presence of diminished
+automatically created with the information provided during the                  motivation, we should have observed lower response rates by
+survey. The survey contained 40 questions, which varied in                      subjects in the uncertain publication condition to questions that
+intrusiveness about the respondent’s life in the city and on cam-               would take more effort to answer. We included in the survey
+pus. Intrusiveness was measured in an initial survey of a separate              open-ended questions regarding courses attended and enroll-
+sample of students from the same population. Instructions spec-                 ment programs to test this interpretation. A regression of aggre-
+ified that none of the questions required an answer, but that all               gate word counts for the open-ended questions failed to reveal
+answers provided would be part of a profile that would appear                   any statistically significant difference across the two
+on the website, visible to the university community only.                       conditions.
+                                                                                   The results of Study 1, therefore, suggest that people
+                                                                                respond to manipulations of control over release of personal
+Design                                                                          information in a paradoxical way: Even though lower control
+The study was a between-subject design with two conditions.                     implied lower objective risk of accessibility and usage of per-
+Participants in the certain publication condition were told that                sonal information by others, participants were less willing to
+
+                                       Downloaded from spp.sagepub.com at CARNEGIE MELLON UNIV LIBRARY on May 13, 2014
+Brandimarte et al.                                                                                                                                        343
+
+
+
+
+                                                                                      Figure 2. Average response rate by type of question in Condition 1
+Figure 1. Average response rate by type of question in Condition 1                    (filled blue; certain publication, students accessibility), Condition 2
+(filled blue, certain publication) and in Condition 2 (no-fill blue, uncer-           (no-fill blue; uncertain publication, students accessibility), Condition
+tain publication)—Study 1.                                                            3 (filled red; certain publication, students þ faculty accessibility) and
+                                                                                      Condition 4 (no-fill red; uncertain publication, students þ faculty
+                                                                                      accessibility)—Study 2.
+disclose if they were provided less control over information
+release.
+                                                                                      p < .001. Moreover, similar to Study 1, there was a significant
+Study 2                                                                               two-way interaction between Control Over Release and Ques-
+                                                                                      tion Intrusiveness, F(1, 196) ¼ 15.67, p < .001. The main effect
+Design                                                                                of accessibility by faculty was also significant, F(1, 196) ¼
+In Study 2, we examined the impact on the propensity to                               7.86, p < .01, but, as predicted, it was smaller in the case of cer-
+answer privacy-intrusive questions of decreasing participants’                        tain publication, as indicated by the significant interaction of
+perception of control over the release of personal information,                       control and accessibility, F(1, 196) ¼ 4.12, p < .05. When dis-
+while increasing the information’s degree of accessibility and                        closure was uncertain, participants were less willing to answer
+potential use by other, potentially more hazardous, recipients.                       intrusive questions if the audience was composed of students
+Adopting a 2  2 between-subject design, Study 2 extended                             and faculty as compared to students only, t(98) ¼ 3.92,
+Study 1 by adding a between-subject manipulation of the                               p < .001. This difference was, however, smaller and barely sig-
+accessibility of the information provided. University students,                       nificant when disclosure was certain, t(98) ¼ 0.864, p ¼ .052.
+recruited at the same locations as Study 1, answered a shorter                        Reassurances about their control over privacy seemed to
+version of the same survey. For each of the conditions in Study                       decrease participants’ attention to issues of accessibility and
+1 (certain vs. uncertain publication of participants’ profiles),                      usage (Figure 2).
+new conditions were created that increased accessibility by oth-                         Manipulation checks indicate that our manipulation of con-
+ers: participants read that the website would be accessible                           trol over information release was effective, as participants per-
+either by students only or by students and faculty members.                           ceived lower control if the publication of their profile was
+If one manipulation draws attention to the release of personal                        uncertain, t(198) ¼ 15.53, p < .001. The main effects of con-
+information, the other draws attention to its direct accessibility.                   trol over release and accessibility were significant; when asked
+The survey ended with measures of privacy and accessibility                           about accessibility concerns, participants were found to be
+concerns, and a set of manipulation checks regarding perceived                        more concerned if the publication of the profile was uncertain,
+control and accessibility of the information provided.                                F(1, 196) ¼ 96.51, p < .001, and if the networking website was
+   We expected participants’ willingness to disclose to be                            described as accessible to both students and faculty, F(1, 196)
+negatively affected by the accessibility of their profiles to                         ¼ 15.79, p < .001. The interaction was not significant.
+faculty members. However, and more to the point, we expected                          However, accessibility concerns were actually higher if the
+this effect to be dampened in the case of certain publication if,                     publication was uncertain and the audience was composed of
+consistently with the limited attention effect discussed in the                       students only, than in the case where the publication was cer-
+introduction, participants focused on control over the release                        tain and the audience included both students and faculty,
+of personal information at the expense of its accessibility.                          t(98) ¼ 3.74, p < .001.
+                                                                                         Similar results were found for privacy concerns; participants
+                                                                                      reported higher concerns if the publication of the profile was
+Results                                                                               uncertain, F(1, 196) ¼ 215.36, p < .001, and if the networking
+Two-hundred subjects participated in Study 2 (60% female,                             website was accessible to both students and faculty, F(1, 196)
+average age ¼ 21.3, SD ¼ 2.23). Supporting our hypotheses,                            ¼ 5.01, p < .05. The interaction was not significant; however,
+and replicating the results from Study 1, the main effect of con-                     reported privacy concerns were higher if the publication was
+trol on question responding was significant, F(1, 196) ¼ 36.4,                        uncertain and the audience was composed of students only,
+
+                                             Downloaded from spp.sagepub.com at CARNEGIE MELLON UNIV LIBRARY on May 13, 2014
+344                                                                                                       Social Psychological and Personality Science 4(3)
+
+
+than in the case where the publication was certain and the audi-                   In the explicit granular control condition, for each individual
+ence included both students and faculty, t(98) ¼ 8.50, p < .001.                question participants were asked to check a box, next to the
+This may suggest that privacy concerns mediate the effect of                    question, to signal that they were willing to grant publication
+control on willingness to disclose––a conjecture that we test                   permission of their answer to that specific question. The default
+in Study 3.                                                                     option was that the answers would not be published. This
+   Overall, Study 2 supports the central idea that privacy                      condition emulates several Web 2.0 services, such as blogs and
+concerns are affected by control over release of personal                       online social networks, which provide users with granular
+information and that reassurances about control over release                    control on what to publish online.2
+can distract people from concerns about potentially more                           Finally, the explicit aggregate control with demographic
+hazardous accessibility.1                                                       condition was identical to the explicit aggregate control
+                                                                                condition but asked for permission to publish demographic
+                                                                                information (in all of the other conditions, participants read that
+Study 3                                                                         the demographic information they provided would not be
+In contrast to Studies 1 and 2, Study 3 tested the impact of pro-               published). Participants could click on separate publication
+viding participants with more, rather than less, control over the               permission boxes for gender, age, and country of birth. Releas-
+release of their information, and with more control over the                    ing this type of personal information is objectively riskier than
+actual accessibility of disclosed information. Study 3 also                     releasing only answers to ethical behaviors, as it greatly
+extended the previous studies by testing whether the effect of                  increases the risk that participants could be identified.
+control applies even to the disclosure of information that could                   We expected to see larger willingness to disclose as the
+be used to personally identify the divulger, which would                        granularity of privacy controls increased, especially for more
+significantly heighten the objective risk of privacy violations                 intrusive questions. Therefore, we predicted that willingness
+(Sweeney, 1997). Finally, in Study 3 we tested whether privacy                  to disclose would be lowest in the implicit control condition
+concerns mediated the effect of the experimental manipulations                  and highest in the explicit granular control condition, with the
+on willingness to disclose.                                                     remaining conditions in between. Consistent with a control par-
+   Using similar recruitment methods as the previous studies,                   adox, we predicted that privacy concerns would be soothed by
+participants were invited to take a survey on ‘‘ethical beha-                   the existence of explicit control over access, leading to greater
+viors.’’ The survey consisted of 10 yes/no questions regarding                  public disclosure of personal information.
+more or less sensitive behaviors, such as stealing, lying, and                     Similar to Study 2, the survey ended with a measure of pri-
+consuming drugs. Perceived intrusiveness of the questions was                   vacy and accessibility concern and a set of manipulation checks
+established following the same procedure used in the previous                   regarding perceived control.
+studies.                                                                           Note that for participants with implicit control, answering a
+   Participants were informed that none of the questions                        question implied the publication of the corresponding answer,
+required an answer and that the researchers intended to publish                 while participants in all other conditions could decide to pro-
+the results of the study––including participants’ anonymous                     vide an answer but, when explicitly asked, grant no publication
+survey answers—in a research bulletin. No detail was given                      permission. Given this setup, to meaningfully compare results
+as to whom this bulletin would be accessible, which was a con-                  across all conditions, we compared the level of positive
+stant feature across all conditions.                                            responses in the control condition to responses that participants
+                                                                                not only provided but also consented to be published.3
+Design
+The study was a nonfactorial between-subject design with four
+                                                                                Results
+conditions, characterized by increasing control over release of                 A total of 134 subjects participated in Study 3 (50% female,
+personal information.                                                           average age ¼ 21.9, SD ¼ 2.72).
+    In the implicit control condition, participants read that by                   All participants in the explicit aggregate control conditions,
+answering a question they would automatically give the                          with and without demographics, checked the publication per-
+researchers permission to publish the answer provided in a                      mission box, thus allowing the public release of their answers.
+research bulletin. Participants could decide not to answer any                  Moreover, all participants in the demographic condition
+question and therefore deny the researchers the ability to pub-                 granted permission to publish all three demographic items—
+lish their answers, but, unlike the other conditions, there was no              which dramatically increases their identifiability (Sweeney,
+explicit mention of the existence of such control.                              1997). This striking result suggests that, as long as people per-
+    In the explicit aggregate control condition, before answer-                 ceive control over the decision to publish personal information
+ing the 10 questions on ethical behaviors, participants were                    and the audience to whom access will be granted, they will
+asked to check a box if they agreed to give the researchers                     indeed decide to publish it, even if the objective risks associ-
+permission to publish all their answers among the results of                    ated with disclosure increase dramatically. The main effect of
+the study. The default option was that the answers would not                    control over information release was significant, F(3, 130) ¼
+be published.                                                                   33.53, p < .001; Figure 3 shows that willingness to disclose
+
+                                       Downloaded from spp.sagepub.com at CARNEGIE MELLON UNIV LIBRARY on May 13, 2014
+Brandimarte et al.                                                                                                                                  345
+
+
+                                                                                      nature, as long as they were explicitly, instead of implicitly,
+                                                                                      given control over its publication. Participants in the implicit
+                                                                                      control condition could avoid publication by not answering
+                                                                                      questions; but participants in the other conditions, who had
+                                                                                      an explicit option to publish their answers and determine the
+                                                                                      level of their accessibility, felt less privacy concerned and thus
+                                                                                      became more likely to not just answer but also allow the
+                                                                                      publication of their answers. It was not the publication of per-
+                                                                                      sonal information per se that modulated privacy concerns but
+                                                                                      rather the explicit perceived control over it.
+
+
+Figure 3. Average response rate by type of question in Condition 1                    Discussion
+(filled red; implicit control on publication), in Condition 2 (no-fill blue;
+explicit control, aggregate), in Condition 3 (filled blue; explicit control,          Three experiments provide empirical evidence that perceived
+granular), and in Condition 4 (striped blue; explicit control, aggregate              control over release plays a critical role in sharing/oversharing
+with demographics)—Study 3.                                                           personal information, relative to the objective risks associated
+                                                                                      with information access and usage by others. In Study 1, parti-
+increases as the level of control increases from implicit to                          cipants responded to manipulations that decreased control over
+explicit aggregate and to explicit granular. In addition, consis-                     information release, even though risks associated with informa-
+tent with the idea that control influences concern about privacy,                     tion access and use by others were in fact decreased. In Study 2,
+the two-way interaction between Condition and Question Intru-                         control over release distracted participants from concerns about
+siveness was significant, F(3, 130) ¼ 11.98, p < .001. Support-                       potentially more hazardous accessibility. In Study 3, partici-
+ing our hypothesis that perceived control decreases people’s                          pants given explicit control over the release and accessibility
+sensitivity to privacy violations, voluntarily revealing demo-                        of their personal information revealed more, even exposing
+graphic information in the demographic condition did not                              themselves to higher risks of identifiability.
+affect willingness to answer sensitive questions, even though                            Our findings introduce a novel scenario in the scholarly lit-
+the objective risk of disclosure was higher.                                          erature on privacy and control, where it has been conventional
+   These results suggest that reported privacy concerns should                        wisdom that control over personal information either implies
+mediate the effect of actual control (dummy variables represent-                      (Culnan, 1993; Elgesem, 1996; Fried, 1984; Lessig, 2002;
+ing all conditions with explicit control) on willingness to dis-                      Miller, 1971; Smith, Milberg, & Burke, 1996; Westin, 1967)
+close. To test this, we included our measure of privacy                               or at most does not negatively affect (Laufer & Wolfe, 1977;
+concern in a mediation analysis (Table 1 in the Online Appen-                         Tavani & Moor, 2001) privacy protection. Our results show
+dix, see Online Supplemental Material found at http://spps.sage-                      that ‘‘more’’ control can sometimes lead to ‘‘less’’ privacy in
+pub.com/supplemental). We conducted an ordinary least                                 the sense of higher objective risks associated with the disclo-
+squares (OLS) regression using a bootstrapping technique                              sure of personal information. In other words, our results pro-
+(Preacher & Hayes, 2008). The total effect of actual control on                       vide evidence that control over personal information may be
+willingness to disclose was positive and significant, as the                          a necessary (in ethical or normative terms) but not sufficient
+coefficients on all three dummies were significantly larger                           condition for privacy protection.
+than zero (Model 1: b2 ¼ .25, SE ¼ .04, t(130) ¼ 6.47,                                   Notice that our argument does not posit that people should
+p < .001; b3 ¼ .36, SE ¼ .04, t(130) ¼ 9.84, p < .001;                                be concerned about their privacy, or that they have to disclose
+b4 ¼ .24, SE ¼ .04, t(130) ¼ 6.25, p < .001). Privacy concern                         less in order to achieve higher utility or satisfaction. While
+correlated negatively with actual control (Model 2: b2 ¼ .82,                        recent research on regrets associated with online information
+SE ¼ .43, t(130) ¼ 1.91, p ¼ .06; b3 ¼ 2.11, SE ¼ .42,                              sharing does indicate that, at times, people feel they revealed
+t(130) ¼ 5.06, p < .001; b4 ¼ 1.82, SE ¼ .43,                                       too much (Wang et al., 2011), in our studies, and indeed most
+t(130) ¼ 4.26, p < .001). Accounting for privacy concerns, the                       situations, there is no objective standard for determining
+relationship between actual control and willingness to disclose                       whether participants revealed too little or too much. To docu-
+weakened (Model 3: b2 ¼ .22, SE ¼ .04, t(129) ¼ 6.08,                                 ment that privacy-related behavior is suboptimal, therefore,
+p < .001; b3 ¼ .30, SE ¼ .04, t(129) ¼ 7.87, p < .001; b4 ¼                           we show that people change their propensity to disclose in
+.18, SE ¼ .04, t(129) ¼ 4.78, p < .001). A bootstrap analysis                         response to nonnormative factors (such as whether they have
+revealed that the 95% bias-corrected confidence interval for the                      explicit or implicit control over publication) and fail to change
+size of the indirect effects excluded zero, which suggested a sig-                    their disclosure behavior (or even change in the wrong direc-
+nificant indirect effect (MacKinnon, Fairchild, & Fritz, 2007;                        tion) in response to normative factors (such as whether they can
+Preacher & Hayes, 2004).                                                              be personally identified).
+   This study shows that, paradoxically, participants were                               The conventional wisdom that control is an essential com-
+more likely to allow the publication of information about them                        ponent of privacy is so ubiquitous that control has become a
+and more likely to disclose more information of a sensitive                           code word employed both by legislators and government
+
+                                             Downloaded from spp.sagepub.com at CARNEGIE MELLON UNIV LIBRARY on May 13, 2014
+346                                                                                                           Social Psychological and Personality Science 4(3)
+
+
+bodies in proposals for enhanced privacy protection and by data                        not) the publication of the answers. The results are consistent with
+holders and service providers to deflect criticisms regarding the                      those presented in the article and are available from the authors.
+privacy risks borne by data subjects. For instance, Facebook’s                      3. The results obtained considering response rates (the dependent
+CEO Mark Zuckerberg has repeatedly stressed the role of                                variable used for the previous studies) are similar to those obtained
+privacy controls as instruments to have ‘‘more confidence as                           for publication rates and are available from the authors.
+you share things on Facebook,’’4 while both Senator Kerry’s                         4. ‘‘Giving you more control,’’ posted by Mark Zuckerberg on Octo-
+bill proposal and the recent Federal Trade Commission’s Pri-                           ber 10, 2010, retrieved from http://www.facebook.com/blog.php?
+vacy Report focus on giving users more (privacy) control.5 In                          post¼434691727130
+fact, numerous government and corporate entities in the United                      5. See http://kerry.senate.gov/press/release/?id¼223b8aac-0364-
+States have advocated self-regulatory ‘‘choice and consent’’                           4824-abad-274600dffe1c and http://www.ftc.gov/os/2010/12/
+models of privacy protection that, essentially, rely on users’                         101201privacyreport.pdf
+awareness and control.
+   The argument is appealing; users do want more control over                       References
+how their information is collected and used (Consumer Reports                       Acquisti, A., & Gross, R. (2006). Imagined communities: awareness,
+National Research Center, September 2008, http://www.consu-                            information sharing, and privacy on the Facebook. Proceedings of
+mersunion.org/pub/core_telecom_and_utilities/006189.html).                             the Sixth Workshop on Privacy Enhancing Technologies.
+However, higher levels of control may not always serve the                          Acquisti, A., & Varian, H. (2005). Conditioning prices on purchase
+ultimate goal of enhancing privacy protection. The paradoxical                         history. Marketing Science, 24, 367–381.
+policy implication of these findings is that the feeling of                         Broadbent, D. E. (1957). A mechanical model for human attention and
+security conveyed by the provision of fine-grained privacy con-                        immediate memory. Psychological Review, 64, 205–215.
+trols may lower concerns regarding the actual accessibility and                     Broadbent, D. E. (1982). Task combination and selective intake of
+usability of information, driving those provided with such pro-                        information. Acta Psychologica, 50, 253–290.
+tections to reveal more sensitive information to a larger                           Crawford, V. P. (2003). Lying for strategic advantage: Rational and
+audience.                                                                              boundedly rational misrepresentation of intentions. American Eco-
+                                                                                       nomic Review, 93, 133–149.
+Declaration of Conflicting Interests                                                Culnan, M. J. (1993). How did they get my name? An exploratory
+The author(s) declared no potential conflicts of interests with respect                investigation of consumer attitudes toward secondary information
+to the research, authorship, and/or publication of this article.                       use. MIS Quarterly, 17, 341–363.
+                                                                                    Dukas, R. (2004). Causes and consequences of limited attention.
+                                                                                       Brain, Behavior and Evolution, 63, 197–210.
+Funding
+                                                                                    Elgesem, D. (1996). Privacy, respect for persons, and risk. In C. Ess
+The authors disclosed receipt of the following financial support for the               (Ed.), Philosophical perspectives on computer-mediated communi-
+research, authorship, and/or publication of this article: IWT SBO                      cation. New York: State University of New York Press.
+Project on Security and Privacy for Online Social Networks (SPION),                 Epley, N., Keysar, B., Van Boven, L., & Gilovich, T. (2004). Perspec-
+U.S. Army Research Office under Contract DAAD190210389 through                         tive taking as egocentric adjustment. Journal of Personality and
+Carnegie Mellon CyLab, and TRUST (Team for Research in                                 Social Psychology, 87, 327–339.
+Ubiquitous Secure Technology), which receives support from the                      Frey, J. H. (1986). An experiment with a confidentiality reminder in a
+National Science Foundation (NSF award number CCF-0424422) and                         telephone survey. Public Opinion Quarterly, 50, 267–269.
+the following organizations: AFOSR (#FA9550-06-1-0244), BT,                         Fried, C. (1984). Privacy. In F.D. Schoeman (Ed.), Philosophical
+Cisco, DoCoMo USA Labs, EADS, ESCHER, HP, IBM, iCAST,                                  dimensions of privacy. New York, NY: Cambridge University
+Intel, Microsoft, ORNL, Pirelli, Qualcomm, Sun, Symantec, TCS,                         Press.
+Telecom Italia, and United Technologies. Acquisti also gratefully                   Galinsky, A. D. (2002). Creating and reducing intergroup conflict:
+acknowledges support from Google’s Focused Research Award and                          The role of perspective-taking in affecting out-group evaluations.
+from National Science Foundation (Award CNS-1012763).                                  In H. Sondak (Ed.), Research on managing groups and teams:
+                                                                                       toward phenomenology of groups and group membership (Vol.
+Notes                                                                                  4, pp. 85–113). Greenwich, CT: Elsevier/JAI.
+1. Consistent results were obtained from a similar study, in which                  Galinsky, A. D., Magee, J. C., Inesi, M. E., & Gruenfeld, D. H. (2006).
+   accessibility was manipulated telling students that their online pro-               Power and perspectives not taken. Psychological Science, 17,
+   file would be accessible to either members of their own university                  1068–1074.
+   only or members of both their own university and of another, larger              Gilovich, T., Medvec, V. H., & Savitsky, K. (2000). The spotlight
+   university in the same neighborhood. The results are available from                 effect in social judgment: An egocentric bias in estimates of the
+   the authors.                                                                        salience of one’s own actions and appearance. Journal of Person-
+2. The original study included one additional condition, similar to                    ality and Social Psychology, 78, 211–222.
+   Condition 3, but with the default consisting of the answers being                Harris, P. (1996). Sufficient grounds for optimism? The relationship
+   granted publication. The purpose of that condition was to make                      between perceived controllability and optimistic bias. Journal of
+   sure that default effects were not the main driver for allowing (or                 Social and Clinical Psychology, 15, 9–52.
+
+                                           Downloaded from spp.sagepub.com at CARNEGIE MELLON UNIV LIBRARY on May 13, 2014
+Brandimarte et al.                                                                                                                                       347
+
+
+Ho, T.-H., Camerer, C., & Weigelt, K. (1998). Iterated dominance and                 Semmens, J. (1992). Do seat belt laws work? The Freeman, 42.
+   iterated best response in experimental p-beauty contests. American                   Retrieved from http://www.thefreemanonline.org/columns/do-
+   Economic Review, 88, 947–969.                                                        seat-belt-laws-work/
+Hoadley, C. M., Xu, H., Lee, J. J., & Rosson, M. B. (2010). Privacy as               Simon, H. A. (1982). Models of bounded rationality. Cambridge, MA:
+   information access and illusory control: The case of the Facebook                    MIT Press.
+   News Feed privacy outcry. Electronic Commerce Research and                        Singer, E., Hippler, H. J., & Schwarz, N. (1992). Confidentiality assur-
+   Applications, 9, 50–60.                                                              ances in surveys: Reassurance or threat? International Journal of
+John, L., Acquisti, A., & Loewenstein, G. (2011). The best of stran-                    Public Opinion Research, 4, 256–268.
+   gers: Context dependent willingness to divulge sensitive informa-                 Slovic, P. (1987). Perception of risk. Science, 236, 280–285.
+   tion. Journal of consumer research, 37(5), 858–873.                               Smith, H. J., Milberg, S. J., & Burke, S. J. (1996). Information privacy:
+Johnston, W. A., & Dark, V. (1986). Selective attention. Annual                         Measuring individuals’ concerns about organizational Practices.
+   Review of Psychology, 37, 43–75.                                                     MIS Quarterly, 20, 167–196.
+Joinson, A. N., Woodley, A., & Reips, U. D. (2007). Personalization,                 Solove, D. J. (2006). A taxonomy of privacy. University of Pennsylva-
+   authentication and self-disclosure in self-administered Internet sur-                nia Law Review, 154, 477–560.
+   veys. Computers in Human Behavior, 23, 275–285.                                   Stahl, D., & Wilson, P. (1994). Experimental evidence on players’
+Kahneman, D. (1973). Attention and effort. New York, NY: Prentice                       models of other players. Journal of Economic Behavior and Orga-
+   Hall.                                                                                nization, 25, 309–327.
+Kang, J. (1998). Information privacy in cyberspace transactions. Stan-               Sweeney, L. (1997). Weaving technology and policy together to main-
+   ford Law Review, 50, 1193–1294.                                                      tain confidentiality. Journal of Law, Medicine & Ethics, 25,
+Klein, W. M., & Kunda, Z. (1994). Exaggerated self-assessments and                      98–110.
+   the preference for controllable risks. Organizational Behavior and                Tavani, H. T., & Moor, J. H. (2001). Privacy protection, control of
+   Human Decision Processes, 59, 410–427.                                               information, and privacy-enhancing technologies. Computers and
+Lachter, J., Forster, K. I., & Ruthruff, E. (2004). Forty-five years after              Society, 31(1), 6–11.
+   Broadbent (1958): Still no identification without attention. Psycho-              Wang, Y., Komanduri, S., Leon, P. G., Norcie, G., Acquisti, A., &
+   logical Review, 111, 880–913.                                                        Cranor, L. F. (2011). I regretted the minute I pressed share: A qua-
+Laufer, R. S., & Wolfe, R. (1977). Privacy as a concept and a social                    litative study of regrets on Facebook. 7th Symposium on Usable
+   issue: A multidimensional developmental theory. Journal of Social                    Privacy and Security, Pittsburgh, PA, USA.
+   Issues, 33, 22–41.                                                                Wardlaw, M. J. (2000). Three lessons for a better cycling future. Brit-
+Lessig, L. (2002). Privacy as property. Social Research, 69, 247–269.                   ish Medical Journal, 321, 1582–1585.
+MacKinnon, D. P., Fairchild, A. J., & Fritz, M. S. (2007). Mediation                 Weinstein, N. D. (1984). Why it won’t happen to me: Perceptions of
+   analysis. Annual Review of Psychology, 58, 593–614.                                  risk factors and susceptibility. Health Psychology, 14, 431–457.
+Miller, A. R. (1971). The assault on privacy. Ann Arbor: The Univer-                 Weisband, S., & Kiesler, S. (1996). Self-disclosure on computer
+   sity of Michigan.                                                                    forms: Meta-analysis and implications. Proceedings of the SIGCHI
+Nagel, R. (1995). Unraveling in guessing games: An experimental                         Conference on Human factors in computing systems, Vancouver,
+   study. American Economic Review 85, 1313–1326.                                       Canada.
+Neisser, U. (1967). Cognitive psychology. New York, NY: Appleton.                    Westin, A. R. (1967). Privacy and freedom. New York, NY:
+Nordgren, L. F., Van der Pligt, J., & Van Harreveld, F. (2007).                         Atheneum.
+   Unpacking perceived control in risk perception: The mediating                     Xu, H. (2007). The effects of self-construal and perceived control on
+   role of anticipated regret. Journal of Behavioral Decision Making,                   privacy concerns. Proceedings of 28th Annual International Con-
+   20, 533–544.                                                                         ference on Information Systems, Montréal, Canada.
+Pashler, H. E. (1998). The psychology of attention. Cambridge, MA:
+   MIT Press.
+Peltzman, S. (1975). The effects of automobile safety regulation. Jour-
+                                                                                     Author Biographies
+   nal of Political Economy, 83, 677–726.
+Phelps, J., Nowak, G., & Ferrell, E. (2000). Privacy concerns and con-               Laura Brandimarte is a PhD candidate in public policy and manage-
+   sumer willingness to provide personal information. Journal of                     ment at the H. John Heinz III College, Carnegie Mellon University.
+   Public Policy & Marketing, 19, 27–41.
+                                                                                     Alessandro Acquisti is an associate professor of information technol-
+Preacher, K. J., & Hayes, A. F. (2004). SPSS and SAS procedures for
+                                                                                     ogy and public policy at the H. John Heinz III College, Carnegie Mel-
+   estimating indirect effects in simple mediation models. Behavior
+                                                                                     lon University.
+   Research Methods, Instruments, and Computers, 36, 717–731.
+Preacher, K. J., & Hayes, A. F. (2008). Asymptotic and resampling                    George Loewenstein is the Herbert A. Simon Professor of economics
+   strategies for assessing and comparing indirect effects in multiple               and psychology at the Department of Social and Decision Sciences,
+   mediator models. Behavior Research Methods, 40, 879–891.                          Carnegie Mellon University.
+
+
+
+
+                                            Downloaded from spp.sagepub.com at CARNEGIE MELLON UNIV LIBRARY on May 13, 2014
+

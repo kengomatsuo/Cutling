@@ -1,0 +1,431 @@
+
+
+Turning On Accessibility Access In TextExpander for Mac
+
+[img https://textexpander.com/wp-content/uploads/bars-solid.svg alt=]
+
+[img https://textexpander.com/wp-content/uploads/xmark-solid.svg alt=]
+
+ Request a demo
+ Start for free
+
+ Product
+
+How it works
+
+What is TextExpander
+
+Templates
+
+What's new
+
+Who it's for
+
+Businesses
+
+Individuals
+
+Get it on
+
+Mac
+
+Windows
+
+Chrome
+
+iPhone and iPad
+
+Android
+
+All downloads
+
+Trust
+
+Security
+
+Integrations
+
+Works with Zendesk, Salesforce, Epic, Cerner and Help Scout
+
+ AI
+
+TextExpander AI
+
+Create ready-to-use Snippets, make edits through natural conversation, and get the right Snippet when you need it, no searching required.
+ Learn about TextExpander AI
+
+ Solutions
+
+By team
+
+Customer support
+
+Sales
+
+Recruiting
+
+Operations and IT
+
+Finance
+
+Also: IT support, Marketing, Software development
+
+By industry
+
+Healthcare
+
+Education
+
+Software
+
+Legal
+
+Also: Retail, Hospitality, Energy and utilities, Insurance
+
+ Healthcare
+
+Virta Health improved response accuracy and saved 69,000 hours on patient communication annually.
+
+69,000
+hours saved a year
+
+24
+working days back per person
+
+ Read the Virta Health story
+ TextExpander for healthcare
+
+ Customers
+
+Healthcare stories
+
+Virta Health
+
+Allara
+
+CloseKnit Health
+
+Amwell
+
+Support and sales stories
+
+SketchUp
+
+WooCommerce
+
+CompanyCam
+
+All customer stories
+
+“It allows my team to use standard templates, but still customize specific details without breaking our workflow. It essentially functions as a ‘second brain’.”
+ William BrownLead Recruiter, Gusto
+
+ See all customer stories
+
+ Resources
+
+Learn
+
+Learning Center
+
+Getting started
+
+Admin starter guide
+
+Webinars
+
+Explore
+
+Blog
+
+Templates
+
+Community
+
+Team kit
+
+Support
+
+Download
+
+Troubleshooting
+
+Contact us
+
+2,160
+
+hours saved a year by SketchUp’s eight-person support team
+ Read the SketchUp story
+
+Bring TextExpander to your team
+
+Starter Snippet packs, a business case for your manager and a security summary for IT. Everything you need, ready to share.
+
+ Get the team kit
+ Starter Snippet packs
+
+For Business
+
+Pricing
+
+Sign In
+
+Sign In
+
+Request a demo
+
+Start for free
+
+Schedule a meeting
+
+ Back to Learning CenterAccountsSecurity & PrivacyTurning On Accessibility Access In TextExpander for Mac 
+
+ In this section
+
+ Accounts
+
+Changing Your Idle Session Timeout
+
+Installing TextExpanderShow pages in Installing TextExpander
+
+Uninstalling TextExpander
+
+Set Up A New Device
+
+Push Install TextExpander With A License Server
+
+TextExpander And Single Sign-On (SSO)Show pages in TextExpander And Single Sign-On (SSO)
+
+Setting Up Single Sign-On (SSO) In TextExpander
+
+How to Migrate TextExpander from One Identity Provider (IdP) to Another
+
+How to Manually Rotate Your SAML Certificate in the TextExpander SSO Admin Portal
+
+Setting Up Single Sign-On (SSO) SCIM Provisioning in TextExpander
+
+Setting Up Single Sign-On (SSO) with Microsoft Entra (Azure) in TextExpander
+
+Setting Up Single Sign-On (SSO) with Google Workspace (G-Suite) in TextExpander
+
+Setting Up Single Sign-On (SSO) with JumpCloud in TextExpander
+
+Setting Up Single Sign-On (SSO) with Okta in TextExpander
+
+Setting Up Single Sign-On (SSO) with OneLogin in TextExpander
+
+Setting Up Single Sign-On (SSO) with Other Providers in TextExpander
+
+Testing your SSO Setup
+
+Deploying TextExpander onto Windows
+
+Automate updates to TextExpander with Command Line Patching
+
+TextExpander BillingShow pages in TextExpander Billing
+
+Pricing
+
+How To Purchase TextExpander
+
+How Do I Pay For TextExpander For My Team?
+
+The TextExpander eCommerce and Billing Provider
+
+View Your Plan
+
+Refunds
+
+Education and Nonprofit Organization Discounts
+
+Is the TextExpander App Available via the Volume Purchase Program (VPP) on the Mac App Store?
+
+How To Cancel Your TextExpander Account
+
+TextExpander Usage StatisticsShow pages in TextExpander Usage Statistics
+
+TextExpander Organization Statistics Reports for Admins
+
+TextExpander Statistics Reports for Team Managers
+
+How TextExpander Statistics Are Calculated
+
+Exporting TextExpander Statistics
+
+Find Your TextExpander Version NumberShow pages in Find Your TextExpander Version Number
+
+How TextExpander Works With Java, X11, Parallels, VMware, Remote Desktop, And Virtual Systems
+
+Operating System Compatibility
+
+TextExpander SettingsShow pages in TextExpander Settings
+
+Changing The Email Address On Your Account
+
+Setting A Profile Image
+
+Reset Your Password
+
+Security & PrivacyShow pages in Security & Privacy
+
+How TextExpander Handles Your Keystrokes, Keylogging, and Snippet Security
+
+Tips for Configuring TextExpander for HIPAA
+
+Find Our Policies: Terms Of Service, Licensing Information, Privacy, User Data Request, Acknowledgements
+
+Turning On Accessibility Access In TextExpander for Mac
+
+Why Snippets Don't Work In Password Fields
+
+Turning On Accessibility Access In TextExpander for Mac
+
+For privacy reasons, OS X does not allow third-party applications (such as TextExpander) to log keystrokes unless access for assistive devices is turned on.
+
+In macOS 13 (Ventura):
+
+Go to Privacy & Security -> Accessibility, make sure that TextExpander is on the list and the switch next to it is blue to indicate that it is enabled. 
+
+In macOS 11.0 (Big Sur): 
+
+Go to System Preferences -> Security & Privacy -> Privacy -> Accessibility -> TextExpander.
+
+Make sure there is a check next to TextExpander. You may have to click on the lock in the lower left-hand corner and enter in your Admin password first. 
+
+Close System Preferences.
+
+Launch TextExpander.
+
+In earlier OS versions:
+
+Choose System Preferences… from the  menu
+
+Choose Security & Privacy from the View menu of System Preferences
+
+If locked, click the lock icon at the bottom left and enter your admin password
+
+Click Accessibility in the list on the left
+
+Check both TextExpander and TextExpander Helper in the list on the right
+
+Close System Preferences
+
+Launch TextExpander
+
+Last updated November 25, 2026
+
+ Was this helpful?
+ 👍 Yes
+ 👎 No
+
+Related articles
+
+Tips for Configuring TextExpander for HIPAA
+
+How TextExpander Handles Your Keystrokes, Keylogging, and Snippet Security
+
+Find Our Policies: Terms Of Service, Licensing Information, Privacy, User Data Request, Acknowledgements
+
+Why Snippets Don’t Work In Password Fields
+
+Still need help?
+
+Our support team can help. Send us a message and we’ll get back to you by email.
+
+ Contact support
+
+Get started with TextExpander
+
+Free forever. No credit card required.
+
+ Sign up for free Get a demo
+
+One source of truth for everything your team types, everywhere you type.
+
+Product
+
+Get TextExpander
+
+Pricing
+
+Templates
+
+Download
+
+Features
+
+Sign In
+
+Learn
+
+Learning Center
+
+Webinars
+
+Getting Started
+
+Troubleshooting
+
+Contact
+
+Community
+
+Blog
+
+Blog Home
+
+Productivity
+
+Customer Support
+
+Healthcare
+
+Automation
+
+Company
+
+About TextExpander
+
+Become an Affiliate
+
+Partner with TextExpander
+
+Jobs
+
+Press
+
+ Compare TextExpander
+
+vs Text Blaze
+
+vs PhraseExpress
+
+vs Magical
+
+vs aText
+
+vs Typinator
+
+vs Keyboard Maestro
+
+vs Alfred
+
+vs Auto Text Expander
+
+ © 2026 TextExpander, Inc. TextExpander is a registered trademark.
+
+Privacy Policy
+
+Terms of Service
+
+Security
+
+Status
+
+Trust
+
+ Notice at collection
+ Your privacy choices
+ Do not sell or share my personal information
+
+

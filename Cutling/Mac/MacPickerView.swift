@@ -21,6 +21,7 @@ struct MacPickerView: View {
     // Read so a change in Settings redraws the label that says Copy or Paste.
     @AppStorage("pasteDirectly") private var pasteDirectly = false
     @FocusState private var searchFocused: Bool
+    @Namespace private var glassNamespace
 
     /// Ordered, single-track tour through the controls: Saved, History, Clear History (skipped until it is on screen),
     /// +, and More. TipKit's ordered group returns the next eligible tip as the person closes each.
@@ -57,6 +58,7 @@ struct MacPickerView: View {
             }
         }
         .frame(width: Style.Panel.w, height: Style.Panel.h)
+        .modifier(PanelContainerShape())
         .clipped()
         .animation(animation, value: model.fill != nil)
         .background(PickerWindowReader(model: model))
@@ -96,11 +98,28 @@ struct MacPickerView: View {
 
     // MARK: Top bar
 
+    /// Search, New and More. On macOS 26 and later they are glass: one `GlassEffectContainer` so they blend, each with a
+    /// `glassEffectID` so they morph into the fill-in's Back and field (SwiftUICore.swiftinterface:11708, :22766, :3085).
     private var header: some View {
-        HStack(spacing: Style.Circle.gap) {
-            searchField
-            plusMenu
-            moreMenu
+        Group {
+            if #available(macOS 26.0, *) {
+                GlassEffectContainer(spacing: Style.Circle.gap) {
+                    HStack(spacing: Style.Circle.gap) {
+                        searchField
+                            .glassEffect(.regular, in: .capsule)
+                            .glassEffectID("field", in: glassNamespace)
+                        plusMenu.glassEffectID("plus", in: glassNamespace)
+                        moreMenu.glassEffectID("more", in: glassNamespace)
+                    }
+                }
+            } else {
+                HStack(spacing: Style.Circle.gap) {
+                    searchField
+                        .background(Style.Palette.control, in: Capsule())
+                    plusMenu
+                    moreMenu
+                }
+            }
         }
         .padding(.horizontal, Style.Panel.pad)
         .padding(.top, Style.Panel.pad)
@@ -132,29 +151,45 @@ struct MacPickerView: View {
         }
         .padding(.horizontal, Style.Search.padX)
         .frame(height: Style.Search.h)
-        .background(Style.Palette.control, in: Capsule())
     }
 
-        private func circle(_ symbol: String) -> some View {
-        Image(systemName: symbol)
-            .font(.system(size: Style.Circle.icon, weight: .medium))
-            .foregroundStyle(Style.Palette.label)
-            .frame(width: Style.Circle.size, height: Style.Circle.size)
-            .background(Style.Palette.control, in: Circle())
-            .contentShape(Circle())
+    /// A round menu button: the system's glass button style on macOS 26 and later, a tinted circle below.
+    @ViewBuilder
+    private func roundMenu<Items: View>(_ symbol: String, @ViewBuilder items: () -> Items) -> some View {
+        if #available(macOS 26.0, *) {
+            Menu { items() } label: {
+                Image(systemName: symbol)
+                    .font(.system(size: Style.Circle.icon, weight: .medium))
+                    .frame(width: Style.Circle.size - 2 * Style.Circle.glassPad, height: Style.Circle.size - 2 * Style.Circle.glassPad)
+            }
+            .menuStyle(.button)
+            .buttonStyle(.glass)
+            .buttonBorderShape(.circle)
+            .menuIndicator(.hidden)
+            .fixedSize()
+        } else {
+            Menu { items() } label: {
+                Image(systemName: symbol)
+                    .font(.system(size: Style.Circle.icon, weight: .medium))
+                    .foregroundStyle(Style.Palette.label)
+                    .frame(width: Style.Circle.size, height: Style.Circle.size)
+                    .background(Style.Palette.control, in: Circle())
+                    .contentShape(Circle())
+            }
+            .menuStyle(.button)
+            .menuIndicator(.hidden)
+            .buttonStyle(.plain)
+            .fixedSize()
+        }
     }
 
     private var plusMenu: some View {
-        Menu {
+        roundMenu("plus") {
             Button("New Text Cutling") { model.openAddWindow(MacPickerModel.addTextWindow) }
                 .keyboardShortcut("n", modifiers: .command)
             Button("New Image Cutling") { model.openAddWindow(MacPickerModel.addImageWindow) }
                 .keyboardShortcut("n", modifiers: [.command, .shift])
-        } label: { circle("plus") }
-        .menuStyle(.button)
-        .menuIndicator(.hidden)
-        .buttonStyle(.plain)
-        .fixedSize()
+        }
         .help("New Cutling")
         .accessibilityLabel("New Cutling")
         .background(tipAnchor(tipGroup.currentTip is AddButtonTip ? tipGroup.currentTip : nil))
@@ -172,7 +207,7 @@ struct MacPickerView: View {
     }
 
     private var moreMenu: some View {
-        Menu {
+        roundMenu("ellipsis") {
             #if DEBUG
             if !CutlingStore.isMacSnapshotMode {
                 Text(verbatim: "DEBUG")
@@ -188,11 +223,7 @@ struct MacPickerView: View {
             Divider()
             Button("Quit Cutling") { NSApp.terminate(nil) }
                 .keyboardShortcut("q", modifiers: .command)
-        } label: { circle("ellipsis") }
-        .menuStyle(.button)
-        .menuIndicator(.hidden)
-        .buttonStyle(.plain)
-        .fixedSize()
+        }
         .help("More")
         .accessibilityLabel("More")
         .background(tipAnchor(moreTip))
@@ -200,7 +231,40 @@ struct MacPickerView: View {
 
     // MARK: Scope bar
 
+    private var savedLabel: String {
+        let saved = String(localized: "Saved")
+        return "\(saved) \(model.savedCount)"
+    }
+
+    /// Saved and History: the system's segmented control. The tour's two tips hang from clear halves behind it.
+    @ViewBuilder
     private var scopeBar: some View {
+        if #available(macOS 26.0, *) {
+            Picker("", selection: Binding(get: { model.tab }, set: { value in withAnimation(animation) { model.choose(value) } })) {
+                Text(verbatim: savedLabel).tag(MacPickerTab.saved)
+                Text("History").tag(MacPickerTab.history)
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .controlSize(.extraLarge)
+            .tint(Style.Palette.accentText)
+            .fixedSize()
+            .frame(maxWidth: .infinity)
+            .background {
+                HStack(spacing: 0) {
+                    Color.clear.popoverTip(tipGroup.currentTip is SavedTabTip ? tipGroup.currentTip : nil, arrowEdge: .top)
+                    Color.clear.popoverTip(tipGroup.currentTip is HistoryTabTip ? tipGroup.currentTip : nil, arrowEdge: .top)
+                }
+            }
+            .padding(.horizontal, Style.Panel.pad)
+            .padding(.top, Style.Scope.top)
+            .padding(.bottom, Style.Scope.bottom)
+        } else {
+            legacyScopeBar
+        }
+    }
+
+    private var legacyScopeBar: some View {
         HStack(spacing: 0) {
             segment(.saved, title: "Saved", count: model.savedCount)
             segment(.history, title: "History", count: nil)
@@ -243,7 +307,7 @@ struct MacPickerView: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(on ? .isSelected : [])
-        // Each segment carries its own tour tip, so the scope bar is two buttons rather than a segmented Picker.
+        // Below macOS 26 each segment is a button, so each can carry its own tour tip.
         if value == .saved, tipGroup.currentTip is SavedTabTip {
             button.popoverTip(tipGroup.currentTip, arrowEdge: .top)
         } else if value == .history, tipGroup.currentTip is HistoryTabTip {
@@ -452,6 +516,17 @@ struct MacPickerView: View {
         }
     }
     #endif
+}
+
+/// The panel's corner radius as the container shape, so shapes inside it can be concentric with it on macOS 26 and later.
+private struct PanelContainerShape: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(macOS 26.0, *) {
+            content.containerShape(RoundedRectangle(cornerRadius: Style.Panel.radius, style: .continuous))
+        } else {
+            content
+        }
+    }
 }
 
 /// The list fades out over the 70 pt above the access bar, so nothing reads through it.

@@ -1,0 +1,152 @@
+{
+  "about": "Every value the smart fill-in mocks draw. product.js and product.css read only this file and the Mac picker's own spec (../../mac-picker/mocks/spec.json, merged in by build.mjs as tokens and colours, never copied). check.mjs fails when product.css or product.js holds a size, colour or variable that neither file defines. scene.js and scene.css are scenery (other apps' windows, the phone, the notes on the pictures) and are not checked.",
+  "recommended": "A",
+  "directions": {
+    "A": { "name": "A · Fills what it is sure of, shows where from, one Return", "note": "One candidate fills the blank. More than one asks. Return pastes when no blank is empty." },
+    "B": { "name": "B · Offers only", "note": "Every value is a row to pick. Nothing is filled until chosen: a Return per blank." },
+    "C": { "name": "C · Fills and pastes at once", "note": "No stop at all: the reply is pasted with what was found, and a banner offers Undo." }
+  },
+
+  "tokens": {
+    "sug": { "h": 44, "glyph": 24, "glyphIcon": 12, "title": 13, "titleLine": 16, "sub": 11.5, "subLine": 14, "lineGap": 1, "gap": 10, "padX": 8, "radius": 12 },
+    "cap": { "h": 26, "font": 11.5, "icon": 12, "gap": 6, "padX": 16, "top": 4 },
+    "sel": { "radius": 3, "padX": 1 },
+    "offer": { "radius": 14, "pad": 14, "icon": 30, "iconGlyph": 15, "iconRadius": 9, "title": 13, "body": 12, "bodyLine": 17, "foot": 11, "gap": 10, "button": 28, "buttonFont": 12.5, "buttonPadX": 14, "buttonGap": 8, "top": 8 },
+    "spin": { "size": 12, "stroke": 1.5 },
+    "hint": { "gap": 14 },
+    "undo": { "h": 44, "radius": 14, "padX": 12, "font": 12.5, "inset": 10 },
+    "set": { "w": 520, "radius": 12, "padX": 14, "rowH": 40, "title": 13, "note": 11.5, "noteLine": 15, "header": 12, "gap": 18, "switchW": 38, "switchH": 22, "knob": 18, "pad": 20, "appIcon": 20, "appRadius": 5 }
+  },
+
+  "kb": {
+    "about": "The iPhone keyboard. Sizes are KeyStyle's in CutlingKeyboard/KeyboardViewController.swift (iPhone, portrait); colours and the return key's width were measured from the real capture fastlane/compose/creative/assets/screens/phone/chat.png (1320 px = 440 pt). Nothing here is new except sugIcon and sugGap.",
+    "keyH": 44, "gridH": 180, "spacing": 6, "padX": 6, "radius": 10, "ownKeyH": 52,
+    "buttonText": 16, "buttonIcon": 18, "icon": 13, "smallKeyW": 52, "returnW": 92, "barPadX": 4, "barGap": 6,
+    "underline": 2, "underlineDrop": 3, "valuePadX": 8, "valueGap": 6,
+    "sugIcon": 13, "sugGap": 5,
+    "colors": {
+      "light": { "bg": "rgb(223,225,229)", "key": "rgb(253,253,253)", "label": "#000000", "secondary": "rgba(60,60,67,0.6)", "green": "#00BE86", "onGreen": "#FFFFFF" }
+    }
+  },
+
+  "ios": {
+    "about": "Sheets inside the iPhone app and its extensions. These are a SwiftUI Form and List with the system's own metrics; the numbers below only make the mock, and the builder uses the system views, not these numbers. Cutling's own values here are tile, chip and the green.",
+    "sheetRadius": 38, "groupRadius": 26, "inset": 16, "rowH": 44, "rowPadX": 16, "title": 17, "body": 17, "sub": 15, "foot": 13, "footLine": 18, "header": 13, "navH": 56, "navButton": 44,
+    "tile": 30, "tileRadius": 8, "tileGlyph": 15,
+    "chipH": 32, "chipFont": 15, "chipPadX": 12, "chipGap": 8, "chipIcon": 13,
+    "pillRadius": 6, "pillPadX": 5,
+    "copyH": 34, "copyFont": 15, "copyPadX": 16,
+    "thumbW": 56, "thumbH": 96, "thumbRadius": 8,
+    "colors": {
+      "light": { "sheet": "#F2F2F7", "group": "#FFFFFF", "label": "#000000", "secondary": "rgba(60,60,67,0.6)", "tertiary": "rgba(60,60,67,0.3)", "separator": "rgba(60,60,67,0.18)", "fill": "rgba(120,120,128,0.12)", "green": "#00BE86", "greenText": "#007A56", "onGreen": "#04130D", "pill": "rgba(0,190,134,0.18)", "pillIdle": "rgba(120,120,128,0.16)", "blue": "#007AFF" }
+    }
+  },
+
+  "colors": {
+    "light": { "fieldSel": "rgba(23,187,138,0.30)", "sugGlyph": "rgba(23,187,138,0.18)", "sugGlyphInk": "#00543B", "offer": "rgba(255,255,255,0.72)", "quietGlyph": "rgba(0,0,0,0.07)", "switchOn": "#17BB8A", "switchOff": "rgba(0,0,0,0.16)", "knob": "#FFFFFF", "setGroup": "rgba(255,255,255,0.72)", "setWindow": "#ECECEE" },
+    "dark": { "fieldSel": "rgba(23,187,138,0.42)", "sugGlyph": "rgba(23,187,138,0.28)", "sugGlyphInk": "#7CF0CB", "offer": "rgba(255,255,255,0.06)", "quietGlyph": "rgba(255,255,255,0.10)", "switchOn": "#17BB8A", "switchOff": "rgba(255,255,255,0.20)", "knob": "#FFFFFF", "setGroup": "rgba(255,255,255,0.07)", "setWindow": "#262628" }
+  },
+
+  "motion": {
+    "arrive": { "ms": 180, "curve": "easeOut", "note": "A suggestion that arrives late fades in as a row; if the field is still empty and untouched it is also written into the field, selected. Nothing already on screen moves." },
+    "prefill": { "ms": 0, "note": "Values found before the fill-in opens are simply there when it opens; no animation calls attention to them." },
+    "caption": { "ms": 150, "curve": "easeInOut", "note": "The source line cross-fades between Reading…, From… and Nothing to suggest. Its height is fixed, so nothing below it moves." },
+    "keyboard": { "note": "The keyboard's own rules: screens change at once, keys press with the flat highlight. A late value key appears with the grid keys' spring (0.4 s, scale from 0.8 and fade); opacity only under Reduce Motion." },
+    "reduceMotion": "Every transition above becomes a 120 ms cross-fade."
+  },
+
+  "timing": {
+    "about": "From the measurements in docs/research/smart-fill-ins (section 13). The reader starts when the shortcut is pressed, before the panel takes focus.",
+    "axDeadlineMs": 300, "axNodeCap": 3000, "textCapChars": 8000,
+    "captureMs": "253 to 327", "ocrWarmMs": "700 to 830", "ocrColdS": "87 to 108, once, in the background when the switch is turned on",
+    "detectorsMs": "under 200", "modelS": "2 to 5 per message", "modelGiveUpS": 8, "modelColdS": 15.8,
+    "sharedKeptMin": 10
+  },
+
+  "rules": {
+    "fill": "A blank is filled when exactly one candidate of its kind was found and exactly one empty blank wants that kind. Two forms of one person's name (Sari, Sari Wulandari) count as one candidate.",
+    "ask": "With two or more candidates the blank stays empty and lists them, the likeliest selected.",
+    "returnKey": "Return pastes (or copies) when no blank is empty; otherwise it moves to the next empty blank. Tab and Shift-Tab step through every blank. Command-Return finishes at once, as today.",
+    "mine": "A value that equals one of the person's own cutlings (their email, phone, address, name), or the compose window's From line, is theirs and is never offered.",
+    "order": "Suggestions first, then the blank's own choices, then recent values. In a chat the newest incoming message wins; in a reply the message being answered wins over older quoted ones.",
+    "late": "A value that arrives after the person typed in that blank, or moved past it, only adds a row."
+  },
+
+  "kinds": [
+    { "id": "name", "string": "kindName", "icon": "person.fill", "sample": "Sari", "labels": "name, first name, customer, client, recipient, to" },
+    { "id": "phone", "string": "kindPhone", "icon": "phone", "sample": "+62 812 5550 142", "labels": "phone, mobile, number to call, whatsapp" },
+    { "id": "email", "string": "kindEmail", "icon": "at", "sample": "sari@example.com", "labels": "email, e-mail, mail" },
+    { "id": "address", "string": "kindAddress", "icon": "mappin.and.ellipse", "sample": "Jl. Melati 5, Bandung", "labels": "address, street, deliver to, ship to" },
+    { "id": "date", "string": "kindDate", "icon": "calendar", "sample": "Dec 4, 2026", "labels": "date, day, when, deadline, due, delivery date" },
+    { "id": "order", "string": "kindOrder", "icon": "number", "sample": "A-20481", "labels": "order, order number, invoice, ticket, booking, reference, tracking, case" },
+    { "id": "amount", "string": "kindAmount", "icon": "banknote", "sample": "Rp 1.500.000", "labels": "amount, total, price, sum, balance, refund" },
+    { "id": "none", "string": "kindNone", "icon": "minus", "sample": "", "labels": "" }
+  ],
+
+  "strings": {
+    "next": "Next", "paste": "Paste", "copy": "Copy", "cancel": "Cancel", "copied": "Copied", "stepOf": "%lld of %lld", "grant": "Grant…",
+    "today": "Today", "tomorrow": "Tomorrow", "inAWeek": "In a Week",
+    "kindName": "Name", "kindPhone": "Phone Number", "kindEmail": "Email", "kindAddress": "Address", "kindDate": "Date", "kindOrder": "Order Number", "kindAmount": "Amount", "kindNone": "Nothing",
+    "typeOwn": "Type with Your Keyboard", "addFromClipboard": "Add from Clipboard", "kbPaste": "Paste", "done": "Done", "choices": "Choices",
+
+    "from": "From %@", "nothingFound": "Nothing to suggest from %@", "neverRead": "%@ is never read", "reading": "Reading %@…", "findingName": "Finding the name…",
+    "srcTo": "To", "srcSender": "Sender", "srcChat": "Chat name", "srcSelection": "Your selection", "srcCopied": "Copied text", "srcShared": "Shared text", "srcScreenshot": "Screenshot",
+    "nextBlank": "Next Blank",
+    "offerTitle": "Fill blanks from the app in front?",
+    "offerBody": "Cutling can read the window you were in when you opened it, and offer the names, dates and numbers it finds. It is read on this Mac. Nothing is kept or sent.",
+    "offerFoot": "Password fields are never read.",
+    "turnOn": "Turn On", "notNow": "Not Now", "allow": "Allow…",
+    "pictureTitle": "Read %@ from a picture of its window?",
+    "pictureBody": "%@ shares no text with other apps. Cutling can take a picture of the window you were in, read the words on this Mac, and delete the picture at once. macOS will ask for Screen Recording.",
+    "needsAccessSuggest": "Suggestions need Accessibility access.",
+    "undoPasted": "Pasted with what was found", "undo": "Undo",
+
+    "setTitle": "Fill-In Suggestions",
+    "setFront": "Suggest from the App in Front",
+    "setFrontNote": "When you open the picker, Cutling reads the text of the window you were in and offers the names, dates, numbers and amounts it finds for your blanks. Everything is read on this Mac. Nothing is saved, and nothing leaves it.",
+    "setPicture": "Read Windows That Share No Text",
+    "setPictureNote": "Takes a picture of that one window, reads the words, then deletes the picture. Needs Screen Recording.",
+    "setCopied": "Suggest from Copied Text",
+    "setModel": "Find Names with Apple Intelligence",
+    "setModelNote": "Runs on this device. Without it, Cutling still finds emails, phone numbers, addresses, dates, order numbers and amounts.",
+    "setNever": "Never Read",
+    "setNeverNote": "Cutling never reads password fields, or any window of these apps.",
+    "addApp": "Add App…",
+    "setShared": "Suggest from What You Share",
+    "setSharedNote": "Text or a screenshot you send to Fill a Cutling is read on this iPhone and offered in the keyboard for 10 minutes, then forgotten.",
+    "setCopiedNotePhone": "The keyboard looks at copied text only while a fill-in is open. Needs Full Access.",
+    "setDates": "Suggest Dates",
+
+    "kbSuggestCopied": "Suggest from Copied Text",
+    "actionName": "Fill a Cutling",
+    "foundShared": "Found in What You Shared", "foundScreenshot": "Found in Your Screenshot",
+    "keptNote": "Also offered in the Cutling keyboard for the next 10 minutes.",
+    "noFit": "Nothing here fits a blank", "noFitBody": "Cutling found no name, date, number or amount in what you shared.",
+    "suggest": "Suggest", "automatic": "Automatic",
+    "suggestFoot": "Cutling offers a value of this kind when it finds one in what you are doing."
+  },
+
+  "seed": {
+    "about": "One story across every picture: a small shop answering customers. Sunday 29 November 2026, as on the Mac picker's pictures.",
+    "cutlings": {
+      "shipped": { "name": "Order shipped", "icon": "shippingbox.fill", "color": "blue",
+        "pieces": [["t", "Hi "], ["b", "Name"], ["t", ", thanks for your message. I’ve checked order "], ["b", "Order number"], ["t", ": it left our warehouse today and should reach you within three days."]],
+        "fields": ["Name", "Order number"] },
+      "move": { "name": "Move delivery", "icon": "calendar", "color": "orange",
+        "pieces": [["t", "Hi "], ["b", "Name"], ["t", ", no problem. We’ve moved your delivery to "], ["b", "Delivery date"], ["t", ". The courier will message you that morning."]],
+        "fields": ["Name", "Delivery date"] },
+      "refund": { "name": "Refund sent", "icon": "banknote.fill", "color": "green",
+        "pieces": [["t", "Hi "], ["b", "Name"], ["t", ", your refund of "], ["b", "Amount"], ["t", " for order "], ["b", "Order number"], ["t", " is on its way."]],
+        "fields": ["Name", "Amount", "Order number"] }
+    },
+    "recent": { "Name": ["Sarah", "Alex Chen", "Dr. Okafor"], "Order number": ["A-20466", "A-20391"], "Delivery date": ["Nov 27, 2026"], "Amount": [] },
+    "mail": { "app": "Mail", "to": "Sari Wulandari", "address": "sari.wulandari@example.com", "subject": "Re: Where is my order?", "quoteHead": "On Nov 28, 2026, at 4:12 PM, Sari Wulandari wrote:", "quote": ["Hi, I ordered a rice cooker on the 20th and it still hasn’t arrived.", "The order number is A-20481. Could you check where it is?", "Thanks, Sari"], "order": "A-20481", "first": "Sari" },
+    "chat": { "app": "WhatsApp", "name": "Budi Santoso", "first": "Budi", "order": "A-20517", "bubbles": [["in", "Hi, good afternoon"], ["in", "My order A-20517 still hasn’t arrived. Can you check?"], ["out", "Hi! Let me look."]] },
+    "web": { "app": "Safari", "title": "Ticket 4471 · Helpdesk", "name": "Dewi Lestari", "first": "Dewi", "phrase": "next Friday", "message": "Hi, I won’t be home on Wednesday. Could you deliver next Friday instead?", "found": "Dec 4, 2026", "weekday": "Friday" },
+    "dates": { "today": "Nov 29, 2026", "todayDay": "Sunday", "tomorrow": "Nov 30, 2026", "tomorrowDay": "Monday", "week": "Dec 6, 2026", "weekDay": "Sunday" },
+    "notes": { "app": "Notes", "title": "Shop opening hours" },
+    "never": { "app": "Passwords" },
+    "neverList": ["Passwords", "1Password", "Keychain Access"],
+    "phone": { "contact": "Budi Santoso", "time": "9:41", "bubbles": [["in", "Hi, good afternoon"], ["in", "My order A-20517 still hasn’t arrived. Could you send it before Friday, Dec 4?"]] }
+  }
+}

@@ -1,0 +1,314 @@
+
+
+Set up Wispr Flow for your first dictation | Wispr Flow Help Center
+
+ All systems operational
+ View status page
+
+[img https://assets.usepylon.com/968d194e-70a2-41bb-8b23-55910e24d9a4%2F1775584889804-logo-full-dark.png?Expires=253370764800&Signature=UWA7qYP8AAQXsGCOiPtX4dkk81ey6y5XM0zNPWjszxJ54Xh0NK57iMuxdh0TMXT8lVidmYuV1HfaJ2cu7oms7YXg2TUZMaLcNH2j5zS94~L7n1AgGxxqvupik9eIB1Rhy6qKfq8YsZmGSH4Um~PfvT0POkYiXqCaOw4DgWC8um9Us-lS2HV79EXr047B~mrQsOodVhvfYzj5JNVfmDw3rJGazpszmazSQb6WpZfPVwiV4rBWLl~edpIq4N~6oiUHCTqOucT-u61UDb7o8Y5XGnSrUEJS5N2KT9hrKmE8dPP3vlho5jmdT8bzvvvb341Y7gxiL3SOE-GzBKr16H1IQw__&Key-Pair-Id=K3NV4LZ47N8M46 alt=Wispr Flow]
+
+[img https://assets.usepylon.com/968d194e-70a2-41bb-8b23-55910e24d9a4%2F1775584884398-logo-full-light.png?Expires=253370764800&Signature=oMFz~irLDdv7~o0uDY40I5-yv1EH-ZbJ4nbqSEPFEo9afO3pIP9dDZZkTbfFaaZf480WQ26LmOOpWuUTpvb-I77y0gqaH6W5mxd3DxC6CqjgoyTtf~r7S-e4VT3pDntw2Q17Po4PgiwF7t-UQEnDfd3koNNjmKNjJ1s7FUgh8hTfN5Yj-AGKEH0pXIe3SmNOfDMD7MkVOJynarjmD3BEu26AkwRJXWdAc6SevEOijeyUbBy-4XlNdeCC4EyLF4aU2hA7xN3aD6TU99cxXSFRtycS8Fr5pDCRm9rYJyZJfjiVREP6E7ZzqF919q5wJWuPVTd2~WsgWHcEZtS9NZIwrA__&Key-Pair-Id=K3NV4LZ47N8M46 alt=Wispr Flow]
+
+ Trust Center
+ Contact
+
+ Download Wispr Flow
+
+ All Collections›Getting Started
+
+Set up Wispr Flow for your first dictation
+
+ Last updated 4 days ago
+
+Available on: Mac, Windows, iOS, Android
+Install Flow, sign in, grant the permissions it asks for, and finish a practice dictation. If you already have an account, use the same sign-in provider as before. Steps vary by platform and organization settings.
+
+Mac and Windows
+Download Flow from wisprflow.ai. Mac: drag Wispr Flow into Applications and launch it — its icon appears in the menu bar. Windows: run the installer and launch Flow from Start — its icon appears in the system tray.
+
+Click Sign in via browser and use Google, Apple, Microsoft, SSO, or email and password.
+
+Answer the setup questions and choose your data preference on the Privacy screen.
+
+Grant Accessibility and microphone access on Mac, or microphone access on Windows.
+
+Speak during Test your microphone; use Change microphone to select another input.
+
+Test the displayed shortcut by pressing all its keys together.
+
+Select the languages you speak — choose as many as you need and mix them in one sentence. Languages can appear before the shortcut test.
+
+Practice by holding the shortcut, speaking, and releasing; follow tap-to-finish instructions if the exercise teaches Hands-free.
+Practice can include several app demos; each offers Skip, and the Gmail exercise offers Try again, which clears its practice field. Setup is complete when the Flow Hub opens, and you can then hold your shortcut to dictate in any app.
+
+Browser sign-in does not return to Flow
+
+If the browser shows the hand-off page, click Open Wispr Flow — that page does not open the app automatically. It also identifies the account and offers a link to use another account.
+
+Use Copy sign-in link to paste the sign-in link into another browser if needed; copying renews the 5-minute window.
+
+Click Sign in via browser again after the 5-minute timeout, shown as “Didn't finish signing in? Try again.”
+An ended attempt's link is removed from the clipboard if it is still there. A late email link can still complete sign-in within the 15-minute sign-in window, including after restarting Flow. If opening Flow does nothing, download and admin-portal help links appear on the hand-off page.
+
+Permissions do not advance
+
+Permission cards use Allow on Mac and Open settings on Windows. Already-granted permissions are passed over: Mac still shows the Permissions page, and Windows omits it when microphone access is already available.
+
+Open system privacy settings if you denied or dismissed a request. Mac: System Settings → Privacy & Security → Microphone or Accessibility. Windows: Settings → Privacy & Security → Microphone.
+
+Enable Wispr Flow's access, then return to Flow. On Windows, enable both Microphone access and Let desktop apps access your microphone.
+
+Click Continue once all required permissions are granted.
+Flow detects granted access automatically, and Windows will not advance while recording remains blocked. On Mac, repeated microphone requests open System Settings instead of another dialog; Accessibility can prompt again.
+A pending request can show “Permission request timed out. Please try again or restart the app.” The button becomes available again, and returning focus to Flow cancels that timeout. If access was revoked before clicking Continue, grant it again when Flow reports “Some permissions are not yet granted. Please grant all permissions to continue.”
+
+The microphone test fails
+
+Flow selects the built-in microphone unless you already chose another input or your Mac's lid is closed. Built-in or wired microphones are recommended over Bluetooth; use Change microphone if Flow warns about AirPods.
+
+Message
+Action
+
+No microphone detected
+Connect or enable a microphone, then click Refresh devices or Open Sound Settings.
+
+Microphone is in use
+Close other microphone apps such as Zoom, Microsoft Teams, Google Meet, Discord, or FaceTime, or pick another input with Open Sound Settings.
+
+Microphone access required
+Click Open Settings to grant microphone access.
+
+Selected microphone unavailable
+Reconnect the selected input or click Choose a different microphone.
+
+Microphone error
+Click Restart Flow.
+Flow rechecks automatically when you return from system settings, and the error panel closes when recording works. If detection still fails, use Restart Flow on “Flow can't detect your microphone.”
+
+Change or test the desktop shortcut
+
+Pressing keys on the setup page only tests the assigned shortcut. Edit shortcut or No opens the Shortcuts dialog, with Push to talk (records while held) and Hands-free mode (starts and stops recording).
+
+Keyboard
+Push to talk default
+Hands-free default
+
+Mac with Apple fn key
+fn
+fn + Space
+
+Mac without Apple fn key
+Ctrl+Opt
+Ctrl+Opt+Space
+
+Windows
+Ctrl + Win
+Ctrl + Win + Space
+Use the shortcut displayed during setup. If the test does not register, the Windows dialog can suggest control + space. In some setups, Yes and Enter remain unavailable until you press the shortcut.
+
+Resume or shorten desktop setup
+
+Reopening Flow resumes at the first incomplete setup page. Questions already answered on another device — typing habits, personal and work questions, language, attribution, and privacy consent — can be skipped.
+
+iOS
+Setup adds the Flow Keyboard, which you use to dictate.
+
+Install Wispr Flow from the App Store and open it.
+
+Complete any intro screens before sign-in.
+
+Sign in with Continue with Google or Continue with Apple; More options reveals Microsoft, SSO, and email.
+
+Choose Dictation if How can Flow help you? appears; otherwise continue to keyboard setup.
+
+Tap Go to Settings on the keyboard walkthrough.
+
+Open Keyboards.
+
+Enable Wispr Flow and Allow Full Access, then tap Allow on the popup.
+
+Return to Flow; setup advances when Full Access is detected.
+
+Grant microphone access on the practice screen.
+
+Switch to the Flow Keyboard to reveal the practice input.
+
+Tap its microphone to dictate, then tap the checkmark when you finish speaking.
+
+Complete the remaining preferences and questions, then tap Start Flowing on You're ready!
+The language screen starts with your keyboard's languages; use Update languages before Next to change them. For notifications, choose Allow notifications or Maybe later. Already-granted permissions and previously completed language, privacy, or attribution questions are skipped. If you chose only Dictation and are offered Notetaker, I'll try it later skips that setup. Afterward, dictate with the Flow Keyboard's microphone in any app.
+
+iOS practice does not finish
+
+Practice can ask for any phrase, an email, and a whispered phrase. Each prompt clears the practice field, Back returns to the previous prompt, and dictation inserts at the cursor or replaces selected text.
+Denied microphone access, silent audio, or a failed dictation produces an error banner rather than inserted text. Retry after addressing the displayed error, or type text to continue: Next unlocks when the field contains non-blank text, including typed text. Skip can bypass practice, and also appears if the keyboard does not appear after you focus the field.
+
+iOS setup progress differs or cannot be restored
+
+Intro screens depend on your answers. Pre-sign-in answers stay on the device and carry into the first account that signs in; an interrupted intro resumes at its saved stage.
+After sign-in, setup progress is saved per account, so reopening Flow resumes and skips steps already satisfied. Back follows the visible steps but is unavailable on the ready screen; going back past a completed setup step marks that product as not set up.
+
+Warning: A crash immediately after advancing can lose the latest saved step. Cancelling a later, single-product setup discards that attempt's progress; the next attempt starts over.
+If Flow shows We couldn't restore your setup, use Start setup again. For We couldn't finish getting you set up, check your connection and tap Try again.
+
+Android
+Setup grants the permissions the Flow Bubble needs. The bubble used in practice is inside Flow; the overlay for other apps stays hidden until setup finishes.
+
+Install Wispr Flow from Google Play and open it.
+
+Sign in with Google, Apple, Microsoft, SSO, or Continue with Email.
+
+Choose at least one language; saved account languages or your device language are preselected. Some setups show languages after practice.
+
+Complete the practice tutorial.
+
+Tap the text box, then the Flow Bubble.
+
+Allow microphone access when requested inside the tutorial.
+
+Speak when Say something! appears; your words appear in the text field.
+
+Practice pressing and holding the bubble, or complete the skippable email and to-do-list exercises, depending on your setup.
+
+Note: Accessibility access is required to insert dictations. Not now on the consent screen returns to Accessibility setup, not past it. Leave Wispr Flow shortcut off — setup cannot advance while that toggle is on.
+
+Grant the permissions for using the bubble in other apps.
+
+Tap Open Settings to allow Wispr Flow to appear over other apps.
+
+Tap Open settings on Allow Wispr Flow to paste in your dictations.
+
+Read the consent screen and tap Agree to open Accessibility settings.
+
+Enable Wispr Flow's Accessibility access, keeping its separate shortcut toggle off.
+
+Choose your data preference, then allow or skip background running and notifications.
+
+Answer any final questions and finish the All set notice.
+In Accessibility settings, Samsung uses Installed apps; Vivo and Motorola show Wispr Flow; other devices use Downloaded apps. Xiaomi also asks you to tap OK. Flow advances after access is enabled and the shortcut is off.
+For background running, Xiaomi, Redmi, and POCO use Open settings and No restrictions; other devices use Allow. Skip continues without it. Notifications offer Allow or Skip, and are skipped automatically if already granted. Final role, work-environment, and attribution questions appear only in some setups. Setup finishes on the main screen, and the bubble appears when you tap a text field.
+
+Android practice or final questions get stuck
+
+If practice produces no text, retry when you see “Sorry, couldn't hear you. Tap again to speak!” In the press-and-hold lesson, press and hold instead.
+After a microphone denial or repeated requests, Flow directs you to Open Settings. Enable microphone access there; granting it during the basic tutorial starts recording automatically.
+If saving your answers fails, check your connection and tap Try again — your selection is kept.
+
+Resume Android setup
+
+Closing or force-stopping Flow returns to the last saved checkpoint, not every screen. Interrupting a recording, processing step, or unfinished practice exercise restarts that tutorial or exercise from its beginning.
+If the saved step no longer belongs to the setup sequence, setup starts again. Once completed, setup does not rerun when you reopen Flow or sign back into that account; another account starts its own setup.
+
+Choose your data preference
+The setup data choice controls sharing for improvement. Desktop and Android offer mutually exclusive options: Improve the model for everyone and Don't use my data for training (desktop) or Don't share data (Android, which defaults to not sharing if your saved preference cannot be loaded). On iOS, Help improve Flow allows collection of audio, transcripts, and edits; Don't share data excludes audio and transcripts from training by Wispr or third parties.
+An organization policy or signed HIPAA Business Associate Agreement can lock sharing off; on iOS, that leaves only Don't share data selectable. Otherwise, desktop preferences can be changed later; see the data usage policy.
+
+Important: Your data preference decides both training use and whether your dictation text is kept on Wispr's servers. If you choose not to share, only metadata is kept. It doesn't delete local history on your device. Your organization can restrict or lock storage choices, and a signed HIPAA agreement locks Dictation cloud storage off.
+
+Email sign-in and verification
+If an email already belongs to an account, use the sign-in provider Flow identifies. For a rejected password, follow the requirement beneath the password field.
+
+Browser email sign-up or sign-in
+
+The web email form requires at least 8 password characters for both sign-up and sign-in. New accounts cannot use email aliases containing “+”; existing alias accounts can still sign in.
+
+Open the verification link sent after account creation, then return to the sign-up page.
+
+Request another email after the 30-second wait if needed.
+If the email was already verified in another tab, the form asks for your password instead. For an expired link, use the newest link or enter your email again to request a fresh one.
+
+iOS email accounts
+
+A new email account requires your email, full name, a password of at least 6 characters, and CAPTCHA. Tapping the verification link signs you in automatically; some attempts instead open an in-app 6-digit code screen.
+Existing accounts can use Forgot password, and unverified accounts can use Resend verification email; both require CAPTCHA. If the verification service is unavailable, tap Go Back and choose another sign-in method.
+On the code screen, the first resend waits 30 seconds and later resends wait 60 seconds, each requiring CAPTCHA, with up to three new codes. A “Too many attempts” message requires a 60-second wait. Use Sign in again after expiry, reaching the resend limit, or a retry that says the code can no longer be used; Use a different email changes the address.
+
+Android email accounts
+
+Continue with Email asks for your address first, then opens password sign-in, account creation, or the existing provider's sign-in screen. Google, Apple, Microsoft, and SSO open a browser tab, so sign-in requires an available browser.
+
+Enter your full name for a new email account.
+
+Set and confirm a matching password of 6–72 characters that is not your name.
+
+Open the verification email and follow its link.
+
+Tap Open Wispr Flow on the success page to return to the app, signed in without entering your password again.
+Plus-aliases are not supported for sign-up. If the email is missing, check spam or trash and use Resend verification email; wait before retrying if Flow reports too many attempts. Link verification times out after 10 minutes — check your email and retry. If the app was killed and shows “Session expired. Please sign up again.”, restart sign-up.
+Some new accounts receive a 6-digit code instead of a link. The completed code submits automatically, with Verify also available. Resends wait 30 seconds initially, then 60 seconds, with up to three resends; a failed send can be retried after 10 seconds.
+
+A browser page asks for a 6-digit code
+
+Google, Apple, Microsoft, or SSO sign-in can require an emailed code. This browser page allows five rejected attempts and expires after 5 minutes, without extension.
+
+Enter the latest code in the same browser and profile where sign-in started.
+
+Check spam if the email is missing.
+
+Use Resend code after 30 seconds, or follow a longer wait if shown — too many requests can extend it to 60 seconds or longer.
+Resends have no count limit but become unavailable when there is insufficient time before expiry; resending invalidates older codes, and starting a new sign-in replaces the previous code page. If resending is unavailable, use your latest code or restart from the original app or page. Restart there after expiry, exhausted attempts, or opening the page in another browser. Once accepted, Email verified returns you to the originating app or website, signed in to your existing account and team.
+
+If sign-in fails
+When a message asks you to restart sign-in, return to the app or website where you started.
+
+Account deactivated: ask your organization's admin to restore access, then sign in again. On the web, email/password and verification-link attempts return to the create-account page with the deactivation message.
+
+SSO required: restart and choose Continue with SSO with your work email. If SSO is not configured for that email, try another permitted method or contact your admin.
+
+Organization-managed accounts: if Flow asks IT to create your account, contact your admin, then sign in with SSO.
+
+Different or unavailable sign-in method: restart and choose a method allowed by your organization; contact IT or Wispr support if needed, including when additional sign-in steps could not be completed.
+
+Invalid, expired, already-used, or unverifiable attempt: restart sign-in from the original app or page. For too many attempts or a temporary outage, wait a moment first.
+
+Access denied or sign-in could not be completed: restart sign-in; contact IT for access restrictions or Wispr support if sign-in keeps failing.
+
+Still stuck?
+Update Flow, then contact support if a permission still blocks setup after you grant it, the microphone test still fails after its recovery steps, or sign-in keeps failing after the indicated recovery. Include your platform, device model, exact message, failed step or permission, and what you tried.
+
+Need a hand?
+
+Reach the Flow team and we’ll help you get unblocked.
+
+ Contact support
+
+Related Articles
+
+ Teammates Added daily digest email for team space admins
+
+ What is Wispr Flow?
+
+ Set up SCIM user provisioning in Wispr Flow
+
+ Connect and choose a microphone for Flow
+
+ Sign up for Flow Growth
+
+[img https://assets.usepylon.com/968d194e-70a2-41bb-8b23-55910e24d9a4%2F1775584889804-logo-full-dark.png?Expires=253370764800&Signature=UWA7qYP8AAQXsGCOiPtX4dkk81ey6y5XM0zNPWjszxJ54Xh0NK57iMuxdh0TMXT8lVidmYuV1HfaJ2cu7oms7YXg2TUZMaLcNH2j5zS94~L7n1AgGxxqvupik9eIB1Rhy6qKfq8YsZmGSH4Um~PfvT0POkYiXqCaOw4DgWC8um9Us-lS2HV79EXr047B~mrQsOodVhvfYzj5JNVfmDw3rJGazpszmazSQb6WpZfPVwiV4rBWLl~edpIq4N~6oiUHCTqOucT-u61UDb7o8Y5XGnSrUEJS5N2KT9hrKmE8dPP3vlho5jmdT8bzvvvb341Y7gxiL3SOE-GzBKr16H1IQw__&Key-Pair-Id=K3NV4LZ47N8M46 alt=Wispr Flow]
+
+[img https://assets.usepylon.com/968d194e-70a2-41bb-8b23-55910e24d9a4%2F1775584884398-logo-full-light.png?Expires=253370764800&Signature=oMFz~irLDdv7~o0uDY40I5-yv1EH-ZbJ4nbqSEPFEo9afO3pIP9dDZZkTbfFaaZf480WQ26LmOOpWuUTpvb-I77y0gqaH6W5mxd3DxC6CqjgoyTtf~r7S-e4VT3pDntw2Q17Po4PgiwF7t-UQEnDfd3koNNjmKNjJ1s7FUgh8hTfN5Yj-AGKEH0pXIe3SmNOfDMD7MkVOJynarjmD3BEu26AkwRJXWdAc6SevEOijeyUbBy-4XlNdeCC4EyLF4aU2hA7xN3aD6TU99cxXSFRtycS8Fr5pDCRm9rYJyZJfjiVREP6E7ZzqF919q5wJWuPVTd2~WsgWHcEZtS9NZIwrA__&Key-Pair-Id=K3NV4LZ47N8M46 alt=Wispr Flow]
+
+The fastest way to write. Just speak, and Flow types for you in any app, in over 100 languages.
+
+ Mac
+ Windows
+
+Help Center
+ Getting Started
+ Using Wispr Flow
+ Transcription Accuracy & Voice Quality
+ Billing & Plans
+
+More
+ Troubleshooting
+ Privacy, Security & Data
+ Known Issues
+
+Wispr Flow
+ Website
+ Trust Center
+ Contact Support
+
+ © Wispr Flow
+
+

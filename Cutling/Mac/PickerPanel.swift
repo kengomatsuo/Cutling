@@ -156,6 +156,7 @@ final class CutlingPickerController {
         positionNearCursor(panel)
         NSApp.activate(ignoringOtherApps: true)
         panel.makeKeyAndOrderFront(nil)
+        panel.invalidateShadow()
         installClickOutsideMonitor()
     }
 
@@ -179,6 +180,7 @@ final class CutlingPickerController {
         panel.center()
         panel.setFrameOrigin(NSPoint(x: panel.frame.origin.x + SnapshotBackdrop.shiftX, y: panel.frame.origin.y))
         panel.orderFrontRegardless()
+        panel.invalidateShadow()
     }
     #endif
 
@@ -206,6 +208,10 @@ final class CutlingPickerController {
     }
 
     private func positionNearCursor(_ panel: NSPanel) {
+        #if DEBUG
+        // A screenshot run puts the panel at the centre, where its backdrop picture is.
+        if CutlingStore.isMacSnapshotMode { panel.center(); return }
+        #endif
         let mouse = NSEvent.mouseLocation
         let screen = NSScreen.screens.first(where: { $0.frame.contains(mouse) }) ?? NSScreen.main
         guard let visible = screen?.visibleFrame else {

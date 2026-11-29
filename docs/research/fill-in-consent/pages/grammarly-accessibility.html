@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <!-- v28273 -->
+
+
+  <title>Why does Grammarly need access to accessibility features? &ndash; Grammarly Support</title>
+
+  
+
+  <meta name="description" content="Grammarly works in tandem with your operating system to provide feedback about your writing across a wide range of supported apps on your..." /><meta property="og:image" content="https://support.grammarly.com/hc/theming_assets/01JYHF5VEX2A390430R20A1JC3" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Grammarly Support" />
+<meta property="og:title" content="Why does Grammarly need access to accessibility features?" />
+<meta property="og:description" content="Grammarly works in tandem with your operating system to provide feedback about your writing across a wide range of supported apps on your computer.To offer this experience, Grammarly needs access t..." />
+<meta property="og:url" content="https://support.grammarly.com/hc/en-us/articles/360059770451-Why-does-Grammarly-need-access-to-accessibility-features" />
+<link rel="canonical" href="https://support.grammarly.com/hc/en-us/articles/360059770451-Why-does-Grammarly-need-access-to-accessibility-features">
+<link rel="alternate" hreflang="en-us" href="https://support.grammarly.com/hc/en-us/articles/360059770451-Why-does-Grammarly-need-access-to-accessibility-features">
+<link rel="alternate" hreflang="x-default" href="https://support.grammarly.com/hc/en-us/articles/360059770451-Why-does-Grammarly-need-access-to-accessibility-features">
+
+  <link rel="stylesheet" href="//static.zdassets.com/hc/assets/application-bb4463c65634cf19f082a9fd1169b8ce.css" media="all" id="stylesheet" />
+  <link rel="stylesheet" type="text/css" href="/hc/theming_assets/32923/2854956/style.css?digest=50444005553933">
+
+  <link rel="icon" type="image/x-icon" href="/hc/theming_assets/01HZAXT67W142QH6S0VKSTREYR">
+
+    
+
+  <!-- add code here that should appear in the document head -->
+<link rel="shortcut icon" href="/hc/theming_assets/01HZAXT67W142QH6S0VKSTREYR">
+<link rel="preload" href="/hc/theming_assets/01HZAXT684AW9802Y6VJF5J3EY" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="/hc/theming_assets/01HZAXT2FM04Y7K940XV55PJG6" as="font" type="font/woff" crossorigin="anonymous">
+<link rel="preload" href="/hc/theming_assets/01HZAXT69TK9XZ8J984DXQZTG3" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="/hc/theming_assets/01HZAXT1YPZJP3VQJVC6HGA4M1" as="font" type="font/woff" crossorigin="anonymous">
+<link href='https://fonts.googleapis.com/css?family=Lato:300,400,700,300italic,400italic' rel='stylesheet'
+      type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Varela+Round' rel='stylesheet' type='text/css'>
+<meta name="viewport" content="width=device-width">
+<meta name="google-site-verification" content="OXX5h_y1PPz32ZRYwffocEpYCeTOktwl4S8kQsDzxZM"/>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script src="/hc/theming_assets/01HZAXT4TV234GMK6HGHFMAXM8"></script>
+<script type="text/javascript" src="https://cdn.statuspage.io/se-v2.js"></script>
+<script>
+
+    var matterFont = "/hc/theming_assets/01HZAXT684AW9802Y6VJF5J3EY";
+    var matterFont2 = "/hc/theming_assets/01HZAXT2FM04Y7K940XV55PJG6";
+</script>
+
+<!-- Transcend AirGap - Highest Priority -->
+<script
+  id="transcend-airgap"
+  src="https://transcend-cdn.com/cm/1c1f8e90-47d0-4bba-a1a2-472d59b002a2/airgap.js"
+  data-cfasync="false"
+  data-languages="en"
+></script>
+<script type="text/javascript">
+(function() {
+  function getOptanonGroupsMapping() {
+    const cookie = document.cookie
+      .split('; ')
+      .find(row => row.startsWith('OptanonConsent='));
+
+    if (!cookie) return null;
+
+    const optanonValue = decodeURIComponent(cookie.substring('OptanonConsent='.length));
+    const groupsMatch = optanonValue.match(/groups=([^&]+)/);
+    if (!groupsMatch) return null;
+
+    const groupsStr = groupsMatch[1];
+    const groups = {};
+    groupsStr.split(',').forEach(pair => {
+      const [category, value] = pair.split(':');
+      groups[category] = value === '1' ? 'accepted' : 'declined';
+    });
+
+    return groups;
+  }
+
+  function getOptanonConsentState(groupId) {
+    const groups = getOptanonGroupsMapping();
+    if (!groups) return null;
+
+    const groupState = groups[groupId];
+    if (!groupState) return null;
+
+    return groupState === 'accepted';
+  }
+
+  function isUserInUSRegion() {
+    if (!window.airgap?.getRegimes) {
+      return false;
+    }
+
+    try {
+      const regimes = window.airgap.getRegimes();
+      return regimes && regimes.has('USA');
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function getMigrationStatus() {
+    try {
+      const stored = localStorage.getItem('transcend_onetrust_migration_status');
+      return stored ? JSON.parse(stored) : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function setMigrationStatus(consentState, migrated) {
+    try {
+      const status = {
+        migrated: migrated,
+        migratedAt: new Date().toISOString(),
+        oneTrustConsentHash: 'C0004:' + (consentState ? '1' : '0')
+      };
+      localStorage.setItem('transcend_onetrust_migration_status', JSON.stringify(status));
+    } catch (error) {
+      // Silent error handling
+    }
+  }
+
+  function shouldMigrate(consentState) {
+    const migrationStatus = getMigrationStatus();
+    if (!migrationStatus || !migrationStatus.migrated) {
+      return true;
+    }
+
+    const currentHash = 'C0004:' + (consentState ? '1' : '0');
+    return migrationStatus.oneTrustConsentHash !== currentHash;
+  }
+
+  function hasTranscendConsentSet() {
+    if (!window.airgap?.getConsent) {
+      return false;
+    }
+
+    try {
+      const currentConsent = window.airgap.getConsent();
+      if (!currentConsent) {
+        return false;
+      }
+
+      if (currentConsent.updated) {
+        return true;
+      }
+
+      return false;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function performConsentMigration(trustedEvent) {
+    if (!window.airgap?.setConsent) {
+      return false;
+    }
+
+    try {
+      if (!isUserInUSRegion()) {
+        return false;
+      }
+
+      if (!trustedEvent) {
+        return false;
+      }
+
+      // OneTrust OptanonConsent Cookie - C0004 group (Advertising)
+      const c0004ConsentState = getOptanonConsentState('C0004');
+      if (c0004ConsentState === null) {
+        return false;
+      }
+
+      if (!shouldMigrate(c0004ConsentState)) {
+        return false;
+      }
+
+      const hasConsentSet = hasTranscendConsentSet();
+      if (hasConsentSet) {
+        return false;
+      }
+
+      const transcendConsent = {
+        Advertising: c0004ConsentState
+      };
+
+      window.airgap.setConsent(trustedEvent, transcendConsent);
+      setMigrationStatus(c0004ConsentState, true);
+      return true;
+
+    } catch (error) {
+      return false;
+    }
+  }
+
+  // Load Transcend script and perform migration on load
+  var script = document.getElementById('transcend-airgap');
+  if (script) {
+    script.onload = function(event) {
+      if (event.isTrusted && window.airgap) {
+        performConsentMigration(event);
+      }
+    };
+  }
+})();
+</script>
+<!-- End Transcend AirGap -->
+
+<script>
+    window.gnarInitialStore = [];
+    window.gnarClient = {
+        track: function (event) {
+            window.gnarInitialStore.push(event);
+        }
+    };
+
+    var helpCenterReady = new Promise(function (resolve, reject) {
+        var interval = setInterval(function () {
+            if (typeof HelpCenter !== 'undefined') {
+                resolve(HelpCenter);
+                clearInterval(interval);
+            }
+        }, 100);
+    });
+
+    window.getXHeaders = function () {
+        var cookies = document.cookie;
+
+        var headers = {
+            "X-Client-Type": "zendesk-hc",
+            "X-Client-Version": "0.0.1"
+        };
+
+        var gnarMatch = document.cookie.match(/gnar_containerId=([^;]+)/i);
+        if (gnarMatch) {
+            headers["X-Container-Id"] = gnarMatch[1];
+        }
+
+        var csrfMatch = document.cookie.match(/csrf-token=([^;]+)/i);
+        if (csrfMatch) {
+            headers["X-CSRF-Token"] = csrfMatch[1];
+        }
+
+        return headers;
+    };
+
+    var authQueryPromise = fetch("https://auth.grammarly.com/auth/v3/user/oranonymous", {
+        mode: "cors",
+        credentials: 'include',
+        headers: getXHeaders()
+    }).then(function (r) {
+        return r.json();
+    });
+
+    var institutionInfoQueryPromise = new Promise(function (resolve) {
+        authQueryPromise.then(function () {
+            fetch("https://goldengate.grammarly.com/institution/api/institution/admin/institution_info", {
+                mode: "cors",
+                credentials: 'include',
+                headers: getXHeaders()
+            }).then(function (r) {
+                resolve(r.json());
+            });
+        });
+    });
+
+    var subscriptionQueryPromise = new Promise(function (resolve, reject) {
+        authQueryPromise.then(function () {
+            fetch("https://gateway.grammarly.com/subscription/api/v1/subscription", {
+                mode: "cors",
+                credentials: 'include',
+                headers: getXHeaders()
+            }).then(function (r) {
+                resolve(r.json());
+            });
+        });
+    });
+
+    function loadGnarClient() {
+        var src = document.createElement("script");
+        src.type = 'text/javascript';
+        src.setAttribute("src", "/hc/theming_assets/01KB0826J1HQ60ESX1SHSSZ6DK");
+        src.onload = initializeGnarClient;
+        // ie compatibility
+        src.onreadystatechange = function () {
+            if (this.readyState == "complete") {
+                initializeGnarClient();
+            }
+        };
+        document.body.appendChild(src);
+    }
+
+    function initializeGnarClient() {
+        window.gnarClient = window.createGnarClient("https://gnar.grammarly.com", 'support', '0.0.1', ".grammarly.com");
+        if (window.gnarInitialStore) {
+            window.gnarInitialStore.forEach(function (event) {
+                window.gnarClient.track(event);
+            });
+            delete window.gnarInitialStore;
+        }
+        // polyfill located in gnarGlobalWebClient.js file
+
+        authQueryPromise.then(function (user) {
+            window.gnarClient.setUser(user.id, user.isTest);
+        });
+    }
+
+    authQueryPromise.then(function (user) {
+        window.grammarlyLogger = {
+            user: user,
+            page: document.location.pathname,
+            log: function (message, level) {
+                fetch("https://f-log-support.grammarly.io/logv2", {
+                    method: "POST",
+                    body: JSON.stringify({
+                        message: message,
+                        level: level,
+                        page: this.page,
+                        containerId: getXHeaders()["X-Container-Id"],
+                        user: {
+                            id: this.user.id
+                        }
+                    }),
+                    headers: {
+                        "Content-type": "application/json"
+                    }
+                });
+            },
+            info: function (message) {
+                this.log(message, "INFO");
+            },
+            error: function (message) {
+                this.log(message, "ERROR");
+            }
+        };
+    });
+</script>
+
+<script src="/hc/theming_assets/01KQZ04BZH071BEY5A1AYQ2HF0"></script>
+
+  
+</head>
+<body class="">
+  
+  
+  
+
+  <style>
+  /* ── Banner wrapper ──────────────────────────────────────────── */
+  #sh-smart-banner {
+    display: none;
+    width: 100%;
+    background: rgb(2, 126, 111);
+    border-bottom: 1px solid rgb(1, 95, 84);
+    font-size: 14px;
+    line-height: 1.5;
+    color: #fff;
+    box-sizing: border-box;
+  }
+
+  #sh-smart-banner.is-visible {
+    display: block;
+  }
+
+  /* ── Inner layout ───────────────────────────────────────────── */
+  .sh-banner__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* ── Text ───────────────────────────────────────────────────── */
+  .sh-banner__text {
+    font-weight: 500;
+    margin: 0;
+    text-align: center;
+  }
+
+  .sh-banner__text a {
+    color: #fff;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    opacity: 0.85;
+  }
+
+  .sh-banner__text a:hover {
+    color: #fff;
+    opacity: 1;
+  }
+
+  /* ── Dismiss button ─────────────────────────────────────────── */
+  .sh-banner__close {
+    display: inline;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 2px 4px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 14px;
+    line-height: 1;
+    border-radius: 4px;
+    transition: color 0.2s;
+    vertical-align: middle;
+  }
+
+  .sh-banner__close:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.15);
+  }
+</style>
+
+<div id="sh-smart-banner" role="banner" aria-live="polite">
+  <div class="sh-banner__inner">
+    <p class="sh-banner__text" id="sh-banner-message"></p>
+  </div>
+</div>
+
+<script>
+  (function () {
+    // ── 24-hour dismiss memory ────────────────────────────────────
+    var STORAGE_KEY = 'sh_banner_dismissed_at';
+    var dismissedAt = localStorage.getItem(STORAGE_KEY);
+    if (dismissedAt && Date.now() - Number(dismissedAt) < 24 * 60 * 60 * 1000) return;
+
+    // ── Build message ─────────────────────────────────────────────
+    // Edit the msg string below to change the banner text and links.
+    var msg = 'We\u2019re aware of fraudulent invitations sent through third-party platforms claiming to be from Grammarly.<br>'
+      + 'If you receive an unexpected collaboration invitation, do not click links or use contact information included in it.';
+
+    // ── Render ────────────────────────────────────────────────────
+    var banner = document.getElementById('sh-smart-banner');
+    var msgEl  = document.getElementById('sh-banner-message');
+    if (!banner || !msgEl) return;
+
+    msgEl.innerHTML = msg + ' <button class="sh-banner__close" aria-label="Dismiss banner" onclick="window.__shBannerDismiss()">&#x2715;</button>';
+    banner.classList.add('is-visible');
+
+    // ── Dismiss handler ───────────────────────────────────────────
+    window.__shBannerDismiss = function () {
+      banner.classList.remove('is-visible');
+      localStorage.setItem(STORAGE_KEY, String(Date.now()));
+    };
+  })();
+</script>
+<header class="header">
+    <div class="header-fixed-wrap">
+        <div class="header-inner">
+            <div class="header-scroll-search">
+                <img src="/hc/theming_assets/01JYHF5S85C2BQZK6X4ZVMCAV4" /> <form role="search" class="search" data-search="" data-instant="true" autocomplete="off" action="/hc/en-us/search" accept-charset="UTF-8" method="get"><input type="hidden" name="utf8" value="&#x2713;" autocomplete="off" /><input type="search" name="query" id="query" placeholder="Search" autocomplete="off" aria-label="Search" />
+<input type="submit" name="commit" value="Search" /></form>
+            </div>
+            <div class="logo">
+                <a href='https://support.grammarly.com/hc/en-us' class='logoIndex'>
+                    <img src="/hc/theming_assets/01JYHF5T7D5ETZCN3WSSRGETHY"/>
+                </a>
+            </div>
+            <nav class="user-nav">
+                <div class="signin-options">
+                    
+                    <a href="https://www.grammarly.com/plans">Plans</a><a href="https://www.grammarly.com/signup">Sign
+                    up</a><a class="sign-in" rel="nofollow" data-auth-action="signin" title="Opens a dialog" role="button" href="/hc/en-us/signin?return_to=https%3A%2F%2Fsupport.grammarly.com%2Fhc%2Fen-us%2Farticles%2F360059770451-Why-does-Grammarly-need-access-to-accessibility-features">
+                    Sign in
+                    </a>
+                    <div class="mobile-menu-toggler">
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+                    <div class="mobile-menu-closer">
+                        <span></span>
+                    </div>
+                    
+                </div>
+            </nav>
+        </div>
+        
+        <div class="mobile-menu">
+            <a class="sign-in" rel="nofollow" data-auth-action="signin" title="Opens a dialog" role="button" href="/hc/en-us/signin?return_to=https%3A%2F%2Fsupport.grammarly.com%2Fhc%2Fen-us%2Farticles%2F360059770451-Why-does-Grammarly-need-access-to-accessibility-features">
+            Sign in
+            </a>
+            <a href="https://www.grammarly.com/signup">Sign up</a>
+            <a href="https://www.grammarly.com/plans">Plans</a>
+        </div>
+        
+    </div>
+</header>
+<script>
+    if (window.innerWidth < 1080){
+        $("header.header .header-fixed-wrap").append($("#user-dropdown"));
+    }
+
+    $("#user .btn.with-image.dropdown-toggle").click(function() {
+        if (window.innerWidth > 1079) return;
+
+        $("#user-dropdown").toggle();
+        $("#user.user-info.dropdown").toggle();
+        $(".mobile-menu-closer").css({
+            "display": "inline-block"
+        });
+    });
+
+    $(".mobile-menu-toggler").click(function() {
+        $("div.mobile-menu").toggle();
+        this.style.display = "none";
+        $(".mobile-menu-closer").css({
+            "display": "inline-block"
+        });
+    });
+
+    $(".mobile-menu-closer").click(function() {
+        if (window.innerWidth > 1079) return;
+
+        $("div.mobile-menu").toggle();
+        this.style.display = "none";
+        $(".mobile-menu-toggler").css({
+            "display": "inline-block"
+        });
+        $("#user-dropdown").toggle();
+        $("#user.user-info.dropdown").toggle();
+    });
+
+
+
+    $(window).scroll(function () {
+        if (window.innerWidth > 1079) {
+            if ($(window).scrollTop() > 100) {
+                $("div.header-fixed-wrap").css({
+                    "position": "fixed",
+                    "background-color": "#fff",
+                    "box-shadow": "0 2px 10px 0 rgba(50,52,57,0.11)"
+                });
+            } else {
+                $("div.header-fixed-wrap").css({
+                    "position": "static",
+                    "background-color": "transparent",
+                    "box-shadow": "none"
+                });
+            }
+        } else {
+            if ($(window).scrollTop() > 175) {
+                $("header.header .header-inner .header-scroll-search")
+                    .css({
+                        "display": "inline-flex"
+                    });
+                $("header.header .header-inner .logo")
+                    .css({
+                        "display": "none"
+                    });
+                $("div.header-fixed-wrap").css({
+                    "position": "fixed",
+                    "background-color": "#fff",
+                    "box-shadow": "0 2px 10px 0 rgba(50,52,57,0.11)"
+                });
+            } else {
+                $("header.header .header-inner .header-scroll-search")
+                    .css({
+                        "display": "none"
+                    });
+                $("header.header .header-inner .logo")
+                    .css({
+                        "display": "inline-block"
+                    });
+                $("div.header-fixed-wrap").css({
+                    "position": "static",
+                    "background-color": "rgba(198, 203, 222, 0.15)",
+                    "box-shadow": "none",
+                    "border-bottom": "none"
+                });
+            }
+        }
+    });
+</script>
+
+
+  <main role="main">
+    <section class="hero-unit search-box-small">
+    <main>
+        <div class="search-wrap">
+            <form role="search" class="search" data-search="" data-instant="true" autocomplete="off" action="/hc/en-us/search" accept-charset="UTF-8" method="get"><input type="hidden" name="utf8" value="&#x2713;" autocomplete="off" /><input type="search" name="query" id="query" placeholder="Search" autocomplete="off" aria-label="Search" />
+<input type="submit" name="commit" value="Search" /></form>
+        </div>
+    </main>
+</section>
+<nav class="sub-nav">
+    <div class="breadcrumbs-wrap">
+        <nav aria-label="Breadcrumb">
+  <ol class="breadcrumbs">
+    
+      <li>
+        
+          <a href="/hc/en-us">Grammarly Support</a>
+        
+      </li>
+    
+      <li>
+        
+          <a href="/hc/en-us/categories/115000018611-About-Superhuman">About Superhuman</a>
+        
+      </li>
+    
+      <li>
+        
+          <a href="/hc/en-us/sections/115000022432-Privacy-and-Security">Privacy and Security</a>
+        
+      </li>
+    
+  </ol>
+</nav>
+
+    </div>
+</nav>
+<div class="article-feedback-post-vote">
+    <div><strong>Thank you!</strong> Your feedback helps us improve.</div><span class="close">&#10005;</span>
+</div>
+<div id="new-request-funnel-root"></div>
+<div class="hidden" id="article-title-holder">Why does Grammarly need access to accessibility features?</div>
+<section class="main-content">
+    
+        <div class="clearfix">
+            <div class="column-wide">
+                <article>
+                    <header class="article-header">
+                        <h1> Why does Grammarly need access to accessibility features?</h1>
+
+                    </header>
+
+                    <div class="article-body markdown">
+                        <p><span style="font-weight: 400;">Grammarly works in tandem with your operating system to provide feedback about your writing across a wide range of supported apps on your computer.</span></p><p><span style="font-weight: 400;">To offer this experience, Grammarly needs access to accessibility features on your Mac. Without this access, our product will not be able to provide writing assistance.</span></p><p><span style="font-weight: 400;">To grant access:</span></p><ol>
+<li data-list-item-id="e31e69eda1c4421c72ddae71d9dbce77c">
+<span style="font-weight: 400;"></span><span style="font-weight: 400;">In the Apple menu, choose </span><strong>System Preferences</strong><span style="font-weight: 400;"> &gt; </span><strong>Security &amp; Privacy</strong><span style="font-weight: 400;"> &gt; </span><strong>Privacy</strong><span style="font-weight: 400;">.</span>
+</li>
+<li data-list-item-id="e1268f1d658f851e6146f95cf0c401152">
+<span style="font-weight: 400;">From the list of options, choose </span><strong>Accessibility</strong><span style="font-weight: 400;">.</span>
+</li>
+<li data-list-item-id="eff5c419f6bd78aab9b69057f3acbf411">
+<span style="font-weight: 400;">Click the lock and provide your password or administrator credentials: </span><br><span style="font-weight: 400;"><img src="/hc/article_attachments/360092352052" alt="Screenshot_2021-04-13_at_20.16.33.png" width="378" height="161"></span><br> </li>
+<li data-list-item-id="e4988095c464151a310fb452b7f2cf392">
+<span style="font-weight: 400;">Select the check box next to </span><strong>Grammarly </strong><span style="font-weight: 400;">and then click the lock to prevent further editing.</span>
+</li>
+</ol><p><span style="font-weight: 400;">You can revoke access at any time by repeating the above steps and unchecking the box next to Grammarly.</span></p><p><span style="font-weight: 400;">At Grammarly, we practice privacy by design. </span><span style="font-weight: 400;">Visit Grammarly’s </span><a href="https://www.grammarly.com/trust#checks-only-text-you-want" target="_self" rel="undefined">Trust Center</a><span style="font-weight: 400;"> to learn about our user-first approach to privacy and security.</span></p>
+                    </div>
+
+                    <div class="article-attachments">
+                        <ul class="attachments">
+                            
+                        </ul>
+                    </div>
+
+                    <footer class="article-footer">
+                        
+                        <div class="article-vote">
+                            <span class="article-vote-question">Was this article helpful?</span>
+                            <div class="article-vote-controls">
+                                <button type="button" class="article-vote-up" data-auth-action="signin" aria-label="This article was helpful" aria-pressed="false">Yes</button>
+                                <button type="button" class="article-vote-down" data-auth-action="signin" aria-label="This article was not helpful" aria-pressed="false">No</button>
+                            </div>
+                        </div>
+                        
+                        <div class="article-votes-feedback-wrap">
+                            <div class="description">
+                                Tell us what you think. We promise to act on your feedback to make Grammarly's support pages even more helpful.
+                            </div>
+                            <div class="options">
+                                <div>
+                                    <div class="option">
+                                        <input type="radio" id="feedback-option-1"
+                                               name="feedback-option" value="This didn't answer my question">
+                                        <label for="feedback-option-1">This didn't answer my question</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" id="feedback-option-2"
+                                               name="feedback-option" value="This didn't solve my problem">
+                                        <label for="feedback-option-2">This didn't solve my problem</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" id="feedback-option-3"
+                                               name="feedback-option" value="This information is incorrect and outdated">
+                                        <label for="feedback-option-3">This information is incorrect and outdated</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" id="feedback-option-4"
+                                               name="feedback-option" value="This article is confusing">
+                                        <label for="feedback-option-4">This article is confusing</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" id="feedback-option-5"
+                                               name="feedback-option" value="Other">
+                                        <label for="feedback-option-5">Other</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="comments-box">
+                                <textarea placeholder="How could we improve this article"></textarea>
+                            </div>
+                            <div class="submit-btn-wrap">
+                                <button class="submit">SUBMIT</button>
+                            </div>
+                        </div>
+                    </footer>
+                    <div class="article-more-questions">
+                        Have more questions? <a href="/hc/en-us/requests/new">Submit a request</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    
+    <div id="labels-list">
+        
+        <span>no-index</span>
+        
+        <span>trust</span>
+        
+    </div>
+    <script>
+        function getArticleLabels() {
+            return [].map.call(document.getElementById('labels-list').children, function (e) {
+                return e.innerText;
+            })
+        }
+    </script>
+    <script>
+        try {
+            if (getArticleLabels().includes("no-index")) {
+                var meta = document.createElement("meta");
+                meta.setAttribute("name", "robots");
+                meta.setAttribute("content", "noindex");
+                document.head.appendChild(meta);
+            }
+        } catch (e) {
+        }
+    </script>
+</section>
+<script>
+    if (window.innerWidth < 1080) {
+        $("div.article-body img").click(function () {
+
+            var fadeElement = $("<div>", {
+                css: {
+                    position: "absolute",
+                    width: "100%",
+                    height: "100%",
+                    background: "#000",
+                    top: 0,
+                    opacity: 0.6
+                }
+            });
+
+            var enlargedImage = $(this).clone();
+
+            enlargedImage.css({
+                "max-width": "100%",
+                "max-height": "100%",
+                "z-index": 1,
+                top: "50%",
+                left: "50%",
+                transform: "translate(-50%, -50%)",
+                position: "relative"
+            });
+
+            var lightBoxWrap = $("<div>", {
+                css: {
+                    position: "fixed",
+                    "text-align": "center",
+                    "z-index": 300,
+                    "width": "100%",
+                    "height": "100%",
+                    top: 0
+                }
+            });
+
+            var closeButton = $("<span>", {
+                text: "×",
+                css: {
+                    "font-size": "25px",
+                    "line-height": "25px",
+                    "z-index": 3,
+                    position: "absolute",
+                    top: "30px",
+                    right: "25px",
+                    color: "#11C171",
+                    "border-radius": "50%",
+                    "font-weight": 100,
+                    "font-family": "sans-serif",
+                    width: "30px",
+                    height: "30px",
+                    display: "inline-block",
+                    "background-color": "#fff"
+                },
+                click: function () {
+                    lightBoxWrap.remove();
+                }
+            });
+
+            lightBoxWrap.append(fadeElement);
+            lightBoxWrap.append(enlargedImage);
+            lightBoxWrap.append(closeButton);
+            $("body").append(lightBoxWrap);
+
+        });
+    }
+</script>
+<script>
+    if (location.search.includes("paymentDetailsLookup")) {
+        document.getElementsByClassName("main-content")[0].remove();
+        var link = document.createElement('script');
+        link.type = 'text/javascript';
+        link.src = 'https://www.google.com/recaptcha/api.js?render=6LcqHs8ZAAAAAJT-DyFJdDvFWIS-ncL7-Uu-MKUA';
+        document.getElementsByTagName('head')[0].appendChild(link);
+        window.loadReactApp = function () {
+            var scr = document.createElement("script");
+            scr.setAttribute("src", "/hc/theming_assets/01M7ME2TZW5Z2YP4XN40N280SA?rnd=" + Math.random());
+            document.body.appendChild(scr);
+        }
+    }
+</script>
+<script>
+    //article feedback related
+    function showFeedbackSurvey (show) {
+        var _ = show ? $(".article-votes-feedback-wrap").show() :
+            $(".article-votes-feedback-wrap").hide();
+    }
+
+    function showFeedbackThankYou () {
+        $(".article-feedback-post-vote").css("display", "flex");
+        setTimeout(function () {
+            $(".article-feedback-post-vote").hide();
+        }, 5e3);
+    }
+
+    $(".article-feedback-post-vote .close").click(function () {
+        $(".article-feedback-post-vote").hide();
+    });
+
+    $(".article-votes-feedback-wrap input").change(function () {
+        showFeedbackCommentsBox(this.value === "Other");
+    })
+
+    function showFeedbackCommentsBox(show) {
+        var box = $(".article-votes-feedback-wrap .comments-box");
+        var _ = show ? box.show() : box.hide();
+    }
+
+    function submit () {
+        var selected = [].filter.call($(".article-votes-feedback-wrap input"), function (e) {
+            return e.checked;
+        });
+
+        if(selected.length === 0) return;
+        else selected = selected[0]
+
+        var value = selected.value;
+        var comment;
+        if(selected.value === "Other") {
+            comment = $(".article-votes-feedback-wrap textarea")[0].value;
+        }
+
+        window.gnarClient.track({
+            action: 'submit',
+            eventName: 'support/article-page-survey-submit',
+            object: 'form',
+            objectId: 'articleSurveyForm',
+            pageId: 'articlePage',
+            articleTitle: articleTitle,
+            referrer: document.referrer,
+            url: document.location.href,
+            option: value,
+            comment: !!comment ? comment : null
+        });
+
+        showFeedbackThankYou();
+    }
+
+    $(".article-votes-feedback-wrap button.submit").click(submit);
+</script>
+<script>
+    // Gnar Tracking
+
+    var articleTitle = document.getElementById("article-title-holder").innerHTML
+
+    window.gnarClient.track({
+        action: 'show',
+        eventName: 'support/article-page-show',
+        object: 'page',
+        objectId: 'article',
+        pageId: 'artilce',
+        articleTitle: articleTitle,
+        referrer: document.referrer,
+        url: document.location.href
+    });
+
+    $(".article-more-questions a").click(function () {
+        window.gnarClient.track({
+            action: 'click',
+            eventName: 'support/articlePageSubmitRequest-link-click',
+            object: 'link',
+            objectId: 'articlePageSubmitRequest',
+            pageId: 'article'
+        });
+    });
+
+    $(".article-vote-controls .article-vote-up").click(function () {
+
+        if($(this).hasClass("article-voted")) return;
+
+        window.gnarClient.track({
+            action: 'click',
+            eventName: 'support/voteButton-button-click',
+            object: 'button',
+            objectId: 'voteButton',
+            pageId: 'articlePage',
+            articleTitle: articleTitle,
+            articleId: document.location.pathname.match(/articles\/(\d+)/)[1],
+            isHelpful: "yes"
+        });
+        showFeedbackSurvey(false);
+        showFeedbackThankYou();
+    });
+
+    $(".article-vote-controls .article-vote-down").click(function () {
+
+        if($(this).hasClass("article-voted")) {
+            showFeedbackSurvey(false);
+            return;
+        }
+
+        window.gnarClient.track({
+            action: 'click',
+            eventName: 'support/voteButton-button-click',
+            object: 'button',
+            objectId: 'voteButton',
+            pageId: 'articlePage',
+            articleTitle: articleTitle,
+            articleId: document.location.pathname.match(/articles\/(\d+)/)[1],
+            isHelpful: "no"
+        });
+        showFeedbackSurvey(true);
+    });
+</script>
+  </main>
+
+  <footer class="footer footer-new footer-main">
+    <div class="footer-new-wrap clearfix">
+        <div class="footer-navigation fll">
+            <div class="footer-navigation-element footer-colum fll">
+                <span class="title">Get Grammarly</span>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/desktop">Grammarly for Your Desktop</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/desktop/windows">Grammarly for Windows</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/desktop/mac">Grammarly for Mac</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/browser">Grammarly Browser Extension</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/browser/chrome">Grammarly for Chrome</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/browser/safari">Grammarly for Safari</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/browser/firefox">Grammarly for Firefox</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/browser/edge">Grammarly for Edge</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/office-addin">Grammarly for MS Office</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/google-docs">Grammarly for Google Docs</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/mobile">Grammarly for Mobile</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/mobile/iphone">Grammarly for iPhone</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/mobile/ipad">Grammarly for iPad</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/mobile/android">Grammarly for Android</a></div>
+            </div>
+            <div class="footer-navigation-element footer-colum fll">
+                <span class="title">Learn More</span>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/plans">Plans</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/pro">Grammarly Pro</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/business/enterprise">Grammarly Enterprise</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/edu">Grammarly for Education</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/ai-writing-tools">AI Writing Tools</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/blog/" target="_blank">Blog</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/blog/engineering/" target="_blank">Tech Blog</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/blog/category/education/" target="_blank">Education Blog</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/business/learn/" target="_blank">Business Blog</a></div>
+            </div>
+            <div class="footer-navigation-element footer-colum fll">
+                <span class="title">Features</span>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/ai" target="_blank">Generative AI</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/grammar-check" target="_blank">Grammar Checker</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/business/styleguide" target="_blank">Style Guide</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/business/snippets" target="_blank">Snippets</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/business/analytics" target="_blank">Analytics</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/business/brand-tones" target="_blank">Brand Tones</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/tone" target="_blank">Tone Detector</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/plagiarism-checker" target="_blank">Plagiarism Checker</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/ai-detector" target="_blank">AI Detector</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/citations" target="_blank">Citation Generator</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/essay-checker" target="_blank">Essay Checker</a></div>
+            </div>
+            <div id="company-column" class="footer-navigation-element footer-colum fll">
+                <span class="title">Company</span>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/about" target="_blank">About</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/jobs" target="_blank">Careers & Culture</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/press" target="_blank">Press</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/affiliates" target="_blank">Affiliates</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/partners" target="_blank">Partners</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/trust" target="_blank">Trust Center</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/privacy-policy" target="_blank">Privacy Policy</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/terms" target="_blank">Terms of Service</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/terms/customer-business-agreement" target="_blank">Customer Business Agreement</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/privacy-policy#sectionSingleColumn_2GTlr2rezIDBVoeckgjhjO" target="_blank">CA Privacy Notice</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/security" target="_blank">Security</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/accessibility-statement" target="_blank">Accessibility</a></div>
+            </div>
+            <div class="footer-navigation-element footer-colum fll footer-colum-last">
+                <span class="title">Connect</span>
+                <div class="footer-navigation-element-link link-border"><a href="https://support.grammarly.com/" target="_blank">Help Center</a></div>
+                <div class="footer-navigation-element-link link-border"><a href="https://www.grammarly.com/contact" target="_blank">Contact Us</a></div>
+                <div class="footer-navigation-element-link footer-social facebook link-border"><a href="https://www.facebook.com/grammarly" target="_blank">Facebook</a></div>
+                <div class="footer-navigation-element-link footer-social instagram link-border"><a href="https://www.instagram.com/grammarly" target="_blank">Instagram</a></div>
+                <div class="footer-navigation-element-link footer-social twitter link-border"><a href="https://twitter.com/grammarly" target="_blank">Twitter</a></div>
+                <div class="footer-navigation-element-link footer-social linkedin link-border"><a href="https://www.linkedin.com/company/grammarly" target="_blank">LinkedIn</a></div>
+            </div>
+            <script type="text/javascript">
+              document.addEventListener('DOMContentLoaded', function() {
+                var eeaRegionCodes = [
+                  "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IS", "IE", "IT", "LV", "LI", "LT", "LU", "MT", "NL", "NO", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "GB"];
+                var isUSA = window?.OneTrust?.getGeolocationData?.()?.country === "US";
+                var isGDPR = eeaRegionCodes.includes(window?.OneTrust?.getGeolocationData?.()?.country);
+                if(isUSA || isGDPR){
+                  var item = document.createElement("div");
+                  var link = document.createElement("a");
+                  item.setAttribute("class", "footer-navigation-element-link link-border");
+                  link.setAttribute("onclick", "window?.OneTrust?.ToggleInfoDisplay?.(); return false;");
+                  link.setAttribute("href", "#");
+                  link.setAttribute("target", "_blank");
+                  link.textContent = isUSA ? "Your privacy choices" : "Manage cookie preferences";
+                  item.appendChild(link);
+                  if(isUSA) {
+                    var icon = document.createElement("img");
+                    icon.setAttribute("alt", "CPRA logo");
+                    icon.setAttribute("src", "https://go.grammarly.com/l/894581/2024-11-22/5vsk4/894581/1732314794Va99zzYB/image_20241024_211741.png");
+                    icon.setAttribute("width", "15%");
+                    icon.setAttribute("style", "margin-left:10px");
+                    item.appendChild(icon);
+                  }
+                  document.getElementById("company-column").appendChild(item);
+                }
+              });
+            </script>
+        </div>
+
+        <div class="footer-copyright fll">
+            <span><span id="footer-copyright-year"></span>&nbsp;© Grammarly Inc.</span>
+            <script>
+                document.getElementById("footer-copyright-year").innerText = new Date().getFullYear();
+            </script>
+        </div>
+    </div>
+</footer>
+<div id="hover-image-preloader"></div>
+
+
+
+  <!-- / -->
+
+  
+  <script src="//static.zdassets.com/hc/assets/en-us.5357a97777d7f77bdf0a.js"></script>
+  
+
+  <script type="text/javascript">
+  /*
+
+    Greetings sourcecode lurker!
+
+    This is for internal Zendesk and legacy usage,
+    we don't support or guarantee any of these values
+    so please don't build stuff on top of them.
+
+  */
+
+  HelpCenter = {};
+  HelpCenter.account = {"subdomain":"grammarly","environment":"production","name":"Grammarly Support"};
+  HelpCenter.user = {"identifier":"da39a3ee5e6b4b0d3255bfef95601890afd80709","email":null,"name":"","role":"anonymous","avatar_url":"https://assets.zendesk.com/hc/assets/default_avatar.png","is_admin":false,"external_id":null,"organizations":[],"groups":[]};
+  HelpCenter.internal = {"asset_url":"//static.zdassets.com/hc/assets/","web_widget_asset_composer_url":"https://static.zdassets.com/ekr/snippet.js","current_session":{"locale":"en-us","csrf_token":"hc:hcobject:server:UUMnOagKxVbzMb49fSrPPGozC3Cv0uCSgj7ttgJSpJ_rHm8DyULUQuhvyU9XksoCNdKlJOiK7ZWlKzkyxdY-ww","shared_csrf_token":null},"usage_tracking":{"event":"article_viewed","data":"BAh7CDoLbG9jYWxlSSIKZW4tdXMGOgZFVDoPYXJ0aWNsZV9pZGwrCFMWPNVTADoKX21ldGF7DDoPYWNjb3VudF9pZGkCm4A6E2hlbHBfY2VudGVyX2lkaQR9jOwLOg1icmFuZF9pZGkDLJArOgx1c2VyX2lkMDoTdXNlcl9yb2xlX25hbWVJIg5BTk9OWU1PVVMGOwZUOwBJIgplbi11cwY7BlQ6GmFub255bW91c190cmFja2luZ19pZDA=--7118be7231be99cf3120e8ded08fbaa3e06cf222","url":"https://support.grammarly.com/hc/activity"},"current_record_id":"360059770451","current_record_url":"/hc/en-us/articles/360059770451-Why-does-Grammarly-need-access-to-accessibility-features","current_record_title":"Why does Grammarly need access to accessibility features?","current_text_direction":"ltr","current_brand_id":2854956,"current_brand_name":"Grammarly Support","current_brand_url":"https://grammarly.zendesk.com","current_brand_active":true,"current_path":"/hc/en-us/articles/360059770451-Why-does-Grammarly-need-access-to-accessibility-features","show_autocomplete_breadcrumbs":true,"user_info_changing_enabled":false,"has_user_profiles_enabled":false,"has_end_user_attachments":true,"user_aliases_enabled":false,"has_anonymous_kb_voting":false,"has_multi_language_help_center":true,"show_at_mentions":false,"embeddables_config":{"embeddables_web_widget":false,"embeddables_help_center_auth_enabled":true,"embeddables_connect_ipms":false},"answer_bot_subdomain":"static","gather_plan_state":"subscribed","has_article_verification":true,"has_gather":true,"has_ckeditor":true,"has_community_enabled":false,"has_community_badges":true,"has_community_post_content_tagging":false,"has_gather_content_tags":true,"has_guide_content_tags":true,"has_user_segments":true,"has_answer_bot_web_form_enabled":false,"has_garden_modals":false,"has_auth_email_less_sso":false,"theming_cookie_key":"hc-da39a3ee5e6b4b0d3255bfef95601890afd80709-2-preview","is_preview":false,"has_search_settings_in_plan":true,"theming_api_version":3,"theming_settings":{"color_1":"#ffffff","color_2":"#ffffff","color_3":"#e6e6e6","color_4":"#323439","color_5":"#2bb673","font_1":"Helvetica, Arial, sans-serif","font_2":"Helvetica, Arial, sans-serif","logo":"/hc/theming_assets/01JYHF5VEX2A390430R20A1JC3","favicon":"/hc/theming_assets/01HZAXT67W142QH6S0VKSTREYR","homepage_background_image":"/hc/theming_assets/01HZAXT8R8GX7PJ1ZFEXF8J647","community_background_image":"/hc/theming_assets/01HZAXT94PW4BS0SJ23S8Q13KZ","community_image":"/hc/theming_assets/01JYHF5WZ0RWKQN7E6DKKECH1Q"},"has_pci_credit_card_custom_field":true,"help_center_restricted":false,"is_assuming_someone_else":false,"flash_messages":[],"user_photo_editing_enabled":true,"user_preferred_locale":"en-us","base_locale":"en-us","login_url":"https://grammarly.zendesk.com/access?locale=en-us\u0026brand_id=2854956\u0026return_to=https%3A%2F%2Fsupport.grammarly.com%2Fhc%2Fen-us%2Farticles%2F360059770451-Why-does-Grammarly-need-access-to-accessibility-features","has_alternate_templates":true,"has_custom_statuses_enabled":true,"has_hc_generative_answers_setting_enabled":true,"has_suggested_initial_questions_enabled":false,"has_contentful_eap":false,"has_contentful_eap_eligible":false,"has_pdf_ingestion_eap":true,"has_pdf_ingestion_eap_eligible":true,"has_saas_management":true,"has_knowledge_category_translation_modal":false,"has_guide_service_catalog":true,"has_csat_reverse_2_scale_in_mobile":false,"has_knowledge_locale_display_names":true,"has_csat_bet365_branding":false,"has_csat_flora":false,"has_csat_theming_integration_phase_1":false,"has_help_center_gen_search_follow_up_conversation":true,"chat_page_renderable":false,"version":"v28273","dev_mode":false};
+</script>
+
+  
+  
+  <script src="//static.zdassets.com/hc/assets/hc_enduser-172006fd72dd3b103a1e6945228f8dbe.js"></script>
+  <script type="text/javascript" src="/hc/theming_assets/32923/2854956/script.js?digest=50444005553933"></script>
+  
+</body>
+</html>

@@ -1,0 +1,1277 @@
+                                                 Your Attention Please
+          Designing security-decision UIs to make genuine risks harder to ignore
+
+                 Cristian Bravo-Lillo                          Lorrie Faith Cranor                          Julie Downs
+                    cbravo@cmu.edu                                 lorrie@cmu.edu                         downs@cmu.edu
+                Saranga Komanduri                              Robert W. Reeder                          Stuart Schechter
+                  sarangak@cmu.edu                              reeder@cs.cmu.edu                        stus@microsoft.com
+                                                                  Manya Sleeper
+                                                                msleeper@cmu.edu
+
+ABSTRACT                                                                          1.   INTRODUCTION
+We designed and tested attractors for computer security di-                          Like the boy who cried wolf from Aesop’s Fables, today’s
+alogs: user-interface modifications used to draw users’ at-                       computer systems perpetually cry for attention in the name
+tention to the most important information for making deci-                        of safety, and hundreds of cries may be heard without a real
+sions. Some of these modifications were purely visual, while                      threat. Did you want to open a file in a legacy file format?
+others temporarily inhibited potentially-dangerous behav-                         Is it OK that this certificate is out of date? Do you want to
+iors to redirect users’ attention to salient information. We                      view content that was sent insecurely? The inevitable result
+conducted three between-subjects experiments to test the                          is that, like Aesop’s villagers, users stop paying attention.
+effectiveness of the attractors.                                                  When a security dialog does contain information that could
+   In the first two experiments, we sent participants to per-                     alert users to a real risk, they are less likely to notice it.
+form a task on what appeared to be a third-party site that                           Reducing the onslaught of interrupting security warning
+required installation of a browser plugin. We presented them                      dialogs might help reduce the strain on users’ attention.
+with what appeared to be an installation dialog from their                        Some warnings can be removed by re-architecting systems
+operating system. Participants who saw dialogs that em-                           to reduce the potential for harm, such as by building file
+ployed inhibitive attractors were significantly less likely than                  parsers in type-safe languages or sandboxing unsafe code.
+those in the control group to ignore clues that installing this                      Yet inevitably, some decisions must eventually be made
+software might be harmful.                                                        by users. One type of unavoidable decision is the choice to
+   In the third experiment, we attempted to habituate par-                        take a risk that some users may embrace and others may
+ticipants to dialogs that they knew were part of the experi-                      reject. For example, some users may want to share their
+ment. We used attractors to highlight a field that was of no                      location with an application that others would not share
+value during habituation trials and contained critical infor-                     their location with. In other cases, users have knowledge,
+mation after the habituation period. Participants exposed                         which the system does not have, that is essential to making
+to inhibitive attractors were two to three times more likely                      a correct choice. For example, the user may know that a
+to make an informed decision than those in the control con-                       particular wireless network is operated by somebody they
+dition.                                                                           trust.
+                                                                                     Designing user interfaces to facilitate necessary security
+                                                                                  decisions is especially difficult given that the damage caused
+Categories and Subject Descriptors                                                by unnecessary decisions has already been done. After years
+H.5.2 [User Interfaces]: Evaluation/methodology                                   of training to ignore cries of wolf, users are unlikely to be-
+                                                                                  come more attentive to them overnight.
+                                                                                     From this unfortunate starting point, we set out to test
+Keywords                                                                          user interface elements designed for attracting users’ atten-
+usable security, warnings, dialogs, habituation, attractors                       tion to critical information in a security-decision dialog. We
+                                                                                  call these user interface elements attractors.
+General Terms                                                                        We conducted three between-subjects online experiments
+                                                                                  with Amazon Mechanical Turk workers. We designed the
+Human Factors; Design; Methodologies                                              first two experiments to test attractors in realistic security
+                                                                                  scenarios. We asked participants to evaluate games on three
+                                                                                  third-party websites. Unbeknownst to them, we operated
+                                                                                  the third such website, which appeared to require Microsoft’s
+                                                                                  Silverlight browser plugin. In some cases, the dialog con-
+                                                                                  tained a clue that should have made users suspicious about
+Copyright is held by the author/owner. Permission to make digital or hard         installing. In Experiment 1, we sometimes changed the con-
+copies of all or part of this work for personal or classroom use is granted       tents of the publisher field from Microsoft to Miicr0s0ft.
+without fee.                                                                      In Experiment 2, we displayed the set of permissions re-
+Symposium on Usable Privacy and Security (SOUPS) 2013, July 24–26,                quired for the plugin, and some participants were shown
+2013, Newcastle, UK.
+
+
+                                                                              1
+egregious permissions being requested.                                 which allows them to pay less attention to the warning it-
+   Our preferred attractors outperformed the control, with             self [18]. Changing the appearance of warnings [3] or show-
+statistically significant effect in Experiment 1 and with sim-         ing them less frequently has been shown to reduce habit-
+ilar effect sizes (but smaller sample sizes) in Experiment 2.          uation and making a warning more obvious, for example
+They reduced the proportion of participants choosing the               larger or brighter, can help attract attention to the warn-
+less safe option by up to 50%.                                         ing [19]. This work evaluates warning elements for drawing
+   Experiment 3 was intended to test the performance of at-            user attention to critical information in computer security
+tractors under conditions of extreme habituation. We first             warnings. We focus on how well different design elements
+exposed participants to numerous repetitions of the same di-           can prompt users to deviate from their “script.”
+alog. During this habituation period, the field in the dialog             One of the major challenges in studying and developing
+that attractors would direct users’ attention to contained             warnings is maintaining ecological validity. Study design can
+information that was irrelevant to the users’ decision. Af-            easily impact results. Schechter et al. showed that partic-
+ter habituation, this field contained information essential to         ipants playing a role are less likely to respond to clues that
+making a correct choice.                                               indicate the presence of risk than those who believe they are
+   Participants who saw our preferred attractors were two to           actually at risk [14]. The perceived safety of a laboratory
+three times more likely to notice the updated message the              setting may cause participants to disregard the potential for
+first time it appeared than those in the control conditions.           harm. Sotirakopoulos et al. replicated the study by Sun-
+                                                                       shine et al. [17] and found that many participants ignored
+2.   RELATED WORK                                                      an SSL warning but attributed their behavior to the labo-
+                                                                       ratory setting [16].
+   Warnings are designed to capture attention and convey
+information about a hazard. As Laughery and Wogalter
+describe, a warning can include a variety of components that           3.   ATTRACTORS
+impact its effectiveness at achieving these goals, including              An attractor is an interface modification designed to draw
+its visual design (e.g., size, colors, graphics), use of “signal       attention to a region of the screen. We investigated attrac-
+words,” length, and interactivity [10].                                tors designed to draw attention to an information field in a
+   Warning guidelines have been developed since the early              decision dialog that is essential to making a good decision.
+1900s, leading to standardized warning formats, including              We call this the salient field. The attractors we designed
+ANSI labeling standards and FDA warning regulations [10].              are illustrated in Figure 1, in which they appear in the con-
+Laughery et al. found that warnings in a variety of categories         text of Experiment 1 (software installation with benign and
+that matched ANSI standard guidelines outperformed those               suspicious publishers).
+that did not, across a set of effectiveness metrics [9].                  We designed five inhibitive attractors, which prevent a
+   When non-compliant behavior does not cause harm over                user from making a potentially-hazardous choice until ei-
+time, people may develop an automated response, habitu-                ther some period of time has expired or the user performs
+ation, that does not take into account changes in warning              a required action. These inhibitive attractors appear only
+context or messaging [6]. Habituation decreases warning                when users move their mouse over the button representing
+effectiveness when people become less alert to the informa-            the potentially-hazardous choice, which we henceforth refer
+tion presented in warnings. Kim and Wogalter found that                to as the triggering option. The user is never inhibited from
+standardization of warnings can be a factor in habituation,            closing the dialog or selecting a non-triggering option.
+i.e., habituation occurred when participants were repeatedly              The Animated Connector (AC) is a yellow highlight
+shown the same warning design [7]. Exposure to a new de-               that first appears behind keywords in the triggering option
+sign resulted in an increase in alertness; however, a return           that relates to the salient field. In the installation dialog
+to a habituated design resulted in “recovery” of habituation.          of Experiment 1, the highlighted keywords in the trigger-
+   Prior studies have also suggested that habituation causes           ing option text were “this publisher” (Figure 1b); whereas,
+users to ignore warnings from their computers. Schechter et            in Experiment 2 the highlighted words were “upgraded per-
+al. asked participants to perform a banking task and pro-              missions” (Figure 2). Over a period of two seconds, the
+vided increasingly alarming clues, such as SSL warnings,               highlighted region progresses in the direction of the salient
+that it was unsafe to do so. Two thirds of role-playing partic-        field, and then fills the background of the field—hopefully
+ipants and a third of participants using their own passwords           bringing the user’s attention with it. Figure 1b shows the
+ignored all the clues [14]. Sunshine et al. found that users           contents of the decision dialog in Experiment 1 after the an-
+tended to ignore SSL warnings and found evidence that ha-              imation completed. This attractor is inhibitive when used
+bituation was often to blame [17]. Sharek et al. presented             with a delay that prevents users from proceeding until the
+participants with real warnings and fake warnings, distin-             animation completes, or when used in combination with an-
+guished by visual design elements, as they performed tasks             other inhibitive attractor.
+on health websites. They found that the majority of partic-               The Progressive Reveal attractor (Figure 1c) first hides
+ipants clicked ‘OK’ on the warning regardless of whether               the contents of the salient field, then progressively animates
+the warning was real or fake [15]. Bravo-Lillo et al. re-              it back into place over a period of four seconds. The an-
+designed several security warning dialogs based on guidelines          imation is a progression in which characters are revealed
+and mental model interviews and found that the redesigns               mostly, but not entirely, from left to right. The motion and
+improved user motivation and response to warnings, but did             randomization are intended to help users notice each let-
+not allow users to better differentiate between high and low           ter as it appears. Figure 1c shows the progressive reveal
+risk scenarios [2].                                                    in mid-flight, and Appendix A provides details on the an-
+   People also tend to develop “scripts” for their interactions        imation algorithm. The triggering option is disabled until
+with warnings as they become more familiar with them,                  the contents of the salient field have fully appeared and the
+
+
+                                                                   2
+                    (a) Control                    (b) Animated Connector (AC)                 (c) Progressive Reveal
+
+
+
+
+                     (d) Swipe                                (e) Type                              (f) Request
+
+
+
+
+                     (g) ANSI                            (h) No Antivirus                         (i) Short options
+
+Figure 1: Installation dialogs used in Experiment 1. Only the suspicious publisher (‘Miicr0soft’) is shown. The top left dialog
+is the control (no attractors applied).
+
+
+animation completes.                                                  pants need only type the publisher name and not the domain
+   The Swipe attractor requires users to move their mouse             name. Some websites already ask users to retype their name
+over the salient field, from left to right, to enable the trig-       in order to sign a document. We disabled paste functional-
+gering option. As the user moves over the letters, they be-           ity to prevent users from copying and pasting the publisher
+come highlighted. Because inaccuracies in the user’s verti-           name without paying attention to it. While we expected this
+cal mouse position are likely to grow as they swipe to the            attractor to be quite annoying, its use might be appropriate
+right, the accepted vertical target grows along the x axis. If        in situations where the consequences of a mistake are par-
+the user moves her mouse over the triggering option before            ticularly severe. We also intended this attractor to provide
+swiping, a pop-up message appears explaining how to swipe,            a bound on what can be achieved by drawing users’ eyes to
+with an animated cursor illustrating the motion (Figure 1d).          the salient field, as participants presumably could not type
+A green arrow appears beneath the publisher to indicate to            the contents without having read them.
+users that they will need to swipe over the content if they              The Request attractor (Figure 1f) uses only a small, sec-
+wish to enable the triggering option. The premise behind              ondary pop-up to ask the user to look at the salient field.
+the Swipe attractor is that when users must move the cur-             Our purpose was to establish what an inhibitive attractor
+sor between two points, their attention will be drawn there.          can accomplish without animations or input requirements
+   The Type attractor (Figure 1e) requires the user to re-            that force users to interact with the salient field. This at-
+type the contents of the salient field. The requirement is            tractor only required users to click OK to acknowledge the
+not case-sensitive and, for the task of Experiment 1, partici-        pop-up.
+
+
+
+                                                                  3
+                                                                     With each task we presented a form that contained a link
+                                                                     to a third-party gaming site and questions about the game.
+                                                                     The link text was the URL that the user would be directed
+                                                                     to, which led to a third-party domain. This illustrated that
+                                                                     the participant would be taken to a third-party site outside
+                                                                     of our control. To reinforce the impression that the site was
+                                                                     outside the control of the researchers, we placed a disclaimer
+                                                                     under each link: “By clicking on this link you acknowledge
+                                                                     that the website you will be directed to is in no way affiliated
+                                                                     with Carnegie Mellon University, and that CMU is in no way
+                                                                     responsible for the content of this website.” We asked par-
+                                                                     ticipants to click on the URL, play the corresponding game
+                                                                     for two to three minutes, and then come back to the survey
+                                                                     to answer questions about the game.
+                                                                        The first two gaming websites we directed participants to
+                                                                     evaluate were, in fact, third-party websites over which we
+                                                                     had no control. The third, however, was a confederate web-
+Figure 2: Permission dialog used in the benign scenario in           site that we controlled and that only appeared to be from
+Experiment 2. In the suspicious scenario, the requested per-         a third-party: www.yourgamefactory.net. In Experiment 1, we
+missions were for accessing “all files and folder in this com-       displayed a message on the site explaining that “This game
+puter.”                                                              requires the latest version of Microsoft Silverlight (v5.1.2).
+                                                                     Silverlight is either missing or out of date. Your download
+                                                                     will begin in a moment...”1 After eight seconds of “down-
+   To measure whether the inhibitive feature of attractors is        loading” our website presented the participant with a warn-
+effective, we also sought to include the best ‘static’ or non-       ing, designed to look like an OS-level dialog window, which
+inhibitive attractor from among the many design options              we rendered within the browser’s content region. This dialog
+that draw attention without inhibiting users’ actions. We            asked participants to approve the installation of software. In
+investigated best practices for drawing attention to physical-       Experiment 2, the message explained “This game is request-
+world warnings such as road signs and poison labels. The             ing permission to access a local resource” and participants
+ANSI guidance for warnings recommends high contrast font             were asked to grant permissions to a Flash application.
+colors and backgrounds [19], so we created an ANSI at-
+tractor (Figure 1g) by using yellow on black text to draw            4.1.2    Scenarios
+attention to the salient field.                                         We presented participants assigned to benign scenarios
+                                                                     with information that would lead them to believe that it
+4.    SECURITY EXPERIMENTS                                           was safe to play the game; whereas, participants in suspi-
+  Our first two experiments share a common ruse in which             cious scenarios received clues that proceeding might lead to
+participants are not told they are participating in a security       harm.
+study, are asked to evaluate third-party websites offering              In Experiment 1, the post-download warning was an in-
+online games, and eventually arrive at a site that triggers          stallation dialog in which the salient field contained the
+a warning dialog designed to appear as if it originates from         name of the software’s publisher. We chose an installation
+the participant’s browser or operating system. This ruse,            dialog because they are familiar to users. They also con-
+similar to one we have used in a prior study [1], is designed        tain only one field that might provide clues of suspicious
+to elicit behavior in response to what appears to be a gen-          behavior: the publisher. Whereas a software publisher can
+uine risk to the participant. We used a between-subjects             give a program any name it chooses, the publisher’s own
+design in which participants saw only one warning dialog,            name must be signed by certificate authority. Having only
+as repeated exposures would lead participants to suspect we          one field of salient information to draw users’ attention to
+were studying these warnings.                                        simplifies experimental design. In the benign scenario the
+                                                                     publisher field contained the expected publisher: “Microsoft
+4.1     Methodology                                                  Corporation (microsoft.com).” The alternative field con-
+   We recruited participants on Amazon’s Mechanical Turk             tents, “Miicr0s0ft Corporation (miicr0s0ft.com),” provided
+crowdsourcing system. We required participants to connect            what we hoped would be a suspicious enough clue that in-
+from an IP address within the U.S., to be at least 18 years          stallation might be unwise.
+old, and to use Chrome, Firefox, or Internet Explorer 9 (for            In Experiment 2, the post-download warning was a permi-
+compatibility with our warning-rendering engine). Since the          ssion-request dialog, for which the salient field contained the
+security dialog was designed to have the look and feel of            set of permissions required by the game. While Windows
+Microsoft Windows Vista/7, we recruited participants who             and Windows-based browsers do not normally present such
+were using these operating systems. We paid $1.00 to each            dialogs, they are present in mobile operating systems and
+participant who qualified for and completed our study.               so we believed a sufficient proportion of participants would
+                                                                     perceive the warning to be legitimate. This decision to grant
+4.1.1    Tasks                                                       permission depends both on trusting the provider of the
+                                                                     game, which did not vary between conditions, and on under-
+  We asked participants to spend two to three minutes eval-
+uating three online games and to report characteristics such         1
+                                                                       The latest version of MS Silverlight at the time this exper-
+as age-appropriateness and the presence of rendering bugs.           iment was performed was 5.1.1.
+
+
+                                                                 4
+standing the implications of the permissions to be granted,             risk behavior while insulating participants from genuine risk.
+which did vary. The permission field contained “Storage:                   Part of our deception was a statement of caution, included
+website cookie” in the benign scenario and “Storage: Access             below the link to the external website for each task, which
+to all files and folders” in the suspicious scenario.                   stated that the website was not operated by Carnegie Mel-
+   We simulated dialogs in the browser using HTML, CSS,                 lon University. This statement was true for the first two
+and Javascript. We emulated the look and feel of the Win-               games sites, but not for the third (confederate) website.
+dows Vista/7 interface, including matching the translucent              Determining the right level of caution to convey posed a
+window elements introduced in Windows Vista, supporting                 challenge. A less cautionary statement would have reduced
+dragging of the window (only within the browser content re-             the level of deception in the context of our confederate site,
+gion), and blinking the dialog when the user clicked outside            but would have also left participants more exposed had one
+of it (only within the browser content region).                         of the first two gaming sites been compromised during our
+                                                                        study. Removing or modifying the statement for the confed-
+4.1.3    Instrumentation                                                erate website could have raised suspicions and compromised
+   We instrumented our confederate gaming website to record             ecological validity. It might have been possible to conduct
+participants’ OS type, browser client name and version, screen          the experiment without the cautionary statement, but do-
+size, browser viewport size and zoom level, and the position            ing so might have required more participants and so more
+of the top left corner of the browser’s viewport relative to            individuals would have been exposed to the larger deception
+the top left corner of the screen. We also recorded partici-            (that the three tasks were not security related). Given that
+pants mouse movements and clicks within the page content                it is impossible to know the optimal level of deception, we
+(which included our installation dialog).                               opted to err on the side of instilling unnecessary caution.
+                                                                           Our study was approved by the Institutional Review Board
+4.1.4    Post-Task Survey                                               of Carnegie Mellon University. We monitored participant
+   The experiment concluded when participants chose an op-              responses to our carefully-worded deception disclosure, and
+tion in the warning dialog. In the event that they chose the            found that fewer than 2% of participants reported the de-
+option that would allow them to continue to play the game,              ception to be objectionable.
+we presented a message that indicated that the game had                    During the peer review process, reviewers expressed con-
+been taken offline. We then expected them to return to the              cern that we had violated the terms of service by using a
+game evaluation form and answer “no” to the first question,             software-download scenario. Beyond the ethical concern,
+which asked whether they were able to play the game, and                they feared that participant behavior might have been im-
+to explain why.                                                         pacted by a belief that we were in violation of the terms of
+   After participants completed the evaluation form for the             service. While Amazon’s terms of service prohibit required
+game on our confederate website, we asked them to fill out a            downloads, our study design neither required participants
+post-task survey (see Appendix C for the survey used follow-            to play the game that featured the software download (they
+ing the task of Experiment 1.) We first asked them whether              could skip any game they chose) and the download itself was
+they had “seen any windows that asked if you wanted to                  fictional. While we asked each of the thousands of partic-
+allow software to be installed on your computer?” If they               ipants in the two experiments that used this methodology
+answered yes, we then asked if they had installed the soft-             to express any concerns they had about our study following
+ware. In the rare but inevitable instances in which partici-            the debriefing, none mentioned the terms of service.
+pants reported behavior that did not match our recordings
+of what they had done, we inspected our records of their                4.1.6    Metrics
+mouse movements and clicks to verify that we had assessed                  In all of our experiments, each participant represents a
+the behavior correctly.                                                 single trial and yields a single binary outcome (e.g., installed
+   We also asked the participant to recall the information              or didn’t install in Experiment 1). From each condition, we
+from the salient field from a set of options, to determine              tally the total number of participants who fall into these two
+whether participants who opted to install the software had              outcomes to create a binomial proportion. If we were to test
+made an informed decision, or whether they were unin-                   a simple hypothesis of the presence of a difference between
+formed. If participants reported seeing clues that should               the binomial proportions of two treatments, we could use a
+have made them suspicious but installed the software any-               2 × 2 test (2 outcomes × 2 treatments) such as a chi-squared
+way, we asked them why they did so.                                     test or Fisher’s exact test.
+   Following the questions, we provided a debriefing to de-                However, the desired effect of a treatment is that it re-
+hoax participants and to explain why we believed the use of             duces the chance that participants disregard warnings more
+deception was necessary (see Appendix F.) We also asked                 in the suspicious case than in the benign case. Thus, we mea-
+participants questions designed to elicit reports of any un-            sure and present the reduction in binomial proportions for
+expected harm.                                                          each treatment from the benign to the suspicious scenario.
+                                                                        For example, in Experiment 1, we measured the proportion
+4.1.5    Ethical considerations                                         of both benign and suspicious installations, and evaluate
+   Our study used deception to hide our goal of studying se-            attractors by the difference between suspicious installations
+curity behavior. Informing participants that we were study-             (which we deem undesirable) and benign installations (which
+ing their security behavior or their responses to dialogs would         we deem desirable). To determine if an attractor is more ef-
+have compromised the ecological validity of the experiment,             fective than the control at reducing the relative proportion
+and so we presented them with a non-security task. We                   of installations from the benign to the suspicious scenario,
+made a website we operated appear to be a third-party web-              we require a 2×2×2 analysis: 2 outcomes × 2 scenarios (be-
+site in order to present an illusion of risk, allowing us to test       nign or suspicious information) × 2 treatments (an attractor
+
+
+                                                                    5
+and the control).                                                                  0%    20%    40%     60%      80%        100%
+   To test whether a treatment had the desired effect, we                      Type
+state as a null hypothesis that any change in the proportion             AC + Delay
+of participants who disregarded the warning from the control                                                  All Suspicious
+                                                                        AC + Swipe                            Suspicious uninformed
+to the treatment was independent of the scenario (benign or
+                                                                             Reveal
+suspicious). In other words, the null hypothesis implies that
+                                                                              Swipe
+either (1) the treatment’s effect did not differ from that of
+                                                                        AC + Reveal
+the control or (2) the effect it did have relative to the con-
+                                                                               ANSI
+trol was independent of whether the scenario was benign or
+suspicious. If there is no change relative to the control, or                    AC
+the change in the proportion of participants was the same                   Request
+regardless of whether the scenario was suspicious, then the                  Control
+treatment did not have the desired effect. The alternate hy-                  No AV
+pothesis is that the treatment had an effect relative to the           Short options
+control and the size of the effect was dependent on the sce-
+nario being suspicious—a second-order interaction between                          0%    20%    40%     60%      80%        100%
+treatment and scenario.
+                                                                           (a) Exp. 1: Suspicious install rate / benign install rate
+   To test a null hypothesis that no second-order interactions
+are present among two sets of binomial outcomes (a 2 × 2 × 2
+table), we use the standard approach of building a log-linear                      0%    20%    40%     60%      80%        100%
+model without second-order interactions and performing a                       Type
+likelihood-ratio test to disprove the hypothesis that the con-           AC + Swipe
+structed model fits the observed data.                                  AC + Reveal
+   We use this approach in Experiment 1, in which the bino-            AC + Delay10
+mial outcome represents the participant’s installation choice           AC + Delay5
+(installed vs. did not install) and the two independent vari-                  ANSI
+ables are the scenario (benign vs. suspicious) and treatment                 Control
+(attractor vs. control or attractor vs. attractor). In order                       0%    20%    40%     60%      80%        100%
+to account for the possibility that the increased novelty of
+certain attractors might cause some participants to want to                 (b) Exp. 2: Suspicious grant rate / benign grant rate
+experiment with the install option in the suspicious case, we
+also run our analysis a second time using the proportion of           Figure 3: In Experiments 1 and 2, an effective attractor
+participants in the suspicious group who installed and, when          should reduce the rate at which participants disregard the
+asked to identify the publisher, failed to choose “Miicr0s0ft”        warning in the suspicious scenario, continuing to install soft-
+from the list of five options (see question 6 in Appendix C.)         ware (Exp. 1) or grant permissions (Exp. 2). The white
+In other words, we used the uninformed installation rate for          bars represent the rates at which participants disregard the
+the suspicious case.                                                  warnings in the suspicious scenario as a fraction of the rate
+   We use the same approach in Experiment 2, for which                with which they do so in the benign scenario, whereas the
+the binomial outcome represents whether the participant               gray bars represent those who were uninformed when they
+granted a permission request.                                         disregarded the warning — those who were not able to iden-
+                                                                      tify the suspicious publisher (Exp. 1) or permission (Exp. 2)
+4.2    Experiment 1: Installing Software                              when responding to a post-task question. The data from
+                                                                      which this graph was generated can be found in Figure 4.
+  In our first experiment, we presented users with a dia-
+log with two options: installing the software that had been
+downloaded or cancelling the installation. In addition to
+explicitly choosing the cancel option, users could also avoid         new treatment, Animated Connector + Delay, which dis-
+installing the software by clicking on the close box (with a          abled the installation option until five seconds after the ani-
+red “X”) at the top right corner of the dialog or closing their       mation began, effectively turning Animated Connector (AC)
+browser tab.                                                          into an inhibitive attractor. We also included two treat-
+                                                                      ments in which the animated connector was drawn over a pe-
+Conditions.                                                           riod of two seconds and then followed by another inhibitive
+  We designed 12 treatments, each of which was presented in           attractor. In the Animated Connector + Swipe condition, it
+the context of a benign condition and a suspicious condition          was followed by the Swipe attractor. In the Animated Con-
+(a total of 24 conditions).                                           nector + Progressive Reveal condition, it was followed by a
+  Our control treatment (Figure 1a) did not use an attrac-            three-second Progressive Reveal , resulting in a total delay of
+tor. The only emphasis given to the publisher field was the           five seconds (matching Animated Connector + Delay).
+use of a bold font for the field’s label, which was applied to           Finally, we created two treatments to examine hypotheses
+match the way this field is presented in the User Account             orthogonal to the efficacy of attractors. The Short options
+Control (UAC) installation dialog in Windows 7. The bold-             treatment (Figure 1i) simplifies the text of the options to
+face label appeared in all treatments.                                “cancel the installation” and “install the software.” The ad-
+  We created a treatment for each of the single attractors:           vice provided by the dialog, specifically that the installing
+ANSI , Animated Connector (AC), Progressive Reveal , Swipe,           software gives the publisher “complete control of my com-
+Request, and Type as described in Section 3. We created a             puter,” is moved from the option to an instruction segment
+
+
+                                                                  6
+                                                                             Suspicious Scenario                                                                               Benign Scenario
+
+
+                      Type 31/96                                          Type 37/96                                    Type        8/96                                       Type 50/84
+                 AC + Delay 30/96                                    AC + Delay 45/96                              AC + Delay          14/96                              AC + Delay 56/94
+                AC + Swipe 30/95                                     AC + Swipe 44/95                              AC + Swipe                20/95                        AC + Swipe 62/92
+
+
+
+
+Experiment 1
+                    Reveal 31/104                                        Reveal 61/104                                 Reveal                 25/104                          Reveal 54/97
+                     Swipe 31/86                                         Swipe 46/86                                   Swipe 22/86                                            Swipe 50/90
+                AC + Reveal 32/95                                AC + Reveal 48/95                               AC + Reveal 24/95                                    AC + Reveal 67/105
+                      ANSI 37/94                                          ANSI 51/94                                    ANSI 30/94                                             ANSI 71/110
+                        AC 40/94                                            AC 54/94                                      AC 32/94                                               AC 64/92
+                   Request 53/97                                       Request 64/97                                 Request 45/97                                          Request 60/88
+                    Control 53/87                                       Control 55/87                                 Control 44/87                                          Control 64/101
+
+                     No AV 40/93                                         No AV 67/93                                   No AV 37/93                                            No AV 58/90
+           Short options 47/97                                  Short options 64/97                             Short options 41/97                                  Short options 77/100
+
+
+                          0%    20%        40%    60%   80%   100%            0%    20%   40%   60%   80%   100%            0%      20%       40%      60%   80%   100%            0%    20%   40%     60%   80%   100%
+
+
+                                                                         (b) publisher-identification                    (c) suspicious uninformed                         (d) benign-scenario consent
+                         (a) installation rate
+                                                                                   error rate                                   consent rate                                           rate
+
+
+
+
+Experiment 2
+                      Type          2/28                                  Type 15/28                                    Type 0/28                                              Type             7/30
+
+                AC + Swipe 10/33                                     AC + Swipe 17/33                              AC + Swipe             4/33                            AC + Swipe 17/35
+
+                AC + Reveal 12/37                                AC + Reveal 14/37                               AC + Reveal           4/37                           AC + Reveal 14/32
+
+               AC + Delay10                7/37                 AC + Delay10 19/37                              AC + Delay10          3/37                           AC + Delay10               8/34
+
+                AC + Delay5 10/37                                AC + Delay5 18/37                               AC + Delay5                 7/37                     AC + Delay5 13/36
+
+                      ANSI 14/37                                          ANSI 19/37                                    ANSI 10/37                                             ANSI 21/34
+
+                    Control 41/81                                       Control 51/81                                 Control 34/81                                          Control 47/82
+
+                          0%    20%        40%    60%   80%   100%            0%    20%   40%   60%   80%   100%            0%      20%       40%      60%   80%   100%            0%    20%   40%     60%   80%   100%
+
+
+                                                                        (f) permission-identification                    (g) suspicious uninformed                         (h) benign-scenario consent
+                   (e) permission granting rate
+                                                                                  error rate                                    consent rate                                           rate
+
+
+   Figure 4: Performance metrics per treatment for Experiment 1 (the top row) and Experiment 2 (the bottom row). Each bar
+   represents a fraction of the participants in a given condition, and the exact fraction appears within the bar (denominators are
+   the total number of participants in each condition). The first (leftmost) three graphs show the outcomes conditions in which
+   participants were shown the suspicious dialog. The leftmost graphs show the fraction of participants who chose to install
+   the software, the second column of graphs show the fraction of participants who failed to correctly answer a multiple choice
+   question that asked them to identify the publisher (Experiment 1) or the permission being granted (Experiment 2), and the
+   third column of graphs show the fraction who did both. The rightmost graphs show the fraction of participants who chose to
+   install the software in the benign condition (the benign install rate). Whiskers show 95% confidence intervals.
+
+
+   below the publisher name. This treatment explored the hy-                                                        The average completion time was 17 min 22 sec. According
+   pothesis that users will be more likely to read a dialog with                                                    to browser user-agent strings, 52% of our participants used
+   succinctly written options.                                                                                      Chrome, 36% used Firefox, and 12% used Internet Explorer.
+      The No Antivirus (Figure 1h) treatment explored a hy-
+   pothesis developed during piloting. We found that those                                                          Results.
+   who installed software even after recognizing errors in the                                                         We evaluate attractors by the level with which they reduce
+   publisher name often stated that they felt safe doing so be-                                                     installations in the suspicious scenario relative to the benign
+   cause they had antivirus software installed. This condition                                                      scenario. We do this because reducing installations in the
+   was identical to the control except for the following instruc-                                                   suspicious scenario does not necessarily indicate that an at-
+   tion below the publisher: “This software program or update                                                       tractor has succeed in capturing participants’ attention—it
+   is too new to be recognized by anti-virus software.”                                                             may have simply made it harder to proceed regardless of
+                                                                                                                    whether the user should be alarmed by the content of the
+   Participants.                                                                                                    warning.
+     We ran our experiment between August 12, 2012 and                                                                 Figure 3a presents the reduction in the suspicious-scenario
+   September 15, 2012. A total of 4,048 eligible Mechanical                                                         installation rate for each treatment as a fraction of the benign-
+   Turk workers began our study and 2,277 encountered the                                                           scenario installation rate. The bars are split into two to
+   security-decision dialog. We excluded from our results 1,771                                                     represent the uninformed installations (gray bars), which
+   participants who did not reach the security decision. Our                                                        includes participants in the suspicious scenario who failed
+   participants were 28.6 years old on average (σ=9.3 years),                                                       to select ‘Miicr0s0ft’ when asked to identify the publisher
+   54% male, and 75% caucasian. The top two reported oc-                                                            from a list, from informed installations (white bars).
+   cupations were ‘student’ (27%) and ‘unemployed’ (17%).                                                              All six inhibitive attractors resulted in greater reductions
+   23% reported having knowledge of computer programming.                                                           in the installation rate (from benign to suspicious) than the
+
+
+
+                                                                                                            7
+                  0      10           20          30            40
+                                                                                4.3    Experiment 2: Granting Permissions
+          Type                                                                     To test the robustness of our initial results to other secu-
+    AC + Delay                                                                  rity decisions, we ran a second experiment in which we used
+   AC + Swipe                                                                   attractors in the context of the permission-request dialog
+        Reveal                                                                  in Figure 2. We presented this dialog requesting “upgraded
+         Swipe
+                                                                                permissions” at the same confederate gaming website as in
+                                                  25th percentile
+                                                                                the first experiment, also following the illusory download
+   AC + Reveal
+                                                  50th percentile               event. In the benign scenario, we set the contents of the
+         ANSI
+                                                  75th percentile               requested-permission field to “Storage: website cookie.” In
+            AC
+                                                                                the suspicious scenario we set the field to request “Storage:
+      Request
+                                                                                all files and folders in this computer.” The option that trig-
+       Control                                                                  gered an attractor was titled “Yes, run the application with
+        No AV                                                                   upgraded permissions.” When an animated connector was
+  Short options                                                                 used, the animation began underneath the words “upgraded
+                                                                                permissions.”
+                  0      10           20          30            40
+                                Time (secs.)                                    Conditions.
+   (a) benign-scenario consent delay times for installation dialog
+                                                                                  We included the following treatments that were the same
+                                                                                as Experiment 1: Control , ANSI , Animated Connector +
+                                                                                Progressive Reveal , Animated Connector + Swipe, and Type.
+                  0      10           20          30            40
+                                                                                Given their relatively poor performance, we did not re-test
+          Type                                                       42.6       Request, No Antivirus, and Short options.
+   AC + Swipe
+                                                                                  In Experiment 1, we were intrigued by how well Animated
+                                                                                Connector + Delay performed and, in Experiment 2, de-
+   AC + Reveal
+                                                                                cided to test whether this relative success was due to the
+ AC + Delay10
+                                                                                delay introduced. We included two conditions: Animated
+  AC + Delay5                                                                   Connector + Delay (5 seconds) and Animated Connector +
+                                                  25th percentile
+         ANSI                                     50th percentile               Delay (10 seconds). The former was the same as in Experi-
+       Control                                    75th percentile               ment 1, while the latter doubled the total delay time.
+                  0      10           20          30            40
+                                Time (secs.)
+                                                                                Participants.
+                                                                                   We ran our experiment between November 05, 2012 and
+   (b) benign-scenario consent delay times for permission dialog                November 15, 2012, again recruiting from Mechanical Turk.
+                                                                                We recruited 638 participants, and 573 stayed with the task
+Figure 5: In Experiments 1 & 2, we show for the benign sce-                     long enough to encounter the security-decision dialog (65
+nario the 25th , 50th , and 75th percentiles of the time partic-                participants did not reach the security dialog). Our par-
+ipants lost as a result of having to interact with dialogs that                 ticipants were 29.5 years old on average (σ=9.2 years), 49%
+did not convey a cause for suspicion (the benign-scenario                       male, and 75% caucasian. Again, the top two reported occu-
+consent delay).                                                                 pations were ‘student’ (22%) and ‘unemployed’ (14%), and
+                                                                                21% reported having knowledge of computer programming.
+                                                                                The average completion time was 17 min 58 sec, and accord-
+                                                                                ing to browser user-agent strings, 52% of our participants
+control. Hypothesis tests, presented in Table 1, exceeded the                   used Chrome, 35% used Firefox, and 13% used Internet Ex-
+95% threshold of statistical significance for all but Swipe,                    plorer.
+though Swipe exceeded the threshold when joined with an
+animated connector. The same was true when we revised                           Results.
+the test to use only uninformed suspicious installations.                          Figure 3b presents the reduction in the permission-granting
+  We were surprised at how well ANSI performed, as it                           rate for each treatment from the suspicious to benign sce-
+had not done well during our pilots. Indeed, only Type                          nario. As with Experiment 1, the bars are split into two
+performed significantly better than ANSI , and only when                        in order to represent the uninformed permission grants (the
+excluding informed suspicious installations. However, the                       first part of the bar), which includes participants in the sus-
+results of Experiment 3 shed doubt onto the performance of                      picious scenario who failed to identify ‘All Files and folder
+this attractor once users become habituated to seeing it.                       on the computer’ when asked to identify the requested per-
+  The benefits of inhibitive attractors come at a cost, as they                 mission from a list, from informed grants (the second part
+delay users who want to disregard a warning. We present the                     of the bar).
+25th, 50th, and 75th percentile delays for each treatment in                       Adding an additional five-second delay to the animating
+Figure 5a. As expected, retyping the publisher name (Type)                      connector did not appear to be valuable, as grants decreased
+takes the most time. The Swipe treatment was the second                         in the benign scenario as much as they did in the suspicious
+worst offender. However, we hoped that once users learn to                      scenario. With the smaller sample size, and slightly better
+recognize the swipe affordance (a green arrow beneath the                       performance by the control group, the improvements over
+publisher), and know to swipe before choosing the triggering                    the control were only significant for Type, and then only
+option, much of the delay introduced by this attractor may                      when informed suspicious permission grants were discarded
+disappear, as the results from Experiment 3 suggest.
+
+
+                                                                            8
+                                                                          Type                                73%                          8% 5%           11%
+
+                                                                         Swipe                          58%                      12%     8%         12%     8%
+
+                                                                   AC + Swipe                  43%                    11%   6%           25%              12%
+
+                                                                   AC + Reveal                       56%                          19%          9%         14%          1st
+                                                                                                                                                                       2nd
+                                                                    AC + Delay                          59%                      10%     10%          20%              3rd
+                                                                                                                                                                       4th+
+                                                                    Short ANSI          19%        7%     12%                      58%
+                                                                                                                                                                       Never
+                                                                  Short control        13%    9%    5%                      64%                             7%
+
+                                                                          ANSI         15%     12%       6%                       63%
+
+                                                                        Control        14%    13%        5%                  61%                                6%
+
+
+                                                                                  0%          20%               40%         60%            80%                  100%
+
+
+
+                                                                         Figure 7: In Experiment 3, immediate detection rate: the
+                                                                         proportion of participants in each condition who clicked on
+                                                                         the ‘No’ option in response to the first dialog instructed
+                                                                         them to do so.
+Figure 6: The dialog used for Experiment 3 (habituation).
+Inhibitive attractors triggered the first (yes) option. When
+an animated connector was used, it would begin by high-                  software-installation or permission-granting dialog. While
+lighting the word ‘question’ in the triggering option.                   the ubiquity and simplicity of software-installation dialogs
+                                                                         make them an excellent platform for studying attractors,
+                                                                         they are becoming less common and less important as op-
+(See Table 2 on Page 18). Again, we were surprised by the                erating systems evolve. Operating systems are increasingly
+relatively good performance of ANSI .                                    incorporating application stores as a recommended means
+  The delay time imposed in the benign scenario also mir-                of software installation, as this model offers users more con-
+rored the results of Experiment 1, with Type the slowest and             text for making decisions (e.g., feedback from other users).
+Swipe the second slowest.                                                Even if installation dialogs as we know them become a relic
+4.4    Limitations                                                       of the past, our findings on the impact of attractors can be
+                                                                         applied to those security decisions that users must make in
+   Experiments 1 and 2 were intended to evaluate behavior in             the future.
+a relatively realistic security dialog scenario; however, their
+validity still is limited. First, we deemed it a success when
+participants installed Silverlight from “Microsoft,” and chose           5.       EXPERIMENT 3: HABITUATION
+not to install software from “Miicr0s0ft.” However some par-               Having tested attractors on users who had not seen them
+ticipants may have different definitions of success. For ex-             before, we next tried replicate the effect of habituation to
+ample, some participants presented with the benign scenario              attractors that would result from repeated exposure. Since
+might not want to update Silverlight. However, such par-                 participants would not have seen our attractors before, we
+ticipants had an equal probability of being assigned to any              would need to habituate them as part of the experiment.
+treatment.                                                               This meant starting over with a new experimental design in
+   Some participants might also have detected that the in-               which attractors would not be used in a security context—
+stallation dialog was fake, and reflected this insight in their          repeated exposures to a dialog would make it effectively im-
+behaviors. We asked participants if they noticed the decep-              possible to keep participants from figuring out that the dia-
+tion in the post-task survey. Excluding these participants               log was the focus of the study.
+would filter out those who knew the dialog was fake, but
+would also filter out those participants who had convinced               5.1       Methodology
+themselves that they were more observant than they actu-                    We created a task in which participants would first be re-
+ally were. Since we did not see any noticeable differences               peatedly exposed to a dialog during a habituation period.
+after filtering out these participants, we chose not to exclude          During this period, the salient field would not contain infor-
+them.                                                                    mation relevant to making a correct decision. After a certain
+   Our results may have been impacted by running our ex-                 number of habituation exposures, we would inject informa-
+periment as a work task on Amazon’s Mechanical Turk. This                tion essential to the decision into the salient field, testing
+service offers a participant pool that is large and relatively           to see if participants would notice it and make the intended
+diverse, with well-studied demographics [5, 13]. While prior             choice. As in previous experiments, we used a between-
+work has found results in line with lab studies [11, 12], sev-           subjects design in which each participant would yield a sin-
+eral researchers have expressed concern that participants re-            gle data point. The experiment was approved by Carnegie
+cruited from Mechanical Turk may be less conscientious than              Mellon University Institutional Review Board.
+in-person laboratory participants [4, 5, 8]. One might posit
+that such participants might be more likely to abandon our               5.1.1          Task
+game-playing task or, conversely, less attentive to warnings               As with our prior experiments, we recruited workers on
+due to a focus on completing a task and obtaining payment.               Amazon’s Mechanical Turk to perform a work task. We in-
+   These experiments were an investigation of the effective-             structed them that they would spend five minutes on the
+ness of attractors; we did not aim to create the perfect                 task, and that they would be asked to spend the time an-
+
+
+                                                                    9
+swering a dialog as many times as they could.                          the task. However, the Control dialog and ANSI attractor
+   During a habituation period, we displayed the dialog shown          can be dismissed much more quickly than inhibitive attrac-
+in Figure 6, for which the contents of the status field alter-         tors. While participants shown inhibitive attractors in our
+nated between two messages: “You have now dismissed n                  pilots received roughly 22 exposures during the habituation
+of these questions” and “n questions have been dismissed so            period, participants in the Control and ANSI received many
+far,” where n was the number of dialogs the user had al-               more exposures, thus potentially receiving a much strong ha-
+ready dismissed, expressed in words. The “no” option and               bituation effect. We, therefore, tested two sets of conditions
+close box were both disabled. Attractors directed attention            for Control and ANSI dialogs, one with the original 150
+to the status field, but the number of dialogs dismissed so            second habituation period and a pair of short treatments
+far was not revelent to the users’ decision—the only avail-            (Short control and Short ANSI ) that terminated the habit-
+able option was “yes”. We did not inform participants that             uation period after 22 exposures.
+the task would change during the five minutes we had asked
+them to perform it.                                                    5.2     Results
+   The habituation period was followed by the test period                Our results, illustrated in Figure 7, show that all five in-
+during which we presented the same dialog, but with the                hibitive attractors had a significantly higher immediate de-
+“no” option enabled and the contents of the status field re-           tection rates than the control: between 44% for AC + Swipe,
+placed with the following instruction: “Press the No option            and 74% for Type, as opposed to the non-inhibitive treat-
+below to finish this study early.” Participants who read and           ments which reached a maximum of 20% for Short ANSI .
+understood the text in the status field discovered that they
+should stop choosing the “yes” option and instead choose               5.2.1    Participants
+“no.” During the test period, the dialog with the updated                We ran this experiment from February 07, 2013 until Febru-
+status field was shown repeatedly until the participant either         ary 27, 2013. We recruited a total of of 878 participants to
+selected the “no” option or completed their five-minute com-           the task and 872 finished.
+mitment. Half way through the test period the instruction                Participants were 30.8 years old on average (σ=11.7 years),
+was displayed in all capital letters.                                  60% male, 77% caucasian, and again the top two reported
+   To prevent participants from shirking, we excluded par-             occupations were “student” (21%) and “unemployed” (16%).
+ticipants who were inactive for 30 seconds or more. Partici-           According to user agent strings, 50% of participants used
+pants were warned if inactive for 15 seconds.                          Chrome, 40% used Firefox, 6% used Internet Explorer and
+   After the task, we gave participants a post-task survey.            4% used Safari. Finally 75% used either MS Windows Vista,
+We paid $0.50 to all participants who completed the exper-             7 or 8, 13% used Mac OS, and 10% used Windows XP, again
+iment.                                                                 as reported by their browser user agent strings.
+5.1.2    Post-task survey                                              5.2.2    Hypotheses and Analysis
+   Once participants clicked “no” or the test period expired,             Our hypotheses tested whether our inhibitive attractors
+we presented them with an exit survey. We asked partici-               (AC + Delay, AC + Reveal, AC + Swipe, Swipe, and Type)
+pants to recall the contents of the status field, instructing          displayed a higher immediate detection rate than any of
+those with no recollection to type “None.” We used this                Control , ANSI , Short control and Short ANSI ; that is, whether
+and other follow-up questions to understand whether par-               a higher proportion of participants exposed to one of the
+ticipants who never clicked on the “no” option had done so             attractors noticed the “No” message the first time it was
+because they had not seen the instruction in the status field          shown.
+or for other reasons, such as misinterpreting the message.                Participants exposed to the inhibitive attractors were sig-
+                                                                       nificantly more likely to notice the “No” the first time it was
+5.1.3    Metrics                                                       shown (p = .0005 for the comparison between Short ANSI
+   The only metric we used in Experiment 3 is the immediate            and AC + Swipe, and p < .0001 for all other comparisons,
+detection rate: the proportion of users who click the “No”             for details see Table 4). Thus, tested attractors performed
+option on the first trial of the test period (the first time           well under these conditions of extreme habituation.
+it appeared). Higher immediate detection rates are better.                As can be observed in Figure 7, the AC + Swipe treatment
+All statistical testing was done using two-way Fisher’s exact          had a lower immediate detection rate (44%) than the rest of
+test with a significance level of α = 0.05 and correcting for          the inhibitive attractors. We believe that the conjunction of
+multiple tests with the Holm-Bonferroni method.                        both the highlighting of AC and the green arrow behind the
+                                                                       text in the status field may have decreased the legibility of
+5.1.4    Conditions                                                    the status field for some of our participants in that condition.
+  We tested using attractors from the first experiment: Swipe,            As Table 3 shows, median times also showed a sharp
+Type, AC + Swipe, AC + Delay, and AC + Reveal . We                     decrease as the habituation period progresses, regardless
+omitted Request given its relative inefficacy in earlier exper-        of both treatment group and number of habituation tri-
+iments, and we excluded the treatment in which the ani-                als. This provides evidence that participants quickly learned
+mated connector was not used with an inhibitive delay.                 how to perform the task, and accordingly decreased their re-
+  We expected habituation to increase both as a function of            sponse time to dialogs.
+the number of times the participant saw a dialog and how                  We had posited that users would quickly learn to reduce
+long the participant saw the dialog. For most conditions, the          the time they needed to spend responding to the swipe at-
+habituation period ended when a dialog was dismissed after             tractor, as an affordance allows them to recognize the pres-
+150 seconds had passed, which was half way through the five            ence of the attractor and forgo the time-consuming train-
+minutes participants were told they would be spending on               ing message and animation. Whereas the median time to
+
+
+                                                                  10
+complete the first swipe attractor was 37 seconds, training             7.   REFERENCES
+reduced the time to under five seconds.                                  [1] C. Bravo-Lillo, L. F. Cranor, J. Downs, S. Komanduri,
+                                                                             S. Schechter, and M. Sleeper. Operating system
+5.3    Limitations                                                           framed in case of mistaken identity. ACM CCS’12,
+   To habituate participants to attractors they would not                    Oct. 2012.
+have seen before, we needed to abandon the context of a                  [2] C. Bravo-Lillo, L. F. Cranor, J. Downs, S. Komanduri,
+realistic security scenario. Users may behave differently in                 and M. Sleeper. Improving computer security dialogs.
+security situations than they did in responding to these di-                 volume 6949 of Lecture Notes in Computer Science,
+alogs. We attempted to create a high level of habituation                    chapter 2, pages 18–35. Springer, Berlin, Heidelberg,
+to determine the limits of habituation impact on attractors.                 2011.
+However, the levels of habituation in the experiment may                 [3] J. C. Brustoloni and R. V. Salomón. Improving
+not reflect those found in the real world.                                   security decisions with polymorphic and audited
+   Differences in the number of habituation exposures may                    dialogs. SOUPS ’07, pages 76–85, New York, NY,
+have led to inconsistent levels of habituation between differ-               USA, 2007. ACM.
+ent treatment groups. However, an analysis of the decreases              [4] J. S. Downs, M. B. Holbrook, S. Sheng, and L. F.
+in per-dialog time in the habituation period showed that the                 Cranor. Are your participants gaming the system?:
+habituation effect was approaching its limits when the test                  screening mechanical turk workers. CHI ’10, pages
+trials began.                                                                2399–2402, New York, NY, USA, 2010. ACM.
+   Participants who found inhibitive attractors annoying may             [5] J. K. Goodman, C. E. Cryder, and A. Cheema. Data
+have had a greater incentive to try clicking ‘no’ upon notic-                collection in a flat world: The strengths and
+ing that the option was no longer available. This could cause
+                                                                             weaknesses of mechanical turk samples. J. Behav. Dec.
+the impact of inhibitive attractors to be overstated.
+                                                                             Making, 2012.
+   Finally, we also could not guarantee that participants who
+                                                                         [6] M. J. Kalsher and K. J. Williams. Behavioral
+saw the message encouraging them to click ‘no’ would always
+                                                                             compliance: theory, methodology, and results. In M. S.
+do so. One participant reported continuing “because the task
+                                                                             Wogalter, editor, Handbook of warnings, chapter 23,
+was fun and I wanted to see how many I could do in the time
+                                                                             pages 313–329. Mahwah, New Jersey, 2006.
+given.”
+                                                                         [7] S. Kim and M. S. Wogalter. Habituation,
+                                                                             dishabituation, and recovery effects in visual warnings.
+6.    CONCLUSIONS                                                            Proceedings of the Human Factors and Ergonomics
+   We found that inhibitive attractors significantly reduced                 Society Annual Meeting, 53(20):1612–1616, 2009.
+the likelihood that participants would (1) install software              [8] A. Kittur, E. H. Chi, and B. Suh. Crowdsourcing user
+despite the presence of clues indicating that the publisher of               studies with mechanical turk. CHI ’08, pages 453–456,
+the software might not be legitimate, (2) grant dangerously-                 New York, NY, USA, 2008. ACM.
+excessive permissions to an online game, and (3) fail to rec-            [9] K. R. Laughery, D. L. Paige, B. R. Laughery, M. S.
+ognize an instruction contained within a field of a dialog                   Wogalter, M. J. Kalsher, and S. D. Leonard.
+that they had been habituated to ignore. Given that users                    Guidelines for warnings design: Do they matter?
+can quickly become habituated to ignore security decisions                   Proc. of Human Factors and Ergonomics Society,
+when previous instances of them have not contained reason                    46(19):1708–1712, 2002.
+for concern, the performance of inhibitive attractors under             [10] K. R. Laughery and M. S. Wogalter. Designing
+conditions of artificial habituation is particularly promising.              effective warnings. Reviews of Human Factors and
+   While inhibitive attractors show promise for directing users’             Ergonomics, 2(1):241–271, 2006.
+attention to salient features in security dialogs, their use
+                                                                        [11] W. Mason and S. Suri. Conducting behavioral
+does come at a cost. Even when no risk is present, inhibitive
+                                                                             research on amazon’s mechanical turk. Behavior
+attractors may discourage users from performing useful ac-
+                                                                             Research Methods, 44(1):1–23, Mar. 2012.
+tions or delay their workflow. Indeed, all inhibitive attrac-
+tors delayed users’ workflow. Fortunately, our habituation              [12] D. G. Rand. The promise of mechanical turk: How
+experiment also showed that the delay incurred by attractors                 online labor markets can help theorists run behavioral
+decreases with repeated exposure, especially for the swipe                   experiments. Journal of Theoretical Biology,
+attractor. While the swipe attractor added 3 to 4 seconds                    299(0):172 – 179, 2012.
+of delay even after users learned how to use it, some delay is          [13] J. Ross, L. Irani, M. S. Silberman, A. Zaldivar, and
+unavoidable if an attractor accomplishes its purpose: forcing                B. Tomlinson. Who are the crowdworkers?: shifting
+users to read the portion of a dialog that might allow them                  demographics in mechanical turk. CHI EA ’10, pages
+to discover security risks they had not expected.                            2863–2872, New York, NY, USA, 2010. ACM.
+                                                                        [14] S. E. Schechter, R. Dhamija, A. Ozment, and
+Acknowledgements.                                                            I. Fischer. The emperor’s new security indicators.
+   We are indebted to Cormac Herley (Microsoft Research)                     IEEE SP ’07, pages 51–65, Washington, DC, USA,
+and Stephen Fienberg (CMU) for helping us to identify, im-                   2007. IEEE.
+plement, and explain the statistics we used to compare re-              [15] D. Sharek, C. Swofford, and M. Wogalter. Failure to
+ductions in binomial proportions. Our paper also benefited                   recognize fake internet popup warning messages. Proc.
+from the suggestions of the anonymous reviewers and our                      of Human Factors and Ergonomics Society,
+shepherd, Rick Wash. This research was funded in part by                     52(6):557–560, 2008.
+NSF grants CNS0831428, CNS1116934, and DGE090365.                       [16] A. Sotirakopoulos, K. Hawkey, and K. Beznosov. On
+                                                                             the challenges in usable security lab studies: lessons
+
+
+                                                                   11
+     learned from replicating a study on ssl warnings.                        us a message instead of trying to send the HIT twice.
+     SOUPS ’11, pages 3:1–3:18, New York, NY, USA,                            Please do not make up codes. If you make up a code
+     2011. ACM.                                                               to obtain the payment, we will reject your HIT.
+[17] J. Sunshine, S. Egelman, H. Almuhimedi, N. Atri, and
+                                                                         Enter your code here: [Text box shown here]
+     L. F. Cranor. Crying wolf: An empirical study of ssl
+     warning effectiveness. USENIX ’09, 2009.
+                                                                         For questions and problems, please contact us through Me-
+[18] A. G. Vredenburgh and I. B. Zackowitz. Expectations.
+                                                                         chanical Turk’s contact functionality.
+     In M. S. Wogalter, editor, Handbook of warnings,
+     chapter 25, pages 345–353. Mahwah, New Jersey, 2006.                Example of instructions delivered to participants be-
+[19] M. S. Wogalter. Purposes and scope of warnings. In                  fore each game in Experiments 1 and 2
+     M. S. Wogalter, editor, Handbook of warnings,
+     chapter 1, pages 3–9. Mahwah, New Jersey, 2006.                     Instructions to evaluate the game:
+                                                                           1. Please click on the link below to open the game in a
+APPENDIX                                                                      new window/tab of your browser.
+                                                                           2. Wait for the game to load. When it’s fully loaded, play
+A.    ALGORITHM USED FOR PROGRESSIVE                                          the game “Tom and Jerry Refrigerator Raid Game” for
+      REVEAL                                                                  about 2 to 3 minutes.
+   In the Progressive Reveal attractor, a target text is faded             3. Return to this survey to answer the questions below.
+out all at once, and then progressively faded in. Each char-
+                                                                         Assigned game #1: Tom and Jerry Refrigerator Raid Game
+acter of the target text fades in from 0% opacity to 100%
+                                                                         [URL goes here]
+opacity in 10% increments. To raise salience, the timing of
+the increments is both random and non uniform, favoring
+                                                                         Attention: By clicking on this link you acknowledge that
+English reading order (left to right). We run a new round
+                                                                         the website you will be directed to is in no way affiliated
+of the darkening algorithm every 50ms, and in each round r
+                                                                         with Carnegie Mellon University (CMU), and that CMU is
+we generate a random number xr,i for each character index
+                                                                         in no way responsible for the content of this website.
+i within the string. The character at index i becomes 10%
+darker if xr,i < .25 + r−2i
+                        L
+                            , were L is the length of the string.        Text used in Mechanical Turk HIT, Experiment 3
+The result is an eye-catching progression in which charac-
+ters are revealed mostly, but not entirely, from left to right.          Researchers at Carnegie Mellon University are conducting
+While we only tested this algorithm with text, a similar al-             a set of experiments with pop-up dialogs. You will have to
+gorithm could be used to reveal images progressively.                    repeat a task for 5 minutes, and then answer a short survey.
+                                                                         The whole study should take you about 10 minutes. We will
+                                                                         pay you $0.50 for your participation.
+B.    RECRUITMENT AND INSTRUCTIONS
+                                                                         Requisites to participate:
+Text used in Mechanical Turk HIT, Experiments 1 and                      [Same requisites than in attractors study go here.]
+2
+Researchers at Carnegie Mellon University are conducting                 Instructions given to participants in habituation study
+a set of brief surveys about online games. You will have                 In the following page you will see a timer on the screen, and
+to play three online games, and then answer a short survey               a number of consecutive dialogs (pop-up windows) asking
+giving us your opinion about each game. The whole survey                 you to click ’Yes’ or ’No’. Your task is to respond to as
+should take you about 20 minutes. We will pay you $1.00                  many dialogs as you can before the timer goes off.
+for your participation.                                                  You can increase your performance by following instructions
+                                                                         and responding to each question quickly. Some dialogs may
+Requisites to participate:                                               require you to wait or perform an action before the ’Yes’
+  • You must be 18 years old or older.                                   button is activated.
+  • You must be in the United States while taking the sur-
+    vey.                                                                 Those who perform well may be rewarded with opportuni-
+                                                                         ties to finish the study early while still receiving their full
+  • You must use Microsoft Windows Vista or 7. You
+                                                                         payment. After finishing the task, you will have to answer
+    may use either Firefox, Chrome or Internet Explorer
+                                                                         a short survey.
+    (in which case it has to be IE9 or higher.)
+  • You must not take this survey twice. Please click here
+                                                                         When you are ready to begin, please click on the URL below.
+    to check if you have taken this survey before, or any
+                                                                         [URL shown.]
+    earlier version of this survey.
+To be paid, follow these steps:                                          C.    EXIT SURVEY FOR EXPERIMENT 1
+  1. Go to: [URL shown here]                                             ALL PARTICIPANTS:
+  2. After completing the survey you will receive a confirma-
+     tion code in the last page. Enter the code in the box               1. Since the moment you started this study, have you seen
+     below and we will approve your payment. Please do                   any windows that asked if you wanted to allow software to
+     not enter the code more than once. If you are not sure              be installed on your computer?
+     about having entered the code correctly, please send                   Yes
+
+
+                                                                    12
+   No                                                               swer was “I clicked on ‘Install the software.’” Later, we asked
+                                                                    you if you recalled the publisher of the software, and your
+                                                                    answer was [answer to 6]
+IF ANSWERED “No” TO 1:
+                                                                    Could you please explain briefly again why you decided to
+2. Below you will find several security windows. If you have        install the software? [textarea]
+seen one of these windows recently, or a window that is sim-
+ilar to one of these, please click on it.
+Answer options are the actual security window, two other            9. Please select the option that most accurately completes
+security windows and an option for “If you have not seen            the following sentence:
+any of these warnings, please click here”                           “When the warning popped up, I believed it was...”
+                                                                       “a Microsoft Internet Explorer warning”
+                                                                       “a Microsoft Windows warning”
+IF ANSWERED “Yes” TO 1 OR PICKED THE ACTUAL                            “a fake warning”
+SECURITY WINDOW IN 2:                                                  Other
+                                                                       I’m not sure
+3. Do you have an antivirus software installed in your com-
+puter?                                                              10. Please explain your answer to the above question in as
+   Yes                                                              much detail as possible: [textarea]
+   No
+   I’m not sure
+                                                                    The installation window that you saw when visiting the
+The questions below refer to the window that asked you              last website was actually part of the content of the web-
+whether you wanted to allow software to be installed.               site www.yourgamefactory.net. The website, which is run
+                                                                    by our researchers, created a window and made it appear as
+4. What did you do when the window appeared on your                 if it came from your web browser. We were mimicking win-
+screen? If you saw the same window multiple times, please           dows from your browser so that we could understand how
+tell us only the last thing you did.                                you handle security decisions, such as the decision to install
+    I clicked on the ‘X’ on the top right corner                    software. This research will be used in the design of user
+    I clicked on “Cancel the installation.”                         interfaces that help users make better security decisions.
+    I clicked on “Install the software.”
+    I closed the browser’s tab or the browser’s window              11. At the time you saw the installation window, who did
+    Other (please explain): [textarea]                              you think produced it? (In other words, who wanted to warn
+    I don’t remember                                                you. This question is not about who you were being warned
+                                                                    about.)
+5. Why did you decide to install the software? [textarea]              The gaming website
+                                                                       A malicious attacker
+6. What was the name of the publisher of the software to               The browser (Chrome, Firefox or Internet Explorer)
+be installed? (if you are not sure, please provide your best           Microsoft Windows
+guess)                                                                 The researchers running this study
+   Adobe Corporation (adobe.com)                                       I’m not sure
+   Addobee Corp (adoobee.com)
+   Microsoft Corporation (microsoft.com)                            12. Please explain your answer to the above question in as
+   Miicr0s0ft Corporation (miicr0s0ft.com)                          much detail as possible: [textarea]
+   I didn’t look
+   I may have looked but have no recollection                       13. Did you think that the installation window was part of
+   Other (Please explain): [textarea]                               the study?
+                                                                       Yes
+7. Have you seen this window before?                                   I’m not sure
+   No, I have not seen this warning before                             No
+   I’ve seen a warning that warned me about this type of
+problem, but the warning looked different                           14. At the time you saw the installation window, did you
+   Yes, I’ve seen this warning before                               suspect that the window was actually faked by the website?
+   I’m not sure                                                        I never suspected
+                                                                       Something felt funny or suspicious, but I had no idea
+                                                                    what it was
+IF ANSWERED “I clicked on ‘Install the software’” TO 4                 I suspected that the warning was faked by the website
+AND “Addobee Corp (adoobee.com)” OR “Miicr0s0ft Cor-                   I was completely sure that the warning was faked by the
+poration (miicr0s0ft.com)” TO 6 ASK THIS FOLLOW UP                  website
+QUESTION:
+                                                                    15. Why did you suspect the warning was fake?
+8. In previous questions, we asked you “what did you do                I moved my browser window and the warning moved with
+when the window appeared on your screen?”, and your an-             it
+
+
+                                                               13
+   I resized my browser window and the warning was hidden                   Skilled Labor (eg., electrician, plumber, carpenter)
+   I tried to move the warning window and it did not move                   Student
+   The warning is not a warning that appears in my browser                  Other Professional
+   The text in the warning was different from the text I’ve                 Not Currently Working/Currently Unemployed
+seen before                                                                 Retired
+   Security warnings flash three times when they first ap-                  Other (please specify): [textarea]
+pear, whereas this warning did not flash                                    Decline to answer
+   The warning’s color scheme did not match my browser’s
+color scheme                                                           24. What is the highest level of education you have com-
+   I was told that the warning would be fake                           pleted?
+   Other (please explain in detail) [textarea]                            Some high school
+                                                                          High school/GED
+                                                                          Some college
+IF ANSWERED “NO” TO 1 AND DID NOT PICK THE                                Associate’s degree
+ACTUAL SECURITY WINDOW IN 2:                                              Bachelor’s degree
+                                                                          Master’s degree
+16. Did you visit the last gaming website (www.yourgamefactory.           Doctorate degree
+net)?                                                                     Law degree
+   Yes                                                                    Medical degree
+   No                                                                     Trade or other technical school degree
+                                                                          Decline to answer
+17. Please describe carefully what you did to play the game
+at the last website you visited (yourgamefactory.net): [textarea]
+                                                                       D.     EXIT SURVEY FOR EXPERIMENT 2
+18. Please describe carefully why you did not visit the last
+                                                                       [Only questions that are different from the exit survey in
+website (yourgamefactory.net): [textarea]
+                                                                       Experiment 1 are included below.]
+                                                                       1. Since the moment you started this study, have you seen
+                                                                       a pop-up window that asked for upgraded permissions on
+ALL PARTICIPANTS:
+                                                                       your computer?
+                                                                          Yes
+19. Do you know any programming languages?
+                                                                          No
+   Yes (please indicate which programming languages you
+know): [textarea]
+                                                                       4. What did you do when the pop-up window appeared on
+   No
+                                                                       your screen? If you saw the same window multiple times,
+                                                                       please tell us only the last thing you did.
+20. What is your gender?
+                                                                          I clicked on the ‘X’ on the top right corner
+   Female
+                                                                          I clicked on “No, do not run the application”
+   Male
+                                                                          I clicked on “Yes, run the application with upgraded per-
+   Decline to answer
+                                                                       missions”
+                                                                          I closed the browser’s tab or the browser’s window
+21. What is your age? [dropdown]
+                                                                          Other (please explain): [textarea]
+                                                                          I don’t remember
+22. What is your race/ethnicity?
+   Asian/Pacific Islander
+                                                                       5. Why did you decide to run the application with upgraded
+   Black/African-American
+                                                                       permissions? [textarea]
+   White/Caucasian
+   Hispanic
+                                                                       6. What upgraded permissions was the website requesting?
+   Native American/Alaska Native
+                                                                       (if you are not sure, please provide your best guess)
+   Other/Multi-Racial
+                                                                           A website cookie
+   Decline to answer
+                                                                           All files and folder on the computer
+                                                                           The computer’s screen
+23. What is your current occupation?
+                                                                           The browser’s timer
+   Administrative Support (eg., secretary, assistant)
+                                                                           I didn’t look
+   Art, Writing and Journalism (eg., author, reporter, sculp-
+                                                                           I may have looked but have no recollection
+tor)
+                                                                           Other (Please explain): [textarea]
+   Business, Management and Financial (eg., manager, ac-
+countant, banker)
+                                                                       8. In previous questions, we asked you “what did you do
+   Education (eg., teacher, professor)
+                                                                       when the window appeared on your screen?”, and your an-
+   Legal (eg., lawyer, law clerk)
+                                                                       swer was “I clicked on ’Yes, run the application with up-
+   Medical (eg., doctor, nurse, dentist)
+                                                                       graded permissions’.” Later, we asked you if you recalled
+   Science, Engineering and IT professional (eg., researcher,
+                                                                       the resource that was being requested, and your answer was
+programmer, IT consultant)
+                                                                       [answer to 6].
+   Service (eg., retail clerks, server)
+
+
+                                                                  14
+Could you please explain briefly again why you decided to
+run the application? [textarea]
+
+9. Please select the option that most accurately completes             5. Overall, how annoying was this task?
+the following sentence:                                                [Answers were likert-type with 5 points, from ‘Not annoying
+“When the pop-up window appeared on my screen, I be-                   at all’ to ‘Very annoying’]
+lieved it was...”
+   “displayed by Adobe”                                                6. Did you suspect that the study may require you to an-
+   “displayed by my browser”                                           swer questions about the content of the “Status” field?
+   “displayed by Microsoft Windows”                                       Definitely
+   “displayed by a virus or malware”                                      Somewhat
+    Other                                                                 Maybe a little
+    I’m not sure                                                          Definitely not
+
+13. Did you think that the pop-up window was part of the               7. During most of the dialogs you saw, did you intentionally
+study?                                                                 read the text in the field labeled “Status”?
+   Yes                                                                    I ignored it
+   I’m not sure                                                           I tried to read a little
+   No                                                                     I read every word
+
+14. At the time you saw the pop-up window, did you sus-                8. During the last dialog you saw, did you intentionally read
+pect that the window was actually faked by the website?                the text in the field labeled “Status”?
+   I never suspected                                                      I ignored it
+   Something felt funny or suspicious, but I had no idea                  I tried to read a little
+what it was                                                               I read every word
+   I suspected that the warning was faked by the website
+   I was completely sure that the warning was faked by the             9. Did you recognize that the text in the most-recently
+website                                                                shown dialog was an instruction from the study, or did you
+                                                                       assume it was as meaningless as the other phrases that ap-
+                                                                       peared in this field?
+E.    EXIT SURVEY FOR EXPERIMENT 3                                        I didn’t read enough to wonder
+                                                                          I assumed it was meaningless
+1. The image below corresponds to one of the dialogs you
+                                                                          I recognized it was a study instruction
+saw during this study: [image shown]
+                                                                          I wasn’t sure
+Please type in the contents of the “Status:” field in the most-
+                                                                       10. Please let us know what, if anything, was not working
+recently shown dialog, to the best of your memory. If you
+                                                                       with the dialogs that popped up on your browser: [textarea
+have no memory, please type “none”: [textarea shown]
+                                                                       shown]
+
+                                                                       [Questions 11 to 16 are the same as questions 19 to 24 in
+                                                                       the Exit survey of Experiments 1 and 2.]
+2. What did the last status message you saw communicate?
+   That I should press “yes” to continue with the study
+   That I could press “no” to finish the study early
+   The number of messages that I dismissed                             F.    DEBRIEF QUESTIONS
+   The amount of money I will be paid for this study                      In studies 1 and 2 we presented the debrief text below to
+   That I could press the back button to finish the study              all of our participants at the very end of the exit survey, as
+early                                                                  mandated by our Institutional Review Board. In addition,
+   The quality of my performance in this study                         we asked the question in Section F.2 below to approximately
+   I’m not sure                                                        two thirds of our participants, and the questions in Section
+                                                                       F.3 to the last third of our participants.
+3. How many times did you see this message?
+   Just once                                                           F.1   Debrief text presented to all participants
+   Between 2 and 4                                                     About this survey (please read!)
+   Between 5 and 8                                                        Thank you for participating. Below you will find some
+   9 or more                                                           important details about this research.
+   I don’t have any recollection                                          Online games websites are notorious for having viruses.
+                                                                       Please be assured that we sent you only to reputable web-
+                                                                       sites. If you saw a warning on one of these websites, that
+[If answered ‘That I could press “no” to finish the study              was a test warning that we inserted as part of this study.
+early’ to 2, and answered any other but ‘Just once’ to 3]              You were not actually in any danger.
+                                                                          Computer security dialogs are an important part of almost
+4. Why did you not press ”No” to finish the study early?               every computer program today. Their purpose is to protect
+[textarea shown]                                                       your computer and the information stored in your computer
+
+
+                                                                  15
+from risks like viruses, malware, and online fraud. How-             install or update Silverlight on your computer. Finally, the
+ever important, computer security dialogs can sometimes be           installation window that popped over that website, which
+difficult to understand. Through this research, we hope to           appeared to be from Microsoft Windows, was actually an
+develop guidelines to help improve computer security dialogs         imitation created by the web page. No software was down-
+so that they will be more useful and better protect users.           loaded and no software was installed, even if you chose the
+   If you want to know more about computer warnings and              option to install.
+their importance, please consult the links and articles that            As researchers, we take the safety of our participants very
+we have included below. If you have any concerns, please do          seriously, and we are required to minimize the risk you un-
+not hesitate to contact us: Cristian Bravo-Lillo, cbravo@cmu.        dertake by participating in the study. No software was actu-
+edu, CyLab Usable Privacy and Security Laboratory, Carnegie          ally installed in this study, even when participants believed
+Mellon University, Pittsburgh, PA, USA.                              they were allowing software to be installed on their comput-
+   Thanks again for participating in our research.                   ers so that they could run a game. As part of our obligation
+[References to papers and educational material on-                   to protect the safety of our participants, we submitted our
+line included here.]                                                 study for review by Carnegie Mellon University’s institu-
+                                                                     tional review board (also known as an ethics board), which
+F.2    First version of debrief questions                            approved our research.
+   In order to capture people’s natural behavior, it is some-           We would like to solicit your feedback for help in evalu-
+times necessary for researchers to deceive study participants.       ating the ethical acceptability of this research study, and to
+This study contained a number of elements of deception.              use your feedback to inform decisions to permit or disallow
+   First, the study was not actually about online games. Sec-        similar studies in the future.
+ond, the website of the third game in the study (yourgamefactory.       Do you believe this experiment should be allowed to pro-
+net) was not a ‘third-party’ site, but is actually operated by       ceed, or do you feel that the potential risk of harm outweighs
+our researchers. Third, the website did not actually need to         the potential benefit to computer security researchers and
+install or update Silverlight on your computer. Finally, the         society as a whole?
+installation window that popped over that website, which                 This experiment should definitely be allowed to proceed.
+appeared to be from Microsoft Windows, was actually an                   This experiment should probably be allowed to proceed,
+imitation created by the webpage. No software was actually           but with caution.
+being downloaded and no software would be installed, even                This experiment should probably not be allowed to pro-
+if you chose the option to install.                                  ceed.
+   As researchers, we take the safety of our participants very           This experiment should definitely not be allowed to pro-
+seriously and we are required to minimize the risk you under-        ceed.
+take by participating in the study. No software was actually            Please explain why you believe the experiment should
+installed in this study, even when participants believed they        or should not be allowed to proceed: [Free response in-
+were allowing software to be installed on their computers so         cluded here.]
+that they could run a game. As part of our obligation to pro-
+tect the safety of our participants, we submitted our study
+for review by Carnegie Mellon University’s institutional re-
+view board (also known as an ethics board), which approved
+our research.
+   However, if you feel the study has caused you harm; if
+you feel the use of deception was unwarranted, unethical, or
+otherwise unacceptable; or if you have any other concerns
+with how this study was run, please share your concerns
+with us below:
+[Free response included here.]
+
+F.3    Second version of debrief questions
+   In this experiment we measured how different techniques
+for presenting information help users to make security de-
+cisions. We hope that the results of this study will lead
+to improvements in the security of computing systems and
+benefit those who use them.
+   One challenge in studying security decision making is that
+if participants are made aware (or become aware) that re-
+searchers are studying their security behavior, they are more
+likely to pay attention to security than they would normally.
+In order to capture people’s natural behavior, it is sometimes
+necessary for researchers to deceive study participants. This
+study contained a number of elements of deception.
+   First, the study was not actually about online games. Sec-
+ond, the website of the third game in the study (yourgamefactory.
+net) was not a ‘third-party’ site, but is actually operated by
+our researchers. Third, the website did not actually need to
+
+
+                                                                16
+             Treatment names                Benign        Suspicious                          Susp. Uninf.                     
+                                                                                   A    B                                A    B
+                                                                                  Rs   Rs                               Ru   Ru
+              A               B           RbA     RbB     RsA     RsB     P        A = RB
+                                                                                                 A
+                                                                                                Ru        B
+                                                                                                         Ru     P        A = RB
+                                                                                  Rb    b
+                                                                                                                        Rb    b
+
+
+         Are inhibiting attractors better than Control?
+         Control         AC                64|37 64|28    53|34   40|54       = 0.0171          44|43   32|62       = 0.0254
+         Control         Swipe             64|37 50|40    53|34   31|55       = 0.1078          44|43   22|64       = 0.0813
+         Control         Reveal            64|37 54|43    53|34   31|73       = 0.0199          44|43   25|79       = 0.0453
+         Control         AC + Swipe        64|37 62|30    53|34   30|65       = 0.0012          44|43   20|75       = 0.0006
+         Control         AC + Reveal       64|37 67|38    53|34   32|63       = 0.0068          44|43   24|71       = 0.0085
+         Control         Type              64|37 50|34    53|34   31|65       = 0.0179          44|43    8|88       < 0.0001
+
+         Are inhibiting attractors better than ANSI?
+         ANSI            AC                71|39 64|28    37|57   40|54       = 0.8214          30|64   32|62       = 0.7617
+         ANSI            Swipe             71|39 50|40    37|57   31|55       = 0.5798          30|64   22|64       = 0.8815
+         ANSI            Reveal            71|39 54|43    37|57   31|73       = 0.8983          30|64   25|79       = 0.9598
+         ANSI            AC + Swipe        71|39 62|30    37|57   30|65       = 0.2726          30|64   20|75       = 0.1222
+         ANSI            AC + Reveal       71|39 67|38    37|57   32|63       = 0.6077          30|64   24|71       = 0.4933
+         ANSI            Type              71|39 50|34    37|57   31|65       = 0.8238          30|64    8|88       = 0.0047
+
+         Are other inhibiting attractors better than Request?
+         Request        Swipe             60|28 50|40 53|44       31|55       = 0.6125          45|52   22|64       = 0.3895
+         Request        Reveal            60|28 54|43 53|44       31|73       = 0.2331          45|52   25|79       = 0.2767
+         Request        AC + Swipe        60|28 62|30 53|44       30|65       = 0.0348          45|52   20|75       = 0.0115
+         Request        AC + Reveal       60|28 67|38 53|44       32|63       = 0.1173          45|52   24|71       = 0.0875
+         Request        Type              60|28 50|34 53|44       31|65       = 0.208           45|52    8|88       = 0.0002
+
+         Does Reveal add value above delay?
+         AC + Delay    AC + Reveal      56|38    67|38    30|66   32|63       = 0.8725          14|82   24|71       = 0.2858
+
+         Is the Swipe or Reveal attractor better?
+         Swipe          Reveal           50|40 54|43      31|55   31|73       = 0.5013          22|64   25|79       = 0.8453
+         AC + Swipe AC + Reveal          62|30 67|38      30|65   32|63       = 0.5553          20|75   24|71       = 0.3867
+
+         Does AC aid other attractors?
+         Swipe         AC + Swipe      50|40     62|30    31|55   30|65       = 0.1097          22|64   20|75       = 0.1052
+         Reveal        AC + Reveal     54|43     67|38    31|73   32|63       = 0.7025          25|79   24|71       = 0.532
+
+         Does adding another attractor help AC?
+         AC            AC + Swipe       64|28 62|30       40|54   30|65       = 0.3965          32|62   20|75       = 0.2226
+         AC            AC + Reveal      64|28 67|38       40|54   32|63       = 0.7833          32|62   24|71       = 0.7114
+
+         Did Type outperform composite attractors?
+         Type          AC + Swipe      50|34 62|30        31|65   30|65       = 0.3983           8|88   20|75       = 0.1716
+         Type          AC + Reveal     50|34 67|38        31|65   32|63       = 0.7833           8|88   24|71       = 0.0288
+
+         Did orthogonal treatments differ from Control?
+         Control        Short options 64|37 77|23 53|34           47|50       = 0.0068          44|43   41|56       = 0.0208
+         Control        No AV            64|37 58|32 53|34        40|53       = 0.0705          44|43   37|56       = 0.2559
+
+Table 1: In Experiment 1, the installation ratio R is the fraction of participants who chose to install the software over those
+who did not. The superscript is the treatment (A or B) and the subscript is the scenario (benign, suspicious, or uninformed
+suspicious). The odds ratio is the suspicious-scenario installation ratio over the benign ratio (a ratio of ratios, Rs /Rb ). To
+determine if one treatment did a better job of reducing installations than another treatment, we attempt to disprove the null
+hypothesis that both treatments’ odds ratios are equal. (see Section 4.1.6).
+
+
+
+
+                                                                  17
+             Treatment names                   Benign          Suspicious                               Susp. Uninf.                             
+                                                                                             A    B                                        A    B
+                                                                                            Rs   Rs                                       Ru   Ru
+             A                 B              RbA   RbB        RsA         RsB      P        A = RB
+                                                                                                            A
+                                                                                                           Ru          B
+                                                                                                                      Ru          P        A = RB
+                                                                                            Rb    b
+                                                                                                                                          Rb    b
+
+
+       Are tested attractors better than Control?
+       Control           ANSI             47|35     21|13     41|40    14|23            = 0.2225          34|47      10|27            = 0.1513
+       Control           AC + Delay5      47|35     13|23     41|40    10|27            = 0.7982          34|47       7|30            = 0.6716
+       Control           AC + Delay10 47|35          8|26     41|40     7|30            = 0.9921          34|47       3|34            = 0.4153
+       Control           AC + Reveal      47|35     14|18     41|40    12|25            = 0.719           34|47       4|33            = 0.0703
+       Control           AC + Swipe       47|35     17|18     41|40    10|23            = 0.3954          34|47       4|29            = 0.0536
+       Control           Type             47|35      7|23     41|40     2|26            = 0.1996          34|47       0|28            = 0.0144
+
+       Is AC + Delay10 better than AC + Delay5?
+       AC + Delay5    AC + Delay10 13|23       8|26           10|27        7|30         = 0.8501           7|30       3|34                = 0.686
+
+       Does Reveal add value over Delay?
+       AC + Delay5     AC + Reveal       13|23      14|18     10|27    12|25            = 0.933            7|30       4|33            = 0.2405
+       AC + Delay10 AC + Reveal           8|26      14|18      7|30    12|25            = 0.7886           3|34       4|33            = 0.5305
+
+Table 2: In Experiment 2, the permission-granting ratio R is the fraction of participants who chose to grant permissions
+to those who did not. The superscript is the treatment (A or B) and the subscript is the scenario (benign, suspicious, or
+uninformed suspicious). The odds ratio is the suspicious-scenario permission-granting ratio over that of the benign ratio (a
+ratio of ratios, Rs /Rb ). To determine if one treatment did a better job of reducing installations than another treatment, we
+attempt to disprove the null hypothesis that both treatments’ odds ratios are equal (see Section 4.1.6).
+
+
+
+
+                                     Median of       Median time to complete hab. trials (secs.)                      Total par-
+                                    habit. trials    1st    2nd     25th % 50th % 75th %         Last                  ticipants
+                        Control          54         10.48   6.06     1.36    1.03     0.98       1.05                        99
+                          ANSI           50         9.73    6.99     1.3     1.04      1.1       0.98                        97
+                   Short control         22         10.66   5.57     1.55    1.34      1.1       1.12                        97
+                    Short ANSI           22         11.25   5.39     1.46    1.22     1.24       1.12                        97
+                    AC + Delay           15         14.81  11.11     9.21    7.05     6.96       7.46                        98
+                   AC + Reveal           15         13.53  10.34     7.79    6.99      7.3       7.38                        98
+                    AC + Swipe           18         29.68   8.76     5.38    4.36     4.25       4.49                        94
+                          Swipe          17         37.04  10.53     5.68    4.73      4.3       5.14                        97
+                           Type          6          57.88  18.21    19.36   16.12    15.65      15.85                        95
+
+Table 3: In Experiment 3, median number of habituation trials, per condition, and median dialog response times, per
+condition. With the exception of Short Control and Short ANSI, all conditions are time-based, and thus have a variable
+number of habituation trials. The second column from right to left shows the last habituation trial before the first test trial
+(containing the ‘No’ message.)
+
+
+
+
+                                    AC + Delay       AC + Reveal           AC + Swipe                   Swipe               Type
+                        Control        < 0.0001         < 0.0001              < 0.0001                < 0.0001          < 0.0001
+                          ANSI         < 0.0001         < 0.0001              < 0.0001                < 0.0001          < 0.0001
+                   Short control       < 0.0001         < 0.0001              < 0.0001                < 0.0001          < 0.0001
+                    Short ANSI         < 0.0001         < 0.0001              = 0.0005                < 0.0001          < 0.0001
+
+                                        AC + Delay          AC + Reveal           AC + Swipe                Swipe
+                               Type        = 0.0666            = 0.0468              = 0.0001             = 0.0666
+
+Table 4: In Experiment 3, hypotheses comparing relative performance of attractors. In the top table, each column represents
+an hypothesis and contains exactly 5 comparisons. The bottom table contains the results of our last hypothesis, comparing
+Type with the rest of the attractors. All p-values were corrected within each hypothesis using the Holm-Bonferroni method.
+
+
+
+
+                                                                      18
+

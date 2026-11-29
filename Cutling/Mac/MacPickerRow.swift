@@ -60,8 +60,8 @@ struct MacPickerRow: View, Equatable {
         }
         .padding(.horizontal, Style.Row.padX)
         .frame(height: Style.Row.h)
-        .background(fill, in: RoundedRectangle(cornerRadius: Style.Row.radius, style: .continuous))
-        .contentShape(RoundedRectangle(cornerRadius: Style.Row.radius, style: .continuous))
+        .background { rowShape.fill(fill) }
+        .contentShape(rowShape)
         .opacity(shownPressed ? Style.pressedOpacity : 1)
         .onHover { hovered = $0 }
         .popover(isPresented: Binding(get: { previewShown }, set: { if !$0 { model.previewing = nil } }), arrowEdge: .trailing) {
@@ -69,6 +69,14 @@ struct MacPickerRow: View, Equatable {
         }
         .contextMenu { menuItems }
         .accessibilityActions { menuItems }
+    }
+
+    /// Concentric with the panel's corners where a row meets them, 12 pt elsewhere (SwiftUICore.swiftinterface:17279, :17398, :17426).
+    private var rowShape: AnyShape {
+        if #available(macOS 26.0, *) {
+            return AnyShape(ConcentricRectangle(corners: .concentric(minimum: .fixed(Style.Row.radius)), isUniform: true))
+        }
+        return AnyShape(RoundedRectangle(cornerRadius: Style.Row.radius, style: .continuous))
     }
 
     private var fill: Color {

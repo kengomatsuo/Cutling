@@ -1,0 +1,767 @@
+Managing Personal Privacy                                                                                               CHI 2015, Crossings, Seoul, Korea
+
+
+
+Privacy Tipping Points in Smartphones Privacy Preferences
+
+                                               Fuming Shih* , Ilaria Liccardi*† , Daniel J. Weitzner*
+                                                   {fuming, ilaria, djweitzner}@csail.mit.edu
+
+                             *                                                                                   †
+                        MIT CSAIL                                                                                    Oxford e-Research Center
+                     Cambridge, MA, USA                                                                              University of Oxford, UK
+ABSTRACT                                                                                            consumers’ daily life. However, while extremely useful in
+The aim of this research was to understand what affects peo-                                        serving and guiding us in our daily activities, smartphones
+ple’s privacy preferences in smartphone apps. We ran a four-                                        can also be used to silently collect data about us, allowing app
+week study in the wild with 34 participants. Participants were                                      companies to create digital dossiers for services like targeted
+asked to answer questions, which were used to gather infor-                                         advertisements, extrapolate behavioral patterns valuable for
+mation about their personal context and to measure their pri-                                       market research. Due to these reasons, smartphones might
+vacy preferences, by varying app name and the purpose of                                            pose great privacy risks to consumers. Users today have to
+data collection.                                                                                    make decisions regarding disclosure of personal information
+                                                                                                    without being fully aware of the privacy implications behind
+Our results show that participants shared the most when no in-                                      data collection [11]. This is despite the fact that consumers
+formation about data access or purpose was given, and shared                                        consider their mobile data as private and are strongly opposed
+the least when both of these details were specified. When just                                      to apps collecting their information from their smartphones
+one of either purpose or the requesting app was shown, par-                                         and tracking their locations without their consent [33].
+ticipants shared less when just the purpose was specified than
+when just the app name was given.                                                                   Different solutions have been implemented to give users more
+                                                                                                    awareness of what information is collected about them [15].
+We found that the predominant factor affecting users’ choices                                       However, individuals have no way to understand how their
+was the purpose for data access. In our study the purpose var-                                      data is actually used. A recent report released by the White
+ied from being not specified, to vague, to being very specific.                                     House addresses these concerns, focusing on the idea of dis-
+Participants were more willing to disclose data when no pur-                                        closing the range of possible uses for peoples’ data [36].
+pose was specified. When a vague purpose was shown, par-
+ticipants became more privacy-aware and were less willing                                           Research [7] has shown that the perceived sensitivity of the
+to disclose their information. When specific purposes were                                          collected data affects the willingness of people to disclose the
+shown, participants were more willing to disclose, provided                                         data. This sensitivity is often context-specific and changes
+the purpose for requesting the information appeared to be                                           dynamically according to the individual’s context, such as lo-
+beneficial to them, while participants shared the least when                                        cation and activities [5]. Users should not be expected to con-
+the purpose for data access was solely beneficial to develop-                                       sent to the collection of their data for every foreseeable pur-
+ers.                                                                                                pose, given the incomplete or missing information [22] they
+                                                                                                    receive when making privacy decisions [2]. Users’ privacy
+Author Keywords                                                                                     concerns rise when they find data collection happening in a
+Privacy Preferences; Android; Experience Sampling                                                   context or for a purpose that is unexpected. Such an unpleas-
+                                                                                                    ant experience leads to a sense of “creepiness” and results in
+ACM Classification Keywords                                                                         a loss of trust [29]. To ease tensions revolving around data
+K.4.1 Computers and Society: Privacy                                                                collection, app companies are advised to follow the principle
+                                                                                                    of “respect for context” [35] when harvesting users’ data.
+General Terms
+Theory, Human Factors                                                                               In order to properly address users’ privacy concerns while si-
+                                                                                                    multaneously allowing companies to use mobile data, people
+INTRODUCTION                                                                                        should have control of their data in terms of how services can
+With the pervasive use of smartphones and advances in sen-                                          use it, rather than simply granting carte blanche access [37].
+sor technology, context-aware services are an integral part of                                      We are interested in investigating users’ choices and which
+                                                                                                    circumstances might lead them to disclosure of their personal
+                                                                                                    information in the form of location and activities. We wanted
+Permission to make digital or hard copies of all or part of this work for personal or
+classroom use is granted without fee provided that copies are not made or distributed
+                                                                                                    to investigate effects on privacy preferences by varying the
+for profit or commercial advantage and that copies bear this notice and the full cita-              application name and purpose of data collection within real
+tion on the first page. Copyrights for components of this work owned by others than                 contexts. In particular we are interested in these questions:
+ACM must be honored. Abstracting with credit is permitted. To copy otherwise, or re-
+publish, to post on servers or to redistribute to lists, requires prior specific permission         1. Do different purposes affect users’ willingness to share
+and/or a fee. Request permissions from permissions@acm.org.
+CHI 2015, April 18–23, 2015, Seoul, Republic of Korea.                                                 their data?
+Copyright c 2015 ACM 978-1-4503-3145-6/15/04 ...$15.00.
+http://dx.doi.org/10.1145/2702123.2702404
+
+
+
+
+                                                                                              807
+Managing Personal Privacy                                                                           CHI 2015, Crossings, Seoul, Korea
+
+
+2. Are people more likely to share their personal data with               Researchers have found that people are willing to disclose
+   apps that they frequently use?                                         their personal information for short-term benefits [2], for per-
+                                                                          ceived beneficial gain (such as monetary rewards) [3], and for
+3. Does the type of context (location or activity context) affect         high relevance and need for the service provided [13].
+   people’s willingness to share their data? If so, what are the
+   effects and what are the specific contexts?                            Past research has shown that people’s privacy preferences for
+                                                                          sharing their personal information are contextual: sharing
+We applied the Experience Sampling Method (ESM) [8] to
+                                                                          current whereabouts [9] [32], [38], updating statuses on social
+elicit responses from users to disclosure of their personal in-
+                                                                          networks [1], [25], configuring context-aware services [17],
+formation in the form of their location and activities through-
+                                                                          [19]. In the context of disclosing information to apps, one im-
+out the day. We developed a framework that creates survey                 portant factor can be users’ trust of data collectors [14]. Kni-
+questions customized to an individual’s app usage and per-                jnenburg and Kobsa found users’ willingness to disclose con-
+sonal context. We conducted a four week in-the-wild ex-                   textual information to recommendation services varied when
+periment that would prompt users each hour during the day,                presented with different justifications for data collection [18].
+from 9am to 10pm, asking them to describe their personal                  Tan et. al found developer-specified messages actually af-
+context (captured location type, activity context, social sur-            fected users’ decisions for allowing data access [30]. Their
+roundings and disclosure preferences), followed by questions              results showed that users were more likely to approve data
+asking about their willingness to share contextual data (loca-
+                                                                          requests when the purpose for requesting data was displayed.
+tion or activity type) with familiar apps (gathered from their
+smartphones) for seven different types of purposes. Purpose               To model users privacy preferences, Lin [24] used crowd-
+types varied from being not specified, to vague, to very spe-             sourced surveys to measure the unexpectedness of certain
+cific. Specific purposes varied from being beneficial solely              data accesses by the apps, allowing users to rate apps by com-
+for users, to beneficial solely for developers, to beneficial for         paring their perceived functionality with the actual permis-
+both. The main findings were:                                             sions requested by the app. Toch [31] used a crowdsourcing
+                                                                          method to predict each user’s privacy preferences for location
+1. The more information provided to participants, the more
+                                                                          sharing. While crowdsourcing makes their approach more
+   reluctant they were to share personal information. Hence,
+                                                                          scalable, crowd opinions only represent users’ a priori pref-
+   when presented with no information about purpose or data               erences of how an app should work. The results might not
+   access, participants were willing to share the most.                   reflect users’ practical privacy concerns when they actively
+2. The type of purpose affected a large number (15) of partic-            engage in making “privacy vs. benefit” trade-offs [12].
+   ipants’ sharing behaviors. Participants were more willing
+   to share for purposes that were beneficial solely to them.             USER STUDY
+                                                                          We conducted a user study1 in the wild over a four week pe-
+3. The type of app, but not the frequency of use, affected par-           riod to understand and measure users’ privacy preferences to-
+   ticipants’ sharing behavior. Participants might share more             ward the sharing of their personal location and activity con-
+   with less frequently-used apps.                                        text with familiar apps for common types of currently-used
+4. Participants were affected in their disclosure behavior ac-            purposes. We collected their most recent location and en-
+   cording to the type of location they were in.                          quired about their activities, while also collecting information
+                                                                          about apps running on their smartphones. We asked partici-
+                                                                          pants to answer a set of personalized questions each hour.
+RELATED RESERCH                                                           The questions were personalized based on their location and
+Research has shown that many smartphone users lack the                    current activity as well as apps that were familiar to them (al-
+knowledge needed to perform changes in privacy control set-               ready installed). A set of questions contained two segments,
+tings and mistakenly trust that the app will protect the privacy          and within each segment questions were randomized. The
+of their data [27]. Only few users actually read and under-               two segments were designed to:
+stood the implications of permissions requested by Android
+apps [11], [23]. Many people may still hold unrealistic beliefs           1. Gather users’ personal context in order to first under-
+about how their data should be treated, and consider informa-                stand each participant’s current state, i.e. where they were
+tion on their smartphones to be private and overwhelmingly                   (home, work etc.), who they were with (friends, family,
+reject data collection [33]. Users’ privacy expectations often               colleagues etc.), what were they doing (working, leisure
+do not reflect current practices. Many apps transmit sensi-                  etc.) and who were they willing to share this information
+tive data to third parties [10] that users intend to only use                with (friends, family, everybody etc.)
+on-device.                                                                2. Measure users’ privacy preferences in order to under-
+Given the disparity between users’ expectations of privacy                   stand if the app, the type of purpose and/or the type of lo-
+[28] and the opaque practices of data collectors [22], re-                   cation (for example whether they were home or at work)
+searchers have sought to address the privacy issues in the con-              or activity (whether they were working, going somewhere
+text of consumers’ experiences when using apps, by making
+privacy part of the app selection decision [16], by improv-                    1
+                                                                                 The study protocol, the rules which participants needed to follow were approved
+ing their privacy expectations [24] or by exposing data leak-             by IRB to ensure subjects’ privacy. These details were clearly communicated with par-
+age [6].                                                                  ticipants during information session and documented in the consent form.
+
+
+
+
+                                                                    808
+Managing Personal Privacy                                                                                         CHI 2015, Crossings, Seoul, Korea
+
+
+    etc.) affected participants’ willingness to share their per-                             Purpose condition was randomly selected from six different
+    sonal contexts.                                                                          types of purpose commonly cited for accessing users’ per-
+                                                                                             sonal data. A question was also asked when no purpose was
+The number of questions varied between sets according to the                                 inserted, hence this field was blank (for a total of seven con-
+factors that were present and the way they were shown.                                       ditions). The types of purposes used were:
+Study Design                                                                                 • Vague Purposes:
+Gathering users’ personal context                                                                – Without purpose: nothing is displayed;
+In segment 1, the questions were designed to understand par-
+                                                                                                 – Captures information: “so that the app has your infor-
+ticipants’ current context in the form of the type of location
+                                                                                                   mation”;
+(Figure 1 (a)), which activity they were currently engaging in
+(Figure 1 (b)), who was around them (Figure 1 (c)) and who                                   • User-focused purposes:
+they would have been comfortable sharing the activity they                                       – Testing needs: “for testing new features”;
+were currently engaging in (Figure 1 (d)). Since we used the                                     – Improving experience: “to improve the app experi-
+answers provided by participants from the activity type ques-                                      ence for you”;
+tion (Figure 1 (c)) within the social sharing attitude questions
+                                                                                             • User- and developer-focused purposes:
+(Figure 1 (d)), the former would always precede the latter.
+                                                                                                 – Advertising: “to be used to display personalized ads
+   You were here at 12:28 pm
+ Q1: Choose the location type(s)
+                                           Q2: What were you doing in this
+                                                                                                   relevant to you”;
+                                                      place?
+  that best describe this place.
+                                                                                             • Developer-focused purposes:
+                                                                                                 – Profiles: “so that the app can learn your daily patterns,
+                                                                                                   to profile you for market research”;
+                                                                                                 – Revenue needs: “so that it can sell this information
+  You were here at 12:28 pm                 You were here at 12:28 pm
+                                                                                                   and make money”.
+       Choose location type                         Choose Activity
+
+
+
+              (a1)                 (a2)                  (b1)                   (b2)
+                                           Q4: With whom would you be
+                                          comfortable disclosing that you
+                                                                                                   You were here at 12:28 pm
+     Q3: Who is around you?               were at this location and that you
+                                                    were [activity]?
+                                                                                              Q: Would you disclose this [personal
+                                                                                              context] to [app Name] for [purpose]
+
+
+
+  You were here at 12:28 pm                 You were here at 12:28 pm
+
+
+      Choose who’s around                       Choose who’s around
+
+
+
+                                                                               (d2)
+                                                                                                                                                             (a1)
+             (c1)                  (c2)                (d1)
+Figure 1. User study questions designed to gather users’ personal con-
+text in the form of location type (a); activity type (b); social surrounding
+(c); and social sharing attitudes (d)
+
+Measuring users’ privacy preferences                                                                                                                      not
+Questions in segment 2 were designed to measure users’ pri-                                        You were here at 12:28 pm                              not
+vacy preferences. In particular we were interested in test-
+ing familiar apps as well as common purposes that have been
+given as reasons to collect users’ data. In order to measure                                             YES          NO
+their preferences, we asked questions in which three factors                                                                                                (a2)
+                                                                                             (a)
+(personal context, app name and purpose) were randomly and
+evenly selected. Figure 2 shows how the question was pre-                                    Figure 2. User study questions designed to gather users’ willingness (or
+sented to participants and where each value condition would                                  unwillingness) to share their personal context. Each participant had to
+                                                                                             choose YES or NO. Afterwards they had to give a rating of positive (a1)
+appear.                                                                                      or negative (a2) feelings
+Personal context was set either to the user’s current location
+or the type of activity that the user was currently performing                               Randomization of privacy preference questions
+at this location.                                                                            To ensure that all factors were collected in an even man-
+                                                                                             ner during the measure users’ privacy preferences part of the
+App name condition was gathered from the apps used by
+                                                                                             study, we introduced a scheme to randomize the appearance
+each user. Usage of each app was measured in the first week
+                                                                                             of different values for each factor. The privacy preference
+of the experiment. According to the amount of usage (low,                                    section of the questions was randomized between two condi-
+medium, and high), three apps were randomly selected to be                                   tions: the app-specific and the purpose-specific condition.
+used throughout the study. App usage was calculated indi-
+vidually for each user according to their own level of usage.                                When the app-specific condition was chosen, all seven pre-
+Questions were also posed with the app name omitted, for a                                   defined purposes were shown (including purpose string omit-
+total of four questions.                                                                     ted). First, the study app randomly chose a personal context
+
+
+
+
+                                                                                       809
+Managing Personal Privacy                                                                                                  CHI 2015, Crossings, Seoul, Korea
+
+
+- either a location or activity to be used. Then one app name                                  data files to compute app usage patterns for each user and
+was randomly selected from a predefined list of app names                                      used this information as the new content for customizing each
+based on each participant’s individual frequency of use2 , This                                participant’s survey questions. The cloud messaging module
+app name was shown for each of the seven pre-defined pur-                                      sent GCM contents directly to each participant’s phone to up-
+poses, for a total of seven questions. The purposes appeared                                   date their survey questions.
+in a random order from question to question.
+                                                                                               Framework interactions to create personalized surveys
+When the purpose-specific condition was chosen, the study                                      Figure 3 gives an overview of the architecture of the user
+app randomly selected one purpose from the list of seven pur-                                  study framework and shows step-by-step how different ele-
+poses, then showed four choices for app names (including the                                   ments interacted with each other to create a customized sur-
+no app option) for both location and activity context (appear-                                 vey, tailored to each participant’s app usage pattern and up-to-
+ance was randomized between questions) for a total of eight                                    date contextual information about their location and activity:
+questions. The app names appeared in random order from
+question to question.                                                                                    ContextProbe App                          Application Server
+                                                                                                                  (3)                (4)                  (5)
+The reason for randomly selecting location and activity                                           App                     Uploader
+                                                                                                                          Uploader           Data
+                                                                                                                                           Uploader
+within the app-specific question condition was to avoid over-                                   Database                                   Handler              Application
+                                                                                                                   (9)    Message
+                                                                                                                          Uploader                               Database
+whelming the participant with an additional seven questions                                                               Receiver
+                                                                                                        (2)
+within this set. Similarly, we decided to show both location
+                                                                                                                                                                        (6)
+and activity within the purpose-specific condition to present                                                   Survey
+a similar number of questions.                                                                                                                Context Processor               (7)
+                                                                                                  (1)
+During week 1, information about app usage was collected.                                                     Data Collector
+Hence, in week 1 when the purpose-specific condition was
+chosen, the study app would show two questions for disclos-                                                         (1)                       Cloud Messaging
+ing activity and location context, with the app name omitted.                                                 Android System                 (8)
+Table 1 shows that the factors were evenly distributed (please
+note that no app name is larger in to week 1).                                                 Figure 3. Architecture of the user study framework showing the Con-
+                                                                                               textProbe App and the supporting application server, and how different
+                                                                                               elements interact in creating a customized survey.
+Apparatus
+We developed a framework to conduct the study. The frame-                                      The Data Collector module runs as a background service
+work contained two parts: an Android app (ContextProbe)                                        within the ContextProbe app. Every 15 minutes it collects in-
+used to collect sensor data and to prompt participants with                                    formation about users’ locations and continuously listens to
+survey questions, and an application server that communi-                                      system events related to running apps. Every time an app is
+cated with the app, received and computed data, then sent                                      used, sent to the background or switched between, the event
+new survey content to the app.                                                                 is collected (step 1). Every hour the Survey Module queries
+ContextProbe app                                                                               the database to gather users’ most recent location and cap-
+The ContextProbe app has four main modules: 1) data col-                                       tured time. This information is used by the survey module
+lector, 2) survey, 3) uploader, and 4) message receiver. The                                   to create survey questions on a map (step 2). The Data Up-
+data collector module was implemented using a mobile sens-                                     loader module exports the collected data from the database
+ing library called Funf [4] that allowed the app to sched-                                     each hour, including location data, information on running
+ule data collection tasks periodically. The message receiver                                   apps, and users’ answers, and then uploads data to the remote
+used Google Cloud Messaging (GCM) technology to receive                                        server (step 3 and 4).
+pushed notifications from the application server. This allowed                                 On the application server, the Data Handler module aggre-
+for the content of questions to be changed in real-time and tai-                               gates data collected from different users’ smartphones (step
+lored according to participants’ collected data.                                               5). The Context Processor module extracts information re-
+Application server
+                                                                                               lated to each user’s app usage patterns from the collected data
+                                                                                               on running apps on the users’ phones, and identifies candidate
+The application server was developed using Google Apps
+                                                                                               apps based on the frequency that each app is used by the user
+Script3 , which provides integration across multiple web ser-
+                                                                                               (step 6). The Cloud Messaging module fetches information
+vices on the Google Cloud platform. The application server
+                                                                                               about the candidate app names for each user and pushes the
+can run and operate directly on the experimenter’s Google
+                                                                                               app names to users’ phone (step 7 and 8). The Message Re-
+Drive space without a complicated setup process. The data
+                                                                                               ceiver module saves the pushed content, which is used by the
+handler module on the application stored data uploaded from
+                                                                                               Survey Module later to compile new survey questions (step
+participants’ smartphones in a Google Spreadsheet for easy
+                                                                                               9).
+access and data analysis. The context processor read these
+     2
+                                                                                               Procedure
+       The app name was chosen from a list of apps divided according their usage fre-
+quency; this was based on the captured and collected apps during the first week of the
+                                                                                               One hour information session
+study as aforementioned                                                                        Each participant had to attend a one-hour information session
+     3
+       https://developers.google.com/apps-script/                                              prior to the start of the four week study. This session was used
+
+
+
+
+                                                                                         810
+Managing Personal Privacy                                                                   CHI 2015, Crossings, Seoul, Korea
+
+
+to explain how the app worked, to install the app on their               We asked 10-25 tailored questions based on users’ answers
+smartphone, to allow them to sign the consent form and to                throughout the four week period.
+familiarize them with the study requirements and respective
+remuneration.                                                            • Privacy-conscious: Why did you not disclose data at all?
+                                                                           From the apps collected from your phone, [app-name] has
+User Study Requirements
+                                                                           access to [personal data], did you know?
+Each participant had to install the ContextProbe app. Each
+user participating in the study had to answer a minimum of               • Purpose-driven: Why did you not disclose your data to
+10 sets of questions per day. Each set contained two parts: 1)             [app-name] for [purpose]? Why did you disclose your data
+four initial questions, and 2) 7-8 questions depending on how              to [app-name] for [purpose]?
+the questions were randomized. The appearance of the ques-
+tions was randomized between each part for each set. Users               • Trust-based: Why did you not disclose [personal data] to
+needed 2-5 minutes to read/answer each set of questions i.e.               [app-name] when you did disclose it to [app-name]?
+28-70 minutes a day.
+                                                                         • Privacy-indifferent: Why did you disclose your data to all
+The first set was shown at 9:00 am, the last set at 10:00 pm,              apps?
+for a total of 14 sets a day. A notification was used to alert
+participants that a new set of question needed to be answered.           • Location-sensitive: Why do you not disclose your data at
+Participants had up to three hours after the set was first shown           [location] rather than [location]? Do apps or purpose not
+to answer all of the questions. We chose to show a set of                  affect you when you are at this [location]?
+questions for up to three hours, because we wanted to make
+sure participants clearly recollected their context. Partici-            We looked the answers both between each group and individ-
+pants could view the ContextProbe home page to see sets that             ually. The quotes we present in the paper are examples that
+needed to be answered (marked in green), and sets that had               reflect common and interesting responses.
+expired, i.e. were not answered within the allotted 3-hours
+time frame (marked in red). The home page also showed                    RESULTS
+greyed-out buttons indicating the next sets that were not yet
+available to be answered. If participants did not respond to             Participants
+a minimum of ten sets per day, an automatic warning email                We solicited participation in our study using internal mail-
+was sent to them and the researchers, to inform them that                ing lists and CraigsList announcements. Participation in the
+they were not complying with the requirements and that they              study was voluntary and each participant received $120 after
+could be dismissed. If this happened one additional time, the            completing the whole study. 61 participants attended the one
+participants and the researcher would both receive an email              hour information session. Out of these people, three partici-
+dismissing the participant from the study. Participants were             pants did not have an Android device capable of running the
+asked to answer questions as honestly as possible. They were             app and seven participants never started the study. A total of
+notified in the info session that if random clicking was de-             fifty-one people started the study. Fourteen participants were
+tected either during or after the study, they would not be paid.         removed from the study; of these, twelve participants were
+                                                                         asked to leave (5 participants in week one; 4 participants in
+Trustworthiness of the data                                              week two and 3 participants in week 3.). Two participants
+Because participants were asked to tag their locations, we               were removed because their responses fell below the allotted
+stored latitudes and longitudes of these locations and checked           threshold of 10 sets per day. Ten participants were removed
+whether the tag provided by the participant was the same                 because their answers were not consistent and they could not
+for the same location, accounting for GPS inaccuracy with                provide reasonable explanations and motivation for the incon-
+a bounding box. We also checked for consistency in con-                  sistencies. The remaining two participants were asked to stop
+text tags (e.g errands for the activity label together with in a         the study in week one because we could not receive any new
+class for the location label. Consistency was checked when               GPS location data, even though they reported being in dif-
+the same privacy question was given in the same location.                ferent locations. Thirty-seven participants participated in the
+We had a script that automatically checked participants’ an-             entire study. Three participants’ responses were removed be-
+swers. Participants whose responses appeared to be inconsis-             cause due to their type of Android device, information about
+tent (with a lack of reasonable motivation) were removed.                the apps running on their smartphone could not be collected
+                                                                         for the study (they received payment); in addition, one had
+Semi-Structured Personalized Survey                                      problems receiving questions due to a poor Internet connec-
+After analyzing the data for each participant, we enquired               tion around his neighborhood. Thirty-four people success-
+about qualitative motivations and reasons for sharing or not             fully completed the study. Of these, 18 were male (av. age =
+sharing context information. We conducted these conversa-                25) and 16 female (avg. age = 29). Level of educations varied
+tions over email. In the emails we included screenshots of the           from having completed high school (4), two-year college de-
+location, location types, app names and if necessary, type of            gree (7), being an undergraduate student (2), completed four-
+purpose. Semi-structured surveys were conducted after ana-               year college degree (10), completed master degree (4), being
+lyzing the quantitative data. Five different surveys were cre-           a graduate student (3) to advanced graduate work or com-
+ated to accommodate the five different privacy profile groups.           pleted Ph.D (4).
+
+
+
+
+                                                                   811
+Managing Personal Privacy                                                                                             CHI 2015, Crossings, Seoul, Korea
+
+
+Responses                                                                                       work. Our results highlight five distinct patterns of behavior
+Over the period of four weeks we gathered 74,713 total re-                                      with respect to privacy preferences:
+sponses from the 34 participants (Table 1) for four different
+                                                                                                • Privacy-conscious users (3): These users did not tend to
+conditions (Table 2). We collected 4,212 responses for con-
+                                                                                                  share their personal data. They were very conservative
+ditions where no app name and without purpose were dis-
+                                                                                                  about when to share, and they do not share.
+played; 25,452 responses for conditions where app names
+were not displayed, but purposes were displayed (exclud-                                        • Purpose-driven users (15): These users shared their per-
+ing the without purpose condition); 6,352 responses where                                         sonal data according to different purposes. They tended to
+all app condition (excluding no app name) were displayed,                                         share data when there was a benefit to them.
+but without purposes; and 38,697 responses where all app
+names (excluding the no app name condition) and all pur-                                        • Trust-based users (6): These users trusted certain apps
+poses (excluding the without purpose) condition were dis-                                         and, no matter the activity or the purpose, would share the
+played. Questions were evenly distributed for each factor (Ta-                                    data.
+ble 1).
+                                                                                                • Privacy-indifferent users (5): These users shared their
+Table 1. Number of participants’ responses grouped by app frequency
+types (no app name condition is included) for each purpose condition (no                          personal data consciously because they saw no problem or
+purpose condition is included). The total number of responses for each                            harm in doing so.
+and across conditions is also shown.
+                                                                                                • Location-sensitive users (5): These users shared their per-
+ TYPES OF                       No       Least Medium Most     Total
+ PURPOSES                      App       Used    Used  Used responses
+                                                                                                  sonal data when they were not in a particular location.
+ Without Purpose               4,212     2,138  2,069  2,145  10,564                              When they were at a specific location, they tended to never
+ Captures Information          4,234     2,196  2,132  2,198  10,760                              share their location information or the activity they were
+ Testing Needs                 4,181     2,131  2,059  2,135  10,506                              currently undertaking.
+ Improving Experience          4,278     2,184  2,114  2,186  10,762
+ Ads Needs                     4,198     2,110  2,048  2,121  10,477
+                               4,298     2,224  2,154  2,223  10,899
+                                                                                                Usage and Collection effects on sharing preferences
+ Profiles
+ Revenue Needs                 4,263     2,182  2,118  2,182  10,745                            Participants in the study tended to share more (µ = 3.12;
+ Total responses               29,664    15,165 14,694 15,190 74,713                            µrank = 3.04) when there was no information on the purpose
+                                                                                                for data collection or which app was collecting it (combina-
+                                                                                                tion 1) (Table 2). When details were given, such as name of
+Users’ privacy profiles                                                                         the app requesting the information and the purpose for which
+Participants in our study were found to share their personal                                    it would be used, users tended to share the least (µ = 2.71;
+context according to different factors: usage purpose, trust                                    µrank = 1.60; combination 4). When just one of either the
+in the app itself and location type. From Figure 4 (a) & (b)                                    purpose or requesting app was shown (data purpose versus
+we can see that six participants (P44 , P15, P23, P274 , P294 ,                                 data collection), participants tended to share less than when
+P30) shared mostly according to the app that they were using                                    data purpose was specified (µ = 2.86; µrank = 2.50; com-
+(with the exception of never sharing with any app only when                                     bination 3) rather than when the app requesting the data was
+specific purposes were specified). However, the majority of                                     specified (µ = 3.02; µrank = 2.85; combination 2) (Table
+participants (fifteen participants: P3, P5, P6, P10, P11, P13,                                  2).
+P14, P16, P17, P18, P19, P24, P25, P26, P33) shared accord-
+ing to the type of purpose (Figure 4 (b)) displayed in each                                     Table 2. Descriptive statistics and Friedman test for each factor: combi-
+question.                                                                                       nation of absence and/or presence of purpose and app name. The mean
+                                                                                                is calculated using a 5-point Likert-scale (ranging from 5-Will Definitely
+These latter participants did not share their personal infor-                                   share to 1-Definitely NOT share). The Friedman test is significant Chi-
+mation when the purpose specified did not present any con-                                      Square (3, N of Participants = 34) = 25.295, p < .0001. Kendall’s W is
+ceivable gain to them. Of the remaining participants, eight                                     0.248, indicating fairly strong differences among the four combinations.
+demonstrated behavior of either always being willing to share                                            COMBINATIONS            Num.                              Mean
+their data (P1, P2, P21) or being extremely privacy-sensitive                                            APP                       of        Mean     Std. Dev     Rank
+and never sharing (P8, P9, P12, P22, P28). The remaining                                                NAME   PURPOSE         Responses      (µ)        (σ)      (µrank )
+five participants (P7, P20, P31, P32, P34) showed no effect                                      G1       7          7           4,212       3.12       0.61        3.04
+according to the type of purpose or the app; a closer look                                       G2       3          7           6,352       3.02       0.65        2.85
+                                                                                                 G3       7          3          25,452       2.86       0.69        2.50
+at their data showed that they tended not to share their per-
+                                                                                                 G4       3          3          38,697       2.71       0.69        1.60
+sonal information when at particular locations. Among these
+participants, four participants tended not to share when they
+were at home and one participant tended not to share when at                                    The Friedman test shows a statistically significant difference
+                                                                                                in all four groups (Table 2). Post hoc analysis with Wilcoxon
+                                                                                                conducted with a Bonferroni correction with p < 0.0083
+     4
+       These participants did not share their personal information when the purposes            (p = 0.6/6) shows statistical significance to users’ sharing
+displayed within the question did not show a conceivable gain to them. Otherwise they           preferences in G1 vs. G3 (Z=-3.198; p < .001), G1 vs. G4
+based their decision on the app. Even when the purposes displayed within the questions
+were tailored to have a clear and conceivable gain for them, they still would not share         (Z= 3.676; p < .000), G3 vs. G4 (Z = -3.258; p < .001), and
+their personal information with certain apps.                                                   G2 vs. G4 (Z = 3.771; p < .000).
+
+
+
+
+                                                                                          812
+Managing Personal Privacy                                                                             CHI 2015, Crossings, Seoul, Korea
+
+
+
+
+Figure 4. Overview of participants’ responses regarding willingness or unwillingness to share their personal information with apps, in the form of either
+their location or their activities, for six different types of purpose, as well as no purpose.
+
+
+App effect: Does the frequency or the type of app matter?                       Similarly to P4, P27 and P29 also tended not to share with any
+Six participants based their decisions to share or not share                    type of app (including when no app name was shown), when
+their personal information on the app they were using.                          purposes did not show any conceivable gain to them (purpose
+                                                                                2,5,6,7).
+Frequency of use does not affect willingness to share data,
+with some participants choosing to share more with less                         P23 and P30 instead were unwilling to share their personal
+frequently-used apps, rather than the most frequently-used                      data with their mostly frequently used apps. P30’s most fre-
+apps. For these participants, the reasons for not wanting to                    quently used app was a social network app and similarly to
+share depended on the type of app. P4 explained that he was                     P15, the reason behind not wanting to share was to avoid giv-
+afraid that his sensitive information could be used for other                   ing additional personal data on top of the data already col-
+purposes by the app (web browser app):                                          lected and stored by the app. P23 explained concerns that his
+  P4:“I tend to type in a lot of personal stuff via [browser’s                  former employer (bank app developer) would be able to use
+  name] that I don’t want used. That is why I denied its access                 his personal data:
+  to my information.”                                                              P23“I used to work for [Company Name] and I would just not
+While P15 was found to be reluctant in sharing personal in-                        want them to have any of my information.”
+formation with an app (dating app) that had already collected                   Participants did not base their decision to share or not share
+and stored a lot of personal information:                                       with specific apps on the frequency of (and possible need and
+  P15:“I was just getting a little aggravated with the site                     desire for) use, but rather on the app itself.
+  [Name], it already had a ton of my data, so no more!”
+                                                                                We found that participants denied access to their location to
+P4 in addition tended not to share his personal information                     apps which actually requested the location permission on in-
+(with any type of app, including when the app name was not                      stallation. This means that these apps can already collect
+displayed) when purpose 6 (targeted advertising) and purpose                    this data on the user’s location. These participants were not
+8 (revenue needs for company) were shown.                                       aware that this could be happening, underlining the need for
+                                                                                clearer and more specific regulation of data purpose rather
+P27 and P29 tended not to share their personal information                      than data access. Such conflicts are, however, not being ad-
+with their least-used apps, however the reasons for these                       dressed enough today by mobile platforms.
+choices are different. For P27, frequency of use and hence fa-
+miliarity with the app (diet app) was an important factor. P27
+explained that once he has established a relationship with an                   Purpose effect: Does the type of purpose matter?
+app, he becomes more willing to disclose his personal data,                     Data usage and collection matters to users when deciding to
+for certain types of purposes that are beneficial to him:                       share their information (Table 2). As we can see from Table
+  P(27)“[...] I didn’t use the app, I was not able to establish a               3, Figure 5 and Figure 4(b), the type of purpose affects users’
+  relationship with it”                                                         decisions to share or not their personal context.
+While P29 explained not wanting to share based on a distrust                    Participants showed willingness to share their personal con-
+in the app (banking app) itself:                                                text when there was a conceivable gain to them. Participants
+  P29“I feel it’s an extreme invasion of privacy letting my bank                were prompted to share their personal data for purposes of
+  know where I am during the day. My phone is for leisure, for                  testing needs and improving app experiences, their sharing
+  fun [...]. The less the bank knows about me, the better.”                     preferences had a µ = 3.324 and µ = 3.36 respectively (Ta-
+                                                                                ble 3). When the purposes specified were more beneficial for
+                                                                                developers (ie. companies), the willingness of participants to
+
+
+
+
+                                                                         813
+Managing Personal Privacy                                                                                   CHI 2015, Crossings, Seoul, Korea
+
+
+                                                                                      P7“I am not about volunteering information to unknown
+                                                                                      sources, [...] Just because an app is particularly useful doesn’t
+                                                                                      mean I would grant it a blank check to record and sell my per-
+                                                                                      sonal data.”
+                                                                                      P29“I am more sensitive to disclosing data that may have per-
+                                                                                      sonal information that can be intercepted or used without my
+                                                                                      permission.”
+
+
+                                                                                   Effect of context on sharing preferences
+                                                                                   While participants were highly affected by the type of pur-
+                                                                                   pose and the type of apps shown to them, we found five par-
+Figure 5. Box plot of participants’ responses to sharing of their personal         ticipants who displayed differences in their sharing behavior
+context (location and activity) grouped by different types of purpose (in-
+cluding no purpose).                                                               based on their location. In Table 4 we reported individual
+                                                                                   odds ratios representing each participant’s willingness to dis-
+                                                                                   close their location in each of the four popular reported places
+share dropped, with µ = 2.60 (ads needs), µ = 2.66 (gather-                        (home, work, leisure and transport). Three of these partici-
+ing profiles) and µ = 1.96 (revenue need).                                         pants (P20, P31, P34) showed that when people were in lo-
+                                                                                   cations other than home, the odds ratio of disclosing at the
+Table 3. Descriptive statistics and Friedman test regarding willingness            location is 2 times greater than when at home.
+or unwillingness to share, for different types of purposes. Purposes vary
+according to seven predefined purposes. The Friedman test is signifi-
+                                                                                   The remaining two participants (P7, P32) showed the oppo-
+cant Chi-Square (6, N = 34) = 126.8, p < .0001. Kendall’s W is 0.622,              site, ie. when their current location was among (work, trans-
+indicating fairly strong differences among the seven purposes)                     port, or leisure the odds of them not disclosing was 1.2 to 3
+                                                                                   times larger than when at home.
+                                     Mean      Std. Dev    Mean Rank
+      TYPES OF PURPOSES         N     (µ)         (σ)       (µrank )
+      Without Purpose           34   3.06        0.59         4.94                 Table 4. Repeated measured logistic regression with location context
+  1
+      Captures Information      34   2.74        0.71         3.28                 as the predictor variable and participants’ disclosure preferences as a
+      Testing Needs             34   3.34        0.72         5.9                  binary variable (0 = NOT DISCLOSE; 1 = DISCLOSE). The odds ratios
+  2
+      Improving Experience      34   3.37        0.71         6.06                 for each context is displayed. The computation is performed per individual par-
+  3   Ads Needs                 34   2.61        0.88         3.29                 ticipant. The intercept value represents the bias of each participant to respond
+      Profiles                  34   2.66        0.88         3.09                 positively or negatively to disclose their information. The higher the value, the
+  4                                                                                more likely they are to respond (irrespective of context). (***) p < 0.001; (**)
+      Revenue Needs             34   1.97        0.91         1.44
+                                                                                   p < 0.01; (*) p < 0.05; (+) p < 0.1.
+
+When the purpose specified was non-explanatory or non-                              PART. ID      INTERCEPT        Home        Work        Leisure      Transport
+existent, participants’ willingness to share their data dif-                            20        0.46***          0.54***     1.40*       1.34         1.05
+fered (Figure 5), even though these two purposes described                              31        0.51***          0.49***     2.78***     0.66*        1.11
+                                                                                        34        0.22***          0.43***     0.94        0.96         0.98
+the same circumstance [20]. When the purpose was non-
+                                                                                        7         0.66***          0.81+       N/A         0.22***      0.53***
+explanatory and vague, µ = 2.74, while when the purpose                                 32        0.35***          1.04        0.82        0.76         0.62*
+was missing, µ = 3.05. This underlines the fact that partici-
+pants are more willing to share data when they are not aware
+of what their data is used for.                                                    However even among these five participants, purpose was a
+                                                                                   dominant factor affecting their disclosure preferences. When
+The appearance of a vague and non-explanatory purpose                              presented with beneficial purposes or no purpose, participants
+caused participants to disclose less compared with the results                     became more willing to disclose, even when the location was
+when the purpose was missing. Participants might have been                         labeled as more private to them (e.g. less willing to disclose
+alerted by vague purpose strings, indicating an intention to                       home for three participants and other locations for the two
+keep participants’ data for other unknown uses (so that it (the                    remaining ones).
+app) can have your information). P10 and P6 underlined the
+importance of purpose information:                                                 Participants’ qualitative remarks revealed how they consid-
+                                                                                   ered these factors together. P20 noted that the sensitivity of
+   P10“The purpose of the data collection is very important to
+   me. If it is just collecting it to store, I would not be comfortable            disclosed information related to personal context, but also
+   because I wouldn’t know what it is doing with the data”.                        emphasized that purpose was the main factor for disclosing
+                                                                                   his information:
+   P6“[...] whether or not to release my location depended on the
+   other factors. [...] it’s easy to say “I’m enjoying leisure time”                  P(20)“I don’t like having my home location or home activities
+   sure, so are 1 billion other people, but having my location is                     available to any app, [...] while I don’t mind anyone knowing
+   a *lot* more specific, and so I’m less inclined to share that                      if I’m running errands or at work. [...] Purpose of use was
+   data [...] Purpose of use and nature of app are both extremely                     the most important thing - if it was just for the app developers
+   important factors in deciding whether or not to disclose the                       benefit [...] I didn’t want to do it. But if I could get something
+   information.                                                                       out of it [...] I was more willing to do it.”.
+Similarly, P7 and P29 both had concerns about unknown uses                         P7 thought it was fine to disclose his location if it is used
+of their personal data.                                                            appropriately:
+
+
+
+
+                                                                             814
+Managing Personal Privacy                                                                     CHI 2015, Crossings, Seoul, Korea
+
+
+  P7“[...], I would be fine with an app knowing that I am relaxing         tance of specificity when describing purpose of data access,
+  in [coffee shop] or at home if it actually put that information          since a vague purpose can alert users to possible privacy risks
+  to use”.                                                                 and discourage them from sharing.
+This observation shows that while users’ locations and activ-              Developers are able to collect personal data about users, be-
+ities might be helpful in governing the social norms of shar-              cause to date, mobile platforms lack support for fine-grained
+ing information with other people [26], these factors are out-             control over data collection with specified purposes. Our
+weighed by purpose when considering disclosing information                 study suggests that when any explanation, even if vague, is
+to apps.                                                                   provided for the purpose of data collection, people do get
+In Android apps, users grant permission prior to installation,             alerted about privacy concerns and make different decisions
+allowing apps to use personal information for a variety of un-             compared to when no information is displayed.
+known purposes. In this study, we have shown that partici-
+pants based their decisions to share their personal information            Purpose matters: give me a reason to share
+on the different types of information or a combination of fac-             Differently from previous research [34][17][32] which found
+tors: ie. purpose, app and location context. The all-or-nothing            that users’ preferences for disclosing their locations are con-
+decision that the Android OS currently uses could therefore                textual, our study demonstrates that users’ decisions about
+be improved to allow finer-grained control for popular visited             whether to disclose context information are affected not only
+locations.                                                                 by the sensitivity of the disclosed information itself, but also
+                                                                           by the purpose for collecting the data.
+DISCUSSION
+Privacy awareness: vague vs. explicit                                      In our study, users’ contextual information (current location,
+Our study highlighted the importance of showing specific in-               activity and social surrounding) did not have a significant im-
+formation regarding information about data collection (app                 pact (like purpose) on their privacy preferences for disclosing
+name) and data usage (purpose). As seen in Table 2 partic-                 personal information to apps.
+ipants are more willing to share their personal context when               Our results have shown that when control is given to users,
+none of this information is displayed. When the appearance                 they tend to make more specific choices regarding their per-
+of this information is alternated, participants shared less than           ceived benefits. For some users, preferences for sharing can
+when information about data usage (purpose) was displayed.                 be strictly app-specific or location-specific. However, even in
+Presenting a vague and non-explanatory purpose caused par-                 these cases participants were unwilling to share their infor-
+ticipants to disclose less, compared to when a purpose was                 mation for some purposes (beneficial to developers).
+missing. Tan et. al [30] reported that users were more willing             Our findings confirm that participants used the purpose string
+to disclose their personal information when a purpose was                  to separate data access from data collection and find clues
+shown in the permission request. This disparity in results                 to justify whether such data collection is reasonable or not.
+might be due to different approaches we took in probing pri-               As shown in Table 3, the purpose string either increases ac-
+vacy preferences. Tan et. al [30] used an online survey, show-             ceptance of data collection or alerts the user to unfavorable
+ing screenshots of permission requests from real apps with                 privacy risks that can decrease the willingness of users to dis-
+hypothetical question about personal data, whereas our study               close personal information to apps.
+was conducted in the wild with privacy preference questions
+about participants’ real, personal and current contextual in-              We analyzed all 34 participants’ apps and found that many
+formation tailored to specific apps that were really used by               (85%) of the apps that these users denied access to their loca-
+each participant. Subjects in Tan et. al’s study [30] might                tion actually request the location permission on installation,
+not have been familiar with the apps shown in the survey, and              meaning that these apps can collect users’ locations at any
+each subject was given the survey questions once.                          time. This underlines the drawbacks and failings of the cur-
+                                                                           rent practice of allowing any access to users’ personal data
+In our study, answers from each participant were collected                 without being able to specify and restrict the usage. Such
+using repeated measures designed to cover all conditions for               conflicts, however, are not being addressed enough by mobile
+different purposes. The main goal of conducting the study                  platforms and they should be addressed by regulations and
+in the wild with repeated measures was to compare subjects’                legislation aimed at helping users to safeguard and protect
+responses under different conditions, including their physical             their right to privacy.
+context (their locations and activities) and different purpose
+strings presented to them. The aim was to trigger privacy
+                                                                           Experiment Limitations
+concerns that are more subjective and sample responses from
+                                                                           When using experience sampling to probe participants’ pri-
+real life situations.
+                                                                           vacy preferences, we were aware of the natural bias intro-
+One plausible explanation for the impact of showing a non-                 duced by the time-based triggers as discussed in [21]. For
+explanatory purpose is that privacy awareness was increased.               example, home and work were the predominant places for lo-
+Participants were reminded of the trade-offs [12] between the              cation context. Therefore we carefully reported the results
+unpredictable costs (privacy risks) and benefits (functionali-             with appropriate statistical indicators such as odds ratios to
+ties) brought by apps, therefore becoming less willing to dis-             show the effects of location context. Our understanding for
+close personal information. This finding highlights the impor-             user location and activity context depends on self-reported
+
+
+
+
+                                                                     815
+Managing Personal Privacy                                                                                     CHI 2015, Crossings, Seoul, Korea
+
+
+data from participants. It is possible that some errors were                          17. Khalil, A., and Connelly, K. Context-aware telephony: privacy
+introduced when annotating the locations.                                                 preferences and sharing patterns. In Proc. ACM CSCW (2006),
+                                                                                          469–478.
+Our study required the participants to respond to questions                           18. Knijnenburg, B. P., and Kobsa, A. Helping users with information
+fairly frequently (once an hour). It is possible there could be                           disclosure decisions: Potential for adaptation. In Proc. ACM IUI
+a fatigue effect that caused decays in response rate or lesser                            (2013), 407–416.
+quality of data as a result. Due to the monetary incentive                            19. Knijnenburg, B. P., and Kobsa, A. Making decisions about privacy:
+and weekly removal of disqualified subjects, we found only                                information disclosure in context-aware recommender systems. ACM
+a slight decrease in response rate in the final week (5%).                                Transactions on Interactive Intelligent Systems (TiiS) 3, 3 (2013), 20.
+They study was conducted with Android smartphone users                                20. Langer, E. Minding matters. In L. Berkowitz (Ed.), Advances in
+and might not be completely representative for other smart-                               experimental social psychology (Vol. 22). New York, Academic Press.
+                                                                                          (1989).
+phone operating systems.
+                                                                                      21. Lathia, N., Rachuri, K. K., Mascolo, C., and Rentfrow, P. J. Contextual
+Acknowledgments                                                                           dissonance: Design bias in sensor-based experience sampling methods.
+                                                                                          In Proc. of ACM UBICOMP (2013), 183–192.
+Ilaria Liccardi was supported by the European Commission
+                                                                                      22. Liccardi, I., Pato, J., and Weitzner, D. J. Improving Mobile App
+Marie Curie International Outgoing Fellowship grant 2011-                                 selection through Transparency and Better Permission Analysis.
+301567 Social Privacy. Our thanks to Evan W. Patton and our                               Journal of Privacy and Confidentiality: Vol. 5: Iss. 2, Article 1. (2014),
+anonymous reviewers for their help, suggestions and insights.                             1–55.
+                                                                                      23. Liccardi, I., Pato, J., Weitzner, D. J., Abelson, H., and De Roure, D. No
+REFERENCES                                                                                technical understanding required: Helping users make informed
+ 1. Abdesslem, F. B., Parris, I., and Henderson, T. Mobile experience                     choices about access to their personal data. In Proc. ACM Mobiquitous
+    sampling: Reaching the parts of facebook other methods cannot reach.                  (2014), 140–150.
+    In In Privacy and Usability Methods Powwow (2010).
+                                                                                      24. Lin, J., Amini, S., Hong, J. I., Sadeh, N., Lindqvist, J., and Zhang, J.
+ 2. Acquisti, A., and Grossklags, J. Privacy and rationality in individual                Expectation and purpose: understanding users’ mental models of
+    decision making. Security Privacy, IEEE (2005), 26–33.                                mobile app privacy through crowdsourcing. In Proc. of ACM
+ 3. Acquisti, A., and Grossklags, J. When 25 cents is too much: An                        UBICOMP (2012), 501–510.
+    experiment on willingness-to-sell and willingness-to-protect personal             25. Mancini, C., Thomas, K., Rogers, Y., Price, B. A., Jedrzejczyk, L.,
+    information. In WEIS (2007), 12.                                                      Bandara, A. K., Joinson, A. N., and Nuseibeh, B. From spaces to
+ 4. Aharony, N., Pan, W., Ip, C., Khayal, I., and Pentland, A. Social fmri:               places: emerging contexts in mobile privacy. In Proc. ACM UBICOMP
+    Investigating and shaping social mechanisms in the real world.                        (2009), 1–10.
+    Pervasive and Mobile Computing 7, 6 (2011), 643–659.                              26. Nissenbaum, H. Privacy as Contextual Integrity. Washington Law
+ 5. Ahern, S., Eckles, D., Good, N. S., King, S., Naaman, M., and Nair, R.                Review 79 (2004), 119.
+    Over-exposed?: privacy patterns and considerations in online and
+                                                                                      27. Park, Y. J., and Jang, S. M. Understanding privacy knowledge and skill
+    mobile photo sharing. In Proc. ACM CHI (2007), 357–366.
+                                                                                          in mobile communication. Computers in Human Behavior 38 (2014),
+ 6. Balebako, R., Jung, J., Lu, W., Cranor, L. F., and Nguyen, C. “Little                 296 – 303.
+    Brothers Watching You”: Raising Awareness of Data Leaks on
+    Smartphones. In Proc. of ACM SOUPS (2013), 12.                                    28. Shilton, K., and Martin, K. E. Mobile privacy expectations in context.
+                                                                                          In Proc. of Communication, Information and Internet Policy (2013).
+ 7. Bansal, G., Zahedi, F., Gefen, D., et al. The impact of personal
+    dispositions on information sensitivity, privacy concern and trust in             29. Shklovski, I., Mainwaring, S. D., Skúladóttir, H. H., and Borgthorsson,
+    disclosing health information online. Decision Support Systems 49, 2                  H. Leakiness and creepiness in app space: Perceptions of privacy and
+    (2010), 138–150.                                                                      mobile app use. In Proc. ACM CHI (2014), 2347–2356.
+ 8. Cherubini, M., and Oliver, N. A refined experience sampling method to             30. Tan, J., Nguyen, K., Theodorides, M., Negrón-Arroyo, H., Thompson,
+    capture mobile user experience. Proc. of ACM CHI Workshop of Mobile                   C., Egelman, S., and Wagner, D. The effect of developer-specified
+    User Experience Research (2009), 1–6.                                                 explanations for permission requests on smartphone user behavior. In
+                                                                                          Proc. ACM CHI (2014), 91–100.
+ 9. Consolvo, S., Smith, I. E., Matthews, T., LaMarca, A., Tabert, J., and
+    Powledge, P. Location disclosure to social relations: why, when, &                31. Toch, E. Crowdsourcing privacy preferences in context-aware
+    what people want to share. In Proc. ACM CHI (2005), 81–90.                            applications. Personal and Ubiquitous Computing (2014), 129–141.
+10. Enck, W., Gilbert, P., Chun, B.-G., Cox, L. P., Jung, J., McDaniel, P.,           32. Toch, E., Cranshaw, J., Drielsma, P. H., Tsai, J. Y., Kelley, P. G.,
+    and Sheth, A. N. Taintdroid: An information-flow tracking system for                  Springfield, J., Cranor, L., Hong, J., and Sadeh, N. Empirical models of
+    realtime privacy monitoring on smartphones. In Proc. OSDI’10 (2010),                  privacy in location sharing. In Proc. ACM UBICOMP (2010), 129–138.
+    99–106.                                                                           33. Urban, J., Hoofnagle, C., and Li, S. Mobile phones and privacy. In UC
+11. Felt, A. P., Ha, E., Egelman, S., Haney, A., Chin, E., and Wagner, D.                 Berkeley Public Law Research Paper (2012).
+    Android permissions: User attention, comprehension, and behavior. In              34. Venkatanathan, J., Ferreira, D., Benisch, M., Lin, J., Karapanos, E.,
+    Proc. ACM SOUP (2012), 3.                                                             Kostakos, V., Sadeh, N., and Toch, E. Improving users’ consistency
+12. Hann, I.-H., Hui, K.-L., Lee, T., and Png, I. Online information privacy:             when recalling location sharing preferences. In Proc, of INTERACT
+    Measuring the cost-benefit trade-off. Proc. of ICIS (2002), 1.                        (Springer). 2011, 380–387.
+13. Hurwitz, J. User choice, privacy sensitivity, and acceptance of personal          35. White House. Consumer data privacy in a networked world: A
+    information collection. In European Data Protection: Coming of Age,                   framework for protecting privacy and promoting innovation in the
+    S. Gutwirth, R. Leenes, P. de Hert, and Y. Poullet, Eds. Springer                     global digital economy. 15–19.
+    Netherlands, 2013, 295–312.
+                                                                                      36. White House. Big data and privacy: A technological perspective.
+14. Joinson, A. N., Reips, U.-D., Buchanan, T., and Schofield, C. B. P.                   40–41.
+    Privacy, trust, and self-disclosure online. Human–Computer Interaction
+    (2010), 1–24.                                                                     37. World Economic Forum. Unlocking the value of personal data: From
+                                                                                          collection to usage.
+15. Kelley, P. G., Cesca, L., Bresee, J., and Cranor, L. F. Standardizing
+    privacy notices: an online study of the nutrition label approach. In              38. Xie, J., Knijnenburg, B. P., and Jin, H. Location sharing privacy
+    Proc. of ACM CHI (2010), 1573–1582.                                                   preference: Analysis and personalized recommendation. In Proc. IUI
+                                                                                          ’14, IUI ’14 (2014), 189–198.
+16. Kelley, P. G., Cranor, L. F., and Sadeh, N. Privacy as part of the app
+    decision-making process. In Proc. ACM CHI (2013), 3393–3402.
+                                                                                816
+

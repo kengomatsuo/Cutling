@@ -18,8 +18,18 @@ struct MacPickerFillInBar: View {
     let session: FillSession
     @FocusState private var focused: Bool
 
-    var body: some View {
-        HStack(spacing: Style.Circle.gap) {
+    @ViewBuilder
+    private var back: some View {
+        if #available(macOS 26.0, *) {
+            Button { model.fillCancel() } label: {
+                Image(systemName: "chevron.left")
+                    .font(.system(size: Style.Circle.icon, weight: .semibold))
+                    .frame(width: Style.Circle.size - 2 * Style.Circle.glassPad, height: Style.Circle.size - 2 * Style.Circle.glassPad)
+            }
+            .buttonStyle(.glass)
+            .buttonBorderShape(.circle)
+            .accessibilityLabel("Back")
+        } else {
             Button { model.fillCancel() } label: {
                 Image(systemName: "chevron.left")
                     .font(.system(size: Style.Circle.icon, weight: .semibold))
@@ -29,28 +39,51 @@ struct MacPickerFillInBar: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Back")
-            HStack(spacing: Style.Search.gap) {
-                Text(verbatim: session.field.label)
-                    .font(.system(size: Style.Scope.font, weight: .semibold))
-                    .foregroundStyle(Style.Palette.accentText)
-                    .padding(.horizontal, Style.Fill.pillPadX)
-                    .padding(.vertical, 2)
-                    .background(Style.Palette.pill, in: RoundedRectangle(cornerRadius: Style.Fill.pillRadius, style: .continuous))
-                TextField("", text: Binding(get: { session.text }, set: { model.setFillText($0) }))
-                    .textFieldStyle(.plain)
-                    .font(.system(size: Style.Search.font))
-                    .tint(Style.Palette.accent)
-                    .focused($focused)
-                    .accessibilityIdentifier("fillInField")
-                    .accessibilityLabel(session.field.label)
-                Text("\(session.step + 1) of \(session.fields.count)")
-                    .font(.system(size: Style.Trailing.font).monospacedDigit())
-                    .foregroundStyle(Style.Palette.secondary)
-                    .fixedSize()
+        }
+    }
+
+    private var field: some View {
+        HStack(spacing: Style.Search.gap) {
+            Text(verbatim: session.field.label)
+                .font(.system(size: Style.Scope.font, weight: .semibold))
+                .foregroundStyle(Style.Palette.accentText)
+                .padding(.horizontal, Style.Fill.pillPadX)
+                .padding(.vertical, 2)
+                .background(Style.Palette.pill, in: RoundedRectangle(cornerRadius: Style.Fill.pillRadius, style: .continuous))
+            TextField("", text: Binding(get: { session.text }, set: { model.setFillText($0) }))
+                .textFieldStyle(.plain)
+                .font(.system(size: Style.Search.font))
+                .tint(Style.Palette.accent)
+                .focused($focused)
+                .accessibilityIdentifier("fillInField")
+                .accessibilityLabel(session.field.label)
+            Text("\(session.step + 1) of \(session.fields.count)")
+                .font(.system(size: Style.Trailing.font).monospacedDigit())
+                .foregroundStyle(Style.Palette.secondary)
+                .fixedSize()
+        }
+        .padding(.horizontal, Style.Search.padX)
+        .frame(height: Style.Search.h)
+    }
+
+    @Namespace private var glassNamespace
+
+    var body: some View {
+        Group {
+            if #available(macOS 26.0, *) {
+                // The same glass as the list's top bar, so Back and the field morph out of New and the search field.
+                GlassEffectContainer(spacing: Style.Circle.gap) {
+                    HStack(spacing: Style.Circle.gap) {
+                        back.glassEffectID("plus", in: glassNamespace)
+                        field.glassEffect(.regular, in: .capsule).glassEffectID("field", in: glassNamespace)
+                    }
+                }
+            } else {
+                HStack(spacing: Style.Circle.gap) {
+                    back
+                    field.background(Style.Palette.control, in: Capsule())
+                }
             }
-            .padding(.horizontal, Style.Search.padX)
-            .frame(height: Style.Search.h)
-            .background(Style.Palette.control, in: Capsule())
         }
         .padding(.horizontal, Style.Panel.pad)
         .padding(.top, Style.Panel.pad)
