@@ -1,0 +1,21 @@
+/* Cutling in Messages. Written by scripts/messages-strings.py from the app's and keyboard's catalogues. */
+"Images" = "Vaizdai";
+"Text" = "Tekstas";
+"Search cutlings" = "Ieškoti cutlingų";
+"Search" = "Ieškoti";
+"Close" = "Uždaryti";
+"Cancel" = "Atšaukti";
+"Next" = "Toliau";
+"Inserted" = "Įterpta";
+"No Cutlings Yet" = "Cutlingų dar nėra";
+"Text Cutling" = "Teksto Cutlingas";
+"Image Cutling" = "Vaizdo Cutlingas";
+"Image" = "Vaizdas";
+"Pinned" = "Prisegtieji";
+"Open Cutling" = "Atverti Cutling";
+"Insert" = "Įterpti";
+"%@, %lld of %lld" = "%@, %lld iš %lld";
+"All" = "Visi";
+"Create Cutling" = "Sukurti Cutlingą";
+"Open Cutling to load this image" = "Vaizdas įsikels atvėrus Cutling";
+"Couldn’t add this to your message" = "Nepavyko pridėti prie žinutės";

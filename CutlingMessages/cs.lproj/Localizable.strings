@@ -1,0 +1,21 @@
+/* Cutling in Messages. Written by scripts/messages-strings.py from the app's and keyboard's catalogues. */
+"Images" = "Obrázky";
+"Text" = "Text";
+"Search cutlings" = "Hledat cutlingy";
+"Search" = "Hledat";
+"Close" = "Zavřít";
+"Cancel" = "Zrušit";
+"Next" = "Další";
+"Inserted" = "Vloženo";
+"No Cutlings Yet" = "Zatím žádné Cutlingy";
+"Text Cutling" = "Textový Cutling";
+"Image Cutling" = "Obrázkový Cutling";
+"Image" = "Obrázek";
+"Pinned" = "Připnuté";
+"Open Cutling" = "Otevřít Cutling";
+"Insert" = "Vložit text";
+"%@, %lld of %lld" = "%@, %lld z %lld";
+"All" = "Všechny";
+"Create Cutling" = "Vytvořit Cutling";
+"Open Cutling to load this image" = "Otevřete Cutling a obrázek se načte";
+"Couldn’t add this to your message" = "Přidání do zprávy se nezdařilo";

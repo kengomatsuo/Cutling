@@ -1,0 +1,21 @@
+/* Cutling in Messages. Written by scripts/messages-strings.py from the app's and keyboard's catalogues. */
+"Images" = "Imatges";
+"Text" = "Text";
+"Search cutlings" = "Cerca cutlings";
+"Search" = "Cerca";
+"Close" = "Tanca";
+"Cancel" = "Cancel·la";
+"Next" = "Següent";
+"Inserted" = "Inserit";
+"No Cutlings Yet" = "Encara no hi ha cap Cutling";
+"Text Cutling" = "Cutling de text";
+"Image Cutling" = "Cutling d’imatge";
+"Image" = "Imatge";
+"Pinned" = "Fixats";
+"Open Cutling" = "Obre Cutling";
+"Insert" = "Insereix";
+"%@, %lld of %lld" = "%@, %lld de %lld";
+"All" = "Tots";
+"Create Cutling" = "Crea un cutling";
+"Open Cutling to load this image" = "Obre Cutling per carregar aquesta imatge";
+"Couldn’t add this to your message" = "No s’ha pogut afegir al missatge";

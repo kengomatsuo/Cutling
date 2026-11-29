@@ -1,0 +1,21 @@
+/* Cutling in Messages. Written by scripts/messages-strings.py from the app's and keyboard's catalogues. */
+"Images" = "이미지";
+"Text" = "텍스트";
+"Search cutlings" = "컷링 검색";
+"Search" = "검색";
+"Close" = "닫기";
+"Cancel" = "취소";
+"Next" = "다음";
+"Inserted" = "삽입됨";
+"No Cutlings Yet" = "아직 컷링이 없습니다";
+"Text Cutling" = "텍스트 컷링";
+"Image Cutling" = "이미지 컷링";
+"Image" = "이미지";
+"Pinned" = "고정됨";
+"Open Cutling" = "컷링 열기";
+"Insert" = "삽입";
+"%@, %lld of %lld" = "%@, %lld번 빈칸, 총 %lld개";
+"All" = "전체";
+"Create Cutling" = "컷링 만들기";
+"Open Cutling to load this image" = "이미지를 불러오려면 컷링 앱을 여십시오";
+"Couldn’t add this to your message" = "메시지에 추가하지 못했습니다";

@@ -1,0 +1,21 @@
+/* Cutling in Messages. Written by scripts/messages-strings.py from the app's and keyboard's catalogues. */
+"Images" = "Hình ảnh";
+"Text" = "Văn Bản";
+"Search cutlings" = "Tìm cutling";
+"Search" = "Tìm kiếm";
+"Close" = "Đóng";
+"Cancel" = "Hủy";
+"Next" = "Tiếp theo";
+"Inserted" = "Đã Chèn";
+"No Cutlings Yet" = "Chưa có Cutling nào";
+"Text Cutling" = "Cutling văn bản";
+"Image Cutling" = "Cutling hình ảnh";
+"Image" = "Hình Ảnh";
+"Pinned" = "Đã ghim";
+"Open Cutling" = "Mở Cutling";
+"Insert" = "Chèn";
+"%@, %lld of %lld" = "%@, chỗ trống %lld trên %lld";
+"All" = "Tất cả";
+"Create Cutling" = "Tạo cutling";
+"Open Cutling to load this image" = "Mở Cutling để tải ảnh này";
+"Couldn’t add this to your message" = "Không thể thêm vào tin nhắn";

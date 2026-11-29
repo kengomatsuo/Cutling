@@ -1,0 +1,458 @@
+{
+  "ar": {
+    "All": "الكل",
+    "Create Cutling": "إنشاء كاتلينج",
+    "Open Cutling to load this image": "افتح كاتلينج لتحميل هذه الصورة",
+    "Couldn’t add this to your message": "تعذّرت إضافة هذا إلى الرسالة"
+  },
+  "ar-SA": {
+    "All": "الكل",
+    "Create Cutling": "إنشاء كاتلينج",
+    "Open Cutling to load this image": "افتح كاتلينج لتحميل هذه الصورة",
+    "Couldn’t add this to your message": "تعذّرت إضافة هذا إلى الرسالة"
+  },
+  "bg": {
+    "All": "Всички",
+    "Create Cutling": "Създай Кътлинг",
+    "Open Cutling to load this image": "Отворете Кътлинг, за да се зареди",
+    "Couldn’t add this to your message": "Неуспешно добавяне към съобщението"
+  },
+  "bn": {
+    "All": "সব",
+    "Create Cutling": "কাটলিং তৈরি করুন",
+    "Open Cutling to load this image": "এই ছবিটি লোড করতে কাটলিং খুলুন",
+    "Couldn’t add this to your message": "বার্তায় এটি যোগ করা যায়নি"
+  },
+  "bn-BD": {
+    "All": "সব",
+    "Create Cutling": "কাটলিং তৈরি করুন",
+    "Open Cutling to load this image": "এই ছবিটি লোড করতে কাটলিং খুলুন",
+    "Couldn’t add this to your message": "বার্তায় এটি যোগ করা যায়নি"
+  },
+  "ca": {
+    "All": "Tots",
+    "Create Cutling": "Crea un cutling",
+    "Open Cutling to load this image": "Obre Cutling per carregar aquesta imatge",
+    "Couldn’t add this to your message": "No s’ha pogut afegir al missatge"
+  },
+  "cs": {
+    "All": "Všechny",
+    "Create Cutling": "Vytvořit Cutling",
+    "Open Cutling to load this image": "Otevřete Cutling a obrázek se načte",
+    "Couldn’t add this to your message": "Přidání do zprávy se nezdařilo"
+  },
+  "da": {
+    "All": "Alle",
+    "Create Cutling": "Opret en cutling",
+    "Open Cutling to load this image": "Åbn Cutling for at hente billedet",
+    "Couldn’t add this to your message": "Kunne ikke tilføje det til beskeden"
+  },
+  "de": {
+    "All": "Alle",
+    "Create Cutling": "Cutling erstellen",
+    "Open Cutling to load this image": "Öffne Cutling, um das Bild zu laden",
+    "Couldn’t add this to your message": "Hinzufügen zur Nachricht fehlgeschlagen"
+  },
+  "de-DE": {
+    "All": "Alle",
+    "Create Cutling": "Cutling erstellen",
+    "Open Cutling to load this image": "Öffne Cutling, um das Bild zu laden",
+    "Couldn’t add this to your message": "Hinzufügen zur Nachricht fehlgeschlagen"
+  },
+  "el": {
+    "All": "Όλα",
+    "Create Cutling": "Δημιουργία Cutling",
+    "Open Cutling to load this image": "Ανοίξτε το Cutling για να φορτωθεί",
+    "Couldn’t add this to your message": "Δεν ήταν δυνατή η προσθήκη στο μήνυμα"
+  },
+  "en": {
+    "All": "All",
+    "Create Cutling": "Create Cutling",
+    "Open Cutling to load this image": "Open Cutling to load this image",
+    "Couldn’t add this to your message": "Couldn’t add this to your message"
+  },
+  "en-AU": {
+    "All": "All",
+    "Create Cutling": "Create Cutling",
+    "Open Cutling to load this image": "Open Cutling to load this image",
+    "Couldn’t add this to your message": "Couldn’t add this to your message"
+  },
+  "en-CA": {
+    "All": "All",
+    "Create Cutling": "Create Cutling",
+    "Open Cutling to load this image": "Open Cutling to load this image",
+    "Couldn’t add this to your message": "Couldn’t add this to your message"
+  },
+  "en-GB": {
+    "All": "All",
+    "Create Cutling": "Create Cutling",
+    "Open Cutling to load this image": "Open Cutling to load this image",
+    "Couldn’t add this to your message": "Couldn’t add this to your message"
+  },
+  "en-IN": {
+    "All": "All",
+    "Create Cutling": "Create Cutling",
+    "Open Cutling to load this image": "Open Cutling to load this image",
+    "Couldn’t add this to your message": "Couldn’t add this to your message"
+  },
+  "es": {
+    "All": "Todos",
+    "Create Cutling": "Crear un cutling",
+    "Open Cutling to load this image": "Abre Cutling para cargar esta imagen",
+    "Couldn’t add this to your message": "No se pudo añadir al mensaje"
+  },
+  "es-ES": {
+    "All": "Todos",
+    "Create Cutling": "Crear un cutling",
+    "Open Cutling to load this image": "Abre Cutling para cargar esta imagen",
+    "Couldn’t add this to your message": "No se pudo añadir al mensaje"
+  },
+  "es-MX": {
+    "All": "Todos",
+    "Create Cutling": "Crear un cutling",
+    "Open Cutling to load this image": "Abre Cutling para cargar esta imagen",
+    "Couldn’t add this to your message": "No se pudo agregar al mensaje"
+  },
+  "et": {
+    "All": "Kõik",
+    "Create Cutling": "Loo cutling",
+    "Open Cutling to load this image": "Pildi laadimiseks avage Cutling",
+    "Couldn’t add this to your message": "Sõnumisse lisamine ebaõnnestus"
+  },
+  "fa": {
+    "All": "همه",
+    "Create Cutling": "ساختن کاتلینگ",
+    "Open Cutling to load this image": "برای بارگیری این تصویر، کاتلینگ را باز کنید",
+    "Couldn’t add this to your message": "افزودن به پیام ناموفق بود"
+  },
+  "fi": {
+    "All": "Kaikki",
+    "Create Cutling": "Luo cutling",
+    "Open Cutling to load this image": "Lataa kuva avaamalla Cutling",
+    "Couldn’t add this to your message": "Viestiin lisääminen epäonnistui"
+  },
+  "fil": {
+    "All": "Lahat",
+    "Create Cutling": "Gumawa ng cutling",
+    "Open Cutling to load this image": "Buksan ang Cutling para ma-load ito",
+    "Couldn’t add this to your message": "Hindi ito maidagdag sa mensahe"
+  },
+  "fr": {
+    "All": "Tous",
+    "Create Cutling": "Créer un cutling",
+    "Open Cutling to load this image": "Ouvre Cutling pour charger l’image",
+    "Couldn’t add this to your message": "Impossible d’ajouter au message"
+  },
+  "fr-CA": {
+    "All": "Tous",
+    "Create Cutling": "Créer un cutling",
+    "Open Cutling to load this image": "Ouvre Cutling pour charger l’image",
+    "Couldn’t add this to your message": "Impossible d’ajouter au message"
+  },
+  "fr-FR": {
+    "All": "Tous",
+    "Create Cutling": "Créer un cutling",
+    "Open Cutling to load this image": "Ouvre Cutling pour charger l’image",
+    "Couldn’t add this to your message": "Impossible d’ajouter au message"
+  },
+  "gu": {
+    "All": "બધા",
+    "Create Cutling": "કટલિંગ બનાવો",
+    "Open Cutling to load this image": "આ છબી લોડ કરવા કટલિંગ ખોલો",
+    "Couldn’t add this to your message": "સંદેશમાં ઉમેરી શકાયું નહીં"
+  },
+  "gu-IN": {
+    "All": "બધા",
+    "Create Cutling": "કટલિંગ બનાવો",
+    "Open Cutling to load this image": "આ છબી લોડ કરવા કટલિંગ ખોલો",
+    "Couldn’t add this to your message": "સંદેશમાં ઉમેરી શકાયું નહીં"
+  },
+  "he": {
+    "All": "הכל",
+    "Create Cutling": "יצירת קאטלינג",
+    "Open Cutling to load this image": "התמונה תיטען אחרי פתיחת קאטלינג",
+    "Couldn’t add this to your message": "לא ניתן להוסיף את זה להודעה"
+  },
+  "hi": {
+    "All": "सभी",
+    "Create Cutling": "कटलिंग बनाएँ",
+    "Open Cutling to load this image": "यह छवि लोड करने के लिए कटलिंग खोलें",
+    "Couldn’t add this to your message": "संदेश में जोड़ा नहीं जा सका"
+  },
+  "hr": {
+    "All": "Svi",
+    "Create Cutling": "Stvori cutling",
+    "Open Cutling to load this image": "Otvorite Cutling da se slika učita",
+    "Couldn’t add this to your message": "Dodavanje u poruku nije uspjelo"
+  },
+  "hu": {
+    "All": "Összes",
+    "Create Cutling": "Cutling létrehozása",
+    "Open Cutling to load this image": "Nyisd meg a Cutlingot a kép betöltéséhez",
+    "Couldn’t add this to your message": "Nem sikerült hozzáadni az üzenethez"
+  },
+  "id": {
+    "All": "Semua",
+    "Create Cutling": "Buat cutling",
+    "Open Cutling to load this image": "Buka Cutling untuk memuat gambar ini",
+    "Couldn’t add this to your message": "Gagal menambahkan ke pesan"
+  },
+  "it": {
+    "All": "Tutti",
+    "Create Cutling": "Crea un cutling",
+    "Open Cutling to load this image": "Apri Cutling per caricare l’immagine",
+    "Couldn’t add this to your message": "Impossibile aggiungere al messaggio"
+  },
+  "ja": {
+    "All": "すべて",
+    "Create Cutling": "カットリングを作成",
+    "Open Cutling to load this image": "カットリングを開くと画像を読み込みます",
+    "Couldn’t add this to your message": "メッセージに追加できませんでした"
+  },
+  "kn": {
+    "All": "ಎಲ್ಲಾ",
+    "Create Cutling": "ಕಟ್ಲಿಂಗ್ ರಚಿಸಿ",
+    "Open Cutling to load this image": "ಈ ಚಿತ್ರ ಲೋಡ್ ಮಾಡಲು ಕಟ್ಲಿಂಗ್ ತೆರೆಯಿರಿ",
+    "Couldn’t add this to your message": "ಸಂದೇಶಕ್ಕೆ ಸೇರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ"
+  },
+  "kn-IN": {
+    "All": "ಎಲ್ಲಾ",
+    "Create Cutling": "ಕಟ್ಲಿಂಗ್ ರಚಿಸಿ",
+    "Open Cutling to load this image": "ಈ ಚಿತ್ರ ಲೋಡ್ ಮಾಡಲು ಕಟ್ಲಿಂಗ್ ತೆರೆಯಿರಿ",
+    "Couldn’t add this to your message": "ಸಂದೇಶಕ್ಕೆ ಸೇರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ"
+  },
+  "ko": {
+    "All": "전체",
+    "Create Cutling": "컷링 만들기",
+    "Open Cutling to load this image": "이미지를 불러오려면 컷링 앱을 여십시오",
+    "Couldn’t add this to your message": "메시지에 추가하지 못했습니다"
+  },
+  "lt": {
+    "All": "Visi",
+    "Create Cutling": "Sukurti Cutlingą",
+    "Open Cutling to load this image": "Vaizdas įsikels atvėrus Cutling",
+    "Couldn’t add this to your message": "Nepavyko pridėti prie žinutės"
+  },
+  "lv": {
+    "All": "Visi",
+    "Create Cutling": "Izveidot cutlingu",
+    "Open Cutling to load this image": "Atveriet Cutling, lai ielādētu attēlu",
+    "Couldn’t add this to your message": "Neizdevās pievienot ziņai"
+  },
+  "ml": {
+    "All": "എല്ലാം",
+    "Create Cutling": "കട്ട്‌ലിംഗ് സൃഷ്ടിക്കുക",
+    "Open Cutling to load this image": "ഈ ചിത്രം ലോഡ് ചെയ്യാൻ കട്ട്‌ലിംഗ് തുറക്കുക",
+    "Couldn’t add this to your message": "സന്ദേശത്തിൽ ചേർക്കാനായില്ല"
+  },
+  "ml-IN": {
+    "All": "എല്ലാം",
+    "Create Cutling": "കട്ട്‌ലിംഗ് സൃഷ്ടിക്കുക",
+    "Open Cutling to load this image": "ഈ ചിത്രം ലോഡ് ചെയ്യാൻ കട്ട്‌ലിംഗ് തുറക്കുക",
+    "Couldn’t add this to your message": "സന്ദേശത്തിൽ ചേർക്കാനായില്ല"
+  },
+  "mr": {
+    "All": "सर्व",
+    "Create Cutling": "कटलिंग तयार करा",
+    "Open Cutling to load this image": "ही प्रतिमा लोड करण्यासाठी कटलिंग उघडा",
+    "Couldn’t add this to your message": "संदेशात जोडता आले नाही"
+  },
+  "mr-IN": {
+    "All": "सर्व",
+    "Create Cutling": "कटलिंग तयार करा",
+    "Open Cutling to load this image": "ही प्रतिमा लोड करण्यासाठी कटलिंग उघडा",
+    "Couldn’t add this to your message": "संदेशात जोडता आले नाही"
+  },
+  "ms": {
+    "All": "Semua",
+    "Create Cutling": "Buat cutling",
+    "Open Cutling to load this image": "Buka Cutling untuk memuatkan imej ini",
+    "Couldn’t add this to your message": "Gagal menambah pada mesej"
+  },
+  "nb": {
+    "All": "Alle",
+    "Create Cutling": "Opprett en cutling",
+    "Open Cutling to load this image": "Åpne Cutling for å laste inn bildet",
+    "Couldn’t add this to your message": "Kunne ikke legge det til i meldingen"
+  },
+  "nl": {
+    "All": "Alle",
+    "Create Cutling": "Een cutling maken",
+    "Open Cutling to load this image": "Open Cutling om de afbeelding te laden",
+    "Couldn’t add this to your message": "Toevoegen aan bericht is mislukt"
+  },
+  "nl-NL": {
+    "All": "Alle",
+    "Create Cutling": "Een cutling maken",
+    "Open Cutling to load this image": "Open Cutling om de afbeelding te laden",
+    "Couldn’t add this to your message": "Toevoegen aan bericht is mislukt"
+  },
+  "or": {
+    "All": "ସବୁ",
+    "Create Cutling": "କଟ୍‌ଲିଂ ସୃଷ୍ଟି କରନ୍ତୁ",
+    "Open Cutling to load this image": "ଏହି ଛବି ଲୋଡ୍ କରିବାକୁ କଟ୍‌ଲିଂ ଖୋଲନ୍ତୁ",
+    "Couldn’t add this to your message": "ବାର୍ତ୍ତାରେ ଯୋଡ଼ିହେଲା ନାହିଁ"
+  },
+  "or-IN": {
+    "All": "ସବୁ",
+    "Create Cutling": "କଟ୍‌ଲିଂ ସୃଷ୍ଟି କରନ୍ତୁ",
+    "Open Cutling to load this image": "ଏହି ଛବି ଲୋଡ୍ କରିବାକୁ କଟ୍‌ଲିଂ ଖୋଲନ୍ତୁ",
+    "Couldn’t add this to your message": "ବାର୍ତ୍ତାରେ ଯୋଡ଼ିହେଲା ନାହିଁ"
+  },
+  "pa": {
+    "All": "ਸਾਰੇ",
+    "Create Cutling": "ਕਟਲਿੰਗ ਬਣਾਓ",
+    "Open Cutling to load this image": "ਇਹ ਤਸਵੀਰ ਲੋਡ ਕਰਨ ਲਈ ਕਟਲਿੰਗ ਖੋਲ੍ਹੋ",
+    "Couldn’t add this to your message": "ਸੁਨੇਹੇ ਵਿੱਚ ਜੋੜਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ"
+  },
+  "pa-IN": {
+    "All": "ਸਾਰੇ",
+    "Create Cutling": "ਕਟਲਿੰਗ ਬਣਾਓ",
+    "Open Cutling to load this image": "ਇਹ ਤਸਵੀਰ ਲੋਡ ਕਰਨ ਲਈ ਕਟਲਿੰਗ ਖੋਲ੍ਹੋ",
+    "Couldn’t add this to your message": "ਸੁਨੇਹੇ ਵਿੱਚ ਜੋੜਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ"
+  },
+  "pl": {
+    "All": "Wszystkie",
+    "Create Cutling": "Utwórz Cutlinga",
+    "Open Cutling to load this image": "Otwórz Cutling, aby wczytać obraz",
+    "Couldn’t add this to your message": "Nie udało się dodać do wiadomości"
+  },
+  "pt": {
+    "All": "Todos",
+    "Create Cutling": "Criar um cutling",
+    "Open Cutling to load this image": "Abra o Cutling para carregar a imagem",
+    "Couldn’t add this to your message": "Não foi possível adicionar à mensagem"
+  },
+  "pt-BR": {
+    "All": "Todos",
+    "Create Cutling": "Criar um cutling",
+    "Open Cutling to load this image": "Abra o Cutling para carregar a imagem",
+    "Couldn’t add this to your message": "Não foi possível adicionar à mensagem"
+  },
+  "pt-PT": {
+    "All": "Todos",
+    "Create Cutling": "Criar um cutling",
+    "Open Cutling to load this image": "Abra o Cutling para carregar a imagem",
+    "Couldn’t add this to your message": "Não foi possível adicionar à mensagem"
+  },
+  "ro": {
+    "All": "Toate",
+    "Create Cutling": "Creează un cutling",
+    "Open Cutling to load this image": "Deschide Cutling ca să încarci imaginea",
+    "Couldn’t add this to your message": "Nu s-a putut adăuga în mesaj"
+  },
+  "ru": {
+    "All": "Все",
+    "Create Cutling": "Создать Катлинг",
+    "Open Cutling to load this image": "Откройте Катлинг для загрузки",
+    "Couldn’t add this to your message": "Не удалось добавить в сообщение"
+  },
+  "sk": {
+    "All": "Všetky",
+    "Create Cutling": "Vytvoriť Cutling",
+    "Open Cutling to load this image": "Otvorte Cutling a obrázok sa načíta",
+    "Couldn’t add this to your message": "Pridanie do správy zlyhalo"
+  },
+  "sl": {
+    "All": "Vsi",
+    "Create Cutling": "Ustvari cutling",
+    "Open Cutling to load this image": "Odprite Cutling, da se slika naloži",
+    "Couldn’t add this to your message": "Dodajanje v sporočilo ni uspelo"
+  },
+  "sl-SI": {
+    "All": "Vsi",
+    "Create Cutling": "Ustvari cutling",
+    "Open Cutling to load this image": "Odprite Cutling, da se slika naloži",
+    "Couldn’t add this to your message": "Dodajanje v sporočilo ni uspelo"
+  },
+  "sr": {
+    "All": "Сви",
+    "Create Cutling": "Креирај Катлинг",
+    "Open Cutling to load this image": "Отворите Катлинг да учитате слику",
+    "Couldn’t add this to your message": "Додавање у поруку није успело"
+  },
+  "sv": {
+    "All": "Alla",
+    "Create Cutling": "Skapa en cutling",
+    "Open Cutling to load this image": "Öppna Cutling för att läsa in bilden",
+    "Couldn’t add this to your message": "Kunde inte lägga till i meddelandet"
+  },
+  "sw": {
+    "All": "Zote",
+    "Create Cutling": "Tengeneza cutling",
+    "Open Cutling to load this image": "Fungua Cutling ili kupakua picha hii",
+    "Couldn’t add this to your message": "Imeshindwa kuongeza kwenye ujumbe"
+  },
+  "ta": {
+    "All": "அனைத்தும்",
+    "Create Cutling": "கட்லிங்கை உருவாக்கு",
+    "Open Cutling to load this image": "இந்தப் படத்தை ஏற்ற கட்லிங்கைத் திறக்கவும்",
+    "Couldn’t add this to your message": "செய்தியில் சேர்க்க முடியவில்லை"
+  },
+  "ta-IN": {
+    "All": "அனைத்தும்",
+    "Create Cutling": "கட்லிங்கை உருவாக்கு",
+    "Open Cutling to load this image": "இந்தப் படத்தை ஏற்ற கட்லிங்கைத் திறக்கவும்",
+    "Couldn’t add this to your message": "செய்தியில் சேர்க்க முடியவில்லை"
+  },
+  "te": {
+    "All": "అన్నీ",
+    "Create Cutling": "కట్లింగ్‌ను సృష్టించండి",
+    "Open Cutling to load this image": "ఈ చిత్రం లోడ్ కావడానికి కట్లింగ్ తెరవండి",
+    "Couldn’t add this to your message": "సందేశానికి జోడించడం సాధ్యపడలేదు"
+  },
+  "te-IN": {
+    "All": "అన్నీ",
+    "Create Cutling": "కట్లింగ్‌ను సృష్టించండి",
+    "Open Cutling to load this image": "ఈ చిత్రం లోడ్ కావడానికి కట్లింగ్ తెరవండి",
+    "Couldn’t add this to your message": "సందేశానికి జోడించడం సాధ్యపడలేదు"
+  },
+  "th": {
+    "All": "ทั้งหมด",
+    "Create Cutling": "สร้างคัตลิง",
+    "Open Cutling to load this image": "เปิดคัตลิงเพื่อโหลดภาพนี้",
+    "Couldn’t add this to your message": "เพิ่มลงในข้อความไม่ได้"
+  },
+  "tr": {
+    "All": "Tümü",
+    "Create Cutling": "Cutling Oluştur",
+    "Open Cutling to load this image": "Bu görseli yüklemek için Cutling’i açın",
+    "Couldn’t add this to your message": "Mesajınıza eklenemedi"
+  },
+  "uk": {
+    "All": "Усі",
+    "Create Cutling": "Створити Катлінг",
+    "Open Cutling to load this image": "Відкрийте Катлінг для завантаження",
+    "Couldn’t add this to your message": "Не вдалося додати до повідомлення"
+  },
+  "ur": {
+    "All": "تمام",
+    "Create Cutling": "کٹلنگ بنائیں",
+    "Open Cutling to load this image": "یہ تصویر لوڈ کرنے کے لیے کٹلنگ کھولیں",
+    "Couldn’t add this to your message": "پیغام میں شامل نہیں ہو سکا"
+  },
+  "ur-PK": {
+    "All": "تمام",
+    "Create Cutling": "کٹلنگ بنائیں",
+    "Open Cutling to load this image": "یہ تصویر لوڈ کرنے کے لیے کٹلنگ کھولیں",
+    "Couldn’t add this to your message": "پیغام میں شامل نہیں ہو سکا"
+  },
+  "vi": {
+    "All": "Tất cả",
+    "Create Cutling": "Tạo cutling",
+    "Open Cutling to load this image": "Mở Cutling để tải ảnh này",
+    "Couldn’t add this to your message": "Không thể thêm vào tin nhắn"
+  },
+  "zh-Hans": {
+    "All": "全部",
+    "Create Cutling": "创建剪切片段",
+    "Open Cutling to load this image": "打开“剪切片段”以加载此图片",
+    "Couldn’t add this to your message": "无法添加到信息"
+  },
+  "zh-Hant": {
+    "All": "全部",
+    "Create Cutling": "建立剪切片段",
+    "Open Cutling to load this image": "開啟剪切片段 App 以載入此圖片",
+    "Couldn’t add this to your message": "無法加到訊息中"
+  }
+}

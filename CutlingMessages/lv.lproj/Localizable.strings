@@ -1,0 +1,21 @@
+/* Cutling in Messages. Written by scripts/messages-strings.py from the app's and keyboard's catalogues. */
+"Images" = "Attēli";
+"Text" = "Teksts";
+"Search cutlings" = "Meklēt cutlings";
+"Search" = "Meklēt";
+"Close" = "Aizvērt";
+"Cancel" = "Atcelt";
+"Next" = "Tālāk";
+"Inserted" = "Ievietots";
+"No Cutlings Yet" = "Vēl nav neviena Cutling";
+"Text Cutling" = "Teksta Cutling";
+"Image Cutling" = "Attēla Cutling";
+"Image" = "Attēls";
+"Pinned" = "Piespraustie";
+"Open Cutling" = "Atvērt Cutling";
+"Insert" = "Ievietot";
+"%@, %lld of %lld" = "%@, %lld no %lld";
+"All" = "Visi";
+"Create Cutling" = "Izveidot cutlingu";
+"Open Cutling to load this image" = "Atveriet Cutling, lai ielādētu attēlu";
+"Couldn’t add this to your message" = "Neizdevās pievienot ziņai";

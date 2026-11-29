@@ -1,0 +1,21 @@
+/* Cutling in Messages. Written by scripts/messages-strings.py from the app's and keyboard's catalogues. */
+"Images" = "ಚಿತ್ರಗಳು";
+"Text" = "ಪಠ್ಯ";
+"Search cutlings" = "ಕಟ್ಲಿಂಗ್‌ಗಳನ್ನು ಹುಡುಕಿ";
+"Search" = "ಹುಡುಕಿ";
+"Close" = "ಮುಚ್ಚಿ";
+"Cancel" = "ರದ್ದುಮಾಡಿ";
+"Next" = "ಮುಂದೆ";
+"Inserted" = "ಸೇರಿಸಲಾಗಿದೆ";
+"No Cutlings Yet" = "ಇನ್ನೂ ಕಟ್ಲಿಂಗ್‌ಗಳಿಲ್ಲ";
+"Text Cutling" = "ಪಠ್ಯ ಕಟ್ಲಿಂಗ್";
+"Image Cutling" = "ಚಿತ್ರ ಕಟ್ಲಿಂಗ್";
+"Image" = "ಚಿತ್ರ";
+"Pinned" = "ಪಿನ್ ಮಾಡಿದವು";
+"Open Cutling" = "ಕಟ್ಲಿಂಗ್ ತೆರೆಯಿರಿ";
+"Insert" = "ಸೇರಿಸಿ";
+"%@, %lld of %lld" = "%1$@, %3$lldರಲ್ಲಿ %2$lld";
+"All" = "ಎಲ್ಲಾ";
+"Create Cutling" = "ಕಟ್ಲಿಂಗ್ ರಚಿಸಿ";
+"Open Cutling to load this image" = "ಈ ಚಿತ್ರ ಲೋಡ್ ಮಾಡಲು ಕಟ್ಲಿಂಗ್ ತೆರೆಯಿರಿ";
+"Couldn’t add this to your message" = "ಸಂದೇಶಕ್ಕೆ ಸೇರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ";

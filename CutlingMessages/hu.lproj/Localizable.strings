@@ -1,0 +1,21 @@
+/* Cutling in Messages. Written by scripts/messages-strings.py from the app's and keyboard's catalogues. */
+"Images" = "Képek";
+"Text" = "Szöveg";
+"Search cutlings" = "Cutlingok keresése";
+"Search" = "Keresés";
+"Close" = "Bezárás";
+"Cancel" = "Mégse";
+"Next" = "Következő";
+"Inserted" = "Beillesztve";
+"No Cutlings Yet" = "Még nincs Cutling";
+"Text Cutling" = "Szöveges Cutling";
+"Image Cutling" = "Képes Cutling";
+"Image" = "Kép";
+"Pinned" = "Kitűzöttek";
+"Open Cutling" = "Cutling megnyitása";
+"Insert" = "Beszúrás";
+"%@, %lld of %lld" = "%@, %lld. mező, összesen %lld";
+"All" = "Összes";
+"Create Cutling" = "Cutling létrehozása";
+"Open Cutling to load this image" = "Nyisd meg a Cutlingot a kép betöltéséhez";
+"Couldn’t add this to your message" = "Nem sikerült hozzáadni az üzenethez";

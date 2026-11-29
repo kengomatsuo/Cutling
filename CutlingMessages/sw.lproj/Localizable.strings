@@ -1,0 +1,21 @@
+/* Cutling in Messages. Written by scripts/messages-strings.py from the app's and keyboard's catalogues. */
+"Images" = "Picha";
+"Text" = "Maandishi";
+"Search cutlings" = "Tafuta cutling";
+"Search" = "Tafuta";
+"Close" = "Funga";
+"Cancel" = "Ghairi";
+"Next" = "Ifuatayo";
+"Inserted" = "Imeingizwa";
+"No Cutlings Yet" = "Bado hakuna Cutling";
+"Text Cutling" = "Cutling ya maandishi";
+"Image Cutling" = "Cutling ya picha";
+"Image" = "Picha";
+"Pinned" = "Zilizobandikwa";
+"Open Cutling" = "Fungua Cutling";
+"Insert" = "Ingiza";
+"%@, %lld of %lld" = "%@, %lld kati ya %lld";
+"All" = "Zote";
+"Create Cutling" = "Tengeneza cutling";
+"Open Cutling to load this image" = "Fungua Cutling ili kupakua picha hii";
+"Couldn’t add this to your message" = "Imeshindwa kuongeza kwenye ujumbe";

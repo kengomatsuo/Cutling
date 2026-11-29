@@ -10,6 +10,7 @@
 //  Your Keyboard, coming back with the globe key. What the person typed into the app is removed
 //  when the finished text goes in. Screens change at once and keys press with the keyboard's flat
 //  highlight, as Apple's keyboard does (docs/research/fill-ins-press-feedback.md).
+//  The rules (session, sentence trims, values offered) are FillInRules.swift, which the Messages app shares.
 //  Full account: docs/fill-ins.md, flow: docs/fill-ins-flow.md
 //
 //  Copyright (c) 2026 Kenneth Johannes Fang. All rights reserved.

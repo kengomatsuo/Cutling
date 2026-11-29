@@ -1,0 +1,21 @@
+/* Cutling in Messages. Written by scripts/messages-strings.py from the app's and keyboard's catalogues. */
+"Images" = "Εικόνες";
+"Text" = "Κείμενο";
+"Search cutlings" = "Αναζήτηση cutling";
+"Search" = "Αναζήτηση";
+"Close" = "Κλείσιμο";
+"Cancel" = "Ακύρωση";
+"Next" = "Επόμενο";
+"Inserted" = "Εισήχθη";
+"No Cutlings Yet" = "Δεν υπάρχουν Cutling ακόμα";
+"Text Cutling" = "Cutling κειμένου";
+"Image Cutling" = "Cutling εικόνας";
+"Image" = "Εικόνα";
+"Pinned" = "Καρφιτσωμένα";
+"Open Cutling" = "Άνοιγμα Cutling";
+"Insert" = "Εισαγωγή";
+"%@, %lld of %lld" = "%@, %lld από %lld";
+"All" = "Όλα";
+"Create Cutling" = "Δημιουργία Cutling";
+"Open Cutling to load this image" = "Ανοίξτε το Cutling για να φορτωθεί";
+"Couldn’t add this to your message" = "Δεν ήταν δυνατή η προσθήκη στο μήνυμα";

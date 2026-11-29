@@ -1668,7 +1668,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 2.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.matsuokengo.Cutling.CutlingMessages;
+				PRODUCT_BUNDLE_IDENTIFIER = com.matsuokengo.Cutling.CutlingMessagesExtension;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -1705,7 +1705,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 2.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.matsuokengo.Cutling.CutlingMessages;
+				PRODUCT_BUNDLE_IDENTIFIER = com.matsuokengo.Cutling.CutlingMessagesExtension;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;

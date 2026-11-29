@@ -1,0 +1,21 @@
+/* Cutling in Messages. Written by scripts/messages-strings.py from the app's and keyboard's catalogues. */
+"Images" = "Imagini";
+"Text" = "Text";
+"Search cutlings" = "Caută cutling-uri";
+"Search" = "Caută";
+"Close" = "Închide";
+"Cancel" = "Anulează";
+"Next" = "Următorul";
+"Inserted" = "Inserat";
+"No Cutlings Yet" = "Niciun Cutling încă";
+"Text Cutling" = "Cutling text";
+"Image Cutling" = "Cutling imagine";
+"Image" = "Imagine";
+"Pinned" = "Fixate";
+"Open Cutling" = "Deschide Cutling";
+"Insert" = "Inserează";
+"%@, %lld of %lld" = "%@, %lld din %lld";
+"All" = "Toate";
+"Create Cutling" = "Creează un cutling";
+"Open Cutling to load this image" = "Deschide Cutling ca să încarci imaginea";
+"Couldn’t add this to your message" = "Nu s-a putut adăuga în mesaj";

@@ -1,0 +1,21 @@
+/* Cutling in Messages. Written by scripts/messages-strings.py from the app's and keyboard's catalogues. */
+"Images" = "图片";
+"Text" = "文本";
+"Search cutlings" = "搜索剪切片段";
+"Search" = "搜索";
+"Close" = "关闭";
+"Cancel" = "取消";
+"Next" = "下一步";
+"Inserted" = "已插入";
+"No Cutlings Yet" = "暂无剪切片段";
+"Text Cutling" = "文本剪切片段";
+"Image Cutling" = "图片剪切片段";
+"Image" = "图片";
+"Pinned" = "已置顶";
+"Open Cutling" = "打开剪切片段";
+"Insert" = "插入";
+"%@, %lld of %lld" = "%@，第 %lld 项，共 %lld 项";
+"All" = "全部";
+"Create Cutling" = "创建剪切片段";
+"Open Cutling to load this image" = "打开“剪切片段”以加载此图片";
+"Couldn’t add this to your message" = "无法添加到信息";

@@ -1,0 +1,21 @@
+/* Cutling in Messages. Written by scripts/messages-strings.py from the app's and keyboard's catalogues. */
+"Images" = "Slike";
+"Text" = "Tekst";
+"Search cutlings" = "Pretraži cutlinge";
+"Search" = "Traži";
+"Close" = "Zatvori";
+"Cancel" = "Odustani";
+"Next" = "Dalje";
+"Inserted" = "Umetnuto";
+"No Cutlings Yet" = "Još nema Cutlinga";
+"Text Cutling" = "Tekstualni Cutling";
+"Image Cutling" = "Slikovni Cutling";
+"Image" = "Slika";
+"Pinned" = "Prikvačeno";
+"Open Cutling" = "Otvori Cutling";
+"Insert" = "Umetni";
+"%@, %lld of %lld" = "%@, %lld od %lld";
+"All" = "Svi";
+"Create Cutling" = "Stvori cutling";
+"Open Cutling to load this image" = "Otvorite Cutling da se slika učita";
+"Couldn’t add this to your message" = "Dodavanje u poruku nije uspjelo";
