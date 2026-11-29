@@ -128,6 +128,15 @@ enum FrontWindowReader {
         return out
     }
 
+    /// Whether the app's focused element is a password field: a picture of that window is then never taken.
+    nonisolated static func passwordFieldFocused(pid: pid_t) -> Bool {
+        guard AXIsProcessTrusted() else { return false }
+        let root = AXUIElementCreateApplication(pid)
+        AXUIElementSetMessagingTimeout(root, Float(deadline))
+        guard let focused = attribute(root, kAXFocusedUIElementAttribute) else { return false }
+        return isSecure(focused as! AXUIElement)
+    }
+
     private static func isSecure(_ element: AXUIElement) -> Bool {
         (attribute(element, kAXRoleAttribute) as? String) == "AXSecureTextField" || (attribute(element, kAXSubroleAttribute) as? String) == "AXSecureTextField"
     }

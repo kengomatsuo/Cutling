@@ -29,7 +29,7 @@ enum FillInLine: Equatable {
 
     var link: (title: String, action: Link)? {
         switch self {
-        case .off: (String(localized: "Settings…"), .settings)
+        case .off, .from, .fromPicture, .nothingFound: (String(localized: "Settings…"), .settings)
         case .needsAccessibility: (String(localized: "Open System Settings"), .accessibility)
         case .needsRecording: (String(localized: "Open System Settings"), .screenRecording)
         case .reopen: (String(localized: "Reopen"), .reopen)
@@ -58,7 +58,7 @@ enum FillInLine: Equatable {
         case .needsAccessibility: (String(localized: "Needs permission to read windows"), nil)
         case .needsRecording: (String(localized: "Needs permission to see the window"), nil)
         case .reopen: (String(localized: "On after Cutling reopens"), nil)
-        case .warming: (String(localized: "Setting up screenshot reading, about 2 minutes"), nil)
+        case .warming: (String(localized: "Getting Apple’s text reader ready, about 2 minutes"), nil)
         case .reading(let app): (String(localized: "Reading \(app)…"), app)
         }
         var out = AttributedString(words)
@@ -305,6 +305,7 @@ struct MacPickerFillInCard: View {
     let card: FillInCard
     let onNotNow: () -> Void
     let onPrimary: () -> Void
+    let onSettings: () -> Void
 
     private var symbol: String {
         switch card {
@@ -344,28 +345,41 @@ struct MacPickerFillInCard: View {
         switch card {
         #if DIRECT_BUILD
         case .offer:
-            Text("When you open a reply with blanks to fill, Cutling can read the window you were typing in and put in the names, dates and numbers it finds. It is read **on this Mac**. What it reads isn’t saved or sent. You can turn this off in Settings.")
+            Text("When you open a reply with blanks to fill, Cutling reads the words in the window you were typing in, **on this Mac**, and puts in the names, dates and numbers it finds. Nothing it reads is saved or sent. Turn it off any time in Settings, under Fill from Other Windows.")
         case .accessibilityNext:
             Text("macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in the list.")
         #endif
         case .pictureOffer(let app):
-            Text("\(app) doesn’t let other apps read its text. Cutling can take one screenshot of its window when you open a reply with blanks to fill, read the words in it **on this Mac**, and list what it finds. The screenshot isn’t saved or sent. You can turn this off in Settings.")
+            Text("\(app) doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Settings, under Read Windows From a Screenshot.")
         case .storeOffer:
-            Text("When you open a reply with blanks to fill, Cutling can take one screenshot of the window you were typing in, read the words in it **on this Mac**, and list the names, dates and numbers it finds. The screenshot isn’t saved or sent. You can turn this off in Settings.")
+            Text("When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Settings, under Fill from a Screenshot of the Window.")
         case .recordingNext:
-            Text("macOS calls this “Screen & System Audio Recording” and warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. macOS will ask to reopen Cutling, and may ask again each month.")
+            Text("macOS calls this “Screen & System Audio Recording” and warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready.")
         }
     }
 
+    /// The exception each question owes, and the way to the list it names.
     @ViewBuilder private var foot: some View {
         switch card {
         #if DIRECT_BUILD
-        case .offer:
-            Label("Fields marked as passwords are never read.", systemImage: "lock.fill")
+        case .offer: footRow("Fields marked as passwords are never read.")
+        case .pictureOffer: footRow("A window with a password field in focus is never captured, nor is any app on your Never Read list.")
+        #else
+        case .pictureOffer: EmptyView()
         #endif
-        case .pictureOffer, .storeOffer:
-            Label("Apps on your Never Read list are never captured.", systemImage: "lock.fill")
+        case .storeOffer: footRow("Password managers and other apps on your Never Read list are never captured.")
         default: EmptyView()
+        }
+    }
+
+    private func footRow(_ text: LocalizedStringKey) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: Style.Cap.gap) {
+            Label(text, systemImage: "lock.fill").labelStyle(.titleAndIcon)
+            Spacer(minLength: 0)
+            Button("Never Read…", action: onSettings)
+                .buttonStyle(.plain)
+                .foregroundStyle(Style.Palette.accentText)
+                .fixedSize()
         }
     }
 
@@ -386,7 +400,6 @@ struct MacPickerFillInCard: View {
             foot
                 .font(.system(size: Style.Offer.foot))
                 .foregroundStyle(Style.Palette.secondary)
-                .labelStyle(.titleAndIcon)
             HStack(spacing: Style.Offer.buttonGap) {
                 Spacer(minLength: 0)
                 if asksQuestion {
@@ -487,6 +500,10 @@ extension MacPickerModel {
     func readPicture(_ target: FrontTarget) {
         guard let id = fill?.cutling.id else { return }
         guard WindowPictureReader.allowed else { update { $0.line = .needsRecording }; return }
+        #if DIRECT_BUILD
+        // Where Accessibility can see it, a password field with the cursor stops the capture. The sandboxed build cannot tell.
+        if FrontWindowReader.passwordFieldFocused(pid: target.pid) { update { $0.line = nil }; return }
+        #endif
         update { $0.line = WindowPictureReader.warm ? .reading(app: target.name) : .warming }
         Task { @MainActor in
             do {
