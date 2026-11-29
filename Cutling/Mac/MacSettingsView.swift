@@ -9,6 +9,7 @@
 import SwiftUI
 import AppKit
 import TipKit
+import UniformTypeIdentifiers
 
 enum MacSettingsTab: Hashable {
     case general, clipboard, icloud, storage
@@ -295,6 +296,9 @@ private struct ClipboardSettingsPane: View {
     #if DIRECT_BUILD
     @AppStorage(FrontWindowReader.enabledKey) private var suggestFront = false
     #endif
+    @AppStorage(WindowPictureReader.enabledKey) private var suggestPicture = false
+    @State private var neverRead = FillInNeverRead.list
+    @AppStorage(FillInNameModel.enabledKey) private var findNames = true
     @AppStorage("imageSaveBehavior") private var imageSaveBehaviorRaw = ImageSaveService.Behavior.ask.rawValue
     @AppStorage(CutlingPasteboard.alwaysPlainKey, store: UserDefaults(suiteName: "group.com.matsuokengo.Cutling"))
     private var alwaysPastePlainText = false
@@ -333,6 +337,40 @@ private struct ClipboardSettingsPane: View {
         Text("Accessibility lets Cutling paste into the app you were using and, with Suggest from the App in Front on, read that window.")
         #else
         Text("Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer.")
+        #endif
+    }
+
+    private var neverNote: Text? {
+        #if DIRECT_BUILD
+        Text("Fields marked as passwords are never read.")
+        #else
+        nil
+        #endif
+    }
+
+    /// Add App…: pick an app; its bundle ID joins the list.
+    private func addNeverReadApp() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [.application]
+        panel.directoryURL = URL(fileURLWithPath: "/Applications")
+        guard panel.runModal() == .OK, let url = panel.url, let id = Bundle(url: url)?.bundleIdentifier, !neverRead.contains(id) else { return }
+        neverRead.append(id)
+        FillInNeverRead.list = neverRead
+    }
+
+    private var pictureTitle: LocalizedStringKey {
+        #if DIRECT_BUILD
+        "Read Windows That Share No Text"
+        #else
+        "Suggest from a Picture of the Window in Front"
+        #endif
+    }
+
+    private var pictureNote: Text {
+        #if DIRECT_BUILD
+        Text("Takes one picture of that window when you open a fill-in and reads it on this Mac. The picture isn’t saved. Needs Screen & System Audio Recording.")
+        #else
+        Text("Takes one picture of the window in front when you open a fill-in and reads it on this Mac. The picture isn’t saved or sent. Needs Screen & System Audio Recording.")
         #endif
     }
 
@@ -403,7 +441,55 @@ private struct ClipboardSettingsPane: View {
                     }
                 }
             }
+            SettingsCard {
+                SettingsRow(title: pictureTitle, desc: pictureNote) {
+                    Toggle("", isOn: $suggestPicture).labelsHidden().toggleStyle(.switch)
+                }
+                .onChange(of: suggestPicture) { _, on in
+                    // Turning it on here is the yes; macOS's own prompt follows at the first read.
+                    if on { UserDefaults.standard.set(true, forKey: MacPickerModel.pictureAskedKey) }
+                }
+                if suggestPicture && !WindowPictureReader.allowed {
+                    SettingsRow(desc: Text("Needs Screen Recording access")) {
+                        Button("Open System Settings") { WindowPictureReader.openSettings() }
+                            .buttonStyle(MacCapsuleButtonStyle(prominent: true))
+                    }
+                }
+            }
+            #else
+            SettingsCard {
+                SettingsRow(title: pictureTitle, desc: pictureNote) {
+                    Toggle("", isOn: $suggestPicture).labelsHidden().toggleStyle(.switch)
+                }
+                if suggestPicture && !WindowPictureReader.allowed {
+                    SettingsRow(desc: Text("Needs Screen Recording access")) {
+                        Button("Open System Settings") { WindowPictureReader.openSettings() }
+                            .buttonStyle(MacCapsuleButtonStyle(prominent: true))
+                    }
+                }
+            }
             #endif
+
+            if FillInNameModel.available {
+                SettingsCard {
+                    SettingsRow(title: "Find Names with Apple Intelligence", desc: Text("Runs on this Mac. Nothing is sent to Apple or used to train a model.")) {
+                        Toggle("", isOn: $findNames).labelsHidden().toggleStyle(.switch)
+                    }
+                }
+            }
+
+            SettingsCard {
+                SettingsRow(title: "Never Read", desc: neverNote) {
+                    Button("Add App…") { addNeverReadApp() }.buttonStyle(MacCapsuleButtonStyle(prominent: false))
+                }
+                ForEach(neverRead, id: \.self) { bundleID in
+                    SettingsRow(title: LocalizedStringKey(FillInNeverRead.name(bundleID))) {
+                        Button { neverRead.removeAll { $0 == bundleID }; FillInNeverRead.list = neverRead } label: { Image(systemName: "minus.circle") }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel("Remove \(FillInNeverRead.name(bundleID))")
+                    }
+                }
+            }
 
             SettingsCard {
                 SettingsRow(title: "Suggest from Copied Text") {

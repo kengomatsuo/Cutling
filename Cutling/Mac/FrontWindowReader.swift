@@ -13,13 +13,6 @@
 import AppKit
 import ApplicationServices
 
-/// The app that was in front, noted when the shortcut was pressed. Nothing of its window is read until a fill-in opens.
-struct FrontTarget: Equatable, Sendable {
-    let pid: pid_t
-    let bundleID: String
-    let name: String
-}
-
 /// What one window held, split the way the finder wants it.
 struct WindowRead: Sendable {
     var title: String?
@@ -37,13 +30,7 @@ enum FrontWindowReader {
     static let deadline: TimeInterval = 0.3
     static let characterCap = FillInFinder.maxCharacters
 
-    /// Apps that never get read, by bundle ID: the person's list in Settings, and these.
-    static let alwaysNever: Set<String> = ["com.apple.Passwords", "com.1password.1password", "com.apple.keychainaccess", "com.agilebits.onepassword7"]
-    static let neverKey = "fillInNeverRead"
-
-    static func neverRead(_ bundleID: String) -> Bool {
-        alwaysNever.contains(bundleID) || (UserDefaults.standard.stringArray(forKey: neverKey) ?? []).contains(bundleID)
-    }
+    static func neverRead(_ bundleID: String) -> Bool { FillInNeverRead.contains(bundleID) }
 
     /// Reading needs the person's yes (the question card) and Accessibility.
     static let enabledKey = "suggestFromFrontApp"
