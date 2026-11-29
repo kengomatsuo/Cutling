@@ -34,7 +34,7 @@ enum FrontWindowReader {
 
     /// Reading needs the person's yes (the question card) and Accessibility.
     static let enabledKey = "suggestFromFrontApp"
-    static var enabled: Bool { UserDefaults.standard.bool(forKey: enabledKey) }
+    static var enabled: Bool { UserDefaults.standard.bool(forKey: enabledKey) && !FillInManaged.blocked }
 
     /// The SF Symbol the app's row and line wear.
     static func glyph(_ bundleID: String) -> String {

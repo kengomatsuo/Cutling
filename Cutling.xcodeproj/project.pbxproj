@@ -148,6 +148,7 @@
 				FillInValueKind.swift,
 				FillInFinder.swift,
 				FillInSuggestions.swift,
+				FillInShared.swift,
 				RichText.swift,
 			);
 			target = CFA06CA32F45AD10005CD274 /* CutlingKeyboard */;
@@ -201,6 +202,13 @@
 				FillInPills.swift,
 				Placeholders.swift,
 				FillInValueKind.swift,
+				FillIn.swift,
+				FillInEdit.swift,
+				FillInForm.swift,
+				FillInFinder.swift,
+				FillInSuggestions.swift,
+				FillInShared.swift,
+				FillInNameModel.swift,
 				RichText.swift,
 				ExpirationPicker.swift,
 				IconPickerView.swift,

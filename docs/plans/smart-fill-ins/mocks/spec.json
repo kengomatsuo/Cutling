@@ -2,67 +2,239 @@
   "about": "Every value the smart fill-in mocks draw. product.js and product.css read only this file and the Mac picker's own spec (../../mac-picker/mocks/spec.json, merged in by build.mjs as tokens and colours, never copied). check.mjs fails when product.css or product.js holds a size, colour or variable that neither file defines. scene.js and scene.css are scenery (other apps' windows, the phone, the notes on the pictures) and are not checked.",
   "recommended": "A",
   "directions": {
-    "A": { "name": "A · Fills what it is sure of, shows where from, one Return", "note": "One candidate fills the blank. More than one asks. Return pastes when no blank is empty." },
-    "B": { "name": "B · Offers only", "note": "Every value is a row to pick. Nothing is filled until chosen: a Return per blank." },
-    "C": { "name": "C · Fills and pastes at once", "note": "No stop at all: the reply is pasted with what was found, and a banner offers Undo." }
+    "A": {
+      "name": "A · Fills what it is sure of, shows where from, one Return",
+      "note": "One candidate fills the blank. More than one asks. Return pastes when no blank is empty."
+    },
+    "B": {
+      "name": "B · Offers only",
+      "note": "Every value is a row to pick. Nothing is filled until chosen: a Return per blank."
+    },
+    "C": {
+      "name": "C · Fills and pastes at once",
+      "note": "No stop at all: the reply is pasted with what was found, and a banner offers Undo."
+    }
   },
-
   "tokens": {
-    "sug": { "h": 44, "glyph": 24, "glyphIcon": 12, "title": 13, "titleLine": 16, "sub": 11.5, "subLine": 14, "lineGap": 1, "gap": 10, "padX": 8, "radius": 12 },
-    "cap": { "h": 26, "font": 11.5, "icon": 12, "gap": 6, "padX": 16, "top": 4 },
-    "sel": { "radius": 3, "padX": 1 },
-    "offer": { "radius": 14, "pad": 14, "icon": 30, "iconGlyph": 15, "iconRadius": 9, "title": 14, "body": 13, "bodyLine": 18, "foot": 11.5, "gap": 10, "button": 28, "buttonFont": 12.5, "buttonPadX": 14, "buttonGap": 8, "top": 8 },
-    "spin": { "size": 12, "stroke": 1.5 },
-    "hint": { "gap": 14 },
-    "undo": { "h": 44, "radius": 14, "padX": 12, "font": 12.5, "inset": 10 },
-    "set": { "w": 520, "radius": 12, "padX": 14, "rowH": 40, "title": 13, "note": 11.5, "noteLine": 15, "header": 12, "gap": 18, "switchW": 38, "switchH": 22, "knob": 18, "pad": 20, "appIcon": 20, "appRadius": 5 }
+    "sug": {
+      "h": 44,
+      "glyph": 24,
+      "glyphIcon": 12,
+      "title": 13,
+      "titleLine": 16,
+      "sub": 11.5,
+      "subLine": 14,
+      "lineGap": 1,
+      "gap": 10,
+      "padX": 8,
+      "radius": 12
+    },
+    "cap": {
+      "h": 26,
+      "font": 11.5,
+      "icon": 12,
+      "gap": 6,
+      "padX": 16,
+      "top": 4
+    },
+    "sel": {
+      "radius": 3,
+      "padX": 1
+    },
+    "offer": {
+      "radius": 14,
+      "pad": 14,
+      "icon": 30,
+      "iconGlyph": 15,
+      "iconRadius": 9,
+      "title": 14,
+      "body": 13,
+      "bodyLine": 18,
+      "foot": 11.5,
+      "gap": 10,
+      "button": 28,
+      "buttonFont": 12.5,
+      "buttonPadX": 14,
+      "buttonGap": 8,
+      "top": 8
+    },
+    "spin": {
+      "size": 12,
+      "stroke": 1.5
+    },
+    "hint": {
+      "gap": 14
+    },
+    "undo": {
+      "h": 44,
+      "radius": 14,
+      "padX": 12,
+      "font": 12.5,
+      "inset": 10
+    },
+    "set": {
+      "w": 520,
+      "radius": 12,
+      "padX": 14,
+      "rowH": 40,
+      "title": 13,
+      "note": 11.5,
+      "noteLine": 15,
+      "header": 12,
+      "gap": 18,
+      "switchW": 38,
+      "switchH": 22,
+      "knob": 18,
+      "pad": 20,
+      "appIcon": 20,
+      "appRadius": 5
+    }
   },
-
   "kb": {
     "about": "The iPhone keyboard. Sizes are KeyStyle's in CutlingKeyboard/KeyboardViewController.swift (iPhone, portrait); colours and the return key's width were measured from the real capture fastlane/compose/creative/assets/screens/phone/chat.png (1320 px = 440 pt). Nothing here is new except sugIcon and sugGap.",
-    "keyH": 44, "gridH": 180, "spacing": 6, "padX": 6, "radius": 10, "ownKeyH": 52,
-    "buttonText": 16, "buttonIcon": 18, "icon": 13, "smallKeyW": 52, "returnW": 92, "barPadX": 4, "barGap": 6,
-    "underline": 2, "underlineDrop": 3, "valuePadX": 8, "valueGap": 6,
-    "sugIcon": 13, "sugGap": 5,
+    "keyH": 44,
+    "gridH": 180,
+    "spacing": 6,
+    "padX": 6,
+    "radius": 10,
+    "ownKeyH": 52,
+    "buttonText": 16,
+    "buttonIcon": 18,
+    "icon": 13,
+    "smallKeyW": 52,
+    "returnW": 92,
+    "barPadX": 4,
+    "barGap": 6,
+    "underline": 2,
+    "underlineDrop": 3,
+    "valuePadX": 8,
+    "valueGap": 6,
+    "sugIcon": 13,
+    "sugGap": 5,
     "colors": {
-      "light": { "bg": "rgb(223,225,229)", "key": "rgb(253,253,253)", "label": "#000000", "secondary": "rgba(60,60,67,0.6)", "green": "#00BE86", "onGreen": "#FFFFFF" }
+      "light": {
+        "bg": "rgb(223,225,229)",
+        "key": "rgb(253,253,253)",
+        "label": "#000000",
+        "secondary": "rgba(60,60,67,0.6)",
+        "green": "#00BE86",
+        "onGreen": "#FFFFFF"
+      }
     }
   },
-
   "ios": {
     "about": "Sheets inside the iPhone app and its extensions. These are a SwiftUI Form and List with the system's own metrics; the numbers below only make the mock, and the builder uses the system views, not these numbers. Cutling's own values here are tile, chip and the green.",
-    "sheetRadius": 38, "groupRadius": 26, "inset": 16, "rowH": 44, "rowPadX": 16, "title": 17, "body": 17, "sub": 15, "foot": 13, "footLine": 18, "header": 13, "navH": 56, "navButton": 44,
-    "tile": 30, "tileRadius": 8, "tileGlyph": 15,
-    "chipH": 32, "chipFont": 15, "chipPadX": 12, "chipGap": 8, "chipIcon": 13,
-    "pillRadius": 6, "pillPadX": 5,
-    "copyH": 34, "copyFont": 15, "copyPadX": 16,
-    "thumbW": 56, "thumbH": 96, "thumbRadius": 8,
+    "sheetRadius": 38,
+    "groupRadius": 26,
+    "inset": 16,
+    "rowH": 44,
+    "rowPadX": 16,
+    "title": 17,
+    "body": 17,
+    "sub": 15,
+    "foot": 13,
+    "footLine": 18,
+    "header": 13,
+    "navH": 56,
+    "navButton": 44,
+    "tile": 30,
+    "tileRadius": 8,
+    "tileGlyph": 15,
+    "chipH": 32,
+    "chipFont": 15,
+    "chipPadX": 12,
+    "chipGap": 8,
+    "chipIcon": 13,
+    "pillRadius": 6,
+    "pillPadX": 5,
+    "copyH": 34,
+    "copyFont": 15,
+    "copyPadX": 16,
+    "thumbW": 56,
+    "thumbH": 96,
+    "thumbRadius": 8,
     "colors": {
-      "light": { "sheet": "#F2F2F7", "group": "#FFFFFF", "label": "#000000", "secondary": "rgba(60,60,67,0.6)", "tertiary": "rgba(60,60,67,0.3)", "separator": "rgba(60,60,67,0.18)", "fill": "rgba(120,120,128,0.12)", "green": "#00BE86", "greenText": "#007A56", "onGreen": "#04130D", "pill": "rgba(0,190,134,0.18)", "pillIdle": "rgba(120,120,128,0.16)", "blue": "#007AFF" }
+      "light": {
+        "sheet": "#F2F2F7",
+        "group": "#FFFFFF",
+        "label": "#000000",
+        "secondary": "rgba(60,60,67,0.6)",
+        "tertiary": "rgba(60,60,67,0.3)",
+        "separator": "rgba(60,60,67,0.18)",
+        "fill": "rgba(120,120,128,0.12)",
+        "green": "#00BE86",
+        "greenText": "#007A56",
+        "onGreen": "#04130D",
+        "pill": "rgba(0,190,134,0.18)",
+        "pillIdle": "rgba(120,120,128,0.16)",
+        "blue": "#007AFF"
+      }
     }
   },
-
   "colors": {
-    "light": { "fieldSel": "rgba(23,187,138,0.30)", "sugGlyph": "rgba(23,187,138,0.18)", "sugGlyphInk": "#00543B", "offer": "rgba(255,255,255,0.72)", "quietGlyph": "rgba(0,0,0,0.07)", "switchOn": "#17BB8A", "switchOff": "rgba(0,0,0,0.16)", "knob": "#FFFFFF", "setGroup": "rgba(255,255,255,0.72)", "setWindow": "#ECECEE", "warn": "#B25000" },
-    "dark": { "fieldSel": "rgba(23,187,138,0.42)", "sugGlyph": "rgba(23,187,138,0.28)", "sugGlyphInk": "#7CF0CB", "offer": "rgba(255,255,255,0.06)", "quietGlyph": "rgba(255,255,255,0.10)", "switchOn": "#17BB8A", "switchOff": "rgba(255,255,255,0.20)", "knob": "#FFFFFF", "setGroup": "rgba(255,255,255,0.07)", "setWindow": "#262628", "warn": "#FFB340" }
+    "light": {
+      "fieldSel": "rgba(23,187,138,0.30)",
+      "sugGlyph": "rgba(23,187,138,0.18)",
+      "sugGlyphInk": "#00543B",
+      "offer": "rgba(255,255,255,0.72)",
+      "quietGlyph": "rgba(0,0,0,0.07)",
+      "switchOn": "#17BB8A",
+      "switchOff": "rgba(0,0,0,0.16)",
+      "knob": "#FFFFFF",
+      "setGroup": "rgba(255,255,255,0.72)",
+      "setWindow": "#ECECEE",
+      "warn": "#B25000"
+    },
+    "dark": {
+      "fieldSel": "rgba(23,187,138,0.42)",
+      "sugGlyph": "rgba(23,187,138,0.28)",
+      "sugGlyphInk": "#7CF0CB",
+      "offer": "rgba(255,255,255,0.06)",
+      "quietGlyph": "rgba(255,255,255,0.10)",
+      "switchOn": "#17BB8A",
+      "switchOff": "rgba(255,255,255,0.20)",
+      "knob": "#FFFFFF",
+      "setGroup": "rgba(255,255,255,0.07)",
+      "setWindow": "#262628",
+      "warn": "#FFB340"
+    }
   },
-
   "motion": {
-    "arrive": { "ms": 180, "curve": "easeOut", "note": "A suggestion that arrives late fades in as a row; if the field is still empty and untouched it is also written into the field, selected. Nothing already on screen moves." },
-    "prefill": { "ms": 0, "note": "Values found before the fill-in opens are simply there when it opens; no animation calls attention to them." },
-    "caption": { "ms": 150, "curve": "easeInOut", "note": "The source line cross-fades between Reading…, From… and Nothing to suggest. Its height is fixed, so nothing below it moves." },
-    "keyboard": { "note": "The keyboard's own rules: screens change at once, keys press with the flat highlight. A late value key appears with the grid keys' spring (0.4 s, scale from 0.8 and fade); opacity only under Reduce Motion." },
+    "arrive": {
+      "ms": 180,
+      "curve": "easeOut",
+      "note": "A suggestion that arrives late fades in as a row; if the field is still empty and untouched it is also written into the field, selected. Nothing already on screen moves."
+    },
+    "prefill": {
+      "ms": 0,
+      "note": "Values found before the fill-in opens are simply there when it opens; no animation calls attention to them."
+    },
+    "caption": {
+      "ms": 150,
+      "curve": "easeInOut",
+      "note": "The source line cross-fades between Reading…, From… and Nothing to suggest. Its height is fixed, so nothing below it moves."
+    },
+    "keyboard": {
+      "note": "The keyboard's own rules: screens change at once, keys press with the flat highlight. A late value key appears with the grid keys' spring (0.4 s, scale from 0.8 and fade); opacity only under Reduce Motion."
+    },
     "reduceMotion": "Every transition above becomes a 120 ms cross-fade."
   },
-
   "timing": {
     "about": "From the measurements in docs/research/smart-fill-ins (section 13). The reader starts when the shortcut is pressed, before the panel takes focus.",
-    "axDeadlineMs": 300, "axNodeCap": 3000, "textCapChars": 8000,
-    "captureMs": "253 to 327", "ocrWarmMs": "700 to 830", "ocrColdS": "87 to 108, once, in the background when the switch is turned on",
-    "detectorsMs": "under 200", "modelS": "2 to 5 per message", "modelGiveUpS": 8, "modelColdS": 15.8,
-    "sharedKeptMin": 10, "restoreMin": 10, "captureDeadlineS": 2
+    "axDeadlineMs": 300,
+    "axNodeCap": 3000,
+    "textCapChars": 8000,
+    "captureMs": "253 to 327",
+    "ocrWarmMs": "700 to 830",
+    "ocrColdS": "87 to 108, once, in the background when the switch is turned on",
+    "detectorsMs": "under 200",
+    "modelS": "2 to 5 per message",
+    "modelGiveUpS": 8,
+    "modelColdS": 15.8,
+    "sharedKeptMin": 10,
+    "restoreMin": 10,
+    "captureDeadlineS": 2
   },
-
   "rules": {
     "fill": "A blank is filled when exactly one candidate of its kind was found in text the app shared (Accessibility, copied or shared text) and exactly one empty blank wants that kind. Two forms of one person's name (Sari, Sari Wulandari) count as one candidate. Values read from a picture of a window are listed and never filled: a picture also holds the sidebar and the chat list.",
     "ask": "With two or more candidates the blank stays empty and lists them, the likeliest selected.",
@@ -74,25 +246,72 @@
     "remember": "A value that came from a suggestion is not remembered as a recent value. Typed values are, as today.",
     "restore": "A fill-in in progress is saved before a macOS prompt or a relaunch and restored on the next open within 10 minutes."
   },
-
   "kinds": [
-    { "id": "name", "string": "kindName", "icon": "person.fill", "sample": "Sari", "labels": "name, first name, customer, client, recipient, to" },
-    { "id": "phone", "string": "kindPhone", "icon": "phone", "sample": "+62 812 5550 142", "labels": "phone, mobile, number to call, whatsapp" },
-    { "id": "email", "string": "kindEmail", "icon": "at", "sample": "sari@example.com", "labels": "email, e-mail, mail" },
-    { "id": "address", "string": "kindAddress", "icon": "mappin.and.ellipse", "sample": "Jl. Melati 5, Bandung", "labels": "address, street, deliver to, ship to" },
-    { "id": "date", "string": "kindDate", "icon": "calendar", "sample": "Dec 4, 2026", "labels": "date, day, when, deadline, due, delivery date" },
-    { "id": "order", "string": "kindOrder", "icon": "number", "sample": "A-20481", "labels": "order, order number, invoice, ticket, booking, reference, tracking, case" },
-    { "id": "amount", "string": "kindAmount", "icon": "banknote", "sample": "Rp 1.500.000", "labels": "amount, total, price, sum, balance, refund" },
-    { "id": "none", "string": "kindNone", "icon": "minus", "sample": "", "labels": "" }
+    {
+      "id": "name",
+      "string": "kindName",
+      "icon": "person.fill",
+      "sample": "Sari",
+      "labels": "name, first name, customer, client, recipient, to"
+    },
+    {
+      "id": "phone",
+      "string": "kindPhone",
+      "icon": "phone",
+      "sample": "+62 812 5550 142",
+      "labels": "phone, mobile, number to call, whatsapp"
+    },
+    {
+      "id": "email",
+      "string": "kindEmail",
+      "icon": "at",
+      "sample": "sari@example.com",
+      "labels": "email, e-mail, mail"
+    },
+    {
+      "id": "address",
+      "string": "kindAddress",
+      "icon": "mappin.and.ellipse",
+      "sample": "Jl. Melati 5, Bandung",
+      "labels": "address, street, deliver to, ship to"
+    },
+    {
+      "id": "date",
+      "string": "kindDate",
+      "icon": "calendar",
+      "sample": "Dec 4, 2026",
+      "labels": "date, day, when, deadline, due, delivery date"
+    },
+    {
+      "id": "order",
+      "string": "kindOrder",
+      "icon": "number",
+      "sample": "A-20481",
+      "labels": "order, order number, invoice, ticket, booking, reference, tracking, case"
+    },
+    {
+      "id": "amount",
+      "string": "kindAmount",
+      "icon": "banknote",
+      "sample": "Rp 1.500.000",
+      "labels": "amount, total, price, sum, balance, refund"
+    },
+    {
+      "id": "none",
+      "string": "kindNone",
+      "icon": "minus",
+      "sample": "",
+      "labels": ""
+    }
   ],
-
   "stringsV1": {
     "about": "The first version's words for the strings the consent redesign changed, kept only so the before tiles of the v2 pictures can be drawn. Not for the build.",
     "offerBody": "Cutling can read the window you were in when you opened it, and offer the names, dates and numbers it finds. It is read on this Mac. Nothing is kept or sent.",
     "offerFoot": "Password fields are never read.",
     "pictureTitle": "Read %@ from a picture of its window?",
     "pictureBody": "%@ shares no text with other apps. Cutling can take a picture of the window you were in, read the words on this Mac, and delete the picture at once. macOS will ask for Screen Recording.",
-    "allow": "Allow…", "grant": "Grant…",
+    "allow": "Allow…",
+    "grant": "Grant…",
     "needsAccessSuggest": "Suggestions need Accessibility access.",
     "setFrontNote": "When you open the picker, Cutling reads the text of the window you were in and offers the names, dates, numbers and amounts it finds for your blanks. Everything is read on this Mac. Nothing is saved, and nothing leaves it.",
     "setPictureNote": "Takes a picture of that one window, reads the words, then deletes the picture. Needs Screen Recording.",
@@ -104,7 +323,6 @@
     "kbSuggestCopied": "Suggest from Copied Text",
     "keptNote": "Also offered in the Cutling keyboard for the next 10 minutes."
   },
-
   "stringsV2": {
     "about": "Version 2's words for every string version 3 changed or removed, kept only so the before tiles of the v3 pictures, and the earlier pictures, can be drawn. Not for the build.",
     "nothingFound": "Nothing to suggest from %@",
@@ -143,9 +361,8 @@
     "noFitBody": "Cutling found no name, date, number or amount in what you shared.",
     "suggestFoot": "Cutling offers a value of this kind when it finds one in what you are doing."
   },
-
   "strings": {
-    "about": "Version 3, after the owner's cut of text that repeats on every use and a ui-copy audit of every string. The explanation lives once, in the first fill-in's question, and in Settings. The line under the text stays because it carries data. Words that depend on a result of card SF0 are listed in dependsOnSF0.",
+    "about": "Version 4, after the five-persona read-back (user-tests/sf12): plain words for what happens (reply with blanks to fill, the window you were typing in, screenshot), where it is turned off said once on each question, one name for one feature (Fill from Other Windows), and the macOS wording explained. Version 3, after the owner's cut of text that repeats on every use and a ui-copy audit of every string. The explanation lives once, in the first fill-in's question, and in Settings. The line under the text stays because it carries data. Words that depend on a result of card SF0 are listed in dependsOnSF0.",
     "dependsOnSF0": "srNextBody (reopen: item 7; each month: item 8), setLookAuto and setLookAutoNote (item 11), every store* string (item 1)",
     "next": "Next",
     "paste": "Paste",
@@ -170,7 +387,7 @@
     "done": "Done",
     "choices": "Choices",
     "from": "From %@",
-    "fromPicture": "From a picture of %@",
+    "fromPicture": "Read from a screenshot of %@",
     "nothingFound": "Nothing found in %@",
     "reading": "Reading %@…",
     "findingName": "Finding the name…",
@@ -182,37 +399,37 @@
     "srcShared": "Shared text",
     "srcScreenshot": "Screenshot",
     "nextBlank": "Next Blank",
-    "offerTitle": "Fill blanks from the app in front?",
-    "offerBody": "When you open a fill-in, Cutling can read the window you were in and fill the names, dates and numbers it finds. It is read <b>on this Mac</b>. What it reads isn’t saved or sent.",
+    "offerTitle": "Fill this reply from your other window?",
+    "offerBody": "When you open a reply with blanks to fill, Cutling can read the window you were typing in and put in the names, dates and numbers it finds. It is read <b>on this Mac</b>. What it reads isn’t saved or sent. You can turn this off in Settings.",
     "offerFoot": "Fields marked as passwords are never read.",
     "turnOn": "Turn On",
     "notNow": "Not Now",
     "continue": "Continue",
     "axNextTitle": "Next, macOS will ask you",
-    "axNextBody": "It will say Cutling wants to control this computer. Cutling uses that only to read the window in front and to paste. Turn Cutling on in the list.",
-    "pictureTitle": "Read %@ from a picture?",
-    "pictureBody": "%@ shares no text with other apps. Cutling can take one picture of its window when you open a fill-in, read it <b>on this Mac</b>, and list what it finds. The picture isn’t saved or sent.",
-    "pictureFoot": "Apps on your Never Read list are never pictured.",
+    "axNextBody": "macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in the list.",
+    "pictureTitle": "Read %@ from a screenshot?",
+    "pictureBody": "%@ doesn’t let other apps read its text. Cutling can take one screenshot of its window when you open a reply with blanks to fill, read the words in it <b>on this Mac</b>, and list what it finds. The screenshot isn’t saved or sent. You can turn this off in Settings.",
+    "pictureFoot": "Apps on your Never Read list are never captured.",
     "srNextTitle": "Next, macOS will ask you",
-    "srNextBody": "It calls this Screen & System Audio Recording and warns about your whole screen. Cutling takes one picture, of the window you were in, and no sound. macOS will ask to reopen Cutling, and may ask again each month.",
-    "storeTitle": "Fill blanks from the window in front?",
-    "storeBody": "When you open a fill-in, Cutling can take one picture of the window you were in, read it <b>on this Mac</b>, and list the names, dates and numbers it finds. The picture isn’t saved or sent.",
-    "offLine": "Suggestions are off",
+    "srNextBody": "macOS calls this “Screen & System Audio Recording” and warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. macOS will ask to reopen Cutling, and may ask again each month.",
+    "storeTitle": "Fill this reply from your other window?",
+    "storeBody": "When you open a reply with blanks to fill, Cutling can take one screenshot of the window you were typing in, read the words in it <b>on this Mac</b>, and list the names, dates and numbers it finds. The screenshot isn’t saved or sent. You can turn this off in Settings.",
+    "offLine": "Filling from other windows is off",
     "settingsLink": "Settings…",
-    "needsAccess": "Needs Accessibility access",
-    "needsRecording": "Needs Screen Recording access",
+    "needsAccess": "Needs permission to read windows",
+    "needsRecording": "Needs permission to see the window",
     "openSystemSettings": "Open System Settings",
     "reopenLine": "On after Cutling reopens",
     "reopen": "Reopen",
-    "warming": "Getting ready to read pictures, about 2 minutes",
+    "warming": "Setting up screenshot reading, about 2 minutes",
     "setTitle": "Fill-In Suggestions",
-    "setFront": "Suggest from the App in Front",
-    "setFrontNote": "Reads the window you were in when you open a fill-in. Read on this Mac, not saved or sent.",
-    "setPicture": "Read Windows That Share No Text",
-    "setPictureNote": "Takes one picture of that window when you open a fill-in and reads it on this Mac. The picture isn’t saved. Needs Screen & System Audio Recording.",
-    "setStore": "Suggest from a Picture of the Window in Front",
-    "setStoreNote": "Takes one picture of the window in front when you open a fill-in and reads it on this Mac. The picture isn’t saved or sent. Needs Screen & System Audio Recording.",
-    "setCopied": "Suggest from Copied Text",
+    "setFront": "Fill from Other Windows",
+    "setFrontNote": "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent.",
+    "setPicture": "Read Windows From a Screenshot",
+    "setPictureNote": "Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording.",
+    "setStore": "Fill from a Screenshot of the Window",
+    "setStoreNote": "Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording.",
+    "setCopied": "Fill from Copied Text",
     "setModel": "Find Names with Apple Intelligence",
     "setModelNote": "Runs on this Mac. Nothing is sent to Apple or used to train a model.",
     "setModelNotePhone": "Runs on this iPhone. Nothing is sent to Apple or used to train a model.",
@@ -220,7 +437,7 @@
     "setNever": "Never Read",
     "setNeverNote": "Fields marked as passwords are never read.",
     "addApp": "Add App…",
-    "accessFooterDirect": "Accessibility lets Cutling paste into the app you were using and, with Suggest from the App in Front on, read that window.",
+    "accessFooterDirect": "Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window.",
     "setDates": "Suggest Dates",
     "setLookAuto": "Look in Copied Text Automatically",
     "setLookAutoNote": "Off: only when you tap Look in Copied Text. Needs Full Access.",
@@ -236,28 +453,204 @@
     "automatic": "Automatic",
     "found": "Found"
   },
-
   "seed": {
     "about": "One story across every picture: a small shop answering customers. Sunday 29 November 2026, as on the Mac picker's pictures.",
     "cutlings": {
-      "shipped": { "name": "Order shipped", "icon": "shippingbox.fill", "color": "blue",
-        "pieces": [["t", "Hi "], ["b", "Name"], ["t", ", thanks for your message. I’ve checked order "], ["b", "Order number"], ["t", ": it left our warehouse today and should reach you within three days."]],
-        "fields": ["Name", "Order number"] },
-      "move": { "name": "Move delivery", "icon": "calendar", "color": "orange",
-        "pieces": [["t", "Hi "], ["b", "Name"], ["t", ", no problem. We’ve moved your delivery to "], ["b", "Delivery date"], ["t", ". The courier will message you that morning."]],
-        "fields": ["Name", "Delivery date"] },
-      "refund": { "name": "Refund sent", "icon": "banknote.fill", "color": "green",
-        "pieces": [["t", "Hi "], ["b", "Name"], ["t", ", your refund of "], ["b", "Amount"], ["t", " for order "], ["b", "Order number"], ["t", " is on its way."]],
-        "fields": ["Name", "Amount", "Order number"] }
+      "shipped": {
+        "name": "Order shipped",
+        "icon": "shippingbox.fill",
+        "color": "blue",
+        "pieces": [
+          [
+            "t",
+            "Hi "
+          ],
+          [
+            "b",
+            "Name"
+          ],
+          [
+            "t",
+            ", thanks for your message. I’ve checked order "
+          ],
+          [
+            "b",
+            "Order number"
+          ],
+          [
+            "t",
+            ": it left our warehouse today and should reach you within three days."
+          ]
+        ],
+        "fields": [
+          "Name",
+          "Order number"
+        ]
+      },
+      "move": {
+        "name": "Move delivery",
+        "icon": "calendar",
+        "color": "orange",
+        "pieces": [
+          [
+            "t",
+            "Hi "
+          ],
+          [
+            "b",
+            "Name"
+          ],
+          [
+            "t",
+            ", no problem. We’ve moved your delivery to "
+          ],
+          [
+            "b",
+            "Delivery date"
+          ],
+          [
+            "t",
+            ". The courier will message you that morning."
+          ]
+        ],
+        "fields": [
+          "Name",
+          "Delivery date"
+        ]
+      },
+      "refund": {
+        "name": "Refund sent",
+        "icon": "banknote.fill",
+        "color": "green",
+        "pieces": [
+          [
+            "t",
+            "Hi "
+          ],
+          [
+            "b",
+            "Name"
+          ],
+          [
+            "t",
+            ", your refund of "
+          ],
+          [
+            "b",
+            "Amount"
+          ],
+          [
+            "t",
+            " for order "
+          ],
+          [
+            "b",
+            "Order number"
+          ],
+          [
+            "t",
+            " is on its way."
+          ]
+        ],
+        "fields": [
+          "Name",
+          "Amount",
+          "Order number"
+        ]
+      }
     },
-    "recent": { "Name": ["Sarah", "Alex Chen", "Dr. Okafor"], "Order number": ["A-20466", "A-20391"], "Delivery date": ["Nov 27, 2026"], "Amount": [] },
-    "mail": { "app": "Mail", "to": "Sari Wulandari", "address": "sari.wulandari@example.com", "subject": "Re: Where is my order?", "quoteHead": "On Nov 28, 2026, at 4:12 PM, Sari Wulandari wrote:", "quote": ["Hi, I ordered a rice cooker on the 20th and it still hasn’t arrived.", "The order number is A-20481. Could you check where it is?", "Thanks, Sari"], "order": "A-20481", "first": "Sari" },
-    "chat": { "app": "WhatsApp", "name": "Budi Santoso", "first": "Budi", "order": "A-20517", "bubbles": [["in", "Hi, good afternoon"], ["in", "My order A-20517 still hasn’t arrived. Can you check?"], ["out", "Hi! Let me look."]] },
-    "web": { "app": "Safari", "title": "Ticket 4471 · Helpdesk", "name": "Dewi Lestari", "first": "Dewi", "phrase": "next Friday", "message": "Hi, I won’t be home on Wednesday. Could you deliver next Friday instead?", "found": "Dec 4, 2026", "weekday": "Friday" },
-    "dates": { "today": "Nov 29, 2026", "todayDay": "Sunday", "tomorrow": "Nov 30, 2026", "tomorrowDay": "Monday", "week": "Dec 6, 2026", "weekDay": "Sunday" },
-    "notes": { "app": "Notes", "title": "Shop opening hours" },
-    "never": { "app": "Passwords" },
-    "neverList": ["Passwords", "1Password", "Keychain Access"],
-    "phone": { "contact": "Budi Santoso", "time": "9:41", "bubbles": [["in", "Hi, good afternoon"], ["in", "My order A-20517 still hasn’t arrived. Could you send it before Friday, Dec 4?"]] }
+    "recent": {
+      "Name": [
+        "Sarah",
+        "Alex Chen",
+        "Dr. Okafor"
+      ],
+      "Order number": [
+        "A-20466",
+        "A-20391"
+      ],
+      "Delivery date": [
+        "Nov 27, 2026"
+      ],
+      "Amount": []
+    },
+    "mail": {
+      "app": "Mail",
+      "to": "Sari Wulandari",
+      "address": "sari.wulandari@example.com",
+      "subject": "Re: Where is my order?",
+      "quoteHead": "On Nov 28, 2026, at 4:12 PM, Sari Wulandari wrote:",
+      "quote": [
+        "Hi, I ordered a rice cooker on the 20th and it still hasn’t arrived.",
+        "The order number is A-20481. Could you check where it is?",
+        "Thanks, Sari"
+      ],
+      "order": "A-20481",
+      "first": "Sari"
+    },
+    "chat": {
+      "app": "WhatsApp",
+      "name": "Budi Santoso",
+      "first": "Budi",
+      "order": "A-20517",
+      "bubbles": [
+        [
+          "in",
+          "Hi, good afternoon"
+        ],
+        [
+          "in",
+          "My order A-20517 still hasn’t arrived. Can you check?"
+        ],
+        [
+          "out",
+          "Hi! Let me look."
+        ]
+      ]
+    },
+    "web": {
+      "app": "Safari",
+      "title": "Ticket 4471 · Helpdesk",
+      "name": "Dewi Lestari",
+      "first": "Dewi",
+      "phrase": "next Friday",
+      "message": "Hi, I won’t be home on Wednesday. Could you deliver next Friday instead?",
+      "found": "Dec 4, 2026",
+      "weekday": "Friday"
+    },
+    "dates": {
+      "today": "Nov 29, 2026",
+      "todayDay": "Sunday",
+      "tomorrow": "Nov 30, 2026",
+      "tomorrowDay": "Monday",
+      "week": "Dec 6, 2026",
+      "weekDay": "Sunday"
+    },
+    "notes": {
+      "app": "Notes",
+      "title": "Shop opening hours"
+    },
+    "never": {
+      "app": "Passwords"
+    },
+    "neverList": [
+      "Passwords",
+      "1Password",
+      "Keychain Access"
+    ],
+    "phone": {
+      "contact": "Budi Santoso",
+      "time": "9:41",
+      "bubbles": [
+        [
+          "in",
+          "Hi, good afternoon"
+        ],
+        [
+          "in",
+          "My order A-20517 still hasn’t arrived. Could you send it before Friday, Dec 4?"
+        ]
+      ]
+    }
   }
 }
