@@ -746,3 +746,8 @@
 "Pinned" = "ಪಿನ್ ಮಾಡಿದವು";
 "Show Pinned" = "ಪಿನ್ ಮಾಡಿದವನ್ನು ತೋರಿಸಿ";
 "Hide Pinned" = "ಪಿನ್ ಮಾಡಿದವನ್ನು ಮರೆಮಾಡಿ";
+
+/* Mac picker (ASG271): the More button, the armed Clear History, Settings in the More menu. */
+"More" = "ಇನ್ನಷ್ಟು";
+"Clear History?" = "ಇತಿಹಾಸ ತೆರವುಗೊಳಿಸಿ?";
+"Settings…" = "ಸೆಟ್ಟಿಂಗ್‌ಗಳು…";

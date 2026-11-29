@@ -748,3 +748,8 @@
 "Pinned" = "Закреплённые";
 "Show Pinned" = "Показать закреплённые";
 "Hide Pinned" = "Скрыть закреплённые";
+
+/* Mac picker (ASG271): the More button, the armed Clear History, Settings in the More menu. */
+"More" = "Ещё";
+"Clear History?" = "Очистить историю?";
+"Settings…" = "Настройки…";

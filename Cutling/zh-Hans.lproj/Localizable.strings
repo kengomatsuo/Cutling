@@ -748,3 +748,8 @@
 "Pinned" = "已置顶";
 "Show Pinned" = "显示已置顶";
 "Hide Pinned" = "隐藏已置顶";
+
+/* Mac picker (ASG271): the More button, the armed Clear History, Settings in the More menu. */
+"More" = "更多";
+"Clear History?" = "清除剪贴板历史？";
+"Settings…" = "设置…";

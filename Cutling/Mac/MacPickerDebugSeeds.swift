@@ -1,0 +1,64 @@
+//
+//  MacPickerDebugSeeds.swift
+//  Cutling: extra seeds for proof shots of the Mac picker (debug builds, -SNAPSHOT_MODE only).
+//
+//  `-SNAPSHOT_IMAGES` puts two picture cutlings (and a picture in History) first, `-SNAPSHOT_LONG` a long text cutling first,
+//  `-SNAPSHOT_MANY <n>` pads Saved to n cutlings.
+//
+
+#if DEBUG && os(macOS)
+import AppKit
+
+extension CutlingStore {
+    func seedForPickerShots(_ args: [String]) {
+        var first: [Cutling] = []
+        if args.contains("-SNAPSHOT_IMAGES") {
+            for (name, size, art) in [("Signature", NSSize(width: 1200, height: 480), 0), ("Guest Wi-Fi QR", NSSize(width: 800, height: 800), 1)] {
+                let id = UUID()
+                guard let data = Self.pickerShotPNG(size: size, art: art), let file = saveImageData(data, for: id) else { continue }
+                first.append(Cutling(id: id, name: name, value: "", icon: "photo", kind: .image, imageFilename: file,
+                                     createdDate: Date().addingTimeInterval(art == 0 ? -21 * 86_400 : -60 * 86_400)))
+            }
+            if let data = Self.pickerShotPNG(size: NSSize(width: 1440, height: 900), art: 0) {
+                appendHistoryImage(data, sourceFilename: "Screenshot 2026-11-29 at 10.31.07")
+            }
+        }
+        if args.contains("-SNAPSHOT_LONG") {
+            first.append(Cutling(name: "Refund Policy", value: "Thanks for getting in touch. You can return any order within 30 days of delivery for a full refund, as long as it is unused and in its original packaging.\n\nTo start a return, reply to this email with your order number and we will send a prepaid label. Refunds reach your original payment method 5 to 7 business days after the parcel arrives.", icon: "doc.text", color: "brown"))
+        }
+        if !first.isEmpty {
+            cutlings = first.enumerated().map { var c = $0.element; c.sortOrder = -100 + $0.offset; return c } + cutlings
+        }
+        if let at = args.firstIndex(of: "-SNAPSHOT_MANY"), args.indices.contains(at + 1), let n = Int(args[at + 1]) {
+            let base = cutlings
+            var i = 0
+            while cutlings.count < n, !base.isEmpty {
+                var copy = base[i % base.count]
+                copy.id = UUID()
+                copy.sortOrder = cutlings.count
+                cutlings.append(copy)
+                i += 1
+            }
+        }
+    }
+
+    private static func pickerShotPNG(size: NSSize, art: Int) -> Data? {
+        let image = NSImage(size: size, flipped: false) { rect in
+            NSGradient(colors: art == 0 ? [.systemTeal, .systemIndigo] : [.white, .lightGray])?.draw(in: rect, angle: 35)
+            NSColor.black.withAlphaComponent(0.7).setStroke()
+            let path = NSBezierPath()
+            path.lineWidth = 6
+            if art == 0 {
+                path.move(to: NSPoint(x: rect.width * 0.1, y: rect.height * 0.3))
+                path.curve(to: NSPoint(x: rect.width * 0.9, y: rect.height * 0.6), controlPoint1: NSPoint(x: rect.width * 0.4, y: rect.height * 0.9), controlPoint2: NSPoint(x: rect.width * 0.6, y: rect.height * 0.1))
+            } else {
+                for row in 0..<9 { for col in 0..<9 where (row * 7 + col * 3) % 4 < 2 { path.appendRect(NSRect(x: 80 + CGFloat(col) * 70, y: 80 + CGFloat(row) * 70, width: 60, height: 60)) } }
+            }
+            path.stroke()
+            return true
+        }
+        guard let tiff = image.tiffRepresentation, let rep = NSBitmapImageRep(data: tiff) else { return nil }
+        return rep.representation(using: .png, properties: [:])
+    }
+}
+#endif

@@ -748,3 +748,8 @@
 "Pinned" = "ที่ปักหมุด";
 "Show Pinned" = "แสดงที่ปักหมุด";
 "Hide Pinned" = "ซ่อนที่ปักหมุด";
+
+/* Mac picker (ASG271): the More button, the armed Clear History, Settings in the More menu. */
+"More" = "เพิ่มเติม";
+"Clear History?" = "ล้างประวัติไหม";
+"Settings…" = "การตั้งค่า…";

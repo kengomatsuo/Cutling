@@ -748,3 +748,8 @@
 "Pinned" = "পিন করা";
 "Show Pinned" = "পিন করা আইটেম দেখান";
 "Hide Pinned" = "পিন করা আইটেম লুকান";
+
+/* Mac picker (ASG271): the More button, the armed Clear History, Settings in the More menu. */
+"More" = "আরও";
+"Clear History?" = "ইতিহাস পরিষ্কার করুন?";
+"Settings…" = "সেটিংস…";

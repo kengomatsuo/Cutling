@@ -748,3 +748,8 @@
 "Pinned" = "سنجاق‌شده‌ها";
 "Show Pinned" = "نمایش سنجاق‌شده‌ها";
 "Hide Pinned" = "پنهان کردن سنجاق‌شده‌ها";
+
+/* Mac picker (ASG271): the More button, the armed Clear History, Settings in the More menu. */
+"More" = "بیشتر";
+"Clear History?" = "پاک کردن تاریخچه؟";
+"Settings…" = "تنظیمات…";

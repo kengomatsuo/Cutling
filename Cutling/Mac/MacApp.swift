@@ -125,6 +125,12 @@ final class CutlingAppDelegate: NSObject, NSApplicationDelegate {
                 let order = store.cutlings.sorted { $0.sortOrder < $1.sortOrder }
                 store.setPinned(true, for: Set(order.prefix(n).map(\.id)))
             }
+            store.seedForPickerShots(args)
+            // `-SNAPSHOT_EMPTY`: nothing saved and no history, for the picker's empty states.
+            if args.contains("-SNAPSHOT_EMPTY") {
+                store.cutlings = []
+                store.historyCutlings = []
+            }
             if args.contains("-UnlockMacWindow") {
                 Task { @MainActor in
                     try? await Task.sleep(for: .seconds(1))
@@ -135,7 +141,14 @@ final class CutlingAppDelegate: NSObject, NSApplicationDelegate {
                     }
                 }
             }
-            if UserDefaults.standard.string(forKey: "SNAPSHOT_SCREEN") != nil {
+            if UserDefaults.standard.string(forKey: "SNAPSHOT_SCREEN") == "popover" {
+                // The popover's picker (its own model, as under the icon) in a plain window: a click on the status item
+                // cannot be made without the owner's pointer, so the system's popover chrome is not in this shot.
+                Task { @MainActor in
+                    try? await Task.sleep(for: .seconds(1.5))
+                    CutlingPickerController.shared.showPopoverStandIn()
+                }
+            } else if UserDefaults.standard.string(forKey: "SNAPSHOT_SCREEN") != nil {
                 Task { @MainActor in
                     try? await Task.sleep(for: .seconds(1.5))
                     CutlingPickerController.shared.showForSnapshot()
@@ -238,6 +251,7 @@ struct MacApp: App {
     @NSApplicationDelegateAdaptor(CutlingAppDelegate.self) private var appDelegate
     @StateObject private var store = CutlingStore.shared
     @State private var pasteboardMonitor: PasteboardMonitor?
+    @State private var pickerModel = MacPickerModel(surface: .popover)
     @AppStorage("iCloudSyncEnabled") private var iCloudSyncEnabled = false
     @AppStorage("captureClipboardHistory") private var captureClipboardHistory = true
     @AppStorage("hasOnboarded") private var hasOnboarded = false
@@ -282,10 +296,9 @@ struct MacApp: App {
         .commandsRemoved()
 
         MenuBarExtra("Cutling", systemImage: "doc.on.clipboard", isInserted: $showMenuBarIcon) {
-            MacPickerView()
+            MacPickerView(model: pickerModel)
                 .environmentObject(store)
                 .environment(\.macWindowSurface, .popover)
-                .frame(width: 360)
                 .onAppear {
                     // Bootstrap has already run from init's Task, but
                     // we still re-load the store on every popover open

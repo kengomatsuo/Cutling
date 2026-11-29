@@ -748,3 +748,8 @@
 "Pinned" = "ピン留め";
 "Show Pinned" = "ピン留めを表示";
 "Hide Pinned" = "ピン留めを非表示";
+
+/* Mac picker (ASG271): the More button, the armed Clear History, Settings in the More menu. */
+"More" = "その他";
+"Clear History?" = "クリップボード履歴を消去？";
+"Settings…" = "設定…";

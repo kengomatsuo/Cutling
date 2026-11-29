@@ -748,3 +748,8 @@
 "Pinned" = "고정됨";
 "Show Pinned" = "고정된 항목 보기";
 "Hide Pinned" = "고정된 항목 가리기";
+
+/* Mac picker (ASG271): the More button, the armed Clear History, Settings in the More menu. */
+"More" = "더 보기";
+"Clear History?" = "클립보드 기록을 지울까요?";
+"Settings…" = "설정…";
