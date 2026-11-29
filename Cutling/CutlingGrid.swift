@@ -568,7 +568,7 @@ extension CutlingGridController: UICollectionViewDropDelegate {
         }
         if let before {
             snapshot.moveItem(.card(id), beforeItem: .card(before))
-        } else if let last = others.last {
+        } else if let last = group.last(where: { $0 != id }) {
             snapshot.moveItem(.card(id), afterItem: .card(last))
         }
         dataSource.apply(snapshot, animatingDifferences: !(unsafe UIAccessibility.isReduceMotionEnabled))
