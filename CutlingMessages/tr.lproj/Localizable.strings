@@ -1,0 +1,21 @@
+/* Cutling in Messages. Written by scripts/messages-strings.py from the app's and keyboard's catalogues. */
+"Images" = "Görseller";
+"Text" = "Metin";
+"Search cutlings" = "Cutling ara";
+"Search" = "Ara";
+"Close" = "Kapat";
+"Cancel" = "İptal";
+"Next" = "İleri";
+"Inserted" = "Eklendi";
+"No Cutlings Yet" = "Henüz Cutling yok";
+"Text Cutling" = "Metin Cutling’i";
+"Image Cutling" = "Görsel Cutling’i";
+"Image" = "Görsel";
+"Pinned" = "Sabitlenenler";
+"Open Cutling" = "Cutling'i Aç";
+"Insert" = "Ekle";
+"%@, %lld of %lld" = "%@, %lld. alan, toplam %lld";
+"All" = "Tümü";
+"Create Cutling" = "Cutling Oluştur";
+"Open Cutling to load this image" = "Bu görseli yüklemek için Cutling’i açın";
+"Couldn’t add this to your message" = "Mesajınıza eklenemedi";

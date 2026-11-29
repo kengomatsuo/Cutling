@@ -95,5 +95,7 @@
 			<dict/>
 		</dict>
 	</array>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Cutling runs the shortcuts your cutlings name and types what they return.</string>
 </dict>
 </plist>

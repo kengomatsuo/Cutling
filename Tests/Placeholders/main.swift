@@ -202,5 +202,75 @@ for (label, kind) in [("Name", FillInValueKind.name), ("Order number", .order), 
 check("kind: an unrelated label", FillInValueKind.infer(fromLabel: "Greeting line"), nil)
 check("kind: a word inside a word is no match", FillInValueKind.infer(fromLabel: "Update"), nil)
 
+// Programmable cutlings (ASG156): Shortcut results, If / Otherwise / End If, lookup tables.
+let sc = Placeholders(#"USD 1 = {shortcut name="Today's rate"} right now."#)
+check("shortcut: is a field", sc.fields.map(\.key), ["shortcut:today's rate"])
+check("shortcut: label is its name", sc.fields.first?.label, "Today's rate")
+check("shortcut: no value kind", sc.fields.first?.valueKind, nil)
+var rate = ctx; rate.values = ["shortcut:today's rate": "Rp 16.245"]
+check("shortcut: typed", sc.render(rate).text, "USD 1 = Rp 16.245 right now.")
+check("shortcut: listed", sc.shortcuts.count, 1)
+let scIn = Placeholders(#"Status: {shortcut name="Track" input="Order number" fresh="30m"}"#)
+check("shortcut: input becomes a blank first", scIn.fields.map(\.label), ["Order number", "Track"])
+check("shortcut: fresh", scIn.fields[1].shortcut?.fresh, 1800)
+check("shortcut: written back", Placeholders.shortcutText(scIn.fields[1].shortcut!), #"shortcut name="Track" input="Order number" fresh="30m""#)
+check("shortcut: needs a name", Placeholders(#"{shortcut input="x"}"#).hasTokens, false)
+check("shortcut: a blank and a shortcut of one name stay apart", Placeholders(#"{Track} {shortcut name="Track"}"#).fields.count, 2)
+
+let plan = Placeholders(#"Hi {Name}, {#if Plan is "Pro"}your Pro plan includes support.{:else if Plan is "Team"}your team plan is on.{:else}upgrade any time.{/if} Bye"#)
+func with(_ values: [String: String]) -> Placeholders.Context { var c = ctx; c.values = values; return c }
+check("if: subject nobody wrote is a choice", plan.fields.map(\.label), ["Name", "Plan"])
+check("if: its choices", plan.fields[1].options, ["Pro", "Team"])
+check("if: first arm", plan.render(with(["name": "Sari", "plan": "pro"])).text, "Hi Sari, your Pro plan includes support. Bye")
+check("if: else if", plan.render(with(["name": "Sari", "plan": "Team"])).text, "Hi Sari, your team plan is on. Bye")
+check("if: otherwise", plan.render(with(["name": "Sari", "plan": "Basic"])).text, "Hi Sari, upgrade any time. Bye")
+check("if: default is the first choice", plan.render(with(["name": "Sari"])).text, "Hi Sari, your Pro plan includes support. Bye")
+let nested = Placeholders("{Plan: Basic | Pro}{#if Plan is Pro} with {Seats} seats{#if Seats is not empty}!{/if}{/if}.")
+check("if: fields in every arm", nested.fields.map(\.label), ["Plan", "Seats"])
+check("if: live fields skip an arm not typed", nested.liveFields(["plan": "Basic"]).map(\.label), ["Plan"])
+check("if: live fields follow the choice", nested.liveFields(["plan": "Pro"]).map(\.label), ["Plan", "Seats"])
+check("if: nested", nested.render(with(["plan": "Pro", "seats": "5"])).text, "Pro with 5 seats!.")
+check("if: nested empty", nested.render(with(["plan": "Pro", "seats": ""])).text, "Pro with  seats.")
+check("if: chunks follow values", nested.chunks(with(["plan": "Basic"])).count, 2)
+check("if: unclosed is text", Placeholders("{#if A is b}x").render(ctx).text, "{#if A is b}x")
+check("if: stray end is text", Placeholders("x{/if}").render(ctx).text, "x{/if}")
+check("if: stray else is text", Placeholders("x{:else}y").render(ctx).text, "x{:else}y")
+check("if: contains", Placeholders("{Note}{#if Note contains urgent}!{/if}").render(with(["note": "Very URGENT"])).text, "Very URGENT!")
+check("if: is empty", Placeholders("{Name}{#if Name is empty}there{/if}").render(with(["name": ""])).text, "there")
+// ctx is Friday 14:05 UTC
+check("if: day is weekday", render("{#if day is weekend}closed{:else}open{/if}"), "open")
+check("if: day by name", render("{#if day is Friday}TGIF{/if}"), "TGIF")
+check("if: time before", render("{#if time before 12:00}morning{:else if time before 17:00}afternoon{:else}evening{/if}"), "afternoon")
+check("if: day needs no blank", Placeholders("{#if day is weekend}x{/if}").fields.count, 0)
+check("if: written back", Placeholders.conditionText(Placeholders.condition(#"Plan is not "Pro""#)!), #"Plan is not "Pro""#)
+check("if: time written back", Placeholders.conditionText(Placeholders.condition("time after 9:30")!), "time after 9:30")
+check("if: time needs a clock", Placeholders.condition("time is late") == nil, true)
+check("if: a label needs a test", Placeholders.condition("Plan") == nil, true)
+check("if: on a shortcut result", Placeholders(#"{shortcut name="Status"}{#if Status is Delivered} ✓{/if}"#).render(with(["shortcut:status": "Delivered"])).text, "Delivered ✓")
+
+let courier = Placeholders(#"Track it at {#lookup Courier: JNE = jne.co.id/track | J&T = jet.co.id \| track | * = our page}."#)
+check("lookup: subject is a choice of its keys", courier.fields.first?.options, ["JNE", "J&T"])
+check("lookup: picks", courier.render(with(["courier": "jne"])).text, "Track it at jne.co.id/track.")
+check("lookup: escaped bar", courier.render(with(["courier": "J&T"])).text, "Track it at jet.co.id | track.")
+check("lookup: fallback", courier.render(with(["courier": "SiCepat"])).text, "Track it at our page.")
+let typedCourier = Placeholders("{Courier} {#lookup Courier: JNE = a | POS = b}")
+check("lookup: keys become an unwritten blank's choices", typedCourier.fields.first?.options, ["JNE", "POS"])
+check("lookup: round trip", Placeholders.lookup(String(Placeholders.lookupToken(courier.lookupForTest!).dropFirst("#lookup ".count))), courier.lookupForTest)
+let long = "{#lookup Code: " + (1...200).map { "k\($0) = v\($0)" }.joined(separator: " | ") + "}"
+check("lookup: a long table is one token", Placeholders(long).render(with(["code": "k150"])).text, "v150")
+check("marked: an If only counts when marked", Placeholders("{#if A is b}x{/if}", marked: true).hasTokens, false)
+check("marked: an If", Placeholders(Placeholders.marked("#if A is b") + "x" + Placeholders.marked("/if"), marked: true).render(with(["a": "b"])).text, "x")
+// A 1.6 parser reads none of the new tokens as a blank: none of them is a label.
+for body in [#"shortcut name="X""#, "#if A is b", ":else", "/if", "#lookup A: b = c"] {
+    check("old: \(body) is no label", Placeholders.isLabel(body), false)
+}
+
 
 print(fails == 0 ? "ALL PASS" : "\(fails) FAILED"); exit(fails == 0 ? 0 : 1)
+
+extension Placeholders {
+    var lookupForTest: Lookup? {
+        for case .lookup(let lookup) in pieces { return lookup }
+        return nil
+    }
+}

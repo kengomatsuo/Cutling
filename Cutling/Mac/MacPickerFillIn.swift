@@ -72,27 +72,20 @@ struct MacPickerFillInBar: View {
         (NSApp.keyWindow?.firstResponder as? NSTextView)?.selectAll(nil)
     }
 
-    @Namespace private var glassNamespace
+    /// The picker's own toolbar namespace: Back and the field sit in the list's `GlassEffectContainer`, so the search field
+    /// morphs into this field and Back materialises beside it.
+    let glassNamespace: Namespace.ID
 
     var body: some View {
         Group {
             if #available(macOS 26.0, *) {
-                // The same glass as the list's top bar, so Back and the field morph out of New and the search field.
-                GlassEffectContainer(spacing: Style.Circle.gap) {
-                    HStack(spacing: Style.Circle.gap) {
-                        back.glassEffectID("plus", in: glassNamespace)
-                        field.glassEffect(.regular, in: .capsule).glassEffectID("field", in: glassNamespace)
-                    }
-                }
+                back.glassEffectID("back", in: glassNamespace)
+                field.glassEffect(.regular, in: .capsule).glassEffectID("field", in: glassNamespace)
             } else {
-                HStack(spacing: Style.Circle.gap) {
-                    back
-                    field.background(Style.Palette.control, in: Capsule())
-                }
+                back
+                field.background(Style.Palette.control, in: Capsule())
             }
         }
-        .padding(.horizontal, Style.Panel.pad)
-        .padding(.top, Style.Panel.pad)
         // The field keeps focus for the whole form, and again on each blank.
         .onAppear { DispatchQueue.main.async { focused = true; selectSuggested() } }
         .onChange(of: session.step) { _, _ in focused = true; DispatchQueue.main.async { selectSuggested() } }
@@ -155,7 +148,8 @@ struct MacPickerFillInBody: View {
 
     private var chunks: [Chunk] {
         let template = Placeholders(session.cutling.plainValue, marked: true)
-        let context = Placeholders.Context.now(values: nil, clipboard: NSPasteboard.general.string(forType: .string) ?? "")
+        // The engine's chunks: dates and the clipboard read in, each If and lookup decided by the values so far.
+        let context = Placeholders.Context.now(values: session.values, clipboard: NSPasteboard.general.string(forType: .string) ?? "")
         var out: [Chunk] = []
         func words(_ text: String) {
             // Each word keeps the space after it, so lines break where text would.
@@ -166,17 +160,14 @@ struct MacPickerFillInBody: View {
             }
             if !current.isEmpty { out.append(.word(out.count, current)) }
         }
-        for piece in template.pieces {
-            switch piece {
+        for chunk in template.chunks(context) {
+            switch chunk {
             case .text(let run): words(run)
-            case .field(let field, _):
+            case .field(let field):
                 let value = session.values[field.key] ?? ""
                 let state: BlankState = field.key == session.field.key ? .now : (value.isEmpty ? .idle : .done)
                 let shown = value.isEmpty ? field.label : value
                 out.append(.blank(out.count, label: field.label, shown: shown, state: state))
-            case .stamp(let stamp): words(Placeholders.format(stamp, context))
-            case .info(let info): words(Placeholders.value(info, context))
-            case .clipboard: words(context.clipboard ?? "")
             case .cursor: break
             }
         }

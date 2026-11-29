@@ -1,0 +1,7 @@
+{"name": ["pangalan", "buong pangalan", "pangalan ng customer", "kustomer", "mamimili", "tatanggap", "pangalan ng tatanggap", "para kay", "suki"],
+ "phone": ["telepono", "numero ng telepono", "cellphone", "cellphone number", "selpon", "cp", "cp no", "cp number", "mobile number", "contact number", "contact no", "gcash number", "viber"],
+ "email": ["email", "e-mail", "imeyl", "email add", "gmail", "mail"],
+ "address": ["tirahan", "adres", "address ng customer", "tirahan ng customer", "address ng tatanggap", "ihahatid sa", "kalye", "barangay", "brgy"],
+ "date": ["petsa", "araw", "kailan", "takdang petsa", "takdang araw", "petsa ng padala", "petsa ng bayad", "araw ng delivery"],
+ "order": ["numero ng order", "order no", "order number", "numero ng resibo", "resibo no", "numero ng tiket", "numero ng reserbasyon", "booking no", "tracking number", "tracking no", "waybill", "reference no", "ref no", "invoice no"],
+ "amount": ["halaga", "kabuuan", "kabuuang halaga", "presyo", "babayaran", "singil", "sukli", "balanse", "shipping fee", "downpayment", "utang"]}

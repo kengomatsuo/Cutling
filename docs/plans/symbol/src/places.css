@@ -127,3 +127,10 @@ table.meas th { border-top: 0; color: var(--mute); font-weight: 600; font-size: 
 .match { font-size: 14px; margin: 14px 0 0; max-width: 980px; }
 .match b { color: var(--greenDeep); }
 .col > .sub { max-width: 520px; }
+.shot { position: relative; overflow: hidden; border-radius: 8px; line-height: 0; }
+.shot img { display: block; max-width: none; image-rendering: pixelated; }
+table.meas tr.ours td { font-weight: 600; color: var(--greenDeep); }
+code { font: 12px/1 ui-monospace, Menlo, monospace; }
+.pair { display: grid; grid-template-columns: 250px auto; gap: 12px 22px; align-items: center; justify-content: start; }
+.pair .lab b { display: block; font-size: 14px; margin-bottom: 4px; }
+.pair .lab span { color: var(--mute); font-size: 12px; line-height: 1.35; display: block; }

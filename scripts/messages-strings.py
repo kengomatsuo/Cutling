@@ -9,6 +9,9 @@ FROM_APP = ["Images", "Text", "Search cutlings", "Search", "Close", "Cancel", "N
             "Text Cutling", "Image Cutling", "Image", "Pinned", "Open Cutling"]
 FROM_KEYBOARD = ["Insert", "%@, %lld of %lld"]
 NEW = ["All", "Create Cutling", "Open Cutling to load this image", "Couldn’t add this to your message"]
+# Where an app catalogue entry is wrong for this surface: Serbian's app catalogue still has the Latin "Tekst", and the
+# three segments (All, Images, Text) must share one script.
+OVERRIDES = {"sr": {"Text": "Текст"}}
 LINE = re.compile(r'^"((?:[^"\\]|\\.)*)"\s*=\s*"((?:[^"\\]|\\.)*)";\s*$')
 
 def read(path):
@@ -29,7 +32,8 @@ for loc in locales:
     kb = read(os.path.join(ROOT, "CutlingKeyboard", loc + ".lproj", "Localizable.strings"))
     lines = []
     for key in FROM_APP:
-        if key in app: lines.append((key, app[key]))
+        if key in OVERRIDES.get(loc, {}): lines.append((key, esc(OVERRIDES[loc][key])))
+        elif key in app: lines.append((key, app[key]))
         else: missing.append(f"{loc}: {key} (app)")
     for key in FROM_KEYBOARD:
         if key in kb: lines.append((key, kb[key]))

@@ -31,6 +31,10 @@ struct PillLook: Equatable {
     var underline = false
     var strikethrough = false
     var highlight = false
+    /// If, Otherwise and End If type nothing themselves: grey, not the green of a pill that becomes text.
+    var logic = false
+    /// An SF Symbol drawn before the title: the Shortcuts mark on a Shortcut result.
+    var symbol: String? = nil
 
     init(font: PillFont, underline: Bool = false, strikethrough: Bool = false, highlight: Bool = false) {
         self.font = font
@@ -63,6 +67,9 @@ final class FillInAttachment: NSTextAttachment {
 
     init(token: String, look: PillLook) {
         self.token = token
+        var look = look
+        look.logic = FillInPills.isLogic(token)
+        look.symbol = FillInPills.isShortcut(token) ? "square.stack.3d.up" : nil
         self.look = look
         super.init(data: nil, ofType: nil)
         let font = look.font
@@ -86,11 +93,37 @@ enum FillInPills {
         dark ? PillColor(red: 90 / 255, green: 225 / 255, blue: 170 / 255, alpha: 1)
              : PillColor(red: 0, green: 115 / 255, blue: 80 / 255, alpha: 1)
     }
-    private static let tokenPattern = try! NSRegularExpression(pattern: "\\{\u{2060}[^{}\\n\\r]*\\}")
+    /// A marked brace with something in it: an empty one is ordinary text to `Placeholders`, so it draws as text, not as a blank pill.
+    private static let tokenPattern = try! NSRegularExpression(pattern: "\\{\u{2060}(?=[^{}\\n\\r]*[^{}\\s])[^{}\\n\\r]*\\}")
+
+    private static func body(of token: String) -> String {
+        token.dropFirst(2).dropLast().trimmingCharacters(in: .whitespaces)
+    }
+
+    /// If, Otherwise If, Otherwise and End If.
+    static func isLogic(_ token: String) -> Bool {
+        let lower = body(of: token).lowercased()
+        return lower.hasPrefix("#if ") || lower == ":else" || lower.hasPrefix(":else if ") || lower == "/if"
+    }
+
+    static func isShortcut(_ token: String) -> Bool { body(of: token).lowercased().hasPrefix("shortcut ") }
 
     /// What a pill reads: the blank's label (with ▾ for a choice), or the stamp's name.
     static func title(of token: String) -> String {
-        let body = token.dropFirst(2).dropLast().trimmingCharacters(in: .whitespaces)
+        let body = body(of: token)
+        let lower = body.lowercased()
+        if lower == "/if" { return String(localized: "End If") }
+        if lower == ":else" { return String(localized: "Otherwise") }
+        if lower.hasPrefix("#if ") || lower.hasPrefix(":else if "), let condition = Placeholders.condition(String(body.drop { $0 != " " }.dropFirst(lower.hasPrefix("#if ") ? 1 : 4))) {
+            let words = conditionWords(condition)
+            return lower.hasPrefix("#if ") ? String(localized: "If \(words)") : String(localized: "Otherwise If \(words)")
+        }
+        if lower.hasPrefix("#lookup "), let lookup = Placeholders.lookup(String(body.dropFirst("#lookup ".count))) {
+            return String(localized: "\(lookup.subject) → Table")
+        }
+        if lower.hasPrefix("shortcut "), let field = Placeholders(token, marked: true).fields.first, field.shortcut != nil {
+            return field.label
+        }
         let head = body.split(whereSeparator: { $0 == ":" || $0 == " " }).first.map(String.init)?.lowercased() ?? ""
         switch head {
         case "date", "datetime", "day", "time":
@@ -125,6 +158,25 @@ enum FillInPills {
         image(title, look: PillLook(font: font))
     }
 
+    /// A condition in the person's words: "Plan is Pro", "day is weekend", "time is before 12:00".
+    static func conditionWords(_ condition: Placeholders.Condition) -> String {
+        func clock(_ minutes: Int) -> String {
+            var parts = DateComponents(); parts.hour = minutes / 60; parts.minute = minutes % 60
+            let date = Calendar.current.date(from: parts) ?? Date()
+            return date.formatted(date: .omitted, time: .shortened)
+        }
+        let subject = condition.subject
+        switch condition.test {
+        case .equals(let value): return String(localized: "\(subject) is \(value)")
+        case .notEquals(let value): return String(localized: "\(subject) is not \(value)")
+        case .contains(let value): return String(localized: "\(subject) contains \(value)")
+        case .empty: return String(localized: "\(subject) is empty")
+        case .notEmpty: return String(localized: "\(subject) is not empty")
+        case .before(let minutes): return String(localized: "time is before \(clock(minutes))")
+        case .after(let minutes): return String(localized: "time is after \(clock(minutes))")
+        }
+    }
+
     /// The pill for `title` in the text's own font, underlined, struck through or highlighted as the text around it is.
     static func image(_ title: String, look: PillLook) -> (PillImage, CGSize) {
         let font = look.font
@@ -133,29 +185,44 @@ enum FillInPills {
         #else
         let dark = NSApp?.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
         #endif
-        var attributes: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: ink(dark: dark)]
+        let inkColor: PillColor = look.logic ? (dark ? PillColor(white: 0.82, alpha: 1) : PillColor(white: 0.32, alpha: 1)) : ink(dark: dark)
+        var attributes: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: inkColor]
         if look.underline { attributes[.underlineStyle] = NSUnderlineStyle.single.rawValue }
         if look.strikethrough { attributes[.strikethroughStyle] = NSUnderlineStyle.single.rawValue }
         // Highlighted text in the editor is purple (Notes' default highlight); a highlighted pill takes the same tint.
-        let tint = look.highlight ? PillColor.systemPurple : green
-        let textSize = (title as NSString).size(withAttributes: attributes)
+        let tint = look.highlight ? PillColor.systemPurple : look.logic ? PillColor.gray : green
+        var textSize = (title as NSString).size(withAttributes: attributes)
+        // The Shortcuts mark before a Shortcut result's name, in the pill's ink.
+        #if os(iOS)
+        let mark = look.symbol.flatMap { UIImage(systemName: $0, withConfiguration: UIImage.SymbolConfiguration(font: font, scale: .small)) }?
+            .withTintColor(inkColor, renderingMode: .alwaysOriginal)
+        #else
+        let mark = look.symbol.flatMap { NSImage(systemSymbolName: $0, accessibilityDescription: nil)?
+            .withSymbolConfiguration(NSImage.SymbolConfiguration(pointSize: font.pointSize, weight: .regular, scale: .small)
+                .applying(NSImage.SymbolConfiguration(hierarchicalColor: inkColor))) }
+        #endif
+        let markWidth: CGFloat = mark.map { $0.size.width + 3 } ?? 0
+        textSize.width += markWidth
         // No margin: a pill sits right against the words beside it; line spacing keeps wrapped lines apart.
         let margin: CGFloat = 0
         // Full line height; the editor's line spacing keeps pills on wrapped lines apart.
         let lineHeight = font.ascender - font.descender
         let size = CGSize(width: ceil(textSize.width) + 12 + 2 * margin, height: ceil(lineHeight) + 2)
         let rect = CGRect(x: margin, y: 0, width: size.width - 2 * margin, height: size.height)
-        let textOrigin = CGPoint(x: margin + 6, y: (size.height - textSize.height) / 2)
+        let textOrigin = CGPoint(x: margin + 6 + markWidth, y: (size.height - textSize.height) / 2)
+        let markRect = mark.map { CGRect(x: margin + 6, y: (size.height - $0.size.height) / 2, width: $0.size.width, height: $0.size.height) }
         #if os(iOS)
         let image = UIGraphicsImageRenderer(size: size).image { _ in
             tint.withAlphaComponent(dark ? 0.22 : 0.15).setFill()
             UIBezierPath(roundedRect: rect, cornerRadius: 6).fill()
+            if let mark, let markRect { mark.draw(in: markRect) }
             (title as NSString).draw(at: textOrigin, withAttributes: attributes)
         }
         #else
         let image = NSImage(size: size, flipped: true) { _ in
             tint.withAlphaComponent(dark ? 0.22 : 0.15).setFill()
             NSBezierPath(roundedRect: rect, xRadius: 6, yRadius: 6).fill()
+            if let mark, let markRect { mark.draw(in: markRect) }
             (title as NSString).draw(at: textOrigin, withAttributes: attributes)
             return true
         }

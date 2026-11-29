@@ -1,6 +1,6 @@
 // Proof of the hierarchical layers as AppKit draws them: loads the compiled catalog, draws each symbol with no colour
 // configuration (the asset's own rendering intent), preferring hierarchical, and preferring monochrome, and prints the
-// flat opacity levels it finds. Also writes the default render, white on clear at 2x, for 13 to 16 pt (out/hier-*.png).
+// flat opacity levels it finds. Also writes the default render, white on clear at 2x, for 13 to 16 pt (<outdir>/hier-*.png).
 //   swift hier-proof.swift <Assets.car> <outdir>
 import AppKit
 let car = CommandLine.arguments[1], out = CommandLine.arguments[2]

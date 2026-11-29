@@ -25,6 +25,9 @@ struct FillInForm: View {
     var initialValues: [String: String] = [:]
     /// Values found in what was shared, offered as chips first, filled or not: a screenshot's values are listed here, never filled.
     var offered: [FillInCandidate] = []
+    /// Runs a shortcut and answers with its result: the app passes ShortcutRunner's; the Action sheet, which cannot run one,
+    /// passes none and types a Shortcut result's fresh latest value instead.
+    var runShortcut: (@MainActor (_ name: String, _ input: String?) async -> ShortcutRun)? = nil
     let onDone: (_ values: [String: String]) -> Void
     let onCancel: () -> Void
 
@@ -32,8 +35,15 @@ struct FillInForm: View {
     /// Blanks whose value came from a suggestion (the clock's dates, values Fill a Cutling shared): never remembered as recent values.
     @State private var suggested: Set<String> = []
     @FocusState private var focused: String?
+    /// The Shortcut result running now, the runs made (by field and input), and how the ones that gave nothing ended.
+    @State private var running: String?
+    @State private var tried: Set<String> = []
+    @State private var failed: [String: ShortcutRun] = [:]
+    /// Copy was given while a shortcut ran: copy when it answers.
+    @State private var finishWhenRun = false
 
-    private var fields: [Placeholders.Field] { cutling.fillInFields }
+    /// The blanks asked for: with Ifs, only those of the arms the values choose.
+    private var fields: [Placeholders.Field] { cutling.placeholders?.liveFields(values) ?? [] }
 
     private var preview: String {
         cutling.filled(.now(values: values, clipboard: nil)).cutling.plainValue
@@ -119,6 +129,7 @@ struct FillInForm: View {
             .textFieldStyle(.roundedBorder)
             #endif
             .accessibilityIdentifier("fillInField")
+        if field.shortcut != nil { shortcutStatus(field) }
         let marks = suggestionMarks(for: field)
         let choices = Array(marks.keys.sorted { marks[$0]!.order < marks[$1]!.order }) + FillInMemory.choices(for: field).filter { marks[$0] == nil }
         if !choices.isEmpty {
@@ -152,6 +163,11 @@ struct FillInForm: View {
     /// Suggestions in front of the recent values: the clock's dates for a Date blank, then what Fill a Cutling shared in the last 10 minutes.
     /// The value maps to its mark and its place in the row.
     private func suggestionMarks(for field: Placeholders.Field) -> [String: (symbol: String, order: Int)] {
+        if field.shortcut != nil {
+            // A Shortcut result's latest value, offered with the Shortcuts mark; never put in for the person once it is old.
+            guard let entry = ShortcutResults.latest(for: field, values: values), entry.value != values[field.key] else { return [:] }
+            return [entry.value: ("square.stack.3d.up", 0)]
+        }
         guard field.options.count < 2, let kind = field.valueKind else { return [:] }
         var out: [String: (symbol: String, order: Int)] = [:]
         #if canImport(UIKit)
@@ -176,10 +192,22 @@ struct FillInForm: View {
         for field in fields where values[field.key] == nil {
             if field.options.count > 1 { values[field.key] = field.options[0] }
         }
-        DispatchQueue.main.async { focused = fields.first?.key }
+        if runShortcut == nil {
+            // A sheet that cannot run a shortcut types its latest value while it is fresh.
+            for (key, value) in ShortcutResults.fresh(fields, values: values) where values[key] == nil {
+                values[key] = value
+                suggested.insert(key)
+            }
+        } else {
+            // A cutling whose only blanks are Shortcut results is copied as soon as they answer: the tap was its Copy.
+            finishWhenRun = !fields.isEmpty && fields.allSatisfy { $0.shortcut != nil }
+        }
+        DispatchQueue.main.async { focused = fields.first { $0.shortcut == nil }?.key ?? fields.first?.key }
+        runNextShortcut()
     }
 
     private func advance(from field: Placeholders.Field) {
+        runNextShortcut()
         guard let index = fields.firstIndex(of: field) else { return }
         if index + 1 < fields.count {
             focused = fields[index + 1].key
@@ -188,7 +216,78 @@ struct FillInForm: View {
         }
     }
 
+    /// Runs the next Shortcut result that has its input and no value, one at a time; copies afterwards when Copy waits.
+    private func runNextShortcut() {
+        guard let runShortcut, running == nil else { return }
+        let ready = fields.first { field in
+            guard let ref = field.shortcut, (values[field.key] ?? "").isEmpty else { return false }
+            let input = ShortcutResults.input(of: field, values: values)
+            if ref.input != nil, input?.isEmpty != false { return false }
+            return !tried.contains(field.key + "\u{1F}" + (input ?? ""))
+        }
+        guard let field = ready, let ref = field.shortcut else {
+            if finishWhenRun { finishWhenRun = false; if !fields.contains(where: { (values[$0.key] ?? "").isEmpty && $0.options.isEmpty }) { finish() } }
+            return
+        }
+        let input = ShortcutResults.input(of: field, values: values)
+        tried.insert(field.key + "\u{1F}" + (input ?? ""))
+        running = field.key
+        failed[field.key] = nil
+        Task { @MainActor in
+            let outcome = await runShortcut(ref.name, input)
+            running = nil
+            if case .value(let value) = outcome {
+                if (values[field.key] ?? "").isEmpty { values[field.key] = value; suggested.insert(field.key) }
+            } else {
+                failed[field.key] = outcome
+                finishWhenRun = false
+            }
+            runNextShortcut()
+        }
+    }
+
+    /// Under a Shortcut result's field: running, or why it gave nothing, with Run Again.
+    @ViewBuilder
+    private func shortcutStatus(_ field: Placeholders.Field) -> some View {
+        if running == field.key, let name = field.shortcut?.name {
+            HStack(spacing: 6) {
+                ProgressView().controlSize(.small)
+                Text("Running \(name)…").font(.footnote).foregroundStyle(.secondary)
+            }
+        } else if let outcome = failed[field.key], let name = field.shortcut?.name {
+            HStack(spacing: 6) {
+                Text(Self.problem(outcome, name)).font(.footnote).foregroundStyle(.secondary)
+                Spacer(minLength: 0)
+                if runShortcut != nil, outcome != .missing {
+                    Button("Run Again") {
+                        tried = tried.filter { !$0.hasPrefix(field.key + "\u{1F}") }
+                        runNextShortcut()
+                    }
+                    .font(.footnote)
+                    .buttonStyle(.borderless)
+                }
+            }
+        }
+    }
+
+    private static func problem(_ outcome: ShortcutRun, _ name: String) -> String {
+        switch outcome {
+        case .timedOut: String(localized: "No answer from Shortcuts")
+        case .cancelled: String(localized: "Stopped in Shortcuts")
+        case .nothing: String(localized: "\(name) returned nothing")
+        #if os(macOS)
+        case .missing: String(localized: "No shortcut named \(name) on this Mac")
+        case .notAllowed: String(localized: "Needs permission to run shortcuts")
+        #else
+        case .missing: String(localized: "No shortcut named \(name) on this iPhone")
+        case .notAllowed: String(localized: "No answer from Shortcuts")
+        #endif
+        case .failed, .value: String(localized: "\(name) didn’t finish")
+        }
+    }
+
     private func finish() {
+        guard running == nil else { finishWhenRun = true; return }
         // An empty blank takes its default.
         var out = values
         for field in fields where (out[field.key] ?? "").isEmpty {

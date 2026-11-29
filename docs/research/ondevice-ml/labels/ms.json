@@ -1,0 +1,7 @@
+{"name": ["nama", "nama penuh", "nama pelanggan", "pelanggan", "penerima", "nama penerima", "pembeli", "kepada"],
+ "phone": ["telefon", "no. telefon", "no telefon", "nombor telefon", "no. tel", "no tel", "tel", "telefon bimbit", "handphone", "h/p", "hp", "nombor hp", "whatsapp", "wa"],
+ "email": ["emel", "e-mel", "email", "e-mail", "mel", "alamat emel"],
+ "address": ["alamat", "alamat penghantaran", "alamat pelanggan", "alamat penerima", "hantar ke", "jalan", "poskod"],
+ "date": ["tarikh", "hari", "bila", "tarikh akhir", "tarikh tamat", "tarikh luput", "tarikh penghantaran", "tarikh bayaran", "tarikh tempahan", "temujanji"],
+ "order": ["nombor pesanan", "no. pesanan", "no pesanan", "id pesanan", "order id", "nombor invois", "no. invois", "no invois", "nombor tempahan", "no. tempahan", "kod tempahan", "nombor tiket", "no. tiket", "no. resit", "nombor resit", "rujukan", "no. rujukan", "nombor penjejakan", "nombor tracking"],
+ "amount": ["jumlah", "jumlah bayaran", "harga", "baki", "bayaran balik", "yuran", "kos", "kos penghantaran", "caj", "caj penghantaran", "deposit", "pulangan wang"]}

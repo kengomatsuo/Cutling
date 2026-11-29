@@ -1,0 +1,21 @@
+/* Cutling in Messages. Written by scripts/messages-strings.py from the app's and keyboard's catalogues. */
+"Images" = "Mga larawan";
+"Text" = "Text";
+"Search cutlings" = "Maghanap ng mga cutling";
+"Search" = "Maghanap";
+"Close" = "Isara";
+"Cancel" = "Kanselahin";
+"Next" = "Susunod";
+"Inserted" = "Naipasok";
+"No Cutlings Yet" = "Wala pang Cutling";
+"Text Cutling" = "Tekstong Cutling";
+"Image Cutling" = "Larawan na Cutling";
+"Image" = "Larawan";
+"Pinned" = "Naka-pin";
+"Open Cutling" = "Buksan ang Cutling";
+"Insert" = "Ipasok";
+"%@, %lld of %lld" = "%@, patlang %lld sa %lld";
+"All" = "Lahat";
+"Create Cutling" = "Gumawa ng cutling";
+"Open Cutling to load this image" = "Buksan ang Cutling para ma-load ito";
+"Couldn’t add this to your message" = "Hindi ito maidagdag sa mensahe";

@@ -90,7 +90,6 @@
 "Image Cutlings" = "Cutling za picha";
 "Total Cutlings" = "Jumla ya Cutling";
 "Disk Usage" = "Matumizi ya diski";
-"Status" = "Hali";
 "Syncing…" = "Inasawazisha…";
 "Up to date" = "Imesasishwa";
 "Sync Now" = "Sawazisha sasa";
@@ -111,6 +110,7 @@
 
 /* MARK: - Image Picker */
 "No image selected" = "Hakuna picha iliyochaguliwa";
+"This image can't be read." = "Picha hii haiwezi kufunguliwa.";
 
 /* MARK: - Footer Texts */
 "This will replace the current text with whatever is in your clipboard." = "Hii itabadilisha maandishi ya sasa na kile kilichopo kwenye ubao wako wa kunakili.";
@@ -195,17 +195,12 @@
 "Sync Across Devices" = "Sawazisha Katika Vifaa";
 "Turn on iCloud Sync to keep your cutlings up to date on every device signed in to your Apple Account." = "Washa Usawazishaji wa iCloud ili kuweka Cutling zako zikiwa zimesasishwa kwenye kila kifaa kilichoingia kwenye Akaunti yako ya Apple.";
 "Tap the text field above, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Gusa sehemu ya maandishi hapo juu, kisha tumia kitufe cha 🌐 globu kubadilisha hadi **Cutling**. Hii inathibitisha kuwa kila kitu kimesanidiwa vizuri.";
-"Set Up Cutling Keyboard" = "Sanidi Kibodi ya Cutling";
-"What You Can Do" = "Unachoweza Kufanya";
-"Smart Field Suggestions" = "Mapendekezo Mahiri ya Sehemu";
 "Cutling spots email, URL, phone, and address fields, then floats matching cutlings to the top of the keyboard." = "Cutling hutambua sehemu za barua pepe, URL, simu na anwani, kisha huibua cutlings zinazolingana juu ya kibodi.";
 "Save from Anywhere" = "Hifadhi Kutoka Popote";
 "Send text, links, or images to Cutling straight from any app's Share Sheet or the Action extension." = "Tuma maandishi, viungo au picha kwa Cutling moja kwa moja kutoka Karatasi ya Kushiriki au kiendelezi cha Kitendo cha programu yoyote.";
-"Find with Spotlight" = "Tafuta kwa Spotlight";
 "Search your saved cutlings right from Spotlight and copy them in a single tap." = "Tafuta cutlings zako zilizohifadhiwa moja kwa moja kutoka Spotlight na unakili kwa kugusa mara moja.";
 "Sync Across Devices" = "Sawazisha Kati ya Vifaa";
 "Turn on iCloud Sync to keep your cutlings up to date on every device signed in to your Apple Account." = "Washa Usawazishaji wa iCloud ili kuweka cutlings zako zikiwa za hivi punde kwenye kila kifaa kilichoingia kwa Apple Account yako.";
-"Tap the text field above, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Gusa sehemu ya maandishi hapo juu, kisha tumia kitufe cha 🌐 globu kubadilisha hadi **Cutling**. Hii inathibitisha kuwa kila kitu kimesanidiwa vizuri.";
 
 /* MARK: - What's New Sheet */
 "What's New in Cutling" = "Yaliyo Mapya katika Cutling";
@@ -765,29 +760,6 @@
 "Drop an image here" = "Dondosha picha hapa";
 "It may have been deleted on another device." = "Huenda ilifutwa kwenye kifaa kingine.";
 "Search" = "Tafuta";
-"Clipboard" = "Clipboard";
-"Waiting for you to allow Cutling in Login Items." = "Waiting for you to allow Cutling in Login Items.";
-"Login Items…" = "Login Items…";
-"macOS may ask you to allow this." = "macOS may ask you to allow this.";
-"Another app uses that shortcut. Cutling kept %@." = "Another app uses that shortcut. Cutling kept %@.";
-"Opens Cutling beside the pointer, from any app." = "Opens Cutling beside the pointer, from any app.";
-"If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision." = "If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision.";
-"When off, Cutling keeps running and opens with %@." = "When off, Cutling keeps running and opens with %@.";
-"Show Again" = "Show Again";
-"Show the picker's tips once more." = "Show the picker's tips once more.";
-"Picking a cutling with %@ pastes it where you were typing. When off, Cutling copies it and you paste with ⌘V." = "Picking a cutling with %@ pastes it where you were typing. When off, Cutling copies it and you paste with ⌘V.";
-"Where Save as File puts an image cutling." = "Where Save as File puts an image cutling.";
-"No images stored" = "No images stored";
-"Recently deleted images are kept until they leave Recently Deleted." = "Recently deleted images are kept until they leave Recently Deleted.";
-"It lives in your menu bar" = "It lives in your menu bar";
-"Press %@ from any app" = "Press %@ from any app";
-"Cutling opens beside the pointer. Pick a cutling and it is ready to paste." = "Cutling opens beside the pointer. Pick a cutling and it is ready to paste.";
-"Save what you reuse" = "Save what you reuse";
-"Show Cutling" = "Show Cutling";
-"Tips" = "Tips";
-"Version %@" = "Version %@";
-"None" = "None";
-"Drop an image here" = "Drop an image here";
 
 /* Mac picker: the one tip on History, the tip on More, the History-off state (ui-copy pass). */
 "Press + on a copy to keep it" = "Bonyeza + kwenye nakala ili kuihifadhi";

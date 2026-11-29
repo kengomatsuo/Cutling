@@ -22,5 +22,15 @@
 	<array>
 		<string>group.com.matsuokengo.Cutling</string>
 	</array>
+	<!-- Programmable cutlings: run the person's Shortcuts through Shortcuts Events (ShortcutRunner.swift). -->
+	<key>com.apple.security.automation.apple-events</key>
+	<true/>
+	<key>com.apple.security.scripting-targets</key>
+	<dict>
+		<key>com.apple.shortcuts.events</key>
+		<array>
+			<string>com.apple.shortcuts.run</string>
+		</array>
+	</dict>
 </dict>
 </plist>

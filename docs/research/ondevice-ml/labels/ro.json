@@ -1,0 +1,9 @@
+{
+  "name": ["nume", "numele", "prenume", "client", "clientul", "clientului", "clienta", "destinatar", "destinatarul", "destinatarului", "contact", "cumpărător", "cumparator", "beneficiar"],
+  "phone": ["telefon", "telefonul", "tel", "mobil", "mobilul", "celular", "whatsapp"],
+  "email": ["email", "e-mail", "mail", "emailul", "e-mailul", "poștă electronică", "posta electronica"],
+  "address": ["adresă", "adresa", "adresa clientului", "stradă", "strada", "str", "cod poștal", "cod poştal", "cod postal", "localitate", "localitatea", "domiciliu", "domiciliul"],
+  "date": ["data", "dată", "ziua", "zi", "termen", "termenul", "scadență", "scadența", "scadenţă", "scadenta", "programare", "programarea", "când", "cand"],
+  "order": ["comandă", "comanda", "numărul comenzii", "nr. comenzii", "factură", "factura", "numărul facturii", "bilet", "tichet", "ticket", "rezervare", "rezervarea", "awb", "număr de urmărire", "referință", "referinta", "ref", "chitanță", "cod client", "nr"],
+  "amount": ["sumă", "suma", "total", "totalul", "preț", "pret", "prețul", "preţ", "soldul", "rambursare", "ramburs", "taxă", "taxa", "cost", "plată", "plata", "comision", "avans", "valoare", "valoarea"]
+}

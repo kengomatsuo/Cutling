@@ -35,22 +35,26 @@ struct MacPickerView: View {
     }
 
     var body: some View {
-        ZStack(alignment: .bottom) {
-            if let session = model.fill {
-                VStack(spacing: 0) {
-                    MacPickerFillInBar(model: model, session: session)
+        // One toolbar that stays where it is and morphs, as iOS 26's navigation bar does on a push: the search field
+        // becomes the fill-in's field, Back materialises on the leading edge, New and More melt into the field.
+        // Only the content under it is pushed.
+        VStack(spacing: 0) {
+            header
+            ZStack(alignment: .bottom) {
+                if let session = model.fill {
                     MacPickerFillInBody(model: model, session: session, pastes: model.pastes)
+                        .transition(.move(edge: .trailing).combined(with: .opacity))
+                } else {
+                    VStack(spacing: 0) {
+                        scopeBar
+                        listArea
+                    }
+                    .transition(.move(edge: .leading).combined(with: .opacity))
+                    if model.showsAccessBar { accessBar }
                 }
-                .transition(.move(edge: .trailing).combined(with: .opacity))
-            } else {
-                VStack(spacing: 0) {
-                    header
-                    scopeBar
-                    listArea
-                }
-                .transition(.move(edge: .leading).combined(with: .opacity))
-                if model.showsAccessBar { accessBar }
             }
+            .frame(maxHeight: .infinity)
+            .clipped()
         }
         .frame(width: Style.Panel.w, height: Style.Panel.h)
         .modifier(PanelContainerShape())
@@ -85,26 +89,35 @@ struct MacPickerView: View {
 
     // MARK: Top bar
 
-    /// Search, New and More. On macOS 26 and later they are glass: one `GlassEffectContainer` so they blend, each with a
-    /// `glassEffectID` so they morph into the fill-in's Back and field (SwiftUICore.swiftinterface:11708, :22766, :3085).
+    /// Search, New and More, or the fill-in's Back and field. On macOS 26 and later one `GlassEffectContainer` holds both sets,
+    /// each piece with a `glassEffectID` in one namespace, so a change between them morphs in place
+    /// (SwiftUICore.swiftinterface:11708, :22766, :3085).
     private var header: some View {
         Group {
             if #available(macOS 26.0, *) {
                 GlassEffectContainer(spacing: Style.Circle.gap) {
                     HStack(spacing: Style.Circle.gap) {
-                        searchField
-                            .glassEffect(.regular, in: .capsule)
-                            .glassEffectID("field", in: glassNamespace)
-                        plusMenu.glassEffectID("plus", in: glassNamespace)
-                        moreMenu.glassEffectID("more", in: glassNamespace)
+                        if let session = model.fill {
+                            MacPickerFillInBar(model: model, session: session, glassNamespace: glassNamespace)
+                        } else {
+                            searchField
+                                .glassEffect(.regular, in: .capsule)
+                                .glassEffectID("field", in: glassNamespace)
+                            plusMenu.glassEffectID("plus", in: glassNamespace)
+                            moreMenu.glassEffectID("more", in: glassNamespace)
+                        }
                     }
                 }
             } else {
                 HStack(spacing: Style.Circle.gap) {
-                    searchField
-                        .background(Style.Palette.control, in: Capsule())
-                    plusMenu
-                    moreMenu
+                    if let session = model.fill {
+                        MacPickerFillInBar(model: model, session: session, glassNamespace: glassNamespace)
+                    } else {
+                        searchField
+                            .background(Style.Palette.control, in: Capsule())
+                        plusMenu
+                        moreMenu
+                    }
                 }
             }
         }

@@ -416,6 +416,22 @@ extension CutlingStore {
             for index in cutlings.indices { cutlings[index].sortOrder = index }
             save()
         }
+        // `-PROGRAMMABLE` adds programmable cutlings (docs/plans/programmable-cutlings): a Shortcut result with a fresh latest
+        // value, a choice that decides an If, a lookup table, and a Shortcut result that reads a blank with a 3-hour-old value.
+        if ProcessInfo.processInfo.arguments.contains("-PROGRAMMABLE") {
+            let m = String(Placeholders.marker)
+            cutlings.insert(contentsOf: [
+                Cutling(name: "Today's rate", value: "USD 1 = {\(m)shortcut name=\"Today's rate\"} right now.", icon: "dollarsign.circle", sortOrder: 0, color: "green"),
+                Cutling(name: "Plan reply", value: "Plan {\(m)Plan: Basic | Pro}: {\(m)#if Plan is \"Pro\"}support is included.{\(m):else}upgrade any time.{\(m)/if}", icon: "star", sortOrder: 0, color: "orange"),
+                Cutling(name: "Courier link", value: "Track it at {\(m)#lookup Courier: JNE = jne.co.id/track | J&T = jet.co.id/track | * = our tracking page}", icon: "shippingbox", sortOrder: 0, color: "blue"),
+                Cutling(name: "Parcel update", value: "Order {\(m)Order number} is {\(m)shortcut name=\"Tracking status\" input=\"Order number\"}.", icon: "truck.box", sortOrder: 0, color: "purple"),
+            ], at: 0)
+            ShortcutResults.save("Rp 16.245", name: "Today's rate", input: nil)
+            ShortcutResults.save("Delivered", name: "Tracking status", input: "A-20517", now: Date().addingTimeInterval(-3 * 3600))
+            FillInMemory.remember(["order number": "A-20517"])
+            for index in cutlings.indices { cutlings[index].sortOrder = index }
+            save()
+        }
         #endif
     }
 

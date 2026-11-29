@@ -11,10 +11,12 @@ export const circle = (cx, cy, r) => new Path.Circle({ center: [cx, cy], radius:
 const sub = (a, b) => a.subtract(b, NO);
 const uni = (a, b) => a.unite(b, NO);
 
-/** One tag: a long tag with fully round ends (each end one half circle, `r` = half the width), hung from the pin
- *  (origin) `drop` below its top, turned counter-clockwise by `deg` about the pin (the app icon's tags are turned
- *  20, 30, 40 and 50 degrees), grown by `grow` (negative for the inside of a stroke). An end is one arc and nothing
- *  else, so no end has a straight edge that could read as a cut; growing a half circle is exact. */
+/** One tag: a long tag with Apple's card corner at each of its four corners (`r`, from params: the outer radius of
+ *  rectangle.portrait at the same weight and scale), hung from the pin (origin) `drop` below its top, turned
+ *  counter-clockwise by `deg` about the pin (the app icon's tags are turned 20, 30, 40 and 50 degrees), grown by `grow`
+ *  (negative for the inside of a stroke). Each end is a short straight between two corners, as on the icon's tags:
+ *  that straight is what makes it a tag and not a pill. No tag is drawn upright, so no straight lies along the
+ *  symbol's box, where it would read as cut off (check.mjs measures the longest flat run along the box). */
 export function tag(p, deg, grow = 0) {
   const s = rrect(-p.w / 2 - grow, -p.drop - grow, p.w + 2 * grow, p.h + 2 * grow, p.r + grow);
   s.rotate(-deg, new Point(0, 0));
@@ -39,8 +41,8 @@ function tidy(item, minArea) {
 const pieces = (item) => (item.children ? item.children.slice() : [item]).filter((c) => c.segments && c.segments.length > 1);
 
 /** The fan: `angles[0]` is the front tag. style "outline" strokes each tag and stops the back ones a gap short of
- *  the tag in front; a back tag's counter is kept only where it is wide enough to stay open (`minCounter`), so a
- *  sliver too thin for two strokes is drawn solid. style "fill" makes the front tag solid with the pin hole cut out
+ *  the tag in front; a back tag's counter is kept only where it is wide enough to stay open (`minCounter`, its mean
+ *  width), so a sliver too thin for two strokes is drawn solid. style "fill" makes the front tag solid with the pin hole cut out
  *  and the back tags solid. Returns [{ item, layer }], layer 0 the front tag, 1 and 2 the tags behind. */
 export function fan(p, style = "outline") {
   const out = [];

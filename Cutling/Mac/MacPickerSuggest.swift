@@ -25,8 +25,12 @@ enum FillInLine: Equatable {
     case reopen
     case warming
     case reading(app: String)
+    /// A Shortcut result is running.
+    case running(shortcut: String)
+    /// A Shortcut result gave no value; its blank waits to be typed.
+    case shortcutFailed(shortcut: String, ShortcutRun)
 
-    enum Link: Equatable { case settings, accessibility, screenRecording, reopen }
+    enum Link: Equatable { case settings, accessibility, screenRecording, reopen, automation, runAgain }
 
     var link: (title: String, action: Link)? {
         switch self {
@@ -34,6 +38,9 @@ enum FillInLine: Equatable {
         case .needsAccessibility: (String(localized: "Open System Settings"), .accessibility)
         case .needsRecording: (String(localized: "Open System Settings"), .screenRecording)
         case .reopen: (String(localized: "Reopen"), .reopen)
+        case .shortcutFailed(_, .notAllowed): (String(localized: "Open System Settings"), .automation)
+        case .shortcutFailed(_, .missing): nil
+        case .shortcutFailed: (String(localized: "Run Again"), .runAgain)
         default: nil
         }
     }
@@ -45,7 +52,9 @@ enum FillInLine: Equatable {
         case .nothingFound, .off: "square.dashed"
         case .needsAccessibility, .needsRecording: "exclamationmark.triangle.fill"
         case .reopen: "arrow.clockwise"
-        case .warming, .reading: nil
+        case .warming, .reading, .running: nil
+        case .shortcutFailed(_, .notAllowed): "exclamationmark.triangle.fill"
+        case .shortcutFailed: "square.stack.3d.up.slash"
         }
     }
 
@@ -61,6 +70,15 @@ enum FillInLine: Equatable {
         case .reopen: (String(localized: "On after Cutling reopens"), nil)
         case .warming: (String(localized: "Getting Apple’s text reader ready, about 2 minutes"), nil)
         case .reading(let app): (String(localized: "Reading \(app)…"), app)
+        case .running(let name): (String(localized: "Running \(name)…"), name)
+        case .shortcutFailed(let name, let outcome):
+            switch outcome {
+            case .timedOut: (String(localized: "\(name) took too long"), name)
+            case .nothing: (String(localized: "\(name) returned nothing"), name)
+            case .missing: (String(localized: "No shortcut named \(name) on this Mac"), name)
+            case .notAllowed: (String(localized: "Needs permission to run shortcuts"), nil)
+            default: (String(localized: "\(name) didn’t finish"), name)
+            }
         }
         var out = AttributedString(words)
         if let app, let range = out.range(of: app) { out[range].font = .system(size: Style.Cap.font, weight: .semibold) }
@@ -248,6 +266,8 @@ extension MacPickerModel {
         case .accessibility: PasteService.shared.openAccessibilitySettings()
         case .screenRecording: WindowPictureReader.openSettings()
         case .reopen: relaunchForRecording()
+        case .automation: ShortcutRunner.openAutomationSettings()
+        case .runAgain: runShortcuts(again: true)
         }
     }
 }
@@ -297,6 +317,8 @@ enum FillInCard: Equatable {
     case offer, accessibilityNext
     #endif
     case pictureOffer(app: String), storeOffer, recordingNext
+    /// Before macOS's question about Shortcuts Events, which closes the picker on a half-written reply.
+    case shortcutsNext
 }
 
 /// A fill-in in progress, kept across macOS's prompt, System Settings and a relaunch: the system's dialog closes the picker.
@@ -341,7 +363,7 @@ struct MacPickerFillInCard: View {
         case .accessibilityNext: "gearshape"
         #endif
         case .pictureOffer, .storeOffer: "viewfinder"
-        case .recordingNext: "gearshape"
+        case .recordingNext, .shortcutsNext: "gearshape"
         }
     }
 
@@ -352,7 +374,7 @@ struct MacPickerFillInCard: View {
         case .accessibilityNext: false
         #endif
         case .pictureOffer, .storeOffer: true
-        case .recordingNext: false
+        case .recordingNext, .shortcutsNext: false
         }
     }
 
@@ -364,7 +386,7 @@ struct MacPickerFillInCard: View {
         #endif
         case .pictureOffer(let app): Text("Read \(app) from a screenshot?")
         case .storeOffer: Text("Fill this reply from your other window?")
-        case .recordingNext: Text("Next, macOS will ask you")
+        case .recordingNext, .shortcutsNext: Text("Next, macOS will ask you")
         }
     }
 
@@ -382,6 +404,8 @@ struct MacPickerFillInCard: View {
             Text("When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window.")
         case .recordingNext:
             Text("macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready.")
+        case .shortcutsNext:
+            Text("macOS will say Cutling wants to control “Shortcuts Events”. That is the part of macOS that runs shortcuts. Cutling uses it only to run the shortcuts your cutlings name, **on this Mac**, and type what they return.")
         }
     }
 
@@ -488,7 +512,7 @@ extension MacPickerModel {
         case .storeOffer:
             FillInDefaults.store.set(true, forKey: Self.pictureAskedKey)
             update { $0.card = nil; $0.line = .off }
-        case .recordingNext: break
+        case .recordingNext, .shortcutsNext: break
         }
     }
 
@@ -502,6 +526,12 @@ extension MacPickerModel {
             FillInDefaults.store.set(true, forKey: Self.pictureAskedKey)
             FillInDefaults.store.set(true, forKey: WindowPictureReader.enabledKey)
             if WindowPictureReader.allowed, let target = frontTarget { update { $0.card = nil }; readPicture(target) } else { update { $0.card = .recordingNext } }
+        case .shortcutsNext:
+            FillInDefaults.store.set(true, forKey: Self.shortcutsExplainedKey)
+            // macOS's question closes the picker: the fill-in is saved first and comes back with the next open.
+            saveFillForPrompt()
+            update { $0.card = nil }
+            runShortcuts(again: true, askPermission: true)
         case .recordingNext:
             // macOS's prompt closes the picker: the fill-in is saved first and comes back with the next open.
             saveFillForPrompt()

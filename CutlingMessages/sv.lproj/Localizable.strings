@@ -1,0 +1,21 @@
+/* Cutling in Messages. Written by scripts/messages-strings.py from the app's and keyboard's catalogues. */
+"Images" = "Bilder";
+"Text" = "Text";
+"Search cutlings" = "Sök cutlings";
+"Search" = "Sök";
+"Close" = "Stäng";
+"Cancel" = "Avbryt";
+"Next" = "Nästa";
+"Inserted" = "Infogad";
+"No Cutlings Yet" = "Inga Cutlings ännu";
+"Text Cutling" = "Text-Cutling";
+"Image Cutling" = "Bild-Cutling";
+"Image" = "Bild";
+"Pinned" = "Fästa";
+"Open Cutling" = "Öppna Cutling";
+"Insert" = "Infoga";
+"%@, %lld of %lld" = "%@, %lld av %lld";
+"All" = "Alla";
+"Create Cutling" = "Skapa en cutling";
+"Open Cutling to load this image" = "Öppna Cutling för att läsa in bilden";
+"Couldn’t add this to your message" = "Kunde inte lägga till i meddelandet";

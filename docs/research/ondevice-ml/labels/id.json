@@ -1,0 +1,7 @@
+{"name": ["nama", "nama lengkap", "pelanggan", "penerima", "kepada", "pembeli", "kontak"],
+ "phone": ["telepon", "telp", "hp", "no hp", "nomor hp", "ponsel", "wa", "no wa", "nomor wa", "whatsapp"],
+ "email": ["email", "e-mail", "surel"],
+ "address": ["alamat", "alamat pengiriman", "alamat penerima", "jalan", "kode pos"],
+ "date": ["tanggal", "tgl", "jatuh tempo", "batas waktu", "hari", "tanggal pesanan", "tanggal pengiriman"],
+ "order": ["pesanan", "no pesanan", "nomor pesanan", "tagihan", "faktur", "invoice", "resi", "no resi", "nomor resi", "tiket", "booking", "kode booking"],
+ "amount": ["jumlah", "harga", "saldo", "biaya", "total", "nominal", "ongkir", "pembayaran", "refund", "total pembayaran"]}

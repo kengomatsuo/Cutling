@@ -1,0 +1,9 @@
+{
+  "name": ["naam", "voornaam", "achternaam", "klant", "klantnaam", "ontvanger", "geadresseerde", "contactpersoon", "contact", "koper", "gast"],
+  "phone": ["telefoon", "telefoonnummer", "telefoonnr", "tel", "telnr", "mobiel", "mobiele", "gsm", "06-nummer", "whatsapp"],
+  "email": ["e-mail", "email", "mail", "e-mailadres", "emailadres", "mailadres"],
+  "address": ["adres", "afleveradres", "bezorgadres", "verzendadres", "factuuradres", "postadres", "straat", "straatnaam", "huisnummer", "postcode", "woonplaats"],
+  "date": ["datum", "dag", "deadline", "vervaldatum", "leverdatum", "afleverdatum", "bezorgdatum", "bezorgdag", "besteldatum", "factuurdatum", "betaaldatum", "afspraak", "wanneer"],
+  "order": ["bestelling", "bestelnummer", "ordernummer", "order", "factuur", "factuurnummer", "ticket", "ticketnummer", "boeking", "boekingsnummer", "reservering", "reserveringsnummer", "trackingnummer", "track & trace", "zendingnummer", "dossiernummer", "referentie", "kenmerk", "klantnummer", "nr"],
+  "amount": ["bedrag", "totaal", "totaalbedrag", "eindbedrag", "factuurbedrag", "prijs", "saldo", "terugbetaling", "restitutie", "kosten", "verzendkosten", "betaling", "tarief", "vergoeding", "aanbetaling", "te betalen"]
+}

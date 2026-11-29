@@ -1,0 +1,21 @@
+/* Cutling in Messages. Written by scripts/messages-strings.py from the app's and keyboard's catalogues. */
+"Images" = "תמונות";
+"Text" = "טקסט";
+"Search cutlings" = "חפש קאטלינג";
+"Search" = "חיפוש";
+"Close" = "סגירה";
+"Cancel" = "ביטול";
+"Next" = "הבא";
+"Inserted" = "הוכנס";
+"No Cutlings Yet" = "אין עדיין קאטלינג";
+"Text Cutling" = "קאטלינג טקסט";
+"Image Cutling" = "קאטלינג תמונה";
+"Image" = "תמונה";
+"Pinned" = "מוצמדים";
+"Open Cutling" = "פתח קאטלינג";
+"Insert" = "הכנס את הטקסט";
+"%@, %lld of %lld" = "%@, %lld מתוך %lld";
+"All" = "הכל";
+"Create Cutling" = "יצירת קאטלינג";
+"Open Cutling to load this image" = "התמונה תיטען אחרי פתיחת קאטלינג";
+"Couldn’t add this to your message" = "לא ניתן להוסיף את זה להודעה";

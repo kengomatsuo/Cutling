@@ -1,0 +1,9 @@
+{
+  "name": ["nome", "cognome", "nominativo", "cliente", "destinatario", "destinataria", "contatto", "referente", "acquirente", "ospite", "intestatario"],
+  "phone": ["telefono", "tel", "cellulare", "cell", "telefonico", "whatsapp", "mobile"],
+  "email": ["email", "e-mail", "mail", "pec", "posta elettronica", "indirizzo email"],
+  "address": ["indirizzo", "indirizzo cliente", "indirizzo del cliente", "via", "domicilio", "residenza", "cap", "civico", "località", "spedire a", "consegnare a"],
+  "date": ["data", "giorno", "scadenza", "entro", "appuntamento", "quando", "termine ultimo", "data ordine", "data fattura", "data prenotazione", "data pagamento", "data di pagamento", "data rimborso"],
+  "order": ["ordine", "ordinazione", "fattura", "biglietto", "ticket", "prenotazione", "tracking", "tracciamento", "numero di spedizione", "pratica", "riferimento", "rif", "ricevuta", "scontrino", "codice cliente", "preventivo"],
+  "amount": ["importo", "importo ordine", "totale", "totale ordine", "prezzo", "somma", "saldo", "rimborso", "costo", "costi", "spese", "tariffa", "pagamento", "commissione", "acconto", "caparra", "cifra", "quota", "da pagare"]
+}

@@ -12,14 +12,14 @@
 "Cutlings" = "Катлинзи";
 
 /* MARK: - Common Actions */
-"Cancel" = "Otkaži";
-"Done" = "Gotovo";
-"Save" = "Sačuvaj";
-"Delete" = "Obriši";
-"Copy" = "Kopiraj";
-"Edit" = "Uredi";
-"Sort" = "Sortiraj";
-"OK" = "U redu";
+"Cancel" = "Откажи";
+"Done" = "Готово";
+"Save" = "Сачувај";
+"Delete" = "Обриши";
+"Copy" = "Копирај";
+"Edit" = "Уреди";
+"Sort" = "Сортирај";
+"OK" = "У реду";
 "Redo" = "Понови";
 "Delete Selected" = "Обриши изабрано";
 
@@ -48,34 +48,34 @@
 "Search icons" = "Претражи иконице";
 
 /* MARK: - Form Labels */
-"Name" = "Naziv";
-"Icon" = "Ikona";
-"Text" = "Tekst";
-"Image" = "Slika";
-"Color" = "Boja";
-"Quick Actions" = "Brze radnje";
-"Auto-Delete" = "Automatsko brisanje";
-"Delete At" = "Obriši u";
-"Category" = "Kategorija";
+"Name" = "Назив";
+"Icon" = "Икона";
+"Text" = "Текст";
+"Image" = "Слика";
+"Color" = "Боја";
+"Quick Actions" = "Брзе радње";
+"Auto-Delete" = "Аутоматско брисање";
+"Delete At" = "Обриши у";
+"Category" = "Категорија";
 "Status" = "Стање";
 
 /* MARK: - Placeholders */
-"e.g. Email" = "npr. E-pošta";
-"e.g. Signature, QR Code" = "npr. Potpis, QR Code";
+"e.g. Email" = "нпр. Е-пошта";
+"e.g. Signature, QR Code" = "нпр. Потпис, QR код";
 
 /* MARK: - Buttons & Actions */
-"Change Icon" = "Promeni ikonu";
-"Paste from Clipboard" = "Nalepi iz privremene memorije";
-"Delete Cutling" = "Obriši Катлинг";
-"Open Settings to Enable" = "Otvori podešavanja za omogućavanje";
-"Photos Library" = "Biblioteka fotografija";
-"Choose File" = "Izaberi datoteku";
-"Choose from Photos" = "Izaberi iz fotografija";
-"Choose from Files" = "Izaberi iz datoteka";
-"Copy Images" = "Kopiraj slike";
-"Add from Clipboard" = "Dodaj iz privremene memorije";
-"Insert Text Instantly" = "Umetni tekst odmah";
-"Switch to Cutling Keyboard" = "Prebaci se na Катлинг tastaturu";
+"Change Icon" = "Промени икону";
+"Paste from Clipboard" = "Налепи из привремене меморије";
+"Delete Cutling" = "Обриши Катлинг";
+"Open Settings to Enable" = "Отвори подешавања за омогућавање";
+"Photos Library" = "Библиотека фотографија";
+"Choose File" = "Изабери датотеку";
+"Choose from Photos" = "Изабери из фотографија";
+"Choose from Files" = "Изабери из датотека";
+"Copy Images" = "Копирај слике";
+"Add from Clipboard" = "Додај из привремене меморије";
+"Insert Text Instantly" = "Уметни текст одмах";
+"Switch to Cutling Keyboard" = "Пребаци се на Катлинг тастатуру";
 "Continue" = "Настави";
 "Enable" = "Омогући";
 "New Text Cutling" = "Нови текстуални Катлинг";
@@ -110,7 +110,8 @@
 "Automatically detect and suggest input type categories when editing text." = "Аутоматски препознаје и предлаже категорије типова уноса при уређивању текста.";
 
 /* MARK: - Image Picker */
-"No image selected" = "Nijedna slika nije izabrana";
+"No image selected" = "Ниједна слика није изабрана";
+"This image can't be read." = "Ова слика не може да се отвори.";
 
 /* MARK: - Footer Texts */
 "This will replace the current text with whatever is in your clipboard." = "Ово ће заменити тренутни текст оним што имаш у привременој меморији.";
@@ -146,12 +147,12 @@
 "Input Types" = "Врсте уноса";
 
 /* MARK: - Detection */
-"Detected: %@" = "Otkriveno: %@";
-"Undo" = "Poništi";
+"Detected: %@" = "Откривено: %@";
+"Undo" = "Поништи";
 
 /* MARK: - Clipboard Feedback */
-"Copied" = "Kopirano";
-"Inserted" = "Umetnuto";
+"Copied" = "Копирано";
+"Inserted" = "Уметнуто";
 
 /* MARK: - Keyboard Setup */
 "Setup Progress" = "Напредак подешавања";
@@ -266,7 +267,7 @@
 "Image preview for %@" = "Преглед слике за %@";
 "Double tap to copy, long press for options" = "Двапут додирните за копирање, дуго притисните за опције";
 "Double tap to toggle selection" = "Двапут додирните за промену избора";
-"Add cutling" = "Додај cutling";
+"Add cutling" = "Додај катлинг";
 "More options" = "Више опција";
 "Double tap to recover" = "Двапут додирните за опоравак";
 "Expires %@" = "Истиче %@";
@@ -393,13 +394,13 @@
 "How to Use Cutling" = "Како користити Катлинг";
 "Tap the ⋯ button on a card to open and edit it." = "Додирни дугме ⋯ на картици да је отвориш и уредиш.";
 "To delete, open a cutling with the ⋯ button." = "Да обришеш, отвори Катлинг дугметом ⋯.";
-"Scroll down and tap Delete Cutling to remove it." = "Скролуј надоле и додирни Obriši Катлинг да га уклониш.";
+"Scroll down and tap Delete Cutling to remove it." = "Скролуј надоле и додирни Обриши Катлинг да га уклониш.";
 "Create a cutling" = "Креирање Катлинга";
 "Tap + to save text or an image you reuse often." = "Додирни + да сачуваш текст или слику коју често користиш.";
 "Edit a cutling" = "Уређивање Катлинга";
-"Touch and hold any card, then choose Edit to change it." = "Додирни и задржи било коју картицу, затим изабери Uredi да је измениш.";
+"Touch and hold any card, then choose Edit to change it." = "Додирни и задржи било коју картицу, затим изабери Уреди да је измениш.";
 "Delete a cutling" = "Брисање Катлинга";
-"Touch and hold a card, then choose Delete to remove it." = "Додирни и задржи картицу, затим изабери Obriši да је уклониш.";
+"Touch and hold a card, then choose Delete to remove it." = "Додирни и задржи картицу, затим изабери Обриши да је уклониш.";
 "Recover a cutling" = "Опоравак Катлинга";
 "Open the More menu, then Recently Deleted, to restore anything you removed." = "Отвори мени Више опција, затим Недавно обрисано, да повратиш све што си уклонио.";
 "Welcome to Cutling! Let's create your first cutling together." = "Добродошли у Катлинг! Хајде да заједно направимо твој први катлинг.";
@@ -754,29 +755,6 @@
 "Drop an image here" = "Спустите слику овде";
 "It may have been deleted on another device." = "Можда је обрисан на другом уређају.";
 "Search" = "Претрага";
-"Clipboard" = "Clipboard";
-"Waiting for you to allow Cutling in Login Items." = "Waiting for you to allow Cutling in Login Items.";
-"Login Items…" = "Login Items…";
-"macOS may ask you to allow this." = "macOS may ask you to allow this.";
-"Another app uses that shortcut. Cutling kept %@." = "Another app uses that shortcut. Cutling kept %@.";
-"Opens Cutling beside the pointer, from any app." = "Opens Cutling beside the pointer, from any app.";
-"If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision." = "If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision.";
-"When off, Cutling keeps running and opens with %@." = "When off, Cutling keeps running and opens with %@.";
-"Show Again" = "Show Again";
-"Show the picker's tips once more." = "Show the picker's tips once more.";
-"Picking a cutling with %@ pastes it where you were typing. When off, Cutling copies it and you paste with ⌘V." = "Picking a cutling with %@ pastes it where you were typing. When off, Cutling copies it and you paste with ⌘V.";
-"Where Save as File puts an image cutling." = "Where Save as File puts an image cutling.";
-"No images stored" = "No images stored";
-"Recently deleted images are kept until they leave Recently Deleted." = "Recently deleted images are kept until they leave Recently Deleted.";
-"It lives in your menu bar" = "It lives in your menu bar";
-"Press %@ from any app" = "Press %@ from any app";
-"Cutling opens beside the pointer. Pick a cutling and it is ready to paste." = "Cutling opens beside the pointer. Pick a cutling and it is ready to paste.";
-"Save what you reuse" = "Save what you reuse";
-"Show Cutling" = "Show Cutling";
-"Tips" = "Tips";
-"Version %@" = "Version %@";
-"None" = "None";
-"Drop an image here" = "Drop an image here";
 
 /* Mac picker: the one tip on History, the tip on More, the History-off state (ui-copy pass). */
 "Press + on a copy to keep it" = "Притисни + на копији да је задржиш";

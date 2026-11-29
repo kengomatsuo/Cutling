@@ -141,7 +141,7 @@ struct MacPickerRow: View, Equatable {
     }
 
     /// A text cutling's value with each fill-in drawn as the editor's pill, never its braces.
-    private static func valueLine(_ cutling: Cutling, pillSize: CGFloat, selected: Bool) -> Text {
+    static func valueLine(_ cutling: Cutling, pillSize: CGFloat, selected: Bool) -> Text {
         let shown = MacPickerLogic.oneLine(Cutling.previewSource(cutling.plainValue))
         let line = shown.isEmpty ? String(localized: "Empty") : shown
         guard cutling.textFormat != .code else { return Text(verbatim: line) }
@@ -380,6 +380,12 @@ struct PickerGroupHeader: View {
                     .foregroundStyle(Style.Palette.tertiary)
             }
             Spacer(minLength: 0)
+            if let source = header.source {
+                Label(source, systemImage: "doc.on.clipboard")
+                    .labelStyle(.titleAndIcon)
+                    .font(.system(size: Style.Header.font))
+                    .foregroundStyle(Style.Palette.tertiary)
+            }
             if header.hasClear { clearButton }
         }
         .padding(.horizontal, Style.Header.padX)

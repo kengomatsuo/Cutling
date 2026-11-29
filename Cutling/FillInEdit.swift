@@ -18,12 +18,28 @@ enum FillInEdit: Equatable {
     /// `suggest` is the kind of value to look for: nil is Automatic, `.none` is Nothing. A choice never has one.
     case blank(label: String, choices: [String], suggest: FillInValueKind? = nil)
     case stamp(Placeholders.Stamp)
+    /// A Shortcut result (docs/plans/programmable-cutlings/README.md).
+    case shortcut(Placeholders.ShortcutRef)
+    /// An If's condition: its own pill; a new one is typed with Otherwise and End If after it.
+    case condition(Placeholders.Condition)
+    case lookup(Placeholders.Lookup)
 
     /// Reads one marked token such as `{⁠Plan: Basic | Pro}`; nil when it is not a lone editable fill-in.
     init?(token: String) {
+        // An If's opening pill stands alone in the editor, where the engine would read it as unclosed text.
+        let body = token.dropFirst(2).dropLast()
+        if token.hasPrefix("{" + String(Placeholders.marker)), body.lowercased().hasPrefix("#if "),
+           let condition = Placeholders.condition(String(body.dropFirst(4))) {
+            self = .condition(condition)
+            return
+        }
         let pieces = Placeholders(token, marked: true).pieces
         guard pieces.count == 1 else { return nil }
         switch pieces[0] {
+        case .field(let field, _) where field.shortcut != nil:
+            self = .shortcut(field.shortcut!)
+        case .lookup(let lookup):
+            self = .lookup(lookup)
         case .field(let field, _):
             self = .blank(label: field.label, choices: field.options, suggest: field.options.count < 2 ? field.suggest : nil)
         case .stamp(let stamp) where stamp.locale == nil:
@@ -57,7 +73,19 @@ enum FillInEdit: Equatable {
             guard case .pattern(let pattern) = stamp.style else { return true }
             let clean = Self.cleanPattern(pattern)
             return !clean.isEmpty && !Self.styleWords.contains(clean.lowercased())
+        case .shortcut(let ref):
+            return !ref.name.trimmingCharacters(in: .whitespaces).isEmpty
+        case .condition(let condition):
+            return condition.isClock || Placeholders.isLabel(condition.subject)
+        case .lookup(let lookup):
+            return Placeholders.isLabel(lookup.subject) && (!lookup.rows.isEmpty || lookup.fallback != nil)
         }
+    }
+
+    /// What is typed when this fill-in is new: its token, and for an If also Otherwise and End If after it.
+    var insertion: String {
+        guard case .condition = self else { return token }
+        return token + Placeholders.marked(":else") + Placeholders.marked("/if")
     }
 
     /// The token as Cutling stores it, marked so it draws as a pill.
@@ -87,6 +115,12 @@ enum FillInEdit: Equatable {
             case .pattern(let pattern): body += ":" + Self.cleanPattern(pattern)
             }
             return Placeholders.marked(body)
+        case .shortcut(let ref):
+            return Placeholders.marked(Placeholders.shortcutText(ref))
+        case .condition(let condition):
+            return Placeholders.marked("#if " + Placeholders.conditionText(condition))
+        case .lookup(let lookup):
+            return Placeholders.marked(Placeholders.lookupToken(lookup))
         }
     }
 }

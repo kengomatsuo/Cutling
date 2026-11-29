@@ -19,9 +19,16 @@ enum MacPickerTab: Hashable {
 struct FillSession {
     let cutling: Cutling
     let plainOnly: Bool
-    let fields: [Placeholders.Field]
+    /// The blanks asked for: with Ifs, only those of the arms the values choose (MacPickerShortcuts.swift).
+    var fields: [Placeholders.Field]
     var values: [String: String]
     var step = 0
+    /// The Shortcut result running now, by field key.
+    var running: String?
+    /// Shortcut runs already made, by field and input, so each runs once unless the person asks again.
+    var tried: Set<String> = []
+    /// Return was given while a shortcut ran: paste when it answers.
+    var finishWhenRun = false
     /// What each blank lists above its recent values, by `Field.key` (smart fill-ins).
     var suggestions: [String: [FillInSuggestion]] = [:]
     /// Blanks whose value came from a suggestion and has not been typed over: never remembered as a recent value.
@@ -477,7 +484,10 @@ final class MacPickerModel {
     // MARK: Fill-in
 
     func startFill(_ cutling: Cutling, plainOnly: Bool, values initial: [String: String] = [:]) {
-        var session = FillSession(cutling: cutling, plainOnly: plainOnly, fields: cutling.fillInFields, values: initial)
+        let template = cutling.placeholders
+        var session = FillSession(cutling: cutling, plainOnly: plainOnly, fields: template?.liveFields(initial) ?? cutling.fillInFields, values: initial)
+        // A cutling whose only blanks are Shortcut results pastes when they answer: the pick was its Return.
+        session.finishWhenRun = session.fields.allSatisfy { $0.shortcut != nil }
         // A choice field starts on its first option, so Return alone takes it.
         for field in session.fields where session.values[field.key] == nil && field.options.count > 1 {
             session.values[field.key] = field.options[0]
@@ -490,6 +500,8 @@ final class MacPickerModel {
         fill = session
         previewing = nil
         beginReading(cutling)
+        refreshLiveFields()
+        runShortcuts()
     }
 
     /// The person typed (or picked a recent value): the blank's value is theirs now.
@@ -513,16 +525,20 @@ final class MacPickerModel {
         guard var session = fill else { return }
         session.step = max(0, min(session.fields.count - 1, session.step + step))
         fill = session
+        refreshLiveFields()
     }
 
     func fillJump(to index: Int) {
         guard var session = fill, session.fields.indices.contains(index) else { return }
         session.step = index
         fill = session
+        refreshLiveFields()
     }
 
     /// Return: takes the blank and moves on; on the last, finishes.
     func fillAdvance() {
+        // A Shortcut result reads the blank just left: it runs now.
+        runShortcuts()
         guard let session = fill else { return }
         guard session.isSmart else {
             if session.isLast { fillFinish() } else { fillGo(1) }
@@ -545,7 +561,7 @@ final class MacPickerModel {
     }
 
     func fillFinish() {
-        guard let session = fill else { return }
+        guard !waitForShortcuts(), let session = fill else { return }
         // An empty blank takes its default.
         var out = session.values
         for field in session.fields where (out[field.key] ?? "").isEmpty {

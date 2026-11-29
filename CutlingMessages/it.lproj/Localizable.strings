@@ -1,0 +1,21 @@
+/* Cutling in Messages. Written by scripts/messages-strings.py from the app's and keyboard's catalogues. */
+"Images" = "Immagini";
+"Text" = "Testo";
+"Search cutlings" = "Cerca cutling";
+"Search" = "Cerca";
+"Close" = "Chiudi";
+"Cancel" = "Annulla";
+"Next" = "Avanti";
+"Inserted" = "Inserito";
+"No Cutlings Yet" = "Nessun Cutling ancora";
+"Text Cutling" = "Cutling di testo";
+"Image Cutling" = "Cutling immagine";
+"Image" = "Immagine";
+"Pinned" = "Fissati";
+"Open Cutling" = "Apri Cutling";
+"Insert" = "Inserisci";
+"%@, %lld of %lld" = "%@, %lld di %lld";
+"All" = "Tutti";
+"Create Cutling" = "Crea un cutling";
+"Open Cutling to load this image" = "Apri Cutling per caricare l’immagine";
+"Couldn’t add this to your message" = "Impossibile aggiungere al messaggio";

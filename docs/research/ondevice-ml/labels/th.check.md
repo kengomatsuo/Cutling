@@ -1,0 +1,15 @@
+# th back-check
+
+Thai puts the head noun first (วันที่สั่งซื้อ is "date of ordering"), so the nearest-the-end rule would pick the modifier. The order and amount entries are therefore whole compounds that start with their own head (เลขที่…, ยอด…), not bare nouns such as ออเดอร์ or ตั๋ว that sit at the end of a label about something else (ยอดออเดอร์ is an order total, ราคาตั๋ว a ticket price). ที่อยู่ลูกค้า and ที่อยู่ผู้รับ are listed so a customer's or recipient's address ties with the name word and goes to address.
+
+- name: ชื่อ name; ชื่อลูกค้า customer name; ลูกค้า customer; คุณลูกค้า dear customer; ผู้รับ recipient; ชื่อผู้รับ recipient's name; นามสกุล surname; ชื่อ-นามสกุล full name; ชื่อเล่น nickname; ผู้ติดต่อ contact person.
+- phone: โทร call, phone (unsure: also inside โทรทัศน์, television); เบอร์โทร phone number; เบอร์โทรศัพท์ telephone number; โทรศัพท์ telephone; เบอร์มือถือ mobile number; เบอร์ติดต่อ contact number; หมายเลขโทรศัพท์ telephone number (formal).
+- email: อีเมล email; อีเมล์ email (common spelling); อีเมลล์ email (common misspelling); ไปรษณีย์อิเล็กทรอนิกส์ electronic mail (formal); email; e-mail.
+- address: ที่อยู่ address; ที่อยู่จัดส่ง shipping address; ที่อยู่ลูกค้า customer's address; ที่อยู่ผู้รับ recipient's address; สถานที่จัดส่ง delivery place; บ้านเลขที่ house number; ถนน road.
+- date: วันที่ date; วันส่ง sending day; วันจัดส่ง delivery day; กำหนดส่ง due date for sending; ครบกำหนด falls due; วันครบกำหนด due date; กำหนดชำระ payment due; วันชำระ payment day; วันนัด appointment day; วันจอง booking day; วันหมดอายุ expiry date; เดดไลน์ deadline.
+- order: เลขคำสั่งซื้อ order number; หมายเลขคำสั่งซื้อ order number (formal); รหัสคำสั่งซื้อ order code; เลขออเดอร์ order number (shop talk); เลขที่ออเดอร์ order number; เลขที่ใบแจ้งหนี้ invoice number; เลขที่ใบเสร็จ receipt number; เลขที่ใบกำกับภาษี tax invoice number; เลขพัสดุ parcel number; เลขแทร็ก tracking number; เลขติดตามพัสดุ parcel tracking number; รหัสการจอง booking code; หมายเลขการจอง booking number; เลขที่การจอง booking number; เลขที่ตั๋ว ticket number; หมายเลขตั๋ว ticket number; เลขอ้างอิง reference number; เลขที่อ้างอิง reference number.
+- amount: ยอดรวม total; ยอดเงิน amount of money; ยอดชำระ amount to pay; ยอดโอน amount transferred; ยอดออเดอร์ order total; ยอดคงเหลือ balance; จำนวนเงิน amount; ราคา price; ราคารวม total price; ค่าส่ง shipping fee; ค่าจัดส่ง delivery fee; ค่าธรรมเนียม fee; ค่าใช้จ่าย expense; คืนเงิน refund; เงินคืน money back; มัดจำ deposit.
+
+Left out: มือถือ alone (เคสมือถือ is a phone case and phone wins at once), เบอร์ alone (also a size, and inside เบอร์เกอร์, burger), เมล (inside เมล็ด, seed), วัน alone, ยอด alone (inside ยอดเยี่ยม, excellent), ชำระ alone (would turn วันชำระ into an amount).
+
+`lastEnd(of:in:)` in `Cutling/FillInValueKind.swift` matches anywhere only for scalars at U+2E80 and above, so Thai (U+0E00 to U+0E7F) is matched as a whole word today: ชื่อ finds nothing in ชื่อลูกค้า, and วันที่สั่งซื้อ reads as no kind. These entries are written for anywhere-matching, as the brief says; Thai needs to join the anywhere-matched scripts in that function before most of them work.

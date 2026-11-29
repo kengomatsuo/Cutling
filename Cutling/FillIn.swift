@@ -69,6 +69,15 @@ extension Cutling {
 }
 
 extension Placeholders.Context {
+    /// Blanks kept as written, Shortcut results at their latest value: what Siri and the Shortcuts actions type.
+    static func withLatestShortcutResults(for cutling: Cutling) -> Self {
+        var context = now(values: nil)
+        for field in cutling.placeholders?.shortcuts ?? [] {
+            if let entry = ShortcutResults.latest(for: field, values: [:]) { context.latest[field.key] = entry.value }
+        }
+        return context
+    }
+
     /// Now, in the user's locale, with these field values, (when the cutling asks for it) the clipboard, and each counter's next value.
     static func now(values: [String: String]? = [:], clipboard: String? = nil) -> Self {
         Self(values: values, now: FillInClock.now, locale: .autoupdatingCurrent, timeZone: .autoupdatingCurrent, clipboard: clipboard,

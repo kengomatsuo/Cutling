@@ -1,0 +1,21 @@
+/* Cutling in Messages. Written by scripts/messages-strings.py from the app's and keyboard's catalogues. */
+"Images" = "Kuvat";
+"Text" = "Teksti";
+"Search cutlings" = "Etsi cutlingeja";
+"Search" = "Hae";
+"Close" = "Sulje";
+"Cancel" = "Kumoa";
+"Next" = "Seuraava";
+"Inserted" = "Lisätty";
+"No Cutlings Yet" = "Ei vielä Cutlingeja";
+"Text Cutling" = "Teksticutling";
+"Image Cutling" = "Kuvacutling";
+"Image" = "Kuva";
+"Pinned" = "Kiinnitetyt";
+"Open Cutling" = "Avaa Cutling";
+"Insert" = "Lisää teksti";
+"%@, %lld of %lld" = "%@, kenttä %lld, yhteensä %lld";
+"All" = "Kaikki";
+"Create Cutling" = "Luo cutling";
+"Open Cutling to load this image" = "Lataa kuva avaamalla Cutling";
+"Couldn’t add this to your message" = "Viestiin lisääminen epäonnistui";

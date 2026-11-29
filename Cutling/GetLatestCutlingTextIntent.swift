@@ -45,7 +45,7 @@ struct GetLatestCutlingTextIntent: AppIntent {
         )
 
         // Stamps are dated; blanks stay as written for a shortcut to replace.
-        let text = latest.filled(.now(values: nil)).cutling.plainValue
+        let text = latest.filled(.withLatestShortcutResults(for: latest)).cutling.plainValue
         FillInCounters.advance(after: latest)
         return .result(
             value: text,

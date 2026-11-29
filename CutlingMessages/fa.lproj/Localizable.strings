@@ -1,0 +1,21 @@
+/* Cutling in Messages. Written by scripts/messages-strings.py from the app's and keyboard's catalogues. */
+"Images" = "تصاویر";
+"Text" = "متن";
+"Search cutlings" = "جستجوی کاتلینگ‌ها";
+"Search" = "جستجو";
+"Close" = "بستن";
+"Cancel" = "لغو";
+"Next" = "بعدی";
+"Inserted" = "درج شد";
+"No Cutlings Yet" = "هنوز کاتلینگی وجود ندارد";
+"Text Cutling" = "کاتلینگ متنی";
+"Image Cutling" = "کاتلینگ تصویری";
+"Image" = "تصویر";
+"Pinned" = "سنجاق‌شده‌ها";
+"Open Cutling" = "باز کردن کاتلینگ";
+"Insert" = "درج";
+"%@, %lld of %lld" = "%@، %lld از %lld";
+"All" = "همه";
+"Create Cutling" = "ساختن کاتلینگ";
+"Open Cutling to load this image" = "برای بارگیری این تصویر، کاتلینگ را باز کنید";
+"Couldn’t add this to your message" = "افزودن به پیام ناموفق بود";

@@ -90,7 +90,6 @@
 "Image Cutlings" = "Cutling hình ảnh";
 "Total Cutlings" = "Tổng số Cutling";
 "Disk Usage" = "Mức dùng đĩa";
-"Status" = "Trạng thái";
 "Syncing…" = "Đang đồng bộ…";
 "Up to date" = "Đã cập nhật";
 "Sync Now" = "Đồng bộ ngay";
@@ -111,6 +110,7 @@
 
 /* MARK: - Image Picker */
 "No image selected" = "Chưa chọn hình ảnh";
+"This image can't be read." = "Không thể mở hình ảnh này.";
 
 /* MARK: - Footer Texts */
 "This will replace the current text with whatever is in your clipboard." = "Việc này sẽ thay thế văn bản hiện tại bằng nội dung trong khay nhớ tạm.";
@@ -205,7 +205,6 @@
 "Search your saved cutlings right from Spotlight and copy them in a single tap." = "Tìm các cutling đã lưu ngay từ Spotlight và sao chép chỉ với một chạm.";
 "Sync Across Devices" = "Đồng Bộ Giữa Các Thiết Bị";
 "Turn on iCloud Sync to keep your cutlings up to date on every device signed in to your Apple Account." = "Bật Đồng Bộ iCloud để giữ cho các cutling của bạn luôn được cập nhật trên mọi thiết bị đã đăng nhập Apple Account của bạn.";
-"Tap the text field above, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Chạm vào trường văn bản phía trên, sau đó sử dụng phím 🌐 quả cầu để chuyển sang **Cutling**. Điều này xác nhận mọi thứ đã được thiết lập đúng cách.";
 
 /* MARK: - What's New Sheet */
 "What's New in Cutling" = "Có Gì Mới Trong Cutling";
@@ -765,29 +764,6 @@
 "Drop an image here" = "Thả hình ảnh vào đây";
 "It may have been deleted on another device." = "Có thể nó đã bị xoá trên thiết bị khác.";
 "Search" = "Tìm kiếm";
-"Clipboard" = "Clipboard";
-"Waiting for you to allow Cutling in Login Items." = "Waiting for you to allow Cutling in Login Items.";
-"Login Items…" = "Login Items…";
-"macOS may ask you to allow this." = "macOS may ask you to allow this.";
-"Another app uses that shortcut. Cutling kept %@." = "Another app uses that shortcut. Cutling kept %@.";
-"Opens Cutling beside the pointer, from any app." = "Opens Cutling beside the pointer, from any app.";
-"If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision." = "If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision.";
-"When off, Cutling keeps running and opens with %@." = "When off, Cutling keeps running and opens with %@.";
-"Show Again" = "Show Again";
-"Show the picker's tips once more." = "Show the picker's tips once more.";
-"Picking a cutling with %@ pastes it where you were typing. When off, Cutling copies it and you paste with ⌘V." = "Picking a cutling with %@ pastes it where you were typing. When off, Cutling copies it and you paste with ⌘V.";
-"Where Save as File puts an image cutling." = "Where Save as File puts an image cutling.";
-"No images stored" = "No images stored";
-"Recently deleted images are kept until they leave Recently Deleted." = "Recently deleted images are kept until they leave Recently Deleted.";
-"It lives in your menu bar" = "It lives in your menu bar";
-"Press %@ from any app" = "Press %@ from any app";
-"Cutling opens beside the pointer. Pick a cutling and it is ready to paste." = "Cutling opens beside the pointer. Pick a cutling and it is ready to paste.";
-"Save what you reuse" = "Save what you reuse";
-"Show Cutling" = "Show Cutling";
-"Tips" = "Tips";
-"Version %@" = "Version %@";
-"None" = "None";
-"Drop an image here" = "Drop an image here";
 
 /* Mac picker: the one tip on History, the tip on More, the History-off state (ui-copy pass). */
 "Press + on a copy to keep it" = "Nhấn + ở một bản sao để giữ lại";

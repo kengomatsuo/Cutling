@@ -90,7 +90,6 @@
 "Image Cutlings" = "Cutling gambar";
 "Total Cutlings" = "Total Cutling";
 "Disk Usage" = "Penggunaan disk";
-"Status" = "Status";
 "Syncing…" = "Menyinkronkan…";
 "Up to date" = "Terkini";
 "Sync Now" = "Sinkronkan sekarang";
@@ -111,6 +110,7 @@
 
 /* MARK: - Image Picker */
 "No image selected" = "Tidak ada gambar dipilih";
+"This image can't be read." = "Gambar ini tidak dapat dibuka.";
 
 /* MARK: - Footer Texts */
 "This will replace the current text with whatever is in your clipboard." = "Ini akan menggantikan teks saat ini dengan apa pun yang ada di papan klip Anda.";
@@ -195,17 +195,13 @@
 "Sync Across Devices" = "Sinkron di Semua Perangkat";
 "Turn on iCloud Sync to keep your cutlings up to date on every device signed in to your Apple Account." = "Aktifkan Sinkronisasi iCloud agar cutling Anda tetap terkini di setiap perangkat yang masuk dengan Akun Apple Anda.";
 "Tap the text field above, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Ketuk kolom teks di atas, lalu gunakan tombol 🌐 globe untuk beralih ke **Cutling**. Ini memverifikasi bahwa semuanya telah diatur dengan benar.";
-"Set Up Cutling Keyboard" = "Atur Keyboard Cutling";
 "What You Can Do" = "Yang Dapat Anda Lakukan";
 "Smart Field Suggestions" = "Saran Bidang Pintar";
 "Cutling spots email, URL, phone, and address fields, then floats matching cutlings to the top of the keyboard." = "Cutling mengenali bidang email, URL, telepon, dan alamat, lalu memunculkan cutling yang cocok di bagian atas keyboard.";
-"Save from Anywhere" = "Simpan dari Mana Saja";
 "Send text, links, or images to Cutling straight from any app's Share Sheet or the Action extension." = "Kirim teks, tautan, atau gambar ke Cutling langsung dari Lembar Bagikan atau ekstensi Tindakan aplikasi mana pun.";
-"Find with Spotlight" = "Temukan dengan Spotlight";
 "Search your saved cutlings right from Spotlight and copy them in a single tap." = "Cari cutling tersimpan Anda langsung dari Spotlight dan salin dengan sekali ketuk.";
 "Sync Across Devices" = "Sinkronkan Antar Perangkat";
 "Turn on iCloud Sync to keep your cutlings up to date on every device signed in to your Apple Account." = "Aktifkan Sinkronisasi iCloud untuk menjaga cutling Anda tetap terbaru di setiap perangkat yang masuk ke Apple Account Anda.";
-"Tap the text field above, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Ketuk kolom teks di atas, lalu gunakan tombol 🌐 globe untuk beralih ke **Cutling**. Ini memverifikasi bahwa semuanya telah diatur dengan benar.";
 
 /* MARK: - What's New Sheet */
 "What's New in Cutling" = "Yang Baru di Cutling";
@@ -765,9 +761,6 @@
 "Drop an image here" = "Letakkan gambar di sini";
 "It may have been deleted on another device." = "Mungkin sudah dihapus di perangkat lain.";
 "Search" = "Cari";
-"Version %@" = "Version %@";
-"None" = "None";
-"Drop an image here" = "Drop an image here";
 
 /* Mac picker: the one tip on History, the tip on More, the History-off state (ui-copy pass). */
 "Press + on a copy to keep it" = "Tekan + pada salinan untuk menyimpannya";

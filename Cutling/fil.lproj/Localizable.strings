@@ -90,7 +90,6 @@
 "Image Cutlings" = "Mga larawan na Cutling";
 "Total Cutlings" = "Kabuuan ng Cutling";
 "Disk Usage" = "Disk usage";
-"Status" = "Status";
 "Syncing…" = "Nagsi-sync…";
 "Up to date" = "Updated";
 "Sync Now" = "I-sync ngayon";
@@ -111,6 +110,7 @@
 
 /* MARK: - Image Picker */
 "No image selected" = "Walang napiling larawan";
+"This image can't be read." = "Hindi mabuksan ang larawang ito.";
 
 /* MARK: - Footer Texts */
 "This will replace the current text with whatever is in your clipboard." = "Papalitan nito ang kasalukuyang teksto ng anumang nasa iyong clipboard.";
@@ -195,17 +195,14 @@
 "Sync Across Devices" = "I-sync sa Lahat ng Device";
 "Turn on iCloud Sync to keep your cutlings up to date on every device signed in to your Apple Account." = "I-on ang iCloud Sync para manatiling updated ang iyong mga cutling sa bawat device na naka-sign in sa Apple Account mo.";
 "Tap the text field above, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "I-tap ang text field sa itaas, pagkatapos gamitin ang 🌐 globe key para lumipat sa **Cutling**. Bini-verify nito na maayos ang lahat ng setup.";
-"Set Up Cutling Keyboard" = "I-setup ang Cutling Keyboard";
 "What You Can Do" = "Ang Pwede Mong Gawin";
 "Smart Field Suggestions" = "Smart na Mungkahi sa Field";
 "Cutling spots email, URL, phone, and address fields, then floats matching cutlings to the top of the keyboard." = "Natutukoy ng Cutling ang email, URL, phone, at address fields, pagkatapos ay ipinapakita ang mga tumutugmang cutling sa itaas ng keyboard.";
-"Save from Anywhere" = "Mag-save Kahit Saan";
 "Send text, links, or images to Cutling straight from any app's Share Sheet or the Action extension." = "Magpadala ng text, link, o larawan sa Cutling mula mismo sa Share Sheet o Action extension ng kahit anong app.";
 "Find with Spotlight" = "Maghanap gamit ang Spotlight";
 "Search your saved cutlings right from Spotlight and copy them in a single tap." = "Hanapin ang iyong mga naka-save na cutling mismo sa Spotlight at kopyahin sa isang tap lang.";
 "Sync Across Devices" = "Mag-sync sa Mga Device";
 "Turn on iCloud Sync to keep your cutlings up to date on every device signed in to your Apple Account." = "I-on ang iCloud Sync para mapanatiling updated ang iyong mga cutling sa bawat device na naka-sign in sa iyong Apple Account.";
-"Tap the text field above, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "I-tap ang text field sa itaas, pagkatapos gamitin ang 🌐 globe key para lumipat sa **Cutling**. Bini-verify nito na maayos ang lahat ng setup.";
 
 /* MARK: - What's New Sheet */
 "What's New in Cutling" = "Ano'ng Bago sa Cutling";
@@ -765,28 +762,6 @@
 "Drop an image here" = "Ihulog dito ang larawan";
 "It may have been deleted on another device." = "Maaaring natanggal ito sa ibang device.";
 "Search" = "Maghanap";
-"Waiting for you to allow Cutling in Login Items." = "Waiting for you to allow Cutling in Login Items.";
-"Login Items…" = "Login Items…";
-"macOS may ask you to allow this." = "macOS may ask you to allow this.";
-"Another app uses that shortcut. Cutling kept %@." = "Another app uses that shortcut. Cutling kept %@.";
-"Opens Cutling beside the pointer, from any app." = "Opens Cutling beside the pointer, from any app.";
-"If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision." = "If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision.";
-"When off, Cutling keeps running and opens with %@." = "When off, Cutling keeps running and opens with %@.";
-"Show Again" = "Show Again";
-"Show the picker's tips once more." = "Show the picker's tips once more.";
-"Picking a cutling with %@ pastes it where you were typing. When off, Cutling copies it and you paste with ⌘V." = "Picking a cutling with %@ pastes it where you were typing. When off, Cutling copies it and you paste with ⌘V.";
-"Where Save as File puts an image cutling." = "Where Save as File puts an image cutling.";
-"No images stored" = "No images stored";
-"Recently deleted images are kept until they leave Recently Deleted." = "Recently deleted images are kept until they leave Recently Deleted.";
-"It lives in your menu bar" = "It lives in your menu bar";
-"Press %@ from any app" = "Press %@ from any app";
-"Cutling opens beside the pointer. Pick a cutling and it is ready to paste." = "Cutling opens beside the pointer. Pick a cutling and it is ready to paste.";
-"Save what you reuse" = "Save what you reuse";
-"Show Cutling" = "Show Cutling";
-"Tips" = "Tips";
-"Version %@" = "Version %@";
-"None" = "None";
-"Drop an image here" = "Drop an image here";
 
 /* Mac picker: the one tip on History, the tip on More, the History-off state (ui-copy pass). */
 "Press + on a copy to keep it" = "Pindutin ang + sa kopya para itago ito";
