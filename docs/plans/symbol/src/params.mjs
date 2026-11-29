@@ -17,11 +17,12 @@ export const BADGE = { d: [46.5, 47.2, 48.7, 49.5, 50.3, 50.7, 51.5, 52.3, 53.2]
 /** Apple's scale steps: the drawing is 0.80 and 1.27 of medium, its stroke 0.90 and 1.094, its side margin 9.9 / 12.5 / 16. */
 export const SCALE = { S: { size: 0.8, stroke: 0.9, margin: 9.9 }, M: { size: 1, stroke: 1, margin: 12.5 }, L: { size: 1.27, stroke: 1.094, margin: 16 } };
 
-/** The tag, as the centre line of its outline at Regular, medium scale. The app icon's tag is 365.5 by 628.8 (1 : 1.72)
- *  with a hole 0.13 of its width below the top edge; the symbol's is stouter and its hole larger so both survive 13 pt. */
-export const TAG = { w: 52, h: 88, r: 12.2 };
-/** The fan: the front tag keeps the app icon's 50 degrees; three tags stand for the icon's four. */
-export const FAN = { front: 50, step: 20, count: 3 };
+/** The tag, as the centre line of its outline at Regular, medium scale: 1 : 1.9 on the centre line, 1 : 1.79 on the
+ *  outside, the app icon's long tag (365.5 by 628.8, 1 : 1.72). The hole is larger than the icon's so it survives 13 pt. */
+export const TAG = { w: 52, h: 100, r: 13.5 };
+/** The fan: the front tag keeps the app icon's 50 degrees; three tags stand for the icon's four, 26 degrees apart
+ *  (the icon's are 10) so each back tag shows its own rounded end, down to a tag hanging almost straight. */
+export const FAN = { front: 50, step: 26, count: 3 };
 
 export function params(weight, scale = "M") {
   const i = WEIGHTS.indexOf(weight), sc = SCALE[scale];
@@ -33,15 +34,15 @@ export function params(weight, scale = "M") {
   const dot = (4.3 + 0.21 * tm) * sc.stroke;                     // outline: the pin, a solid dot
   const clear = (4.2 - 0.1 * tm) * sc.stroke;                    // counter between the dot and the tag's top stroke
   const dropC = t / 2 + dot + clear;                             // pin below the centre line of the top edge
-  const step = FAN.step + (tm > STROKE[3] ? 0.42 * (tm - STROKE[3]) : 0);   // heavier weights open the fan so the back tags stay visible
+  const step = FAN.step + (tm > STROKE[3] ? 0.25 * (tm - STROKE[3]) : 0);   // heavier weights open the fan a little so the back tags stay visible
   return {
     weight, scale, t: +t.toFixed(3), gap: +(GAP[i] * sc.stroke).toFixed(3),
     // outer contour (shared by outline and fill)
     w: +(wc + t).toFixed(3), h: +(hc + t).toFixed(3), r: +(rc + t / 2).toFixed(3), drop: +(dropC + t / 2).toFixed(3),
     dot: +dot.toFixed(3), hole: +((7.0 - 0.03 * tm) * (0.55 + 0.45 * sc.size)).toFixed(3),
     angles: Array.from({ length: FAN.count }, (_, n) => +(FAN.front - n * step).toFixed(2)),
-    // outline: a back tag keeps its counter while the stroke is light for its size; heavier, it is drawn solid
-    solidBack: t / sc.size > 9.2,
+    // outline: a back tag's counter is kept where it is at least this wide; a thinner one is drawn solid
+    minCounter: +(3 * sc.stroke).toFixed(3),
     minArea: 60 * sc.size * sc.size,
     badge: { r: +(BADGE.d[i] / 2 * (0.5 + 0.5 * sc.size)).toFixed(3), plus: +(BADGE.plus[i] * (0.5 + 0.5 * sc.size)).toFixed(3), arm: +(BADGE.arm[i] * sc.stroke).toFixed(3) },
     badgeAt: [0.3, 0.42],                                        // badge centre, in badge radii in from the ink box's right and bottom

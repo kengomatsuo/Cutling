@@ -43,8 +43,13 @@ console.log(`templates: ${FAMILY.length} symbols, ${checked} variants checked ag
   const { GLYPHS, SF, PLACES } = ctx.window; let n = 0;
   const walk = (v) => { if (typeof v === "string") { if (v.startsWith("sf:")) { n++; if (!SF[v.slice(3)]) fail(`pictures: no Apple symbol tile ${v}`); } else if (/^(cutling|tag)[\w.]*$/.test(v)) { n++; if (!Object.keys(GLYPHS).some((k) => k.startsWith(v + "@"))) fail(`pictures: no glyph ${v}`); } } else if (v && typeof v === "object") Object.values(v).forEach(walk); };
   walk(PLACES);
-  for (const [, g] of PLACES.shortcuts.tiles) { n++; if (!SF[g]) fail(`pictures: no Apple symbol tile ${g}`); }
-  console.log(`pictures: ${n} glyph names resolved`); }
+  for (const g of [...PLACES.shortcuts.tiles.map((t) => t[1]), ...Object.values(PLACES.shortcuts.after)]) { n++; if (!SF[g]) fail(`pictures: no Apple symbol tile ${g}`); }
+  console.log(`pictures: ${n} glyph names resolved`);
+  // every size a picture draws a glyph at comes from places.data.js: no glyph call in places.js carries a number of its own
+  const js = readFileSync(join(here, "places.js"), "utf8").split("\n").filter((l) => !/^\s*(\/\/|\*|function |const (ours|sf|any) )/.test(l)).join("\n");
+  const calls = [...js.matchAll(/\b(ours|sf|any)\(([^()]*(?:\([^()]*\)[^()]*)*)\)/g)]; let lits = 0;
+  for (const c of calls) { const size = c[2].split(",")[1] ?? ""; if (/(^|[^\w.$\]])\d/.test(size)) { lits++; fail(`pictures: a size written in the drawing code, not in places.data.js: ${c[0].slice(0, 70)}`); } }
+  console.log(`pictures: ${calls.length} glyph calls in places.js, ${lits} with a size not from places.data.js`); }
 
 // Xcode's asset compiler accepts the symbolsets
 const tmp = mkdtempSync(join(tmpdir(), "cutling-symbol-"));

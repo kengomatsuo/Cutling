@@ -21,7 +21,7 @@ func draw(_ img: NSImage, k: Int, per: Double = 1) -> (NSBitmapImageRep, String)
   for y in 0..<rep.pixelsHigh { for x in 0..<rep.pixelsWide { let a = Int(rep.bitmapData![y * rep.bytesPerRow + x * 4 + 3]); if a > 127 { x0 = min(x0, x); x1 = max(x1, x); y0 = min(y0, y); y1 = max(y1, y) }; if a > 20 { levels.insert(a / 16) } } }
   return (rep, String(format: "ink %.2fx%.2f img %.0fx%.0f alphaLevels %d", Double(x1 - x0 + 1) / Double(k) / per, Double(y1 - y0 + 1) / Double(k) / per, sz.width / per, sz.height / per, levels.count))
 }
-for name in ["cutling", "cutling.fill", "cutling.fill.badge.plus"] {
+for name in ["cutling", "cutling.fill", "cutling.badge.plus", "cutling.fill.badge.plus"] {
   guard let base = bundle.image(forResource: name) else { print("MISSING \(name)"); continue }
   print(name, "template:", base.isTemplate, "default size:", base.size)
   for (wn, w) in weights { for (sn, s) in [("S", NSImage.SymbolScale.small), ("M", .medium), ("L", .large)] {

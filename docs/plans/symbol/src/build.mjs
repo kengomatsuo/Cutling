@@ -10,7 +10,7 @@ import { round, paper } from "./geom.mjs";
 import { params, WEIGHTS, SCALES, CAP, STROKE, GAP, BADGE, SCALE, TAG, FAN } from "./params.mjs";
 import { writeFileSync, mkdirSync } from "node:fs";
 
-export const FAMILY = ["cutling", "cutling.fill", "cutling.fill.badge.plus"];
+export const FAMILY = ["cutling", "cutling.fill", "cutling.badge.plus", "cutling.fill.badge.plus"];
 const COL = [559.711, 856.422, 1153.13, 1449.84, 1746.56, 2043.27, 2339.98, 2636.69, 2933.4];
 const BASE = { S: 696, M: 1126, L: 1556 };
 const f = (n) => +n.toFixed(3);
@@ -59,7 +59,7 @@ function template(name) {
     const m = (id, x) => `  <line id="${id}-margin-${w}-${s}" style="fill:none;stroke:#00AEEF;stroke-width:0.5;opacity:1.0;" x1="${x}" x2="${x}" y1="${f(y - CAP - 24.756)}" y2="${f(y + 24.121)}"/>`;
     guides.push(m("left", x0), m("right", f(x0 + v.advance)));
     symbols.push(`  <g id="${w}-${s}" transform="matrix(1 0 0 1 ${x0} ${y})">\n${v.layers.map((l) => `   <path class="${cls(l.layer)}" d="${l.d}"/>`).join("\n")}\n  </g>`);
-    spec[`${w}-${s}`] = { stroke: v.p.t, gap: v.p.gap, tag: { w: v.p.w, h: v.p.h, r: v.p.r, pinBelowTop: v.p.drop }, dot: v.p.dot, hole: v.p.hole, angles: v.p.angles, backTagsSolid: name === "cutling" ? v.p.solidBack : true,
+    spec[`${w}-${s}`] = { stroke: v.p.t, gap: v.p.gap, tag: { w: v.p.w, h: v.p.h, r: v.p.r, pinBelowTop: v.p.drop }, dot: v.p.dot, hole: v.p.hole, angles: v.p.angles, minCounter: v.p.minCounter,
       badge: name.endsWith("badge.plus") ? v.p.badge : undefined, ink: [v.inkW, v.inkH], margin: v.p.margin, advance: v.advance, layers: v.layers.length };
   });
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
@@ -96,8 +96,8 @@ if (import.meta.main) {
   writeFileSync("../Symbols/Contents.json", JSON.stringify({ info: { author: "xcode", version: 1 }, properties: { "provides-namespace": false } }, null, 2) + "\n");
   writeFileSync("spec.json", JSON.stringify(spec, null, 1) + "\n");
 
-  // the action extension's icon: cutling.fill at Semibold, black on clear, in the 1024 square today's PNG uses
-  { const { parts, box } = draw("cutling.fill", "Semibold", "M"); const k = 800 / Math.max(box.width, box.height);
+  // the action extension's icon: the outline at Regular (the weight measured in iOS 27's toolbar), black on clear, 1024 square
+  { const { parts, box } = draw("cutling", "Regular", "M"); const k = 800 / Math.max(box.width, box.height);
     const tx = 512 - box.center.x * k, ty = 512 - box.center.y * k;
     mkdirSync("../action-icon", { recursive: true });
     writeFileSync("../action-icon/AppIcon.svg", `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><title>Cutling</title><g transform="translate(${f(tx)} ${f(ty)}) scale(${f(k)})">${parts.map((q) => `<path d="${round(q.item.pathData)}"/>`).join("")}</g></svg>\n`); }
@@ -106,8 +106,7 @@ if (import.meta.main) {
   const G = {};
   const add = (name, weight, scale = "M") => { const { p, parts, box } = draw(name, weight, scale);
     G[`${name}@${weight}${scale === "M" ? "" : "-" + scale}`] = { w: f(box.width), h: f(box.height), stroke: p.t, layers: parts.map((q) => { const c = q.item.clone({ insert: false }); c.translate(new paper.Point(-box.center.x, -box.center.y)); return { layer: q.layer, d: round(c.pathData) }; }) }; };
-  for (const n of [...FAMILY, "tag", "tag.fill", "tag.fill.badge.plus"]) for (const w of WEIGHTS) add(n, w);
-  for (const n of ["sprout", "sprout.fill", "ring.fill", "cring.fill", "cut.fill"]) add(n, "Regular");
+  for (const n of FAMILY) for (const w of WEIGHTS) add(n, w);
   for (const n of FAMILY) for (const w of WEIGHTS) { add(n, w, "S"); add(n, w, "L"); }
   writeFileSync("glyphs.js", "// Written by build.mjs: do not edit.\nwindow.GLYPHS = " + JSON.stringify(G) + ";\n");
   console.log(`templates: ${FAMILY.join(", ")}; glyphs: ${Object.keys(G).length}`);

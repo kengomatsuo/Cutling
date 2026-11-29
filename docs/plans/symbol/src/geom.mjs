@@ -34,26 +34,30 @@ function tidy(item, minArea) {
   return new CompoundPath({ children: keep.map((k) => k.clone(NO)), ...NO });
 }
 
+const pieces = (item) => (item.children ? item.children.slice() : [item]).filter((c) => c.segments && c.segments.length > 1);
+
 /** The fan: `angles[0]` is the front tag. style "outline" strokes each tag and stops the back ones a gap short of
- *  the tag in front; style "fill" makes the front tag solid with the pin hole cut out and the back tags solid slivers.
- *  Returns [{ d, layer }] with layer 0 the front tag (primary) and 1, 2 the tags behind (secondary, tertiary). */
+ *  the tag in front; a back tag's counter is kept only where it is wide enough to stay open (`minCounter`), so a
+ *  sliver too thin for two strokes is drawn solid. style "fill" makes the front tag solid with the pin hole cut out
+ *  and the back tags solid. Returns [{ item, layer }], layer 0 the front tag, 1 and 2 the tags behind. */
 export function fan(p, style = "outline") {
   const out = [];
   let cover = null;                                   // everything in front, grown by the gap
   p.angles.forEach((deg, i) => {
-    let shape;
-    if (style === "outline" && !(i > 0 && p.solidBack)) {
-      const inner = tag({ ...p, w: p.w - 2 * p.t, h: p.h - 2 * p.t, r: p.r - p.t, drop: p.drop - p.t }, deg);
-      shape = sub(tag(p, deg), inner);
-      if (i === 0) shape = uni(shape, circle(0, 0, p.dot));
-    } else {
-      shape = tag(p, deg);
-      if (i === 0) shape = sub(shape, circle(0, 0, p.hole));
+    let shape = tag(p, deg);
+    const inner = tag({ ...p, w: p.w - 2 * p.t, h: p.h - 2 * p.t, r: p.r - p.t, drop: p.drop - p.t }, deg);
+    if (style === "outline" && i === 0) shape = uni(sub(shape, inner), circle(0, 0, p.dot));
+    else if (style === "fill" && i === 0) shape = sub(shape, circle(0, 0, p.hole));
+    if (cover) {
+      shape = tidy(sub(shape, cover), p.minArea ?? 30);
+      if (style === "outline") for (const c of pieces(sub(inner, cover))) {
+        const area = Math.abs(c.area), thick = 2 * area / c.length;      // mean width of the counter
+        if (thick >= (p.minCounter ?? 3) && area >= (p.minArea ?? 30)) shape = sub(shape, c);
+      }
     }
-    if (cover) shape = tidy(sub(shape, cover), p.minArea ?? 30);
     const grown = tag(p, deg, p.gap);
     cover = cover ? uni(cover, grown) : grown;
-    if (shape.pathData) out.push({ d: shape.pathData, layer: i, item: shape });
+    if (shape.pathData) out.push({ layer: i, item: shape });
   });
   return out;
 }
