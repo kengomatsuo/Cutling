@@ -113,7 +113,14 @@ final class PictureShareUITests: XCTestCase {
         let app = launch()
         share("Chat Budi", in: app)
         shot("chat-0-fill")
-        XCTAssertTrue(isSelected("Fill", in: app), "A chat screenshot did not open on Fill")
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            // Nothing is drawn filled from an iPad screenshot, so it opens on Text; Fill lists the cutlings.
+            XCTAssertTrue(isSelected("Text", in: app), "An iPad chat screenshot did not open on Text")
+            segment("Fill", in: app).tap()
+            sleep(1)
+        } else {
+            XCTAssertTrue(isSelected("Fill", in: app), "A chat screenshot did not open on Fill")
+        }
         let row = app.buttons["fillRow-Order shipped"].firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 10), "No Order shipped row")
         // An iPad screenshot can hold two apps side by side: its values are listed and no row is drawn filled.
