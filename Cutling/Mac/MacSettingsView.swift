@@ -1,6 +1,8 @@
 //
 //  MacSettingsView.swift
-//  Cutling: macOS Settings (Cmd+,) window.
+//  Cutling: macOS Settings (Cmd+,): four panes, General, Clipboard, iCloud, Storage, each as tall as its content.
+//
+//  Cards, rows and the tile follow docs/plans/mac-windows/mocks/spec.json (`pane`, `card`, `sbar`, `meter`).
 //
 
 #if os(macOS)
@@ -9,18 +11,105 @@ import AppKit
 import TipKit
 
 enum MacSettingsTab: Hashable {
-    case general
-    case hotkey
-    case paste
-    case sync
-    case storage
-    case recentlyDeleted
+    case general, clipboard, icloud, storage
 }
 
-extension Notification.Name {
-    /// Posted by the picker footer to make Settings open directly to the
-    /// Recently Deleted tab.
-    static let cutlingShowRecentlyDeleted = Notification.Name("com.matsuokengo.Cutling.showRecentlyDeleted")
+private enum Pane {
+    static let w: CGFloat = 500, padX: CGFloat = 20, padTop: CGFloat = 18, padBottom: CGFloat = 22, gap: CGFloat = 12, maxH: CGFloat = 640
+    static let cardRadius: CGFloat = 14, rowH: CGFloat = 40, rowPadX: CGFloat = 14, rowPadY: CGFloat = 9, rowGap: CGFloat = 12
+    static let title: CGFloat = 13, desc: CGFloat = 11.5, descGap: CGFloat = 2
+}
+
+/// A pane: its cards stacked 12 pt apart, 500 pt wide, as tall as the content up to 640 pt, then it scrolls.
+private struct SettingsPane<Content: View>: View {
+    @ViewBuilder var content: Content
+    @State private var height: CGFloat = 400
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: Pane.gap) { content }
+                .padding(.horizontal, Pane.padX)
+                .padding(.top, Pane.padTop)
+                .padding(.bottom, Pane.padBottom)
+                .frame(width: Pane.w, alignment: .topLeading)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .frame(width: Pane.w, height: min(height, Pane.maxH))
+    }
+}
+
+/// A rounded card whose rows are separated by hairlines.
+struct SettingsCard<Content: View>: View {
+    var header: LocalizedStringKey?
+    var headerValue: String?
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            if let header {
+                HStack {
+                    Text(header).font(.system(size: 13, weight: .semibold))
+                    Spacer()
+                    if let headerValue { Text(verbatim: headerValue).font(.system(size: 13)).foregroundStyle(MacPickerStyle.Palette.secondary) }
+                }
+                .padding(.horizontal, 4)
+                .padding(.top, 6)
+            }
+            _VariadicView.Tree(CardLayout()) { content }
+                .background(MacDesign.Palette.formCard, in: RoundedRectangle(cornerRadius: Pane.cardRadius, style: .continuous))
+        }
+    }
+
+    private struct CardLayout: _VariadicView_UnaryViewRoot {
+        func body(children: _VariadicView.Children) -> some View {
+            VStack(spacing: 0) {
+                ForEach(Array(children.enumerated()), id: \.offset) { index, child in
+                    if index > 0 { Rectangle().fill(MacPickerStyle.Palette.separator).frame(height: MacPickerStyle.hairline).padding(.horizontal, Pane.rowPadX) }
+                    child
+                }
+            }
+        }
+    }
+}
+
+/// One row: an optional 28 pt tile, the name with its sentence under it, and the control at the end.
+struct SettingsRow<Trailing: View>: View {
+    var tile: (symbol: String, tint: Color)?
+    var title: LocalizedStringKey?
+    var desc: Text?
+    @ViewBuilder var trailing: Trailing
+
+    init(tile: (symbol: String, tint: Color)? = nil, title: LocalizedStringKey? = nil, desc: Text? = nil, @ViewBuilder trailing: () -> Trailing) {
+        self.tile = tile
+        self.title = title
+        self.desc = desc
+        self.trailing = trailing()
+    }
+
+    var body: some View {
+        HStack(spacing: Pane.rowGap) {
+            if let tile { MacTile(symbol: tile.symbol, tint: tile.tint, size: .card) }
+            VStack(alignment: .leading, spacing: Pane.descGap) {
+                if let title { Text(title).font(.system(size: Pane.title)) }
+                if let desc {
+                    desc.font(.system(size: Pane.desc)).foregroundStyle(MacPickerStyle.Palette.secondary)
+                        .lineSpacing(0).fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            Spacer(minLength: 8)
+            trailing.fixedSize()
+        }
+        .padding(.horizontal, Pane.rowPadX)
+        .padding(.vertical, Pane.rowPadY)
+        .frame(minHeight: Pane.rowH)
+    }
+}
+
+extension SettingsRow where Trailing == EmptyView {
+    init(tile: (symbol: String, tint: Color)? = nil, title: LocalizedStringKey? = nil, desc: Text? = nil) {
+        self.init(tile: tile, title: title, desc: desc) { EmptyView() }
+    }
 }
 
 struct MacSettingsView: View {
@@ -28,9 +117,9 @@ struct MacSettingsView: View {
     @State private var tab: MacSettingsTab = {
         #if DEBUG
         switch UserDefaults.standard.string(forKey: "SNAPSHOT_SETTINGS_TAB") {
-        case "hotkey": return .hotkey
-        case "sync": return .sync
-        case "paste": return .paste
+        case "clipboard", "paste": return .clipboard
+        case "icloud", "sync": return .icloud
+        case "storage": return .storage
         default: break
         }
         #endif
@@ -41,32 +130,23 @@ struct MacSettingsView: View {
 
     var body: some View {
         TabView(selection: $tab) {
-            GeneralSettingsTab()
-                .tabItem { Label("General", systemImage: "gear") }
+            GeneralSettingsPane()
+                .tabItem { Label("General", systemImage: "gearshape") }
                 .tag(MacSettingsTab.general)
 
-            HotkeySettingsTab()
-                .tabItem { Label("Hotkey", systemImage: "command") }
-                .tag(MacSettingsTab.hotkey)
-
-            PasteSettingsTab()
-                .tabItem { Label("Paste", systemImage: "doc.on.clipboard") }
-                .tag(MacSettingsTab.paste)
+            ClipboardSettingsPane(isTrusted: isTrusted)
+                .tabItem { Label("Clipboard", systemImage: "doc.on.clipboard") }
+                .tag(MacSettingsTab.clipboard)
                 .badge((pasteDirectly && !isTrusted) ? Text("!") : nil)
 
-            SyncSettingsTab()
+            SyncSettingsPane()
                 .tabItem { Label("iCloud", systemImage: "icloud") }
-                .tag(MacSettingsTab.sync)
+                .tag(MacSettingsTab.icloud)
 
-            StorageSettingsTab()
+            StorageSettingsPane()
                 .tabItem { Label("Storage", systemImage: "internaldrive") }
                 .tag(MacSettingsTab.storage)
-
-            RecentlyDeletedTab()
-                .tabItem { Label("Recently Deleted", systemImage: "trash") }
-                .tag(MacSettingsTab.recentlyDeleted)
         }
-        .frame(width: 520, height: 440)
         .onAppear {
             isTrusted = PasteService.shared.isTrusted
             trustTimer = Timer.scheduledTimer(withTimeInterval: 1.5, repeats: true) { _ in
@@ -77,332 +157,253 @@ struct MacSettingsView: View {
             trustTimer?.invalidate()
             trustTimer = nil
         }
-        .onReceive(NotificationCenter.default.publisher(for: .cutlingShowRecentlyDeleted)) { _ in
-            tab = .recentlyDeleted
-        }
     }
 }
 
-private struct PasteSettingsTab: View {
-    @AppStorage("pasteDirectly") private var pasteDirectly = false
-    @State private var isTrusted: Bool = PasteService.shared.isTrusted
-    @State private var checkTimer: Timer?
+/// The person's own shortcut, for sentences that name it.
+@MainActor
+private var currentShortcut: String { GlobalHotkey.shared.combo.displayString }
 
-    private var isDebugBuild: Bool {
-        Bundle.main.bundlePath.contains("DerivedData")
-    }
+// MARK: General
 
-    var body: some View {
-        Form {
-            Section {
-                Toggle(isOn: $pasteDirectly) {
-                    Label("Paste directly into other apps", systemImage: "doc.on.clipboard")
-                }
-                .onChange(of: pasteDirectly) { _, newValue in
-                    // Only request Accessibility when the user opts in to the
-                    // feature. Without this consent, Cutling never asks.
-                    if newValue && !isTrusted {
-                        PasteService.shared.requestTrustIfNeeded()
-                    }
-                }
-            } header: {
-                Text("Direct Paste")
-            } footer: {
-                Text("When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-
-            if pasteDirectly {
-                Section {
-                    HStack {
-                        Label("Accessibility access", systemImage: isTrusted ? "checkmark.shield.fill" : "exclamationmark.shield.fill")
-                            .foregroundStyle(isTrusted ? .green : .orange)
-                        Spacer()
-                        Text(isTrusted ? "Granted" : "Not granted")
-                            .foregroundStyle(.secondary)
-                    }
-                    if !isTrusted {
-                        Button("Grant Access…") {
-                            PasteService.shared.requestTrustIfNeeded()
-                            // System prompt may already have been used; offer the
-                            // System Settings deep link as well.
-                            PasteService.shared.openAccessibilitySettings()
-                        }
-                    }
-                    Button("Show Cutling.app in Finder") {
-                        let url = URL(fileURLWithPath: Bundle.main.bundlePath)
-                        NSWorkspace.shared.activateFileViewerSelecting([url])
-                    }
-                } header: {
-                    Text("Permission")
-                } footer: {
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text("Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer.")
-                        if isDebugBuild {
-                            Text("Debug build detected. macOS treats each rebuild as a different app, so Accessibility access has to be granted to *this* .app bundle. Click \u{201C}Show Cutling.app in Finder\u{201D}, then drag it into System Settings → Privacy & Security → Accessibility and tick the box. For a permanent setup, run the Release build (⌘R → Product › Scheme › Edit Scheme → Run → Release).")
-                        }
-                    }
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                }
-            }
-        }
-        .formStyle(.grouped)
-        .padding()
-        .onAppear {
-            isTrusted = PasteService.shared.isTrusted
-            // Poll while the pane is visible so the row reflects changes the
-            // user makes in System Settings without needing a relaunch.
-            checkTimer = Timer.scheduledTimer(withTimeInterval: 1.5, repeats: true) { _ in
-                Task { @MainActor in isTrusted = PasteService.shared.isTrusted }
-            }
-        }
-        .onDisappear {
-            checkTimer?.invalidate()
-            checkTimer = nil
-        }
-    }
-}
-
-private struct GeneralSettingsTab: View {
-    @AppStorage("captureClipboardHistory") private var captureClipboardHistory = true
+private struct GeneralSettingsPane: View {
     @AppStorage("autoDetectInputTypes") private var autoDetectInputTypes = true
-    @AppStorage("hasOnboarded") private var hasOnboarded = false
     @AppStorage("showMenuBarIcon") private var showMenuBarIcon = true
-    @AppStorage("imageSaveBehavior") private var imageSaveBehaviorRaw = ImageSaveService.Behavior.ask.rawValue
     @Environment(\.openWindow) private var openWindow
     @State private var launchAtLogin = LaunchAtLoginService.shared.isEnabled
-    @AppStorage(CutlingPasteboard.alwaysPlainKey, store: UserDefaults(suiteName: "group.com.matsuokengo.Cutling"))
-    private var alwaysPastePlainText = false
-    @State private var imageFolderPath: String = ImageSaveService.shared.savedFolderDisplayPath
+    @State private var loginWaiting = LaunchAtLoginService.shared.requiresApproval
+    @State private var recorder = HotkeyRecorderModel()
     #if canImport(Sparkle)
     @State private var autoUpdate: Bool = UpdaterController.shared.automaticallyChecksForUpdates
     #endif
 
+    private var loginSentence: Text {
+        if loginWaiting { return Text("Waiting for you to allow Cutling in Login Items.") }
+        var link = AttributedString(String(localized: "Login Items…"))
+        link.link = URL(string: "cutling-settings://login-items")
+        return Text("macOS may ask you to allow this.") + Text(verbatim: " ") + Text(link)
+    }
+
+    private var shortcutSentence: Text {
+        if let kept = recorder.refusedKept {
+            return Text("Another app uses that shortcut. Cutling kept \(kept.displayString).")
+                .foregroundStyle(MacDesign.Palette.warnText)
+        }
+        return Text("Opens Cutling beside the pointer, from any app.")
+    }
+
     var body: some View {
-        Form {
-            // The direct-download build is never gated, so it has no section.
+        SettingsPane {
+            // The direct-download build is never gated, so it has no unlock card.
             #if !canImport(Sparkle)
             MacUnlockSettingsSection()
             #endif
 
-            Section {
-                Toggle(isOn: $launchAtLogin) {
-                    Label("Launch Cutling at login", systemImage: "power")
+            SettingsCard {
+                SettingsRow(title: "Show Cutling", desc: shortcutSentence) { HotkeyRecorderView(model: recorder) }
+                    .help("If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision.")
+            }
+
+            SettingsCard {
+                SettingsRow(title: "Launch Cutling at login", desc: loginSentence) {
+                    Toggle("", isOn: $launchAtLogin).labelsHidden().toggleStyle(.switch)
                 }
+                .environment(\.openURL, OpenURLAction { _ in
+                    LaunchAtLoginService.shared.openLoginItemsSettings()
+                    return .handled
+                })
                 .onChange(of: launchAtLogin) { _, newValue in
                     _ = LaunchAtLoginService.shared.setEnabled(newValue)
-                    // Read back the live state in case the system denied
-                    // the change (e.g. user blocked login items in System
-                    // Settings) so the toggle stays in sync with reality.
+                    // Read back the live state in case the system denied the change, so the switch tells the truth.
                     launchAtLogin = LaunchAtLoginService.shared.isEnabled
+                    loginWaiting = LaunchAtLoginService.shared.requiresApproval
                 }
-                Button("Open Login Items in System Settings\u{2026}") {
-                    LaunchAtLoginService.shared.openLoginItemsSettings()
+                SettingsRow(title: "Show menu bar icon", desc: Text("When off, Cutling keeps running and opens with \(currentShortcut).")) {
+                    Toggle("", isOn: $showMenuBarIcon).labelsHidden().toggleStyle(.switch)
                 }
-            } header: {
-                Text("Startup")
-            } footer: {
-                Text("Cutling starts automatically when you log in to your Mac. macOS may ask for approval on first registration.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
             }
 
-            Section {
-                Toggle(isOn: $showMenuBarIcon) {
-                    Label("Show menu bar icon", systemImage: "menubar.rectangle")
+            SettingsCard {
+                SettingsRow(title: "Auto-detect input types",
+                            desc: Text("Suggest input type categories (email, URL, phone, name, address) when editing text cutlings.")) {
+                    Toggle("", isOn: $autoDetectInputTypes).labelsHidden().toggleStyle(.switch)
                 }
-            } header: {
-                Text("Menu Bar")
-            } footer: {
-                Text("Hide the menu bar icon if you prefer summoning Cutling only with the global hotkey. The app stays running in the background and the hotkey keeps working.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
             }
 
-            Section {
-                Toggle(isOn: $captureClipboardHistory) {
-                    Label("Capture clipboard history", systemImage: "doc.on.clipboard")
-                }
-            } footer: {
-                Text("Automatically save everything you copy to the History tab. Items flagged as concealed by password managers are ignored.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-
-            Section {
-                Toggle(isOn: $alwaysPastePlainText) {
-                    Label("Always paste plain text", systemImage: "textformat")
-                }
-            } footer: {
-                Text("Formatted text keeps bold, italic and links when pasted. ⌥-click to paste plain text instead.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-
-            Section {
-                Toggle(isOn: $autoDetectInputTypes) {
-                    Label("Auto-detect input types", systemImage: "wand.and.stars")
-                }
-            } footer: {
-                Text("Suggest input type categories (email, URL, phone, name, address) when editing text cutlings.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-
-            Section {
-                Picker(selection: $imageSaveBehaviorRaw) {
-                    Text("Ask each time").tag(ImageSaveService.Behavior.ask.rawValue)
-                    Text("Save to folder").tag(ImageSaveService.Behavior.autoFolder.rawValue)
-                } label: {
-                    Label("When saving images", systemImage: "square.and.arrow.down")
-                }
-                .pickerStyle(.menu)
-                .onChange(of: imageSaveBehaviorRaw) { _, newValue in
-                    // First-time switch to auto-folder with no folder set:
-                    // prompt the user to pick one immediately so the option
-                    // isn't a black hole.
-                    if newValue == ImageSaveService.Behavior.autoFolder.rawValue,
-                       ImageSaveService.shared.savedFolderURL == nil {
-                        if ImageSaveService.shared.chooseFolder() == nil {
-                            // User cancelled the picker; revert so the menu
-                            // doesn't claim auto-folder is active without
-                            // a folder.
-                            imageSaveBehaviorRaw = ImageSaveService.Behavior.ask.rawValue
-                        }
-                        imageFolderPath = ImageSaveService.shared.savedFolderDisplayPath
-                    }
-                }
-
-                if imageSaveBehaviorRaw == ImageSaveService.Behavior.autoFolder.rawValue {
-                    LabeledContent("Folder") {
-                        Text(imageFolderPath)
-                            .foregroundStyle(.secondary)
-                            .lineLimit(1)
-                            .truncationMode(.middle)
-                            .help(imageFolderPath)
-                    }
-                    Button("Change Folder\u{2026}") {
-                        if ImageSaveService.shared.chooseFolder() != nil {
-                            imageFolderPath = ImageSaveService.shared.savedFolderDisplayPath
-                        }
-                    }
-                }
-            } header: {
-                Text("Image Saving")
-            } footer: {
-                Text("Choose how the “Save as File” action works for image cutlings. With “Save to folder”, images go straight into the folder you pick with a unique filename, no prompt.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-
-            Section {
-                Button("Show Welcome Again") {
-                    AppActivationManager.shared.showWindow {
-                        openWindow(id: WelcomeWindow.id)
-                    }
-                }
-                Button("Reset Tips") {
-                    try? Tips.resetDatastore()
-                    try? Tips.configure()
-                }
-            } header: {
-                Text("Help & Tips")
-            } footer: {
-                Text("Reopen the first-launch welcome flow, or reset TipKit so contextual hints appear again as you use Cutling.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-
-            // Auto-update, direct-download (Developer ID) build only. The
-            // App Store build updates through the App Store, so the section
-            // is hidden when Sparkle isn't linked.
+            // Auto-update, direct-download (Developer ID) build only.
             #if canImport(Sparkle)
-            Section {
-                Toggle("Check for updates automatically", isOn: $autoUpdate)
-                    .onChange(of: autoUpdate) { _, newValue in
-                        UpdaterController.shared.automaticallyChecksForUpdates = newValue
-                    }
-                CheckForUpdatesView()
-            } header: {
-                Text("Updates")
-            } footer: {
-                Text("Cutling can update itself to new versions. Turn on automatic checks, or check for updates manually any time.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+            SettingsCard(header: "Updates") {
+                SettingsRow(title: "Check for updates automatically") {
+                    Toggle("", isOn: $autoUpdate).labelsHidden().toggleStyle(.switch)
+                }
+                .onChange(of: autoUpdate) { _, newValue in UpdaterController.shared.automaticallyChecksForUpdates = newValue }
+                SettingsRow(title: "Version \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "")") { CheckForUpdatesView() }
             }
             #endif
-        }
-        .formStyle(.grouped)
-        .padding()
-    }
-}
 
-private struct HotkeySettingsTab: View {
-    var body: some View {
-        Form {
-            Section {
-                LabeledContent("Show picker") {
-                    HotkeyRecorderView()
+            SettingsCard(header: "Help & Tips") {
+                SettingsRow(title: "Welcome to Cutling") {
+                    Button("Show Again") {
+                        AppActivationManager.shared.showWindow { openWindow(id: WelcomeWindow.id) }
+                    }
                 }
-            } header: {
-                Text("Global Shortcut")
-            } footer: {
-                Text("Summon the clipboard picker from anywhere with this keyboard shortcut. If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                SettingsRow(title: "Tips", desc: Text("Show the picker's tips once more.")) {
+                    Button("Reset") {
+                        try? Tips.resetDatastore()
+                        try? Tips.configure()
+                    }
+                }
             }
         }
-        .formStyle(.grouped)
-        .padding()
     }
 }
 
-private struct SyncSettingsTab: View {
+// MARK: Clipboard
+
+private struct ClipboardSettingsPane: View {
+    let isTrusted: Bool
+    @AppStorage("pasteDirectly") private var pasteDirectly = false
+    @AppStorage("captureClipboardHistory") private var captureClipboardHistory = true
+    @AppStorage("imageSaveBehavior") private var imageSaveBehaviorRaw = ImageSaveService.Behavior.ask.rawValue
+    @AppStorage(CutlingPasteboard.alwaysPlainKey, store: UserDefaults(suiteName: "group.com.matsuokengo.Cutling"))
+    private var alwaysPastePlainText = false
+    @State private var folderName: String? = ImageSaveService.shared.savedFolderURL?.lastPathComponent
+
+    private var isDebugBuild: Bool { Bundle.main.bundlePath.contains("DerivedData") }
+
+    /// The pop-up's choices: ask, the folder, and a command that opens the chooser.
+    private enum Choice: String { case ask, folder, change }
+
+    private var choice: Binding<Choice> {
+        Binding {
+            imageSaveBehaviorRaw == ImageSaveService.Behavior.autoFolder.rawValue && ImageSaveService.shared.savedFolderURL != nil ? .folder : .ask
+        } set: { picked in
+            switch picked {
+            case .ask:
+                imageSaveBehaviorRaw = ImageSaveService.Behavior.ask.rawValue
+            case .folder:
+                imageSaveBehaviorRaw = ImageSaveService.Behavior.autoFolder.rawValue
+            case .change:
+                // Cancelling the chooser leaves what was chosen before; with no folder that is Ask each time.
+                if ImageSaveService.shared.chooseFolder() != nil {
+                    imageSaveBehaviorRaw = ImageSaveService.Behavior.autoFolder.rawValue
+                } else if ImageSaveService.shared.savedFolderURL == nil {
+                    imageSaveBehaviorRaw = ImageSaveService.Behavior.ask.rawValue
+                }
+            }
+            folderName = ImageSaveService.shared.savedFolderURL?.lastPathComponent
+        }
+    }
+
+    var body: some View {
+        SettingsPane {
+            SettingsCard {
+                SettingsRow(tile: ("doc.on.clipboard", Color.brandGreen), title: "Paste directly into other apps",
+                            desc: Text("Picking a cutling with \(currentShortcut) pastes it where you were typing. When off, Cutling copies it and you paste with ⌘V.")) {
+                    Toggle("", isOn: $pasteDirectly).labelsHidden().toggleStyle(.switch)
+                }
+                .onChange(of: pasteDirectly) { _, newValue in
+                    // Only ask for Accessibility when the person opts in: without that consent Cutling never asks.
+                    if newValue && !isTrusted { PasteService.shared.requestTrustIfNeeded() }
+                }
+                if pasteDirectly {
+                    SettingsRow(title: "Accessibility access",
+                                desc: Text("Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer.")) {
+                        HStack(spacing: 5) {
+                            Image(systemName: isTrusted ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
+                                .foregroundStyle(isTrusted ? MacDesign.Palette.ok : MacDesign.Palette.warn)
+                            Text(isTrusted ? "Granted" : "Not granted").foregroundStyle(MacPickerStyle.Palette.secondary)
+                        }
+                        .font(.system(size: 13))
+                    }
+                    if !isTrusted {
+                        SettingsRow {
+                            Button("Show Cutling.app in Finder") {
+                                NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: Bundle.main.bundlePath)])
+                            }
+                            Button("Grant Access…") {
+                                PasteService.shared.requestTrustIfNeeded()
+                                // The system prompt may already have been used; offer the System Settings link as well.
+                                PasteService.shared.openAccessibilitySettings()
+                            }
+                            .buttonStyle(MacCapsuleButtonStyle(prominent: true))
+                        }
+                        if isDebugBuild {
+                            SettingsRow(desc: Text("Debug build detected. macOS treats each rebuild as a different app, so Accessibility access has to be granted to *this* .app bundle. Click \u{201C}Show Cutling.app in Finder\u{201D}, then drag it into System Settings → Privacy & Security → Accessibility and tick the box. For a permanent setup, run the Release build (⌘R → Product › Scheme › Edit Scheme → Run → Release)."))
+                        }
+                    }
+                }
+            }
+
+            SettingsCard {
+                SettingsRow(title: "Always paste plain text",
+                            desc: Text("Formatted text keeps bold, italic and links when pasted. ⌥-click to paste plain text instead.")) {
+                    Toggle("", isOn: $alwaysPastePlainText).labelsHidden().toggleStyle(.switch)
+                }
+            }
+
+            SettingsCard {
+                SettingsRow(title: "Capture clipboard history",
+                            desc: Text("Automatically save everything you copy to the History tab. Items flagged as concealed by password managers are ignored.")) {
+                    Toggle("", isOn: $captureClipboardHistory).labelsHidden().toggleStyle(.switch)
+                }
+            }
+
+            SettingsCard {
+                SettingsRow(title: "When saving images", desc: Text("Where Save as File puts an image cutling.")) {
+                    Picker("", selection: choice) {
+                        Text("Ask each time").tag(Choice.ask)
+                        if let folderName {
+                            Label(folderName, systemImage: "folder").tag(Choice.folder)
+                        }
+                        Divider()
+                        Text("Change Folder…").tag(Choice.change)
+                    }
+                    .labelsHidden()
+                    .pickerStyle(.menu)
+                    .help(ImageSaveService.shared.savedFolderURL?.path ?? "")
+                }
+            }
+        }
+    }
+}
+
+// MARK: iCloud
+
+private struct SyncSettingsPane: View {
     @EnvironmentObject private var store: CutlingStore
     @AppStorage("iCloudSyncEnabled") private var iCloudSyncEnabled = false
 
     var body: some View {
-        Form {
-            Section {
-                Toggle(isOn: $iCloudSyncEnabled) {
-                    Label("iCloud Sync", systemImage: "icloud")
+        SettingsPane {
+            SettingsCard {
+                SettingsRow(tile: ("icloud.fill", Color(nsColor: .systemBlue)), title: "iCloud Sync",
+                            desc: Text("Saved cutlings sync across your devices. Clipboard history stays on this Mac.")) {
+                    Toggle("", isOn: $iCloudSyncEnabled).labelsHidden().toggleStyle(.switch)
                 }
                 .onChange(of: iCloudSyncEnabled) { _, enabled in
-                    if enabled {
-                        store.startCloudSyncIfNeeded()
-                    } else {
-                        store.stopCloudSync()
-                    }
+                    if enabled { store.startCloudSyncIfNeeded() } else { store.stopCloudSync() }
                 }
                 if iCloudSyncEnabled {
-                    HStack {
-                        Label("Status", systemImage: "arrow.triangle.2.circlepath")
-                        Spacer()
-                        if store.isSyncing {
-                            ProgressView()
-                                .controlSize(.small)
-                            Text("Syncing…")
-                                .foregroundStyle(.secondary)
-                        } else {
-                            Image(systemName: "checkmark.circle.fill")
-                                .foregroundStyle(.green)
-                            Text("Up to date")
-                                .foregroundStyle(.secondary)
+                    SettingsRow(title: "Status") {
+                        HStack(spacing: 6) {
+                            if store.isSyncing {
+                                ProgressView().controlSize(.small)
+                                Text("Syncing…")
+                            } else {
+                                Image(systemName: "checkmark.circle.fill").foregroundStyle(MacDesign.Palette.ok)
+                                Text("Up to date")
+                            }
                         }
+                        .font(.system(size: 13)).foregroundStyle(MacPickerStyle.Palette.secondary)
                     }
                 }
-            } footer: {
-                Text("Saved cutlings sync across your devices. Clipboard history stays on this Mac.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
             }
         }
-        .formStyle(.grouped)
-        .padding()
     }
 }
+
+// MARK: Storage
 
 private struct DiskUsageBreakdown: Sendable {
     var saved: Int64 = 0
@@ -413,80 +414,125 @@ private struct DiskUsageBreakdown: Sendable {
     nonisolated init() {}
 }
 
-private struct StorageSettingsTab: View {
+private struct StorageSettingsPane: View {
     @EnvironmentObject private var store: CutlingStore
+    @Environment(\.openWindow) private var openWindow
     @State private var usage = DiskUsageBreakdown()
+    @State private var clearArmed = false
+    @State private var disarm: Task<Void, Never>?
+
+    private typealias Seg = (name: LocalizedStringKey, bytes: Int64, color: Color)
+    private var segments: [Seg] {
+        [("Saved cutlings", usage.saved, MacPickerStyle.Palette.accent), ("Clipboard history", usage.history, MacDesign.Palette.segHistory),
+         ("Recently deleted", usage.deleted, MacDesign.Palette.segDeleted), ("Orphaned files", usage.orphaned, MacDesign.Palette.segOther)]
+    }
 
     var body: some View {
-        Form {
-            Section("Saved Cutlings") {
-                LabeledContent("Text") {
-                    Text("\(store.textCutlingsCount) / \(CutlingStore.maxTextCutlings)")
-                        .foregroundStyle(.secondary)
-                }
-                LabeledContent("Images") {
-                    Text("\(store.imageCutlingsCount) / \(CutlingStore.maxImageCutlings)")
-                        .foregroundStyle(.secondary)
-                }
-                LabeledContent("Total") {
-                    Text("\(store.cutlings.count) / \(CutlingStore.maxTotalCutlings)")
-                        .foregroundStyle(.secondary)
-                }
+        SettingsPane {
+            SettingsCard(header: "Saved Cutlings") {
+                SettingsRow(title: "Text") { value("\(store.textCutlingsCount) / \(CutlingStore.maxTextCutlings)") }
+                SettingsRow(title: "Images") { value("\(store.imageCutlingsCount) / \(CutlingStore.maxImageCutlings)") }
+                SettingsRow(title: "Total") { value("\(store.cutlings.count) / \(CutlingStore.maxTotalCutlings)") }
             }
 
-            Section("Clipboard History") {
-                LabeledContent("Entries") {
-                    Text("\(store.historyCutlings.count) / \(CutlingStore.maxHistoryCutlings)")
-                        .foregroundStyle(.secondary)
-                }
-                Button("Clear History", role: .destructive) {
-                    store.clearHistory()
-                    Task { await refresh() }
-                }
-                .disabled(store.historyCutlings.isEmpty)
-            }
-
-            Section {
-                LabeledContent("Saved cutlings") {
-                    Text(format(usage.saved))
-                        .foregroundStyle(.secondary)
-                }
-                LabeledContent("Clipboard history") {
-                    Text(format(usage.history))
-                        .foregroundStyle(.secondary)
-                }
-                LabeledContent("Recently deleted") {
-                    Text(format(usage.deleted))
-                        .foregroundStyle(.secondary)
-                }
-                if usage.orphaned > 0 {
-                    LabeledContent("Orphaned files") {
-                        Text(format(usage.orphaned))
-                            .foregroundStyle(.orange)
+            SettingsCard(header: "Clipboard History") {
+                SettingsRow(title: "Entries") {
+                    HStack(spacing: 10) {
+                        value("\(store.historyCutlings.count) / \(CutlingStore.maxHistoryCutlings)")
+                        Button(clearArmed ? "Clear History?" : "Clear History") { clear() }
+                            .buttonStyle(MacCapsuleButtonStyle(prominent: clearArmed, destructive: !clearArmed))
+                            .disabled(store.historyCutlings.isEmpty)
                     }
-                    Button("Clean Up Orphaned Files") {
-                        Task {
-                            await cleanOrphans()
-                            await refresh()
+                }
+            }
+
+            SettingsCard(header: "Image Storage on Disk", headerValue: usage.total > 0 ? format(usage.total) : nil) {
+                VStack(alignment: .leading, spacing: 10) {
+                    bar
+                    if usage.total == 0 {
+                        Text("No images stored").font(.system(size: 11.5)).foregroundStyle(MacPickerStyle.Palette.secondary)
+                    } else {
+                        legend
+                    }
+                    Text("Recently deleted images are kept until they leave Recently Deleted.")
+                        .font(.system(size: 11.5)).foregroundStyle(MacPickerStyle.Palette.secondary)
+                }
+                .padding(.horizontal, Pane.rowPadX).padding(.vertical, 12)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                if usage.orphaned > 0 {
+                    SettingsRow(title: "Orphaned files") {
+                        HStack(spacing: 10) {
+                            value(format(usage.orphaned))
+                            Button("Clean Up Orphaned Files") { Task { await cleanOrphans(); await refresh() } }
                         }
                     }
                 }
-                LabeledContent("Total") {
-                    Text(format(usage.total))
-                        .foregroundStyle(.primary)
-                        .fontWeight(.semibold)
+            }
+
+            SettingsCard {
+                SettingsRow(tile: ("trash.fill", Color(nsColor: .systemRed)), title: "Recently Deleted") {
+                    HStack(spacing: 10) {
+                        value("\(store.recentlyDeleted.count)")
+                        Button("Open") {
+                            AppActivationManager.shared.showWindow { openWindow(id: RecentlyDeletedWindow.id) }
+                        }
+                    }
                 }
-            } header: {
-                Text("Image Storage on Disk")
-            } footer: {
-                Text("Image files captured from the clipboard and saved cutlings live in this app's container. Recently deleted images are kept until permanent removal or until you empty Recently Deleted.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
             }
         }
-        .formStyle(.grouped)
-        .padding()
         .task { await refresh() }
+        .onDisappear { disarm?.cancel(); clearArmed = false }
+    }
+
+    private func value(_ text: String) -> some View {
+        Text(verbatim: text).font(.system(size: 13).monospacedDigit()).foregroundStyle(MacPickerStyle.Palette.secondary)
+    }
+
+    /// The first click arms Clear History, the second clears; it disarms after four seconds.
+    private func clear() {
+        if clearArmed {
+            disarm?.cancel()
+            clearArmed = false
+            store.clearHistory()
+            Task { await refresh() }
+        } else {
+            clearArmed = true
+            disarm = Task {
+                try? await Task.sleep(for: .seconds(4))
+                if !Task.isCancelled { clearArmed = false }
+            }
+        }
+    }
+
+    private var bar: some View {
+        let visible = segments.filter { $0.bytes > 0 }
+        return GeometryReader { proxy in
+            let gaps = CGFloat(max(visible.count - 1, 0)) * 2
+            HStack(spacing: 2) {
+                ForEach(Array(visible.enumerated()), id: \.offset) { _, seg in
+                    RoundedRectangle(cornerRadius: 2, style: .continuous).fill(seg.color)
+                        .frame(width: max(6, (proxy.size.width - gaps) * CGFloat(seg.bytes) / CGFloat(max(usage.total, 1))))
+                }
+                if visible.isEmpty { Spacer(minLength: 0) }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .frame(height: 18)
+        .background(MacDesign.Palette.well, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+    }
+
+    private var legend: some View {
+        HStack(spacing: 14) {
+            ForEach(Array(segments.filter { $0.bytes > 0 }.enumerated()), id: \.offset) { _, seg in
+                HStack(spacing: 5) {
+                    Circle().fill(seg.color).frame(width: 8, height: 8)
+                    Text(seg.name)
+                    Text(verbatim: format(seg.bytes)).foregroundStyle(MacPickerStyle.Palette.secondary)
+                }
+                .font(.system(size: 11.5))
+            }
+        }
     }
 
     private func format(_ bytes: Int64) -> String {
@@ -556,160 +602,6 @@ private struct StorageSettingsTab: View {
             }
             return result
         }.value
-    }
-}
-
-private struct RecentlyDeletedTab: View {
-    @EnvironmentObject private var store: CutlingStore
-    @State private var confirmEmptyAll = false
-    @State private var itemToHardDelete: DeletedCutling?
-
-    /// A restored cutling takes a slot like any other: at the free limit the unlock window opens first, and the restore
-    /// runs when it unlocks (the cutling stays here until then).
-    private func restore(_ deleted: DeletedCutling) {
-        guard store.needsUnlock else { store.restore(deleted); return }
-        MacUnlockWindow.shared.show(MacUnlockWaiting(icon: deleted.cutling.icon, onUnlocked: { store.restore(deleted) }))
-    }
-
-    var body: some View {
-        Form {
-            if store.recentlyDeleted.isEmpty {
-                Section {
-                    HStack {
-                        Spacer()
-                        VStack(spacing: 8) {
-                            Image(systemName: "trash")
-                                .font(.system(size: 40, weight: .light))
-                                .foregroundStyle(.tertiary)
-                            Text("No recently deleted cutlings")
-                                .foregroundStyle(.secondary)
-                        }
-                        Spacer()
-                    }
-                    .padding(.vertical, 24)
-                }
-            } else {
-                Section {
-                    ForEach(store.recentlyDeleted) { deleted in
-                        DeletedCutlingRow(
-                            deleted: deleted,
-                            onRestore: { restore(deleted) },
-                            onDelete: { itemToHardDelete = deleted }
-                        )
-                    }
-                } header: {
-                    HStack {
-                        Text("Deleted cutlings")
-                        Spacer()
-                        Text("\(store.recentlyDeleted.count)")
-                            .foregroundStyle(.secondary)
-                    }
-                } footer: {
-                    Text("Cutlings stay here for 30 days before permanent removal. iCloud syncs deletions across devices.")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-
-                Section {
-                    Button(role: .destructive) {
-                        confirmEmptyAll = true
-                    } label: {
-                        Text("Empty All")
-                            .foregroundStyle(.red)
-                    }
-                }
-            }
-        }
-        .formStyle(.grouped)
-        .padding()
-        .confirmationDialog(
-            "Permanently delete all recently deleted cutlings?",
-            isPresented: $confirmEmptyAll,
-            titleVisibility: .visible
-        ) {
-            Button(role: .destructive) {
-                store.emptyRecentlyDeleted()
-            } label: {
-                Text("Empty All")
-                    .foregroundStyle(.red)
-            }
-            Button("Cancel", role: .cancel) {}
-        } message: {
-            Text("This cannot be undone.")
-        }
-        .confirmationDialog(
-            "Delete this cutling forever?",
-            isPresented: Binding(
-                get: { itemToHardDelete != nil },
-                set: { if !$0 { itemToHardDelete = nil } }
-            ),
-            titleVisibility: .visible,
-            presenting: itemToHardDelete
-        ) { item in
-            Button(role: .destructive) {
-                store.permanentlyDelete(item)
-                itemToHardDelete = nil
-            } label: {
-                Text("Delete Forever")
-                    .foregroundStyle(.red)
-            }
-            Button("Cancel", role: .cancel) {
-                itemToHardDelete = nil
-            }
-        } message: { item in
-            Text("\(item.cutling.name) will be permanently removed.")
-        }
-    }
-}
-
-private struct DeletedCutlingRow: View {
-    let deleted: DeletedCutling
-    let onRestore: () -> Void
-    let onDelete: () -> Void
-
-    var body: some View {
-        HStack(spacing: 10) {
-            Image(systemName: deleted.cutling.icon)
-                .font(.system(size: 14))
-                .foregroundStyle(deleted.cutling.tintColor)
-                .frame(width: 22, height: 22)
-
-            VStack(alignment: .leading, spacing: 2) {
-                Text(deleted.cutling.name)
-                    .font(.system(size: 13, weight: .medium))
-                    .lineLimit(1)
-                HStack(spacing: 8) {
-                    Text(preview)
-                        .font(.system(size: 11))
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                    Text(deleted.daysRemaining == 1 ? LocalizedStringKey("1 day left") : "\(deleted.daysRemaining) days left")
-                        .font(.system(size: 11))
-                        .foregroundStyle(deleted.daysRemaining <= 3 ? AnyShapeStyle(.orange) : AnyShapeStyle(.tertiary))
-                }
-            }
-
-            Spacer(minLength: 8)
-
-            Button("Restore", action: onRestore)
-                .controlSize(.small)
-            Button(role: .destructive, action: onDelete) {
-                Text("Delete")
-                    .foregroundStyle(.red)
-            }
-            .controlSize(.small)
-        }
-        .padding(.vertical, 2)
-    }
-
-    private var preview: String {
-        switch deleted.cutling.kind {
-        case .text:
-            let trimmed = deleted.cutling.plainValue.trimmingCharacters(in: .whitespacesAndNewlines)
-            return trimmed.isEmpty ? String(localized: "Empty") : trimmed
-        case .image:
-            return String(localized: "Image")
-        }
     }
 }
 #endif

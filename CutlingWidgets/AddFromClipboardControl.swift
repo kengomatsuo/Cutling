@@ -15,7 +15,7 @@ struct AddFromClipboardControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
         StaticControlConfiguration(kind: Self.kind) {
             ControlWidgetButton(action: OpenCutlingIntent(target: .addFromClipboard)) {
-                Label("Add from Clipboard", systemImage: "doc.on.clipboard")
+                Label("Add from Clipboard", image: "cutling.badge.plus")
             }
         }
         .displayName("Add from Clipboard")

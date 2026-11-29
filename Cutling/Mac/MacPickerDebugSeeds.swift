@@ -26,6 +26,28 @@ extension CutlingStore {
         if args.contains("-SNAPSHOT_LONG") {
             first.append(Cutling(name: "Refund Policy", value: "Thanks for getting in touch. You can return any order within 30 days of delivery for a full refund, as long as it is unused and in its original packaging.\n\nTo start a return, reply to this email with your order number and we will send a prepaid label. Refunds reach your original payment method 5 to 7 business days after the parcel arrives.", icon: "doc.text", color: "brown"))
         }
+        // `-SNAPSHOT_DELETED <n>`: n recently deleted cutlings (5 by default with the flag alone): a name, a line, an image,
+        // an empty text, and days left from 29 down to 1.
+        if let at = args.firstIndex(of: "-SNAPSHOT_DELETED") {
+            let count = args.indices.contains(at + 1) ? (Int(args[at + 1]) ?? 5) : 5
+            let samples: [(String, String, String, String?, Int)] = [
+                ("Home Address", "29 Main Street, Apt 4B New York, NY 10001", "house.fill", "blue", 29),
+                ("Guest Wi-Fi QR", "", "photo", nil, 21),
+                ("Old Signature", "Kind regards, Alex", "signature", "purple", 12),
+                ("Promo Code", "AUTUMN-25", "tag.fill", "orange", 2),
+                ("Untitled", "", "doc.text", nil, 1),
+            ]
+            var made: [DeletedCutling] = []
+            for i in 0..<count {
+                let sample = samples[i % samples.count]
+                var cutling = Cutling(name: sample.0, value: sample.1, icon: sample.2, color: sample.3)
+                if sample.0 == "Guest Wi-Fi QR", let data = Self.pickerShotPNG(size: NSSize(width: 800, height: 800), art: 1), let file = saveImageData(data, for: cutling.id) {
+                    cutling = Cutling(id: cutling.id, name: sample.0, value: "", icon: "photo", kind: .image, imageFilename: file)
+                }
+                made.append(DeletedCutling(cutling: cutling, deletedAt: Date().addingTimeInterval(-Double(30 - sample.4) * 86_400 + 3_600)))
+            }
+            recentlyDeleted = made
+        }
         if !first.isEmpty {
             cutlings = first.enumerated().map { var c = $0.element; c.sortOrder = -100 + $0.offset; return c } + cutlings
         }

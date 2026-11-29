@@ -29,6 +29,11 @@ final class LaunchAtLoginService {
         SMAppService.mainApp.status == .enabled
     }
 
+    /// True when macOS holds the login item until the person allows it in System Settings.
+    var requiresApproval: Bool {
+        SMAppService.mainApp.status == .requiresApproval
+    }
+
     /// Toggle login-at-launch. Returns true if the request succeeded.
     /// Failure usually means an unsigned binary or that the user denied
     /// the request in System Settings → General → Login Items.

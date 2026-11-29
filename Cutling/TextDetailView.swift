@@ -80,6 +80,11 @@ struct TextDetailView: View {
     /// Lets the Name field's Return key move focus to the Text field.
     private enum Field: Hashable { case name, value }
     @FocusState private var focusedField: Field?
+    #if os(macOS)
+    /// Cancel and Esc set this so closing the window writes nothing.
+    @State private var discarding = false
+    @State private var showSuggest = false
+    #endif
 
     #if os(iOS)
     private let editorNameTip = EditorNameTip()
@@ -152,35 +157,17 @@ struct TextDetailView: View {
     @ViewBuilder private var page: some View {
         #if os(macOS)
         if presentedAsSheet {
-            NavigationStack {
-                formContent
-                    .toolbar {
-                        compactUndoToolbarContent
-                        ToolbarItem(placement: .confirmationAction) {
-                            Button {
-                                saveAndDismiss()
-                            } label: {
-                                if #available(macOS 26, *) {
-                                    Image(systemName: "checkmark")
-                                } else {
-                                    Text("Save")
-                                }
-                            }
-                            .buttonStyle(.borderedProminent).tint(.brandGreen)
-                            .accessibilityLabel("Save")
-                            .disabled(name.isEmpty || value.isEmpty)
-                        }
-                    }
-            }
-            .frame(minWidth: 420, idealWidth: 480, minHeight: 400, idealHeight: 500)
+            // The Mac's windows: closing writes nothing, Save and ⌘S do (MW-5).
+            macContent
+                .toolbar { undoRedoToolbarContent }
         } else {
-            formContent
+            macContent
                 .toolbar {
                     undoRedoToolbarContent
                 }
                 .onDisappear {
                     undoHandler.closeAllGroups()
-                    autoSave()
+                    if !discarding { autoSave() }
                 }
                 .onChange(of: scenePhase) { _, newPhase in
                     if newPhase != .active {
@@ -311,6 +298,243 @@ struct TextDetailView: View {
         }
     }
 
+    /// The limit rules, the auto-detection schedule and the paste bookkeeping that follow every change of the text.
+    private func valueChanged(from oldValue: String, to newValue: String) {
+        if format == .rich {
+            // Cutting Markdown mid-marker would garble it, so refuse the edit.
+            if RichText.plainText(newValue).count > textLimit
+                || newValue.count > RichText.maxStoredLength {
+                value = oldValue
+                return
+            }
+        } else if newValue.count > textLimit {
+            value = String(newValue.prefix(textLimit))
+        }
+        if wasTruncated && newValue != oldValue {
+            wasTruncated = false
+        }
+        let isLargeChange = abs(newValue.count - oldValue.count) > 1
+        if isPasting || isLargeChange {
+            runAutoDetectNow()
+        } else {
+            scheduleAutoDetect()
+        }
+        if isPasting {
+            isPasting = false
+        } else if hasClipboardText {
+            canPaste = true
+        }
+    }
+
+    // MARK: - Mac layout
+
+    #if os(macOS)
+    /// The Mac's editor: one window, nothing scrolls but the text. The tile and name on top, the text in the middle with
+    /// its strip, the options, and the foot (docs/plans/mac-windows, MW-5). It reads the same state `formContent` does.
+    private var macContent: some View {
+        VStack(spacing: 12) {
+            HStack(spacing: 12) {
+                MacIconTileButton(icon: undoHandler.binding($icon, actionName: String(localized: "Change Icon")),
+                                  color: undoHandler.binding($pickedColor, actionName: String(localized: "Change Color")),
+                                  onPickedIcon: { userDidPickIcon = true })
+                nameField
+            }
+            textCard
+            VStack(alignment: .leading, spacing: 6) {
+                SensitiveContentWarning(types: sensitiveContentTypes)
+                if wasTruncated {
+                    Label("Trimmed to fit \(textLimit) characters", systemImage: "scissors")
+                        .font(.system(size: 11.5)).foregroundStyle(.secondary)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            optionsCard
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 4)
+        .safeAreaInset(edge: .bottom, spacing: 0) { foot }
+        .frame(minWidth: 420, idealWidth: 460, minHeight: 480, idealHeight: 596)
+        .accessibilityIdentifier("detailView")
+        .limitAlert(isPresented: $showLimitAlert, message: limitAlertMessage, retry: saveAndDismiss)
+        .onAppear {
+            checkClipboard()
+            canPaste = hasClipboardText
+            if !value.isEmpty && !isEditing { scheduleAutoDetect() }
+            if !value.isEmpty { sensitiveContentTypes = SensitiveContentType.detect(in: visibleText) }
+            if !value.isEmpty, format == .code || (!userPickedFormat && format != .rich) { detectCodeFormat() }
+        }
+        .onChange(of: undoManager, initial: true) { _, newValue in undoHandler.undoManager = newValue }
+        .onDisappear {
+            undoHandler.closeAllGroups()
+            undoManager?.removeAllActions()
+        }
+        .navigationTitle(isEditing ? "Edit Cutling" : "New Text Cutling")
+        .background {
+            // ⌘S and ⌘Return save from either field; Esc cancels.
+            Group {
+                Button("") { if !(name.isEmpty || value.isEmpty) { saveAndDismiss() } }.keyboardShortcut("s", modifiers: .command)
+                Button("") { if !(name.isEmpty || value.isEmpty) { saveAndDismiss() } }.keyboardShortcut(.return, modifiers: .command)
+            }
+            .opacity(0).frame(width: 0, height: 0).allowsHitTesting(false)
+        }
+    }
+
+    private var nameField: some View {
+        HStack(spacing: 6) {
+            TextField("e.g. Email", text: undoHandler.binding($name, actionName: String(localized: "Change Name")))
+                .textFieldStyle(.plain)
+                .font(.system(size: 17, weight: .semibold))
+                .focused($focusedField, equals: .name)
+                .onSubmit { handleNameSubmit() }
+            if isFetchingTitle { ProgressView().controlSize(.small) }
+        }
+        .padding(.horizontal, 10)
+        .frame(height: 36)
+        .background(MacDesign.Palette.well, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .overlay {
+            if focusedField == .name {
+                RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(MacDesign.Palette.focus, lineWidth: 3)
+            }
+        }
+    }
+
+    private var textCard: some View {
+        VStack(spacing: 0) {
+            textEditor
+                .fillInSheets(picker: $showFillInPicker, editing: $pillEdit,
+                              insert: { insertPlaceholder($0) },
+                              replace: { pillReplacement = PillReplacement(range: $0, token: $1) })
+                // A new fill-in field: its name, and choices when it has some.
+                .alert("Fill-in Field", isPresented: $askingFieldName) {
+                    TextField("Name", text: $fieldDraftLabel)
+                    TextField("Choices (optional)", text: $fieldDraftChoices)
+                    Button("Cancel", role: .cancel) {}
+                    Button("Done") { insertDraftField() }
+                } message: {
+                    Text("Separate choices with commas.")
+                }
+                .onChange(of: value) { oldValue, newValue in valueChanged(from: oldValue, to: newValue) }
+                .font(format == .code ? .system(size: 12, design: .monospaced) : .system(size: 13))
+                .padding(12)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            HStack(spacing: 4) {
+                if format != .code, FillIns.isOn {
+                    placeholderMenu
+                        .menuStyle(.button).menuIndicator(.hidden).buttonStyle(.plain)
+                        .padding(.horizontal, 9).frame(height: 26)
+                        .background(MacDesign.Palette.button, in: Capsule())
+                        .font(.system(size: 12, weight: .medium))
+                        .fixedSize()
+                }
+                Button { pasteFromClipboard() } label: {
+                    Label("Paste", systemImage: "doc.on.clipboard")
+                        .padding(.horizontal, 9).frame(height: 26)
+                        .background(MacDesign.Palette.button, in: Capsule())
+                        .font(.system(size: 12, weight: .medium))
+                }
+                .buttonStyle(.plain)
+                .disabled(!canPaste)
+                .help("Paste from Clipboard")
+                Spacer(minLength: 8)
+                formatChip.font(.system(size: 12))
+                let near = visibleText.count > textLimit - 500
+                Text("\(visibleText.count) / \(textLimit)")
+                    .font(.system(size: 12, weight: near ? .semibold : .regular).monospacedDigit())
+                    .foregroundStyle(near ? MacDesign.Palette.warnText : MacPickerStyle.Palette.secondary)
+                    .padding(.horizontal, 6)
+            }
+            .padding(.horizontal, 6)
+            .frame(height: 38)
+        }
+        .background(MacDesign.Palette.well, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(MacPickerStyle.Palette.separator, lineWidth: MacPickerStyle.hairline))
+    }
+
+    private var optionsCard: some View {
+        SettingsCard {
+            SettingsRow(title: "Suggest for Input Types", desc: Text("When you focus a text field of a matching type, this cutling will appear at the top of the keyboard.")) {
+                Button { showSuggest = true } label: {
+                    HStack(spacing: 4) {
+                        let picked = InputTypeCategory.allCases.filter { !$0.triggerKeys.isDisjoint(with: inputTypeTriggers) }
+                        if picked.isEmpty {
+                            Text("None").foregroundStyle(.secondary)
+                        } else {
+                            ForEach(picked) { category in
+                                Text(category.displayName)
+                                    .font(.system(size: 11.5, weight: .medium))
+                                    .padding(.horizontal, 8).frame(height: 20)
+                                    .background(MacPickerStyle.Palette.pill, in: Capsule())
+                            }
+                        }
+                        Image(systemName: "chevron.up.chevron.down").font(.system(size: 9)).foregroundStyle(.secondary)
+                    }
+                    .font(.system(size: 13))
+                }
+                .buttonStyle(.plain)
+                .popover(isPresented: $showSuggest, arrowEdge: .bottom) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        ForEach(InputTypeCategory.allCases) { category in
+                            let isOn = !category.triggerKeys.isDisjoint(with: inputTypeTriggers)
+                            Button {
+                                // Any manual tick locks the cutling's input types, so the store's rescan skips it.
+                                userSetInputType = true
+                                if isOn { inputTypeTriggers.subtract(category.triggerKeys) } else { inputTypeTriggers.formUnion(category.triggerKeys) }
+                            } label: {
+                                HStack {
+                                    Label(category.displayName, systemImage: category.icon)
+                                    Spacer(minLength: 12)
+                                    if isOn { Image(systemName: "checkmark").font(.system(size: 12, weight: .semibold)).foregroundStyle(MacPickerStyle.Palette.accentText) }
+                                }
+                                .frame(height: 30).contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    .padding(12).frame(width: 232)
+                }
+            }
+            SettingsRow(title: "Auto-Delete", desc: autoDeleteEnabled ? Text("This cutling will be automatically deleted at the selected date and time.") : nil) {
+                HStack(spacing: 8) {
+                    if autoDeleteEnabled {
+                        DatePicker("Delete At", selection: undoHandler.binding($deleteAt, actionName: String(localized: "Change Expiration")),
+                                   in: Date()..., displayedComponents: [.date, .hourAndMinute])
+                            .labelsHidden()
+                    }
+                    Toggle("", isOn: undoHandler.binding($autoDeleteEnabled, actionName: String(localized: "Change Expiration")))
+                        .labelsHidden().toggleStyle(.switch)
+                }
+            }
+        }
+    }
+
+    private var foot: some View {
+        HStack(spacing: 8) {
+            if isEditing {
+                Button("Delete Cutling") {
+                    if let item = existingItem { store.delete(item) }
+                    discarding = true
+                    dismiss()
+                }
+                .buttonStyle(.plain)
+                .font(.system(size: 13))
+                .foregroundStyle(MacDesign.Palette.dangerText)
+            }
+            Spacer()
+            Button("Cancel") {
+                discarding = true
+                dismiss()
+            }
+            .buttonStyle(MacCapsuleButtonStyle())
+            .keyboardShortcut(.cancelAction)
+            Button("Save") { saveAndDismiss() }
+                .buttonStyle(MacCapsuleButtonStyle(prominent: true))
+                .disabled(name.isEmpty || value.isEmpty)
+        }
+        .padding(.horizontal, 16)
+        .frame(height: 60)
+    }
+    #endif
+
     // MARK: - Form Content
 
     private var formContent: some View {
@@ -412,32 +636,7 @@ struct TextDetailView: View {
                     .id("tutorialTextSection")
                     .popoverTip(editorTextTip, arrowEdge: .top)
                     #endif
-                    .onChange(of: value) { oldValue, newValue in
-                        if format == .rich {
-                            // Cutting Markdown mid-marker would garble it, so refuse the edit.
-                            if RichText.plainText(newValue).count > textLimit
-                                || newValue.count > RichText.maxStoredLength {
-                                value = oldValue
-                                return
-                            }
-                        } else if newValue.count > textLimit {
-                            value = String(newValue.prefix(textLimit))
-                        }
-                        if wasTruncated && newValue != oldValue {
-                            wasTruncated = false
-                        }
-                        let isLargeChange = abs(newValue.count - oldValue.count) > 1
-                        if isPasting || isLargeChange {
-                            runAutoDetectNow()
-                        } else {
-                            scheduleAutoDetect()
-                        }
-                        if isPasting {
-                            isPasting = false
-                        } else if hasClipboardText {
-                            canPaste = true
-                        }
-                    }
+                    .onChange(of: value) { oldValue, newValue in valueChanged(from: oldValue, to: newValue) }
 
                 #if os(macOS)
                 // On the Mac both sit in one row right under the text, where every Mac snippet editor keeps its insert control.

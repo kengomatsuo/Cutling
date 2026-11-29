@@ -296,13 +296,7 @@ struct PickerTile: View {
     }
 
     private func coloured(symbol: String) -> some View {
-        let base = cutling.tintColor
-        let dark = cutling.color.map(MacPickerStyle.darkGlyphColors.contains) ?? false
-        return Image(systemName: symbol)
-            .font(.system(size: MacPickerStyle.Row.glyph, weight: .semibold))
-            .foregroundStyle(dark ? MacPickerStyle.Palette.onTileDark : MacPickerStyle.Palette.onTile)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(LinearGradient(colors: [base.mix(with: .white, by: MacPickerStyle.Row.sheen), base], startPoint: .top, endPoint: .bottom), in: shape)
+        MacTile(symbol: symbol, tint: cutling.tintColor, size: .row, darkGlyph: cutling.color.map(MacPickerStyle.darkGlyphColors.contains) ?? false)
     }
 
     @ViewBuilder
