@@ -352,12 +352,12 @@ struct MacPickerView: View {
                 LazyVStack(spacing: 0) {
                     if tab == .saved && !groups.pinned.isEmpty {
                         sectionHeader("Pinned", count: groups.pinned.count)
-                        ForEach(groups.pinned) { cutlingRow($0, isHistory: false) }
+                        ForEach(groups.pinned) { cutlingRow($0, isHistory: false, isLast: $0.id == groups.pinned.last?.id) }
                         sectionHeader("Cutlings", count: groups.rest.count)
-                        ForEach(groups.rest) { cutlingRow($0, isHistory: false) }
+                        ForEach(groups.rest) { cutlingRow($0, isHistory: false, isLast: $0.id == groups.rest.last?.id) }
                     } else {
                         ForEach(items) { cutling in
-                            cutlingRow(cutling, isHistory: tab == .history)
+                            cutlingRow(cutling, isHistory: tab == .history, isLast: cutling.id == items.last?.id)
                         }
                     }
                 }
@@ -380,14 +380,14 @@ struct MacPickerView: View {
                     if !saved.isEmpty {
                         Section(header: sectionHeader("Saved", count: saved.count)) {
                             ForEach(saved) { cutling in
-                                cutlingRow(cutling, isHistory: false)
+                                cutlingRow(cutling, isHistory: false, isLast: cutling.id == saved.last?.id)
                             }
                         }
                     }
                     if !history.isEmpty {
                         Section(header: sectionHeader("History", count: history.count)) {
                             ForEach(history) { cutling in
-                                cutlingRow(cutling, isHistory: true)
+                                cutlingRow(cutling, isHistory: true, isLast: cutling.id == history.last?.id)
                             }
                         }
                     }
@@ -413,7 +413,8 @@ struct MacPickerView: View {
     }
 
     @ViewBuilder
-    private func cutlingRow(_ cutling: Cutling, isHistory: Bool) -> some View {
+    /// `isLast`: the list's last row draws no separator under it, as macOS lists do.
+    private func cutlingRow(_ cutling: Cutling, isHistory: Bool, isLast: Bool) -> some View {
         VStack(spacing: 0) {
             MacPickerRow(cutling: cutling, compact: isHistory, tourActive: tourActive) {
                 copy(cutling)
@@ -474,7 +475,9 @@ struct MacPickerView: View {
                         .foregroundStyle(.red)
                 }
             }
-            Divider().padding(.leading, 42)
+            if !isLast {
+                Divider().padding(.leading, 42)
+            }
         }
     }
 
