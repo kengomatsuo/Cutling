@@ -4,7 +4,7 @@ modules given on the command line (each defines T: language -> the 57 strings in
 base language's text; only keys the folder lacks are added. Usage: scripts/apply-sf10.py sf10_a.py sf10_b.py ..."""
 import json, os, re, sys, importlib.util
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-keys = json.load(open('/tmp/sf10keys.json'))
+keys = json.load(open(os.path.join(root, 'docs/plans/smart-fill-ins/sf10/keys.json')))
 T = {}
 for path in sys.argv[1:]:
     spec = importlib.util.spec_from_file_location('m', path); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
