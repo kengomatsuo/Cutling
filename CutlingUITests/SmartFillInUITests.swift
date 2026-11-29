@@ -190,13 +190,13 @@ final class SmartFillInUITests: XCTestCase {
         let share = app.buttons["Share"].firstMatch
         XCTAssertTrue(share.waitForExistence(timeout: 5), "No Share in the card's menu")
         share.tap()
-        sleep(3)
-        shot("\(shotName)-0-sheet")
+        // The sheet loads its previews first: an image's takes several seconds, so the action row is waited for.
         let action = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Fill a Cutling'")).firstMatch
-        if !action.waitForExistence(timeout: 5) { app.swipeUp(); sleep(1) }
-        XCTAssertTrue(action.waitForExistence(timeout: 5), "No Fill a Cutling in the share sheet")
+        _ = action.waitForExistence(timeout: 25)
+        shot("\(shotName)-0-sheet")
+        XCTAssertTrue(action.exists, "No Fill a Cutling in the share sheet")
         action.tap()
-        sleep(6)
+        sleep(10)
         shot("\(shotName)-1-fill")
     }
 }
