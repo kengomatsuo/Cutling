@@ -129,6 +129,24 @@ struct MacSettingsView: View {
     @State private var trustTimer: Timer?
 
     var body: some View {
+        tabs
+        #if DEBUG
+            .task {
+                // `-SNAPSHOT_STEPS "storage icloud clipboard general"`: a film take steps through the panes.
+                await SnapshotSteps.run { token in
+                    switch token {
+                    case "general": tab = .general
+                    case "clipboard": tab = .clipboard
+                    case "icloud": tab = .icloud
+                    case "storage": tab = .storage
+                    default: break
+                    }
+                }
+            }
+        #endif
+    }
+
+    private var tabs: some View {
         TabView(selection: $tab) {
             GeneralSettingsPane()
                 .tabItem { Label("General", systemImage: "gearshape") }
