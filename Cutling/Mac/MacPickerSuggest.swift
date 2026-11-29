@@ -8,6 +8,7 @@
 
 #if os(macOS)
 import SwiftUI
+import os
 import AppKit
 
 private typealias Style = MacPickerStyle
@@ -154,11 +155,26 @@ struct MacPickerSuggestionRow: View {
     }
 }
 
+/// Where the fill-in switches, flags and the saved fill-in live: the app's own defaults, except in a Debug snapshot run, which gets a fresh
+/// domain of its own, so a capture or a probe never changes (or reads) the person's real preferences.
+enum FillInDefaults {
+    static let store: UserDefaults = {
+        #if DEBUG
+        if CutlingStore.isMacSnapshotMode {
+            let name = "com.matsuokengo.Cutling.snapshot-prefs." + (UserDefaults.standard.string(forKey: "SNAPSHOT_STORE") ?? "")
+            UserDefaults.standard.removePersistentDomain(forName: name)
+            return UserDefaults(suiteName: name) ?? .standard
+        }
+        #endif
+        return .standard
+    }()
+}
+
 /// Where the copied-text switch stands: on its own once the person has set it, else with History, which already holds the clipboard.
 enum FillInSuggestSettings {
     static let copiedKey = "suggestFromCopiedText"
     static var copied: Bool {
-        let defaults = UserDefaults.standard
+        let defaults = FillInDefaults.store
         return defaults.object(forKey: copiedKey) as? Bool ?? defaults.bool(forKey: "captureClipboardHistory")
     }
 }
@@ -257,8 +273,8 @@ enum FillInNeverRead {
     static let defaults = ["com.apple.Passwords", "com.1password.1password", "com.apple.keychainaccess", "com.agilebits.onepassword7"]
     static let key = "fillInNeverRead"
     static var list: [String] {
-        get { UserDefaults.standard.stringArray(forKey: key) ?? defaults }
-        set { UserDefaults.standard.set(newValue, forKey: key) }
+        get { FillInDefaults.store.stringArray(forKey: key) ?? defaults }
+        set { FillInDefaults.store.set(newValue, forKey: key) }
     }
     /// Bundle IDs an administrator forces through a configuration profile (`NeverReadBundleIDs`, an array of strings): always on the list,
     /// shown locked in Settings, and not removable by the person.
@@ -296,7 +312,12 @@ struct SavedFillIn: Codable {
 
     static let key = "savedFillIn"
     static let lifetime: TimeInterval = 10 * 60
-    private static var defaults: UserDefaults? { UserDefaults(suiteName: "group.com.matsuokengo.Cutling") }
+    private static var defaults: UserDefaults? {
+        #if DEBUG
+        if CutlingStore.isMacSnapshotMode { return FillInDefaults.store }
+        #endif
+        return UserDefaults(suiteName: "group.com.matsuokengo.Cutling")
+    }
 
     static func load(now: Date = Date()) -> SavedFillIn? {
         guard let data = defaults?.data(forKey: key), let saved = try? JSONDecoder().decode(SavedFillIn.self, from: data) else { return nil }
@@ -462,10 +483,10 @@ extension MacPickerModel {
         case .accessibilityNext: break
         #endif
         case .pictureOffer(let app):
-            UserDefaults.standard.set(true, forKey: Self.pictureAskedKey)
+            FillInDefaults.store.set(true, forKey: Self.pictureAskedKey)
             update { $0.card = nil; $0.line = .nothingFound(app: app) }
         case .storeOffer:
-            UserDefaults.standard.set(true, forKey: Self.pictureAskedKey)
+            FillInDefaults.store.set(true, forKey: Self.pictureAskedKey)
             update { $0.card = nil; $0.line = .off }
         case .recordingNext: break
         }
@@ -478,8 +499,8 @@ extension MacPickerModel {
         case .accessibilityNext: continueToAccessibilityPrompt()
         #endif
         case .pictureOffer, .storeOffer:
-            UserDefaults.standard.set(true, forKey: Self.pictureAskedKey)
-            UserDefaults.standard.set(true, forKey: WindowPictureReader.enabledKey)
+            FillInDefaults.store.set(true, forKey: Self.pictureAskedKey)
+            FillInDefaults.store.set(true, forKey: WindowPictureReader.enabledKey)
             if WindowPictureReader.allowed, let target = frontTarget { update { $0.card = nil }; readPicture(target) } else { update { $0.card = .recordingNext } }
         case .recordingNext:
             // macOS's prompt closes the picker: the fill-in is saved first and comes back with the next open.
@@ -492,7 +513,7 @@ extension MacPickerModel {
     /// The App Store build's only route, and the direct build's for an app that shared no text: one picture, listed never filled.
     func beginPictureReading(_ target: FrontTarget, afterNoText: Bool) {
         guard !FillInNeverRead.contains(target.bundleID), !FillInManaged.blocked else { return }
-        if !UserDefaults.standard.bool(forKey: Self.pictureAskedKey) {
+        if !FillInDefaults.store.bool(forKey: Self.pictureAskedKey) {
             #if DIRECT_BUILD
             update { $0.card = .pictureOffer(app: target.name) }
             #else
@@ -526,6 +547,13 @@ extension MacPickerModel {
                         found.insert(FillInCandidate(kind: .name, value: name, quote: String(localized: "To"), route: .picture, glyph: glyph), at: 0)
                     }
                 }
+                #if DEBUG
+                // `-SNAPSHOT_PROBE`: only counts leave the process (kinds, whether a header name was found, how many lines), never a value.
+                if ProcessInfo.processInfo.arguments.contains("-SNAPSHOT_PROBE") {
+                    let kinds = Dictionary(grouping: found, by: { $0.kind.rawValue }).mapValues(\.count).sorted { $0.key < $1.key }.map { "\($0.key)x\($0.value)" }.joined(separator: ",")
+                    Logger(subsystem: "com.matsuokengo.Cutling.probe", category: "picture").notice("picture read: lines=\(lines.count) header-name=\(lines.prefix(3).contains { FillInFinder.chatName($0) != nil }) kinds=[\(kinds)]")
+                }
+                #endif
                 applyFound(found, line: found.isEmpty ? .nothingFound(app: target.name) : .fromPicture(app: target.name), prefill: false)
             } catch WindowPictureReader.Failure.notYetReopened {
                 update { $0.line = .reopen }
@@ -574,7 +602,7 @@ extension MacPickerModel {
     /// A fill-in opened on a cutling with a blank of a known kind, in the direct download: ask once, then read the window.
     func beginFrontReading() {
         guard let target = frontTarget, !FillInNeverRead.contains(target.bundleID), !FillInManaged.blocked, fill?.isSmart == true else { return }
-        if !UserDefaults.standard.bool(forKey: Self.askedKey) {
+        if !FillInDefaults.store.bool(forKey: Self.askedKey) {
             update { $0.card = .offer }
         } else if FrontWindowReader.enabled {
             readFront(target)
@@ -628,14 +656,14 @@ extension MacPickerModel {
 
     /// Not Now: the question never returns; for the rest of this fill-in the line says suggestions are off.
     func declineFrontReading() {
-        UserDefaults.standard.set(true, forKey: Self.askedKey)
+        FillInDefaults.store.set(true, forKey: Self.askedKey)
         update { $0.card = nil; $0.line = .off }
     }
 
     /// Turn On: Accessibility already on reads at once; otherwise the card that says what macOS will ask comes first.
     func acceptFrontReading() {
-        UserDefaults.standard.set(true, forKey: Self.askedKey)
-        UserDefaults.standard.set(true, forKey: FrontWindowReader.enabledKey)
+        FillInDefaults.store.set(true, forKey: Self.askedKey)
+        FillInDefaults.store.set(true, forKey: FrontWindowReader.enabledKey)
         if AXIsProcessTrusted() {
             update { $0.card = nil }
             if let target = frontTarget { readFront(target) }

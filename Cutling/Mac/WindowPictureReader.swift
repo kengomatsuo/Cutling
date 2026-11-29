@@ -17,7 +17,7 @@ import Vision
 enum WindowPictureReader {
     /// The person's yes to the picture question (set by Turn On, cleared by the Settings switch).
     static let enabledKey = "suggestFromPicture"
-    static var enabled: Bool { UserDefaults.standard.bool(forKey: enabledKey) && !FillInManaged.blocked }
+    static var enabled: Bool { FillInDefaults.store.bool(forKey: enabledKey) && !FillInManaged.blocked }
 
     /// A capture that takes longer than this adds no rows.
     static let deadline: Duration = .seconds(2)
