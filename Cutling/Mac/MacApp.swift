@@ -105,9 +105,43 @@ private final class CloseTrackingView: NSView {
 /// `applicationDidFinishLaunching` instead. App struct init() can't
 /// touch mutating SwiftUI state from an escaping closure, hence the
 /// NSApplicationDelegate.
+/// Only one copy of Cutling runs at a time, whichever build it is (App Store, direct download, a development build):
+/// two copies mean two menu bar icons, two hotkey owners and two writers of one store.
+/// A release build that finds a copy already running hands over to it and quits; a debug build, which is always the
+/// newer code, asks the copies already running to quit and takes over.
+enum SingleInstance {
+    /// Posted by a debug build as it starts; every older copy quits itself. A sandboxed app cannot quit another app
+    /// (`NSRunningApplication.terminate()` returns false), but a distributed notification reaches it.
+    private static let takeOver = Notification.Name("com.matsuokengo.Cutling.takeOver")
+
+    @MainActor
+    static func yieldsToRunningCopy() -> Bool {
+        let me = String(ProcessInfo.processInfo.processIdentifier)
+        // Any copy that starts after this one asks it to step aside.
+        DistributedNotificationCenter.default().addObserver(forName: takeOver, object: nil, queue: .main) { note in
+            guard let sender = note.object as? String, sender != me else { return }
+            MainActor.assumeIsolated { NSApp.terminate(nil) }
+        }
+        guard let id = Bundle.main.bundleIdentifier else { return false }
+        let others = NSRunningApplication.runningApplications(withBundleIdentifier: id)
+            .filter { $0.processIdentifier != ProcessInfo.processInfo.processIdentifier }
+        guard !others.isEmpty else { return false }
+        #if DEBUG
+        DistributedNotificationCenter.default().postNotificationName(takeOver, object: me, deliverImmediately: true)
+        return false
+        #else
+        others.first?.activate()
+        NSApp.terminate(nil)
+        return true
+        #endif
+    }
+}
+
 final class CutlingAppDelegate: NSObject, NSApplicationDelegate {
     @MainActor
     func applicationDidFinishLaunching(_ notification: Notification) {
+        // One Cutling at a time, so the menu bar never holds two icons.
+        if SingleInstance.yieldsToRunningCopy() { return }
         // The menu bar icon and its popover, in every run including screenshot runs.
         MenuBarPopoverController.shared.start()
         let store = CutlingStore.shared
