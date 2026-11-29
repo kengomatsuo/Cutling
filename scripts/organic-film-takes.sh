@@ -6,9 +6,9 @@
 #     --cmd 'UI_TEST_BUILD=<dir> ORGANIC_WORDS=<organic-words.json> scripts/organic-film-takes.sh en prompt arrival driver shop'
 #
 # The first argument is the language (en, id, ja), the rest are films (prompt, arrival, driver, shop). Every word, the seed
-# and the customers come from ORGANIC_WORDS["cutling-<film>"][<lang>]. Messages films get their customers saved as contacts
-# (+1 202 555 019x, numbers set aside for fiction) and their incoming messages written into Messages (scripts/sms-seed.py);
-# the arrival film's form is drawn from the words' page and served on localhost. Each take lands as $DEVICE_QUEUE_OUT/<lang>-<film>.mov
+# and the customers come from ORGANIC_WORDS["cutling-<film>"][<lang>]. Messages films answer in the simulator's stock thread,
+# its contact renamed to each customer by the test; the arrival form and the prompt film's notes page are drawn from the words
+# and served on localhost. Each take lands as $DEVICE_QUEUE_OUT/<lang>-<film>.mov
 # with .t0 (wall clock the recording started) and .log (MARK lines), shots in $DEVICE_QUEUE_OUT/shots/<lang>-<film>.
 set -u
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -65,13 +65,7 @@ server=$!
 for film in "${films[@]}"; do
   stem="$out/$lang-$film"; sd="$out/shots/$lang-$film"; mkdir -p "$sd"
   test="test$(echo "${film:0:1}" | tr a-z A-Z)${film:1}"
-  if [ -f "$out/contacts-$lang-$film.vcf" ] && [ ! -f "$data/organic-contacts-$lang-$film" ]; then
-    xcrun simctl addmedia "$udid" "$out/contacts-$lang-$film.vcf" && touch "$data/organic-contacts-$lang-$film"
-  fi
   xcrun simctl terminate "$udid" com.apple.MobileSMS >/dev/null 2>&1
-  if [ -f "$out/sms-$lang-$film.json" ]; then
-    python3 "$here/sms-seed.py" "$data/Library/SMS/sms.db" "$out/sms-$lang-$film.json"
-  fi
   for app in com.apple.mobilenotes com.apple.mobilesafari com.matsuokengo.Cutling; do xcrun simctl terminate "$udid" "$app" >/dev/null 2>&1; done
   xcrun simctl io "$udid" recordVideo --codec=h264 --force "$stem.mov" 2>"$stem.reclog" &
   rec=$!

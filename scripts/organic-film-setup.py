@@ -1,38 +1,23 @@
 #!/usr/bin/env python3
 """organic-film-setup.py <organic-words.json> <lang> <out> <film...>   writes what scripts/organic-film-takes.sh hands the simulator
-for each film: contacts-<lang>-<film>.vcf and sms-<lang>-<film>.json for a Messages film (driver: words.contact; shop:
-words.customers), web/arrival-<lang>.html for the arrival film (words.page). Each person gets a 202-555-01xx number, set aside for
-fiction: <l><n>, l = 9 en, 8 id, 7 ja; n = 0 the driver's customer, 1.. the shop's."""
+for each film: web/arrival-<lang>.html for the arrival film (words.page) and web/notes-<lang>.html, the page the prompt film
+copies from (words.note)."""
 import html, json, os, sys
 
 words_path, lang, out, films = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4:]
 all_words = json.load(open(words_path))
-digit = {"en": 9, "id": 8, "ja": 7}[lang]
 os.makedirs(os.path.join(out, "web"), exist_ok=True)
-
-
-def vcard(name, number):
-    # Japanese threads are named by family name, the others by first name alone.
-    n = f"{name};;;;" if lang == "ja" else f";{name};;;"
-    return f"BEGIN:VCARD\nVERSION:3.0\nN:{n}\nFN:{name}\nTEL;TYPE=CELL:{number}\nEND:VCARD\n"
 
 
 for film in films:
     w = all_words[f"cutling-{film}"][lang]
-    people = []
     if film == "prompt":
-        people = [(w["contact"], [w["note"]])]
-    elif film == "driver":
-        incoming = w.get("incoming") or w.get("customers", [{}])[0].get("incoming", [])
-        people = [(w["contact"], incoming)]
-    elif film == "shop":
-        people = [(c["name"], c.get("incoming", [])) for c in w["customers"]]
-    if people:
-        start = {"driver": 0, "prompt": 5}.get(film, 1)
-        nums = [f"+120255501{digit}{start + i}" for i in range(len(people))]
-        open(os.path.join(out, f"contacts-{lang}-{film}.vcf"), "w").write("".join(vcard(n, num) for (n, _), num in zip(people, nums)))
-        json.dump([{"number": num, "incoming": inc} for (_, inc), num in zip(people, nums)],
-                  open(os.path.join(out, f"sms-{lang}-{film}.json"), "w"), ensure_ascii=False)
+        # The note, read-only in a page that fills the screen, so Select All takes it whole.
+        open(os.path.join(out, "web", f"notes-{lang}.html"), "w").write(f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>{html.escape(w.get("note_title", "Notes"))}</title>
+<style>html,body{{margin:0;height:100%;background:#fffdf7}}textarea{{box-sizing:border-box;width:100%;height:100%;border:0;padding:24px 20px;
+font:17px/1.45 -apple-system,system-ui;color:#222;background:#fffdf7;resize:none;outline:none}}</style></head>
+<body><textarea readonly>{html.escape(w["note"])}</textarea></body></html>""")
     if film == "arrival":
         p = w["page"]
         fields = "".join(

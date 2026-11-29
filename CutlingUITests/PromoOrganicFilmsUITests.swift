@@ -11,6 +11,7 @@
 //  Copyright (c) 2026 Kenneth Johannes Fang. All rights reserved.
 //
 
+import Contacts
 import XCTest
 
 @MainActor
@@ -118,14 +119,14 @@ final class PromoOrganicFilmsUITests: XCTestCase {
 
     // MARK: - Seed
 
-    private func seed() {
+    private func seed(keepOpen: Bool = false) {
         let json = String(data: try! JSONSerialization.data(withJSONObject: seedList), encoding: .utf8)!
         cutling.launchArguments = ["-PROMO_SEED", json, "-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-hasSeenInteractiveTutorial", "YES",
                                    "-hasCompletedSetup", "YES", "-AppleLanguages", "(\(language))", "-AppleLocale", locale]
         cutling.launch()
         XCTAssertTrue(cutling.descendants(matching: .any)["cutlingCard"].firstMatch.waitForExistence(timeout: 30), "No cards")
         sleep(2)
-        cutling.terminate()
+        if !keepOpen { cutling.terminate() }
     }
 
     // MARK: - Messages
@@ -136,13 +137,49 @@ final class PromoOrganicFilmsUITests: XCTestCase {
         return body
     }
 
-    /// The thread of `name` (its number saved under that name by the job script), the cursor in the field.
-    private func thread(_ name: String) {
+    /// The stock thread of +1 (555) 564-8583 is the only one the simulator's Messages shows (rows written into sms.db never
+    /// appear), so every customer is that thread: the contact owning the number becomes the customer before Messages opens
+    /// (PromoNamesFilmsUITests does the same). The customer's own words are the film's caption, not a bubble in the take.
+    private static let threadNumber = "+15555648583"
+
+    private func assignThread(to customer: String) throws {
+        let store = CNContactStore()
+        let keys = [CNContactGivenNameKey, CNContactFamilyNameKey, CNContactPhoneNumbersKey] as [CNKeyDescriptor]
+        var all: [CNContact] = []
+        try store.enumerateContacts(with: CNContactFetchRequest(keysToFetch: keys)) { contact, _ in all.append(contact) }
+        let digits = { (n: CNPhoneNumber) in n.stringValue.filter(\.isNumber) }
+        let want = Self.threadNumber.filter(\.isNumber)
+        let isCustomer = { (c: CNContact) in self.language == "ja" ? (c.familyName == customer && c.givenName.isEmpty) : (c.givenName == customer && c.familyName.isEmpty) }
+        let request = CNSaveRequest()
+        var given = false
+        for contact in all {
+            let owns = contact.phoneNumbers.contains { digits($0.value) == want }
+            let gets = isCustomer(contact) && !given
+            if gets { given = true }
+            guard owns != gets else { continue }
+            let edit = contact.mutableCopy() as! CNMutableContact
+            edit.phoneNumbers = contact.phoneNumbers.filter { digits($0.value) != want }
+            if gets { edit.phoneNumbers.append(CNLabeledValue(label: CNLabelPhoneNumberMobile, value: CNPhoneNumber(stringValue: Self.threadNumber))) }
+            request.update(edit)
+        }
+        if !given {
+            // A customer with no card yet gets one, one name only, as a shop saves a customer.
+            let card = CNMutableContact()
+            if language == "ja" { card.familyName = customer } else { card.givenName = customer }
+            card.phoneNumbers = [CNLabeledValue(label: CNLabelPhoneNumberMobile, value: CNPhoneNumber(stringValue: Self.threadNumber))]
+            request.add(card, toContainerWithIdentifier: nil)
+        }
+        try store.execute(request)
+    }
+
+    /// The customer's thread, the cursor in the message field.
+    private func thread(_ name: String) throws {
+        try assignThread(to: name)
         messages.terminate()
         messages.launch()
+        let row = messages.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS '564-8583' OR label BEGINSWITH %@", name)).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 15), "No thread list")
         sleep(2)
-        let row = messages.cells.matching(NSPredicate(format: "label BEGINSWITH %@", name)).firstMatch
-        XCTAssertTrue(row.waitForExistence(timeout: 15), "No thread for \(name)")
         if !row.isHittable {
             messages.coordinate(withNormalizedOffset: CGVector(dx: 397.0 / 440, dy: 104.0 / 956)).tap()
             sleep(2)
@@ -182,25 +219,29 @@ final class PromoOrganicFilmsUITests: XCTestCase {
         let prompt = (words["sends"] as? [[String: Any]])?.first?["key"] as? String
             ?? seedList.first { ($0["value"] as? String ?? "").contains("{clipboard}") }?["name"] as? String ?? ""
         UIPasteboard.general.string = ""
-        thread(contact)
-        // The keyboard down, so the whole message shows.
-        messages.swipeDown(velocity: .fast)
-        sleep(1)
-        let start = String(note.prefix(24))
-        let bubble = messages.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", start)).firstMatch
-        XCTAssertTrue(bubble.waitForExistence(timeout: 10), "No message bubble")
-        shot("message")
+        // The text to copy: a page of notes in Safari (the pool simulator has no Notes, and Messages shows no seeded message).
+        XCUIDevice.shared.system.open(URL(string: "http://localhost:\(env["ORGANIC_PORT"] ?? "8768")/notes-\(language).html")!)
+        _ = safari.wait(for: .runningForeground, timeout: 30)
+        sleep(4)
+        clearWelcome(safari)
+        let text = safari.webViews.textViews.firstMatch
+        XCTAssertTrue(text.waitForExistence(timeout: 15), "No notes page")
+        shot("notes")
         mark("ready")
         sleep(2)
-        let f = bubble.frame
-        press("hold message", CGRect(x: f.minX + 40, y: f.midY - 10, width: 20, height: 20), in: messages, hold: 1.0)
+        let f = text.frame
+        press("hold message", CGRect(x: f.minX + 60, y: f.minY + 120, width: 20, height: 20), in: safari, hold: 1.0)
         sleep(1)
-        let copy = messages.descendants(matching: .any).matching(NSPredicate(format: "label IN %@ AND (elementType == %d OR elementType == %d)",
-            ["Copy", "Salin", "コピー"], XCUIElement.ElementType.button.rawValue, XCUIElement.ElementType.menuItem.rawValue)).firstMatch
+        let menu = { (labels: [String]) in self.safari.descendants(matching: .any).matching(NSPredicate(format: "label IN %@ AND (elementType == %d OR elementType == %d)",
+            labels, XCUIElement.ElementType.button.rawValue, XCUIElement.ElementType.menuItem.rawValue)).firstMatch }
+        let selectAll = menu(["Select All", "Pilih Semua", "すべてを選択"])
+        XCTAssertTrue(selectAll.waitForExistence(timeout: 5), "No Select All")
+        press("select all", selectAll, in: safari)
+        sleep(1)
+        let copy = menu(["Copy", "Salin", "コピー"])
         XCTAssertTrue(copy.waitForExistence(timeout: 5), "No Copy")
-        shot("menu")
         sleep(1)
-        press("copy", copy, in: messages)
+        press("copy", copy, in: safari)
         sleep(2)
         shot("copied")
         // ChatGPT in Safari: its message box, the Cutling keyboard, the prompt.
@@ -230,13 +271,12 @@ final class PromoOrganicFilmsUITests: XCTestCase {
 
     /// The passport cutling's Auto-Delete in the app, then an arrival card in Safari filled one tap per field.
     func testArrival() throws {
-        seed()
         guard let page = words["page"] as? [String: Any], let fields = page["fields"] as? [[String: Any]] else { return XCTFail("No page") }
         let first = fields.first?["key"] as? String ?? ""
-        cutling.launchArguments = ["-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-hasSeenInteractiveTutorial", "YES", "-hasCompletedSetup", "YES",
-                                   "-AppleLanguages", "(\(language))", "-AppleLocale", locale]
-        cutling.launch()
-        let card = cutling.descendants(matching: .any).matching(identifier: "cutlingCard").matching(NSPredicate(format: "label CONTAINS %@", first)).firstMatch
+        // The seed's own launch, kept open: the app opens on the grid the seed just wrote.
+        seed(keepOpen: true)
+        let named = cutling.descendants(matching: .any).matching(identifier: "cutlingCard").matching(NSPredicate(format: "label CONTAINS %@", first)).firstMatch
+        let card = named.waitForExistence(timeout: 10) ? named : cutling.staticTexts.matching(NSPredicate(format: "label == %@", first)).firstMatch
         XCTAssertTrue(card.waitForExistence(timeout: 30), "No \(first) card")
         sleep(2)
         mark("ready")
@@ -281,7 +321,7 @@ final class PromoOrganicFilmsUITests: XCTestCase {
         seed()
         let contact = words["contact"] as? String ?? ""
         let sends = words["sends"] as? [[String: Any]] ?? []
-        thread(contact)
+        try thread(contact)
         cutlingUp(messages, showing: sends.first?["key"] as? String ?? "")
         mark("ready")
         sleep(2)
@@ -304,7 +344,7 @@ final class PromoOrganicFilmsUITests: XCTestCase {
         for (index, customer) in customers.enumerated() {
             let name = customer["name"] as? String ?? ""
             let reply = customer["reply"] as? String ?? ""
-            thread(name)
+            try thread(name)
             cutlingUp(messages, showing: reply)
             mark(index == 0 ? "ready" : "ready \(index)")
             sleep(2)
