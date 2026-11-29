@@ -380,7 +380,7 @@ struct MacPickerFillInCard: View {
 
     private func footRow(_ text: LocalizedStringKey) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: Style.Cap.gap) {
-            Label(text, systemImage: "lock.fill").labelStyle(.titleAndIcon)
+            Label(text, systemImage: "lock.fill").labelStyle(.titleAndIcon).fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
             Button("Never Read…", action: onSettings)
                 .buttonStyle(.plain)

@@ -677,13 +677,28 @@ class KeyboardViewController: UIInputViewController {
         keyboardState.lookedValues = []
         keyboardState.look = .hidden
         keyboardState.sharedValues = FillInShared.read() ?? []
-        guard hasFullAccess, session.fields.contains(where: { $0.valueKind != nil }), UIPasteboard.general.hasStrings else { return }
+        let hasStrings = UIPasteboard.general.hasStrings
+        #if DEBUG
+        Logger(subsystem: "com.matsuokengo.Cutling.fillin", category: "look").notice("begin: fullAccess=\(self.hasFullAccess) blanksWithKind=\(session.fields.contains { $0.valueKind != nil }) hasStrings=\(hasStrings)")
+        #endif
+        guard hasFullAccess, session.fields.contains(where: { $0.valueKind != nil }), hasStrings else { return }
         Task { @MainActor in
-            let patterns: Set<UIPasteboard.DetectionPattern> = [.number]
-            let matched: Set<UIPasteboard.DetectionPattern> = await withCheckedContinuation { continuation in
-                UIPasteboard.general.detectPatterns(for: patterns) { result in continuation.resume(returning: (try? result.get()) ?? []) }
+            // detectPatterns can answer late or not at all in an extension: a second is waited, then the blanks alone decide.
+            let matched: Set<UIPasteboard.DetectionPattern> = await withTaskGroup(of: Set<UIPasteboard.DetectionPattern>.self) { group in
+                group.addTask {
+                    await withCheckedContinuation { continuation in
+                        UIPasteboard.general.detectPatterns(for: [.number]) { result in continuation.resume(returning: (try? result.get()) ?? []) }
+                    }
+                }
+                group.addTask { try? await Task.sleep(for: .seconds(1)); return [] }
+                let first = await group.next() ?? []
+                group.cancelAll()
+                return first
             }
             let wantsName = session.fields.contains { $0.valueKind == .name }
+            #if DEBUG
+            Logger(subsystem: "com.matsuokengo.Cutling.fillin", category: "look").notice("matched=\(matched.count) wantsName=\(wantsName) sameFill=\(self.keyboardState.fill?.cutlingID == session.cutlingID)")
+            #endif
             if keyboardState.fill?.cutlingID == session.cutlingID, !matched.isEmpty || wantsName {
                 keyboardState.look = .available
                 if FillInShared.lookAuto { fillLook() }

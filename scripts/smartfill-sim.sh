@@ -12,7 +12,9 @@ defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
 xcrun simctl spawn "$udid" defaults write com.apple.keyboard.preferences AutomaticMinimizationEnabled -bool NO
 xcrun simctl spawn "$udid" defaults write com.apple.keyboard.preferences HardwareKeyboardLastSeen -bool NO
 ( while sleep 30; do echo "  . $(date +%H:%M:%S)"; done ) & beat=$!
-trap 'kill $beat 2>/dev/null' EXIT
+# The keyboard logs booleans only (Debug builds): whether Full Access, a blank with a kind and copied text were seen.
+xcrun simctl spawn "$udid" log stream --predicate 'subsystem == "com.matsuokengo.Cutling.fillin"' --level info > "$out/look.log" 2>&1 & logger=$!
+trap 'kill $beat $logger 2>/dev/null' EXIT
 only=(); for t in "${tests[@]}"; do only+=(-only-testing:"CutlingUITests/$t"); done
 for tag in light dark; do
   xcrun simctl ui "$udid" appearance "$tag"
