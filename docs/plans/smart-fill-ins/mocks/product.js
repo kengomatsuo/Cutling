@@ -1,7 +1,10 @@
 // Draws Cutling's own surfaces for the smart fill-in pictures from window.SPEC (spec.json plus the Mac picker's spec,
 // written by build.mjs). No size or colour lives here; check.mjs fails on a number above 2.
 (function () {
-  const S = window.SPEC, PK = S.picker, T = PK.tokens, L = S.strings, K = S.kb, I = S.ios, D = S.seed;
+  const S = window.SPEC, PK = S.picker, T = PK.tokens, K = S.kb, I = S.ios, D = S.seed;
+  // The words in force. `using` draws one tile with an earlier version's words (spec.json stringsV1, stringsV2).
+  let L = S.strings;
+  function using(table, draw) { const keep = L; L = table || S.strings; try { return draw(); } finally { L = keep; } }
   const px = (v) => (typeof v === "number" ? v + "px" : v);
   const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
   // The .sym rule lives in the Mac picker's stylesheet, and Chrome resolves a url() inside a variable against the sheet that uses it, so the address is made whole here.
@@ -74,7 +77,7 @@
       <div class="setgroup">${st.rows.map(row).join("")}</div>${st.foot ? `<div class="setnote">${esc(st.foot)}</div>` : ""}
       <h4>${L.setNever}</h4>
       <div class="setgroup">${st.never.map((a) => `<div class="setrow"><span class="app">${sym("lock.fill", true)}</span><span>${esc(a)}</span></div>`).join("")}<div class="setrow"><span class="act">${L.addApp}</span></div></div>
-      <div class="setnote">${esc(st.neverNote)}</div>`;
+      ${st.neverNote ? `<div class="setnote">${esc(st.neverNote)}</div>` : ""}`;
     return w;
   }
 
@@ -108,12 +111,12 @@
     let html = nav(xButton, L.actionName, spacer);
     if (st.line) html += `<div class="ft top">${esc(st.line)}</div>`;
     if (st.none) {
-      html += `<div class="sh">${st.shot ? L.foundScreenshot : L.foundShared}</div><div class="grp"><div class="irow"><div class="grow"><div class="name">${L.noFit}</div><div class="prev">${L.noFitBody}</div></div></div></div>`;
+      html += `${L.foundShared ? `<div class="sh">${st.shot ? L.foundScreenshot : L.foundShared}</div>` : '<div class="sh"></div>'}<div class="grp"><div class="irow"><div class="grow"><div class="name">${L.noFit}</div>${L.noFitBody ? `<div class="prev">${L.noFitBody}</div>` : ""}</div></div></div>`;
     } else {
-      html += `<div class="sh">${st.shot ? L.foundScreenshot : L.foundShared}</div><div class="chips">${st.found.map(chip).join("")}</div>`;
+      html += `<div class="sh">${(st.shot ? L.foundScreenshot : L.foundShared) || L.found}</div><div class="chips">${st.found.map(chip).join("")}</div>`;
       html += `<div class="sh">${st.listTitle}</div><div class="grp">${st.list.map((r) => { const c = D.cutlings[r.cutling]; return `<div class="irow">${tile(c, "itile")}<div class="grow"><div class="name">${esc(c.name)}</div><div class="prev">${pills(c, r.values)}</div></div>${r.copied ? `<span class="icopy quiet">${sym("checkmark", true)}${L.copied}</span>` : r.full ? `<span class="icopy" data-m="copy">${L.copy}</span>` : `<span class="v">${sym("chevron.right", true)}</span>`}</div>`; }).join("")}</div>`;
       if (st.kept) html += `<div class="ft">${esc(st.kept)}</div>`;
-      if (st.offer) html += `<div class="sh"></div><div class="grp"><div class="irow" data-m="offer"><span class="grow">${esc(st.offer.t)}</span><i class="isw ${st.offer.on ? "on" : ""}"></i></div></div><div class="ft">${esc(st.offer.note)}</div>`;
+      if (st.offer) html += `<div class="sh"></div><div class="grp"><div class="irow" data-m="offer"><span class="grow">${esc(st.offer.t)}</span><i class="isw ${st.offer.on ? "on" : ""}"></i></div></div>${st.offer.note ? `<div class="ft">${esc(st.offer.note)}</div>` : ""}`;
       if (st.extra) html += `<div class="ft">${esc(st.extra)}</div>`;
     }
     s.innerHTML = html;
@@ -126,7 +129,7 @@
     const kind = S.kinds.find((k) => k.id === st.kind);
     s.innerHTML = nav(xButton, "", `<div class="nb go">${sym("checkmark", true)}</div>`) +
       `<div class="sh">${L.kindName}</div><div class="grp"><div class="irow">${esc(st.label)}</div></div>` +
-      (st.suggest ? `<div class="sh"></div><div class="grp"><div class="irow" data-m="suggest"><span>${L.suggest}</span><span class="grow"></span><span class="v">${sym(kind.icon, true)}${st.auto ? `${L.automatic} · ` : ""}${L[kind.string]}${sym("chevron.up.chevron.down", true)}</span></div></div><div class="ft">${L.suggestFoot}</div>` : "") +
+      (st.suggest ? `<div class="sh"></div><div class="grp"><div class="irow" data-m="suggest"><span>${L.suggest}</span><span class="grow"></span><span class="v">${sym(kind.icon, true)}${st.auto ? `${L.automatic} · ` : ""}${L[kind.string]}${sym("chevron.up.chevron.down", true)}</span></div></div>${L.suggestFoot ? `<div class="ft">${L.suggestFoot}</div>` : ""}` : "") +
       `<div class="sh">${L.choices}</div><div class="grp"><div class="irow"><span class="v">${sym("plus.circle.fill", true)}</span><span class="ph">${L.choices}</span></div></div>`;
     return s;
   }
@@ -164,5 +167,5 @@
     return el(`cap ${c.quiet ? "quiet" : ""}`, `${c.spin ? '<i class="spin"></i>' : sym(c.icon, true)}<span>${c.html}</span>${c.link ? `<span class="lnk">${esc(c.link)}</span>` : ""}`);
   }
 
-  window.PRODUCT = { tokens, colours, macFill, macSettings, keyboard, fillSheet, editorSheet, kindMenu, formSheet, iosSettings, capLine, sym, esc, el, say, fill, tile };
+  window.PRODUCT = { using, tokens, colours, macFill, macSettings, keyboard, fillSheet, editorSheet, kindMenu, formSheet, iosSettings, capLine, sym, esc, el, say, fill, tile };
 })();

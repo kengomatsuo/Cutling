@@ -1,7 +1,7 @@
 // The pictures: one flow each, its tiles left to right. States are composed from spec.json's seed and strings; a
 // caption on a tile is the picture's own words to the owner, not app copy.
 (function () {
-  const S = window.SPEC, D = S.seed, L = { ...S.strings, ...S.stringsV1 }, P = window.PRODUCT, { macScene, macPanel, macSettings, phone, miniChat } = window.SCENE;
+  const S = window.SPEC, D = S.seed, L = { ...S.strings, ...S.stringsV2, ...S.stringsV1 }, P = window.PRODUCT, { macScene, macPanel, macSettings, phone, miniChat } = window.SCENE;
   const say = (key, ...args) => P.fill(L[key], ...args), q = (t) => `“${t}”`;   // the first version's words (spec.json stringsV1)
   const recent = (label) => D.recent[label].map((t) => ({ k: "recent", t }));
   const from = (app, detail) => `${say("from", `<b>${app}</b>`)}${detail ? ` · ${P.esc(detail)}` : ""}`;
@@ -164,4 +164,5 @@
         { badge: step("C · Fills and pastes at once"), say: S.directions.C.note + " Fastest, and a wrong name can be sent before it is seen.", stage: () => macScene("mail", null, { pasted, undo: true }) },
       ] },
   ];
+  window.FLOWS.forEach((f) => { f.strings = L; });
 })();
