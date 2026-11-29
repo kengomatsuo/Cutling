@@ -25,14 +25,17 @@ struct HotkeyCombo: Codable, Equatable, Sendable {
         modifiers: UInt32(cmdKey | shiftKey)
     )
 
-    var displayString: String {
+    var displayString: String { keys.joined() }
+
+    /// The keys one by one, modifiers first in the order ⌃ ⌥ ⇧ ⌘, for keycaps.
+    var keys: [String] {
         var parts: [String] = []
         if modifiers & UInt32(controlKey) != 0 { parts.append("⌃") }
         if modifiers & UInt32(optionKey)  != 0 { parts.append("⌥") }
         if modifiers & UInt32(shiftKey)   != 0 { parts.append("⇧") }
         if modifiers & UInt32(cmdKey)     != 0 { parts.append("⌘") }
         parts.append(Self.keyName(for: keyCode))
-        return parts.joined()
+        return parts
     }
 
     static func keyName(for keyCode: UInt32) -> String {

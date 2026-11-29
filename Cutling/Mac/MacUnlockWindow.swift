@@ -49,6 +49,8 @@ final class MacUnlockWindow: NSObject, NSWindowDelegate {
         made.styleMask = [.titled, .closable, .miniaturizable, .fullSizeContentView]
         made.titlebarAppearsTransparent = true
         made.titleVisibility = .hidden
+        made.isOpaque = false
+        made.backgroundColor = .clear
         made.title = String(localized: "Unlock Cutling")
         made.isReleasedWhenClosed = false
         made.isMovableByWindowBackground = true
@@ -119,9 +121,9 @@ struct MacUnlockView: View {
             window(shown(at: timeline.date))
         }
         .frame(width: Metrics.width)
-        // The mock's window surface, a step off the system's white so the tiles read; the title bar's inset is not
-        // added to the 44 pt above the tiles.
-        .background(Color(nsColor: .underPageBackgroundColor))
+        // The picker's glass (opaque, as before, under Reduce Transparency); the title bar's inset is not added to the
+        // 44 pt above the tiles.
+        .modifier(UnlockSurface())
         .ignoresSafeArea(.container, edges: .top)
         .task { await purchases.loadProduct() }
         // Every way to "unlocked while the window is open" (the purchase, a restore, an approval, the update stream)
@@ -358,7 +360,11 @@ struct MacUnlockView: View {
                 }
             } label: {
                 ZStack {
-                    Text(buyTitle).opacity(f.buttonBuyLabel)
+                    HStack(spacing: 6) {
+                        if purchases.isPurchasing && !live { ProgressView().controlSize(.small).scaleEffect(0.7).frame(width: 13, height: 13) }
+                        Text(buyTitle)
+                    }
+                    .opacity(f.buttonBuyLabel)
                     Text(doneTitle).opacity(f.buttonDoneLabel)
                 }
             }
@@ -370,8 +376,6 @@ struct MacUnlockView: View {
         }
         .padding(.horizontal, 16)
         .frame(height: Metrics.footerHeight)
-        .background(Color.primary.opacity(0.04))
-        .overlay(alignment: .top) { Divider() }
         .background {
             // Escape closes the window at any instant, whatever has faded.
             Button("", action: close).keyboardShortcut(.cancelAction).opacity(0).allowsHitTesting(false).accessibilityHidden(true)
@@ -379,29 +383,20 @@ struct MacUnlockView: View {
     }
 }
 
-/// The mock's footer buttons: 28 pt capsules, the default one in the brand green with a white 13 pt semibold label.
-private struct MacUnlockButtonStyle: ButtonStyle {
-    let prominent: Bool
-    @Environment(\.isEnabled) private var enabled
-
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.system(size: 13, weight: prominent ? .semibold : .regular))
-            .foregroundStyle(prominent ? Color.white : Color.primary)
-            .padding(.horizontal, 14)
-            .frame(height: 28)
-            .background {
-                if prominent {
-                    Capsule().fill(Color.brandGreen)
-                } else {
-                    Capsule().fill(Color(nsColor: .controlBackgroundColor))
-                        .overlay(Capsule().strokeBorder(Color.primary.opacity(0.14), lineWidth: 0.5))
-                }
-            }
-            .opacity(configuration.isPressed ? 0.8 : 1)
-            .opacity(enabled || prominent ? 1 : 0.5)
+/// The window's surface: the picker's glass, or the opaque page colour under Reduce Transparency.
+private struct UnlockSurface: ViewModifier {
+    func body(content: Content) -> some View {
+        if NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency {
+            content.background(Color(nsColor: .underPageBackgroundColor))
+        } else {
+            content.macGlassWindow()
+        }
     }
 }
+
+/// The footer buttons are the shared capsules: 30 pt, the default one green with dark text.
+private typealias MacUnlockButtonStyle = MacCapsuleButtonStyle
+
 
 private struct MacUnlockRow: View {
     let symbol: String
@@ -460,43 +455,32 @@ struct MacUnlockSettingsSection: View {
     private var used: Int { min(store.countedCount, Unlock.freeLimit) }
 
     var body: some View {
-        Section {
+        SettingsCard {
             if purchases.isUnlocked {
-                Label("Cutling Unlocked", systemImage: "checkmark.seal.fill")
-                    .foregroundStyle(.primary)
-                    .symbolRenderingMode(.hierarchical)
-                    .tint(Color.brandGreen)
+                SettingsRow(tile: ("checkmark.seal.fill", Color.brandGreen), title: "Cutling Unlocked", desc: Text(unlockedSentence))
             } else {
-                VStack(alignment: .leading, spacing: 6) {
-                    HStack {
-                        Label("Free Cutlings", systemImage: "square.stack.3d.up")
-                        Spacer()
-                        Text("\(used) of \(Unlock.freeLimit)").foregroundStyle(.secondary)
-                    }
-                    ProgressView(value: Double(used), total: Double(Unlock.freeLimit))
-                        .tint(Color.brandGreen)
-                        .accessibilityHidden(true)
+                SettingsRow(tile: ("square.stack.3d.up.fill", Color.brandGreen), title: "Free Cutlings",
+                            desc: Text("One purchase unlocks Cutling on iPhone, iPad and Mac.")) {
+                    Text("\(used) of \(Unlock.freeLimit)").font(.system(size: 13).monospacedDigit()).foregroundStyle(MacPickerStyle.Palette.secondary)
                 }
-                HStack(spacing: 8) {
-                    Spacer()
+                HStack(spacing: 4) {
+                    ForEach(0..<Unlock.freeLimit, id: \.self) { slot in
+                        RoundedRectangle(cornerRadius: 4, style: .continuous)
+                            .fill(slot < used ? MacPickerStyle.Palette.accent : MacDesign.Palette.well)
+                            .frame(height: 8)
+                    }
+                }
+                .padding(.horizontal, 14).padding(.vertical, 12)
+                .accessibilityHidden(true)
+                SettingsRow {
                     Button(purchases.isRestoring ? "Restoring…" : "Restore Purchases") {
                         Task { await purchases.restore() }
                     }
                     .disabled(purchases.isRestoring || purchases.isPurchasing)
-                    .buttonStyle(.bordered)
-                    .buttonBorderShape(.capsule)
                     Button("Unlock Cutling…") { MacUnlockWindow.shared.show() }
-                        .buttonStyle(.borderedProminent)
-                        .buttonBorderShape(.capsule)
-                        .tint(Color.brandGreen)
+                        .buttonStyle(MacCapsuleButtonStyle(prominent: true))
                 }
             }
-        } header: {
-            Text("Cutling")
-        } footer: {
-            Text(footer)
-                .font(.caption)
-                .foregroundStyle(.secondary)
         }
         .alert("Purchase Didn't Go Through", isPresented: Binding(
             get: { purchases.lastError != nil },
@@ -508,9 +492,8 @@ struct MacUnlockSettingsSection: View {
         }
     }
 
-    private var footer: LocalizedStringKey {
-        if !purchases.isUnlocked { return "One purchase unlocks Cutling on iPhone, iPad and Mac." }
-        return purchases.boughtEarly
+    private var unlockedSentence: LocalizedStringKey {
+        purchases.boughtEarly
             ? "You bought Cutling before it went free, so it stays unlocked. Thank you."
             : "Unlocked on iPhone, iPad and Mac with this Apple Account."
     }

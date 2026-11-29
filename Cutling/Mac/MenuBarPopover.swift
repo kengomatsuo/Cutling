@@ -44,11 +44,19 @@ final class MenuBarPopoverController: NSObject, NSPopoverDelegate {
         }
     }
 
+    /// The status item's frame on screen, nil while the icon is hidden.
+    var statusItemFrame: NSRect? { item?.button?.window?.frame }
+
     private func syncIcon() {
         let wanted = UserDefaults.standard.bool(forKey: "showMenuBarIcon")
         if wanted, item == nil {
             let made = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-            made.button?.image = NSImage(systemSymbolName: "doc.on.clipboard", accessibilityDescription: "Cutling")
+            // Cutling's own symbol, drawn at the size and weight the bar gives its neighbours (13 pt Medium) and layered
+            // the way they are (AppKit's NSImage.h:585: hierarchical, tinted by the bar).
+            let glyph = NSImage(named: "cutling")?.withSymbolConfiguration(
+                NSImage.SymbolConfiguration(pointSize: 13, weight: .medium).applying(.preferringHierarchical()))
+            glyph?.accessibilityDescription = "Cutling"
+            made.button?.image = glyph
             made.button?.toolTip = "Cutling"
             made.button?.target = self
             made.button?.action = #selector(toggle)

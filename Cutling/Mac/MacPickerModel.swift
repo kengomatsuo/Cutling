@@ -419,8 +419,7 @@ final class MacPickerModel {
     }
 
     func showRecentlyDeleted() {
-        NotificationCenter.default.post(name: .cutlingShowRecentlyDeleted, object: nil)
-        showSettings()
+        AppActivationManager.shared.showWindow(source: surface) { [doors] in doors.openWindow(RecentlyDeletedWindow.id) }
     }
 
     func showHelp() {

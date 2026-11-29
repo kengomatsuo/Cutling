@@ -72,9 +72,11 @@ final class MenuBarHintController {
 
     private func show(statusItemFrame: NSRect) {
         let p = HintPanel()
+        let beakX = Self.beakX(statusItemFrame: statusItemFrame)
         let host = NSHostingView(
             rootView: MenuBarHintView(
                 hotkey: GlobalHotkey.shared.combo.displayString,
+                beakX: beakX,
                 onActivate: { [weak self] in
                     Task { @MainActor [weak self] in
                         // Tap the hint → open the menu-bar popover the
@@ -124,6 +126,8 @@ final class MenuBarHintController {
     /// `visibleFrame` excludes the menu bar, but the status item lives
     /// *inside* the menu bar — so they would never intersect.
     private func validStatusItemFrame() -> NSRect? {
+        // The popover controller knows its status item's button window; the class-name scan is the fallback.
+        if let frame = MenuBarPopoverController.shared.statusItemFrame, frame.width > 0, frame.height > 0 { return frame }
         let candidates = NSApp.windows.filter { $0.className == "NSStatusBarWindow" }
         #if DEBUG
         print("Cutling/MenuBarHint: scanning \(candidates.count) NSStatusBarWindow(s); screens=\(NSScreen.screens.map { $0.frame })")
@@ -140,6 +144,20 @@ final class MenuBarHintController {
         return nil
     }
 
+    /// The panel's left edge: the beak sits under the icon's middle, and the card stays 8 pt inside the screen.
+    private static func panelX(statusItemFrame item: NSRect, visible: NSRect, width: CGFloat) -> CGFloat {
+        let desiredX = item.midX - MenuBarHintView.arrowCenterX
+        return min(max(desiredX, visible.minX + 8), visible.maxX - width - 8)
+    }
+
+    /// Where the beak's tip sits from the card's leading edge: 26 pt, or wherever the icon is when the card is held back.
+    private static func beakX(statusItemFrame item: NSRect) -> CGFloat {
+        let screen = NSScreen.screens.first(where: { $0.visibleFrame.intersects(item) }) ?? NSScreen.main
+        guard let visible = screen?.visibleFrame else { return MenuBarHintView.arrowCenterX }
+        let x = panelX(statusItemFrame: item, visible: visible, width: MenuBarHintView.width)
+        return min(max(item.midX - x, 24), MenuBarHintView.width - 24)
+    }
+
     private func positionBelowStatusItem(_ panel: NSPanel, contentSize: NSSize, statusItemFrame item: NSRect) {
         let screen = NSScreen.screens.first(where: { $0.visibleFrame.intersects(item) })
             ?? NSScreen.main
@@ -154,10 +172,7 @@ final class MenuBarHintController {
         // horizontally so the panel never spills off-screen, even if
         // that means the arrow drifts off the icon by a few pixels on
         // a status item very close to a screen edge.
-        let desiredX = item.midX - MenuBarHintView.arrowCenterX
-        let minX = visible.minX + 8
-        let maxX = visible.maxX - contentSize.width - 8
-        let x = min(max(desiredX, minX), maxX)
+        let x = Self.panelX(statusItemFrame: item, visible: visible, width: contentSize.width)
         let y = visible.maxY - contentSize.height - 8
         panel.setFrameOrigin(NSPoint(x: x, y: y))
     }
@@ -166,7 +181,7 @@ final class MenuBarHintController {
 private final class HintPanel: NSPanel {
     init() {
         super.init(
-            contentRect: NSRect(x: 0, y: 0, width: 320, height: 110),
+            contentRect: NSRect(x: 0, y: 0, width: 304, height: 110),
             styleMask: [.nonactivatingPanel, .borderless, .fullSizeContentView],
             backing: .buffered,
             defer: false
@@ -184,64 +199,88 @@ private final class HintPanel: NSPanel {
     override var canBecomeMain: Bool { false }
 }
 
+/// The card with a beak on its top edge: a rounded rectangle and a triangle whose tip is `beakX` from the leading edge.
+private struct HintShape: Shape {
+    let beakX: CGFloat
+    let beak: CGFloat
+    let radius: CGFloat
+
+    func path(in rect: CGRect) -> Path {
+        let card = CGRect(x: rect.minX, y: rect.minY + beak, width: rect.width, height: rect.height - beak)
+        var path = Path(roundedRect: card, cornerRadius: radius, style: .continuous)
+        path.move(to: CGPoint(x: beakX - beak, y: card.minY + 0.5))
+        path.addLine(to: CGPoint(x: beakX, y: rect.minY))
+        path.addLine(to: CGPoint(x: beakX + beak, y: card.minY + 0.5))
+        path.closeSubpath()
+        return path
+    }
+}
+
 private struct MenuBarHintView: View {
-    /// Horizontal distance from the panel's leading edge to the centre
-    /// of the arrow glyph. The hint controller positions the panel so
-    /// this point sits under the status item's midX.
-    /// Derived from: padding(14) + half of the 24pt arrow icon ≈ 26pt.
+    static let width: CGFloat = 304
+    static let beak: CGFloat = 7
+    /// Distance from the card's leading edge to the beak's tip when the card is not held at the screen's edge.
     static let arrowCenterX: CGFloat = 26
 
     let hotkey: String
-    /// Tap on the body → synthesise a click on the menu-bar icon so the
-    /// picker actually opens. Spares the user a second trip up to the
-    /// menu bar after reading the hint.
+    /// Where the beak's tip sits, from the card's leading edge.
+    let beakX: CGFloat
+    /// Tap on the body → open the menu-bar popover the hint pointed at.
     let onActivate: () -> Void
-    /// Tap on the explicit ✕ → dismiss the hint without opening anything.
+    /// Tap on the explicit x → dismiss the hint without opening anything.
     let onDismiss: () -> Void
-    @State private var pulse = false
+    @State private var settled = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            Image(systemName: "arrow.up")
-                .font(.system(size: 24, weight: .semibold))
-                .foregroundStyle(.tint)
-                .offset(y: pulse ? -3 : 1)
-                .animation(.easeInOut(duration: 0.9).repeatForever(), value: pulse)
+            Image("cutling")
+                .symbolRenderingMode(.hierarchical)
+                .font(.system(size: 14, weight: .medium))
+                .foregroundStyle(MacPickerStyle.Palette.onTile)
+                .frame(width: 26, height: 26)
+                .background(Color.brandGreen, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
 
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: 2) {
                 Text("Cutling is up here")
-                    .font(.system(size: 14, weight: .semibold))
-                Text("Click the clipboard icon, or press \(hotkey) from any app to open the picker.")
+                    .font(.system(size: 13, weight: .semibold))
+                Text("Click the Cutling icon, or press \(hotkey) from any app to open the picker.")
                     .font(.system(size: 12))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(MacPickerStyle.Palette.secondary)
+                    .lineSpacing(0)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
             Spacer(minLength: 0)
 
-            Button {
-                onDismiss()
-            } label: {
-                Image(systemName: "xmark.circle.fill")
-                    .font(.system(size: 16))
-                    .foregroundStyle(.secondary)
+            Button(action: onDismiss) {
+                Image(systemName: "xmark")
+                    .font(.system(size: 9, weight: .bold))
+                    .foregroundStyle(MacPickerStyle.Palette.secondary)
+                    .frame(width: 22, height: 22)
+                    .background(MacPickerStyle.Palette.control, in: Circle())
             }
             .buttonStyle(.plain)
         }
         .padding(14)
-        .frame(width: 320)
-        .background(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .fill(.background)
-                .shadow(color: .black.opacity(0.25), radius: 16, y: 6)
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .stroke(.separator.opacity(0.5), lineWidth: 0.5)
-        )
-        .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-        .onAppear { pulse = true }
+        .padding(.top, Self.beak)
+        .frame(width: Self.width)
+        .background { surface }
+        .contentShape(HintShape(beakX: beakX, beak: Self.beak, radius: 18))
+        .offset(y: settled || reduceMotion ? 0 : -8)
+        .opacity(settled ? 1 : 0)
+        .onAppear { withAnimation(.spring(response: 0.24, dampingFraction: 0.8)) { settled = true } }
         .onTapGesture { onActivate() }
+    }
+
+    @ViewBuilder
+    private var surface: some View {
+        let shape = HintShape(beakX: beakX, beak: Self.beak, radius: 18)
+        if #available(macOS 26.0, *) {
+            Color.clear.glassEffect(.regular, in: shape)
+        } else {
+            shape.fill(.regularMaterial)
+        }
     }
 }
 #endif

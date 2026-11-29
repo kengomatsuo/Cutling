@@ -162,6 +162,12 @@ final class CutlingAppDelegate: NSObject, NSApplicationDelegate {
                     try? await Task.sleep(for: .seconds(1.5))
                     CutlingPickerController.shared.show()
                 }
+            } else if UserDefaults.standard.string(forKey: "SNAPSHOT_SCREEN") == "hint" {
+                // The first-launch hint under the icon, as it shows after the welcome's Get Started.
+                Task { @MainActor in
+                    try? await Task.sleep(for: .seconds(1.5))
+                    MenuBarHintController.shared.showIfNeeded()
+                }
             } else if UserDefaults.standard.string(forKey: "SNAPSHOT_SCREEN") == "statusitem" {
                 // Nothing opens: the status item waits for a press from outside.
             } else if UserDefaults.standard.string(forKey: "SNAPSHOT_SCREEN") != nil {
@@ -331,7 +337,7 @@ struct MacApp: App {
             }
         }
         .restorationBehavior(.disabled)
-        .defaultSize(width: 480, height: 520)
+        .defaultSize(width: 460, height: 596)
 
         // New Image Cutling window. Same singleton rationale as addText.
         Window("New Image Cutling", id: "addImage") {
@@ -341,7 +347,7 @@ struct MacApp: App {
             }
         }
         .restorationBehavior(.disabled)
-        .defaultSize(width: 480, height: 520)
+        .defaultSize(width: 460, height: 596)
 
         // Edit existing cutling, opened with the cutling's UUID.
         WindowGroup("Edit Cutling", id: "editCutling", for: Cutling.ID.self) { $cutlingID in
@@ -355,7 +361,17 @@ struct MacApp: App {
             }
         }
         .restorationBehavior(.disabled)
-        .defaultSize(width: 480, height: 520)
+        .defaultSize(width: 460, height: 596)
+
+        // Recently Deleted: a window of its own, as wide as the picker. One window: opening it again brings it forward.
+        Window("Recently Deleted", id: RecentlyDeletedWindow.id) {
+            RecentlyDeletedView()
+                .environmentObject(store)
+        }
+        .restorationBehavior(.disabled)
+        .windowStyle(.hiddenTitleBar)
+        .windowResizability(.contentMinSize)
+        .defaultSize(width: RecentlyDeletedWindow.width, height: RecentlyDeletedWindow.height)
 
         // First-launch welcome window. .defaultLaunchBehavior reads
         // hasOnboarded from @AppStorage: presented on first run, suppressed

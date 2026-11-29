@@ -1,9 +1,9 @@
 //
 //  HotkeyRecorderView.swift
-//  Cutling: SwiftUI recorder for the global hotkey combo.
+//  Cutling: the field that records the global hotkey, and the Reset button before it.
 //
-//  When recording, attaches an NSEvent local monitor to capture the next
-//  key-down chord. Saves to GlobalHotkey on success.
+//  A click on the field starts recording: an NSEvent local monitor takes the next key-down chord that has ⌘, ⌥ or ⌃
+//  and saves it to GlobalHotkey. Esc or the x cancels. A chord another app owns leaves the old one and says so for four seconds.
 //
 
 #if os(macOS)
@@ -11,74 +11,101 @@ import SwiftUI
 import AppKit
 import Carbon.HIToolbox
 
-struct HotkeyRecorderView: View {
-    @State private var combo: HotkeyCombo = GlobalHotkey.shared.combo
-    @State private var isRecording = false
-    @State private var monitor: Any?
+/// The row's state, shared by the field and the sentence under the row's name.
+@MainActor @Observable
+final class HotkeyRecorderModel {
+    var combo: HotkeyCombo = GlobalHotkey.shared.combo
+    var isRecording = false
+    /// The shortcut another app refused, for four seconds.
+    var refusedKept: HotkeyCombo?
+    private var monitor: Any?
+    private var refusedTask: Task<Void, Never>?
 
-    var body: some View {
-        HStack(spacing: 8) {
-            (isRecording ? Text("Press a key combination…") : Text(verbatim: combo.displayString))
-                .font(.system(size: 13, design: .monospaced))
-                .foregroundStyle(isRecording ? .secondary : .primary)
-                .lineLimit(1)
-                .frame(minWidth: 120, alignment: .center)
-                .padding(.horizontal, 10)
-                .frame(height: 22)
-                .background(
-                    RoundedRectangle(cornerRadius: 6)
-                        .stroke(isRecording ? Color.brandGreen : Color.gray.opacity(0.4), lineWidth: 1)
-                )
-
-            if isRecording {
-                Button("Cancel") { stopRecording() }
-                    .keyboardShortcut(.escape, modifiers: [])
-            } else {
-                Button("Record") { startRecording() }
-                Button("Reset") {
-                    let d = HotkeyCombo.default
-                    combo = d
-                    GlobalHotkey.shared.set(d)
-                }
-            }
-        }
-        .onDisappear { stopRecording() }
-    }
-
-    private func startRecording() {
+    func start() {
         guard !isRecording else { return }
         isRecording = true
-        monitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown]) { event in
+        refusedKept = nil
+        monitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown]) { [weak self] event in
+            guard let self else { return event }
             if event.keyCode == kVK_Escape {
-                stopRecording()
+                self.stop()
                 return nil
             }
             let mods = HotkeyCombo.carbonModifiers(from: event.modifierFlags)
-            // Require at least one non-shift modifier so simple keystrokes
-            // don't accidentally become global hotkeys.
+            // Require at least one non-shift modifier so simple keystrokes don't become global hotkeys.
             let nonShift = mods & (UInt32(cmdKey) | UInt32(optionKey) | UInt32(controlKey))
             guard nonShift != 0 else { return nil }
             let new = HotkeyCombo(keyCode: UInt32(event.keyCode), modifiers: mods)
             if GlobalHotkey.shared.set(new) {
-                combo = new
+                self.combo = new
             } else {
-                // Another app already owns this chord. Snap back to the combo
-                // that still works and beep, the standard macOS "input
-                // rejected" cue, rather than displaying a dead shortcut.
-                combo = GlobalHotkey.shared.combo
+                // Another app already owns this chord: keep the one that works, beep, and say so.
+                self.combo = GlobalHotkey.shared.combo
                 NSSound.beep()
+                self.refusedKept = self.combo
+                self.refusedTask?.cancel()
+                self.refusedTask = Task { [weak self] in
+                    try? await Task.sleep(for: .seconds(4))
+                    if !Task.isCancelled { self?.refusedKept = nil }
+                }
             }
-            stopRecording()
+            self.stop()
             return nil
         }
     }
 
-    private func stopRecording() {
+    func stop() {
         isRecording = false
-        if let m = monitor {
-            NSEvent.removeMonitor(m)
-            monitor = nil
+        if let monitor {
+            NSEvent.removeMonitor(monitor)
+            self.monitor = nil
         }
+    }
+
+    func reset() {
+        let d = HotkeyCombo.default
+        combo = d
+        GlobalHotkey.shared.set(d)
+    }
+}
+
+struct HotkeyRecorderView: View {
+    @Bindable var model: HotkeyRecorderModel
+
+    var body: some View {
+        HStack(spacing: 8) {
+            if model.combo != .default, !model.isRecording {
+                Button("Reset") { model.reset() }
+            }
+            field
+        }
+        .onDisappear { model.stop() }
+    }
+
+    private var field: some View {
+        Button { model.isRecording ? model.stop() : model.start() } label: {
+            HStack(spacing: 6) {
+                if model.isRecording {
+                    Text("Press a key combination…").font(.system(size: 13)).foregroundStyle(MacPickerStyle.Palette.secondary)
+                    Image(systemName: "xmark").font(.system(size: 9, weight: .bold)).foregroundStyle(MacPickerStyle.Palette.secondary)
+                        .frame(width: 14, height: 14)
+                } else {
+                    MacKeycaps(keys: model.combo.keys)
+                }
+            }
+            .padding(.horizontal, 8)
+            .frame(minWidth: 132, minHeight: 30)
+            .background(MacDesign.Palette.keycap.opacity(0.0), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+            .background(MacPickerStyle.Palette.control, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+            .overlay {
+                if model.isRecording {
+                    RoundedRectangle(cornerRadius: 9, style: .continuous).stroke(MacDesign.Palette.focus, lineWidth: 3)
+                }
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Show Cutling")
+        .accessibilityValue(model.combo.displayString)
     }
 }
 #endif

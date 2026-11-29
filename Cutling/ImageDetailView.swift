@@ -135,7 +135,11 @@ struct ImageDetailView: View {
     @State private var autoDeleteEnabled: Bool
     @State private var deleteAt: Date
     @State private var undoHandler = UndoHandler()
-    
+    #if os(macOS)
+    /// Cancel sets this so closing the window writes nothing.
+    @State private var discarding = false
+    #endif
+
     init(
         item: Cutling?,
         initialName: String = "",
@@ -157,35 +161,17 @@ struct ImageDetailView: View {
     var body: some View {
         #if os(macOS)
         if presentedAsSheet {
-            NavigationStack {
-                formContent
-                    .toolbar {
-                        compactUndoToolbarContent
-                        ToolbarItem(placement: .confirmationAction) {
-                            Button {
-                                saveCutling()
-                            } label: {
-                                if #available(macOS 26, *) {
-                                    Image(systemName: "checkmark")
-                                } else {
-                                    Text("Save")
-                                }
-                            }
-                            .buttonStyle(.borderedProminent).tint(.brandGreen)
-                            .accessibilityLabel("Save")
-                            .disabled(name.isEmpty || (imageData == nil && existingItem?.imageFilename == nil))
-                        }
-                    }
-            }
-            .frame(minWidth: 420, idealWidth: 480, minHeight: 400, idealHeight: 500)
+            // The Mac's windows: closing writes nothing, Save and ⌘S do (MW-7).
+            macContent
+                .toolbar { undoRedoToolbarContent }
         } else {
-            formContent
+            macContent
                 .toolbar {
                     undoRedoToolbarContent
                 }
                 .onDisappear {
                     undoHandler.closeAllGroups()
-                    autoSave()
+                    if !discarding { autoSave() }
                 }
                 .onChange(of: scenePhase) { _, newPhase in
                     if newPhase != .active {
@@ -304,6 +290,171 @@ struct ImageDetailView: View {
             .disabled(undoManager?.canRedo != true)
         }
     }
+
+    // MARK: - Mac layout
+
+    #if os(macOS)
+    private var canSave: Bool { !name.isEmpty && (imageData != nil || existingItem?.imageFilename != nil) }
+
+    /// The Mac's image editor: the tile (the picture) and name on top, the picture's well in the middle, Auto-Delete, the foot.
+    private var macContent: some View {
+        VStack(spacing: 12) {
+            HStack(spacing: 12) {
+                tile
+                HStack {
+                    TextField("e.g. Signature, QR Code", text: undoHandler.binding($name, actionName: String(localized: "Change Name")))
+                        .textFieldStyle(.plain)
+                        .font(.system(size: 17, weight: .semibold))
+                }
+                .padding(.horizontal, 10).frame(height: 36)
+                .background(MacDesign.Palette.well, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            }
+            well
+            SettingsCard {
+                SettingsRow(title: "Auto-Delete", desc: autoDeleteEnabled ? Text("This cutling will be automatically deleted at the selected date and time.") : nil) {
+                    HStack(spacing: 8) {
+                        if autoDeleteEnabled {
+                            DatePicker("Delete At", selection: undoHandler.binding($deleteAt, actionName: String(localized: "Change Expiration")),
+                                       in: Date()..., displayedComponents: [.date, .hourAndMinute])
+                                .labelsHidden()
+                        }
+                        Toggle("", isOn: undoHandler.binding($autoDeleteEnabled, actionName: String(localized: "Change Expiration")))
+                            .labelsHidden().toggleStyle(.switch)
+                    }
+                }
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 4)
+        .safeAreaInset(edge: .bottom, spacing: 0) { foot }
+        .frame(minWidth: 420, idealWidth: 460, minHeight: 480, idealHeight: 596)
+        .navigationTitle(isEditing ? "Edit Cutling" : "New Image Cutling")
+        .background {
+            Group {
+                Button("") { if canSave { saveCutling() } }.keyboardShortcut("s", modifiers: .command)
+                Button("") { if canSave { saveCutling() } }.keyboardShortcut(.return, modifiers: .command)
+            }
+            .opacity(0).frame(width: 0, height: 0).allowsHitTesting(false)
+        }
+        .onChange(of: selectedPhoto) {
+            Task {
+                if let picked = try? await selectedPhoto?.loadTransferable(type: PickedImage.self) {
+                    let oldData = imageData
+                    imageData = picked.data
+                    undoHandler.registerUndo(from: oldData, to: imageData, actionName: String(localized: "Change Image")) { imageData = $0 }
+                }
+            }
+        }
+        .fileImporter(isPresented: $showFilePicker, allowedContentTypes: [.image], allowsMultipleSelection: false) { result in
+            if case .success(let urls) = result, let url = urls.first { load(fileAt: url) }
+        }
+        .onChange(of: imageData) {
+            if isPasting { isPasting = false } else if hasClipboardImage { canPaste = true }
+        }
+        .onAppear {
+            if let filename = existingItem?.imageFilename { imageData = store.loadImageData(named: filename) }
+            checkClipboard()
+            canPaste = hasClipboardImage
+        }
+        .limitAlert(isPresented: $showLimitAlert, message: limitAlertMessage, retry: saveCutling)
+        .onChange(of: undoManager, initial: true) { _, newValue in undoHandler.undoManager = newValue }
+        .onDisappear {
+            undoHandler.closeAllGroups()
+            undoManager?.removeAllActions()
+        }
+    }
+
+    /// A file chosen or dropped: read as it is (GIF, PNG and JPEG keep their bytes), one undo step.
+    private func load(fileAt url: URL) {
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        let oldData = imageData
+        guard let newData = try? Data(contentsOf: url), loadPlatformImage(from: newData) != nil else { return }
+        imageData = newData
+        undoHandler.registerUndo(from: oldData, to: newData, actionName: String(localized: "Change Image")) { imageData = $0 }
+    }
+
+    private var tile: some View {
+        let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
+        return Group {
+            if let imageData, let img = loadPlatformImage(from: imageData) {
+                Image(platformImage: img).resizable().aspectRatio(contentMode: .fill)
+                    .frame(width: 44, height: 44).background(.white).clipShape(shape)
+                    .overlay(shape.strokeBorder(MacPickerStyle.Palette.separator, lineWidth: MacPickerStyle.hairline))
+            } else {
+                Image(systemName: "photo").font(.system(size: 20)).foregroundStyle(MacPickerStyle.Palette.secondary)
+                    .frame(width: 44, height: 44).background(MacDesign.Palette.button, in: shape)
+            }
+        }
+    }
+
+    private var pixelSize: String? {
+        guard let imageData, let rep = NSBitmapImageRep(data: imageData) else { return nil }
+        return "\(rep.pixelsWide) × \(rep.pixelsHigh)"
+    }
+
+    private var well: some View {
+        VStack(spacing: 10) {
+            if let imageData, let img = loadPlatformImage(from: imageData) {
+                Image(platformImage: img).resizable().scaledToFit()
+                    .padding(12)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(.white, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    .accessibilityLabel(name.isEmpty ? String(localized: "Image preview") : String(localized: "Image preview for \(name)"))
+                HStack(spacing: 8) {
+                    wellButtons
+                    Spacer()
+                    if let pixelSize { Text(verbatim: pixelSize).font(.system(size: 11.5)).foregroundStyle(MacPickerStyle.Palette.secondary) }
+                }
+            } else {
+                Spacer(minLength: 0)
+                Image(systemName: "photo.badge.plus").font(.system(size: 34)).foregroundStyle(MacPickerStyle.Palette.tertiary)
+                Text("No image selected").font(.system(size: 13)).foregroundStyle(MacPickerStyle.Palette.secondary)
+                Text("Drop an image here").font(.system(size: 11.5)).foregroundStyle(MacPickerStyle.Palette.tertiary)
+                HStack(spacing: 8) { wellButtons }.padding(.top, 4)
+                Spacer(minLength: 0)
+            }
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, minHeight: 232, maxHeight: .infinity)
+        .background(MacDesign.Palette.well, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(MacPickerStyle.Palette.separator, lineWidth: 1))
+        .dropDestination(for: URL.self) { urls, _ in
+            guard let url = urls.first else { return false }
+            load(fileAt: url)
+            return true
+        }
+    }
+
+    @ViewBuilder
+    private var wellButtons: some View {
+        PhotosPicker(selection: $selectedPhoto, matching: .images) { Text("Photos Library") }
+        Button("Choose File") { showFilePicker = true }
+        Button("Paste") { pasteFromClipboard() }.disabled(!canPaste).help("Paste from Clipboard")
+    }
+
+    private var foot: some View {
+        HStack(spacing: 8) {
+            if isEditing {
+                Button("Delete Cutling") {
+                    if let item = existingItem { store.delete(item) }
+                    discarding = true
+                    dismiss()
+                }
+                .buttonStyle(.plain).font(.system(size: 13)).foregroundStyle(MacDesign.Palette.dangerText)
+            }
+            Spacer()
+            Button("Cancel") { discarding = true; dismiss() }
+                .buttonStyle(MacCapsuleButtonStyle())
+                .keyboardShortcut(.cancelAction)
+            Button("Save") { saveCutling() }
+                .buttonStyle(MacCapsuleButtonStyle(prominent: true))
+                .disabled(!canSave)
+        }
+        .padding(.horizontal, 16)
+        .frame(height: 60)
+    }
+    #endif
 
     // MARK: - Form Content
 

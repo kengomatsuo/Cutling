@@ -398,6 +398,16 @@ struct MacPickerView: View {
             if let first = store.cutlings.first { openWindow(id: "editCutling", value: first.id) }
         case "settings":
             openSettings()
+        case "newText":
+            openWindow(id: "addText")
+        case "newImage":
+            openWindow(id: "addImage")
+        case "editImage":
+            if let image = store.cutlings.first(where: { $0.kind == .image }) { openWindow(id: "editCutling", value: image.id) }
+        case "deleted":
+            openWindow(id: RecentlyDeletedWindow.id)
+        case "welcome":
+            openWindow(id: WelcomeWindow.id)
         case "fillin":
             guard let cutling = model.snapshotFill() else { return }
             await parkWindowsForCapture()

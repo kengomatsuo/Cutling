@@ -51,6 +51,15 @@ struct UnlockStage: View {
         .allowsHitTesting(false)
     }
 
+    /// The tile's symbol: the cutling's own colour on iOS's wash, white on the Mac's filled tile.
+    private func glyphColor(for item: Cutling) -> Color {
+        #if os(macOS)
+        (item.color.map(MacPickerStyle.darkGlyphColors.contains) ?? false) ? MacPickerStyle.Palette.onTileDark : .white
+        #else
+        item.tintColor
+        #endif
+    }
+
     private var sixthSymbol: String {
         waitingIcon ?? "plus"
     }
@@ -81,15 +90,14 @@ struct UnlockStage: View {
             let item = cutlings[index]
             ZStack {
                 #if os(macOS)
-                // The Mac mock's tiles are the window's own white surface, not a wash of the cutling's colour.
-                RoundedRectangle(cornerRadius: radius).fill(Color(nsColor: .controlBackgroundColor).opacity(1 - frame.dot))
-                RoundedRectangle(cornerRadius: radius).fill(item.tintColor.opacity(frame.dot))
+                // The Mac's tiles are the picker's: the cutling's colour with its symbol in white (dark on the light colours).
+                RoundedRectangle(cornerRadius: radius).fill(item.tintColor)
                 #else
                 RoundedRectangle(cornerRadius: radius).fill(item.tintColor.opacity(0.12 + 0.88 * frame.dot))
                 #endif
                 Image(systemName: item.icon)
                     .font(.system(size: icon, weight: .medium))
-                    .foregroundStyle(item.tintColor)
+                    .foregroundStyle(glyphColor(for: item))
                     .opacity(1 - frame.dot)
             }
         } else {

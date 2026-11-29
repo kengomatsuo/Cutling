@@ -82,7 +82,7 @@ Written 2026-10-01, when these keys were found missing from every `.lproj`.
 | M54 | Message in that dialog. `%@` = the cutling's name, e.g. "Home address". | 1 sentence | %@ will be deleted permanently. |
 | M55 | Small button on each deleted row. | button, one word | Restore (bring back to saved cutlings). |
 | M56 | Popover title just under the menu bar, with an arrow pointing up at Cutling's menu bar icon, right after first launch. | title, ≤25 | Cutling lives up here (in the menu bar). |
-| M57 | Line under M56. `%@` = the shortcut, e.g. "⌥⌘V". | 1 sentence | Click the clipboard icon, or press %@ in any app, to open the picker. |
+| M57 | Line under M56. `%@` = the shortcut, e.g. "⌥⌘V". | 1 sentence | Click the Cutling icon (Cutling's own icon in the menu bar), or press %@ in any app, to open the picker. |
 | M58 | Welcome window, a drawn mock of the macOS menu bar: the bold first menu, which on a real Mac shows the frontmost app's name. | placeholder, one short word | Stand-in for "the app's name" / an app. |
 | M59 | Same mock, the menu after it. | one word | The File menu, exactly as macOS names it in that language. |
 | M60 | Welcome window, iCloud step, small grey line under the iCloud toggle. | 1 sentence | You can change this later in Settings → iCloud. Use this locale's existing "Settings" and the iCloud tab name, joined by → like the existing "Settings → (Paste tab)" line. |

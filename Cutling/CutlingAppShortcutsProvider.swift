@@ -142,7 +142,7 @@ struct CutlingAppShortcutsProvider: AppShortcutsProvider {
                 "Launch \(.applicationName)",
             ],
             shortTitle: "Open Cutling",
-            systemImageName: "scissors"
+            systemImageName: "arrow.up.forward.app"
         )
     }
 }
