@@ -60,9 +60,11 @@ struct MacPickerRow: View, Equatable {
         }
         .padding(.horizontal, Style.Row.padX)
         .frame(height: Style.Row.h)
-        .background { rowShape.fill(fill) }
+        .background { rowShape.fill(isSelected ? Style.Selection.fill : (shownHovered ? Style.Palette.hover : .clear)) }
         .contentShape(rowShape)
         .opacity(shownPressed ? Style.pressedOpacity : 1)
+        // The system's hierarchical styles (.primary, .secondary) turn to the white of a selected row with an increased background prominence.
+        .environment(\.backgroundProminence, isSelected ? .increased : .standard)
         .onHover { hovered = $0 }
         .popover(isPresented: Binding(get: { previewShown }, set: { if !$0 { model.previewing = nil } }), arrowEdge: .trailing) {
             MacPickerPreview(cutling: cutling, imageURL: cutling.imageFilename.map { store.imagesDirectory.appendingPathComponent($0) }, onSaveToDisk: { model.saveImageToDisk(cutling) })
@@ -79,11 +81,6 @@ struct MacPickerRow: View, Equatable {
         return AnyShape(RoundedRectangle(cornerRadius: Style.Row.radius, style: .continuous))
     }
 
-    private var fill: Color {
-        if isSelected { return Style.Palette.accent }
-        return shownHovered ? Style.Palette.hover : .clear
-    }
-
     // MARK: Text
 
     private var texts: some View {
@@ -93,17 +90,17 @@ struct MacPickerRow: View, Equatable {
                 if row.showsPin {
                     Image(systemName: "pin.fill")
                         .font(.system(size: Style.pinSize))
-                        .foregroundStyle(isSelected ? Style.Palette.onAccentSecondary : Style.Palette.tertiary)
+                        .foregroundStyle(isSelected ? AnyShapeStyle(Style.Selection.secondaryInk) : AnyShapeStyle(.tertiary))
                 }
             }
             .frame(height: 16)
             subtitle
                 .font(.system(size: Style.Row.sub))
-                .foregroundStyle(isSelected ? Style.Palette.onAccentSecondary : Style.Palette.secondary)
+                .foregroundStyle(isSelected ? AnyShapeStyle(Style.Selection.secondaryInk) : AnyShapeStyle(.secondary))
                 .lineLimit(1)
                 .frame(height: 14, alignment: .leading)
         }
-        .foregroundStyle(isSelected ? Style.Palette.onAccent : Style.Palette.label)
+        .foregroundStyle(.primary)
     }
 
     @ViewBuilder
@@ -149,6 +146,15 @@ struct MacPickerRow: View, Equatable {
         let line = shown.isEmpty ? String(localized: "Empty") : shown
         guard cutling.textFormat != .code else { return Text(verbatim: line) }
         let pieces = FillInPills.split(line)
+        // On the selected row a pill's own colours would not read on the accent: its name is plain text, in the row's white.
+        if selected {
+            return Text(verbatim: pieces.map { piece -> String in
+                switch piece {
+                case .text(let run): run
+                case .token(let token): FillInPills.previewValue(of: token) ?? FillInPills.title(of: token)
+                }
+            }.joined())
+        }
         if pieces.count <= 1, case .text? = pieces.first { return Text(verbatim: line) }
         return pieces.reduce(Text(verbatim: "")) { text, piece in
             switch piece {
@@ -177,11 +183,11 @@ struct MacPickerRow: View, Equatable {
                 Image(systemName: "return")
                     .font(.system(size: Style.Trailing.keycapGlyph, weight: .semibold))
                     .frame(width: Style.Trailing.keycap, height: Style.Trailing.keycap)
-                    .background(Style.Palette.keycapOnAccent, in: RoundedRectangle(cornerRadius: Style.Trailing.keycapRadius, style: .continuous))
+                    .background(Style.Selection.badge, in: RoundedRectangle(cornerRadius: Style.Trailing.keycapRadius, style: .continuous))
             }
         }
         .font(.system(size: Style.Trailing.font, weight: .medium))
-        .foregroundStyle(trailing == .copied ? Style.Palette.onAccent : Style.Palette.onAccentSecondary)
+        .foregroundStyle(Color.white.opacity(PickerSelectionInk.labelAlpha))
         .fixedSize()
         .padding(.leading, 6)
     }
@@ -285,9 +291,9 @@ struct PickerTile: View {
             } else if isHistory {
                 Image(systemName: HistoryKindCache.symbol(for: cutling))
                     .font(.system(size: MacPickerStyle.Row.glyph))
-                    .foregroundStyle(isSelected ? MacPickerStyle.Palette.onAccent : MacPickerStyle.Palette.secondary)
+                    .foregroundStyle(isSelected ? AnyShapeStyle(Color.white.opacity(PickerSelectionInk.labelAlpha)) : AnyShapeStyle(MacPickerStyle.Palette.secondary))
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(isSelected ? MacPickerStyle.Palette.selTile : MacPickerStyle.Palette.historyTile, in: shape)
+                    .background(isSelected ? MacPickerStyle.Selection.badge : MacPickerStyle.Palette.historyTile, in: shape)
             } else {
                 coloured(symbol: cutling.icon)
             }
@@ -357,7 +363,6 @@ struct PickerGroupHeader: View {
     let header: PickerHeader
     let armed: Bool
     let onClear: () -> Void
-    let tip: (any Tip)?
 
     var body: some View {
         HStack(alignment: .bottom, spacing: Style.Trailing.gap) {
@@ -382,9 +387,8 @@ struct PickerGroupHeader: View {
         .frame(height: Style.Header.h, alignment: .bottom)
     }
 
-    @ViewBuilder
     private var clearButton: some View {
-        let button = Button(action: onClear) {
+        Button(action: onClear) {
             if armed {
                 Text("Clear History?")
                     .font(.system(size: Style.Header.font, weight: .semibold))
@@ -400,11 +404,6 @@ struct PickerGroupHeader: View {
             }
         }
         .buttonStyle(.plain)
-        if let tip {
-            button.popoverTip(tip, arrowEdge: .bottom)
-        } else {
-            button
-        }
     }
 }
 #endif

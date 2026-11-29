@@ -227,7 +227,7 @@ struct MacAskEachTimePopover: View {
         self.initial = initial
         self.onSave = onSave
         self.close = close
-        if case .blank(let label, let choices) = initial {
+        if case .blank(let label, let choices, _) = initial {
             _label = State(initialValue: label)
             _choices = State(initialValue: choices.map { Choice(text: $0) })
         } else {
@@ -236,7 +236,12 @@ struct MacAskEachTimePopover: View {
         }
     }
 
-    private var draft: FillInEdit { .blank(label: label, choices: choices.map(\.text)) }
+    /// The blank's suggestion kind (smart fill-ins) is kept as it was; this popover edits the label and choices only.
+    private var draft: FillInEdit {
+        var suggest: FillInValueKind?
+        if case .blank(_, _, let kind) = initial { suggest = kind }
+        return .blank(label: label, choices: choices.map(\.text), suggest: suggest)
+    }
     private var title: LocalizedStringKey { choices.count > 1 ? "Choice" : "Ask Each Time" }
 
     var body: some View {

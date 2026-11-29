@@ -59,6 +59,16 @@ try {
         await S("Emulation.setDeviceMetricsOverride", { width: Math.round(j.w / k), height: cssH, deviceScaleFactor: k, mobile: false });
         await sleep(1200);
       }
+      // structure: no glyph of ours sits in a box that can cut it (a clipping ancestor it pokes out of, a see-through ancestor layer, a viewport tighter than its ink)
+      if (j.glyphs) writeFileSync(j.glyphs.replace(".glyphs.json", ".clip.json"), await ev(`JSON.stringify([...document.querySelectorAll("svg.g, img.g")].map((e, i) => { const r = e.getBoundingClientRect(), why = [];
+        for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) { const cs = getComputedStyle(a), b = a.getBoundingClientRect();
+          if (cs.overflow !== "visible" && (r.left < b.left - 0.01 || r.top < b.top - 0.01 || r.right > b.right + 0.01 || r.bottom > b.bottom + 0.01)) why.push("pokes out of a clipping box");
+          if (+cs.opacity < 1 || cs.filter !== "none" || cs.mixBlendMode !== "normal") why.push("inside a see-through or filtered layer"); }
+        if (e.tagName === "svg") { const vb = e.viewBox.baseVal, bb = e.getBBox(); if (bb.x - vb.x < 1.99 || bb.y - vb.y < 1.99 || vb.x + vb.width - bb.x - bb.width < 1.99 || vb.y + vb.height - bb.y - bb.height < 1.99) why.push("viewport within 2 units of the ink"); }
+        else if (Math.abs(r.width - Math.round(r.width)) > 0.01 && e.closest(".real") && getComputedStyle(e.closest(".real")).transform === "matrix(1, 0, 0, 1, 0, 0)") why.push("picture not on whole pixels");
+        return why.length ? [i + 1, why.join("; ")] : null; }).filter(Boolean))`));
+      if (j.glyphs) writeFileSync(j.glyphs, await ev(`JSON.stringify([...document.querySelectorAll("svg.g, img.g")].map((e) => { const r = e.getBoundingClientRect(); return [r.x, r.y + scrollY, r.width, r.height]; }))`));   // every glyph of ours, CSS px
+      if (j.rects) writeFileSync(j.rects, await ev(`JSON.stringify([...document.querySelectorAll(".aud")].map((e) => { const r = e.getBoundingClientRect(); return [r.x, r.y + scrollY, r.width, r.height, e.dataset.aud || ""]; }))`));   // audit regions, CSS px
       const shots = j.crops || [[j.png, 0, j.w]];   // a double-width page is saved as two frames
       for (const [png, x, cw] of shots) {
         const b64 = (await S("Page.captureScreenshot", { format: "png", clip: { x: x / k, y: 0, width: cw / k, height: j.h / k, scale: 1 } })).data;

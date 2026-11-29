@@ -9,6 +9,7 @@
 .cap.quiet .sym { color: var(--c-tertiary); }
 .cap b { font-weight: 600; color: var(--c-label); }
 .cap span { overflow: hidden; text-overflow: ellipsis; }
+.cap .lnk { margin-left: auto; padding-left: var(--cap-gap); color: var(--c-accentText); font-weight: 600; overflow: visible; flex: none; }
 .spin { width: var(--spin-size); height: var(--spin-size); border-radius: 50%; border: var(--spin-stroke) solid var(--c-tertiary); border-top-color: var(--c-accentText); flex: none; }
 .choices.tight { padding-top: 0; }
 .sug { height: var(--sug-h); border-radius: var(--sug-radius); display: flex; align-items: center; gap: var(--sug-gap); padding: 0 var(--sug-padX); }
@@ -32,7 +33,9 @@
 .offer .h { font-size: var(--offer-title); font-weight: 600; line-height: var(--offer-bodyLine); }
 .offer .b { font-size: var(--offer-body); line-height: var(--offer-bodyLine); color: var(--c-label); }
 .offer .f { font-size: var(--offer-foot); color: var(--c-secondary); display: flex; align-items: center; gap: var(--cap-gap); }
-.offer .f .sym { width: var(--cap-icon); height: var(--cap-icon); }
+.offer .f .sym { width: var(--cap-icon); height: var(--cap-icon); align-self: flex-start; margin-top: var(--pill-padY); }
+.offer .f { line-height: var(--set-noteLine); }
+.offer .b b { font-weight: 600; }
 .offer .acts { display: flex; justify-content: flex-end; gap: var(--offer-buttonGap); }
 .offer .btn { height: var(--offer-button); font-size: var(--offer-buttonFont); padding: 0 var(--offer-buttonPadX); }
 
@@ -51,6 +54,9 @@
 .setrow .app .sym { width: var(--cap-icon); height: var(--cap-icon); }
 .setrow .act { color: var(--c-accentText); font-weight: 500; }
 .setnote { font-size: var(--set-note); line-height: var(--set-noteLine); color: var(--c-secondary); padding: 0 var(--set-padX) var(--row-gap); margin-top: calc(var(--pill-padY) * -1); }
+.setnote.warn { display: flex; gap: var(--cap-gap); color: var(--c-label); }
+.setnote.warn .sym { width: var(--cap-icon); height: var(--cap-icon); color: var(--c-warn); margin-top: var(--pill-padY); }
+.setnote.warn b { font-weight: 600; color: var(--c-accentText); }
 .sw { width: var(--set-switchW); height: var(--set-switchH); border-radius: var(--set-switchH); background: var(--c-switchOff); position: relative; flex: none; }
 .sw::after { content: ""; position: absolute; top: var(--pill-padY); left: var(--pill-padY); width: var(--set-knob); height: var(--set-knob); border-radius: 50%; background: var(--c-knob); box-shadow: var(--thumb-shadow); }
 .sw.on { background: var(--c-switchOn); }
@@ -68,6 +74,7 @@
 .kb .kgrid { height: var(--kb-gridH); padding: 0 var(--kb-padX); display: flex; flex-direction: column; gap: var(--kb-spacing); overflow: hidden; }
 .kb .own { height: var(--kb-ownKeyH); border-radius: var(--kb-radius); background: var(--k-key); color: var(--k-green); display: flex; align-items: center; justify-content: center; gap: var(--kb-valuePadX); font-size: var(--kb-buttonText); font-weight: 600; flex: none; }
 .kb .own .sym { width: var(--kb-buttonIcon); height: var(--kb-buttonIcon); }
+.kb .own.quiet { color: var(--k-secondary); font-weight: 400; }
 .kb .vals { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--kb-spacing); }
 .kb .val { height: var(--kb-keyH); border-radius: var(--kb-radius); background: var(--k-key); display: flex; align-items: center; justify-content: center; gap: var(--kb-valueGap); padding: 0 var(--kb-valuePadX); font-size: var(--kb-buttonText); min-width: 0; }
 .kb .val span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -102,6 +109,7 @@
 .isheet .irow .name { font-weight: 600; }
 .isheet .irow .prev { font-size: var(--ios-sub); line-height: calc(var(--ios-sub) + var(--ios-pillPadX)); color: var(--i-label); margin-top: var(--pill-padY); }
 .isheet .ft { font-size: var(--ios-foot); line-height: var(--ios-footLine); color: var(--i-secondary); padding: var(--ios-chipGap) calc(var(--ios-inset) * 2) 0; }
+.isheet .ft.top { padding-top: 0; padding-bottom: var(--ios-chipGap); color: var(--i-label); }
 .isheet .chips { display: flex; flex-wrap: wrap; gap: var(--ios-chipGap); padding: 0 var(--ios-inset); }
 .isheet .chips.inrow { padding: 0; flex-wrap: nowrap; overflow: hidden; }
 .ichip { height: var(--ios-chipH); border-radius: var(--ios-chipH); background: var(--i-group); display: inline-flex; align-items: center; gap: var(--ios-pillPadX); padding: 0 var(--ios-chipPadX); font-size: var(--ios-chipFont); white-space: nowrap; flex: none; }

@@ -23,8 +23,9 @@ func levels(_ rep: NSBitmapImageRep) -> [Double] {
   var bins = [Int](repeating: 0, count: 21), flat = 0
   for y in 1..<(H - 1) { for x in 1..<(W - 1) { let v = al(x, y); if v < 0.08 { continue }
     if [al(x - 1, y), al(x + 1, y), al(x, y - 1), al(x, y + 1)].allSatisfy({ abs($0 - v) < 0.03 }) { bins[Int(v * 20 + 0.5)] += 1; flat += 1 } } }
+  let lv = { (n: Int) in n >= 4 && Double(n) >= 0.004 * Double(max(1, flat)) }      // a level: at least four flat pixels of it
   var r: [Double] = []; var b = 20
-  while b >= 0 { if Double(bins[b]) >= 0.04 * Double(max(1, flat)) { var n = bins[b], sum = Double(bins[b]) * Double(b); var e = b - 1; while e >= 0 && Double(bins[e]) >= 0.04 * Double(max(1, flat)) { n += bins[e]; sum += Double(bins[e]) * Double(e); e -= 1 }; r.append(sum / Double(n) / 20); b = e } else { b -= 1 } }
+  while b >= 0 { if lv(bins[b]) { var n = bins[b], sum = Double(bins[b]) * Double(b); var e = b - 1; while e >= 0 && lv(bins[e]) { n += bins[e]; sum += Double(bins[e]) * Double(e); e -= 1 }; r.append(sum / Double(n) / 20); b = e } else { b -= 1 } }
   return r
 }
 let f = { (v: [Double]) in v.map { String(format: "%.2f", $0) }.joined(separator: " / ") }

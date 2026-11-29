@@ -291,6 +291,9 @@ struct MacApp: App {
     @AppStorage("hasOnboarded") private var hasOnboarded = false
 
     init() {
+        #if DIRECT_BUILD
+        LegacyPrefsMigration.runIfNeeded()
+        #endif
         UserDefaults.standard.register(defaults: [
             "autoDetectInputTypes": true,
             "captureClipboardHistory": true,

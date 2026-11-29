@@ -1,8 +1,8 @@
 // The pictures: one flow each, its tiles left to right. States are composed from spec.json's seed and strings; a
 // caption on a tile is the picture's own words to the owner, not app copy.
 (function () {
-  const S = window.SPEC, D = S.seed, L = S.strings, P = window.PRODUCT, { macScene, macPanel, macSettings, phone, miniChat } = window.SCENE;
-  const say = P.say, q = (t) => `“${t}”`;
+  const S = window.SPEC, D = S.seed, L = { ...S.strings, ...S.stringsV2, ...S.stringsV1 }, P = window.PRODUCT, { macScene, macPanel, macSettings, phone, miniChat } = window.SCENE;
+  const say = (key, ...args) => P.fill(L[key], ...args), q = (t) => `“${t}”`;   // the first version's words (spec.json stringsV1)
   const recent = (label) => D.recent[label].map((t) => ({ k: "recent", t }));
   const from = (app, detail) => `${say("from", `<b>${app}</b>`)}${detail ? ` · ${P.esc(detail)}` : ""}`;
   const TODAY = ["", "Today"], NEW = ["new", "With suggestions"], step = (t) => ["step", t];
@@ -44,11 +44,12 @@
   const kbAsk = { sent: [["t", "…I’ve checked order "], ["now", "Order number"], ["t", ": it left…"]], action: { icon: "doc.on.clipboard", text: L.kbSuggestCopied }, keys: [...D.recent["Order number"].map((t) => ({ t })), { t: L.kbPaste, icon: "doc.on.clipboard" }], ret: "insert" };
   const found = (name, order, date) => [name && { icon: "person.fill", t: name }, order && { icon: "number", t: order }, date && { icon: "calendar", t: date }].filter(Boolean);
   const pasted = "Hi Sari, thanks for your message. I’ve checked order A-20481: it left our warehouse today and should reach you within three days.";
-  const sheetMail = (copied) => P.fillSheet({ found: found(m.first, m.order), listTitle: "Cutlings", list: [{ cutling: "shipped", values: { Name: m.first, "Order number": m.order }, full: !copied, copied }, { cutling: "refund", values: { Name: m.first, "Order number": m.order } }, { cutling: "move", values: { Name: m.first } }] });
-  const sheetShot = () => { const s = P.fillSheet({ shot: true, found: found(c.name, c.order, "Dec 4, 2026"), listTitle: "Cutlings", list: [{ cutling: "shipped", values: { Name: c.first, "Order number": c.order }, full: true }, { cutling: "move", values: { Name: c.first, "Delivery date": "Dec 4, 2026" }, full: true }, { cutling: "refund", values: { Name: c.first, "Order number": c.order } }] }); return s; };
+  const sheetMail = (copied) => P.fillSheet({ kept: L.keptNote, found: found(m.first, m.order), listTitle: "Cutlings", list: [{ cutling: "shipped", values: { Name: m.first, "Order number": m.order }, full: !copied, copied }, { cutling: "refund", values: { Name: m.first, "Order number": m.order } }, { cutling: "move", values: { Name: m.first } }] });
+  const sheetShot = () => { const s = P.fillSheet({ kept: L.keptNote, shot: true, found: found(c.name, c.order, "Dec 4, 2026"), listTitle: "Cutlings", list: [{ cutling: "shipped", values: { Name: c.first, "Order number": c.order }, full: true }, { cutling: "move", values: { Name: c.first, "Delivery date": "Dec 4, 2026" }, full: true }, { cutling: "refund", values: { Name: c.first, "Order number": c.order } }] }); return s; };
   const formBefore = { cutling: "move", values: {}, chips: { Name: D.recent.Name.map((t) => ({ t })), "Delivery date": D.recent["Delivery date"].map((t) => ({ t })) } };
   const formAfter = { cutling: "move", values: { "Delivery date": d.tomorrow }, chips: { Name: D.recent.Name.map((t) => ({ t })), "Delivery date": [{ t: L.today, icon: "calendar" }, { t: L.tomorrow, icon: "calendar", on: true }, { t: L.inAWeek, icon: "calendar" }, { t: D.recent["Delivery date"][0] }] } };
 
+  window.V1 = { L, say, q, recent, from, todayName, mailFilled, mailOrder, chatFilled, chatOrder, offer, picture, waiting, gaveUp, kbAsk, kbOrderNew, kbOrderToday, sheetMail, sheetShot, found };
   window.FLOWS = [
     { id: "mac-1-mail", title: "Mac · Replying to an email: the name and the order number are already in",
       note: "Sari wrote about order A-20481. You are in your reply, press ⌘⇧V and pick Order shipped. Today you read both off the email and type them. With suggestions the fill-in opens filled, says where from, and Return pastes.",
@@ -102,8 +103,8 @@
     { id: "settings", title: "Settings · What is read, in plain words, with a switch beside each",
       note: "Every source has its own switch and its own sentence. The Mac section sits in Cutling’s Settings (the window’s look is card ASG272’s); the iPhone section is a page of the app’s Settings.",
       tiles: [
-        { badge: step("Mac"), say: "Suggest from the App in Front is off until the person turns it on from the first fill-in. Read Windows That Share No Text is a second switch, off by default.", stage: () => macSettings({ front: true, picture: false, copied: true, model: true }) },
-        { badge: step("iPhone"), say: "The iPhone has no way to read the app in front, so its switches are dates, copied text, and what the person shares.", stage: () => phone({ under: "chat", sheet: P.iosSettings({ copied: true, shared: true, model: true }), sheetTop: 64 }) },
+        { badge: step("Mac"), say: "Suggest from the App in Front is off until the person turns it on from the first fill-in. Read Windows That Share No Text is a second switch, off by default.", stage: () => macSettings({ rows: [{ t: L.setFront, on: true, note: L.setFrontNote }, { t: L.setPicture, on: false, note: L.setPictureNote }, { t: L.setCopied, on: true }, { t: L.setModel, on: true, note: L.setModelNote }], never: D.neverList, neverNote: L.setNeverNote }) },
+        { badge: step("iPhone"), say: "The iPhone has no way to read the app in front, so its switches are dates, copied text, and what the person shares.", stage: () => phone({ under: "chat", sheet: P.iosSettings({ rows: [{ t: L.setDates, on: true }, { t: L.setCopied, on: true, note: L.setCopiedNotePhone }, { t: L.setShared, on: true, note: L.setSharedNote }, { t: L.setModel, on: true, note: L.setModelNote }] }), sheetTop: 64 }) },
       ] },
     { id: "editor-blank-kind", title: "Editor · A blank knows what it wants",
       note: "Cutling works out the kind from the blank’s name (Name, Order number, Delivery date…) in the person’s language. The person can set it, or set Nothing for a blank that should never be suggested.",
@@ -163,4 +164,5 @@
         { badge: step("C · Fills and pastes at once"), say: S.directions.C.note + " Fastest, and a wrong name can be sent before it is seen.", stage: () => macScene("mail", null, { pasted, undo: true }) },
       ] },
   ];
+  window.FLOWS.forEach((f) => { f.strings = L; });
 })();

@@ -47,4 +47,13 @@ check("down from the first takes the second", MacPickerLogic.choice(after: "Sara
 check("up from typed text takes the last", MacPickerLogic.choice(after: "Sa", step: -1, in: ["Sarah", "Alex"]) == "Alex")
 check("no choices gives nothing", MacPickerLogic.choice(after: nil, step: 1, in: []) == nil)
 
+// Every string on the selected row clears 4.5:1 (the ink does not change with the appearance, so light and dark are the same numbers).
+for appearance in ["light", "dark"] {
+    for (name, ratio) in PickerSelectionInk.strings {
+        check("selected row, \(appearance): \(name) \(String(format: "%.2f", ratio)):1 >= 4.5", ratio >= 4.5)
+    }
+}
+check("white on the bright #17BB8A would fail (2.47:1)", PickerSelectionInk.contrast((255, 255, 255), (23, 187, 138)) < 3)
+check("white on the deep green is 5.89:1", abs(PickerSelectionInk.contrast((255, 255, 255), PickerSelectionInk.fill) - 5.89) < 0.02)
+
 exit(failures == 0 ? 0 : 1)

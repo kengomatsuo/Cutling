@@ -150,9 +150,16 @@ final class CutlingPickerController {
         // NSWindow captured in MacPickerView.
         AppActivationManager.shared.dismissMenuBarPopover()
         previousFrontmostBundleID = NSWorkspace.shared.frontmostApplication?.bundleIdentifier
+        #if DIRECT_BUILD
+        model.noteFront(NSWorkspace.shared.frontmostApplication)
+        #endif
         let panel = panel ?? makePanel()
         self.panel = panel
         model.opened()
+        #if DIRECT_BUILD
+        // A fill-in kept across macOS's prompt, System Settings or a relaunch comes back for the app it was for.
+        if let restored = model.restoreSavedFill() { previousFrontmostBundleID = restored }
+        #endif
         positionNearCursor(panel)
         NSApp.activate(ignoringOtherApps: true)
         panel.makeKeyAndOrderFront(nil)
@@ -179,6 +186,10 @@ final class CutlingPickerController {
         self.panel = panel
         panel.center()
         panel.setFrameOrigin(NSPoint(x: panel.frame.origin.x + SnapshotBackdrop.shiftX, y: panel.frame.origin.y))
+        if let at = UserDefaults.standard.string(forKey: "SNAPSHOT_PANEL_AT")?.split(separator: ",").compactMap({ Double($0) }), at.count == 2,
+           let screen = NSScreen.screens.first {
+            panel.setFrameOrigin(NSPoint(x: at[0], y: screen.frame.maxY - at[1] - panel.frame.height))
+        }
         panel.orderFrontRegardless()
         panel.invalidateShadow()
     }
@@ -210,7 +221,16 @@ final class CutlingPickerController {
     private func positionNearCursor(_ panel: NSPanel) {
         #if DEBUG
         // A screenshot run puts the panel at the centre, where its backdrop picture is.
-        if CutlingStore.isMacSnapshotMode { panel.center(); return }
+        if CutlingStore.isMacSnapshotMode {
+            // `-SNAPSHOT_PANEL_AT x,y` puts the panel's top-left corner there (screen points, from the top-left).
+            if let at = UserDefaults.standard.string(forKey: "SNAPSHOT_PANEL_AT")?.split(separator: ",").compactMap({ Double($0) }), at.count == 2,
+               let screen = NSScreen.screens.first {
+                panel.setFrameOrigin(NSPoint(x: at[0], y: screen.frame.maxY - at[1] - panel.frame.height))
+            } else {
+                panel.center()
+            }
+            return
+        }
         #endif
         let mouse = NSEvent.mouseLocation
         let screen = NSScreen.screens.first(where: { $0.frame.contains(mouse) }) ?? NSScreen.main

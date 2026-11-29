@@ -119,7 +119,7 @@ h2 { font: 600 12px/1 system-ui; letter-spacing: 0.06em; text-transform: upperca
 /* ---------- real captures and measurements ---------- */
 .realwrap { overflow: hidden; border-radius: 8px; }
 .real { position: relative; transform-origin: 0 0; background-size: auto 100%; background-repeat: no-repeat; }
-.real .pin { position: absolute; transform: translate(-50%, -50%); line-height: 0; }
+.real .pin { position: absolute; line-height: 0; }   /* whole-pixel box, no group opacity: a fractional layer was cut at its edge */
 .real .pin .g { display: block; }
 table.meas { border-collapse: collapse; font-size: 12.5px; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
 table.meas th, table.meas td { text-align: left; padding: 7px 14px; border-top: 1px solid var(--line); }

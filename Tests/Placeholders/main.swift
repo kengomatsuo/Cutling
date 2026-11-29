@@ -179,4 +179,28 @@ check("named counter", render("INV-{counter:Invoice}", counted), "INV-42")
 check("counters listed once", Placeholders("{counter:Invoice} {counter:Invoice} {counter}").counters, ["Invoice", ""])
 check("marked week", Placeholders(Placeholders.marked("week"), marked: true).render(ctx).text, "47")
 
+
+// A blank's kind (FillInValueKind.swift): written as `suggest="…"`, read back, inferred from the label.
+check("kind: written", FillInEdit.blank(label: "Order number", choices: [], suggest: .order).token, Placeholders.marked(#"argument name="Order number" suggest="order""#))
+check("kind: read back", edit(#"argument name="Order number" suggest="order""#), .blank(label: "Order number", choices: [], suggest: .order))
+check("kind: nothing round-trips", edit(#"argument name="Note" suggest="none""#), .blank(label: "Note", choices: [], suggest: FillInValueKind.none))
+check("kind: automatic writes the plain token", FillInEdit.blank(label: "Order number", choices: [], suggest: nil).token, Placeholders.marked("Order number"))
+check("kind: a default is kept", FillInEdit.blank(label: "City", choices: ["Jakarta"], suggest: .address).token, Placeholders.marked(#"argument name="City" default="Jakarta" suggest="address""#))
+check("kind: a choice never carries one", FillInEdit.blank(label: "Plan", choices: ["A", "B"], suggest: .name).token, Placeholders.marked("Plan: A | B"))
+check("kind: quotes in a label cannot break the token", FillInEdit(token: FillInEdit.blank(label: "Say \"hi\"", choices: [], suggest: .name).token), .blank(label: "Say hi", choices: [], suggest: .name))
+check("kind: unknown word is automatic", edit(#"argument name="X" suggest="zzz""#), .blank(label: "X", choices: []))
+let kindField = Placeholders(Placeholders.marked(#"argument name="Reference" suggest="amount""#), marked: true).fields[0]
+check("kind: written wins over the label", kindField.valueKind, .amount)
+check("kind: a choice has none", Placeholders.Field(label: "Name", options: ["a", "b"]).valueKind, nil)
+check("kind: Nothing has none", Placeholders.Field(label: "Name", options: [], suggest: FillInValueKind.none).valueKind, nil)
+for (label, kind) in [("Name", FillInValueKind.name), ("Order number", .order), ("Delivery date", .date), ("Amount", .amount),
+                      ("Email address", .email), ("Phone number", .phone), ("Ship to", .address), ("Order date", .date),
+                      ("Refund order number", .order), ("Customer", .name), ("Nama pelanggan", .name), ("Nomor resi", .order),
+                      ("Tanggal kirim", .date), ("Jumlah", .amount), ("注文番号", .order), ("お名前", .name), ("配達日", .date), ("メールアドレス", .email)] {
+    check("kind: label \(label)", FillInValueKind.infer(fromLabel: label), kind)
+}
+check("kind: an unrelated label", FillInValueKind.infer(fromLabel: "Greeting line"), nil)
+check("kind: a word inside a word is no match", FillInValueKind.infer(fromLabel: "Update"), nil)
+
+
 print(fails == 0 ? "ALL PASS" : "\(fails) FAILED"); exit(fails == 0 ? 0 : 1)

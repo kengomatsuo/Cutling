@@ -11,8 +11,10 @@ export const circle = (cx, cy, r) => new Path.Circle({ center: [cx, cy], radius:
 const sub = (a, b) => a.subtract(b, NO);
 const uni = (a, b) => a.unite(b, NO);
 
-/** One tag: a portrait rounded rectangle hung from the pin (origin), `drop` below its top edge, grown by `grow`,
- *  turned counter-clockwise by `deg` about the pin (the app icon's tags are turned 20, 30, 40 and 50 degrees). */
+/** One tag: a long tag with fully round ends (each end one half circle, `r` = half the width), hung from the pin
+ *  (origin) `drop` below its top, turned counter-clockwise by `deg` about the pin (the app icon's tags are turned
+ *  20, 30, 40 and 50 degrees), grown by `grow` (negative for the inside of a stroke). An end is one arc and nothing
+ *  else, so no end has a straight edge that could read as a cut; growing a half circle is exact. */
 export function tag(p, deg, grow = 0) {
   const s = rrect(-p.w / 2 - grow, -p.drop - grow, p.w + 2 * grow, p.h + 2 * grow, p.r + grow);
   s.rotate(-deg, new Point(0, 0));
@@ -45,7 +47,7 @@ export function fan(p, style = "outline") {
   let cover = null;                                   // everything in front, grown by the gap
   p.angles.forEach((deg, i) => {
     let shape = tag(p, deg);
-    const inner = tag({ ...p, w: p.w - 2 * p.t, h: p.h - 2 * p.t, r: p.r - p.t, drop: p.drop - p.t }, deg);
+    const inner = tag(p, deg, -p.t);
     if (style === "outline" && i === 0) shape = uni(sub(shape, inner), circle(0, 0, p.dot));
     else if (style === "fill" && i === 0) shape = sub(shape, circle(0, 0, p.hole));
     if (cover) {

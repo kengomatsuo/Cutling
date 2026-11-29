@@ -12,7 +12,7 @@ const P = JSON.parse(readFileSync(join(PICKER, "spec.json"), "utf8"));
 S.picker = { tokens: P.tokens, colors: P.colors };
 writeFileSync(join(HERE, "spec.js"), "window.SPEC = " + JSON.stringify(S) + ";\n");
 mkdirSync(join(HERE, "out"), { recursive: true });
-const ids = [...readFileSync(join(HERE, "flows.js"), "utf8").matchAll(/\{ id: "([\w-]+)"/g)].map((m) => m[1]);
+const ids = ["flows.js", "flows2.js", "flows3.js"].flatMap((f) => [...readFileSync(join(HERE, f), "utf8").matchAll(/\{ id: "([\w-]+)"/g)].map((m) => m[1]));
 const only = process.argv.slice(2);
 const jobs = ids.filter((id) => !only.length || only.some((p) => id.startsWith(p))).map((id) => ({
   html: join(HERE, "page.html") + "?id=" + id, png: join(HERE, "out", id + ".png"), w: 0, h: 0, scale: 2, id,

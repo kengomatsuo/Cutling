@@ -754,3 +754,10 @@
 "Drop an image here" = "Bild hier ablegen";
 "It may have been deleted on another device." = "Möglicherweise auf einem anderen Gerät gelöscht.";
 "Search" = "Suchen";
+"None" = "None";
+"Drop an image here" = "Drop an image here";
+
+/* Mac picker: the one tip on History, the tip on More, the History-off state (ui-copy pass). */
+"Press + on a copy to keep it" = "Klicke bei einer Kopie auf +, um sie zu behalten";
+"Deleted cutlings stay here for 30 days." = "Gelöschte Cutlings bleiben hier 30 Tage.";
+"Clipboard history is off" = "Der Zwischenablage-Verlauf ist aus";

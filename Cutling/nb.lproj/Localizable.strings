@@ -765,3 +765,11 @@
 "Drop an image here" = "Slipp et bilde her";
 "It may have been deleted on another device." = "Den kan ha blitt slettet på en annen enhet.";
 "Search" = "Søk";
+"Version %@" = "Version %@";
+"None" = "None";
+"Drop an image here" = "Drop an image here";
+
+/* Mac picker: the one tip on History, the tip on More, the History-off state (ui-copy pass). */
+"Press + on a copy to keep it" = "Trykk på + ved en kopi for å beholde den";
+"Deleted cutlings stay here for 30 days." = "Slettede cutlings ligger her i 30 dager.";
+"Clipboard history is off" = "Utklippstavlens logg er av";

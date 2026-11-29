@@ -97,6 +97,20 @@ struct RecentlyDeletedView: View {
             return .handled
         }
         .onKeyPress(.escape) { dismissWindow(id: RecentlyDeletedWindow.id); return .handled }
+        #if DEBUG
+        .task {
+            // `-SNAPSHOT_STEPS "down return"`: a film take moves and recovers as the arrow keys and Return do.
+            await SnapshotSteps.run { token in
+                switch token {
+                case "down": move(1)
+                case "up": move(-1)
+                case "return":
+                    if let id = selection, let item = store.recentlyDeleted.first(where: { $0.id == id }) { recover(item) }
+                default: break
+                }
+            }
+        }
+        #endif
         .background {
             Button("") {
                 if let id = selection { itemToHardDelete = store.recentlyDeleted.first { $0.id == id } }

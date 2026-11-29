@@ -15,7 +15,8 @@ import Foundation
 
 enum FillInEdit: Equatable {
     /// `choices` empty is a blank, one is its default text, more is a choice (the first is the default).
-    case blank(label: String, choices: [String])
+    /// `suggest` is the kind of value to look for: nil is Automatic, `.none` is Nothing. A choice never has one.
+    case blank(label: String, choices: [String], suggest: FillInValueKind? = nil)
     case stamp(Placeholders.Stamp)
 
     /// Reads one marked token such as `{⁠Plan: Basic | Pro}`; nil when it is not a lone editable fill-in.
@@ -24,7 +25,7 @@ enum FillInEdit: Equatable {
         guard pieces.count == 1 else { return nil }
         switch pieces[0] {
         case .field(let field, _):
-            self = .blank(label: field.label, choices: field.options)
+            self = .blank(label: field.label, choices: field.options, suggest: field.options.count < 2 ? field.suggest : nil)
         case .stamp(let stamp) where stamp.locale == nil:
             self = .stamp(stamp)
         default:
@@ -49,7 +50,7 @@ enum FillInEdit: Equatable {
 
     var isValid: Bool {
         switch self {
-        case .blank(let label, _):
+        case .blank(let label, _, _):
             let name = Self.clean(label)
             return !name.isEmpty && !Self.reserved.contains(name.lowercased())
         case .stamp(let stamp):
@@ -62,9 +63,15 @@ enum FillInEdit: Equatable {
     /// The token as Cutling stores it, marked so it draws as a pill.
     var token: String {
         switch self {
-        case .blank(let label, let choices):
+        case .blank(let label, let choices, let suggest):
             let options = choices.map { Self.clean($0) }.filter { !$0.isEmpty }
             let name = Self.clean(label)
+            if let suggest, options.count < 2 {
+                // A kind is written in Raycast's attribute form, which the previous build reads as a plain blank.
+                let quoted = name.filter { !"\"“”".contains($0) }
+                let fallback = options.first.map { " default=\"\($0.filter { !"\"“”".contains($0) })\"" } ?? ""
+                return Placeholders.marked("argument name=\"\(quoted)\"\(fallback) suggest=\"\(suggest.rawValue)\"")
+            }
             return Placeholders.marked(options.isEmpty ? name : "\(name): " + options.joined(separator: " | "))
         case .stamp(let stamp):
             var body = stamp.kind.rawValue

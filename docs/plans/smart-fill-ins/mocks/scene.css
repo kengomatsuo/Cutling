@@ -112,3 +112,14 @@ p.lede { font-size: 21px; line-height: 30px; color: #444; margin: 10px 0 34px; m
 .ithumb .mini { transform: scale(.1273); transform-origin: 0 0; width: 440px; height: 956px; position: relative; }
 .tapring { position: absolute; width: 46px; height: 46px; border-radius: 50%; border: 3px solid #17BB8A; background: rgba(23,187,138,.18); z-index: 9; margin: -23px 0 0 -23px; }
 svg.links { position: absolute; inset: 0; pointer-events: none; z-index: 20; overflow: visible; }
+
+/* v2 scenery */
+.sysask.at { transform: none; text-align: left; }
+.wa .side .c b { display: block; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.wa .side .c em { display: block; font-style: normal; font-size: 11.5px; color: #777; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 128px; }
+.catrow { display: flex; align-items: center; border-bottom: .5px solid rgba(0,0,0,.08); min-height: 46px; }
+.catrow:last-child { border-bottom: 0; }
+.catrow .cap { width: 400px; margin-top: 0; }
+.catrow .cap.none span { color: var(--c-tertiary); }
+.catrow .when { flex: 1; font-size: 12px; line-height: 16px; color: var(--c-secondary); padding: 6px 16px 6px 8px; }
+.tcap .badge.old { background: #dcdce2; color: #333; }

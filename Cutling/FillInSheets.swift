@@ -168,6 +168,8 @@ struct FillInEditorForm: View {
     @State private var label: String
     @State private var choices: [Choice]
     @State private var stamp: Placeholders.Stamp
+    /// nil is Automatic: the kind the label names.
+    @State private var suggest: FillInValueKind?
     private let isBlank: Bool
     /// One moment for every sample, so rows do not tick over while the sheet is open.
     @State private var now = Date()
@@ -180,8 +182,9 @@ struct FillInEditorForm: View {
         self.showsCancel = showsCancel
         self.onSave = onSave
         switch initial {
-        case .blank(let label, let choices):
+        case .blank(let label, let choices, let suggest):
             isBlank = true
+            _suggest = State(initialValue: suggest)
             _label = State(initialValue: label)
             _choices = State(initialValue: choices.map { Choice(text: $0) })
             _stamp = State(initialValue: Placeholders.Stamp(kind: .date))
@@ -190,6 +193,7 @@ struct FillInEditorForm: View {
             _pattern = State(initialValue: "")
         case .stamp(let stamp):
             isBlank = false
+            _suggest = State(initialValue: nil)
             _label = State(initialValue: "")
             _choices = State(initialValue: [])
             _stamp = State(initialValue: stamp)
@@ -204,7 +208,7 @@ struct FillInEditorForm: View {
     }
 
     private var draft: FillInEdit {
-        isBlank ? .blank(label: label, choices: choices.map(\.text)) : .stamp(stamp)
+        isBlank ? .blank(label: label, choices: choices.map(\.text), suggest: choices.count > 1 ? nil : suggest) : .stamp(stamp)
     }
 
     var body: some View {
@@ -245,6 +249,7 @@ struct FillInEditorForm: View {
             TextField("Name", text: $label)
                 .accessibilityIdentifier("fillInName")
         }
+        if choices.count < 2 { suggestSection }
         Section {
             ForEach($choices) { $choice in
                 HStack {
@@ -272,6 +277,29 @@ struct FillInEditorForm: View {
             Text("Choices")
         } footer: {
             Text("The ticked choice is filled in first.")
+        }
+    }
+
+    /// The Suggest row: Automatic shows the kind the label was taken to mean; the menu lists the seven kinds with an example, and Nothing.
+    private var suggestSection: some View {
+        let guessed = FillInValueKind.infer(fromLabel: label)
+        let shown = suggest.map(\.title) ?? guessed.map { "\(String(localized: "Automatic")) · \($0.title)" } ?? String(localized: "Automatic")
+        return Section {
+            LabeledContent("Suggest") {
+                Menu {
+                    Picker("Suggest", selection: $suggest) {
+                        Text("Automatic").tag(FillInValueKind?.none)
+                        ForEach(FillInValueKind.findable, id: \.self) { kind in
+                            Label { Text("\(kind.title)  \(kind.sample)") } icon: { Image(systemName: kind.icon) }.tag(FillInValueKind?.some(kind))
+                        }
+                        Text(FillInValueKind.none.title).tag(FillInValueKind?.some(FillInValueKind.none))
+                    }
+                    .pickerStyle(.inline)
+                } label: {
+                    Text(shown) + Text(" ") + Text(Image(systemName: "chevron.up.chevron.down"))
+                }
+                .accessibilityIdentifier("fillInSuggest")
+            }
         }
     }
 

@@ -2,7 +2,7 @@
 
 The owner picked the fan and the open-app arrow. Numbers come from `src/spec.json` (the drawing, per weight and
 scale) and `src/places.data.js` (per surface: neighbours, variant, size, weight); pictures are in
-`~/Downloads/Claude/cutling-symbol/`. Contexts and Neighbours follow
+`~/Downloads/Claude/cutling-symbol/v3/`. Contexts and Neighbours follow
 `~/claude-house-rules/docs/design-questions.md` sections 1, 2 and 6.
 
 **The rule every card keeps:** on each surface the symbol is drawn the way its neighbours are: rendering mode
@@ -27,10 +27,13 @@ symbol in Xcode's asset catalog viewer at Regular, medium scale, beside the top 
 
 | Part | Spec value (`spec.json`, Regular-M) | Built (measured) |
 |---|---|---|
-| `cutling` ink box, advance | 114.031 by 117.706 units, 139.031 | |
+| `cutling` ink box, advance | 102.37 by 108.566 units, 127.37 | |
 | Stroke, gap | 7.88, 6.5 | |
-| Tag (outside), pin below its top | 59.88 by 107.88, radius 17.44; 17.247 | |
-| Fan | 50, 24 and −2 degrees | |
+| Tag (outside), pin below its top | 59.88 by 103.88, each end a half circle of radius 29.94; 17.247 | |
+| Fan | 54, 31 and 8 degrees at every weight | |
+| Straight edge across a tag's end | none | |
+| Flat ink along the ink box | at most 11 % of the box on any side (limit 14 %) | |
+| Clear canvas round the ink, as AppKit draws it | at least 1 pt on every side at 13 to 16 pt | |
 | Variants per symbol | 27 (nine weights, three scales) | |
 | Layers | back tag tertiary, middle secondary, front primary, badge primary | |
 | Rendering intent | hierarchical (`Contents.json`); AppKit draws 1.00 / 0.50 / 0.30 | |
@@ -50,9 +53,9 @@ SYM-2 to SYM-5 · the keyboard extension (77 MB limit) does not gain the catalog
 
 **Acceptance.**
 1. `Image("cutling")` and `Image("cutling.fill")` resolve in the app target on iOS and macOS; `Image("cutling.badge.plus")` resolves in the widget extension.
-2. Each follows `.font(.system(size:weight:))` and `.imageScale`: a Medium request draws ink 115.299 by 118.409 units scaled to the point size, within half a point.
+2. Each follows `.font(.system(size:weight:))` and `.imageScale`: a Medium request draws ink 102.41 by 109.273 units scaled to the point size, within half a point.
 3. With no rendering mode set, each symbol draws three opacity levels (1.00 / 0.50 / 0.30 of its colour); with `.symbolRenderingMode(.monochrome)` it draws one.
-4. `check.mjs --system` prints "all checks pass" with the installed Xcode.
+4. `check.mjs --system` prints "all checks pass" with the installed Xcode, including "0 cut by the canvas".
 5. The symbolset files in the catalogs are byte-identical to `docs/plans/symbol/Symbols/`.
 
 ## SYM-2 · The Mac menu bar icon is Cutling's: filled and hierarchical
@@ -69,7 +72,7 @@ this Mac's appearance and in light and dark, on a Retina display and a 1x extern
 | Opacity levels, as shares of the bar's full level | 1.00 (front tag), 0.50 (middle tag), 0.30 (back tag) | |
 | The bar's full level in the capture | the same as the items beside it (0.90 on this Mac's wallpaper) | |
 | Size and weight | the bar's own, 13 pt Medium (what it gives `doc.on.clipboard` today) | |
-| Ink | 15.0 by 15.4 pt | |
+| Ink | 13.3 by 14.2 pt, no part of it cut: every tag shows a round end | |
 | Vertical centre | the same line as the items beside it (14.5 pt from the top on this Mac) | |
 | Colour | the bar's own (template image); no tint of its own | |
 
@@ -94,7 +97,7 @@ screenshots are next taken) · the hint's arrow is placed from the status item, 
 **Acceptance.**
 1. With Cutling running, the bar shows the filled fan; no Apple clipboard glyph is in the bar.
 2. `measure-layers.swift` on a capture finds three levels in Cutling's glyph, within 0.07 of 1.00, 0.50 and 0.30 of the level its neighbours show.
-3. Its ink is 15.0 by 15.4 pt within half a point, centred on the neighbours' line.
+3. Its ink is 13.3 by 14.2 pt within half a point, centred on the neighbours' line, and no tag ends in a straight cut at the image's edge in a 3x view of the capture.
 4. It takes the bar's colour in light, dark and over a colourful wallpaper, with no tint of its own.
 5. Clicking it opens the picker, the shortcut still opens it, and hiding and showing the icon in Settings removes and restores the same glyph.
 
@@ -108,7 +111,7 @@ window's second step and of the hint, light and dark, beside it, and the table f
 | Ring | 28 by 22 pt, radius 5, BrandGreen at 25 % fill and 1.5 pt stroke (unchanged) | |
 | Glyph | `cutling.fill`, hierarchical, 12 pt Semibold, tinted (the font already set at `WelcomeWindow.swift:214`) | |
 | Opacity levels | 1.00 / 0.50 / 0.30 of the tint | |
-| Glyph ink | 14.0 by 14.3 pt | |
+| Glyph ink | 12.3 by 13.2 pt | |
 | Neighbours in the drawn bar | `wifi`, `battery.75percent`, `switch.2` at 12 pt Regular (unchanged) | |
 | Welcome sentence | "The Cutling icon at the top of your screen opens Cutling any time. Click it to see your saved cutlings and recent clipboard history." | |
 | Hint sentence | "Click the Cutling icon, or press %@ from any app to open the picker." | |
@@ -148,7 +151,7 @@ and on the newest iOS, beside the mock, with Cutling's glyph measured against it
 |---|---|---|
 | Glyph | `cutling.badge.plus`: outline fan, Apple's solid plus badge | |
 | Mode | monochrome, as the system draws every control (one level; if the capture shows layers, `.symbolRenderingMode(.monochrome)` is set) | |
-| Size and weight | the system's, the same as it gives the two siblings (drawn here at 25 pt Medium: ink 33.2 by 33.2 pt) | |
+| Size and weight | the system's, the same as it gives the two siblings (drawn here at 25 pt Medium: ink 30.0 by 31.0 pt) | |
 | Stroke | equal to `photo.badge.plus`'s in the same capture, within 0.3 pt | |
 | Colour | the control's own, one colour | |
 | Other two controls, title | unchanged | |
@@ -184,7 +187,7 @@ iOS 17, iOS 18 and the newest iOS, light and dark, beside the mock, with the tab
 | Part | Mock value (`places.data.js` `shareSheet`, `action-icon/`) | Built (measured) |
 |---|---|---|
 | Artwork | `action-icon/AppIcon.png`, 1024 px, black on clear, `cutling` outline at Regular, one opacity | |
-| Ink in the square | 775 by 800 px, centred | |
+| Ink in the square | 754 by 800 px, centred | |
 | Glyph height in the row | Copy's, within 1 pt (drawn here at 21 pt against Copy's 20 pt symbol) | |
 | Stroke in the row | Copy's, within 0.3 pt | |
 | Colour | the row's label colour, one colour | |

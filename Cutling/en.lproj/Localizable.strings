@@ -662,3 +662,39 @@
 "Choices" = "Choices";
 "Add Choice" = "Add Choice";
 "The ticked choice is filled in first." = "The ticked choice is filled in first.";
+
+/* Mac picker: the one tip on History, the tip on More, the History-off state (ui-copy pass). */
+"Press + on a copy to keep it" = "Press + on a copy to keep it";
+"Deleted cutlings stay here for 30 days." = "Deleted cutlings stay here for 30 days.";
+"Clipboard history is off" = "Clipboard history is off";
+/* MARK: - Smart fill-ins (docs/plans/smart-fill-ins/mocks/spec.json, strings version 3; the other languages follow SF12 and SF10) */
+"Today" = "Today";
+"Nothing" = "Nothing";
+"Suggest" = "Suggest";
+"Automatic" = "Automatic";
+"Next Blank" = "Next Blank";
+"From %@" = "From %@";
+"From a picture of %@" = "From a picture of %@";
+"Nothing found in %@" = "Nothing found in %@";
+"Reading %@…" = "Reading %@…";
+"Copied text" = "Copied text";
+"Suggestions are off" = "Suggestions are off";
+"Open System Settings" = "Open System Settings";
+"Needs Accessibility access" = "Needs Accessibility access";
+"Needs Screen Recording access" = "Needs Screen Recording access";
+"On after Cutling reopens" = "On after Cutling reopens";
+"Reopen" = "Reopen";
+"Getting ready to read pictures, about 2 minutes" = "Getting ready to read pictures, about 2 minutes";
+"Suggest from Copied Text" = "Suggest from Copied Text";
+"Date" = "Date";
+"Order Number" = "Order Number";
+"Amount" = "Amount";
+"Fill blanks from the app in front?" = "Fill blanks from the app in front?";
+"When you open a fill-in, Cutling can read the window you were in and fill the names, dates and numbers it finds. It is read **on this Mac**. What it reads isn’t saved or sent." = "When you open a fill-in, Cutling can read the window you were in and fill the names, dates and numbers it finds. It is read **on this Mac**. What it reads isn’t saved or sent.";
+"Fields marked as passwords are never read." = "Fields marked as passwords are never read.";
+"Turn On" = "Turn On";
+"Next, macOS will ask you" = "Next, macOS will ask you";
+"It will say Cutling wants to control this computer. Cutling uses that only to read the window in front and to paste. Turn Cutling on in the list." = "It will say Cutling wants to control this computer. Cutling uses that only to read the window in front and to paste. Turn Cutling on in the list.";
+"Suggest from the App in Front" = "Suggest from the App in Front";
+"Reads the window you were in when you open a fill-in. Read on this Mac, not saved or sent." = "Reads the window you were in when you open a fill-in. Read on this Mac, not saved or sent.";
+"Accessibility lets Cutling paste into the app you were using and, with Suggest from the App in Front on, read that window." = "Accessibility lets Cutling paste into the app you were using and, with Suggest from the App in Front on, read that window.";

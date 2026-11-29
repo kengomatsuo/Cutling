@@ -147,4 +147,23 @@ enum SnapshotBackdrop {
         backdrop.orderFrontRegardless()
     }
 }
+
+/// A film take's script for a window a snapshot run cannot type into: `-SNAPSHOT_STEPS "pause:1500 gap:900 down down return"`.
+/// Each token other than pause and gap goes to the window's `perform`, `gap` ms apart (900 unless set), and is logged as a
+/// PICKERKEYS line so the recorder stamps when it landed. The owner's keyboard focus is never taken.
+enum SnapshotSteps {
+    @MainActor static func run(_ perform: (String) -> Void) async {
+        guard CutlingStore.isMacSnapshotMode, let spec = UserDefaults.standard.string(forKey: "SNAPSHOT_STEPS") else { return }
+        var gap = 900
+        for token in spec.split(separator: " ").map(String.init) {
+            if let ms = token.split(separator: ":").last.flatMap({ Int($0) }), token.hasPrefix("gap:") || token.hasPrefix("pause:") {
+                if token.hasPrefix("gap:") { gap = ms } else { try? await Task.sleep(for: .milliseconds(ms)) }
+                continue
+            }
+            perform(token)
+            FileHandle.standardError.write(Data("PICKERKEYS \(token)\n".utf8))
+            try? await Task.sleep(for: .milliseconds(gap))
+        }
+    }
+}
 #endif

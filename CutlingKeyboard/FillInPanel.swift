@@ -34,6 +34,9 @@ struct FillSession: Codable, Equatable {
     var anchor: String?
     var smartSpacing: Bool
     var startedAt = Date()
+    /// Blanks whose value came from a suggestion (the clock's dates): never remembered as a recent value. nil in a session
+    /// saved by an earlier keyboard, which still decodes.
+    var suggested: Set<String>? = nil
 
     var field: Placeholders.Field? { fields.indices.contains(index) ? fields[index] : nil }
     var isLast: Bool { index >= fields.count - 1 }
@@ -253,6 +256,8 @@ struct FillInKeys: View {
     private struct Value: Identifiable {
         let text: String
         var chosen = false
+        /// A suggestion's mark, drawn before the value: the calendar for the clock's dates.
+        var mark: String? = nil
         var id: String { text }
     }
 
@@ -265,11 +270,19 @@ struct FillInKeys: View {
             if let current, !field.options.contains(current) { out.insert(Value(text: current, chosen: true), at: 0) }
             return out
         }
+        // A Date blank offers Today, Tomorrow and In a Week first, as the date each types.
+        let clock = field.valueKind == .date ? Self.clockDates(bundle: bundle) : []
         var texts: [String] = []
-        for text in [current].compactMap({ $0 }) + field.options + FillInMemory.recent(for: field) where !texts.contains(text) {
+        for text in [current].compactMap({ $0 }) + clock.map(\.value) + field.options + FillInMemory.recent(for: field) where !texts.contains(text) {
             texts.append(text)
         }
-        return texts.prefix(canPaste ? 5 : 6).map { Value(text: $0, chosen: $0 == current) }
+        return texts.prefix(canPaste ? 5 : 6).map { text in
+            Value(text: text, chosen: text == current, mark: clock.contains { $0.value == text } ? "calendar" : nil)
+        }
+    }
+
+    static func clockDates(bundle: Bundle?) -> [FillInSuggestion] {
+        FillInSuggestions.clockDates(now: FillInClock.now, locale: .autoupdatingCurrent, timeZone: .autoupdatingCurrent)
     }
 
     var body: some View {
@@ -277,7 +290,7 @@ struct FillInKeys: View {
             yourKeyboardKey
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: keySpacing), count: 3), spacing: keySpacing) {
                 ForEach(values) { value in
-                    key(value.text, chosen: value.chosen) { onPick(value.text) }
+                    key(value.text, mark: value.mark, chosen: value.chosen) { onPick(value.text) }
                 }
                 if canPaste, (session.field?.options.count ?? 0) <= 1 {
                     key("Paste", icon: "doc.on.clipboard", action: onPaste)
@@ -305,9 +318,14 @@ struct FillInKeys: View {
         .accessibilityIdentifier("fillInYourKeyboard")
     }
 
-    private func key(_ text: String, icon: String? = nil, chosen: Bool = false, action: @escaping () -> Void) -> some View {
+    private func key(_ text: String, icon: String? = nil, mark: String? = nil, chosen: Bool = false, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack(spacing: 6) {
+                if let mark {
+                    Image(systemName: mark)
+                        .font(.system(size: KeyStyle.iconSize(for: horizontalSizeClass), weight: .semibold))
+                        .foregroundStyle(green)
+                }
                 if let icon {
                     Image(systemName: icon)
                         .font(.system(size: KeyStyle.iconSize(for: horizontalSizeClass) + 2))
