@@ -161,6 +161,7 @@
 				FreeLimit.swift,
 				Placeholders.swift,
 				RichText.swift,
+				ShortcutResults.swift,
 			);
 			target = CFA06CA32F45AD10005CD274 /* CutlingKeyboard */;
 		};
@@ -195,6 +196,7 @@
 				Placeholders.swift,
 				RichText.swift,
 				SfSymbolCatalog.swift,
+				ShortcutResults.swift,
 			);
 			target = CFA931282FA65E7600A4ABB6 /* CutlingShare */;
 		};
@@ -229,6 +231,7 @@
 				Placeholders.swift,
 				RichText.swift,
 				SfSymbolCatalog.swift,
+				ShortcutResults.swift,
 			);
 			target = CFA9315F2FA66CA200A4ABB6 /* CutlingAction */;
 		};
@@ -259,6 +262,7 @@
 				OpenCutlingIntent.swift,
 				Placeholders.swift,
 				RichText.swift,
+				ShortcutResults.swift,
 			);
 			target = CFC7CC9A2FA7AFD10046275C /* CutlingWidgetsExtension */;
 		};
@@ -284,6 +288,7 @@
 				FreeLimit.swift,
 				Placeholders.swift,
 				RichText.swift,
+				ShortcutResults.swift,
 			);
 			target = CFE7A00C2FFF90000000D78E6 /* CutlingMessages */;
 		};

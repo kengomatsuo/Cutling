@@ -299,6 +299,10 @@ struct CutlingApp: App {
                 }
                 .onOpenURL { url in
                     guard url.scheme == "cutling" else { return }
+                    #if os(iOS)
+                    // Shortcuts coming back with a Shortcut result's value (ShortcutRunner.swift).
+                    if ShortcutRunner.shared.handle(url) { return }
+                    #endif
                     switch url.host {
                     case "settings":
                         #if os(macOS)
