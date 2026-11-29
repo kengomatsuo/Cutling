@@ -13,7 +13,7 @@ enum MacPickerStyle {
     enum Panel { static let w: CGFloat = 400, h: CGFloat = 560, radius: CGFloat = 24, pad: CGFloat = 10 }
     enum Search { static let h: CGFloat = 36, font: CGFloat = 15, icon: CGFloat = 14, padX: CGFloat = 12, gap: CGFloat = 8 }
     enum Circle { static let size: CGFloat = 36, icon: CGFloat = 15, gap: CGFloat = 6, glassPad: CGFloat = 4 }
-    enum Scope { static let h: CGFloat = 28, font: CGFloat = 12.5, top: CGFloat = 8, bottom: CGFloat = 6, thumbInset: CGFloat = 2 }
+    enum Scope { static let h26: CGFloat = 36, thumbInset26: CGFloat = 4, h: CGFloat = 28, font: CGFloat = 12.5, top: CGFloat = 8, bottom: CGFloat = 6, thumbInset: CGFloat = 2 }
     enum List { static let insetX: CGFloat = 8, bottom: CGFloat = 8 }
     enum Row {
         static let h: CGFloat = 48, radius: CGFloat = 12, padX: CGFloat = 8, tile: CGFloat = 30, tileRadius: CGFloat = 8

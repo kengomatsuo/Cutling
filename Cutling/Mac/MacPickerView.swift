@@ -240,16 +240,10 @@ struct MacPickerView: View {
     @ViewBuilder
     private var scopeBar: some View {
         if #available(macOS 26.0, *) {
-            Picker("", selection: Binding(get: { model.tab }, set: { value in withAnimation(animation) { model.choose(value) } })) {
-                Text(verbatim: savedLabel).tag(MacPickerTab.saved)
-                Text("History").tag(MacPickerTab.history)
-            }
-            .pickerStyle(.segmented)
-            .labelsHidden()
-            .controlSize(.extraLarge)
-            .tint(Style.Palette.accentText)
-            .fixedSize()
-            .frame(maxWidth: .infinity)
+            GlassSegmentedControl(
+                labels: [savedLabel, String(localized: "History")],
+                selection: Binding(get: { model.tab == .saved ? 0 : 1 }, set: { value in withAnimation(animation) { model.choose(value == 0 ? .saved : .history) } })
+            )
             .background {
                 HStack(spacing: 0) {
                     Color.clear.popoverTip(tipGroup.currentTip is SavedTabTip ? tipGroup.currentTip : nil, arrowEdge: .top)
@@ -506,6 +500,49 @@ struct MacPickerView: View {
         }
     }
     #endif
+}
+
+/// Saved and History as Apple's own scope bar: a glass capsule 36 pt high across the panel with a neutral thumb inset 4 pt, the
+/// look of the segmented control in a Finder toolbar (measured: capsule 36 pt, thumb 28 pt high, 8% darker than the capsule).
+/// A SwiftUI segmented `Picker` draws that look only inside a toolbar and sizes itself to its labels everywhere else, and
+/// `NSSegmentedControl` draws a flat 24 pt control outside one, so this is built from the glass API (`glassEffect`) and reads to
+/// VoiceOver as the segmented picker it stands for.
+@available(macOS 26.0, *)
+private struct GlassSegmentedControl: View {
+    let labels: [String]
+    @Binding var selection: Int
+    @Namespace private var thumbSpace
+
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(Array(labels.enumerated()), id: \.offset) { index, label in
+                Button { selection = index } label: {
+                    Text(verbatim: label)
+                        .font(.system(size: Style.Scope.font + 0.5, weight: selection == index ? .medium : .regular))
+                        .foregroundStyle(Style.Palette.label)
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background {
+                            if selection == index {
+                                Capsule().fill(Color.primary.opacity(0.08)).matchedGeometryEffect(id: "thumb", in: thumbSpace)
+                            }
+                        }
+                        .contentShape(Capsule())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(Style.Scope.thumbInset26)
+        .frame(height: Style.Scope.h26)
+        .glassEffect(.regular, in: .capsule)
+        .accessibilityRepresentation {
+            Picker("", selection: $selection) {
+                ForEach(Array(labels.enumerated()), id: \.offset) { index, label in Text(verbatim: label).tag(index) }
+            }
+            .pickerStyle(.segmented)
+        }
+    }
 }
 
 /// The panel's corner radius as the container shape, so shapes inside it can be concentric with it on macOS 26 and later.
