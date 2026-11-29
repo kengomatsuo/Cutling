@@ -120,6 +120,11 @@ final class CutlingAppDelegate: NSObject, NSApplicationDelegate {
             if let at = args.firstIndex(of: "-UnlockMacCutlings"), args.indices.contains(at + 1), let n = Int(args[at + 1]) {
                 store.cutlings = Array(store.cutlings.prefix(n))
             }
+            // `-SNAPSHOT_PINNED <n>` pins the first n seeded cutlings, for shots of the Pinned group.
+            if let at = args.firstIndex(of: "-SNAPSHOT_PINNED"), args.indices.contains(at + 1), let n = Int(args[at + 1]) {
+                let order = store.cutlings.sorted { $0.sortOrder < $1.sortOrder }
+                store.setPinned(true, for: Set(order.prefix(n).map(\.id)))
+            }
             if args.contains("-UnlockMacWindow") {
                 Task { @MainActor in
                     try? await Task.sleep(for: .seconds(1))
