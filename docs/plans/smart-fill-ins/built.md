@@ -87,3 +87,17 @@ Accessibility before capturing, plus the list; App Store: password managers and 
 "reads the words in the window you were typing in" and the screenshot card says it uses one screenshot of that window instead; the macOS card and the line say
 Apple's on-device text reader is getting ready, with nothing downloaded from Cutling (also in `docs/help`). Recaptured `built/v5-*.png`. The selected row in
 `v5-mail-light.png` shows darker than in earlier shots because the merged picker restyle changed the accent on the glass; not touched here.
+
+## Round 3 (strings version 6) and SF10 so far
+
+Changed: "Cutling Settings" named wherever a card or the line points there (link: Cutling Settings…); the screenshot option is a dependent switch under the one
+Fill from Other Windows switch (disabled while it is off); the macOS cards name Privacy & Security › Accessibility and › Screen & System Audio Recording; the
+screenshot password rule is as true as the code (direct: no screenshot while Accessibility sees a password field with the cursor; App Store: Cutling cannot see
+password fields in a screenshot, so it names the Never Read list); an administrator can force `NeverReadBundleIDs` (locked rows in Settings). Recaptured `built/v6-*.png`.
+
+SF10: `scripts/apply-sf10.py` adds the 57 new keys (and the keyboard's 2) to each language folder from the data modules; written from meaning, not blind-checked, in
+German, French, Spanish, Italian, Portuguese, Dutch, Swedish, Danish, Norwegian, Finnish, Japanese, Simplified and Traditional Chinese, Korean, Russian and Turkish
+(24 of the 76 folders: the regional ones take their base language's text; the five English folders use the English keys). **Not done: 36 languages** (ar, bg, bn, ca, cs, el,
+et, fa, fil, gu, he, hi, hr, hu, id, kn, lt, lv, ml, mr, ms, or, pa, pl, ro, sk, sl, sr, sw, ta, te, th, uk, ur, vi and their regional folders), which show these keys in English
+until written; the blind read-back, the length-fit check at 380 pt and right-to-left have not been run for any language; the action extension's own strings and its
+`InfoPlist.strings` name are untouched.
