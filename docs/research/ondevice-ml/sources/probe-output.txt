@@ -1,0 +1,83 @@
+# macOS 27.2.1 (26B131), arm64, Xcode 27.2 SDK, run 2026-11-29. phys_footprint is this CLI process only; mac numbers are NOT iOS-extension numbers.
+=== fm
+availability: available
+contextSize: 8192
+variant: AFM 3 Core Advanced
+caps vision/guided/reason/tool: true true false true
+supportedLanguages(24): da de en en-AU en-GB en-IN es es-419 es-US fr fr-CA it ja ko nb nl pt pt-PT sv tr vi zh zh-HK zh-TW
+tagging avail: available ctx 8192
+arm64
+=== nl
+base MB 1.5785140991210938
+SENT langs(7): der[1] enr[1] esr[1] frr[1] itr[1] ptr[1] zh-Hansr[1]
+WORD langs(7): der[1] enr[1] esr[1] frr[1] itr[1] ptr[1] zh-Hansr[1]
+current sent rev en: 1 word 1
+load sentence en ms 29.675006866455078 dim 512 MB after 3.9224014282226562
+first vector ms 37.091970443725586 512 MB 5.594322204589844
+200 vectors ms 2452.249050140381 per 12.261245250701904 MB 7.500572204589844
+word en dim 300 MB 7.578742980957031
+--- contextual
+ctx en id 5C45D94E-BAB4-4927-94B6-8B5745C46289 assets true
+ctx load ms 141.09694957733154 MB 19.328765869140625
+ctx embed ms 125.7929801940918 MB 19.938209533691406
+ctx 50 embed per ms 15.966718196868896 MB 18.938209533691406
+--- tagger nameType
+nameType word-unit langs(2): en it
+lexicalClass langs(3): en it zh-Hans
+tagger ms 15.244007110595703 ["Hi=OtherWord", "Budi=OtherWord", "please=OtherWord", "send=OtherWord", "it=OtherWord", "to=OtherWord", "Jakarta=PlaceName", "before=OtherWord", "Friday=OtherWord", "Regards=OtherWord", "Sari=OtherWord", "from=OtherWord", "Acme=OrganizationName"] MB 19.578857421875
+recog 19.991040229797363 id
+recognizer supported count 57
+--- vision
+0 ["en-US", "fr-FR", "it-IT", "de-DE", "es-ES", "pt-BR", "zh-Hans", "zh-Hant", "yue-Hans", "yue-Hant", "ko-KR", "ja-JP", "ru-RU", "uk-UA", "th-TH", "vi-VT", "ar-SA", "ars-SA", "tr-TR", "id-ID", "cs-CZ", "da-DK", "nl-NL", "no-NO", "nn-NO", "nb-NO", "ms-MY", "pl-PL", "ro-RO", "sv-SE", "fi-FI", "hi-IN", "mr-IN"]
+1 ["en-US", "fr-FR", "it-IT", "de-DE", "es-ES", "pt-BR"]
+final MB 20.62580108642578
+=== ce
+en 5C45D94E dim 512 maxSeq 256 rev 1 assets true ["Latn"]
+de 5C45D94E dim 512 maxSeq 256 rev 1 assets true ["Latn"]
+es 5C45D94E dim 512 maxSeq 256 rev 1 assets true ["Latn"]
+fr 5C45D94E dim 512 maxSeq 256 rev 1 assets true ["Latn"]
+id 5C45D94E dim 512 maxSeq 256 rev 1 assets true ["Latn"]
+ja 12784592 dim 512 maxSeq 256 rev 1 assets true ["Hans", "Hant", "Jpan", "Kore"]
+zh-Hans 12784592 dim 512 maxSeq 256 rev 1 assets true ["Hans", "Hant", "Jpan", "Kore"]
+ko 12784592 dim 512 maxSeq 256 rev 1 assets true ["Hans", "Hant", "Jpan", "Kore"]
+ru FCDCF262 dim 512 maxSeq 256 rev 1 assets false ["Cyrl"]
+ar 8D8CD1B6 dim 512 maxSeq 256 rev 1 assets false ["Arab"]
+hi FC4A7469 dim 512 maxSeq 256 rev 1 assets false ["Beng", "Deva", "Gujr", "Knda", "Mlym", "Taml", "Telu", "Guru"]
+th 54877656 dim 512 maxSeq 256 rev 1 assets false ["Thai"]
+vi 5C45D94E dim 512 maxSeq 256 rev 1 assets true ["Latn"]
+tr 5C45D94E dim 512 maxSeq 256 rev 1 assets true ["Latn"]
+nb 5C45D94E dim 512 maxSeq 256 rev 1 assets true ["Latn"]
+sv 5C45D94E dim 512 maxSeq 256 rev 1 assets true ["Latn"]
+pt 5C45D94E dim 512 maxSeq 256 rev 1 assets true ["Latn"]
+it 5C45D94E dim 512 maxSeq 256 rev 1 assets true ["Latn"]
+nl 5C45D94E dim 512 maxSeq 256 rev 1 assets true ["Latn"]
+pl 5C45D94E dim 512 maxSeq 256 rev 1 assets true ["Latn"]
+=== dd
+[NSDD en] 25ms ["due on March 12 at 3pm<8>", "415-555-0134<2048>", "john@acme.com<32>", "1 Infinite Loop, Cupertino CA 95014<16>"]
+[DD en] 16ms ["$2,500.00<moneyAmount(DataDe>", "due on March 12 at 3pm<calendarEvent(Data>", "415-555-0134<phoneNumber(DataDe>", "john@acme.com<emailAddress(DataD>", "1 Infinite Loop, Cupertino CA 95014<postalAddress(Data>", "1Z999AA10123456784<shipmentTrackingNu>"]
+[tagger en] ["John=PersonalName", "$=Other", "Cupertino CA=PersonalName"]
+[NSDD id] 1ms ["12 Maret jam 15.00<8>", "0812-3456-7890<2048>", "Jl. Sudirman No. 5, Jakarta<16>"]
+[DD id] 1ms ["12 Maret jam 15.00<calendarEvent(Data>", "0812-3456-7890<phoneNumber(DataDe>", "Jl. Sudirman No. 5, Jakarta<postalAddress(Data>"]
+[tagger id] ["Halo=Other", "Budi=Other", "tagihan=Other", "Rp=Other", "2.500.000=Other", "jatuh=Other", "tempo=Other", "12=Other", "Maret=Other", "jam=Other", "15.00=Other", "Hubungi=Other", "0812=Other", "3456=Other", "7890=Other", "Jl=Other", "Sudirman=Other", "No=Other", "5=Other", "Jakarta=Other"]
+[NSDD de] 29ms ["030 1234567<2048>"]
+[DD de] 2ms ["1.250,50 €<moneyAmount(DataDe>"]
+[tagger de] ["Lieber=Other", "Herr=Other", "Schmidt=Other", "Ihre=Other", "Rechnung=Other", "über=Other", "1.250,50=Other", "€=Other", "ist=Other", "am=Other", "3=Other", "Juni=Other", "fällig=Other", "Tel=Other", "030=Other", "1234567=Other", "Hauptstraße=Other", "5=Other", "10115=Other", "Berlin=Other"]
+[NSDD ja] 121ms ["6月3日<8>", "東京都千代田区1-1<16>"]
+[DD ja] 2ms ["12,500円<moneyAmount(DataDe>", "6月3日<calendarEvent(Data>", "東京都千代田区1-1<postalAddress(Data>"]
+[tagger ja] ["田中=Other", "様=Other", "請求=Other", "書=Other", "の=Other", "金額=Other", "は=Other", "12,500=Other", "円=Other", "支払=Other", "期限=Other", "は=Other", "6=Other", "月=Other", "3=Other", "日=Other", "です=Other", "電話=Other", "03=Other", "1234=Other", "5678=Other", "東京=Other", "都=Other", "千代田=Other", "区=Other", "1=Other", "1=Other"]
+[NSDD es] 4ms ["10:30<8>"]
+[DD es] 1ms ["10:30<calendarEvent(Data>", "45,90 €<moneyAmount(DataDe>"]
+[tagger es] ["Hola=Other", "Marta=Other", "tu=Other", "cita=Other", "es=Other", "el=Other", "martes=Other", "5=Other", "de=Other", "mayo=Other", "a=Other", "las=Other", "10=Other", "30=Other", "Importe=Other", "45,90=Other", "€=Other", "Calle=Other", "Mayor=Other", "12=Other", "Madrid=Other"]
+MB 6.641471862792969
+=== fm2
+base 1.6722640991210938
+session MB 3.1724700927734375
+6260 ms ["Hi Budi=greeting", "your invoice 2024-118 of Rp 2.500.000=invoice", "is due on 12 March=due date", "Thanks, Sari=closing"]
+ MB 8.156913757324219
+2337 ms ["Hola Marta=greeting", "tu cita es el martes 5 de mayo a las 10:30 en Calle Mayor 12=appointment details"]
+ MB 8.391288757324219
+2390 ms ["Lieber Herr Schmidt=greeting", "Ihre Bestellung 5531 wird am 3. Juni geliefert=order delivery"]
+ MB 8.703788757324219
+tokens: 39
+warm trivial ms 780.6659936904907 ok
+final MB 8.969413757324219
