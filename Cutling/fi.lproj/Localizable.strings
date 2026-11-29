@@ -753,3 +753,9 @@
 "You bought Cutling before it went free, so it stays unlocked. Thank you." = "Ostit Cutlingin ennen kuin siitä tuli ilmainen, joten lukitus on avattu pysyvästi. Kiitos tuestasi.";
 "You've used your %lld free cutlings. Continue in Cutling to unlock and save this." = "Kaikki %lld ilmaista cutlingiasi on käytetty. Jatka Cutlingissa ja avaa lukitus, niin tämä tallentuu.";
 "You've used your %lld free cutlings. Open Cutling to unlock more." = "Kaikki %lld ilmaista cutlingiasi on käytetty. Avaa lukitus Cutlingissa ja tallenna lisää.";
+/* MARK: - Pinning (ASG262) */
+"Pin" = "Kiinnitä";
+"Unpin" = "Poista kiinnitys";
+"Pinned" = "Kiinnitetyt";
+"Show Pinned" = "Näytä kiinnitetyt";
+"Hide Pinned" = "Piilota kiinnitetyt";

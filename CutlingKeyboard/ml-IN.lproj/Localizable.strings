@@ -38,3 +38,5 @@
 "Added · 1 free left" = "സൂക്ഷിച്ചു. ഇനി ഒരു സൗജന്യ ഇടം ബാക്കി";
 "Added · %lld of %lld free" = "സൂക്ഷിച്ചു. സൗജന്യ ഇടം നിറഞ്ഞു, %2$lld-ൽ %1$lld";
 "%lld of %lld free · Unlock to save this" = "സൗജന്യ ഇടം നിറഞ്ഞു, %2$lld-ൽ %1$lld. അൺലോക്ക് ചെയ്താൽ ഇതും സൂക്ഷിക്കും";
+/* MARK: - Pinning (ASG262) */
+"Pinned" = "പിൻ ചെയ്തവ";

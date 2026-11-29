@@ -178,6 +178,7 @@ struct CardView: View {
         askToUnlock(UnlockWaiting(icon: original.icon, onUnlocked: { cutlings.duplicate(original) }))
         #endif
     }
+    private func togglePin() { store.setPinned(!item.isPinned, for: [item.id]) }
     private var cardFullyDisabled: Bool { tutorialMode == .disabled }
 
     /// The ••• button's circle, 36 pt at the default text size, grows with the dots in it.
@@ -229,6 +230,11 @@ struct CardView: View {
             .accessibilityValue(item.kind == .text ? item.writtenText : String(localized: "Image"))
             .accessibilityHint(isSelecting ? String(localized: "Double tap to toggle selection") : String(localized: "Double tap to copy, long press for options"))
             .accessibilityAddTraits(isSelecting && isSelected ? .isSelected : [])
+            .accessibilityActions {
+                if !isSelecting && cardInteractive {
+                    Button(action: togglePin) { item.isPinned ? Text("Unpin") : Text("Pin") }
+                }
+            }
             .onTapGesture {
                 handleTap()
             }
@@ -315,6 +321,17 @@ struct CardView: View {
                     shareItem()
                 } label: {
                     Label("Share", systemImage: "square.and.arrow.up")
+                }
+
+                Button {
+                    markContextMenuDiscovered()
+                    togglePin()
+                } label: {
+                    if item.isPinned {
+                        Label("Unpin", systemImage: "pin.slash.fill")
+                    } else {
+                        Label("Pin", systemImage: "pin.fill")
+                    }
                 }
             }
 

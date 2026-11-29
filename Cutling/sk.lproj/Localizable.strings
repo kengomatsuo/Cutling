@@ -742,3 +742,9 @@
 "You bought Cutling before it went free, so it stays unlocked. Thank you." = "Cutling ste si kúpili, ešte keď nebol zadarmo, a tak vám zostáva odomknutý. Vďaka.";
 "You've used your %lld free cutlings. Continue in Cutling to unlock and save this." = "Využili ste všetkých %lld bezplatných cutlingov. Pokračujte v Cutlingu a po odomknutí sa tento cutling uloží.";
 "You've used your %lld free cutlings. Open Cutling to unlock more." = "Využili ste všetkých %lld bezplatných cutlingov. Ďalšie uložíte po odomknutí v Cutlingu.";
+/* MARK: - Pinning (ASG262) */
+"Pin" = "Pripnúť";
+"Unpin" = "Odopnúť";
+"Pinned" = "Pripnuté";
+"Show Pinned" = "Zobraziť pripnuté";
+"Hide Pinned" = "Skryť pripnuté";

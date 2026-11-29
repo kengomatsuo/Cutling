@@ -753,3 +753,9 @@
 "You bought Cutling before it went free, so it stays unlocked. Thank you." = "Du kjøpte Cutling før den ble gratis, så den forblir låst opp. Takk for at du var med fra starten.";
 "You've used your %lld free cutlings. Continue in Cutling to unlock and save this." = "Alle %lld gratisplassene er brukt. Fortsett i Cutling og lås opp, så blir denne cutlingen lagret.";
 "You've used your %lld free cutlings. Open Cutling to unlock more." = "Alle %lld gratisplassene er brukt. Åpne Cutling og lås opp for å lagre flere.";
+/* MARK: - Pinning (ASG262) */
+"Pin" = "Fest";
+"Unpin" = "Løsne";
+"Pinned" = "Festet";
+"Show Pinned" = "Vis festede";
+"Hide Pinned" = "Skjul festede";

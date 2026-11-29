@@ -38,3 +38,5 @@
 "Added · 1 free left" = "เก็บแล้ว เหลือฟรีอีกรายการเดียว";
 "Added · %lld of %lld free" = "เก็บแล้ว ครบ %lld จาก %lld รายการฟรี";
 "%lld of %lld free · Unlock to save this" = "ฟรีครบ %lld จาก %lld แตะปลดล็อกเพื่อเก็บไว้";
+/* MARK: - Pinning (ASG262) */
+"Pinned" = "ที่ปักหมุด";

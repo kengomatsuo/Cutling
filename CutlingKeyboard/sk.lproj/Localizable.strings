@@ -38,3 +38,5 @@
 "Added · 1 free left" = "Uložené. Ešte jeden zadarmo";
 "Added · %lld of %lld free" = "Uložené. Využili ste %lld z %lld";
 "%lld of %lld free · Unlock to save this" = "Využili ste %lld z %lld. Odomknúť a uložiť";
+/* MARK: - Pinning (ASG262) */
+"Pinned" = "Pripnuté";

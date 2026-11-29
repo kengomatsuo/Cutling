@@ -753,3 +753,9 @@
 "You bought Cutling before it went free, so it stays unlocked. Thank you." = "Anda membeli Cutling sebelum digratiskan, jadi versi lengkap tetap milik Anda. Terima kasih.";
 "You've used your %lld free cutlings. Continue in Cutling to unlock and save this." = "Jatah %lld cutling gratis sudah terpakai. Lanjutkan ke Cutling, buka versi lengkap, dan cutling ini tersimpan.";
 "You've used your %lld free cutlings. Open Cutling to unlock more." = "Jatah %lld cutling gratis sudah terpakai. Buka versi lengkap di Cutling untuk menyimpan lagi.";
+/* MARK: - Pinning (ASG262) */
+"Pin" = "Sematkan";
+"Unpin" = "Lepas sematan";
+"Pinned" = "Tersemat";
+"Show Pinned" = "Tampilkan yang tersemat";
+"Hide Pinned" = "Sembunyikan yang tersemat";

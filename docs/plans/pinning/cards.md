@@ -1,7 +1,6 @@
-# Pinning: draft cards for direction A (waiting for the owner's pick)
+# Pinning: cards for direction A (the owner picked A for the app; the keyboard shows a pin symbol, PIN-4)
 
-Draft cards for the recommended direction, so a tester can write failing tests the day the owner picks A. If he
-picks B or C, these are rewritten from that direction's frames; nothing is built before the pick. Sizes come from
+PIN-1 to PIN-3, PIN-5 and PIN-6 are built as written; PIN-4 holds what the owner chose for the keyboard. Sizes come from
 `mocks/spec.json`; frames are in `~/Downloads/Claude/cutling-pinning/`. Contexts and Neighbours follow
 `~/claude-house-rules/docs/design-questions.md` sections 1, 2, 5, 6 and 7.
 
@@ -64,29 +63,35 @@ picks B or C, these are rewritten from that direction's frames; nothing is built
 2. Long-pressing a pinned card shows Unpin in the same place; choosing it moves the card back to its `sortOrder` place among the rest.
 3. Edit, Duplicate, Get Info and Delete keep their order and wording.
 
-## PIN-4 · The keyboard shows a Pinned section
+## PIN-4 · The keyboard orders pinned cutlings first and marks them with a pin (built)
 
-**Mock:** `A-3-keyboard.png`, `A-7-mail.png`. **Proof:** before/after keyboard screenshots of the same seeded store on the same simulator (`keyboard-look-frozen`), plus a Face ID iPhone shot.
+The owner chose this over the drafted Pinned section (2026-11-29): no section, no title row, no hairline. Everything else about
+the keyboard stays as it was (`keyboard-look-frozen`); the pin symbol is the only new pixel.
 
-| Part | Mock value (the existing Suggestions part) | Built (measured) |
-|---|---|---|
-| Title row | "Pinned", 12 pt semibold, #7B7D81 on #DFE1E5, 6 pt above, 4 pt below, 10 pt from the edge; row 24.3 pt | |
-| Keys | unchanged: 64 pt, radius 10, spacing 6, two columns on iPhone portrait | |
-| Hairline after the section | 0.5 pt, rgba(60,60,67,0.2), inset 14 pt, cell 12.5 pt | |
+**Mock:** none; the owner chose it in words. **Proof:** before/after keyboard screenshots of the same seeded store on the same
+simulator, with nothing pinned (identical) and with pins.
 
-**Change.** `KeyboardViewController.cutlingGrid`: `sections: [Suggestions, CutlingKeySection(title: Text("Pinned"), cutlings: pinned, dividerAfter: true), CutlingKeySection(cutlings: rest)]`. `CutlingKeyGrid` is not changed; it already shows a cutling once, in its first section.
+**What was built.** `KeyboardViewController.cutlingGrid`: `remaining` goes through `Cutling.pinnedOrdered` (the shared rule
+`pinnedFirst`, stable by `sortOrder`); the sections stay `[Suggestions, rest]` and `CutlingKeyGrid` is not changed.
+`CutlingKeyView` draws `pin.fill` (SF Symbol, `KeyStyle.bodySize`, `.secondary`) at the end of a text key's title row, after a
+`Spacer`, and in white with the key's own title shadow at the top trailing corner of a photo key. The symbol reads "Pinned" to
+VoiceOver (the keyboard's `Localizable.strings` holds the word).
 
-**Contexts:** no pins: today's keyboard exactly · a field with Suggestions (email, URL, phone): Suggestions first, then Pinned · a word typed that matches a pinned name: it shows in Suggestions, not twice · iPhone landscape (120 pt grid) and iPad (240 pt grid) · fill-in screen open: unchanged, the grid is replaced as today · Full Access off: unchanged · memory: no new views per key, the cells are reused as today · VoiceOver reads "Pinned" as a header.
+| Part | Value |
+|---|---|
+| Symbol | `pin.fill`, body size of the key (`KeyStyle.bodySize`), `.secondary`; white with shadow on photos |
+| Position | title row's trailing end (text), top-trailing corner inset as the photo's title (photo) |
+| Everything else | unchanged: key 64 pt, radius 10, spacing 6, hairline, title row, Suggestions |
 
-**Neighbours:** pinning in the app reaches an open keyboard through the existing Darwin notification · a pinned cutling that expires leaves the section like any key.
-
-**Text fields drawn:** Messages' and Mail's fields belong to those apps; the keyboard is Cutling's, and its height and rows are unchanged. Android: n/a.
+**Contexts:** no pins: `pinnedOrdered` returns today's order, so the keyboard is as it was · a field with Suggestions: Suggestions
+first, then the pinned keys, a pinned cutling in Suggestions shows once there with its pin · landscape and iPad: the symbol scales
+with the key's body size.
 
 **Acceptance criteria**
 1. With nothing pinned, before and after screenshots of the keyboard are identical.
-2. With pins and no Suggestions, the grid's first row is the "Pinned" title, then the pinned keys in `sortOrder`, a hairline, then the rest.
-3. In an email field, Suggestions come before Pinned, and a cutling in both shows once, under Suggestions.
-4. Tapping a pinned key types it exactly as any key does (Inserted mark, fill-ins, formatting).
+2. With pins, the first keys are the pinned cutlings in `sortOrder`, each with a pin symbol, then the rest as before.
+3. Unpinning in the app returns the key to its `sortOrder` place and removes the symbol (Darwin notification).
+4. Tapping a pinned key types it exactly as any key does.
 
 ## PIN-5 · The Mac picker shows Pinned and offers Pin/Unpin
 

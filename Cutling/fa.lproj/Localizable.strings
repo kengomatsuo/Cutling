@@ -742,3 +742,9 @@
 "You bought Cutling before it went free, so it stays unlocked. Thank you." = "کاتلینگ را پیش از آنکه رایگان شود خریدید، پس برایتان کامل می‌ماند. ممنون از همراهی‌تان.";
 "You've used your %lld free cutlings. Continue in Cutling to unlock and save this." = "هر %lld جای رایگان را پر کرده‌اید. در کاتلینگ ادامه دهید؛ با خرید نسخه‌ی کامل، این یکی هم ذخیره می‌شود.";
 "You've used your %lld free cutlings. Open Cutling to unlock more." = "هر %lld جای رایگان را پر کرده‌اید. برای ذخیره‌ی بیشتر، نسخه‌ی کامل را در کاتلینگ بخرید.";
+/* MARK: - Pinning (ASG262) */
+"Pin" = "سنجاق کردن";
+"Unpin" = "برداشتن سنجاق";
+"Pinned" = "سنجاق‌شده‌ها";
+"Show Pinned" = "نمایش سنجاق‌شده‌ها";
+"Hide Pinned" = "پنهان کردن سنجاق‌شده‌ها";

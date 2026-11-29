@@ -41,12 +41,12 @@ struct SearchCutlingsIntent: AppIntent {
             )
         }
 
-        let matches = store.cutlings
-            .filter { !$0.isExpired }
-            .filter {
-                $0.name.lowercased().contains(needle) ||
-                $0.plainValue.lowercased().contains(needle)
-            }
+        let matches = Cutling.pinnedOrdered(store.cutlings.filter {
+                !$0.isExpired && (
+                    $0.name.lowercased().contains(needle) ||
+                    $0.plainValue.lowercased().contains(needle)
+                )
+            })
             .prefix(25)
 
         let entities = matches.map { CutlingAppEntity(id: $0.id, name: $0.name) }

@@ -1379,7 +1379,7 @@ struct KeyboardView: View {
         let matchIDs = Set(matches.map(\.id))
         let suggested = matches + suggestedCutlings(from: liveCutlings).filter { !matchIDs.contains($0.id) }
         let suggestedIDs = Set(suggested.map(\.id))
-        let remaining = liveCutlings.filter { !suggestedIDs.contains($0.id) }
+        let remaining = Cutling.pinnedOrdered(liveCutlings.filter { !suggestedIDs.contains($0.id) })
 
         // Reused cells, not a lazy stack: a lazy stack keeps every key it has built, and the keyboard has 77 MB.
         return Group {
@@ -1857,6 +1857,10 @@ struct CutlingKeyView: View {
                 Text(cutling.name)
                     .font(.system(size: KeyStyle.titleSize(for: horizontalSizeClass), weight: .semibold))
                     .lineLimit(1)
+                if cutling.isPinned {
+                    Spacer(minLength: 0)
+                    pinMark(.secondary)
+                }
             }
             cutling.displayText(pillSize: KeyStyle.bodySize(for: horizontalSizeClass))
                 .font(.system(size: KeyStyle.bodySize(for: horizontalSizeClass)))
@@ -1867,6 +1871,14 @@ struct CutlingKeyView: View {
                 .allowsHitTesting(false)
         }
         .padding(KeyStyle.cardPadding(for: horizontalSizeClass))
+    }
+
+    /// Pinned keys carry the system's pin symbol at the title's end, drawn in the key's own secondary tone.
+    private func pinMark<S: ShapeStyle>(_ style: S) -> some View {
+        Image(systemName: "pin.fill")
+            .font(.system(size: KeyStyle.bodySize(for: horizontalSizeClass)))
+            .foregroundStyle(style)
+            .accessibilityLabel(Text("Pinned", bundle: snapshotBundle))
     }
 
     private var imageContent: some View {
@@ -1904,6 +1916,13 @@ struct CutlingKeyView: View {
                     )
             }
             .frame(width: geo.size.width, height: geo.size.height)
+            .overlay(alignment: .topTrailing) {
+                if cutling.isPinned {
+                    pinMark(.white)
+                        .shadow(color: .black.opacity(0.4), radius: 2, y: 1)
+                        .padding(KeyStyle.cardPadding(for: horizontalSizeClass) - 2)
+                }
+            }
         }
     }
 }

@@ -645,3 +645,9 @@
 /* MARK: - Every way to add at the free limit (ASG249) */
 "You've used your %lld free cutlings. Continue in Cutling to unlock and save this." = "You’ve used all %lld free cutlings. Continue in Cutling to unlock it, and this one will be saved.";
 "You've used your %lld free cutlings. Open Cutling to unlock more." = "You’ve used all %lld free cutlings. Open Cutling and unlock it to save more.";
+/* MARK: - Pinning (ASG262) */
+"Pin" = "Pin";
+"Unpin" = "Unpin";
+"Pinned" = "Pinned";
+"Show Pinned" = "Show Pinned";
+"Hide Pinned" = "Hide Pinned";

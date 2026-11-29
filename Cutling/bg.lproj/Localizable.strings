@@ -742,3 +742,9 @@
 "You bought Cutling before it went free, so it stays unlocked. Thank you." = "Купихте Кътлинг, преди да стане безплатен, затова той остава отключен. Благодаря ви.";
 "You've used your %lld free cutlings. Continue in Cutling to unlock and save this." = "Използвахте всичките %lld безплатни Кътлинга. Продължете в Кътлинг, отключете го и новият ще се запази.";
 "You've used your %lld free cutlings. Open Cutling to unlock more." = "Използвахте всичките %lld безплатни Кътлинга. За още отворете Кътлинг и го отключете.";
+/* MARK: - Pinning (ASG262) */
+"Pin" = "Закачи";
+"Unpin" = "Откачи";
+"Pinned" = "Закачени";
+"Show Pinned" = "Покажи закачените";
+"Hide Pinned" = "Скрий закачените";

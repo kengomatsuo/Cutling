@@ -38,3 +38,5 @@
 "Added · 1 free left" = "Spremljeno. Još jedno slobodno";
 "Added · %lld of %lld free" = "Spremljeno. Zauzeto %lld od %lld";
 "%lld of %lld free · Unlock to save this" = "Zauzeto %lld od %lld. Otključajte i spremite";
+/* MARK: - Pinning (ASG262) */
+"Pinned" = "Prikvačeno";

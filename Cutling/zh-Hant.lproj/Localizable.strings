@@ -742,3 +742,9 @@
 "You bought Cutling before it went free, so it stays unlocked. Thank you." = "你在這個 App 改為免費前就已購買，所以會一直保持解鎖。謝謝你的支持。";
 "You've used your %lld free cutlings. Continue in Cutling to unlock and save this." = "%lld 個免費剪切片段已存滿。繼續到剪切片段 App 解鎖完整版，就會把這個存起來。";
 "You've used your %lld free cutlings. Open Cutling to unlock more." = "%lld 個免費剪切片段已存滿。打開剪切片段 App 解鎖完整版，就能存更多。";
+/* MARK: - Pinning (ASG262) */
+"Pin" = "釘選";
+"Unpin" = "取消釘選";
+"Pinned" = "已釘選";
+"Show Pinned" = "顯示已釘選項目";
+"Hide Pinned" = "隱藏已釘選項目";

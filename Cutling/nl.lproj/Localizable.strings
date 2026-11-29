@@ -742,3 +742,9 @@
 "You bought Cutling before it went free, so it stays unlocked. Thank you." = "Je kocht Cutling al voordat het gratis werd, dus het blijft ontgrendeld. Bedankt daarvoor.";
 "You've used your %lld free cutlings. Continue in Cutling to unlock and save this." = "Je %lld gratis Cutlings zijn op. Ga door in Cutling en ontgrendel, dan wordt de nieuwe alsnog bewaard.";
 "You've used your %lld free cutlings. Open Cutling to unlock more." = "Je %lld gratis Cutlings zijn op. Open Cutling en ontgrendel om verder te bewaren.";
+/* MARK: - Pinning (ASG262) */
+"Pin" = "Zet vast";
+"Unpin" = "Maak los";
+"Pinned" = "Vastgezet";
+"Show Pinned" = "Toon vastgezette";
+"Hide Pinned" = "Verberg vastgezette";

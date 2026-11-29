@@ -38,3 +38,5 @@
 "Added · 1 free left" = "Gemt. Én gratis plads tilbage";
 "Added · %lld of %lld free" = "Gemt. %lld af %lld gratis er brugt";
 "%lld of %lld free · Unlock to save this" = "%lld af %lld gratis er brugt. Lås op og gem";
+/* MARK: - Pinning (ASG262) */
+"Pinned" = "Fastgjorte";

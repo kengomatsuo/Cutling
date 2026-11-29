@@ -38,3 +38,5 @@
 "Added · 1 free left" = "נשמר. נשאר עוד אחד בחינם";
 "Added · %lld of %lld free" = "נשמר. %lld מתוך %lld חינמיים";
 "%lld of %lld free · Unlock to save this" = "%lld מתוך %lld חינמיים. הקישו לשדרוג וזה יישמר";
+/* MARK: - Pinning (ASG262) */
+"Pinned" = "מוצמדים";

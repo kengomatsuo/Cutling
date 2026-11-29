@@ -38,3 +38,5 @@
 "Added · 1 free left" = "Gespeichert · ein Platz frei";
 "Added · %lld of %lld free" = "Gespeichert · %lld von %lld belegt";
 "%lld of %lld free · Unlock to save this" = "%lld von %lld · Zum Speichern freischalten";
+/* MARK: - Pinning (ASG262) */
+"Pinned" = "Angeheftet";

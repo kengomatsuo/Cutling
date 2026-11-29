@@ -96,6 +96,9 @@ enum KeyboardSyncHelper {
             record["userSetInputType"] = (cutling.userSetInputType ? 1 : 0) as CKRecordValue
             if let format = cutling.format { record["format"] = format.rawValue as CKRecordValue }
         }
+        if CloudKitSchema.writesPinnedField {
+            record["pinned"] = (cutling.isPinned ? 1 : 0) as CKRecordValue
+        }
 
         // Image asset
         if cutling.kind == .image, let filename = cutling.imageFilename {

@@ -39,3 +39,5 @@
 "Added · 1 free left" = "Saved. One free cutling left.";
 "Added · %lld of %lld free" = "Saved. %lld of %lld free used.";
 "%lld of %lld free · Unlock to save this" = "%lld of %lld free used. Unlock to save this.";
+/* MARK: - Pinning (ASG262) */
+"Pinned" = "Pinned";

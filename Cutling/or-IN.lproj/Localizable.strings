@@ -740,3 +740,9 @@
 "You bought Cutling before it went free, so it stays unlocked. Thank you." = "କଟ୍‌ଲିଂ ମାଗଣା ହେବା ଆଗରୁ ଆପଣ ଏହାକୁ କିଣିଥିଲେ, ତେଣୁ ଏହା ଅନଲକ୍ ହିଁ ରହିବ। ଆଗରୁ ସାଥ ଦେଇଥିବାରୁ ଧନ୍ୟବାଦ।";
 "You've used your %lld free cutlings. Continue in Cutling to unlock and save this." = "ଆପଣ ମାଗଣା %lld କଟ୍‌ଲିଂ ସାଇତି ସାରିଛନ୍ତି। କଟ୍‌ଲିଂରେ ଜାରି ରଖନ୍ତୁ, ସେଠି ଅନଲକ୍ କଲେ ଏହା ଆପେ ସାଇତା ହୋଇଯିବ।";
 "You've used your %lld free cutlings. Open Cutling to unlock more." = "ଆପଣ ମାଗଣା %lld କଟ୍‌ଲିଂ ସାଇତି ସାରିଛନ୍ତି। ଆହୁରି ସାଇତିବାକୁ କଟ୍‌ଲିଂ ଖୋଲି ଅନଲକ୍ କରନ୍ତୁ।";
+/* MARK: - Pinning (ASG262) */
+"Pin" = "ପିନ୍ କରନ୍ତୁ";
+"Unpin" = "ପିନ୍ ହଟାନ୍ତୁ";
+"Pinned" = "ପିନ୍ କରାଯାଇଥିବା";
+"Show Pinned" = "ପିନ୍ କରାଯାଇଥିବା ଦେଖାନ୍ତୁ";
+"Hide Pinned" = "ପିନ୍ କରାଯାଇଥିବା ଲୁଚାନ୍ତୁ";

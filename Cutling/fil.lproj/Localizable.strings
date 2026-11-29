@@ -753,3 +753,9 @@
 "You bought Cutling before it went free, so it stays unlocked. Thank you." = "Binili mo ang Cutling bago ito naging libre, kaya mananatili itong naka-unlock. Maraming salamat.";
 "You've used your %lld free cutlings. Continue in Cutling to unlock and save this." = "Nagamit mo na ang lahat ng %lld libreng cutling. Ituloy sa Cutling at i-unlock para ma-save ang bagong cutling.";
 "You've used your %lld free cutlings. Open Cutling to unlock more." = "Nagamit mo na ang lahat ng %lld libreng cutling. I-unlock sa Cutling para makapag-save pa.";
+/* MARK: - Pinning (ASG262) */
+"Pin" = "I-pin";
+"Unpin" = "I-unpin";
+"Pinned" = "Naka-pin";
+"Show Pinned" = "Ipakita ang mga naka-pin";
+"Hide Pinned" = "Itago ang mga naka-pin";

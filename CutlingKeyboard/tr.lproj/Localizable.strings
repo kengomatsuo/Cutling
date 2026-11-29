@@ -38,3 +38,5 @@
 "Added · 1 free left" = "Saklandı, 1 ücretsiz yer kaldı";
 "Added · %lld of %lld free" = "Saklandı · %lld/%lld ücretsiz";
 "%lld of %lld free · Unlock to save this" = "%lld/%lld dolu · Kilidi açın, bu da saklansın";
+/* MARK: - Pinning (ASG262) */
+"Pinned" = "Sabitlenenler";

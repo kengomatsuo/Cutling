@@ -38,3 +38,5 @@
 "Added · 1 free left" = "Сохранено. Осталось одно место";
 "Added · %lld of %lld free" = "Сохранено. Занято %lld из %lld мест";
 "%lld of %lld free · Unlock to save this" = "Занято %lld из %lld. Разблокировать и сохранить";
+/* MARK: - Pinning (ASG262) */
+"Pinned" = "Закреплённые";

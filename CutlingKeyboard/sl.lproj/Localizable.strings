@@ -38,3 +38,5 @@
 "Added · 1 free left" = "Shranjeno. Še en in bo polno.";
 "Added · %lld of %lld free" = "Shranjeno. Polno: %lld od %lld.";
 "%lld of %lld free · Unlock to save this" = "Polno: %lld od %lld. Odklenite, da se shrani.";
+/* MARK: - Pinning (ASG262) */
+"Pinned" = "Pripeto";

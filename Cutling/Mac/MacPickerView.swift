@@ -59,8 +59,7 @@ struct MacPickerView: View {
     private let recentlyDeletedTip = RecentlyDeletedButtonTip()
 
     private var filteredSaved: [Cutling] {
-        let sorted = store.cutlings.sorted { $0.sortOrder < $1.sortOrder }
-        return filter(sorted)
+        filter(Cutling.pinnedOrdered(store.cutlings))
     }
 
     private var filteredHistory: [Cutling] {
@@ -348,10 +347,18 @@ struct MacPickerView: View {
         if items.isEmpty {
             emptyState
         } else {
+            let groups = Cutling.pinnedFirst(items)
             ScrollView {
                 LazyVStack(spacing: 0) {
-                    ForEach(items) { cutling in
-                        cutlingRow(cutling, isHistory: tab == .history)
+                    if tab == .saved && !groups.pinned.isEmpty {
+                        sectionHeader("Pinned", count: groups.pinned.count)
+                        ForEach(groups.pinned) { cutlingRow($0, isHistory: false) }
+                        sectionHeader("Cutlings", count: groups.rest.count)
+                        ForEach(groups.rest) { cutlingRow($0, isHistory: false) }
+                    } else {
+                        ForEach(items) { cutling in
+                            cutlingRow(cutling, isHistory: tab == .history)
+                        }
                     }
                 }
             }
@@ -426,6 +433,13 @@ struct MacPickerView: View {
                 Button("Copy") { copy(cutling) }
                 if cutling.textFormat == .rich {
                     Button("Copy as Plain Text") { copy(cutling, plainOnly: true) }
+                }
+                if !isHistory {
+                    if cutling.isPinned {
+                        Button("Unpin") { store.setPinned(false, for: [cutling.id]) }
+                    } else {
+                        Button("Pin") { store.setPinned(true, for: [cutling.id]) }
+                    }
                 }
                 if cutling.kind == .image {
                     Button("Save as File\u{2026}") {

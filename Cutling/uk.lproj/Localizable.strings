@@ -742,3 +742,9 @@
 "You bought Cutling before it went free, so it stays unlocked. Thank you." = "Ви купили Катлінг, коли він ще був платним, тож він і далі розблокований. Дякуємо.";
 "You've used your %lld free cutlings. Continue in Cutling to unlock and save this." = "Усі %lld безплатних місць зайнято. Продовжте в програмі, щоб розблокувати її й зберегти цей Катлінг.";
 "You've used your %lld free cutlings. Open Cutling to unlock more." = "Усі %lld безплатних місць зайнято. Щоб зберігати більше, відкрийте й розблокуйте Катлінг.";
+/* MARK: - Pinning (ASG262) */
+"Pin" = "Закріпити";
+"Unpin" = "Відкріпити";
+"Pinned" = "Закріплені";
+"Show Pinned" = "Показати закріплені";
+"Hide Pinned" = "Сховати закріплені";

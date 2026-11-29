@@ -742,3 +742,9 @@
 "You bought Cutling before it went free, so it stays unlocked. Thank you." = "கட்லிங்கு இலவசமாவதற்கு முன்பே வாங்கிவிட்டீர்கள், அதனால் இது அன்லாக் செய்யப்பட்டபடியே இருக்கும். அன்றே நம்பியதற்கு நன்றி.";
 "You've used your %lld free cutlings. Continue in Cutling to unlock and save this." = "%lld இலவசக் கட்லிங்குகளையும் பயன்படுத்திவிட்டீர்கள். கட்லிங்கில் தொடர்ந்து அன்லாக் செய்தால், இதுவும் சேமிக்கப்படும்.";
 "You've used your %lld free cutlings. Open Cutling to unlock more." = "%lld இலவசக் கட்லிங்குகளையும் பயன்படுத்திவிட்டீர்கள். மேலும் சேமிக்க, கட்லிங்கைத் திறந்து அன்லாக் செய்யவும்.";
+/* MARK: - Pinning (ASG262) */
+"Pin" = "பின் செய்";
+"Unpin" = "பின்னை நீக்கு";
+"Pinned" = "பின் செய்யப்பட்டவை";
+"Show Pinned" = "பின் செய்யப்பட்டவற்றைக் காட்டு";
+"Hide Pinned" = "பின் செய்யப்பட்டவற்றை மறை";

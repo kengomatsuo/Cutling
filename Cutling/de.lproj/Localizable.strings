@@ -742,3 +742,9 @@
 "You bought Cutling before it went free, so it stays unlocked. Thank you." = "Du hast Cutling gekauft, bevor es kostenlos wurde. Es bleibt freigeschaltet. Danke dafür.";
 "You've used your %lld free cutlings. Continue in Cutling to unlock and save this." = "Du nutzt alle %lld kostenlosen Cutlings. Schalte Cutling in der App frei, dann ist das neue gespeichert.";
 "You've used your %lld free cutlings. Open Cutling to unlock more." = "Du nutzt alle %lld kostenlosen Cutlings. Für mehr Platz schalte Cutling in der App frei.";
+/* MARK: - Pinning (ASG262) */
+"Pin" = "Anheften";
+"Unpin" = "Loslösen";
+"Pinned" = "Angeheftet";
+"Show Pinned" = "Angeheftete zeigen";
+"Hide Pinned" = "Angeheftete ausblenden";

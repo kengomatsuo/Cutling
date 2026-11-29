@@ -742,3 +742,9 @@
 "You bought Cutling before it went free, so it stays unlocked. Thank you." = "คุณซื้อคัตลิงตั้งแต่ก่อนแอปจะฟรี จึงปลดล็อกไว้ให้ตลอดไป ขอบคุณที่อุดหนุนมาตั้งแต่แรก";
 "You've used your %lld free cutlings. Continue in Cutling to unlock and save this." = "เก็บคัตลิงฟรีครบ %lld รายการแล้ว ไปต่อในคัตลิงเพื่อปลดล็อก แล้วจะเก็บรายการนี้ไว้ให้";
 "You've used your %lld free cutlings. Open Cutling to unlock more." = "เก็บคัตลิงฟรีครบ %lld รายการแล้ว เปิดคัตลิงเพื่อปลดล็อก แล้วเก็บต่อได้เลย";
+/* MARK: - Pinning (ASG262) */
+"Pin" = "ปักหมุด";
+"Unpin" = "เลิกปักหมุด";
+"Pinned" = "ที่ปักหมุด";
+"Show Pinned" = "แสดงที่ปักหมุด";
+"Hide Pinned" = "ซ่อนที่ปักหมุด";

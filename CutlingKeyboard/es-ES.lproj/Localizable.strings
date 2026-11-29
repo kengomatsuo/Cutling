@@ -38,3 +38,5 @@
 "Added · 1 free left" = "Guardado. Te queda uno gratis";
 "Added · %lld of %lld free" = "Guardado. Llevas %lld de %lld gratis";
 "%lld of %lld free · Unlock to save this" = "%lld de %lld gratis. Desbloquea para guardarlo";
+/* MARK: - Pinning (ASG262) */
+"Pinned" = "Fijados";

@@ -742,3 +742,9 @@
 "You bought Cutling before it went free, so it stays unlocked. Thank you." = "Cutling’i ücretsiz olmadan önce satın aldınız, bu yüzden kilidi hep açık kalacak. Teşekkürler.";
 "You've used your %lld free cutlings. Continue in Cutling to unlock and save this." = "%lld ücretsiz Cutling’inizi kullandınız. Cutling’de devam edip kilidi açtığınızda bu da saklanır.";
 "You've used your %lld free cutlings. Open Cutling to unlock more." = "%lld ücretsiz Cutling’inizi kullandınız. Daha fazla saklamak için kilidi Cutling’den açın.";
+/* MARK: - Pinning (ASG262) */
+"Pin" = "Sabitle";
+"Unpin" = "Sabitlemeyi Kaldır";
+"Pinned" = "Sabitlenenler";
+"Show Pinned" = "Sabitlenenleri Göster";
+"Hide Pinned" = "Sabitlenenleri Gizle";

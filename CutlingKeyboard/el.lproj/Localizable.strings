@@ -38,3 +38,5 @@
 "Added · 1 free left" = "Αποθηκεύτηκε. Μένει ένα δωρεάν";
 "Added · %lld of %lld free" = "Αποθηκεύτηκε. %lld από %lld δωρεάν";
 "%lld of %lld free · Unlock to save this" = "%lld από %lld. Ξεκλειδώστε για να αποθηκευτεί";
+/* MARK: - Pinning (ASG262) */
+"Pinned" = "Καρφιτσωμένα";

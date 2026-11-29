@@ -452,6 +452,10 @@ struct Cutling: Identifiable, Codable, Hashable, Sendable {
     var userSetInputType: Bool
     /// nil on cutlings saved before formats existed; read via `textFormat`.
     var format: TextFormat?
+    /// nil on cutlings saved before pinning existed; read via `isPinned`.
+    var pinned: Bool?
+
+    nonisolated var isPinned: Bool { pinned == true }
 
     /// The input type categories this cutling is assigned to.
     var assignedCategories: Set<InputTypeCategory> {
@@ -557,7 +561,8 @@ struct Cutling: Identifiable, Codable, Hashable, Sendable {
         color: String? = nil,
         inputTypeTriggers: [String]? = nil,
         userSetInputType: Bool = false,
-        format: TextFormat? = nil
+        format: TextFormat? = nil,
+        pinned: Bool? = nil
     ) {
         self.id = id
         self.name = name
@@ -573,6 +578,7 @@ struct Cutling: Identifiable, Codable, Hashable, Sendable {
         self.inputTypeTriggers = inputTypeTriggers
         self.userSetInputType = userSetInputType
         self.format = format
+        self.pinned = pinned
     }
     
     /// Decodes gracefully from older data that may lack sortOrder/lastModifiedDate/expiresAt/color.
@@ -593,6 +599,7 @@ struct Cutling: Identifiable, Codable, Hashable, Sendable {
         inputTypeTriggers = try container.decodeIfPresent([String].self, forKey: .inputTypeTriggers)
         userSetInputType = try container.decodeIfPresent(Bool.self, forKey: .userSetInputType) ?? false
         format = try container.decodeIfPresent(TextFormat.self, forKey: .format)
+        pinned = try container.decodeIfPresent(Bool.self, forKey: .pinned)
     }
 
     /// A remote copy merged onto the local one. Records saved by older
@@ -602,7 +609,24 @@ struct Cutling: Identifiable, Codable, Hashable, Sendable {
         merged.createdDate = min(local.createdDate, remote.createdDate)
         merged.userSetInputType = remote.userSetInputType || local.userSetInputType
         merged.format = remote.format ?? local.format
+        merged.pinned = remote.pinned ?? local.pinned
         return merged
+    }
+
+    /// The one ordering rule for every list (grid, keyboard, Mac picker, Shortcuts):
+    /// pinned cutlings first, each group in `sortOrder`.
+    nonisolated static func pinnedFirst(_ cutlings: [Cutling]) -> (pinned: [Cutling], rest: [Cutling]) {
+        // Ties keep their input order, so cutlings saved without a sortOrder stay where they are.
+        let sorted = cutlings.enumerated()
+            .sorted { ($0.element.sortOrder, $0.offset) < ($1.element.sortOrder, $1.offset) }
+            .map(\.element)
+        return (sorted.filter(\.isPinned), sorted.filter { !$0.isPinned })
+    }
+
+    /// `pinnedFirst` as one list, for surfaces with no group headers.
+    nonisolated static func pinnedOrdered(_ cutlings: [Cutling]) -> [Cutling] {
+        let groups = pinnedFirst(cutlings)
+        return groups.pinned + groups.rest
     }
 }
 
@@ -640,6 +664,17 @@ enum CloudKitSchema {
     /// Flip once createdDate/userSetInputType/format are deployed to the production schema.
     /// Production rejects saves carrying fields it doesn't know.
     nonisolated static let productionHasMetadataFields = true
+
+    /// Flip once the `pinned` field (Int64) is deployed in the CloudKit Console's production schema.
+    nonisolated static let productionHasPinnedField = false
+
+    nonisolated static var writesPinnedField: Bool {
+        #if DEBUG
+        true
+        #else
+        productionHasPinnedField
+        #endif
+    }
 
     nonisolated static var writesMetadataFields: Bool {
         #if DEBUG

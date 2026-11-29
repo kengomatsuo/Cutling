@@ -742,3 +742,9 @@
 "You bought Cutling before it went free, so it stays unlocked. Thank you." = "無料になる前にご購入いただいたため、アンロックされたままです。ご支援ありがとうございます。";
 "You've used your %lld free cutlings. Continue in Cutling to unlock and save this." = "無料の %lld 個を使い切りました。アプリで続けてアンロックすると、このカットリングも保存されます。";
 "You've used your %lld free cutlings. Open Cutling to unlock more." = "無料の %lld 個を使い切りました。もっと保存するには、カットリングを開いてアンロックしてください。";
+/* MARK: - Pinning (ASG262) */
+"Pin" = "ピン留め";
+"Unpin" = "ピン留めを解除";
+"Pinned" = "ピン留め";
+"Show Pinned" = "ピン留めを表示";
+"Hide Pinned" = "ピン留めを非表示";

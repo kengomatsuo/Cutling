@@ -69,6 +69,7 @@ struct MainContentView: View {
     // MARK: Environment
     @EnvironmentObject var store: CutlingStore
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.scenePhase) private var scenePhase
     #if os(macOS)
     @Environment(\.openWindow) private var openWindow
@@ -91,6 +92,8 @@ struct MainContentView: View {
 
     // MARK: Search
     @State private var searchText = ""
+    /// Whether the Pinned group is folded, kept per device.
+    @AppStorage("pinnedGroupFolded") private var pinnedFolded = false
     @State private var searchIsPresented = false
 
     // MARK: Mode & Selection
@@ -176,13 +179,20 @@ struct MainContentView: View {
     private var columns: [GridItem] { grid.columns }
     private var cardHeight: CGFloat { grid.cardHeight }
 
-    var filtered: [Cutling] {
+    /// What the grid shows, in pinned-first order (`Cutling.pinnedFirst`, the rule every list shares).
+    private var shown: (pinned: [Cutling], rest: [Cutling]) {
         let live = store.cutlings.filter { !$0.isExpired }
-        if searchText.isEmpty { return live }
-        return live.filter {
+        if searchText.isEmpty { return Cutling.pinnedFirst(live) }
+        return Cutling.pinnedFirst(live.filter {
             $0.name.localizedCaseInsensitiveContains(searchText) ||
             $0.plainValue.localizedCaseInsensitiveContains(searchText)
-        }
+        })
+    }
+
+    var filtered: [Cutling] {
+        let groups = shown
+        // A folded group's cards are not on screen, so a drag-select must not reach them.
+        return pinnedFolded && searchText.isEmpty ? groups.rest : groups.pinned + groups.rest
     }
 
     /// The card the walkthrough wants the user to act on: the cutling they just
@@ -892,6 +902,87 @@ struct MainContentView: View {
         #endif
     }
 
+    /// One card of the grid, in either group.
+    @ViewBuilder
+    private func gridCard(_ item: Cutling) -> some View {
+        let isSelected = selectedIDs.contains(item.id)
+        let isMarkedForDeletion: Bool = {
+            #if os(iOS)
+            selectionProperties.toBeDeletedIDs.contains(item.id)
+            #endif
+            #if os(macOS)
+            false
+            #endif
+        }()
+
+        let isDisappearing = disappearingIDs.contains(item.id)
+
+        CardView(
+            item: item,
+            isSelecting: mode == .selecting,
+            isSelected: isSelected && !isMarkedForDeletion,
+            onEdit: {
+                selectedItem = item
+            },
+            onToggleSelection: {
+                toggleSelection(for: item)
+            },
+            onDelete: {
+                beginDisappear(item)
+            },
+            isTutorialAnchor: isTutorialTargetCard(item),
+            tutorialMode: cardTutorialMode(for: item)
+        )
+        .frame(height: cardHeight)
+        .opacity(isDisappearing ? 0 : 1)
+        .animation(reduceMotion ? .easeOut(duration: 0.15) : .spring(duration: 0.35, bounce: 0.2), value: isDisappearing)
+        .transition(.asymmetric(
+            insertion: .scale(scale: 0.85).combined(with: .opacity),
+            removal: .identity
+        ))
+        .id(item.id)
+        #if os(iOS)
+        .zoomSource(id: item.id, in: zoomNamespace)
+        #endif
+        .onGeometryChange(for: CGRect.self) {
+            $0.frame(in: .global)
+        } action: { newValue in
+            cutlingLocations[item.id] = newValue
+        }
+    }
+
+    /// The Pinned group's title row: the fold chevron sits on the cards' ••• centres, the folded group shows its count.
+    private func pinnedHeader(count: Int) -> some View {
+        HStack(spacing: 8) {
+            Text("Pinned")
+                .font(.title3.bold())
+                .accessibilityAddTraits(.isHeader)
+            if pinnedFolded {
+                Text(count, format: .number)
+                    .font(.title3)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 0)
+            Button {
+                withAnimation(reduceMotion ? .easeOut(duration: 0.15) : .spring(duration: 0.35, bounce: 0.2)) {
+                    pinnedFolded.toggle()
+                }
+            } label: {
+                Image(systemName: pinnedFolded ? "chevron.right" : "chevron.down")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(colorScheme == .dark ? Color.accentColor : Color(red: 0, green: 115 / 255, blue: 80 / 255))
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .padding(.trailing, 12)
+            .frame(height: 25)
+            .accessibilityLabel(pinnedFolded ? Text("Show Pinned") : Text("Hide Pinned"))
+        }
+        .padding(.leading, 4)
+        .frame(maxWidth: .infinity)
+    }
+
     private var gridScrollContent: some View {
         ScrollView {
             #if os(iOS)
@@ -912,52 +1003,29 @@ struct MainContentView: View {
                 .frame(maxWidth: .infinity)
                 .padding(.top, 80)
             } else {
+                let groups = shown
+                let grouped = searchText.isEmpty && !groups.pinned.isEmpty
                 LazyVGrid(columns: columns, spacing: 12) {
-                    ForEach(filtered) { item in
-                        let isSelected = selectedIDs.contains(item.id)
-                        let isMarkedForDeletion: Bool = {
-                            #if os(iOS)
-                            selectionProperties.toBeDeletedIDs.contains(item.id)
-                            #endif
-                            #if os(macOS)
-                            false
-                            #endif
-                        }()
-
-                        let isDisappearing = disappearingIDs.contains(item.id)
-
-                        CardView(
-                            item: item,
-                            isSelecting: mode == .selecting,
-                            isSelected: isSelected && !isMarkedForDeletion,
-                            onEdit: {
-                                selectedItem = item
-                            },
-                            onToggleSelection: {
-                                toggleSelection(for: item)
-                            },
-                            onDelete: {
-                                beginDisappear(item)
-                            },
-                            isTutorialAnchor: isTutorialTargetCard(item),
-                            tutorialMode: cardTutorialMode(for: item)
-                        )
-                        .frame(height: cardHeight)
-                        .opacity(isDisappearing ? 0 : 1)
-                        .animation(reduceMotion ? .easeOut(duration: 0.15) : .spring(duration: 0.35, bounce: 0.2), value: isDisappearing)
-                        .transition(.asymmetric(
-                            insertion: .scale(scale: 0.85).combined(with: .opacity),
-                            removal: .identity
-                        ))
-                        .id(item.id)
-                        #if os(iOS)
-                        .zoomSource(id: item.id, in: zoomNamespace)
-                        #endif
-                        .onGeometryChange(for: CGRect.self) {
-                            $0.frame(in: .global)
-                        } action: { newValue in
-                            cutlingLocations[item.id] = newValue
+                    if grouped {
+                        Section {
+                            if !pinnedFolded {
+                                ForEach(groups.pinned) { gridCard($0) }
+                            }
+                        } header: {
+                            pinnedHeader(count: groups.pinned.count)
                         }
+                        Section {
+                            ForEach(groups.rest) { gridCard($0) }
+                        } header: {
+                            Text("Cutlings")
+                                .font(.title3.bold())
+                                .padding(.leading, 4)
+                                .padding(.top, 12)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .accessibilityAddTraits(.isHeader)
+                        }
+                    } else {
+                        ForEach(filtered) { gridCard($0) }
                     }
                 }
                 .padding()

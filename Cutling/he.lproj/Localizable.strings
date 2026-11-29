@@ -742,3 +742,9 @@
 "You bought Cutling before it went free, so it stays unlocked. Thank you." = "קניתם את קאטלינג לפני שהפך לחינמי, ולכן הגרסה המלאה נשארת שלכם. תודה שהייתם כאן מההתחלה.";
 "You've used your %lld free cutlings. Continue in Cutling to unlock and save this." = "כל %lld הקאטלינגים החינמיים בשימוש. אפשר להמשיך באפליקציה ולשדרג, והקאטלינג הזה יישמר.";
 "You've used your %lld free cutlings. Open Cutling to unlock more." = "כל %lld הקאטלינגים החינמיים בשימוש. כדי לשמור עוד, אפשר לשדרג באפליקציה.";
+/* MARK: - Pinning (ASG262) */
+"Pin" = "הצמדה";
+"Unpin" = "ביטול הצמדה";
+"Pinned" = "מוצמדים";
+"Show Pinned" = "הצגת המוצמדים";
+"Hide Pinned" = "הסתרת המוצמדים";

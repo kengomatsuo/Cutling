@@ -753,3 +753,9 @@
 "You bought Cutling before it went free, so it stays unlocked. Thank you." = "Bạn mua Cutling từ khi ứng dụng còn tính phí, nên Cutling vẫn được mở khóa. Cảm ơn bạn.";
 "You've used your %lld free cutlings. Continue in Cutling to unlock and save this." = "Bạn đã dùng hết %lld cutling miễn phí. Tiếp tục trong Cutling để mở khóa và lưu cutling này.";
 "You've used your %lld free cutlings. Open Cutling to unlock more." = "Bạn đã dùng hết %lld cutling miễn phí. Vào Cutling để mở khóa và lưu thêm.";
+/* MARK: - Pinning (ASG262) */
+"Pin" = "Ghim";
+"Unpin" = "Bỏ ghim";
+"Pinned" = "Đã ghim";
+"Show Pinned" = "Hiện mục đã ghim";
+"Hide Pinned" = "Ẩn mục đã ghim";

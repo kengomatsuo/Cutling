@@ -35,8 +35,7 @@ struct CutlingEntityQuery: EntityQuery {
 
     func suggestedEntities() async throws -> [CutlingAppEntity] {
         await MainActor.run {
-            CutlingStore.shared.cutlings
-                .filter { !$0.isExpired }
+            Cutling.pinnedOrdered(CutlingStore.shared.cutlings.filter { !$0.isExpired })
                 .prefix(10)
                 .map { CutlingAppEntity(id: $0.id, name: $0.name) }
         }

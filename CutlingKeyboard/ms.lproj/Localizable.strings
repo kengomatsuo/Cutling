@@ -38,3 +38,5 @@
 "Added · 1 free left" = "Disimpan. Tinggal 1 percuma";
 "Added · %lld of %lld free" = "Disimpan. %lld daripada %lld percuma";
 "%lld of %lld free · Unlock to save this" = "%lld/%lld percuma. Buka kunci untuk simpan ini";
+/* MARK: - Pinning (ASG262) */
+"Pinned" = "Disemat";

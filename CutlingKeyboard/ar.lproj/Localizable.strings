@@ -38,3 +38,5 @@
 "Added · 1 free left" = "حُفظ، وبقي لك واحد مجاني";
 "Added · %lld of %lld free" = "حُفظ، وهذا %lld من %lld مجاناً";
 "%lld of %lld free · Unlock to save this" = "%lld من %lld. احفظه بالنسخة الكاملة";
+/* MARK: - Pinning (ASG262) */
+"Pinned" = "المثبّتة";

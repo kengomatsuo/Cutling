@@ -37,3 +37,5 @@
 "Added · 1 free left" = "Imehifadhiwa. Bado nafasi moja";
 "Added · %lld of %lld free" = "Imehifadhiwa. %lld/%lld zimejaa";
 "%lld of %lld free · Unlock to save this" = "Nafasi %lld/%lld zimejaa. Fungua ili uihifadhi";
+/* MARK: - Pinning (ASG262) */
+"Pinned" = "Zilizobandikwa";

@@ -737,6 +737,21 @@ class CutlingStore: ObservableObject {
         }
     }
 
+    /// Pins or unpins cutlings. Saves once and syncs only the records whose flag changed;
+    /// the content's `lastModifiedDate` and every `sortOrder` stay as they are.
+    func setPinned(_ pinned: Bool, for ids: Set<UUID>) {
+        var changed: [Cutling] = []
+        for i in cutlings.indices where ids.contains(cutlings[i].id) && cutlings[i].isPinned != pinned {
+            cutlings[i].pinned = pinned
+            changed.append(cutlings[i])
+        }
+        guard !changed.isEmpty else { return }
+        save()
+        #if MAIN_APP
+        if let sm = syncManager { Task { for c in changed { await sm.enqueueSave(c) }; await sm.flushPendingChanges() } }
+        #endif
+    }
+
     func delete(_ cutling: Cutling) {
         cutlings.removeAll { $0.id == cutling.id }
         save()

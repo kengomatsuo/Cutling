@@ -38,3 +38,5 @@
 "Added · 1 free left" = "Elmentve. Még 1 ingyenes hely.";
 "Added · %lld of %lld free" = "Elmentve. %1$lld/%2$lld ingyenes hely.";
 "%lld of %lld free · Unlock to save this" = "%1$lld/%2$lld betelt. Oldd fel, és ez is bekerül.";
+/* MARK: - Pinning (ASG262) */
+"Pinned" = "Kitűzöttek";

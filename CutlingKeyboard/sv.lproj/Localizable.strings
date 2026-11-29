@@ -38,3 +38,5 @@
 "Added · 1 free left" = "Sparad. En gratisplats kvar";
 "Added · %lld of %lld free" = "Sparad. %lld av %lld använda";
 "%lld of %lld free · Unlock to save this" = "%lld av %lld använda. Lås upp, så sparas den";
+/* MARK: - Pinning (ASG262) */
+"Pinned" = "Fästa";

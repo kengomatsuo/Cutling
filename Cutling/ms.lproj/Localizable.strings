@@ -753,3 +753,9 @@
 "You bought Cutling before it went free, so it stays unlocked. Thank you." = "Terima kasih kerana membeli Cutling sebelum ia percuma. Ia kekal dibuka kunci.";
 "You've used your %lld free cutlings. Continue in Cutling to unlock and save this." = "%lld cutling percuma sudah habis. Teruskan di Cutling untuk membuka kunci, dan cutling ini akan disimpan.";
 "You've used your %lld free cutlings. Open Cutling to unlock more." = "%lld cutling percuma sudah habis. Buka kunci di Cutling untuk terus menyimpan.";
+/* MARK: - Pinning (ASG262) */
+"Pin" = "Semat";
+"Unpin" = "Nyahsemat";
+"Pinned" = "Disemat";
+"Show Pinned" = "Tunjukkan yang disemat";
+"Hide Pinned" = "Sembunyikan yang disemat";

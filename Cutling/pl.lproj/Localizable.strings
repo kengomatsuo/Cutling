@@ -742,3 +742,9 @@
 "You bought Cutling before it went free, so it stays unlocked. Thank you." = "Masz Cutling z czasów, gdy był płatny, więc zostaje odblokowany. Dzięki za wsparcie.";
 "You've used your %lld free cutlings. Continue in Cutling to unlock and save this." = "Masz już komplet %lld darmowych cutlingów. Ten zapisze się, gdy przejdziesz do aplikacji i ją odblokujesz.";
 "You've used your %lld free cutlings. Open Cutling to unlock more." = "Masz już komplet %lld darmowych cutlingów. Otwórz Cutling i odblokuj go, by zapisać więcej.";
+/* MARK: - Pinning (ASG262) */
+"Pin" = "Przypnij";
+"Unpin" = "Odepnij";
+"Pinned" = "Przypięte";
+"Show Pinned" = "Pokaż przypięte";
+"Hide Pinned" = "Ukryj przypięte";

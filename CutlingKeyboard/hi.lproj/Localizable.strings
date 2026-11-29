@@ -38,3 +38,5 @@
 "Added · 1 free left" = "सहेजा गया, एक मुफ़्त जगह बाक़ी";
 "Added · %lld of %lld free" = "सहेजा गया, %1$lld/%2$lld मुफ़्त जगहें भरीं";
 "%lld of %lld free · Unlock to save this" = "%1$lld/%2$lld मुफ़्त जगहें भरीं, अनलॉक करके इसे सहेजें";
+/* MARK: - Pinning (ASG262) */
+"Pinned" = "पिन किए गए";

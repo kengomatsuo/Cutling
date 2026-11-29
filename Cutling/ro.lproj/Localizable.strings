@@ -742,3 +742,9 @@
 "You bought Cutling before it went free, so it stays unlocked. Thank you." = "Ai cumpărat Cutling înainte să devină gratuit, așa că rămâne deblocat. Mulțumesc.";
 "You've used your %lld free cutlings. Continue in Cutling to unlock and save this." = "Ai folosit cele %lld cutling-uri gratuite. Continuă în Cutling, deblochează-l și se salvează și acesta.";
 "You've used your %lld free cutlings. Open Cutling to unlock more." = "Ai folosit cele %lld cutling-uri gratuite. Deschide Cutling și deblochează mai multe.";
+/* MARK: - Pinning (ASG262) */
+"Pin" = "Fixează";
+"Unpin" = "Anulează fixarea";
+"Pinned" = "Fixate";
+"Show Pinned" = "Arată fixatele";
+"Hide Pinned" = "Ascunde fixatele";

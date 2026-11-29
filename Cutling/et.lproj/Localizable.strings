@@ -742,3 +742,9 @@
 "You bought Cutling before it went free, so it stays unlocked. Thank you." = "Ostsite Cutlingi, kui see oli veel tasuline, seega jääb täisversioon teile. Aitäh.";
 "You've used your %lld free cutlings. Continue in Cutling to unlock and save this." = "Kõik %lld tasuta cutlingit on kasutatud. Jätkake Cutlingis ja avage täisversioon, siis salvestub ka see.";
 "You've used your %lld free cutlings. Open Cutling to unlock more." = "Kõik %lld tasuta cutlingit on kasutatud. Et rohkem salvestada, avage Cutlingis täisversioon.";
+/* MARK: - Pinning (ASG262) */
+"Pin" = "Kinnita";
+"Unpin" = "Eemalda kinnitus";
+"Pinned" = "Kinnitatud";
+"Show Pinned" = "Näita kinnitatuid";
+"Hide Pinned" = "Peida kinnitatud";

@@ -742,3 +742,9 @@
 "You bought Cutling before it went free, so it stays unlocked. Thank you." = "你在“剪切片段”改为免费下载之前就买下了它，所以它会一直保持解锁。谢谢你的支持。";
 "You've used your %lld free cutlings. Continue in Cutling to unlock and save this." = "%lld 个免费剪切片段已存满。到“剪切片段”里继续，解锁后就会帮你存下这一个。";
 "You've used your %lld free cutlings. Open Cutling to unlock more." = "%lld 个免费剪切片段已存满。打开“剪切片段”解锁，就能接着存。";
+/* MARK: - Pinning (ASG262) */
+"Pin" = "置顶";
+"Unpin" = "取消置顶";
+"Pinned" = "已置顶";
+"Show Pinned" = "显示已置顶";
+"Hide Pinned" = "隐藏已置顶";

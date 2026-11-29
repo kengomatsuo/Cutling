@@ -405,6 +405,9 @@ final actor CloudKitSyncManager {
             record["userSetInputType"] = (cutling.userSetInputType ? 1 : 0) as CKRecordValue
             record["format"] = cutling.format?.rawValue as CKRecordValue?
         }
+        if CloudKitSchema.writesPinnedField {
+            record["pinned"] = (cutling.isPinned ? 1 : 0) as CKRecordValue
+        }
 
         // Image asset
         if cutling.kind == .image, let filename = cutling.imageFilename {
@@ -443,6 +446,7 @@ final actor CloudKitSyncManager {
         let createdDate = record["createdDate"] as? Date ?? lastModified
         let userSetInputType = (record["userSetInputType"] as? Int ?? 0) != 0
         let format = (record["format"] as? String).flatMap(TextFormat.init(rawValue:))
+        let pinned = (record["pinned"] as? Int).map { $0 != 0 }
 
         var imageFilename: String? = nil
         if kind == .image, let asset = record["imageAsset"] as? CKAsset, let fileURL = asset.fileURL {
@@ -474,7 +478,8 @@ final actor CloudKitSyncManager {
             color: color,
             inputTypeTriggers: inputTypeTriggers,
             userSetInputType: userSetInputType,
-            format: format
+            format: format,
+            pinned: pinned
         )
     }
 
