@@ -776,3 +776,8 @@
 "Version %@" = "Version %@";
 "None" = "None";
 "Drop an image here" = "Drop an image here";
+
+/* Mac picker: the one tip on History, the tip on More, the History-off state (ui-copy pass). */
+"Press + on a copy to keep it" = "לחץ על + בהעתק כדי לשמור אותו";
+"Deleted cutlings stay here for 30 days." = "קאטלינג שנמחק נשאר כאן 30 יום.";
+"Clipboard history is off" = "היסטוריית הלוח כבויה";

@@ -357,7 +357,6 @@ struct PickerGroupHeader: View {
     let header: PickerHeader
     let armed: Bool
     let onClear: () -> Void
-    let tip: (any Tip)?
 
     var body: some View {
         HStack(alignment: .bottom, spacing: Style.Trailing.gap) {
@@ -382,9 +381,8 @@ struct PickerGroupHeader: View {
         .frame(height: Style.Header.h, alignment: .bottom)
     }
 
-    @ViewBuilder
     private var clearButton: some View {
-        let button = Button(action: onClear) {
+        Button(action: onClear) {
             if armed {
                 Text("Clear History?")
                     .font(.system(size: Style.Header.font, weight: .semibold))
@@ -400,11 +398,6 @@ struct PickerGroupHeader: View {
             }
         }
         .buttonStyle(.plain)
-        if let tip {
-            button.popoverTip(tip, arrowEdge: .bottom)
-        } else {
-            button
-        }
     }
 }
 #endif

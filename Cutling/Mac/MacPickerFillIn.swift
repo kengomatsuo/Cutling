@@ -24,10 +24,10 @@ struct MacPickerFillInBar: View {
             Button { model.fillCancel() } label: {
                 Image(systemName: "chevron.left")
                     .font(.system(size: Style.Circle.icon, weight: .semibold))
-                    .frame(width: Style.Circle.size - 2 * Style.Circle.glassPad, height: Style.Circle.size - 2 * Style.Circle.glassPad)
+                    .frame(width: Style.Circle.size, height: Style.Circle.size)
+                    .glassEffect(.regular.interactive(), in: .circle)
             }
-            .buttonStyle(.glass)
-            .buttonBorderShape(.circle)
+            .buttonStyle(.plain)
             .accessibilityLabel("Back")
         } else {
             Button { model.fillCancel() } label: {

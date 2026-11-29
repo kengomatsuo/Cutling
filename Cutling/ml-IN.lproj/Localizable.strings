@@ -774,3 +774,8 @@
 "Version %@" = "Version %@";
 "None" = "None";
 "Drop an image here" = "Drop an image here";
+
+/* Mac picker: the one tip on History, the tip on More, the History-off state (ui-copy pass). */
+"Press + on a copy to keep it" = "സൂക്ഷിക്കാൻ പകർപ്പിലെ + അമർത്തുക";
+"Deleted cutlings stay here for 30 days." = "നീക്കിയ കട്ട്‌ലിംഗുകൾ 30 ദിവസത്തേക്ക് ഇവിടെ തുടരും.";
+"Clipboard history is off" = "ക്ലിപ്പ്ബോർഡ് ചരിത്രം ഓഫാണ്";

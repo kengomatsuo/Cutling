@@ -776,3 +776,8 @@
 "Version %@" = "Version %@";
 "None" = "None";
 "Drop an image here" = "Drop an image here";
+
+/* Mac picker: the one tip on History, the tip on More, the History-off state (ui-copy pass). */
+"Press + on a copy to keep it" = "ఉంచుకోవడానికి కాపీపై + నొక్కండి";
+"Deleted cutlings stay here for 30 days." = "తొలగించబడిన కట్లింగ్‌లు ఇక్కడ 30 రోజులు ఉంటాయి.";
+"Clipboard history is off" = "క్లిప్‌బోర్డ్ చరిత్ర ఆఫ్‌లో ఉంది";

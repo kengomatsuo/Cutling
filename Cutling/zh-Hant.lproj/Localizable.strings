@@ -776,3 +776,8 @@
 "Version %@" = "Version %@";
 "None" = "None";
 "Drop an image here" = "Drop an image here";
+
+/* Mac picker: the one tip on History, the tip on More, the History-off state (ui-copy pass). */
+"Press + on a copy to keep it" = "按一下複製項目上的 + 即可保留";
+"Deleted cutlings stay here for 30 days." = "刪除的剪切片段在這裡保留 30 天。";
+"Clipboard history is off" = "剪貼板歷史已關閉";

@@ -23,14 +23,9 @@ struct MacPickerView: View {
     @FocusState private var searchFocused: Bool
     @Namespace private var glassNamespace
 
-    /// Ordered, single-track tour through the controls: Saved, History, Clear History (skipped until it is on screen),
-    /// +, and More. TipKit's ordered group returns the next eligible tip as the person closes each.
+    /// The tour: one tip, on History (a copy can be kept with +). Only what a person would otherwise miss has a tip.
     private let tipGroup = TipGroup(.ordered) {
-        SavedTabTip()
         HistoryTabTip()
-        ClearHistoryTip()
-        AddButtonTip()
-        SettingsButtonTip()
     }
     /// Fires the first time a cutling lands in Recently Deleted, once the ordered tour has nothing to show.
     private let recentlyDeletedTip = RecentlyDeletedButtonTip()
@@ -69,7 +64,6 @@ struct MacPickerView: View {
                 openSettings: { openSettings() }
             )
             model.opened()
-            syncClearHistoryGate()
         }
         .onDisappear { model.closed() }
         #if DEBUG
@@ -82,18 +76,11 @@ struct MacPickerView: View {
             if isList { DispatchQueue.main.async { searchFocused = true } }
         }
         .onChange(of: model.searchText) { _, _ in model.clearArmed = false }
-        .onChange(of: model.tab) { _, _ in syncClearHistoryGate() }
-        .onChange(of: store.historyCutlings.count) { _, _ in syncClearHistoryGate() }
         .onChange(of: tipGroup.currentTip == nil) { _, _ in model.tourActive = tipGroup.currentTip != nil }
         // When the tour reaches the History tip, switch to History so the tip describes what is on screen.
         .onChange(of: tipGroup.currentTip is HistoryTabTip) { _, isHistory in
             if isHistory { model.choose(.history) }
         }
-    }
-
-    /// The ordered tour skips Clear History when its button is not on screen (not History, or History empty).
-    private func syncClearHistoryGate() {
-        ClearHistoryTip.canShow = model.tab == .history && !store.historyCutlings.isEmpty
     }
 
     // MARK: Top bar
@@ -157,30 +144,41 @@ struct MacPickerView: View {
     @ViewBuilder
     private func roundMenu<Items: View>(_ symbol: String, @ViewBuilder items: () -> Items) -> some View {
         if #available(macOS 26.0, *) {
-            Menu { items() } label: {
-                Image(systemName: symbol)
-                    .font(.system(size: Style.Circle.icon, weight: .medium))
-                    .frame(width: Style.Circle.size - 2 * Style.Circle.glassPad, height: Style.Circle.size - 2 * Style.Circle.glassPad)
-            }
-            .menuStyle(.button)
-            .buttonStyle(.glass)
-            .buttonBorderShape(.circle)
-            .menuIndicator(.hidden)
-            .fixedSize()
+            standardGlassMenu(symbol, items: items)
         } else {
-            Menu { items() } label: {
-                Image(systemName: symbol)
-                    .font(.system(size: Style.Circle.icon, weight: .medium))
-                    .foregroundStyle(Style.Palette.label)
-                    .frame(width: Style.Circle.size, height: Style.Circle.size)
-                    .background(Style.Palette.control, in: Circle())
-                    .contentShape(Circle())
-            }
-            .menuStyle(.button)
-            .menuIndicator(.hidden)
-            .buttonStyle(.plain)
-            .fixedSize()
+            legacyMenu(symbol, items: items)
         }
+    }
+
+    /// The glass is on the label, not `.buttonStyle(.glass)`: inside the panel's own glass that style flattened to a grey disc with no
+    /// rim (measured), where `glassEffect` on the label keeps the rim and the lens (SwiftUICore.swiftinterface:3085).
+    @available(macOS 26.0, *)
+    private func standardGlassMenu<Items: View>(_ symbol: String, @ViewBuilder items: () -> Items) -> some View {
+        Menu { items() } label: {
+            Image(systemName: symbol)
+                .font(.system(size: Style.Circle.icon, weight: .medium))
+                .frame(width: Style.Circle.size, height: Style.Circle.size)
+                .glassEffect(.regular.interactive(), in: .circle)
+        }
+        .menuStyle(.button)
+        .buttonStyle(.plain)
+        .menuIndicator(.hidden)
+        .fixedSize()
+    }
+
+    private func legacyMenu<Items: View>(_ symbol: String, @ViewBuilder items: () -> Items) -> some View {
+        Menu { items() } label: {
+            Image(systemName: symbol)
+                .font(.system(size: Style.Circle.icon, weight: .medium))
+                .foregroundStyle(Style.Palette.label)
+                .frame(width: Style.Circle.size, height: Style.Circle.size)
+                .background(Style.Palette.control, in: Circle())
+                .contentShape(Circle())
+        }
+        .menuStyle(.button)
+        .menuIndicator(.hidden)
+        .buttonStyle(.plain)
+        .fixedSize()
     }
 
     private var plusMenu: some View {
@@ -192,13 +190,11 @@ struct MacPickerView: View {
         }
         .help("New Cutling")
         .accessibilityLabel("New Cutling")
-        .background(tipAnchor(tipGroup.currentTip is AddButtonTip ? tipGroup.currentTip : nil))
     }
 
     /// Settings and Recently Deleted share this anchor; the Recently Deleted tip waits until the ordered tour has no tip.
     private var moreTip: (any Tip)? {
-        if tipGroup.currentTip is SettingsButtonTip { return tipGroup.currentTip }
-        return tipGroup.currentTip == nil ? recentlyDeletedTip : nil
+        tipGroup.currentTip == nil ? recentlyDeletedTip : nil
     }
 
     /// A tip's popover hangs from an empty view behind the menu button: a Menu is not a reliable popover anchor.
@@ -246,7 +242,7 @@ struct MacPickerView: View {
             )
             .background {
                 HStack(spacing: 0) {
-                    Color.clear.popoverTip(tipGroup.currentTip is SavedTabTip ? tipGroup.currentTip : nil, arrowEdge: .top)
+                    Color.clear
                     Color.clear.popoverTip(tipGroup.currentTip is HistoryTabTip ? tipGroup.currentTip : nil, arrowEdge: .top)
                 }
             }
@@ -302,9 +298,7 @@ struct MacPickerView: View {
         .buttonStyle(.plain)
         .accessibilityAddTraits(on ? .isSelected : [])
         // Below macOS 26 each segment is a button, so each can carry its own tour tip.
-        if value == .saved, tipGroup.currentTip is SavedTabTip {
-            button.popoverTip(tipGroup.currentTip, arrowEdge: .top)
-        } else if value == .history, tipGroup.currentTip is HistoryTabTip {
+        if value == .history, tipGroup.currentTip is HistoryTabTip {
             button.popoverTip(tipGroup.currentTip, arrowEdge: .top)
         } else {
             button
@@ -329,8 +323,7 @@ struct MacPickerView: View {
                                 PickerGroupHeader(
                                     header: header,
                                     armed: model.clearArmed,
-                                    onClear: { model.pressClearHistory() },
-                                    tip: tipGroup.currentTip is ClearHistoryTip ? tipGroup.currentTip : nil
+                                    onClear: { model.pressClearHistory() }
                                 )
                             case .row(let row):
                                 MacPickerRow(
@@ -378,7 +371,7 @@ struct MacPickerView: View {
         } else if captureClipboardHistory {
             emptyView("clock", "Copy something to see it here")
         } else {
-            emptyView("clock", "Clipboard history is off. Enable it in Settings.", button: "Settings\u{2026}") { model.showSettings() }
+            emptyView("clock", "Clipboard history is off", button: "Settings\u{2026}") { model.showSettings() }
         }
     }
 

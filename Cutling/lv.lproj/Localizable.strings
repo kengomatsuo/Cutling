@@ -776,3 +776,8 @@
 "Version %@" = "Version %@";
 "None" = "None";
 "Drop an image here" = "Drop an image here";
+
+/* Mac picker: the one tip on History, the tip on More, the History-off state (ui-copy pass). */
+"Press + on a copy to keep it" = "Nospied + pie kopijas, lai to paturētu";
+"Deleted cutlings stay here for 30 days." = "Dzēstie cutlings šeit paliek 30 dienas.";
+"Clipboard history is off" = "Starpliktuves vēsture ir izslēgta";
