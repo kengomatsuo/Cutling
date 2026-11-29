@@ -646,10 +646,11 @@ final class MacPickerModel {
 
     /// `-SNAPSHOT_KEYS "down down return"` sends those keys through the app's own event path (so the key monitor sees them)
     /// to the picker window, and writes the picker's state after each one to stderr as `PICKERKEYS` lines. Tokens: down, up,
-    /// return, tab, esc, delete, `type:abc`, and modifiers as in `cmd+y`, `shift+cmd+p`, `opt+return`.
+    /// return, tab, esc, delete, `wait` (3 s), `type:abc`, and modifiers as in `cmd+y`, `shift+cmd+p`, `opt+return`.
     func runDebugKeys() async {
         guard CutlingStore.isMacSnapshotMode, let spec = UserDefaults.standard.string(forKey: "SNAPSHOT_KEYS") else { return }
         func log(_ line: String) { FileHandle.standardError.write(Data(("PICKERKEYS " + line + "\n").utf8)) }
+        log("accessibility trusted=\(PasteService.shared.isTrusted) pasteDirectly=\(UserDefaults.standard.bool(forKey: "pasteDirectly")) surface=\(surface)")
         try? await Task.sleep(for: .seconds(2))
         let codes: [String: (UInt16, String)] = ["down": (125, "\u{F701}"), "up": (126, "\u{F700}"), "return": (36, "\r"), "tab": (48, "\t"),
                                                "esc": (53, "\u{1B}"), "delete": (51, "\u{7F}")]
@@ -662,6 +663,11 @@ final class MacPickerModel {
         }
         let letters: [Character: UInt16] = ["1": 18, "2": 19, "y": 16, "p": 35, "s": 1, "d": 2, "e": 14, ",": 43, "n": 45]
         for token in spec.split(separator: " ").map(String.init) {
+            if token == "wait" {
+                // A pause for a capture of the state so far.
+                try? await Task.sleep(for: .seconds(3))
+                continue
+            }
             if token.hasPrefix("type:") {
                 for ch in token.dropFirst(5) { send(letters[ch] ?? 0, String(ch), []) }
             } else {

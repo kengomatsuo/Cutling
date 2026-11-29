@@ -157,13 +157,18 @@ struct MacPickerView: View {
         .fixedSize()
         .help("New Cutling")
         .accessibilityLabel("New Cutling")
-        .popoverTip(tipGroup.currentTip is AddButtonTip ? tipGroup.currentTip : nil, arrowEdge: .bottom)
+        .background(tipAnchor(tipGroup.currentTip is AddButtonTip ? tipGroup.currentTip : nil))
     }
 
     /// Settings and Recently Deleted share this anchor; the Recently Deleted tip waits until the ordered tour has no tip.
     private var moreTip: (any Tip)? {
         if tipGroup.currentTip is SettingsButtonTip { return tipGroup.currentTip }
         return tipGroup.currentTip == nil ? recentlyDeletedTip : nil
+    }
+
+    /// A tip's popover hangs from an empty view behind the menu button: a Menu is not a reliable popover anchor.
+    private func tipAnchor(_ tip: (any Tip)?) -> some View {
+        Color.clear.popoverTip(tip, arrowEdge: .bottom)
     }
 
     private var moreMenu: some View {
@@ -190,7 +195,7 @@ struct MacPickerView: View {
         .fixedSize()
         .help("More")
         .accessibilityLabel("More")
-        .popoverTip(moreTip, arrowEdge: .bottom)
+        .background(tipAnchor(moreTip))
     }
 
     // MARK: Scope bar
@@ -405,8 +410,17 @@ struct MacPickerView: View {
                 }
             }
             return
-        case "picker", "popover":
+        case "picker", "popover", "statusitem", "paste":
             model.applyDebugSelection()
+            // `-SNAPSHOT_TIP_STEP n`: the tour after n tips have been closed; `-SNAPSHOT_TIP_DELETED` lets the Recently Deleted tip show.
+            if ProcessInfo.processInfo.arguments.contains("-SNAPSHOT_TIP_DELETED") { RecentlyDeletedButtonTip.hasDeletedCutlings = true }
+            if let steps = UserDefaults.standard.string(forKey: "SNAPSHOT_TIP_STEP").flatMap(Int.init) {
+                for _ in 0..<steps {
+                    try? await Task.sleep(for: .seconds(2.5))
+                    FileHandle.standardError.write(Data("PICKERKEYS tip before close: \(String(describing: tipGroup.currentTip.map { type(of: $0) }))\n".utf8))
+                    tipGroup.currentTip?.invalidate(reason: .actionPerformed)
+                }
+            }
             await model.runDebugKeys()
             return
         default:
@@ -461,8 +475,7 @@ private struct SoftTopEdge: ViewModifier {
     }
 }
 
-/// Hands the picker its host window (for the key monitor) and, for the menu bar popover, to AppActivationManager so the
-/// popover can be dismissed (SwiftUI has no API for it, FB11984872).
+/// Hands the picker its host window, for the key monitor.
 private struct PickerWindowReader: NSViewRepresentable {
     let model: MacPickerModel
 
@@ -481,8 +494,6 @@ private struct PickerWindowReader: NSViewRepresentable {
             super.viewDidMoveToWindow()
             guard let window = unsafe window else { return }
             model.hostWindow = window
-            // The panel must not overwrite the popover's window.
-            if !(window is CutlingPickerPanel) { AppActivationManager.shared.menuBarPopoverWindow = window }
         }
     }
 }

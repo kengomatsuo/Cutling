@@ -1,7 +1,7 @@
 # Mac picker (ASG271): what is built, and how each of the 60 features was checked
 
-Built in `~/Builds/cutling-mac-picker` (Debug, macOS 27.2 SDK, deployment target 15.0). Not committed or pushed: the brief for this
-session forbids `git add`/`commit`, so the coordinator commits.
+Built in `~/Builds/cutling-mac-picker` (Debug, macOS 27.2 SDK, deployment target 15.0). The first batch is on main as 2eefdafe; the
+second batch (menu bar icon, glass, menus, tour, Paste Directly) is uncommitted.
 
 **Checks used**
 - **shot**: a capture of the real panel window (`scripts/mac-picker-shot.sh`, `screencapture -l`, the owner's screen untouched), light and
@@ -15,9 +15,9 @@ session forbids `git add`/`commit`, so the coordinator commits.
 ## Opening and closing
 | # | Result | How |
 |---|---|---|
-| 1 | Icon kept; popover content 400 wide | code. The popover under the real icon was **not run**: a click on the status item needs the pointer (its button has no action to call on macOS 27), so `-SNAPSHOT_SCREEN popover` shows the popover's picker in a plain window (A-19). The system's popover chrome is therefore unseen |
+| 1 | The icon is an `NSStatusItem` with an `NSPopover` (`MenuBarPopover.swift`), 400 wide; SwiftUI's `MenuBarExtra` is gone | shot: the popover opened by an accessibility press on the real status item (`built/popover/`). A physical mouse click is **not** shown: CGEvent clicks reached no status item on this Mac, not even a bare test `NSStatusItem`. macOS 15 **not run** (no macOS 15 machine here; `NSStatusItem` and `NSPopover` are old APIs) |
 | 2 | Unchanged (`GlobalHotkey.swift` untouched) | code |
-| 3 | Panel 400 by 560, glass (`NSGlassEffectView`, radius 24) with a `NSVisualEffectView` popover material below macOS 26; placement code unchanged | shot, code. Over a real desktop the glass is unseen: shots park the window under the desktop picture, so the glass samples nothing and reads grey |
+| 3 | Panel 400 by 560, glass (`NSGlassEffectView`, radius 24) with a `NSVisualEffectView` popover material below macOS 26; placement code unchanged | shot over a real picture, light and dark (`built/glass/`); the popover is glass too. The `NSVisualEffectView` fallback is **not run** (needs macOS 15 to 25) |
 | 4 | Esc clears a search first, then closes | keys (`-SNAPSHOT_QUERY alex`, `esc`: search cleared, picker open); Esc on a clean list passes to the panel |
 | 5 | Unchanged (`show()` still dismisses the popover) | code |
 | 6 | Unchanged | code |
@@ -45,7 +45,7 @@ session forbids `git add`/`commit`, so the coordinator commits.
 | 20 | Hover is a neutral fill, the keyboard's row is green | shot (the owner's pointer happened to rest on a row in several shots) |
 | 21 | Eye when `previewQualifies`; popover with text and length, or picture with size, date and Save as File… | shot (A-08, A-09), keys (⌘Y opens, moves with the selection, closes on a row that does not qualify) |
 | 22 | No preview while a tip shows | code (`tourActive`); the tour itself **not run** (tips are hidden in snapshot mode) |
-| 23 | Row menu: Copy, Copy as Plain Text, Pin/Unpin, Preview, Save as File…, Edit…, Duplicate, Delete, each with its key | code; the menu itself **not captured** (menus open on a pointer click) |
+| 23 | Row menu: Copy, Copy as Plain Text, Pin/Unpin, Preview, Save as File…, Edit…, Duplicate, Delete, each with its key | shot (`built/menus/row-menu.png`, `hist-menu.png`), opened by AXShowMenu on the row |
 | 24 | Edit… and ⌘E go through `AppActivationManager.showWindow` | code; the editor window not opened in this run |
 | 25 | Duplicate, ⌘D: `unlockFirst` | code |
 | 26 | Delete moves to Recently Deleted, arms its tip, the selection goes to the next row | keys (⌘⌫: next row selected), code |
@@ -77,21 +77,21 @@ session forbids `git add`/`commit`, so the coordinator commits.
 | # | Result | How |
 |---|---|---|
 | 44 | Unchanged | code |
-| 45 | The row says Paste only in the panel with Paste Directly on and access granted | shot (Copy shown here); Paste label: code. The paste itself **not run** (needs Accessibility for this Debug build) |
+| 45 | The row says Paste only in the panel with Paste Directly on and access granted | shot (`built/paste/1-panel-says-Paste.png`); the paste itself run into TextEdit (`scripts/mac-picker-paste.sh`): "Best regards, Alex Chen alex@example.com" landed in an empty document; a fill-in with `{cursor}` landed with the caret at "2026-11-29.\| Thanks!" after a fix in `PasteService` (the arrow keys carried ⌘ and moved to the line start) |
 | 46 | Access bar, same words, 1.5 s check, list fades over it, never in a promo take | shot (A-17) |
-| 47 | Copied with a check, then the popover closes after 0.6 s | shot (A-19, stand-in window); the close: code |
+| 47 | Copied with a check, then the popover closes after 0.6 s | shot (A-19, in the popover); the close: code |
 
 ## Commands
 | # | Result | How |
 |---|---|---|
 | 48 | + menu, ⌘N, ⇧⌘N | code; ⌘N goes through the same key monitor as the tested keys |
-| 49–53 | More menu: Recently Deleted, Clear History, Settings… ⌘,, Help, Quit ⌘Q; DEBUG greyed first in debug builds | code (menu **not captured**) |
+| 49–53 | More menu: Recently Deleted, Clear History, Settings… ⌘,, Help, Quit ⌘Q; DEBUG greyed first in debug builds | shot (`built/menus/more-menu.png`, `plus-menu.png`); the items' actions: code |
 | 54 | Tooltips on +, More, the eye, the hover buttons | code |
 
 ## Tour and free limit
 | # | Result | How |
 |---|---|---|
-| 55 | Six tips, anchors on the Saved and History segments, Clear History, +, More (Settings and, once the tour is idle, Recently Deleted) | code; **not run** |
+| 55 | Six tips, anchors on the Saved and History segments, Clear History, +, More (Settings and, once the tour is idle, Recently Deleted) | shot, all six in order (`built/tour/`), on a throwaway TipKit datastore. The + and More tips hang from a clear view behind the button: a tip on the Menu itself did not present |
 | 56 | `unlockFirst` / `openAddWindow` unchanged | code |
 
 ## Capture and promo modes
@@ -131,11 +131,10 @@ type sizes; each is set from the token and was compared by eye on the pairs.
 An unoptimised build; the rebuild happens on a keystroke or a new copy, not on arrow keys. Before the cache it was 38 ms and 146 ms on every body.
 
 ## Not done, or different from the plan
-- No commits or pushes (see top).
-- The menus (row, history, More, +), the tour (A-18) and the popover under the real icon were not captured or run.
+- Reduce Transparency and Increase Contrast were not run: both are system-wide settings, and changing them is the owner's. A per-app high-contrast appearance (`-SNAPSHOT_HIGH_CONTRAST`) draws the borders but does not switch the accent to the asset's `#007350`, so it proves nothing about Increase Contrast.
+- A physical mouse click on the status item and macOS 15 were not run (see row 1).
 - The open and close animation (220 ms spring) is the panel's system animation; the scope thumb and fill-in slide use springs of the spec's
   response and damping, with a 120 ms cross-fade under Reduce Motion.
-- Reduce Transparency and Increase Contrast not run.
 - Strings added in all 76 `Localizable.strings`: "Settings…", "Clear History?" and "More" (the last is an addition to the plan: the tooltip and VoiceOver label of More).
 - `FillInForm.swift`'s macOS branch is now unused (the picker was its only caller) and was left in place.
 - `AppActivationManager.openMenuBarPopover()` finds the status item's button, but on this macOS the button has no action, so a click through it opens nothing: found while trying to capture the popover; not touched.

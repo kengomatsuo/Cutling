@@ -61,4 +61,44 @@ extension CutlingStore {
         return rep.representation(using: .png, properties: [:])
     }
 }
+
+/// A window that stays exactly where it is put (AppKit would pull it clear of the menu bar).
+private final class UnconstrainedWindow: NSWindow {
+    override func constrainFrameRect(_ frameRect: NSRect, to screen: NSScreen?) -> NSRect { frameRect }
+}
+
+/// A picture in a window of the app's own, behind where the panel or popover opens, for a capture of the glass over something real.
+/// The captures take only the picker's window (`screencapture -l`), never this one, and it goes with the run.
+@MainActor
+enum SnapshotBackdrop {
+    private static var window: NSWindow?
+    static var shiftX: CGFloat { CGFloat(UserDefaults.standard.double(forKey: "SNAPSHOT_SHIFT_X")) }
+
+    static func showIfAsked() {
+        guard let path = UserDefaults.standard.string(forKey: "SNAPSHOT_BACKDROP"), let image = NSImage(contentsOfFile: path),
+              let screen = NSScreen.screens.first else { return }
+        // Under the menu bar's right end, where the popover opens, and around the centred panel (400 by 560).
+        let frame: NSRect
+        if UserDefaults.standard.string(forKey: "SNAPSHOT_SCREEN") == "picker" || UserDefaults.standard.string(forKey: "SNAPSHOT_SCREEN") == "fillin" {
+            // `-SNAPSHOT_SHIFT_X n` moves the panel and its backdrop n points right (clear of a system alert in the middle of the screen).
+            frame = NSRect(x: screen.frame.midX - 320 + SnapshotBackdrop.shiftX, y: screen.frame.maxY - 60 - 760, width: 640, height: 760)
+        } else {
+            frame = NSRect(x: screen.frame.maxX - 700, y: screen.frame.maxY - 800, width: 700, height: 800)
+        }
+        let backdrop = UnconstrainedWindow(contentRect: frame, styleMask: [.borderless], backing: .buffered, defer: false)
+        // The picture fills the window (cropped, not letterboxed: a letterbox would show what is behind the window).
+        let view = NSView(frame: NSRect(origin: .zero, size: frame.size))
+        view.wantsLayer = true
+        view.layer?.contents = image
+        view.layer?.contentsGravity = .resizeAspectFill
+        view.layer?.masksToBounds = true
+        backdrop.contentView = view
+        // Above every app's ordinary windows, below the panel and popover.
+        backdrop.level = NSWindow.Level(rawValue: NSWindow.Level.floating.rawValue - 1)
+        backdrop.ignoresMouseEvents = true
+        backdrop.hasShadow = false
+        window = backdrop
+        backdrop.orderFrontRegardless()
+    }
+}
 #endif

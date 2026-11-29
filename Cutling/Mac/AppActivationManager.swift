@@ -58,13 +58,6 @@ final class AppActivationManager {
     static let shared = AppActivationManager()
 
     private var observers: [NSObjectProtocol] = []
-    /// Weak reference to the NSWindow that hosts the MenuBarExtra(.window)
-    /// popover. Captured via WindowAccessor in MacPickerView so we can
-    /// programmatically dismiss the popover when opening Settings. There
-    /// is no first-party SwiftUI API for this as of Xcode 26 (see
-    /// FB11984872).
-    weak var menuBarPopoverWindow: NSWindow?
-
     /// Surface that opened the most recent add/edit window. Reset to `.none`
     /// after `reopenSource()` consumes it.
     private var lastSource: MacWindowSurface = .none
@@ -73,7 +66,7 @@ final class AppActivationManager {
     /// Useful when transitioning to a real window (Settings, etc.) so the
     /// popover doesn't linger over the new window.
     func dismissMenuBarPopover() {
-        menuBarPopoverWindow?.orderOut(nil)
+        MenuBarPopoverController.shared.close()
     }
 
     private init() {
@@ -199,31 +192,10 @@ final class AppActivationManager {
         return false
     }
 
-    /// Synthesise a click on the MenuBarExtra's status-item button to
-    /// re-open its popover. Returns true if a valid status item was found
-    /// and clicked; false if the icon is hidden or unreachable.
+    /// Open the picker popover under the menu bar icon. False if the icon is hidden or unreachable.
     @discardableResult
     func openMenuBarPopover() -> Bool {
-        for window in NSApp.windows where window.className == "NSStatusBarWindow" {
-            let frame = window.frame
-            guard frame.width > 0, frame.height > 0,
-                  NSScreen.screens.contains(where: { $0.frame.intersects(frame) })
-            else { continue }
-            if let button = findFirstButton(in: window.contentView) {
-                button.performClick(nil)
-                return true
-            }
-        }
-        return false
-    }
-
-    private func findFirstButton(in view: NSView?) -> NSButton? {
-        guard let view else { return nil }
-        if let button = view as? NSButton { return button }
-        for sub in view.subviews {
-            if let button = findFirstButton(in: sub) { return button }
-        }
-        return nil
+        MenuBarPopoverController.shared.show()
     }
 
     /// Poll for a user-facing window to appear, then lift it. SwiftUI may

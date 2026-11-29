@@ -54,8 +54,12 @@ final class PasteService {
         // The target app pastes asynchronously; arrows sent at once can land before the text.
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) {
             for _ in 0..<cursorBack {
-                CGEvent(keyboardEventSource: src, virtualKey: self.leftArrowKeyCode, keyDown: true)?.post(tap: .cghidEventTap)
-                CGEvent(keyboardEventSource: src, virtualKey: self.leftArrowKeyCode, keyDown: false)?.post(tap: .cghidEventTap)
+                for keyDown in [true, false] {
+                    let arrow = CGEvent(keyboardEventSource: src, virtualKey: self.leftArrowKeyCode, keyDown: keyDown)
+                    // No modifiers: left with ⌘ still set from the paste moves to the start of the line, not one character.
+                    arrow?.flags = []
+                    arrow?.post(tap: .cghidEventTap)
+                }
             }
         }
     }

@@ -172,26 +172,12 @@ final class CutlingPickerController {
         panel.orderBack(nil)
     }
 
-    private var standIn: NSWindow?
-
-    /// `-SNAPSHOT_SCREEN popover`: the menu bar popover's picker in a plain window, shown without activating the app.
-    func showPopoverStandIn() {
-        let model = MacPickerModel(surface: .popover)
-        let host = NSHostingView(rootView: MacPickerView(model: model).environmentObject(CutlingStore.shared).environment(\.macWindowSurface, .popover))
-        let size = NSSize(width: MacPickerStyle.Panel.w, height: MacPickerStyle.Panel.h)
-        let window = NSWindow(contentRect: NSRect(origin: .zero, size: size), styleMask: [.borderless], backing: .buffered, defer: false)
-        host.sizingOptions = []
-        window.contentView = host
-        window.center()
-        standIn = window
-        window.orderFrontRegardless()
-    }
-
     /// Shows the panel without activating the app or taking keystrokes.
     func showForSnapshot() {
         let panel = panel ?? makePanel()
         self.panel = panel
         panel.center()
+        panel.setFrameOrigin(NSPoint(x: panel.frame.origin.x + SnapshotBackdrop.shiftX, y: panel.frame.origin.y))
         panel.orderFrontRegardless()
     }
     #endif

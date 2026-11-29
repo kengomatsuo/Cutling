@@ -92,6 +92,8 @@ private final class CloseTrackingView: NSView {
 final class CutlingAppDelegate: NSObject, NSApplicationDelegate {
     @MainActor
     func applicationDidFinishLaunching(_ notification: Notification) {
+        // The menu bar icon and its popover, in every run including screenshot runs.
+        MenuBarPopoverController.shared.start()
         let store = CutlingStore.shared
         store.load()
         PurchaseManager.shared.start()
@@ -111,9 +113,15 @@ final class CutlingAppDelegate: NSObject, NSApplicationDelegate {
             if ProcessInfo.processInfo.arguments.contains("-FILLIN_TEST") {
                 store.seedForFillInTests()
             }
-            if UserDefaults.standard.bool(forKey: "SNAPSHOT_DARK") {
+            // `-SNAPSHOT_HIGH_CONTRAST` draws the app as Increase Contrast does (per app: the system setting is the owner's).
+            let dark = UserDefaults.standard.bool(forKey: "SNAPSHOT_DARK")
+            if ProcessInfo.processInfo.arguments.contains("-SNAPSHOT_HIGH_CONTRAST") {
+                NSApp.appearance = NSAppearance(named: dark ? .accessibilityHighContrastDarkAqua : .accessibilityHighContrastAqua)
+            } else if dark {
                 NSApp.appearance = NSAppearance(named: .darkAqua)
             }
+            // `-SNAPSHOT_BACKDROP <image>`: a picture behind the panel or popover, so the glass has something to show.
+            SnapshotBackdrop.showIfAsked()
             // Unlock screenshots: `-UnlockMacCutlings <n>` keeps n of the seeded cutlings, `-UnlockMacWindow` opens the window,
             // `-UnlockMacBuy` buys in it (with `-UnlockDemoStore`); Settings opens with `-SNAPSHOT_SCREEN settings`.
             let args = ProcessInfo.processInfo.arguments
@@ -142,12 +150,20 @@ final class CutlingAppDelegate: NSObject, NSApplicationDelegate {
                 }
             }
             if UserDefaults.standard.string(forKey: "SNAPSHOT_SCREEN") == "popover" {
-                // The popover's picker (its own model, as under the icon) in a plain window: a click on the status item
-                // cannot be made without the owner's pointer, so the system's popover chrome is not in this shot.
+                // The popover under the icon, opened from code; scripts/mac-picker-press.sh opens it the way a click does.
                 Task { @MainActor in
                     try? await Task.sleep(for: .seconds(1.5))
-                    CutlingPickerController.shared.showPopoverStandIn()
+                    MenuBarPopoverController.shared.show()
                 }
+            } else if UserDefaults.standard.string(forKey: "SNAPSHOT_SCREEN") == "paste" {
+                // The shortcut's panel opened the way the hotkey opens it (the app in front is remembered, the app is activated),
+                // for a walk of Paste Directly into TextEdit (scripts/mac-picker-paste.sh).
+                Task { @MainActor in
+                    try? await Task.sleep(for: .seconds(1.5))
+                    CutlingPickerController.shared.show()
+                }
+            } else if UserDefaults.standard.string(forKey: "SNAPSHOT_SCREEN") == "statusitem" {
+                // Nothing opens: the status item waits for a press from outside.
             } else if UserDefaults.standard.string(forKey: "SNAPSHOT_SCREEN") != nil {
                 Task { @MainActor in
                     try? await Task.sleep(for: .seconds(1.5))
@@ -250,15 +266,7 @@ final class CutlingAppDelegate: NSObject, NSApplicationDelegate {
 struct MacApp: App {
     @NSApplicationDelegateAdaptor(CutlingAppDelegate.self) private var appDelegate
     @StateObject private var store = CutlingStore.shared
-    @State private var pasteboardMonitor: PasteboardMonitor?
-    @State private var pickerModel = MacPickerModel(surface: .popover)
-    @AppStorage("iCloudSyncEnabled") private var iCloudSyncEnabled = false
-    @AppStorage("captureClipboardHistory") private var captureClipboardHistory = true
     @AppStorage("hasOnboarded") private var hasOnboarded = false
-    /// True when the menu-bar icon should appear. Users can hide the icon
-    /// from Settings → General and still drive Cutling entirely via the
-    /// global hotkey.
-    @AppStorage("showMenuBarIcon") private var showMenuBarIcon = true
 
     init() {
         UserDefaults.standard.register(defaults: [
@@ -273,19 +281,25 @@ struct MacApp: App {
         // datastore is persisted across launches so users only see each
         // tip once; Settings → "Reset to Fresh Install" wipes it on demand.
         #if DEBUG
-        if CutlingStore.isMacSnapshotMode { Tips.hideAllTipsForTesting() }
+        // `-SNAPSHOT_TIPS` runs the real tour from the start, on a throwaway TipKit datastore (the app's own, which a Debug
+        // build shares with the installed app, is never read or reset).
+        if CutlingStore.isMacSnapshotMode {
+            if ProcessInfo.processInfo.arguments.contains("-SNAPSHOT_TIPS") {
+                let folder = FileManager.default.temporaryDirectory.appendingPathComponent("CutlingSnapshotTips-\(ProcessInfo.processInfo.processIdentifier)", isDirectory: true)
+                try? Tips.configure([.datastoreLocation(.url(folder))])
+                return
+            }
+            Tips.hideAllTipsForTesting()
+        }
         #endif
         try? Tips.configure()
     }
 
     var body: some Scene {
-        // Persistence anchor. Per Apple's docs, an app whose only scene
-        // is a MenuBarExtra terminates the moment the user removes the
-        // extra from the menu bar (or we toggle isInserted off). This
-        // invisible 1×1 window scene is suppressed at launch and never
-        // shown, but its registration is enough to keep the process
-        // alive so the global hotkey + LaunchAtLogin still work when
-        // the user hides the menu bar icon.
+        // Persistence anchor. An app with no window scene can terminate once nothing is
+        // left on screen. This invisible 1×1 window scene is suppressed at launch and
+        // never shown, but its registration is enough to keep the process alive so the
+        // global hotkey + LaunchAtLogin still work when the user hides the menu bar icon.
         Window("", id: "_persistenceAnchor") {
             Color.clear.frame(width: 1, height: 1)
         }
@@ -294,31 +308,6 @@ struct MacApp: App {
         .windowResizability(.contentSize)
         .defaultLaunchBehavior(.suppressed)
         .commandsRemoved()
-
-        MenuBarExtra("Cutling", systemImage: "doc.on.clipboard", isInserted: $showMenuBarIcon) {
-            MacPickerView(model: pickerModel)
-                .environmentObject(store)
-                .environment(\.macWindowSurface, .popover)
-                .onAppear {
-                    // Bootstrap has already run from init's Task, but
-                    // we still re-load the store on every popover open
-                    // so cross-process changes (keyboard ext, share ext)
-                    // are reflected immediately.
-                    store.load()
-                    // First-launch menu-bar callout dismisses permanently
-                    // when the user opens the popover, since finding it
-                    // proves they don't need the hint anymore.
-                    MenuBarHintController.shared.dismissPermanently()
-                }
-                .onChange(of: captureClipboardHistory) { _, enabled in
-                    if enabled {
-                        pasteboardMonitor?.start()
-                    } else {
-                        pasteboardMonitor?.stop()
-                    }
-                }
-        }
-        .menuBarExtraStyle(.window)
 
         Settings {
             MacSettingsView()
