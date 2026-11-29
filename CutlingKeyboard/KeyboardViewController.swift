@@ -665,22 +665,26 @@ class KeyboardViewController: UIInputViewController {
         }
         fillCancel()
         let clipboard = template.usesClipboard && hasFullAccess ? UIPasteboard.general.string : nil
-        let chunks = template.chunks(.now(clipboard: clipboard ?? ""))
-        guard !template.fields.isEmpty else {
-            let rendered = Self.render(chunks, values: [:])
+        // The keyboard can't run a shortcut (App Review 4.4.1, and iOS has no API for it): a Shortcut result types its
+        // latest value while it is fresh, and is asked for like any blank once it is old or missing.
+        var session = FillSession(cutlingID: cutling.id, chunks: [], fields: [], smartSpacing: smartSpacing,
+                                  source: cutling.plainValue, clipboard: clipboard ?? "", auto: [])
+        session.refresh()
+        guard !session.fields.isEmpty else {
+            let rendered = Self.render(session.chunks, values: template.effectiveValues(session.values))
             insert(rendered.text, smartSpacing: smartSpacing, charactersAfterCursor: rendered.afterCursor)
             FillInCounters.advance(after: cutling)
             markApplied(cutling.id)
             return
         }
-        var session = FillSession(cutlingID: cutling.id, chunks: chunks, fields: template.fields, smartSpacing: smartSpacing)
         // A word typed just before the cutling fills its first blank (a choice only takes one of its options).
-        if replacingCount == 0, let first = template.fields.first,
+        if replacingCount == 0, let first = session.fields.first, first.shortcut == nil,
            let typed = FillSession.wordTypedFirst(in: proxy.documentContextBeforeInput ?? "") {
             let option = first.options.count > 1 ? first.options.first { $0.localizedCaseInsensitiveCompare(typed.word) == .orderedSame } : typed.word
             if let option {
                 session.values[first.key] = option
                 session.typed = String((proxy.documentContextBeforeInput ?? "").suffix(typed.length))
+                session.refresh()
             }
         }
         show(session)
@@ -797,6 +801,8 @@ class KeyboardViewController: UIInputViewController {
 
     private func advance(_ start: FillSession) {
         var session = start
+        // Ifs and Shortcut results follow the value just given.
+        session.refresh()
         if session.isLast {
             finish(session)
         } else {

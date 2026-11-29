@@ -31,6 +31,12 @@ struct FillSession: Codable, Equatable {
     /// Blanks whose value came from a suggestion (the clock's dates): never remembered as a recent value. nil in a session
     /// saved by an earlier keyboard, which still decodes.
     var suggested: Set<String>? = nil
+    /// The cutling's marked text and the clipboard it was started with, so the sentence and the blanks can be rebuilt as
+    /// values come in (`refresh()`); nil in a session saved by an earlier keyboard, which then keeps its first sentence.
+    var source: String? = nil
+    var clipboard: String? = nil
+    /// Shortcut results filled from their fresh latest value: never asked for, never remembered.
+    var auto: Set<String>? = nil
 
     var field: Placeholders.Field? { fields.indices.contains(index) ? fields[index] : nil }
     var isLast: Bool { index >= fields.count - 1 }
@@ -40,6 +46,23 @@ struct FillSession: Codable, Equatable {
     private static var defaults: UserDefaults? { UserDefaults(suiteName: "group.com.matsuokengo.Cutling") }
     /// A session older than this is dropped rather than resumed.
     static let lifetime: TimeInterval = 15 * 60
+
+    /// Rebuilds the sentence and the blanks for the values so far: each If asks only for the blanks of the arm its values
+    /// choose, and a Shortcut result whose input blank was just filled takes its fresh latest value for that input.
+    mutating func refresh() {
+        guard let source else { return }
+        let template = Placeholders(source, marked: true)
+        var filled = auto ?? []
+        for (key, value) in ShortcutResults.fresh(template.fields, values: values) where (values[key] ?? "").isEmpty {
+            values[key] = value
+            filled.insert(key)
+        }
+        auto = filled
+        let current = field?.key
+        chunks = template.chunks(.now(values: values, clipboard: clipboard ?? ""))
+        fields = template.liveFields(values).filter { !filled.contains($0.key) }
+        index = current.flatMap { key in fields.firstIndex { $0.key == key } } ?? min(index, max(fields.count - 1, 0))
+    }
 
     static func load() -> FillSession? {
         guard let data = defaults?.data(forKey: storeKey),
@@ -225,7 +248,7 @@ enum FillInValues {
 
     /// Whether `value` for the waiting blank is a suggestion (a clock date, a found or shared value), used but never remembered.
     static func isSuggestion(_ value: String, for field: Placeholders.Field, looked: [FillInCandidate] = [], shared: [FillInSharedValues.Entry] = []) -> Bool {
-        (field.valueKind == .date && clockDates().contains { $0.value == value })
+        field.shortcut != nil || (field.valueKind == .date && clockDates().contains { $0.value == value })
             || looked.contains { $0.value == value } || shared.contains { $0.value == value }
     }
 }

@@ -156,6 +156,8 @@ nonisolated struct Placeholders: Sendable {
         var clipboard: String? = nil
         /// Each counter's next value by name; a counter missing here starts at 1.
         var counters: [String: Int] = [:]
+        /// Shortcut results' latest values by field key, typed where `values` is nil (Siri and Shortcuts keep blanks as written).
+        var latest: [String: String] = [:]
     }
 
     let pieces: [Piece]
@@ -426,6 +428,8 @@ nonisolated struct Placeholders: Sendable {
                 case .field(let field, let source):
                     if let values = context.values {
                         text += escape(values[field.key] ?? field.options.first ?? "")
+                    } else if let latest = context.latest[field.key] {
+                        text += escape(latest)
                     } else {
                         text += source
                     }

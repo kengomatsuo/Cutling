@@ -118,15 +118,23 @@ struct FillInKeys: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     private let green = Color(hex: 0x00be86)
 
-    /// The grid holds six value keys; with the Look key shown it holds three, and Paste is last.
+    /// The grid holds six value keys; with the Look key or a Shortcut result's latest-value key shown it holds three, and Paste is last.
     private var values: [FillInValueChoice] {
-        FillInValues.choices(for: session, room: look != .hidden ? 3 : (canPaste ? 5 : 6), looked: looked, shared: shared)
+        FillInValues.choices(for: session, room: look != .hidden || isShortcut ? 3 : (canPaste ? 5 : 6), looked: looked, shared: shared)
+            .filter { !isShortcut || $0.text != latest?.value }
+    }
+
+    /// The waiting blank is a Shortcut result, which the keyboard cannot run: its latest value is offered on one key with its age.
+    private var isShortcut: Bool { session.field?.shortcut != nil }
+    private var latest: ShortcutResults.Entry? {
+        session.field.flatMap { ShortcutResults.latest(for: $0, values: session.values) }
     }
 
     var body: some View {
         VStack(spacing: keySpacing) {
             yourKeyboardKey
             if look != .hidden { lookKey }
+            if isShortcut { latestKey }
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: keySpacing), count: 3), spacing: keySpacing) {
                 ForEach(values) { value in
                     key(value.text, mark: value.mark, chosen: value.chosen) { onPick(value.text) }
@@ -158,6 +166,41 @@ struct FillInKeys: View {
         .buttonStyle(KeyboardButtonStyle(cornerRadius: KeyStyle.cornerRadius))
         .disabled(look == .nothing)
         .accessibilityIdentifier("fillInLook")
+    }
+
+    /// A Shortcut result's latest value and its age on one full-width key, built as the Look key is; with no value yet it says so and
+    /// cannot be tapped.
+    private var latestKey: some View {
+        let entry = latest
+        let chosen = entry != nil && session.values[session.field?.key ?? ""] == entry?.value
+        let input = session.field.flatMap { ShortcutResults.input(of: $0, values: session.values) }
+        return Button { if let entry { onPick(entry.value) } } label: {
+            HStack(spacing: 8) {
+                Image(systemName: "square.stack.3d.up")
+                    .font(.system(size: KeyStyle.buttonIconSize(for: horizontalSizeClass), weight: .medium))
+                    .foregroundStyle(entry == nil ? Color.secondary : green)
+                Group {
+                    if let entry {
+                        Text(verbatim: "\(entry.value) · \(ShortcutResults.age(of: entry))")
+                    } else if let input, !input.isEmpty {
+                        Text("No Value for \(input)", bundle: bundle)
+                    } else {
+                        Text("No Value Yet", bundle: bundle)
+                    }
+                }
+                .font(.system(size: KeyStyle.buttonTextSize(for: horizontalSizeClass), weight: .regular))
+                .foregroundStyle(entry == nil ? Color.secondary : Color.primary)
+                .lineLimit(1)
+                if chosen { Image(systemName: "checkmark").font(.system(size: 13, weight: .semibold)).foregroundStyle(green) }
+            }
+            .frame(maxWidth: .infinity, minHeight: keyHeight + 8)
+            .padding(.horizontal, 8)
+            .background(KeyStyle.keyColor, in: RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous))
+        }
+        .buttonStyle(KeyboardButtonStyle(cornerRadius: KeyStyle.cornerRadius))
+        .disabled(entry == nil)
+        .accessibilityIdentifier("fillInLatest")
     }
 
     private var yourKeyboardKey: some View {
