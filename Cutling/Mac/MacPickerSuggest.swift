@@ -551,7 +551,7 @@ extension MacPickerModel {
                 // `-SNAPSHOT_PROBE`: only counts leave the process (kinds, whether a header name was found, how many lines), never a value.
                 if ProcessInfo.processInfo.arguments.contains("-SNAPSHOT_PROBE") {
                     let kinds = Dictionary(grouping: found, by: { $0.kind.rawValue }).mapValues(\.count).sorted { $0.key < $1.key }.map { "\($0.key)x\($0.value)" }.joined(separator: ",")
-                    Logger(subsystem: "com.matsuokengo.Cutling.probe", category: "picture").notice("picture read: lines=\(lines.count) header-name=\(lines.prefix(3).contains { FillInFinder.chatName($0) != nil }) kinds=[\(kinds)]")
+                    Logger(subsystem: "com.matsuokengo.Cutling.probe", category: "picture").notice("picture read: lines=\(lines.count) japanese-lines=\(lines.filter { $0.unicodeScalars.contains { (0x3040...0x30FF).contains($0.value) || (0x4E00...0x9FFF).contains($0.value) } }.count) header-name=\(lines.prefix(3).contains { FillInFinder.chatName($0) != nil }) kinds=[\(kinds, privacy: .public)]")
                 }
                 #endif
                 applyFound(found, line: found.isEmpty ? .nothingFound(app: target.name) : .fromPicture(app: target.name), prefill: false)
@@ -561,6 +561,9 @@ extension MacPickerModel {
                 update { $0.line = .needsRecording }
             } catch {
                 // No window, a missed deadline or a failed recognition: no rows, the fill-in is unaffected.
+                #if DEBUG
+                if ProcessInfo.processInfo.arguments.contains("-SNAPSHOT_PROBE") { Logger(subsystem: "com.matsuokengo.Cutling.probe", category: "picture").notice("picture read failed: \(String(describing: error), privacy: .public)") }
+                #endif
                 update { $0.line = nil }
             }
         }
