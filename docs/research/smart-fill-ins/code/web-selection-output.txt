@@ -1,0 +1,15 @@
+# web page selection through Accessibility: cmd-A then AXSelectedText on the focused element, test page only
+Safari:
+focused role: AXWebArea | selected chars: -1 | 1.0 ms
+Chrome:
+focused role: AXWebArea | selected chars: 648 | 0.8 ms
+first 80: Budi SantosoToday 10:14Hi Bu Sari, this is Budi Santoso from PT Maju Jaya. Order
+
+Safari focused element attribute names containing Select/Marker (after cmd-A):
+AXStartTextMarker
+AXTextInputMarkedTextMarkerRange
+AXEndTextMarker
+AXSelected
+AXSelectedTextMarkerRange
+AXSelectedTextMarkerRange error: 0
+AXStringForTextMarkerRange error: 0 3.9 ms chars: 655 | Budi Santoso  Today 10:14 Hi Bu Sari, this is Budi Santoso from PT Maj

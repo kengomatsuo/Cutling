@@ -1,0 +1,52 @@
+# ocr-capture on Safari showing page.html. RUN 1 (first Vision call on this Mac in this boot: cold). Tab titles and the address bar were removed from this file.
+window found (53 ms): 981x833 pt
+captured 1962x1666 px (253 ms)
+RecognizeTextRequest accurate (107993 ms): 19 lines
+  | ® Cutling probe page
+  | Budi Santoso
+  | Today 10:14
+  | Hi Bu Sari, this is Budi Santoso from PT Maju Jaya. Order #INV-2026-0042 (JNE
+  | tracking 0012345678901) shipped to Jl. Jenderal Sudirman No. 12, Senayan,
+  | Jakarta 10270. Call me on +62 812-3456-7890 or write to
+  | budi.santoso@example.co.id. Payment of Rp 1.500.000 is due 3 Dec 2026, delivery
+  | next Friday at 3pm.
+  | Selamat pagi Pak Andi, pesanan nomor PO-77821 atas nama Rina Kusuma akan
+  | dikirim ke Jl. Melati 5 RT 03/RW 04, Bandung 40115. Hubungi 0812-9988-7766 atau
+  | rina.k@example.com. Jatuh tempo 5 Desember 2026, besok jam 3 sore.
+  | 田中健二様、ご注文番号A-20481を東京都港区赤坂1-2-3に発送しました。電話 03-
+  | 1234-5678、メール kenji@example.jp、12月3日15時までにご連絡ください。
+  | Reply to
+RecognizeDocumentsRequest (933 ms): 1 observation(s)
+  paragraphs=15 tables=0 lists=0
+  paragraph 0: 巴<）（^ー>）（匀）（=
+  paragraph 4: Ô +
+  paragraph 5: ® Cutling probe page
+  paragraph 6: Budi Santoso
+  paragraph 7: Today 10:14
+    detected date: 2026-11-29T03:14:00Z
+  paragraph 8: Hi Bu Sari, this is Budi Santoso from PT Maju Jaya. Order #INV-2026-0042 (JNE tracking 0012345678901) shipped 
+    detected phone: 0012345678901
+    detected address: Jl. Jenderal Sudirman No. 12, Senayan
+  paragraph 9: Jakarta 10270. Call me on +62 812-3456-7890 or write to
+    detected phone: +62 812-3456-7890
+  paragraph 10: budi.santoso@example.co.id. Payment of Rp 1.500.000 is due 3 Dec 2026, delivery
+    detected email: budi.santoso@example.co.id
+    detected date: 2026-11-29T05:00:00Z
+  paragraph 11: next Friday at 3pm.
+    detected date: 2026-12-04T08:00:00Z
+  paragraph 12: Selamat pagi Pak Andi, pesanan nomor PO-77821 atas nama Rina Kusuma akan dikirim ke Jl. Melati 5 RT 03/RW 04, 
+    detected address: Jl. Melati 5 RT
+    detected phone: 0812-9988-7766
+    detected email: rina.k@example.com
+    detected date: 2026-12-05T05:00:00Z
+    detected date: 2026-11-29T20:00:00Z
+  paragraph 13: 田中健二様、ご注文番号A-20481を東京都港区赤坂1-2-3に発送しました。電話 03-1234-5678、メール kenji@example.jp、12月3日15時までにご連絡ください。
+    detected address: 東京都港区赤坂1-2-3
+    detected email: kenji@example.jp
+    detected date: 2026-12-03T08:00:00Z
+  paragraph 14: Reply to
+
+# RUN 2 (warm), headline lines only:
+captured 1962x1666 px (327 ms)
+RecognizeTextRequest accurate (832 ms): 19 lines
+RecognizeDocumentsRequest (701 ms): 1 observation(s)

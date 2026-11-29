@@ -1,0 +1,4 @@
+Ground truth of the test corpus (fake data made for this run)
+en: names=Sari, Budi Santoso | org=PT Maju Jaya | order=INV-2026-0042 | tracking=0012345678901 | address=Jl. Jenderal Sudirman No. 12, Senayan, Jakarta 10270 | phone=+62 812-3456-7890 | email=budi.santoso@example.co.id | amount=Rp 1.500.000 | dates=3 Dec 2026; next Friday 3pm (= 4 Dec 2026 15:00 when read on Sun 29 Nov 2026)
+id: names=Andi, Rina Kusuma | order=PO-77821 | address=Jl. Melati 5 RT 03/RW 04, Bandung 40115 | phone=0812-9988-7766 | email=rina.k@example.com | dates=5 Desember 2026; besok jam 3 sore (= 30 Nov 2026 15:00)
+ja: names=田中健二 | order=A-20481 | address=東京都港区赤坂1-2-3 | phone=03-1234-5678 | email=kenji@example.jp | date=12月3日15時

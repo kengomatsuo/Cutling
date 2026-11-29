@@ -1,0 +1,136 @@
+// Sources: MacOSX27.2.sdk Vision.swiftinterface (arm64e-apple-macos) and ScreenCaptureKit headers, copied 2026-11-29; line numbers are the file's
+// ---- Vision.swiftinterface 2400-2440 RecognizeDocumentsRequest
+}
+@available(macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, watchOS 27.0, *)
+extension Vision::VisionResult : Swift::Equatable, Swift::CustomStringConvertible {
+  public var description: Swift::String {
+    get
+  }
+  public static func == (lhs: Vision::VisionResult, rhs: Vision::VisionResult) -> Swift::Bool
+}
+@available(macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, *)
+public struct RecognizeDocumentsRequest : Vision::ImageProcessingRequest {
+// ---- 2755-2790 DocumentObservation.Container.detectedData
+        case center
+        case leading
+        case trailing
+        public static func == (a: Vision::DocumentObservation.Vision::Container.Vision::Text.Vision::Alignment, b: Vision::DocumentObservation.Vision::Container.Vision::Text.Vision::Alignment) -> Swif
+        public func encode(to encoder: any Swift::Encoder) throws
+        public func hash(into hasher: inout Swift::Hasher)
+        public var hashValue: Swift::Int {
+          get
+        }
+        public init(from decoder: any Swift::Decoder) throws
+      }
+      public var detectedData: [Vision::DocumentObservation.Vision::Container.Vision::DataDetectorMatch] {
+        get
+      }
+      public var lines: [Vision::RecognizedTextObservation] {
+        get
+      }
+      public var words: [Vision::RecognizedTextObservation]? {
+        get
+      }
+      public var textAlignment: Vision::DocumentObservation.Vision::Container.Vision::Text.Vision::Alignment? {
+        get
+      }
+      public var transcript: Swift::String {
+        get
+      }
+      public var boundingRegion: Vision::NormalizedRegion {
+        get
+      }
+      public func boundingRegion(for range: Swift::Range<Swift::String.Swift::Index>) -> Vision::NormalizedRegion?
+      public static func == (a: Vision::DocumentObservation.Vision::Container.Vision::Text, b: Vision::DocumentObservation.Vision::Container.Vision::Text) -> Swift::Bool
+      public func encode(to encoder: any Swift::Encoder) throws
+      public func hash(into hasher: inout Swift::Hasher)
+      public var hashValue: Swift::Int {
+        get
+      }
+2735-      }
+2736-      public init(from decoder: any Swift::Decoder) throws
+2737-    }
+2738:    public struct DataDetectorMatch : Vision::BoundingRegionProviding, Swift::Sendable, Swift::Equatable, Swift::Hashable, Swift::Codable {
+2739-      public var match: DataDetection::DataDetector.DataDetection::Match {
+2740-        get
+2741-      }
+2742-      public var boundingRegion: Vision::NormalizedRegion {
+2743-        get
+2744-      }
+2745-      public static func == (a: Vision::DocumentObservation.Vision::Container.Vision::DataDetectorMatch, b: Vision::DocumentObservation.Vision::Container.Vision::DataDetectorMatch) -> Swift::Bool
+2746-      public func encode(to encoder: any Swift::Encoder) throws
+2747-      public func hash(into hasher: inout Swift::Hasher)
+2748-      public var hashValue: Swift::Int {
+2749-        get
+2750-      }
+// ---- ScreenCaptureKit/SCScreenshotManager.h 125-190
+ */
+@property (nonatomic, strong, nullable) CGImageRef hdrImage __attribute__((NSObject));
+
+/*!
+ @abstract SCScreenshotOutput property to specify the location where the image was saved.  If a fileURL in the screenshot configuration was not specified, then the fileURL will be nil
+ */
+@property (nullable, nonatomic, assign) NSURL *fileURL;
+@end
+
+API_AVAILABLE(macos(14.0), macCatalyst(18.2)) API_UNAVAILABLE(ios, visionos, tvos)
+@interface SCScreenshotManager : NSObject
+- (instancetype)init NS_UNAVAILABLE;
+/*!
+ @abstract captureSampleBufferWithFilter:configuration:completionHandler:
+ @param contentFilter is the filter containing the content to take a screenshot of
+ @param config is the stream configuration containing information on how to format the screenshot
+ @param completionHandler is the handler that will deliver the screenshot to the user
+ @discussion this method takes a screenshot using the filter and configuration passed in and returns it as a CMSampleBuffer
+*/
++ (void)captureSampleBufferWithFilter:(SCContentFilter *)contentFilter configuration:(SCStreamConfiguration *)config completionHandler:(nullable void (^)(CMSampleBufferRef _Nullable sampleBuffer, NSError *_Nullable error))completionHandler NS_SWIFT_NAME(captur
+
+/*!
+ @abstract captureImageWithFilter:configuration:completionHandler:
+ @param contentFilter is the filter containing the content to take a screenshot of
+ @param config is the stream configuration containing information on how to format the screenshot
+ @param completionHandler is the handler that will deliver the screenshot to the user
+ @discussion this method takes a screenshot using the filter and configuration passed in and returns it as a CGImage in BGRA format if captureDynamicRange is SCCaptureDynamicRangeSDR, in RGhA format if captureDynamicRange is SCCaptureDynamicRangeHDRLocalDispla
+*/
++ (void)captureImageWithFilter:(SCContentFilter *)contentFilter configuration:(SCStreamConfiguration *)config completionHandler:(nullable void (^)(CGImageRef _Nullable sampleBuffer, NSError *_Nullable error))completionHandler NS_SWIFT_NAME(captureImage(content
+
+/*!
+ @abstract captureImageInRect:completionHandler:
+ @param rect the rect for the region in points on the screen space for the screen shot, this is display agnostic and supports multiple displays
+ @param completionHandler is the handler that will deliver the screenshot to the client
+ @discussion this method returns an image containing the contents of the rectangle in points, specified in display space
+*/
++ (void)captureImageInRect:(CGRect)rect completionHandler:(nullable void (^)(CGImageRef _Nullable image, NSError *_Nullable error))completionHandler NS_SWIFT_NAME(captureImage(in:completionHandler:)) API_AVAILABLE(macos(15.2), macCatalyst(18.2)) API_UNAVAILABL
+
+/*!
+ @abstract captureScreenshotWithFilter:configuration:completionHandler:
+ @param contentFilter is the filter containing the content to take a screenshot of
+ @param config is the screenshot configuration containing information on how to format the screenshot
+ @param completionHandler is the handler that will deliver the SCScreenshotOutput object to the client
+ @discussion this method returns an SCScreenshotOutput object containing CGImages of the screenshot requested by the client
+*/
++ (void)captureScreenshotWithFilter:(SCContentFilter *)contentFilter configuration:(SCScreenshotConfiguration *)config completionHandler:(nullable void (^)(SCScreenshotOutput *_Nullable output, NSError *_Nullable error))completionHandler NS_SWIFT_NAME(captureS
+
+/*!
+ @abstract captureScreenshotWithRect:configuration:completionHandler:
+ @param rect the rect for the region in points on the screen space for the screen shot, this is display agnostic and supports multiple displays
+ @param config is the screenshot configuration containing information on how to format the screenshot
+ @param completionHandler is the handler that will deliver the SCScreenshotOutput object to the client
+ @discussion this method returns an SCScreenshotOutput object containing CGImages of the screenshot requested by the client
+*/
++ (void)captureScreenshotWithRect:(CGRect)rect configuration:(SCScreenshotConfiguration *)config completionHandler:(nullable void (^)(SCScreenshotOutput *_Nullable output, NSError *_Nullable error))completionHandler NS_SWIFT_NAME(captureScreenshot(rect:configu
+@end
+
+NS_ASSUME_NONNULL_END
+// availability lines, Vision.swiftinterface MacOSX27.2.sdk
+}
+@available(macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0, *)
+public struct RecognizeTextRequest : Vision::ImageProcessingRequest {
+  public static func == (lhs: Vision::VisionResult, rhs: Vision::VisionResult) -> Swift::Bool
+}
+@available(macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0, *)
+public struct RecognizeDocumentsRequest : Vision::ImageProcessingRequest {
+// VNRecognizeTextRequest.h
+30:API_AVAILABLE(macos(10.15), ios(13.0), tvos(13.0))
+47:- (nullable NSArray<NSString *> *)supportedRecognitionLanguagesAndReturnError:(NSError**)error API_AVAILABLE(macos(12.0), ios(15.0), tvos(15.0));
+74:@property (readwrite, nonatomic, assign) BOOL automaticallyDetectsLanguage API_AVAILABLE(macos(13.0), ios(16.0), tvos(16.0));

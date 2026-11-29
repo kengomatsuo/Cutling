@@ -1,0 +1,2 @@
+Source: https://developer.apple.com/forums/thread/683860 , read in Claude in Chrome 2026-11-29. "Is there an entitlement for screen capture on macOS?" Jun 2021.
+Apple DTS (Quinn): the Screen Recording permission dialog is triggered by use; call CGRequestScreenCaptureAccess to trigger it earlier and CGPreflightScreenCaptureAccess to detect whether it was granted; "we recommend that you update your code to use ScreenCaptureKit". There is no entitlement to add: it is a runtime TCC permission.

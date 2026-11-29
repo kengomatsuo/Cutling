@@ -1,0 +1,11 @@
+# ax-text-dump on Google Chrome (local test page). Step 1: dump straight after opening: web content absent (45 nodes, 1 text node = the address bar). Step 2: set AXEnhancedUserInterface / AXManualAccessibility on the app element (calls returned -25208 / -25205 but Chromium acted on them), wait 3 s, dump again.
+## after setting, +3 s
+nodes=58 textNodes=7 chars=800 elapsed=0.01s
+roles: AXGroup=24 AXButton=12 AXPopUpButton=6 AXStaticText=5 AXRadioButton=3 AXTextField=2 AXWindow=1 AXScrollArea=1
+---- text ----
+Cutling probe page
+Budi Santoso
+Today 10:14
+Hi Bu Sari, this is Budi Santoso from PT Maju Jaya. Order #INV-2026-0042 (JNE tracking 0012345678901) shipped to Jl. Jenderal Sudirman No. 12, Senayan, Jakarta 10270. Call me on +62 812-3456-7890 or write to budi.santoso@example.co.id. Payment of Rp 1.500.000 is due 3 Dec 2026, delivery next Friday at 3pm.
+Selamat pagi Pak Andi, pesanan nomor PO-77821 atas nama Rina Kusuma akan dikirim ke Jl. Melati 5 RT 03/RW 04, Bandung 40115. Hubungi 0812-9988-7766 atau rina.k@example.com. Jatuh tempo 5 Desember 2026, besok jam 3 sore.
+田中健二様、ご注文番号 A-20481 を 東京都港区赤坂1-2-3 に発送しました。電話 03-1234-5678、メール kenji@example.jp、12月3日15時までにご連絡ください。

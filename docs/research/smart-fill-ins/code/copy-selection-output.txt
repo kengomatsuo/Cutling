@@ -1,0 +1,4 @@
+pasteboard accessBehavior: 2 (0 default, 1 ask, 2 alwaysAllow, 3 alwaysDeny)
+A  AX selected text (8.2 ms, error 0): Hi Bu Sari, this is Budi Santoso from PT Maju Jaya. Order #I... [120 chars]
+B  simulated cmd-C (149.5 ms, changeCount moved: true): Hi Bu Sari, this is Budi Santoso from PT Maju Jaya. Order #I... [120 chars]
+clipboard restored: 1 item(s)

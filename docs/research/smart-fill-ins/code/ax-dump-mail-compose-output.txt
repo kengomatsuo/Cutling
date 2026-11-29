@@ -1,0 +1,12 @@
+# ax-text-dump on a Mail compose window opened by mailto: with the English test message as body, to sari@example.com (nothing sent)
+nodes=48 textNodes=8 chars=355 elapsed=0.02s
+roles: AXButton=11 AXCheckBox=7 AXGroup=6 AXStaticText=5 AXMenuButton=5 AXPopUpButton=4 AXTextField=4 AXToolbar=1
+---- text ----
+Hi Bu Sari, this is Budi Santoso from PT Maju Jaya. Order #INV-2026-0042 (JNE tracking 0012345678901) shipped to Jl. Jenderal Sudirman No. 12, Senayan, Jakarta 10270. Call me on +62 812-3456-7890 or write to budi.santoso@example.co.id. Payment of Rp 1.500.000 is due 3 Dec 2026, delivery next Friday at 3pm.
+To:
+￼
+sari@example.com
+Cc:
+Subject:
+probe
+From:

@@ -105,3 +105,26 @@ CutlingDirect/Info.plist:9:	<key>SUFeedURL</key>
 CutlingDirect/Info.plist:14:	     Settings. This also suppresses Sparkle's own second-launch permission
 # usage-description keys in Cutling/Info.plist (none means the app asks for no Contacts, Calendar or Location today):
 0
+
+# Added for the all-apps research (2026-11-29)
+CutlingShare/Info.plist:9:			<key>NSExtensionActivationRule</key>
+CutlingShare/Info.plist:11:				<key>NSExtensionActivationSupportsText</key>
+CutlingShare/Info.plist:13:				<key>NSExtensionActivationSupportsImageWithMaxCount</key>
+CutlingShare/Info.plist:15:				<key>NSExtensionActivationSupportsWebURLWithMaxCount</key>
+CutlingShare/Info.plist:19:		<key>NSExtensionPointIdentifier</key>
+CutlingShare/Info.plist:20:		<string>com.apple.share-services</string>
+CutlingAction/Info.plist:9:			<key>NSExtensionActivationRule</key>
+CutlingAction/Info.plist:11:				<key>NSExtensionActivationSupportsText</key>
+CutlingAction/Info.plist:13:				<key>NSExtensionActivationSupportsImageWithMaxCount</key>
+CutlingAction/Info.plist:15:				<key>NSExtensionActivationSupportsWebURLWithMaxCount</key>
+CutlingAction/Info.plist:19:		<key>NSExtensionPointIdentifier</key>
+CutlingAction/Info.plist:20:		<string>com.apple.ui-services</string>
+Cutling/SaveTextToCutlingIntent.swift:15:struct SaveTextToCutlingIntent: AppIntent {
+Cutling/SaveTextToCutlingIntent.swift:19:    @Parameter(title: "Text", inputOptions: String.IntentInputOptions(multiline: true))
+Cutling/SaveTextToCutlingIntent.swift:20:    var text: String
+Cutling/GetCutlingTextIntent.swift:16:struct GetCutlingTextIntent: AppIntent {
+Cutling/GetCutlingTextIntent.swift:20:    @Parameter(title: "Cutling")
+Cutling/AddFromClipboardIntent.swift:16:struct AddFromClipboardIntent: AppIntent {
+Cutling/Mac/PasteboardMonitor.swift:2://  PasteboardMonitor.swift
+Cutling/Mac/PasteboardMonitor.swift:15:final class PasteboardMonitor {
+Cutling/Mac/PasteboardMonitor.swift:17:    private let pasteboard = NSPasteboard.general
