@@ -2,7 +2,7 @@
 // engineering review (../engineering-review.md) and the three user tests (../user-tests). Each picture sets the first
 // version (Before) beside the redesign (After). Words come from spec.json: `strings` for After, `stringsV1` for Before.
 (function () {
-  const S = window.SPEC, D = S.seed, L = S.strings, P = window.PRODUCT, V = window.V1, { macScene, macPanel, macSettings, lineCatalogue, sysStage, phone } = window.SCENE;
+  const S = window.SPEC, D = S.seed, L = { ...S.strings, ...S.stringsV2 }, P = window.PRODUCT, V = window.V1, { macScene, macPanel, macSettings, lineCatalogue, sysStage, phone } = window.SCENE;
   const fill = P.fill, q = V.q, recent = V.recent;
   const BEFORE = ["old", "Before · first version"], after = (t) => ["new", t ? `After · ${t}` : "After"];
   const m = D.mail, c = D.chat, b = (t) => `<b>${t}</b>`;
@@ -53,7 +53,20 @@
   const sheetText = () => P.fillSheet({ line: L.sheetLine, found: V.found(m.first, m.order), listTitle: "Cutlings", list: list(m.first, m.order), offer: { t: L.sheetOffer, on: false, note: L.sheetOfferNote } });
   const sheetShot = () => P.fillSheet({ line: L.sheetLine, shot: true, found: V.found(c.name, c.order, "Dec 4, 2026"), listTitle: "Cutlings", list: [{ cutling: "shipped", values: { Name: c.first, "Order number": c.order }, full: true }, { cutling: "move", values: { Name: c.first, "Delivery date": "Dec 4, 2026" }, full: true }], offer: { t: L.sheetOffer, on: true, note: L.sheetOfferNote }, extra: L.sheetPhotos });
 
-  window.FLOWS.push(
+  const catalogue = [
+    { cap: line.text, when: "Text the app shared was read (direct download). One sure value per blank is filled." },
+    { cap: line.picture, when: "A picture of the window was read. Values are listed, never filled." },
+    { cap: line.nothing, when: "Read; nothing of a kind the blanks want." },
+    { cap: line.never, when: "The app is on the Never Read list, or a password field had the cursor. Nothing was read." },
+    { cap: line.off, when: "Only in the fill-in where Not Now was pressed." },
+    { cap: line.access, when: "Switch on; Accessibility never granted, denied, or revoked." },
+    { cap: line.recording, when: "Picture switch on; Screen Recording denied or revoked, and the app in front shares no text." },
+    { cap: line.reopen, when: "Screen Recording turned on; macOS has not reopened Cutling yet." },
+    { cap: line.warming, when: "First picture read after turning it on. The fill-in works meanwhile." },
+    { cap: line.reading, when: "A picture is being read (about a second), or Chrome’s first read (about three)." },
+    { when: "The feature is off, or no blank has a known kind. Exactly today’s fill-in." },
+  ];
+  const mine = [
     { id: "v2-01-mac-first-question", title: "Mac, direct download · The first fill-in asks, in words that are true",
       note: "Where and when it asks has not changed: inside the first fill-in that has a blank Cutling could fill, never at launch. The words have. They now say when it reads (when a fill-in opens), where (on this Mac, in bold), what happens to what was read, and where the off switch is.",
       tiles: [
@@ -105,19 +118,7 @@
       note: "One line, always in the same place and the same height, is where Cutling says what it read, why it read nothing, or what is missing. No bars, no alerts, nothing outside a fill-in that could use it.",
       tiles: [
         { badge: BEFORE, say: "Four states: read, nothing found, never read, off. A denied or revoked permission had the bar, or silence.", stage: () => macPanel({ ...base, cap: { icon: "text.viewfinder", quiet: true, html: fill(V.L.nothingFound, b(D.notes.app)) } }) },
-        { badge: after("all eleven"), say: "Each state and when it shows. A link at the end of the line does the one thing that fixes it.", stage: () => lineCatalogue([
-          { cap: line.text, when: "Text the app shared was read (direct download). One sure value per blank is filled." },
-          { cap: line.picture, when: "A picture of the window was read. Values are listed, never filled." },
-          { cap: line.nothing, when: "Read; nothing of a kind the blanks want." },
-          { cap: line.never, when: "The app is on the Never Read list, or a password field had the cursor. Nothing was read." },
-          { cap: line.off, when: "Only in the fill-in where Not Now was pressed." },
-          { cap: line.access, when: "Switch on; Accessibility never granted, denied, or revoked." },
-          { cap: line.recording, when: "Picture switch on; Screen Recording denied or revoked, and the app in front shares no text." },
-          { cap: line.reopen, when: "Screen Recording turned on; macOS has not reopened Cutling yet." },
-          { cap: line.warming, when: "First picture read after turning it on. The fill-in works meanwhile." },
-          { cap: line.reading, when: "A picture is being read (about a second), or Chrome’s first read (about three)." },
-          { when: "The feature is off, or no blank has a known kind. Exactly today’s fill-in." },
-        ]) },
+        { badge: after("all eleven"), say: "Each state and when it shows. A link at the end of the line does the one thing that fixes it.", stage: () => lineCatalogue(catalogue) },
         { badge: after("revoked later"), say: "Accessibility switched off in System Settings while Cutling runs: the next fill-in says so in the line, until it is fixed or the switch is turned off.", stage: () => macPanel({ ...base, cap: line.access }) },
       ] },
     { id: "v2-08-mac-late-name", title: "Mac · A name that arrives late never fills the field",
@@ -157,5 +158,8 @@
         { badge: after("a screenshot"), say: "The same, with the switch on here, and the one thing Cutling cannot do for the person: the screenshot is theirs to delete.", stage: () => phone({ sheet: sheetShot(), sheetTop: 64 }) },
         { badge: after("nothing found"), say: "The line and one sentence.", stage: () => phone({ sheet: P.fillSheet({ none: true, line: L.sheetLine }), sheetTop: 500 }) },
       ] },
-  );
+  ];
+  mine.forEach((f) => { f.strings = L; });
+  window.FLOWS.push(...mine);
+  window.V2 = { L, base, question, axNext, pictureQ, srNext, storeQ, line, catalogue, direct, store, phoneV2, kbNone, sheetText, sheetShot };
 })();

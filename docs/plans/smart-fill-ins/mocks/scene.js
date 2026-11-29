@@ -176,7 +176,7 @@
     const row = el("tiles");
     let linked = false;
     for (const t of flow.tiles) {
-      const wrap = el("tile-wrap"), st = t.stage();
+      const wrap = el("tile-wrap"), st = P.using(t.strings || flow.strings, () => t.stage());
       wrap.style.width = st.style.width;
       wrap.appendChild(el("tcap", `<span class="badge ${t.badge[0]}">${esc(t.badge[1])}</span><span class="say">${esc(t.say)}</span>`));
       wrap.appendChild(st);
