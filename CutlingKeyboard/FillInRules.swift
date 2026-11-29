@@ -238,12 +238,13 @@ enum FillInValues {
         let kind = field.valueKind
         let fromCopied = looked.filter { $0.kind == kind }.map(\.value)
         let fromShared = shared.filter { $0.kind == kind }.map(\.value)
+        let fromScreen = Set(shared.filter { $0.kind == kind && $0.picture == true }.map(\.value))
         var texts: [String] = []
         for text in [current].compactMap({ $0 }) + fromCopied + fromShared + clock.map(\.value) + field.options + FillInMemory.recent(for: field) where !texts.contains(text) {
             texts.append(text)
         }
         return texts.prefix(room).map { text in
-            let mark = fromCopied.contains(text) ? "doc.on.clipboard" : fromShared.contains(text) ? "square.and.arrow.up" : clock.contains { $0.value == text } ? "calendar" : nil
+            let mark = fromCopied.contains(text) ? "doc.on.clipboard" : fromScreen.contains(text) ? "viewfinder" : fromShared.contains(text) ? "square.and.arrow.up" : clock.contains { $0.value == text } ? "calendar" : nil
             return FillInValueChoice(text: text, chosen: text == current, mark: mark)
         }
     }
