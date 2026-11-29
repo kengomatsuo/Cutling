@@ -21,8 +21,6 @@ struct WindowRead: Sendable {
     var recipients: [String] = []
     var selection: String?
     var text = ""
-    /// Chromium and Electron apps build their tree only after being asked, and the first read may be thin.
-    var askedForTree = false
 }
 
 enum FrontWindowReader {
@@ -49,6 +47,10 @@ enum FrontWindowReader {
     }
 
     /// Chromium, and apps built on Electron, expose a window's contents only when told to (AXManualAccessibility).
+    static func buildsTreeOnRequest(pid: pid_t) -> Bool {
+        NSRunningApplication(processIdentifier: pid).map(buildsTreeOnRequest) ?? false
+    }
+
     private static func buildsTreeOnRequest(_ app: NSRunningApplication) -> Bool {
         if ["com.google.Chrome", "com.microsoft.edgemac", "com.brave.Browser", "company.thebrowser.Browser"].contains(app.bundleIdentifier ?? "") { return true }
         guard let url = app.bundleURL else { return false }
@@ -75,7 +77,7 @@ enum FrontWindowReader {
         AXUIElementSetMessagingTimeout(root, Float(deadline))
         var out = WindowRead()
         if let app = NSRunningApplication(processIdentifier: target.pid), buildsTreeOnRequest(app) {
-            out.askedForTree = AXUIElementSetAttributeValue(root, "AXManualAccessibility" as CFString, kCFBooleanTrue) == .success
+            _ = AXUIElementSetAttributeValue(root, "AXManualAccessibility" as CFString, kCFBooleanTrue)
         }
         if let focused = attribute(root, kAXFocusedUIElementAttribute) {
             let element = focused as! AXUIElement

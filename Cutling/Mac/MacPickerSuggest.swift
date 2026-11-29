@@ -576,9 +576,20 @@ extension MacPickerModel {
     func readFront(_ target: FrontTarget) {
         guard AXIsProcessTrusted() else { update { $0.line = .needsAccessibility }; return }
         guard let id = fill?.cutling.id else { return }
+        // Chrome and apps built like Slack build their accessibility tree only once asked: the first read can take about 3 s, so the line
+        // says Reading and the rows arrive late, as rows.
+        let slow = FrontWindowReader.buildsTreeOnRequest(pid: target.pid)
+        if slow { update { $0.line = .reading(app: target.name) } }
         Task { @MainActor in
-            let read = await Task.detached(priority: .userInitiated) { FrontWindowReader.read(target) }.value
-            guard fill?.cutling.id == id, let read else { return }
+            var read = await Task.detached(priority: .userInitiated) { FrontWindowReader.read(target) }.value
+            var tries = 0
+            while slow, let r = read, r.text.isEmpty, r.recipients.isEmpty, r.selection == nil, tries < 6, fill?.cutling.id == id {
+                try? await Task.sleep(for: .milliseconds(500))
+                read = await Task.detached(priority: .userInitiated) { FrontWindowReader.read(target) }.value
+                tries += 1
+            }
+            guard fill?.cutling.id == id else { return }
+            guard let read else { if slow { update { $0.line = nil } }; return }
             var candidates: [FillInCandidate] = []
             let glyph = FrontWindowReader.glyph(target.bundleID)
             let own = FillInFinder.own(fromCutlingTexts: CutlingStore.shared.cutlings.filter { $0.kind == .text && $0.plainValue.count < 200 }.map(\.plainValue))
@@ -593,7 +604,6 @@ extension MacPickerModel {
             candidates += await FillInFinder.find(in: read.text, route: .text, own: own).map { var c = $0; c.glyph = glyph; return c }
             // An app that shared no text at all is read from a picture, if the person allows it.
             if read.text.isEmpty, read.recipients.isEmpty, read.selection == nil {
-                if read.askedForTree { try? await Task.sleep(for: .seconds(1.5)) }
                 beginPictureReading(target, afterNoText: true)
                 return
             }
