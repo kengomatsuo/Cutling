@@ -674,6 +674,25 @@ extension CutlingStore {
                   let index = historyCutlings.firstIndex(where: { $0.value == seed.text }) else { continue }
             historyCutlings[index].createdDate = time
         }
+        // Walker's clone only: an unnamed reply (editor) and blanks labelled in German / Spanish (ASG121 items 2 and 4).
+        let argv = ProcessInfo.processInfo.arguments
+        if argv.contains("-WALK_REPLY") {
+            cutlings.insert(Cutling(name: "", value: "Hi Sari, thanks for your message. I\u{2019}ve checked order A-20481: it left our warehouse on Nov 29 and should reach you within three days.", icon: "document", sortOrder: 0), at: 0)
+            save()
+        }
+        if argv.contains("-WALK_DE") {
+            cutlings.insert(Cutling(name: "Lieferung", value: "Ihre Bestellung kommt am {\u{2060}Lieferdatum} an.", icon: "shippingbox", sortOrder: 0), at: 0); save()
+        }
+        if argv.contains("-WALK_ES") {
+            cutlings.insert(Cutling(name: "Entrega", value: "Su pedido llega el {\u{2060}Fecha del pedido}.", icon: "box.truck", sortOrder: 0), at: 0); save()
+        }
+        // Walker's clone only: a customer's message copied just now (ASG121 item 3).
+        if ProcessInfo.processInfo.arguments.contains("-WALK_COPIED") {
+            cutlings.insert(Cutling(name: "Order shipped", value: "Hi {\u{2060}Name}, thanks for your message. I\u{2019}ve checked order {\u{2060}Order number}: it left our warehouse today and should reach you within three days.", icon: "shippingbox.fill", sortOrder: 0, color: "blue"), at: 0)
+            for index in cutlings.indices { cutlings[index].sortOrder = index }
+            save()
+            appendHistoryText("Hi, I ordered a rice cooker and it still hasn't arrived. The order number is A-20481.")
+        }
     }
     #endif
 }
