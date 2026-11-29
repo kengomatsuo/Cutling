@@ -558,7 +558,7 @@ enum CutlingPasteboard {
 
     /// Copies a text cutling; Rich adds RTF and HTML flavours unless plain is forced.
     @MainActor
-    static func copy(_ cutling: Cutling, plainOnly: Bool = false) {
+    static func copy(_ cutling: Cutling, plainOnly: Bool = false, transient: Bool = false) {
         let plain = cutling.plainValue
         let rich = cutling.textFormat == .rich && !plainOnly && !alwaysPastesPlain
         #if canImport(UIKit)
@@ -573,16 +573,20 @@ enum CutlingPasteboard {
             UIPasteboard.general.string = plain
         }
         #elseif canImport(AppKit)
-        let pasteboard = NSPasteboard.general
-        pasteboard.clearContents()
+        let pasteboard = NSPasteboard.cutlingTarget
+        // A text holding a value read from another app stays on this Mac (no Universal Clipboard) and is marked
+        // transient, so clipboard managers, and Cutling's own History, skip it.
+        if transient { pasteboard.prepareForNewContents(with: .currentHostOnly) } else { pasteboard.clearContents() }
         if rich {
             let item = NSPasteboardItem()
             if let rtf = RichText.rtfData(cutling.value) { item.setData(rtf, forType: .rtf) }
             item.setString(RichText.html(cutling.value), forType: .html)
             item.setString(plain, forType: .string)
+            if transient { item.setData(Data(), forType: NSPasteboard.PasteboardType("org.nspasteboard.TransientType")) }
             pasteboard.writeObjects([item])
         } else {
             pasteboard.setString(plain, forType: .string)
+            if transient { pasteboard.setData(Data(), forType: NSPasteboard.PasteboardType("org.nspasteboard.TransientType")) }
         }
         #endif
     }
@@ -714,6 +718,21 @@ extension RichText {
             }
         }
         return text
+    }
+}
+#endif
+
+#if canImport(AppKit) && os(macOS)
+import AppKit
+
+extension NSPasteboard {
+    /// The pasteboard a pick is written to: the general one, except in a Mac snapshot run, whose picks land on a private
+    /// pasteboard so a capture or film take never replaces what the owner has copied.
+    static var cutlingTarget: NSPasteboard {
+        #if DEBUG
+        if CutlingStore.isMacSnapshotMode { return NSPasteboard(name: NSPasteboard.Name("com.matsuokengo.Cutling.snapshot")) }
+        #endif
+        return .general
     }
 }
 #endif

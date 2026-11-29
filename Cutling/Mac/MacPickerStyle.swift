@@ -33,6 +33,18 @@ enum MacPickerStyle {
         static let pillRadius: CGFloat = 6, pillPadX: CGFloat = 5, titleH: CGFloat = 28, titleTile: CGFloat = 20
         static let titleFont: CGFloat = 12.5, actionH: CGFloat = 30, actionFont: CGFloat = 13, actionPadX: CGFloat = 14, titlePadX: CGFloat = 6
     }
+    /// `tokens.sug`, `tokens.cap` and `tokens.hint` of docs/plans/smart-fill-ins/mocks/spec.json.
+    enum Sug {
+        static let h: CGFloat = 44, glyph: CGFloat = 24, glyphIcon: CGFloat = 12, title: CGFloat = 13, titleLine: CGFloat = 16
+        static let sub: CGFloat = 11.5, subLine: CGFloat = 14, lineGap: CGFloat = 1, gap: CGFloat = 10, padX: CGFloat = 8, radius: CGFloat = 12
+    }
+    enum Cap { static let h: CGFloat = 26, font: CGFloat = 11.5, icon: CGFloat = 12, gap: CGFloat = 6, padX: CGFloat = 16, top: CGFloat = 4 }
+    enum Offer {
+        static let radius: CGFloat = 14, pad: CGFloat = 14, icon: CGFloat = 30, iconGlyph: CGFloat = 15, iconRadius: CGFloat = 9
+        static let title: CGFloat = 14, body: CGFloat = 13, bodyLine: CGFloat = 18, foot: CGFloat = 11.5, gap: CGFloat = 10
+        static let button: CGFloat = 28, buttonFont: CGFloat = 12.5, buttonPadX: CGFloat = 14, buttonGap: CGFloat = 8, top: CGFloat = 8
+    }
+    enum Hint { static let gap: CGFloat = 14 }
     enum Peek {
         static let w: CGFloat = 300, radius: CGFloat = 18, pad: CGFloat = 12, imageRadius: CGFloat = 10, font: CGFloat = 12.5
         static let line: CGFloat = 18, meta: CGFloat = 11, button: CGFloat = 26, gap: CGFloat = 8

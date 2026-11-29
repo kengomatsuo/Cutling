@@ -66,6 +66,12 @@ struct MacPickerFillInBar: View {
         .frame(height: Style.Search.h)
     }
 
+    /// A value Cutling filled sits in the field selected, so typing replaces it.
+    private func selectSuggested() {
+        guard session.suggested.contains(session.field.key) else { return }
+        (NSApp.keyWindow?.firstResponder as? NSTextView)?.selectAll(nil)
+    }
+
     @Namespace private var glassNamespace
 
     var body: some View {
@@ -88,8 +94,8 @@ struct MacPickerFillInBar: View {
         .padding(.horizontal, Style.Panel.pad)
         .padding(.top, Style.Panel.pad)
         // The field keeps focus for the whole form, and again on each blank.
-        .onAppear { DispatchQueue.main.async { focused = true } }
-        .onChange(of: session.step) { _, _ in focused = true }
+        .onAppear { DispatchQueue.main.async { focused = true; selectSuggested() } }
+        .onChange(of: session.step) { _, _ in focused = true; DispatchQueue.main.async { selectSuggested() } }
     }
 }
 
@@ -103,7 +109,16 @@ struct MacPickerFillInBody: View {
         VStack(spacing: 0) {
             title
             card
+            if let line = session.line { MacPickerFillInLine(line: line) { model.openLine($0) } }
+            #if DIRECT_BUILD
+            if let card = session.card {
+                MacPickerFillInCard(card: card, onNotNow: { model.declineFrontReading() },
+                                    onPrimary: { card == .offer ? model.acceptFrontReading() : model.continueToAccessibilityPrompt() })
+                Spacer(minLength: 0)
+            } else { choices }
+            #else
             choices
+            #endif
             Spacer(minLength: 0)
             foot
         }
@@ -206,32 +221,46 @@ struct MacPickerFillInBody: View {
     // MARK: Choices
 
     private var choices: some View {
-        let list = FillInMemory.choices(for: session.field)
+        let rows = session.suggestions[session.field.key] ?? []
+        let suggested = Set(rows.map(\.value))
+        let list = FillInMemory.choices(for: session.field).filter { !suggested.contains($0) }
         let options = session.field.options
-        return ScrollView {
-            VStack(spacing: 0) {
-                ForEach(Array(list.enumerated()), id: \.offset) { _, value in
-                    let chosen = value == session.text
-                    Button { model.setFillText(value); model.fillAdvance() } label: {
-                        HStack(spacing: Style.Row.gap) {
-                            Image(systemName: chosen ? "checkmark" : (options.contains(value) ? "circle" : "clock.arrow.circlepath"))
-                                .font(.system(size: Style.Choice.glyph, weight: chosen ? .semibold : .regular))
-                                .foregroundStyle(chosen ? Style.Selection.secondaryInk : Style.Palette.tertiary)
-                            Text(verbatim: value).lineLimit(1)
-                            Spacer(minLength: 0)
+        return ScrollViewReader { proxy in
+            ScrollView {
+                VStack(spacing: 0) {
+                    ForEach(rows) { row in
+                        MacPickerSuggestionRow(suggestion: row, selected: row.value == session.text) {
+                            model.setFillSuggestion(row.value)
+                            model.fillAdvance()
                         }
-                        .font(.system(size: Style.Choice.font, weight: chosen ? .medium : .regular))
-                        .foregroundStyle(chosen ? Color.white : Style.Palette.label)
-                        .padding(.horizontal, Style.Choice.padX)
-                        .frame(height: Style.Choice.h)
-                        .background(chosen ? Style.Selection.fill : .clear, in: RoundedRectangle(cornerRadius: Style.Choice.radius, style: .continuous))
-                        .contentShape(Rectangle())
+                        .id(row.value)
                     }
-                    .buttonStyle(.plain)
+                    ForEach(Array(list.enumerated()), id: \.offset) { _, value in
+                        let chosen = value == session.text
+                        Button { model.setFillText(value); model.fillAdvance() } label: {
+                            HStack(spacing: Style.Row.gap) {
+                                Image(systemName: chosen ? "checkmark" : (options.contains(value) ? "circle" : "clock.arrow.circlepath"))
+                                    .font(.system(size: Style.Choice.glyph, weight: chosen ? .semibold : .regular))
+                                    .foregroundStyle(chosen ? Style.Selection.secondaryInk : Style.Palette.tertiary)
+                                Text(verbatim: value).lineLimit(1)
+                                Spacer(minLength: 0)
+                            }
+                            .font(.system(size: Style.Choice.font, weight: chosen ? .medium : .regular))
+                            .foregroundStyle(chosen ? Color.white : Style.Palette.label)
+                            .padding(.horizontal, Style.Choice.padX)
+                            .frame(height: Style.Choice.h)
+                            .background(chosen ? Style.Selection.fill : .clear, in: RoundedRectangle(cornerRadius: Style.Choice.radius, style: .continuous))
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .id(value)
+                    }
                 }
+                .padding(.horizontal, Style.List.insetX)
+                .padding(.top, Style.Scope.top)
             }
-            .padding(.horizontal, Style.List.insetX)
-            .padding(.top, Style.Scope.top)
+            // The selected row stays in view as the arrows walk a long list.
+            .onChange(of: session.text) { _, text in withAnimation(nil) { proxy.scrollTo(text) } }
         }
     }
 
@@ -253,9 +282,21 @@ struct MacPickerFillInBody: View {
             .buttonStyle(.plain)
             .padding(.leading, Style.Fill.titlePadX)
             Spacer(minLength: 0)
+            if session.isSmart, session.returnFinishes {
+                HStack(spacing: Style.Trailing.gap) {
+                    Image(systemName: "arrow.right.to.line")
+                        .font(.system(size: Style.Trailing.keycapGlyph, weight: .semibold))
+                        .frame(width: Style.Trailing.keycap, height: Style.Trailing.keycap)
+                        .background(Style.Palette.control, in: RoundedRectangle(cornerRadius: Style.Trailing.keycapRadius, style: .continuous))
+                    Text("Next Blank")
+                }
+                .font(.system(size: Style.Trailing.font))
+                .foregroundStyle(Style.Palette.secondary)
+                .padding(.trailing, Style.Hint.gap)
+            }
             Button { model.fillAdvance() } label: {
                 HStack(spacing: Style.Trailing.gap) {
-                    Text(session.isLast ? (pastes ? "Paste Filled Text" : "Copy") : "Next")
+                    Text(session.returnFinishes ? (pastes ? (session.isSmart ? "Paste" : "Paste Filled Text") : "Copy") : "Next")
                     Image(systemName: "return")
                         .font(.system(size: Style.Trailing.keycapGlyph, weight: .semibold))
                         .frame(width: Style.Trailing.keycap, height: Style.Trailing.keycap)
