@@ -43,11 +43,12 @@ final class GridDragUITests: XCTestCase {
         return app
     }
 
-    /// The visible cards, in reading order. A card is one static text labelled with its name (its icon and ••• button
-    /// carry the same identifier as buttons and images, which are left out).
+    /// The visible cards, in reading order. The tree lists a card as one button labelled with its name whose identifier starts with cutlingCard (the icon,
+    /// the ••• button and the name inside it carry the plain identifier and are small).
     @MainActor private func cards(_ app: XCUIApplication) -> [XCUIElement] {
-        app.staticTexts.matching(identifier: "cutlingCard").allElementsBoundByIndex
-            .filter { $0.frame.minY > 0 && $0.frame.minX >= 0 }
+        var seen = Set<String>()
+        return app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'cutlingCard'")).allElementsBoundByIndex
+            .filter { $0.frame.width > 120 && $0.frame.height > 100 && $0.frame.minY > 0 && $0.frame.minX >= 0 && seen.insert("\($0.frame)").inserted }
             .sorted { ($0.frame.minY.rounded(), $0.frame.minX) < ($1.frame.minY.rounded(), $1.frame.minX) }
     }
 

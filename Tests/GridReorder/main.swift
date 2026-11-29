@@ -7,18 +7,7 @@ func check(_ ok: Bool, _ what: String, line: Int = #line) {
 
 let a = UUID(), b = UUID(), c = UUID(), d = UUID(), e = UUID()
 
-// A card dragged forward takes the place of the card it enters; the ones between slide back.
-check(GridReorder.moved([a, b, c, d], moving: a, over: c) == [b, c, a, d], "forward over c")
-// Dragged backward it takes that place; the ones between slide forward.
-check(GridReorder.moved([a, b, c, d], moving: d, over: b) == [a, d, b, c], "backward over b")
-// Entering a neighbour swaps with it.
-check(GridReorder.moved([a, b, c], moving: a, over: b) == [b, a, c], "next neighbour swaps")
-// Over itself, or over a card outside the group, or an unknown moving card: nothing changes.
-check(GridReorder.moved([a, b, c], moving: b, over: b) == [a, b, c], "over itself")
-check(GridReorder.moved([a, b, c], moving: a, over: e) == [a, b, c], "over a stranger")
-check(GridReorder.moved([a, b, c], moving: e, over: a) == [a, b, c], "unknown mover")
-
-// The system's reorder reports sources and "before this card" or "at the end" once, on release.
+// A drop reports the cards that moved and "before this card" or "at the end" once, on release.
 check(GridReorder.moved([a, b, c, d], sources: [a], before: c) == [b, a, c, d], "a before c lands just before c")
 check(GridReorder.moved([a, b, c, d], sources: [d], before: b) == [a, d, b, c], "d before b")
 check(GridReorder.moved([a, b, c, d], sources: [a], before: nil) == [b, c, d, a], "end appends")
@@ -26,14 +15,6 @@ check(GridReorder.moved([a, b, c, d], sources: [a, b], before: d) == [c, a, b, d
 check(GridReorder.moved([a, b, c], sources: [b], before: b) == [a, b, c], "dropped on its own place")
 check(GridReorder.moved([a, b, c], sources: [e], before: a) == nil, "a source outside the group is refused")
 check(GridReorder.moved([a, b, c], sources: [a], before: e) == nil, "a target outside the group is refused")
-
-// A live order is shown only on the group it describes.
-struct Item: Identifiable { let id: UUID }
-let items = [a, b, c].map(Item.init)
-check(GridReorder.shown(items, by: [c, a, b]).map(\.id) == [c, a, b], "live order applies")
-check(GridReorder.shown(items, by: nil).map(\.id) == [a, b, c], "no live order")
-check(GridReorder.shown(items, by: [d, e]).map(\.id) == [a, b, c], "another group's order is ignored")
-check(GridReorder.shown(items, by: [a, b]).map(\.id) == [a, b, c], "a partial order is ignored")
 
 // Writing back: ids a..e at sortOrder 0..4, the group {a, c, e} (pinned, say) reordered to [e, a, c].
 let all: [(id: UUID, sortOrder: Int)] = [(a, 0), (b, 1), (c, 2), (d, 3), (e, 4)]
