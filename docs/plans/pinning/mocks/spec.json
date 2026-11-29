@@ -1,0 +1,761 @@
+{
+ "_about": "Every value the pinning mocks draw. Measured values name the capture they came from (3x iPhone, 2x iPad and Mac, divided down to points). build.mjs reads only this file for sizes, colours, copy and seeds.",
+ "base": {
+  "iphoneGrid": {
+   "file": "../../../../fastlane/compose/creative/v2/captures/en-US/release_room_0_grid.png",
+   "w": 1320,
+   "h": 2868,
+   "scale": 3,
+   "keepTop": 187.3,
+   "_why": "status bar, glass toolbar, large title Cutlings and 5,000 Cutlings are real; everything below is drawn"
+  },
+  "iphoneKeyboard": {
+   "file": "base/phone-keyboard.png",
+   "w": 1320,
+   "h": 2868,
+   "scale": 3,
+   "gridTop": 649.3,
+   "gridHeight": 180,
+   "_why": "real Messages capture; only the keyboard's 180 pt grid band is drawn over"
+  },
+  "iphoneMail": {
+   "file": "base/phone-suggest.png",
+   "w": 1320,
+   "h": 2868,
+   "scale": 3,
+   "gridTop": 649.3,
+   "gridHeight": 180,
+   "cover": [
+    {
+     "x": 170,
+     "y": 466,
+     "w": 100,
+     "h": 40,
+     "fill": "#FDFDFD",
+     "_what": "the test page's localhost pill (phone-suggest.png, 525-796 x 1412-1506 px)"
+    },
+    {
+     "x": 355,
+     "y": 22,
+     "w": 45,
+     "h": 22,
+     "from": "base/phone-keyboard.png",
+     "_what": "charging battery, replaced by the same spot of the Messages capture"
+    }
+   ]
+  },
+  "ipadGrid": {
+   "file": "base/pad-grid.png",
+   "w": 2064,
+   "h": 2752,
+   "scale": 2,
+   "keepTop": 157.7,
+   "bg": "#F2F2F6"
+  },
+  "macPicker": {
+   "file": "../../../../fastlane/screenshots_mac/raw/en-US/01_Picker.png",
+   "w": 720,
+   "h": 1028,
+   "scale": 2,
+   "contentTop": 64,
+   "contentBottom": 484
+  }
+ },
+ "ios": {
+  "_from": "release_room_0_grid.png and CardView.swift / CardGrid",
+  "bg": "#F2F2F7",
+  "card": {
+   "fill": "#FFFFFF",
+   "radius": 24,
+   "height": 140,
+   "padding": 16,
+   "rowHeight": 36,
+   "stack": 8
+  },
+  "grid": {
+   "padding": 16,
+   "spacing": 12,
+   "iphoneColumns": 2,
+   "ipadColumns": 5
+  },
+  "icon": {
+   "pt": 22
+  },
+  "name": {
+   "pt": 17,
+   "weight": 600,
+   "line": 22,
+   "color": "#000000",
+   "track": -0.43,
+   "y": 59.33,
+   "_y": "from the card's top; measured 801 px ink top in release_room_0_grid.png"
+  },
+  "preview": {
+   "pt": 15,
+   "line": 20,
+   "color": "#8A8A8E",
+   "track": -0.23,
+   "y": 86.67,
+   "yWithPill": 90.37,
+   "_y": "a fill-in pill makes its line taller: text sits 3.7 pt lower (measured)",
+   "_truncation": "one visible line, cut at a character with an ellipsis, as TextPreviewView draws it in a 140 pt card"
+  },
+  "more": {
+   "size": 36,
+   "fill": "#EEEEEF",
+   "glyphPt": 19.5
+  },
+  "pill": {
+   "fill": "#D9F6ED",
+   "text": "#007350",
+   "pt": 13.5,
+   "padX": 6,
+   "radius": 9,
+   "height": 18
+  },
+  "accent": "#00BC88",
+  "accentText": "#007350",
+  "search": {
+   "x": 27.3,
+   "y": 879.3,
+   "w": 385,
+   "h": 48.7,
+   "placeholder": "Search cutlings",
+   "pt": 17,
+   "glyphPt": 17,
+   "textX": 69.7,
+   "glyphCentre": 50.2,
+   "fill": "rgba(255,255,255,0.7)",
+   "blur": 2.5
+  }
+ },
+ "palette": {
+  "_from": "icon tints sampled from release_room_0_grid.png (iOS 26); the rest are iOS 26 system colours",
+  "teal": "#00C3D0",
+  "orange": "#FF8D28",
+  "purple": "#CB30E0",
+  "blue": "#0088FF",
+  "green": "#34C759",
+  "pink": "#FF2D55",
+  "red": "#FF383C",
+  "yellow": "#FFCC00",
+  "cyan": "#00C0E8",
+  "indigo": "#6155F5",
+  "brown": "#AC7F5E",
+  "mint": "#00C8B3"
+ },
+ "header": {
+  "_from": "Apple Notes iOS 26 Pinned header (notes-ios26-pinned-section.jpg): bold, about 20 pt, chevron at the right in the app tint",
+  "pt": 20,
+  "weight": 700,
+  "line": 25,
+  "track": -0.45,
+  "color": "#000000",
+  "x": 20,
+  "gapAbove": 0,
+  "gapBelow": 12,
+  "groupGap": 24,
+  "chevron": {
+   "glyphPt": 15,
+   "centreFromCardRight": 34,
+   "color": "accentText",
+   "_color": "the app's dark green (#007350, 5.3:1 on #F2F2F7); the light AccentColor is 2.2:1, under the 3:1 a control needs (Notes' own yellow measures 1.8:1)"
+  },
+  "pinnedTitle": "Pinned",
+  "restTitle": "Cutlings"
+ },
+ "shelf": {
+  "_from": "Messages pinned avatars (messages-pinned-circle-swipe-pin.jpg), capped at nine like Messages and Reminders",
+  "cap": 9,
+  "columnsIphone": 3,
+  "columnsIpad": 9,
+  "circle": 64,
+  "glyphPt": 26,
+  "tintAlpha": 0.14,
+  "nameGap": 8,
+  "namePt": 13,
+  "nameWeight": 500,
+  "nameColor": "#000000",
+  "rowHeight": 98,
+  "top": 8,
+  "gapBelow": 16
+ },
+ "mark": {
+  "_from": "original: a mark in place, no group; Maccy and Raycast put pins first in one list",
+  "glyph": "pin.fill",
+  "pt": 14,
+  "color": "#8A8A8E",
+  "gapBeforeMore": 8
+ },
+ "menu": {
+  "_from": "Apple Notes iOS 26 note menu (notes-ios26-note-menu-pin-row.jpg): 249 pt wide, top row of three, 42 pt rows",
+  "width": 250,
+  "radius": 26,
+  "fill": "rgba(249,249,249,0.97)",
+  "topRow": 74,
+  "row": 44,
+  "rowWithSub": 56,
+  "iconCentre": 34,
+  "labelX": 60,
+  "labelPt": 17,
+  "subPt": 13,
+  "topLabelPt": 13,
+  "iconPt": 17,
+  "sepInset": 22,
+  "sep": "#E2E2E4",
+  "red": "#FF383C",
+  "disabled": "#B4B4B8",
+  "preview": {
+   "width": 350,
+   "padding": 16,
+   "radius": 24,
+   "bodyPt": 17,
+   "bodyLine": 22
+  },
+  "backdropBlur": 22,
+  "backdropWash": "rgba(255,255,255,0.28)"
+ },
+ "keyboard": {
+  "_from": "KeyStyle (iPhone portrait) and phone-suggest.png: Suggestions title 12 pt semibold #7B7D81, keys from 673.3 pt",
+  "bg": "#DFE1E5",
+  "key": "#FFFFFF",
+  "radius": 10,
+  "padX": 6,
+  "spacing": 6,
+  "keyHeight": 64,
+  "keyPadding": 10,
+  "iconPt": 13,
+  "titlePt": 14,
+  "bodyPt": 12,
+  "bodyColor": "#7B7D81",
+  "sectionTitle": {
+   "pt": 12,
+   "weight": 600,
+   "color": "#7B7D81",
+   "padTop": 6,
+   "padBottom": 4,
+   "padX": 4,
+   "rowHeight": 24
+  },
+  "divider": {
+   "height": 0.5,
+   "color": "rgba(60,60,67,0.2)",
+   "inset": 8
+  },
+  "titles": {
+   "suggestions": "Suggestions",
+   "pinned": "Pinned"
+  }
+ },
+ "mac": {
+  "_from": "01_Picker.png (2x): rows 48 pt with a 1 pt divider inset 42, name 13 pt medium #272727, preview 11 pt #808080",
+  "bg": "#FFFFFF",
+  "row": 47,
+  "divider": "#E6E6E6",
+  "dividerInset": 42,
+  "padX": 12,
+  "iconBox": 22,
+  "iconPt": 14,
+  "gap": 10,
+  "namePt": 13,
+  "nameColor": "#272727",
+  "previewPt": 11,
+  "previewColor": "#808080",
+  "sectionHeader": {
+   "pt": 11,
+   "weight": 600,
+   "color": "#808080",
+   "countColor": "#B0B0B0",
+   "fill": "#F5F5F5",
+   "height": 22,
+   "_from": "MacPickerView.sectionHeader (search results), fill not measured"
+  },
+  "shortcut": {
+   "pt": 12,
+   "color": "#808080",
+   "_from": "Raycast 1...9 for pinned (R10)",
+   "_color": "3.9:1 on white, the picker's own preview grey"
+  },
+  "contextMenu": {
+   "width": 210,
+   "row": 22,
+   "pt": 13,
+   "fill": "rgba(246,246,246,0.98)",
+   "radius": 10,
+   "sep": "#DCDCDC",
+   "highlight": "#0A84FF"
+  }
+ },
+ "seed2": [
+  {
+   "name": "Order update",
+   "icon": "shippingbox.fill",
+   "color": "teal",
+   "preview": [
+    [
+     "t",
+     "Hi "
+    ],
+    [
+     "pill",
+     "Name"
+    ],
+    [
+     "t",
+     ", your order…"
+    ]
+   ],
+   "_preview": "the app breaks the line before 'ships {day +1d}', which keeps its pill, then ends the line with an ellipsis (release_room_0_grid.png)"
+  },
+  {
+   "name": "Delivery note",
+   "icon": "calendar",
+   "color": "orange",
+   "preview": [
+    [
+     "t",
+     "Delivered on…"
+    ]
+   ],
+   "_preview": "the date pill moves to the hidden second line (release_room_0_grid.png)"
+  },
+  {
+   "name": "Welcome note",
+   "icon": "textformat",
+   "color": "purple",
+   "preview": [
+    [
+     "b",
+     "Welcome to the studio! Everything for your first visit"
+    ]
+   ]
+  },
+  {
+   "name": "Home address",
+   "icon": "house.fill",
+   "color": "blue",
+   "preview": [
+    [
+     "t",
+     "14 Linden Road, Flat 3"
+    ]
+   ]
+  },
+  {
+   "name": "Account number",
+   "icon": "banknote.fill",
+   "color": "green",
+   "preview": [
+    [
+     "t",
+     "0441 2290 18"
+    ]
+   ]
+  },
+  {
+   "name": "Thank you",
+   "icon": "sparkles",
+   "color": "pink",
+   "preview": [
+    [
+     "t",
+     "Thank you so much for your order!"
+    ]
+   ]
+  },
+  {
+   "name": "Directions",
+   "icon": "map.fill",
+   "color": "green",
+   "preview": [
+    [
+     "t",
+     "Upstairs from the flower shop on the corner; ring 4 at the green door."
+    ]
+   ]
+  },
+  {
+   "name": "Booking",
+   "icon": "calendar",
+   "color": "orange",
+   "preview": [
+    [
+     "t",
+     "Your table is booked. See you then!"
+    ]
+   ]
+  },
+  {
+   "name": "Invoice",
+   "icon": "doc.text.fill",
+   "color": "blue",
+   "preview": [
+    [
+     "t",
+     "Your invoice is attached. Payment is due within 14 days."
+    ]
+   ]
+  },
+  {
+   "name": "Follow-up",
+   "icon": "bubble.left.fill",
+   "color": "purple",
+   "preview": [
+    [
+     "t",
+     "Just checking in: did everything arrive as expected?"
+    ]
+   ]
+  },
+  {
+   "name": "Wi-Fi",
+   "icon": "wifi",
+   "color": "cyan",
+   "preview": [
+    [
+     "t",
+     "Network: studio-guest"
+    ]
+   ]
+  },
+  {
+   "name": "Sign-off",
+   "icon": "hand.wave.fill",
+   "color": "yellow",
+   "preview": [
+    [
+     "t",
+     "Thanks again, and have a lovely week!"
+    ]
+   ]
+  },
+  {
+   "name": "Opening hours",
+   "icon": "clock.fill",
+   "color": "indigo",
+   "preview": [
+    [
+     "t",
+     "We're open Tuesday to Saturday, 10 to 6."
+    ]
+   ]
+  },
+  {
+   "name": "Returns",
+   "icon": "arrow.uturn.backward",
+   "color": "red",
+   "preview": [
+    [
+     "t",
+     "You can return anything within 30 days, no questions asked."
+    ]
+   ]
+  },
+  {
+   "name": "Shipping times",
+   "icon": "shippingbox.fill",
+   "color": "teal",
+   "preview": [
+    [
+     "t",
+     "Orders placed before 2 pm ship the same day."
+    ]
+   ]
+  },
+  {
+   "name": "Gift wrap",
+   "icon": "gift.fill",
+   "color": "pink",
+   "preview": [
+    [
+     "t",
+     "Yes, we gift wrap for free. Just tell us at checkout."
+    ]
+   ]
+  },
+  {
+   "name": "Size guide",
+   "icon": "ruler.fill",
+   "color": "brown",
+   "preview": [
+    [
+     "t",
+     "Our sizes run true. If you're between two, take the larger."
+    ]
+   ]
+  },
+  {
+   "name": "Out of stock",
+   "icon": "tray.fill",
+   "color": "orange",
+   "preview": [
+    [
+     "t",
+     "That one sold out, and it's back in about two weeks."
+    ]
+   ]
+  }
+ ],
+ "pinnedSets": {
+  "_about": "Which seed names are pinned in each state. Order inside a group is the grid's own order (sortOrder).",
+  "four": [
+   "Order update",
+   "Home address",
+   "Account number",
+   "Thank you"
+  ],
+  "nine": [
+   "Order update",
+   "Home address",
+   "Account number",
+   "Thank you",
+   "Wi-Fi",
+   "Sign-off",
+   "Opening hours",
+   "Returns",
+   "Booking"
+  ],
+  "ten": [
+   "Order update",
+   "Delivery note",
+   "Home address",
+   "Account number",
+   "Thank you",
+   "Booking",
+   "Invoice",
+   "Wi-Fi",
+   "Sign-off",
+   "Returns"
+  ],
+  "seed1": [
+   "Wi-Fi Password",
+   "Phone Number",
+   "Booking Ref",
+   "Meeting Link"
+  ],
+  "seed1Nine": [
+   "Home Address",
+   "Email Signature",
+   "Bank Account",
+   "Wi-Fi Password",
+   "Social Bio",
+   "Phone Number",
+   "Booking Ref",
+   "Meeting Link"
+  ],
+  "_seeds": "seed2 (2.0, 5,000 cutlings) is the iPhone grid and menu, as in release_room_0_grid.png; seed1 is the keyboard, Mac picker and iPad grid, as in their real captures, so each mock holds the same cutlings as the real screen beside it and only the pins differ"
+ },
+ "copy": {
+  "_about": "Every word the mocks add. Existing words (Copy, Share, Edit, Duplicate, Get Info, Delete) are the app's own.",
+  "pin": "Pin",
+  "unpin": "Unpin",
+  "pinnedHeader": "Pinned",
+  "restHeader": "Cutlings",
+  "shelfCount": "{n} of 9",
+  "shelfFull": "9 of 9 pinned",
+  "macPin": "Pin",
+  "macUnpin": "Unpin"
+ },
+ "macPalette": {
+  "_from": "icon tints sampled from 01_Picker.png (macOS)",
+  "blue": "#3B86F7",
+  "purple": "#BB3ED9",
+  "green": "#65C466",
+  "orange": "#F09343",
+  "pink": "#EB445A",
+  "teal": "#58C0CD",
+  "indigo": "#5F55EC",
+  "red": "#EB4C46",
+  "yellow": "#F5C400",
+  "cyan": "#4FB6E6"
+ },
+ "seed1": [
+  {
+   "name": "Home Address",
+   "icon": "house.fill",
+   "color": "blue",
+   "preview": [
+    [
+     "t",
+     "123 Main Street, Apt 4B…"
+    ]
+   ]
+  },
+  {
+   "name": "Email Signature",
+   "icon": "envelope.fill",
+   "color": "purple",
+   "preview": [
+    [
+     "t",
+     "Best regards,…"
+    ]
+   ]
+  },
+  {
+   "name": "Bank Account",
+   "icon": "banknote.fill",
+   "color": "green",
+   "preview": [
+    [
+     "t",
+     "IBAN: DE89 3704 0044 0532 0130 00"
+    ]
+   ]
+  },
+  {
+   "name": "Wi-Fi Password",
+   "icon": "wifi",
+   "color": "orange",
+   "preview": [
+    [
+     "t",
+     "c0ff33-Sh0p-2024!"
+    ]
+   ]
+  },
+  {
+   "name": "Social Bio",
+   "icon": "person.crop.circle.fill",
+   "color": "pink",
+   "preview": [
+    [
+     "t",
+     "Designer & developer. Building things that make life simpler."
+    ]
+   ]
+  },
+  {
+   "name": "Phone Number",
+   "icon": "phone.fill",
+   "color": "teal",
+   "preview": [
+    [
+     "t",
+     "+1 (555) 234-5678"
+    ]
+   ]
+  },
+  {
+   "name": "Booking Ref",
+   "icon": "airplane",
+   "color": "indigo",
+   "preview": [
+    [
+     "t",
+     "FLT-2026-XKCD42"
+    ]
+   ]
+  },
+  {
+   "name": "Meeting Link",
+   "icon": "video.fill",
+   "color": "red",
+   "preview": [
+    [
+     "t",
+     "https://meet.example.com/alex-weekly"
+    ]
+   ]
+  }
+ ],
+ "seed1Pad": [
+  "Home Address",
+  "Email Signature",
+  {
+   "name": "Office door",
+   "icon": "doc",
+   "color": "yellow",
+   "preview": [
+    [
+     "t",
+     "Code 4815, then push twice"
+    ]
+   ]
+  },
+  "Wi-Fi Password",
+  "Social Bio",
+  "Phone Number",
+  "Booking Ref",
+  "Meeting Link"
+ ],
+ "seedMailSuggest": [
+  {
+   "name": "Work Email",
+   "icon": "at",
+   "color": "cyan",
+   "preview": [
+    [
+     "t",
+     "alex@example.com"
+    ]
+   ]
+  },
+  {
+   "name": "Signature",
+   "icon": "envelope.fill",
+   "color": "purple",
+   "preview": [
+    [
+     "t",
+     "Best regards,…"
+    ]
+   ]
+  }
+ ],
+ "directions": {
+  "today": {
+   "name": "Today: no pinning",
+   "from": "Real captures of the 2.0 build. The long-press menu has no capture, so it is drawn from CardView.swift.",
+   "pros": [],
+   "cons": [
+    "The only way to bring a cutling up is Reorder, which rewrites the order of every cutling and sends all 5,000 to iCloud again."
+   ]
+  },
+  "A": {
+   "name": "A · Pinned group, like Notes",
+   "from": "Apple Notes on iOS 26 (Pinned header with a fold arrow; Pin in the menu's top row), Gboard (a Pinned section inside a keyboard)",
+   "pros": [
+    "Works the way Notes does, so there is nothing new to learn.",
+    "The keyboard adds no new part: Pinned is the Suggestions title and hairline it already draws, with another word.",
+    "No limit; the fold arrow hides a long Pinned group.",
+    "On the Mac it uses the picker's own section header."
+   ],
+   "cons": [
+    "The two headers take about 100 pt: 37 above the pins and 61 between the groups.",
+    "In an email field Suggestions come first, so pinned keys start below the fold (A · email field).",
+    "A pinned card looks like any other card once it is outside the group, as in search results."
+   ]
+  },
+  "B": {
+   "name": "B · Pinned shelf, nine slots, like Messages",
+   "from": "Messages (pinned round tiles, nine at most), Reminders (nine pinned lists), Apple Music pins, Raycast and Maccy (number keys for pins on the Mac)",
+   "pros": [
+    "Pins look unlike everything else, and all nine fit in one glance.",
+    "The limit keeps pins meaningful among 5,000 cutlings.",
+    "On the Mac, ⌘1 to ⌘9 paste a pin without searching."
+   ],
+   "cons": [
+    "A second tile shape with no preview: two cutlings with the same icon look alike.",
+    "The keyboard cannot draw the shelf (its look is frozen), so there pins are plain keys: the app and the keyboard show pins differently.",
+    "A tenth pin needs an unpin first.",
+    "The most to build: a new tile on iPhone, iPad and Mac."
+   ]
+  },
+  "C": {
+   "name": "C · Pinned first, with a pin mark",
+   "from": "Maccy and Raycast (pins first in one list); the mark alone is what Mail's flag is, so it is paired with the sort",
+   "pros": [
+    "The smallest change: a sort and one small mark on the card.",
+    "The keyboard looks exactly as it does today.",
+    "No headers, so no space is lost above the first card."
+   ],
+   "cons": [
+    "Where the pins end shows only as a small grey mark (C · 10 pinned).",
+    "No fold: 30 pins push everything else down.",
+    "The keyboard cannot carry the mark, so there pins are invisible."
+   ]
+  }
+ },
+ "recommended": "A"
+}
