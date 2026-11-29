@@ -12,6 +12,7 @@
 import Foundation
 import Combine
 import CryptoKit
+import UniformTypeIdentifiers
 
 #if os(iOS)
 import UIKit
@@ -164,7 +165,7 @@ extension CutlingStore {
 
     /// Characters across every text cutling together: the keyboard loads every value. On the iOS 27.2
     /// simulator, 500 cutlings of 10,000 characters with 500 images peaked at 58.5 MB against the keyboard's
-    /// 77 MB, with previews drawing only their first 400 characters (Cutling.previewSource).
+    /// 77 MB, with previews drawing only their first 150 characters (Cutling.preview).
     nonisolated static let maxTotalTextCharacters = 5_000_000
 
     /// Total limit across both types
@@ -268,6 +269,8 @@ class CutlingStore: ObservableObject {
     private let maxThumbnailSize: CGFloat = 200
     /// The longest side a thumbnail is decoded at before its centre square is cut: 20x the thumbnail, for panoramas and strips.
     private static let maxThumbnailLongSide: CGFloat = 4096
+    /// One thumbnail at a time, off the main thread: several huge pictures decoded together would be the memory peak.
+    private static let thumbnailQueue = DispatchQueue(label: "com.matsuokengo.Cutling.thumbnails", qos: .utility)
 
     init() {
         #if DEBUG && os(macOS)
@@ -875,18 +878,43 @@ class CutlingStore: ObservableObject {
 
     // MARK: - Image File Management
 
+    /// Stores a picture as `<id>.png` (see `storeImage`).
     @discardableResult
     func saveImageData(_ data: Data, for cutlingID: UUID) -> String? {
-        let filename = cutlingID.uuidString + ".png"
+        storeImage(data, named: cutlingID.uuidString + ".png")
+    }
+
+    /// The one way a picture reaches the Images folder (the editors, the keyboard, the Share sheet, the intents, history): the file
+    /// is written and its square thumbnail is made beside it at the same moment, off the main thread, so nothing that shows a
+    /// picture ever decodes the original. A replaced picture keeps its filename, so its old thumbnail goes first.
+    /// The keyboard (77 MB) writes the file only; the app makes its thumbnail the next time it launches (`makeMissingThumbnails`).
+    @discardableResult
+    func storeImage(_ data: Data, named filename: String) -> String? {
         let fileURL = imagesDirectory.appendingPathComponent(filename)
         do {
             try data.write(to: fileURL)
             print("✅ Saved image: \(fileURL.path) (\(data.count) bytes)")
-            return filename
         } catch {
             print("❌ Failed to save image: \(error)")
             return nil
         }
+        makeThumbnail(for: filename)
+        return filename
+    }
+
+    /// `storeImage` for a picture already in a file (a synced asset), copied rather than read into memory.
+    @discardableResult
+    func storeImage(copying source: URL, named filename: String) -> String? {
+        let fileURL = imagesDirectory.appendingPathComponent(filename)
+        do {
+            if FileManager.default.fileExists(atPath: fileURL.path) { try FileManager.default.removeItem(at: fileURL) }
+            try FileManager.default.copyItem(at: source, to: fileURL)
+        } catch {
+            print("❌ Failed to copy image: \(error)")
+            return nil
+        }
+        makeThumbnail(for: filename)
+        return filename
     }
 
     func loadImageData(named filename: String) -> Data? {
@@ -901,121 +929,115 @@ class CutlingStore: ObservableObject {
             return nil
         }
     }
-    
-    /// CRITICAL: Load downsampled thumbnail instead of full image to save memory
-    /// This can reduce memory usage by 10-50x depending on original image size
+
+    /// The thumbnail file's picture, never the original's: a card, a key or a row only reads the few kilobytes made when the
+    /// picture was stored. nil (the photo's placeholder) until the file exists.
     #if os(iOS)
     func loadThumbnail(named filename: String) -> UIImage? {
-        if let cached = thumbnailCache.object(forKey: filename as NSString) {
-            return cached
-        }
-        // A square thumbnail kept on disk beside the image: the keyboard (77 MB in all) then reads a few
-        // kilobytes per key instead of decoding the original, and the first reader to need it writes it.
-        let thumbnailURL = thumbnailFileURL(for: filename)
-        if let source = CGImageSourceCreateWithURL(thumbnailURL as CFURL, nil),
-           let cgImage = CGImageSourceCreateImageAtIndex(source, 0, [kCGImageSourceShouldCacheImmediately: true] as CFDictionary) {
-            return cache(UIImage(cgImage: cgImage), as: filename)
-        }
+        if let cached = thumbnailCache.object(forKey: filename as NSString) { return cached }
+        guard let cgImage = Self.readThumbnail(at: thumbnailFileURL(for: filename)) else { return nil }
+        let image = UIImage(cgImage: cgImage)
+        let cost = cgImage.bytesPerRow * cgImage.height
+        thumbnailCache.setObject(image, forKey: filename as NSString, cost: cost)
+        return image
+    }
+    #endif
+    #if os(macOS)
+    func loadThumbnail(named filename: String) -> NSImage? {
+        if let cached = thumbnailCache.object(forKey: filename as NSString) { return cached }
+        guard let cgImage = Self.readThumbnail(at: thumbnailFileURL(for: filename)) else { return nil }
+        let image = NSImage(cgImage: cgImage, size: NSSize(width: cgImage.width, height: cgImage.height))
+        thumbnailCache.setObject(image, forKey: filename as NSString)
+        return image
+    }
+    #endif
 
-        let fileURL = imagesDirectory.appendingPathComponent(filename)
+    nonisolated private static func readThumbnail(at url: URL) -> CGImage? {
+        guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }
+        return CGImageSourceCreateImageAtIndex(source, 0, [kCGImageSourceShouldCacheImmediately: true] as CFDictionary)
+    }
+
+    /// Makes `filename`'s thumbnail file off the main thread, replacing any old one, then lets the cards waiting for it draw it.
+    func makeThumbnail(for filename: String) {
+        let thumbnailURL = thumbnailFileURL(for: filename)
+        try? FileManager.default.removeItem(at: thumbnailURL)
+        thumbnailCache.removeObject(forKey: filename as NSString)
+        #if !KEYBOARD_EXTENSION
+        let fileURL = imagesDirectory.appendingPathComponent(filename), side = maxThumbnailSize
+        Self.thumbnailQueue.async { [weak self] in
+            let made = Self.writeThumbnail(from: fileURL, to: thumbnailURL, side: side)
+            guard made else { return }
+            Task { @MainActor in self?.objectWillChange.send() }
+        }
+        #endif
+    }
+
+    /// A list saved before previews were stored has made them in memory as it decoded; writes them once, so the keyboard reads them.
+    /// Bump `version` when `DisplayPreview`'s limits change.
+    func backfillPreviewsIfNeeded() {
+        let version = 1, key = "cutlingPreviewsStoredVersion"
+        let defaults = UserDefaults(suiteName: "group.com.matsuokengo.Cutling")
+        guard defaults?.integer(forKey: key) != version else { return }
+        save()
+        defaults?.set(version, forKey: key)
+    }
+
+    /// One background pass for the pictures stored before thumbnails were made at storing (and the keyboard's, which cannot):
+    /// every picture without a thumbnail file gets one. The app runs it at launch.
+    func makeMissingThumbnails() {
+        #if !KEYBOARD_EXTENSION
+        var filenames = Set(cutlings.compactMap(\.imageFilename)).union(historyCutlings.compactMap(\.imageFilename))
+        #if MAIN_APP
+        filenames.formUnion(recentlyDeleted.compactMap(\.cutling.imageFilename))
+        #endif
+        let missing = filenames.filter { !FileManager.default.fileExists(atPath: thumbnailFileURL(for: $0).path) }
+        guard !missing.isEmpty else { return }
+        let directory = imagesDirectory, side = maxThumbnailSize
+        let thumbnailURLs = missing.map { ($0, thumbnailFileURL(for: $0)) }
+        Self.thumbnailQueue.async { [weak self] in
+            for (filename, thumbnailURL) in thumbnailURLs {
+                _ = Self.writeThumbnail(from: directory.appendingPathComponent(filename), to: thumbnailURL, side: side)
+            }
+            Task { @MainActor in self?.objectWillChange.send() }
+        }
+        #endif
+    }
+
+    /// Writes the square thumbnail of a picture: the short side `side` points, the centre square cut, lossless. False when the
+    /// file is no picture.
+    nonisolated private static func writeThumbnail(from fileURL: URL, to thumbnailURL: URL, side targetSide: CGFloat) -> Bool {
         guard let imageSource = CGImageSourceCreateWithURL(fileURL as CFURL, nil),
               let properties = CGImageSourceCopyPropertiesAtIndex(imageSource, 0, nil) as? [CFString: Any],
               let width = properties[kCGImagePropertyPixelWidth] as? CGFloat,
               let height = properties[kCGImagePropertyPixelHeight] as? CGFloat,
               min(width, height) > 0 else {
-            return nil
+            return false
         }
-        // Downsample so the short side is maxThumbnailSize, then crop the centre square.
+        // Downsample so the short side is the thumbnail's, then crop the centre square.
         // Capped: a 1 by 20,000 strip would ask for 4,000,000 pixels on its long side.
-        let downsampleSize = min(Self.maxThumbnailLongSide, max(width, height) * maxThumbnailSize / min(width, height))
+        let downsampleSize = min(maxThumbnailLongSide, max(width, height) * targetSide / min(width, height))
         let options: [CFString: Any] = [
             kCGImageSourceCreateThumbnailFromImageAlways: true,
             kCGImageSourceCreateThumbnailWithTransform: true,
             kCGImageSourceShouldCacheImmediately: true,
             kCGImageSourceThumbnailMaxPixelSize: downsampleSize
         ]
-        guard let downsampled = CGImageSourceCreateThumbnailAtIndex(imageSource, 0, options as CFDictionary) else {
-            return nil
-        }
+        guard let downsampled = CGImageSourceCreateThumbnailAtIndex(imageSource, 0, options as CFDictionary) else { return false }
+        let side = min(downsampled.width, downsampled.height)
+        let origin = CGPoint(x: (downsampled.width - side) / 2, y: (downsampled.height - side) / 2)
         // Drawn into its own bitmap: a cropped CGImage would keep the larger downsampled one alive.
-        let side = CGFloat(min(downsampled.width, downsampled.height))
-        let format = UIGraphicsImageRendererFormat()
-        format.scale = 1
-        let thumbnail = UIGraphicsImageRenderer(size: CGSize(width: side, height: side), format: format).image { _ in
-            UIImage(cgImage: downsampled).draw(at: CGPoint(x: -(CGFloat(downsampled.width) - side) / 2,
-                                                         y: -(CGFloat(downsampled.height) - side) / 2))
-        }
-        // Lossless, so the key shows the same pixels it drew before thumbnails were kept on disk.
-        if let data = thumbnail.pngData() {
-            try? FileManager.default.createDirectory(at: thumbnailURL.deletingLastPathComponent(), withIntermediateDirectories: true)
-            try? data.write(to: thumbnailURL, options: .atomic)
-        }
-        return cache(thumbnail, as: filename)
+        guard let context = CGContext(data: nil, width: side, height: side, bitsPerComponent: 8, bytesPerRow: 0,
+                                      space: CGColorSpace(name: CGColorSpace.sRGB) ?? CGColorSpaceCreateDeviceRGB(),
+                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return false }
+        context.draw(downsampled, in: CGRect(x: -origin.x, y: -origin.y, width: CGFloat(downsampled.width), height: CGFloat(downsampled.height)))
+        guard let square = context.makeImage() else { return false }
+        let data = NSMutableData()
+        guard let destination = CGImageDestinationCreateWithData(data, UTType.png.identifier as CFString, 1, nil) else { return false }
+        CGImageDestinationAddImage(destination, square, nil)
+        guard CGImageDestinationFinalize(destination) else { return false }
+        try? FileManager.default.createDirectory(at: thumbnailURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+        return (try? (data as Data).write(to: thumbnailURL, options: .atomic)) != nil
     }
-
-    /// Caches a thumbnail at its real cost in bytes, so the cache's 10 MB limit holds.
-    private func cache(_ thumbnail: UIImage, as filename: String) -> UIImage {
-        let cost = thumbnail.cgImage.map { $0.bytesPerRow * $0.height } ?? 0
-        thumbnailCache.setObject(thumbnail, forKey: filename as NSString, cost: cost)
-        return thumbnail
-    }
-    #endif
-    #if os(macOS)
-    func loadThumbnail(named filename: String) -> NSImage? {
-        // Check cache first
-        if let cached = thumbnailCache.object(forKey: filename as NSString) {
-            return cached
-        }
-        
-        let fileURL = imagesDirectory.appendingPathComponent(filename)
-        
-        // Use ImageIO for efficient downsampling
-        guard let imageSource = CGImageSourceCreateWithURL(fileURL as CFURL, nil) else {
-            return nil
-        }
-        
-        // Get image properties to determine aspect ratio
-        guard let properties = CGImageSourceCopyPropertiesAtIndex(imageSource, 0, nil) as? [CFString: Any],
-              let width = properties[kCGImagePropertyPixelWidth] as? CGFloat,
-              let height = properties[kCGImagePropertyPixelHeight] as? CGFloat else {
-            return nil
-        }
-        
-        // Calculate size to downsample to (larger dimension to ensure we can crop a square)
-        let maxDimension = max(width, height)
-        let minDimension = min(width, height)
-        let scale = maxThumbnailSize / minDimension
-        let downsampleSize = min(Self.maxThumbnailLongSide, maxDimension * scale)
-        
-        let options: [CFString: Any] = [
-            kCGImageSourceCreateThumbnailFromImageAlways: true,
-            kCGImageSourceCreateThumbnailWithTransform: true,
-            kCGImageSourceThumbnailMaxPixelSize: downsampleSize
-        ]
-        
-        guard let cgImage = CGImageSourceCreateThumbnailAtIndex(imageSource, 0, options as CFDictionary) else {
-            return nil
-        }
-        
-        // Crop to square from center
-        let imageWidth = CGFloat(cgImage.width)
-        let imageHeight = CGFloat(cgImage.height)
-        let squareSize = min(imageWidth, imageHeight)
-        let x = (imageWidth - squareSize) / 2
-        let y = (imageHeight - squareSize) / 2
-        
-        guard let croppedCGImage = cgImage.cropping(to: CGRect(x: x, y: y, width: squareSize, height: squareSize)) else {
-            return nil
-        }
-        
-        let thumbnail = NSImage(cgImage: croppedCGImage, size: NSSize(width: squareSize, height: squareSize))
-        
-        // Cache it
-        thumbnailCache.setObject(thumbnail, forKey: filename as NSString)
-        
-        return thumbnail
-    }
-    #endif
 
     func deleteImageFile(named filename: String) {
         let fileURL = imagesDirectory.appendingPathComponent(filename)

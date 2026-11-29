@@ -284,7 +284,7 @@ final actor CloudKitSyncManager {
             for (_, result) in results {
                 if case .success(let record) = result {
                     setLastKnownRecord(record, for: record.recordID.recordName)
-                    if let c = cutling(from: record) {
+                    if let c = await cutling(from: record) {
                         remoteCutlings.append(c)
                     }
                 }
@@ -422,7 +422,7 @@ final actor CloudKitSyncManager {
         return record
     }
 
-    private func cutling(from record: CKRecord) -> Cutling? {
+    private func cutling(from record: CKRecord) async -> Cutling? {
         guard let name = record["name"] as? String,
               let value = record["value"] as? String,
               let icon = record["icon"] as? String,
@@ -450,18 +450,9 @@ final actor CloudKitSyncManager {
 
         var imageFilename: String? = nil
         if kind == .image, let asset = record["imageAsset"] as? CKAsset, let fileURL = asset.fileURL {
-            // Copy asset to local images directory
-            let filename = id.uuidString + ".png"
-            let destURL = imagesDirectory.appendingPathComponent(filename)
-            do {
-                if FileManager.default.fileExists(atPath: destURL.path) {
-                    try FileManager.default.removeItem(at: destURL)
-                }
-                try FileManager.default.copyItem(at: fileURL, to: destURL)
-                imageFilename = filename
-            } catch {
-                Self.log.error("Failed to copy image asset: \(error)")
-            }
+            // Stored like any picture: the file and its thumbnail together.
+            imageFilename = await store.storeImage(copying: fileURL, named: id.uuidString + ".png")
+            if imageFilename == nil { Self.log.error("Failed to copy image asset") }
         }
 
         return Cutling(
@@ -497,7 +488,7 @@ final actor CloudKitSyncManager {
             let record = modification.record
             let id = record.recordID.recordName
             setLastKnownRecord(record, for: id)
-            if let c = cutling(from: record) {
+            if let c = await cutling(from: record) {
                 modifiedCutlings.append((id, c))
             }
         }
@@ -689,7 +680,7 @@ extension CloudKitSyncManager: CKSyncEngineDelegate {
                     Self.log.error("No server record for conflict on \(id)")
                     continue
                 }
-                if let remoteCutling = cutling(from: serverRecord) {
+                if let remoteCutling = await cutling(from: serverRecord) {
                     let cutlings = await MainActor.run { store.cutlings }
                     if let local = cutlings.first(where: { $0.id.uuidString == id }) {
                         // Last-writer-wins: pick the one with newer lastModifiedDate
