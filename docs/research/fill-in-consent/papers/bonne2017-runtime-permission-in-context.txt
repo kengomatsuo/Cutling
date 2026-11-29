@@ -1,0 +1,1279 @@
+Exploring decision making with Android’s runtime
+   permission dialogs using in-context surveys
+    Bram Bonné, Hasselt University - tUL - imec; Sai Teja Peddinti, Igor Bilogrevic,
+                            and Nina Taft, Google Inc.
+      https://www.usenix.org/conference/soups2017/technical-sessions/presentation/bonne
+
+
+
+
+          This paper is included in the Proceedings of the
+Thirteenth Symposium on Usable Privacy and Security (SOUPS 2017).
+                        July 12–14, 2017 • Santa Clara, CA, USA
+                                   ISBN 978-1-931971-39-3
+
+
+
+
+                                               Open access to the Proceedings of the
+                                                      Thirteenth Symposium
+                                                  on Usable Privacy and Security
+                                                     is sponsored by USENIX.
+           Exploring decision making with Android’s runtime
+             permission dialogs using in-context surveys
+
+                        Bram Bonné              Sai Teja Peddinti Igor Bilogrevic Nina Taft
+                Hasselt University - tUL - imec                   Google Inc.
+                 bram.bonne@uhasselt.be         {psaiteja, ibilogrevic, ninataft}@google.com
+
+
+ABSTRACT                                                                          around these decisions may involve reasons related to pri-
+A great deal of research on the management of user data on                        vacy, such as sensitivity to sharing particular types of data,
+smartphones via permission systems has revealed significant                       trust in the developer, understanding the value added when
+levels of user discomfort, lack of understanding, and lack                        personal data is shared, and many more [18, 19, 20, 29]. In
+of attention. The majority of these studies were conducted                        order for an app to access personal data, both Android and
+on Android devices before runtime permission dialogs were                         iOS adopt a runtime permission model, which allows users
+widely deployed. In this paper we explore how users make                          to decide whether to grant a given permission request at
+decisions with runtime dialogs on smartphones with Android                        the time when it is first needed within the app. In this pa-
+6.0 or higher. We employ an experience sampling method-                           per we explore users’ rationales for decision making during
+ology in order to ask users the reasons influencing their de-                     these three parts of an app’s lifecycle, but with a focus on
+cisions immediately after they decide. We conducted a lon-                        how users decide about permissions. Importantly, we study
+gitudinal survey with 157 participants over a 6 week period.                      users’ rationales at the moment they make their decision.
+We explore the grant and denial rates of permissions, overall                     A large body of work has focused on understanding users’
+and on a per permission type basis. Overall, our participants                     attitudes, comfort and their comprehension about permis-
+accepted 84% of the permission requests. We observe dif-                          sions [2, 4, 15, 24]. However, almost all prior studies were
+ferences in the denial rates across permissions types; these                      conducted by using the permission model in which users had
+vary from 23% (for microphone) to 10% (calendar). We find                         to accept or deny all the permissions requested by an app
+that one of the main reasons for granting or denying a per-                       at installation time, without the possibility to grant per-
+mission request depends on users’ expectation on whether                          missions individually (for versions of Android before 6.0).
+or not an app should need a permission. A common rea-                             A series of notable findings by Felt et al. [15] and Kelley
+son for denying permissions is because users know they can                        et al. [24] showed that few users pay attention to install-
+change them later. Among the permissions granted, our                             time permission dialogs and even fewer understand them.
+participants said they were comfortable with 90% of those                         Furthermore, results from other studies [2, 4, 15] indicated
+decisions - indicating that for 10% of grant decisions users                      that users are often unaware of many permissions they have
+may be consenting reluctantly. Interestingly, we found that                       already granted to their apps. Subsequently, researchers
+women deny permissions twice as often as men.                                     started to advocate for a more contextualized permission
+                                                                                  model that would allow users to control permissions on a
+1.    INTRODUCTION                                                                more granular level [13, 34, 48].
+Mobile users have an immense choice when searching for an
+app to install on their devices. Two of the most popular mo-                      Android adopted the runtime permission model starting in
+bile platforms, Google’s Android and Apple’s iOS, each have                       version 6.0. There are at least two reasons why runtime
+more than a million different third-party apps that users can                     dialogs have the potential to improve decision making by
+choose from [45], not to mention the additional third-party                       providing context. The first is that they often (but not
+marketplaces. Users make a number of decisions during the                         always) clarify to the user why a permission is needed by
+lifecycle of an app on their smartphones, including deciding                      linking it to the functionality that is triggered, because per-
+to install an app, making choices about whether or not to                         missions are requested at the moment the data access is
+give an app access to personal data, and potentially unin-                        needed. The second is that developers can enrich the infor-
+stalling the app. There are many factors that could com-                          mation shown in the permission request by providing their
+mingle to bring users to a decision. Part of the thinking                         rationale1 , which can be considered as additional contextual
+                                                                                  information. While some developers take advantage of this,
+                                                                                  many still do not.
+                                                                                  Given that most prior results were obtained for the old per-
+                                                                                  mission model, it is unclear to what extent they are still
+                                                                                  applicable to the current runtime model. In this work, we
+Copyright is held by the author/owner. Permission to make digital or hard         conduct the first study, to the best of our knowledge, that
+copies of all or part of this work for personal or classroom use is granted
+without fee.                                                                      1
+Symposium on Usable Privacy and Security (SOUPS) 2017, July 12–14,                  https://developer.android.com/training/
+2017, Santa Clara, California.                                                    permissions/requesting.html#perm-request
+
+
+
+
+     USENIX Association                                                       Thirteenth Symposium on Usable Privacy and Security       195
+examines the reasons why Android users install or remove          about users’ rationales for app installs and removals, and
+an app at the time this happens, and the motivation behind        Section 6 discusses the findings about permission grant and
+granting or denying a permission right after users make their     deny decisions. We summarize and discuss our findings in
+choice. We are also able to examine users’ reasons for each       Section 7.
+permission group, thus exploring if their reasoning differs
+when deciding on location, microphone, contacts, and other        2.   RELATED WORK
+types of personal data. We capture users’ comfort level with      Existing research has explored the space of Android permis-
+their choice both at runtime as well as after the study, which    sions and privacy from two perspectives, that of users and
+allows us to compare their comfort levels with their deci-        developers.
+sions both in-context as well as after the fact. Finally, we      From the user perspective, research has shown that few peo-
+explore whether other factors, such as demographics, may          ple actually read application permission requests and even
+influence user decision making. Although there exist prior        fewer comprehend them [15, 24]. In fact, users were often
+works that studied users’ permission choices with the run-        surprised by the abilities of background applications to col-
+time model [29, 30, 31, 49], their goals were not focused on      lect data [23, 44], and they were concerned when presented
+users’ rationales.                                                with possible risks associated with permissions [14].
+In order to answer these questions, we employed an open-          To enhance the user experience, some have suggested pro-
+source Android app called “Paco” [11] (Personal Analytics         viding users with more privacy information and personal
+Companion), which is a platform for ESM (Experience Sam-          examples to improve comprehension [18, 25]. Researchers
+pling Method) studies. We extended Paco to be able to             have designed systems to identify privacy violations and to
+query users about the reasons behind the decisions they           reduce them by recommending applications based on users’
+make on their Android device related to app installs, per-        security concerns [1, 10, 16, 22, 26, 50, 51, 52]. Resource
+mission decisions, and uninstalling apps, and made these ex-      requests have been categorized into benign and dangerous
+tensions available to the broader research community. Paco        requests, so that only the dangerous ones require user ap-
+allows us to capture the rationale behind users’ actions in-      proval, thereby reducing the number of privacy/security de-
+the-moment, when it is fresh in their minds, therefore pre-       cisions a user needs to take [13]. Some studies employed
+serving as much of the actual context as possible. The 157        crowdsourcing to learn user expectations and to create pri-
+participants in our study installed Paco on their personal        vacy models [28], and others explored creating personalized
+phones and used it for a 6-week period without any inter-         assistants [30].
+action with us. We collected over a thousand permission
+decisions and the associated reasons. Our study is the first,     The research focused on developer behavior has shown that
+to the best of our knowledge, to collect such data in the wild.   many developers are not deeply knowledgeable about per-
+                                                                  missions and often misuse them [42]. Intentionally or un-
+Our main findings include the following. Many of our partic-      intentionally, they are often making mistakes [39, 40] and
+ipants, when deciding about permissions, are indeed think-        are not following the principle of least privilege [47]. To
+ing about whether or not the permission is needed for the         identify this overuse behavior, tools have been developed
+app or for a specific functionality, and whether the app          that employ natural language processing of application de-
+“should” need it. This suggests that the context provided         scriptions [36], and static and dynamic analysis of Android
+via runtime permissions appears to be helping users make          apps [3, 6, 12, 41]. Further research efforts [10, 17, 37] that
+decisions. Our participants accepted 84% of all permission        design methods to generally identify malicious applications
+requests, and among those they indicated they were comfort-       have leveraged permission overuse assessments.
+able (right after deciding) with their choice 90% of the time.
+The remaining 10% of grant decisions have a low comfort           To improve the situation, researchers have suggested reor-
+score, which suggests that a form of reluctance can occur         ganizing the permission model with better definitions and
+when granting permissions. When we asked participants at          hierarchical breakdowns [5], or adding fine-grained access
+the end of the six week period about some of their decisions,     control for better policing [9]. A recent study by Micinski et
+participants were not at all comfortable with 29% of them.        al. suggests there should be a difference between permission
+We also noticed that the permission denial rates vary across      accesses that happen in the background and those that hap-
+different permissions. For example, microphone permission         pen interactively (where the access directly corresponds to
+requests were denied almost twice as often as storage per-        a user interaction, such as when the user imports their con-
+mission requests.                                                 tacts). While the former should be granted explicitly (and
+                                                                  regularly notified to the user), the latter should be avoided
+We identify decision rationales for 4 events types (app in-       to prevent user fatigue [33]. Tools have been developed that
+stallation/removal, permission grant/denial) from Android         dynamically block runtime permission requests [38], or that
+users and rank them according to participant feedback. One        give users the ability to deny data to applications or to sub-
+of the most common reasons for denying permissions was            stitute user data with fake data [22].
+that users know they can change it later. We further break
+down the reasons for denials per permission type and find         We focus on three existing pieces of research that are clos-
+that the dominant rationale for each permission type can          est to our work. In their 2013 work on Android install-
+differ – sometimes significantly – across permission types.       time dialogs, Kelley et al. [25] examined the extent to which
+                                                                  the design and type of information displayed in the dialogs
+The remainder of the paper is organized as follows. We            helps users to choose which apps to install. Both our study
+discuss related work in Section 2, introduce our methodology      and theirs ask participants about factors (such as developer,
+in Section 3, and we detail the implementation changes to         popularity, reviews, etc.) that influence their choice of which
+the Paco app in Section 4. Section 5 presents the results         app to install. Interestingly, we find different results in terms
+
+
+
+
+    196    Thirteenth Symposium on Usable Privacy and Security                                          USENIX Association
+of the ranking of factors (as shown later in Section 5.2). We         which is part of an existing platform for ESM studies, and
+believe this may come from the different methods of test-             which can be downloaded from the Google Play store, as our
+ing, as well as the pre-Marshmallow2 (theirs) versus post-            study instrument.
+Marshmallow (ours) permission model. A key difference be-
+tween their study and ours is that they asked users to choose         In addition to the in-situ questionnaires, we ask participants
+between pairs of apps for a friend (hypothetical scenario),           to fill out an exit survey. This exit survey was used to gauge
+                                                                      participants’ privacy behaviors and technology savviness,
+whereas in our study users choose their own apps, in the
+wild, on their own devices.                                           and their awareness about permissions granted to apps on
+                                                                      their devices. It also assesses how comfortable participants
+Wijesekera et al. explored permissions in Android in two dif-         are with the permission decisions they made in the past.
+ferent studies [48, 49]. These studies explored how a contex-
+tualized permission model, based on the principle of Contex-          Similarly to Wijesekera et al. [48], we avoid priming partic-
+tual Integrity [34] and work by Felt et al. [13], could improve       ipants beforehand by publicizing the experiment as a study
+dynamic permission granting. Both these studies rely on a             on app interactions, in order to limit response bias. No men-
+                                                                      tion of privacy is made at any point during the study, except
+custom version of Android 5.1.1 (pre-Marshmallow) as the
+study instrument, that logs every sensitive API access that           in the exit survey.
+requires a permission. Their first study [48] in 2015 mea-
+sures how often and under what circumstances smartphone               3.1     Designing the Surveys
+applications access protected resources regulated by permis-          We now describe the process we followed to design our in-
+sions. They collected data on phones of 36 people about               situ and exit surveys (provided in full in Appendix A).
+permission accesses when they happened. At the end of the
+week, they interviewed people, showed them screenshots of             3.1.1    In-Situ Surveys
+when data had been collected, and asked them if they would            The in-situ surveys are surfaced when one of the following
+have liked to have prevented it (if they had been given the           four events occurs: the participant installs an app, removes
+choice). They found that participants wanted to block 1/3             an app, grants a permission to an app, or denies a permis-
+of permission accesses, citing privacy concerns over the data         sion to an app. In each of these cases, the participant is
+and lack of context about why the app needed the permis-              asked a question about his/her rationale for performing the
+sion to perform its task.                                             action. In two cases, the participant receives a second ques-
+                                                                      tion. After permission grant events, our second question
+In [49] the authors design a classifier to predict users per-         aims to assess the participant’s reluctance when allowing
+mission decisions. The prediction takes into account context          the permission, by asking to what extent they agree with
+and generates predictions not only on-first-use, but also on          the statement “I don’t mind giving <app> access to my
+subsequent uses when the context may be different. They               <permission>”. App installation events also cause a second
+postulate that users may not always elect to make the same            question to surface (after asking about rationales) that asks
+decision about a permission each time it is used. They also           about the factors - such as app rating or popularity - that
+make predictions as to when a user might change their mind,           influenced their decision to install the app.
+so that they do not ask on each use, but only on key ones
+where a user’s decision may change (e.g. because of a dif-            To capture the participant’s decision rationales, we designed
+ferent context). They used their predictor in a user study            multiple-choice questions with the option to select multiple
+with 131 people and showed that they can do a far more ac-            reasons, and with an additional “Other” choice allowing a
+curate job of capturing user preferences this way than with           free-form response. To ensure we have an exhaustive list
+the ask-on-first-use model. (“Ask-on-first-use” corresponds           of possible reasons, we first performed a short pre-study
+to runtime dialogs in versions of Android 6.0 or higher.) This        through the Google Surveys platform (GS), formerly known
+work is very different from ours in that we do not build pre-         as Google Consumer Surveys (GCS). For each of the in-
+dictive models, and we are focused on understanding user ra-          situ questions, we ask a random sample of 1000 participants
+tionales for decision making in the “ask-on-first-use” model.         about their reasons for performing a recent action. For in-
+Our study also differs from all of these previous works in that       stance, we asked “The last time you <did X>, what were
+we capture data “in the wild”, meaning our participants used          your reasons for <doing X>?”. We coded the different re-
+their own phones, their own choice of apps and interacted             sponses as follows. Initially two coders each coded half the
+with their apps whenever they normally would.                         responses and then cross-checked their responses. With over
+                                                                      90% overlap, they then independently completed the rest.
+3.   METHODOLOGY                                                      The third coder independently coded responses using labels
+To capture users’ reasoning when making privacy impact-               from the first two. Complete agreement was reached by all
+ing decisions at the moment these are occurring, we use               coders. Finally, we grouped answers with similar labels, and
+the Experience Sampling Method (ESM) [21, 27]. This                   extracted the most representative answer from each of the
+method consists of asking individuals to provide systematic           top-10 largest groups.
+self-reports about their experience at random occasions dur-
+                                                                      Figure 1a shows how a participant is alerted that there is
+ing the day without the individual expecting it, often aiming
+                                                                      a question to answer, and Figure 1b shows a sample ques-
+to capture candid, in-the-moment experiences. Our method-
+                                                                      tion for a permission grant request. In order to remove posi-
+ology consists of surveying users at the time they are making
+                                                                      tional bias in the answers, we randomized the order in which
+privacy impacting decisions, by surfacing a survey when the
+                                                                      the answer options were shown - with the exception of the
+participants install or remove an app, or when they change
+                                                                      “Other” option, which is always placed last. In order to re-
+an app’s permissions. We use the Android app Paco [11],
+                                                                      duce participants’ response fatigue, we limit the number of
+2
+“Marshmallow” refers to Android version 6.0                           questions that are surfaced to at most 3 permission events,
+
+
+
+
+     USENIX Association                                           Thirteenth Symposium on Usable Privacy and Security      197
+                                                                  wide participant database and were sent a screening survey
+                                                                  via email. We screened for participants using a device run-
+                                                                  ning Android version 6.0 or later, with their device locale
+                                                                  set to “English - United States”. (The latter requirement is
+                                                                  needed because of the way we implemented our changes to
+                                                                  Paco, see Section 4.2.) Participant diversity is controlled
+                                                                  for gender, age, education and employment. Participant
+                                                                  demographics are available in Table 1. After the recruit-
+                                                                  ment phase, participants were informed that they would be
+                                                                  required to install the Paco app. They were made aware
+                                                                  about the fact that this app monitors their device usage to
+                                                                  show survey questions, and were shown a list of all the data
+                                                                  collected by Paco. Participants were told that for each of
+                                                                  the 6 weeks they participate in our study, they would earn
+                                                                  $10 and that submitting the exit survey would earn them
+                                                                  an additional $20.
+                                                                  We recruited a total of 193 participants. Of these 193, 34
+                                                                  never finished the setup process and 2 voluntarily dropped
+ (a) Notification informing    (b) Survey question soliciting
+                                                                  out, so they are not included. The other 157 participated
+ that a survey is available.   the reasons for granting the       for the entire 6 weeks. Thirteen out of the 157 participants
+                               Storage permission to an app.      did not answer the exit survey, and have been excluded from
+                                                                  parts of our analysis relying on exit survey data.
+ Figure 1: Example of an in-situ survey in the Paco app.
+                                                                                 Table 1: Participant demographics
+2 app install events, and 1 app removal event per day, with
+a maximum total of 5 events per day.                                    Gender    Participants   Age          Participants
+                                                                        Male      79             18 - 23      29
+3.1.2    Exit survey                                                    Female    78             24 - 30      44
+In the exit survey, we question participants about their pri-                                    31 - 40      35
+vacy behaviors, by asking about which privacy-enhancing                                          41 - 50      23
+practices they have employed in the past (compiled based                                         51 or over   26
+on a Pew research survey [32]). Additionally, we ask par-
+ticipants to rate themselves on a 5-point scale from early              Education                             Participants
+to late adopters of new technology. Apart from these gen-               Up to High school                     15
+eral questions, the exit survey also contains a personalized            Some college (1-4 years, no degree)   40
+component. In this part, we ask participants about how                  Associate’s degree                    28
+comfortable they are with certain apps on their devices hav-            Professional school degree            5
+ing access to a specific permission. These <app, permis-                Bachelor’s degree                     51
+sion> pairs are generated for each participant individually,            Graduate Degree                       18
+by inspecting what permissions have already been granted
+for apps on their devices. These apps are not limited to the            Employment                            Participants
+ones for which a permission is granted or denied during our             Arts & Entertainment                  8
+study; they also include apps that were installed prior to              Business & Finance                    6
+enrolling in our study.                                                 Education                             8
+The personalized questions are worded as hypothetical sce-              Engineering                           12
+narios, asking for example “How comfortable would you be                Health Care                           12
+with the <app name> knowing who is calling you”. More-                  Human Resources                       2
+over, the questions do not directly ask about the permis-               Information Technology                14
+sions, but rather about specific data access that this per-             Management                            19
+mission entails. For example, instead of asking about how               Miscellaneous                         15
+comfortable the participant is with an app having storage               Religion                              3
+access, we ask how comfortable they would be with the app               Retail & Sales                        17
+being able to access pictures on their device. When answer-             Retired                               5
+ing such a question, participants are not informed that we              Self-Employed                         6
+selected a <app, permission> pair that exists on their de-              Student                               18
+vices. For each of the four permissions – Location, Contacts,           Undisclosed                           5
+Phone and Storage – we select a random app for which the                Unemployed                            7
+permission was enabled (if available), and generate the cor-
+responding question.                                              3.3     Ethical Considerations
+                                                                  In compliance with ethical training guidelines in our com-
+3.2     Recruitment and Incentives                                pany, we ensured that participants’ anonymity and privacy
+Participants were recruited via our company’s external U.S.-      were respected. We thus carried out the following. First, all
+
+
+
+
+      198   Thirteenth Symposium on Usable Privacy and Security                                       USENIX Association
+researchers have been trained in ethical user research prior            intents broadcast by the Android system’s package installer,
+to this study. Second, there was an informed consent process            while making sure that these events are not part of a package
+where the participants were informed of all the types of data           update (by checking whether the EXTRA_REPLACING parame-
+being collected before they start the experiment. Third, we             ter is set). For both events, we store both the package name
+deleted all the participants’ personally identifiable informa-          of the app and the user-friendly app name (henceforth re-
+tion after the data collection period and thus did not use any          ferred to as app name). The package name is a text string
+of it in our analysis. Fourth, respondents had the option to            unique to each application on the Google Play store, and
+exit the study at any point in time. Fifth, only the data               is useful for our analysis, whereas the app names are more
+from participants who completed the entire 6 week study is              identifiable and are used in generating survey questions (see
+used in our analysis (data from the 2 who stopped partici-              Section 4.3). An example package name is
+pating is discarded). Lastly, as will be explained in Section           com.rovio.angrybirds and its app name is Angry Birds.
+4, we implemented end-to-end encryption on top of Paco to
+make sure that all gathered data would be available only to             In case of an app installation event, the app name is avail-
+the participants and the experiment organizers (and not, for            able by querying the Android’s package manager using the
+example, to operators of the Paco service or other parties).            package name of the app. Since information about removed
+                                                                        packages is no longer available in the package manager after
+                                                                        an app is removed, we also manage a separate cache of pack-
+3.4    Limitations                                                      age names and their corresponding app names. This allows
+Our analysis is based on participant self-report data, which            us to access app names even after an app has been removed.
+is subject to biases such as social desirability and recall. Par-
+ticipation in our study requires installing our study instru-
+ment (Paco) and enabling accessibility and app usage per-               4.2    Permission Change Triggers
+missions (see Section 4.2), hence our results could be skewed           For permission change events, no intent is broadcast by
+towards participants willing to do so; those unwilling to do            the Android system, requiring us to monitor these permis-
+so may have characteristics we did not discover. We try to              sion changes ourselves. One obvious way to perform this
+limit such an effect by recruiting a diverse participant pool           would consist in periodically checking which permissions are
+(controlled for gender, age, education, and employment) and             granted to each of the apps installed on the user’s phone, and
+by explaining upfront about all the types of data collected.            looking for any changes in this information. This could be
+Only 2 participants, out of 193, voluntarily dropped out of             done by polling the Android package manager’s getInstalled-
+the experiment expressing concerns around the accessibility             Packages() method and passing the GET_PERMISSIONS flag.
+permission usage, so the effect is indeed limited. In order to          However, a problem with this approach is that we would
+limit the leading effect of our in-situ questionnaire towards           only detect permission changes, missing the case where the
+participants’ future actions on permission decisions or app             user has made a decision to remain in the same state as be-
+installs, we imposed upper thresholds for the number of such            fore. For instance, a user could deny a permission when it
+questionnaires, which averaged at only 30 surveyed events               hasn’t been granted before (permissions are set to deny by
+per user over a 6-week period.                                          default when installing an app).
+
+4.    TECHNICAL IMPLEMENTATION                                          Because of the previous limitation, the permission change
+Our main survey instrument, the Paco app [11], acts as a be-            trigger is implemented as an accessibility service, which is
+havioral research platform, which allows researchers to sur-            used in Android to provide services (such as screen readers or
+vey participants either at predefined intervals or whenever a           special input devices) to people with disabilities. Because an
+specific action (such as an app install or permission-related           accessibility service is able to inspect all text and user inter-
+decision) occurs. The advantage of using such an app is that            face (UI) dialogs that are presented to the user, implement-
+we do not require participants to possess a rooted Android              ing such a service allows to analyze the text that is currently
+device.                                                                 on the screen. We implement our own accessibility service to
+                                                                        listen for events that correspond to the UI elements used for
+Since Paco did not provide triggers for app installation or             changing permissions. We then extract the text from these
+permission change events at the time of our study, we ex-               dialogs to determine the type of the permission and the app.
+tended its code to provide such functionality. Moreover,                We limit the accessibility service to only capture events from
+to ensure that the participants’ data is protected while in             the com.google.android.packageinstaller and
+transit between the device and our servers, we also added               com.android.settings packages (which covers both the run-
+end-to-end encryption to Paco. All code changes to Paco                 time permissions dialogs and the permission screen in the
+were submitted and accepted to the main project, and are                Android settings menu). This makes sure that our service
+now available to other researchers and the general public               does not needlessly slow down the system, and that it re-
+(Paco GitHub at https://github.com/google/paco/).                       spects the participant’s privacy by not collecting data be-
+                                                                        yond what is needed.
+In addition to extending the Paco platform itself, we also
+modify the way in which surveys are shown to the partici-               To identify the app for which a permission change event oc-
+pants by making use of Paco’s scripting functionality. We               curred, we query Android’s usage statistics manager (this
+discuss these implementations below.                                    requires the app usage permission), determining the last ac-
+                                                                        tive app that could have triggered a permission dialog to
+4.1    App Installation and Removal Triggers                            be shown. Because background services in Android are not
+To identify the moments when a participant installed a new              allowed to request a permission, a permission dialog must al-
+app, or when they removed an app from their phone, we lis-              ways belong to the last active foreground app (if the package
+ten for ACTION_PACKAGE_ADDED and ACTION_PACKAGE_REMOVED                 installer itself is excluded).
+
+
+
+
+      USENIX Association                                            Thirteenth Symposium on Usable Privacy and Security         199
+                                                                   Table 2: Type and frequency of the different events consid-
+                                                                   ered by our study, and the number of events for which a
+                                                                   participant was surveyed. See Section 3.1.1 for an explana-
+                                                                   tion on survey limits.
+
+                                                                         Event Type             Occurrences    Surveyed
+                                                                         App Installs           3118           1913
+                                                                         App Removals           1944           775
+                                                                         Permission Grants      2239           1605
+                                                                         Permission Denials     437            272
+                                                                         Total                  7738           4565
+
+
+                                                                   are generated for different <app, permission> pairs, where
+                                                                   the permissions have already been granted for the app by
+                                                                   the participant. For this purpose, the Paco app is extended
+                                                                   with the functionality to pass on a list of all apps and their
+                                                                   associated permissions to the script that is generating the
+                                                                   surveys. This script selects one app for each of the four cho-
+ (a) The “Maps” app request-      (b) Permission toggles for the
+                                                                   sen permissions and generates the questions accordingly.
+ ing the Location permission at   “Maps” app in Android’s set-
+ runtime.                         tings.                           5. APP DECISIONS
+                                                                   5.1 Data Summary
+Figure 2: Android’s different methods for modifying an             We track four events in our study: app installs, app re-
+app’s permissions.                                                 movals, permission grants, and permission denials. The to-
+                                                                   tal number of events that we recorded in our study are shown
+                                                                   in Table 2. As mentioned in Section 3.1.1, we enforce limits
+Two different cases of permission change events are consid-        on the number of events we survey each day. As a result, not
+ered. The most common case is the one where an app re-             all recorded events are surveyed. Our 157 participants trig-
+quests a permission at runtime, either when it is first started    gered 3118 app install events (of which 1913 are surveyed),
+or when the user wants to use a specific feature requiring         and 1944 app removals (of which 775 are surveyed). The
+the permission. An example of this case is depicted in Fig-        apps could have come from either the Google Play store or
+ure 2a, where the “Maps” app requests the Location permis-         from other sources. On average each participant installed
+sion. The second case is where the user actively changes an        20 apps and removed 12 apps during the 6 week period. We
+app’s permission, by navigating through the Android’s set-         note that a participant can install and remove the same app
+tings menus to either the screen containing all permissions        multiple times, and each of these actions would be recorded
+for an app (see Figure 2b), or to the screen containing all        as a separate event. An app removal event could have oc-
+apps that request a specific permission.                           curred for an app that was installed prior to our study, and
+                                                                   thus does not necessarily correspond to one of the app install
+4.3    Generating and Surfacing Surveys                            events we observed.
+Paco allows to override the way in which surveys are gen-
+erated and shown to participants, by providing experiment          We clarify that the Paco tool recorded all events (not only
+organizers with the ability to write scripts that will be used     those surveyed) for all of the 4 event types that occurred
+for generating both the notifications and the actual survey.       on participants’ phones during the 6 week period. Based on
+For this study, we extensively make use of this functionality      the complete set of user permission decisions, we observed
+to dynamically generate questions. First, Paco’s scripting         an overall grant rate of 84% and a denial rate of 16%. Due
+functionality is used to comply with the study requirements        to our self imposed limits on the number of surveys shown
+for the in-situ questions outlined in Section 3.1.1. This in-      per day, we ended up asking survey questions for 72% of the
+cludes overriding how often (and for which events) the user        grant events and 62% of the denial events. For the surveyed
+is notified, and randomizing the order of all survey responses     responses, we find the grant rate to be 86% (with corre-
+except the “Other” option.                                         sponding denial rate of 14%). Thus the grant and denial
+                                                                   rates of our surveyed (i.e., sampled) events is very close to
+Furthermore, instead of relying on a predefined set of static      the rates for the total occurrences. Out of the 157 partic-
+questions, we generate them dynamically in order to provide        ipants, 144 answered the exit surveys. In the rest of the
+more context to the participant (since the generated survey        paper, we present results for the surveyed events to ensure
+questions could be answered after a short time gap). For           consistency with results about participant responses.
+example, instead of asking “Why did you choose to allow
+the permission just now?”, the participant is asked “Why           In Figure 3, we show the activity level of our participants
+did you choose to allow Maps access to your Location?”.            with our surveys. Most answered at least 10 surveys, and
+                                                                   some have answered many more.
+Finally, the exit survey is also offered through Paco. This
+survey, too, depends heavily on dynamically generated ques-        5.2   App Installs
+tions. As discussed in Section 3.1, users are asked about          After installing an app, our participants were asked to se-
+how comfortable they are with their apps having access to          lect which factors (all that apply) influenced their decision
+data associated with a specific permission. These questions        to install the app. These results are shown in Figure 4.
+
+
+
+
+      200   Thirteenth Symposium on Usable Privacy and Security                                        USENIX Association
+                                                                                                                Table 3: Reasons participants checked for app installation
+                       40                                                                                       (multiple responses per installation event are possible)
+
+
+
+
+  Number of Participants
+                       30                                                                                                                                     Number of
+                                                                                                                                                              Occurrences
+                                                                                                                  App Install Reason
+                       20                                                                                                                                     (% of install
+                                                                                                                                                              events)
+                       10                                                                                         I want to try it out                        954 (49.9%)
+                                                                                                                  The app is useful                           579 (30.3%)
+                           0                                                                                      The app is part of a product/service        500 (26.1%)
+                               9     9    9       9     9    9        9      9         9       9      0+          that I use
+                               1−   −1   −2      −3    −4   −5        −6    −7       −8      −9
+                                    10   20     30    40    50    60       70       80       90     10            The app is cool or fun to use               400 (20.9%)
+                                                      Number of Events                                            I trust the app or the company making       310 (16.2%)
+                                                                                                                  the app
+                            Figure 3: Event distribution across Participants                                      My friends/family use it                    276 (14.4%)
+                                                                                                                  It was the only app of its kind (no other   160 (8.4%)
+                                                                                                                  apps provide the same functionality)
+                       60                                                                                         Other                                       129 (6.7%)
+                                                                                                                  I was required to install it                126 (6.6%)
+
+
+
+
+  Percentage of installs
+                       50
+                                                                                                                  I was offered something in return (e.g.      79 (4.1%)
+                       40                                                                                         credits, monetary rewards, discount)
+                       30                                                                                         The app has fewer permissions than           34 (1.8%)
+                                                                                                                  other apps like it
+                       20
+                                                                                                                  I don’t know                                 34 (1.8%)
+                       10
+
+                           0
+                           pri The                                    ng          ua           R
+                                                                                             pe equ
+                              ce ap
+                                 is p is
+                                    rea so free                  pr              rev l use
+                                          na /ble                  ati              iew r      rm est
+                              cre The                            Ap         ivid
+                                                                                         s       iss ed         about the influence of reviews and ratings differ significantly
+                                  ati com
+                                     ng                                                             ion
+                                        the pany
+                                             ap                            Ind                          s       from those in [25] (see Figure 2 therein). They found that
+                                                p
+                                  Ap pp  op ula                                                                 ratings, reviews and cost were most important (in that or-
+                                                rity
+                                                                                                                der) and of similar importance, whereas in our study devel-
+                                              Factors influencing app installs
+                                                                                                                oper and popularity were factors cited more frequently than
+                                                                                                                ratings and reviews. This could be due to different study
+Figure 4: Factors impacting app installation (multiple re-
+                                                                                                                methods. They asked 366 MTurkers to rate factors on a
+sponses per installation event are possible)
+                                                                                                                5-point importance scale, whereas we asked participants to
+                                                                                                                select all that apply. Moreover, the MTurkers in [25] were
+As expected, we observe that price is the dominant factor.                                                      asked about their general views, whereas our participants
+What is somewhat surprising is that the company creat-                                                          were asked about specific apps right after installation. This
+ing the app (i.e. the developer) is the second highest fac-                                                     suggests that an interesting avenue for future research would
+tor, even more important than an app’s popularity. Among                                                        be to understand if and why the influence of reviews and rat-
+these six factors, permissions occur the least frequent, and                                                    ings are evolving.
+only directly affect 5% of app installation decisions. This is
+not surprising, because with the runtime permissions model                                                      Table 3 shows the reasons why users install particular apps.
+participants do not see the permission requests during the                                                      For each reason, the percentages indicate the proportion of
+installation flow3 , and thus users are unlikely to think about                                                 install events (total events counts in Table 2) it was selected
+permissions at that moment. However, these install events                                                       for. The reason “I want to try it out”, that may capture
+– when participants selected permissions as a factor – came                                                     curiosity, dominates the list and is selected in 50% of instal-
+from 33% of our participants; this indicates that permissions                                                   lations as a reason. The other popular reasons “The app
+influenced one third of our participants at least once during                                                   is useful” and “The app is cool or fun to use” stress that
+app selection. Note that app ratings and reviews can be in-                                                     the app’s functionality plays an important role as well. We
+fluenced by privacy concerns around permissions, and thus                                                       found that only 14% of the installs had social influences such
+this 5% metric should actually be treated as a lower bound                                                      as family and friends. Only 34 times (2% of the surveyed
+in terms of its ability to capture the relevance of permissions                                                 installations) did participants indicate that they compared
+for app installation.                                                                                           the number of permission requests across apps before in-
+                                                                                                                stalling. However, these 34 instances originated from 15%
+Our observation about the influence of permissions at instal-                                                   of our participants. We hypothesize that permissions may
+lation time corroborates the finding in [25], where permis-                                                     not be a key reason at moments of installation because An-
+sions ranked 8th out of 11 reasons. However, our findings                                                       droid users are aware that in the runtime permissions model
+3
+  Some older apps that do not target an Android API level                                                       they can make decisions about permissions later when using
+of 23 (Marshmallow) or above, and that are not yet updated                                                      the app. In Section 6.1, we see this partly confirmed since
+to use the new permissions model, could still show a list of                                                    for 40% of instances when denials occurred, participants said
+requested permissions at install time.                                                                          they did so because they can grant these permissions later.
+
+
+
+
+                           USENIX Association                                                               Thirteenth Symposium on Usable Privacy and Security       201
+Table 4: Reasons participants checked for app removal (mul-       Table 5: Reasons participants checked for denying a per-
+tiple responses per removal event are possible)                   mission to an app (multiple responses per deny event are
+                                                                  possible)
+                                             Number of
+                                             Occurrences                                                           Number of
+  App Removal Reason
+                                             (% of removal                                                         Occurrences
+                                                                       Permission Deny Reason
+                                             events)                                                               (% of deny
+  I no longer use the app                    307 (39.6%)                                                           events)
+  To free up space or speed up my device     216 (27.9%)               I think the app shouldn’t need this per-    111 (40.8%)
+  I didn’t like the app                      208 (26.9%)               mission
+  Other                                      128 (16.5%)               I expect the app will still work without    110 (40.4%)
+  The app is not working as expected         120 (15.5%)               this permission
+  The app is crashing / very slow             48 (6.2%)                I can always grant it afterwards if I       110 (40.4%)
+  Because of advertisements in the app        42 (5.4%)                change my mind
+  Because of in-app purchases                 35 (4.5%)                I do not use the specific feature associ-    95 (34.9%)
+  The app required permissions I wasn’t       32 (4.1%)                ated with the permission
+  comfortable granting                                                 I consider the permission to be very         57 (21%)
+  I don’t know                                16 (2.1%)                sensitive
+                                                                       I don’t trust the developer enough to        42 (15.4%)
+                                                                       provide this information
+                                                                       I wanted the permission screen to go         36 (13.2%)
+5.3    App Removals                                                    away
+The reasons our participants remove apps are shown in Ta-              Other                                        28 (10.3%)
+ble 4. As expected, the most common reason is that the par-            I think something bad might happen if        15 (5.5%)
+ticipant no longer uses the app. The second most common                I provide this permission
+reason, device performance, influenced 28% of app removals.            I didn’t know I did that                      7 (2.6%)
+In Section 5.1 we saw that participants are uninstalling apps          I don’t know                                  6 (2.2%)
+at an average rate of 2/week. We were surprised by this as
+we assumed that when users stop using an app, they simply
+leave it ignored on their device rather than actively both-
+ering to remove it. We see from these rationales that users       and in-app purchases. Among our participants, we see that
+are often removing apps for performance reasons and this          only 10% of all uninstall events were influenced by ads or in-
+contributes to the removal rate. We note that the “Other”         app purchases. This low fraction may be due to this extra
+bucket is large. Upon examination of the open ended feed-         transparency that helps manage people’s expectations.
+back for the 128 app removal events in the “Other” option,
+we found that it mostly included additional details clarifying    6.     PERMISSION DECISIONS
+one of the already selected options. Some of the remaining        In this section, we discuss the reasons participants provided
+responses suggested issues related to privacy or mismatched       when accepting or denying app permission requests. Our
+expectations. Examples include:                                   participants granted 86% of the surveyed permission requests,
+                                                                  indicating that they were 6 times more likely to grant a
+   • Permission abuse: “The application is abusing the per-       permission request rather than deny it, on average. It is
+     mission for location that I granted it. Uninstalling for     noteworthy that the 14% of permission requests that were
+     this abuse of GPS.” (P7)                                     denied came from 49% of our participants. This indicates
+                                                                  that nearly half of our participants denied a permission at
+   • Negative publicity: “Read that the app is stealing pri-      least once in a 6 week period. We also observed that 95% of
+     vate information about the phone and sending it back         all decisions were made via the runtime dialogs as opposed
+     to China.” (P31)                                             to from inside the Android settings menu. The permission
+   • Expectation mismatch: “It didn’t have the information        grant ratio for decisions made at runtime is 86%, whereas it
+     I was expecting it to have according to the description      is only 71% for decisions made via the settings menu, imply-
+     box.”(P64)                                                   ing that users are more likely to deny a permission through
+                                                                  the settings than when deciding at runtime. One plausible
+                                                                  explanation is that users, especially those concerned with
+Not all negative press cycles result in uninstalling apps, but
+                                                                  privacy, may seek to turn off access to personal data when
+for the participant above (second quote) it did. The reason
+                                                                  they are not using an app.
+“App required permissions I wasn’t comfortable granting” is
+among the least influential here, however that option was
+triggered by 15% of our participants for 32 removal events.       6.1      Permission denials
+Note that if this 15% is extrapolated to the Android user         Table 5 shows the reasons participants had for denying per-
+                                                                  missions. Participants could pick as many reasons as they
+base, that includes over 2 billion active devices, then the
+order of magnitude for devices uninstalling apps due to per-      wanted for each decision, and overall the average number of
+missions would be in the 10s of millions.                         reasons per denial decision was 2.3. The top two reasons
+                                                                  imply that the majority of decisions are being made by fo-
+In April 2016, the Google Play store started to require all       cusing on the functionality of the app, and whether or not
+developers to prominently disclose if their app included ads      it really needs the particular permission. This corroborates
+
+
+
+
+      202   Thirteenth Symposium on Usable Privacy and Security                                          USENIX Association
+previous findings by Wijesekera et al. [48], who observed
+
+
+
+
+                                                                          Number of Occurrences
+that relevance to app functionality is a dominant reason for                                  600
+blocking permissions, though we find different fractions of                                                                                                     Denied
+participants who select this reason. Wijesekera et al. found                                                                                                    Granted
+that 53% of their participants wanted to block a permission                                   400
+because it seemed unnecessary for the app functionality. If
+we use our top two reasons as a proxy for their “unnecessary
+for app functionality” reason, our data reveals that 34% of
+                                                                                              200
+our participants fall into this category. A potential explana-
+tion for why our study observes fewer participants denying
+permissions because they felt it was unnecessary is as fol-
+lows. In [48] the participants were shown (at the end of the                                       0
+study) a handful of permission accesses that had occurred                                                   e     tio      ra       cts     ne               e
+during the prior week and asked if they would have liked to                                               rag         n   me              ho        on   SM S
+                                                                                                                ca              nta                 Ca
+                                                                                                                                                   Ph  len
+deny them and why. This captures their attitude. In our                                               Sto             Ca              op                   da r
+                                                                                                                Lo             Co                   Se Bod
+study, we capture participants actions (i.e., behaviors) and                                                                        Mi                ns y
+                                                                                                                                                         ors
+                                                                                                                                       cr
+their associated rationale. In essence this gap reflects a type
+of difference between privacy attitudes and behaviors and
+                                                                                                                                    Permission
+thus it is not surprising that the privacy behavior occurs                                        (a) Number of permission changes per permission.
+less often than the stated attitude.
+It is interesting to note that the reason “I can always grant it
+
+
+
+
+                                                                          Percentage of Denials
+afterwards if I change my mind” is very prevalent among our                                   20
+participants (essentially tied for second place), indicating
+that users are aware about the fact that permissions for                                      15
+an app can be changed at any time (via Android’s settings
+menu). Providing this answer for a permission denial could                                    10
+indicate that the user is denying the permission initially to
+see if the app still works, and undoing this decision later
+if necessary. This may indicate that the participant would                                        5
+prefer to use the app in a more private way and tests that
+possibility.                                                                                      0
+                                                                                                                Ph         cts                 on        rag            SM
+                                                                                                          ne                                                        r
+There were 57 instances where our participants denied a                                                                             me                          nd
+                                                                                                      ph           on Co               ra     ati           e      a      S
+permission because they explicitly considered it to be very                                              o            e nta      Ca         Lo      Sto     Ca
+sensitive. It is striking to see that this was a more signifi-                                    Mi                                           c               le
+                                                                                                    cro
+cant reason than not trusting the developer. Among these
+57 instances, only 22 also picked “don’t trust the developer”                                                                    Permission
+option. This implies that the remaining 35 instances (com-
+                                                                         (b) Percentage of permission requests denied per permission.
+ing from 18 participants) correspond to scenarios were the
+participants do not distrust the developer but nevertheless
+                                                                                                      Figure 5: Participant Permission Decisions
+consider the permissions sensitive and do not want to share
+the data. This suggests that although trust is necessary, it
+may not be sufficient to convince users to share data. This is
+of course a complex issue that requires further study because          request could have reduced their level of sensitivity or con-
+it is hard to know exactly how participants interpreted the            cern when granting such a permission, similarly to what has
+“trust” option in our surveys.                                         been reported in another study on pop-up dialogs [8].
+We now examine decision making with respect to permis-                 To determine whether some decision rationales are more in-
+sion types. In Figure 5a, we see that the largest number               fluential for specific permission types, we broke down our
+of permission decisions occur for Storage and Location per-            participants’ reasons for permission denials according to the
+missions. For each permission type, Figure 5b shows the                permission type. Figure 6 illustrates this via a heatmap.
+fraction of requests that were denied. As is clear from this           We have removed 2 permission types, SMS and Calendar,
+plot, the Microphone permission has the highest percentage             because there were fewer than 15 denials for these permis-
+of denials, followed by the Phone and Contacts permissions.            sions.
+It is interesting that Camera access did not exhibit a similar
+denial rate as Microphone; we posit that this might occur be-          Overall, we observe that the top two or three reasons for each
+cause the Camera permission sometimes only entails taking              permission type can differ. For example, for Location and
+still photos (without audio and video). Although Location              Camera the top reason for denying is “I don’t trust the devel-
+is perhaps the permission that users are most aware of, it             oper”. This reason has little significance for Phone and Con-
+does not appear among the top three most denied permis-                tacts, where the dominant reasons are “I can always grant
+sions. One possible reason is that users might have expe-              it afterwards” and “The app will still work without this per-
+rienced some sort of habituation effect [7] for the Location           mission”. This shows that users make decisions about each
+permission, where a repeated exposure to such a permission             of the permission types according to different rationales. We
+                                                                       hypothesize that for Phone and Contacts, our participants
+
+
+
+
+    USENIX Association                                             Thirteenth Symposium on Usable Privacy and Security                                                   203
+                                                                  STORAGE             0.27     0.37   0.32        0.13   0.14   0.38      0.08    0.07   0.03   0.01   0.17
+
+                                                                       PHONE          0.32     0.42   0.42        0.42   0.16     0       0.11    0.11    0     0.05   0.16   Ratio
+
+
+
+
+                                              Permissions
+                                                                                                                                                                                  0.5
+                                                            MICROPHONE                0.34     0.2    0.17        0.09   0.14   0.34      0.09    0.03   0.06   0.03   0.09       0.4
+                                                                                                                                                                                  0.3
+                                                                 LOCATION             0.34     0.5     0.5        0.26   0.18   0.54      0.22    0.01   0.01   0.03   0.03       0.2
+                                                                                                                                                                                  0.1
+                                                                 CONTACTS             0.49     0.56   0.59        0.31   0.21   0.31      0.08     0.1    0      0     0.08       0.0
+
+                                                                      CAMERA          0.38     0.35   0.44        0.21   0.12   0.53      0.18    0.03   0.03   0.06   0.09
+
+                                                                                                ap p   sh
+                                                                                     Ie   xp ec             ou   ld n'  t
+                                                                             Ic an          w t th
+                                                                                               ith e
+                                                                                                  o        ap     pe nerm ed is th
+                                                                                      al  wa        ut p
+                                                                                              ys his ill t w                    si is
+                                                                                                                                    on
+                                                                                Id                 gr  an   t     pe strm ll w i
+                                                                                                                             is or
+                                                                          Ic  as o n
+                                                                                 so otc i at se u      ch it a
+                                                                                                           a   n g  fte   r wa  si kon
+                                                                              on  si de     ed t  w he
+                                                                                                    ith sp         e  m rd  y s
+                                                                                                                              m if
+                                                                          Id              rt he   p       t h  e   e  c i
+                                                                                                                  pe ic f f        in I
+                                                                                                                                      d
+                                                                             on  't tru             er  m   is  si     r m       ea
+                                                                                                                             is tur
+                                                                                                                                si e
+                                                                        Iw   an           st
+                                                                                           p th  e de              on    t o  b     on
+                                                                                te  d  th    r o vi ve
+                                                                                                   de lo              s  e  ns vee
+                                                                                                                                 iti ry
+                                                                                           e  pe  rm     th per
+                                                                                                              is ein no
+                                                                                                                     fo u           ve
+                                                                                                       is si   on        rm gh
+                                                                                                                    sc ion    at to
+                                                                      It hi nk                                           re  en
+                                                                  e
+                                                                 th
+                                                                               so   m  et  hi                                 aw go to
+                                                                                                                                    ay
+                                                                                              ng
+                                                                                           pr ba
+                                                                                               ov d                               O
+                                                            nk                                    id mi
+                                                                                                  Id e ghth t is ha
+                                                                                                                  pe p
+                                                                                                                                     th er
+                                                            hi                                        id n'   tk       rm pe is n if
+                                                                                                                                si I
+                                                   It                                                             no  w     Id   id
+                                                                                                                                    on
+                                                                                                                    Id               th at
+                                                                                                                           on  't  kn  ow
+
+                                                                                                                    Reasons for Permission Denial
+
+
+Figure 6: Reasons participants checked for denying each specific permission (multiple responses per deny event are possible).
+Each entry in the heatmap expresses the ratio of number of times that reason was given for the permission, over the count of
+all denies for the permission.
+
+
+
+might be trying to not share them initially at all (and only                                                                           are very broad and cover a wide range of app functionali-
+doing so later if really needed) - thus issues of functional-                                                                          ties. However, app category was the only readily available
+ity are top of mind. However for Location and Camera, it                                                                               functionality indicator.
+is possible that the reason why the data is needed is often
+more clear and thus the primary rationale is based on trust.                                                                           Among the 624 apps, 41 did not appear in the Play store and
+                                                                                                                                       seem to be device manufacturer apps that come pre-installed
+                                                                                                                                       on the Android device or apps that have been downloaded
+                                                                                                                                       from other Android app stores. For the remaining 583 Play
+
+
+
+
+   Percentage of Denials
+                       20                                                                                          67
+                                                                                                                                       apps, we aggregated the grants and denials across apps in
+                                                                                                                                       each Play category. There were just 8 categories that had
+                       15                                                                                                              more than 20 apps, and the denial rates for these categories
+                                                                                                        321                            are shown in Figure 7. We also overlay the number of per-
+                                                                                                197
+                       10                                                        60     95                                             mission decisions within each category as the number on top
+                                            159                       44
+                                  80
+                                                                                                                                       of each bar. Denial rates vary between 5% - 19% across these
+                           5                                                                                                           8 app categories. Moreover, the same permission can have
+                                                                                                                                       different denial rates across different app categories. For ex-
+                           0                                                                                                           ample, ‘Travel and Local’ had a 43% denial rate for the Lo-
+                                                                                                 ls                                    cation permission, whereas ‘Communication’ registered only
+                                 ph
+                                   y       tiv                   tyl e
+                                                                                 nt
+                                                                                       pin
+                                                                                           g             n
+                                                                                                       tio        ocal
+                                               ity                          me                 To                                      a 11% denial rate for the same permission. This reaffirms
+                                gra    uc                   Lif                       op          o   ica     dL
+                                                               es          ain                                                         the influence of app functionality on users’ permission grant
+                           oto        od                              ter         Sh             mm          an                        or deny decisions.
+                           Ph         Pr                                  t                        un  Tra
+                                                                  En
+                                                                                               Co         ve
+                                                                                                             l                         6.2       Permission Grants
+                                                             Play Store Category                                                       We now examine the reasons why users agree to grant per-
+                                                                                                                                       mission requests. Table 6 shows that the dominant reason
+Figure 7: Percentage of permission denials across apps be-                                                                             is “I want to use a specific feature that requires this per-
+longing to different Play store categories. The numbers on                                                                             mission”, which suggests that users are agreeing because the
+the bars indicate the total number of permission decisions                                                                             request is in line with their expectations. As suggested by
+in each category.                                                                                                                      Felt et al. [13], a goal of using runtime dialogs is to improve
+                                                                                                                                       the permission decision making and to avoid undermining
+                                                                                                                                       users’ expectations; our results thus indicate progress on
+Next, we assess whether the permission denial rates are dif-                                                                           that front. The second most important reason is trust in
+ferent across different app categories. For each of the 624                                                                            the developer. As discussed earlier, follow up work is nec-
+apps that registered a permission grant or denial event in our                                                                         essary to fully understand how trust influences permission
+study, we identified its Play store category and considered                                                                            choices. Nonetheless, this result underscores how important
+it as an indicator of the app’s functionality type. We recog-                                                                          it is for developers to gain a trustworthy reputation among
+nize that some Play store categories, such as ‘Productivity’,                                                                          (potential) users.
+
+
+
+
+               204                Thirteenth Symposium on Usable Privacy and Security                                                                                         USENIX Association
+Table 6: Reasons participants checked for granting a per-                                  40
+mission to an app (multiple responses per grant event are
+possible)
+
+
+
+
+                                                                        Percentage of grants
+                                                                                           30
+                                              Number of
+                                              Occurrences                                  20
+  Permission Grant Reason
+                                              (% of grant
+                                              events)
+                                                                                           10
+  I want to use a specific feature that re-   1095 (68.2%)
+  quires this permission
+  I trust the app developer                    515 (32.1%)                                         0
+  I think the app won’t work otherwise         382 (23.8%)                                                 Strongly     Agree        Neither        Disagree    Strongly
+                                                                                                            Agree                                               Disagree
+  I have nothing to hide                       289 (18%)                                                              Participant agreement for grants
+  Nothing bad will happen                      225 (14%)
+  The app developer already has this in-       208 (13%)             Figure 8: Participant responses to the statement: “I don’t
+  formation about me                                                 mind giving <app> access to my <permission>”, right after
+  I wanted the permission screen to go         164 (10.2%)           granting that permission.
+  away
+  Because the app is popular                   150 (9.3%)
+  Other                                         39 (2.4%)
+  I didn’t know I did that                      36 (2.2%)
+  I won’t be able to grant this permission      22 (1.4%)                                          150
+
+
+
+
+                                                                           Number of Occurrences
+  later
+
+                                                                                                   100
+
+
+In a similar way as we did for the denials case, we checked
+whether some reasons are more influential for specific per-                                         50
+mission types, but found the distribution of reasons to be
+similar across permission types.
+Next we look at the question of whether or not participants                                            0
+grant permissions willingly. Recall that after our partici-                                                                    S                         Co Not
+                                                                                                                                            mf Sligh
+                                                                                                           Co Extre
+                                                                                                                             Co ome
+                                                                                                             mf m                                          mf At
+pants granted a permission, we asked them to indicate if they                                                  or t ely
+                                                                                                                   ab                         or t tly
+                                                                                                                                                              or t All
+                                                                                                                                                                   ab
+                                                                                                                     le        mf wh              ab
+                                                                                                                                                                     le
+agree or disagree (5 pt scale) with the statement “I don’t                                                   Mo
+                                                                                                           Co de                 or t at            le
+                                                                                                                                                          ID on
+                                                                                                             mf rat
+                                                                                                               or t ely              ab                         't
+                                                                                                                                                            Th Kno
+mind giving <app> access to my <permission>” (Q2 in Ap-                                                            able                le   Co                  eA wpp
+pendix A.1.3). Surprisingly, we found that 10% of the time,                                                       Comfort across past permission grants
+participants indicated that they “Disagree” or “Strongly dis-
+agree” with the statement (see Figure 8). This could oc-             Figure 9: Participant comfort for permissions that were
+cur if participants believe an app won’t work without the            granted in the past, in response to the exit survey question
+requested permission and so they agree, albeit reluctantly.          “How comfortable would you be with the <app name> app
+This can be associated with the phenomenon of “learned               knowing <information available through the permission>”.
+helplessness” [46], which covers scenarios when participants
+convince themselves they agree with something (e.g., data
+sharing) because they did not really have a choice.
+To see whether this comfort level changes over time, we              cated they were “Not at all comfortable” with the data access
+asked participants in the exit survey to rate their comfort          that was allowed to the app. If we include the cases where
+level with permissions they had granted to apps on their             users were “Slightly comfortable”, then we see that in 44% of
+phones in the past (Q19 – Q22 in Section A.2; we included “I         the cases our participants are not feeling comfortable about
+don’t know the app” as an additional option). When asking            their past decisions. These discomfort levels vary based on
+these questions, we made the permissions more specific. For          the permission: on a scale from 1 to 5, where larger numbers
+example, if the participant had granted the Storage permis-          indicate a higher discomfort, the Storage permission entails
+sion, we ask whether they were comfortable with the app ac-          an average discomfort of 3.41, Phone has a discomfort of
+cessing photos on their device storage. These questions were         3.33, Contacts has a discomfort 3.11, and Location has a
+intended not only to revisit comfort with prior decisions, but       discomfort of 2.77.
+also to illustrate more explicitly to the participants the im-
+plication of their decision. These prior decisions may have          Participants were not comfortable about permissions they
+                                                                     granted in the past and this may be occurring because they
+occurred any time during our 6 week study or even earlier
+as explained in Section 3.1.2.                                       do not always understand what a permission entails, and
+                                                                     only realize this after it is made explicit. Consider, for ex-
+In a surprisingly high number of situations (see Figure 9)           ample, the Storage permission: this permission might be
+participants were not comfortable with their prior decisions.        understood by a user as allowing the app to store data on
+In 29% of scenarios presented to the participants, they indi-        the device, only to be refuted by our question stating that
+
+
+
+
+    USENIX Association                                           Thirteenth Symposium on Usable Privacy and Security                                                 205
+the app now has access to pictures on the user’s device. This      tions for their requests. Android provides a utility method
+explanation is supported by previous work [18, 43] that has        (shouldShowRequestPermissionRationale()) to help iden-
+shown how users need to be confronted with a specific sce-         tify situations where users might need an explanation.
+nario before being able to correctly reason about privacy
+and security.                                                      In summary, we observed an overall denial rate of 16%.
+                                                                   These denies came from half our participants which indi-
+It is interesting to contrast the 29% discomfort long after        cates that there exists one or some scenarios for many people
+decision making, to the 10% reluctance that existed at the         in which they will deny a permission. The scenarios when
+moment of decision making. This 29% statistic could be said        participants deny permissions are very varied. This is im-
+to capture privacy attitudes; the exit survey captures what        plied by the findings that i) denial rates vary from 10% to
+people say or think about sharing data when they are being         23% according to permission type, and ii) denial rates vary
+questioned but not making a real life decision. However in         from 5% to 19% across app genres (Play store categories).
+practice, in only 10% of grant decisions did users say that        Among our participants, we also saw that women denied
+they minded sharing the data right after granting. The gap         permissions roughly twice as often as men.
+between these numbers approximately captures the differ-
+ence in participant’s attitudes and behaviors, in the context      We found that even though the overall grant rate is quite
+of Android permissions.                                            high, at 84%, there is a portion of decisions (10%) in which
+                                                                   users grant permissions reluctantly. Moreover, users were
+6.3    Other influences                                            surprisingly uncomfortable (29%) when revisiting their prior
+We check whether the participants’ demographics are as-            decisions at the end of our study. This indicates a gap be-
+sociated with their grant/denial behavior. We used Pear-           tween behaviors and stated attitudes.
+son’s Chi-squared test (with Yates’ continuity correction          Our participants’ rationale for denying a permission in 42%
+when needed) to check the dependence between participants’         of denial instances, was because they knew they could change
+age and gender, and their denial behavior. We control for          the permissions afterwards. We hypothesize that this might
+age (gender) when gender (age) is being tested. Due to             be happening because participants want to test out whether
+small sample sizes, we did not test for independence across        or not the app will work in a more privacy preserving way
+education and employment demographics. We notice that              (with less user data). Exploring this would be an interesting
+women across age groups 18-23 (χ̃2 = 10.7, df = 1, p-value         avenue for future research.
+= 0.001068) and 31-40 (χ̃2 = 16.3, df = 1, p-value = 5.396e-
+05) are three times as likely to deny permissions than men.        It is interesting albeit hard to understand how users’ comfort
+On average over all age groups, women deny twice as often          levels and understanding of permissions have evolved after
+as men, with a 20% denial rate for women compared to 11%           the introduction of runtime dialogs. In [48] (pre-runtime),
+for men (χ̃2 = 25.6, df = 1, p-value = 4.11e-07). Compar-          the authors state that 80% of their participants wanted to
+ing men across different age groups, we notice that men’s          deny at least one permission. In our study, we recorded that
+denial rates differ significantly (χ̃2 = 31.2, df = 4, p-value =   49% of our participants denied permissions at least once. We
+2.841e-06); participants in age ranges 18-23 and 31-40 have        found that 16% of permission requests were denied. This is
+denial rates around 5% whereas the other age groups have           about half the rate reported in [48], though the latter study
+denial rates of 15% or higher, about three times higher.           asked participants to allow or deny access many times a per-
+                                                                   mission was used, instead of only on first use as in our study.
+Lastly, we checked associations between participant responses      These two studies differ in their interactions with users, and
+to questions in the exit survey (Q1–Q18 in Section A.2) and        both involve limited populations, yet these metrics hint that
+their permission denials. We did not find any statistically        users may be getting more comfortable granting permissions
+significant correlations or dependencies.                          using runtime dialogs. It would be interesting to explore this
+                                                                   hypothesis in future research that makes a more direct com-
+7.    DISCUSSION AND CONCLUSION                                    parison.
+There are a couple of important takeaways herein for Play
+store developers. First, we saw that in terms of app in-           8.   ACKNOWLEDGMENTS
+stalls and uninstalls, permissions were not a dominant rea-
+                                                                   Many thanks to Bob Evans for collaborating with us on ex-
+son compared to other reasons. However, 15% of our partic-         tending Paco; to Rob Reeder, Sunny Consolvo, Tara Matthews,
+ipants uninstalled apps due to permissions. Extrapolating          Allison Woodruff, Jeffrey Warshaw, and Manya Sleeper for
+this statistic to the set of Android devices (over 2 billion),     valuable suggestions on the survey design; to Patrick Gage
+indicates that this could affect tens of millions of devices.
+                                                                   Kelley for providing feedback on an initial draft; to Clara
+This result could motivate developers to reconsider request-
+                                                                   Sherley-Appel for helping with participant onboarding; to
+ing certain permissions at all or to make runtime requests         Svetoslav Ganov and Giles Hogben for suggestions on tech-
+more contextual – for example by only asking for permission        nical implementation.
+access when the user opts to use certain functionality within
+their app rather than at first run.
+                                                                   9.   REFERENCES
+Second, the vast majority of rationales for decision making         [1] H. M. Almohri, D. D. Yao, and D. Kafura.
+around permissions are related to app functionality, whether            Droidbarrier: Know what is executing on your
+the app needs the permission, whether it “should” need it,              android. In Proceedings of the 4th ACM Conference on
+and whether the user needs the functionality entailed by                Data and Application Security and Privacy,
+it. Thus, participants are more willing to grant permis-                CODASPY. ACM, 2014.
+sions when the reason for asking is clear. This should mo-          [2] H. Almuhimedi, F. Schaub, N. Sadeh, I. Adjerid,
+tivate developers to provide sufficient and clear explana-              A. Acquisti, J. Gluck, L. F. Cranor, and Y. Agarwal.
+
+
+
+
+      206   Thirteenth Symposium on Usable Privacy and Security                                         USENIX Association
+     Your location has been shared 5,398 times!: A field                 Eighth Symposium on Usable Privacy and Security,
+     study on mobile app privacy nudging. In Proceedings                 SOUPS. ACM, 2012.
+     of the 33rd annual ACM conference on Human                     [16] C. Gibler, J. Crussell, J. Erickson, and H. Chen.
+     Factors in Computing Systems, CHI. ACM, 2015.                       Androidleaks: automatically detecting potential
+ [3] K. W. Y. Au, Y. F. Zhou, Z. Huang, and D. Lie.                      privacy leaks in android applications on a large scale.
+     Pscout: Analyzing the android permission                            In International Conference on Trust and Trustworthy
+     specification. In Proceedings of the 2012 ACM                       Computing. Springer, 2012.
+     Conference on Computer and Communications                      [17] A. Gorla, I. Tavecchia, F. Gross, and A. Zeller.
+     Security, CCS. ACM, 2012.                                           Checking app behavior against app descriptions. In
+ [4] R. Balebako, J. Jung, W. Lu, L. F. Cranor, and                      Proceedings of the 36th International Conference on
+     C. Nguyen. Little brothers watching you: Raising                    Software Engineering, ICSE. ACM, 2014.
+     awareness of data leaks on smartphones. In                     [18] M. Harbach, M. Hettig, S. Weber, and M. Smith.
+     Proceedings of the Ninth Symposium on Usable                        Using personal examples to improve risk
+     Privacy and Security, SOUPS. ACM, 2013.                             communication for security & privacy decisions. In
+ [5] D. Barrera, H. G. Kayacik, P. C. van Oorschot, and                  Proceedings of the 32Nd Annual ACM Conference on
+     A. Somayaji. A methodology for empirical analysis of                Human Factors in Computing Systems, CHI. ACM,
+     permission-based security models and its application                2014.
+     to android. In Proceedings of the 17th ACM                     [19] M. A. Harris, R. Brookshire, and A. G. Chin.
+     Conference on Computer and Communications                           Identifying factors influencing consumers’ intent to
+     Security, CCS. ACM, 2010.                                           install mobile applications. International Journal of
+ [6] E. Bodden. Easily instrumenting android applications                Information Management, 2016.
+     for security purposes. In Proceedings of the 2013 ACM          [20] M. A. Harris, R. Brookshire, K. Patten, and B. Regan.
+     SIGSAC Conference on Computer & Communications                      Mobile application installation influences: have mobile
+     Security, CCS. ACM, 2013.                                           device users become desensitized to excessive
+ [7] M. E. Bouton. Learning and behavior: A contemporary                 permission requests? In Proceedings of the Twentieth
+     synthesis. Sinauer Associates, 2007.                                Americas Conference on Information Systems,
+ [8] C. Bravo-Lillo, L. Cranor, S. Komanduri, S. Schechter,              AMCIS, 2015.
+     and M. Sleeper. Harder to ignore? revisiting pop-up            [21] S. E. Hormuth. The sampling of experiences in situ.
+     fatigue and approaches to prevent it. In 10th                       Journal of Personality, 1986.
+     Symposium On Usable Privacy and Security, SOUPS.               [22] P. Hornyack, S. Han, J. Jung, S. Schechter, and
+     USENIX Association, 2014.                                           D. Wetherall. These aren’t the droids you’re looking
+ [9] S. Bugiel, S. Heuser, and A.-R. Sadeghi. Flexible and               for: Retrofitting android to protect data from
+     fine-grained mandatory access control on android for                imperious applications. In Proceedings of the 18th
+     diverse security and privacy policies. In Proceedings of            ACM Conference on Computer and Communications
+     the 22Nd USENIX Conference on Security, SEC.                        Security, CCS. ACM, 2011.
+     USENIX Association, 2013.                                      [23] J. Jung, S. Han, and D. Wetherall. Short paper:
+[10] W. Enck, P. Gilbert, B.-G. Chun, L. P. Cox, J. Jung,                Enhancing mobile application permissions with
+     P. McDaniel, and A. N. Sheth. Taintdroid: An                        runtime feedback and constraints. In Proceedings of
+     information-flow tracking system for realtime privacy               the Second ACM Workshop on Security and Privacy in
+     monitoring on smartphones. In Proceedings of the 9th                Smartphones and Mobile Devices, SPSM. ACM, 2012.
+     USENIX Conference on Operating Systems Design and              [24] P. G. Kelley, S. Consolvo, L. F. Cranor, J. Jung,
+     Implementation, OSDI. USENIX Association, 2010.                     N. Sadeh, and D. Wetherall. A conundrum of
+[11] B. Evans. Paco – applying computational methods to                  permissions: Installing applications on an android
+     scale qualitative methods. In Ethnographic Praxis in                smartphone. In Proceedings of the 16th International
+     Industry Conference Proceedings. Wiley Online                       Conference on Financial Cryptography and Data
+     Library, 2016.                                                      Security, FC. Springer-Verlag, 2012.
+[12] A. P. Felt, E. Chin, S. Hanna, D. Song, and                    [25] P. G. Kelley, L. F. Cranor, and N. Sadeh. Privacy as
+     D. Wagner. Android permissions demystified. In                      part of the app decision-making process. In
+     Proceedings of the 18th ACM Conference on Computer                  Proceedings of the SIGCHI Conference on Human
+     and Communications Security, CCS. ACM, 2011.                        Factors in Computing Systems, CHI. ACM, 2013.
+[13] A. P. Felt, S. Egelman, M. Finifter, D. Akhawe, and            [26] W. Klieber, L. Flynn, A. Bhosale, L. Jia, and
+     D. Wagner. How to ask for permission. In Proceedings                L. Bauer. Android taint flow analysis for app sets. In
+     of 7th Usenix conference on Hot Topics in Security                  Proceedings of the 3rd ACM SIGPLAN International
+     (HotSec), 2012.                                                     Workshop on the State of the Art in Java Program
+[14] A. P. Felt, S. Egelman, and D. Wagner. I’ve got 99                  Analysis, SOAP. ACM, 2014.
+     problems, but vibration ain’t one: A survey of                 [27] R. Larson and M. Csikszentmihalyi. The experience
+     smartphone users’ concerns. In Proceedings of the                   sampling method. New Directions for Methodology of
+     Second ACM Workshop on Security and Privacy in                      Social & Behavioral Science, 1983.
+     Smartphones and Mobile Devices, SPSM. ACM, 2012.               [28] J. Lin, S. Amini, J. I. Hong, N. Sadeh, J. Lindqvist,
+[15] A. P. Felt, E. Ha, S. Egelman, A. Haney, E. Chin, and               and J. Zhang. Expectation and purpose:
+     D. Wagner. Android permissions: User attention,                     Understanding users’ mental models of mobile app
+     comprehension, and behavior. In Proceedings of the                  privacy through crowdsourcing. In Proceedings of the
+
+
+
+
+    USENIX Association                                          Thirteenth Symposium on Usable Privacy and Security     207
+     2012 ACM Conference on Ubiquitous Computing,                     android apps. In 2013 10th Working Conference on
+     UbiComp. ACM, 2012.                                              Mining Software Repositories (MSR), 2013.
+[29] J. Lin, B. Liu, N. Sadeh, and J. I. Hong. Modeling          [43] C. Swanson, R. Urner, and E. Lank. Naı̈ve security in
+     users’ mobile app privacy preferences: Restoring                 a wi-fi world. In IFIP International Conference on
+     usability in a sea of permission settings. In Symposium          Trust Management. Springer, 2010.
+     on Usable Privacy and Security, SOUPS, 2014.                [44] C. Thompson, M. Johnson, S. Egelman, D. Wagner,
+[30] B. Liu, M. S. Andersen, F. Schaub, H. Almuhimedi,                and J. King. When it’s better to ask forgiveness than
+     S. A. Zhang, N. Sadeh, Y. Agarwal, and A. Acquisti.              get permission: Attribution mechanisms for
+     Follow my recommendations: A personalized privacy                smartphone resources. In Proceedings of the Ninth
+     assistant for mobile app permissions. In Twelfth                 Symposium on Usable Privacy and Security, SOUPS.
+     Symposium on Usable Privacy and Security, SOUPS.                 ACM, 2013.
+     USENIX Association, 2016.                                   [45] A. Vaidos. Google Play Store vs Apple’s App Store -
+[31] B. Liu, J. Lin, and N. Sadeh. Reconciling mobile app             A Comparison. http:
+     privacy and usability on smartphones: Could user                 //news.softpedia.com/news/google-play-store-vs-
+     privacy profiles help? In Proceedings of the 23rd                apple-s-app-store-a-comparison-512601.shtml.
+     International Conference on World wide web, WWW.            [46] J. Warshaw, T. Matthews, S. Whittaker, C. Kau,
+     ACM, 2014.                                                       M. Bengualid, and B. A. Smith. Can an algorithm
+[32] M. Madden and L. Rainie. Americans’ Attitudes                    know the ”real you”?: Understanding people’s
+     About Privacy, Security and Surveillance.                        reactions to hyper-personal analytics systems. In
+     http://www.pewinternet.org/2015/05/20/                           Proceedings of the 33rd Annual ACM Conference on
+     americans-attitudes-about-privacy-security-                      Human Factors in Computing Systems, CHI. ACM,
+     and-surveillance/.                                               2015.
+[33] K. Micinski, D. Votipka, R. Stevens, N. Kofinas, M. L.      [47] X. Wei, L. Gomez, I. Neamtiu, and M. Faloutsos.
+     Mazurek, and J. S. Foster. User interactions and                 Permission evolution in the android ecosystem. In
+     permission use on android. In Proceedings of the 2017            Proceedings of the 28th Annual Computer Security
+     CHI Conference on Human Factors in Computing                     Applications Conference, ACSAC. ACM, 2012.
+     Systems, CHI. ACM, 2017.                                    [48] P. Wijesekera, A. Baokar, A. Hosseini, S. Egelman,
+[34] H. Nissenbaum. Privacy as contextual integrity.                  D. Wagner, and K. Beznosov. Android permissions
+     Washington Law Review, 2004.                                     remystified: A field study on contextual integrity. In
+[35] P. A. Norberg, D. R. Horne, and D. A. Horne. The                 Proceedings of the 24th USENIX Conference on
+     privacy paradox: Personal information disclosure                 Security Symposium, SEC. USENIX Association, 2015.
+     intentions versus behaviors. Journal of Consumer            [49] P. Wijesekera, A. Baokar, L. Tsai, J. Reardon,
+     Affairs, 2007.                                                   S. Egelman, D. Wagner, and K. Beznosov. The
+[36] R. Pandita, X. Xiao, W. Yang, W. Enck, and T. Xie.               feasibility of dynamically granted permissions:
+     Whyper: Towards automating risk assessment of                    Aligning mobile privacy with user preferences. In
+     mobile applications. In Proceedings of the 22Nd                  Proceedings of the 38th IEEE Symposium on Security
+     USENIX Conference on Security, SEC. USENIX                       and Privacy. IEEE, 2017.
+     Association, 2013.                                          [50] R. Xu, H. Saı̈di, and R. Anderson. Aurasium:
+[37] B. P. Sarma, N. Li, C. Gates, R. Potharaju,                      Practical policy enforcement for android applications.
+     C. Nita-Rotaru, and I. Molloy. Android permissions:              In Proceedings of the 21st USENIX Conference on
+     A perspective combining risks and benefits. In                   Security Symposium, Security. USENIX Association,
+     Proceedings of the 17th ACM Symposium on Access                  2012.
+     Control Models and Technologies, SACMAT. ACM,               [51] Y. Zhang, M. Yang, B. Xu, Z. Yang, G. Gu, P. Ning,
+     2012.                                                            X. S. Wang, and B. Zang. Vetting undesirable
+[38] B. Shebaro, O. Oluwatimi, D. Midi, and E. Bertino.               behaviors in android apps with permission use
+     Identidroid: Android can finally wear its anonymous              analysis. In Proceedings of the 2013 ACM SIGSAC
+     suit. Transactions on Data Privacy, 2014.                        Conference on Computer & Communications Security,
+[39] I. Shklovski, S. D. Mainwaring, H. H. Skúladóttir, and         CCS. ACM, 2013.
+     H. Borgthorsson. Leakiness and creepiness in app            [52] H. Zhu, H. Xiong, Y. Ge, and E. Chen. Mobile app
+     space: Perceptions of privacy and mobile app use. In             recommendations with security and privacy awareness.
+     Proceedings of the 32Nd Annual ACM Conference on                 In Proceedings of the 20th ACM SIGKDD
+     Human Factors in Computing Systems, CHI. ACM,                    International Conference on Knowledge Discovery and
+     2014.                                                            Data Mining, KDD. ACM, 2014.
+[40] M. Smith. Usable Security – The Source Awakens.
+     Usenix Enigma, 2016.
+[41] M. Spreitzenbarth, F. Freiling, F. Echtler, T. Schreck,
+     and J. Hoffmann. Mobile-sandbox: Having a deeper
+     look into android applications. In Proceedings of the
+     28th Annual ACM Symposium on Applied Computing,
+     SAC. ACM, 2013.
+[42] R. Stevens, J. Ganz, V. Filkov, P. Devanbu, and
+     H. Chen. Asking for (and about) permissions used by
+
+
+
+
+    208    Thirteenth Symposium on Usable Privacy and Security                                     USENIX Association
+APPENDIX                                                           A.1.3      Permission grant scenario
+                                                                   Q1: Why did you choose to allow <app> to access
+A. SURVEY QUESTIONS                                                your <permission>? (select all that apply)
+Responses to all questions are required.
+                                                                      • I want to use a specific feature that requires this per-
+A.1     In-situ questions                                               mission
+A.1.1    App installation scenario                                    • I think the app won’t work otherwise
+The order of possible responses to the questions for the in-          • I trust the app developer
+situ survey is always randomized (with the exception of the           • Because the app is popular
+‘Other’ option, which is always placed last).
+                                                                      • I won’t be able to grant this permission later
+Q1: Which factors influenced your decision to install
+                                                                      • I have nothing to hide
+<app>? (select all that apply)
+                                                                      • I wanted the permission screen to go away
+  • App rating                                                        • Nothing bad will happen
+  • App popularity                                                    • I didn’t know I did that
+  • Individual user reviews                                           • I don’t know
+  • Requested permissions                                             • The app developer already has this information about
+  • The company creating the app                                        me
+
+  • The app is free / price is reasonable                             • Other:
+
+                                                                   Q2: To what extent do you agree with the following
+Q2: Why did you install <app>? (select all that
+                                                                   statement: “I don’t mind giving <app> access to
+apply)
+                                                                   my <permission>”?
+  • The app has fewer permissions than other apps like it
+                                                                      • Strongly disagree
+  • My friends/family use it
+                                                                      • Disagree
+  • I want to try it out                                              • Neither agree or disagree
+  • I was required to install it                                      • Agree
+  • The app is part of a product/service that I use                   • Strongly agree
+  • The app is useful
+  • The app is cool or fun to use
+                                                                   A.1.4      Permission deny scenario
+                                                                   Q1: Why did you deny <app> to have access to
+  • I trust the app or the company making the app                  your <permission>? (select all that apply)
+  • It was the only app of its kind (no other apps provide
+    the same functionality)                                           • I do not use the specific feature associated with the
+                                                                        permission
+  • I was offered something in return (e.g. credits, mone-
+    tary rewards, discount)                                           • I think the app shouldn’t need this permission
+                                                                      • I expect the app will still work without this permission
+  • I don’t know
+                                                                      • I consider the permission to be very sensitive
+  • Other:
+                                                                      • I don’t trust the developer enough to provide this in-
+A.1.2    App removal scenario                                           formation
+Q1: Why did you remove <app>? (select all that                        • I can always grant it afterwards if I change my mind
+apply)
+                                                                      • I wanted the permission screen to go away
+  • The app required permissions I wasn’t comfortable with            • I think something bad might happen if I provide this
+    granting                                                            permission
+  • I no longer use the app                                           • I don’t know
+  • To free up space or speed up my device                            • I didn’t know I did that
+  • Because of advertisements in the app                              • Other:
+  • Because of in-app purchases                                    A.2     Exit Survey
+  • I didn’t like the app                                          Each of the questions Q1-Q15 have the same three possible
+                                                                   answers:
+  • The app is crashing / very slow
+  • The app is not working as expected                                • Yes
+  • I don’t know                                                      • No
+  • Other:                                                            • I don’t know what this is / means
+
+
+
+
+      USENIX Association                                       Thirteenth Symposium on Usable Privacy and Security       209
+Q1: Have you ever blocked another person on a so-               In questions Q18-Q22, we used a 5-pt Likert scale to measure
+cial network?                                                   comfort.
+Q2: Have you ever deleted an online account?                    Q18: How comfortable or uncomfortable are you
+                                                                with online companies collecting data about what
+Q3: Have you ever downloaded your historical data
+                                                                you do online?
+from an account (e.g. Google Takeout)?
+Q4: Have you ever changed the privacy settings for                • Extremely Comfortable
+any of your accounts?                                             • Moderately Comfortable
+Q5: Have you ever read part or all of an online                   • Somewhat Comfortable
+privacy policy?                                                   • Slightly Comfortable
+Q6: Have you ever decided not to install an app                   • Not at all Comfortable
+on your mobile device because of permissions it re-
+quested?                                                        In addition to the 5-pt comfort scale, for questions Q19-Q22
+                                                                users could also select an option “I don’t know the app” if
+Q7: Have you ever uninstalled an app on your mo-                they do not recognize the app in the question. The apps we
+bile device because of permissions it used?                     showed users were ones on their phones, so most of the time
+Q8: Have you ever declined to give an app permis-               apps should be recognized.
+sion to do something on your mobile device?                     Q19: How comfortable would you be with the <app
+Q9: Have you ever declined to use a website because             name> app knowing your home and work address?
+it asked for information you did not want to provide?           (only surfaced if an app exists that was given the
+                                                                Location permission)
+Q10: Have you ever stopped using an Internet ser-
+vice or website because you were concerned about                  • Extremely Comfortable
+how it might use your personal information?
+                                                                  • Moderately Comfortable
+Q11: Have you ever cleared cookies and/or browser                 • Somewhat Comfortable
+history?
+                                                                  • Slightly Comfortable
+Q12: Have you ever installed software to block ads?               • Not at all Comfortable
+Q13: Have you ever installed software to stop web-                • I don’t know the app
+sites from tracking what you do online?
+                                                                The question answer options for Q20-Q22, were the same as
+Q14: Have you ever used a password manager?
+                                                                in Q19.
+Q15: Have you ever used account settings to limit
+                                                                Q20: How comfortable would you be with the <app
+the data that could be collected or used?
+                                                                name> app knowing the phone numbers of your
+Q16: Which of the following best describes the time             friends and family? (only surfaced if an app exists
+at which you try new technology?                                that was given the Contacts permission)
+                                                                Q21: How comfortable would you be with the <app
+  • As soon as the technology is available / among the first    name> app knowing who is calling you? (only sur-
+    people to try it                                            faced if an app exists that was given the Phone per-
+  • Sooner than most people, but not among the first            mission)
+  • Once many people are using it                               Q22: How comfortable would you be with the <app
+                                                                name> app seeing the pictures taken with your cam-
+  • Once most people are using it
+                                                                era? (only surfaced if an app exists that was given
+  • I don’t usually buy or try out new technology               the Storage permission)
+
+Q17: When an Internet company collects data about               Q23: Do you have any feedback for us? Is there
+you while you are online, overall how beneficial or             anything else you would like to tell us?
+harmful is that likely to be for you?                           Open ended response
+
+  • Extremely beneficial
+  • Moderately beneficial
+  • Slightly beneficial
+  • Neither beneficial nor harmful
+  • Slightly harmful
+  • Moderately harmful
+  • Extremely harmful
+
+
+
+
+    210   Thirteenth Symposium on Usable Privacy and Security                                      USENIX Association
+

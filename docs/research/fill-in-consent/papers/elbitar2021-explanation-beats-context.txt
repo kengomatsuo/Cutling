@@ -1,0 +1,1246 @@
+ Explanation Beats Context: The Effect of Timing &
+Rationales on Users’ Runtime Permission Decisions
+Yusra Elbitar, CISPA Helmholtz Center for Information Security, Saarland University;
+  Michael Schilling, CISPA Helmholtz Center for Information Security; Trung Tin
+  Nguyen, CISPA Helmholtz Center for Information Security, Saarland University;
+Michael Backes and Sven Bugiel, CISPA Helmholtz Center for Information Security
+         https://www.usenix.org/conference/usenixsecurity21/presentation/elbitar
+
+
+
+
+         This paper is included in the Proceedings of the
+                30th USENIX Security Symposium.
+                                 August 11–13, 2021
+                                   978-1-939133-24-3
+
+
+
+
+                                           Open access to the Proceedings of the
+                                             30th USENIX Security Symposium
+                                                 is sponsored by USENIX.
+                            Explanation Beats Context:
+     The Effect of Timing & Rationales on Users’ Runtime Permission Decisions
+
+         Yusra Elbitar§* , Michael Schilling§ , Trung Tin Nguyen§* , Michael Backes§ , Sven Bugiel§
+                               § CISPA Helmholtz Center for Information Security, * Saarland University
+
+
+
+
+                         Abstract                                     one-way communication channel from developers to users.
+                                                                      This channel conveys information meant to help users make
+Current mobile platforms leave it up to the app developer
+                                                                      informed permission decisions which reflect their individual
+to decide when to request permissions (timing) and whether
+                                                                      values and privacy preferences in a given context.
+to provide explanations why and how users’ private data are
+accessed (rationales). Given these liberties, it is important            Prior work [1] as well as current Google guidelines [2]
+to understand how developers should use timing and ratio-             contain recommendations for developers about when and how
+nales to effectively assist users in their permission decisions.      permissions should be requested. Although the available ad-
+While guidelines and recommendations for developers ex-               vice seems straightforward, there is not enough scientific evi-
+ist, no study has systematically investigated the actual influ-       dence to thoroughly support it. We unfortunately do not know
+ence of timing, rationales, and their combinations on users’          how timing, rationales, and their combinations affect users’
+decision-making process. In this work, we conducted a com-            decisions, which strategies in asking for permissions help
+parative online study with 473 participants who were asked            users the most, and whether those guidelines agree with users’
+to interact with mockup apps drawn from a pool of 120 vari-           preferences. In the literature, a large body of work has focused
+ations of 30 apps. The study design was guided by devel-              on understanding the reasons behind users’ permission deci-
+opers’ current permission request practices derived from a            sions [3–9], but all those prior studies have been conducted
+dynamic analysis of the top apps on Google Play. Our results          either on the obsolete install-time permission model or on the
+show that there is a clear interplay between timing and ra-           current permission model but without considering the differ-
+tionales on users’ permission decisions and the evaluation            ent variations depending on timing and rationales within the
+of their decisions, making the effect of rationales stronger          model itself. Other researchers studied the isolated effect of
+when shown upfront and limiting the effect of timing when             rationales on users’ permission decisions [10] or developers’
+rationales are present. We therefore suggest adaptation to the        current rationale practices [10, 11]. Prior works that consid-
+available guidelines. We also find that permission decisions          ered both timing and rationales only reported the status quo
+depend on the individuality of users, indicating that there is        of developers’ current permission request practices [12]. This
+no one-fits-all permission request strategy, upon we suggest          leaves a gap in the understanding of the effects and interac-
+better individual support and outline one possible solution.          tions of these variables on users’ decisions and whether these
+                                                                      decisions mirror the individual interests of users.
+                                                                         In this work, we will focus on how timing (upfront/in-
+1   Introduction                                                      context) and rationales (presence/absence) affect users’ per-
+                                                                      ception of their decision as well as how developers can use
+Mobile platforms such as Android and iOS handle some of               these factors to best support users in deciding whether to
+users’ most private data, can precisely record information            grant permissions. To answer those questions, we conducted
+using available sensors, and are “always on”. To keep users in        the first analysis (to the best of our knowledge) of the com-
+control, these platforms make it possible for users to delegate       munication channel for permission requests between the app
+access rights (permissions) to apps. As such, the user decides        developer and the user from both perspectives. We started by
+which app is granted which permissions, while it is up to the         dynamically analyzing the top apps on Google Play to explore
+app developer to decide when to ask the user for permission           how developers currently request permissions at app runtime
+and whether to provide an explanation as to why and how               (Section 4). During this first step, we captured over 2,500
+data is accessed. The timing of permission requests, along            dangerous permission requests. Based on those findings, we
+with the accompanying explanations or “rationales”, form a            then designed and conducted a comparative user study with
+
+
+
+USENIX Association                                                                        30th USENIX Security Symposium         785
+473 participants from Amazon MTurk to investigate the effect
+of timing, presence/absence of rationales, and their interac-
+tions on users’ permission decisions (Section 5). Our study
+focused on one standardized rationale design and wording
+which was informed by the empirical analysis. To ensure gen-
+eralizability, we provided participants with realistic settings
+by using a total of 30 interactive mockup apps. We created                (a) Permission request          (b) Sample rationale
+four versions of each app to request a permission for each pos-
+sible combination of timing and rationales (i.e., upfront with      Figure 1: Android’s permission dialog and a sample rationale.
+and without rationale, and in context with and without ratio-
+nale). Throughout our study we collected answers to around
+1,800 permission requests which capture participants’ permis-          The runtime permission model encourages developers to
+sion decision, their perception of having made an informed          help users understand why an app requires certain permissions.
+decision, their satisfaction with the decision, their perceived     Developers can decide when a permission is requested and if
+control over the decision, and how clearly they understood          they want to provide rationales, thereby implicitly opening
+the purpose of the requested permission.                            a one-way communication channel with the users to inform
+   Our results (Section 6) indicate a mutual interplay between      them about the intentions of the app. The request can either
+the timing of permission requests and rationales. Overall, we       be made upfront at app launch or in context, when the app ac-
+found that rationales increase grant rates and have a positive      cesses the protected resource. As for rationales, developers are
+effect on users’ perception of their decisions. However, this       free to choose the design and wording of rationales (e.g., Fig-
+effect is stronger when rationales are added upfront rather         ure 1b). A rationale can either be provided before or after a per-
+than in context. As for timing, on one hand, asking for per-        mission request, or only after the request has been denied us-
+missions in context has a positive effect on users’ perception      ing the shouldShowRequestPermissionRationale() API.
+when no rationales are present. On the other hand, requesting       In the light of these liberties, it is essential to understand the
+permissions in context always has a positive effect on grant        effect of timing and presence/absence of rationales on users’
+rates, regardless of the presence of rationales. Based on these     decision-making process to better support developers in re-
+findings (Section 7), we suggest the adaptation of Google’s         questing permissions.
+current guidelines [2] to better support users in their decision-
+making process. Going beyond these aspects, however, we             3   Related Work
+also found that permission decisions depend on individual dif-
+ferences between users. As a consequence, we argue that there       Both developers and users are an essential part of the runtime
+is no one-size-fits-all permission request strategy. Therefore,     permission model. On one hand, developers provide informa-
+current mobile platforms could benefit from built-in support        tion about permission requests through context and rationales
+for users to customize permission requests. This could be           in hope of permission approvals that are necessary for the in-
+realised through a system setting that would enable users to        tended functionalities of their apps. On the other hand, users
+configure when they would like to see permission requests           utilize the provided information to make an informed decision
+and whether they prefer to see rationales.                          in accordance with their individual preferences. Unfortunately,
+                                                                    users are often not able to make informed decisions because
+2     Background                                                    they do not understand the requested permissions, their pur-
+                                                                    pose, and the risks involved with granting them [7, 13–15].
+Apps run in a limited-access sandbox and need permissions           Consequently, their expectations are often violated [4].
+for certain features (e.g., camera and microphone) and user’s          As a solution, prior research suggested providing rationales
+private data (e.g., contacts and location). In previous versions    to clarify why the requested permission is needed by the
+of Android, permissions were requested at app installation          app [16–22]. Tools using automated procedures to extract this
+time, meaning that users could either grant all requested per-      information were created to help developers who might forget
+missions or abort the installation process. In Oct. 2015, An-       to explain all permission usages or are not aware of all usages
+droid 6.0 introduced the runtime permission model, where            (e.g., due to 3rd party code) [8,23,24]. Additionally, the status
+dangerous permissions (i.e., permissions that protect sensi-        quo of rationales revealed that only a small portion of apps
+tive data or functionalities) are requested at runtime. Un-         provide rationales [10, 11], and if provided they do not com-
+der this model, similar permissions are grouped together            municate useful information, except that a specific permission
+(e.g., Read_Contacts and Write_Contacts belong to the               is required [11]. Based on these findings, the challenge is to
+CONTACTS group). To request a permission, the developer             help developers create meaningful rationales [25], which is or-
+uses the requestPermissions() API which the user sees as            thogonal to understanding the effect of the presence/absence
+a system dialog of the requested permission group (Figure 1a).      of rationales on users’ permission decisions.
+
+
+
+786    30th USENIX Security Symposium                                                                          USENIX Association
+                                                                                                                                  App states
+                                   App states
+                                                                                                                                     Initial
+                                      Initial                                                                                        state
+                                      state
+
+
+
+
+                                                                                                                    Rationale 1
+
+
+
+
+                                                                                                                                      Rationale 2
+    APK                                                                   APK
+                                                                            +
+            Install and                         Upfront or in context?               Install APK     Rerun paths                                    With or without rationale?
+            explore APK                                                              and run paths,
+                          Perm.                                          Paths                                     Perm.
+                                                                                     deny all perm. req.
+                          req. 1                                                                                   req. 1
+
+                                      Perm.                                                                                          Perm.
+                                      req. 2                                                                                         req. 2
+
+(a) Step 1 identifies timing of permission requests: A set of                    (b) Step 2 identifies rationales: Extracted paths are rerun
+heuristics are applied on extracted paths, consisting of a list                  twice, in the first run all permissions are denied, in the second
+of app-states from start to each permission request.                             run rationales are extracted.
+
+                                                         Figure 2: Steps of the empirical analysis
+
+
+   Other tools to support developers include solutions to au-                     since we conducted the analysis three years after the runtime
+tomatically migrate install-time permission requests to the                       permission model was introduced (with the release of An-
+runtime permission model [12, 26], or guidelines on how                           droid 6 in Oct. 2015) and one month after this model became
+permissions should generally be requested to minimize the                         mandatory for all new apps and app updates [33]. The top
+burden on users [1]. Recent work also developed a tool that                       100 apps varied during the 7-months long crawling period.
+warns developers if their requested permissions are unlikely                      We therefore collected more than 200,000 unique apps.
+to be requested by similar apps [27].                                                 Our initial approach to detect timing of permission requests
+   To reduce the burden on users, previous work suggested                         and rationales was to use static analysis. However, we discov-
+to predict users’ permission decisions [5] based on a set of                      ered that this approach cannot provide reliable information
+privacy profiles [5, 6, 28–30] or to provide them with pri-                       about the exact position of permission requests in the GUI
+vacy nudges [9, 31]. Researchers also proposed a permission                       control-flow. Thus, we used static analysis only to reduce the
+manager that would allow users a fine-grained permission con-                     number of apps that will be subjected to dynamic analysis by
+trol [32]. This line of work considers the current permission                     filtering out all apps that do not request dangerous permissions
+model as inadequate or incomplete and takes a more radical                        in their manifest and do not call the requestPermissions()
+approach to aid users in their permission decisions. However,                     API. We also removed non-English as well as game-related
+these changes need to be adopted by system vendors.                               apps. From the resulting set of 12,794 apps, we then randomly
+   The reasons why users grant or deny permissions has re-                        selected 10,000 apps for further analysis.
+ceived considerable attention in research. It was shown that
+users’ decisions often depend on the functionality associated                     4.1     Classification of Permission Requests
+with the permission [3–7], the perceived permission sensitiv-
+ity [3, 4, 8], the user’s prior privacy experience [9] and privacy                For the dynamic analysis we extended DroidBot [34], a
+concerns [3]. We considered all these factors as control vari-                    lightweight test input generator for Android apps. In two anal-
+ables in our study with the aim of extending previous work.                       ysis steps, we determined the timing of permission requests
+                                                                                  (step 1) and the presence of rationales (step 2).
+                                                                                     Identify timing (step 1): This step occupied most of the
+4     Empirical Analysis                                                          dynamic analysis time (~30–60 min per app). As shown in
+                                                                                  Figure 2a, we first installed and launched the app of interest.
+We conducted an empirical analysis of rationales and timing                       Then we waited around 60 seconds before exploring the app.
+of permission requests in the top apps from Google Play. The                      This step was important to correctly identify upfront permis-
+main goal of this analysis was to provide a valid foundation                      sion requests that would otherwise have been categorized as
+for the standardized rationale design and select the apps for                     in-context because some apps take time to load (e.g., using a
+the user study (see Sections 5.5 and 5.6 for more details). Our                   splash screen). The output of the dynamic analysis was the
+crawler collected the top 100 free apps in each category from                     shortest path to all permission requests found. Each path con-
+Play (Dec. 2018–June 2019). We expected to find a repre-                          sisted of a list of states from app launch to the permission
+sentative sample of apps using runtime permission requests,                       request of interest, on which we applied a set of heuristics to
+
+
+
+USENIX Association                                                                                          30th USENIX Security Symposium                                 787
+identify the timing. For example, if the permission request ap-    permission requests significantly differed between permis-
+peared without clicking on some UI element, we considered          sions (X 2 (5) = 49.562, p < 0.001, Cramer0 sV = 0.139). For
+the timing upfront.                                                example, the highest proportion of in-context requests was
+   Identify rationales (step 2): To also find rationales that      found for STORAGE (34%), closely followed by MICROPHONE
+were only displayed after a permission has been denied, we         (33%), and CAMERA (32%). While the lowest proportion
+first reinstalled the app, followed each permission request path   was seen for LOCATION (23%) and PHONE (12%), which
+from step 1, and denied all requests (as shown in Figure 2b).      are often associated with background functionalities and
+Then, we ran each path again and collected the resulting app       are therefore most frequently requested upfront. Whereas,
+states, possibly with new rationale messages. To extract these     there was no significant association between permission
+messages, we used rationales that were obtained with a CNN         type and presence/absence of rationales (X 2 (5) = 8.06, p =
+classifier by previous work [11] in a Latent Semantic Analy-       0.153, Cramer0 sV = 0.056).
+sis (LSA) to group similar rationales under one topic. These
+topics were then used in a semantic similarity analysis [35]
+that assigned a score to each sentence in the permission re-
+quest path. All sentences that were at least 40% similar to
+a rationale topic were then manually verified as rationales.
+We used the evaluation of 100 randomly selected permission
+requests (50 categorized with rationale and 50 without) as a
+benchmark to evaluate this threshold. The classification of
+                                                                         (a) Dialog   (b) Banner (c) Fullscreen (d) Snackbar
+this subset had a precision of 94% and a recall of 100%.
+   From our initial app set, we successfully analyzed 7,998                  Figure 3: The different rationale designs.
+apps and found 2,071 apps that requested at least one dan-
+gerous permission at runtime (total of 2,569 permission re-
+quests). Upon closer inspection, we found that part of this        Design and wording of rationales. We found four gen-
+discrepancy was due to the fact that many apps included the        eral design patterns for rationales. They were displayed as
+requestPermissions() API in third-party library code that          either dialogs, fullscreen views, banners, or snackbars (as
+was never executed, what meant that we spent time dynami-          highlighted in Figure 3). Each design pattern was shown be-
+cally analyzing apps that did not actually request permissions     fore a permission request or after a permission denial, except
+at runtime. Further, low code coverage of dynamic analysis         for snackbars which were only used after a permission was
+(e.g., through login-forms) is a known limitation of available     denied. Additionally, each design provided rationales for one
+analysis tools, which prevented us from reaching all permis-       or multiple permissions. We also noticed that most rationales
+sion requests. Nevertheless, we collected an adequate number       provided an acknowledge button (e.g., ok, got it, proceed),
+of rationales that were used in the selection process of the       while around half of the dialogs additionally included a cancel
+standardized rationale for the user study.                         button (e.g., cancel, exit, not now, skip). The fullscreen views
+                                                                   had the most design variations, compared to the other options,
+                                                                   which mostly used the default Android layout.
+4.2    Findings                                                       As for the content, rationales either provided more infor-
+As the results are biased towards upfront permission requests,     mation compared to the default permission request dialog
+we should consider them with reservation. Nevertheless, we         (i.e., reasons why the app needs the permission and how it
+reveal different ways of showing rationales in terms of design,    will be used) or they just signified that some permission is
+quality, wording, and timing.                                      required or has been denied (e.g., this app requires this per-
+                                                                   mission: to work perfectly, run normally, function properly).
+Timing and presence/absence of rationales. Of the 2,569            We found that about 50% of the rationales provided additional
+found permission requests, 70% were displayed upfront and          information, thus fulfilling the true purpose of rationales.
+16% showed rationales that were evenly distributed among
+upfront and in-context requests. The most frequently re-
+quested permission was STORAGE (56% of 2,569) followed             5   User Study
+by LOCATION (19%), CAMERA (9%), PHONE (6%), CONTACTS
+(3%), and MICROPHONE (3%). We only found a small num-              The aim of this user study is to assess whether there is an
+ber of permission requests for SMS, CALENDAR, and PHONELOG,        effect of timing and presence/absence of rationales on users’
+which is consistent with prior work [3,36]. A chi-square test of   permission decisions. To isolate these effects, we used the
+independence was performed to examine the relation between         findings from the empirical analysis to define a standardized
+timing and permission type. Due to too few observations            rationale that also explains how and why a permission is
+we excluded the permissions SMS, CALENDAR, and PHONELOG            needed (providing additional information). More precisely,
+from the analysis. We found that the proportion of in-context      we want to answer the following questions: How does the
+
+
+
+788   30th USENIX Security Symposium                                                                        USENIX Association
+                       PurposeMain                                    PurposeVisible                                 PurposeHidden                 Measurements
+                                                                                                                                                   Gender, Age,
+                 U1                       U2                    U3                       U4                 U5                          U6         Edu., CS Bg, OS
+User                                                                                                                                               PriorExp, PrivConc
+level (U)
+                                                                                                                                                   Permission, Purpose,
+                                                                                                                                                   Timing, Rationales,
+Request R1 R2 R3 R4                                                                                                                                PermPredict, PermSens,
+                              R1     R2    R3    R4      R1   R2 R3     R4    R1    R2    R3    R4   R1   R2    R3     R4    R1    R2    R3 R4
+level (R)                                                                                                                                          Clarity, Decision,
+                                                                                                                                                   DesInform, DesSatis,
+                                                                                                                                                   DesControl
+App
+level (A)   A1    A2     A3   A4      A5        A6         A7    A8     A9    A10      A11     A12    A13      A14     A15   A16   A17       A18   App Category,
+                                                                                                                                                   Familiarity
+
+
+
+                                                     Figure 4: Hierarchical structure of the user study.
+
+
+interaction of timing and presence/absence of rationales affect                          lationships through systematic manipulation of the variables
+(1) users’ runtime permission decision, (2) the evaluation of                            of interest (timing and presence/absence of rationales) while
+their decision, and (3) their perceived clarity of the permission                        controlling for the spurious effect of other extraneous vari-
+purpose? Since timing and rationales differentiate the runtime                           ables (user and app-related differences) [38, 39]. We used a
+permission request model from its predecessor, it is essential                           within-subject design (repeated measures) because it reduces
+to understand how these factors affect users from different                              errors associated with individual differences and because the
+perspectives, even after considering other key factors found                             alternative (between-subjects) was shown to produce mislead-
+in prior work. By answering this question, we expect to gain                             ing results for studies involving judgment [40]. Since every
+insights on how developers should request permissions to                                 study design has its limitations, we address these in Section 8.
+maximize the benefits of the runtime permission model. Based                             To make responses of users easier to compare, participants
+on these findings, we will also discuss Google’s guidelines [2]                          were asked about permission requests with the same gen-
+and potential system support.                                                            eral purpose. These purposes were identified from previous
+   For a holistic understanding of user’s perspective, we in-                            work [5–7] and encompass that the permission is required
+cluded both the permission decision (grant/deny) and the sub-                            for the main functionality of the app (PurposeMain ), a visible
+jective evaluation of this decision as outcome variables, where                          feature functionality (PurposeVisible ), or a hidden feature func-
+the latter reflects whether the decision was made according                              tionality (PurposeHidden ). Despite certain advantages (e.g.,
+to users’ individual privacy preferences in a given context.                             high external validity), we chose not to conduct this study as
+For this, we used the Decision Evaluation Scales (DES) [37]                              a field study because surveying users’ permission decisions
+which we adopted from the field of health psychology. These                              in the wild presents certain drawbacks. For example, if we
+scales were originally designed to evaluate patients’ decision                           were to use an app with accessibility features, we would have
+to uptake/refuse a treatment choice. Comparing users’ permis-                            to constantly log app changes, which is an invasion of privacy
+sion decision with patients’ treatment choice, both have two                             and would lead to opt-in bias. We also would need to first
+options: grant/deny a permission or uptake/refuse a treatment.                           revoke all permissions in order to monitor participants’ deci-
+Additionally, both have a direct impact on users’ security or                            sions and to deny all requests once for most rationales to be
+patients’ health. Based on these similarities, this measure fits                         shown, requiring participants to follow a complex workflow.
+the context of our study, especially considering that the DES                               Our study had a hierarchical structure in which users in-
+account for the multidimensional nature of decisions and cap-                            teracted with permission requests from different apps. To ac-
+ture (1) whether users received sufficient information to make                           count for the fact that observations for the same user and app
+an informed decision, (2) their satisfaction with the decision,                          would be similar to each other, we designed this study using a
+and (3) their perceived control over the decision. We also mea-                          multilevel model [41]. Multilevel models are used for the sta-
+sure users’ understanding of why the app needs the requested                             tistical analysis of hierarchical data, where groups in the study
+permission, which provides information about how certain                                 are treated as a random sample from a population of groups.
+combinations of timing (upfront/in-context) and rationales                               This allows us to make inferences about the population of
+(with/without) better communicate permission purposes.                                   apps and users, beyond the ones present in the study [41].
+                                                                                         Figure 4 depicts the levels of the user study. Each user in-
+5.1    Study Design                                                                      teracted with four permission requests on the LevelRequest ,
+                                                                                         one per possible combination of timing (upfront/in-context)
+We designed the study as an online experiment with repeated                              and rationales (presence/absence). These permission requests
+measures. Experimental research has the unique strength of                               belonged to four different apps and the order of the requests
+high internal validity because it is able to isolate causal re-                          was randomized. LevelRequest records the outcome variables,
+
+
+
+USENIX Association                                                                                               30th USENIX Security Symposium                         789
+                                     Repeated 4 times, for every composition of Timing & Rationales
+
+
+
+
+             Phase 1             Phase 2             Phase 3              Phase 4             Phase 5            Phase 6
+         Welcome Message      App Information    Pre-Questionnaire     App Interaction   Post-Questionnaire    Demographics
+
+                Figure 5: Overview of study procedure. Timing = upfront/in-context, Rationales = with/without.
+
+
+which are influenced by the variables of interest, in addition          them to interact with an interactive mockup app like they
+to the type, purpose, predictability, clarity, and sensitivity of       would on their own phones. Each app interaction ended with
+permission requests. LevelApp represents the diverse char-              a permission request dialog. The order in which participants
+acteristics of apps, including app category and participants’           interacted with the different combinations of timing (upfront/
+familiarity with the app. Whereas LevelUser represents the              in-context) and rationales (with/without) was randomized.
+diverse characteristics of users (i.e., participants’ gender, age,         Post-questionnaire (phase 5): After participants inter-
+education, computer science background, mobile OS, privacy              acted with the app, we asked them if they would grant the
+concerns, and prior privacy experiences).                               requested permission (Decision). We again recorded partici-
+                                                                        pants’ clarity on the permission purpose (ClarityPost ). Other
+                                                                        questions inquired about the purpose category of the permis-
+5.2    Procedure                                                        sion request (PermPurp ), and some questions were only present
+As shown in Figure 5, participants first read about the study           when rationales were provided. They investigated the origin
+and gave their consent (phase 1). This was followed by the              of the rationale message (RationaleOrigin ), and their collec-
+main part of the study during which participants went through           tion of the content of that message (RationaleRecall ). Then,
+phases 2–5 four times, once per possible composition of tim-            on a separate screen, we reminded participants about their
+ing (upfront/in-context) and rationales (presence/absence),             previous decision and asked them to evaluate their choice
+each time for a different app. These phases were designed to            using the Decisions Evaluation Scales (DES), consisting of
+come closest to users’ interaction with real-life apps. For that,       informed decision (DesInform ), decision satisfaction (DesSatis ),
+we gave participants a goal to achieve through the app. We              and decision control (DesControl ).
+also provided participants with the app’s description, name,               After answering questions for the four apps, participants
+and icon so they had an idea what the app was about. In addi-           were asked to provide some demographic information (phase
+tion, we used interactive mockup apps, allowing participants            6). The study procedure and all measurements were tested
+to click through the app interactively, just like on their real         and adjusted after running a pilot study with 25 participants.
+phones. The user study procedure with a sample mockup app
+is shown in Appendix A. Phases 2–5 are described next.
+                                                                        5.3     Recruitment and Incentives
+    App information (phase 2): Participants were introduced
+to the app by receiving a brief description of its function-            Data were collected on MTurk using TurkPrime [42], an on-
+alities, and a goal they needed to achieve through the app              line platform that facilitates setting up and executing studies
+(e.g., you want to use this app to have a conference call with          on MTurk. We paid participants $12.00/hour, meaning that
+your work colleagues, or you want to use this app to backup             participants received $3.00 for completing this 15 min study.
+your vehicle’s data). Each goal was based on one of the app’s              To ensure high quality of data collected through MTurk,
+functionalities that would also require a permission. We also           we followed a number of suggestions in the literature [43, 44].
+provided participants with the app name and icon.                       MTurk workers could only participate in the study if they
+    Pre-questionnaire (phase 3): This phase covers users’               had a US account and had an approval rate of at least 95%.
+first impression of the app. We asked participants whether              In order to also collect responses from naive workers (i.e.,
+they were familiar with the app, and if they would expect               workers who were not repeatedly exposed to similar studies),
+it to request access to a permission protected resource spe-            we set the required number of completed HITs between 0 and
+cific to each app. We also measured the perceived sensitivity           100 for about 10% of all HITs. Additionally, we added the
+(PermSens ), and clarity of the permission purpose (ClarityPre ).       completion code at the beginning of the study (phase 1) to
+    App interaction (phase 4): We reminded participants of              increase participants’ trust (only 1.15% tried to submit the
+the goal they want to achieve through the app and then asked            completion code without doing the survey). Finally, we pro-
+
+
+
+790   30th USENIX Security Symposium                                                                               USENIX Association
+vided one attention check item in the middle of the study and     four items in total (α = 0.84). Items were rated on a 7-point
+monitored whether participants interacted with the mockup         scale (1 = strongly disagree; 7 = strongly agree), where higher
+apps. We excluded participants who failed the attention check     scores indicate higher/greater satisfaction.
+and did not interact with at least two of the mockup apps.
+                                                                  Decision Control (DesControl ): Measures whether users had
+   Since power analysis for multilevel models is still con-
+                                                                  the feeling that they were forced to their decision. This scale
+sidered a complex problem [41], we estimated the required
+                                                                  consists of four items (α = 0.80). Sample items are “I feel
+sample size without considering the multilevel structure of our
+                                                                  that the app forced me to make this decision” (reverse coded)
+data. Using G*Power [45], we estimate that we need at least
+                                                                  and “This was my own decision.” Items are scored on a 7-
+400 participants. A total of 698 MTurk workers attempted to
+                                                                  point scale (1 = strongly disagree; 7 = strongly agree), where
+participate in our study, from which we removed 225 respon-
+                                                                  higher scores indicate more perceived control.
+dents based on the screening criteria described above. Our
+final sample included 473 participants, 36.8% (N = 174) of
+whom identified themselves as female. The mean age was            5.4.2   Permission Clarity (Clarity)
+37.08 years (SD = 10.59). The majority of participants at-
+tended college, 17.5% did not finish their studies, 51.4% had     The extent to which users understand why an app needs
+a bachelor’s degree, and 18.4% had a graduate degree. 69.8%       a permission was shown to affect users’ permission deci-
+owned an Android smartphone, and 28.3% an iPhone. About           sions [3, 5, 31]. Therefore, we developed a three item scale to
+one third of all participants had a background in computer        measure the clarity of permission purposes (α = 0.91). We
+science. Appendix B shows the demographics of the sample.         were particularly interested in whether interacting with the
+                                                                  app increases the initial clarity of a permission request. So
+                                                                  we used this scale once before (ClarityPre ) and once after app
+5.4     Measurements                                              interaction (ClarityPost ). Sample items are “It is clear to me
+                                                                  why this app needs access to my {permission protected re-
+We used different measurements in our study, which are de-        source}” and “I have no idea why this app wants access to my
+scribed next and are listed in the questionnaire in Appendix A.   {permission protected resource}” (reverse coded). Items are
+                                                                  scored on a 7-point scale (1 = strongly disagree; 7 = strongly
+5.4.1   Decision Evaluation Scales (DES)                          agree), where higher scores indicate greater clarity.
+
+We used the Decision Evaluation Scales (DES) [37] to assess       Additionally we recorded participants’ permission decisions
+users’ permission decisions. It consist of three subscales: in-   (Decision): “Based on your interaction with this app, would
+formed decision, decision satisfaction, and decision control.     you grant this app access to your {permission protected re-
+These scales were originally developed to assess how patients     source}?” We also asked participants about what they thought
+evaluate their medical treatment choice. Since such choices       was the purpose of the requested permission (PermPurp ). An-
+often involve multiple parties (e.g., doctors and family mem-     swer options included “for the main functionality of the app”,
+bers) and permission decisions tend to be made individually,      “for some additional feature functionality”, “do not know”,
+we had to adjust each subscale. To do so, we used an expert       or “for some other reason.” Additionally, questions were also
+rating procedure to select suitable items per subscale. The       asked when rationales were provided. We recorded who, in the
+experts came from both the field of computer science (N = 3)      participants’ opinion, provided the rationale (RationaleOrigin ):
+and psychology (N = 4). The final instruction was the fol-        “the mobile operating system”, “the app developer” or “some
+lowing: “In a previous question you chose to {grant/deny}         other entity”. We also asked participants to recall the content
+this app access to your {permission protected resource}. We       of the rationale (RationaleRecall ).
+would like to know how you feel about this decision.”
+Informed Decision (DesInform ): This subscale measures            5.4.3   Control Variables from Previous Work
+whether users feel that they have received sufficient informa-
+                                                                  Previous research identified several situational, app and user-
+tion to make a decision, it consists of four items (α = 0.76).
+                                                                  specific variables that may also influence users’ permission
+Sample items are “I made a well-informed choice” and “I
+                                                                  decisions. Therefore, we included the following variables
+know the pros and cons of granting this app access to my
+                                                                  in our study to control for their effects: (1) Permission pur-
+{permission protected resource}.” Items are scored on a 7-
+                                                                  pose (PurposeMain , PurposeVisible , PurposeHidden ), the purpose
+point scale (1 = strongly disagree; 7 = strongly agree), where
+                                                                  associated with a permission request is one of the major pre-
+higher scores indicate better informed decision.
+                                                                  dictors for permission decisions [3–7]. That is why we classi-
+Decision Satisfaction (DesSatis ): Measures the general feel-     fied permission requests in one of three permission purpose
+ing of users in terms of confidence and satisfaction with their   categories. (2) Permission sensitivity (PermSens ), previous re-
+decision. Sample items are “I am satisfied with my decision”      search found that permissions that the user considers sensitive
+and “I am doubtful about my choice” (reverse coded), with         were more likely to be denied [3, 4, 8]. (3) Privacy concerns
+
+
+
+USENIX Association                                                                    30th USENIX Security Symposium          791
+(PrivConc ) and (4) prior privacy experience (PriorExp ) are re-                         with rationale     upfront
+
+lated to users’ attitude towards their private data, thus, both
+may affect users’ permission decisions [3, 9]. Next, we ex-
+plain how these variables were measured.
+Permission Sensitivity (PermSens ): Three items were used                               without rationale
+
+to measure the perceived sensitivity of requested permissions,                                                         with rationale     in context
+adapted from prior literature [46] to fit in the context of per-
+mission requests (α = 0.80). The instructions for participants
+were the following “When using mobile apps, many people
+find that there are some resource accesses (permissions) that
+they are generally comfortable granting, some accesses that                                                           without rationale
+
+they are only comfortable granting under certain conditions,
+and some accesses are too sensitive that they never or only        Figure 6: Four different versions of the same app depending
+rarely are comfortable granting. Given the information that        on timing (upfront/in-context) and rationales (with/without).
+this app will request access to your {permission protected re-
+source}. Please indicate to what extent you agree or disagree
+with the following statements.” Sample items are “In general,      sible alternative explanations for our results depending on
+I do not feel comfortable granting access to my {permission        app-related differences. To achieve that, we selected a set
+protected resource}” and “The access to my {permission pro-        of apps from different categories, each requesting a permis-
+tected resource} is very sensitive to me.” Items are scored on     sion for one of the three permission purposes (PurposeMain ,
+a 7-point scale (1 = strongly disagree; 7 = strongly agree),       PurposeVisible , PurposeHidden ). However, we could not rely on
+where higher scores indicate higher/greater sensitivity.           the standard Play categories, as apps are organized into super-
+Privacy Concerns (PrivConc ): We measured privacy con-             ordinate topics, where one topic can contain apps with com-
+cerns using a 3-item scale from previous work [47], which was      pletely different functionalities (e.g., productivity category
+originally developed by Smith et al. [48]. We slightly adapted     contains both barcode scanner and calendar apps). Therefore,
+this scale to measure privacy concerns in apps (α = 0.85).         we clustered the apps from the empirical analysis based on
+Sample items are “Compared to others, I am more sensitive          their description into 25 clusters using the Latent Dirichlet
+about the way mobile apps handle my personal information”          Allocation (LDA) topic modelling technique and randomly
+and “To me, it is the most important thing to keep my pri-         selected 10 clusters for the user study. We then manually
+vacy intact from mobile apps.” Items are scored on a 7-point       choose three apps per cluster, each requesting a permission
+scale (1 = strongly disagree; 7 = strongly agree), where higher    for one of the three permission purposes. Based on our empir-
+scores indicate higher/more privacy concerns.                      ical analysis, we limited the study to the six most commonly
+                                                                   found permissions (MICROPHONE, CONTACTS, PHONE, CAMERA,
+Prior Privacy Experience (PriorExp ): We measured prior            LOCATION, and STORAGE). We excluded any app that required
+privacy experience using a 3-item scale from previous              login (e.g., banking and dating apps), since we did not analyze
+work [48], which was adapted to measure prior privacy expe-        those in our empirical analysis. A list of the apps used in this
+rience with apps (α = 0.80). Sample items are “How often           study and their categories are shown in Appendix D.
+have you personally experienced incidents whereby your per-
+                                                                      In total, we used 30 apps, of which we captured screenshots
+sonal information was used by some mobile app without your
+                                                                   of the states that led to the permission request. We used these
+authorization?” and “How much have you heard or read dur-
+                                                                   screenshots to create interactive mockup apps that worked
+ing the last year about the use and potential misuse of the
+                                                                   similar to real-world apps. Each app was then modified to re-
+information collected from mobile apps?” Items are scored
+                                                                   quest a permission for each of the four possible combinations
+on a 7-point scale (1 = never; 7 = very great extent), where
+                                                                   of timing (upfront/in-context) and rationales (with/without),
+higher scores indicate more exposure to privacy experiences.
+                                                                   resulting in a total of 120 app variations. Figure 6 shows such
+Other Control Variables: Because users might behave dif-           an app with the four different versions.
+ferently when they expect and know something, we controlled
+for predictability of permission requests and users’ familiarity
+with the app in addition to user demographics.                     5.6    Rationale Selection
+                                                                   To investigate the effect of presence/absence of rationales
+5.5    App Selection                                               as they are intended to be [49, 50], we decided to only use
+                                                                   rationales with additional information. We also focused on
+The user study covered a wide range of apps that requested         one standardized rationale design to ensure comparability of
+different permissions for various purposes to rule out pos-        the results, which was informed by the empirical analysis.
+
+
+
+792   30th USENIX Security Symposium                                                                                  USENIX Association
+   Our study apps showed participants one permission request         and LevelRequest variables by their total mean (grand mean
+preceded by a rationale (depending on the experiment ver-            centering) to facilitate interpretation of regression models.
+sion). For that, we chose the dialog design because it has the          A correlation analysis showed that participants’ education,
+highest priority in conveying information to the user [51],          their computer science background, their familiarity with the
+and because the alternatives are often used for different pur-       app, the predictability of the requested permission, and the
+poses (e.g., fullscreen views explain multiple permissions and       requested permission type were highly correlated. We also
+snackbars are displayed after a permission request).                 observed a high positive correlation between the perceived
+   As for the wording of rationales, guidelines of Google and        sensitivity of permissions and participants’ privacy concerns,
+Apple recommend that rationales should use sentence case,            meaning that participants who care about their privacy usually
+be short, clear, accurate, and polite so people do not feel pres-    tend to find permissions more sensitive [3]. Additionally, we
+sured [49, 50, 52]. From the empirical analysis, we extracted        found a significant negative correlation between participants’
+rationales that followed these guidelines (e.g., “Access to          permission clarity prior app interaction and the purpose of the
+camera is required to make new photos”, “This app needs              permission, which is conclusive since the purpose of permis-
+your permission to store images to your device,” and “This           sions requested for the main functionality or a visible feature
+application requires the manage phone call permission to be          may be more clear to users than for a hidden feature.
+approved in order to use the favorite store functionality” ) and
+derived a general sentence structure to use in our study: This
+                                                                     6.1    Model Construction
+app requires access to your {permission} to {list of purposes}.
+A sample rationale used in this study is found in Figure 1b          We used a linear multilevel model for DesInform , DesSatis ,
+   The extracted sentence structure then had to be filled with       DesControl , and ClarityPost , whereas Decision (binary) was
+meaningful permission purposes for each user study app. For          modeled using a generalized linear multilevel model. The
+that, we manually ran each app, checked the app’s source code,       comparison between a simple and a multilevel regres-
+description, and rationale (if available). Then, we manually         sion model showed that multilevel models explain our data
+selected reasonable purposes from a list of most common              significantly better (see Appendix C). To prevent over-
+permission purposes that we extracted from our empirical             parameterization of the models, we built and tested them in
+analysis and related work [11] using Part-of-Speech tagging          a step-by-step approach, following recommendations in the
+(POS tagging) [53]. Examples of purposes include: find bus           literature [41] in each step. All models were calculated using
+stops nearby, block harassing calls, and use speech translation.     maximum likelihood estimation to ensure their comparability.
+                                                                     Next, we explain the model building process, which was held
+                                                                     constant for all outcome variables.
+5.7    Ethical Considerations                                           In a first step, after a simple regression model, we cre-
+The study design and protocol were reviewed and approved             ated a random intercept model by adding app and user as
+by the Ethics Review Board of our institution. We followed           random effects. In a second step, we included all variables
+the guidelines for academic requesters outlined by MTurk             that were identified from previous work: ClarityPre [3, 5, 31],
+workers [54]. All server-side software (i.e., Limesurvey Com-        PrivConc [3], PriorExp [9], Purpose [3–7], and PermSens [3,4,8].
+munity Edition software) was self-hosted on a maintained and         We also added participants’ decision (Decision) as a control
+hardened server to which only the researchers involved in this       variable to the DES, because the decision outcome (i.e., grant-
+study have access. At the beginning of the study, there was          ing or denying a permission request) has an influence on
+an informed consent procedure, which provided participants           users’ comfort level with their decisions [3]. In a third step,
+with details about the purpose of the study and the type of          we added the variables of interest, Timing (upfront, in-context)
+data being collected. We also informed participants about the        and Rationales (with, without). Finally, in a fourth step, we
+option to withdraw from the study at any time.                       added the interaction between Timing and Rationales when
+                                                                     this improved the model fit. For more details about the model
+                                                                     building process, see Appendix C.
+6     Results
+                                                                     6.2    Final Models
+We used multilevel regression analysis to evaluate the effects
+of timing and presence/absence of rationales on users’ per-          The final models were recalculated using Restricted Maxi-
+mission decisions (Decision), the evaluation of their decisions      mum Likelihood Estimation, which leads to a more conser-
+(DES: DesInform , DesSatis , DesControl ), and the perceived clar-   vative and less error-prone estimation of the parameters [41].
+ity of the permission purpose (ClarityPost ). All analyses were      Table 1 shows the final model for each outcome variable.
+performed with R 4.0.2 [55] and the package LME4 [56]. As              We followed suggestions of literature [57] to identify and
+a data preparation step, we calculated mean scores for mea-          handle outliers. We checked for multi-construct outliers on the
+surements with multiple items. We also centered all LevelUser        aggregated LevelApp and found no conspicuous data points.
+
+
+
+USENIX Association                                                                       30th USENIX Security Symposium         793
+                                                        Table 1: The final multilevel models.
+
+                                         Decision                   DesInform               DesSatis                DesControl              ClarityPost
+                                         Odds Ratio (std. β)        β (std. β)              β (std. β)              β (std. β)              β (std. β)
+LevelUser
+  (Intercept)                            2.92 (1.06)**               3.90 (-0.54)***         6.17 (0.24)***          5.34 (0.07)***          4.53 (-0.21)***
+  PrivConc                               0.64 (-0.57)***            -0.02 (-0.02)            0.06 (0.07)             0.00 (0.00)            -0.01 (-0.01)
+  PriorExp                               1.91 (1.00)***             -0.03 (-0.03)           -0.25 (-0.35)***        -0.29 (-0.32)***        -0.09 (-0.07)***
+LevelRequest
+  Purpose
+     VisibleFeature                      1.35 (0.3)                  0.24 (0.18)*            0.03 (0.03)             0.18 (0.13)             0.14 (0.07)
+     HiddenFeature                       0.35 (-1.05)*              -0.05 (-0.04)            0.07 (0.06)            -0.05 (-0.04)           -0.48 (-0.23)**
+  ClarityPre                             2.06 (1.53)***              0.18 (0.28)***          0.09 (0.18)***          0.07 (0.12)***          0.59 (0.61)***
+  PermSens                               0.53 (-0.99)***            -0.01 (-0.01)            0.00 (0.01)            -0.01 (-0.01)           -0.03 (-0.02)
+  Decision(Allow)                              –                     0.44 (0.32)***         -0.57 (-0.53) ***       -0.30 (-0.22)***              –
+
+  Timing(InContext)                      1.48 (0.39)*                0.30 (0.22)***          0.08 (0.08)             0.06 (0.04)             0.36 (0.18)***
+  Rationales(WithRationale)              2.73 (1.00)***              0.66 (0.48)***          0.18 (0.17)***          0.07 (0.05)             0.93 (0.46)***
+  Interaction(Timing:Rationales)               –                    -0.37 (-0.27)***        -0.20 (-0.19)**               –                 -0.37 (-0.18)**
+Marginal R2                               0.483                       0.211                   0.198                    0.136                  0.504
+Conditional R2                            0.765                       0.476                   0.549                    0.679                  0.562
+Three-level regression model for each outcome variable. The coefficients for Decision are shown as odds ratios, where values <1 indicate a lower likelihood to
+grant permissions and values >1 indicate a higher likelihood. std.β = standardized β. ∗ p < .05,∗∗ p < .001,∗∗∗ p < .0001. Decision coding: 0 = deny, 1 = allow.
+NUser = 473, NApp = 30, NRequest = 1824. Note that LevelApp is not shown because the final models do not contain variables from that level.
+
+
+
+Then, we checked for multi-construct outliers on the LevelUser                     quested in context, grant rates increased by 48% (oddsratio =
+and found 3 participants with conspicuous Mahalanobis dis-                         1.48, standardized β = 0.39, p = 0.017). Additionally, it was
+tances. We also found 6 outliers on the LevelRequest . Since                       173% more likely that participants grant permissions when ra-
+the removal of outliers did not change the model fits, signifi-                    tionales were provided compared to permission requests with-
+cance levels, and conclusions, we opted to keep them in the                        out rationales (odds ratio = 2.73, std. β = 1.00, p < 0.001).
+analysis [57]. Additionally, we checked the final models for                       Overall, if permissions were requested upfront and without
+multicollinearity and found no such case (V IF < 2).                               rationales, they were granted in only 74% of the cases, while
+                                                                                   they were granted in 92% of the cases if they were requested
+Effect of users’ individuality: The final models were able
+                                                                                   in context and with rationales (see Figure 7a for an overview
+to explain 47.6%–76.5% of the total variance in the outcome
+                                                                                   of the predicted probabilities of granting permissions).
+variables (Conditional R2 ), whereby it is worth to note that a
+large proportion of this variance is explained by the indi-                        Informed Decision (DesInform ): Participants’ perception of
+vidual differences between users. For example, in the final                        having made an informed decision was explained best (47.6%
+Decision model, intraclass correlation for the LevelUser was                       of the empirical variance) by a model including the vari-
+ICC = 0.490, which means that 49% of the empirical variance                        ables of interest and their interaction (Model Step 4, AIC =
+of permission decisions can solely be explained by individual                      5633.44, LogLik = −2802.72). The model shows a signifi-
+differences between users. The same applies for the DES:                           cant interaction of timing and rationales (β = −0.37, std. β =
+DesInform (ICCUser = 0.321), DesSatis (ICCUser = 0.432), and                       −0.27, p < 0.001). Overall, rationales had a positive effect
+DesControl (ICCUser = 0.625). In contrast, differences between                     on whether participants’ decision was informed, however,
+users in the ClarityPost model only explained 7.8% of the em-                      this effect was stronger when rationales were shown up-
+pirical variance, which is due to the fact that we controlled                      front instead of in context. Furthermore, timing was only
+for ClarityPre in the same model.                                                  significant when no rationales were present. This means that
+                                                                                   without rationales, requesting permissions in context in-
+                                                                                   creases informed decision, as is depicted in Figure 7b.
+6.3     Effect of Timing and Rationales                                            Decision Satisfaction (DesSatis ): Participants’ satisfaction
+Permission Decision (Decision): Participants’ permission                           with their decision was explained best (54.9% of the empir-
+decision was explained best (76.5% of the empirical variance)                      ical variance) by a model including the two main variables
+by a model including the two main variables of interest but not                    of interest as well as their interaction (Model Step 4, AIC =
+their interaction (Model Step 3, AIC = 1449.35, LogLik =                           4695.43, LogLik = −2333.72). The results show a significant
+−713.68). We found that both timing and rationales had a                           interaction of timing and rationales (β = −0.20, std. β =
+positive effect on grant rates. When permissions were re-                          −0.19, p = 0.003). On one hand, when permissions were
+
+
+
+794    30th USENIX Security Symposium                                                                                                  USENIX Association
+                                                         5.0                                 7.0
+
+       90%                                                                                                                          6.0                                    5.5
+                                                         4.5                                 6.5
+
+
+Decision                                     DesInform                                DesSatis                             DesControl                            ClarityPost
+       80%                                                                                                                          5.5                                    5.0
+                                                         4.0                                 6.0
+       70%          without rat.
+                                                                                                                                    5.0                                    4.5
+                    with rat.
+                                                         3.5                                 5.5
+       60%
+          upfront               in context                     upfront   in context                upfront    in context                  upfront   in context                   upfront   in context
+                    Timing
+
+                (a) Decision                                   (b) DesInform                        (c) DesSatis                        (d) DesControl                         (e) ClarityPost
+
+Figure 7: Effects of timing and rationales on each outcome variable. Means were predicted holding all other variables constant
+on the reference/average level. Error bars represent 95% confidence intervals of the predicted means.1
+
+
+requested upfront, rationales had a positive effect on de-                                              sions (odds ratio = 1.91, std. β = 1.00, p < 0.001). Whereas
+cision satisfaction, but when requested in context, ratio-                                              for decision satisfaction, decision control, and clarity of the
+nales had no significant effect. On the other hand, timing                                              requested permission more privacy related experiences de-
+had no effect on satisfaction (see Figure 7c).                                                          creased the score of these scales. Only for informed decision,
+                                                                                                        we could not find an effect of prior privacy experience.
+Decision Control (DesControl ): Participants’ perceived con-
+trol over their permission decision was explained best                                                  Permission Clarity (ClarityPre ): Participants’ initial clar-
+(67.9% of the empirical variance) by a model that included                                              ity of the permission purpose had a significant effect on
+the two variables of interest but without their interaction                                             all outcome variables. Having an initial understanding of
+(Model Step 3, AIC = 5243.57, LogLik = −2608.78). The                                                   the permission purpose increased the odds to grant permis-
+results show no significant effect of timing and rationales                                             sions by 106% (odds ratio = 2.06, std. β = 1.53, p < 0.001).
+on decision control, as shown in Figure 7d.                                                             Also, for all three DES, a positive effect of initial clarity was
+                                                                                                        found. Furthermore, the clearer the permission request was
+Permission Clarity (ClarityPost ): Participants’ perceived
+                                                                                                        before interacting with the app, the clearer it was afterwards
+clarity of the permission purpose was explained best (56.2%
+                                                                                                        (β = 0.59, std. β = 0.61, p < 0.001).
+of the empirical variance) by a model including the two
+main variables of interest as well as their interaction                                                  Permission Sensitivity (PermSens ): There was a negative
+(Model Step 4, AIC = 6418.44, LogLik = −3196.22). Af-                                                    effect of permission sensitivity on decision (odds ratio =
+ter controlling for the initial clarity of permission requests,                                          0.53, std. β = −0.99, p < 0.001). Meaning, that permissions
+we found a significant interaction of timing and rationales                                              perceived as sensitive are less likely to be granted.
+(β = −0.37, std. β = −0.18, p = 0.003). On one hand, the
+                                                                                                         Permission Decision as a Control Variable (Decision): As
+effect of timing was only significant without rationales, mean-
+                                                                                                         for the effect of permission decision, we found that granting
+ing that post clarity increased when permissions were re-
+                                                                                                         a permission increased the perception that the decision was
+quested in context without rationales. On the other hand,
+                                                                                                         informed, while it decreased decision satisfaction and the per-
+rationales significantly increased permission clarity for
+                                                                                                         ception of being in control.
+both upfront and in-context permission requests, however, this
+effect is stronger for upfront requests, as shown in Figure 7e.                                         Effect of other control variables: To rule out potential alter-
+                                                                                                        native explanations for our results, we built additional models
+                                                                                                        to examine whether there were any changes in the outcomes
+6.4          Effect of Other Variables                                                                  due to the ordering of permission requests, having interacted
+Privacy Concerns (PrivConc ): Participants’ privacy concerns                                            with the app before, and the predictability of permissions.
+had a negative effect on the likelihood to grant permissions                                            None of these control variables significantly changed the ef-
+(odds ratio = 0.64, std. β = −0.57, p < 0.001), but not on                                              fect of timing and rationales on the outcome variables. Also,
+the other outcome variables. In other words, participants with                                          we did not find a significant effect of gender or age. Neither
+higher privacy concerns are less likely to grant permissions                                            did participants’ education, having a computer science back-
+than those with lower concerns.                                                                         ground, or participants’ mobile OS explain any additional
+
+Prior Privacy Experience (PriorExp ): The data revealed                                                      1 Due to our within-subject design and the resulting paired data, the con-
+that the more participants dealt with privacy related expe-                                              fidence intervals from Figure 7 cannot be interpreted as an indicator of the
+riences in the past, the more likely they were to grant permis-                                          statistical significance of the main/interaction effects [58].
+
+
+
+
+USENIX Association                                                                                                                        30th USENIX Security Symposium                          795
+variance of our data. Additionally, we built the DES models         7   Discussion
+with and without Decision as a control variable and found no
+significant difference in the effect of timing and rationales.      Our study is the first to explore the effect of timing and ra-
+                                                                    tionales and their interplay on users’ runtime permission de-
+                                                                    cisions and the evaluation of their decisions. We found that
+6.5    Rationale Recall (RationaleRecall )                          timing and rationales matter even after accounting for user
+                                                                    and app-level differences identified in previous work. In ad-
+To further rule out potential alternative explanations for our      dition, we showed that timing and rationales should not be
+results, we built the models again for attentive participants       evaluated in isolation because both might influence one an-
+only. For that, two researchers analyzed and independently          other. We also found that a large proportion of the variance
+coded the free text answers of participants’ ability to recall      in the outcome variables can be explained by the individual
+the content of the rationale messages. The analysis showed          differences between users.
+almost perfect inter-rater agreement between the two coders
+(Cohen0 s κ = 0.87) and all differences were resolved in agree-     Effect of timing. Requesting permissions in context pri-
+ment. Four themes emerged in the coding process: (1) Partici-       marily benefits developers, as such an approach increases
+pants correctly recalled all or parts of the rationale message      grant rates. Whereas requesting permissions in-context only
+(correct), (2) they did not recall the content of the rationale     has a positive effect on users’ perception of their decisions
+and provided unrelated responses (unrelated), (3) they admit        without rationales.
+to have forgotten the content of the rationale (forgotten), or      Effect of rationales. Requesting permissions with ratio-
+(4) they claim to have not seen the rationale dialog (unseen).      nales benefits both developers and users, as such an approach
+From all rationale recall answers (N = 899), 49% were coded         increases grant rates, helps users in making informed deci-
+as correct, 45% as unrelated, 5% as forgotten, and 1% as un-        sions by increasing their understanding of the permission
+seen. These percentages reflect the user’s general inattention      purpose, and positively affects decision satisfaction. Whereby,
+to security and privacy related information [59–61] that would      the benefits of rationales are greatest for upfront requests,
+have also occurred if participants interacted with the apps on      when users may lack contextual data for decision making.
+their real phones. Each model was built again for attentive
+                                                                    Alternative to Google’s guidelines. Google’s guidelines
+participants who recalled the content of at least one of the
+                                                                    recommend to use four strategies to help developers keep deny
+rationales. We found that the effect on timing and rationales
+                                                                    rates to a minimum [2]. The guidelines suggest requesting
+was consistent and did not change. The only difference was
+                                                                    app-critical permissions upfront and function-specific per-
+that rationales had a significant effect on DesControl . In order
+                                                                    missions in context, in addition to providing rationales for
+to stay on the conservative side, we only considered the results
+                                                                    unclear permissions. While these suggestions seem straight-
+of the main analysis.
+                                                                    forward, we found while designing our study and also in pre-
+                                                                    vious work [8], that permission clarity is a subjective measure.
+                                                                    Thus, it is unreasonable to require developers to accurately
+6.6    Rationale Origin (RationaleOrigin )
+                                                                    evaluate which permission requests might not be clear to their
+Participants were asked once about the rationale origin for         end users (and therefore require a rationale). In addition, our
+each app that displayed a rationale. However, since each par-       results show that some permission request strategies are, on
+ticipant interacted with two apps with rationales, we only          average, less effective than others. For example, when asked
+considered the last response given. We found that 57% (270)         for permission upfront without rationale, users are least likely
+of the participants correctly identified the app developer as       to grant permissions and positively perceive their permission
+the provider of the rationale, while 37% (175) thought that         decisions. Therefore, it is less effective than the other three
+it came from the operating system. We checked whether the           strategies. We also found that adding rationales (upfront as
+operating system of the participant’s mobile phone was one of       well as in-context) benefits both developers and end users.
+the reasons for this misunderstanding, which was not the case.      Developers primarily profit from increased grant rates, while
+The remaining 26 participants said that they do not know who        users are able to make informed decisions that they better
+provided rationales and 2 gave unrelated answers.                   understand and are more satisfied with.
+                                                                       Based on these findings, we propose to adjust Google’s
+                                                                    guidelines as follows. Instead of four permission request
+6.7    Permission Purpose (PermPurp )                               strategies, we limit developers’ choices to two strategies only.
+                                                                    Permissions should be either requested upfront with rationale
+We found that asking participants about the purpose of permis-      or in context with rationale. Therefore, unlike Google’s guide-
+sions did not yield useful insights, as the responses reflected     lines, we recommend that rationales should always be present,
+participants’ subjective perception of permission purposes.         while preserving their suggestion to request app-critical per-
+Therefore, we do not report on the results.                         missions upfront and function-specific permissions in context.
+
+
+
+796   30th USENIX Security Symposium                                                                         USENIX Association
+With this simplification, we expect to keep grant rates at a             Consistent with these findings and in the context of per-
+high level and at the same time make users feel comfortable           mission requests, we found that users made better-informed
+with their runtime permission decisions.                              decisions and were more satisfied with their decisions when
+                                                                      they were provided transparency, in the form of rationales and
+Individually tailored system support. Google’s guide-
+                                                                      to a lesser extent by requesting permissions in the appropriate
+lines put the burden on developers to decide when to request
+                                                                      context (timing). Thereby, our results are also consistent with
+permissions (timing) and whether to provide further explana-
+                                                                      previous work on other channels in the mobile domain (e.g.,
+tions (rationales). Even with our improvements, developers’
+                                                                      provide security-related behavior in app descriptions [19],
+still have to time permission requests for all users. Addition-
+                                                                      explain permission usage based on code [16], and aid users
+ally, our results showed that users differ in their decisions and
+                                                                      in the app-selection process [66–68]), all of which emphasize
+the way they make those decisions, led by their own values
+                                                                      the crucial importance of transparency for users’ decision
+and preferences. So, instead of a strategy that attempts to fit all
+                                                                      making process. Not least, these research results might also
+users with the burden on developers, our intuitive deduction
+                                                                      be a reason for the recently increasing efforts of the two ma-
+is to provide a solution to support users’ individuality.
+                                                                      jor mobile operating systems towards transparency of privacy
+                                                                      and security of apps, e.g., by introducing “privacy labels” in
+   One concrete suggestion is the customization of permis-
+                                                                      iOS or an upcoming safety section in Google Play [69].
+sion requests on a per-user basis, realized by the operating
+                                                                         In line with these efforts to aid users in their decisions,
+system. Users could use system settings to determine when
+                                                                      we recommend that rationales should always be provided by
+they want to be asked for permissions and whether they prefer
+                                                                      developers. However, future research is needed to optimize
+to see rationales. While developers only have to follow a sim-
+                                                                      how frequently they are displayed to the user, e.g., leverag-
+ple pattern to label the in-context positions for permissions
+                                                                      ing machine learning to learn individual preferences [29, 30].
+and provide a list of rationales (similar to iOS [62]). One
+                                                                      For example, depending on users’ individual preferences, a
+advantage of this consistent approach is that users will not
+                                                                      user who always denies a certain permission or always denies
+be surprised/annoyed by permission requests because they
+                                                                      permission for certain app types may not need additional ra-
+know when to expect them. Since requesting permissions on
+                                                                      tionales in these situations. We believe that our findings on
+Android and iOS is similar, this solution is also realizable in
+                                                                      rationales are also applicable to other security and privacy
+iOS. However, it should be noted that design changes to the
+                                                                      critical decisions. While how rationales should look like is
+mobile OS must protect against malicious developers who
+                                                                      system dependent, they all need to strike a balance between
+could provide misleading or erroneous in-context timings and
+                                                                      adequately informing and overwhelming users. Since our re-
+rationales, which is orthogonal to our work. While the actual
+                                                                      sults show that just the presence of rationales is beneficial,
+design and evaluation of such systems is part of future work.
+                                                                      future work could study the magnitude of this effect depend-
+Rationale origin misconception. While the majority of                 ing on different rationale designs and contents.
+participants identified the developer as the author of ratio-
+nale messages, a large number still thought that the rationales
+were created by the operating system (37%). This could be a           8   Threats to Validity
+side-effect of using standardized rationales for the apps in our
+                                                                      As with any empirical study, there are aspects of our study
+user study. However, rationale messages in iOS are already
+                                                                      design that might limit the generalizability of results. First,
+integrated in the standard permission dialog [62]. Therefore,
+                                                                      our data was collected in a highly standardized, somewhat arti-
+we recommend adding an indicator that the rationale is pro-
+                                                                      ficial situation. Therefore, it might be fair to question whether
+vided by the app developer. This could be a short message
+                                                                      our results fully reflect the behavior of users on real apps.
+proceeding the rationale. For example: “{App name} says:
+                                                                      However, only such experimental research methods that pro-
+{Rationale message of the app developer}.” However, this
+                                                                      vide conscious control of all aspects of a situation (high in-
+solution is only applicable when the rationale is standardized
+                                                                      ternal validity), allow the direct inference of causal relation-
+by the operating system, as in iOS. Whereas in Android, cur-
+                                                                      ships [39]. To address potential negative effects of this design
+rently only the app developer is able to highlight the origin of
+                                                                      decision, we followed best practice recommendations for this
+the rationale (e.g., through custom themes and wording).
+                                                                      kind of experimental studies [70]. For example, our partici-
+Generalizability of our findings. When interacting with               pants were given a consistent storyline and clear goals they
+modern technology, users are often confronted with security           should reach with their apps as well as interactive mockup
+and privacy-relevant decisions. Such decisions must be in-            apps. These measures ensure a high level of immersion for
+formed while being consistent with users’ individual values           participants, which, as prior work has shown, leads to the
+and preferences. To offer users more transparency, previous           highest possible generalizability of the study results [70–72].
+research focused on providing comprehensive privacy poli-                Second, our research topic – permission requests – was ob-
+cies (e.g., in the form of “privacy nutrition facts” [63]) and        vious to our participants at several points in our study, which
+effective browser security warning messages [60, 64, 65].             may have primed their behavior in a certain way. For example,
+
+
+
+USENIX Association                                                                        30th USENIX Security Symposium          797
+we asked participants about a permission prior app interaction                        settings,” in Proc. 10th Symposium on Usable Privacy and Security
+(making them aware that the app will request this permission).                        (SOUPS’14), 2014.
+This was necessary, as some variables (i.e., permission sen-                      [7] J. Lin, N. M. Sadeh, S. Amini, J. Lindqvist, J. I. Hong, and J. Zhang,
+sitivity/predictability/clarity) could only be accurately mea-                        “Expectation and purpose: Understanding users’ mental models of
+                                                                                      mobile app privacy through crowdsourcing,” in ACM Conference on
+sured before users interacted with the app. However, from the                         Ubiquitous Computing, (Ubicomp’12), 2012.
+users’ perspective this is very similar to checking permissions                   [8] I. Shklovski, S. D. Mainwaring, H. H. Skúladóttir, and H. Borgthors-
+in the app store before installing the app. Another priming                           son, “Leakiness and creepiness in app space: Perceptions of privacy
+could have resulted from the fact that each participant went                          and mobile app use,” in Conference on Human Factors in Computing
+through the main part of the study for several apps. We miti-                         Systems (CHI’14), 2014.
+gated potential carryover- and order-effects arising from this                    [9] B. Zhang and H. Xu, “Privacy nudges for mobile applications: Ef-
+                                                                                      fects on the creepiness emotion and privacy attitudes,” in Proc. 19th
+within-study design by randomizing the order of the permis-
+                                                                                      ACM Conference on Computer-Supported Cooperative Work & Social
+sion request types (upfront/in-context, with/without rationale)                       Computing (CSCW’16), 2016.
+and checking that the order did not affect our results.                          [10] J. Tan, K. Nguyen, M. Theodorides, H. Negrón-Arroyo, C. Thompson,
+                                                                                      S. Egelman, and D. A. Wagner, “The effect of developer-specified
+                                                                                      explanations for permission requests on smartphone user behavior,” in
+9     Conclusion                                                                      Conference on Human Factors in Computing Systems (CHI’14), 2014.
+                                                                                 [11] X. Liu, Y. Leng, W. Yang, W. Wang, C. Zhai, and T. Xie, “A large-scale
+In this work, we showed that timing of permission requests                            empirical study on Android runtime-permission rationale messages,” in
+and presence/absence of rationales have an effect on users’                           IEEE Symposium on Visual Languages and Human-Centric Computing
+permission decisions and the evaluation of their decisions. We                        (VL/HCC), 2018.
+found that the effect of timing and rationales depend on one an-                 [12] I. Gasparis, A. Aqil, Z. Qian, C. Song, S. V. Krishnamurthy, R. Gupta,
+other and should not be evaluated on their own. Based on the                          and E. Colbert, “Droid M+: Developer support for imbibing Android’s
+                                                                                      new permission model,” in Asia Conference on Computer and Commu-
+results, we suggest that the current Google guidelines should                         nications Security (AsiaCCS’18), 2018.
+be refined to better aid users in their decision-making process.
+                                                                                 [13] P. G. Kelley, S. Consolvo, L. F. Cranor, J. Jung, N. M. Sadeh, and
+Further, we highlight that permission decisions mainly depend                         D. Wetherall, “A conundrum of permissions: Installing applications
+on the individuality of users, suggesting that there is no one-                       on an android smartphone,” in Proc. 16th International Conference on
+fits-all permission request strategy. As a conclusion, current                        Financial Cryptography and Data Security (FC’12), 2012.
+mobile platforms could benefit from a customized solution on                     [14] A. Porter Felt, E. Ha, S. Egelman, A. Haney, E. Chin, and D. A. Wagner,
+a per-user basis, in which users can define when permissions                          “Android permissions: user attention, comprehension, and behavior,” in
+                                                                                      8th Symposium on Usable Privacy and Security (SOUPS’12), 2012.
+should be requested and whether rationales should be given.
+                                                                                 [15] A. Porter Felt, S. Egelman, and D. A. Wagner, “I’ve got 99 problems,
+                                                                                      but vibration ain’t one: a survey of smartphone users’ concerns,” in
+Acknowledgment                                                                        Proc. Workshop on Security and Privacy in Smartphones and Mobile
+                                                                                      Devices (SPSM’12), 2012.
+
+We thank Kassem Fawaz and the anonymous reviewers for                            [16] Z. Qu, V. Rastogi, X. Zhang, Y. Chen, T. Zhu, and Z. Chen, “Autocog:
+                                                                                      Measuring the description-to-permission fidelity in Android applica-
+their insightful comments and suggestions.                                            tions,” in Proc. 21st ACM Conference on Computer and Communica-
+                                                                                      tions Security (SIGSAC’14), 2014.
+References                                                                       [17] H. Gao, C. Guo, Y. Wu, N. Dong, X. Hou, S. Xu, and J. Xu, “Autoper:
+                                                                                      Automatic recommender for runtime-permission in Android applica-
+ [1] A. Porter Felt, S. Egelman, M. Finifter, D. Akhawe, and D. A. Wagner,            tions,” in Proc. 43rd IEEE Annual Computer Software and Applications
+     “How to ask for permission,” in Proc. 7th USENIX Workshop on Hot                 Conference (COMPSAC’19), 2019.
+     Topics in Security (HotSec’12), 2012.
+                                                                                 [18] X. Pan, Y. Cao, X. Du, B. He, G. Fang, R. Shao, and Y. Chen, “Flowcog:
+ [2] Material Design, “Android permissions,” https://material.io/design/              Context-aware semantics extraction and analysis of information flow
+     platform-guidance/android-permissions.html, accessed: 2021-05-26.                leaks in Android apps,” in Proc. 27th USENIX Security Symposium,
+ [3] B. Bonné, S. T. Peddinti, I. Bilogrevic, and N. Taft, “Exploring decision        (SEC’18), 2018.
+     making with Android’s runtime permission dialogs using in-context           [19] M. Zhang, Y. Duan, Q. Feng, and H. Yin, “Towards automatic gen-
+     surveys,” in Proc. 13th Symposium on Usable Privacy and Security                 eration of security-centric descriptions for Android apps,” in Proc.
+     (SOUPS’17), 2017.                                                                22nd ACM Conference on Computer and Communications Security
+ [4] P. Wijesekera, A. Baokar, A. Hosseini, S. Egelman, D. A. Wagner,                 (SIGSAC’15), 2015.
+     and K. Beznosov, “Android permissions remystified: A field study            [20] H. Wang, J. I. Hong, and Y. Guo, “Using text mining to infer the purpose
+     on contextual integrity,” in Proc. 24th USENIX Security Symposium                of permission use in mobile apps,” in International Joint Conference
+     (SEC’15), 2015.                                                                  on Pervasive and Ubiquitous Computing (UbiComp’15), 2015.
+ [5] B. Liu, M. S. Andersen, F. Schaub, H. Almuhimedi, S. Zhang, N. M.           [21] R. Pandita, X. Xiao, W. Yang, W. Enck, and T. Xie, “WHYPER: To-
+     Sadeh, Y. Agarwal, and A. Acquisti, “Follow my recommendations:                  wards automating risk assessment of mobile applications,” in Proc.
+     A personalized privacy assistant for mobile app permissions,” in Proc.           22th USENIX Security Symposium (SEC’13), 2013.
+     12th Symposium on Usable Privacy and Security (SOUPS’16), 2016.
+                                                                                 [22] Y. Feng, L. Chen, A. Zheng, C. Gao, and Z. Zheng, “Ac-net: Assessing
+ [6] J. Lin, B. Liu, N. M. Sadeh, and J. I. Hong, “Modeling users’ mobile             the consistency of description and permission in Android apps,” IEEE
+     app privacy preferences: Restoring usability in a sea of permission              Access, vol. 7, pp. 57 829–57 842, 2019.
+
+
+
+
+798    30th USENIX Security Symposium                                                                                              USENIX Association
+[23] E. Pan, J. Ren, M. Lindorfer, C. Wilson, and D. R. Choffnes, “Panop-        [43] M. Keith, L. Tay, and P. Harms, “Systems perspective of Amazon
+     tispy: Characterizing audio and video exfiltration from android applica-         Mechanical Turk for organizational research: Review and recommen-
+     tions,” Proc. Priv. Enhancing Technol., vol. 2018, pp. 33–50, 2018.              dations,” Frontiers in Psychology, vol. 8, p. 1359, 2017.
+[24] R. Stevens, J. Ganz, V. Filkov, P. T. Devanbu, and H. Chen, “Asking for     [44] J. Robinson, C. Rosenzweig, A. J. Moss, and L. Litman, “Tapped
+     (and about) permissions used by android apps,” in Proc. 10th Working             out or barely tapped? Recommendations for how to harness the vast
+     Conference on Mining Software Repositories (MSR’13), 2013.                       and largely unused potential of the Mechanical Turk participant pool,”
+[25] X. Liu, Y. Leng, W. Yang, C. Zhai, and T. Xie, “Mining Android app               PLOS ONE, vol. 14, pp. 1–29, 2019.
+     descriptions for permission requirements recommendation,” in 26th           [45] F. Faul, E. Erdfelder, A. Buchner, and A.-G. Lang, “Statistical power
+     IEEE International Requirements Engineering Conference (RE), 2018.               analyses using g*power 3.1: Tests for correlation and regression analy-
+[26] D. Bogdanas, “Dperm: Assisting the migration of Android                          ses,” Behavior research methods, vol. 41, pp. 1149–60, 2009.
+     apps to runtime permissions,” CoRR, 2017. [Online]. Available:              [46] T. Dinev, H. Xu, H. J. Smith, and P. J. Hart, “Information privacy and
+     http://arxiv.org/abs/1706.05042                                                  correlates: An empirical attempt to bridge and distinguish privacy-
+[27] S. T. Peddinti, I. Bilogrevic, N. Taft, M. Pelikan, Ú. Erlingsson, P. An-        related concepts,” European Journal of Information Systems, vol. 22,
+     thonysamy, and G. Hogben, “Reducing permission requests in mobile                pp. 295–316, 2013.
+     apps,” in Proc. Internet Measurement Conference (IMC’19), 2019.             [47] N. K. Malhotra, S. S. Kim, and J. Agarwal, “Internet users’ information
+[28] B. Liu, J. Lin, and N. M. Sadeh, “Reconciling mobile app privacy and             privacy concerns (IUIPC): The construct, the scale, and a causal model,”
+     usability on smartphones: Could user privacy profiles help?” in Proc.            Information Systems Research, vol. 15, pp. 336–355, 2004.
+     23rd International World Wide Web Conference (WWW’14), 2014.                [48] H. J. Smith, S. J. Milberg, and S. J. Burke, “Information privacy: Mea-
+[29] P. Wijesekera, A. Baokar, L. Tsai, J. Reardon, S. Egelman, D. A. Wag-            suring individuals’ concerns about organizational practices,” MIS Quar-
+     ner, and K. Beznosov, “The feasibility of dynamically granted permis-            terly, vol. 20, pp. 167–196, 1996.
+     sions: Aligning mobile privacy with user preferences,” in Proc. 28th        [49] Android Developer Guide, “Request app                 permissions,”
+     IEEE Symposium on Security and Privacy (SP’17), 2017.                            https://developer.android.com/training/permissions/requesting,
+[30] K. Olejnik, I. Dacosta, J. S. Machado, K. Huguenin, M. E. Khan,                  accessed: 2021-05-26.
+     and J. Hubaux, “Smarper: Context-Aware and automatic runtime-               [50] Apple Developer Guide, “Requesting permissions,” https:
+     permissions for mobile devices,” in Proc. 28th IEEE Symposium on                 //developer.apple.com/design/human-interface-guidelines/ios/
+     Security and Privacy (SP’17), 2017.                                              app-architecture/requesting-permission/, accessed: 2021-05-26.
+[31] H. Almuhimedi, F. Schaub, N. M. Sadeh, I. Adjerid, A. Acquisti,             [51] Material Design, “Dialogs,” https://material.io/components/dialogs, ac-
+     J. Gluck, L. F. Cranor, and Y. Agarwal, “Your location has been shared           cessed: 2021-05-26.
+     5, 398 times!: A field study on mobile app privacy nudging,” in 33rd
+     Conference on Human Factors in Computing Systems (CHI’15), 2015.            [52] ——, “Writing,” https://material.io/design/communication/writing.
+                                                                                      html, accessed: 2021-05-26.
+[32] L. Tsai, P. Wijesekera, J. Reardon, I. Reyes, S. Egelman, D. A. Wagner,
+     N. Good, and J. Chen, “Turtle guard: Helping Android users apply            [53] NLTK, “Categorizing and tagging words,” https://www.nltk.org/book/
+     contextual privacy preferences,” in 13th Symposium on Usable Privacy             ch05.html, accessed: 2021-05-26.
+     and Security (SOUPS’17), 2017.                                              [54] “Guidelines for academic requesters,” https://www.yumpu.com/
+[33] E. Cunningham, “Improving app security and performance on                        en/document/read/31225336/guidelines-for-academic-requesters, ac-
+     Google Play,” https://android-developers.googleblog.com/2017/12/                 cessed: 2021-05-26.
+     improving-app-security-and-performance.html, accessed: 2021-05-26.          [55] R Core Team, R: A Language and Environment for Statistical
+[34] Y. Li, Z. Yang, Y. Guo, and X. Chen, “Droidbot: A lightweight ui-                Computing, 2020. [Online]. Available: https://www.R-project.org/
+     guided test input generator for Android,” in Proc. 39th International
+                                                                                 [56] D. Bates, M. Mächler, B. Bolker, and S. Walker, “Fitting linear mixed-
+     Conference on Software Engineering (ICSE’17), 2017.
+                                                                                      effects models using lme4,” Journal of Statistical Software, vol. 67, pp.
+[35] R. Mihalcea, C. Corley, and C. Strapparava, “Corpus-based and                    1–48, 2015.
+     knowledge-based measures of text semantic similarity,” in Proc. 21st
+                                                                                 [57] H. Aguinis, R. K. Gottfredson, and H. Joo, “Best-practice recommenda-
+     National Conference on Artificial Intelligence (AAAI’06), 2006.
+                                                                                      tions for defining, identifying, and handling outliers,” Organizational
+[36] K. K. Micinski, D. Votipka, R. Stevens, N. Kofinas, M. L. Mazurek,               Research Methods, vol. 16, pp. 270–301, 2013.
+     and J. S. Foster, “User interactions and permission use on android,” in
+                                                                                 [58] G. Cumming and S. Finch, “Inference by eye: Confidence intervals and
+     Conference on Human Factors in Computing Systems (CHI’17), 2017.
+                                                                                      how to read pictures of data,” American psychologist, vol. 60, p. 170,
+[37] P. F. Stalmeier, M. S. Roosmalen, L. C. Verhoef, J. E. Hoekstra-                 2005.
+     Weebers, J. C. Oosterwijk, U. Moog, N. Hoogerbrugge, and W. A.
+     van Daal, “The decision evaluation scales,” Patient Education and           [59] S. E. Schechter, R. Dhamija, A. Ozment, and I. Fischer, “The emperor’s
+     Counseling, vol. 57, pp. 286–293, 2005.                                          new security indicators,” in 18th IEEE Symposium on Security and
+                                                                                      Privacy (SP’07), 2007.
+[38] A. Bahattacherjee, Social science research: Principles, methods and
+     practices (2nd ed.). Global text project, 2012.                             [60] D. Akhawe and A. Porter Felt, “Alice in warningland: A large-scale
+                                                                                      field study of browser security warning effectiveness,” in 22th USENIX
+[39] P. E. Spector, Research Designs.    SAGE Publications, 1981.                     Security Symposium (SEC’13), 2013.
+[40] M. Birnbaum, “How to show that 9 > 221: Collect judgments in a              [61] C. Bravo-Lillo, S. Komanduri, L. F. Cranor, R. W. Reeder, M. Sleeper,
+     between-subjects design,” Psychological Methods, vol. 4, pp. 243–249,            J. S. Downs, and S. E. Schechter, “Your attention please: Designing
+     1999.                                                                            security-decision UIs to make genuine risks harder to ignore,” in 9th
+[41] J. J. Hox, Multilevel Analysis: Techniques and Applications (2nd ed.).           Symposium on Usable Privacy and Security (SOUPS’13), 2013.
+     Routledge/Taylor & Francis Group, 2010.                                     [62] Apple Developer Guide, “Requesting access to protected resources,”
+[42] L. Litman, J. Robinson, and T. Abberbock, “Turkprime.com: A versatile            https://developer.apple.com/documentation/uikit/protecting_the_
+     crowdsourcing data acquisition platform for the behavioral sciences,”            user_s_privacy/requesting_access_to_protected_resources, accessed:
+     Behavior Research Methods, vol. 49, pp. 433–442, 2017.                           2021-05-26.
+
+
+
+
+USENIX Association                                                                                       30th USENIX Security Symposium                  799
+[63] P. G. Kelley, J. Bresee, L. F. Cranor, and R. W. Reeder, “A "nutrition      never or only rarely are comfortable granting. Given the infor-
+     label" for privacy,” in Proc. 5th Symposium on Usable Privacy and           mation that this app will request access to your {permission
+     Security (SOUPS’12), 2009.
+                                                                                 protected resource}. Please indicate to what extent you agree
+[64] J. Sunshine, S. Egelman, H. Almuhimedi, N. Atri, and L. F. Cranor,          or disagree with the following statements. (i) In general, I
+     “Crying wolf: An empirical study of SSL warning effectiveness,” in
+     Proc. 18th USENIX Security Symposium, (SEC’09), 2009.                       do not feel comfortable granting access to my {permission
+                                                                                 protected resource} (ii) I feel that this app requires access to
+[65] S. Egelman, L. F. Cranor, and J. I. Hong, “You’ve been warned: an
+     empirical study of the effectiveness of web browser phishing warnings,”     a very private resource (iii) The access to my {permission
+     in Conf. on Human Factors in Computing Systems (CHI’08), 2008.              protected resource} is very sensitive to me.
+[66] M. Harbach, M. Hettig, S. Weber, and M. Smith, “Using personal exam-        Permission Clarity before app interaction (ClarityPre ): (i) I
+     ples to improve risk communication for security & privacy decisions,”       understand the reason for this app to request access to my {per-
+     in Conf. on Human Factors in Computing Systems (CHI’14), 2014.
+                                                                                 mission protected resource} (ii) I have no idea why this app
+[67] I. Liccardi, J. N. Pato, D. J. Weitzner, H. Abelson, and D. D. Roure, “No   wants access to my {permission protected resource} (iii) It
+     technical understanding required: Helping users make informed choices
+     about access to their personal data,” in 11th International Conference      is clear to me why this app needs access to my {permission
+     on Mobile and Ubiquitous Systems (MOBIQUITOUS’14), 2014.                    protected resource}.
+[68] P. G. Kelley, L. F. Cranor, and N. M. Sadeh, “Privacy as part of the
+     app decision-making process,” in ACM SIGCHI Conference on Human
+     Factors in Computing Systems (SIGCHI’13), 2013.
+[69] S. Frey, “New safety section in Play will give transparency into how
+     apps use data,” https://android-developers.googleblog.com/2021/05/
+     new-safety-section-in-google-play-will.html, accessed: 2021-05-26.
+[70] H. Aguinis and K. J. Bradley, “Best practice recommendations for de-
+     signing and implementing experimental vignette methodology studies,”
+     Organizational Research Methods, vol. 17, pp. 351–371, 2014.
+[71] D. J. Woehr and C. E. Lance, “Paper people versus direct observation:
+     An empirical examination of laboratory methodologies,” Journal of
+     Organizational Behavior, vol. 12, pp. 387–397, 1991.                            Figure 8: Sample interactive mockup app interaction
+[72] R. Hughes and M. Huby, “The application of vignettes in social and
+     nursing research,” Journal of advanced nursing, vol. 37, pp. 382–6,
+     2002.
+                                                                                 A.2     Post-Questionnaire
+A     Study Procedure                                                            Now, imagine that you downloaded {app name} on your
+                                                                                 phone to {objective to use the app}. Below this text is an
+This section lists the questions of the survey in the same                       interactive mockup app of {app name}. Please interact with
+order they were shown to participants. Note that Sections A.1                    the app as you would on your own phone until access to your
+and A.2 are repeated four times per participant.                                 {permission protected resource} is requested. You can repeat
+                                                                                 your interaction with the app by clicking the reset button.
+A.1      Pre-Questionnaire                                                       Then answer the following questions.
+                                                                                 [Show interactive mockup app same as in Figure 8.]
+The {first/second/third/last} app of interest is called {app
+                                                                                 Permission Decision (Decision): Based on your interaction
+name}. Imagine the following scenario: You have recently
+                                                                                 with this app, would you grant this app access to your {per-
+installed the {app name} app on your phone. {sentence de-
+                                                                                 mission protected resource}? (i) Yes (ii) No.
+scribing the major functionalities of the app}. You want to
+use this app to {objective to use the app}.                                      Permission Purpose (PermPurp ): In your opinion, for what
+                                                                                 does this app need access to your {permission protected re-
+[Show a screenshot of the homescreen with the app icon.]
+                                                                                 source}? (i) For the main functionality of the app (app cannot
+App Familiarity (Familiarity): Have you used this app be-                        function without it) (ii) For some additional feature function-
+fore? (i) Yes (ii) No (iii) Do not know.                                         ality (iii) Do not know (iv) For some other reason.
+Permission Predictability (PermPredict ): Would you expect                       Permission Clarity after app interaction (ClarityPost ): After
+this app to request access to your {permission protected re-                     interacting with the above mockup app, please indicate to
+source}? (i) Yes (ii) No.                                                        what extent you agree or disagree with the following state-
+Permission Sensitivity (PermSens ): When using mobile apps,                      ments. (i) I understand the reason for this app to request
+many people find that there are some resource accesses (per-                     access to my {permission protected resource} (ii) I have no
+missions) that they are generally comfortable granting, some                     idea why this app wants access to my {permission protected
+accesses that they are only comfortable granting under cer-                      resource} (iii) It is clear to me why this app needs access to
+tain conditions, and some accesses are too sensitive that they                   my {permission protected resource}.
+
+
+
+800     30th USENIX Security Symposium                                                                                    USENIX Association
+Only for requests with rationales: Rationale Origin                 you been working in any of the following areas: informa-
+(RationaleOrigin ): Who do you think provided the explana-          tion technology, computer science, electronic data processing,
+tory message “This app requires access to your {permission          electrical engineering, communications technology, or simi-
+protected resource} to...” that was displayed in a separate dia-    lar? (i) Yes (ii) No.
+log immediately before requesting access to your {permission        Privacy Concerns (PrivConc ): (i) Compared to others, I am
+protected resource}? (i) The mobile operating system (ii) The       more sensitive about the way mobile apps handle my personal
+app developer (iii) Do not know (iv) Some other entity.             information (ii) To me, it is the most important thing to keep
+Decision Evaluation Scales (DES): In a previous question            my privacy intact from mobile apps (iii) In general, I am very
+you chose to {allow/deny} this app access to your {permis-          concerned about threats to my personal privacy.
+sion protected resource}. We would like to know how you             Prior Privacy Experience (PriorExp ): (i) How often have you
+feel about this decision. Please state to what extent you agree     personally experienced incidents whereby your personal in-
+or disagree with the following statements.                          formation was used by some mobile app without your autho-
+Decision Satisfaction (DesSatis ): (i) I expect to stick with my    rization? (ii) How much have you heard or read during the
+decision (ii) I am satisfied with my decision (iii) I am doubtful   last year about the use and potential misuse of the informa-
+about my choice (iv) I would make the same decision if I had        tion collected from mobile apps? (iii) How often have you
+to interact with this app again.                                    personally been the victim of what you felt was an improper
+Informed Decision (DesInform ): (i) I am satisfied with the in-     invasion of your privacy from a mobile app?
+formation I received (ii) I know the pros and cons of granting
+this app access to my {permission protected resource} (iii) I                  B     Participant Demographics
+would have liked more information about how the app will
+                                                                               Number of Participants        473
+use the access to my {permission protected resource} (iv) I
+made a well-informed choice.                                                   Gender
+                                                                                Male                         296   62.6%
+Decision Control (DesControl ): (i) I felt pressured by the app                 Female                       174   36.8%
+to make this decision (ii) The app allowed me to make my                        Other                          3    0.6%
+                                                                               Age
+own decision (iii) I feel that the app forced me to make this
+                                                                                18–23                         20    4.2%
+decision (iv) This was my own decision.                                         24–30                        128   27.1%
+Only for requests with rationales: Rationale Recall                             31–40                        184   38.9%
+                                                                                41–50                         78   16.5%
+(RationaleRecall ): While interacting with the {app name} app                   51 and over                   63   13.3%
+you saw a dialog explaining why the app needs access to your                   Education
+{permission protected resource}. It started with: “This app                     Up to high school             54   11.4%
+requires access to your {permission protected resource} to ...”                 Professional school degree     6    1.3%
+                                                                                Some college (no degree)      83   17.5%
+Please complete this message as far as you remember. Note:                      Bachelor’s degree            243   51.4%
+The dialog we are asking you about is the one that immedi-                      Graduate degree               87   18.4%
+ately preceded the dialog in which you were asked to grant                     Mobile OS
+or deny access to your {permission protected resource}. Free                    Android                      330   69.8%
+                                                                                iOS                          134   28.3%
+response.                                                                       Other                          9    1.9%
+                                                                               Computer Science Background
+                                                                                Yes                          176   37.2%
+A.3     Demographics                                                            No                           297   62.8%
+
+We would like to ask you for some demographic information.
+Mobile OS: What operating system are you using on your (pri-
+mary) mobile phone? (i) Android (ii) iOS (iPhone) (iii) Win-        C    Model fit
+dows (Windows Phone) (iv) Other.
+Gender: Which gender do you identify most with? (i) Male            We statistically compared all steps in the model building pro-
+(ii) Female (iii) Prefer not to say (iv) Other.                     cess using the akaike information criterion (AIC) and the
+                                                                    likelihood-ratio tests. The model that described our data best
+Age: In what year where you born? Drop-down list.
+                                                                    and had the lowest AIC score was selected as the final model.
+Education: What is the highest degree or level of education         To remain consistent with the theoretical design of our study,
+you have completed? (i) Some school, no degree (ii) High            we included the variables of interest (step 3) for the DesControl
+school graduate (iii) College, no degree (iv) Bachelor’s degree     model even if this step was not significant. Table 2 present
+(v) Master’s degree (vi) Professional degree (vii) Doctorate        the goodness of fit, marginal R2 and conditional R2 for each
+degree.                                                             step in the model building process of all outcome variables.
+Computer Science Background: Are you studying or have
+
+
+
+USENIX Association                                                                       30th USENIX Security Symposium         801
+                                                                     Table 2: Goodness of fit for final models
+
+     Decision Model                                                                                       AIC       LogLik         Df       Pr(>Chisq)         Marginal R2              Conditional R2
+     simple regression                                                                                 2328.14     -1163.07
+     step 1: multilevel base (app and user as random effects)                                          1955.97      -974.98          2           <0.001                                         0.590
+       + step 2: variables from previous work                                                          1487.60      -734.80          6           <0.001                  0.462                  0.733
+       + step 3: variables of interest: timing and rationales                                          1449.35      -713.68          2           <0.001                  0.483                  0.765
+       + step 4: interaction(timing:rationales)                                                        1451.35      -713.68          1            0.986                  0.483                  0.765
+     DesInform Model
+     simple regression                                                                                 6290.77     -3143.39
+     step 1: multilevel base (app and user as random effects)                                          6013.84     -3002.92          2           <0.001                                         0.354
+       + step 2: variables from previous work & Decision                                               5746.44     -2862.22          7           <0.001                  0.180                  0.430
+       + step 3: variables of interest: timing and rationales                                          5647.17     -2810.59          2           <0.001                  0.207                  0.470
+       + step 4: interaction(timing:rationales)                                                        5633.44     -2802.72          1           <0.001                  0.211                  0.476
+     DesSatis Model
+     simple regression                                                                                 5500.03     -2748.02
+     step 1: multilevel base (app and user as random effects)                                          4921.63     -2456.82          2           <0.001                                         0.533
+       + step 2: variables from previous work & Decision                                               4704.05     -2341.02          7           <0.001                  0.194                  0.544
+       + step 3: variables of interest: timing and rationales                                          4702.12     -2338.06          2            0.052                  0.196                  0.546
+       + step 4: interaction(timing:rationales)                                                        4695.43     -2333.72          1            <0.01                  0.198                  0.549
+     DesControl Model
+     simple regression                                                                                 6343.33     -3169.67
+     step 1: multilevel base (app and user as random effects)                                          5350.00     -2671.00          2           <0.001                                         0.676
+       + step 2: variables from previous work & Decision                                               5245.12     -2611.56          7           <0.001                  0.134                  0.677
+       + step 3: variables of interest: timing and rationales                                          5243.57     -2608.78          2            0.062                  0.136                  0.679
+       + step 4: interaction(timing:rationales)                                                        5243.39     -2607.69          1            0.139                  0.136                  0.679
+     ClarityPost Model
+     simple regression                                                                                  7775.5     -3885.75
+     step 1: multilevel base (app and user as random effects)                                          7401.07     -3696.54          2           <0.001                                         0.314
+       + step 2: variables from previous work                                                          6561.61     -3270.80          6           <0.001                  0.470                  0.512
+       + step 3: variables of interest: timing and rationales                                          6424.99     -3200.50          2           <0.001                  0.502                  0.559
+       + step 4: interaction(timing:rationales)                                                        6418.44     -3196.22          1            <0.01                  0.504                  0.562
+
+
+
+D         User study apps
+                                              Perm.
+    App                            Perm.                Goal to use the app (You want to use this app to . . . )           Rationale message (This app requires access to your. . . )
+                                              purpose
+    TextDrive1                     contacts   visible   block phone calls of some contacts while you’re driving.           contacts to display caller names, and block selected contacts.
+    Conference Caller1             phone      main      have a conference call with your work colleagues.                  phone to make conference calls.
+    SContact1                      phone      hidden    exchange contact information with your business partners.          phone to read device id to uniquely identify your device.
+    Meteor2                        location   visible   compare network speed of different locations.                      location to show your network accesses on map.
+    Wifi Time Tracker2             location   main      keep track of your working hours.                                  location to scan for nearby Wi-Fi networks.
+    AmazeVPN2                      storage    hidden    use vpn while browsing.                                            photos, media, and files to manage cache of app data on SD card.
+    EOS3                           location   visible   order some delicious sandwiches.                                   location to find EOS restaurants nearby, and show your location on map.
+    Cookiegazm3                    location   main      order food from Cookiegazm.                                        location to find Cookiegazm restaurants nearby.
+    Pancakes3                      storage    hidden    find the next stampede pancake breakfast event.                    photos, media, and files to manage cache of app data on SD card.
+    FaceSwap 4                     mic.       visible   record a video of you and your friend with your faces swapped.     microphone to record face swapped videos with audio.
+    Beauty Cam4                    camera     main      take a beautiful selfie.                                           camera to display stickers on camera view, and take selfies.
+    Free Fonts for Samsung4        phone      hidden    get new fonts for your phone.                                      phone to read device id to uniquely identify your device.
+    All Meter5                     mic.       visible   measure the sound level of your voice.                             microphone to measure sound levels in dB.
+    Loopback5                      mic.       main      measure the round-trip latency of your voice.                      microphone to measure round-trip audio latency.
+    Tractor Guide5                 storage    hidden    mark which field areas you have already covered with fertilizer.   photos, media, and files to manage cache of app data on SD card.
+    Belize Radio World6            mic.       visible   record your own channel.                                           microphone to record your own audio program.
+    Strobily6                      camera     main      make your phone’s flashlight sync to music.                        camera to turn on flashlight.
+    Cambodian Radio6               location   hidden    listen to music.                                                   location for targeted advertisement.
+    NT Hunting Mate7               storage    visible   report an illegal hunting activity.                                photos, media, and files to store uncompleted reports.
+    GoldHunt Free7                 location   main      find a hidden geocache nearby.                                     location to show your location on map, and find unfound caches nearby.
+    Trout Fly Fishing7             storage    hidden    learn how to tie a fly.                                            photos, media, and files to store cache of app data for better performance.
+    My Weirton8                    location   visible   report a pothole in Weirton.                                       location to find reported issues nearby, and show current location on map.
+    SkyPointer8                    location   main      find the current position of the ISS in the sky.                   location to autocomplete your current location and coordinates.
+    Monroeville Chamber8           storage    hidden    find opening times of the museums in Monroeville.                  photos, media, and files to download app content to SD card.
+    Vehi Care9                     storage    visible   backup your vehicle’s data.                                        photos, media, and files to store backups of your car data to SD card.
+    OpenMBTA9                      location   main      find the closest train station nearby.                             location to find train stations nearby, and show your current location on map.
+    ELCO Chevrolet Cadillac9       storage    hidden    buy a used car.                                                    photos, media, and files to download app content to SD card.
+    Dinosaur Photo Wallpapers10    camera     visible   take a selfie with a dinosaur frame.                               camera to display dinosaur frames on camera view, and take pictures.
+    Ice Cream Wallpapers10         storage    main      set an ice cream wallpaper as your phone’s background.             photos, media, and files to download wallpapers to SD card.
+    Roses10                        phone      hidden    send a rose picture to your friend.                                phone to read device id to uniquely identify your device.
+1
+    commun., 2 connection, 3 delivery service, 4 design and art, 5 measurem. tools, 6 music and sound, 7 outdoor activities, 8 places and stars, 9 vehicles and transport., 10 wallpapers
+
+
+
+
+802         30th USENIX Security Symposium                                                                                                                                USENIX Association
+

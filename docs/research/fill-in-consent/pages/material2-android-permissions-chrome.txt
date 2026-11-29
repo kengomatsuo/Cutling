@@ -1,0 +1,26 @@
+Source: https://m2.material.io/design/platform-guidance/android-permissions.html
+Read 2026-11-29 in Claude in Chrome (curl returned a JavaScript shell); body text read with document.body.innerText, lines over 25 characters, excerpts in order.
+
+Permission requests should be simple, transparent, and understandable.
+...
+Your permissions strategy depends on the clarity and importance of the permission type you're requesting. Each strategy offers a different way of introducing permissions to the user.
+Critical permissions should be requested up-front.
+Secondary permissions can be requested in context.
+Permissions that are less clear should provide education about what the permission involves, whether done up-front or in context.
+Determine the clarity and importance level of each permission.
+If your app has a "warm welcome," use it to explain what your app does and why unexpected permissions will be requested.
+Only ask for critical and obvious permissions on first launch.
+Because users expect a messaging app to request SMS permissions, requesting it up-front makes sense.
+Wait until a feature is invoked to request permission.
+Users are more likely to allow a permission when they want to use the feature it enables.
+Explaining a permission in context helps gauge user interest and improve comprehension of the permission.
+Provide an immediate benefit
+Provide instant gratification to make accepting a permission feel justified.
+Only ask for relevant permissions
+When more than one permission is needed for a feature to work, only ask for those permissions and nothing else.
+...
+Because denying permissions may prevent a feature from working as intended, whenever a permission is denied it should be explained to the user.
+...
+To ensure that features requiring permission always behave as intended, the app should state that permission is needed and provide a way to allow it.
+A snackbar displays the need for permission in order to use an audio feature.
+If the app can no longer run because a critical permission has been denied, explain why that permission must be allowed and offer a button to open Settings so the user can allow it.
