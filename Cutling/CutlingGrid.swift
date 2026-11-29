@@ -494,8 +494,8 @@ extension CutlingGridController: UICollectionViewDelegate {
             UIAction(title: String(localized: "Copy"), image: UIImage(systemName: "doc.on.doc")) { _ in actions.copy(cutling) },
             UIAction(title: String(localized: "Share"), image: UIImage(systemName: "square.and.arrow.up")) { _ in actions.share(cutling) },
             cutling.isPinned
-                ? UIAction(title: String(localized: "Unpin"), image: UIImage(systemName: "pin.slash.fill")) { _ in actions.togglePin(cutling) }
-                : UIAction(title: String(localized: "Pin"), image: UIImage(systemName: "pin.fill")) { _ in actions.togglePin(cutling) },
+                ? UIAction(title: String(localized: "Unpin"), image: UIImage(systemName: "pin.slash")) { _ in actions.togglePin(cutling) }
+                : UIAction(title: String(localized: "Pin"), image: UIImage(systemName: "pin")) { _ in actions.togglePin(cutling) },
         ])
         row.preferredElementSize = .medium
 
