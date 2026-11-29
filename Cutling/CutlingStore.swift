@@ -268,7 +268,7 @@ class CutlingStore: ObservableObject {
     // Maximum thumbnail size for keyboard (reduces memory dramatically)
     private let maxThumbnailSize: CGFloat = 200
     /// The longest side a thumbnail is decoded at before its centre square is cut: 20x the thumbnail, for panoramas and strips.
-    private static let maxThumbnailLongSide: CGFloat = 4096
+    nonisolated private static let maxThumbnailLongSide: CGFloat = 4096
     /// One thumbnail at a time, off the main thread: several huge pictures decoded together would be the memory peak.
     private static let thumbnailQueue = DispatchQueue(label: "com.matsuokengo.Cutling.thumbnails", qos: .utility)
 
