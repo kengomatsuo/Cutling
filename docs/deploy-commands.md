@@ -15,7 +15,7 @@
 ./deploy.sh all            # Full pipeline: metadata → screenshots → build → upload
 ./deploy.sh release_notes  # Translate iOS release_notes.txt to all locales (fastlane/metadata)
 ./deploy.sh release_notes_mac # Translate macOS release notes to all locales (fastlane/metadata_mac)
-./deploy.sh web            # Deploy website to gh-pages (serves cutling.matsuokengo.com)
+./deploy.sh web            # Deploy website to Cloudflare, Worker cutling-site (serves cutling.matsuokengo.com)
 ./deploy.sh dist           # Build/notarize/publish the macOS Developer ID app (direct download) + Sparkle appcast
 ./deploy.sh mas            # Build the clean "Cutling" target for the Mac App Store (no Sparkle) and upload the .pkg via fastlane (build_mac_app + deliver, platform osx)
 ./deploy.sh resubmit_notes # Correct notes on a version already in review (see release-workflow.md)

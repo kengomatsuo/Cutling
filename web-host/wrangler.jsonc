@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // The website is static: this Worker has no script, only the files ./deploy.sh web builds.
+  "name": "cutling-site",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    // Replaced on every deploy by --assets <the built site>; the build lives outside the repo (build-dir.sh).
+    "directory": "./empty",
+    // Unknown paths get the site's own 404.html with a 404 status, as GitHub Pages did.
+    "not_found_handling": "404-page",
+    // /support serves /support/index.html after a redirect to /support/, so old links keep working.
+    "html_handling": "auto-trailing-slash"
+  },
+  // Custom Domain: wrangler creates the DNS record for it and replaces the old GitHub Pages CNAME.
+  "routes": [{ "pattern": "cutling.matsuokengo.com", "custom_domain": true }],
+  // Kept on so the site can be checked at cutling-site.<account>.workers.dev while DNS moves.
+  "workers_dev": true,
+  "preview_urls": false
+}
