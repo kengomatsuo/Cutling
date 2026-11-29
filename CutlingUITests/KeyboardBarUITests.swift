@@ -34,58 +34,6 @@ final class KeyboardBarUITests: XCTestCase {
 
     // MARK: - Finding things on the keyboard
 
-    /// Every labelled element in the Cutling keyboard's process that has `label`, with its frame on screen. iOS 27 reports a
-    /// keyboard's elements in the keyboard's own coordinates (its root reads 0,0); the first ancestor above that root with
-    /// the root's size and a real origin is its host on screen, which gives the offset (as `cutlingKeys(in:)` does).
-    @MainActor
-    private func keyboardElement(_ label: String, in app: XCUIApplication) -> CGRect? {
-        guard let tree = try? app.snapshot() else { return nil }
-        func find(_ node: XCUIElementSnapshot, _ ancestors: [XCUIElementSnapshot]) -> CGRect? {
-            if node.label == label, node.frame.width > 0 {
-                var rootSize: CGSize?
-                var offset = CGPoint.zero
-                for ancestor in ancestors.reversed() {
-                    if ancestor.frame.origin == .zero, ancestor.frame.size != app.frame.size { rootSize = ancestor.frame.size; continue }
-                    guard let size = rootSize else { continue }
-                    if ancestor.frame.size == size { offset = ancestor.frame.origin }
-                    break
-                }
-                return node.frame.offsetBy(dx: offset.x, dy: offset.y)
-            }
-            for child in node.children {
-                if let found = find(child, ancestors + [node]) { return found }
-            }
-            return nil
-        }
-        return find(tree, [])
-    }
-
-    @MainActor
-    private func tapKeyboardElement(_ label: String, in app: XCUIApplication, file: StaticString = #filePath, line: UInt = #line) {
-        var frame: CGRect?
-        for _ in 0..<10 {
-            frame = keyboardElement(label, in: app)
-            if frame != nil { break }
-            usleep(500_000)
-        }
-        guard let frame else {
-            print("KBBAR-TREE: " + ((try? app.snapshot()).map { labels(in: $0) } ?? "no tree"))
-            XCTFail("No '\(label)' on screen", file: file, line: line)
-            return
-        }
-        screenPoint(frame.midX, frame.midY, in: app).tap()
-    }
-
-    private func labels(in node: XCUIElementSnapshot) -> String {
-        var out: [String] = []
-        func walk(_ n: XCUIElementSnapshot) {
-            if !n.label.isEmpty || !n.identifier.isEmpty { out.append("\(n.elementType.rawValue)|\(n.identifier)|\(n.label)|\(n.frame)") }
-            n.children.forEach(walk)
-        }
-        walk(node)
-        return out.joined(separator: "; ")
-    }
-
     /// True on the build with the Add key; the build before the change has today's bar instead.
     @MainActor
     private func hasAddKey(in app: XCUIApplication) -> Bool {
@@ -108,28 +56,6 @@ final class KeyboardBarUITests: XCTestCase {
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         let allow = springboard.buttons["Allow Paste"].firstMatch
         if allow.waitForExistence(timeout: 2) { allow.tap() }
-    }
-
-    @MainActor
-    private func setFullAccess(_ on: Bool) {
-        let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
-        settings.launch()
-        for label in ["General", "Keyboard", "Keyboards"] {
-            let cell = settings.cells.staticTexts[label].firstMatch
-            if cell.waitForExistence(timeout: 5) { cell.tap(); sleep(1) }
-        }
-        let cutling = settings.cells.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'Cutling'")).firstMatch
-        XCTAssertTrue(cutling.waitForExistence(timeout: 5), "Cutling keyboard not in Settings")
-        cutling.tap()
-        let fullAccess = settings.switches.matching(NSPredicate(format: "label CONTAINS[c] 'Allow Full Access'")).firstMatch
-        XCTAssertTrue(fullAccess.waitForExistence(timeout: 5), "No Allow Full Access switch")
-        if (fullAccess.value as? String == "1") != on {
-            settingsSwitch(fullAccess).tap()
-            let allow = settings.alerts.buttons["Allow"].firstMatch
-            if allow.waitForExistence(timeout: 3) { allow.tap() }
-        }
-        sleep(1)
-        settings.terminate()
     }
 
     /// Launches Cutling with `seed`, adds the keyboard, and brings it up in the setup guide's Try It field.
