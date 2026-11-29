@@ -1379,7 +1379,7 @@ struct KeyboardView: View {
             }
             .frame(height: shownGridHeight)
             // Under Reduce Motion the row fades and the grid takes its new place at once.
-            .transaction { if reduceMotion { $0.animation = nil } }
+            .transaction(value: topRowShown) { if reduceMotion { $0.animation = nil } }
 
             bottomRow
                 .padding(.horizontal, KeyStyle.horizontalPadding)
