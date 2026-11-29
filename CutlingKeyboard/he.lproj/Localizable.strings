@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "הוסף מלוח הגזירים";
 "Enable Full Access for Clipboard" = "הפעל גישה מלאה ללוח הגזירים";
+"Open Cutling" = "פתח את Cutling";
+"Add" = "הוסף";
 
 /* MARK: - Toast Messages */
 "Added!" = "נוסף!";
-"Full Access Required" = "נדרשת גישה מלאה";
 "Clipboard Empty" = "לוח הגזירים ריק";
 "Image Limit: %lld" = "מגבלת תמונות: %lld";
 "Text Limit: %lld" = "מגבלת טקסט: %lld";

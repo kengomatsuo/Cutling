@@ -531,7 +531,7 @@ enum RichText {
 extension Cutling {
     /// The stored format; undecided cutlings are read by the code rules.
     var textFormat: TextFormat {
-        get { format ?? (kind == .text && TextFormat.looksLikeCode(value) ? .code : .plain) }
+        get { format ?? preview?.format ?? (kind == .text && TextFormat.looksLikeCode(value) ? .code : .plain) }
         set { format = newValue }
     }
 
@@ -645,28 +645,21 @@ extension Cutling {
     /// How much of a value a preview draws: well past the few lines any card, key or list row shows.
     /// Laying out a whole 10,000-character cutling in every visible card costs the keyboard megabytes
     /// it doesn't have, and makes each card's spoken label the whole text.
-    static let previewLength = 400
+    static let previewLength = DisplayPreview.visibleLimit
 
-    /// The start of `value` a preview draws, never cut inside a fill-in's token.
-    static func previewSource(_ value: String) -> String {
-        guard value.count > previewLength else { return value.droppingControlCharacters.limitingCombiningMarks() }
-        var head = String(value.prefix(previewLength))
-        let open = "{\u{2060}"
-        if let start = head.range(of: open, options: .backwards), head[start.upperBound...].firstIndex(of: "}") == nil {
-            head = String(head[..<start.lowerBound])
-        } else if head.hasSuffix("{") {
-            // A cut between a fill-in's brace and its marker leaves the brace alone.
-            head.removeLast()
-        }
-        return head.droppingControlCharacters.limitingCombiningMarks()
+    /// The start of a plain `value` a preview draws, never cut inside a fill-in's token (DisplayPreview.value).
+    static func previewSource(_ value: String) -> String { DisplayPreview.value(value, rich: false) }
+
+    /// What a row draws of the value: the stored preview with formatting markers removed.
+    var previewPlain: String {
+        let text = preview?.value ?? DisplayPreview.value(value, rich: textFormat == .rich)
+        return textFormat == .rich ? RichText.plainText(text) : text
     }
 
-    /// The name as a read-only line draws it: one line, its stacks of combining marks cut (DisplayText.swift).
-    var shownName: String { name.droppingControlCharacters.onOneLine.limitingCombiningMarks() }
-
     func displayText(pillSize: CGFloat) -> Text {
-        guard textFormat != .code else { return Text(Self.previewSource(value)).monospaced() }
-        return Self.previewPieces(value, format: textFormat).reduce(Text(verbatim: "")) { text, piece in
+        let shown = preview?.value ?? DisplayPreview.value(value, rich: textFormat == .rich)
+        guard textFormat != .code else { return Text(shown).monospaced() }
+        return Self.previewPieces(shown, format: textFormat).reduce(Text(verbatim: "")) { text, piece in
             switch piece {
             case .text(let run): text + Text(run)
             case .token(let token): text + FillInPills.inline(token, size: pillSize)
@@ -684,7 +677,7 @@ extension Cutling {
     /// a marker (a key once showed "^[an underlined phra"); a fill-in is never cut. Plain text is cut first, since it
     /// has no markers and may be 10,000 characters long.
     static func previewPieces(_ value: String, format: TextFormat) -> [PreviewPiece] {
-        let source = format == .rich ? RichText.display(value) : AttributedString(previewSource(value))
+        let source = format == .rich ? RichText.display(DisplayPreview.value(value, rich: true)) : AttributedString(DisplayPreview.value(value, rich: false))
         var pieces: [PreviewPiece] = []
         var index = source.startIndex
         var shown = 0

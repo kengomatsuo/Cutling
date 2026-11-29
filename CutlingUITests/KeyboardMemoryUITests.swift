@@ -57,18 +57,27 @@ final class KeyboardMemoryUITests: XCTestCase {
             app.launchArguments += ["-MEMORY_TEST", "-MEMTEST_TEXT", textCount, "-MEMTEST_IMAGES", imageCount]
         }
         // The first launch seeds and registers the keyboard extension; the second finds the store filled.
+        mark("launch1_start")
         app.launch()
         let card = app.descendants(matching: .any).matching(identifier: "cutlingCard").firstMatch
         // The seed renders a 12-megapixel photo on the main thread, which can take minutes on a loaded Mac;
         // ending the app before it saves makes the second launch seed again from nothing. An empty store has no card to wait for.
         XCTAssertTrue((textCount == "0" && imageCount == "0") || card.waitForExistence(timeout: 600), "Seeding did not finish")
+        mark("first_card_launch1")
         app.terminate()
         addCutlingKeyboardInSettings()
+        // Time to the first card of a launch that finds the store filled, and from switching to the Cutling keyboard to its first key.
+        mark("launch2_start")
         app.launch()
+        _ = card.waitForExistence(timeout: 180)
+        mark("first_card_launch2")
 
         // Images are seeded first, so the first key is Photo 1, or Snippet 1 without images; an empty store has none.
         let firstName: String? = stress ? "Ten thousand characters" : imageCount != "0" ? "Photo 1" : textCount != "0" ? "Snippet 1" : nil
-        _ = openKeyboardTestField(in: app, seeded: firstName != nil)
+        let testField = openKeyboardTestField(in: app, seeded: firstName != nil)
+        // MEMTEST_TYPE: words typed before Cutling comes up, so the keyboard ranks the whole word index on its first read and on each change.
+        if environment["MEMTEST_TYPE"] != nil { testField.typeText("snippet text about the order and the warehouse "); mark("typed") }
+        mark("switch_start")
         switchToCutlingKeyboard(in: app, showing: firstName)
         XCTAssertTrue(cutlingKeyboardIsUp(in: app, showing: firstName), "Cutling keyboard did not come up (keys: \(app.keys.count))")
         mark("keyboard_up")

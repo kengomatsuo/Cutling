@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "Dodaj iz međuspremnika";
 "Enable Full Access for Clipboard" = "Omogući potpuni pristup za međuspremnik";
+"Open Cutling" = "Otvori Cutling";
+"Add" = "Dodaj";
 
 /* MARK: - Toast Messages */
 "Added!" = "Dodano!";
-"Full Access Required" = "Potreban potpuni pristup";
 "Clipboard Empty" = "Međuspremnik je prazan";
 "Image Limit: %lld" = "Ograničenje slika: %lld";
 "Text Limit: %lld" = "Ograničenje teksta: %lld";

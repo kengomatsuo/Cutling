@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "Adicionar da Área de Transferência";
 "Enable Full Access for Clipboard" = "Ativar Acesso Total para Área de Transferência";
+"Open Cutling" = "Abrir Cutling";
+"Add" = "Adicionar";
 
 /* MARK: - Toast Messages */
 "Added!" = "Adicionado!";
-"Full Access Required" = "Acesso Total Necessário";
 "Clipboard Empty" = "Área de Transferência Vazia";
 "Image Limit: %lld" = "Limite de Imagens: %lld";
 "Text Limit: %lld" = "Limite de Texto: %lld";

@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "Додај из привремене меморије";
 "Enable Full Access for Clipboard" = "Омогући пуни приступ за привремену меморију";
+"Open Cutling" = "Отвори Cutling";
+"Add" = "Додај";
 
 /* MARK: - Toast Messages */
 "Added!" = "Додато!";
-"Full Access Required" = "Потребан је пуни приступ";
 "Clipboard Empty" = "Привремена меморија је празна";
 "Image Limit: %lld" = "Ограничење слика: %lld";
 "Text Limit: %lld" = "Ограничење текста: %lld";

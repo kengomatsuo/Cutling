@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "Ajouter depuis le presse-papiers";
 "Enable Full Access for Clipboard" = "Activer l'accès complet au presse-papiers";
+"Open Cutling" = "Ouvrir Cutling";
+"Add" = "Ajouter";
 
 /* MARK: - Toast Messages */
 "Added!" = "Ajouté !";
-"Full Access Required" = "Accès complet requis";
 "Clipboard Empty" = "Presse-papiers vide";
 "Image Limit: %lld" = "Limite image : %lld";
 "Text Limit: %lld" = "Limite texte : %lld";

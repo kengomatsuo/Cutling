@@ -39,7 +39,7 @@ struct TextPreviewView {
 
     /// The start of the text a preview draws, without the cursor spot where the preview hides it.
     private var source: String {
-        let head = Cutling.previewSource(text)
+        let head = DisplayPreview.value(text, rich: format == .rich)
         guard hidesCursor, format != .code else { return head }
         return FillInPills.split(head).map { piece in
             switch piece {

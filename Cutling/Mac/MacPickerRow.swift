@@ -137,12 +137,12 @@ struct MacPickerRow: View, Equatable {
 
     /// The text on one line, line breaks as spaces; the whole value goes to the line, which truncates it.
     private static func oneLine(_ cutling: Cutling) -> String {
-        MacPickerLogic.oneLine(Cutling.previewSource(cutling.plainValue))
+        MacPickerLogic.oneLine(cutling.previewPlain)
     }
 
     /// A text cutling's value with each fill-in drawn as the editor's pill, never its braces.
     static func valueLine(_ cutling: Cutling, pillSize: CGFloat, selected: Bool) -> Text {
-        let shown = MacPickerLogic.oneLine(Cutling.previewSource(cutling.plainValue))
+        let shown = MacPickerLogic.oneLine(cutling.previewPlain)
         let line = shown.isEmpty ? String(localized: "Empty") : shown
         guard cutling.textFormat != .code else { return Text(verbatim: line) }
         let pieces = FillInPills.split(line)

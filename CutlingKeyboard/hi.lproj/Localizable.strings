@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "क्लिपबोर्ड से जोड़ें";
 "Enable Full Access for Clipboard" = "क्लिपबोर्ड के लिए पूर्ण पहुँच सक्रिय करें";
+"Open Cutling" = "Cutling खोलें";
+"Add" = "जोड़ें";
 
 /* MARK: - Toast Messages */
 "Added!" = "जोड़ा गया!";
-"Full Access Required" = "पूर्ण पहुँच आवश्यक";
 "Clipboard Empty" = "क्लिपबोर्ड खाली है";
 "Image Limit: %lld" = "छवि सीमा: %lld";
 "Text Limit: %lld" = "टेक्स्ट सीमा: %lld";

@@ -203,8 +203,15 @@ final class CutlingUITests: XCTestCase {
         if cutlingActive {
             let isPad = UIDevice.current.userInterfaceIdiom == .pad
             let firstCardSpot = isPad ? CGVector(dx: 0.5, dy: 0.79) : CGVector(dx: 0.25, dy: 0.71)
-            log("S4: Tapping first keyboard card at \(firstCardSpot)")
-            app.coordinate(withNormalizedOffset: firstCardSpot).tap()
+            // The first key by its frame, since the grid's top moved when the keyboard lost its top bar; the
+            // screen fraction stays as the fallback for a run that cannot read the keyboard's tree.
+            if let first = cutlingKeys(in: app)?.first(where: { $0.frame.height >= 60 }) {
+                log("S4: Tapping first keyboard card '\(first.label)' at \(first.frame)")
+                screenPoint(first.frame.midX, first.frame.midY, in: app).tap()
+            } else {
+                log("S4: Tapping first keyboard card at \(firstCardSpot)")
+                app.coordinate(withNormalizedOffset: firstCardSpot).tap()
+            }
             sleep(2)
         }
 

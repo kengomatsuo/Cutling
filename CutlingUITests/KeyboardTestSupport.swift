@@ -159,7 +159,7 @@ extension XCTestCase {
     }
 
     /// The Cutling keyboard's buttons, with their frames on screen, read from one accessibility snapshot; nil while
-    /// Cutling is not up. The root's `CutlingKeyboardView` identifier lands on its leaves (the clipboard bar, the grid,
+    /// Cutling is not up. The root's `CutlingKeyboardView` identifier lands on its leaves (the top row when shown, the grid,
     /// the globe), not on the keys or the root itself. iOS 27 reports the keyboard's elements in its own coordinates (the
     /// root reads 0,0), so a tap at a key's frame lands on the app above; the host of the root's size gives the offset.
     @MainActor
@@ -266,4 +266,102 @@ extension XCTestCase {
             if tip.waitForExistence(timeout: 1) { tip.tap(); sleep(1) }
         }
     }
+
+    /// Sets Allow Full Access for Cutling's keyboard through Settings.
+    @MainActor
+    func setFullAccess(_ on: Bool) {
+        let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
+        settings.terminate()
+        settings.launch()
+        // Settings reopens on the page it was left on: back out to the list.
+        let general = settings.cells.staticTexts["General"].firstMatch
+        for _ in 0..<6 where !general.waitForExistence(timeout: 3) {
+            let back = settings.navigationBars.buttons.firstMatch
+            guard back.exists else { break }
+            back.tap()
+        }
+        for label in ["General", "Keyboard", "Keyboards"] {
+            let cell = settings.cells.staticTexts[label].firstMatch
+            XCTAssertTrue(cell.waitForExistence(timeout: 10), "Settings: '\(label)' not found")
+            cell.tap()
+            sleep(1)
+        }
+        let row = settings.cells.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'Cutling'")).firstMatch
+        if !row.waitForExistence(timeout: 5) {
+            let addNew = settings.cells["AddNewKeyboard"].firstMatch
+            if !addNew.exists { settings.swipeUp() }
+            addNew.tap()
+            let option = settings.cells.staticTexts["Cutling"].firstMatch
+            if !option.waitForExistence(timeout: 3) { settings.swipeUp() }
+            option.tap()
+            sleep(1)
+        }
+        XCTAssertTrue(row.waitForExistence(timeout: 5), "Cutling keyboard is not in the list")
+        row.tap()
+        let access = settings.switches.matching(NSPredicate(format: "label CONTAINS[c] 'Allow Full Access'")).firstMatch
+        XCTAssertTrue(access.waitForExistence(timeout: 5), "No Allow Full Access switch")
+        if (access.value as? String == "1") != on {
+            settingsSwitch(access).tap()
+            sleep(1)
+            for allow in [settings.alerts.buttons["Allow"].firstMatch, settings.sheets.buttons["Allow"].firstMatch] where allow.waitForExistence(timeout: 2) {
+                allow.tap()
+            }
+            sleep(1)
+        }
+        XCTAssertEqual(access.value as? String, on ? "1" : "0", "Full Access is not \(on ? "on" : "off")")
+        settings.terminate()
+    }
+
+    /// Every labelled element in the Cutling keyboard's process that has `label`, with its frame on screen. iOS 27 reports a
+    /// keyboard's elements in the keyboard's own coordinates (its root reads 0,0); the first ancestor above that root with
+    /// the root's size and a real origin is its host on screen, which gives the offset (as `cutlingKeys(in:)` does).
+    @MainActor
+    func keyboardElement(_ label: String, in app: XCUIApplication) -> CGRect? {
+        guard let tree = try? app.snapshot() else { return nil }
+        func find(_ node: XCUIElementSnapshot, _ ancestors: [XCUIElementSnapshot]) -> CGRect? {
+            if node.label == label, node.frame.width > 0 {
+                var rootSize: CGSize?
+                var offset = CGPoint.zero
+                for ancestor in ancestors.reversed() {
+                    if ancestor.frame.origin == .zero, ancestor.frame.size != app.frame.size { rootSize = ancestor.frame.size; continue }
+                    guard let size = rootSize else { continue }
+                    if ancestor.frame.size == size { offset = ancestor.frame.origin }
+                    break
+                }
+                return node.frame.offsetBy(dx: offset.x, dy: offset.y)
+            }
+            for child in node.children {
+                if let found = find(child, ancestors + [node]) { return found }
+            }
+            return nil
+        }
+        return find(tree, [])
+    }
+
+    @MainActor
+    func tapKeyboardElement(_ label: String, in app: XCUIApplication, file: StaticString = #filePath, line: UInt = #line) {
+        var frame: CGRect?
+        for _ in 0..<10 {
+            frame = keyboardElement(label, in: app)
+            if frame != nil { break }
+            usleep(500_000)
+        }
+        guard let frame else {
+            print("KBBAR-TREE: " + ((try? app.snapshot()).map { elementLabels(in: $0) } ?? "no tree"))
+            XCTFail("No '\(label)' on screen", file: file, line: line)
+            return
+        }
+        screenPoint(frame.midX, frame.midY, in: app).tap()
+    }
+
+    func elementLabels(in node: XCUIElementSnapshot) -> String {
+        var out: [String] = []
+        func walk(_ n: XCUIElementSnapshot) {
+            if !n.label.isEmpty || !n.identifier.isEmpty { out.append("\(n.elementType.rawValue)|\(n.identifier)|\(n.label)|\(n.frame)") }
+            n.children.forEach(walk)
+        }
+        walk(node)
+        return out.joined(separator: "; ")
+    }
+
 }

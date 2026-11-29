@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "เพิ่มจากคลิปบอร์ด";
 "Enable Full Access for Clipboard" = "เปิดสิทธิ์เข้าถึงเต็มรูปแบบสำหรับคลิปบอร์ด";
+"Open Cutling" = "เปิด Cutling";
+"Add" = "เพิ่ม";
 
 /* MARK: - Toast Messages */
 "Added!" = "เพิ่มแล้ว!";
-"Full Access Required" = "ต้องการสิทธิ์เข้าถึงเต็มรูปแบบ";
 "Clipboard Empty" = "คลิปบอร์ดว่างเปล่า";
 "Image Limit: %lld" = "จำกัดรูปภาพ: %lld";
 "Text Limit: %lld" = "จำกัดข้อความ: %lld";

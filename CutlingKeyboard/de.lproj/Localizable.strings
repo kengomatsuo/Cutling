@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "Aus Zwischenablage hinzufügen";
 "Enable Full Access for Clipboard" = "Vollzugriff für Zwischenablage aktivieren";
+"Open Cutling" = "Cutling öffnen";
+"Add" = "Hinzufügen";
 
 /* MARK: - Toast Messages */
 "Added!" = "Hinzugefügt!";
-"Full Access Required" = "Vollzugriff erforderlich";
 "Clipboard Empty" = "Zwischenablage leer";
 "Image Limit: %lld" = "Bild-Limit: %lld";
 "Text Limit: %lld" = "Text-Limit: %lld";

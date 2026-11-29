@@ -170,7 +170,7 @@
 "While typing in any app, tap or hold the 🌐 globe key at the bottom-left of your keyboard, then select Cutling" = "在任何应用中输入时，点击或长按键盘左下角的🌐地球键，然后选择剪切片段";
 "Tap any text cutling and it will be typed into your current text field immediately" = "点击任意文本剪切片段，它将立即输入到当前文本框中";
 "Tap an image cutling to copy it to your clipboard, then paste it into the app you're using (usually by tapping and holding, then selecting Paste). Apple currently does not support directly pasting an image on this app." = "点击图片剪切片段可将其复制到剪贴板，然后粘贴到您正在使用的应用中（通常是长按后选择粘贴）。Apple 目前不支持在此应用中直接粘贴图片。";
-"Copy any text, then tap the 'Add from Clipboard' button in the Cutling keyboard to save it as a new cutling" = "复制任意文本，然后在剪切片段键盘中点击「从剪贴板添加」按钮，即可保存为新的剪切片段";
+"Copy any text, then in the Cutling keyboard tap the add key next to delete and choose Add from Clipboard to save it as a new cutling" = "复制任意文本，然后在 Cutling 键盘中轻点删除键旁的添加键，选择“从剪贴板添加”，即可保存为新的剪切片段";
 "You can manage all your cutlings in the main Cutling app. Changes you make will instantly appear in your keyboard." = "您可以在主剪切片段 App 中管理所有剪切片段。您的更改将立即反映在键盘中。";
 "Keyboard extensions have strict memory limits to ensure system stability. Images use more memory than text, so we limit them to ensure your keyboard stays fast and reliable. If you reach a limit, simply delete some cutlings to add new ones." = "键盘扩展有严格的内存限制以确保系统稳定性。图片比文本占用更多内存，因此我们限制了数量以保持键盘快速可靠。达到限制时，只需删除一些剪切片段即可添加新的。";
 "Up to **%lld text** cutlings" = "最多 **%lld 个文本**剪切片段";

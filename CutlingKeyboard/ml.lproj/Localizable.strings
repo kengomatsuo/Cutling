@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "ക്ലിപ്‌ബോർഡിൽ നിന്ന് ചേർക്കുക";
 "Enable Full Access for Clipboard" = "ക്ലിപ്‌ബോർഡിന് പൂർണ്ണ ആക്‌സസ് പ്രവർത്തനക്ഷമമാക്കുക";
+"Open Cutling" = "Cutling തുറക്കുക";
+"Add" = "ചേർക്കുക";
 
 /* MARK: - Toast Messages */
 "Added!" = "ചേർത്തു!";
-"Full Access Required" = "പൂർണ്ണ ആക്‌സസ് ആവശ്യമാണ്";
 "Clipboard Empty" = "ക്ലിപ്‌ബോർഡ് ശൂന്യമാണ്";
 "Image Limit: %lld" = "ചിത്ര പരിധി: %lld";
 "Text Limit: %lld" = "ടെക്സ്റ്റ് പരിധി: %lld";

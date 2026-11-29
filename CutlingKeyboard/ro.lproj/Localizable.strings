@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "Adaugă din clipboard";
 "Enable Full Access for Clipboard" = "Activează acces complet pentru clipboard";
+"Open Cutling" = "Deschide Cutling";
+"Add" = "Adaugă";
 
 /* MARK: - Toast Messages */
 "Added!" = "Adăugat!";
-"Full Access Required" = "Acces complet necesar";
 "Clipboard Empty" = "Clipboard gol";
 "Image Limit: %lld" = "Limită imagini: %lld";
 "Text Limit: %lld" = "Limită text: %lld";

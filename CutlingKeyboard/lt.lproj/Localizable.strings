@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "Pridėti iš iškarpinės";
 "Enable Full Access for Clipboard" = "Įjungti pilną prieigą iškarpinei";
+"Open Cutling" = "Atidaryti Cutling";
+"Add" = "Pridėti";
 
 /* MARK: - Toast Messages */
 "Added!" = "Pridėta!";
-"Full Access Required" = "Reikalinga pilna prieiga";
 "Clipboard Empty" = "Iškarpinė tuščia";
 "Image Limit: %lld" = "Vaizdų riba: %lld";
 "Text Limit: %lld" = "Teksto riba: %lld";

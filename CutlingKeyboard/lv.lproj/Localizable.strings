@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "Pievienot no starpliktuves";
 "Enable Full Access for Clipboard" = "Iespējot pilnu piekļuvi starpliktuvei";
+"Open Cutling" = "Atvērt Cutling";
+"Add" = "Pievienot";
 
 /* MARK: - Toast Messages */
 "Added!" = "Pievienots!";
-"Full Access Required" = "Nepieciešama pilna piekļuve";
 "Clipboard Empty" = "Starpliktuve ir tukša";
 "Image Limit: %lld" = "Attēlu limits: %lld";
 "Text Limit: %lld" = "Teksta limits: %lld";
