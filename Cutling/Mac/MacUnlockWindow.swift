@@ -45,7 +45,6 @@ final class MacUnlockWindow: NSObject, NSWindowDelegate {
         // The window is as tall as the ask, once: the moment never changes it.
         host.sizingOptions = []
         let made = NSWindow(contentViewController: host)
-        made.setContentSize(host.view.fittingSize)
         made.styleMask = [.titled, .closable, .miniaturizable, .fullSizeContentView]
         made.titlebarAppearsTransparent = true
         made.titleVisibility = .hidden
@@ -80,7 +79,7 @@ struct MacUnlockView: View {
     @State private var wasUnlocked = PurchaseManager.shared.isUnlocked
 
     private enum Metrics {
-        static let width = 480.0, padTop = 44.0, footerHeight = 60.0
+        static let width = 480.0, padTop = 46.0, footerHeight = 60.0
         static let tile = 40.0, gap = 8.0, cells = 8
         static let rowsWidth = 336.0
     }
@@ -124,7 +123,9 @@ struct MacUnlockView: View {
         // The picker's glass (opaque, as before, under Reduce Transparency); the title bar's inset is not added to the
         // 44 pt above the tiles.
         .modifier(UnlockSurface())
-        .ignoresSafeArea(.container, edges: .top)
+        // The content starts at the window's top edge, under the clear title bar: its 32 pt are taken back instead of added
+        // under the footer, so the window is as tall as the ask.
+        .padding(.top, -32)
         .task { await purchases.loadProduct() }
         // Every way to "unlocked while the window is open" (the purchase, a restore, an approval, the update stream)
         // arrives here; the first one saves what waits and starts the moment, a second changes nothing.
@@ -386,10 +387,15 @@ struct MacUnlockView: View {
 /// The window's surface: the picker's glass, or the opaque page colour under Reduce Transparency.
 private struct UnlockSurface: ViewModifier {
     func body(content: Content) -> some View {
-        if NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency {
-            content.background(Color(nsColor: .underPageBackgroundColor))
-        } else {
-            content.macGlassWindow()
+        // An NSHostingController's window takes no `containerBackground`, so the surface is drawn behind the content.
+        content.background {
+            if NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency {
+                Color(nsColor: .underPageBackgroundColor)
+            } else if #available(macOS 26.0, *) {
+                Color.clear.glassEffect(.regular, in: Rectangle())
+            } else {
+                Rectangle().fill(.regularMaterial)
+            }
         }
     }
 }

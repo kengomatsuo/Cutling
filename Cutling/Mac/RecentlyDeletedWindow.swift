@@ -15,6 +15,7 @@ enum RecentlyDeletedWindow {
     static let width: CGFloat = 400
     static let height: CGFloat = 520
     static let barH: CGFloat = 52
+    static let titleBar: CGFloat = 32
     /// A row with this many days or fewer left is drawn as a warning.
     static let soonDays = 3
 }
@@ -76,7 +77,16 @@ struct RecentlyDeletedView: View {
             }
         }
         .frame(width: RecentlyDeletedWindow.width)
-        .frame(minHeight: 320, idealHeight: RecentlyDeletedWindow.height)
+        #if DEBUG
+        // `-SNAPSHOT_CONFIRM one|all`: the confirm for the selected row, or for Delete All, open for a capture.
+        .task {
+            guard CutlingStore.isMacSnapshotMode, let at = ProcessInfo.processInfo.arguments.firstIndex(of: "-SNAPSHOT_CONFIRM"),
+                  ProcessInfo.processInfo.arguments.indices.contains(at + 1) else { return }
+            try? await Task.sleep(for: .seconds(1.5))
+            if ProcessInfo.processInfo.arguments[at + 1] == "all" { confirmDeleteAll = true } else { itemToHardDelete = store.recentlyDeleted.first }
+        }
+        #endif
+        .frame(minHeight: 320 - RecentlyDeletedWindow.titleBar, idealHeight: RecentlyDeletedWindow.height - RecentlyDeletedWindow.titleBar)
         .macGlassWindow()
         .focusable()
         .focusEffectDisabled()
@@ -146,6 +156,9 @@ struct RecentlyDeletedView: View {
         .padding(.leading, 86)
         .padding(.trailing, 10)
         .frame(height: RecentlyDeletedWindow.barH)
+        // The window is 520 tall with its hidden title bar's 32 pt, which the layout treats as a safe area: the bar starts at
+        // the window's top edge, so its 52 pt hold the traffic lights.
+        .padding(.top, -RecentlyDeletedWindow.titleBar)
     }
 
     // MARK: List

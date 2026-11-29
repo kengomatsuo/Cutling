@@ -861,6 +861,10 @@ extension FormattedTextEditor: NSViewRepresentable {
         view.delegate = context.coordinator
         view.drawsBackground = false
         view.allowsUndo = true
+        // A click on a pill opens its editor (the iPhone's tap on a text attachment).
+        let click = NSClickGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.clicked(_:)))
+        click.delaysPrimaryMouseButtonEvents = false
+        view.addGestureRecognizer(click)
         context.coordinator.configure(view, for: format)
         context.coordinator.load(view, text: text, format: format)
         return scrollView
@@ -873,6 +877,10 @@ extension FormattedTextEditor: NSViewRepresentable {
         if coordinator.configuredFormat != format { coordinator.configure(view, for: format) }
         if !coordinator.reporting, text != coordinator.lastText || format != coordinator.lastFormat {
             coordinator.load(view, text: text, format: format)
+        }
+        if let swap = replacement.wrappedValue {
+            coordinator.replacePill(in: view, with: swap)
+            DispatchQueue.main.async { replacement.wrappedValue = nil }
         }
         if let pending = insertion.wrappedValue {
             view.insertText(pending, replacementRange: view.selectedRange())
@@ -892,6 +900,36 @@ extension FormattedTextEditor: NSViewRepresentable {
         init(parent: FormattedTextEditor) { self.parent = parent }
 
         private var bodySize: CGFloat { NSFont.systemFontSize }
+
+        /// The pill under a click, if any: its token and its range in the text.
+        @objc func clicked(_ recognizer: NSClickGestureRecognizer) {
+            guard let view = recognizer.view as? NSTextView, let storage = view.textStorage, let edit = parent.onEditPill else { return }
+            let point = recognizer.location(in: view)
+            let index = view.characterIndexForInsertion(at: point)
+            for candidate in [index, index - 1] where candidate >= 0 && candidate < storage.length {
+                var range = NSRange(location: 0, length: 0)
+                if let pill = storage.attribute(.attachment, at: candidate, effectiveRange: &range) as? FillInAttachment,
+                   FillInEdit(token: pill.token) != nil {
+                    // The pill's box must hold the click: the caret lands beside a pill from a click on its far half too.
+                    let layout = view.layoutManager?.boundingRect(forGlyphRange: view.layoutManager?.glyphRange(forCharacterRange: range, actualCharacterRange: nil) ?? range, in: view.textContainer!)
+                    if let layout, layout.insetBy(dx: -2, dy: -2).offsetBy(dx: view.textContainerOrigin.x, dy: view.textContainerOrigin.y).contains(point) {
+                        edit(pill.token, range)
+                        return
+                    }
+                }
+            }
+        }
+
+        /// Types `swap.token` over the pill at `swap.range`; the token then draws as a pill again.
+        func replacePill(in view: NSTextView, with swap: PillReplacement) {
+            guard swap.range.upperBound <= (view.textStorage?.length ?? 0) else { return }
+            view.setSelectedRange(swap.range)
+            var typing = view.typingAttributes
+            typing[.attachment] = nil
+            view.typingAttributes = typing
+            view.insertText(swap.token, replacementRange: swap.range)
+            textDidChange(Notification(name: NSText.didChangeNotification, object: view))
+        }
 
         func configure(_ view: NSTextView, for format: TextFormat) {
             configuredFormat = format

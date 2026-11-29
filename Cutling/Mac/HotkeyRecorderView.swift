@@ -21,6 +21,17 @@ final class HotkeyRecorderModel {
     private var monitor: Any?
     private var refusedTask: Task<Void, Never>?
 
+    init() {
+        #if DEBUG
+        // `-SNAPSHOT_SHORTCUT_REFUSED`: the refused row, held, for a capture.
+        if CutlingStore.isMacSnapshotMode, ProcessInfo.processInfo.arguments.contains("-SNAPSHOT_SHORTCUT_REFUSED") { refusedKept = combo }
+        // `-SNAPSHOT_SHORTCUT_CUSTOM`: ⌃⌥Space shown in the field (not registered).
+        if CutlingStore.isMacSnapshotMode, ProcessInfo.processInfo.arguments.contains("-SNAPSHOT_SHORTCUT_CUSTOM") {
+            combo = HotkeyCombo(keyCode: UInt32(kVK_Space), modifiers: UInt32(controlKey | optionKey))
+        }
+        #endif
+    }
+
     func start() {
         guard !isRecording else { return }
         isRecording = true
@@ -94,6 +105,7 @@ struct HotkeyRecorderView: View {
                 }
             }
             .padding(.horizontal, 8)
+            .fixedSize()
             .frame(minWidth: 132, minHeight: 30)
             .background(MacDesign.Palette.keycap.opacity(0.0), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
             .background(MacPickerStyle.Palette.control, in: RoundedRectangle(cornerRadius: 9, style: .continuous))

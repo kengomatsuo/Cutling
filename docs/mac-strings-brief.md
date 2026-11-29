@@ -94,3 +94,33 @@ Written 2026-10-01, when these keys were found missing from every `.lproj`.
 | M66 | Right-click menu on a Rich (formatted) cutling in the picker, under Copy. | menu item, ≤25 | Copy it without bold, italic or links. |
 | M67 | Settings → General, toggle. | toggle label, ≤35 | Every paste from Cutling drops formatting. |
 | M68 | Footer under M67. "⌥-click" stays as the symbol. | footer, ≤110 | Formatted cutlings keep bold, italic and links when pasted; holding ⌥ while clicking one pastes it without formatting. |
+| M69 | Settings, tab name and its pane: what copying and pasting does. | tab, one word | The clipboard (the system's own word for it in that language). |
+| M70 | Settings → General, row sentence under "Show Cutling" (M80) while the field is idle. | 1 sentence | Opens Cutling next to the mouse pointer, from any app. |
+| M71 | Same sentence for four seconds after a shortcut the Mac refused. `%@` = the shortcut as keycaps. | 1 sentence | Another app already uses that shortcut, so Cutling kept the previous one. |
+| M72 | Tooltip on the shortcut field. | tooltip | If the shortcut does nothing, look for a clash in System Settings → Keyboard → Keyboard Shortcuts. |
+| M73 | Settings → General, sentence under "Launch Cutling at login". | 1 sentence | macOS may ask you to allow this. |
+| M74 | Link at the end of M73. | link, ≤3 words | The Mac's "Login Items" (the System Settings page). |
+| M75 | Replaces M73 while macOS holds the login item for approval. | 1 sentence | Waiting for you to allow Cutling in Login Items. |
+| M76 | Settings → General, sentence under "Show menu bar icon". `%@` = the shortcut as keycaps. | 1 sentence | With the icon off, Cutling keeps running and opens with that shortcut. |
+| M77 | Settings → General, Help & Tips. Button that shows the welcome again. | button, ≤12 | Show it again. |
+| M78 | Settings → General, row sentence under "Tips". | 1 sentence | Show the picker's tips once more. |
+| M79 | Settings → Clipboard, sentence under "Paste directly into other apps". `%@` = the shortcut as keycaps. | 2 sentences | Picking a cutling with that shortcut pastes it where you were typing. With the switch off, Cutling copies it and you paste with ⌘V. |
+| M80 | Settings → General, row name. | row name, ≤20 | Show Cutling (the picker opens). |
+| M81 | Settings → Clipboard, sentence under "When saving images". | 1 sentence | Where "Save as File" puts the picture of an image cutling. |
+| M82 | Settings → Storage, in the bar's card when nothing is stored. | status, ≤25 | No images are stored. |
+| M83 | Settings → Storage, sentence in the bar's card. | 1 sentence | Deleted images stay on disk until they leave Recently Deleted. |
+| M84 | Settings → Storage, button on the Recently Deleted row. | button, one word | Open (the window). |
+| M85 | Welcome page one, row one title. | row title, ≤30 | Cutling lives in your menu bar. |
+| M86 | Welcome page one, row two title. `%@` = the shortcut as keycaps. | row title, ≤35 | Press that shortcut from any app. |
+| M87 | Welcome page one, row two sentence. | 2 sentences | Cutling opens beside the pointer. Pick a cutling and it is ready to paste. |
+| M88 | Welcome page one, row three title. | row title, ≤30 | Save what you use again and again. |
+| M89 | Settings → General, row name for the Tips reset. | row name, one word | Tips (the hints the app shows once). |
+| M90 | Settings → General → Updates (direct-download build). `%@` = the version number. | label | Version 2.0.0. |
+| M91 | Editor, the input-types row when none is picked. | one word | None. |
+| M92 | Image editor, well with no picture, under "No image selected". | hint, ≤25 | Drop an image here (onto the window). |
+| M93 | Window for a cutling that no longer exists, under its title. | 1 sentence | It may have been deleted on another device. |
+| M94 | Editor, search field of the All Variables popover. | field label, one word | Search. |
+| M95 | Editor, Ask Each Time form: label above the choices. | label, one word | The options a person can pick from when the blank is filled. |
+| M96 | Same form: button that adds one more. | button, ≤20 | Add an option. |
+| M97 | Same form: line under the choices. | 1 sentence | The option with the tick is the one filled in first. |
+| M98 | Settings → General, the row that says the app is unlocked (replaces the older "Unlocked"). | row name, ≤25 | Cutling Unlocked. |

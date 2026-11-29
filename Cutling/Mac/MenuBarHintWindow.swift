@@ -75,7 +75,7 @@ final class MenuBarHintController {
         let beakX = Self.beakX(statusItemFrame: statusItemFrame)
         let host = NSHostingView(
             rootView: MenuBarHintView(
-                hotkey: GlobalHotkey.shared.combo.displayString,
+                keys: GlobalHotkey.shared.combo.keys,
                 beakX: beakX,
                 onActivate: { [weak self] in
                     Task { @MainActor [weak self] in
@@ -222,7 +222,8 @@ private struct MenuBarHintView: View {
     /// Distance from the card's leading edge to the beak's tip when the card is not held at the screen's edge.
     static let arrowCenterX: CGFloat = 26
 
-    let hotkey: String
+    let keys: [String]
+    @Environment(\.colorScheme) private var scheme
     /// Where the beak's tip sits, from the card's leading edge.
     let beakX: CGFloat
     /// Tap on the body → open the menu-bar popover the hint pointed at.
@@ -231,6 +232,7 @@ private struct MenuBarHintView: View {
     let onDismiss: () -> Void
     @State private var settled = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    private var keycaps: Text { macKeycapsText(keys, scheme: scheme) }
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
@@ -244,10 +246,10 @@ private struct MenuBarHintView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text("Cutling is up here")
                     .font(.system(size: 13, weight: .semibold))
-                Text("Click the Cutling icon, or press \(hotkey) from any app to open the picker.")
+                Text("Click the Cutling icon, or press \(keycaps) from any app to open the picker.")
                     .font(.system(size: 12))
                     .foregroundStyle(MacPickerStyle.Palette.secondary)
-                    .lineSpacing(0)
+                    .lineSpacing(2)
                     .fixedSize(horizontal: false, vertical: true)
             }
 

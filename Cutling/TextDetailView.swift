@@ -368,6 +368,16 @@ struct TextDetailView: View {
             undoHandler.closeAllGroups()
             undoManager?.removeAllActions()
         }
+        #if DEBUG
+        // `-SNAPSHOT_POPOVER ask|all`: the Ask Each Time form or All Variables open under Add Variable, for a capture (a menu's
+        // items cannot be pressed through Accessibility).
+        .task {
+            guard CutlingStore.isMacSnapshotMode, let at = ProcessInfo.processInfo.arguments.firstIndex(of: "-SNAPSHOT_POPOVER"),
+                  ProcessInfo.processInfo.arguments.indices.contains(at + 1) else { return }
+            try? await Task.sleep(for: .seconds(1.5))
+            if ProcessInfo.processInfo.arguments[at + 1] == "all" { showFillInPicker = true } else { pillEdit = .newChoice() }
+        }
+        #endif
         .navigationTitle(isEditing ? "Edit Cutling" : "New Text Cutling")
         .background {
             // ⌘S and ⌘Return save from either field; Esc cancels.
@@ -376,6 +386,22 @@ struct TextDetailView: View {
                 Button("") { if !(name.isEmpty || value.isEmpty) { saveAndDismiss() } }.keyboardShortcut(.return, modifiers: .command)
             }
             .opacity(0).frame(width: 0, height: 0).allowsHitTesting(false)
+        }
+    }
+
+    /// A blank or choice in the Ask Each Time form; a date or time in the iPhone's own editor form.
+    @ViewBuilder
+    private func macPillEditor(_ request: PillEditRequest) -> some View {
+        let save: (FillInEdit) -> Void = { edit in
+            if let range = request.range { pillReplacement = PillReplacement(range: range, token: edit.token) } else { insertPlaceholder(edit.token) }
+        }
+        if case .blank = request.edit {
+            MacAskEachTimePopover(initial: request.edit, onSave: save, close: { pillEdit = nil })
+        } else {
+            NavigationStack {
+                FillInEditorForm(initial: request.edit, showsCancel: true, onSave: save)
+            }
+            .frame(width: 340, height: 420)
         }
     }
 
@@ -401,18 +427,6 @@ struct TextDetailView: View {
     private var textCard: some View {
         VStack(spacing: 0) {
             textEditor
-                .fillInSheets(picker: $showFillInPicker, editing: $pillEdit,
-                              insert: { insertPlaceholder($0) },
-                              replace: { pillReplacement = PillReplacement(range: $0, token: $1) })
-                // A new fill-in field: its name, and choices when it has some.
-                .alert("Fill-in Field", isPresented: $askingFieldName) {
-                    TextField("Name", text: $fieldDraftLabel)
-                    TextField("Choices (optional)", text: $fieldDraftChoices)
-                    Button("Cancel", role: .cancel) {}
-                    Button("Done") { insertDraftField() }
-                } message: {
-                    Text("Separate choices with commas.")
-                }
                 .onChange(of: value) { oldValue, newValue in valueChanged(from: oldValue, to: newValue) }
                 .font(format == .code ? .system(size: 12, design: .monospaced) : .system(size: 13))
                 .padding(12)
@@ -425,6 +439,14 @@ struct TextDetailView: View {
                         .background(MacDesign.Palette.button, in: Capsule())
                         .font(.system(size: 12, weight: .medium))
                         .fixedSize()
+                        .popover(isPresented: $showFillInPicker, arrowEdge: .bottom) {
+                            MacVariablesPopover(onInsert: { insertPlaceholder($0) },
+                                                onEdit: { request in DispatchQueue.main.async { pillEdit = request } },
+                                                close: { showFillInPicker = false })
+                        }
+                        .popover(item: $pillEdit, arrowEdge: .bottom) { request in
+                            macPillEditor(request)
+                        }
                 }
                 Button { pasteFromClipboard() } label: {
                     Label("Paste", systemImage: "doc.on.clipboard")
@@ -471,6 +493,7 @@ struct TextDetailView: View {
                     .font(.system(size: 13))
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("suggestTypes")
                 .popover(isPresented: $showSuggest, arrowEdge: .bottom) {
                     VStack(alignment: .leading, spacing: 2) {
                         ForEach(InputTypeCategory.allCases) { category in
@@ -1167,9 +1190,8 @@ struct TextDetailView: View {
             // The same editor a tapped pill opens.
             pillEdit = .newBlank()
             #else
-            fieldDraftLabel = String(localized: "Name")
-            fieldDraftChoices = ""
-            askingFieldName = true
+            // The same form a clicked pill opens, in a popover under Add Variable.
+            pillEdit = .newBlank()
             #endif
         }
     }
@@ -1188,10 +1210,20 @@ struct TextDetailView: View {
         Menu {
             Section("Filled in each time you use it") {
                 ForEach(placeholderChoices, id: \.title) { choice in
+                    #if os(macOS)
+                    Button(choice.title) { choose(choice.token) }
+                    #else
                     Button(choice.title, systemImage: choice.icon) { choose(choice.token) }
+                    #endif
                 }
+                #if os(macOS)
+                Divider()
+                Button("All Variables") { showFillInPicker = true }
+                    .accessibilityIdentifier("moreFillIns")
+                #else
                 Button("All Variables", systemImage: "ellipsis") { showFillInPicker = true }
                     .accessibilityIdentifier("moreFillIns")
+                #endif
             }
         } label: {
             Label("Add Variable", systemImage: "curlybraces")

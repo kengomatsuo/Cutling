@@ -19,7 +19,7 @@ private enum Wel {
     static let featsTop: CGFloat = 30, featGap: CGFloat = 20, featInner: CGFloat = 14, glyph: CGFloat = 28
     static let featTitle: CGFloat = 14, featBody: CGFloat = 13, featLine: CGFloat = 18
     static let cta: CGFloat = 38, ctaFont: CGFloat = 14, ctaGap: CGFloat = 10, backW: CGFloat = 96
-    static let setTop: CGFloat = 0, setTitle: CGFloat = 22, setIcon: CGFloat = 56
+    static let setTop: CGFloat = 26, setTitle: CGFloat = 22, setIcon: CGFloat = 56
 }
 
 struct WelcomeView: View {
@@ -68,7 +68,7 @@ struct WelcomeView: View {
                 .buttonStyle(WelcomeButtonStyle(prominent: true))
                 .keyboardShortcut(.defaultAction)
             }
-            .padding(.horizontal, Wel.padX / 2 + 2)
+            .padding(.horizontal, Wel.padX)
             .padding(.bottom, Wel.padBottom)
         }
         // The window is 480 by 600 with its hidden title bar's 32 pt, which the layout treats as a safe area.
@@ -131,6 +131,7 @@ private struct WelcomePageOne: View {
     @State private var appeared = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
+    @Environment(\.colorScheme) private var scheme
     private var keys: [String] { GlobalHotkey.shared.combo.keys }
 
     var body: some View {
@@ -166,6 +167,7 @@ private struct WelcomePageOne: View {
                     Text("Save the snippets, images, and links you reuse. Capture everything you copy. Paste anywhere with one shortcut.")
                 }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, Wel.padX)
             .padding(.top, Wel.featsTop)
             .opacity(appeared ? 1 : 0)
@@ -177,9 +179,7 @@ private struct WelcomePageOne: View {
     }
 
     /// The shortcut as text for the row's name; the keycaps are drawn over it so the sentence keeps its grammar.
-    private var keysText: Text {
-        Text(verbatim: keys.joined(separator: " "))
-    }
+    private var keysText: Text { macKeycapsText(keys, scheme: scheme) }
 
     private func feature<T: View, B: View>(glyph: Image, @ViewBuilder title: () -> T, @ViewBuilder body: () -> B) -> some View {
         HStack(alignment: .top, spacing: Wel.featInner) {
@@ -188,9 +188,9 @@ private struct WelcomePageOne: View {
                 .frame(width: Wel.glyph, height: Wel.glyph)
                 .padding(.top, 2)
             VStack(alignment: .leading, spacing: 2) {
-                title().font(.system(size: Wel.featTitle, weight: .semibold))
+                title().font(.system(size: Wel.featTitle, weight: .semibold)).frame(minHeight: Wel.featLine, alignment: .leading)
                 body().font(.system(size: Wel.featBody)).foregroundStyle(MacPickerStyle.Palette.secondary)
-                    .lineSpacing(0).fixedSize(horizontal: false, vertical: true)
+                    .lineSpacing(2).fixedSize(horizontal: false, vertical: true)
             }
         }
     }
@@ -211,16 +211,16 @@ private struct WelcomePageTwo: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            AppIconView(size: Wel.setIcon).padding(.top, Wel.setTop)
+            AppIconView(size: Wel.setIcon).padding(.top, Wel.padTop)
             Text(granted ? "You're all set" : "Almost there")
                 .font(.system(size: Wel.setTitle, weight: .bold))
                 .contentTransition(.opacity)
-                .padding(.top, 10)
+                .padding(.top, 12)
             Text("A few quick settings so Cutling can work the way you'd expect. You can change any of these later in Settings.")
-                .font(.system(size: Wel.featBody))
+                .font(.system(size: Wel.lead))
                 .foregroundStyle(MacPickerStyle.Palette.secondary)
                 .multilineTextAlignment(.center)
-                .lineSpacing(0)
+                .lineSpacing(3)
                 .padding(.horizontal, Wel.padX)
                 .padding(.top, 6)
 
@@ -266,8 +266,8 @@ private struct WelcomePageTwo: View {
                     .onChange(of: autoUpdate) { _, newValue in UpdaterController.shared.automaticallyChecksForUpdates = newValue }
                     #endif
                 }
-                .padding(.horizontal, Wel.padX / 2 + 2)
-                .padding(.top, 20)
+                .padding(.horizontal, Wel.padX)
+                .padding(.top, Wel.setTop)
             }
             .scrollBounceBehavior(.basedOnSize)
         }

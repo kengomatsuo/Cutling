@@ -48,6 +48,30 @@ extension CutlingStore {
             }
             recentlyDeleted = made
         }
+        // `-SNAPSHOT_SYNCING`: the iCloud status row says Syncing…
+        if args.contains("-SNAPSHOT_SYNCING") { isSyncing = true }
+        // `-SNAPSHOT_ORPHAN`: a stray file in the image folder, for the Storage pane's orphaned segment.
+        if args.contains("-SNAPSHOT_ORPHAN") {
+            try? Data(count: 180_000).write(to: imagesDirectory.appendingPathComponent("stray-file.png"))
+        }
+        // `-SNAPSHOT_EDIT_KIND code|rich|sensitive|near|autodelete`: the cutling the editor screen opens first.
+        if let at = args.firstIndex(of: "-SNAPSHOT_EDIT_KIND"), args.indices.contains(at + 1) {
+            var edited: Cutling?
+            switch args[at + 1] {
+            case "code":
+                edited = Cutling(name: "Swift greeting", value: "func greet(_ name: String) -> String {\n    let message = \"Hello, \\(name)!\"\n    return message\n}", icon: "chevron.left.forwardslash.chevron.right", color: "indigo", format: .code)
+            case "rich":
+                edited = Cutling(name: "Thank you note", value: "Thanks for **waiting**, and for your *patience* with us.", icon: "heart.fill", color: "pink", format: .rich)
+            case "sensitive":
+                edited = Cutling(name: "Visa", value: "4111 1111 1111 1111", icon: "creditcard.fill", color: "orange")
+            case "near":
+                edited = Cutling(name: "Long reply", value: String(repeating: "Thank you for your message. ", count: 347).prefix(9_712).description, icon: "text.alignleft", color: "teal")
+            case "autodelete":
+                edited = Cutling(name: "Event Wi-Fi", value: "Network: Guest, password: welcome2026", icon: "wifi", expiresAt: Date().addingTimeInterval(3 * 86_400), color: "blue")
+            default: break
+            }
+            if let edited { first.append(edited) }
+        }
         if !first.isEmpty {
             cutlings = first.enumerated().map { var c = $0.element; c.sortOrder = -100 + $0.offset; return c } + cutlings
         }

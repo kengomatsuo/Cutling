@@ -14,6 +14,22 @@ import TipKit
 /// Routes the edit window to the right detail view based on cutling kind.
 /// Both TextDetailView and ImageDetailView are cross-platform; we just
 /// pick which one to embed at runtime.
+/// An edit window whose cutling is gone: an empty state with one more line and Close.
+struct MacCutlingNotFound: View {
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        ContentUnavailableView {
+            Label("Cutling not found", systemImage: "questionmark.square.dashed")
+        } description: {
+            Text("It may have been deleted on another device.")
+        } actions: {
+            Button("Close") { dismiss() }.buttonStyle(MacCapsuleButtonStyle())
+        }
+        .frame(width: 360, height: 240)
+    }
+}
+
 struct DetailWindowView: View {
     let cutling: Cutling
 
@@ -355,9 +371,7 @@ struct MacApp: App {
                 DetailWindowView(cutling: cutling)
                     .environmentObject(store)
             } else {
-                Text("Cutling not found")
-                    .foregroundStyle(.secondary)
-                    .frame(width: 320, height: 160)
+                MacCutlingNotFound()
             }
         }
         .restorationBehavior(.disabled)

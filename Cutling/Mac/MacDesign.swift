@@ -112,6 +112,15 @@ struct MacKeycaps: View {
     }
 }
 
+/// The shortcut as keycaps inside a sentence: the keycaps drawn once to an image that sits in the text line.
+@MainActor
+func macKeycapsText(_ keys: [String], scheme: ColorScheme) -> Text {
+    let renderer = ImageRenderer(content: MacKeycaps(keys: keys, inline: true).environment(\.colorScheme, scheme))
+    renderer.scale = NSScreen.main?.backingScaleFactor ?? 2
+    guard let image = renderer.nsImage else { return Text(verbatim: keys.joined()) }
+    return Text(Image(nsImage: image)).baselineOffset(-4)
+}
+
 extension View {
     /// The picker's glass for a window you do not work in: Liquid Glass on macOS 26 and later, a material below.
     @ViewBuilder

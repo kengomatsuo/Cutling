@@ -462,6 +462,8 @@ struct MacPickerView: View {
             if let first = store.cutlings.first { openWindow(id: "editCutling", value: first.id) }
         case "settings":
             openSettings()
+        case "notFound":
+            openWindow(id: "editCutling", value: UUID())
         case "newText":
             openWindow(id: "addText")
         case "newImage":

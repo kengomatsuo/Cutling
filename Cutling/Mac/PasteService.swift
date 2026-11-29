@@ -25,7 +25,11 @@ final class PasteService {
     private init() {}
 
     var isTrusted: Bool {
-        AXIsProcessTrusted()
+        #if DEBUG
+        // `-SNAPSHOT_NO_ACCESS`: a capture of the not-granted states without revoking anything on this Mac.
+        if CutlingStore.isMacSnapshotMode, ProcessInfo.processInfo.arguments.contains("-SNAPSHOT_NO_ACCESS") { return false }
+        #endif
+        return AXIsProcessTrusted()
     }
 
     /// Prompts the user (system dialog) to grant Accessibility access.

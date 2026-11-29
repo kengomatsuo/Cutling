@@ -91,10 +91,11 @@ struct SettingsRow<Trailing: View>: View {
         HStack(spacing: Pane.rowGap) {
             if let tile { MacTile(symbol: tile.symbol, tint: tile.tint, size: .card) }
             VStack(alignment: .leading, spacing: Pane.descGap) {
-                if let title { Text(title).font(.system(size: Pane.title)) }
+                // Lines are the spec's: 17 pt for the name, 15 pt for the sentence.
+                if let title { Text(title).font(.system(size: Pane.title)).frame(minHeight: 17, alignment: .leading) }
                 if let desc {
                     desc.font(.system(size: Pane.desc)).foregroundStyle(MacPickerStyle.Palette.secondary)
-                        .lineSpacing(0).fixedSize(horizontal: false, vertical: true)
+                        .lineSpacing(1).frame(minHeight: 15, alignment: .topLeading).fixedSize(horizontal: false, vertical: true)
                 }
             }
             Spacer(minLength: 8)
@@ -160,9 +161,11 @@ struct MacSettingsView: View {
     }
 }
 
-/// The person's own shortcut, for sentences that name it.
+/// The person's own shortcut as keycaps inside a sentence.
 @MainActor
-private var currentShortcut: String { GlobalHotkey.shared.combo.displayString }
+private func shortcutKeycaps(_ scheme: ColorScheme, _ combo: HotkeyCombo? = nil) -> Text {
+    macKeycapsText((combo ?? GlobalHotkey.shared.combo).keys, scheme: scheme)
+}
 
 // MARK: General
 
@@ -170,6 +173,7 @@ private struct GeneralSettingsPane: View {
     @AppStorage("autoDetectInputTypes") private var autoDetectInputTypes = true
     @AppStorage("showMenuBarIcon") private var showMenuBarIcon = true
     @Environment(\.openWindow) private var openWindow
+    @Environment(\.colorScheme) private var scheme
     @State private var launchAtLogin = LaunchAtLoginService.shared.isEnabled
     @State private var loginWaiting = LaunchAtLoginService.shared.requiresApproval
     @State private var recorder = HotkeyRecorderModel()
@@ -186,11 +190,14 @@ private struct GeneralSettingsPane: View {
 
     private var shortcutSentence: Text {
         if let kept = recorder.refusedKept {
-            return Text("Another app uses that shortcut. Cutling kept \(kept.displayString).")
+            let keys = shortcutKeycaps(scheme, kept)
+            return Text("Another app uses that shortcut. Cutling kept \(keys).")
                 .foregroundStyle(MacDesign.Palette.warnText)
         }
         return Text("Opens Cutling beside the pointer, from any app.")
     }
+
+    private var menuBarKeys: Text { shortcutKeycaps(scheme) }
 
     var body: some View {
         SettingsPane {
@@ -218,7 +225,7 @@ private struct GeneralSettingsPane: View {
                     launchAtLogin = LaunchAtLoginService.shared.isEnabled
                     loginWaiting = LaunchAtLoginService.shared.requiresApproval
                 }
-                SettingsRow(title: "Show menu bar icon", desc: Text("When off, Cutling keeps running and opens with \(currentShortcut).")) {
+                SettingsRow(title: "Show menu bar icon", desc: Text("When off, Cutling keeps running and opens with \(menuBarKeys).")) {
                     Toggle("", isOn: $showMenuBarIcon).labelsHidden().toggleStyle(.switch)
                 }
             }
@@ -262,6 +269,7 @@ private struct GeneralSettingsPane: View {
 
 private struct ClipboardSettingsPane: View {
     let isTrusted: Bool
+    @Environment(\.colorScheme) private var scheme
     @AppStorage("pasteDirectly") private var pasteDirectly = false
     @AppStorage("captureClipboardHistory") private var captureClipboardHistory = true
     @AppStorage("imageSaveBehavior") private var imageSaveBehaviorRaw = ImageSaveService.Behavior.ask.rawValue
@@ -270,6 +278,7 @@ private struct ClipboardSettingsPane: View {
     @State private var folderName: String? = ImageSaveService.shared.savedFolderURL?.lastPathComponent
 
     private var isDebugBuild: Bool { Bundle.main.bundlePath.contains("DerivedData") }
+    private var pasteKeys: Text { shortcutKeycaps(scheme) }
 
     /// The pop-up's choices: ask, the folder, and a command that opens the chooser.
     private enum Choice: String { case ask, folder, change }
@@ -299,7 +308,7 @@ private struct ClipboardSettingsPane: View {
         SettingsPane {
             SettingsCard {
                 SettingsRow(tile: ("doc.on.clipboard", Color.brandGreen), title: "Paste directly into other apps",
-                            desc: Text("Picking a cutling with \(currentShortcut) pastes it where you were typing. When off, Cutling copies it and you paste with ⌘V.")) {
+                            desc: Text("Picking a cutling with \(pasteKeys) pastes it where you were typing. When off, Cutling copies it and you paste with ⌘V.")) {
                     Toggle("", isOn: $pasteDirectly).labelsHidden().toggleStyle(.switch)
                 }
                 .onChange(of: pasteDirectly) { _, newValue in
@@ -523,12 +532,12 @@ private struct StorageSettingsPane: View {
     }
 
     private var legend: some View {
-        HStack(spacing: 14) {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 170), spacing: 14, alignment: .leading)], alignment: .leading, spacing: 4) {
             ForEach(Array(segments.filter { $0.bytes > 0 }.enumerated()), id: \.offset) { _, seg in
                 HStack(spacing: 5) {
                     Circle().fill(seg.color).frame(width: 8, height: 8)
-                    Text(seg.name)
-                    Text(verbatim: format(seg.bytes)).foregroundStyle(MacPickerStyle.Palette.secondary)
+                    Text(seg.name).lineLimit(1)
+                    Text(verbatim: format(seg.bytes)).foregroundStyle(MacPickerStyle.Palette.secondary).lineLimit(1)
                 }
                 .font(.system(size: 11.5))
             }
