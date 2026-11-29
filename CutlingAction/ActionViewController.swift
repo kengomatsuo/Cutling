@@ -9,7 +9,7 @@ class ActionViewController: UIViewController {
 
         guard let extensionContext else { return }
 
-        let shareView = ShareView(
+        let shareView = FillACutlingView(
             extensionContext: extensionContext,
             dismiss: { [weak self] in
                 self?.extensionContext?.completeRequest(returningItems: nil)
