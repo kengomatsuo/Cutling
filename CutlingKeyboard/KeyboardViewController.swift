@@ -1600,7 +1600,8 @@ struct KeyboardView: View {
                     cardMinWidth: KeyStyle.cardMinWidth(for: horizontalSizeClass),
                     spacing: keySpacing,
                     horizontalPadding: KeyStyle.horizontalPadding,
-                    scrollTarget: existedID ?? newlyAddedID
+                    scrollTarget: existedID ?? newlyAddedID,
+                    hidesTopEdgeEffect: true
                 ) { cutling in
                     CutlingKeyView(
                         cutling: cutling,

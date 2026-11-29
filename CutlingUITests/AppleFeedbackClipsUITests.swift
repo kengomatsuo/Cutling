@@ -51,49 +51,11 @@ final class AppleFeedbackClipsUITests: XCTestCase {
 
     /// A new message with its field focused and the Cutling keyboard up, showing the image key.
     private func openMessagesWithCutling() {
-        // Messages keeps the last draft, an image pasted by an earlier run included: close the sheet and delete the draft.
-        if messages.state != .notRunning { messages.terminate() }
-        messages.open(URL(string: "sms:")!)
-        XCTAssertTrue(messages.wait(for: .runningForeground, timeout: 20))
-        sleep(3)
-        dismissWelcome()
-        let close = messages.buttons.matching(NSPredicate(format: "label IN {'Close', 'Cancel'} OR identifier IN {'Close', 'cancelButton', 'xmark'}")).firstMatch
-        if close.waitForExistence(timeout: 5) {
-            close.tap()
-            let delete = [messages.buttons["Delete Draft"].firstMatch, messages.sheets.buttons["Delete Draft"].firstMatch].first { $0.waitForExistence(timeout: 3) }
-            print("CLIP-DRAFT deleteButton=\(delete != nil)")
-            delete?.tap()
-            sleep(2)
-        } else {
-            print("CLIP-DRAFT no close button: \(messages.buttons.allElementsBoundByIndex.map(\.label))")
-        }
-        if messages.state != .notRunning { messages.terminate() }
-        messages.open(URL(string: "sms:")!)
-        XCTAssertTrue(messages.wait(for: .runningForeground, timeout: 20))
-        sleep(3)
-        dismissWelcome()
-        let field = messageField()
-        XCTAssertTrue(field.waitForExistence(timeout: 15), "No message field")
-        // The new message opens with To: focused, whose keyboard has no third-party keyboards; the body field takes the tap.
-        for _ in 0..<3 where (field.value(forKey: "hasKeyboardFocus") as? Bool) != true {
-            field.tap()
-            sleep(2)
-        }
-        sleep(1)
-        switchToCutlingKeyboard(in: messages, showing: imageKey)
-        sleep(1)
-    }
-
-    /// Messages' first-run "Shared with You" sheet.
-    private func dismissWelcome() {
-        let ok = messages.buttons["OK"].firstMatch
-        if ok.waitForExistence(timeout: 3) { ok.tap(); sleep(2) }
+        _ = openMessagesWithCutling(showing: imageKey)
     }
 
     private func messageField() -> XCUIElement {
-        let named = messages.descendants(matching: .any).matching(identifier: "messageBodyField").firstMatch
-        if named.waitForExistence(timeout: 5) { return named }
-        return messages.textViews.firstMatch.exists ? messages.textViews.firstMatch : messages.textFields.element(boundBy: messages.textFields.count > 1 ? 1 : 0)
+        messageBodyField(in: messages)
     }
 
     private func tapImageKey() {

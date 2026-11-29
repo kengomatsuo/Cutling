@@ -51,16 +51,33 @@ final class KeyboardBarUITests: XCTestCase {
         tapKeyboardElement(line, in: app)
     }
 
+    /// After a tap on Add from Clipboard: answers a paste prompt if one shows (in the keyboard's host or SpringBoard),
+    /// shoots the toast while it is up, and logs which toast or prompt was seen, so a run that saves nothing says why.
     @MainActor
-    private func allowPasteIfAsked() {
+    private func afterAddFromClipboard(in app: XCUIApplication, shotName: String) {
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        let allow = springboard.buttons["Allow Paste"].firstMatch
-        if allow.waitForExistence(timeout: 2) { allow.tap() }
+        var seen: [String] = []
+        var shotTaken = false
+        for _ in 0..<8 {
+            for allow in [app.buttons["Allow Paste"].firstMatch, springboard.buttons["Allow Paste"].firstMatch] where allow.exists {
+                seen.append("Allow Paste")
+                allow.tap()
+            }
+            for word in ["Added!", "Added · 1 free left", "Clipboard Empty", "Full Access Required"] where keyboardElement(word, in: app) != nil {
+                seen.append(word)
+            }
+            if !shotTaken, !seen.isEmpty { shot(shotName); shotTaken = true }
+            usleep(250_000)
+        }
+        if !shotTaken { shot(shotName) }
+        print("KBBAR-ADD seen=\(Array(Set(seen)))")
     }
 
-    /// Launches Cutling with `seed`, adds the keyboard, and brings it up in the setup guide's Try It field.
+    /// Launches Cutling with `seed`, adds the keyboard, and brings it up in the setup guide's Try It field. With
+    /// `clipboard`, that text is typed and cut there first, on the system keyboard, as a person copies something.
     @MainActor
-    private func keyboardUp(_ seed: [String], fullAccess: Bool = true, showing name: String) -> (XCUIApplication, XCUIElement) {
+    private func keyboardUp(_ seed: [String], fullAccess: Bool = true, showing name: String,
+                            clipboard: String? = nil) -> (XCUIApplication, XCUIElement) {
         let app = XCUIApplication()
         app.launchArguments += ["-lastWhatsNewSeen", WhatsNewSkip.releaseID] + seed
         app.launch()
@@ -69,10 +86,18 @@ final class KeyboardBarUITests: XCTestCase {
         setFullAccess(fullAccess)
         app.launch()
         let field = openKeyboardTestField(in: app)
+        if let clipboard { putOnClipboard(clipboard, typingIn: field, app: app) }
         switchToCutlingKeyboard(in: app, showing: name)
         XCTAssertTrue(cutlingKeyboardIsUp(in: app, showing: name), "Cutling keyboard did not come up")
         sleep(2)
         return (app, field)
+    }
+
+    /// Closes the Add key's menu with a tap outside it: on the focused field, which keeps the keyboard up and types nothing.
+    @MainActor
+    private func tapOutsideMenu(_ field: XCUIElement) {
+        field.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        sleep(1)
     }
 
     // MARK: - Tests
@@ -80,7 +105,7 @@ final class KeyboardBarUITests: XCTestCase {
     /// At rest, the Add key's menu, a tap outside it, Add from Clipboard and its toast, with Full Access on.
     @MainActor
     func testRestMenuAndAdd() throws {
-        let (app, field) = keyboardUp(["-SNAPSHOT_MODE"], showing: "Bank Account")
+        let (app, field) = keyboardUp(["-SNAPSHOT_MODE"], showing: "Bank Account", clipboard: "Gate 2207, then the lift to floor 4")
         shot("01-rest-full-access")
         let before = field.value as? String ?? ""
 
@@ -88,27 +113,45 @@ final class KeyboardBarUITests: XCTestCase {
             tapKeyboardElement("Add", in: app)
             sleep(1)
             shot("02-menu-full-access")
+            // While the menu is open the keyboard's keys leave the accessibility tree, so the shot is the proof that the
+            // keyboard stays up; the menu's lines are read here.
             XCTAssertNotNil(keyboardElement("Add from Clipboard", in: app), "The menu has no Add from Clipboard")
             XCTAssertNotNil(keyboardElement("Open Cutling", in: app), "The menu has no Open Cutling")
             XCTAssertNil(keyboardElement("Enable Full Access for Clipboard", in: app), "Full Access line shown with Full Access on")
-            XCTAssertTrue(cutlingKeyboardIsUp(in: app), "The keyboard went down when the menu opened")
-            // A tap outside the menu closes it and types nothing.
-            screenPoint(app.frame.width / 2, 120, in: app).tap()
-            sleep(1)
+            tapOutsideMenu(field)
             XCTAssertNil(keyboardElement("Open Cutling", in: app), "The menu stayed after a tap outside it")
+            XCTAssertTrue(cutlingKeyboardIsUp(in: app, showing: "Bank Account"), "The keyboard went down with the menu")
             XCTAssertEqual(field.value as? String ?? "", before, "A tap outside the menu typed into the field")
             shot("03-menu-closed")
         }
 
-        UIPasteboard.general.string = "Gate 2207#, then the lift to floor 4"
         choose("Add from Clipboard", in: app)
-        allowPasteIfAsked()
-        usleep(400_000)
-        shot("04-toast")
-        sleep(3)
+        afterAddFromClipboard(in: app, shotName: "04-toast")
+        sleep(2)
         shot("05-after-add")
         XCTAssertNotNil(cutlingKeys(in: app)?.first { $0.label.hasPrefix("Clip:") }, "No new Clip key after Add from Clipboard")
         XCTAssertEqual(field.value as? String ?? "", before, "Add from Clipboard typed into the field")
+    }
+
+    /// With 40 cutlings, the keys wholly in view at rest: 6 on an iPhone, three rows of the iPad's columns (15 on a
+    /// 13-inch iPad, 12 on an 11-inch). The build before the change shows a row fewer and only logs its count.
+    @MainActor
+    func testWholeKeysAtRest() throws {
+        let (app, _) = keyboardUp(["-MEMORY_TEST", "-MEMTEST_TEXT", "40", "-MEMTEST_IMAGES", "0"], showing: "Snippet 1")
+        shot("06-rest-40")
+        let keys = (cutlingKeys(in: app) ?? []).filter { $0.label.hasPrefix("Snippet") }
+        // The grid ends a key spacing above the bottom row, whose top is the delete key's (the Add key's on the new build).
+        let bottomRow = keyboardElement("Add", in: app) ?? keyboardElement("Delete", in: app) ?? keyboardElement("delete", in: app)
+        let isPad = UIDevice.current.userInterfaceIdiom == .pad
+        let spacing: CGFloat = isPad ? 8 : 6
+        let top = keys.map(\.frame.minY).min() ?? 0
+        let bottom = (bottomRow?.minY ?? 0) - spacing
+        let whole = keys.filter { $0.frame.minY >= top - 0.5 && $0.frame.maxY <= bottom + 0.5 }
+        let columns = Set(keys.map { Int($0.frame.minX.rounded()) }).count
+        print("KBBAR-WHOLE whole=\(whole.count) columns=\(columns) top=\(top) bottom=\(bottom) keys=\(keys.count)")
+        if hasAddKey(in: app) {
+            XCTAssertEqual(whole.count, isPad ? columns * 3 : 6, "Whole keys at rest")
+        }
     }
 
     /// With Full Access off: at rest, the menu's first line, the Full Access line after an image tap, and its place kept
@@ -116,7 +159,7 @@ final class KeyboardBarUITests: XCTestCase {
     @MainActor
     func testFullAccessOff() throws {
         // The every-app seed holds an image cutling, Size chart.
-        let (app, _) = keyboardUp(["-SNAPSHOT_MODE", "-PROMO_EVERY"], fullAccess: false, showing: "Home address")
+        let (app, field) = keyboardUp(["-SNAPSHOT_MODE", "-PROMO_EVERY"], fullAccess: false, showing: "Home address")
         defer { setFullAccess(true) }
         shot("11-rest-no-full-access")
         if hasAddKey(in: app) {
@@ -126,10 +169,8 @@ final class KeyboardBarUITests: XCTestCase {
             XCTAssertNotNil(keyboardElement("Enable Full Access for Clipboard", in: app), "No Full Access line in the menu")
             XCTAssertNotNil(keyboardElement("Open Cutling", in: app), "The menu has no Open Cutling")
             XCTAssertNil(keyboardElement("Add from Clipboard", in: app), "Add from Clipboard shown without Full Access")
-            screenPoint(app.frame.width / 2, 120, in: app).tap()
-            sleep(1)
+            tapOutsideMenu(field)
         }
-        // An image cutling: scroll the grid to its end, where the seeded Size chart sits.
         let image = "Size chart"
         for _ in 0..<6 where cutlingKeyFrame(image, in: app) == nil {
             if let grid = cutlingKeys(in: app)?.first?.frame {
@@ -137,19 +178,25 @@ final class KeyboardBarUITests: XCTestCase {
             }
             sleep(1)
         }
-        if let frame = cutlingKeyFrame(image, in: app) {
-            screenPoint(frame.midX, frame.midY, in: app).tap()
-            sleep(2)
-            shot("13-full-access-line")
-            XCTAssertNotNil(keyboardElement("Enable Full Access for Clipboard", in: app), "No Full Access line after an image tap")
-        } else {
+        guard let frame = cutlingKeyFrame(image, in: app) else {
+            print("KBBAR-KEYS \(cutlingKeys(in: app)?.map(\.label) ?? [])")
             XCTFail("No \(image) key")
+            return
         }
+        screenPoint(frame.midX, frame.midY, in: app).tap()
+        sleep(2)
+        shot("13-full-access-line")
+        XCTAssertNotNil(keyboardElement("Enable Full Access for Clipboard", in: app), "No Full Access line after an image tap")
         // A typed cutling clears the line; on the new build its place stays.
-        if let text = cutlingKeys(in: app)?.first(where: { !$0.label.hasPrefix(image) && !$0.label.isEmpty && $0.frame.height > 40 }) {
-            screenPoint(text.frame.midX, text.frame.midY, in: app).tap()
+        if let text = cutlingKeyFrame("Home address", in: app) {
+            screenPoint(text.midX, text.midY, in: app).tap()
             sleep(2)
             shot("14-after-typing")
+            if hasAddKey(in: app) {
+                XCTAssertNil(keyboardElement("Enable Full Access for Clipboard", in: app), "The Full Access line stayed after typing")
+                XCTAssertNotNil(cutlingKeyFrame("Home address", in: app), "The keys moved after typing")
+                XCTAssertEqual(cutlingKeyFrame("Home address", in: app)?.minY ?? 0, text.minY, accuracy: 1, "The grid moved after typing")
+            }
         }
     }
 
@@ -157,15 +204,14 @@ final class KeyboardBarUITests: XCTestCase {
     @MainActor
     func testHandOff() throws {
         let (app, _) = keyboardUp(["-UNLOCK_TEST", "-UnlockAsNewUser", "-UnlockDemoStore", "-hasCompletedSetup", "YES",
-                                   "-hasSeenInteractiveTutorial", "YES"], showing: "Home address")
+                                   "-hasSeenInteractiveTutorial", "YES"], showing: "Home address", clipboard: "Locker 14, code 0915")
         shot("21-rest-free-limit")
-        UIPasteboard.general.string = "Locker 14, code 0915"
         choose("Add from Clipboard", in: app)
-        allowPasteIfAsked()
-        sleep(2)
+        afterAddFromClipboard(in: app, shotName: "22-hand-off-arriving")
+        sleep(1)
         shot("22-hand-off")
-        XCTAssertNotNil(keyboardElement("5 of 5 free used. Unlock to save this.", in: app) ?? app.descendants(matching: .any)["keyboardUnlockBar"].firstMatch.frame.nonEmpty,
-                        "No hand-off at the free limit")
+        let bar = app.descendants(matching: .any)["keyboardUnlockBar"].firstMatch
+        XCTAssertTrue(keyboardElement("5 of 5 free used. Unlock to save this.", in: app) != nil || bar.exists, "No hand-off at the free limit")
     }
 
     /// A fill-in has its bar in the top row and the Add key dimmed.
@@ -180,9 +226,9 @@ final class KeyboardBarUITests: XCTestCase {
         shot("32-fill-in")
     }
 
-    /// Open Cutling, from another app's field (Safari's address bar), brings Cutling to the front.
+    /// Open Cutling, from another app's field (a new message in Messages), brings Cutling to the front.
     @MainActor
-    func testOpenCutlingFromSafari() throws {
+    func testOpenCutlingFromMessages() throws {
         let app = XCUIApplication()
         app.launchArguments += ["-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-SNAPSHOT_MODE"]
         app.launch()
@@ -191,20 +237,15 @@ final class KeyboardBarUITests: XCTestCase {
         setFullAccess(true)
         app.launch()
         XCTAssertTrue(app.descendants(matching: .any)["cutlingCard"].firstMatch.waitForExistence(timeout: 60), "No cards")
-        let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
-        safari.launch()
-        let address = safari.textFields.firstMatch.exists ? safari.textFields.firstMatch : safari.buttons["TabBarItemTitle"].firstMatch
-        if address.waitForExistence(timeout: 10) { address.tap() }
-        XCTAssertTrue(safari.keyboards.firstMatch.waitForExistence(timeout: 20), "No keyboard in Safari")
-        switchToCutlingKeyboard(in: safari, showing: "Bank Account")
+        let messages = openMessagesWithCutling(showing: "Bank Account")
         sleep(2)
-        shot("41-safari-rest")
-        if hasAddKey(in: safari) {
-            choose("Open Cutling", in: safari, shotName: "42-safari-menu")
+        shot("41-messages-rest")
+        if hasAddKey(in: messages) {
+            choose("Open Cutling", in: messages, shotName: "42-messages-menu")
         } else {
-            tapKeyboardElement("arrow.up.forward.square", in: safari)
+            tapKeyboardElement("arrow.up.forward.square", in: messages)
         }
-        let open = safari.buttons["Open"].firstMatch
+        let open = messages.buttons["Open"].firstMatch
         if open.waitForExistence(timeout: 3) { open.tap() }
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 15), "Open Cutling did not bring Cutling to the front")
         sleep(1)

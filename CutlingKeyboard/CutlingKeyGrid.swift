@@ -30,6 +30,9 @@ struct CutlingKeyGrid<Key: View>: UIViewRepresentable {
     var horizontalPadding: CGFloat
     /// Scrolls to this key when it changes, centred.
     var scrollTarget: UUID?
+    /// Hides iOS 26's blur at the grid's top edge. The keyboard's grid starts at the keyboard's own top when its top
+    /// row is empty, where that blur would cover the first row of keys; before, the bar above kept the keys sharp.
+    var hidesTopEdgeEffect = false
     @ViewBuilder var key: (Cutling) -> Key
 
     func makeCoordinator() -> Coordinator { Coordinator() }
@@ -42,6 +45,9 @@ struct CutlingKeyGrid<Key: View>: UIViewRepresentable {
         collection.alwaysBounceVertical = true
         // Keys highlight on touch-down, as they did in the SwiftUI scroll view; a UIKit scroll view delays it.
         collection.delaysContentTouches = false
+        if #available(iOS 26.0, *), hidesTopEdgeEffect {
+            collection.topEdgeEffect.isHidden = true
+        }
         coordinator.attach(to: collection)
         return collection
     }

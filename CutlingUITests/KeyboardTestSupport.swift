@@ -364,4 +364,77 @@ extension XCTestCase {
         return out.joined(separator: "; ")
     }
 
+
+    /// A new message in Messages with its body field focused and the Cutling keyboard up, showing `name`. Messages keeps
+    /// the last draft (an image pasted by an earlier run included), so the draft is closed and deleted first.
+    @MainActor
+    func openMessagesWithCutling(showing name: String) -> XCUIApplication {
+        let messages = XCUIApplication(bundleIdentifier: "com.apple.MobileSMS")
+        if messages.state != .notRunning { messages.terminate() }
+        messages.open(URL(string: "sms:")!)
+        XCTAssertTrue(messages.wait(for: .runningForeground, timeout: 20))
+        sleep(3)
+        dismissMessagesWelcome(messages)
+        let close = messages.buttons.matching(NSPredicate(format: "label IN {'Close', 'Cancel'} OR identifier IN {'Close', 'cancelButton', 'xmark'}")).firstMatch
+        if close.waitForExistence(timeout: 5) {
+            close.tap()
+            let delete = [messages.buttons["Delete Draft"].firstMatch, messages.sheets.buttons["Delete Draft"].firstMatch].first { $0.waitForExistence(timeout: 3) }
+            delete?.tap()
+            sleep(2)
+        }
+        if messages.state != .notRunning { messages.terminate() }
+        messages.open(URL(string: "sms:")!)
+        XCTAssertTrue(messages.wait(for: .runningForeground, timeout: 20))
+        sleep(3)
+        dismissMessagesWelcome(messages)
+        let field = messageBodyField(in: messages)
+        XCTAssertTrue(field.waitForExistence(timeout: 15), "No message field")
+        // The new message opens with To: focused, whose keyboard has no third-party keyboards; the body field takes the tap.
+        for _ in 0..<3 where (field.value(forKey: "hasKeyboardFocus") as? Bool) != true {
+            field.tap()
+            sleep(2)
+        }
+        sleep(1)
+        switchToCutlingKeyboard(in: messages, showing: name)
+        sleep(1)
+        return messages
+    }
+
+    /// Messages' first-run "Shared with You" sheet.
+    @MainActor
+    func dismissMessagesWelcome(_ messages: XCUIApplication) {
+        let ok = messages.buttons["OK"].firstMatch
+        if ok.waitForExistence(timeout: 3) { ok.tap(); sleep(2) }
+    }
+
+    @MainActor
+    func messageBodyField(in messages: XCUIApplication) -> XCUIElement {
+        let named = messages.descendants(matching: .any).matching(identifier: "messageBodyField").firstMatch
+        if named.waitForExistence(timeout: 5) { return named }
+        return messages.textViews.firstMatch.exists ? messages.textViews.firstMatch : messages.textFields.element(boundBy: messages.textFields.count > 1 ? 1 : 0)
+    }
+
+    /// Puts `text` on the clipboard as a person does: types it into `field`, then Select All and Cut from the edit menu,
+    /// which leaves the field as it was. The test runner's own pasteboard writes are not a person's copy, and on iOS 27
+    /// the keyboard's Add from Clipboard found nothing after them.
+    @MainActor
+    func putOnClipboard(_ text: String, typingIn field: XCUIElement, app: XCUIApplication) {
+        field.typeText(text)
+        sleep(1)
+        func menuItem(_ label: String) -> XCUIElement {
+            app.descendants(matching: .any).matching(NSPredicate(format: "label == %@ AND (elementType == %d OR elementType == %d)",
+                                                                 label, XCUIElement.ElementType.menuItem.rawValue,
+                                                                 XCUIElement.ElementType.button.rawValue)).firstMatch
+        }
+        for _ in 0..<3 where !menuItem("Cut").exists {
+            field.press(forDuration: 1.0)
+            let selectAll = menuItem("Select All")
+            if selectAll.waitForExistence(timeout: 3) { selectAll.tap(); sleep(1) }
+            if menuItem("Cut").waitForExistence(timeout: 3) { break }
+        }
+        let cut = menuItem("Cut")
+        XCTAssertTrue(cut.waitForExistence(timeout: 3), "No Cut in the edit menu")
+        cut.tap()
+        sleep(1)
+    }
 }
