@@ -1,6 +1,6 @@
 //
 //  MacDesign.swift
-//  Cutling: the shared parts of the Mac windows (tile, capsule button, keycap, glass window surface),
+//  Cutling: the shared parts of the Mac windows (tile, push button, keycap),
 //  from docs/plans/mac-windows/mocks/spec.json. The picker's tokens stay in MacPickerStyle.
 //
 
@@ -17,7 +17,6 @@ enum MacDesign {
         var glyph: CGFloat { switch self { case .card: 15; case .row: 15; case .unlock: 19; case .editor: 22 } }
     }
 
-    enum Capsule { static let h: CGFloat = 30, padX: CGFloat = 16, font: CGFloat = 13 }
     enum Key { static let size: CGFloat = 22, radius: CGFloat = 6, font: CGFloat = 12, gap: CGFloat = 3, inline: CGFloat = 18, inlineFont: CGFloat = 11 }
     enum Window { static let radius: CGFloat = 20 }
 
@@ -67,21 +66,30 @@ struct MacTile: View {
     }
 }
 
-/// A capsule button: 30 pt tall, the default one green with dark text.
-struct MacCapsuleButtonStyle: ButtonStyle {
+/// The Mac windows' one push button: the system's own, so macOS draws its glass, its label colour on the accent,
+/// Increase Contrast and Reduce Transparency. Liquid Glass on macOS 26 and later, the bordered button below.
+struct MacButtonStyle: ViewModifier {
     var prominent = false
     var destructive = false
-    @Environment(\.isEnabled) private var enabled
+    var size: ControlSize = .large
 
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.system(size: MacDesign.Capsule.font, weight: prominent ? .semibold : .medium))
-            .foregroundStyle(prominent ? MacPickerStyle.Palette.onAccent : (destructive ? MacDesign.Palette.dangerText : MacPickerStyle.Palette.label))
-            .padding(.horizontal, MacDesign.Capsule.padX)
-            .frame(height: MacDesign.Capsule.h)
-            .background(prominent ? MacPickerStyle.Palette.accent : MacDesign.Palette.button, in: Capsule())
-            .opacity(enabled ? (configuration.isPressed ? MacPickerStyle.pressedOpacity : 1) : 0.45)
-            .contentShape(Capsule())
+    func body(content: Content) -> some View {
+        Group {
+            if #available(macOS 26.0, *) {
+                if prominent { content.buttonStyle(.glassProminent) } else { content.buttonStyle(.glass) }
+            } else {
+                if prominent { content.buttonStyle(.borderedProminent) } else { content.buttonStyle(.bordered) }
+            }
+        }
+        .buttonBorderShape(.capsule)
+        .controlSize(size)
+        .foregroundStyle(destructive && !prominent ? AnyShapeStyle(Color(nsColor: .systemRed)) : AnyShapeStyle(.primary))
+    }
+}
+
+extension View {
+    func macButton(prominent: Bool = false, destructive: Bool = false, size: ControlSize = .large) -> some View {
+        modifier(MacButtonStyle(prominent: prominent, destructive: destructive, size: size))
     }
 }
 
@@ -121,15 +129,4 @@ func macKeycapsText(_ keys: [String], scheme: ColorScheme) -> Text {
     return Text(Image(nsImage: image)).baselineOffset(-4)
 }
 
-extension View {
-    /// The picker's glass for a window you do not work in: Liquid Glass on macOS 26 and later, a material below.
-    @ViewBuilder
-    func macGlassWindow() -> some View {
-        if #available(macOS 26.0, *) {
-            self.containerBackground(for: .window) { Rectangle().fill(.clear).glassEffect(.regular, in: Rectangle()) }
-        } else {
-            self.containerBackground(.regularMaterial, for: .window)
-        }
-    }
-}
 #endif

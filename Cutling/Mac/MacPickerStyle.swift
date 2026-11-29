@@ -73,7 +73,8 @@ enum MacPickerStyle {
         /// The asset's accent: `#17BB8A`, and `#007350` under Increase Contrast.
         static let accent = Color.accentColor
         static let accentText = dyn(0x006647, 1, 0x4BE0B0, 1)
-        static let onAccent = Color(red: 4 / 255, green: 19 / 255, blue: 13 / 255)
+        /// The system's text colour on selected, emphasised content: white on the accent, as Finder and Mail draw it.
+        static let onAccent = Color(nsColor: .alternateSelectedControlTextColor)
         static let onAccentSecondary = onAccent.opacity(0.76)
         static let pill = dyn(0x17BB8A, 0.20, 0x17BB8A, 0.30)
         static let pillIdle = dyn(0x000000, 0.08, 0xFFFFFF, 0.12)

@@ -445,10 +445,10 @@ struct ImageDetailView: View {
             }
             Spacer()
             Button("Cancel") { discarding = true; dismiss() }
-                .buttonStyle(MacCapsuleButtonStyle())
+                .macButton()
                 .keyboardShortcut(.cancelAction)
             Button("Save") { saveCutling() }
-                .buttonStyle(MacCapsuleButtonStyle(prominent: true))
+                .macButton(prominent: true)
                 .disabled(!canSave)
         }
         .padding(.horizontal, 16)

@@ -190,6 +190,10 @@ struct FillACutlingView: View {
                 continuation.resume(returning: lines.joined(separator: "\n"))
             }
             request.recognitionLevel = .accurate
+            request.automaticallyDetectsLanguage = true
+            if let supported = try? request.supportedRecognitionLanguages() {
+                request.recognitionLanguages = FillInFinder.readingLanguages(supported: supported)
+            }
             DispatchQueue.global(qos: .userInitiated).async {
                 do { try VNImageRequestHandler(cgImage: cg).perform([request]) } catch { continuation.resume(returning: "") }
             }

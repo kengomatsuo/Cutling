@@ -34,6 +34,19 @@ struct FillInCandidate: Equatable, Sendable {
 }
 
 enum FillInFinder {
+    /// The languages a picture is read in: every language the person reads (Settings' preferred list) that the text
+    /// recogniser supports, theirs first, then the rest it supports, so a message in any of them comes back as words.
+    /// Vision reads US English alone unless told otherwise (`RecognizeTextRequest().recognitionLanguages` is `en-US`).
+    static func readingLanguages(supported: [String], preferred: [String] = Locale.preferredLanguages) -> [String] {
+        func base(_ id: String) -> String { Locale(identifier: id).language.languageCode?.identifier ?? id }
+        var out: [String] = []
+        for want in preferred {
+            if let exact = supported.first(where: { $0.caseInsensitiveCompare(want) == .orderedSame })
+                ?? supported.first(where: { base($0) == base(want) }), !out.contains(exact) { out.append(exact) }
+        }
+        return out + supported.filter { !out.contains($0) }
+    }
+
     /// Text longer than this is cut, at a word.
     static let maxCharacters = 8_000
 

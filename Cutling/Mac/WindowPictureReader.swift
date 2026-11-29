@@ -49,6 +49,9 @@ enum WindowPictureReader {
         }
         var request = RecognizeTextRequest()
         request.recognitionLevel = .accurate
+        request.automaticallyDetectsLanguage = true
+        let supported = request.supportedRecognitionLanguages.map(\.maximalIdentifier)
+        request.recognitionLanguages = FillInFinder.readingLanguages(supported: supported).map { Locale.Language(identifier: $0) }
         let observations = try await request.perform(on: image)
         warm = true
         return observations.compactMap { $0.topCandidates(1).first?.string }
