@@ -1,0 +1,131 @@
+/* What programmable cutlings add to Cutling's own surfaces. Every size and colour is a variable set from spec.json (or
+   the specs it is laid over) by product.js and stage.js; check.mjs prints any literal that no spec holds. The picker's
+   panel, the keyboard's keys and the iPhone sheets come from the approved fill-in mocks, unchanged. */
+
+/* ---- the Shortcut mark, the spinner and the caret, wherever a pill or a field carries them ---- */
+.mk { width: var(--prog-mark); height: var(--prog-mark); margin-right: var(--prog-markGap); vertical-align: var(--prog-markDrop); }
+.pill .spin, .field .blank .spin { display: inline-block; width: var(--prog-spin); height: var(--prog-spin); margin-right: var(--prog-markGap); vertical-align: var(--prog-markDrop); }
+.card .pill.wait { color: var(--c-secondary); }
+.btn.waiting { opacity: var(--prog-waitOpacity); }
+.btn .kbd .spin { display: block; width: var(--prog-spin); height: var(--prog-spin); border-color: var(--c-keycapOnAccent); border-top-color: var(--c-onAccent); }
+.icaret { display: inline-block; width: var(--ios-caretW); height: var(--ios-caretH); border-radius: var(--ios-caretW); background: var(--i-green); vertical-align: middle; margin-left: var(--hairline); flex: none; }
+
+/* ---- iPhone and iPad keyboard: the cards as the grid draws them, and the latest value on a full-width key ---- */
+.kb .kcards { display: grid; grid-template-columns: 1fr 1fr; gap: var(--kb-spacing); }
+.kb .kcard { height: var(--kb-cardH); border-radius: var(--kb-radius); background: var(--k-key); padding: 0 var(--kb-cardPad); display: flex; flex-direction: column; justify-content: center; gap: var(--kb-cardGap); min-width: 0; }
+.kb .kcard b { display: flex; align-items: center; gap: var(--kb-valueGap); font-size: var(--kb-cardName); font-weight: 600; white-space: nowrap; }
+.kb .kcard b i { display: grid; }
+.kb .kcard b .sym { width: var(--kb-cardIcon); height: var(--kb-cardIcon); }
+.kb .kcard .pv { font-size: var(--kb-cardSub); color: var(--k-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpill { border-radius: var(--kb-pillRadius); padding: 0 var(--kb-pillPadX); background: var(--k-pill); color: var(--k-pillInk); }
+.kpill .mk { width: var(--kb-mark); height: var(--kb-mark); }
+.kb .kbar .x .sym { width: var(--kb-buttonIcon); height: var(--kb-buttonIcon); }
+.kb .own.latest { color: var(--k-label); font-weight: 400; gap: var(--kb-valueGap); padding: 0 var(--kb-cardPad); }
+.kb .own.latest .v { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.kb .own.latest .age { white-space: nowrap; flex: none; }
+.kb .own.latest .sym { width: var(--kb-sugIcon); height: var(--kb-sugIcon); color: var(--k-green); }
+.kb .own.quiet .sym { width: var(--kb-sugIcon); height: var(--kb-sugIcon); }
+
+/* ---- iPhone sheets: rows this design adds to the system Form ---- */
+.isheet .irow .rm { width: var(--ios-mark); height: var(--ios-mark); color: var(--i-greenText); }
+.isheet .irow .act { color: var(--i-greenText); display: flex; align-items: center; gap: var(--ios-chipGap); }
+.isheet .irow .act .sym { width: var(--ios-chipIcon); height: var(--ios-chipIcon); }
+.isheet .irow .red { color: var(--i-red); }
+.isheet .irow .v.on { color: var(--i-greenText); }
+.isheet .irow.vrow { gap: var(--ios-rowPadX); }
+.isheet .vi { width: var(--ios-viW); display: grid; place-items: center; color: var(--i-greenText); }
+.isheet .vi .sym { width: var(--ios-viGlyph); height: var(--ios-viGlyph); }
+.isheet .irow.vrow.on { background: var(--i-fill); }
+.isheet .sub { font-size: var(--ios-sub); color: var(--i-secondary); }
+.isheet .isearch { margin: 0 var(--ios-inset); height: var(--ios-searchH); border-radius: var(--ios-searchRadius); background: var(--i-fill); display: flex; align-items: center; gap: var(--ios-chipGap); padding: 0 var(--ios-chipPadX); color: var(--i-secondary); font-size: var(--ios-body); flex: none; }
+.isheet .isearch .sym { width: var(--ios-chipIcon); height: var(--ios-chipIcon); }
+.isheet .sh.two { display: flex; gap: var(--ios-chipGap); }
+.isheet .sh.two span:first-child { width: calc(var(--ios-tkW) + var(--ios-minus) + var(--ios-chipGap)); }
+.isheet .trow .minus { width: var(--ios-minus); height: var(--ios-minus); color: var(--i-red); display: grid; flex: none; }
+.isheet .trow .minus .sym { width: var(--ios-minus); height: var(--ios-minus); }
+.isheet .trow .tk { width: var(--ios-tkW); flex: none; }
+.isheet .trow .tk.any { color: var(--i-secondary); }
+.isheet .trow .tv { flex: 1; min-width: 0; padding-left: var(--ios-chipPadX); box-shadow: inset var(--hairline) 0 0 var(--i-separator); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.isheet .kstep { align-items: flex-start; font-size: var(--ios-sub); line-height: var(--ios-footLine); padding-top: var(--ios-chipPadX); padding-bottom: var(--ios-chipPadX); }
+.isheet .kstep b { width: var(--ios-stepNum); height: var(--ios-stepNum); border-radius: 50%; background: var(--i-pill); color: var(--i-greenText); display: grid; place-items: center; font-size: var(--ios-foot); flex: none; }
+.isheet .ft.warn { color: var(--i-label); display: flex; gap: var(--ios-chipGap); align-items: flex-start; }
+.isheet .ft.warn .sym { width: var(--ios-chipIcon); height: var(--ios-chipIcon); color: var(--i-warn); flex: none; margin-top: var(--pill-padY); }
+.isheet .nav .nb { display: flex; align-items: center; justify-content: center; gap: var(--ios-pillPadX); white-space: nowrap; }
+.ipill .mk, .fu .mk { width: var(--ios-mark); height: var(--ios-mark); }
+.fv { color: var(--i-greenText); font-weight: 600; }
+.fu { color: var(--i-secondary); font-style: italic; }
+
+/* ---- the app's main screen: a card (CardView) ---- */
+.app { position: absolute; inset: 0; background: var(--i-sheet); color: var(--i-label); }
+.app .apptop { position: absolute; left: var(--ios-appPad); right: var(--ios-appPad); top: var(--ios-appTop); display: flex; align-items: flex-end; justify-content: space-between; }
+.app .lt { font-size: var(--ios-largeTitle); font-weight: 700; }
+.app .tools { height: var(--ios-toolsH); border-radius: var(--ios-toolsH); background: var(--i-group); display: flex; align-items: center; gap: var(--ios-toolGap); padding: 0 var(--ios-rowPadX); }
+.app .tools .sym { width: var(--ios-toolGlyph); height: var(--ios-toolGlyph); }
+.app .agrid { position: absolute; left: var(--ios-appPad); right: var(--ios-appPad); top: calc(var(--ios-appTop) + var(--ios-toolsH) + var(--ios-appPad)); display: grid; grid-template-columns: 1fr 1fr; gap: var(--ios-gridGap); }
+.acard { height: var(--ios-cardH); border-radius: var(--ios-cardRadius); background: var(--i-group); padding: var(--ios-cardPad); position: relative; overflow: hidden; }
+.acard .r1 { display: flex; align-items: center; justify-content: space-between; height: var(--ios-more); }
+.acard .r1 i { display: grid; }
+.acard .r1 .sym { width: var(--ios-cardIcon); height: var(--ios-cardIcon); }
+.acard .more { width: var(--ios-more); height: var(--ios-more); border-radius: 50%; background: var(--i-fill); display: grid; place-items: center; }
+.acard .more .sym { width: var(--ios-moreGlyph); height: var(--ios-moreGlyph); }
+.acard .nm { font-size: var(--ios-cardName); font-weight: 600; margin-top: var(--ios-chipGap); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.acard .pv { font-size: var(--ios-cardSub); color: var(--i-secondary); margin-top: var(--ios-pillPadX); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.acard .pv .ipill { color: var(--i-greenText); }
+.acard .done { position: absolute; inset: 0; background: var(--i-group); display: flex; align-items: center; justify-content: center; gap: var(--ios-chipGap); font-size: var(--ios-cardName); font-weight: 600; color: var(--i-greenText); }
+.acard .done .sym { width: var(--ios-chipIcon); height: var(--ios-chipIcon); }
+.app .atoast { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(var(--ios-toastH) * 2 + var(--ios-appPad)); height: var(--ios-toastH); border-radius: var(--ios-toastH); background: var(--i-group); box-shadow: var(--thumb-shadow); display: flex; align-items: center; gap: var(--ios-chipGap); padding: 0 var(--ios-rowPadX); font-size: var(--ios-sub); font-weight: 600; white-space: nowrap; }
+.app .atoast .sym { width: var(--ios-toolGlyph); height: var(--ios-toolGlyph); color: var(--i-green); }
+.app .asearch { position: absolute; left: var(--ios-appPad); right: var(--ios-appPad); bottom: var(--ios-toastH); height: var(--ios-toastH); border-radius: var(--ios-toastH); background: var(--i-group); display: flex; align-items: center; gap: var(--ios-chipGap); padding: 0 var(--ios-rowPadX); color: var(--i-secondary); font-size: var(--ios-body); }
+.app .asearch .sym { width: var(--ios-chipIcon); height: var(--ios-chipIcon); }
+
+/* ---- the text page: the cutling's text as a note, its fill-ins as pills ---- */
+.tpage { position: absolute; inset: 0; background: var(--i-page); color: var(--i-label); }
+.tpage .tnav { position: absolute; left: var(--ios-appPad); right: var(--ios-appPad); top: var(--ios-appTop); display: flex; gap: var(--ios-chipGap); }
+.tpage .nb { width: var(--ios-navButton); height: var(--ios-navButton); border-radius: 50%; background: var(--i-fill); display: grid; place-items: center; }
+.tpage .nb.go { background: var(--i-green); color: var(--i-onGreen); }
+.tpage .nb .sym { width: var(--ios-tileGlyph); height: var(--ios-tileGlyph); }
+.tpage .grow { flex: 1; }
+.tpage .ttext { position: absolute; left: var(--ios-pagePadX); right: var(--ios-pagePadX); top: var(--ios-pageTop); font-size: var(--ios-textPage); line-height: var(--ios-textPageLine); }
+.epill { border-radius: var(--ios-epillRadius); padding: var(--pill-padY) var(--ios-epillPadX); background: var(--i-epill); color: var(--i-epillInk); white-space: nowrap; }
+.epill .mk { width: var(--ios-mark); height: var(--ios-mark); }
+.epill.logic { background: var(--i-logic); color: var(--i-logicInk); margin: 0 var(--ios-logicGap); }
+.epill.sel { box-shadow: 0 0 0 var(--focus-ring) var(--i-green); }
+.ttext .cond { background: var(--i-cond); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: var(--pill-padY) 0; }
+.ttext .caret { display: inline-block; width: var(--ios-caretW); height: var(--ios-caretH); border-radius: var(--ios-caretW); background: var(--i-green); vertical-align: middle; }
+.ttext .selx { background: var(--i-pill); }
+.tpage .tpbar { position: absolute; left: var(--ios-barInset); right: var(--ios-barInset); height: var(--ios-barH); border-radius: var(--ios-barH); background: var(--i-bar); box-shadow: var(--thumb-shadow); display: flex; align-items: center; overflow: hidden; }
+.tpage .tpbar i { width: var(--ios-barStep); height: var(--ios-barH); display: grid; place-items: center; flex: none; }
+.tpage .tpbar i .sym { width: var(--ios-barGlyph); height: var(--ios-barGlyph); }
+.tpage .tpbar i.on .sym { color: var(--i-greenText); }
+
+/* ---- Mac editor window: what this design adds inside the Mac windows' own parts ---- */
+.med .tbody .pill.logic { background: var(--c-logic); color: var(--c-logicInk); margin: 0 var(--prog-markGap); }
+.med .tbody .cond { background: var(--c-cond); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.med .tbody .pill { white-space: nowrap; }
+.med .prow.wait { color: var(--c-secondary); }
+.med .prow .spin { margin: 0 var(--prog-markGap); }
+.med .lf .in .ud { width: var(--popup-glyph); height: var(--popup-glyph); color: var(--c-secondary); }
+.med .lf .in.any, .med .ltab .in.any { color: var(--c-secondary); }
+.med .lf .in .mk { color: var(--c-accentText); }
+.med .duo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--pop-gap); }
+.med .trio { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--prog-markGap); }
+.med .trio .in, .med .duo .in, .med .ltab .in { height: var(--pop-fieldH); border-radius: var(--pop-fieldRadius); background: var(--c-field); box-shadow: inset 0 0 0 var(--hairline) var(--c-separator); display: flex; align-items: center; padding: 0 var(--pop-fieldPadX); font-size: var(--choice-font); gap: var(--caret-gap); white-space: nowrap; overflow: hidden; }
+.med .trio .in .ud, .med .duo .in .ud { width: var(--popup-glyph); height: var(--popup-glyph); color: var(--c-secondary); }
+.med .ptog { display: flex; align-items: center; justify-content: space-between; font-size: var(--choice-font); }
+.med .prun { display: flex; align-items: center; gap: var(--pop-gap); font-size: var(--choice-font); color: var(--c-secondary); }
+.med .prun .cb { height: var(--pop-fieldH); gap: var(--popup-gap); color: var(--c-label); }
+.med .prun .cb .sym { width: var(--prog-spin); height: var(--prog-spin); }
+.med .ltab { display: grid; grid-template-columns: var(--prog-tabKey) 1fr; gap: var(--prog-markGap); }
+.med .pcard { border-radius: var(--pop-fieldRadius); background: var(--c-formCard); padding: var(--pop-pad); display: flex; flex-direction: column; gap: var(--popup-gap); font-size: var(--card-desc); line-height: var(--card-descLine); }
+.med .pcard b { font-size: var(--choice-font); font-weight: 600; }
+.med .pcard .cb { align-self: flex-end; height: var(--pop-fieldH); }
+.med .pline { display: flex; align-items: center; gap: var(--popup-gap); font-size: var(--card-desc); color: var(--c-secondary); }
+.med .pline .sym { width: var(--prog-mark); height: var(--prog-mark); color: var(--c-warn); }
+.med .pline a { margin-left: auto; color: var(--c-accentText); font-weight: 600; }
+.med .win.setfrag { width: calc(var(--ed-w) + var(--ed-barH)); padding-bottom: var(--ed-padX); }
+.med .menu .mi.sel { font-weight: 500; }
+.field .in { overflow: hidden; }
+.field .typed { overflow: hidden; text-overflow: ellipsis; }
+.field .blank { flex: none; }
+.ichip .age { color: inherit; }
+.isheet .trow .tk { white-space: nowrap; }

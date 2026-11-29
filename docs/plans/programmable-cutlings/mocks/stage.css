@@ -1,0 +1,65 @@
+/* Scenery for the programmable-cutling pictures, on top of the smart fill-ins scenery (../../smart-fill-ins/mocks/scene.css):
+   the wrapping page, Apple's apps as labelled placeholders, the system keyboard, the iPad. Not Cutling's design; not checked. */
+.tiles.wrap { flex-wrap: wrap; row-gap: 44px; }
+.tcap .kbdnote { font-size: 13.5px; line-height: 19px; color: #6b6b70; }
+.tcap .badge.warn { background: #ffd7a1; color: #4a2500; }
+.missing { margin-top: 20px; padding: 14px 18px; background: #c00; color: #fff; font-weight: 700; font-size: 18px; border-radius: 10px; }
+.stage .spin { display: inline-block; }
+
+/* Mac */
+.med { font-size: 13px; color: var(--c-label); }
+.med .menu { z-index: 6; }
+.wa .inp.tall { height: auto; min-height: 48px; padding: 8px 14px; align-items: flex-end; }
+.wa .inp.tall div { height: auto; min-height: 32px; padding: 6px 12px; line-height: 19px; display: block; }
+.wa .inp.tall .pasted { background: rgba(23,187,138,.16); border-radius: 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.sysask .ours { display: block; margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: rgba(23,187,138,.14); color: #04553d; font-weight: 600; }
+.sysask .sbtns { display: flex; gap: 8px; margin-top: 12px; }
+.sysask .sbtns i { flex: 1; height: 28px; border-radius: 8px; background: rgba(0,0,0,.08); display: grid; place-items: center; font-style: normal; color: #333; }
+.sysask em { display: block; margin-top: 12px; font-style: normal; font-size: 11.5px; line-height: 15px; color: #8a8a8e; }
+
+/* iPhone */
+.phone .status .crumb { position: absolute; left: 34px; top: 46px; font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.phone .isheet, .phone .app, .phone .tpage { font-size: 17px; }
+.syskb { position: absolute; left: 0; right: 0; bottom: 0; height: 336px; background: rgb(209,212,219); border-radius: 30px 30px 0 0; padding: 14px 4px 0; z-index: 4; display: flex; flex-direction: column; gap: 11px; }
+.syskb .kr { display: flex; gap: 6px; justify-content: center; }
+.syskb .kr i { width: 37.5px; height: 44px; border-radius: 9px; background: rgb(253,253,253); box-shadow: 0 1px 0 rgba(0,0,0,.25); }
+.syskb .kr.wide { gap: 6px; }
+.syskb .kr.last i.s { width: 96px; background: rgb(172,177,187); } .syskb .kr.last i.sp { width: 222px; }
+.syskb .sysrow { height: 60px; display: flex; justify-content: space-between; padding: 6px 28px 0; } .syskb .sysrow .sym { width: 27px; height: 27px; }
+.scapp { position: absolute; inset: 0; background: #f2f2f7; padding: 120px 20px 0; font-size: 17px; }
+.scapp .sclabel { position: absolute; left: 20px; right: 20px; top: 70px; font-size: 13px; font-weight: 600; color: #8a8a8e; text-align: center; }
+.scapp .sctile { margin: 150px auto 0; width: 230px; height: 150px; border-radius: 28px; background: linear-gradient(135deg, #5e8bff, #ff5c93); color: #fff; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; position: relative; box-shadow: 0 16px 40px rgba(60,60,120,.3); }
+.scapp .sctile .sym { width: 30px; height: 30px; }
+.scapp .sctile b { font-size: 19px; }
+.scapp .sctile .spin { position: absolute; right: 18px; top: 18px; width: 22px; height: 22px; border: 3px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; }
+.scapp .scname { font-size: 28px; font-weight: 700; margin-bottom: 18px; }
+.scapp .scact { border-radius: 18px; background: #fff; padding: 14px 16px; display: flex; gap: 12px; align-items: center; line-height: 24px; }
+.scapp .scact .gi { width: 28px; height: 28px; border-radius: 7px; background: #d5d5db; flex: none; }
+.scapp .scact .ci { width: 28px; height: 28px; border-radius: 7px; background: #17BB8A; color: #fff; display: grid; place-items: center; flex: none; } .scapp .scact .ci .sym { width: 15px; height: 15px; }
+.scapp .scact.ours { box-shadow: 0 0 0 3px #17BB8A; }
+.scapp .scact u { text-decoration: none; background: rgba(0,122,255,.14); color: #0060d0; border-radius: 7px; padding: 2px 7px; white-space: nowrap; }
+.scapp .scline { width: 2px; height: 12px; background: #c9c9cf; margin: 0 auto; }
+.scapp .scauto { border-radius: 18px; background: #fff; padding: 14px 16px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 4px; }
+.scapp .scauto span { color: rgba(60,60,67,.6); font-size: 15px; }
+.scapp .scauto em { font-style: normal; font-size: 14px; color: #0060d0; display: flex; align-items: center; gap: 6px; margin-top: 6px; } .scapp .scauto em .sym { width: 12px; height: 12px; }
+
+/* iPad: the lower part of the screen */
+.padv { position: absolute; left: 20px; top: 22px; width: 800px; height: 1160px; transform: scale(.65); transform-origin: 0 0; border-radius: 34px; background: #fff; overflow: hidden; box-shadow: 0 0 0 12px #18181a, 0 0 0 14px #3a3a3e, 0 30px 60px rgba(0,0,0,.28); font-family: -apple-system, "SF Pro Text", sans-serif; color: #000; }
+.padv .padchat { position: absolute; left: 30px; right: 30px; bottom: 560px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.padv .bub { background: #e9e9eb; border-radius: 22px; padding: 11px 17px; font-size: 20px; }
+.padv .tf { align-self: stretch; height: 46px; border-radius: 23px; box-shadow: inset 0 0 0 .5px rgba(0,0,0,.22); padding: 11px 18px; font-size: 19px; color: #b5b5ba; }
+.padv .kbwrap { padding: 12px 2px 8px; border-radius: 26px 26px 0 0; }
+.padv .kb .krow { height: var(--kb-keyH); }
+
+/* the first picture */
+.xcard { position: absolute; left: 24px; right: 24px; top: 24px; bottom: 24px; border-radius: 22px; background: #fff; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; color: #000; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.xcard .xl { font-size: 13px; font-weight: 600; color: #8a8a8e; }
+.xcard .xt { font-size: 17px; line-height: 30px; }
+.xcard .xarrow { align-self: center; transform: rotate(90deg); margin: 6px 0; color: #17BB8A; } .xcard .xarrow .sym { width: 22px; height: 22px; }
+.xcard .xbub { align-self: flex-start; background: #f2f2f7; border-radius: 20px; padding: 11px 16px; font-size: 17px; line-height: 24px; }
+.xmap { position: absolute; left: 24px; right: 24px; top: 24px; bottom: 24px; border-radius: 22px; background: #fff; padding: 8px 22px; display: flex; flex-direction: column; justify-content: space-around; color: #000; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.xmap .mr { display: flex; gap: 14px; align-items: center; }
+.xmap .mr > i { width: 38px; height: 38px; border-radius: 11px; background: #f2f2f7; display: grid; place-items: center; flex: none; } .xmap .mr > i .sym { width: 19px; height: 19px; }
+.xmap .mr div { flex: 1; } .xmap .mr b { display: block; font-size: 16px; } .xmap .mr span { font-size: 14px; line-height: 19px; color: #555; }
+.xmap .mr em { font-style: normal; font-size: 13px; font-weight: 700; border-radius: 14px; padding: 4px 11px; background: #e6e6ea; color: #333; white-space: nowrap; }
+.xmap .mr em.live { background: #17BB8A; color: #04130D; }

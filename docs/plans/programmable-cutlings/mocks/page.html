@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../mac-picker/mocks/picker.css">
+<link rel="stylesheet" href="../../smart-fill-ins/mocks/product.css">
+<link rel="stylesheet" href="../../smart-fill-ins/mocks/scene.css">
+<link rel="stylesheet" href="out/windows.scoped.css">
+<link rel="stylesheet" href="prog.css">
+<link rel="stylesheet" href="stage.css">
+</head>
+<body>
+<script src="spec.js"></script>
+<script src="../../smart-fill-ins/mocks/product.js"></script>
+<script src="prog.js"></script>
+<script src="stage.js"></script>
+<script src="flows.js"></script>
+<script>
+  const flow = window.FLOWS.find((f) => f.id === new URLSearchParams(location.search).get("id"));
+  window.STAGE.page(flow);
+  window.READY_WAIT = 500;
+</script>
+<script src="../../mac-picker/mocks/ready.js"></script>
+</body>
+</html>
