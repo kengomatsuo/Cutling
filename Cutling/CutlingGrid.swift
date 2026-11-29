@@ -108,6 +108,8 @@ final class CutlingGridController: UIViewController {
     private var lastLayout: Layout?
     /// The card being carried: its place is empty while it is away, as in Shortcuts.
     private var carriedID: UUID?
+    /// The last place a card was proposed to land, for a release where UIKit reports none.
+    private var lastProposed: IndexPath?
     private var lastScrollToken: UUID?
     /// The ••• button's frame inside the walkthrough's target card, reported by the card.
     private var ellipsisFrame: CGRect?
@@ -535,6 +537,7 @@ extension CutlingGridController: UICollectionViewDragDelegate {
 
     func collectionView(_ collectionView: UICollectionView, dragSessionDidEnd session: UIDragSession) {
         carriedID = nil
+        lastProposed = nil
         for cell in collectionView.visibleCells { cell.setNeedsUpdateConfiguration() }
     }
 
@@ -560,18 +563,19 @@ extension CutlingGridController: UICollectionViewDropDelegate {
               let destination, destination.section == source.section else {
             return UICollectionViewDropProposal(operation: .cancel)
         }
+        lastProposed = destination
         return UICollectionViewDropProposal(operation: .move, intent: .insertAtDestinationIndexPath)
     }
 
     func collectionView(_ collectionView: UICollectionView, performDropWith coordinator: UICollectionViewDropCoordinator) {
+        // A release over a gap between cards reports no destination; the last place the drag proposed stands.
         guard let dropped = coordinator.items.first, let id = dropped.dragItem.localObject as? UUID,
-              let destination = coordinator.destinationIndexPath else { return }
+              let destination = coordinator.destinationIndexPath ?? lastProposed else { return }
         var snapshot = dataSource.snapshot()
         guard let section = snapshot.sectionIdentifier(containingItem: .card(id)) else { return }
         let group = snapshot.itemIdentifiers(inSection: section).compactMap(\.cardID)
         // The index is where the card ends up once it is taken out of its old place.
-        let others = group.filter { $0 != id }
-        let before = destination.item < others.count ? others[destination.item] : nil
+        let before = GridReorder.before(group, moving: id, atIndex: destination.item)
         guard let order = GridReorder.moved(group, sources: [id], before: before), order != group else {
             coordinator.drop(dropped.dragItem, toItemAt: destination)
             return

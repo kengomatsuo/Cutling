@@ -64,7 +64,7 @@ final class GridDragUITests: XCTestCase {
         let from = all[0].coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
         let to = all[3].coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
         mark("press")
-        from.press(forDuration: 0.6, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 1.0)
+        from.press(forDuration: 0.45, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 1.0)
         mark("released")
         sleep(1)
         shot("drag_1_settled")
@@ -111,7 +111,7 @@ final class GridDragUITests: XCTestCase {
     }
 
     /// Holds the card at `from` for `lift` seconds, drags it to `to` and holds there for a second before letting go.
-    @MainActor private func drag(_ from: XCUIElement, to: XCUICoordinate, velocity: XCUIGestureVelocity = .slow, hold: TimeInterval = 1.0, lift: TimeInterval = 0.6) {
+    @MainActor private func drag(_ from: XCUIElement, to: XCUICoordinate, velocity: XCUIGestureVelocity = .slow, hold: TimeInterval = 1.0, lift: TimeInterval = 0.45) {
         mark("press")
         centre(from).press(forDuration: lift, thenDragTo: to, withVelocity: velocity, thenHoldForDuration: hold)
         mark("released")
