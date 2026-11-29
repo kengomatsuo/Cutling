@@ -19,8 +19,7 @@ window.PLACES = {
     match: "filled and hierarchical: the front tag at the bar's full level, the back tags stepping down as AppKit steps a symbol's layers (1.00, 0.50, 0.30), at the bar's own 13 pt",
     // AppKit's own levels for our symbol (hier-proof.swift) and the bar's full level in this capture
     levels: [1, 0.5, 0.3], barLevel: 0.9,
-    afterImage: { src: "real/hier-cutling.fill-13.png", size: [19, 18] },
-    variant: { label: "Variant: both back tags at the battery's one lighter level", levels: [1, 0.5, 0.5] },
+    afterImage: { src: "real/hier-cutling.fill-13.png", size: [17, 18] },
     barHeight: 24, pointSize: 13, weight: "Medium", itemGap: 17, zoom: 3,
     before: "sf:doc.on.clipboard@medium", after: "cutling.fill", mode: "hierarchical",
     left: ["sf:key.fill", "sf:shippingbox.fill", "sf:timer"],

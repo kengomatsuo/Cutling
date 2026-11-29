@@ -59,7 +59,7 @@ function template(name) {
     const m = (id, x) => `  <line id="${id}-margin-${w}-${s}" style="fill:none;stroke:#00AEEF;stroke-width:0.5;opacity:1.0;" x1="${x}" x2="${x}" y1="${f(y - CAP - 24.756)}" y2="${f(y + 24.121)}"/>`;
     guides.push(m("left", x0), m("right", f(x0 + v.advance)));
     symbols.push(`  <g id="${w}-${s}" transform="matrix(1 0 0 1 ${x0} ${y})">\n${v.layers.map((l) => `   <path class="${cls(l.layer)}" d="${l.d}"/>`).join("\n")}\n  </g>`);
-    spec[`${w}-${s}`] = { stroke: v.p.t, gap: v.p.gap, tag: { w: v.p.w, h: v.p.h, r: v.p.r, pinBelowTop: v.p.drop }, dot: v.p.dot, hole: v.p.hole, angles: v.p.angles, minCounter: v.p.minCounter,
+    spec[`${w}-${s}`] = { stroke: v.p.t, gap: v.p.gap, tag: { w: v.p.w, h: v.p.h, endRadius: v.p.r, pinBelowTop: v.p.drop }, dot: v.p.dot, hole: v.p.hole, angles: v.p.angles, minCounter: v.p.minCounter,
       badge: name.endsWith("badge.plus") ? v.p.badge : undefined, ink: [v.inkW, v.inkH], margin: v.p.margin, advance: v.advance, layers: v.layers.length };
   });
   const svg = `<?xml version="1.0" encoding="UTF-8"?>

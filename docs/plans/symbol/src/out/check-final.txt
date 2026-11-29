@@ -1,0 +1,18 @@
+templates: 4 symbols, 108 variants checked against spec.json
+ends, drawn: 788 straight pieces of outline, every one along a tag's side; no tag has a straight edge across its end
+edges, drawn: every layer inside its margins; the longest flat run of ink along the ink box is 11% of the box (limit 14%)
+pictures: 36 glyph names resolved
+pictures: 37 glyph calls in places.js, 0 with a size not from places.data.js
+pictures 01-symbol.png: 182 glyphs, 0 with ink on the edge of their box (most edge pixels with ink on any glyph: 0, limit 2)
+pictures 02-mac-menu-bar.png: 6 glyphs, 0 with ink on the edge of their box (most edge pixels with ink on any glyph: 0, limit 2)
+pictures 03-control-center-iphone.png: 4 glyphs, 0 with ink on the edge of their box (most edge pixels with ink on any glyph: 0, limit 2)
+pictures 04-share-sheet-iphone.png: 2 glyphs, 0 with ink on the edge of their box (most edge pixels with ink on any glyph: 0, limit 2)
+pictures 05-mac-welcome-window.png: 2 glyphs, 0 with ink on the edge of their box (most edge pixels with ink on any glyph: 0, limit 2)
+pictures: 196 glyphs in 6 pictures, none in a box that can cut it (clipping ancestor, see-through layer, tight viewport)
+actool macosx: compiled, 0 warnings, 0 errors
+actool iphoneos: compiled, 0 warnings, 0 errors
+AppKit edges: 1080 renders, 0 cut by the canvas; least clear margin 6.2 units
+AppKit layers: 4 symbols draw 1.00 / 0.50 / 0.30 by default and 1.00 in monochrome; cutling.fill keeps all three levels at 13, 14, 15 and 16 pt
+AppKit: 48 weight and scale renders match spec.json within 0.4 units (drawn at 400 pt); hierarchical and 13 pt renders written to src/out/sys
+all checks pass
+exit 0
