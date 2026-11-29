@@ -37,6 +37,10 @@ extension CutlingStore {
         group?.removeObject(forKey: ScreenFill.lastRunKey)
         group?.removeObject(forKey: ScreenFill.copiedKey)
         FillInShared.clear()
+        // `-SCREENFILL` runs Fill from Screenshot on the chat, as one press would, so the keyboard holds its values.
+        if ProcessInfo.processInfo.arguments.contains("-SCREENFILL"), let chat = PictureSeed.budi {
+            Task { @MainActor in _ = await ScreenFill.run(chat) }
+        }
     }
 }
 

@@ -175,6 +175,29 @@ final class PictureShareUITests: XCTestCase {
         shot("order-1-select")
     }
 
+    /// IC5: after one press on a chat, the keyboard's fill-in of Order shipped starts with the screen's values in its blanks.
+    @MainActor
+    func testKeyboardAfterOnePress() throws {
+        let app = XCUIApplication()
+        app.launchArguments += ["-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-PICTURES", "-SCREENFILL", "-hasCompletedSetup", "YES", "-hasSeenInteractiveTutorial", "YES"]
+        app.launch(); sleep(45); app.terminate()
+        addCutlingKeyboardInSettings()
+        app.launchArguments.removeAll { $0 == "-SCREENFILL" || $0 == "-PICTURES" }
+        app.launchArguments += ["-UITEST"]
+        app.launch()
+        _ = openKeyboardTestField(in: app)
+        switchToCutlingKeyboard(in: app, showing: "Order shipped")
+        var frame: CGRect?
+        for _ in 0..<10 { frame = cutlingKeys(in: app)?.first { $0.label.hasPrefix("Order shipped") }?.frame; if frame != nil { break }; usleep(500_000) }
+        XCTAssertNotNil(frame, "No Order shipped key")
+        screenPoint(frame?.midX ?? 0, frame?.midY ?? 0, in: app).tap()
+        sleep(2)
+        let keys = cutlingKeys(in: app)?.map(\.label) ?? []
+        print("KEYS after one press: \(keys)")
+        shot("kb-0-name")
+        XCTAssertTrue(keys.contains { $0.contains("Budi") }, "The screen's name is not offered: \(keys)")
+    }
+
     @MainActor
     func testSetupPage() throws {
         let app = launch()
