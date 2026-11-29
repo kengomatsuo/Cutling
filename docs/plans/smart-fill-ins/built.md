@@ -75,3 +75,15 @@ Fill from Copied Text), the lines "Filling from other windows is off", "Needs pe
 "Read from a screenshot of WhatsApp", "Setting up screenshot reading, about 2 minutes". A managed preference `BlockFillFromOtherWindows` keeps both
 switches off and disabled, and `docs/help/fill-from-other-windows.md` says how to check what is read. Recaptured: `built/v4-*.png` (offer, macOS card,
 Mail read, five line states, the App Store question and recording card, the warming line). The words are not yet in the other 75 languages.
+
+## Round 2 of the read-back (strings version 5)
+
+`user-tests/sf12-v4/*.md`: after Turn On nobody could find the switch; the screenshot path never said password fields are skipped; "the window you
+were typing in" and "one screenshot" read as two things; the setup line did not say where the 2 minutes go; the Never Read list was named and never shown.
+Changed: the source line (From Mail, Read from a screenshot of, Nothing found in, off) carries a **Settings…** link, and the picker's More menu has
+Fill from Other Windows… (Fill from a Screenshot of the Window… in the App Store build); each question's foot has a **Never Read…** link to the list and
+says what is skipped (direct, text: password fields; direct, screenshot: a window with a password field in focus, which the code now checks through
+Accessibility before capturing, plus the list; App Store: password managers and the list, because that build cannot see a field); the offer says Cutling
+"reads the words in the window you were typing in" and the screenshot card says it uses one screenshot of that window instead; the macOS card and the line say
+Apple's on-device text reader is getting ready, with nothing downloaded from Cutling (also in `docs/help`). Recaptured `built/v5-*.png`. The selected row in
+`v5-mail-light.png` shows darker than in earlier shots because the merged picker restyle changed the accent on the glass; not touched here.

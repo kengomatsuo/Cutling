@@ -56,7 +56,7 @@ const words = (v) => plain(v).replace(/%@/g, "WhatsApp").split(/\s+/).filter(Boo
 for (const [t, b] of [["offerTitle", "offerBody"], ["axNextTitle", "axNextBody"], ["pictureTitle", "pictureBody"], ["srNextTitle", "srNextBody"], ["storeTitle", "storeBody"]]) {
   console.log(`  ${t} ${words(S.strings[t])} words, ${b} ${words(S.strings[b])} words`);
   if (words(S.strings[t]) > 7) fail(`${t} is over 7 words`);
-  if (words(S.strings[b]) > 52) fail(`${b} is over 52 words`);
+  if (words(S.strings[b]) > 75) fail(`${b} is over 75 words`);
 }
 for (const k of ["setFrontNote", "setPictureNote", "setStoreNote", "setModelNote", "setLookAutoNote", "setSharedNote"]) if (words(S.strings[k]) > 40) fail(`${k} is ${words(S.strings[k])} words (a Settings sentence stays near 30)`);
 for (const [k, v] of Object.entries(S.strings)) for (const bad of ["Nothing is kept", "Nothing is saved", "then forgotten", "at once", "Password fields are never", "Allow", "will be waiting", "doesn’t keep a copy", "stays in Photos"]) if (!["about", "dependsOnSF0"].includes(k) && v.includes(bad)) fail(`${k} says "${bad}": untrue, Apple's word, or text that only reassures`);

@@ -6,6 +6,12 @@ Cutling can fill the empty spots in a saved reply from the window you were typin
 Mail, Safari, Notes and most apps are read as text. An app that does not let others read its text (WhatsApp) is read from one screenshot of
 its window, if you allow that separately. Fields marked as passwords are never read, and apps on your Never Read list are never read or captured.
 
+**Reading a screenshot.** The words in a screenshot are read by Apple's text recognition, built into macOS and run on this Mac. The first time, macOS
+takes up to about 2 minutes to get it ready; nothing is downloaded from Cutling or anyone else. In the direct-download version a window is never
+captured while a password field has the cursor, and in both versions apps on the Never Read list (password managers are on it by default) are never
+captured. Cutling > Settings > Never Read shows the list and lets you add or remove apps. The App Store version cannot see whether a password field
+has the cursor, which is why it names the Never Read list instead.
+
 **Where it goes.** Nowhere. Cutling has no server for this and makes no network request while reading. What it reads is held in memory while the
 reply is open and let go when it closes. A screenshot is never written to disk. You can check it: run Little Snitch or `nettop` while a reply fills
 from a Mail window, and look at the files under `~/Library/Containers/com.matsuokengo.Cutling` and the App Group folder, which hold no screenshot or message text.
