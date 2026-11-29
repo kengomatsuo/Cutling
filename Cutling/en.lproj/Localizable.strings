@@ -727,3 +727,13 @@
 "Fill from Other Windows…" = "Fill from Other Windows…";
 "Fill from a Screenshot of the Window…" = "Fill from a Screenshot of the Window…";
 "Cutling Settings…" = "Cutling Settings…";
+
+/* MARK: - Fill-In Suggestions page (iPhone) */
+"Fill-In Suggestions" = "Fill-In Suggestions";
+"Suggest Dates" = "Suggest Dates";
+"Look in Copied Text Automatically" = "Look in Copied Text Automatically";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "Off: only when you tap Look in Copied Text. Needs Full Access.";
+"Offer Shared Values in the Keyboard" = "Offer Shared Values in the Keyboard";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.";
+"Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "Runs on this iPhone. Nothing is sent to Apple or used to train a model.";
+"Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text.";

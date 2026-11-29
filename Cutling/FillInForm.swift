@@ -155,7 +155,7 @@ struct FillInForm: View {
         #if canImport(UIKit)
         for entry in FillInShared.read() ?? [] where entry.kind == kind { out[entry.value] = ("square.and.arrow.up", out.count) }
         #endif
-        if kind == .date {
+        if kind == .date, FillInShared.suggestDates {
             for row in FillInSuggestions.clockDates(now: FillInClock.now, locale: .autoupdatingCurrent, timeZone: .autoupdatingCurrent) where out[row.value] == nil {
                 out[row.value] = ("calendar", out.count)
             }

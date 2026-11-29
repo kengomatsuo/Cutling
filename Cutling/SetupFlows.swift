@@ -93,7 +93,7 @@ struct FullAccessSheet: View {
             subtitle: "Cutling types your text without it.",
             rows: [
                 AppleSheetRow(symbol: "photo.on.rectangle", title: "Images and Clipboard",
-                              detail: "Full Access lets the keyboard copy a saved image and add what you copied."),
+                              detail: "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text."),
                 AppleSheetRow(symbol: "lock.shield", title: "What You Type Stays Private",
                               detail: "Cutling has no account and collects nothing. What you type is never sent anywhere."),
                 AppleSheetRow(symbol: "exclamationmark.shield", title: "Apple's Warning",

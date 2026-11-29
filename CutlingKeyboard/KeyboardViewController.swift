@@ -684,7 +684,10 @@ class KeyboardViewController: UIInputViewController {
                 UIPasteboard.general.detectPatterns(for: patterns) { result in continuation.resume(returning: (try? result.get()) ?? []) }
             }
             let wantsName = session.fields.contains { $0.valueKind == .name }
-            if keyboardState.fill?.cutlingID == session.cutlingID, !matched.isEmpty || wantsName { keyboardState.look = .available }
+            if keyboardState.fill?.cutlingID == session.cutlingID, !matched.isEmpty || wantsName {
+                keyboardState.look = .available
+                if FillInShared.lookAuto { fillLook() }
+            }
         }
     }
 

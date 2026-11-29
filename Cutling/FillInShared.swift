@@ -30,6 +30,14 @@ enum FillInShared {
 
     static var enabled: Bool { UserDefaults(suiteName: group)?.bool(forKey: enabledKey) ?? false }
 
+    /// The other two Fill-In Suggestions switches of the iPhone page, in the App Group so the keyboard reads them on its next appearance.
+    static let suggestDatesKey = "suggestDates"
+    static let lookAutoKey = "lookInCopiedTextAutomatically"
+    /// Suggest Dates: on until turned off.
+    static var suggestDates: Bool { UserDefaults(suiteName: group)?.object(forKey: suggestDatesKey) as? Bool ?? true }
+    /// Look in Copied Text Automatically: off until turned on.
+    static var lookAuto: Bool { UserDefaults(suiteName: group)?.bool(forKey: lookAutoKey) ?? false }
+
     static func setEnabled(_ on: Bool) {
         UserDefaults(suiteName: group)?.set(on, forKey: enabledKey)
         if !on { clear() }

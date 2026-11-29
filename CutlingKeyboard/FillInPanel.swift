@@ -278,7 +278,7 @@ struct FillInKeys: View {
             return out
         }
         // A Date blank offers Today, Tomorrow and In a Week first, as the date each types.
-        let clock = field.valueKind == .date ? Self.clockDates(bundle: bundle) : []
+        let clock = field.valueKind == .date && FillInShared.suggestDates ? Self.clockDates(bundle: bundle) : []
         let kind = field.valueKind
         let fromCopied = looked.filter { $0.kind == kind }.map(\.value)
         let fromShared = shared.filter { $0.kind == kind }.map(\.value)
