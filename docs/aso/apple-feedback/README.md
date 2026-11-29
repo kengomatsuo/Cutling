@@ -10,7 +10,7 @@ Nothing has been filed.
 | 2 | Let a keyboard without Full Access hand over its own content | Users who keep Full Access off: today image and styled snippets do nothing for them | `02-deliver-without-full-access.md` |
 | 3 | Tell the keyboard what the field accepts | Hides image keys where they can't work; needed by 1 | `03-accepted-content-types.md` |
 | 4 | Insert formatted text and Genmoji | Formatted snippets (signatures, links, lists) keep their look | `04-attributed-text-and-genmoji.md` |
-| 5 | Open Cutling's app from the keyboard, without Full Access, and come back | The Unlock and Edit links do nothing without Full Access on iOS 26+ | `05-open-containing-app.md` |
+| 5 | Open Cutling's app from the keyboard, without Full Access, and come back | `open(_:)` fails without Full Access on iOS 26+ (a `Link` still opened the app on the iOS 27.2 simulator) | `05-open-containing-app.md` |
 | 6 | Show the keyboard in phone-number fields | Saved phone numbers where forms ask for them | `06-phone-pad-fields.md` |
 | 7 | Document and expose the keyboard memory limit | Keyboard stops vanishing mid-typing; fewer guessed caps | `07-memory-limit.md` |
 

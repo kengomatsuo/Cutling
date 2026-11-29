@@ -53,4 +53,4 @@ extension UITextDocumentProxy {
 - App Store Review Guideline 4.4.1 (keyboards must work without Full Access; must follow Sticker guidelines when they include images)
 - No FB number found for this request in public threads; please treat it as the high-level goal (Quinn's advice in https://developer.apple.com/forums/thread/826851 to describe the goal, not the mechanism).
 
-**Attach before sending:** a screen recording of Cutling's image key copying then pasting in Messages, and the same tap in Notes (GUESS: owner records on device).
+**Attach before sending:** `clip-01-image-copy-paste.mp4` (about 28 s, iOS 27.2 simulator, Messages): the keyboard's image key is tapped, "Copied" shows, the field is long-pressed, Paste is chosen and the image appears. No paste prompt appeared in Messages on the simulator, so step 4 stays a GUESS for other hosts. The same tap in Notes is not filmed.

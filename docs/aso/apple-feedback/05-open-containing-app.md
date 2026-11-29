@@ -15,9 +15,11 @@
 - Since iOS 26 that call fails without Full Access (`NSOSStatusErrorDomain` -54 from `_LSIsRequestAllowed`; same thread). DTS believes the change is intentional and asks for feedback where requiring Full Access "doesn't make sense".
 - After the app opens, there is no way back except the small system back button at top left (same thread); FB22247647 tracks host identification, and DTS suggests filing the round trip as a goal (https://developer.apple.com/forums/thread/826851).
 
-**Our case.** Cutling's keyboard has two links into its app: one to add or edit snippets, and one to the purchase screen when a free user reaches the limit (a keyboard cannot make In-App Purchases; open-access keyboards only take part "through the containing app"). For users without Full Access on iOS 26 and later, both links do nothing, so a user who wants to pay us has no path from the keyboard (GUESS that SwiftUI `Link` in an extension hits the same check; we see the documented failure for `open(_:)`).
+**Our case.** Cutling's keyboard has two links into its app: one to add or edit snippets, and one to the purchase screen when a free user reaches the limit (a keyboard cannot make In-App Purchases; open-access keyboards only take part "through the containing app"). We tested a SwiftUI `Link` in the keyboard with Full Access off on the iOS 27.2 simulator: it opened our app (see the clip). So the failure the forum thread reports for `open(_:)` through the responder chain did not show for `Link` in that test (not tried on a device or on iOS 26). The request stands: `Link` from a keyboard is itself undocumented for extensions, and there is no supported way back.
 
-**Cost.** Lost purchases, confusing dead buttons, and every keyboard relying on undocumented behaviour that has already changed once.
+**Cost.** Every keyboard relies on undocumented behaviour that has already changed once (the `open(_:)` failure), and on a device without Full Access a user who wants to pay may meet it.
+
+**Attach before sending:** `clip-05-open-app.mp4` (about 10 s, iOS 27.2 simulator, Messages, Allow Full Access off): the open arrow on the keyboard's top bar is tapped and Cutling opens on its grid, with only the small "Messages" back link at top left to return.
 
 **Proposed API (one possible shape).**
 

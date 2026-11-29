@@ -30,6 +30,8 @@ extension UIInputViewController {
 
 Writing cannot leak what the user typed or copied, so it fits the no-Full-Access promise. A system "Copied" banner would make it visible to the user (GUESS that Apple would want one).
 
+**Attach before sending:** `clip-02-no-full-access.mp4` (about 26 s, iOS 27.2 simulator, Messages, Allow Full Access off): the same image key is tapped, "Full Access Required" shows, and nothing is inserted; a long-press on the field offers only AutoFill, no Paste.
+
 **Related.**
 - https://developer.apple.com/documentation/uikit/configuring-open-access-for-a-custom-keyboard
 - https://developer.apple.com/library/archive/documentation/General/Conceptual/ExtensibilityPG/CustomKeyboard.html (open access list includes "Ability to use the UIPasteboard class")
