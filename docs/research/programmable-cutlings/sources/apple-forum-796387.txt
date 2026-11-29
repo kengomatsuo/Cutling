@@ -1,0 +1,1 @@
+Fetched 2026-11-29 via Chrome. https://developer.apple.com/forums/thread/796387 (Aug 2025). Apple DTS (Quinn): NSUserAppleScriptTask runs the script out of process, so the app's entitlements do not affect it; no reason to sign with com.apple.security.automation.apple-events or scripting-targets for that route; see "Implementing Script Attachment in a Sandboxed App".

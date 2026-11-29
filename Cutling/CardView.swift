@@ -178,7 +178,7 @@ struct CardView: View {
             .animation(reduceMotion ? .easeOut(duration: 0.15) : .spring(), value: isCopied)
             .accessibilityIdentifier("cutlingCard")
             .accessibilityElement(children: .combine)
-            .accessibilityLabel(item.name)
+            .accessibilityLabel(item.shownName)
             .accessibilityValue(item.kind == .text ? item.writtenText : String(localized: "Image"))
             .accessibilityHint(isSelecting ? String(localized: "Double tap to toggle selection") : String(localized: "Double tap to copy, long press for options"))
             .accessibilityAddTraits(isSelecting && isSelected ? .isSelected : [])
@@ -240,7 +240,7 @@ struct CardView: View {
                 Spacer()
                 topRightButton
             }
-            Text(item.name)
+            Text(item.shownName)
                 .font(.headline)
                 .lineLimit(1)
             TextPreviewView(text: item.value, format: item.textFormat, style: .subheadline, secondary: true, maxLines: 3, hidesCursor: true)
@@ -287,7 +287,7 @@ struct CardView: View {
                     }
                     Spacer()
                     HStack {
-                        Text(item.name)
+                        Text(item.shownName)
                             .font(.headline)
                             .foregroundStyle(.white)
                             .shadow(color: .black.opacity(0.5), radius: 4, y: 2)
@@ -385,7 +385,7 @@ struct CardPreviewContent: View {
                     Image(systemName: item.icon)
                         .font(.title2)
                         .foregroundStyle(item.tintColor)
-                    Text(item.name)
+                    Text(item.shownName)
                         .font(.headline)
                     Spacer()
                 }
@@ -402,7 +402,7 @@ struct CardPreviewContent: View {
                 HStack {
                     Image(systemName: item.icon)
                         .foregroundStyle(item.tintColor)
-                    Text(item.name)
+                    Text(item.shownName)
                         .font(.headline)
                     Spacer()
                 }
@@ -411,7 +411,7 @@ struct CardPreviewContent: View {
 
                 if let filename = item.imageFilename,
                    let data = store.loadImageData(named: filename),
-                   let img = loadPlatformImage(from: data) {
+                   let img = loadDisplayImage(from: data) {
                     Image(platformImage: img)
                         .resizable()
                         .scaledToFit()
@@ -443,7 +443,7 @@ struct CutlingInfoView: View {
         NavigationStack {
             Form {
                 Section("General") {
-                    LabeledContent("Name", value: item.name)
+                    LabeledContent("Name", value: item.shownName)
                     LabeledContent("Kind", value: item.kind == .text ? String(localized: "Text") : String(localized: "Image"))
                     if item.color != nil {
                         LabeledContent("Color") {

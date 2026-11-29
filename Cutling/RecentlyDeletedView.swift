@@ -302,7 +302,7 @@ struct RecentlyDeletedView: View {
                 Spacer()
                 daysLabel(item)
             }
-            Text(cutling.name)
+            Text(cutling.shownName)
                 .font(.headline)
                 .lineLimit(1)
             TextPreviewView(text: cutling.value, format: cutling.textFormat, style: .subheadline, secondary: true, maxLines: 3, hidesCursor: true)
@@ -332,7 +332,7 @@ struct RecentlyDeletedView: View {
                             .shadow(radius: 2)
                     }
                     Spacer()
-                    Text(cutling.name)
+                    Text(cutling.shownName)
                         .font(.headline)
                         .foregroundStyle(.white)
                         .shadow(color: .black.opacity(0.5), radius: 4, y: 2)
@@ -364,7 +364,7 @@ struct RecentlyDeletedView: View {
                     Image(systemName: cutling.icon)
                         .font(.title2)
                         .foregroundStyle(cutling.tintColor)
-                    Text(cutling.name)
+                    Text(cutling.shownName)
                         .font(.headline)
                     Spacer()
                 }
@@ -381,7 +381,7 @@ struct RecentlyDeletedView: View {
                 HStack {
                     Image(systemName: cutling.icon)
                         .foregroundStyle(cutling.tintColor)
-                    Text(cutling.name)
+                    Text(cutling.shownName)
                         .font(.headline)
                     Spacer()
                 }
@@ -390,7 +390,7 @@ struct RecentlyDeletedView: View {
 
                 if let filename = cutling.imageFilename,
                    let data = store.loadImageData(named: filename),
-                   let img = loadPlatformImage(from: data) {
+                   let img = loadDisplayImage(from: data) {
                     Image(platformImage: img)
                         .resizable()
                         .scaledToFit()

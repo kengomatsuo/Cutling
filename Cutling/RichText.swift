@@ -649,14 +649,20 @@ extension Cutling {
 
     /// The start of `value` a preview draws, never cut inside a fill-in's token.
     static func previewSource(_ value: String) -> String {
-        guard value.count > previewLength else { return value }
+        guard value.count > previewLength else { return value.droppingControlCharacters.limitingCombiningMarks() }
         var head = String(value.prefix(previewLength))
         let open = "{\u{2060}"
         if let start = head.range(of: open, options: .backwards), head[start.upperBound...].firstIndex(of: "}") == nil {
             head = String(head[..<start.lowerBound])
+        } else if head.hasSuffix("{") {
+            // A cut between a fill-in's brace and its marker leaves the brace alone.
+            head.removeLast()
         }
-        return head
+        return head.droppingControlCharacters.limitingCombiningMarks()
     }
+
+    /// The name as a read-only line draws it: one line, its stacks of combining marks cut (DisplayText.swift).
+    var shownName: String { name.droppingControlCharacters.onOneLine.limitingCombiningMarks() }
 
     func displayText(pillSize: CGFloat) -> Text {
         guard textFormat != .code else { return Text(Self.previewSource(value)).monospaced() }

@@ -269,7 +269,7 @@ struct ShareView: View {
 
             case .image(let data):
                 Section("Image") {
-                    if let uiImage = UIImage(data: data) {
+                    if let uiImage = loadDisplayImage(from: data) {
                         Image(uiImage: uiImage)
                             .resizable()
                             .scaledToFit()
@@ -851,7 +851,7 @@ private struct SharedItemDetailView: View {
 
             case .image(let data):
                 Section("Image") {
-                    if let uiImage = UIImage(data: data) {
+                    if let uiImage = loadDisplayImage(from: data) {
                         Image(uiImage: uiImage)
                             .resizable()
                             .scaledToFit()
@@ -889,7 +889,7 @@ private struct SharedItemRow: View {
             thumbnail
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(item.name.isEmpty ? String(localized: "Untitled") : item.name)
+                Text(item.name.isEmpty ? String(localized: "Untitled") : item.name.onOneLine.limitingCombiningMarks())
                     .foregroundStyle(item.name.isEmpty ? .secondary : .primary)
 
                 switch item.content {
@@ -914,7 +914,7 @@ private struct SharedItemRow: View {
     private var thumbnail: some View {
         switch item.content {
         case .image(let data):
-            if let uiImage = UIImage(data: data) {
+            if let uiImage = loadDisplayImage(from: data, maxPixels: 300) {
                 Image(uiImage: uiImage)
                     .resizable()
                     .scaledToFill()

@@ -246,7 +246,7 @@ private struct DeletedRow: View {
 
     private var texts: some View {
         VStack(alignment: .leading, spacing: Style.Row.lineGap) {
-            Text(verbatim: deleted.cutling.name)
+            Text(verbatim: deleted.cutling.shownName)
                 .font(.system(size: Style.Row.title, weight: .medium)).lineLimit(1).frame(height: 16, alignment: .leading)
             HStack(spacing: 4) {
                 if isSelected { daysText.fixedSize() }

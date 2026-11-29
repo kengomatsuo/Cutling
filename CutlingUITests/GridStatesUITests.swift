@@ -279,6 +279,38 @@ final class GridStatesUITests: XCTestCase {
         XCTAssertTrue(app.buttons["More options"].firstMatch.exists, "Select mode did not end")
     }
 
+    /// The stress seed (docs/stress-test.md): hostile names and pictures in the grid, a card dragged three places, and a
+    /// two-finger slide across cards.
+    @MainActor func testStressDragAndSelect() throws {
+        let app = XCUIApplication()
+        app.launchArguments += ["-STRESS_TEST", "-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-hasCompletedSetup", "YES", "-hasSeenInteractiveTutorial", "YES"]
+        app.launch()
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'cutlingCard'")).firstMatch.waitForExistence(timeout: 120), "No cards")
+        sleep(3)
+        shot("stress_rest")
+        frames("stress_rest", in: app)
+        let before = cards(app).map(\.label)
+        let from = cards(app)[0].coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        let to = cards(app)[3].coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        from.press(forDuration: 0.6, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 1.0)
+        sleep(2)
+        shot("stress_dragged")
+        let after = cards(app).map(\.label)
+        print("STRESS drag before \(before.prefix(5)) after \(after.prefix(5))")
+        XCTAssertNotEqual(before, after, "The drag moved nothing")
+        app.buttons["More options"].firstMatch.tap()
+        app.buttons["Select Cutlings"].firstMatch.tap()
+        sleep(1)
+        let all = cards(app)
+        let a = all[0].frame, b = all[min(5, all.count - 1)].frame
+        TwoFingerSlide.slide(from: CGPoint(x: a.midX, y: a.midY - 20), to: CGPoint(x: b.midX, y: b.midY - 20))
+        sleep(1)
+        let selected = cards(app).enumerated().filter { $0.element.isSelected }.map(\.offset)
+        print("STRESS slide selected \(selected)")
+        shot("stress_slide")
+        XCTAssertGreaterThanOrEqual(selected.count, 3)
+    }
+
     @MainActor func testStatesLight() throws { walk(dark: false) }
     @MainActor func testStatesDark() throws { walk(dark: true) }
 }

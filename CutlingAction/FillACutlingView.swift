@@ -182,8 +182,9 @@ struct FillACutlingView: View {
 
     private static func image(from provider: NSItemProvider) async -> UIImage? {
         guard let item = try? await provider.loadItem(forTypeIdentifier: UTType.image.identifier) else { return nil }
-        if let url = item as? URL, let data = try? Data(contentsOf: url) { return UIImage(data: data) }
-        if let data = item as? Data { return UIImage(data: data) }
+        // Cut down while decoding: a screenshot 30,000 points tall would be 140 MB decoded, over an extension's memory.
+        if let url = item as? URL, let data = try? Data(contentsOf: url, options: .alwaysMapped) { return loadDisplayImage(from: data, maxPixels: 2_000) }
+        if let data = item as? Data { return loadDisplayImage(from: data, maxPixels: 2_000) }
         return item as? UIImage
     }
 
