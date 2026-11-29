@@ -27,6 +27,48 @@ enum HistoryKind: Equatable {
     }
 }
 
+/// The selected row's ink as numbers, so scripts/mac-picker-logic-tests can check every string on it against 4.5:1.
+/// White text on Cutling's deep green #007350 (the asset's Increase Contrast accent) is 5.89:1; on the bright #17BB8A it is 2.47:1.
+enum PickerSelectionInk {
+    typealias RGB = (r: Double, g: Double, b: Double)
+    static let fill: RGB = (0, 115, 80)
+    /// White, at these alphas, over `fill`: the title, the second line (the system's own secondary on a selection is about 0.7
+    /// and reads 3.8:1 here), the Copy / Paste label and its key glyph.
+    static let titleAlpha = 1.0, secondaryAlpha = 0.9, labelAlpha = 1.0
+    /// The key badge: black over `fill`, with a white glyph on it.
+    static let badgeBlackAlpha = 0.2
+
+    static func over(_ ink: RGB, alpha: Double, _ background: RGB) -> RGB {
+        (ink.r * alpha + background.r * (1 - alpha), ink.g * alpha + background.g * (1 - alpha), ink.b * alpha + background.b * (1 - alpha))
+    }
+
+    static func luminance(_ c: RGB) -> Double {
+        func channel(_ v: Double) -> Double { let x = v / 255; return x <= 0.03928 ? x / 12.92 : pow((x + 0.055) / 1.055, 2.4) }
+        return 0.2126 * channel(c.r) + 0.7152 * channel(c.g) + 0.0722 * channel(c.b)
+    }
+
+    static func contrast(_ a: RGB, _ b: RGB) -> Double {
+        let (hi, lo) = (max(luminance(a), luminance(b)), min(luminance(a), luminance(b)))
+        return (hi + 0.05) / (lo + 0.05)
+    }
+
+    /// Every string drawn on the selected row, with its contrast against what it sits on.
+    static var strings: [(name: String, ratio: Double)] {
+        let white: RGB = (255, 255, 255), black: RGB = (0, 0, 0)
+        let badge = over(black, alpha: badgeBlackAlpha, fill)
+        return [
+            ("title", contrast(over(white, alpha: titleAlpha, fill), fill)),
+            ("second line", contrast(over(white, alpha: secondaryAlpha, fill), fill)),
+            ("pin", contrast(over(white, alpha: secondaryAlpha, fill), fill)),
+            ("Copy / Paste / Copied label", contrast(over(white, alpha: labelAlpha, fill), fill)),
+            ("key glyph on its badge", contrast(over(white, alpha: labelAlpha, badge), badge)),
+            ("history tile glyph on its tile", contrast(over(white, alpha: labelAlpha, badge), badge)),
+            ("fill-in chosen option", contrast(over(white, alpha: titleAlpha, fill), fill)),
+            ("fill-in chosen mark", contrast(over(white, alpha: secondaryAlpha, fill), fill)),
+        ]
+    }
+}
+
 enum MacPickerLogic {
     /// A value on one line: each line break, with the spaces around it, becomes one space.
     static func oneLine(_ text: String) -> String {

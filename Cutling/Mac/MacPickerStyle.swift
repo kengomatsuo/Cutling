@@ -86,6 +86,23 @@ enum MacPickerStyle {
         }
     }
 
+    /// The selected row, as Apple's apps draw one: the person's accent (`selectedContentBackgroundColor`, AppKit's "background for
+    /// selected content in a key window") with white text. Under the Multicolor setting the system would apply Cutling's own accent
+    /// (#17BB8A, 2.47:1 against white), so there the selection is Cutling's deep green #007350 (5.89:1), the asset's Increase Contrast accent.
+    enum Selection {
+        /// "AppleAccentColor" is absent from the global defaults exactly when the accent is Multicolor.
+        static var isMulticolor: Bool { UserDefaults.standard.object(forKey: "AppleAccentColor") == nil }
+        static var fill: Color { isMulticolor ? deepGreen : Color(nsColor: .selectedContentBackgroundColor) }
+        static let deepGreen = Color(red: PickerSelectionInk.fill.r / 255, green: PickerSelectionInk.fill.g / 255, blue: PickerSelectionInk.fill.b / 255)
+        /// Second line, pin and chosen mark on the selection (see `PickerSelectionInk`).
+        static let secondaryInk = Color.white.opacity(PickerSelectionInk.secondaryAlpha)
+        static let badge = Color.black.opacity(PickerSelectionInk.badgeBlackAlpha)
+        /// The row's background in the list: inset 8 pt from its sides, 12 pt corners.
+        static var background: some View {
+            RoundedRectangle(cornerRadius: Row.radius, style: .continuous).fill(fill).padding(.horizontal, List.insetX)
+        }
+    }
+
     /// Tile colours whose symbol is drawn dark (`colors.darkGlyphOn`).
     static let darkGlyphColors: Set<String> = ["yellow", "mint", "cyan"]
 }

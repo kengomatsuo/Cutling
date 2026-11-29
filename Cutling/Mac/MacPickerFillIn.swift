@@ -216,15 +216,15 @@ struct MacPickerFillInBody: View {
                         HStack(spacing: Style.Row.gap) {
                             Image(systemName: chosen ? "checkmark" : (options.contains(value) ? "circle" : "clock.arrow.circlepath"))
                                 .font(.system(size: Style.Choice.glyph, weight: chosen ? .semibold : .regular))
-                                .foregroundStyle(chosen ? Style.Palette.onAccentSecondary : Style.Palette.tertiary)
+                                .foregroundStyle(chosen ? Style.Selection.secondaryInk : Style.Palette.tertiary)
                             Text(verbatim: value).lineLimit(1)
                             Spacer(minLength: 0)
                         }
                         .font(.system(size: Style.Choice.font, weight: chosen ? .medium : .regular))
-                        .foregroundStyle(chosen ? Style.Palette.onAccent : Style.Palette.label)
+                        .foregroundStyle(chosen ? Color.white : Style.Palette.label)
                         .padding(.horizontal, Style.Choice.padX)
                         .frame(height: Style.Choice.h)
-                        .background(chosen ? Style.Palette.accent : .clear, in: RoundedRectangle(cornerRadius: Style.Choice.radius, style: .continuous))
+                        .background(chosen ? Style.Selection.fill : .clear, in: RoundedRectangle(cornerRadius: Style.Choice.radius, style: .continuous))
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
