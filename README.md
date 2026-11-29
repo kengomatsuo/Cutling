@@ -23,6 +23,9 @@
 Cutling is a native iOS and macOS clipboard manager that puts your most-used text and images one tap away. Save snippets and access them instantly from any app via a custom keyboard extension — no accounts, no tracking, just your stuff.
 
 [![Download on the App Store](https://img.shields.io/badge/Download-App%20Store-blue?style=for-the-badge&logo=apple)](https://apps.apple.com/app/apple-store/id6759476314?pt=127609326&ct=github-readme&mt=8)
+[![Free Mac download](https://img.shields.io/badge/Mac-Free%20download-green?style=for-the-badge&logo=apple)](https://cutling.matsuokengo.com/download/)
+
+The Mac app is free as a notarized direct download, and it syncs with the iPhone and iPad keyboard through iCloud.
 
 ![Cutling demo](assets/demo.gif)
 
@@ -58,7 +61,7 @@ Cutling is built with privacy at its core:
 - **No crash reports**
 - **No third-party SDKs**
 - **Local storage** with optional iCloud sync
-- **One-time purchase** — no subscriptions, no in-app purchases
+- **No subscription** — paid once
 
 Your cutlings stay on your device — or in your personal iCloud account if you choose to enable sync. The developer cannot access your data, period.
 
@@ -79,11 +82,15 @@ Your cutlings stay on your device — or in your personal iCloud account if you 
 
 Download Cutling from the [App Store](https://apps.apple.com/app/apple-store/id6759476314?pt=127609326&ct=github-readme&mt=8).
 
+### Mac, free
+
+Download the notarized Mac app from [cutling.matsuokengo.com/download](https://cutling.matsuokengo.com/download/) or the [latest GitHub release](https://github.com/kengomatsuo/Cutling/releases/latest).
+
 ### Building from Source
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/yourusername/Cutling.git
+   git clone https://github.com/kengomatsuo/Cutling.git
    cd Cutling
    ```
 
@@ -208,13 +215,9 @@ Cutling uses an App Group (`group.com.matsuokengo.Cutling`) to share data betwee
 
 ## License
 
-**All Rights Reserved.**
-
 Copyright (c) 2026 Kenneth Johannes Fang.
 
-Cutling is a commercial app available on the App Store. This source code is provided for **transparency only** — **no license is granted** to copy, modify, distribute, or create derivative works.
-
-See the [LICENSE](LICENSE) file for full terms.
+Cutling is free software under the [GNU General Public License v3.0](LICENSE).
 
 ---
 
