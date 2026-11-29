@@ -35,9 +35,11 @@ struct FillACutlingView: View {
     }
 
     private var rows: [Row] {
+        // A cutling shows when a found value fits one of its blanks, filled or only offered (a screenshot's values are never filled).
         cutlings.compactMap { cutling in
             let values = FillInFinder.fill(cutling.fillInFields, with: found)
-            return values.isEmpty ? nil : Row(cutling: cutling, values: values)
+            let kinds = Set(cutling.fillInFields.compactMap(\.valueKind))
+            return values.isEmpty && !found.contains(where: { kinds.contains($0.kind) }) ? nil : Row(cutling: cutling, values: values)
         }
         .sorted { $0.values.count > $1.values.count }
     }
@@ -68,7 +70,7 @@ struct FillACutlingView: View {
                 }
             }
             .sheet(item: $opened) { cutling in
-                FillInForm(cutling: cutling, actionTitle: "Copy", initialValues: FillInFinder.fill(cutling.fillInFields, with: found),
+                FillInForm(cutling: cutling, actionTitle: "Copy", initialValues: FillInFinder.fill(cutling.fillInFields, with: found), offered: found,
                            onDone: { values in copy(cutling, values) }, onCancel: { opened = nil })
             }
         }
