@@ -311,6 +311,20 @@ final class GridStatesUITests: XCTestCase {
         XCTAssertGreaterThanOrEqual(selected.count, 3)
     }
 
+    /// A search typed over the seeded grid, then cleared.
+    @MainActor func testSearchTyping() throws {
+        let app = launch()
+        let field = app.searchFields.firstMatch
+        field.tap()
+        field.typeText("e")
+        sleep(1)
+        shot("search_e")
+        print("SEARCH cards \(cards(app).count)")
+        field.typeText("zzzzzz")
+        sleep(1)
+        shot("search_none")
+    }
+
     @MainActor func testStatesLight() throws { walk(dark: false) }
     @MainActor func testStatesDark() throws { walk(dark: true) }
 }
