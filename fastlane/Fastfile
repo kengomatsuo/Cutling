@@ -300,7 +300,9 @@ platform :ios do
 
   desc "Upload framed screenshots only to App Store Connect"
   lane :upload_screenshots do
-    tmp = prepare_store_frames_dir(%w[iphone ipad duo])
+    # FRAME_LOCALES="hu it" uploads only those languages, so a reshoot of a few re-sends no other set.
+    only = ENV["FRAME_LOCALES"]&.split
+    tmp = prepare_store_frames_dir(%w[iphone ipad duo], locales: only)
     deliver(
       api_key: asc_api_key,
       precheck_include_in_app_purchases: false,
