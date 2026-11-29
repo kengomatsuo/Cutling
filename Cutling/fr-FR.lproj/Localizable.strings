@@ -748,3 +748,8 @@
 "Pinned" = "Épinglés";
 "Show Pinned" = "Afficher les épinglés";
 "Hide Pinned" = "Masquer les épinglés";
+
+/* Mac picker (ASG271): the More button, the armed Clear History, Settings in the More menu. */
+"More" = "Plus";
+"Clear History?" = "Vider l'historique ?";
+"Settings…" = "Réglages…";

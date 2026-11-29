@@ -748,3 +748,8 @@
 "Pinned" = "Angeheftet";
 "Show Pinned" = "Angeheftete zeigen";
 "Hide Pinned" = "Angeheftete ausblenden";
+
+/* Mac picker (ASG271): the More button, the armed Clear History, Settings in the More menu. */
+"More" = "Mehr";
+"Clear History?" = "Verlauf löschen?";
+"Settings…" = "Einstellungen…";

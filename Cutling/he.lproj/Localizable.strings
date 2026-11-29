@@ -748,3 +748,8 @@
 "Pinned" = "מוצמדים";
 "Show Pinned" = "הצגת המוצמדים";
 "Hide Pinned" = "הסתרת המוצמדים";
+
+/* Mac picker (ASG271): the More button, the armed Clear History, Settings in the More menu. */
+"More" = "עוד";
+"Clear History?" = "נקה את ההיסטוריה?";
+"Settings…" = "הגדרות…";

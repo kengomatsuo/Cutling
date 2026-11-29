@@ -759,3 +759,8 @@
 "Pinned" = "Fastgjorte";
 "Show Pinned" = "Vis fastgjorte";
 "Hide Pinned" = "Skjul fastgjorte";
+
+/* Mac picker (ASG271): the More button, the armed Clear History, Settings in the More menu. */
+"More" = "Mere";
+"Clear History?" = "Ryd historik?";
+"Settings…" = "Indstillinger…";

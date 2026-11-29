@@ -748,3 +748,8 @@
 "Pinned" = "已釘選";
 "Show Pinned" = "顯示已釘選項目";
 "Hide Pinned" = "隱藏已釘選項目";
+
+/* Mac picker (ASG271): the More button, the armed Clear History, Settings in the More menu. */
+"More" = "更多";
+"Clear History?" = "清除剪貼板歷史？";
+"Settings…" = "設定…";

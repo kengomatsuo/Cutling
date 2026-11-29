@@ -748,3 +748,8 @@
 "Pinned" = "Připnuté";
 "Show Pinned" = "Zobrazit připnuté";
 "Hide Pinned" = "Skrýt připnuté";
+
+/* Mac picker (ASG271): the More button, the armed Clear History, Settings in the More menu. */
+"More" = "Více";
+"Clear History?" = "Vymazat historii?";
+"Settings…" = "Nastavení…";

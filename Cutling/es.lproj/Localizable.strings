@@ -748,3 +748,8 @@
 "Pinned" = "Fijados";
 "Show Pinned" = "Mostrar fijados";
 "Hide Pinned" = "Ocultar fijados";
+
+/* Mac picker (ASG271): the More button, the armed Clear History, Settings in the More menu. */
+"More" = "Más";
+"Clear History?" = "¿Vaciar historial?";
+"Settings…" = "Ajustes…";

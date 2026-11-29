@@ -759,3 +759,8 @@
 "Pinned" = "Zilizobandikwa";
 "Show Pinned" = "Onyesha zilizobandikwa";
 "Hide Pinned" = "Ficha zilizobandikwa";
+
+/* Mac picker (ASG271): the More button, the armed Clear History, Settings in the More menu. */
+"More" = "Zaidi";
+"Clear History?" = "Futa historia?";
+"Settings…" = "Mipangilio…";

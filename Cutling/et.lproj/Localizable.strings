@@ -748,3 +748,8 @@
 "Pinned" = "Kinnitatud";
 "Show Pinned" = "Näita kinnitatuid";
 "Hide Pinned" = "Peida kinnitatud";
+
+/* Mac picker (ASG271): the More button, the armed Clear History, Settings in the More menu. */
+"More" = "Rohkem";
+"Clear History?" = "Tühjenda ajalugu?";
+"Settings…" = "Sätted…";

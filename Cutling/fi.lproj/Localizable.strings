@@ -759,3 +759,8 @@
 "Pinned" = "Kiinnitetyt";
 "Show Pinned" = "Näytä kiinnitetyt";
 "Hide Pinned" = "Piilota kiinnitetyt";
+
+/* Mac picker (ASG271): the More button, the armed Clear History, Settings in the More menu. */
+"More" = "Lisää";
+"Clear History?" = "Tyhjennä historia?";
+"Settings…" = "Asetukset…";

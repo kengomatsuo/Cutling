@@ -748,3 +748,8 @@
 "Pinned" = "Kitűzöttek";
 "Show Pinned" = "Kitűzöttek megjelenítése";
 "Hide Pinned" = "Kitűzöttek elrejtése";
+
+/* Mac picker (ASG271): the More button, the armed Clear History, Settings in the More menu. */
+"More" = "Továbbiak";
+"Clear History?" = "Előzmények törlése?";
+"Settings…" = "Beállítások…";

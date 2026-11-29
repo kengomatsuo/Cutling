@@ -759,3 +759,8 @@
 "Pinned" = "Fästa";
 "Show Pinned" = "Visa fästa";
 "Hide Pinned" = "Dölj fästa";
+
+/* Mac picker (ASG271): the More button, the armed Clear History, Settings in the More menu. */
+"More" = "Mer";
+"Clear History?" = "Rensa historiken?";
+"Settings…" = "Inställningar…";

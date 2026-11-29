@@ -759,3 +759,8 @@
 "Pinned" = "Naka-pin";
 "Show Pinned" = "Ipakita ang mga naka-pin";
 "Hide Pinned" = "Itago ang mga naka-pin";
+
+/* Mac picker (ASG271): the More button, the armed Clear History, Settings in the More menu. */
+"More" = "Higit pa";
+"Clear History?" = "Linisin ang kasaysayan?";
+"Settings…" = "Mga setting…";

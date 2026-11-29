@@ -288,7 +288,9 @@ class CutlingStore: ObservableObject {
         // Use App Group container if available, otherwise fall back to Documents
         let root: URL
         if snapshotDefaults != nil {
-            root = FileManager.default.temporaryDirectory.appendingPathComponent("CutlingSnapshot", isDirectory: true)
+            // `-SNAPSHOT_STORE <name>` keeps a run's throwaway store apart from another capture run's on the same Mac.
+            let suffix = UserDefaults.standard.string(forKey: "SNAPSHOT_STORE") ?? ""
+            root = FileManager.default.temporaryDirectory.appendingPathComponent("CutlingSnapshot" + suffix, isDirectory: true)
         } else if let containerURL = FileManager.default.containerURL(
             forSecurityApplicationGroupIdentifier: appGroupID
         ) {

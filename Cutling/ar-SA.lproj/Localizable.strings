@@ -748,3 +748,8 @@
 "Pinned" = "المثبّتة";
 "Show Pinned" = "إظهار المثبّتة";
 "Hide Pinned" = "إخفاء المثبّتة";
+
+/* Mac picker (ASG271): the More button, the armed Clear History, Settings in the More menu. */
+"More" = "المزيد";
+"Clear History?" = "مسح سجل الحافظة؟";
+"Settings…" = "الإعدادات…";

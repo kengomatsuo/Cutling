@@ -25,7 +25,7 @@ final class CutlingPickerPanel: NSPanel {
         // hide. The previous `.titled + .fullSizeContentView` combination
         // still reserved a 28pt invisible band at the top.
         super.init(
-            contentRect: NSRect(x: 0, y: 0, width: 360, height: 320),
+            contentRect: NSRect(x: 0, y: 0, width: MacPickerStyle.Panel.w, height: MacPickerStyle.Panel.h),
             styleMask: [.nonactivatingPanel, .borderless, .fullSizeContentView],
             backing: .buffered,
             defer: false
@@ -63,6 +63,7 @@ final class CutlingPickerController {
     static let shared = CutlingPickerController()
 
     private var panel: CutlingPickerPanel?
+    let model = MacPickerModel(surface: .pickerPanel)
     private var clickMonitor: Any?
     private(set) var previousFrontmostBundleID: String?
 
@@ -89,7 +90,10 @@ final class CutlingPickerController {
             object: nil,
             queue: .main
         ) { [weak self] _ in
-            Task { @MainActor [weak self] in self?.removeClickOutsideMonitor() }
+            Task { @MainActor [weak self] in
+                self?.removeClickOutsideMonitor()
+                self?.model.closed()
+            }
         }
     }
 
@@ -148,6 +152,7 @@ final class CutlingPickerController {
         previousFrontmostBundleID = NSWorkspace.shared.frontmostApplication?.bundleIdentifier
         let panel = panel ?? makePanel()
         self.panel = panel
+        model.opened()
         positionNearCursor(panel)
         NSApp.activate(ignoringOtherApps: true)
         panel.makeKeyAndOrderFront(nil)
@@ -167,6 +172,21 @@ final class CutlingPickerController {
         panel.orderBack(nil)
     }
 
+    private var standIn: NSWindow?
+
+    /// `-SNAPSHOT_SCREEN popover`: the menu bar popover's picker in a plain window, shown without activating the app.
+    func showPopoverStandIn() {
+        let model = MacPickerModel(surface: .popover)
+        let host = NSHostingView(rootView: MacPickerView(model: model).environmentObject(CutlingStore.shared).environment(\.macWindowSurface, .popover))
+        let size = NSSize(width: MacPickerStyle.Panel.w, height: MacPickerStyle.Panel.h)
+        let window = NSWindow(contentRect: NSRect(origin: .zero, size: size), styleMask: [.borderless], backing: .buffered, defer: false)
+        host.sizingOptions = []
+        window.contentView = host
+        window.center()
+        standIn = window
+        window.orderFrontRegardless()
+    }
+
     /// Shows the panel without activating the app or taking keystrokes.
     func showForSnapshot() {
         let panel = panel ?? makePanel()
@@ -180,33 +200,22 @@ final class CutlingPickerController {
         guard let panel, panel.isVisible else { return }
         panel.orderOut(nil)
         removeClickOutsideMonitor()
+        model.closed()
     }
 
     private func makePanel() -> CutlingPickerPanel {
         let panel = CutlingPickerPanel()
-        // One-shot sizing: build an NSHostingView, measure its fittingSize,
-        // and apply it to the panel. NSHostingController with
-        // `.preferredContentSize` was causing a layout feedback loop with
-        // the borderless panel (preferredContentSize -> window resize ->
-        // view re-measure -> preferredContentSize -> ...), which hit
-        // EXC_BAD_ACCESS / stack overflow.
+        // The surface is the system's glass (AppKit), rounded at 24; the picker draws no background of its own.
         let host = NSHostingView(
-            rootView: MacPickerView()
+            rootView: MacPickerView(model: model)
                 .environmentObject(CutlingStore.shared)
                 .environment(\.macWindowSurface, .pickerPanel)
-                .background(
-                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .fill(.background)
-                )
-                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         )
-        host.autoresizingMask = [.width, .height]
-        let measured = host.fittingSize
-        let width = max(measured.width, 360)
-        let height = max(measured.height, 200)
-        host.frame = NSRect(x: 0, y: 0, width: width, height: height)
-        panel.contentView = host
-        panel.setContentSize(NSSize(width: width, height: height))
+        host.sizingOptions = []
+        let size = NSSize(width: MacPickerStyle.Panel.w, height: MacPickerStyle.Panel.h)
+        host.frame = NSRect(origin: .zero, size: size)
+        panel.contentView = PickerPanelSurface.wrap(host)
+        panel.setContentSize(size)
         return panel
     }
 

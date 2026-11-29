@@ -759,3 +759,8 @@
 "Pinned" = "Disemat";
 "Show Pinned" = "Tunjukkan yang disemat";
 "Hide Pinned" = "Sembunyikan yang disemat";
+
+/* Mac picker (ASG271): the More button, the armed Clear History, Settings in the More menu. */
+"More" = "Lagi";
+"Clear History?" = "Padam sejarah?";
+"Settings…" = "Tetapan…";

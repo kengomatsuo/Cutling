@@ -759,3 +759,8 @@
 "Pinned" = "Đã ghim";
 "Show Pinned" = "Hiện mục đã ghim";
 "Hide Pinned" = "Ẩn mục đã ghim";
+
+/* Mac picker (ASG271): the More button, the armed Clear History, Settings in the More menu. */
+"More" = "Thêm";
+"Clear History?" = "Xoá lịch sử?";
+"Settings…" = "Cài đặt…";

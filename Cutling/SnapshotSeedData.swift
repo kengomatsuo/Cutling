@@ -568,14 +568,22 @@ extension CutlingStore {
     /// Language-neutral clipboard history for the Mac History frame.
     func seedHistoryForSnapshots() {
         historyCutlings.removeAll()
-        for text in [
-            "1Z 999 AA1 01 2345 6784",
-            "+1 (555) 014-2233",
-            "alex@example.com",
-            "https://cutling.matsuokengo.com",
-            "DE89 3704 0044 0532 0130 00",
-        ] {
-            appendHistoryText(text)
+        // Copy times as the picker's mock draws them (docs/plans/mac-picker): hour and minute, today or yesterday.
+        let seeds: [(text: String, daysAgo: Int, hour: Int, minute: Int)] = [
+            ("1Z 999 AA1 01 2345 6784", 1, 14, 30),
+            ("let total = price * 2;", 1, 18, 7),
+            ("+1 (555) 014-2233", 0, 9, 15),
+            ("alex@example.com", 0, 9, 52),
+            ("https://cutling.matsuokengo.com", 0, 10, 38),
+            ("DE89 3704 0044 0532 0130 00", 0, 10, 41),
+        ]
+        let calendar = Calendar.current
+        for seed in seeds {
+            appendHistoryText(seed.text)
+            guard let day = calendar.date(byAdding: .day, value: -seed.daysAgo, to: Date()),
+                  let time = calendar.date(bySettingHour: seed.hour, minute: seed.minute, second: 0, of: day),
+                  let index = historyCutlings.firstIndex(where: { $0.value == seed.text }) else { continue }
+            historyCutlings[index].createdDate = time
         }
     }
     #endif

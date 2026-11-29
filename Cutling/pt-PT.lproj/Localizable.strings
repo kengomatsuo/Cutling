@@ -748,3 +748,8 @@
 "Pinned" = "Afixados";
 "Show Pinned" = "Mostrar afixados";
 "Hide Pinned" = "Ocultar afixados";
+
+/* Mac picker (ASG271): the More button, the armed Clear History, Settings in the More menu. */
+"More" = "Mais";
+"Clear History?" = "Limpar histórico?";
+"Settings…" = "Definições…";
