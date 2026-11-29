@@ -22,8 +22,16 @@ struct Placeholders: Sendable {
         let label: String
         /// The first is the default; more than one makes it a choice.
         let options: [String]
+        /// What a value for this blank is: the kind written in its token (`suggest="order"`), `.none` when the
+        /// person turned suggestions off, nil for Automatic.
+        var suggest: FillInValueKind? = nil
         var key: String { Self.key(label) }
         static func key(_ label: String) -> String { label.lowercased() }
+        /// The kind of value Cutling looks for: the one chosen, else the label's; never for a choice or for Nothing.
+        var valueKind: FillInValueKind? {
+            guard options.count < 2, suggest != FillInValueKind.none else { return nil }
+            return suggest ?? FillInValueKind.infer(fromLabel: label)
+        }
     }
 
     struct Stamp: Equatable, Sendable {
@@ -456,7 +464,7 @@ struct Placeholders: Sendable {
                 options.removeAll { $0 == fallback }
                 options.insert(fallback, at: 0)
             }
-            return .field(Field(label: label, options: options), source: "")
+            return .field(Field(label: label, options: options, suggest: attributes["suggest"].flatMap(FillInValueKind.init(rawValue:))), source: "")
         }
         guard let stampKind else { return nil }
         var stamp = Stamp(kind: stampKind)

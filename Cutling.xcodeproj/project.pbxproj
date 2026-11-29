@@ -145,6 +145,7 @@
 				FillIn.swift,
 				FillInPills.swift,
 				Placeholders.swift,
+				FillInValueKind.swift,
 				RichText.swift,
 			);
 			target = CFA06CA32F45AD10005CD274 /* CutlingKeyboard */;
@@ -172,6 +173,7 @@
 				FreeLimit.swift,
 				FillInPills.swift,
 				Placeholders.swift,
+				FillInValueKind.swift,
 				RichText.swift,
 				ExpirationPicker.swift,
 				IconPickerView.swift,
@@ -196,6 +198,7 @@
 				FreeLimit.swift,
 				FillInPills.swift,
 				Placeholders.swift,
+				FillInValueKind.swift,
 				RichText.swift,
 				ExpirationPicker.swift,
 				IconPickerView.swift,
@@ -227,6 +230,7 @@
 				FreeLimit.swift,
 				FillInPills.swift,
 				Placeholders.swift,
+				FillInValueKind.swift,
 				RichText.swift,
 				OpenCutlingIntent.swift,
 			);
