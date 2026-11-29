@@ -200,6 +200,7 @@ struct FillInKeys: View {
         }
         .buttonStyle(KeyboardButtonStyle(cornerRadius: KeyStyle.cornerRadius))
         .disabled(entry == nil)
+        .accessibilityLabel(entry.map { Text(verbatim: "\($0.value) · \(ShortcutResults.age(of: $0))") } ?? Text("No Value Yet", bundle: bundle))
         .accessibilityIdentifier("fillInLatest")
     }
 
