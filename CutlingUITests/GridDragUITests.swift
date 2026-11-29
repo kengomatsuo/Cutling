@@ -4,7 +4,7 @@
 //
 //  Dragging a card to a new place in the main grid (ASG264): hold a card, drag it three places along, the others
 //  slide out of the way while it is held, it settles on release, the order survives a relaunch, a hold without a
-//  move still opens the menu, and the card still drags out as text. The same gesture on a Shortcuts tile is
+//  move still opens the menu, and a drag let go off the cards moves nothing. The same gesture on a Shortcuts tile is
 //  filmed beside it. MARK lines (wall clock, label) map to times in the job's run.mp4.
 //
 //    scripts/ui-test.sh GridDragUITests/testDragThreePlaces
@@ -43,11 +43,12 @@ final class GridDragUITests: XCTestCase {
         return app
     }
 
-    /// The visible cards, in reading order. A card is one static text labelled with its name (its icon and ••• button
-    /// carry the same identifier as buttons and images, which are left out).
+    /// The visible cards, in reading order. The tree lists a card as one button labelled with its name whose identifier starts with cutlingCard (the icon,
+    /// the ••• button and the name inside it carry the plain identifier and are small).
     @MainActor private func cards(_ app: XCUIApplication) -> [XCUIElement] {
-        app.staticTexts.matching(identifier: "cutlingCard").allElementsBoundByIndex
-            .filter { $0.frame.minY > 0 && $0.frame.minX >= 0 }
+        var seen = Set<String>()
+        return app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'cutlingCard'")).allElementsBoundByIndex
+            .filter { $0.frame.width > 120 && $0.frame.height > 100 && $0.frame.minY > 0 && $0.frame.minX >= 0 && seen.insert("\($0.frame)").inserted }
             .sorted { ($0.frame.minY.rounded(), $0.frame.minX) < ($1.frame.minY.rounded(), $1.frame.minX) }
     }
 
@@ -91,18 +92,18 @@ final class GridDragUITests: XCTestCase {
         XCTAssertEqual(Array(names(app).prefix(before.count)), before, "A hold changed the order")
     }
 
-    /// The card still leaves as text: dropped on the search field it types its value.
-    @MainActor func testDragOutAsText() throws {
+    /// A card dragged onto the search field lands nowhere: the grid's drop interaction spans the screen under the bars and
+    /// refuses a drop outside the cards, so nothing moves and no text is typed (dragging to other apps is not driven here).
+    @MainActor func testDragToSearchFieldMovesNothing() throws {
         let app = launch(seeded: true)
+        let before = names(app)
         let field = app.searchFields.firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 5), "No search field")
-        let card = cards(app)[0]
-        card.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        cards(app)[0].coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
             .press(forDuration: 0.6, thenDragTo: field.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)), withVelocity: .slow, thenHoldForDuration: 1.0)
         sleep(1)
         shot("dragout_search")
-        let text = field.value as? String ?? ""
-        XCTAssertFalse(text.isEmpty || text == "Search cutlings", "The card dropped no text in the search field")
+        XCTAssertEqual(names(app), before, "A drag let go on the search field changed the order")
     }
 
     @MainActor private func centre(_ element: XCUIElement) -> XCUICoordinate {

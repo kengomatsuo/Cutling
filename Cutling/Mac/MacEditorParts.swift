@@ -250,7 +250,7 @@ struct MacAskEachTimePopover: View {
                 Text(title).font(.system(size: 13, weight: .semibold))
                 Spacer()
                 Button("Done") { onSave(draft); close() }
-                    .buttonStyle(MacCapsuleButtonStyle(prominent: true))
+                    .macButton(prominent: true)
                     .controlSize(.small)
                     .disabled(!draft.isValid)
                     .keyboardShortcut(.defaultAction)

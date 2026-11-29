@@ -48,8 +48,6 @@ final class MacUnlockWindow: NSObject, NSWindowDelegate {
         made.styleMask = [.titled, .closable, .miniaturizable, .fullSizeContentView]
         made.titlebarAppearsTransparent = true
         made.titleVisibility = .hidden
-        made.isOpaque = false
-        made.backgroundColor = .clear
         made.title = String(localized: "Unlock Cutling")
         made.isReleasedWhenClosed = false
         made.isMovableByWindowBackground = true
@@ -120,9 +118,6 @@ struct MacUnlockView: View {
             window(shown(at: timeline.date))
         }
         .frame(width: Metrics.width)
-        // The picker's glass (opaque, as before, under Reduce Transparency); the title bar's inset is not added to the
-        // 44 pt above the tiles.
-        .modifier(UnlockSurface())
         // The content starts at the window's top edge, under the clear title bar: its 32 pt are taken back instead of added
         // under the footer, so the window is as tall as the ask.
         .padding(.top, -32)
@@ -346,7 +341,7 @@ struct MacUnlockView: View {
             .opacity(f.exit[5])
             Spacer(minLength: 12)
             Button("Not Now") { close() }
-                .buttonStyle(MacUnlockButtonStyle(prominent: false))
+                .macButton(prominent: false)
                 .disabled(unlocking)
                 .opacity(f.exit[5])
                 .allowsHitTesting(!live)
@@ -369,7 +364,7 @@ struct MacUnlockView: View {
                     Text(doneTitle).opacity(f.buttonDoneLabel)
                 }
             }
-            .buttonStyle(MacUnlockButtonStyle(prominent: true))
+            .macButton(prominent: true)
             .keyboardShortcut(.defaultAction)
             .disabled(!live && (purchases.isPurchasing || unlocking))
             .accessibilityLabel(live ? doneTitle : buyTitle)
@@ -384,24 +379,8 @@ struct MacUnlockView: View {
     }
 }
 
-/// The window's surface: the picker's glass, or the opaque page colour under Reduce Transparency.
-private struct UnlockSurface: ViewModifier {
-    func body(content: Content) -> some View {
-        // An NSHostingController's window takes no `containerBackground`, so the surface is drawn behind the content.
-        content.background {
-            if NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency {
-                Color(nsColor: .underPageBackgroundColor)
-            } else if #available(macOS 26.0, *) {
-                Color.clear.glassEffect(.regular, in: Rectangle())
-            } else {
-                Rectangle().fill(.regularMaterial)
-            }
-        }
-    }
-}
 
 /// The footer buttons are the shared capsules: 30 pt, the default one green with dark text.
-private typealias MacUnlockButtonStyle = MacCapsuleButtonStyle
 
 
 private struct MacUnlockRow: View {
@@ -484,7 +463,7 @@ struct MacUnlockSettingsSection: View {
                     }
                     .disabled(purchases.isRestoring || purchases.isPurchasing)
                     Button("Unlock Cutling…") { MacUnlockWindow.shared.show() }
-                        .buttonStyle(MacCapsuleButtonStyle(prominent: true))
+                        .macButton(prominent: true)
                 }
             }
         }

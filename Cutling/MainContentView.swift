@@ -30,7 +30,6 @@ import UniformTypeIdentifiers
 @Observable
 final class MainContentCommands {
     var enterSelectMode: (() -> Void)?
-    var enterReorderMode: (() -> Void)?
     var deleteSelected: (() -> Void)?
     var selectedCount: Int = 0
     var cutlingsCount: Int = 0
@@ -42,7 +41,6 @@ final class MainContentCommands {
 enum MainContentMode: Equatable {
     case browsing
     case selecting
-    case ordering
 }
 
 #if os(iOS)
@@ -68,8 +66,6 @@ private struct MoreButtonTipModifier: ViewModifier {
 struct MainContentView: View {
     // MARK: Environment
     @EnvironmentObject var store: CutlingStore
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.scenePhase) private var scenePhase
     #if os(macOS)
     @Environment(\.openWindow) private var openWindow
@@ -81,52 +77,40 @@ struct MainContentView: View {
     @Binding var copiedCutlingName: String?
 
     // MARK: Navigation
-    @State private var selectedItem: Cutling? = nil
+    @State var selectedItem: Cutling? = nil
     @State private var showRecentlyDeleted = false
     @State private var limitAlertMessage: String?
     /// The cutling the + menu was starting when the free limit stopped it; the unlock sheet's Continue opens it.
     @State private var unlockDraft: NewCutlingDraft?
     /// A duplicate or a restore waiting for the unlock sheet (iPhone and iPad).
-    @State private var unlockWaiting: UnlockWaiting?
+    @State var unlockWaiting: UnlockWaiting?
     @State private var dropNotice: DropNotice?
 
     // MARK: Search
     @State private var searchText = ""
     /// Whether the Pinned group is folded, kept per device.
     @AppStorage("pinnedGroupFolded") private var pinnedFolded = false
-    /// The card being dragged to a new place, and its group's live order while it is held (nil when no drag is on).
-    @State private var draggingID: UUID?
-    @State private var dragOrder: [UUID]?
-    /// The card the dragged card was last over, so a card the finger rests on is traded with once, not on every update.
-    @State private var dragOver: UUID?
-    /// When the last drag ended: the system asks for a drag's item again while its drop settles, which must not start a drag.
-    @State private var dragEndedAt = Date.distantPast
     @State private var searchIsPresented = false
 
     // MARK: Mode & Selection
     @State private var mode: MainContentMode = .browsing
     @State private var showBottomBar = false
     @State private var showDeleteConfirmation = false
-    @State private var disappearingIDs: Set<UUID> = []
-    #if os(iOS)
-    @State private var panGesture: UIPanGestureRecognizer?
-    @State private var selectionProperties: SelectionProperties = .init()
-    @State private var scrollProperties: ScrollProperties = .init()
-    /// A scroll the grid owes on iOS 17, which has no ScrollPosition; a ScrollViewReader carries it out.
-    @State private var legacyScroll: LegacyScroll?
-    #endif
-    #if os(macOS)
+    /// The card whose "Copied" confirmation shows.
+    @State var copiedID: UUID?
+    @State var infoItem: Cutling?
+    @State var fillRequest: FillRequest?
+    @State private var scrollRequest: GridScrollRequest?
+    /// The cards Select mode has selected, which the grid's collection view keeps and tells the screen.
     @State private var selectedCutlingIDs: Set<UUID> = []
+    #if os(macOS)
     @State private var menuCommands = MainContentCommands()
     #endif
 
     // MARK: Grid Tracking
-    @State private var cutlingLocations: [UUID: CGRect] = [:]
     #if os(iOS)
     /// The window this grid sits in, for the share sheet it and its cards present.
-    @State private var hostWindow = HostWindow()
-    /// The grid's width, so a card's long-press preview never runs wider than the window it opens in.
-    @State private var gridWidth: CGFloat = 0
+    @State var hostWindow = HostWindow()
     /// The window's width class, which keys the toolbar's items: an iPhone Duo unfolding moves the bar's items from the
     /// outer screen's side bar to the inner one's, and items that are zoom transition sources came back as an empty capsule
     /// until the app relaunched (iOS 27.2). Items rebuilt for the new width class keep their buttons and their zoom.
@@ -137,13 +121,14 @@ struct MainContentView: View {
     // MARK: Transitions (iOS)
     #if os(iOS)
     @Namespace private var zoomNamespace
+    /// The card the editor zooms out of: its id and its frame in the grid, taken when it was opened.
+    @State var zoomSource: ZoomSource?
     private let addButtonZoomID = "addButton"
     private let keyboardButtonZoomID = "keyboardButton"
 
     // MARK: TipKit (iOS)
     private let moreMenuTip = MoreMenuTip()
     private let recoverWhereTip = RecoverWhereTip()
-    private let dragToSelectTip = DragToSelectTip()
 
     // MARK: Interactive Tutorial (iOS)
     private var tutorial: TutorialCoordinator { .shared }
@@ -181,165 +166,17 @@ struct MainContentView: View {
     }
     #endif
 
-    /// The cards' columns and height, shared with every other grid of cards (CardGrid in CardView.swift).
-    private var grid = CardGrid()
-    private var columns: [GridItem] { grid.columns }
-    private var cardHeight: CGFloat { grid.cardHeight }
-
     /// What the grid shows, in pinned-first order (`Cutling.pinnedFirst`, the rule every list shares).
     private var shown: (pinned: [Cutling], rest: [Cutling]) {
         let live = store.cutlings.filter { !$0.isExpired }
-        let groups = searchText.isEmpty ? Cutling.pinnedFirst(live) : Cutling.pinnedFirst(live.filter {
+        return searchText.isEmpty ? Cutling.pinnedFirst(live) : Cutling.pinnedFirst(live.filter {
             $0.name.localizedCaseInsensitiveContains(searchText) ||
             $0.plainValue.localizedCaseInsensitiveContains(searchText)
         })
-        return (GridReorder.shown(groups.pinned, by: dragOrder), GridReorder.shown(groups.rest, by: dragOrder))
     }
-
-    // MARK: - Drag to a new place
-
-    /// A drag of one of the grid's own cards moves the others only on the full grid, not while searching or selecting.
-    private var canReorder: Bool { draggingID != nil && mode == .browsing && searchText.isEmpty }
-
-    /// SwiftUI asks for a drag's item again while it is held and while its drop settles, so only the first call
-    /// for a card, not right after a drag ended, starts the drag.
-    private func beginDrag(of id: UUID) {
-        guard draggingID != id, Date().timeIntervalSince(dragEndedAt) > 0.6 else { return }
-        draggingID = id
-        dragOrder = nil
-        dragOver = nil
-    }
-
-    /// The dragged card entered `id`'s cell: the two trade places in the dragged card's own group, and the grid's
-    /// animation slides the cards between.
-    private func dragEntered(_ id: UUID) {
-        guard let dragging = draggingID, dragOver != id else { return }
-        dragOver = id
-        let groups = shown
-        let group = (groups.pinned.contains { $0.id == dragging } ? groups.pinned : groups.rest).map(\.id)
-        guard group.contains(id) else { return }
-        dragOrder = GridReorder.moved(group, moving: dragging, over: id)
-    }
-
-    /// The card lands: the new order is written once, and only the cutlings that moved are saved and synced.
-    private func dragLanded() -> Bool {
-        defer { dragCancelled() }
-        guard let order = dragOrder else { return true }
-        store.setSortOrders(GridReorder.sortOrders(all: store.cutlings.map { ($0.id, $0.sortOrder) }, group: order))
-        return true
-    }
-
-    /// A group's cards in the system's reorder from iOS and macOS 27 (`reorderable`), one collection per group so a card
-    /// moves within its own group; before 27 the cards are plain and the drop delegates above move them.
-    @ViewBuilder
-    private func reorderableCards(_ items: [Cutling], pinned: Bool) -> some View {
-        if #available(iOS 27, macOS 27, *) {
-            ForEach(items) { gridCard($0) }.reorderable(collectionID: pinned)
-        } else {
-            ForEach(items) { gridCard($0) }
-        }
-    }
-
-    /// The system's reorder landed: the card went before another card or to the end of a group. A move into the other
-    /// group is refused (the card goes back); a move inside the group writes only the sortOrders that changed.
-    private func applyReorder(sources: [UUID], pinned: Bool, before: UUID?) {
-        // `isEnabled` of the container was seen not to stop a drop while a search was typed on iOS 27.2, so the move checks too.
-        guard mode == .browsing, searchText.isEmpty else { return }
-        let groups = shown
-        let group = (pinned ? groups.pinned : groups.rest).map(\.id)
-        guard let order = GridReorder.moved(group, sources: sources, before: before) else { return }
-        store.setSortOrders(GridReorder.sortOrders(all: store.cutlings.map { ($0.id, $0.sortOrder) }, group: order))
-    }
-
-    private func dragCancelled() {
-        draggingID = nil
-        dragOrder = nil
-        dragOver = nil
-        dragEndedAt = Date()
-    }
-
-    var filtered: [Cutling] {
-        let groups = shown
-        // A folded group's cards are not on screen, so a drag-select must not reach them.
-        return pinnedFolded && searchText.isEmpty ? groups.rest : groups.pinned + groups.rest
-    }
-
-    /// The card the walkthrough wants the user to act on: the cutling they just
-    /// created (not the oldest/first card).
-    private func isTutorialTargetCard(_ item: Cutling) -> Bool {
-        #if os(iOS)
-        return tutorial.isActive && item.id == store.lastAddedCutlingID
-        #else
-        return false
-        #endif
-    }
-
-    /// Tutorial lock state for a given card (only the target card's ⋯ is live
-    /// during the edit/delete steps; otherwise all cards are inert).
-    private func cardTutorialMode(for item: Cutling) -> CardTutorialMode {
-        #if os(iOS)
-        return tutorial.cardMode(isTarget: item.id == store.lastAddedCutlingID)
-        #else
-        return .normal
-        #endif
-    }
-
-    // MARK: - Selection & Scroll Types
-
-    #if os(iOS)
-    /// Mirrors SelectionProperties from the reference.
-    private struct SelectionProperties {
-        var start: Int?
-        var end: Int?
-        /// The live selected IDs (shown in the UI during and after a drag).
-        var selectedIDs: Set<UUID> = []
-        /// The committed selected IDs from before the current drag began.
-        var previousIDs: Set<UUID> = []
-        /// IDs that will be removed from selection when the drag ends (deselect-drag).
-        var toBeDeletedIDs: Set<UUID> = []
-        /// Whether the current drag is a deselect-drag.
-        var isDeleteDrag: Bool = false
-    }
-
-    /// Mirrors ScrollProperties from the reference.
-    private struct ScrollProperties {
-        /// The grid's ScrollPosition, held untyped so this struct builds for iOS 17, which has no ScrollPosition.
-        private var positionStorage: Any?
-        @available(iOS 18, *)
-        var position: ScrollPosition {
-            get { positionStorage as? ScrollPosition ?? ScrollPosition() }
-            set { positionStorage = newValue }
-        }
-        var currentScrollOffset: CGFloat = 0
-        var manualScrollOffset: CGFloat = 0
-        var timer: Timer?
-        var direction: ScrollDirection = .none
-        /// Pixels per tick — updated continuously as finger moves within edge zone.
-        var speed: CGFloat = 0
-    }
-
-    /// A card to centre, or the end of the grid when `card` is nil; `token` makes each request a change.
-    private struct LegacyScroll: Equatable {
-        let card: UUID?
-        let token = UUID()
-    }
-
-    nonisolated private enum ScrollDirection {
-        case up
-        case down
-        case none
-    }
-    #endif
 
     /// Cross-platform accessor for the current selected IDs.
-    private var selectedIDs: Set<UUID> {
-        #if os(iOS)
-        selectionProperties.selectedIDs
-        #endif
-        #if os(macOS)
-        selectedCutlingIDs
-        #endif
-    }
+    private var selectedIDs: Set<UUID> { selectedCutlingIDs }
 
     #if os(macOS)
     private func openAddWindow(for kind: CutlingKind) {
@@ -409,6 +246,19 @@ struct MainContentView: View {
                     openDraft: { activeSheet = .newCutling($0) }
                 ))
                 #if os(iOS)
+                .sheet(item: $infoItem) { item in
+                    CutlingInfoView(item: item)
+                        .environmentObject(store)
+                }
+                .sheet(item: $fillRequest) { request in
+                    FillInForm(cutling: request.item, actionTitle: "Copy") { values in
+                        copyFilled(request, values: values)
+                    } onCancel: {
+                        fillRequest = nil
+                    }
+                }
+                #endif
+                #if os(iOS)
                 .environment(\.askToUnlock, { unlockWaiting = $0 })
                 .unlockSheet($unlockWaiting)
                 #endif
@@ -421,14 +271,6 @@ struct MainContentView: View {
                     onModeChange: handleModeChange,
                     onScrollToNew: scrollToBottom
                 ))
-                #if os(iOS)
-                .modifier(PanGestureModifier(
-                    isSelecting: mode == .selecting,
-                    panGesture: $panGesture,
-                    onPanChange: onGestureChange,
-                    onPanEnd: onGestureEnded
-                ))
-                #endif
                 #if os(macOS)
                 .focusedSceneValue(\.mainContentMode, mode)
                 .focusedSceneValue(\.mainContentCommands, menuCommands)
@@ -693,13 +535,7 @@ struct MainContentView: View {
     // MARK: - Main Content View
     
     private var mainContent: some View {
-        Group {
-            if mode == .ordering {
-                orderingListView
-            } else {
-                gridScrollView
-            }
-        }
+        gridScrollView
         #if os(iOS)
         .background {
             Color(uiColor: .systemGroupedBackground)
@@ -809,8 +645,6 @@ struct MainContentView: View {
             browsingToolbarItems
         case .selecting:
             selectingPrimaryToolbarItems
-        case .ordering:
-            orderingPrimaryToolbarItems
         }
     }
     
@@ -819,8 +653,6 @@ struct MainContentView: View {
         switch mode {
         case .selecting:
             selectingBottomToolbarItems
-        case .ordering:
-            orderingBottomToolbarItems
         case .browsing:
             EmptyView()
         }
@@ -856,22 +688,6 @@ struct MainContentView: View {
                 }
                 Button("Cancel", role: .cancel) {}
             }
-        case .ordering:
-            Menu {
-                Button { sortCutlings(by: .nameAscending) } label: { Label("Name (A → Z)", systemImage: "textformat.abc") }
-                Button { sortCutlings(by: .nameDescending) } label: { Label("Name (Z → A)", systemImage: "textformat.abc") }
-                Divider()
-                Button { sortCutlings(by: .textFirst) } label: { Label("Text First", systemImage: "doc.text") }
-                Button { sortCutlings(by: .imageFirst) } label: { Label("Images First", systemImage: "photo") }
-                Divider()
-                Button { sortCutlings(by: .shortestFirst) } label: { Label("Shortest First", systemImage: "text.line.first.and.arrowtriangle.forward") }
-                Button { sortCutlings(by: .longestFirst) } label: { Label("Longest First", systemImage: "text.line.last.and.arrowtriangle.forward") }
-                Divider()
-                Button { sortCutlings(by: .reverse) } label: { Label("Reverse Order", systemImage: "arrow.up.arrow.down") }
-            } label: {
-                Label("Sort", systemImage: "arrow.up.arrow.down.circle")
-            }
-            .menuIndicator(.hidden)
         case .browsing:
             EmptyView()
         }
@@ -881,17 +697,9 @@ struct MainContentView: View {
     // MARK: - Mode Change Handler
     
     private func handleModeChange(_ newValue: MainContentMode) {
-        #if os(iOS)
-        panGesture?.isEnabled = newValue == .selecting
-        if newValue != .selecting {
-            selectionProperties = .init()
-        }
-        #endif
-        #if os(macOS)
         if newValue != .selecting {
             selectedCutlingIDs.removeAll()
         }
-        #endif
 
         withAccessibleAnimation {
             if newValue != .browsing {
@@ -902,169 +710,14 @@ struct MainContentView: View {
         }
     }
 
-    // MARK: - Navigation Title
+    // MARK: - Grid
 
-    // MARK: - Ordering List View
-
-    private var orderingListView: some View {
-        List {
-            ForEach(store.cutlings) { item in
-                HStack(spacing: 12) {
-                    Image(systemName: item.icon)
-                        .font(.title3)
-                        .foregroundStyle(item.tintColor)
-                        .frame(width: 28)
-
-                    if item.kind == .image,
-                       let filename = item.imageFilename,
-                       let thumbnail = store.loadThumbnail(named: filename) {
-                        Image(platformImage: thumbnail)
-                            .resizable()
-                            .scaledToFill()
-                            .frame(width: 40, height: 40)
-                            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                    }
-
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(item.name)
-                            .font(.body.weight(.medium))
-                            .lineLimit(1)
-                        if item.kind == .text {
-                            TextPreviewView(text: item.value, format: item.textFormat, style: .subheadline, secondary: true, maxLines: 1, hidesCursor: true)
-                        }
-                    }
-
-                    Spacer()
-                }
-                .padding(.vertical, 4)
-            }
-            .onMove(perform: moveCutlings)
-        }
-        #if os(iOS)
-        .environment(\.editMode, .constant(.active))
-        .listStyle(.insetGrouped)
-        #endif
-        #if os(macOS)
-        .listStyle(.inset)
-        #endif
-    }
-
-    // MARK: - Grid Scroll View
-
-    private var gridScrollView: some View {
-        #if os(iOS)
-        ScrollViewReader { proxy in
-            scrollDriven(gridScrollContent)
-                .onChange(of: legacyScroll) { _, request in
-                    guard let request else { return }
-                    withAnimation(.easeInOut(duration: 0.3)) {
-                        if let card = request.card {
-                            proxy.scrollTo(card, anchor: .center)
-                        } else if let last = filtered.last?.id {
-                            proxy.scrollTo(last, anchor: .bottom)
-                        }
-                    }
-                }
-        }
-        #else
-        gridScrollContent
-        #endif
-    }
-
-    /// One card of the grid, in either group.
+    /// What the grid shows, or the empty state when there is nothing to show.
     @ViewBuilder
-    private func gridCard(_ item: Cutling) -> some View {
-        let isSelected = selectedIDs.contains(item.id)
-        let isMarkedForDeletion: Bool = {
-            #if os(iOS)
-            selectionProperties.toBeDeletedIDs.contains(item.id)
-            #endif
-            #if os(macOS)
-            false
-            #endif
-        }()
-
-        let isDisappearing = disappearingIDs.contains(item.id)
-
-        CardView(
-            item: item,
-            isSelecting: mode == .selecting,
-            isSelected: isSelected && !isMarkedForDeletion,
-            onEdit: {
-                selectedItem = item
-            },
-            onToggleSelection: {
-                toggleSelection(for: item)
-            },
-            onDelete: {
-                beginDisappear(item)
-            },
-            isTutorialAnchor: isTutorialTargetCard(item),
-            tutorialMode: cardTutorialMode(for: item),
-            onDragBegan: { beginDrag(of: item.id) }
-        )
-        .frame(height: cardHeight)
-        .opacity(isDisappearing ? 0 : (draggingID == item.id ? 0.25 : 1))
-        .modifier(LegacyGridDrop(delegate: GridDropDelegate(
-            accepts: { canReorder },
-            entered: { dragEntered(item.id) },
-            landed: dragLanded
-        )))
-        .animation(reduceMotion ? .easeOut(duration: 0.15) : .spring(duration: 0.35, bounce: 0.2), value: isDisappearing)
-        .animation(reduceMotion ? .easeOut(duration: 0.15) : .spring(duration: 0.35, bounce: 0.2), value: draggingID)
-        .transition(.asymmetric(
-            insertion: .scale(scale: 0.85).combined(with: .opacity),
-            removal: .identity
-        ))
-        .id(item.id)
-        #if os(iOS)
-        .zoomSource(id: item.id, in: zoomNamespace)
-        #endif
-        .onGeometryChange(for: CGRect.self) {
-            $0.frame(in: .global)
-        } action: { newValue in
-            cutlingLocations[item.id] = newValue
-        }
-    }
-
-    /// The Pinned group's title row: the fold chevron sits on the cards' ••• centres, the folded group shows its count.
-    private func pinnedHeader(count: Int) -> some View {
-        HStack(spacing: 8) {
-            Text("Pinned")
-                .font(.title3.bold())
-                .accessibilityAddTraits(.isHeader)
-            if pinnedFolded {
-                Text(count, format: .number)
-                    .font(.title3)
-                    .foregroundStyle(.secondary)
-            }
-            Spacer(minLength: 0)
-            Button {
-                withAnimation(reduceMotion ? .easeOut(duration: 0.15) : .spring(duration: 0.35, bounce: 0.2)) {
-                    pinnedFolded.toggle()
-                }
-            } label: {
-                Image(systemName: pinnedFolded ? "chevron.right" : "chevron.down")
-                    .font(.system(size: 15, weight: .semibold))
-                    .foregroundStyle(colorScheme == .dark ? Color.accentColor : Color(red: 0, green: 115 / 255, blue: 80 / 255))
-                    .frame(width: 44, height: 44)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .padding(.trailing, 12)
-            .frame(height: 25)
-            .accessibilityLabel(pinnedFolded ? Text("Show Pinned") : Text("Hide Pinned"))
-        }
-        .padding(.leading, 4)
-        .frame(maxWidth: .infinity)
-    }
-
-    private var gridScrollContent: some View {
-        ScrollView {
-            #if os(iOS)
-            gridTipBanner
-            #endif
-            if filtered.isEmpty {
+    private var gridScrollView: some View {
+        let groups = shown
+        if groups.pinned.isEmpty && groups.rest.isEmpty {
+            ScrollView {
                 Group {
                     if searchText.isEmpty {
                         ContentUnavailableView(
@@ -1078,134 +731,61 @@ struct MainContentView: View {
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.top, 80)
-            } else {
-                let groups = shown
-                let grouped = searchText.isEmpty && !groups.pinned.isEmpty
-                LazyVGrid(columns: columns, spacing: 12) {
-                    if grouped {
-                        Section {
-                            if !pinnedFolded {
-                                reorderableCards(groups.pinned, pinned: true)
-                            }
-                        } header: {
-                            pinnedHeader(count: groups.pinned.count)
-                        }
-                        Section {
-                            reorderableCards(groups.rest, pinned: false)
-                        } header: {
-                            Text("Cutlings")
-                                .font(.title3.bold())
-                                .padding(.leading, 4)
-                                .padding(.top, 12)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .accessibilityAddTraits(.isHeader)
-                        }
-                    } else {
-                        reorderableCards(filtered, pinned: false)
-                    }
-                }
-                .modifier(ReorderGridModifier(
-                    isEnabled: mode == .browsing && searchText.isEmpty,
-                    move: applyReorder,
-                    payloads: { ids in ids.compactMap { id in store.cutlings.first { $0.id == id }.map(store.dragPayload) } }
-                ))
-                .padding()
-//                #if os(iOS)
-//                .padding(.bottom, searchIsPresented ? 0 : 160)
-//                #else
-//                .padding(.bottom, 40)
-//                #endif
-                .animation(reduceMotion ? .easeOut(duration: 0.15) : .spring(duration: 0.35, bounce: 0.2), value: filtered.map(\.id))
             }
+        } else {
+            #if os(iOS)
+            CutlingGridView(
+                store: store,
+                pinned: groups.pinned,
+                rest: groups.rest,
+                showsGroups: searchText.isEmpty && !groups.pinned.isEmpty,
+                pinnedFolded: pinnedFolded,
+                isSelecting: mode == .selecting,
+                canReorder: mode == .browsing && searchText.isEmpty,
+                showsTip: mode == .selecting,
+                copiedID: copiedID,
+                tutorial: GridTutorial(
+                    isActive: tutorial.isActive,
+                    targetID: store.lastAddedCutlingID,
+                    targetMode: tutorial.cardMode(isTarget: true),
+                    otherMode: tutorial.cardMode(isTarget: false)
+                ),
+                scrollRequest: scrollRequest,
+                selectedIDs: $selectedCutlingIDs,
+                actions: cardActions,
+                toggleFold: { pinnedFolded.toggle() },
+                move: applyReorder
+            )
+            // Under the bars, so the title and the search field follow the cards' scrolling; UIKit insets the cards.
+            .ignoresSafeArea()
+            .overlay(alignment: .topLeading) { zoomSourceView }
+            .background(HostWindowReader(host: hostWindow))
+            #endif
         }
-        #if os(iOS)
-        .background { LegacyDragEnd(ended: dragCancelled) }
-        #endif
-        // A card lands only on a card's own cell. Let go anywhere else on the grid (over the title, in a margin) the drag is
-        // cancelled as Apple's collection views do: the order the card passed through is dropped and the card flies back.
-        .modifier(LegacyGridDrop(delegate: GridDropDelegate(accepts: { canReorder }, entered: {}, landed: { dragCancelled(); return false })))
-        // A drag that ends where nothing of the grid takes it (out of the app, onto the search field) reports nothing back.
-        .onChange(of: scenePhase) { _, phase in
-            if phase != .active { dragCancelled() }
-        }
-        .onChange(of: searchText) { dragCancelled() }
-        #if os(iOS)
-        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { gridWidth = $0 }
-        .environment(\.cardPreviewWidth, gridWidth > 40 ? min(gridWidth - 40, 350) : 350)
-        .environment(\.hostWindow, hostWindow)
-        .background(HostWindowReader(host: hostWindow))
-        #endif
     }
 
     #if os(iOS)
-    /// The grid's iOS 18 scroll position: requests to scroll to a card or the end, and the edge auto-scroll of a
-    /// drag-select (which needs iOS 18's gesture recognizer, so iOS 17 has neither).
+    /// The editor zooms out of the card it was opened from. The cards live in the collection view, outside SwiftUI's
+    /// transition namespace, so an empty view laid over the card's frame stands in as the zoom's source.
     @ViewBuilder
-    private func scrollDriven(_ content: some View) -> some View {
-        if #available(iOS 18, *) {
-            content
-                .scrollPosition($scrollProperties.position)
-                .onScrollGeometryChange(for: CGFloat.self, of: {
-                    $0.contentOffset.y + $0.contentInsets.top
-                }, action: { _, newValue in
-                    scrollProperties.currentScrollOffset = newValue
-                })
-                .onChange(of: scrollProperties.direction) { _, newValue in
-                    if newValue != .none {
-                        guard scrollProperties.timer == nil else { return }
-                        scrollProperties.manualScrollOffset = scrollProperties.currentScrollOffset
-
-                        scrollProperties.timer = Timer.scheduledTimer(withTimeInterval: 0.005, repeats: true) { _ in
-                            let speed = scrollProperties.speed
-                            if case .up = scrollProperties.direction {
-                                scrollProperties.manualScrollOffset -= speed
-                            }
-                            if case .down = scrollProperties.direction {
-                                scrollProperties.manualScrollOffset += speed
-                            }
-                            scrollProperties.position.scrollTo(y: scrollProperties.manualScrollOffset)
-                        }
-                        scrollProperties.timer?.fire()
-                    } else {
-                        resetScrollTimer()
-                    }
-                }
-        } else {
-            content
+    private var zoomSourceView: some View {
+        if let source = zoomSource {
+            Color.clear
+                .frame(width: source.frame.width, height: source.frame.height)
+                .offset(x: source.frame.minX, y: source.frame.minY)
+                .zoomSource(id: source.id, in: zoomNamespace)
+                .allowsHitTesting(false)
         }
+    }
+
+    /// A group's cards were dropped in a new order: only the cutlings that moved are saved and synced.
+    private func applyReorder(_ order: [UUID]) {
+        store.setSortOrders(GridReorder.sortOrders(all: store.cutlings.map { ($0.id, $0.sortOrder) }, group: order))
     }
 
     /// Scrolls the grid to a card, centred, or to its end when `card` is nil.
     private func scrollGrid(toCard card: UUID?) {
-        if #available(iOS 18, *) {
-            if let card {
-                scrollProperties.position.scrollTo(id: card, anchor: .center)
-            } else {
-                scrollProperties.position.scrollTo(edge: .bottom)
-            }
-        } else {
-            legacyScroll = LegacyScroll(card: card)
-        }
-    }
-    #endif
-
-    #if os(iOS)
-    /// Inline TipKit banner shown above the grid. Mode-driven so we never
-    /// stack two tips at once: long-press hint while browsing, drag-to-select
-    /// hint while in select mode. TipKit's own rule engine still controls
-    /// whether the banner is actually rendered or collapsed.
-    @ViewBuilder
-    private var gridTipBanner: some View {
-        switch mode {
-        case .browsing:
-            EmptyView()
-        case .selecting:
-            TipView(dragToSelectTip)
-                .padding(.horizontal)
-                .padding(.top, 8)
-        case .ordering:
-            EmptyView()
-        }
+        scrollRequest = GridScrollRequest(card: card)
     }
     #endif
 
@@ -1312,13 +892,19 @@ struct MainContentView: View {
                 Label("Select Cutlings", systemImage: "checkmark.circle")
             }
 
-            Button {
-                #if os(iOS)
-                moreMenuTip.invalidate(reason: .actionPerformed)
-                #endif
-                mode = .ordering
+            Menu {
+                Button { sortCutlings(by: .nameAscending) } label: { Label("Name (A → Z)", systemImage: "textformat.abc") }
+                Button { sortCutlings(by: .nameDescending) } label: { Label("Name (Z → A)", systemImage: "textformat.abc") }
+                Divider()
+                Button { sortCutlings(by: .textFirst) } label: { Label("Text First", systemImage: "doc.text") }
+                Button { sortCutlings(by: .imageFirst) } label: { Label("Images First", systemImage: "photo") }
+                Divider()
+                Button { sortCutlings(by: .shortestFirst) } label: { Label("Shortest First", systemImage: "text.line.first.and.arrowtriangle.forward") }
+                Button { sortCutlings(by: .longestFirst) } label: { Label("Longest First", systemImage: "text.line.last.and.arrowtriangle.forward") }
+                Divider()
+                Button { sortCutlings(by: .reverse) } label: { Label("Reverse Order", systemImage: "arrow.up.arrow.down") }
             } label: {
-                Label("Reorder Cutlings", systemImage: "arrow.up.arrow.down")
+                Label("Sort", systemImage: "arrow.up.arrow.down.circle")
             }
             .disabled(store.cutlings.count < 2)
 
@@ -1382,19 +968,6 @@ struct MainContentView: View {
     }
 
     @ViewBuilder
-    private var orderingPrimaryToolbarItems: some View {
-        Button {
-            mode = .browsing
-        } label: {
-            if #available(iOS 26, macOS 26, *) {
-                Image(systemName: "checkmark")
-            } else {
-                Text("Done")
-            }
-        }
-    }
-
-    @ViewBuilder
     private var selectingBottomToolbarItems: some View {
         Button {
             shareSelectedCutlings()
@@ -1422,53 +995,6 @@ struct MainContentView: View {
             }
             Button("Cancel", role: .cancel) {}
         }
-    }
-
-    @ViewBuilder
-    private var orderingBottomToolbarItems: some View {
-        Menu {
-            Button {
-                sortCutlings(by: .nameAscending)
-            } label: {
-                Label("Name (A → Z)", systemImage: "textformat.abc")
-            }
-            Button {
-                sortCutlings(by: .nameDescending)
-            } label: {
-                Label("Name (Z → A)", systemImage: "textformat.abc")
-            }
-            Divider()
-            Button {
-                sortCutlings(by: .textFirst)
-            } label: {
-                Label("Text First", systemImage: "doc.text")
-            }
-            Button {
-                sortCutlings(by: .imageFirst)
-            } label: {
-                Label("Images First", systemImage: "photo")
-            }
-            Divider()
-            Button {
-                sortCutlings(by: .shortestFirst)
-            } label: {
-                Label("Shortest First", systemImage: "text.line.first.and.arrowtriangle.forward")
-            }
-            Button {
-                sortCutlings(by: .longestFirst)
-            } label: {
-                Label("Longest First", systemImage: "text.line.last.and.arrowtriangle.forward")
-            }
-            Divider()
-            Button {
-                sortCutlings(by: .reverse)
-            } label: {
-                Label("Reverse Order", systemImage: "arrow.up.arrow.down")
-            }
-        } label: {
-            Label("Sort", systemImage: "arrow.up.arrow.down.circle")
-        }
-        Spacer()
     }
 
     // MARK: - Sorting
@@ -1507,117 +1033,7 @@ struct MainContentView: View {
         }
     }
 
-    // MARK: - Move / Reorder
-
-    private func moveCutlings(from source: IndexSet, to destination: Int) {
-        store.moveCutlings(fromOffsets: source, toOffset: destination)
-    }
-
-    // MARK: - Gesture Handling (mirrors reference exactly)
-
-    #if os(iOS)
-    private func onGestureChange(_ gesture: UIPanGestureRecognizer) {
-        guard let view = gesture.view else { return }
-        let position = gesture.location(in: view)
-        let edgeThreshold: CGFloat = 320
-
-        if let fallingIndex = filtered.indices.first(where: {
-            cutlingLocations[filtered[$0].id]?.contains(position) == true
-        }) {
-            if selectionProperties.start == nil {
-                selectionProperties.start = fallingIndex
-                selectionProperties.isDeleteDrag = selectionProperties.previousIDs.contains(filtered[fallingIndex].id)
-            }
-
-            selectionProperties.end = fallingIndex
-
-            if let start = selectionProperties.start, let end = selectionProperties.end {
-                let range = (start > end ? end...start : start...end)
-                let rangeIDs = Set(range.map { filtered[$0].id })
-
-                if selectionProperties.isDeleteDrag {
-                    selectionProperties.toBeDeletedIDs = selectionProperties.previousIDs.intersection(rangeIDs)
-                } else {
-                    selectionProperties.selectedIDs = selectionProperties.previousIDs.union(rangeIDs)
-                }
-            }
-        }
-
-        // Check scroll direction and calculate speed based on how deep into the edge zone
-        if position.y < edgeThreshold {
-            let depth = (edgeThreshold - position.y) / edgeThreshold // 0…1
-            scrollProperties.speed = 3 + depth * 12 // 3…15
-            scrollProperties.direction = .up
-        } else if position.y > view.bounds.height - edgeThreshold {
-            let depth = (position.y - (view.bounds.height - edgeThreshold)) / edgeThreshold // 0…1
-            scrollProperties.speed = 3 + depth * 12 // 3…15
-            scrollProperties.direction = .down
-        } else {
-            scrollProperties.speed = 0
-            scrollProperties.direction = .none
-        }
-    }
-
-    private func onGestureEnded() {
-        // Remove IDs that were marked for deletion during a deselect-drag
-        selectionProperties.selectedIDs.subtract(selectionProperties.toBeDeletedIDs)
-        selectionProperties.toBeDeletedIDs = []
-
-        // Commit the current selection as the new baseline
-        selectionProperties.previousIDs = selectionProperties.selectedIDs
-        selectionProperties.start = nil
-        selectionProperties.end = nil
-        selectionProperties.isDeleteDrag = false
-
-        resetScrollTimer()
-    }
-
-    private func resetScrollTimer() {
-        scrollProperties.manualScrollOffset = 0
-        scrollProperties.timer?.invalidate()
-        scrollProperties.timer = nil
-        scrollProperties.direction = .none
-        scrollProperties.speed = 0
-    }
-    #endif
-
-    // MARK: - Tap Selection
-
-    private func toggleSelection(for cutling: Cutling) {
-        #if os(iOS)
-        if selectionProperties.selectedIDs.contains(cutling.id) {
-            selectionProperties.selectedIDs.remove(cutling.id)
-        } else {
-            selectionProperties.selectedIDs.insert(cutling.id)
-        }
-        // Commit after tap, just like the reference
-        selectionProperties.previousIDs = selectionProperties.selectedIDs
-        #endif
-        #if os(macOS)
-        if selectedCutlingIDs.contains(cutling.id) {
-            selectedCutlingIDs.remove(cutling.id)
-        } else {
-            selectedCutlingIDs.insert(cutling.id)
-        }
-        #endif
-    }
-
     // MARK: - Delete
-
-    /// State-driven disappearance: animate the card out via `disappearingIDs`,
-    /// then remove from the store once the animation finishes. Sidesteps the
-    /// context-menu dismissal transaction that was swallowing `withAnimation`.
-    private func beginDisappear(_ item: Cutling) {
-        guard !disappearingIDs.contains(item.id) else { return }
-        let duration: Double = reduceMotion ? 0.15 : 0.35
-        disappearingIDs.insert(item.id)
-        DispatchQueue.main.asyncAfter(deadline: .now() + duration) {
-            withAccessibleAnimation(.spring(duration: 0.35, bounce: 0.2)) {
-                store.delete(item)
-            }
-            disappearingIDs.remove(item.id)
-        }
-    }
 
     private func deleteSelectedCutlings() {
         let idsToDelete = selectedIDs
@@ -1629,12 +1045,7 @@ struct MainContentView: View {
             }
         }
         Task { @MainActor in
-            #if os(iOS)
-            selectionProperties = .init()
-            #endif
-            #if os(macOS)
             selectedCutlingIDs.removeAll()
-            #endif
             mode = .browsing
         }
     }
@@ -1734,7 +1145,6 @@ struct MainContentView: View {
     #if os(macOS)
     private func updateMenuCommands() {
         menuCommands.enterSelectMode = { mode = .selecting }
-        menuCommands.enterReorderMode = { mode = .ordering }
         menuCommands.deleteSelected = {
             if !selectedIDs.isEmpty {
                 showDeleteConfirmation = true
@@ -1883,112 +1293,6 @@ struct MainContentView: View {
     }
 }
 
-// MARK: - Grid Drag Drop
-
-/// From iOS and macOS 27 the grid's cards move with Apple's own reorder container and leave the app through its drag
-/// container (reordering-items-in-lists-stacks-grids-and-custom-layouts, WWDC26 session 271): `reorderContainer` scopes
-/// the move, with a collection per group, `dragContainer` gives the dragged card its transfer representations, and the
-/// outer `dropDestination` still takes what other apps drop in. Before 27 this does nothing and `LegacyGridDrop` works.
-private struct ReorderGridModifier: ViewModifier {
-    let isEnabled: Bool
-    /// The cards that moved, whether the group they landed in is the pinned one, and the card they landed before (nil: the end).
-    let move: (_ sources: [UUID], _ pinned: Bool, _ before: UUID?) -> Void
-    let payloads: ([UUID]) -> [CutlingPayload]
-
-    func body(content: Content) -> some View {
-        if #available(iOS 27, macOS 27, *) {
-            content
-                .reorderContainer(for: CutlingPayload.self, in: Bool.self, isEnabled: isEnabled) { difference in
-                    switch difference.destination.position {
-                    case .before(let id): move(difference.sources, difference.destination.collectionID, id)
-                    case .end: move(difference.sources, difference.destination.collectionID, nil)
-                    }
-                }
-                .dragContainer(for: CutlingPayload.self) { payloads($0) }
-        } else {
-            content
-        }
-    }
-}
-
-/// The drop side of the card's own drag before iOS and macOS 27.
-private struct LegacyGridDrop: ViewModifier {
-    let delegate: GridDropDelegate
-
-    func body(content: Content) -> some View {
-        if #available(iOS 27, macOS 27, *) {
-            content
-        } else {
-            content.onDrop(of: [.cutling], delegate: delegate)
-        }
-    }
-}
-
-/// The drop side of dragging a card to a new place: it takes only the grid's own drag, says "move" so no copy badge
-/// shows, tells the grid when the card enters a cell, and when it lands.
-private struct GridDropDelegate: DropDelegate {
-    let accepts: () -> Bool
-    let entered: () -> Void
-    let landed: () -> Bool
-
-    func validateDrop(info: DropInfo) -> Bool { accepts() }
-    func dropEntered(info: DropInfo) { entered() }
-    /// Entering can come before the drag's item is asked for (iOS 17), so a card the finger rests on is also tried on update;
-    /// the grid ignores a card it has already traded with.
-    func dropUpdated(info: DropInfo) -> DropProposal? { entered(); return DropProposal(operation: .move) }
-    func performDrop(info: DropInfo) -> Bool { landed() }
-}
-
-#if os(iOS)
-/// Before iOS 27 nothing tells the grid that a drag of its own card is over when it is let go where no drop handler of the
-/// grid is (over the title, in the navigation bar): the cards the held card passed would stay in the order it left them.
-/// A drop interaction on the whole window hears every drag session end (`dropInteraction(_:sessionDidEnd:)`, UIKit), and
-/// takes only the app's own `.cutling` drags, so what other apps drop in is not touched. A landed card has been saved
-/// by then, so ending again changes nothing.
-private struct LegacyDragEnd: UIViewRepresentable {
-    let ended: () -> Void
-
-    func makeUIView(context: Context) -> DragEndView { DragEndView(ended: ended) }
-    func updateUIView(_ view: DragEndView, context: Context) { view.ended = ended }
-
-    final class DragEndView: UIView, UIDropInteractionDelegate {
-        var ended: () -> Void
-        private var interaction: UIDropInteraction?
-        private weak var host: UIView?
-
-        init(ended: @escaping () -> Void) {
-            self.ended = ended
-            super.init(frame: .zero)
-            isUserInteractionEnabled = false
-        }
-        required init?(coder: NSCoder) { fatalError() }
-
-        override func didMoveToWindow() {
-            super.didMoveToWindow()
-            if let interaction, let host { host.removeInteraction(interaction) }
-            interaction = nil
-            guard #unavailable(iOS 27), let window else { return }
-            let drop = UIDropInteraction(delegate: self)
-            window.addInteraction(drop)
-            interaction = drop
-            host = window
-        }
-
-        func dropInteraction(_ interaction: UIDropInteraction, canHandle session: UIDropSession) -> Bool {
-            session.localDragSession != nil && session.hasItemsConforming(toTypeIdentifiers: [UTType.cutling.identifier])
-        }
-
-        func dropInteraction(_ interaction: UIDropInteraction, sessionDidUpdate session: UIDropSession) -> UIDropProposal {
-            UIDropProposal(operation: .cancel)
-        }
-
-        func dropInteraction(_ interaction: UIDropInteraction, sessionDidEnd session: UIDropSession) {
-            ended()
-        }
-    }
-}
-#endif
-
 // MARK: - Dropped Item Transferable
 
 enum DroppedItem: Transferable {
@@ -2036,60 +1340,6 @@ extension View {
             matchedTransitionSource(id: id, in: namespace)
         } else {
             self
-        }
-    }
-}
-#endif
-
-// MARK: - Pan Gesture Recognizer
-
-#if os(iOS)
-@available(iOS 18.0, *)
-struct PanGestureRecognizer: UIGestureRecognizerRepresentable {
-    var handle: (UIPanGestureRecognizer) -> ()
-    
-    func makeUIGestureRecognizer(context: Context) -> UIPanGestureRecognizer {
-        return UIPanGestureRecognizer()
-    }
-    
-    func updateUIGestureRecognizer(_ recognizer: UIPanGestureRecognizer, context: Context) {}
-    
-    func handleUIGestureRecognizerAction(_ recognizer: UIPanGestureRecognizer, context: Context) {
-        handle(recognizer)
-    }
-}
-#endif
-
-// MARK: - Pan Gesture Modifier
-
-#if os(iOS)
-struct PanGestureModifier: ViewModifier {
-    let isSelecting: Bool
-    @Binding var panGesture: UIPanGestureRecognizer?
-    let onPanChange: (UIPanGestureRecognizer) -> Void
-    let onPanEnd: () -> Void
-
-    func body(content: Content) -> some View {
-        if #available(iOS 18.0, *) {
-            content
-                .gesture(
-                    PanGestureRecognizer { gesture in
-                        if panGesture == nil {
-                            panGesture = gesture
-                            gesture.isEnabled = isSelecting
-                        }
-                        switch gesture.state {
-                        case .began, .changed:
-                            onPanChange(gesture)
-                        case .ended, .cancelled, .failed:
-                            onPanEnd()
-                        default:
-                            break
-                        }
-                    }
-                )
-        } else {
-            content
         }
     }
 }

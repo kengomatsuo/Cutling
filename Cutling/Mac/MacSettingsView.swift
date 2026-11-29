@@ -428,7 +428,7 @@ private struct ClipboardSettingsPane: View {
                                 // The system prompt may already have been used; offer the System Settings link as well.
                                 PasteService.shared.openAccessibilitySettings()
                             }
-                            .buttonStyle(MacCapsuleButtonStyle(prominent: true))
+                            .buttonStyle(.borderedProminent)
                         }
                         if isDebugBuild {
                             SettingsRow(desc: Text("Debug build detected. macOS treats each rebuild as a different app, so Accessibility access has to be granted to *this* .app bundle. Click \u{201C}Show Cutling.app in Finder\u{201D}, then drag it into System Settings → Privacy & Security → Accessibility and tick the box. For a permanent setup, run the Release build (⌘R → Product › Scheme › Edit Scheme → Run → Release)."))
@@ -460,7 +460,7 @@ private struct ClipboardSettingsPane: View {
                 if suggestFront && !isTrusted {
                     SettingsRow(desc: Text("Needs permission to read windows")) {
                         Button("Open System Settings") { PasteService.shared.openAccessibilitySettings() }
-                            .buttonStyle(MacCapsuleButtonStyle(prominent: true))
+                            .buttonStyle(.borderedProminent)
                     }
                 }
             }
@@ -475,7 +475,7 @@ private struct ClipboardSettingsPane: View {
                 if suggestPicture && !WindowPictureReader.allowed {
                     SettingsRow(desc: Text("Needs permission to see the window")) {
                         Button("Open System Settings") { WindowPictureReader.openSettings() }
-                            .buttonStyle(MacCapsuleButtonStyle(prominent: true))
+                            .buttonStyle(.borderedProminent)
                     }
                 }
             }
@@ -487,7 +487,7 @@ private struct ClipboardSettingsPane: View {
                 if suggestPicture && !WindowPictureReader.allowed {
                     SettingsRow(desc: Text("Needs permission to see the window")) {
                         Button("Open System Settings") { WindowPictureReader.openSettings() }
-                            .buttonStyle(MacCapsuleButtonStyle(prominent: true))
+                            .buttonStyle(.borderedProminent)
                     }
                 }
             }
@@ -503,7 +503,7 @@ private struct ClipboardSettingsPane: View {
 
             SettingsCard {
                 SettingsRow(title: "Never Read", desc: neverNote) {
-                    Button("Add App…") { addNeverReadApp() }.buttonStyle(MacCapsuleButtonStyle(prominent: false))
+                    Button("Add App…") { addNeverReadApp() }
                 }
                 ForEach(FillInNeverRead.managed, id: \.self) { bundleID in
                     SettingsRow(title: LocalizedStringKey(FillInNeverRead.name(bundleID))) { Image(systemName: "lock.fill").foregroundStyle(.secondary) }
@@ -617,9 +617,15 @@ private struct StorageSettingsPane: View {
                 SettingsRow(title: "Entries") {
                     HStack(spacing: 10) {
                         value("\(store.historyCutlings.count) / \(CutlingStore.maxHistoryCutlings)")
-                        Button(clearArmed ? "Clear History?" : "Clear History") { clear() }
-                            .buttonStyle(MacCapsuleButtonStyle(prominent: clearArmed, destructive: !clearArmed))
-                            .disabled(store.historyCutlings.isEmpty)
+                        // The first click arms it: the system's red default button asks once more.
+                        Group {
+                            if clearArmed {
+                                Button("Clear History?", role: .destructive) { clear() }.buttonStyle(.borderedProminent).tint(.red)
+                            } else {
+                                Button("Clear History", role: .destructive) { clear() }
+                            }
+                        }
+                        .disabled(store.historyCutlings.isEmpty)
                     }
                 }
             }

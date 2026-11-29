@@ -132,70 +132,33 @@ struct HostWindowReader: UIViewRepresentable {
     }
 }
 
-extension EnvironmentValues {
-    /// The grid's window, for the sheets a card presents.
-    @Entry var hostWindow: HostWindow? = nil
-    /// The widest a card's long-press preview may be: 350 pt, or 40 pt less than the grid where the grid is narrower
-    /// (a small iPhone, Slide Over), set by the grid from its own width so it follows the window as it resizes.
-    @Entry var cardPreviewWidth: CGFloat = 350
-}
 #endif
 
+/// One card of the main grid: what a cutling looks like, with no behaviour of its own. The grid's
+/// collection view (CutlingGrid.swift) taps, lifts, moves, selects and opens the menu of the card it sits in.
 struct CardView: View {
     @EnvironmentObject var store: CutlingStore
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.askToUnlock) private var askToUnlock
-    #if os(iOS)
-    @Environment(\.hostWindow) private var hostWindow
-    @Environment(\.cardPreviewWidth) private var previewWidth
-    #endif
 
     let item: Cutling
     let isSelecting: Bool
     let isSelected: Bool
+    /// The card shows its "Copied" confirmation.
+    var isCopied = false
     let onEdit: () -> Void
-    let onToggleSelection: () -> Void
-    let onDelete: () -> Void
-    /// When true, the ⋯ button publishes its frame as the tutorial's edit/delete
-    /// spotlight target (the first card in the grid during the walkthrough).
-    var isTutorialAnchor: Bool = false
+    let onTogglePin: () -> Void
     /// Locks down interaction while the walkthrough runs; `.normal` otherwise.
     var tutorialMode: CardTutorialMode = .normal
-    /// Called when a drag of this card lifts, so the grid can start moving the others out of its way.
-    var onDragBegan: () -> Void = {}
+    /// Set on the walkthrough's target card: receives the ••• button's frame inside the card, for the spotlight.
+    var onEllipsisFrame: ((CGRect) -> Void)?
 
-    /// Tap-to-copy, the long-press menu, and dragging are all live only in
-    /// `.normal`. In `.ellipsisOnly` just the ⋯ button works; `.disabled`
-    /// makes the whole card inert.
+    /// A tap to copy and the long-press menu are live only in `.normal`. In `.ellipsisOnly` just the ⋯ button works;
+    /// `.disabled` makes the whole card inert.
     private var cardInteractive: Bool { tutorialMode == .normal }
-
-    /// Duplicate at the free limit asks to unlock with the copy waiting; the original stays as it is until then.
-    private func duplicate() {
-        guard store.needsUnlock else { store.duplicate(item); return }
-        let original = item
-        let cutlings = store
-        #if os(macOS)
-        MacUnlockWindow.shared.show(MacUnlockWaiting(icon: original.icon, onUnlocked: { cutlings.duplicate(original) }))
-        #else
-        askToUnlock(UnlockWaiting(icon: original.icon, onUnlocked: { cutlings.duplicate(original) }))
-        #endif
-    }
-    /// Read from the store, not from the card's `item`: the long-press menu of a card that moved to the other group
-    /// kept the `item` it was built with.
-    private var isPinned: Bool { store.cutlings.first { $0.id == item.id }?.isPinned ?? item.isPinned }
-    private func togglePin() { store.setPinned(!isPinned, for: [item.id]) }
     private var cardFullyDisabled: Bool { tutorialMode == .disabled }
 
     /// The ••• button's circle, 36 pt at the default text size, grows with the dots in it.
     @ScaledMetric(relativeTo: .subheadline) private var buttonSize: CGFloat = 36
-    @State private var copied = false
-    @State private var showInfo = false
-    /// A cutling with blanks asks for them before it is copied; true copies without formatting.
-    @State private var fillRequest: Bool?
-
-    #if os(iOS)
-    private static let haptic = UIImpactFeedbackGenerator(style: .light)
-    #endif
 
     var body: some View {
         cardContent
@@ -206,29 +169,13 @@ struct CardView: View {
             #if os(macOS)
             .background(.background.secondary)
             #endif
+            .coordinateSpace(.named("cutlingCard"))
             .contentShape(cardShape)
             .clipShape(cardShape)
-            #if os(iOS)
-            .contentShape(.contextMenuPreview, cardShape)
-            #endif
-            .contentShape(.dragPreview, cardShape)
             .overlay(alignment: .center) {
                 copiedOverlay
             }
-            .animation(reduceMotion ? .easeOut(duration: 0.15) : .spring(), value: copied)
-            .modifier(CardDraggableModifier(item: item, isEnabled: !isSelecting && cardInteractive, onBegan: onDragBegan))
-            #if os(iOS)
-            .contextMenu {
-                cardContextMenu
-            } preview: {
-                previewContent
-            }
-            #endif
-            #if os(macOS)
-            .contextMenu {
-                cardContextMenu
-            }
-            #endif
+            .animation(reduceMotion ? .easeOut(duration: 0.15) : .spring(), value: isCopied)
             .accessibilityIdentifier("cutlingCard")
             .accessibilityElement(children: .combine)
             .accessibilityLabel(item.name)
@@ -237,37 +184,11 @@ struct CardView: View {
             .accessibilityAddTraits(isSelecting && isSelected ? .isSelected : [])
             .accessibilityActions {
                 if !isSelecting && cardInteractive {
-                    Button(action: togglePin) { isPinned ? Text("Unpin") : Text("Pin") }
+                    Button(action: onTogglePin) { item.isPinned ? Text("Unpin") : Text("Pin") }
                 }
             }
-            .onTapGesture {
-                handleTap()
-            }
-            .sheet(isPresented: $showInfo) {
-                CutlingInfoView(item: item)
-                    .environmentObject(store)
-            }
-            .sheet(isPresented: Binding(get: { fillRequest != nil }, set: { if !$0 { fillRequest = nil } })) {
-                FillInForm(cutling: item, actionTitle: "Copy") { values in
-                    let plainOnly = fillRequest ?? false
-                    fillRequest = nil
-                    CutlingPasteboard.copyFilled(item, values: values, plainOnly: plainOnly)
-                    didCopy()
-                } onCancel: {
-                    fillRequest = nil
-                }
-                #if os(macOS)
-                .frame(width: 360, height: 320)
-                #endif
-            }
-            // Tutorial: a `.disabled` card ignores taps, the long-press menu,
-            // and the ⋯ button. `.ellipsisOnly` keeps the ⋯ live (handled in
-            // handleTap / cardContextMenu) so only that one control responds.
+            // Tutorial: a `.disabled` card ignores taps and the ⋯ button. `.ellipsisOnly` keeps the ⋯ live.
             .disabled(cardFullyDisabled)
-            #if os(iOS)
-            // Publishes the whole-card frame for the "created" celebration step.
-            .modifier(ConditionalFrameReporter(target: .card, active: isTutorialAnchor))
-            #endif
     }
 
     // MARK: - Card Content
@@ -294,125 +215,17 @@ struct CardView: View {
             // glass effect is inside a GlassEffectContainer. Without the
             // container, the transition falls back to a plain fade.
             GlassEffectContainer(spacing: 0) {
-                if copied {
+                if isCopied {
                     content
                         .glassEffect(.regular, in: Capsule())
                         .glassEffectTransition(.materialize)
                 }
             }
-        } else if copied {
+        } else if isCopied {
             content
                 .background(.thinMaterial)
                 .clipShape(Capsule())
                 .transition(.scale(scale: 0.85).combined(with: .opacity))
-        }
-    }
-
-    @ViewBuilder
-    private var cardContextMenu: some View {
-        // Suppressed during the walkthrough so long-press can't bypass the
-        // guided ⋯ → editor flow (an empty menu presents no actions).
-        if !isSelecting && cardInteractive {
-            ControlGroup {
-                Button {
-                    markContextMenuDiscovered()
-                    copyToClipboard()
-                } label: {
-                    Label("Copy", systemImage: "doc.on.doc")
-                }
-
-                Button {
-                    markContextMenuDiscovered()
-                    shareItem()
-                } label: {
-                    Label("Share", systemImage: "square.and.arrow.up")
-                }
-
-                // Two buttons, not one with two labels: a card that moves to the other group keeps its menu's
-                // button, so a changed label alone was never shown on a card pinned from its own menu.
-                if isPinned {
-                    Button {
-                        markContextMenuDiscovered()
-                        togglePin()
-                    } label: {
-                        Label("Unpin", systemImage: "pin.slash.fill")
-                    }
-                } else {
-                    Button {
-                        markContextMenuDiscovered()
-                        togglePin()
-                    } label: {
-                        Label("Pin", systemImage: "pin.fill")
-                    }
-                }
-            }
-
-            // Copy keeps formatting; this drops it.
-            if item.kind == .text, item.textFormat == .rich {
-                Button {
-                    markContextMenuDiscovered()
-                    if item.fillInFields.isEmpty {
-                        CutlingPasteboard.copyFilled(item, plainOnly: true)
-                    } else {
-                        fillRequest = true
-                    }
-                } label: {
-                    Label("Copy as Plain Text", systemImage: "textformat")
-                }
-            }
-
-            Button {
-                markContextMenuDiscovered()
-                onEdit()
-            } label: {
-                Label("Edit", systemImage: "pencil")
-            }
-            .accessibilityIdentifier("editButton")
-
-            Button {
-                markContextMenuDiscovered()
-                duplicate()
-            } label: {
-                Label("Duplicate", systemImage: "plus.square.on.square")
-            }
-
-            Button {
-                markContextMenuDiscovered()
-                showInfo = true
-            } label: {
-                Label("Get Info", systemImage: "info.circle")
-            }
-
-            Divider()
-
-            Button(role: .destructive) {
-                markContextMenuDiscovered()
-                onDelete()
-            } label: {
-                Label("Delete", systemImage: "trash")
-            }
-        }
-    }
-
-    /// Previously flipped a TipKit parameter to hide the long-press hint after
-    /// first use. The interactive tutorial now teaches long-press directly and
-    /// that tip was removed, so this is intentionally a no-op (call sites kept
-    /// for clarity at each context-menu action).
-    private func markContextMenuDiscovered() {}
-
-
-    private func handleTap() {
-        // During the walkthrough, tap-to-copy is off; only the ⋯ button is live.
-        guard cardInteractive else { return }
-        #if os(iOS)
-        if !isSelecting {
-            Self.haptic.impactOccurred()
-        }
-        #endif
-        if isSelecting {
-            onToggleSelection()
-        } else {
-            copyToClipboard()
         }
     }
 
@@ -506,11 +319,65 @@ struct CardView: View {
         }
     }
 
-    // MARK: - Preview Content
+    // MARK: - Shared
 
-    #if os(iOS)
+    private var topRightButton: some View {
+        ZStack {
+            if isSelecting {
+                // Select mode's taps are the collection view's own selection, so this is a picture, not a button.
+                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                    .font(.title2)
+                    .foregroundStyle(
+                        isSelected ? Color.white : (item.kind == .image ? Color.white : Color.primary),
+                        isSelected ? Color.accentColor : (item.kind == .image ? Color.white : Color.primary)
+                    )
+                    .scaleEffect(isSelected ? 1.3 : 1.2)
+                    .rotationEffect(.degrees(isSelected ? 0 : -15))
+                    .animation(reduceMotion ? .easeOut(duration: 0.15) : .spring(duration: 0.15), value: isSelected)
+                    .frame(width: buttonSize, height: buttonSize)
+            } else {
+                Button(action: onEdit) {
+                    ZStack {
+                        Circle()
+                            .fill(item.kind == .image ? AnyShapeStyle(.thinMaterial) : AnyShapeStyle(.quinary))
+                        Image(systemName: "ellipsis")
+                            .font(.subheadline)
+                            .foregroundStyle(Color.primary)
+                            .scaleEffect(1.3)
+                    }
+                    .frame(width: buttonSize, height: buttonSize)
+                }
+                .buttonStyle(.plain)
+                .modifier(EllipsisFrameReporter(report: onEllipsisFrame))
+            }
+        }
+    }
+}
+
+/// Reports the view's frame inside its card (the "cutlingCard" space) when something wants it.
+private struct EllipsisFrameReporter: ViewModifier {
+    let report: ((CGRect) -> Void)?
+
+    func body(content: Content) -> some View {
+        if let report {
+            content.onGeometryChange(for: CGRect.self) {
+                $0.frame(in: .named("cutlingCard"))
+            } action: { report($0) }
+        } else {
+            content
+        }
+    }
+}
+
+#if os(iOS)
+/// What the long-press menu shows above its actions: the whole cutling, as wide as the grid allows.
+struct CardPreviewContent: View {
+    @EnvironmentObject var store: CutlingStore
+    let item: Cutling
+    let width: CGFloat
+
     @ViewBuilder
-    private var previewContent: some View {
+    var body: some View {
         switch item.kind {
         case .text:
             VStack(alignment: .leading, spacing: 12) {
@@ -526,10 +393,7 @@ struct CardView: View {
                 TextPreviewView(text: item.value, format: item.textFormat, style: .body, maxLines: 18, hidesCursor: true)
             }
             .padding()
-            .frame(
-                width: previewWidth,
-                alignment: .leading
-            )
+            .frame(width: width, alignment: .leading)
             .fixedSize(horizontal: false, vertical: true)
             .background(.background)
 
@@ -554,178 +418,12 @@ struct CardView: View {
                         .frame(minHeight: 100, maxHeight: 500)
                 }
             }
-            .frame(width: previewWidth)
+            .frame(width: width)
             .background(.background)
         }
     }
-    #endif
-
-    // MARK: - Shared
-
-    private var topRightButton: some View {
-        Button {
-            if isSelecting {
-                onToggleSelection()
-            } else {
-                onEdit()
-            }
-        } label: {
-            ZStack {
-                if !isSelecting {
-                    Circle()
-                        .fill(item.kind == .image ? AnyShapeStyle(.thinMaterial) : AnyShapeStyle(.quinary))
-                }
-
-                if isSelecting {
-                    Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                        .font(.title2)
-                        .foregroundStyle(
-                            isSelected ? Color.white : (item.kind == .image ? Color.white : Color.primary),
-                            isSelected ? Color.accentColor : (item.kind == .image ? Color.white : Color.primary)
-                        )
-                        .scaleEffect(isSelected ? 1.3 : 1.2)
-                        .rotationEffect(.degrees(isSelected ? 0 : -15))
-                        .animation(reduceMotion ? .easeOut(duration: 0.15) : .spring(duration: 0.15), value: isSelected)
-                } else {
-                    Image(systemName: "ellipsis")
-                        .font(.subheadline)
-                        .foregroundStyle(Color.primary)
-                        .scaleEffect(1.3)
-                }
-            }
-            .frame(width: buttonSize, height: buttonSize)
-        }
-        .buttonStyle(.plain)
-        #if os(iOS)
-        .modifier(ConditionalFrameReporter(target: .editEllipsis, active: isTutorialAnchor && !isSelecting))
-        #endif
-    }
-
-    private func copyToClipboard() {
-        switch item.kind {
-        case .text:
-            guard item.fillInFields.isEmpty else {
-                fillRequest = false
-                return
-            }
-            CutlingPasteboard.copyFilled(item)
-
-        case .image:
-            if let filename = item.imageFilename,
-               let data = store.loadImageData(named: filename) {
-                #if os(iOS)
-                if let uiImage = UIImage(data: data) {
-                    UIPasteboard.general.image = uiImage
-                }
-                #endif
-                #if os(macOS)
-                if let nsImage = NSImage(data: data) {
-                    NSPasteboard.general.clearContents()
-                    NSPasteboard.general.writeObjects([nsImage])
-                }
-                #endif
-            }
-        }
-        didCopy()
-    }
-
-    private func didCopy() {
-        copied = true
-        #if os(iOS)
-        unsafe UIAccessibility.post(notification: .announcement, argument: String(localized: "Copied"))
-        #endif
-        #if os(macOS)
-        unsafe NSAccessibility.post(element: NSApp as Any, notification: .valueChanged)
-        // Mac has no keyboard; copies gate the review prompt
-        let defaults = UserDefaults(suiteName: appGroupID)
-        defaults?.set((defaults?.integer(forKey: "keyboardPasteCount") ?? 0) + 1, forKey: "keyboardPasteCount")
-        #endif
-        Task {
-            try? await Task.sleep(for: .seconds(1.5))
-            copied = false
-        }
-    }
-
-    private func shareItem() {
-        switch item.kind {
-        case .text:
-            #if os(iOS)
-            let cutling = item
-            let trimmed = cutling.plainValue.trimmingCharacters(in: .whitespacesAndNewlines)
-            if let url = URL(string: trimmed),
-               let scheme = url.scheme,
-               ["http", "https", "ftp"].contains(scheme.lowercased()) {
-                Task { @MainActor in
-                    let metadata = await CutlingActivityItemSource.fetchLinkMetadata(for: url)
-                    presentShareSheet(items: [CutlingActivityItemSource(cutling: cutling, linkMetadata: metadata)])
-                }
-            } else {
-                presentShareSheet(items: [CutlingActivityItemSource(cutling: cutling)])
-            }
-            #endif
-            #if os(macOS)
-            let trimmed = item.plainValue.trimmingCharacters(in: .whitespacesAndNewlines)
-            if let url = URL(string: trimmed),
-               let scheme = url.scheme,
-               ["http", "https", "ftp"].contains(scheme.lowercased()) {
-                presentShareSheet(items: [url])
-            } else {
-                presentShareSheet(items: [item.writtenText])
-            }
-            #endif
-        case .image:
-            guard let filename = item.imageFilename,
-                  let data = store.loadImageData(named: filename) else { return }
-            #if os(iOS)
-            presentShareSheet(items: [CutlingActivityItemSource(cutling: item, imageData: data)])
-            #endif
-            #if os(macOS)
-            guard let image = NSImage(data: data) else { return }
-            let previewItem = NSPreviewRepresentingActivityItem(item: image, title: item.name, image: image, icon: nil)
-            presentShareSheet(items: [previewItem])
-            #endif
-        }
-    }
-
-    private func presentShareSheet(items: [Any]) {
-        #if os(iOS)
-        hostWindow?.presentShareSheet(items: items)
-        #endif
-        #if os(macOS)
-        let picker = NSSharingServicePicker(items: items)
-        guard let window = NSApp.keyWindow,
-              let contentView = window.contentView else { return }
-        picker.show(relativeTo: .zero, of: contentView, preferredEdge: .minY)
-        #endif
-    }
 }
-
-// MARK: - Drag Support
-
-/// The card's own drag, for iOS and macOS before 27. From 27 the grid's `reorderContainer` and `dragContainer` lift
-/// the card for both moving and leaving (MainContentView.ReorderGridModifier), so the card adds nothing.
-private struct CardDraggableModifier: ViewModifier {
-    @EnvironmentObject var store: CutlingStore
-    let item: Cutling
-    let isEnabled: Bool
-    let onBegan: () -> Void
-
-    func body(content: Content) -> some View {
-        if #available(iOS 27, macOS 27, *) {
-            content
-        } else if !isEnabled {
-            content
-        } else {
-            // `onDrag` runs its closure when the drag lifts; `draggable` has no such moment.
-            content.onDrag {
-                onBegan()
-                let provider = NSItemProvider()
-                provider.register(store.dragPayload(for: item))
-                return provider
-            }
-        }
-    }
-}
+#endif
 
 // MARK: - Get Info View
 

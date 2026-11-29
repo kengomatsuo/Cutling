@@ -24,7 +24,7 @@ struct MacCutlingNotFound: View {
         } description: {
             Text("It may have been deleted on another device.")
         } actions: {
-            Button("Close") { dismiss() }.buttonStyle(MacCapsuleButtonStyle())
+            Button("Close") { dismiss() }.macButton()
         }
         .frame(width: 360, height: 240)
     }

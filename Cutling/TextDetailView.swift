@@ -547,10 +547,10 @@ struct TextDetailView: View {
                 discarding = true
                 dismiss()
             }
-            .buttonStyle(MacCapsuleButtonStyle())
+            .macButton()
             .keyboardShortcut(.cancelAction)
             Button("Save") { saveAndDismiss() }
-                .buttonStyle(MacCapsuleButtonStyle(prominent: true))
+                .macButton(prominent: true)
                 .disabled(name.isEmpty || value.isEmpty)
         }
         .padding(.horizontal, 16)

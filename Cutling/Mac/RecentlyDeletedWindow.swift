@@ -87,7 +87,6 @@ struct RecentlyDeletedView: View {
         }
         #endif
         .frame(minHeight: 320 - RecentlyDeletedWindow.titleBar, idealHeight: RecentlyDeletedWindow.height - RecentlyDeletedWindow.titleBar)
-        .macGlassWindow()
         .focusable()
         .focusEffectDisabled()
         .onKeyPress(.upArrow) { move(-1); return .handled }
@@ -235,7 +234,7 @@ private struct DeletedRow: View {
         }
         .padding(.horizontal, Style.Row.padX)
         .frame(height: Style.Row.h)
-        .background(isSelected ? Style.Palette.accent : (isHovered ? Style.Palette.hover : .clear),
+        .background(isSelected ? Style.Selection.fill : (isHovered ? Style.Palette.hover : .clear),
                     in: RoundedRectangle(cornerRadius: Style.Row.radius, style: .continuous))
         .contentShape(RoundedRectangle(cornerRadius: Style.Row.radius, style: .continuous))
         .contextMenu {
@@ -255,7 +254,7 @@ private struct DeletedRow: View {
                 Text(verbatim: line).lineLimit(1)
             }
             .font(.system(size: Style.Row.sub))
-            .foregroundStyle(isSelected ? Style.Palette.onAccentSecondary : Style.Palette.secondary)
+            .foregroundStyle(isSelected ? Style.Selection.secondaryInk : Style.Palette.secondary)
             .frame(height: 14, alignment: .leading)
         }
         .foregroundStyle(isSelected ? Style.Palette.onAccent : Style.Palette.label)
@@ -294,7 +293,7 @@ private struct DeletedRow: View {
                 .background(Style.Palette.keycapOnAccent, in: RoundedRectangle(cornerRadius: Style.Trailing.keycapRadius, style: .continuous))
         }
         .font(.system(size: Style.Trailing.font, weight: .medium))
-        .foregroundStyle(Style.Palette.onAccentSecondary)
+        .foregroundStyle(Style.Selection.secondaryInk)
         .fixedSize()
         .padding(.leading, 6)
     }

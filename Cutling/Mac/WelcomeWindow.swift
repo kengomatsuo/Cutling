@@ -18,7 +18,7 @@ private enum Wel {
     static let icon: CGFloat = 88, title: CGFloat = 27, titleTop: CGFloat = 18, lead: CGFloat = 14, leadTop: CGFloat = 6
     static let featsTop: CGFloat = 30, featGap: CGFloat = 20, featInner: CGFloat = 14, glyph: CGFloat = 28
     static let featTitle: CGFloat = 14, featBody: CGFloat = 13, featLine: CGFloat = 18
-    static let cta: CGFloat = 38, ctaFont: CGFloat = 14, ctaGap: CGFloat = 10, backW: CGFloat = 96
+    static let ctaGap: CGFloat = 10, backW: CGFloat = 96
     static let setTop: CGFloat = 26, setTitle: CGFloat = 22, setIcon: CGFloat = 56
 }
 
@@ -59,13 +59,13 @@ struct WelcomeView: View {
             HStack(spacing: Wel.ctaGap) {
                 if step == 1 {
                     Button { go(to: 0) } label: { Text("Back").frame(width: Wel.backW) }
-                        .buttonStyle(WelcomeButtonStyle(prominent: false))
+                        .macButton(size: .extraLarge)
                         .keyboardShortcut(.leftArrow, modifiers: [])
                 }
                 Button { step == 0 ? go(to: 1) : finish() } label: {
                     Text(step == 0 ? "Continue" : "Get Started").frame(maxWidth: .infinity)
                 }
-                .buttonStyle(WelcomeButtonStyle(prominent: true))
+                .macButton(prominent: true, size: .extraLarge)
                 .keyboardShortcut(.defaultAction)
             }
             .padding(.horizontal, Wel.padX)
@@ -73,7 +73,6 @@ struct WelcomeView: View {
         }
         // The window is 480 by 600 with its hidden title bar's 32 pt, which the layout treats as a safe area.
         .frame(width: Wel.w, height: Wel.h - Wel.titleBar)
-        .macGlassWindow()
         .onAppear {
             isTrusted = PasteService.shared.isTrusted
             pollTimer = Timer.scheduledTimer(withTimeInterval: 1.5, repeats: true) { _ in
@@ -98,20 +97,6 @@ struct WelcomeView: View {
 
 enum WelcomeWindow {
     static let id = "onboarding"
-}
-
-private struct WelcomeButtonStyle: ButtonStyle {
-    let prominent: Bool
-
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.system(size: Wel.ctaFont, weight: prominent ? .semibold : .medium))
-            .foregroundStyle(prominent ? MacPickerStyle.Palette.onAccent : MacPickerStyle.Palette.label)
-            .frame(height: Wel.cta)
-            .background(prominent ? MacPickerStyle.Palette.accent : MacDesign.Palette.button, in: Capsule())
-            .opacity(configuration.isPressed ? MacPickerStyle.pressedOpacity : 1)
-            .contentShape(Capsule())
-    }
 }
 
 /// The app icon at the running app's own artwork, so Debug and Release both draw the right one.
@@ -254,7 +239,7 @@ private struct WelcomePageTwo: View {
                                 PasteService.shared.requestTrustIfNeeded()
                                 PasteService.shared.openAccessibilitySettings()
                             }
-                            .buttonStyle(MacCapsuleButtonStyle(prominent: true))
+                            .macButton(prominent: true)
                         }
                     }
                     // Direct-download build only: the choice here replaces Sparkle's own second-launch prompt.
