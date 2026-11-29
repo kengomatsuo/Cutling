@@ -102,7 +102,7 @@ extension XCTestCase {
         if !app.buttons["continueButton"].firstMatch.waitForExistence(timeout: 5) {
             if seeded {
                 let card = app.descendants(matching: .any).matching(identifier: "cutlingCard").firstMatch
-                XCTAssertTrue(card.waitForExistence(timeout: 30), "Seeded cards did not appear")
+                XCTAssertTrue(card.waitForExistence(timeout: 180), "Seeded cards did not appear")  // a stress store (huge pictures) takes long to draw its first card
             }
             onGrid()
             let kbButton = app.buttons["keyboardToolbarButton"].firstMatch
