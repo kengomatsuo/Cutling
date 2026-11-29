@@ -16,6 +16,9 @@
 import XCTest
 
 final class TryItFrameUITests: SetupMockTestCase {
+    /// The store's folder name for Norwegian is "no", the app's localisation is "nb"; launched as "no" the app falls back to English.
+    static func appLanguage(_ store: String) -> String { store == "no" ? "nb" : store }
+
     override func setUpWithError() throws {
         continueAfterFailure = false
     }
@@ -46,7 +49,7 @@ final class TryItFrameUITests: SetupMockTestCase {
 
         let app = XCUIApplication()
         app.launchArguments += ["-SNAPSHOT_MODE", "-SNAPSHOT_DARK", "YES", "-hasSeenInteractiveTutorial", "YES",
-                                "-AppleLanguages", "(\(language))", "-AppleLocale", language.replacingOccurrences(of: "-", with: "_")]
+                                "-AppleLanguages", "(\(Self.appLanguage(language)))", "-AppleLocale", language.replacingOccurrences(of: "-", with: "_")]
         app.launch()
         _ = openKeyboardTestField(in: app)
         switchToCutlingKeyboard(in: app)
@@ -79,7 +82,7 @@ final class TryItFrameUITests: SetupMockTestCase {
         let language = env["FRAME_LANGUAGE"] ?? "en-US"
         let app = XCUIApplication()
         app.launchArguments += ["-SNAPSHOT_MODE", "-hasSeenInteractiveTutorial", "YES",
-                                "-AppleLanguages", "(\(language))", "-AppleLocale", language.replacingOccurrences(of: "-", with: "_")]
+                                "-AppleLanguages", "(\(Self.appLanguage(language)))", "-AppleLocale", language.replacingOccurrences(of: "-", with: "_")]
         app.launch()
         let card = app.descendants(matching: .any).matching(identifier: "cutlingCard").firstMatch
         XCTAssertTrue(card.waitForExistence(timeout: 30), "Seed data cards did not appear")
