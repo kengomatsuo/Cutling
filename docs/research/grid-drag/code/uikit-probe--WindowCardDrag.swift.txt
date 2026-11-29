@@ -1,0 +1,126 @@
+#if os(iOS)
+/// The grid's drag as UIKit does it for a collection view: a `UIDragInteraction` and a `UIDropInteraction` on the grid's scroll
+/// view. The drag lifts the card under the finger with a `UIDragPreviewParameters` of its own outline; the drop keeps the
+/// app's own drag at its full lifted size (`prefersFullSizePreview`, UIDropInteraction.h line 103) while it trades places
+/// with the card it is over. The cards' global frames say which card is under the finger.
+private struct WindowCardDrag: UIViewRepresentable {
+    let frames: () -> [UUID: CGRect]
+    let provider: (UUID) -> NSItemProvider?
+    let began: (UUID) -> Void
+    let over: (UUID) -> Void
+    let landed: () -> Void
+    let ended: () -> Void
+
+    func makeUIView(context: Context) -> Anchor { Anchor() }
+    func updateUIView(_ view: Anchor, context: Context) {
+        view.frames = frames; view.provider = provider; view.began = began; view.ended = ended
+        view.over = over; view.landed = landed
+    }
+
+    final class Anchor: UIView, UIDragInteractionDelegate, UIDropInteractionDelegate {
+        var frames: () -> [UUID: CGRect] = { [:] }
+        var provider: (UUID) -> NSItemProvider? = { _ in nil }
+        var began: (UUID) -> Void = { _ in }
+        var over: (UUID) -> Void = { _ in }
+        var landed: () -> Void = {}
+        var ended: () -> Void = {}
+        private var dragInteraction: UIDragInteraction?
+        private var dropInteraction: UIDropInteraction?
+        private weak var host: UIView?
+        private var lifted: (id: UUID, rect: CGRect)?
+
+        override init(frame: CGRect) { super.init(frame: frame); isUserInteractionEnabled = false }
+        required init?(coder: NSCoder) { fatalError() }
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            if let dragInteraction, let host { host.removeInteraction(dragInteraction) }
+            if let dropInteraction, let host { host.removeInteraction(dropInteraction) }
+            dragInteraction = nil; dropInteraction = nil
+            install(tries: 40)
+        }
+
+        /// The grid's scroll view may not be there yet when the anchor reaches the window, so this looks again for a few seconds.
+        private func install(tries: Int) {
+            guard window != nil, dragInteraction == nil else { return }
+            guard let window, let grid = Self.grid(in: window.rootViewController?.view) else {
+                if tries > 0 { DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { [weak self] in self?.install(tries: tries - 1) } }
+                return
+            }
+            let drag = UIDragInteraction(delegate: self)
+            drag.isEnabled = true
+            grid.addInteraction(drag)
+            let drop = UIDropInteraction(delegate: self)
+            grid.addInteraction(drop)
+            dragInteraction = drag; dropInteraction = drop; host = grid
+            NSLog("UKDRAG installed on \(type(of: grid))")
+        }
+
+        /// The grid's own scroll view: the largest scroll view under the root. Interactions on it come before the ones on the
+        /// root, where the app's outer drop destination would take the card's own drag first.
+        private static func grid(in root: UIView?) -> UIView? {
+            var best: UIScrollView?
+            var queue: [UIView] = root.map { [$0] } ?? []
+            while !queue.isEmpty {
+                let v = queue.removeFirst()
+                if let sv = v as? UIScrollView, sv.bounds.width * sv.bounds.height > (best.map { $0.bounds.width * $0.bounds.height } ?? 0) { best = sv }
+                queue.append(contentsOf: v.subviews)
+            }
+            return best
+        }
+
+        private func card(at point: CGPoint, in grid: UIView) -> (id: UUID, rect: CGRect)? {
+            for (id, global) in frames() {
+                let rect = grid.convert(global, from: window)
+                if rect.contains(point) { return (id, rect) }
+            }
+            return nil
+        }
+
+        func dragInteraction(_ interaction: UIDragInteraction, itemsForBeginning session: UIDragSession) -> [UIDragItem] {
+            guard let grid = interaction.view else { return [] }
+            let point = session.location(in: grid)
+            NSLog("UKDRAG itemsForBeginning at \(point) frames \(frames().count)")
+            guard let hit = card(at: point, in: grid), let p = provider(hit.id) else { NSLog("UKDRAG no card"); return [] }
+            lifted = hit
+            began(hit.id)
+            return [UIDragItem(itemProvider: p)]
+        }
+
+        func dragInteraction(_ interaction: UIDragInteraction, previewForLifting item: UIDragItem, session: UIDragSession) -> UITargetedDragPreview? {
+            guard let grid = interaction.view, let lifted else { return nil }
+            let image = UIGraphicsImageRenderer(size: lifted.rect.size).image { _ in
+                grid.drawHierarchy(in: CGRect(x: -lifted.rect.minX, y: -lifted.rect.minY, width: grid.bounds.width, height: grid.bounds.height), afterScreenUpdates: false)
+            }
+            let snapshot = UIImageView(image: image)
+            snapshot.frame = CGRect(origin: .zero, size: lifted.rect.size)
+            let params = UIDragPreviewParameters()
+            params.backgroundColor = .clear
+            params.visiblePath = UIBezierPath(roundedRect: CGRect(origin: .zero, size: lifted.rect.size), cornerRadius: 24)
+            let target = UIDragPreviewTarget(container: grid, center: CGPoint(x: lifted.rect.midX, y: lifted.rect.midY))
+            return UITargetedDragPreview(view: snapshot, parameters: params, target: target)
+        }
+
+        func dragInteraction(_ interaction: UIDragInteraction, session: UIDragSession, didEndWith operation: UIDropOperation) {
+            NSLog("UKDRAG ended \(operation.rawValue)")
+            ended()
+        }
+
+        func dropInteraction(_ interaction: UIDropInteraction, canHandle session: UIDropSession) -> Bool {
+            session.localDragSession != nil && session.hasItemsConforming(toTypeIdentifiers: [UTType.cutling.identifier])
+        }
+
+        func dropInteraction(_ interaction: UIDropInteraction, sessionDidUpdate session: UIDropSession) -> UIDropProposal {
+            let proposal = UIDropProposal(operation: .move)
+            proposal.prefersFullSizePreview = true
+            if let grid = interaction.view, let hit = card(at: session.location(in: grid), in: grid) { over(hit.id) }
+            return proposal
+        }
+
+        func dropInteraction(_ interaction: UIDropInteraction, performDrop session: UIDropSession) {
+            guard let grid = interaction.view, card(at: session.location(in: grid), in: grid) != nil else { ended(); return }
+            landed()
+        }
+    }
+}
+#endif

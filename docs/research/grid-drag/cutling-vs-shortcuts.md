@@ -50,6 +50,26 @@ What the SDK gives, read in this session:
 
 Per-frame data that exists (from the recordings, every frame the recorder kept, lift to settle of the three-place drag): `frames/drag/data/cutling-ios27-drag3-perframe.txt` (the held card's white bounding box and the Home Address icon's x), `frames/drag/data/cutling-fallback27-drag3-perframe.txt` (the same, fallback), `frames/drag/data/shortcuts-drag3-leftedge-perframe.txt` (the left edge of the leftmost tile in the first row). The aligned per-frame comparison of every interaction (box, scale, opacity, shadow profile, corner radius against the 1 pt / 2 % rule) was NOT done: the carry fails it, and the recorder lost the gesture frames in several runs.
 
+## Which native API carries a tile at the lifted size (UIKit, read and probed)
+
+Shortcuts' library is a `UICollectionView`: its accessibility tree shows a `CollectionView` of `Cell` elements labelled "New Shortcut, No actions" (`~/Shared/cutling-frames/grid-drag/shortcuts-r1/test.log`, the TREE dump from line 23). Its carry (206 x 119 pt, x1.06, translucent) therefore comes from UIKit's own drag lift, not from SwiftUI's.
+
+Headers read (iOS 27.2 SDK, `UIKit.framework/Headers`): `UICollectionView.h` line 382 `dragInteractionEnabled`, 389 `reorderingCadence`, 478-480 `beginInteractiveMovementForItemAtIndexPath` / `updateInteractiveMovementTargetPosition` / `endInteractiveMovement`, 560 `dragPreviewParametersForItemAtIndexPath`, 616 `dropSessionDidUpdate:withDestinationIndexPath:` (returns a `UICollectionViewDropProposal`, line 656), 632 `dropPreviewParametersForItemAtIndexPath`; `UIDropInteraction.h` lines 98-109 `precise` and `prefersFullSizePreview` ("wants the preview to be shown at its full original size, not scaled smaller", same-app drags only); `UIDragPreviewParameters.h`. (`installsStandardGestureForInteractiveMovement` is on `UICollectionViewController`, not on the view.)
+
+Probe: a `UICollectionView` of 11 cards, each a SwiftUI card in a `UIHostingConfiguration` cell at Cutling's card size (`code/uikit-probe--DragProbe.swift`, run on the iOS 27.2 simulator with the same slow drag, `code/uikit-probe--DragProbeUITests.swift`, recording `probe27-r1/run.mp4`). Carried card at full resolution in `~/Downloads/Claude/cutling-drag/carry-uikit-collectionview-*-fullres.png`:
+
+| Mechanism | Carried card against its rest size | Corners, shadow, opacity |
+|---|---|---|
+| Interactive movement (own long-press gesture, `beginInteractiveMovement...`) | the real cell, about x1.0 | rounded, opaque, no lift scale |
+| Collection view drag and drop, default preview | square-cornered translucent snapshot | square corners |
+| Collection view drag and drop with `dragPreviewParametersForItemAt` (rounded `visiblePath`, clear background) | **210 x 140 pt of 198 x 139: x1.06-1.07**, as Shortcuts' x1.06 | rounded, lifted shadow, slightly translucent |
+| Cutling's grid with one `UIDragInteraction` and one `UIDropInteraction` on its scroll view (`code/uikit-probe--WindowCardDrag.swift.txt`; a snapshot preview with its own `UIDragPreviewParameters`, `prefersFullSizePreview = true`) | **169 x 121 pt: x0.86** (`carry-cutling-uikit-window-drag-fullres.png`) | rounded, shadow, slightly translucent |
+| Same, the preview made from a rendered `UIImageView` | the drag did not start | |
+
+So the mechanism that reaches Shortcuts' carry is a collection view's own drag and drop with `UIDragPreviewParameters`. The same parameters on a drag interaction of my own, on SwiftUI's scroll view, did not: the carried card stayed at x0.86 with or without `prefersFullSizePreview`. What differs is the preview's source (a live cell inside a collection view against a snapshot of a SwiftUI region) and the drop target (the collection view's own); which of the two sets the scale is UNSURE.
+
+Not built: the grid as a `UICollectionView` with `UIHostingConfiguration` cells. It would replace `gridScrollContent`'s `LazyVGrid` and everything that rests on it: the Pinned header and fold, the section headers, drag-to-select with the cards' global frames, the tutorial's anchors and spotlight, the zoom transitions, iOS 18 scroll position, the tip banner, the large title and search collapsing with the scroll view, and the cards' context menus; macOS would keep the SwiftUI grid (no `UICollectionView`). It is the only route found that reaches the lifted carry on iOS 17-27 with drag-out to other apps and drop-in kept, and it is a rewrite of the main screen, not a patch.
+
 ## Every interaction
 
 Pass is what the test asserts; "same" means Cutling does what Shortcuts does in the recording.
