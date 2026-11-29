@@ -1,0 +1,41 @@
+// Source: /Users/hafang/Repositories/_mac/Xcode/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk/System/Library/Frameworks/VisionKit.framework/Modules/VisionKit.swiftmodule/arm64e-apple-ios.swiftinterface (iPhoneOS27.2.sdk), selected lines copied 2026-11-29
+16:public enum RecognizedItem : Swift::Identifiable {
+31:    public var bounds: VisionKit::RecognizedItem.VisionKit::Bounds {
+34:    public var transcript: Swift::String {
+50:    public var bounds: VisionKit::RecognizedItem.VisionKit::Bounds {
+63:  case text(VisionKit::RecognizedItem.VisionKit::Text)
+64:  case barcode(VisionKit::RecognizedItem.VisionKit::Barcode)
+68:  public var bounds: VisionKit::RecognizedItem.VisionKit::Bounds {
+97:@_Concurrency::MainActor final public class ImageAnalysisInteraction : ObjectiveC::NSObject, UIKit::UIInteraction {
+107:    public static let textSelection: VisionKit::ImageAnalysisInteraction.VisionKit::InteractionTypes
+112:    public static let visualLookUp: VisionKit::ImageAnalysisInteraction.VisionKit::InteractionTypes
+232:final public class ImageAnalysis {
+233:  final public var transcript: Swift::String {
+236:  final public func hasResults(for analysisTypes: VisionKit::ImageAnalyzer.VisionKit::AnalysisTypes) -> Swift::Bool
+240:final public class ImageAnalyzer : @unchecked Swift::Sendable {
+241:  public struct Configuration {
+242:    public let analysisTypes: VisionKit::ImageAnalyzer.VisionKit::AnalysisTypes
+244:    public init(_ types: VisionKit::ImageAnalyzer.VisionKit::AnalysisTypes)
+246:  public struct AnalysisTypes : Swift::OptionSet {
+249:    public static let text: VisionKit::ImageAnalyzer.VisionKit::AnalysisTypes
+250:    public static let machineReadableCode: VisionKit::ImageAnalyzer.VisionKit::AnalysisTypes
+252:    public static let visualLookUp: VisionKit::ImageAnalyzer.VisionKit::AnalysisTypes
+254:    public typealias ArrayLiteralElement = VisionKit::ImageAnalyzer.VisionKit::AnalysisTypes
+256:    public typealias Element = VisionKit::ImageAnalyzer.VisionKit::AnalysisTypes
+267:  final public func analyze(_ image: UIKit::UIImage, configuration: VisionKit::ImageAnalyzer.VisionKit::Configuration) async throws -> VisionKit::ImageAnalysis
+268:  final public func analyze(_ image: UIKit::UIImage, orientation: UIKit::UIImage.UIKit::Orientation, configuration: VisionKit::ImageAnalyzer.VisionKit::Configuration) async throws -> VisionKit::ImageAnalysis
+269:  final public func analyze(_ cgImage: CoreGraphics::CGImage, orientation: ImageIO::CGImagePropertyOrientation, configuration: VisionKit::ImageAnalyzer.VisionKit::Configuration) async throws -> VisionKit::ImageAnalys
+270:  final public func analyze(_ ciImage: CoreImage::CIImage, orientation: ImageIO::CGImagePropertyOrientation, configuration: VisionKit::ImageAnalyzer.VisionKit::Configuration) async throws -> VisionKit::ImageAnalysis
+271:  final public func analyze(_ pixelBuffer: CoreVideo::CVPixelBuffer, orientation: ImageIO::CGImagePropertyOrientation, configuration: VisionKit::ImageAnalyzer.VisionKit::Configuration) async throws -> VisionKit::Imag
+272:  final public func analyze(imageAt url: Foundation::URL, orientation: ImageIO::CGImagePropertyOrientation, configuration: VisionKit::ImageAnalyzer.VisionKit::Configuration) async throws -> VisionKit::ImageAnalysis
+277:@_Concurrency::MainActor public protocol DataScannerViewControllerDelegate : AnyObject {
+278:  @_Concurrency::MainActor func dataScannerDidZoom(_ dataScanner: VisionKit::DataScannerViewController)
+279:  @_Concurrency::MainActor func dataScanner(_ dataScanner: VisionKit::DataScannerViewController, didTapOn item: VisionKit::RecognizedItem)
+280:  @_Concurrency::MainActor func dataScanner(_ dataScanner: VisionKit::DataScannerViewController, didAdd addedItems: [VisionKit::RecognizedItem], allItems: [VisionKit::RecognizedItem])
+281:  @_Concurrency::MainActor func dataScanner(_ dataScanner: VisionKit::DataScannerViewController, didUpdate updatedItems: [VisionKit::RecognizedItem], allItems: [VisionKit::RecognizedItem])
+282:  @_Concurrency::MainActor func dataScanner(_ dataScanner: VisionKit::DataScannerViewController, didRemove removedItems: [VisionKit::RecognizedItem], allItems: [VisionKit::RecognizedItem])
+283:  @_Concurrency::MainActor func dataScanner(_ dataScanner: VisionKit::DataScannerViewController, becameUnavailableWithError error: VisionKit::DataScannerViewController.VisionKit::ScanningUnavailable)
+287:extension VisionKit::DataScannerViewControllerDelegate {
+288:  @_Concurrency::MainActor public func dataScannerDidZoom(_ dataScanner: VisionKit::DataScannerViewController)
+289:  @_Concurrency::MainActor public func dataScanner(_ dataScanner: VisionKit::DataScannerViewController, didTapOn item: VisionKit::RecognizedItem)
+290:  @_Concurrency::MainActor public func dataScanner(_ dataScanner: VisionKit::DataScannerViewController, didAdd addedItems: [VisionKit::RecognizedItem], allItems: [VisionKit::RecognizedItem])

@@ -1,0 +1,9 @@
+# Discord (com.hnc.Discord, Electron), STATS ONLY (counts and roles, no text read or saved: the window may show the person's servers)
+## before setting AXManualAccessibility:
+no window; windows: 1
+AXEnhancedUserInterface set: -25208
+AXManualAccessibility set: 0
+## 4 s after setting AXEnhancedUserInterface / AXManualAccessibility:
+
+nodes=826 textNodes=128 chars=2107 elapsed=2.15s
+roles: AXGroup=585 AXStaticText=167 AXLink=26 AXImage=18 AXButton=14 AXHeading=4 AXRadioButton=3 AXCheckBox=2

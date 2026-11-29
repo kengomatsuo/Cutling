@@ -194,7 +194,10 @@ extension UTType {
 /// preserve full metadata (name, icon, color, triggers, etc.) on round-trip,
 /// while String/PNG proxy representations let other apps still receive the
 /// underlying value or image.
-struct CutlingPayload: Codable, Transferable {
+struct CutlingPayload: Codable, Transferable, Identifiable {
+    /// The cutling's id, which is what the grid's drag and reorder containers tell cards apart by.
+    var id: UUID { cutling.id }
+
     let cutling: Cutling
     let imageData: Data?
 

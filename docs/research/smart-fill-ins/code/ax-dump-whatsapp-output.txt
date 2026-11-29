@@ -1,0 +1,41 @@
+# ax-text-dump on WhatsApp for Mac (net.whatsapp.WhatsApp 26.46.74) after open whatsapp://send?phone=15555550100&text=<English test message>. Only pieces with test markers kept.
+(only pieces containing a marker are printed; 1 of 1)
+nodes=11 textNodes=1 chars=49 elapsed=0.01s
+roles: AXButton=4 AXGroup=3 AXStaticText=2 AXWindow=1 AXSheet=1
+---- text ----
+‎The phone number +15555550100 isn't on WhatsApp.
+## structure, no text:
+== windows: 
+== focused or main window: Role=AXSheet Subrole=AXModalAlert RoleDescription=sheet Identifier=_NS:87 Description.len=5
+   window attribute names: AXSubrole,AXFrame,AXDescription,AXParent,AXChildren,AXFocused,AXSize,AXRole,AXPosition,AXChildrenInNavigationOrder,AXGrowArea,AXWindow,AXRoleDe
+== focused element: Role=AXSheet Subrole=AXModalAlert RoleDescription=sheet Identifier=_NS:87 Description.len=5
+   attribute names: AXSubrole,AXFrame,AXDescription,AXParent,AXChildren,AXFocused,AXSize,AXRole,AXPosition,AXChildrenInNavigationOrder,AXGrowArea,AXWindow,AXRoleDescripti
+== tree under focused window (depth 9)
+Role=AXSheet Subrole=AXModalAlert RoleDescription=sheet Identifier=_NS:87 Description.len=5
+  Role=AXStaticText RoleDescription=text Identifier=_NS:74 Value.len=49
+  Role=AXStaticText RoleDescription=text Identifier=_NS:58
+  Role=AXButton RoleDescription=button Identifier=action-button--999 Title.len=3
+# WhatsApp for Mac main window, STRUCTURE ONLY (roles, identifiers, string lengths; no text read or saved because it lists the person's real chats)
+
+nodes=56 textNodes=13 chars=180 elapsed=0.06s
+roles: AXGroup=20 AXButton=18 AXStaticText=11 AXHeading=3 AXLink=2 AXWindow=1 AXSplitter=1
+== windows: 
+== focused or main window: Role=AXWindow Subrole=AXStandardWindow RoleDescription=standard window Identifier=SceneWindow Title.len=9
+== focused element: Role=AXGroup Subrole=iOSContentGroup RoleDescription=group
+Role=AXWindow Subrole=AXStandardWindow RoleDescription=standard window Identifier=SceneWindow Title.len=9
+          Role=AXStaticText RoleDescription=text Identifier=SidebarButton_Chats Description.len=11
+          Role=AXStaticText RoleDescription=text Identifier=SidebarButton_Updates Description.len=8
+          Role=AXStaticText RoleDescription=text Identifier=SidebarButton_Communities Description.len=12
+          Role=AXStaticText RoleDescription=text Identifier=SidebarButton_Calls Description.len=10
+          Role=AXStaticText RoleDescription=text Identifier=SidebarButton_MediaHub Description.len=6
+          Role=AXStaticText RoleDescription=text Identifier=SidebarButton_MetaAI Description.len=8
+          Role=AXHeading RoleDescription=heading Description.len=5
+          Role=AXStaticText RoleDescription=text Identifier=SidebarButton_Starred Description.len=8
+          Role=AXHeading RoleDescription=heading Description.len=12
+          Role=AXGroup RoleDescription=Nav bar Identifier=WDSNavigationBar
+            Role=AXButton RoleDescription=button Identifier=TabBarButton_More Description.len=5
+            Role=AXHeading RoleDescription=heading Description.len=6
+            Role=AXButton RoleDescription=button Identifier=NavigationBar_NewChatButton Description.len=9
+            Role=AXStaticText Subrole=AXSearchField RoleDescription=text Identifier=TokenizedSearchBar_TextView Description.len=7
+              Role=AXGroup RoleDescription=table Identifier=ChatListView_TableView Description.len=14
+          Role=AXGroup RoleDescription=Nav bar Identifier=WDSNavigationBar

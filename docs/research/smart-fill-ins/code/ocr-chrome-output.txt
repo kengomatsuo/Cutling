@@ -1,0 +1,42 @@
+# ocr-capture on Chrome showing page.html (warm). Tab titles and the address bar were removed from this file.
+window found (102 ms): 1470x833 pt
+captured 2940x1666 px (265 ms)
+RecognizeTextRequest accurate (810 ms): 18 lines
+  | • Cutling probe page
+  | Budi Santoso
+  | Today 10:14
+  | Hi Bu Sari, this is Budi Santoso from PT Maju Jaya. Order #INV-2026-0042 (JNE tracking
+  | 0012345678901) shipped to JI. Jenderal Sudirman No. 12, Senayan, Jakarta 10270. Call me on
+  | 3 Dec 2026, delivery next Friday at 3pm.
+  | Selamat pagi Pak Andi, pesanan nomor PO-77821 atas nama Rina Kusuma akan dikirim ke JI.
+  | Melati 5 RT 03/RW 04, Bandung 40115. Hubungi 0812-9988-7766 atau rina.k@example.com.
+  | Jatuh tempo 5 Desember 2026, besok jam 3 sore.
+  | 田中健二様、ご注文番号A-20481を 東京都港区赤坂1-2-3に発送しました。電話03-
+  | 1234-5678、メールkenji@example.jp、12月3日15時までにご連絡ください。
+  | Reply to
+RecognizeDocumentsRequest (1569 ms): 1 observation(s)
+  paragraphs=14 tables=0 lists=0
+  paragraph 0: ←
+  paragraph 3: • Cutling probe page
+  paragraph 4: +
+  paragraph 6: Budi Santoso
+  paragraph 7: Today 10:14
+    detected date: 2026-11-29T03:14:00Z
+  paragraph 8: Hi Bu Sari, this is Budi Santoso from PT Maju Jaya. Order #INV-2026-0042 (JNE tracking 0012345678901) shipped 
+    detected phone: 0012345678901
+    detected phone: +62 812-3456-7890
+    detected email: budi.santoso@example.co.id
+    detected date: 2026-11-29T05:00:00Z
+    detected date: 2026-12-04T08:00:00Z
+  paragraph 9: Selamat pagi Pak Andi, pesanan nomor PO-77821 atas nama Rina Kusuma akan dikirim ke JI.
+  paragraph 10: Melati 5 RT 03/RW 04, Bandung 40115. Hubungi 0812-9988-7766 atau rina.k@example.com.
+    detected phone: 0812-9988-7766
+    detected email: rina.k@example.com
+  paragraph 11: Jatuh tempo 5 Desember 2026, besok jam 3 sore.
+    detected date: 2026-12-05T05:00:00Z
+    detected date: 2026-11-29T20:00:00Z
+  paragraph 12: 田中健二様、ご注文番号A-20481を 東京都港区赤坂1-2-3に発送しました。電話03-1234-5678、メールkenji@example.jp、12月3日15時までにご連絡ください。
+    detected address: 東京都港区赤坂1-2-3
+    detected email: kenji@example.jp
+    detected date: 2026-12-03T08:00:00Z
+  paragraph 13: Reply to

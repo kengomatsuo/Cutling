@@ -161,6 +161,8 @@ struct CardView: View {
     var isTutorialAnchor: Bool = false
     /// Locks down interaction while the walkthrough runs; `.normal` otherwise.
     var tutorialMode: CardTutorialMode = .normal
+    /// Called when a drag of this card lifts, so the grid can start moving the others out of its way.
+    var onDragBegan: () -> Void = {}
 
     /// Tap-to-copy, the long-press menu, and dragging are all live only in
     /// `.normal`. In `.ellipsisOnly` just the ⋯ button works; `.disabled`
@@ -178,7 +180,10 @@ struct CardView: View {
         askToUnlock(UnlockWaiting(icon: original.icon, onUnlocked: { cutlings.duplicate(original) }))
         #endif
     }
-    private func togglePin() { store.setPinned(!item.isPinned, for: [item.id]) }
+    /// Read from the store, not from the card's `item`: the long-press menu of a card that moved to the other group
+    /// kept the `item` it was built with.
+    private var isPinned: Bool { store.cutlings.first { $0.id == item.id }?.isPinned ?? item.isPinned }
+    private func togglePin() { store.setPinned(!isPinned, for: [item.id]) }
     private var cardFullyDisabled: Bool { tutorialMode == .disabled }
 
     /// The ••• button's circle, 36 pt at the default text size, grows with the dots in it.
@@ -211,7 +216,7 @@ struct CardView: View {
                 copiedOverlay
             }
             .animation(reduceMotion ? .easeOut(duration: 0.15) : .spring(), value: copied)
-            .modifier(CardDraggableModifier(item: item, isEnabled: !isSelecting && cardInteractive))
+            .modifier(CardDraggableModifier(item: item, isEnabled: !isSelecting && cardInteractive, onBegan: onDragBegan))
             #if os(iOS)
             .contextMenu {
                 cardContextMenu
@@ -232,7 +237,7 @@ struct CardView: View {
             .accessibilityAddTraits(isSelecting && isSelected ? .isSelected : [])
             .accessibilityActions {
                 if !isSelecting && cardInteractive {
-                    Button(action: togglePin) { item.isPinned ? Text("Unpin") : Text("Pin") }
+                    Button(action: togglePin) { isPinned ? Text("Unpin") : Text("Pin") }
                 }
             }
             .onTapGesture {
@@ -323,13 +328,20 @@ struct CardView: View {
                     Label("Share", systemImage: "square.and.arrow.up")
                 }
 
-                Button {
-                    markContextMenuDiscovered()
-                    togglePin()
-                } label: {
-                    if item.isPinned {
+                // Two buttons, not one with two labels: a card that moves to the other group keeps its menu's
+                // button, so a changed label alone was never shown on a card pinned from its own menu.
+                if isPinned {
+                    Button {
+                        markContextMenuDiscovered()
+                        togglePin()
+                    } label: {
                         Label("Unpin", systemImage: "pin.slash.fill")
-                    } else {
+                    }
+                } else {
+                    Button {
+                        markContextMenuDiscovered()
+                        togglePin()
+                    } label: {
                         Label("Pin", systemImage: "pin.fill")
                     }
                 }
@@ -690,26 +702,28 @@ struct CardView: View {
 
 // MARK: - Drag Support
 
+/// The card's own drag, for iOS and macOS before 27. From 27 the grid's `reorderContainer` and `dragContainer` lift
+/// the card for both moving and leaving (MainContentView.ReorderGridModifier), so the card adds nothing.
 private struct CardDraggableModifier: ViewModifier {
     @EnvironmentObject var store: CutlingStore
     let item: Cutling
     let isEnabled: Bool
+    let onBegan: () -> Void
 
     func body(content: Content) -> some View {
-        if !isEnabled {
+        if #available(iOS 27, macOS 27, *) {
+            content
+        } else if !isEnabled {
             content
         } else {
-            content.draggable(payload())
+            // `onDrag` runs its closure when the drag lifts; `draggable` has no such moment.
+            content.onDrag {
+                onBegan()
+                let provider = NSItemProvider()
+                provider.register(store.dragPayload(for: item))
+                return provider
+            }
         }
-    }
-
-    private func payload() -> CutlingPayload {
-        if item.kind == .image,
-           let filename = item.imageFilename,
-           let data = store.loadImageData(named: filename) {
-            return CutlingPayload(cutling: item, imageData: data)
-        }
-        return CutlingPayload(cutling: item, imageData: nil)
     }
 }
 

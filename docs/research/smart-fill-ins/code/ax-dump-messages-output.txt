@@ -1,0 +1,8 @@
+# ax-text-dump on Messages after open sms:+15555550100&body=<English test message> (a draft, never sent). Only text pieces containing test markers are kept; the window also lists the person's own conversations, which are not saved.
+(only pieces containing a marker are printed; 1 of 13)
+nodes=33 textNodes=13 chars=307 elapsed=0.05s
+roles: AXGroup=11 AXStaticText=10 AXButton=5 AXTextField=3 AXMenuButton=1 AXWindow=1 AXToolbar=1 AXPopUpButton=1
+---- text ----
+Hi Bu Sari, this is Budi Santoso from PT Maju Jaya. Order #INV-2026-0042 (JNE tracking 0012345678901) shipped to Jl. Jenderal Sudirman No. 12, Senayan, Jakarta 10270. Call me on +62 812-3456-7890 or write to budi.santoso@example.co.id. Payment of Rp 1.500.000 is due 3 Dec 2026, delivery next Friday at 3pm.
+
+## role counts and structure only (no text), depth 8:

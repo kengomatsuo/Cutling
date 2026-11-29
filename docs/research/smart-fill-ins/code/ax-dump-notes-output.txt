@@ -1,0 +1,8 @@
+# Notes, STRUCTURE ONLY (no text read or saved; the window shows the person's own notes)
+
+nodes=791 textNodes=253 chars=7460 elapsed=2.00s
+roles: AXStaticText=273 AXRow=187 AXImage=175 AXCell=103 AXButton=17 AXUnknown=7 AXGroup=6 AXScrollArea=3
+== focused element: Role=AXTable RoleDescription=table Identifier=ICMNoteListTableView_asList] Description.len=16
+      Role=AXOutline RoleDescription=outline Identifier=_NS:20 Description.len=7
+      Role=AXTable RoleDescription=table Identifier=ICMNoteListTableView_asList] Description.len=16
+      Role=AXTextArea RoleDescription=text entry area Identifier=Note Value.len=14

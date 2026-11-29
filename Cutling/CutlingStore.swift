@@ -754,6 +754,33 @@ class CutlingStore: ObservableObject {
         #endif
     }
 
+    /// What a card carries when it is dragged out of the grid: the cutling, with its image bytes for an image.
+    func dragPayload(for cutling: Cutling) -> CutlingPayload {
+        if cutling.kind == .image, let filename = cutling.imageFilename, let data = loadImageData(named: filename) {
+            return CutlingPayload(cutling: cutling, imageData: data)
+        }
+        return CutlingPayload(cutling: cutling, imageData: nil)
+    }
+
+    /// Writes the sortOrder of the cutlings a drag moved, keeps the list in that order, saves once and syncs only
+    /// those cutlings (`GridReorder.sortOrders` returns just the changed ones).
+    func setSortOrders(_ orders: [UUID: Int]) {
+        var changed: [Cutling] = []
+        for i in cutlings.indices {
+            guard let order = orders[cutlings[i].id] else { continue }
+            cutlings[i].sortOrder = order
+            changed.append(cutlings[i])
+        }
+        guard !changed.isEmpty else { return }
+        cutlings = cutlings.enumerated()
+            .sorted { ($0.element.sortOrder, $0.offset) < ($1.element.sortOrder, $1.offset) }
+            .map(\.element)
+        save()
+        #if MAIN_APP
+        if let sm = syncManager { Task { for c in changed { await sm.enqueueSave(c) }; await sm.flushPendingChanges() } }
+        #endif
+    }
+
     func delete(_ cutling: Cutling) {
         cutlings.removeAll { $0.id == cutling.id }
         save()

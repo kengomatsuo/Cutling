@@ -1,0 +1,7 @@
+en -> PersonalName[Tim Cook] | PlaceName[Cupertino] | PersonalName[Sundar Pichai]   <= Tim Cook visited Apple in Cupertino with Sundar Pichai.
+en -> PersonalName[Budi Santoso] | PersonalName[Maju Jaya]   <= Hi Bu Sari, this is Budi Santoso from PT Maju Jaya. Call me.
+auto -> PersonalName[Budi Santoso] | PersonalName[Maju Jaya]   <= Hi Bu Sari, this is Budi Santoso from PT Maju Jaya. Call me.
+en -> PersonalName[Budi Santoso]   <= Hi Sari, this is Budi Santoso. Call me tomorrow.
+id -> Other[Selamat] | Other[pagi] | Other[Pak] | Other[Andi] | Other[atas] | Other[nama] | Other[Rina] | Other[Kusuma] | Other[di] | Other[Bandung]   <= Selamat pagi Pak Andi, atas nama Rina Kusuma di Bandung.
+ja -> Other[田中] | Other[健二] | Other[様] | Other[東京] | Other[都] | Other[港] | Other[区] | Other[に] | Other[発送] | Other[し] | Other[まし] | Other[た]   <= 田中健二様、東京都港区に発送しました。
+de -> Other[Hallo] | Other[Herr] | Other[Müller] | Other[hier] | Other[ist] | Other[Anna] | Other[Schmidt] | Other[aus] | Other[Berlin]   <= Hallo Herr Müller, hier ist Anna Schmidt aus Berlin.

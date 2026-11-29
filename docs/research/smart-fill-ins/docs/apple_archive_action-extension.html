@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  
+  <title>App Extension Programming Guide: Action</title>
+  <link rel="stylesheet" type="text/css" href="../../../../Resources/1282/CSS/style-1.6.3.css" />
+  <link rel="stylesheet" type="text/css" href="../../../../Resources/1282/CSS/feedback-1.6.3.css" />
+  <meta charset='utf-8'> 
+<meta id="j-version" name="j-version" content="" />
+<meta id="build" name="build" content="c1e4c7a89af8f899a21cfa81fc33ba42" />
+<meta id="document-version" name="document-version" content="4.4.3" />
+<meta id="book-assignments" name="book-assignments" content="{Type/Guide}, {Topic/General}" />
+<meta scheme="apple_ref" id="identifier" name="identifier" content="//apple_ref/doc/uid/TP40014214" />
+<meta id="chapterId" name="chapterId" content="TP40014214-CH13">
+<meta id="book-title" name="book-title" content="App Extension Programming Guide" />
+<meta id="book-resource-type" name="book-resource-type" content="Guide" />
+<meta id="book-root" name="book-root" content="./" />
+<meta id="book-json" name="book-json" content="book.json">
+<meta id="date" name="date" content="2017-10-19" />
+<meta id="description" name="description" content="Describes how to develop an app extension, which is an executable that adds functionality to other apps." />
+<meta id="IndexTitle" name="IndexTitle" content="" />
+<meta id="resources-uri" name="resources-uri" content="../../../../Resources/1282">
+<link id="book-index-page" rel="Start" title="" type="text/html" href="./index.html">
+<!-- , next_chapter: next_chapter, previous_chapter: previous_chapter -->
+<link id="next-page" rel="Next" type="text/html" href="">
+<link id="previous-page" rel="Prev" type="text/html" href="">
+<meta id="devcenter" name="devcenter" content="<!-- DEVCENTER_NAME -->" />
+<meta id="devcenter-url" name="devcenter-url" content="<!-- DEVCENTER_URL -->" />
+<meta id="reflib" name="reflib" content="<!-- REFLIB_NAME -->" />
+
+<meta id="xcode-display" name="xcode-display" content="render" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta id="platforms" name="platforms" content="OS X,iOS,tvOS,watchOS">
+</head>
+
+  <body id="conceptual_flow_with_tasks" class="jazz">
+    
+    <header id="ios_header" class="hideOnPrint hideInXcode">
+  <div class="content-wrapper">
+    <p class="header-text">
+    	<a href="../../../../navigation/">Documentation Archive
+ 		</a>
+ </p>
+    <p id="wwdr"><img id="apple_logo" src="../../../../Resources/1282/Images/apple2.png" height="14px" width="12px" aria-hidden="true" /><a href="https://developer.apple.com">Developer</a></p>
+  </div>
+</header>
+
+    <section id="valence">
+  <div class="content-wrapper">
+    <p id="hierarchial_navigation">
+      <span id="book_title">App Extension Programming Guide</span>
+    </p>
+    <form id="search" class="hideInXcode" method="get" action="/search/index.php" accept-charset="utf-8" autocomplete="off">
+  <input type="search" id="ssi_SearchField" placeholder="Search Documentation Archive" name="q" autocomplete="off" tabindex="2" />
+</form>
+
+      
+   
+   
+
+
+
+    <img id="shortstack" src="../../../../Resources/1282/Images/shortstack_2x.png"/>
+  </div>
+</section>
+    <div class="content-wrapper">
+      <nav id="navigator" class="book-parts hideInXcode" role="navigation">
+    <ul class="nav-parts">
+        <li data-id="//apple_ref/doc/uid/TP40014214-CH4-SW1"
+            class="part-name">
+            <a href="index.html#//apple_ref/doc/uid/TP40014214-CH20-SW1" data-renderer-version="2" data-id="//apple_ref/doc/uid/TP40014214-CH20-SW1">App Extension Essentials</a>
+          <ul class="nav-chapters">
+              <li class="nav-chapter">
+              	<a href="index.html#//apple_ref/doc/uid/TP40014214-CH20-SW1" data-renderer-version="2" data-id="//apple_ref/doc/uid/TP40014214-CH20-SW1">App Extensions Increase Your Impact</a>
+              </li>
+              <li class="nav-chapter">
+              	<a href="ExtensionOverview.html#//apple_ref/doc/uid/TP40014214-CH2-SW2" data-renderer-version="2" data-id="//apple_ref/doc/uid/TP40014214-CH2-SW2">Understand How an App Extension Works</a>
+              </li>
+              <li class="nav-chapter">
+              	<a href="ExtensionCreation.html#//apple_ref/doc/uid/TP40014214-CH5-SW1" data-renderer-version="2" data-id="//apple_ref/doc/uid/TP40014214-CH5-SW1">Creating an App Extension</a>
+              </li>
+              <li class="nav-chapter">
+              	<a href="ExtensionScenarios.html#//apple_ref/doc/uid/TP40014214-CH21-SW1" data-renderer-version="2" data-id="//apple_ref/doc/uid/TP40014214-CH21-SW1">Handling Common Scenarios</a>
+              </li>
+          </ul>
+        </li>
+        <li data-id="//apple_ref/doc/uid/TP40014214-CH14-SW1"
+            class="part-name nav-part-active open-part">
+            <a href="#//apple_ref/doc/uid/TP40014214-CH13-SW1" data-renderer-version="2" data-id="//apple_ref/doc/uid/TP40014214-CH13-SW1">App Extension Types</a>
+          <ul class="nav-chapters">
+              <li class="nav-chapter nav-current-chapter">
+              	<a href="#//apple_ref/doc/uid/TP40014214-CH13-SW1" data-renderer-version="2" data-id="//apple_ref/doc/uid/TP40014214-CH13-SW1">Action</a>
+              </li>
+              <li class="nav-chapter">
+              	<a href="AudioUnit.html#//apple_ref/doc/uid/TP40014214-CH22-SW1" data-renderer-version="2" data-id="//apple_ref/doc/uid/TP40014214-CH22-SW1">Audio Unit</a>
+              </li>
+              <li class="nav-chapter">
+              	<a href="ContentBlocker.html#//apple_ref/doc/uid/TP40014214-CH26-SW1" data-renderer-version="2" data-id="//apple_ref/doc/uid/TP40014214-CH26-SW1">Content Blocker</a>
+              </li>
+              <li class="nav-chapter">
+              	<a href="CustomKeyboard.html#//apple_ref/doc/uid/TP40014214-CH16-SW1" data-renderer-version="2" data-id="//apple_ref/doc/uid/TP40014214-CH16-SW1">Custom Keyboard</a>
+              </li>
+              <li class="nav-chapter">
+              	<a href="FileProvider.html#//apple_ref/doc/uid/TP40014214-CH18-SW1" data-renderer-version="2" data-id="//apple_ref/doc/uid/TP40014214-CH18-SW1">Document Provider</a>
+              </li>
+              <li class="nav-chapter">
+              	<a href="Finder.html#//apple_ref/doc/uid/TP40014214-CH15-SW1" data-renderer-version="2" data-id="//apple_ref/doc/uid/TP40014214-CH15-SW1">Finder Sync</a>
+              </li>
+              <li class="nav-chapter">
+              	<a href="Photos.html#//apple_ref/doc/uid/TP40014214-CH17-SW1" data-renderer-version="2" data-id="//apple_ref/doc/uid/TP40014214-CH17-SW1">Photo Editing</a>
+              </li>
+              <li class="nav-chapter">
+              	<a href="Share.html#//apple_ref/doc/uid/TP40014214-CH12-SW1" data-renderer-version="2" data-id="//apple_ref/doc/uid/TP40014214-CH12-SW1">Share</a>
+              </li>
+              <li class="nav-chapter">
+              	<a href="Today.html#//apple_ref/doc/uid/TP40014214-CH11-SW1" data-renderer-version="2" data-id="//apple_ref/doc/uid/TP40014214-CH11-SW1">Today</a>
+              </li>
+          </ul>
+        </li>
+        <li data-id="revision-history"
+            class="part-name">
+          <a href="RevisionHistory.html#//apple_ref/doc/uid/TP40014214-CH99-SW1" data-renderer-version="2" data-id="//apple_ref/doc/uid/TP40014214-CH99-SW1">Revision History</a>
+          <ul class="nav-chapters">
+            <li class="nav-chapter">
+              <a href="RevisionHistory.html#//apple_ref/doc/uid/TP40014214-CH99-SW1" data-renderer-version="2" data-id="//apple_ref/doc/uid/TP40014214-CH99-SW1">Document Revision History</a>
+            </li>
+          </ul>
+        </li>
+    </ul>
+</nav>
+
+      <menu id="bashful" type="toolbar">
+  <div class="shield"></div>
+  <menuitem id="jump_to" class="menu-bar-item closed">
+  <span>On This Page</span>
+  <div class="chevron">
+    <div class="chevy chevron-left"></div>
+    <div class="chevy chevron-right"></div>
+  </div>
+  <menu type="list" class="details">
+      <ul class="list-bullet">
+          <li class="item">
+            <a href="#//apple_ref/doc/uid/TP40014214-CH13-SW3">Understand Action Extensions</a>
+          </li>
+          <li class="item">
+            <a href="#//apple_ref/doc/uid/TP40014214-CH13-SW4">Use the Xcode Action Extension Template</a>
+          </li>
+          <li class="item">
+            <a href="#//apple_ref/doc/uid/TP40014214-CH13-SW5">Design the UI</a>
+          </li>
+          <li class="item">
+            <a href="#//apple_ref/doc/uid/TP40014214-CH13-SW9">Returning Edited Content to the Host</a>
+          </li>
+      </ul>
+  </menu>
+</menuitem>
+
+</menu>
+<div class="pixel-line"></div>
+<div class="rubber-band-gap"></div>
+<article class="chapter">
+  <a name="//apple_ref/doc/uid/TP40014214-CH13"></a><a name="//apple_ref/doc/uid/TP40014214-CH13-SW1"></a>
+      <a name="//apple_ref/doc/uid/TP40014214-CH14"></a><a name="//apple_ref/doc/uid/TP40014214-CH14-SW1"></a>
+
+  <h2 class='chapter-name'>Action</h2>
+
+
+  
+  	<section class="section">
+  		<p class="para">
+  An Action extension helps users view or transform content originating in a host app. For example, an Action extension might help users edit an image in a document that they’re viewing in a text editor. Another type of Action extension might let users view a selected item in a different way, such as viewing an image in a different format or reading text in a different language.
+</p>
+<p class="para">
+  
+</p>
+<p class="para">
+  The system offers an Action extension to users only when the extension declares it can work with the type of content a user is currently using. For example, if an Action extension declares it works only with text, it isn’t made available when a user is viewing images.
+</p>
+<p class="para">
+  To learn how to declare the types of content an Action extension can work with, read <span class="x-name"><a href="ExtensionScenarios.html#//apple_ref/doc/uid/TP40014214-CH21-SW8" data-renderer-version="2" data-id="//apple_ref/doc/uid/TP40014214-CH21-SW8">Declaring Supported Data Types for a Share or Action Extension</a></span>).
+</p>
+<div class="note">
+  <a name="//apple_ref/doc/uid/TP40014214-CH13-SW2"></a>
+  <aside class="aside">
+    <p class="aside-title">Before you begin
+    </p>
+    	<p class="para">Make sure the Action extension point is appropriate for your purpose. Action extensions enable targeted, lightweight tasks that display or change content. If you want to help users share content on a social website or give users updates on information they care about, the Action extension point is not the right choice.
+    	</p>
+    <p class="para">
+  To find out about other types of app extensions you can create, see <span class="x-name"><a href="index.html#//apple_ref/doc/uid/TP40014214-CH20-SW3" data-renderer-version="2" data-id="//apple_ref/doc/uid/TP40014214-CH20-SW3">Table 1-1</a></span>.
+</p>
+
+  </aside>
+</div>
+
+		</section> 
+
+
+  <section class="section">
+  <a name="//apple_ref/doc/uid/TP40014214-CH13-SW3"></a>
+  <h3 class="section-name" tabindex="0">Understand Action Extensions</h3>
+  <p class="para">
+  Action extensions behave differently depending on the platform. In OS X, an Action extension:
+</p><ul class="list-bullet">
+  <li class="item"><p class="para">
+  Can be an editor, in which users can make changes to selected content, or a viewer, in which users can view selected content in a new way
+</p>
+</li><li class="item"><p class="para">
+  Can transmit to the host app the content changes that users make within the app extension
+</p>
+</li><li class="item"><p class="para">
+  Can appear in a modal view that emerges from the host app’s window or in a custom view that surrounds the user’s selected items
+</p>
+</li><li class="item"><p class="para">
+  Automatically receives the user’s selected content as part of the extension context
+</p>
+</li>
+</ul><p class="para">
+  In iOS, an Action extension:
+</p><ul class="list-bullet">
+  <li class="item"><p class="para">
+  Helps users view the current document in a different way
+</p>
+</li><li class="item"><p class="para">
+  Always appears in an action sheet or full-screen modal view
+</p>
+</li><li class="item"><p class="para">
+  Receives selected content only if explicitly provided by the host app
+</p>
+</li>
+</ul><p class="para">
+  On both platforms, users get access to Action extensions in the system-provided UI. In iOS, an Action extension is listed in the action area of the activity view controller that appears when users tap the Share button. In OS X, there are a few ways in which users can reveal a list of Action extensions. For example, users can:
+</p><ul class="list-bullet">
+  <li class="item"><p class="para">
+  Move the pointer over some selected content and click the button that appears
+</p>
+</li><li class="item"><p class="para">
+  Click the Share toolbar button
+</p>
+</li><li class="item"><p class="para">
+  Click the Action extension’s custom toolbar button
+</p>
+</li>
+</ul><div class="note">
+  <a name="//apple_ref/doc/uid/TP40014214-CH13-SW8"></a>
+  <aside class="aside">
+    <p class="aside-title">Note
+    </p>
+    	<p class="para">In OS X, an Action extension that enables content viewing may work on multiple selected items, but an extension that enables editing can work on only one item at a time.
+    	</p>
+    
+  </aside>
+</div>
+  
+</section>
+<section class="section">
+  <a name="//apple_ref/doc/uid/TP40014214-CH13-SW4"></a>
+  <h3 class="section-name" tabindex="0">Use the Xcode Action Extension Template</h3>
+  <p class="para">
+  The Xcode Action extension template provides default source files for the principal view controller class (called <code class="code-voice">ActionViewController</code>), an <code class="code-voice">Info.plist</code> file, and an interface file (that is, a storyboard or xib file). 
+</p><p class="para">
+  By default, the Action template supplies the following <code class="code-voice">Info.plist</code> keys and values, shown here for an OS X target:
+</p><section class="code-listing">
+  
+  <div class="code-sample">
+      <div class="">
+        <ol class="code-lines">
+            <li><code class="code-voice">&lt;key&gt;NSExtension&lt;/key&gt;</code></li>
+            <li><code class="code-voice">    &lt;dict&gt;</code></li>
+            <li><code class="code-voice">        &lt;key&gt;NSExtensionAttributes&lt;/key&gt;</code></li>
+            <li><code class="code-voice">        &lt;dict&gt;</code></li>
+            <li><code class="code-voice">            &lt;key&gt;NSExtensionServiceRoleType&lt;/key&gt;</code></li>
+            <li><code class="code-voice">            &lt;string&gt;NSExtensionServiceRoleTypeEditor&lt;/string&gt;</code></li>
+            <li><code class="code-voice">        &lt;/dict&gt;</code></li>
+            <li><code class="code-voice">        &lt;key&gt;NSExtensionPointIdentifier&lt;/key&gt;</code></li>
+            <li><code class="code-voice">        &lt;string&gt;com.apple.ui-services&lt;/string&gt;</code></li>
+            <li><code class="code-voice">        &lt;key&gt;NSExtensionPrincipalClass&lt;/key&gt;</code></li>
+            <li><code class="code-voice">        &lt;string&gt;ActionViewController&lt;/string&gt;</code></li>
+            <li><code class="code-voice">    &lt;/dict&gt;</code></li>
+        </ol>
+      </div>
+  </div>
+</section><p class="para">
+  To specify the task your OS X Action extension enables, use one of the following values for the required <code class="code-voice">NSExtensionServiceRoleType</code> key:
+</p><ul class="list-bullet">
+  <li class="item"><p class="para">
+  <code class="code-voice">NSExtensionServiceRoleTypeEditor</code>—The extension enables editing or other content transformation and returns the user’s edits to the host app
+</p>
+</li><li class="item"><p class="para">
+  <code class="code-voice">NSExtensionServiceRoleTypeViewer</code>—The extension lets users view the selected content in a different way, such as in a different format
+</p>
+</li>
+</ul><p class="para">
+  An Action extension uses the view controller’s <code class="code-voice u-api"><a href="https://developer.apple.com/documentation/uikit/uiviewcontroller/1621411-extensioncontext" class="urlLink">extensionContext</a></code> property to get an <code class="code-voice u-api"><a href="https://developer.apple.com/documentation/foundation/nsextensioncontext" class="urlLink">NSExtensionContext</a></code> object. In OS X, the extension context contains the user’s selected content as well as the size and position of that content.
+</p><p class="para">
+  In iOS, an extension context has content specified explicitly by the host app; this can, at the discretion of the host, include user selected content.
+</p><p class="para">
+  To learn more about the extension context, see <span class="x-name"><a href="ExtensionCreation.html#//apple_ref/doc/uid/TP40014214-CH5-SW3" data-renderer-version="2" data-id="//apple_ref/doc/uid/TP40014214-CH5-SW3">Respond to the Host App’s Request</a></span>.
+</p>
+  
+</section>
+<section class="section">
+  <a name="//apple_ref/doc/uid/TP40014214-CH13-SW5"></a>
+  <h3 class="section-name" tabindex="0">Design the UI</h3>
+  <div class="important clear">
+  <a name="//apple_ref/doc/uid/TP40014214-CH13-DontLinkElementID_12"></a>
+  <aside class="aside">
+    <p class="aside-title">Important
+    </p>
+    <p class="para">For best results, use Auto Layout to design the UI of an Action extension.
+    </p>
+    
+  </aside>
+</div><p class="para">
+  <strong class="inline-head">iOS.</strong> If you want to present your iOS Action extension full screen, add the following key-value pair to the extension’s <code class="code-voice">NSExtension</code> dictionary:
+</p><section class="code-listing">
+  
+  <div class="code-sample">
+      <div class="">
+        <ol class="code-lines">
+            <li><code class="code-voice">&lt;key&gt;NSExtensionActionWantsFullScreenPresentation&lt;/key&gt;</code></li>
+            <li><code class="code-voice">&lt;true/&gt;</code></li>
+        </ol>
+      </div>
+  </div>
+</section><p class="para">
+  <strong class="inline-head">OS X.</strong> Consider the size and position of the selected content in the host app when specifying the size and position of the Action extension’s view.
+</p><p class="para">
+  Use the <code class="code-voice u-api"><a href="https://developer.apple.com/documentation/appkit/nsviewcontroller/1434409-preferredcontentsize" class="urlLink">preferredContentSize</a></code> property of the <code class="code-voice u-api"><a href="https://developer.apple.com/documentation/appkit/nsviewcontroller" class="urlLink">NSViewController</a></code> class to specify the extension view’s preferred size, based on the size of the selected content. (You can also specify minimum and maximum sizes for the extension’s view, to ensure that a host app doesn’t make unreasonable adjustments to your view.) To specify a preferred position for the extension view, set the <code class="code-voice u-api"><a href="https://developer.apple.com/documentation/appkit/nsviewcontroller/1434468-preferredscreenorigin" class="urlLink">preferredScreenOrigin</a></code> property to the lower-left corner of the extension’s view.
+</p>
+  
+</section>
+<section class="section">
+  <a name="//apple_ref/doc/uid/TP40014214-CH13-SW9"></a>
+  <h3 class="section-name" tabindex="0">Returning Edited Content to the Host</h3>
+  <p class="para">
+  On both platforms, an Action extension uses an <code class="code-voice u-api"><a href="https://developer.apple.com/documentation/foundation/nsextensioncontext" class="urlLink">NSExtensionContext</a></code> method to send the user’s edits to the host app. <span class="x-name"><a href="#//apple_ref/doc/uid/TP40014214-CH13-SW6" data-renderer-version="2" data-id="//apple_ref/doc/uid/TP40014214-CH13-SW6">Listing 5-1</a></span> shows code that returns edited text to the host app when the user chooses a Done button.
+</p><section class="code-listing">
+  <a name="//apple_ref/doc/uid/TP40014214-CH13-SW6"></a>
+    <span class="caption"><strong class="caption-number">Listing 5-1</strong>Sending edited items to the host app</span>
+  <div class="code-sample">
+      <div class="">
+        <ol class="code-lines">
+            <li><code class="code-voice">- (IBAction)done:(id)sender {</code></li>
+            <li><code class="code-voice">    NSExtensionItem *outputItem = [[NSExtensionItem alloc] init];</code></li>
+            <li><code class="code-voice">    outputItem.attributedContentText = self.myTextView.attributedString;</code></li>
+            <li><code class="code-voice"> </code></li>
+            <li><code class="code-voice">    NSArray *outputItems = @[outputItem];</code></li>
+            <li><code class="code-voice">    [self.extensionContext completeRequestReturningItems:outputItems];</code></li>
+            <li><code class="code-voice">}</code></li>
+        </ol>
+      </div>
+  </div>
+</section>
+  
+</section>
+
+  	
+ 	<section id="next_previous" class="">
+    		<p class="previous-link"><a href="ExtensionScenarios.html#//apple_ref/doc/uid/TP40014214-CH21-SW1" data-renderer-version="2" data-id="//apple_ref/doc/uid/TP40014214-CH21-SW1">Handling Common Scenarios</a></p>
+  			<p class="next-link"><a href="AudioUnit.html#//apple_ref/doc/uid/TP40014214-CH22-SW1" data-renderer-version="2" data-id="//apple_ref/doc/uid/TP40014214-CH22-SW1">Audio Unit</a></p>
+
+    <p class="copyright">Copyright &#x00a9; 2018 Apple Inc. All rights reserved. 
+  <a class="link" href="http://www.apple.com/legal/terms/site.html" target="_blank" rel="external">Terms of Use</a> | 
+  <a class="link" href="http://www.apple.com/privacy/" target="_blank" rel="external">Privacy Policy</a> | 
+  <a href="RevisionHistory.html#//apple_ref/doc/uid/TP40014214-CH99-SW1" data-renderer-version="2" data-id="//apple_ref/doc/uid/TP40014214-CH99-SW1">Updated: 2017-10-19</a>
+</p>
+  </section>
+</article>
+
+    </div>
+    <div id='big_button'></div>
+    <footer id="footer">
+  <script src="../../../../Resources/1282/JavaScript/devpubs-1.6.3.js" type="text/javascript" charset="utf-8"></script>
+  <div id="_omniture_top">
+<!-- SiteCatalyst code version: H.8. Copyright 1997-2006 Omniture, Inc. -->
+<script type="text/javascript">
+/* RSID: */
+var s_account="awdappledeveloper"
+</script>
+
+<script type="text/javascript" src="https://developer.apple.com/assets/metrics/scripts/analytics.js"></script>
+<script type="text/javascript">
+s.channel="www.documentationarchive.developer"
+
+/************* DO NOT ALTER ANYTHING BELOW THIS LINE ! **************/
+var s_code=s.t();if(s_code)document.write(s_code)</script>
+<!-- End SiteCatalyst code version: H.8. -->
+</div>
+
+</footer>
+
+    
+  </body>
+    <div id="blackout">
+    <div id="preload"></div>
+</div>
+<div id="modal" aria-hidden="true">
+    <div id="closebox" tabindex="0" aria-label="Close feedback form" role="button"></div>
+    <div id="sending" class="hidden">
+        <h2 tabindex="0">Sending feedback&hellip;</h2>
+        <div id="sending_img"></div>
+    </div>
+    <div id="error" class="hidden">
+        <h2 tabindex="0">We&rsquo;re sorry, an error has occurred.</h2>
+        <p>Please try submitting your feedback later.</p>
+        <div id="error_icon"></div>
+    </div>
+    <div id="success" class="hidden">
+        <h2 tabindex="0">Thank you for providing feedback!</h2>
+        <p>Your input helps improve our developer documentation.</p>
+        <div id="thank_you_icon"></div>
+    </div>
+    
+    <form id="feedback" action="#" method="post">
+        <div class="left-leaf">
+            <h2 id="helpful_title" data-asterisk="a1" tabindex="0">How helpful is this document?</h2>     
+            <sup id="a1" class="asterisk" aria-hidden="true">*</sup>
+
+            <div id="star_group" role="radiogroup" aria-required="true">
+                <label> 
+                    <input class="radio" type="radio" name="helped" value="1" /> 
+                    Very helpful
+                </label>
+                <label> 
+                    <input class="radio" type="radio" name="helped" value="2" /> 
+                    Somewhat helpful
+                </label>
+                <label>
+                    <input class="radio" type="radio" name="helped" value="3" /> 
+                    Not helpful
+                </label>
+            </div>
+        </div>
+        <div class="right-leaf">
+            <h2>How can we improve this document?</h2>
+            <div id="improve" class="checkboxes">
+                <label>
+                    <input type="checkbox" name="typo" /> 
+                    Fix typos or links
+                </label>
+                <label>
+                    <input type="checkbox" name="infoIncorrect" /> 
+                    Fix incorrect information
+                </label>
+                <label>
+                    <input type="checkbox" name="needs_examples" /> 
+                    Add or update code samples
+                </label>
+                <label>
+                    <input type="checkbox" name="needs_art" /> 
+                    Add or update illustrations
+                </label>
+                <label>
+                    <input type="checkbox" name="missingInfo" /> 
+                    Add information about...
+                </label>
+            </div>
+        </div>
+
+        <textarea id="comment" name="problem" cols="70" rows="8" placeholder="Please tell us more about your experience with this document" data-asterisk="a2" required></textarea>
+        <sup id="a2" class="asterisk" aria-hidden="true">*</sup>
+
+        <p class="fineprint">
+            <em aria-hidden="true"><span>*</span> Required information</em>
+        </p> 
+
+        <input id="submit" type="button" value="Send" />
+
+        <section id="legal">
+            <p>
+                To submit a product bug or enhancement request, please visit the 
+                <a href="https://developer.apple.com/bugreporter/" target="_blank">Bug Reporter</a> 
+                page.
+            </p>
+            <p>
+                Please read <a href="http://www.apple.com/legal/policies/ideas.html" target="_blank">Apple's Unsolicited Idea Submission Policy</a> 
+                before you send us your feedback.
+            </p> 
+        </section>
+    </form>
+</div>
+
+</div>
+</html>

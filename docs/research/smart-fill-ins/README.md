@@ -11,6 +11,8 @@ Read and run 2026-11-29 on macOS 27.2.1 with the Xcode 27.2 SDKs. Evidence is in
 5. **Apple Intelligence adds little to the recipient name** (observed [22]): a rule-based reader (instant) matched the tuned on-device model on 8 of 10 test strings, the model takes 1 to 3 seconds, and it helped only on a phone number and a list. Its real use is optional polish on ambiguous strings, behind an availability check, with rules as the fallback on every OS before 26.
 6. **No competitor reads the recipient.** TextExpander, Raycast, Alfred and Espanso take the name from the clipboard or a form the person fills [41 to 50]. Dictation tools (Wispr Flow, Superwhisper) do read the front app with Accessibility to spell names, and their consent wording is the template [51, 52].
 
+7. **Wider brief (any app, any data type): section 13.** The reliable local routes on the Mac are, in order: text the app already exposes through Accessibility (Direct build only), the selection (Accessibility, or a simulated copy in both builds), the clipboard, and a screenshot of the front window read with Vision (permission-gated, 0.3 s capture plus 0.8 s recognition once warm, but 87 to 108 s the very first time). On what they return, rules and the system detectors find emails, phones, addresses and dates; only the on-device model finds names, order numbers and amounts, at 2 to 18 seconds. Nothing was run on an iPhone.
+
 ## 2. What each suggestion needs, per platform
 
 "Build" says whether it can ship with public APIs and Apple's rules as I read them. OS columns are the first OS that has the API; Cutling's targets are iOS 17.0 and macOS 15.0 (`code/cutling-code-refs.txt`, pbxproj), so anything above needs `#available` and a fallback.
@@ -106,6 +108,8 @@ All in `code/cutling-code-refs.txt`. What matters:
 
 **After that, in order of cost:** "My details" and "Saved person" from the contacts picker into the App Group (iPhone and Mac), then Mac calendar and city, then iPhone calendar snapshot, then the Foundation Models polish and the `IntentPerson` intent.
 
+**Revision after section 13:** slice 1 stays. Slice 2 widens from "Mail's To field" to "text of the front window and the selection", still Direct-only and off by default; the first deliverable there is a detector pipeline (rules and system detectors first, the model on demand) that takes any text and returns typed chips, because it is shared by every route (Accessibility text, selection, clipboard, OCR, iPhone shared text). The screenshot route is a third slice behind its own switch, because of the cold start, the Screen Recording grant and the review risk below.
+
 ## 11. Not confirmed
 
 - Messages, Slack, WhatsApp AX structure on Mac (UNSURE); name shown for a saved contact in Mail's token (UNSURE).
@@ -118,3 +122,101 @@ All in `code/cutling-code-refs.txt`. What matters:
 ## 12. Cleanup note
 
 To run the Mail probe I opened one Mail compose window with a test address through `mailto:`, then closed it with "Don't Save"; Mail was not running before and is still open. TextEdit was opened on a test file in the scratchpad and quit. Test file and built probes are in the session scratchpad, not in the repo.
+
+## 13. Every local route, on any app (run 2026-11-29)
+
+Test material: a fake three-language message (`code/corpus/`: English, Indonesian, Japanese; ground truth in `truth.txt`) put into windows I made. Route and detector code is in `code/*.swift`, each output beside it. Real conversations (WhatsApp chats, Notes, Discord) were read as structure and counts only. Slack is not installed on this Mac. Notes row numbers are in `notes.md` section F.
+
+### 13.1 Route by app on the Mac: what the front app handed over
+
+| App | Accessibility text of the window | Selection | Screenshot and Vision |
+|---|---|---|---|
+| Safari, a web page | **Whole page, exact**: 54 nodes, 883 chars, 0.04 s [56]. Also exposes other tab titles in the same tree, so read the web area only | Not via `AXSelectedText` (absent); **via `AXSelectedTextMarkerRange` plus `AXStringForTextMarkerRange`: 655 chars, 3.9 ms** [64] | **Yes**: capture 253 to 327 ms, OCR 832 ms, text correct in en, id, ja [65] |
+| Chrome, a web page | **Nothing until the reader sets `AXEnhancedUserInterface` / `AXManualAccessibility`**; then page text after about 3 s (800 chars) [57] | `AXSelectedText` on the web area: 648 chars, 0.8 ms [64] | Yes: capture 265 ms, OCR 810 ms [66] |
+| Discord (Electron) | None until `AXManualAccessibility` (returned 0); then 826 nodes, 128 text nodes, 2.15 s [58]. Slack is Electron too (not installed: UNSURE) | not tried | not tried (real content) |
+| TextEdit | Whole text in one `AXTextArea`, 0.01 s [59] | `AXSelectedText` 8 ms; simulated cmd-C 150 ms, clipboard restored [63] | not run |
+| Mail, compose | **Body, To token, Cc, Subject** all readable, 48 nodes, 0.02 s [59, 9] | via the body text area (as TextEdit, UNSURE not run) | not run |
+| Messages, new message | **Body readable; recipient not** (To field value is one placeholder character) [60]. Existing conversation: UNSURE (not probed) | not run | not run |
+| WhatsApp for Mac | Native tree is walkable with stable identifiers (`SidebarButton_Chats`, `ChatListView_TableView`); modal alert text readable [61]. Open conversation: UNSURE | not run | not run |
+| Notes | Note body is `AXTextArea` identifier `Note`; whole-window walk 2.0 s for 791 nodes, so read the text area only [62] | via that text area | not run |
+
+Costs worth knowing: a window walk is milliseconds for a page or message, seconds for a list-heavy window (Notes, Discord). A reader needs a node cap and a deadline (the probe stops at 30,000 nodes or 10 s; `ghostwriter` bounds the text it keeps [12]).
+
+### 13.2 Detector by data type, per language (what each found in the three messages)
+
+Legend: yes = right, part = right in part, no = missed, wrong = found but wrong. Times are for one message of 100 to 310 characters on this Mac [68].
+
+| Data | NSDataDetector (iOS 4 / macOS 10.7; 9 to 187 ms) | DataDetector Swift (26; 2 to 5 ms) | NLTagger names | Regex (under 1 ms) | Foundation Models @Generable (26; 1.9 to 5.3 s) | Vision RecognizeDocuments detectedData (26) |
+|---|---|---|---|---|---|---|
+| Person name, en | no | no | part: found "Budi Santoso", missed "Sari", tagged a company as a person [70] | no | yes "Budi Santoso"; "Sari" dropped because I asked for no honorifics | no |
+| Person name, id | no | no | no | no | yes "Rina Kusuma"; "Andi" dropped (honorific) | no |
+| Person name, ja | no | no | no | no | yes "田中健二" | no |
+| Phone, en / id / ja | yes / yes / **no** (03-1234-5678) | yes / yes / **no** | no | no | yes / yes / yes | yes / yes / no (OCR split it over two lines) |
+| Email, en / id / ja | yes, typed as a link / same / same | **yes, typed as email** | no | no | yes x3 | yes x3 |
+| Address, en / id / ja | yes / **part** ("Jl. Melati 5 RT") / yes | yes with street, city, zip / part, wrong city "RT" / yes | no | no | yes / yes / yes | part / part / yes (line breaks cut them) |
+| Dates, en | yes, "due 3 Dec 2026", "next Friday at 3pm" | yes, with a date value | no | no | yes, as written | yes |
+| Dates, id | yes "5 Desember 2026"; "besok jam 3" read as 03:00 (**wrong**, means 15:00) | same | no | no | yes, as written ("besok jam 3 sore") | same as detector |
+| Dates, ja | yes "12月3日15時" | yes | no | no | yes | yes |
+| Order number, en / id / ja | no | no | no | yes / yes / yes (**no** when OCR glued "番号A-20481を") | yes x3 | no |
+| Tracking number | read as a phone number | **read as a phone number**, carrier lost | no | no | yes | read as a phone number |
+| Money "Rp 1.500.000" | no | **no** | no | no | yes | no |
+| Who is who (writer, addressee, other) | no | no | no | no | yes on clear text, polluted on a long one [71] | no |
+
+Cold costs: Foundation Models 15.8 s on first use in a session (earlier note); Vision recognition 87 s (older engine) or 108 s (new engine) on the first call, then 160 to 830 ms [65, 67].
+
+Two lessons from the long-page run [69]: asked about a 650-character mixed page, the model took 13 to 18 s and dropped "Rina Kusuma" and the relative dates it had found in the single messages. **Feed it one message at a time** (the OCR lines and AX static-text pieces already split that way) and use rules for everything the system detectors cover.
+
+### 13.3 Data type by platform: best route and status
+
+| Data type | Mac picker | iPhone keyboard | iPhone app |
+|---|---|---|---|
+| **Person name** (who I write to) | Mail To field by AX identifier [9]; chat title UNSURE; Messages new-message recipient not exposed [60]. From body text: model on one message. Contacts match by email upgrades it [32] | No recipient. Only the text typed before the cursor and the selection, then the model if it runs in the extension (UNSURE, device test) | Text or image the person shares: Share or Action extension (text, image, URL accepted today [83]); Live Text transcript of an image [81]; then the model |
+| **Phone, email, address, date** | Any of the text routes, then NSDataDetector, with DataDetector on macOS 26+ and Vision's own data on OCR text; offer as chips | Same detectors on `documentContextBeforeInput` and `selectedText` [28], fast enough (2 to 40 ms measured on the Mac) | Same, on shared text or Live Text |
+| **Order, invoice, tracking number** | Rules for tokens with letters, digits and a dash; model for the rest; tracking numbers arrive typed as phones, so test them first | Rules on the text before the cursor | Rules plus the model |
+| **Amounts** | Rules (currency symbol or code followed by number in the person's locale); the system detectors missed "Rp 1.500.000" | Same | Same |
+| **Organisation, product, free fields** | Model only (@Generable list) | Model only if allowed in the extension (UNSURE) | Model |
+
+### 13.4 Screenshot and Vision in a sandboxed Mac App Store app (what I could and could not establish)
+
+- **Works unsandboxed here** (observed [65, 66]). **Permission:** Screen Recording, a runtime TCC grant the person makes in Privacy & Security [73, 74]; `CGPreflightScreenCaptureAccess` / `CGRequestScreenCaptureAccess` check and ask. This shell already had the grant, so I did not see the prompt.
+- **Sandbox:** no entitlement exists to add [73]. A shipping Mac App Store app (WhatsApp) is sandboxed and links ScreenCaptureKit and Vision with no screen-capture entitlement [75], and a Mac App Store OCR tool (TextSniper) is on the store [76]. That shows the frameworks are allowed in the sandbox; I could not run a sandboxed capture of another app (an ad hoc sandboxed test binary cannot hold the grant), so **capture of other apps' windows from a sandboxed Cutling is UNSURE** until tried on a signed build.
+- **Review risk:** 2.5.14 requires explicit consent and a visible indication when recording user activity including screen recordings [6]; 5.1.1(iii) data minimisation [6]. Mitigations that follow from the tests: capture one window, only when the person triggers it (hotkey), crop to the text area, discard the image after recognition, never save or send it, say so beside the switch. Wispr Flow's screenshot option is a separate switch, off by default; its captured text is cleared when each dictation ends, but its page says screenshots can stay in local history [51], which Cutling should not do. Press reports say macOS Sequoia re-asks for Screen Recording about monthly; no Apple page found: UNSURE.
+- **The system picker route** (`SCContentSharingPicker`, macOS 14) might avoid the standing grant because the person chooses the window each time; the saved WWDC23 transcript does not say so [77]: UNSURE. It would make every use a two-step choice, so it fits a "read this window" button, not a silent suggestion.
+- **Window titles** for other apps' windows need Screen Recording (DTS, `kCGWindowName` [2]); in my test the title came through ScreenCaptureKit because the grant exists.
+- **What OCR adds over Accessibility:** it works on any app, including ones with no tree (games, remote desktops, images, PDFs rendered as pixels). It costs a permission, a first-run delay of 87 to 108 s that must not block the picker (run it once in the background after the person opts in, GUESS the cache survives updates), and it also sees whatever else is in that window (a chat list with other people's names), so crop.
+
+### 13.5 iPhone: every local route (SDK read; not run on a device)
+
+| Route | What it gives | Limits | OS and fallback |
+|---|---|---|---|
+| Keyboard proxy `documentContextBeforeInput`, `documentContextAfterInput`, `selectedText` [28] | Text near the cursor and the selection of whatever field is focused, in any app, no Full Access | No recipient, host app or other fields; a Messages or Mail To field is not the focused field; secure fields never reach a keyboard | iOS 11; the keyboard already uses it (`KeyboardViewController.swift:656`) |
+| Detectors in the keyboard on that text | NSDataDetector, DataDetector (26), regex, all system services without model memory (earlier measurement 4 ms and 20 ms on a Mac); same frameworks as measured above | Language limits as in 13.2; name finding is English-only for NLTagger | iOS 4 / 26 with fallback |
+| Foundation Models in the keyboard | Names, order numbers, amounts, who is who | Whether an extension may call it is not documented (UNSURE); 2 to 5 s per message on the Mac; Apple Intelligence devices only | iOS 26; rules otherwise |
+| Share extension and Action extension (`CutlingShare`, `CutlingAction` accept text, images, web URLs [83]) | The selected text, a page (Safari can run a JavaScript file and hand back the page's text [82]), or an image from any app's share sheet | The person must invoke it; a keyboard cannot launch it (4.4.1) | iOS 8+; already in the project |
+| Live Text on an image or screenshot the person shares or picks: `ImageAnalyzer` (iOS 16) [81], `RecognizeTextRequest` (iOS 18) or `VNRecognizeTextRequest` (iOS 13), `RecognizeDocumentsRequest` (iOS 26) with detected data [78] | Text and typed data from a screenshot, in any app | Needs the image to reach the app (share sheet, photo picker, which needs no permission) | Tiered: 26, 18, then 16 or 13 |
+| ScreenCaptureKit on iOS 27 [72, 80] | Capture through the system picker, no entitlement per DTS | New in 27; whether it can capture other apps' content for a third-party app, and whether it can run from the keyboard, is not stated: UNSURE | iOS 27 only; not a route for a keyboard |
+| App Intents text parameter (`SaveTextToCutlingIntent` takes text [83]) and Shortcuts "Use Model" [26] | A shortcut passes selected text, a page, a Live Text result or a model's answer into Cutling | The person builds or installs the shortcut | iOS 16 |
+| Clipboard (`UIPasteboard`) | Whatever was copied; `detectPatterns` says what it is without reading it (earlier research) | Paste prompt on iOS 16+; keyboard needs Full Access to read it | iOS 14 |
+
+### 13.6 Fallback ladder (house rule: newer API where the OS has it, older path kept, both written from SDK reads)
+
+| Step | New API | Fallback | SDK read |
+|---|---|---|---|
+| Recognise text in an image | `RecognizeDocumentsRequest` (macOS/iOS 26): paragraphs plus `detectedData` | `RecognizeTextRequest` (macOS 15 / iOS 18), then `VNRecognizeTextRequest` (macOS 10.15 / iOS 13) | [78]; `code/ocr-capture.swift`, `code/vn-ocr-fallback.swift` |
+| Capture a window | `SCScreenshotManager.captureImage(contentFilter:configuration:)` (macOS 14); `captureImage(in:)` for a region (macOS 15.2) | none needed: Cutling's floor is macOS 15 | [78]; the completion-handler form must be wrapped in a continuation because Swift imports no async variant (compile error observed) |
+| Find typed data in text | `DataDetector` / `dataDetectorMatches` (26): email typed, street/city/zip, money, tracking | `NSDataDetector` (date, address, link, phone, transit) | [79]; `code/detect.swift` |
+| Names, orders, amounts, roles | `LanguageModelSession` + `@Generable` (26) when `availability == .available` and `supportsLocale()` | rules: regex for order numbers, honorific-stripping for names, NLTagger for English | [15, 17]; `code/fm-recipient-test.swift`, `code/fm-roles-test.swift` |
+| Read the front app (Mac) | Accessibility attributes, `AXManualAccessibility` for Chromium and Electron, text markers for Safari | simulated cmd-C then pasteboard (sandbox-compatible), Services entry, clipboard | [7]; `code/ax-text-dump.swift`, `code/ax-web-selection.swift`, `code/ax-safari-text-marker.swift`, `code/copy-selection-test.swift` |
+
+Code was compiled and run against the macOS 27.2 SDK here; the fallbacks for older OS versions are written from the interface files, and `VNRecognizeTextRequest` was run (87 s cold, 160 to 400 ms warm). Cutling's floors (iOS 17, macOS 15) were not run on a simulator at that version, so they are unproven.
+
+### 13.7 What this changes about the recommendation
+
+- A **pipeline that turns any text into typed chips** is the shared core: rules and system detectors first (instant, offline, every OS), the model per message on demand, results shown as chips, never typed silently.
+- **Routes in order of cost and risk:** the clipboard and a simulated copy (both builds, nothing new to ask); Accessibility text and selection (Direct build, the existing Accessibility grant plus an honest switch); a screenshot read (Screen Recording grant, review risk, cold start, a cropped capture).
+- **On iPhone** the keyboard can only work on its own field; the rest of "what the person is doing" arrives through the share sheet, an image, or a shortcut, all of which are already half-built (`CutlingShare`, `CutlingAction`, `SaveTextToCutlingIntent`).
+- **Not detected by any local route here:** names without the model (non-English), order numbers without rules, amounts in Rupiah without rules, the recipient of a new Messages draft, and anything in apps I did not open (Slack, Telegram, Teams, Notion).
+
+### 13.8 Cleanup for this section
+
+Opened and quit again: TextEdit, Mail (compose closed with "Don't Save"), Messages (draft closed), Notes, Discord. Left open: two tabs on a local test page in Safari and Chrome. A WhatsApp deep link to a fake number opened a "not on WhatsApp" alert that I dismissed (it sent that number to WhatsApp's lookup). Test files and built probes are in the session scratchpad.
