@@ -168,8 +168,11 @@ extension MacPickerModel {
     /// fill the blanks it is sure of. Nothing is read for a cutling without such a blank.
     func beginReading(_ cutling: Cutling) {
         guard fill?.isSmart == true else { return }
+        FillInNameModel.prewarm()
         #if DIRECT_BUILD
         beginFrontReading()
+        #else
+        if let target = frontTarget { beginPictureReading(target, afterNoText: false) }
         #endif
         #if DEBUG
         if CutlingStore.isMacSnapshotMode { return }
@@ -181,6 +184,7 @@ extension MacPickerModel {
             let found = await FillInFinder.find(in: text, route: .copied, own: own)
             guard fill?.cutling.id == id, !found.isEmpty else { return }
             applyFound(found, line: .from(app: String(localized: "Copied text"), detail: nil, glyph: "doc.on.clipboard"), prefill: true)
+            startNameSearch(in: text, route: .copied, glyph: "doc.on.clipboard")
         }
     }
 
@@ -188,32 +192,82 @@ extension MacPickerModel {
     /// wanting a kind with one sure value takes it; a value that arrives later only adds rows and never touches a field.
     func applyFound(_ candidates: [FillInCandidate], line: FillInLine?, prefill: Bool) {
         guard var session = fill else { return }
+        for candidate in candidates where !session.found.contains(candidate) { session.found.append(candidate) }
         for field in session.fields {
-            let rows = FillInSuggestions.rows(for: field, candidates: candidates)
+            let rows = FillInSuggestions.rows(for: field, candidates: session.found)
             if !rows.isEmpty { session.suggestions[field.key] = rows }
         }
         if prefill {
-            for (key, value) in FillInFinder.fill(session.fields, with: candidates) where (session.values[key] ?? "").isEmpty {
+            for (key, value) in FillInFinder.fill(session.fields, with: session.found) where (session.values[key] ?? "").isEmpty {
                 session.values[key] = value
                 session.suggested.insert(key)
             }
         }
-        session.line = line
+        if let line { session.line = line }
         fill = session
+    }
+
+    /// A Name blank that no recipient line answered asks the on-device model, where there is one. The answer only adds rows, late.
+    func startNameSearch(in text: String, route: FillInCandidate.Route, glyph: String?) {
+        guard let session = fill, FillInNameModel.enabled, FillInNameModel.available, !text.isEmpty,
+              session.fields.contains(where: { $0.valueKind == .name }), !session.found.contains(where: { $0.kind == .name }) else { return }
+        let id = session.cutling.id
+        update { $0.findingName = true }
+        Task { @MainActor in
+            let names = await FillInNameModel.names(in: text)
+            guard fill?.cutling.id == id else { return }
+            update { $0.findingName = false }
+            guard let names else { return }
+            var rows: [FillInCandidate] = []
+            for (value, quote) in [(names.addressed, String(localized: "Named in the text")), (names.sender, String(localized: "Sender"))] where !value.isEmpty && !rows.contains(where: { $0.value == value }) {
+                rows.append(FillInCandidate(kind: .name, value: value, quote: quote, route: .structure, glyph: glyph))
+            }
+            if !rows.isEmpty { applyFound(rows, line: nil, prefill: false) }
+        }
     }
 
     func openLine(_ link: FillInLine.Link) {
         switch link {
         case .settings: doors.openSettings()
         case .accessibility: PasteService.shared.openAccessibilitySettings()
-        case .screenRecording, .reopen: break
+        case .screenRecording: WindowPictureReader.openSettings()
+        case .reopen: relaunchForRecording()
         }
     }
 }
 
-#if DIRECT_BUILD
-/// The two cards that stand in the list's place: the question, and what macOS will say before its Accessibility prompt.
-enum FillInCard: Equatable { case offer, accessibilityNext }
+/// The app that was in front, noted when the shortcut was pressed. Nothing of its window is read until a fill-in opens.
+struct FrontTarget: Equatable, Sendable {
+    let pid: pid_t
+    let bundleID: String
+    let name: String
+}
+
+/// Apps never read and never pictured, by bundle ID: the person's list in Settings, and these.
+enum FillInNeverRead {
+    /// What the list holds until the person changes it.
+    static let defaults = ["com.apple.Passwords", "com.1password.1password", "com.apple.keychainaccess", "com.agilebits.onepassword7"]
+    static let key = "fillInNeverRead"
+    static var list: [String] {
+        get { UserDefaults.standard.stringArray(forKey: key) ?? defaults }
+        set { UserDefaults.standard.set(newValue, forKey: key) }
+    }
+    static func contains(_ bundleID: String) -> Bool { list.contains(bundleID) }
+
+    /// The app's name for the Settings row; the bundle ID when the app is not installed.
+    static func name(_ bundleID: String) -> String {
+        guard let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID) else { return bundleID }
+        return FileManager.default.displayName(atPath: url.path).replacingOccurrences(of: ".app", with: "")
+    }
+}
+
+/// The cards that stand in the list's place: each question, and what macOS will say before its prompt.
+enum FillInCard: Equatable {
+    #if DIRECT_BUILD
+    case offer, accessibilityNext
+    #endif
+    case pictureOffer(app: String), storeOffer, recordingNext
+}
 
 /// A fill-in in progress, kept across macOS's prompt, System Settings and a relaunch: the system's dialog closes the picker.
 /// Typed and accepted values only, and the app it was for; never text that was read. Restored by the next open within 10 minutes.
@@ -244,36 +298,90 @@ struct MacPickerFillInCard: View {
     let onNotNow: () -> Void
     let onPrimary: () -> Void
 
+    private var symbol: String {
+        switch card {
+        #if DIRECT_BUILD
+        case .offer: "text.viewfinder"
+        case .accessibilityNext: "gearshape"
+        #endif
+        case .pictureOffer, .storeOffer: "viewfinder"
+        case .recordingNext: "gearshape"
+        }
+    }
+
+    private var asksQuestion: Bool {
+        switch card {
+        #if DIRECT_BUILD
+        case .offer: true
+        case .accessibilityNext: false
+        #endif
+        case .pictureOffer, .storeOffer: true
+        case .recordingNext: false
+        }
+    }
+
+    @ViewBuilder private var title: some View {
+        switch card {
+        #if DIRECT_BUILD
+        case .offer: Text("Fill blanks from the app in front?")
+        case .accessibilityNext: Text("Next, macOS will ask you")
+        #endif
+        case .pictureOffer(let app): Text("Read \(app) from a picture?")
+        case .storeOffer: Text("Fill blanks from the window in front?")
+        case .recordingNext: Text("Next, macOS will ask you")
+        }
+    }
+
+    @ViewBuilder private var body_: some View {
+        switch card {
+        #if DIRECT_BUILD
+        case .offer:
+            Text("When you open a fill-in, Cutling can read the window you were in and fill the names, dates and numbers it finds. It is read **on this Mac**. What it reads isn’t saved or sent.")
+        case .accessibilityNext:
+            Text("It will say Cutling wants to control this computer. Cutling uses that only to read the window in front and to paste. Turn Cutling on in the list.")
+        #endif
+        case .pictureOffer(let app):
+            Text("\(app) shares no text with other apps. Cutling can take one picture of its window when you open a fill-in, read it **on this Mac**, and list what it finds. The picture isn’t saved or sent.")
+        case .storeOffer:
+            Text("When you open a fill-in, Cutling can take one picture of the window you were in, read it **on this Mac**, and list the names, dates and numbers it finds. The picture isn’t saved or sent.")
+        case .recordingNext:
+            Text("It calls this Screen & System Audio Recording and warns about your whole screen. Cutling takes one picture, of the window you were in, and no sound. macOS will ask to reopen Cutling, and may ask again each month.")
+        }
+    }
+
+    @ViewBuilder private var foot: some View {
+        switch card {
+        #if DIRECT_BUILD
+        case .offer:
+            Label("Fields marked as passwords are never read.", systemImage: "lock.fill")
+        #endif
+        case .pictureOffer, .storeOffer:
+            Label("Apps on your Never Read list are never pictured.", systemImage: "lock.fill")
+        default: EmptyView()
+        }
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: Style.Offer.gap) {
             HStack(spacing: Style.Offer.gap) {
-                Image(systemName: card == .offer ? "text.viewfinder" : "gearshape")
+                Image(systemName: symbol)
                     .font(.system(size: Style.Offer.iconGlyph, weight: .semibold))
                     .foregroundStyle(Style.Palette.onAccent)
                     .frame(width: Style.Offer.icon, height: Style.Offer.icon)
                     .background(Style.Palette.accent, in: RoundedRectangle(cornerRadius: Style.Offer.iconRadius, style: .continuous))
-                Text(card == .offer ? "Fill blanks from the app in front?" : "Next, macOS will ask you")
-                    .font(.system(size: Style.Offer.title, weight: .semibold))
+                title.font(.system(size: Style.Offer.title, weight: .semibold))
             }
-            Group {
-                if card == .offer {
-                    Text("When you open a fill-in, Cutling can read the window you were in and fill the names, dates and numbers it finds. It is read **on this Mac**. What it reads isn’t saved or sent.")
-                } else {
-                    Text("It will say Cutling wants to control this computer. Cutling uses that only to read the window in front and to paste. Turn Cutling on in the list.")
-                }
-            }
-            .font(.system(size: Style.Offer.body))
-            .lineSpacing(Style.Offer.bodyLine - Style.Offer.body * 1.19)
-            .fixedSize(horizontal: false, vertical: true)
-            if card == .offer {
-                Label("Fields marked as passwords are never read.", systemImage: "lock.fill")
-                    .font(.system(size: Style.Offer.foot))
-                    .foregroundStyle(Style.Palette.secondary)
-                    .labelStyle(.titleAndIcon)
-            }
+            body_
+                .font(.system(size: Style.Offer.body))
+                .lineSpacing(Style.Offer.bodyLine - Style.Offer.body * 1.19)
+                .fixedSize(horizontal: false, vertical: true)
+            foot
+                .font(.system(size: Style.Offer.foot))
+                .foregroundStyle(Style.Palette.secondary)
+                .labelStyle(.titleAndIcon)
             HStack(spacing: Style.Offer.buttonGap) {
                 Spacer(minLength: 0)
-                if card == .offer {
+                if asksQuestion {
                     Button(action: onNotNow) { Text("Not Now").foregroundStyle(Style.Palette.label) }
                         .buttonStyle(.plain)
                         .padding(.horizontal, Style.Offer.buttonPadX)
@@ -281,7 +389,7 @@ struct MacPickerFillInCard: View {
                         .background(Style.Palette.control, in: Capsule())
                         .accessibilityIdentifier("fillInNotNow")
                 }
-                Button(action: onPrimary) { Text(card == .offer ? "Turn On" : "Continue").foregroundStyle(Style.Palette.onAccent) }
+                Button(action: onPrimary) { Text(asksQuestion ? "Turn On" : "Continue").foregroundStyle(Style.Palette.onAccent) }
                     .buttonStyle(.plain)
                     .padding(.horizontal, Style.Offer.buttonPadX)
                     .frame(height: Style.Offer.button)
@@ -303,6 +411,7 @@ struct MacPickerFillInCard: View {
 
 extension MacPickerModel {
     static let askedKey = "fillInQuestionAsked"
+    static let pictureAskedKey = "fillInPictureAsked"
 
     /// The shortcut noted the app in front; nothing of its window is read until a fill-in opens.
     func noteFront(_ app: NSRunningApplication?) {
@@ -310,9 +419,122 @@ extension MacPickerModel {
         frontTarget = FrontTarget(pid: app.processIdentifier, bundleID: bundleID, name: app.localizedName ?? bundleID)
     }
 
+    func update(_ change: (inout FillSession) -> Void) {
+        guard var session = fill else { return }
+        change(&session)
+        fill = session
+    }
+
+    /// What a card's two buttons do.
+    func cardNotNow(_ card: FillInCard) {
+        switch card {
+        #if DIRECT_BUILD
+        case .offer: declineFrontReading()
+        case .accessibilityNext: break
+        #endif
+        case .pictureOffer(let app):
+            UserDefaults.standard.set(true, forKey: Self.pictureAskedKey)
+            update { $0.card = nil; $0.line = .nothingFound(app: app) }
+        case .storeOffer:
+            UserDefaults.standard.set(true, forKey: Self.pictureAskedKey)
+            update { $0.card = nil; $0.line = .off }
+        case .recordingNext: break
+        }
+    }
+
+    func cardPrimary(_ card: FillInCard) {
+        switch card {
+        #if DIRECT_BUILD
+        case .offer: acceptFrontReading()
+        case .accessibilityNext: continueToAccessibilityPrompt()
+        #endif
+        case .pictureOffer, .storeOffer:
+            UserDefaults.standard.set(true, forKey: Self.pictureAskedKey)
+            UserDefaults.standard.set(true, forKey: WindowPictureReader.enabledKey)
+            if WindowPictureReader.allowed, let target = frontTarget { update { $0.card = nil }; readPicture(target) } else { update { $0.card = .recordingNext } }
+        case .recordingNext:
+            // macOS's prompt closes the picker: the fill-in is saved first and comes back with the next open.
+            saveFillForPrompt()
+            update { $0.card = nil; $0.line = .needsRecording }
+            WindowPictureReader.requestAccess()
+        }
+    }
+
+    /// The App Store build's only route, and the direct build's for an app that shared no text: one picture, listed never filled.
+    func beginPictureReading(_ target: FrontTarget, afterNoText: Bool) {
+        guard !FillInNeverRead.contains(target.bundleID) else { return }
+        if !UserDefaults.standard.bool(forKey: Self.pictureAskedKey) {
+            #if DIRECT_BUILD
+            update { $0.card = .pictureOffer(app: target.name) }
+            #else
+            update { $0.card = .storeOffer }
+            #endif
+        } else if WindowPictureReader.enabled {
+            readPicture(target)
+        } else if afterNoText {
+            update { $0.line = .nothingFound(app: target.name) }
+        }
+    }
+
+    func readPicture(_ target: FrontTarget) {
+        guard let id = fill?.cutling.id else { return }
+        guard WindowPictureReader.allowed else { update { $0.line = .needsRecording }; return }
+        update { $0.line = WindowPictureReader.warm ? .reading(app: target.name) : .warming }
+        Task { @MainActor in
+            do {
+                let lines = try await WindowPictureReader.read(pid: target.pid)
+                guard fill?.cutling.id == id else { return }
+                let glyph = "viewfinder"
+                let own = FillInFinder.own(fromCutlingTexts: CutlingStore.shared.cutlings.filter { $0.kind == .text && $0.plainValue.count < 200 }.map(\.plainValue))
+                let found = await FillInFinder.find(in: lines.joined(separator: "\n"), route: .picture, own: own).map { var c = $0; c.glyph = glyph; return c }
+                applyFound(found, line: found.isEmpty ? .nothingFound(app: target.name) : .fromPicture(app: target.name), prefill: false)
+            } catch WindowPictureReader.Failure.notYetReopened {
+                update { $0.line = .reopen }
+            } catch WindowPictureReader.Failure.notAllowed {
+                update { $0.line = .needsRecording }
+            } catch {
+                // No window, a missed deadline or a failed recognition: no rows, the fill-in is unaffected.
+                update { $0.line = nil }
+            }
+        }
+    }
+
+    func saveFillForPrompt() {
+        guard let session = fill, let target = frontTarget else { return }
+        let typed = session.values.filter { !session.suggested.contains($0.key) }
+        SavedFillIn(cutlingID: session.cutling.id, step: session.step, values: typed, bundleID: target.bundleID, pid: target.pid, name: target.name).save()
+    }
+
+    /// Reopen: the fill-in is saved, a new copy of Cutling starts, this one quits; the next open brings the fill-in back.
+    func relaunchForRecording() {
+        saveFillForPrompt()
+        let configuration = NSWorkspace.OpenConfiguration()
+        configuration.createsNewApplicationInstance = true
+        NSWorkspace.shared.openApplication(at: Bundle.main.bundleURL, configuration: configuration) { _, _ in
+            DispatchQueue.main.async { NSApp.terminate(nil) }
+        }
+    }
+
+    /// The next open within 10 minutes of a save: the same fill-in, the same typed values, for the same app. Returns that app's bundle ID.
+    func restoreSavedFill() -> String? {
+        guard let saved = SavedFillIn.load() else { return nil }
+        SavedFillIn.clear()
+        guard let cutling = CutlingStore.shared.cutlings.first(where: { $0.id == saved.cutlingID }), cutling.kind == .text else { return nil }
+        // The target is set before the fill-in starts: opening it is what reads.
+        if NSRunningApplication(processIdentifier: saved.pid)?.bundleIdentifier == saved.bundleID {
+            frontTarget = FrontTarget(pid: saved.pid, bundleID: saved.bundleID, name: saved.name)
+        }
+        startFill(cutling, plainOnly: false, values: saved.values)
+        fillJump(to: saved.step)
+        return saved.bundleID
+    }
+}
+
+#if DIRECT_BUILD
+extension MacPickerModel {
     /// A fill-in opened on a cutling with a blank of a known kind, in the direct download: ask once, then read the window.
     func beginFrontReading() {
-        guard let target = frontTarget, !FrontWindowReader.neverRead(target.bundleID), fill?.isSmart == true else { return }
+        guard let target = frontTarget, !FillInNeverRead.contains(target.bundleID), fill?.isSmart == true else { return }
         if !UserDefaults.standard.bool(forKey: Self.askedKey) {
             update { $0.card = .offer }
         } else if FrontWindowReader.enabled {
@@ -338,16 +560,17 @@ extension MacPickerModel {
                 candidates += await FillInFinder.find(in: selection, route: .selection, own: own).map { var c = $0; c.glyph = glyph; return c }
             }
             candidates += await FillInFinder.find(in: read.text, route: .text, own: own).map { var c = $0; c.glyph = glyph; return c }
+            // An app that shared no text at all is read from a picture, if the person allows it.
+            if read.text.isEmpty, read.recipients.isEmpty, read.selection == nil {
+                if read.askedForTree { try? await Task.sleep(for: .seconds(1.5)) }
+                beginPictureReading(target, afterNoText: true)
+                return
+            }
             let detail = read.subject ?? read.title
             let line: FillInLine = candidates.isEmpty ? .nothingFound(app: target.name) : .from(app: target.name, detail: detail, glyph: glyph)
             applyFound(candidates, line: line, prefill: true)
+            startNameSearch(in: read.text, route: .text, glyph: glyph)
         }
-    }
-
-    func update(_ change: (inout FillSession) -> Void) {
-        guard var session = fill else { return }
-        change(&session)
-        fill = session
     }
 
     /// Not Now: the question never returns; for the rest of this fill-in the line says suggestions are off.
@@ -373,25 +596,6 @@ extension MacPickerModel {
         saveFillForPrompt()
         update { $0.card = nil; $0.line = .needsAccessibility }
         PasteService.shared.requestTrustIfNeeded()
-    }
-
-    func saveFillForPrompt() {
-        guard let session = fill, let target = frontTarget else { return }
-        let typed = session.values.filter { !session.suggested.contains($0.key) }
-        SavedFillIn(cutlingID: session.cutling.id, step: session.step, values: typed, bundleID: target.bundleID, pid: target.pid, name: target.name).save()
-    }
-
-    /// The next open within 10 minutes of a save: the same fill-in, the same typed values, for the same app. Returns that app's bundle ID.
-    func restoreSavedFill() -> String? {
-        guard let saved = SavedFillIn.load() else { return nil }
-        SavedFillIn.clear()
-        guard let cutling = CutlingStore.shared.cutlings.first(where: { $0.id == saved.cutlingID }), cutling.kind == .text else { return nil }
-        startFill(cutling, plainOnly: false, values: saved.values)
-        fillJump(to: saved.step)
-        if NSRunningApplication(processIdentifier: saved.pid)?.bundleIdentifier == saved.bundleID {
-            frontTarget = FrontTarget(pid: saved.pid, bundleID: saved.bundleID, name: saved.name)
-        }
-        return saved.bundleID
     }
 }
 #endif
@@ -434,9 +638,14 @@ extension MacPickerModel {
             "off": .off, "access": .needsAccessibility, "recording": .needsRecording, "reopen": .reopen, "warming": .warming,
             "reading": .reading(app: "WhatsApp"), "nothing": .nothingFound(app: "Notes"), "picture": .fromPicture(app: "WhatsApp"),
         ]
-        #if DIRECT_BUILD
-        if let card = value("-SNAPSHOT_CARD") { update { $0.card = card == "ax" ? .accessibilityNext : .offer } }
-        #endif
+        if let name = value("-SNAPSHOT_CARD") {
+            var cards: [String: FillInCard] = ["picture": .pictureOffer(app: "WhatsApp"), "store": .storeOffer, "recording": .recordingNext]
+            #if DIRECT_BUILD
+            cards["ax"] = .accessibilityNext
+            cards["offer"] = .offer
+            #endif
+            if let card = cards[name] { update { $0.card = card } }
+        }
         if let step = value("-SNAPSHOT_FILL_STEP").flatMap(Int.init) { fillJump(to: step) }
         if let state = value("-SNAPSHOT_LINE"), let line = lines[state], var session = fill {
             session.line = line

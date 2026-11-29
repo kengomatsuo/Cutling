@@ -110,15 +110,10 @@ struct MacPickerFillInBody: View {
             title
             card
             if let line = session.line { MacPickerFillInLine(line: line) { model.openLine($0) } }
-            #if DIRECT_BUILD
             if let card = session.card {
-                MacPickerFillInCard(card: card, onNotNow: { model.declineFrontReading() },
-                                    onPrimary: { card == .offer ? model.acceptFrontReading() : model.continueToAccessibilityPrompt() })
+                MacPickerFillInCard(card: card, onNotNow: { model.cardNotNow(card) }, onPrimary: { model.cardPrimary(card) })
                 Spacer(minLength: 0)
             } else { choices }
-            #else
-            choices
-            #endif
             Spacer(minLength: 0)
             foot
         }
@@ -228,6 +223,16 @@ struct MacPickerFillInBody: View {
         return ScrollViewReader { proxy in
             ScrollView {
                 VStack(spacing: 0) {
+                    if session.findingName, session.field.valueKind == .name {
+                        HStack(spacing: Style.Sug.gap) {
+                            ProgressView().controlSize(.small).scaleEffect(0.6).frame(width: Style.Sug.glyph, height: Style.Sug.glyph)
+                            Text("Finding the name…").font(.system(size: Style.Sug.title)).foregroundStyle(Style.Palette.secondary)
+                            Spacer(minLength: 0)
+                        }
+                        .padding(.horizontal, Style.Sug.padX)
+                        .frame(height: Style.Sug.h)
+                        .accessibilityIdentifier("fillInFindingName")
+                    }
                     ForEach(rows) { row in
                         MacPickerSuggestionRow(suggestion: row, selected: row.value == session.text) {
                             model.setFillSuggestion(row.value)

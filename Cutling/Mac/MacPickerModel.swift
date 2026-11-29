@@ -28,10 +28,12 @@ struct FillSession {
     var suggested: Set<String> = []
     /// What was read, under the text; nil draws nothing.
     var line: FillInLine?
-    #if DIRECT_BUILD
+    /// Everything found so far, from every route: the rows are made from it.
+    var found: [FillInCandidate] = []
+    /// The on-device model is looking for a name: the Name blank lists "Finding the name…" first.
+    var findingName = false
     /// The card standing in the list's place, if one is due.
     var card: FillInCard?
-    #endif
 
     var field: Placeholders.Field { fields[step] }
     var isLast: Bool { step == fields.count - 1 }
@@ -98,10 +100,8 @@ final class MacPickerModel {
     /// The row that says Copied for a moment (menu bar popover only).
     var copied: UUID?
     var fill: FillSession?
-    #if DIRECT_BUILD
-    /// The app that was in front at the shortcut (direct download only); nothing of its window was read.
+    /// The app that was in front at the shortcut; nothing of its window was read.
     var frontTarget: FrontTarget?
-    #endif
     var accessTrusted = PasteService.shared.isTrusted
     /// Why a debug capture shows the access bar: `-SNAPSHOT_ACCESS_BAR`.
     var forcesAccessBar = false
@@ -558,9 +558,7 @@ final class MacPickerModel {
 
     func fillCancel() {
         fill = nil
-        #if DIRECT_BUILD
         SavedFillIn.clear()
-        #endif
     }
 
     // MARK: Keys
@@ -761,9 +759,7 @@ final class MacPickerModel {
     func snapshotFill() -> Cutling? {
         guard let cutling = suggestSeedCutling() ?? store.cutlings.first(where: { !$0.fillInFields.isEmpty }) else { return nil }
         let seeded = ProcessInfo.processInfo.arguments.contains("-SNAPSHOT_SUGGEST") || ProcessInfo.processInfo.arguments.contains("-SNAPSHOT_FILL_CUTLING")
-        #if DIRECT_BUILD
         if let id = UserDefaults.standard.string(forKey: "SNAPSHOT_FRONT") { noteFront(NSRunningApplication.runningApplications(withBundleIdentifier: id).first) }
-        #endif
         let values = seeded ? [:] : Dictionary(uniqueKeysWithValues: cutling.fillInFields.map { ($0.key, $0.options.last ?? "Sarah") })
         startFill(cutling, plainOnly: false, values: values)
         applyDebugSuggestions()
