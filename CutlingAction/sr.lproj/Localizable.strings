@@ -139,3 +139,7 @@
 "Weekend" = "Викенд";
 "Weekdays" = "Радни дан";
 "No shortcut named %@ on this iPad" = "На овом iPad-у нема пречице %@";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"In Control Center, add it as a control." = "У Контролном центру је додај као контролу.";
+"The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Снимак екрана се чита на овом iPad уређају и не чува се. Оно што се пронађе остаје на тастатури 10 минута.";

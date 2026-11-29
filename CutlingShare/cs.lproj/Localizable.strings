@@ -146,3 +146,14 @@
 "No shortcut named %@ on this Mac" = "Na tomto Macu není zkratka %@";
 "No shortcut named %@ on this iPhone" = "Na tomto iPhonu není zkratka %@";
 "No shortcut named %@ on this iPad" = "Na tomto iPadu není zkratka %@";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"In Control Center, add it as a control." = "V ovládacím centru ji přidej jako ovládací prvek.";
+"The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Snímek obrazovky se přečte na tomto iPadu a neukládá se. Co se najde, zůstane na klávesnici 10 minut.";
+"Running %@…" = "Spouštím %@…";
+"Run Again" = "Spustit znovu";
+"No answer from Shortcuts" = "Zkratky neodpověděly";
+"Stopped in Shortcuts" = "Zastaveno ve Zkratkách";
+"%@ returned nothing" = "%@ nic nevrátila";
+"Needs permission to run shortcuts" = "Vyžaduje oprávnění spouštět zkratky";
+"%@ didn’t finish" = "%@ se nedokončila";

@@ -146,3 +146,14 @@
 "No shortcut named %@ on this Mac" = "Šiame „Mac“ nėra nuorodos %@";
 "No shortcut named %@ on this iPhone" = "Šiame „iPhone“ nėra nuorodos %@";
 "No shortcut named %@ on this iPad" = "Šiame „iPad“ nėra nuorodos %@";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"In Control Center, add it as a control." = "Valdymo centre pridėk ją kaip valdiklį.";
+"The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Ekrano kopija nuskaitoma šiame iPad ir neišsaugoma. Kas rasta, klaviatūroje lieka 10 minučių.";
+"Running %@…" = "Vykdoma: %@…";
+"Run Again" = "Vykdyti dar kartą";
+"No answer from Shortcuts" = "„Shortcuts“ neatsakė";
+"Stopped in Shortcuts" = "Sustabdyta programoje „Shortcuts“";
+"%@ returned nothing" = "%@ nieko negrąžino";
+"Needs permission to run shortcuts" = "Reikia leidimo vykdyti nuorodas";
+"%@ didn’t finish" = "%@ nebaigta";

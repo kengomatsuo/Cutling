@@ -146,3 +146,14 @@
 "No shortcut named %@ on this Mac" = "આ Mac પર %@ નામનો કોઈ શૉર્ટકટ નથી";
 "No shortcut named %@ on this iPhone" = "આ iPhone પર %@ નામનો કોઈ શૉર્ટકટ નથી";
 "No shortcut named %@ on this iPad" = "આ iPad પર %@ નામનો કોઈ શૉર્ટકટ નથી";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"In Control Center, add it as a control." = "કંટ્રોલ સેન્ટરમાં તેને કંટ્રોલ તરીકે ઉમેરો.";
+"The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "સ્ક્રીનશૉટ આ જ iPad પર વંચાય છે અને સાચવાતો નથી. જે મળે તે ૧૦ મિનિટ કીબોર્ડમાં રહે છે.";
+"Running %@…" = "%@ ચાલી રહ્યું છે…";
+"Run Again" = "ફરી ચલાવો";
+"No answer from Shortcuts" = "Shortcuts તરફથી કોઈ જવાબ નથી";
+"Stopped in Shortcuts" = "Shortcutsમાં રોકવામાં આવ્યું";
+"%@ returned nothing" = "%@ એ કંઈ પાછું આપ્યું નથી";
+"Needs permission to run shortcuts" = "શૉર્ટકટ ચલાવવા માટે પરવાનગી જોઈએ";
+"%@ didn’t finish" = "%@ પૂરું થયું નથી";

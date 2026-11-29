@@ -146,3 +146,14 @@
 "No shortcut named %@ on this Mac" = "Nessun comando rapido «%@» su questo Mac";
 "No shortcut named %@ on this iPhone" = "Nessun comando rapido «%@» su questo iPhone";
 "No shortcut named %@ on this iPad" = "Nessun comando rapido «%@» su questo iPad";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"In Control Center, add it as a control." = "Nel Centro di Controllo, aggiungilo come controllo.";
+"The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Lo screenshot viene letto su questo iPad e non viene salvato. Ciò che viene trovato resta nella tastiera per 10 minuti.";
+"Running %@…" = "Esecuzione di %@…";
+"Run Again" = "Esegui di nuovo";
+"No answer from Shortcuts" = "Nessuna risposta da Comandi Rapidi";
+"Stopped in Shortcuts" = "Interrotto in Comandi Rapidi";
+"%@ returned nothing" = "%@ non ha restituito nulla";
+"Needs permission to run shortcuts" = "Serve il permesso di eseguire i comandi rapidi";
+"%@ didn’t finish" = "%@ non è terminato";

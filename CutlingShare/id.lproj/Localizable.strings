@@ -146,3 +146,14 @@
 "No shortcut named %@ on this Mac" = "Tidak ada pintasan bernama %@ di Mac ini";
 "No shortcut named %@ on this iPhone" = "Tidak ada pintasan bernama %@ di iPhone ini";
 "No shortcut named %@ on this iPad" = "Tidak ada pintasan bernama %@ di iPad ini";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"In Control Center, add it as a control." = "Di Pusat Kontrol, tambahkan pintasan ini sebagai kontrol.";
+"The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Tangkapan layar dibaca di iPad ini dan tidak disimpan. Yang ditemukan tetap ada di keyboard selama 10 menit.";
+"Running %@…" = "Menjalankan %@…";
+"Run Again" = "Jalankan Lagi";
+"No answer from Shortcuts" = "Tidak ada jawaban dari Pintasan";
+"Stopped in Shortcuts" = "Dihentikan di Pintasan";
+"%@ returned nothing" = "%@ tidak mengembalikan apa pun";
+"Needs permission to run shortcuts" = "Perlu izin untuk menjalankan pintasan";
+"%@ didn’t finish" = "%@ tidak selesai";

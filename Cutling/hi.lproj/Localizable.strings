@@ -938,3 +938,7 @@
 "Weekdays" = "कार्य दिवस";
 "Which Day" = "कौन-सा दिन";
 "Time of Day" = "दिन का समय";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"In Control Center, add it as a control." = "कंट्रोल सेंटर में इसे कंट्रोल के रूप में जोड़ें।";
+"The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "स्क्रीनशॉट इसी iPad पर पढ़ा जाता है और सहेजा नहीं जाता। जो मिलता है, वह 10 मिनट तक कीबोर्ड में रहता है।";

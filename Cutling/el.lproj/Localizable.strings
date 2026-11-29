@@ -938,3 +938,7 @@
 "Weekdays" = "Καθημερινή";
 "Which Day" = "Ποια ημέρα";
 "Time of Day" = "Ώρα ημέρας";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"In Control Center, add it as a control." = "Στο Κέντρο ελέγχου, πρόσθεσέ τη ως χειριστήριο.";
+"The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Το στιγμιότυπο οθόνης διαβάζεται σε αυτό το iPad και δεν αποθηκεύεται. Ό,τι βρεθεί μένει στο πληκτρολόγιο για 10 λεπτά.";

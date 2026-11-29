@@ -146,3 +146,14 @@
 "No shortcut named %@ on this Mac" = "Ningún atajo llamado %@ en este Mac";
 "No shortcut named %@ on this iPhone" = "Ningún atajo llamado %@ en este iPhone";
 "No shortcut named %@ on this iPad" = "Ningún atajo llamado %@ en este iPad";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"In Control Center, add it as a control." = "En el centro de control, añádelo como control.";
+"The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "La captura de pantalla se lee en este iPad y no se guarda. Lo que se encuentra se queda en el teclado durante 10 minutos.";
+"Running %@…" = "Ejecutando %@…";
+"Run Again" = "Volver a ejecutar";
+"No answer from Shortcuts" = "Sin respuesta de Atajos";
+"Stopped in Shortcuts" = "Detenido en Atajos";
+"%@ returned nothing" = "%@ no ha devuelto nada";
+"Needs permission to run shortcuts" = "Necesita permiso para ejecutar atajos";
+"%@ didn’t finish" = "%@ no ha terminado";

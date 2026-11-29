@@ -146,3 +146,14 @@
 "No shortcut named %@ on this Mac" = "이 Mac에 %@ 단축어가 없습니다";
 "No shortcut named %@ on this iPhone" = "이 iPhone에 %@ 단축어가 없습니다";
 "No shortcut named %@ on this iPad" = "이 iPad에 %@ 단축어가 없습니다";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"In Control Center, add it as a control." = "제어 센터에서 제어 항목으로 추가합니다.";
+"The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "스크린샷은 이 iPad에서 읽히며 저장되지 않습니다. 찾은 내용은 10분 동안 키보드에 남아 있습니다.";
+"Running %@…" = "%@ 실행 중…";
+"Run Again" = "다시 실행";
+"No answer from Shortcuts" = "단축어 앱에서 응답이 없습니다";
+"Stopped in Shortcuts" = "단축어 앱에서 중단됨";
+"%@ returned nothing" = "%@에서 반환된 값이 없습니다";
+"Needs permission to run shortcuts" = "단축어를 실행할 권한이 필요합니다";
+"%@ didn’t finish" = "%@이(가) 완료되지 않았습니다";

@@ -139,3 +139,7 @@
 "Weekend" = "Вихідні";
 "Weekdays" = "Будні";
 "No shortcut named %@ on this iPad" = "На цьому iPad немає швидкої команди «%@»";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"In Control Center, add it as a control." = "У Центрі керування додай її як елемент керування.";
+"The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Знімок екрана читається на цьому iPad і не зберігається. Знайдене лишається на клавіатурі 10 хвилин.";

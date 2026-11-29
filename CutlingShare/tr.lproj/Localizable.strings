@@ -146,3 +146,14 @@
 "No shortcut named %@ on this Mac" = "Bu Mac’te %@ adlı bir kestirme yok";
 "No shortcut named %@ on this iPhone" = "Bu iPhone’da %@ adlı bir kestirme yok";
 "No shortcut named %@ on this iPad" = "Bu iPad’de %@ adlı bir kestirme yok";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"In Control Center, add it as a control." = "Denetim Merkezi’nde onu denetim olarak ekle.";
+"The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Ekran görüntüsü bu iPad’de okunur ve kaydedilmez. Bulunanlar klavyede 10 dakika kalır.";
+"Running %@…" = "%@ çalıştırılıyor…";
+"Run Again" = "Yeniden Çalıştır";
+"No answer from Shortcuts" = "Kestirmeler’den yanıt yok";
+"Stopped in Shortcuts" = "Kestirmeler’de durduruldu";
+"%@ returned nothing" = "%@ bir şey döndürmedi";
+"Needs permission to run shortcuts" = "Kestirmeleri çalıştırmak için izin gerekiyor";
+"%@ didn’t finish" = "%@ tamamlanmadı";

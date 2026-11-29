@@ -139,3 +139,7 @@
 "Weekend" = "Nädalavahetus";
 "Weekdays" = "Tööpäev";
 "No shortcut named %@ on this iPad" = "Selles iPadis pole otseteed nimega %@";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"In Control Center, add it as a control." = "Lisa see juhtimiskeskuses juhtnupuna.";
+"The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Ekraanipilti loetakse selles iPadis ja seda ei salvestata. Leitu jääb klaviatuuri 10 minutiks.";

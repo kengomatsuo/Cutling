@@ -146,3 +146,14 @@
 "No shortcut named %@ on this Mac" = "میان‌بری به نام %@ روی این Mac نیست";
 "No shortcut named %@ on this iPhone" = "میان‌بری به نام %@ روی این iPhone نیست";
 "No shortcut named %@ on this iPad" = "میان‌بری به نام %@ روی این iPad نیست";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"In Control Center, add it as a control." = "در مرکز کنترل، آن را به‌عنوان یک کنترل اضافه کنید.";
+"The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "اسکرین‌شات روی همین iPad خوانده می‌شود و ذخیره نمی‌شود. آنچه پیدا شود ۱۰ دقیقه در صفحه‌کلید می‌ماند.";
+"Running %@…" = "در حال اجرای %@…";
+"Run Again" = "اجرای دوباره";
+"No answer from Shortcuts" = "پاسخی از Shortcuts نرسید";
+"Stopped in Shortcuts" = "در Shortcuts متوقف شد";
+"%@ returned nothing" = "%@ چیزی برنگرداند";
+"Needs permission to run shortcuts" = "برای اجرای میان‌برها اجازه لازم است";
+"%@ didn’t finish" = "%@ کامل نشد";

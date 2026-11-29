@@ -139,3 +139,7 @@
 "Weekend" = "Weekend";
 "Weekdays" = "Dzień roboczy";
 "No shortcut named %@ on this iPad" = "Na tym iPadzie nie ma skrótu %@";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"In Control Center, add it as a control." = "W centrum sterowania dodaj go jako przycisk.";
+"The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Zrzut ekranu jest odczytywany na tym iPadzie i nie jest zachowywany. To, co zostanie znalezione, zostaje na klawiaturze przez 10 minut.";

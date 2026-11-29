@@ -146,3 +146,14 @@
 "No shortcut named %@ on this Mac" = "Máy Mac này không có phím tắt %@";
 "No shortcut named %@ on this iPhone" = "iPhone này không có phím tắt %@";
 "No shortcut named %@ on this iPad" = "iPad này không có phím tắt %@";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"In Control Center, add it as a control." = "Trong Trung tâm điều khiển, thêm phím tắt này làm điều khiển.";
+"The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Ảnh chụp màn hình được đọc trên iPad này và không được lưu. Những gì tìm thấy sẽ ở lại trong bàn phím trong 10 phút.";
+"Running %@…" = "Đang chạy %@…";
+"Run Again" = "Chạy lại";
+"No answer from Shortcuts" = "Phím tắt không phản hồi";
+"Stopped in Shortcuts" = "Đã dừng trong Phím tắt";
+"%@ returned nothing" = "%@ không trả về gì";
+"Needs permission to run shortcuts" = "Cần quyền để chạy phím tắt";
+"%@ didn’t finish" = "%@ chưa chạy xong";

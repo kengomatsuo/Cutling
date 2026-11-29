@@ -938,3 +938,7 @@
 "Weekdays" = "Doordeweeks";
 "Which Day" = "Welke dag";
 "Time of Day" = "Tijdstip";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"In Control Center, add it as a control." = "Voeg hem in het bedieningspaneel toe als regelaar.";
+"The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "De schermafbeelding wordt op deze iPad gelezen en niet bewaard. Wat er gevonden wordt, blijft 10 minuten in het toetsenbord.";

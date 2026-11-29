@@ -146,3 +146,14 @@
 "No shortcut named %@ on this Mac" = "Καμία συντόμευση «%@» σε αυτό το Mac";
 "No shortcut named %@ on this iPhone" = "Καμία συντόμευση «%@» σε αυτό το iPhone";
 "No shortcut named %@ on this iPad" = "Καμία συντόμευση «%@» σε αυτό το iPad";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"In Control Center, add it as a control." = "Στο Κέντρο ελέγχου, πρόσθεσέ τη ως χειριστήριο.";
+"The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Το στιγμιότυπο οθόνης διαβάζεται σε αυτό το iPad και δεν αποθηκεύεται. Ό,τι βρεθεί μένει στο πληκτρολόγιο για 10 λεπτά.";
+"Running %@…" = "Εκτέλεση: %@…";
+"Run Again" = "Εκτέλεση ξανά";
+"No answer from Shortcuts" = "Καμία απάντηση από τις Συντομεύσεις";
+"Stopped in Shortcuts" = "Διακόπηκε στις Συντομεύσεις";
+"%@ returned nothing" = "Η συντόμευση %@ δεν επέστρεψε τίποτα";
+"Needs permission to run shortcuts" = "Χρειάζεται άδεια για εκτέλεση συντομεύσεων";
+"%@ didn’t finish" = "Η συντόμευση %@ δεν ολοκληρώθηκε";

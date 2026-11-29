@@ -942,3 +942,7 @@
 "Weekdays" = "Arkipäivä";
 "Which Day" = "Mikä päivä";
 "Time of Day" = "Kellonaika";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"In Control Center, add it as a control." = "Lisää se säätimeksi Ohjauskeskuksessa.";
+"The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Kuvakaappaus luetaan tällä iPadilla, eikä sitä tallenneta. Löydetyt tiedot pysyvät näppäimistössä 10 minuuttia.";

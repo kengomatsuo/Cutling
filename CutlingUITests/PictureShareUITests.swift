@@ -146,14 +146,17 @@ final class PictureShareUITests: XCTestCase {
     }
 
     @MainActor
-    func testGroupAndNumberGiveNoName() throws {
+    func testGroupGivesNoName() throws {
         let app = launch()
         share("Chat Group", in: app)
         shot("group-0")
         XCTAssertFalse(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Order shipped' AND label CONTAINS 'Copy'")).firstMatch.exists,
                        "A group chat drew a row filled")
-        app.navigationBars["Cutling"].buttons.firstMatch.tap()
-        sleep(2)
+    }
+
+    @MainActor
+    func testNumberGivesNoName() throws {
+        let app = launch()
         share("Chat Number", in: app)
         shot("number-0")
         XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label == 'Hi +62'")).firstMatch.exists)

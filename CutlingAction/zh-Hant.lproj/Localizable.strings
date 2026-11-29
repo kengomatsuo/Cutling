@@ -139,3 +139,7 @@
 "Weekend" = "週末";
 "Weekdays" = "平日";
 "No shortcut named %@ on this iPad" = "這台 iPad 上沒有名為「%@」的捷徑";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"In Control Center, add it as a control." = "在控制中心中，將它加入為控制項目。";
+"The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "螢幕截圖會在這部 iPad 上讀取，不會儲存。找到的內容會在鍵盤中保留 10 分鐘。";

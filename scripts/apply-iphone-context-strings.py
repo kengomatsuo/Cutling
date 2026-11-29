@@ -5,13 +5,17 @@ Fill a Cutling strings it now shows (copied from the action extension's or the a
 import json, os, re, sys
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 new = json.load(open(os.path.join(root, 'scripts/iphone-context-strings.json'), encoding='utf-8'))
+# The iPad forms of the setup page's step 2 and footnote.
+for lang, values in json.load(open(os.path.join(root, 'scripts/iphone-context-strings-ipad.json'), encoding='utf-8')).items():
+    new.setdefault(lang, {}).update(values)
 NEW_KEYS = ["Fill", "All Text", "Select Text", "Already Saved", "Tracking Number", "QR Code", "Select", "Deselect",
     "Fill from the Screen", "One press reads the chat you’re in.", "Add the shortcut.",
     "In Settings, choose it for the Action button or Back Tap.", "In a chat, press. Then tap a cutling in the keyboard.",
     "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes.",
     "Add Shortcut", "Fill from Screenshot", "In Shortcuts, add Take Screenshot, then Fill from Screenshot.", "Found %@.",
     "On", "Off", "Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved.",
-    "Copy Filled Cutling", "Card"]
+    "Copy Filled Cutling", "Card", "In Control Center, add it as a control.",
+    "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes."]
 # Existing keys the share extension now shows (its Text rows and Fill a Cutling), taken from the other bundles.
 BORROW = ["Found", "Selected Text", "Address", "Phone Number", "Email", "URL", "Name", "Order Number", "Amount", "Date",
     "Cutlings", "Offer in the Keyboard for 10 Minutes", "Nothing here fits a blank", "Fill a Cutling", "Copy", "Copied", "Not Now"]

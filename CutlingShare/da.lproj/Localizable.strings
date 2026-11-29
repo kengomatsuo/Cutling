@@ -146,3 +146,14 @@
 "No shortcut named %@ on this Mac" = "Ingen genvej med navnet %@ på denne Mac";
 "No shortcut named %@ on this iPhone" = "Ingen genvej med navnet %@ på denne iPhone";
 "No shortcut named %@ on this iPad" = "Ingen genvej med navnet %@ på denne iPad";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"In Control Center, add it as a control." = "Tilføj den som en betjeningsmulighed i Kontrolcenter.";
+"The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Skærmbilledet læses på denne iPad og gemmes ikke. Det, der findes, bliver i tastaturet i 10 minutter.";
+"Running %@…" = "Afvikler %@…";
+"Run Again" = "Start igen";
+"No answer from Shortcuts" = "Intet svar fra Genveje";
+"Stopped in Shortcuts" = "Stoppet i Genveje";
+"%@ returned nothing" = "%@ returnerede intet";
+"Needs permission to run shortcuts" = "Har brug for tilladelse til at afvikle genveje";
+"%@ didn’t finish" = "%@ blev ikke færdig";

@@ -146,3 +146,14 @@
 "No shortcut named %@ on this Mac" = "Aucun raccourci nommé %@ sur ce Mac";
 "No shortcut named %@ on this iPhone" = "Aucun raccourci nommé %@ sur cet iPhone";
 "No shortcut named %@ on this iPad" = "Aucun raccourci nommé %@ sur cet iPad";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"In Control Center, add it as a control." = "Dans le centre de contrôle, ajoutez-le comme commande.";
+"The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "La capture d’écran est lue sur cet iPad et n’est pas enregistrée. Ce qui est trouvé reste dans le clavier pendant 10 minutes.";
+"Running %@…" = "Exécution de %@…";
+"Run Again" = "Relancer";
+"No answer from Shortcuts" = "Aucune réponse de Raccourcis";
+"Stopped in Shortcuts" = "Arrêté dans Raccourcis";
+"%@ returned nothing" = "%@ n’a rien renvoyé";
+"Needs permission to run shortcuts" = "Autorisation requise pour exécuter des raccourcis";
+"%@ didn’t finish" = "%@ ne s’est pas terminé";

@@ -143,7 +143,7 @@ enum PictureSeed {
     static var photo: Data? {
         draw(CGSize(width: 533, height: 400)) { ctx in
             let colors = [UIColor.brown.cgColor, UIColor.black.cgColor] as CFArray
-            if let g = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: colors, locations: [0, 1]) {
+            if let g = unsafe CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: colors, locations: [0, 1]) {
                 ctx.drawRadialGradient(g, startCenter: CGPoint(x: 266, y: 200), startRadius: 10, endCenter: CGPoint(x: 266, y: 200), endRadius: 340, options: [.drawsAfterEndLocation])
             }
             ctx.setFillColor(UIColor(white: 0.95, alpha: 1).cgColor); ctx.fillEllipse(in: CGRect(x: 170, y: 110, width: 190, height: 190))

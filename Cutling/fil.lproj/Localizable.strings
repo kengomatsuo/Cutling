@@ -946,3 +946,7 @@
 "Weekdays" = "Lunes Hanggang Biyernes";
 "Which Day" = "Aling Araw";
 "Time of Day" = "Oras ng Araw";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"In Control Center, add it as a control." = "Sa Control Center, idagdag ito bilang control.";
+"The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Binabasa ang screenshot sa iPad na ito at hindi ito sine-save. Mananatili sa keyboard nang 10 minuto ang nakita.";

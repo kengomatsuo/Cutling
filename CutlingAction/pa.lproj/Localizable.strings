@@ -139,3 +139,7 @@
 "Weekend" = "ਵੀਕਐਂਡ";
 "Weekdays" = "ਕੰਮ ਵਾਲਾ ਦਿਨ";
 "No shortcut named %@ on this iPad" = "ਇਸ iPad ਉੱਤੇ %@ ਨਾਮ ਦਾ ਸ਼ਾਰਟਕੱਟ ਨਹੀਂ";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"In Control Center, add it as a control." = "ਕੰਟਰੋਲ ਸੈਂਟਰ ਵਿੱਚ ਇਸ ਨੂੰ ਕੰਟਰੋਲ ਵਜੋਂ ਸ਼ਾਮਲ ਕਰੋ।";
+"The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "ਸਕਰੀਨਸ਼ਾਟ ਇਸੇ iPad ’ਤੇ ਪੜ੍ਹਿਆ ਜਾਂਦਾ ਹੈ ਅਤੇ ਸੇਵ ਨਹੀਂ ਹੁੰਦਾ। ਜੋ ਮਿਲਦਾ ਹੈ ਉਹ 10 ਮਿੰਟ ਕੀਬੋਰਡ ਵਿੱਚ ਰਹਿੰਦਾ ਹੈ।";

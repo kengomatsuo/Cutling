@@ -146,3 +146,14 @@
 "No shortcut named %@ on this Mac" = "ไม่มีคำสั่งลัดชื่อ %@ บน Mac เครื่องนี้";
 "No shortcut named %@ on this iPhone" = "ไม่มีคำสั่งลัดชื่อ %@ บน iPhone เครื่องนี้";
 "No shortcut named %@ on this iPad" = "ไม่มีคำสั่งลัดชื่อ %@ บน iPad เครื่องนี้";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"In Control Center, add it as a control." = "ในศูนย์ควบคุม ให้เพิ่มคำสั่งลัดนี้เป็นตัวควบคุม";
+"The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "ภาพหน้าจอจะถูกอ่านบน iPad เครื่องนี้และไม่ถูกบันทึก สิ่งที่พบจะอยู่ในคีย์บอร์ดเป็นเวลา 10 นาที";
+"Running %@…" = "กำลังสั่งทำงาน %@…";
+"Run Again" = "สั่งทำงานอีกครั้ง";
+"No answer from Shortcuts" = "ไม่มีการตอบกลับจากคำสั่งลัด";
+"Stopped in Shortcuts" = "ถูกหยุดในคำสั่งลัด";
+"%@ returned nothing" = "%@ ไม่ได้ส่งอะไรกลับมา";
+"Needs permission to run shortcuts" = "ต้องได้รับสิทธิ์สั่งทำงานคำสั่งลัด";
+"%@ didn’t finish" = "%@ ทำงานไม่เสร็จ";

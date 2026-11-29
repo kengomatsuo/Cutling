@@ -8,10 +8,12 @@ func kinds(_ r: PictureReading) -> [String] { r.values.map { "\($0.kind.rawValue
 
 let keep = ProcessInfo.processInfo.environment["PICTURES"]
 let en = ["en-US"]
+// CLASSIFIES=0 reads as the iOS Simulator does, without the classifier and the document edges.
+let classifies = ProcessInfo.processInfo.environment["CLASSIFIES"] != "0"
 func read(_ name: String, _ data: Data, preferred: [String] = en) async -> PictureReading {
     if let keep { try? data.write(to: URL(fileURLWithPath: keep).appendingPathComponent("\(name).png")) }
     let start = Date()
-    let r = await PictureReader.read(data, preferred: preferred)
+    let r = await PictureReader.read(data, preferred: preferred, classifies: classifies)
     print("--    \(name): \(r.kind.rawValue) \(String(format: "%.2f", Date().timeIntervalSince(start))) s, \(r.lineCount) lines, name \(r.chatName?.full ?? "-"): \(kinds(r))")
     return r
 }

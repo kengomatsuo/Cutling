@@ -177,12 +177,13 @@ nonisolated enum PictureReader {
     }
 
     /// Reads `data`. `own` holds the person's saved cutlings' texts, which are never values (their keyboard may be in a screenshot).
-    static func read(_ data: Data, own: Set<String> = [], preferred: [String] = Locale.preferredLanguages) async -> PictureReading {
+    static func read(_ data: Data, own: Set<String> = [], preferred: [String] = Locale.preferredLanguages, classifies: Bool = true) async -> PictureReading {
         guard let image = image(from: data) else { return PictureReading() }
-        return await read(image, own: own, preferred: preferred)
+        return await read(image, own: own, preferred: preferred, classifies: classifies)
     }
 
-    static func read(_ image: CGImage, own: Set<String> = [], preferred: [String] = Locale.preferredLanguages) async -> PictureReading {
+    /// `classifies: false` reads as the iOS Simulator does, where the classifier and the document edges cannot run.
+    static func read(_ image: CGImage, own: Set<String> = [], preferred: [String] = Locale.preferredLanguages, classifies: Bool = true) async -> PictureReading {
         let width = CGFloat(image.width), height = CGFloat(image.height)
         var reading = PictureReading()
         reading.size = CGSize(width: width, height: height)
@@ -190,7 +191,7 @@ nonisolated enum PictureReader {
         // One handler, four requests, on a background queue: Vision's perform is synchronous.
         let found: Found = await withCheckedContinuation { continuation in
             DispatchQueue.global(qos: .userInitiated).async {
-                continuation.resume(returning: runVision(image, preferred: preferred))
+                continuation.resume(returning: runVision(image, preferred: preferred, classifies: classifies))
             }
         }
 
@@ -373,7 +374,7 @@ nonisolated enum PictureReader {
         CGRect(x: rect.minX, y: 1 - rect.maxY, width: rect.width, height: rect.height)
     }
 
-    private static func runVision(_ image: CGImage, preferred: [String]) -> Found {
+    private static func runVision(_ image: CGImage, preferred: [String], classifies: Bool) -> Found {
         var found = Found()
         let classify = VNClassifyImageRequest()
         let codes = VNDetectBarcodesRequest()
@@ -385,8 +386,13 @@ nonisolated enum PictureReader {
         }
         text.automaticallyDetectsLanguage = true
         let edges = VNDetectDocumentSegmentationRequest()
+        // One request at a time: Vision fails a whole batch when one request fails, and the classifier and the document
+        // edges need a model context the iOS Simulator cannot create ("Failed to create espresso context"). Without
+        // them the picture is still read: a screenshot is then known by its status-bar clock, a card is not detected.
         let handler = VNImageRequestHandler(cgImage: image, options: [:])
-        try? handler.perform([classify, codes, text, edges])
+        for request in (classifies ? [classify, codes, text, edges] : [codes, text]) as [VNRequest] {
+            do { try handler.perform([request]) } catch { continue }
+        }
 
         for observation in classify.results ?? [] where observation.confidence >= 0.05 {
             found.labels[observation.identifier] = observation.confidence

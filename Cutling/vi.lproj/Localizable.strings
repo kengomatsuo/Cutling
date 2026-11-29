@@ -948,3 +948,7 @@
 "Weekdays" = "Ngày thường";
 "Which Day" = "Ngày nào";
 "Time of Day" = "Thời gian trong ngày";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"In Control Center, add it as a control." = "Trong Trung tâm điều khiển, thêm phím tắt này làm điều khiển.";
+"The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Ảnh chụp màn hình được đọc trên iPad này và không được lưu. Những gì tìm thấy sẽ ở lại trong bàn phím trong 10 phút.";

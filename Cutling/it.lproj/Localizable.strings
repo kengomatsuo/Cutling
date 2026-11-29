@@ -938,3 +938,7 @@
 "Weekdays" = "Giorno infrasettimanale";
 "Which Day" = "Quale giorno";
 "Time of Day" = "Ora del giorno";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"In Control Center, add it as a control." = "Nel Centro di Controllo, aggiungilo come controllo.";
+"The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Lo screenshot viene letto su questo iPad e non viene salvato. Ciò che viene trovato resta nella tastiera per 10 minuti.";

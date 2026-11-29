@@ -146,3 +146,14 @@
 "No shortcut named %@ on this Mac" = "Tällä Macilla ei ole pikakomentoa %@";
 "No shortcut named %@ on this iPhone" = "Tällä iPhonella ei ole pikakomentoa %@";
 "No shortcut named %@ on this iPad" = "Tällä iPadilla ei ole pikakomentoa %@";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"In Control Center, add it as a control." = "Lisää se säätimeksi Ohjauskeskuksessa.";
+"The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Kuvakaappaus luetaan tällä iPadilla, eikä sitä tallenneta. Löydetyt tiedot pysyvät näppäimistössä 10 minuuttia.";
+"Running %@…" = "Suoritetaan: %@…";
+"Run Again" = "Suorita uudelleen";
+"No answer from Shortcuts" = "Pikakomennot ei vastannut";
+"Stopped in Shortcuts" = "Pysäytetty Pikakomennoissa";
+"%@ returned nothing" = "%@ ei palauttanut mitään";
+"Needs permission to run shortcuts" = "Tarvitsee luvan pikakomentojen suorittamiseen";
+"%@ didn’t finish" = "%@ ei valmistunut";

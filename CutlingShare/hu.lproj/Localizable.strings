@@ -146,3 +146,14 @@
 "No shortcut named %@ on this Mac" = "Ezen a Macen nincs %@ nevű parancs";
 "No shortcut named %@ on this iPhone" = "Ezen az iPhone-on nincs %@ nevű parancs";
 "No shortcut named %@ on this iPad" = "Ezen az iPaden nincs %@ nevű parancs";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"In Control Center, add it as a control." = "A Vezérlőközpontban add hozzá vezérlőként.";
+"The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "A képernyőképet ez az iPad olvassa be, és nem menti. A találatok 10 percig a billentyűzeten maradnak.";
+"Running %@…" = "Futtatás: %@…";
+"Run Again" = "Futtatás újra";
+"No answer from Shortcuts" = "A Parancsok nem válaszolt";
+"Stopped in Shortcuts" = "Leállítva a Parancsokban";
+"%@ returned nothing" = "%@ nem adott vissza semmit";
+"Needs permission to run shortcuts" = "Engedély kell a parancsok futtatásához";
+"%@ didn’t finish" = "%@ nem fejeződött be";

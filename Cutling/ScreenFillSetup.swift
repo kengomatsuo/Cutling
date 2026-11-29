@@ -22,20 +22,23 @@ struct ScreenFillSetup: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @State private var byHand = false
+    private var isPad: Bool { UIDevice.current.userInterfaceIdiom == .pad }
 
     var body: some View {
         AppleSheetPage(title: "Fill from the Screen", subtitle: "One press reads the chat you’re in.", topPadding: 8,
                        buttonTitle: "Add Shortcut", buttonID: "addShortcutButton", action: add) {
             VStack(alignment: .leading, spacing: 16) {
                 SetupStepLine(number: 1, text: "Add the shortcut.")
-                SetupStepLine(number: 2, text: "In Settings, choose it for the Action button or Back Tap.")
+                // An iPad has no Action button or Back Tap: its one press is a Control Center control.
+                SetupStepLine(number: 2, text: isPad ? "In Control Center, add it as a control." : "In Settings, choose it for the Action button or Back Tap.")
                 SetupStepLine(number: 3, text: "In a chat, press. Then tap a cutling in the keyboard.")
                 if byHand {
                     Text("In Shortcuts, add Take Screenshot, then Fill from Screenshot.")
                         .font(.subheadline.weight(.semibold))
                         .accessibilityIdentifier("screenFillByHand")
                 }
-                Text("The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes.")
+                Text(isPad ? LocalizedStringKey("The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes.")
+                           : LocalizedStringKey("The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes."))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .padding(.top, 8)
@@ -45,7 +48,6 @@ struct ScreenFillSetup: View {
                 .font(.subheadline)
                 .accessibilityIdentifier("screenFillNotNow")
         }
-        .accessibilityIdentifier("screenFillSetup")
     }
 
     private func add() {

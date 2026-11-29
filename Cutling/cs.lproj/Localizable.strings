@@ -938,3 +938,7 @@
 "Weekdays" = "Všední den";
 "Which Day" = "Který den";
 "Time of Day" = "Denní doba";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"In Control Center, add it as a control." = "V ovládacím centru ji přidej jako ovládací prvek.";
+"The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Snímek obrazovky se přečte na tomto iPadu a neukládá se. Co se najde, zůstane na klávesnici 10 minut.";

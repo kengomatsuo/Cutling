@@ -139,3 +139,7 @@
 "Weekend" = "Savaitgalis";
 "Weekdays" = "Darbo diena";
 "No shortcut named %@ on this iPad" = "Šiame „iPad“ nėra nuorodos %@";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"In Control Center, add it as a control." = "Valdymo centre pridėk ją kaip valdiklį.";
+"The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Ekrano kopija nuskaitoma šiame iPad ir neišsaugoma. Kas rasta, klaviatūroje lieka 10 minučių.";

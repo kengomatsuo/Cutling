@@ -146,3 +146,14 @@
 "No shortcut named %@ on this Mac" = "На цьому Mac немає швидкої команди «%@»";
 "No shortcut named %@ on this iPhone" = "На цьому iPhone немає швидкої команди «%@»";
 "No shortcut named %@ on this iPad" = "На цьому iPad немає швидкої команди «%@»";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"In Control Center, add it as a control." = "У Центрі керування додай її як елемент керування.";
+"The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Знімок екрана читається на цьому iPad і не зберігається. Знайдене лишається на клавіатурі 10 хвилин.";
+"Running %@…" = "Виконую «%@»…";
+"Run Again" = "Запустити ще раз";
+"No answer from Shortcuts" = "Швидкі команди не відповіли";
+"Stopped in Shortcuts" = "Зупинено у Швидких командах";
+"%@ returned nothing" = "«%@» нічого не повернула";
+"Needs permission to run shortcuts" = "Потрібен дозвіл на запуск швидких команд";
+"%@ didn’t finish" = "«%@» не завершилася";

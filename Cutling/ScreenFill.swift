@@ -19,7 +19,7 @@ import UIKit
 import UniformTypeIdentifiers
 
 /// What one screenshot gave, as the card draws it; carried to the card as JSON because iOS may redraw the card at any time.
-struct ScreenFillResult: Codable, Equatable {
+nonisolated struct ScreenFillResult: Codable, Equatable {
     struct Chip: Codable, Equatable { var kind: FillInValueKind; var value: String }
     struct Piece: Codable, Equatable { var text: String; var value: Bool; var blank: Bool }
     struct Row: Codable, Equatable, Identifiable {
@@ -41,7 +41,7 @@ struct ScreenFillResult: Codable, Equatable {
     init(json: String) { self = (try? JSONDecoder().decode(ScreenFillResult.self, from: Data(json.utf8))) ?? ScreenFillResult() }
 }
 
-enum ScreenFill {
+nonisolated enum ScreenFill {
     private static var defaults: UserDefaults? { UserDefaults(suiteName: "group.com.matsuokengo.Cutling") }
     /// When Fill from Screenshot last ran: Settings shows the route as on once it has.
     static let lastRunKey = "fillFromScreenLastRun"
@@ -139,19 +139,17 @@ struct ScreenFillCardIntent: SnippetIntent {
     init(json: String) { self.json = json }
 
     func perform() async throws -> some IntentResult & ShowsSnippetView {
-        .result(view: ScreenFillCard(result: ScreenFillResult(json: json), copied: ScreenFill.copied, interactive: true))
+        let card = ScreenFillResult(json: json), copied = ScreenFill.copied
+        return .result(view: await MainActor.run { ScreenFillCard(result: card, copied: copied, interactive: true) })
     }
 }
 
 /// Fill from Screenshot before iOS 26: the same card as a picture, and a line naming what was found.
 /// Hidden in Shortcuts from iOS 26, where the action with Copy replaces it.
+@available(iOS, obsoleted: 26.0)
 struct FillFromScreenshotLegacyIntent: AppIntent {
     static let title: LocalizedStringResource = "Fill from Screenshot"
     static let description = IntentDescription("Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved.")
-    static var isDiscoverable: Bool {
-        if #available(iOS 26.0, *) { return false }
-        return true
-    }
 
     @Parameter(title: "Image", supportedTypeIdentifiers: ["public.image"])
     var image: IntentFile
@@ -161,8 +159,8 @@ struct FillFromScreenshotLegacyIntent: AppIntent {
     func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog & ShowsSnippetView {
         let result = await ScreenFill.run(image.data)
         let summary = ScreenFill.summary(result)
-        return .result(value: summary, dialog: IntentDialog(stringLiteral: summary),
-                       view: ScreenFillCard(result: result, copied: nil, interactive: false))
+        let view = await MainActor.run { ScreenFillCard(result: result, copied: nil, interactive: false) }
+        return .result(value: summary, dialog: IntentDialog(stringLiteral: summary), view: view)
     }
 }
 

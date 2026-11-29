@@ -146,3 +146,14 @@
 "No shortcut named %@ on this Mac" = "Nicio scurtătură numită %@ pe acest Mac";
 "No shortcut named %@ on this iPhone" = "Nicio scurtătură numită %@ pe acest iPhone";
 "No shortcut named %@ on this iPad" = "Nicio scurtătură numită %@ pe acest iPad";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"In Control Center, add it as a control." = "În Centrul de control, adaug-o drept comandă.";
+"The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Captura de ecran este citită pe acest iPad și nu este salvată. Ce se găsește rămâne în tastatură 10 minute.";
+"Running %@…" = "Se execută %@…";
+"Run Again" = "Execută din nou";
+"No answer from Shortcuts" = "Niciun răspuns de la Scurtături";
+"Stopped in Shortcuts" = "Oprită în Scurtături";
+"%@ returned nothing" = "%@ nu a returnat nimic";
+"Needs permission to run shortcuts" = "Necesită permisiunea de a executa scurtături";
+"%@ didn’t finish" = "%@ nu s-a terminat";
