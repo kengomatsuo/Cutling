@@ -1118,8 +1118,9 @@ struct MainContentView: View {
                 .animation(reduceMotion ? .easeOut(duration: 0.15) : .spring(duration: 0.35, bounce: 0.2), value: filtered.map(\.id))
             }
         }
-        // A drop on the grid between cards lands the card where it is held; a drag that left the app ends here too.
-        .modifier(LegacyGridDrop(delegate: GridDropDelegate(accepts: { canReorder }, entered: {}, landed: dragLanded)))
+        // A card lands only on a card's own cell. Let go anywhere else on the grid (over the title, in a margin) the drag is
+        // cancelled as Apple's collection views do: the order the card passed through is dropped and the card flies back.
+        .modifier(LegacyGridDrop(delegate: GridDropDelegate(accepts: { canReorder }, entered: {}, landed: { dragCancelled(); return false })))
         // A drag that ends where nothing of the grid takes it (out of the app, onto the search field) reports nothing back.
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { dragCancelled() }

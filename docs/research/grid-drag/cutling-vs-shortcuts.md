@@ -48,13 +48,13 @@ Pass is what the test asserts; "same" means Cutling does what Shortcuts does in 
 | Long press, lift | grows x1.06, shadow, menu at about 0.7 s (`README.md`) | pass: grows x1.06, shadow, menu opens with a hold and no move (`testHoldStillOpensMenu`) | pass on both |
 | Drag three places along, slowly | tile 0 to place 3: tiles shift one by one as the preview passes, lands in place 3 (`shortcuts-drag3.png`; the library order afterwards 6,5,4,[tile],3,2) | pass: 0 to 3, order saved, the same after a relaunch (`testDragThreePlaces`, strip `ios27-drag3.png`) | pass on both, saved and kept after a relaunch |
 | Fast flick, five places | lands in the last place (`shortcuts-flick.png`) | pass (`testFlick`) | pass on both |
-| Across a row (neighbour) | not run on Shortcuts | pass (`testAcrossRow`) | 27.2 pass; 17.2: the first try did not swap (UIKit on 17 can report the neighbour before the drag's item is asked for); `dropUpdated` now retries once per card, re-checked below |
+| Across a row (neighbour) | not run on Shortcuts | pass (`testAcrossRow`) | pass on both after `dropUpdated` was made to retry once per card (on 17.2 the first try did not swap: the neighbour can be entered before the drag's item is asked for; `ios17-set-r2`, `ios17-final-r3`) |
 | Across the Pinned / Cutlings boundary | not applicable | handled by refusing on release: a pinned card dropped among the others goes back (`testPinnedBoundary`). While held, the other group's cards still make room for it (a collection of its own is a drop place for the system): UNSURE if that can be switched off | refused the same way on release; the other group does not make room (the fallback only trades inside the dragged card's group) |
 | Drag out to another app, and back in | NOT RUN (a second app cannot be driven with this gesture) | the card leaves as text: dropped on the search field it types its value (`testDragOutAsText` passes); other apps, Mac windows and Split View NOT RUN | the same test passes on both |
 | Drop text or an image in from another app | NOT RUN | not changed: the outer `dropDestination` that adds a cutling still encloses the grid; NOT RUN | not changed: the card's drop delegate takes only the app's own `.cutling` drag |
 | Edge: held at the bottom edge | not run on Shortcuts (six tiles fit) | pass: the grid scrolls (`testEdgeScroll`, strip `ios27-edge-scroll.png`) | pass on both |
 | Release in place | nothing moves (`shortcuts-release-in-place.png`) | pass (`testReleaseInPlace`) | pass on both |
-| Cancel: dragged up over the title and let go | the tile goes back to its place (`shortcuts-cancel-off-grid.png`) | pass: nothing changed (`testCancelOffTheGrid`, strip `ios27-cancel-off-grid.png`) | FAIL on both: cards the finger passed over had already traded places and the release over the grid saves that order. Known gap of the fallback |
+| Cancel: dragged up over the title and let go | the tile goes back to its place (`shortcuts-cancel-off-grid.png`) | pass: nothing changed (`testCancelOffTheGrid`, strip `ios27-cancel-off-grid.png`; again in `ios27-final-r4`) | FAIL on 17.2 and on 27.2 (before the fix below): the cards the finger passed over had traded places and the order stays on screen. A release anywhere over the grid now cancels (`landed` of the grid's drop delegate calls `dragCancelled`), but on 17.2 the test still shows the changed order (`ios17-final-r3`): a release over the title area reaches no drop delegate at all, so nothing tells the grid the drag is over. Open: needs a drag-end signal for iOS 17-26 (UIKit `UIDragInteractionDelegate`) |
 | Search typed | not run on Shortcuts | pass after one fix: the container's `isEnabled` did not stop a drop with a search typed on 27.2, so the move closure checks too (`testSearchBlocksReorder`) | pass on both |
 | Select mode | NOT RUN | NOT RUN (`reorderContainer(isEnabled:)` is false in Select, same trace as the search case) | NOT RUN (the card's drag is off in Select, as before) |
 | Second finger during a drag | NOT RUN | NOT RUN | NOT RUN |
@@ -62,7 +62,9 @@ Pass is what the test asserts; "same" means Cutling does what Shortcuts does in 
 | VoiceOver move | NOT RUN | gap, not tested: the card has a Pin action and no move action; the system reorder may add its own (UNSURE) | gap: no move action |
 | Reduce Motion | NOT RUN | the system animation | the grid's animation is `easeOut(0.15)` instead of the spring (read, not run) |
 
-## Defects found on the way (all fixed)
+A repeat run of `testDragThreePlaces` on 27.2 failed once (`ios27-final-r3`): the press never lifted the card (almost no frames in the recording during the gesture) and nothing moved; the next runs pass (`ios27-final-r4`). Treated as the simulator's flake, not as a defect; UNSURE.
+
+## Defects found on the way (fixed unless it says open)
 
 - `onDrag`'s item closure is called again while the drag is held and again after the drop: the first version cleared the live order each time (nothing moved) and then left the placeholder dimmed. It now ignores a call for the card already held and any call within 0.6 s of a drop (`beginDrag`).
 - A grid-wide touch recogniser added to catch a cancelled drag stopped the system drag from starting (lift, then scroll); removed. A drag that ends where nothing of the grid takes it is cleared on search text change or when the scene leaves the foreground.
@@ -72,6 +74,10 @@ Pass is what the test asserts; "same" means Cutling does what Shortcuts does in 
 ## What keeps the app from going idle (UNSURE)
 
 On iOS 27.2, in most runs XCTest waited its 60 s for the app to idle ("App animations complete notification not received") at the first element query after launch and after each long press on a card; the screen was static in those 60 s (no frames in the recording) and the app answered at once afterwards. The same stalls are in the run of the commit before this work (`pinning/test.log`), so they are not from the drag. They did not occur on the iOS 17.2 simulator, and not in two runs that had a touch recogniser on the grid (which cannot stay). Not found: what animation XCTest sees. Every run costs minutes from it.
+
+## Owner-readable versions
+
+`~/Downloads/Claude/cutling-drag/`: `drag-three-places.png`, `flick.png`, `release-in-place.png`, `cancel-off-the-grid.png` (Shortcuts in the top row, Cutling's iOS 27 reorder in the bottom row, frames 360 px wide with their time in ms from the first changed frame), `across-row.png`, `edge-scroll.png`, `pinned-boundary.png` (Cutling only), and for the four interactions that have both sides a side-by-side MP4 at real speed and a `-0.25x.mp4` copy (Shortcuts left, Cutling right, same start; no time counter inside the videos). Script: `scripts/drag-strip.sh` makes the small strips; the large sheets and videos were made with one-off scripts in the session scratchpad (ffmpeg, no drawtext filter in this ffmpeg, so the times are only on the sheets).
 
 ## Not done
 
