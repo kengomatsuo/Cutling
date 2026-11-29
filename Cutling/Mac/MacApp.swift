@@ -184,6 +184,8 @@ final class CutlingAppDelegate: NSObject, NSApplicationDelegate {
                 store.setPinned(true, for: Set(order.prefix(n).map(\.id)))
             }
             store.seedForPickerShots(args)
+            // `-SNAPSHOT_STRESS`: the hostile content of StressSeedData.swift in place of the seeded set.
+            if args.contains("-SNAPSHOT_STRESS") { store.seedForStress(max: args.contains("-STRESS_MAX")) }
             // `-SNAPSHOT_EMPTY`: nothing saved and no history, for the picker's empty states.
             if args.contains("-SNAPSHOT_EMPTY") {
                 store.cutlings = []

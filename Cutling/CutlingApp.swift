@@ -212,6 +212,9 @@ struct CutlingApp: App {
                     if ProcessInfo.processInfo.arguments.contains("-MEMORY_TEST") {
                         store.seedForMemoryTest()
                         UserDefaults.standard.removeObject(forKey: "setupWelcomeSeen")
+                    } else if ProcessInfo.processInfo.arguments.contains("-STRESS_TEST") {
+                        store.seedForStress(max: ProcessInfo.processInfo.arguments.contains("-STRESS_MAX"))
+                        UserDefaults.standard.removeObject(forKey: "setupWelcomeSeen")
                     } else if ProcessInfo.processInfo.arguments.contains("-FORMAT_TEST") {
                         store.seedForFormatTests()
                         UserDefaults.standard.removeObject(forKey: "setupWelcomeSeen")

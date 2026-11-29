@@ -150,6 +150,7 @@
 				FillInSuggestions.swift,
 				FillInShared.swift,
 				RichText.swift,
+				DisplayText.swift,
 			);
 			target = CFA06CA32F45AD10005CD274 /* CutlingKeyboard */;
 		};
@@ -178,6 +179,8 @@
 				Placeholders.swift,
 				FillInValueKind.swift,
 				RichText.swift,
+				DisplayText.swift,
+				DisplayImage.swift,
 				ExpirationPicker.swift,
 				IconPickerView.swift,
 				InputTypePickerSection.swift,
@@ -210,6 +213,8 @@
 				FillInShared.swift,
 				FillInNameModel.swift,
 				RichText.swift,
+				DisplayText.swift,
+				DisplayImage.swift,
 				ExpirationPicker.swift,
 				IconPickerView.swift,
 				InputTypePickerSection.swift,
@@ -242,6 +247,7 @@
 				Placeholders.swift,
 				FillInValueKind.swift,
 				RichText.swift,
+				DisplayText.swift,
 				OpenCutlingIntent.swift,
 			);
 			target = CFC7CC9A2FA7AFD10046275C /* CutlingWidgetsExtension */;

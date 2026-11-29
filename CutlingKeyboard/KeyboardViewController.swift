@@ -1910,7 +1910,7 @@ struct CutlingKeyView: View {
                 Image(systemName: cutling.icon)
                     .font(.system(size: KeyStyle.iconSize(for: horizontalSizeClass)))
                     .foregroundStyle(cutling.tintColor)
-                Text(cutling.name)
+                Text(cutling.shownName)
                     .font(.system(size: KeyStyle.titleSize(for: horizontalSizeClass), weight: .semibold))
                     .lineLimit(1)
                 if cutling.isPinned {
@@ -1957,7 +1957,7 @@ struct CutlingKeyView: View {
                         }
                 }
 
-                Text(cutling.name)
+                Text(cutling.shownName)
                     .font(.system(size: KeyStyle.titleSize(for: horizontalSizeClass) - 2, weight: .semibold))
                     .foregroundStyle(.white)
                     .shadow(color: .black.opacity(0.4), radius: 2, y: 1)

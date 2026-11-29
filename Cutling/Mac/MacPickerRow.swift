@@ -113,13 +113,13 @@ struct MacPickerRow: View, Equatable {
                 Text(verbatim: value).font(.system(size: Style.Row.title)).lineLimit(1)
             }
         } else {
-            Text(verbatim: cutling.name).font(.system(size: Style.Row.title, weight: .medium)).lineLimit(1)
+            Text(verbatim: cutling.shownName).font(.system(size: Style.Row.title, weight: .medium)).lineLimit(1)
         }
     }
 
     private var historyTitle: String {
         switch cutling.kind {
-        case .image: cutling.name
+        case .image: cutling.shownName
         case .text: Self.oneLine(cutling)
         }
     }

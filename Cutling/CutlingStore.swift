@@ -266,6 +266,8 @@ class CutlingStore: ObservableObject {
     
     // Maximum thumbnail size for keyboard (reduces memory dramatically)
     private let maxThumbnailSize: CGFloat = 200
+    /// The longest side a thumbnail is decoded at before its centre square is cut: 20x the thumbnail, for panoramas and strips.
+    private static let maxThumbnailLongSide: CGFloat = 4096
 
     init() {
         #if DEBUG && os(macOS)
@@ -924,7 +926,8 @@ class CutlingStore: ObservableObject {
             return nil
         }
         // Downsample so the short side is maxThumbnailSize, then crop the centre square.
-        let downsampleSize = max(width, height) * maxThumbnailSize / min(width, height)
+        // Capped: a 1 by 20,000 strip would ask for 4,000,000 pixels on its long side.
+        let downsampleSize = min(Self.maxThumbnailLongSide, max(width, height) * maxThumbnailSize / min(width, height))
         let options: [CFString: Any] = [
             kCGImageSourceCreateThumbnailFromImageAlways: true,
             kCGImageSourceCreateThumbnailWithTransform: true,
@@ -982,7 +985,7 @@ class CutlingStore: ObservableObject {
         let maxDimension = max(width, height)
         let minDimension = min(width, height)
         let scale = maxThumbnailSize / minDimension
-        let downsampleSize = maxDimension * scale
+        let downsampleSize = min(Self.maxThumbnailLongSide, maxDimension * scale)
         
         let options: [CFString: Any] = [
             kCGImageSourceCreateThumbnailFromImageAlways: true,

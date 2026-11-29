@@ -377,7 +377,7 @@ struct ImageDetailView: View {
     private var tile: some View {
         let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
         return Group {
-            if let imageData, let img = loadPlatformImage(from: imageData) {
+            if let imageData, let img = loadDisplayImage(from: imageData) {
                 Image(platformImage: img).resizable().aspectRatio(contentMode: .fill)
                     .frame(width: 44, height: 44).background(.white).clipShape(shape)
                     .overlay(shape.strokeBorder(MacPickerStyle.Palette.separator, lineWidth: MacPickerStyle.hairline))
@@ -389,13 +389,13 @@ struct ImageDetailView: View {
     }
 
     private var pixelSize: String? {
-        guard let imageData, let rep = NSBitmapImageRep(data: imageData) else { return nil }
-        return "\(rep.pixelsWide) × \(rep.pixelsHigh)"
+        guard let imageData, let size = DisplayImage.pixelSize(of: imageData) else { return nil }
+        return "\(size.width) × \(size.height)"
     }
 
     private var well: some View {
         VStack(spacing: 10) {
-            if let imageData, let img = loadPlatformImage(from: imageData) {
+            if let imageData, let img = loadDisplayImage(from: imageData) {
                 Image(platformImage: img).resizable().scaledToFit()
                     .padding(12)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -589,13 +589,17 @@ struct ImageDetailView: View {
 
     @ViewBuilder
     private var imagePreview: some View {
-        if let imageData, let img = loadPlatformImage(from: imageData) {
-            Image(platformImage: img)
-                .resizable()
-                .scaledToFit()
-                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                .frame(maxWidth: .infinity, minHeight: 100, maxHeight: 450)
-                .accessibilityLabel(name.isEmpty ? String(localized: "Image preview") : String(localized: "Image preview for \(name)"))
+        if let imageData, let img = loadDisplayImage(from: imageData) {
+            let pixels = DisplayImage.pixelSize(of: imageData)
+            VStack(spacing: 6) {
+                picture(Image(platformImage: img), strip: pixels.flatMap { DisplayImage.strip(width: $0.width, height: $0.height) })
+                    .accessibilityLabel(name.isEmpty ? String(localized: "Image preview") : String(localized: "Image preview for \(name)"))
+                if let pixels {
+                    Text(verbatim: "\(pixels.width) × \(pixels.height)")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
         } else {
             RoundedRectangle(cornerRadius: 12, style: .continuous)
                 .fill(.quinary)
@@ -610,6 +614,27 @@ struct ImageDetailView: View {
                     .foregroundStyle(.secondary)
                 }
                 .accessibilityLabel(String(localized: "No image selected"))
+        }
+    }
+
+    /// The picture fitted whole; a strip (DisplayImage.strip) at a readable width, scrolling along its length like a panorama in Photos.
+    @ViewBuilder
+    private func picture(_ image: Image, strip: DisplayImage.Strip?) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
+        if let strip {
+            ScrollView(strip.horizontal ? .horizontal : .vertical) {
+                image.resizable()
+                    .frame(width: strip.width, height: strip.height)
+                    .clipShape(shape)
+            }
+            .frame(maxWidth: .infinity)
+            .frame(height: strip.horizontal ? strip.height : 450)
+        } else {
+            image
+                .resizable()
+                .scaledToFit()
+                .clipShape(shape)
+                .frame(maxWidth: .infinity, minHeight: 100, maxHeight: 450)
         }
     }
 

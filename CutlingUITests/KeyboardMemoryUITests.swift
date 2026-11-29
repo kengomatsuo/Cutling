@@ -49,7 +49,13 @@ final class KeyboardMemoryUITests: XCTestCase {
         let flings = Int(environment["MEMTEST_FLINGS"] ?? "") ?? 40
 
         let app = XCUIApplication()
-        app.launchArguments += ["-MEMORY_TEST", "-MEMTEST_TEXT", textCount, "-MEMTEST_IMAGES", imageCount]
+        // A text count of -1 or -2 is the stress seed (StressSeedData.swift) instead, the second up to the store's caps.
+        let stress = textCount == "-1" || textCount == "-2"
+        if stress {
+            app.launchArguments += ["-STRESS_TEST"] + (textCount == "-2" ? ["-STRESS_MAX"] : [])
+        } else {
+            app.launchArguments += ["-MEMORY_TEST", "-MEMTEST_TEXT", textCount, "-MEMTEST_IMAGES", imageCount]
+        }
         // The first launch seeds and registers the keyboard extension; the second finds the store filled.
         app.launch()
         let card = app.descendants(matching: .any).matching(identifier: "cutlingCard").firstMatch
@@ -61,7 +67,7 @@ final class KeyboardMemoryUITests: XCTestCase {
         app.launch()
 
         // Images are seeded first, so the first key is Photo 1, or Snippet 1 without images; an empty store has none.
-        let firstName: String? = imageCount != "0" ? "Photo 1" : textCount != "0" ? "Snippet 1" : nil
+        let firstName: String? = stress ? "Ten thousand characters" : imageCount != "0" ? "Photo 1" : textCount != "0" ? "Snippet 1" : nil
         _ = openKeyboardTestField(in: app, seeded: firstName != nil)
         switchToCutlingKeyboard(in: app, showing: firstName)
         XCTAssertTrue(cutlingKeyboardIsUp(in: app, showing: firstName), "Cutling keyboard did not come up (keys: \(app.keys.count))")
@@ -91,7 +97,7 @@ final class KeyboardMemoryUITests: XCTestCase {
         sleep(2)
 
         // Back at the top, the first key copies a full-size image.
-        if imageCount != "0" {
+        if imageCount != "0" || stress {
             mark("copy_image")
             screenPoint(first.midX, first.midY, in: app).tap()
             sleep(3)

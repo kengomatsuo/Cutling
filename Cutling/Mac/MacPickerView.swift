@@ -451,7 +451,9 @@ struct MacPickerView: View {
         try? await Task.sleep(for: .seconds(0.5))
         switch UserDefaults.standard.string(forKey: "SNAPSHOT_SCREEN") {
         case "editor":
-            if let first = store.cutlings.first { openWindow(id: "editCutling", value: first.id) }
+            // `-SNAPSHOT_EDIT_AT n` opens the n-th cutling instead of the first (the stress seed's cases).
+            let at = UserDefaults.standard.integer(forKey: "SNAPSHOT_EDIT_AT")
+            if store.cutlings.indices.contains(at) { openWindow(id: "editCutling", value: store.cutlings[at].id) }
         case "settings":
             openSettings()
         case "notFound":
@@ -461,7 +463,9 @@ struct MacPickerView: View {
         case "newImage":
             openWindow(id: "addImage")
         case "editImage":
-            if let image = store.cutlings.first(where: { $0.kind == .image }) { openWindow(id: "editCutling", value: image.id) }
+            let images = store.cutlings.filter { $0.kind == .image }
+            let at = UserDefaults.standard.integer(forKey: "SNAPSHOT_EDIT_AT")
+            if images.indices.contains(at) { openWindow(id: "editCutling", value: images[at].id) }
         case "deleted":
             openWindow(id: RecentlyDeletedWindow.id)
         case "welcome":
@@ -490,6 +494,12 @@ struct MacPickerView: View {
                 }
             }
             await model.runDebugKeys()
+            // The stress shots read the panel and its preview below the desktop, as the editor's do, never over the owner's work;
+            // the second pass catches the preview popover, which opens after the first.
+            if ProcessInfo.processInfo.arguments.contains("-SNAPSHOT_STRESS") {
+                await parkWindowsForCapture()
+                await parkWindowsForCapture()
+            }
             return
         default:
             return
