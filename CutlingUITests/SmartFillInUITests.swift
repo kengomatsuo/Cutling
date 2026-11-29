@@ -245,5 +245,14 @@ final class SmartFillInUITests: XCTestCase {
         action.tap()
         sleep(10)
         shot("\(shotName)-1-fill")
+        if shotName == "share-screenshot" {
+            // A screenshot's values are only listed: the cutling shows as a row with a chevron, and its form offers them as chips.
+            let row = app.buttons["fillRow-Order shipped"].firstMatch
+            XCTAssertTrue(row.waitForExistence(timeout: 30), "A screenshot's values gave no row")
+            row.tap()
+            sleep(3)
+            shot("\(shotName)-2-form")
+            XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS 'A-20481'")).firstMatch.exists, "The order number is not offered as a chip")
+        }
     }
 }
