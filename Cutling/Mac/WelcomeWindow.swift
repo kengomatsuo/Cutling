@@ -151,7 +151,7 @@ private struct WelcomePageOne: View {
                 .padding(.top, Wel.leadTop)
 
             VStack(alignment: .leading, spacing: Wel.featGap) {
-                feature(glyph: Image("cutling").symbolRenderingMode(.hierarchical)) {
+                feature(glyph: Image("cutling.fill").symbolRenderingMode(.hierarchical)) {
                     Text("It lives in your menu bar")
                 } body: {
                     Text("The Cutling icon at the top of your screen opens Cutling any time. Click it to see your saved cutlings and recent clipboard history.")

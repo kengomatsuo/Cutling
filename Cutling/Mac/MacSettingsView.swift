@@ -21,10 +21,22 @@ private enum Pane {
     static let title: CGFloat = 13, desc: CGFloat = 11.5, descGap: CGFloat = 2
 }
 
+/// What a pane's content wants to be tall, up to 640 pt: the Settings window animates to it when the tab changes.
+private struct PaneHeightKey: PreferenceKey {
+    static let defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = max(value, nextValue()) }
+}
+
+private extension EnvironmentValues {
+    /// The height the Settings window is showing now, which follows the tab's wish through an animation.
+    @Entry var settingsShownHeight: CGFloat = 400
+}
+
 /// A pane: its cards stacked 12 pt apart, 500 pt wide, as tall as the content up to 640 pt, then it scrolls.
 private struct SettingsPane<Content: View>: View {
     @ViewBuilder var content: Content
-    @State private var height: CGFloat = 400
+    @State private var height: CGFloat = 0
+    @Environment(\.settingsShownHeight) private var shown
 
     var body: some View {
         ScrollView {
@@ -36,7 +48,8 @@ private struct SettingsPane<Content: View>: View {
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
         }
         .scrollBounceBehavior(.basedOnSize)
-        .frame(width: Pane.w, height: min(height, Pane.maxH))
+        .frame(width: Pane.w, height: shown)
+        .preference(key: PaneHeightKey.self, value: min(height, Pane.maxH))
     }
 }
 
@@ -129,6 +142,8 @@ struct MacSettingsView: View {
     }()
     @State private var isTrusted: Bool = PasteService.shared.isTrusted
     @State private var trustTimer: Timer?
+    @State private var shown: CGFloat = 400
+    @State private var didSettle = false
 
     var body: some View {
         tabs
@@ -166,6 +181,14 @@ struct MacSettingsView: View {
             StorageSettingsPane()
                 .tabItem { Label("Storage", systemImage: "internaldrive") }
                 .tag(MacSettingsTab.storage)
+        }
+        .environment(\.settingsShownHeight, shown)
+        // Apple's Settings windows (Safari, Finder, Calendar, Preview) resize to the tab and animate it, the top edge fixed,
+        // over about 150 ms plus 0.4 ms for every point of change; docs/plans/mac-windows/settings-height.md has the traces.
+        .onPreferenceChange(PaneHeightKey.self) { wanted in
+            guard wanted > 0, wanted != shown else { return }
+            if shown == 400 && !didSettle { shown = wanted; didSettle = true; return }
+            withAnimation(.easeInOut(duration: 0.15 + 0.0004 * abs(wanted - shown))) { shown = wanted }
         }
         .onAppear {
             isTrusted = PasteService.shared.isTrusted

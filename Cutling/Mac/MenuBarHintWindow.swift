@@ -236,7 +236,7 @@ private struct MenuBarHintView: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            Image("cutling")
+            Image("cutling.fill")
                 .symbolRenderingMode(.hierarchical)
                 .font(.system(size: 14, weight: .medium))
                 .foregroundStyle(MacPickerStyle.Palette.onTile)
