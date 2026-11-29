@@ -22,5 +22,10 @@ let labels: [(String, String, FillInValueKind?)] = [
     ("tr", "Sipariş numarası", .order), ("tr", "MÜŞTERİ ADI", .name), ("tr", "İsim", .name), ("el", "ΠΕΛΑΤΗΣ", .name), ("fa", "شماره سفارش", .order), ("fa", "شماره سفارش".replacingOccurrences(of: "ی", with: "ي"), .order), ("vi", "Mã đơn hàng", .order),
 ]
 for (lang, label, kind) in labels { check("\(lang) label '\(label)'", FillInValueKind.infer(fromLabel: label, languages: [lang]), kind) }
+// Every app language folder finds its own list first (regional folders take their language's).
+for folder in ["ar-SA","ar","bg","bn-BD","bn","ca","cs","da","de-DE","de","el","en-AU","en-CA","en-GB","en-IN","en","es-ES","es-MX","es","et","fa","fi","fil","fr-CA","fr-FR","fr","gu-IN","gu","he","hi","hr","hu","id","it","ja","kn-IN","kn","ko","lt","lv","ml-IN","ml","mr-IN","mr","ms","nb","nl-NL","nl","or-IN","or","pa-IN","pa","pl","pt-BR","pt-PT","pt","ro","ru","sk","sl-SI","sl","sr","sv","sw","ta-IN","ta","te-IN","te","th","tr","uk","ur-PK","ur","vi","zh-Hans","zh-Hant"] {
+    let first = FillInValueKind.searchOrder([folder]).first!
+    if FillInValueKind.labelWordsByLanguage[first] == nil { failed += 1; print("FAIL folder", folder, "has no list, tries", first) }
+}
 print("\(FillInValueKind.labelWordsByLanguage.count) languages, \(words) words, \(labels.count) labels")
 print(failed == 0 ? "ALL PASS" : "\(failed) failed"); exit(failed == 0 ? 0 : 1)
