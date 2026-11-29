@@ -2,15 +2,15 @@
 // Every size and weight comes from window.PLACES; check.mjs fails if a glyph call here carries a number of its own.
 // <body data-p="symbol | menubar | control | share | shortcuts | welcome">
 const P = window.PLACES, G = window.GLYPHS, SF = window.SF;
-const HIER = { 0: 1, 1: 0.5, 2: 0.26, badge: 1 };
+const LV = P.menuBar.levels, HIER = { 0: LV[0], 1: LV[1], 2: LV[2], badge: 1 };
 const WEIGHTS = ["Ultralight", "Thin", "Light", "Regular", "Medium", "Semibold", "Bold", "Heavy", "Black"];
 
 /** One of ours at a point size: template units are hundredths of the point size. */
-function ours(name, pt, { weight = "Regular", scale = "", color = "", hier = false } = {}) {
+function ours(name, pt, { weight = "Regular", scale = "", color = "", hier = false, levels = null } = {}) {
   const g = G[`${name}@${weight}${scale ? "-" + scale : ""}`];
   if (!g) throw new Error(`no glyph ${name}@${weight}`);
   const k = pt / 100;
-  return `<svg class="g" width="${(g.w * k).toFixed(2)}" height="${(g.h * k).toFixed(2)}" viewBox="${-g.w / 2} ${-g.h / 2} ${g.w} ${g.h}"${color ? ` style="color:${color}"` : ""}>${g.layers.map((l) => `<path fill="currentColor"${hier ? ` opacity="${HIER[l.layer]}"` : ""} d="${l.d}"/>`).join("")}</svg>`;
+  return `<svg class="g" width="${(g.w * k).toFixed(2)}" height="${(g.h * k).toFixed(2)}" viewBox="${-g.w / 2} ${-g.h / 2} ${g.w} ${g.h}"${color ? ` style="color:${color}"` : ""}>${g.layers.map((l) => `<path fill="currentColor"${hier ? ` opacity="${levels ? (l.layer === "badge" ? 1 : levels[l.layer]) : HIER[l.layer]}"` : ""} d="${l.d}"/>`).join("")}</svg>`;
 }
 /** One of Apple's at a point size (tiles are rendered at 400 pt). */
 function sf(name, pt, color = "currentColor") {
@@ -21,23 +21,25 @@ const any = (id, pt, o = {}) => id.startsWith("sf:") ? sf(id.slice(3), pt, o.col
 const head = (title, lede) => `<h1>${title}</h1><p class="lede">${lede}</p>`;
 const BA = { before: ["Before", "today"], after: ["After", "Cutling's symbol"] };
 const colHead = (k, sub) => `<p class="tag${k === "after" ? " pick" : ""}">${BA[k][0]}</p><p class="sub">${sub}</p>`;
-const table = (rows) => `<table class="meas"><tr><th>Neighbour</th><th>Ink, pt</th><th>Inked</th><th>Stroke, pt</th><th>Drawn as</th></tr>${rows.map((r) => `<tr><td>${r.item}</td><td>${r.size}</td><td>${r.inked}%</td><td>${r.stroke}</td><td>${r.style}</td></tr>`).join("")}</table>`;
+const table = (rows) => `<table class="meas"><tr><th>Neighbour</th><th>Ink, pt</th><th>Flat opacity levels in the pixels</th><th>So it renders</th></tr>${rows.map((r) => `<tr><td>${r.item}</td><td>${r.size}</td><td>${r.levels}</td><td>${r.style}</td></tr>`).join("")}</table>`;
 const match = (s) => `<p class="match"><b>So Cutling's is:</b> ${s}.</p>`;
 
 const pages = {
   menubar() {
     const M = P.menuBar, R = M.real;
-    const strip = (k, z) => `<div class="realwrap" style="width:${R.width * z}px;height:${R.height * z}px"><div class="real" style="width:${R.width}px;height:${R.height}px;transform:scale(${z});background-image:url('${k === "before" ? R.before : R.clean}')">${k === "after" ? `<span class="pin" style="left:${R.glyphCentre[0]}px;top:${R.glyphCentre[1]}px">${ours(M.after, M.pointSize, { weight: M.weight, color: "#fff" })}</span>` : ""}</div></div>`;
-    let h = head("Mac menu bar: before and after", `The first strips are this Mac's own menu bar (macOS 27.2.1), captured and measured: the status items as they are, then the same capture with Cutling's icon replaced. Real size is 2 pixels per point; under each is the same strip enlarged ${R.zoom} times.`);
-    h += `<h2>Real: this Mac's menu bar</h2>${["before", "after"].map((k) => `<div style="margin-bottom:22px">${colHead(k, k === "before" ? "Apple's doc.on.clipboard, third from the left" : `${M.after}, ${M.pointSize} pt ${M.weight}, in the same place`)}${strip(k, 1)}<div style="height:10px"></div>${strip(k, R.zoom)}</div>`).join("")}`;
+    const A = M.afterImage, hier = M.mode === "hierarchical";
+    const glyph = (k) => k === "after" ? `<img src="${A.src}" width="${A.size[0]}" height="${A.size[1]}" style="display:block">` : ours(M.after, M.pointSize, { weight: M.weight, color: "#fff", hier: true, levels: M.variant.levels });
+    const strip = (k, z) => `<div class="realwrap" style="width:${R.width * z}px;height:${R.height * z}px"><div class="real" style="width:${R.width}px;height:${R.height}px;transform:scale(${z});background-image:url('${k === "before" ? R.before : R.clean}')">${k === "before" ? "" : `<span class="pin" style="left:${R.glyphCentre[0]}px;top:${R.glyphCentre[1]}px;opacity:${M.barLevel}">${glyph(k)}</span>`}</div></div>`;
+    let h = head("Mac menu bar: before and after", `The strips are this Mac's own menu bar (macOS 27.2.1), captured at 2 pixels per point and measured: the status items as they are, then the same capture with Cutling's icon replaced by AppKit's own hierarchical render of the new symbol. Under each strip is the same strip enlarged ${R.zoom} times.`);
+    h += `<h2>Real: this Mac's menu bar</h2>${[["before", "Before", "Apple's doc.on.clipboard, third from the left: one opacity"], ["after", "After", `${M.after}, ${M.mode}, ${M.pointSize} pt: AppKit's render, levels ${M.levels.join(" / ")}`], ["variant", "", M.variant.label + ` (${M.variant.levels.join(" / ")})`]].map(([k, t, sub]) => `<div style="margin-bottom:22px">${t ? `<p class="tag${k === "after" ? " pick" : ""}">${t}</p>` : ""}<p class="sub" style="margin:0 0 10px">${sub}</p>${strip(k, 1)}<div style="height:10px"></div>${strip(k, R.zoom)}</div>`).join("")}`;
     h += `<h2>What the neighbours measure</h2>${table(M.neighbours)}${match(M.match)}`;
     for (const [wall, name] of M.walls) {
       h += `<h2>${name}</h2>`;
       for (const k of ["before", "after"]) {
-        const item = (id, z = 1) => any(id, M.pointSize * z, { weight: M.weight });
+        const item = (id, z = 1) => any(id, M.pointSize * z, { weight: M.weight, hier: hier && !id.startsWith("sf:") });
         const bar = `<div class="wall ${wall}"><div class="mbar" style="height:${M.barHeight}px"><div class="l">${sf("applelogo", P.sheet.appleLogo)}${M.menus.map((m, i) => i ? `<span>${m}</span>` : `<b>${m}</b>`).join("")}</div><div class="r" style="gap:${M.itemGap}px">${M.left.map((i) => item(i)).join("")}<span class="me">${item(M[k])}</span>${M.right.map((i) => item(i)).join("")}<span>${M.clock}</span></div></div><div class="desk"><i class="caret"></i></div></div>`;
         const zoom = `<div class="zoomwrap wall ${wall}"><div class="zoom">${item(M.left[2], M.zoom)}${item(M[k], M.zoom)}${item(M.right[0], M.zoom)}</div></div>`;
-        h += `<div class="mrow"><div class="lab"><b class="${k === "after" ? "pick" : ""}">${BA[k][0]}</b><span>${k === "before" ? "doc.on.clipboard" : M.after}</span></div>${bar}${zoom}</div>`;
+        h += `<div class="mrow"><div class="lab"><b class="${k === "after" ? "pick" : ""}">${BA[k][0]}</b><span>${k === "before" ? "doc.on.clipboard" : `${M.after}, ${M.mode}`}</span></div>${bar}${zoom}</div>`;
       }
     }
     h += `<p class="note">In the drawn bars the other items are Apple's symbols standing in for system and third-party extras; the caret marks Cutling. The symbol is a template image: the bar colours it, as it colours Apple's.</p>`;
@@ -91,13 +93,13 @@ const pages = {
     const W = P.welcome; const keys = ["before", "after"];
     const mark = (s) => s.replace("<mark>", `<span class="chgtext">`).replace("</mark>", "</span>");
     const win = (k, theme) => `<div class="win ${theme}" style="width:${W.window[0]}px;height:${W.window[1]}px"><div class="lights"><i></i><i></i><i></i></div>
-      <div class="mock">${sf("applelogo", W.barGlyph)}<b>App</b><span>File</span><span>Edit</span><span class="sp"></span><span class="hl">${any(W[k], W.pointSize, { weight: W.weight })}</span>${sf("wifi", W.barGlyph)}${sf("battery.75percent", W.barGlyph)}${sf("switch.2", W.barGlyph)}<span>12:34</span></div>
+      <div class="mock">${sf("applelogo", W.barGlyph)}<b>App</b><span>File</span><span>Edit</span><span class="sp"></span><span class="hl">${any(W[k], W.pointSize, { weight: W.weight, hier: k === "after" && W.mode === "hierarchical" })}</span>${sf("wifi", W.barGlyph)}${sf("battery.75percent", W.barGlyph)}${sf("switch.2", W.barGlyph)}<span>12:34</span></div>
       <div class="arrow">${sf("arrow.up@semibold", W.arrow)}</div><h3>${W.title}</h3><p>${mark(W.body[k])}</p>
       <div class="foot"><span class="btn">Back</span><span class="dots"><i></i><i class="on"></i><i></i><i></i><i></i></span><span class="btn pri">Continue</span></div></div>
       <div class="hint ${theme}"><span class="a">${sf("arrow.up@semibold", W.hintArrow)}</span><div><b>${W.hintTitle}</b><span class="t">${mark(W.hint[k])}</span></div><span class="x">${sf("xmark.circle.fill", W.hintClose)}</span></div>`;
     let h = head("Mac welcome window and menu bar hint: before and after", `Step two of the welcome window draws a small menu bar with Cutling's icon ringed (WelcomeWindow.swift:213) and the first-launch hint points at the real one (MenuBarHintWindow.swift:214). Drawn from the code's own sizes, 2 pixels per point; changed words are tinted.`);
     h += `<p class="lede" style="margin-top:-18px">${W.neighbours}</p>${match(W.match)}`;
-    h += `<h2>Light</h2><div class="cols">${keys.map((k) => `<div class="col">${colHead(k, k === "before" ? "doc.on.clipboard" : `${W.after}, ${W.pointSize} pt ${W.weight}`)}${win(k, "light")}</div>`).join("")}</div>`;
+    h += `<h2>Light</h2><div class="cols">${keys.map((k) => `<div class="col">${colHead(k, k === "before" ? "doc.on.clipboard" : `${W.after}, ${W.mode}, ${W.pointSize} pt ${W.weight}`)}${win(k, "light")}</div>`).join("")}</div>`;
     h += `<h2>Dark</h2><div class="cols">${keys.map((k) => `<div class="col">${win(k, "dark")}</div>`).join("")}</div>`;
     document.body.innerHTML = h;
   },
@@ -105,13 +107,13 @@ const pages = {
   symbol() {
     const T = P.sheet;
     const it = (svg, cap) => `<div class="it">${svg}${cap}</div>`;
-    let h = head("Cutling's symbol", `It is the app icon's fan: long tags hung on one pin, the front one leaning 50 degrees, the others swinging out behind it. Three tags stand for the icon's four so each shows its own rounded end at 13 pt. Stroke, gap and plus badge are Apple's own, measured from SF Pro's symbols on this Mac.`);
-    h += `<div class="panel"><div class="big">${it(`<img src="sym/appicon.png" width="${T.icon}" height="${T.icon}" style="border-radius:${T.icon * 0.225}px">`, "the app icon")}${it(ours("cutling", T.hero), "<b>cutling</b><br>menu bar, share sheet, welcome")}${it(ours("cutling.badge.plus", T.hero), "<b>cutling.badge.plus</b><br>Add from Clipboard control")}${it(ours("cutling.fill", T.hero), "<b>cutling.fill</b><br>for filled company (none yet)")}${it(ours("cutling.fill", T.hero, { hier: true }), "cutling.fill, hierarchical<br>the icon's dark front and pale backs")}</div></div>`;
-    h += `<h2>At a glance beside the app icon</h2><div class="panel"><div class="sizes" style="align-items:center">${T.glance.map((px) => it(`<span style="display:inline-flex;gap:${px / 6 + 4}px;align-items:center"><img src="sym/appicon.png" width="${px}" height="${px}">${ours("cutling", px * T.glanceScale, { weight: "Medium" })}${ours("cutling.fill", px * T.glanceScale)}</span>`, `${px} pt`)).join("")}</div></div>`;
+    let h = head("Cutling's symbol", `It is the app icon's fan: long tags hung on one pin, the front one leaning 50 degrees and solid, the others swinging out behind it and paler, layer by layer, as in the icon. Three tags stand for the icon's four so each shows its own rounded end at 13 pt. Stroke, gap and plus badge are Apple's own, measured from SF Pro's symbols on this Mac.`);
+    h += `<div class="panel"><div class="big">${it(`<img src="sym/appicon.png" width="${T.icon}" height="${T.icon}" style="border-radius:${T.icon * 0.225}px">`, "the app icon")}${it(ours("cutling.fill", T.hero, { hier: true }), `<b>cutling.fill</b>, hierarchical (${LV.join(" / ")})<br>menu bar, welcome window`)}${it(ours("cutling", T.hero), "<b>cutling</b>, one colour<br>share sheet action")}${it(ours("cutling.badge.plus", T.hero), "<b>cutling.badge.plus</b>, one colour<br>Add from Clipboard control")}${it(ours("cutling.fill", T.hero), "cutling.fill in one colour<br>where a surface allows no layers")}</div></div>`;
+    h += `<h2>At a glance beside the app icon</h2><div class="panel"><div class="sizes" style="align-items:center">${T.glance.map((px) => it(`<span style="display:inline-flex;gap:${px / 6 + 4}px;align-items:center"><img src="sym/appicon.png" width="${px}" height="${px}">${ours("cutling.fill", px * T.glanceScale, { hier: true })}${ours("cutling", px * T.glanceScale, { weight: "Medium" })}</span>`, `${px} pt`)).join("")}</div></div>`;
     for (const n of ["cutling", "cutling.badge.plus", "cutling.fill", "cutling.fill.badge.plus"]) {
       h += `<h2>${n}: nine weights, medium scale</h2><div class="panel"><div class="wrow">${WEIGHTS.map((w) => it(ours(n, T.weights, { weight: w }), w)).join("")}</div><div class="wrow" style="margin-bottom:0">${WEIGHTS.map((w) => it(`<span style="display:inline-flex;gap:8px;align-items:center">${T.small.map((pt) => ours(n, pt, { weight: w })).join("")}</span>`, T.small.join(" · ") + " pt")).join("")}</div></div>`;
     }
-    h += `<h2>Three scales (Regular), and on dark</h2><div class="panel"><div class="sizes">${["cutling", "cutling.badge.plus", "cutling.fill"].map((n) => ["S", "", "L"].map((s) => it(ours(n, T.scales, { scale: s }), s || "M")).join("")).join("")}</div></div><div style="height:16px"></div><div class="panel dk"><div class="sizes">${T.dark.map((pt) => it(ours("cutling", pt, { weight: "Medium" }), pt + " pt")).join("")}${T.dark.slice(1).map((pt) => it(ours("cutling.badge.plus", pt, { weight: "Medium" }), pt + " pt")).join("")}</div></div>`;
+    h += `<h2>Three scales (Regular), and on dark</h2><div class="panel"><div class="sizes">${["cutling", "cutling.badge.plus", "cutling.fill"].map((n) => ["S", "", "L"].map((s) => it(ours(n, T.scales, { scale: s }), s || "M")).join("")).join("")}</div></div><div style="height:16px"></div><div class="panel dk"><div class="sizes">${T.dark.map((pt) => it(ours("cutling.fill", pt, { hier: true }), pt + " pt")).join("")}${T.dark.map((pt) => it(ours("cutling", pt, { weight: "Medium" }), pt + " pt")).join("")}${T.dark.slice(1).map((pt) => it(ours("cutling.badge.plus", pt, { weight: "Medium" }), pt + " pt")).join("")}</div></div>`;
     h += `<p class="note">A back tag keeps its counter where the counter stays open; where the stroke would close it, the tag is drawn solid (the heavy weights). Every drawing here is the template's own path data; Xcode's asset compiler accepts all four and AppKit draws them at every weight and scale (src/check.mjs).</p>`;
     document.body.innerHTML = h;
   },

@@ -26,7 +26,7 @@ for name in ["cutling", "cutling.fill", "cutling.badge.plus", "cutling.fill.badg
   print(name, "template:", base.isTemplate, "default size:", base.size)
   for (wn, w) in weights { for (sn, s) in [("S", NSImage.SymbolScale.small), ("M", .medium), ("L", .large)] {
     // measured at 400 pt: at small sizes AppKit fits a symbol's edges to whole points, which moves them by up to one
-    let img = base.withSymbolConfiguration(.init(pointSize: 400, weight: w, scale: s))!
+    let img = base.withSymbolConfiguration(NSImage.SymbolConfiguration(pointSize: 400, weight: w, scale: s).applying(.preferringMonochrome()))!   // one colour, so every layer counts as ink
     let (rep, info) = draw(img, k: 2, per: 4)
     print("  units", wn, sn, info)
     if sn == "M" { try! rep.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: "\(out)/sys-\(name)-\(wn).png")) }
