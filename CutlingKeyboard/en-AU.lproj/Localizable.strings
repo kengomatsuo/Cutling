@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "Add from Clipboard";
 "Enable Full Access for Clipboard" = "Enable Full Access for Clipboard";
+"Open Cutling" = "Open Cutling";
+"Add" = "Add";
 
 /* MARK: - Toast Messages */
 "Added!" = "Added!";
-"Full Access Required" = "Full Access Required";
 "Clipboard Empty" = "Clipboard Empty";
 "Image Limit: %lld" = "Image Limit: %lld";
 "Text Limit: %lld" = "Text Limit: %lld";

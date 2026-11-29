@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "Toevoegen vanuit klembord";
 "Enable Full Access for Clipboard" = "Schakel volledige toegang in voor klembord";
+"Open Cutling" = "Open Cutling";
+"Add" = "Voeg toe";
 
 /* MARK: - Toast Messages */
 "Added!" = "Toegevoegd!";
-"Full Access Required" = "Volledige toegang vereist";
 "Clipboard Empty" = "Klembord leeg";
 "Image Limit: %lld" = "Afbeeldingslimiet: %lld";
 "Text Limit: %lld" = "Tekstlimiet: %lld";

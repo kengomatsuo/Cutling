@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "క్లిప్‌బోర్డ్ నుండి జోడించు";
 "Enable Full Access for Clipboard" = "క్లిప్‌బోర్డ్ కోసం పూర్తి యాక్సెస్ ప్రారంభించండి";
+"Open Cutling" = "Cutling తెరువు";
+"Add" = "జోడించు";
 
 /* MARK: - Toast Messages */
 "Added!" = "జోడించబడింది!";
-"Full Access Required" = "పూర్తి యాక్సెస్ అవసరం";
 "Clipboard Empty" = "క్లిప్‌బోర్డ్ ఖాళీగా ఉంది";
 "Image Limit: %lld" = "చిత్రం పరిమితి: %lld";
 "Text Limit: %lld" = "టెక్స్ట్ పరిమితి: %lld";

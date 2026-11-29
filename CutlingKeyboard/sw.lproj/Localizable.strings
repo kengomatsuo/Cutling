@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "Ongeza kutoka Ubao wa Kunakili";
 "Enable Full Access for Clipboard" = "Wezesha Ufikiaji Kamili kwa Ubao wa Kunakili";
+"Open Cutling" = "Fungua Cutling";
+"Add" = "Ongeza";
 
 /* MARK: - Toast Messages */
 "Added!" = "Imeongezwa!";
-"Full Access Required" = "Ufikiaji Kamili Unahitajika";
 "Clipboard Empty" = "Ubao wa Kunakili Umetupu";
 "Image Limit: %lld" = "Kikomo cha Picha: %lld";
 "Text Limit: %lld" = "Kikomo cha Maandishi: %lld";

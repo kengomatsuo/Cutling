@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "Hozzáadás vágólapról";
 "Enable Full Access for Clipboard" = "Engedélyezd a teljes hozzáférést a vágólaphoz";
+"Open Cutling" = "Cutling megnyitása";
+"Add" = "Hozzáadás";
 
 /* MARK: - Toast Messages */
 "Added!" = "Hozzáadva!";
-"Full Access Required" = "Teljes hozzáférés szükséges";
 "Clipboard Empty" = "Vágólap üres";
 "Image Limit: %lld" = "Képkorlát: %lld";
 "Text Limit: %lld" = "Szövegkorlát: %lld";

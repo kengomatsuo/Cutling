@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "Panodan Ekle";
 "Enable Full Access for Clipboard" = "Pano İçin Tam Erişimi Etkinleştir";
+"Open Cutling" = "Cutling'i Aç";
+"Add" = "Ekle";
 
 /* MARK: - Toast Messages */
 "Added!" = "Eklendi!";
-"Full Access Required" = "Tam Erişim Gerekli";
 "Clipboard Empty" = "Pano Boş";
 "Image Limit: %lld" = "Görsel Sınırı: %lld";
 "Text Limit: %lld" = "Metin Sınırı: %lld";

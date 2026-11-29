@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "Lisää leikepöydältä";
 "Enable Full Access for Clipboard" = "Ota täysi käyttöoikeus käyttöön leikepöydälle";
+"Open Cutling" = "Avaa Cutling";
+"Add" = "Lisää";
 
 /* MARK: - Toast Messages */
 "Added!" = "Lisätty!";
-"Full Access Required" = "Täysi käyttöoikeus vaaditaan";
 "Clipboard Empty" = "Leikepöytä tyhjä";
 "Image Limit: %lld" = "Kuvaraja: %lld";
 "Text Limit: %lld" = "Tekstiraja: %lld";

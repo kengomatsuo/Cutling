@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "Legg til fra utklippstavle";
 "Enable Full Access for Clipboard" = "Aktiver full tilgang for utklippstavle";
+"Open Cutling" = "Åpne Cutling";
+"Add" = "Legg til";
 
 /* MARK: - Toast Messages */
 "Added!" = "Lagt til!";
-"Full Access Required" = "Full tilgang kreves";
 "Clipboard Empty" = "Utklippstavle tom";
 "Image Limit: %lld" = "Bildegrense: %lld";
 "Text Limit: %lld" = "Tekstgrense: %lld";

@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "從剪貼板新增";
 "Enable Full Access for Clipboard" = "為剪貼板啟用完整存取";
+"Open Cutling" = "打開 Cutling";
+"Add" = "新增";
 
 /* MARK: - Toast Messages */
 "Added!" = "已新增！";
-"Full Access Required" = "需要完整存取";
 "Clipboard Empty" = "剪貼板為空";
 "Image Limit: %lld" = "圖片上限：%lld";
 "Text Limit: %lld" = "文字上限：%lld";

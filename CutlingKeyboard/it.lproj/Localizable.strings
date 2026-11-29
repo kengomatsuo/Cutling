@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "Aggiungi dagli Appunti";
 "Enable Full Access for Clipboard" = "Abilita Accesso Completo per Appunti";
+"Open Cutling" = "Apri Cutling";
+"Add" = "Aggiungi";
 
 /* MARK: - Toast Messages */
 "Added!" = "Aggiunto!";
-"Full Access Required" = "Accesso Completo Necessario";
 "Clipboard Empty" = "Appunti Vuoti";
 "Image Limit: %lld" = "Limite Immagini: %lld";
 "Text Limit: %lld" = "Limite Testo: %lld";

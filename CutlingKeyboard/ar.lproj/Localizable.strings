@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "إضافة من الحافظة";
 "Enable Full Access for Clipboard" = "تفعيل الوصول الكامل للحافظة";
+"Open Cutling" = "فتح Cutling";
+"Add" = "إضافة";
 
 /* MARK: - Toast Messages */
 "Added!" = "تمت الإضافة!";
-"Full Access Required" = "مطلوب وصول كامل";
 "Clipboard Empty" = "الحافظة فارغة";
 "Image Limit: %lld" = "حد الصور: %lld";
 "Text Limit: %lld" = "حد النص: %lld";

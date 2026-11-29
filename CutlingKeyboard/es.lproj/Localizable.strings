@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "Agregar del portapapeles";
 "Enable Full Access for Clipboard" = "Activar acceso completo al portapapeles";
+"Open Cutling" = "Abrir Cutling";
+"Add" = "Agregar";
 
 /* MARK: - Toast Messages */
 "Added!" = "¡Agregado!";
-"Full Access Required" = "Se requiere acceso completo";
 "Clipboard Empty" = "Portapapeles vacío";
 "Image Limit: %lld" = "Límite de imágenes: %lld";
 "Text Limit: %lld" = "Límite de texto: %lld";

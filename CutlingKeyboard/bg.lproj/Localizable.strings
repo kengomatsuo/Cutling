@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "Добави от клипборда";
 "Enable Full Access for Clipboard" = "Активирай пълен достъп за клипборда";
+"Open Cutling" = "Отвори Cutling";
+"Add" = "Добави";
 
 /* MARK: - Toast Messages */
 "Added!" = "Добавено!";
-"Full Access Required" = "Необходим е пълен достъп";
 "Clipboard Empty" = "Клипбордът е празен";
 "Image Limit: %lld" = "Лимит на изображения: %lld";
 "Text Limit: %lld" = "Лимит на текст: %lld";

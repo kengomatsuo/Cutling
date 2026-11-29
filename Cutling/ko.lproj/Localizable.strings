@@ -170,7 +170,7 @@
 "While typing in any app, tap or hold the 🌐 globe key at the bottom-left of your keyboard, then select Cutling" = "어떤 앱에서든 입력할 때 키보드 왼쪽 하단의 🌐 지구본 키를 탭하거나 길게 누른 다음 컷링을 선택하세요";
 "Tap any text cutling and it will be typed into your current text field immediately" = "텍스트 컷링을 탭하면 현재 텍스트 필드에 즉시 입력됩니다";
 "Tap an image cutling to copy it to your clipboard, then paste it into the app you're using (usually by tapping and holding, then selecting Paste). Apple currently does not support directly pasting an image on this app." = "이미지 컷링을 탭하면 클립보드에 복사됩니다. 사용 중인 앱에 붙여넣으세요(보통 길게 탭한 후 붙여넣기 선택). Apple은 현재 이 앱에 이미지를 직접 붙여넣는 것을 지원하지 않습니다.";
-"Copy any text, then tap the 'Add from Clipboard' button in the Cutling keyboard to save it as a new cutling" = "텍스트를 복사한 후 컷링 키보드에서 '클립보드에서 추가' 버튼을 탭하면 새 컷링으로 저장됩니다";
+"Copy any text, then in the Cutling keyboard tap the add key next to delete and choose Add from Clipboard to save it as a new cutling" = "텍스트를 복사한 후 Cutling 키보드에서 삭제 키 옆의 추가 키를 탭하고 ‘클립보드에서 추가’를 선택하면 새 컷링으로 저장됩니다";
 "You can manage all your cutlings in the main Cutling app. Changes you make will instantly appear in your keyboard." = "모든 컷링은 메인 컷링 앱에서 관리할 수 있습니다. 변경 사항은 키보드에 즉시 반영됩니다.";
 "Keyboard extensions have strict memory limits to ensure system stability. Images use more memory than text, so we limit them to ensure your keyboard stays fast and reliable. If you reach a limit, simply delete some cutlings to add new ones." = "시스템 안정성을 위해 키보드 확장은 엄격한 메모리 제한이 있습니다. 이미지는 텍스트보다 많은 메모리를 사용하므로 키보드 성능 유지를 위해 제한합니다. 한도에 도달하면 일부 컷링을 삭제하고 새로운 것을 추가하세요.";
 "Up to **%lld text** cutlings" = "최대 **%lld개 텍스트** 컷링";

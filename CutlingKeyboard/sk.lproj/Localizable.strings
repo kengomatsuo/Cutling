@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "Pridať zo schránky";
 "Enable Full Access for Clipboard" = "Povoľte plný prístup pre schránku";
+"Open Cutling" = "Otvoriť Cutling";
+"Add" = "Pridať";
 
 /* MARK: - Toast Messages */
 "Added!" = "Pridané!";
-"Full Access Required" = "Vyžadovaný plný prístup";
 "Clipboard Empty" = "Schránka prázdna";
 "Image Limit: %lld" = "Limit obrázkov: %lld";
 "Text Limit: %lld" = "Limit textu: %lld";

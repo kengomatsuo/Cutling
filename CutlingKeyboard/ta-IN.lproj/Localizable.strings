@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "கிளிப்போர்டிலிருந்து சேர்";
 "Enable Full Access for Clipboard" = "கிளிப்போர்டுக்கு முழு அணுகலை இயக்கு";
+"Open Cutling" = "Cutling-ஐ திற";
+"Add" = "சேர்";
 
 /* MARK: - Toast Messages */
 "Added!" = "சேர்க்கப்பட்டது!";
-"Full Access Required" = "முழு அணுகல் தேவை";
 "Clipboard Empty" = "கிளிப்போர்டு காலியாக உள்ளது";
 "Image Limit: %lld" = "பட வரம்பு: %lld";
 "Text Limit: %lld" = "உரை வரம்பு: %lld";

@@ -34,7 +34,7 @@ struct SetupWhatYouCanDoPage: View {
                     AppleSheetRow(symbol: "photo", title: "Copy Images",
                                   detail: "Tap an image cutling to copy it to your clipboard, then paste it into the app you're using (usually by tapping and holding, then selecting Paste). Apple currently does not support directly pasting an image on this app."),
                     AppleSheetRow(symbol: "doc.on.clipboard", title: "Add from Clipboard",
-                                  detail: "Copy any text, then tap the 'Add from Clipboard' button in the Cutling keyboard to save it as a new cutling"),
+                                  detail: "Copy any text, then in the Cutling keyboard tap the add key next to delete and choose Add from Clipboard to save it as a new cutling"),
                     AppleSheetRow(symbol: "square.and.arrow.up", title: "Save from Anywhere",
                                   detail: "Send text, links, or images to Cutling straight from any app's Share Sheet or the Action extension."),
                 ])

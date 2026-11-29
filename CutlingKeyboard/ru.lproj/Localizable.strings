@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "Добавить из буфера обмена";
 "Enable Full Access for Clipboard" = "Включить полный доступ для буфера обмена";
+"Open Cutling" = "Открыть Cutling";
+"Add" = "Добавить";
 
 /* MARK: - Toast Messages */
 "Added!" = "Добавлено!";
-"Full Access Required" = "Требуется полный доступ";
 "Clipboard Empty" = "Буфер обмена пуст";
 "Image Limit: %lld" = "Лимит изображений: %lld";
 "Text Limit: %lld" = "Лимит текста: %lld";

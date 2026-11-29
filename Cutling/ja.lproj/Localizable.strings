@@ -171,7 +171,7 @@
 "While typing in any app, tap or hold the 🌐 globe key at the bottom-left of your keyboard, then select Cutling" = "任意のアプリで入力中に、キーボード左下の🌐地球儀キーをタップまたは長押しして、カットリングを選択してください";
 "Tap any text cutling and it will be typed into your current text field immediately" = "テキストカットリングをタップすると、現在のテキストフィールドに即座に入力されます";
 "Tap an image cutling to copy it to your clipboard, then paste it into the app you're using (usually by tapping and holding, then selecting Paste). Apple currently does not support directly pasting an image on this app." = "画像カットリングをタップするとクリップボードにコピーされます。その後、使用中のアプリに貼り付けてください（通常は長押しして「ペースト」を選択）。Appleは現在、このアプリへの直接の画像貼り付けをサポートしていません。";
-"Copy any text, then tap the 'Add from Clipboard' button in the Cutling keyboard to save it as a new cutling" = "任意のテキストをコピーして、カットリングキーボードの「クリップボードから追加」ボタンをタップすると、新しいカットリングとして保存されます";
+"Copy any text, then in the Cutling keyboard tap the add key next to delete and choose Add from Clipboard to save it as a new cutling" = "テキストをコピーしてから、Cutling キーボードで削除キーの横にある追加キーをタップし、「クリップボードから追加」を選ぶと新しいカットリングとして保存されます";
 "You can manage all your cutlings in the main Cutling app. Changes you make will instantly appear in your keyboard." = "すべてのカットリングはメインのカットリングアプリで管理できます。変更はキーボードに即座に反映されます。";
 "Keyboard extensions have strict memory limits to ensure system stability. Images use more memory than text, so we limit them to ensure your keyboard stays fast and reliable. If you reach a limit, simply delete some cutlings to add new ones." = "システムの安定性を確保するため、キーボード拡張機能には厳しいメモリ制限があります。画像はテキストよりも多くのメモリを使用するため、キーボードを高速かつ信頼性の高い状態に保つために制限しています。制限に達した場合は、いくつかのカットリングを削除して新しいものを追加してください。";
 "Up to **%lld text** cutlings" = "最大**%lld件のテキスト**カットリング";

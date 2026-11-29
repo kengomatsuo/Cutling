@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "Tambah dari Papan Keratan";
 "Enable Full Access for Clipboard" = "Dayakan Akses Penuh untuk Papan Keratan";
+"Open Cutling" = "Buka Cutling";
+"Add" = "Tambah";
 
 /* MARK: - Toast Messages */
 "Added!" = "Ditambah!";
-"Full Access Required" = "Akses Penuh Diperlukan";
 "Clipboard Empty" = "Papan Keratan Kosong";
 "Image Limit: %lld" = "Had Imej: %lld";
 "Text Limit: %lld" = "Had Teks: %lld";

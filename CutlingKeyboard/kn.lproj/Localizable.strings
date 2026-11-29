@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ನಿಂದ ಸೇರಿಸಿ";
 "Enable Full Access for Clipboard" = "ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ಪೂರ್ಣ ಪ್ರವೇಶ ಸಕ್ರಿಯಗೊಳಿಸಿ";
+"Open Cutling" = "Cutling ತೆರೆಯಿರಿ";
+"Add" = "ಸೇರಿಸಿ";
 
 /* MARK: - Toast Messages */
 "Added!" = "ಸೇರಿಸಲಾಗಿದೆ!";
-"Full Access Required" = "ಪೂರ್ಣ ಪ್ರವೇಶ ಅಗತ್ಯ";
 "Clipboard Empty" = "ಕ್ಲಿಪ್‌ಬೋರ್ಡ್ ಖಾಲಿ";
 "Image Limit: %lld" = "ಚಿತ್ರ ಮಿತಿ: %lld";
 "Text Limit: %lld" = "ಪಠ್ಯ ಮಿತಿ: %lld";

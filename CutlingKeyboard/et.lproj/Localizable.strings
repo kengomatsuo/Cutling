@@ -1,10 +1,11 @@
 /* MARK: - Suggestion Bar */
 "Add from Clipboard" = "Lisa lõikelaualt";
 "Enable Full Access for Clipboard" = "Luba täielik juurdepääs lõikelauale";
+"Open Cutling" = "Ava Cutling";
+"Add" = "Lisa";
 
 /* MARK: - Toast Messages */
 "Added!" = "Lisatud!";
-"Full Access Required" = "Vajalik täielik juurdepääs";
 "Clipboard Empty" = "Lõikelaud on tühi";
 "Image Limit: %lld" = "Piltide limiit: %lld";
 "Text Limit: %lld" = "Teksti limiit: %lld";
