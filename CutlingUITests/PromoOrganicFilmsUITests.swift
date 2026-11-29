@@ -224,7 +224,7 @@ final class PromoOrganicFilmsUITests: XCTestCase {
         _ = safari.wait(for: .runningForeground, timeout: 30)
         sleep(4)
         clearWelcome(safari)
-        let text = safari.webViews.textViews.firstMatch
+        let text = safari.webViews.descendants(matching: .any).matching(NSPredicate(format: "elementType == %d OR elementType == %d", XCUIElement.ElementType.textView.rawValue, XCUIElement.ElementType.textField.rawValue)).firstMatch
         XCTAssertTrue(text.waitForExistence(timeout: 15), "No notes page")
         shot("notes")
         mark("ready")

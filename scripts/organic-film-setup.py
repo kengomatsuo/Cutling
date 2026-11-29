@@ -12,12 +12,12 @@ os.makedirs(os.path.join(out, "web"), exist_ok=True)
 for film in films:
     w = all_words[f"cutling-{film}"][lang]
     if film == "prompt":
-        # The note, read-only in a page that fills the screen, so Select All takes it whole.
+        # The note, an editable page that fills the screen, so the edit menu offers Select All and takes it whole.
         open(os.path.join(out, "web", f"notes-{lang}.html"), "w").write(f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>{html.escape(w.get("note_title", "Notes"))}</title>
-<style>html,body{{margin:0;height:100%;background:#fffdf7}}textarea{{box-sizing:border-box;width:100%;height:100%;border:0;padding:24px 20px;
-font:17px/1.45 -apple-system,system-ui;color:#222;background:#fffdf7;resize:none;outline:none}}</style></head>
-<body><textarea readonly>{html.escape(w["note"])}</textarea></body></html>""")
+<style>html,body{{margin:0;height:100%;background:#fffdf7}}div{{box-sizing:border-box;min-height:100%;padding:24px 20px;white-space:pre-wrap;
+font:17px/1.45 -apple-system,system-ui;color:#222;outline:none}}</style></head>
+<body><div contenteditable="true" autocorrect="off" spellcheck="false">{html.escape(w["note"])}</div></body></html>""")
     if film == "arrival":
         p = w["page"]
         fields = "".join(
