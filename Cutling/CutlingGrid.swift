@@ -141,7 +141,9 @@ final class CutlingGridController: UIViewController {
         collectionView.allowsSelectionDuringEditing = true
         collectionView.allowsSelection = true
         view.addSubview(collectionView)
-        // The grid ends where the keyboard begins, so the last cards can be scrolled above it while a search is typed.
+        // The grid ends where the keyboard begins, so the last cards can be scrolled above it while a search is typed; with
+        // no keyboard it runs under the bottom bar, as the cards did.
+        view.keyboardLayoutGuide.usesBottomSafeArea = false
         NSLayoutConstraint.activate([
             collectionView.topAnchor.constraint(equalTo: view.topAnchor),
             collectionView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
@@ -180,6 +182,34 @@ final class CutlingGridController: UIViewController {
         }
     }
 
+    // MARK: Scroll position
+
+    /// How far the cards were scrolled from the top when the screen went away (the editor opened over it); the bars'
+    /// insets change while it is away, and UIKit then leaves the cards where they were in points, not where they were scrolled to.
+    private var scrolledFromTop: CGFloat?
+
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        scrolledFromTop = collectionView.contentOffset.y + collectionView.adjustedContentInset.top
+    }
+
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        restoreScroll()
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        restoreScroll()
+        scrolledFromTop = nil
+    }
+
+    private func restoreScroll() {
+        guard let scrolledFromTop else { return }
+        let target = scrolledFromTop - collectionView.adjustedContentInset.top
+        if abs(collectionView.contentOffset.y - target) > 0.5 { collectionView.setContentOffset(CGPoint(x: 0, y: target), animated: false) }
+    }
+
     // MARK: Layout
 
     /// The cards' size: 140 pt at the default text size, growing with it, as `CardGrid` sizes them for the other lists.
@@ -213,10 +243,10 @@ final class CutlingGridController: UIViewController {
                 layout = NSCollectionLayoutSection(group: group)
                 layout.interGroupSpacing = Self.gap
             }
-            // The rows sit 12 pt apart, 16 pt in from the edges; a tip above the cards is 8 pt from the bar.
+            // The rows sit 12 pt apart, 16 pt in from the edges; the tip above the cards pads itself, so an absent tip leaves no gap.
             let first = index == 0
             let last = index == self.collectionView.numberOfSections - 1
-            let top: CGFloat = section == .tip ? 8 : (first || self.dataSource.sectionIdentifier(for: index - 1) == .tip ? Self.inset : Self.gap)
+            let top: CGFloat = section == .tip ? 0 : (first || self.dataSource.sectionIdentifier(for: index - 1) == .tip ? Self.inset : Self.gap)
             layout.contentInsets = NSDirectionalEdgeInsets(top: top, leading: Self.inset, bottom: last ? Self.inset : 0, trailing: Self.inset)
             return layout
         }
@@ -326,6 +356,7 @@ final class CutlingGridController: UIViewController {
         switch item {
         case .tip:
             TipView(DragToSelectTip())
+                .padding(.top, 8)
         case .pinnedHeader:
             PinnedHeaderRow(count: props.pinned.count, isFolded: props.pinnedFolded, toggle: props.toggleFold)
         case .restHeader:

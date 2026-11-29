@@ -167,10 +167,9 @@ final class GridStatesUITests: XCTestCase {
         app.buttons["Select Cutlings"].firstMatch.tap()
         sleep(1)
         let all = cards(app)
-        let first = all[0].frame, last = all[min(4, all.count - 1)].frame
-        let y = first.midY
-        print("SLIDE from \(first.midX) to \(last.midX) at \(y)")
-        let ok = TwoFingerSlide.slide(from: CGPoint(x: first.midX, y: y - 20), to: CGPoint(x: last.midX, y: y - 20))
+        let first = all[0].frame, last = all[min(5, all.count - 1)].frame
+        print("SLIDE from \(first.midX),\(first.midY) to \(last.midX),\(last.midY)")
+        let ok = TwoFingerSlide.slide(from: CGPoint(x: first.midX, y: first.midY - 20), to: CGPoint(x: last.midX, y: last.midY - 20))
         print("SLIDE synthesized=\(ok)")
         sleep(1)
         shot("slide_after")
@@ -182,6 +181,102 @@ final class GridStatesUITests: XCTestCase {
         sleep(1)
         print("SLIDE after tap \(cards(app).enumerated().filter { $0.element.isSelected }.map(\.offset))")
         shot("slide_tap_deselect")
+    }
+
+    /// The editor zooms out of the card's ••• button and back, and the grid keeps its scroll position.
+    @MainActor func testEditorRoundTrip() throws {
+        let app = launch()
+        app.swipeUp()
+        sleep(1)
+        shot("zoom_0_scrolled")
+        let before = cards(app).map { $0.frame }
+        let target = cards(app)[2]
+        print("ZOOM target \(target.label) \(target.frame)")
+        let more = target.buttons["More"].firstMatch
+        XCTAssertTrue(more.exists, "No ••• on the card")
+        more.tap()
+        usleep(150_000); shot("zoom_1_early")
+        usleep(150_000); shot("zoom_2_mid")
+        sleep(2)
+        shot("zoom_3_editor")
+        app.navigationBars.buttons.firstMatch.tap()
+        usleep(150_000); shot("zoom_4_back_early")
+        sleep(2)
+        shot("zoom_5_back")
+        let after = cards(app).map { $0.frame }
+        print("ZOOM before \(before)")
+        print("ZOOM after \(after)")
+        XCTAssertEqual(before, after, "The grid moved while the editor was open")
+    }
+
+    /// The store at its limits (5,000 text and 500 image cutlings): flings through the grid and a search typed.
+    @MainActor func testBigGrid() throws {
+        let app = XCUIApplication()
+        app.launchArguments += ["-MEMORY_TEST", "-MEMTEST_TEXT", "5000", "-MEMTEST_IMAGES", "500",
+                                "-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-hasCompletedSetup", "YES", "-hasSeenInteractiveTutorial", "YES"]
+        app.launch()
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'cutlingCard'")).firstMatch.waitForExistence(timeout: 240), "No cards")
+        sleep(3)
+        shot("big_rest")
+        let start = Date()
+        for _ in 0..<12 { app.swipeUp(velocity: .fast) }
+        print("BIG 12 flings \(Date().timeIntervalSince(start)) s")
+        shot("big_scrolled")
+        let field = app.searchFields.firstMatch
+        field.tap()
+        let typed = Date()
+        field.typeText("Snippet 49")
+        print("BIG typed 10 characters \(Date().timeIntervalSince(typed)) s")
+        sleep(2)
+        shot("big_search")
+    }
+
+    /// Select mode with the drag-to-select tip showing above the cards (every tip is forced on).
+    @MainActor func testSelectTip() throws {
+        let app = XCUIApplication()
+        app.launchArguments += ["-SNAPSHOT_MODE", "-PROMO_MODE", "-PROMO_LANG", "en", "-SHOW_ALL_TIPS",
+                                "-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-hasCompletedSetup", "YES", "-hasSeenInteractiveTutorial", "YES"]
+        app.launch()
+        XCTAssertTrue(app.descendants(matching: .any)["cutlingCard"].firstMatch.waitForExistence(timeout: 30), "No cards")
+        sleep(2)
+        // The More tip's popover takes the first tap.
+        app.buttons["More options"].firstMatch.tap()
+        if !app.buttons["Select Cutlings"].firstMatch.waitForExistence(timeout: 2) { app.buttons["More options"].firstMatch.tap() }
+        app.buttons["Select Cutlings"].firstMatch.tap()
+        sleep(2)
+        shot("tip_select")
+        frames("tip_select", in: app)
+        // Dismissed, the tip leaves no gap above the cards.
+        let close = app.buttons["Close"].firstMatch
+        if close.exists { close.tap(); sleep(2) }
+        shot("tip_dismissed")
+        frames("tip_dismissed", in: app)
+    }
+
+    /// Select two cards by tap, delete them from the bar's trash with its confirmation: the grid shows two fewer and Select ends.
+    @MainActor func testSelectDelete() throws {
+        let app = launch()
+        let before = cards(app).map(\.label)
+        app.buttons["More options"].firstMatch.tap()
+        app.buttons["Select Cutlings"].firstMatch.tap()
+        sleep(1)
+        card(1, in: app).tap()
+        card(3, in: app).tap()
+        sleep(1)
+        let trash = app.buttons.matching(NSPredicate(format: "label == 'Delete' OR identifier == 'trash'")).firstMatch
+        XCTAssertTrue(trash.waitForExistence(timeout: 5), "No trash button in Select mode")
+        trash.tap()
+        sleep(1)
+        shot("delete_confirm")
+        let confirm = app.buttons["Delete"].firstMatch
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5), "No confirmation")
+        confirm.tap()
+        sleep(3)
+        shot("delete_after")
+        let after = cards(app).map(\.label)
+        print("DELETE before \(before) after \(after)")
+        XCTAssertFalse(after.contains(before[1]) || after.contains(before[3]), "The selected cards are still there")
+        XCTAssertTrue(app.buttons["More options"].firstMatch.exists, "Select mode did not end")
     }
 
     @MainActor func testStatesLight() throws { walk(dark: false) }

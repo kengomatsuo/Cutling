@@ -150,6 +150,10 @@ struct CutlingApp: App {
             try? Tips.resetDatastore()
         }
         #endif
+        #if DEBUG
+        // A UI test that looks at a tip's place on a screen shows every tip.
+        if ProcessInfo.processInfo.arguments.contains("-SHOW_ALL_TIPS") { Tips.showAllTipsForTesting() }
+        #endif
         try? Tips.configure()
         PurchaseManager.shared.start()
         #if os(iOS)
