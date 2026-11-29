@@ -336,7 +336,7 @@
 "Long-press a cutling" = "กดค้างที่คัตลิง";
 "Hold any card for quick actions: copy, edit, share, or delete." = "กดค้างที่การ์ดใด ๆ เพื่อใช้คำสั่งด่วน เช่น คัดลอก แก้ไข แชร์ หรือลบ";
 "Drag to select" = "ลากเพื่อเลือก";
-"Swipe across cards to select a range. Swipe back over them to deselect." = "ปัดผ่านการ์ดเพื่อเลือกช่วง ปัดย้อนเพื่อยกเลิกการเลือก";
+"Slide two fingers across cards to select a range. Slide back over them to deselect." = "เลื่อนสองนิ้วผ่านการ์ดเพื่อเลือกช่วง เลื่อนย้อนกลับเพื่อยกเลิกการเลือก";
 "Smart field matching" = "การจับคู่ฟิลด์อัจฉริยะ";
 "Cutling spots email, URL, phone, and address fields, then floats matching snippets to the top of the keyboard." = "คัตลิงตรวจจับฟิลด์อีเมล URL โทรศัพท์ และที่อยู่ แล้วยกข้อความที่ตรงกันขึ้นไว้บนสุดของคีย์บอร์ด";
 "Create a new cutling" = "สร้างคัตลิงใหม่";

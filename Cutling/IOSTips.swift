@@ -45,7 +45,7 @@ struct DragToSelectTip: Tip {
 
     var title: Text { Text("Drag to select") }
     var message: Text? {
-        Text("Swipe across cards to select a range. Swipe back over them to deselect.")
+        Text("Slide two fingers across cards to select a range. Slide back over them to deselect.")
     }
     var image: Image? { Image(systemName: "hand.draw") }
 

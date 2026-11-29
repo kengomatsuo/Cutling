@@ -337,7 +337,7 @@
 "Long-press a cutling" = "カットリングを長押し";
 "Hold any card for quick actions: copy, edit, share, or delete." = "任意のカードを長押しすると、コピー、編集、共有、削除のクイックアクションが表示されます。";
 "Drag to select" = "ドラッグで選択";
-"Swipe across cards to select a range. Swipe back over them to deselect." = "カードの上をスワイプして範囲選択します。逆方向にスワイプすると選択解除できます。";
+"Slide two fingers across cards to select a range. Slide back over them to deselect." = "2本の指でカードの上をスライドして範囲選択します。逆方向にスライドすると選択解除できます。";
 "Smart field matching" = "スマートフィールド照合";
 "Cutling spots email, URL, phone, and address fields, then floats matching snippets to the top of the keyboard." = "カットリングはメール、URL、電話番号、住所のフィールドを検出し、一致するスニペットをキーボード上部に表示します。";
 "Create a new cutling" = "新しいカットリングを作成";

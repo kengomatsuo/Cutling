@@ -336,7 +336,7 @@
 "Long-press a cutling" = "컷링을 길게 누르기";
 "Hold any card for quick actions: copy, edit, share, or delete." = "카드를 길게 눌러 빠른 작업: 복사, 편집, 공유, 삭제를 사용하세요.";
 "Drag to select" = "드래그하여 선택";
-"Swipe across cards to select a range. Swipe back over them to deselect." = "카드 위를 스와이프하여 범위를 선택하세요. 다시 스와이프하면 선택이 해제됩니다.";
+"Slide two fingers across cards to select a range. Slide back over them to deselect." = "두 손가락으로 카드 위를 밀어 범위를 선택하세요. 반대로 밀면 선택이 해제됩니다.";
 "Smart field matching" = "스마트 필드 매칭";
 "Cutling spots email, URL, phone, and address fields, then floats matching snippets to the top of the keyboard." = "컷링은 이메일, URL, 전화번호, 주소 필드를 감지하고 일치하는 조각을 키보드 상단으로 올립니다.";
 "Create a new cutling" = "새 컷링 만들기";

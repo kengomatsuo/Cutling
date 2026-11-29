@@ -420,7 +420,7 @@ final class CutlingGridController: UIViewController {
 
     // MARK: Card shape of the lift and the menu
 
-    /// The card's outline for the lift, the menu's preview and the drop: continuous corners, no background.
+    /// The card's outline for the lift and the drop: continuous corners, no background.
     private func shapeOf(_ path: IndexPath) -> UIBezierPath? {
         guard let cell = collectionView.cellForItem(at: path) else { return nil }
         return UIBezierPath(cgPath: cardShape.path(in: cell.bounds).cgPath)
@@ -473,21 +473,7 @@ extension CutlingGridController: UICollectionViewDelegate {
         }, actionProvider: { [weak self] _ in self?.menu(for: cutling) })
     }
 
-    func collectionView(_ collectionView: UICollectionView, contextMenuConfiguration configuration: UIContextMenuConfiguration, highlightPreviewForItemAt indexPath: IndexPath) -> UITargetedPreview? {
-        targetedPreview(at: indexPath)
-    }
-
-    func collectionView(_ collectionView: UICollectionView, contextMenuConfiguration configuration: UIContextMenuConfiguration, dismissalPreviewForItemAt indexPath: IndexPath) -> UITargetedPreview? {
-        targetedPreview(at: indexPath)
-    }
-
-    private func targetedPreview(at path: IndexPath) -> UITargetedPreview? {
-        guard let cell = collectionView.cellForItem(at: path) else { return nil }
-        let parameters = UIPreviewParameters()
-        parameters.backgroundColor = .clear
-        parameters.visiblePath = shapeOf(path)
-        return UITargetedPreview(view: cell, parameters: parameters)
-    }
+    // No highlight or dismissal preview is given: the system lifts the cell itself, at its own scale (x1.06 in Shortcuts).
 
     private func menu(for cutling: Cutling) -> UIMenu {
         let actions = props.actions
