@@ -126,6 +126,45 @@ final class SmartFillInUITests: XCTestCase {
         shot("kb-5-nothing-copied")
     }
 
+    /// The keyboard's read of `conversationContext` (iOS 18.4), in a field that sets one: the keyboard logs booleans and counts (look.log).
+    @MainActor
+    func testConversationContextInTestField() throws {
+        let app = XCUIApplication()
+        app.launchArguments += ["-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-FILLIN_TEST", "-SMARTFILL", "-CONTEXT_TEST"]
+        app.launch(); app.terminate()
+        addCutlingKeyboardInSettings()
+        app.launch()
+        _ = openKeyboardTestField(in: app)
+        continueAfterFailure = true
+        switchToCutlingKeyboard(in: app, showing: "Order shipped")
+        continueAfterFailure = false
+        sleep(3)
+        shot("context-test-field")
+    }
+
+    /// The same read in Messages' compose field (no account on a simulator, so no conversation may exist): best effort.
+    @MainActor
+    func testConversationContextInMessages() throws {
+        let app = XCUIApplication()
+        app.launchArguments += ["-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-FILLIN_TEST", "-SMARTFILL"]
+        app.launch(); app.terminate()
+        addCutlingKeyboardInSettings()
+        let messages = XCUIApplication(bundleIdentifier: "com.apple.MobileSMS")
+        messages.launch()
+        sleep(3)
+        shot("context-messages-1")
+        let compose = messages.buttons["composeButton"].firstMatch
+        if compose.waitForExistence(timeout: 5) { compose.tap(); sleep(2) }
+        let body = messages.textViews.firstMatch
+        if body.waitForExistence(timeout: 5) { body.tap(); sleep(2) }
+        shot("context-messages-2")
+        continueAfterFailure = true
+        switchToCutlingKeyboard(in: messages)
+        continueAfterFailure = false
+        sleep(3)
+        shot("context-messages-3")
+    }
+
     /// SF9: the app's fill-in sheet lists the clock's dates first on a Date blank.
     @MainActor
     func testAppSheetChips() throws {

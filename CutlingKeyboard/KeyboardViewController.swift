@@ -429,10 +429,19 @@ class KeyboardViewController: UIInputViewController {
         keyboardState.handOff = false
     }
 
+    /// Debug: whether the host app handed the keyboard a conversation context (iOS 18.4, for Smart Reply), as booleans and counts only.
+    private func logConversationContext(_ place: String) {
+        #if DEBUG
+        let context = textDocumentProxy.conversationContext
+        Logger(subsystem: "com.matsuokengo.Cutling.fillin", category: "context").notice("\(place): conversationContext nil=\(context == nil) participants=\(context?.participantNameByIdentifier.count ?? 0) entries=\(context?.entries.count ?? 0) recipients=\(context?.responsePrimaryRecipientIdentifiers.count ?? 0)")
+        #endif
+    }
+
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         launchLog.log("viewDidAppear at \(msSinceProcessStart()) ms, height \(self.view.bounds.height)")
         deliverTouchesAtOnce()
+        logConversationContext("viewDidAppear")
     }
 
     /// The keyboard window's system gesture gates (_UISystemGestureGate, _UIHomeAffordanceGate) hold a touch's start
@@ -606,6 +615,7 @@ class KeyboardViewController: UIInputViewController {
     // Called every time the text input context changes — new text field,
     // keyboard type change, return key type change, etc.
     override func textDidChange(_ textInput: UITextInput?) {
+        logConversationContext("textDidChange")
         super.textDidChange(textInput)
         let newReturnType = textDocumentProxy.returnKeyType ?? .default
         if keyboardState.returnKeyType != newReturnType {
