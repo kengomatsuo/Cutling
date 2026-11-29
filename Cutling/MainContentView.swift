@@ -94,6 +94,13 @@ struct MainContentView: View {
     @State private var searchText = ""
     /// Whether the Pinned group is folded, kept per device.
     @AppStorage("pinnedGroupFolded") private var pinnedFolded = false
+    /// The card being dragged to a new place, and its group's live order while it is held (nil when no drag is on).
+    @State private var draggingID: UUID?
+    @State private var dragOrder: [UUID]?
+    /// The card the dragged card was last over, so a card the finger rests on is traded with once, not on every update.
+    @State private var dragOver: UUID?
+    /// When the last drag ended: the system asks for a drag's item again while its drop settles, which must not start a drag.
+    @State private var dragEndedAt = Date.distantPast
     @State private var searchIsPresented = false
 
     // MARK: Mode & Selection
@@ -182,11 +189,73 @@ struct MainContentView: View {
     /// What the grid shows, in pinned-first order (`Cutling.pinnedFirst`, the rule every list shares).
     private var shown: (pinned: [Cutling], rest: [Cutling]) {
         let live = store.cutlings.filter { !$0.isExpired }
-        if searchText.isEmpty { return Cutling.pinnedFirst(live) }
-        return Cutling.pinnedFirst(live.filter {
+        let groups = searchText.isEmpty ? Cutling.pinnedFirst(live) : Cutling.pinnedFirst(live.filter {
             $0.name.localizedCaseInsensitiveContains(searchText) ||
             $0.plainValue.localizedCaseInsensitiveContains(searchText)
         })
+        return (GridReorder.shown(groups.pinned, by: dragOrder), GridReorder.shown(groups.rest, by: dragOrder))
+    }
+
+    // MARK: - Drag to a new place
+
+    /// A drag of one of the grid's own cards moves the others only on the full grid, not while searching or selecting.
+    private var canReorder: Bool { draggingID != nil && mode == .browsing && searchText.isEmpty }
+
+    /// SwiftUI asks for a drag's item again while it is held and while its drop settles, so only the first call
+    /// for a card, not right after a drag ended, starts the drag.
+    private func beginDrag(of id: UUID) {
+        guard draggingID != id, Date().timeIntervalSince(dragEndedAt) > 0.6 else { return }
+        draggingID = id
+        dragOrder = nil
+        dragOver = nil
+    }
+
+    /// The dragged card entered `id`'s cell: the two trade places in the dragged card's own group, and the grid's
+    /// animation slides the cards between.
+    private func dragEntered(_ id: UUID) {
+        guard let dragging = draggingID, dragOver != id else { return }
+        dragOver = id
+        let groups = shown
+        let group = (groups.pinned.contains { $0.id == dragging } ? groups.pinned : groups.rest).map(\.id)
+        guard group.contains(id) else { return }
+        dragOrder = GridReorder.moved(group, moving: dragging, over: id)
+    }
+
+    /// The card lands: the new order is written once, and only the cutlings that moved are saved and synced.
+    private func dragLanded() -> Bool {
+        defer { dragCancelled() }
+        guard let order = dragOrder else { return true }
+        store.setSortOrders(GridReorder.sortOrders(all: store.cutlings.map { ($0.id, $0.sortOrder) }, group: order))
+        return true
+    }
+
+    /// A group's cards in the system's reorder from iOS and macOS 27 (`reorderable`), one collection per group so a card
+    /// moves within its own group; before 27 the cards are plain and the drop delegates above move them.
+    @ViewBuilder
+    private func reorderableCards(_ items: [Cutling], pinned: Bool) -> some View {
+        if #available(iOS 27, macOS 27, *) {
+            ForEach(items) { gridCard($0) }.reorderable(collectionID: pinned)
+        } else {
+            ForEach(items) { gridCard($0) }
+        }
+    }
+
+    /// The system's reorder landed: the card went before another card or to the end of a group. A move into the other
+    /// group is refused (the card goes back); a move inside the group writes only the sortOrders that changed.
+    private func applyReorder(sources: [UUID], pinned: Bool, before: UUID?) {
+        // `isEnabled` of the container was seen not to stop a drop while a search was typed on iOS 27.2, so the move checks too.
+        guard mode == .browsing, searchText.isEmpty else { return }
+        let groups = shown
+        let group = (pinned ? groups.pinned : groups.rest).map(\.id)
+        guard let order = GridReorder.moved(group, sources: sources, before: before) else { return }
+        store.setSortOrders(GridReorder.sortOrders(all: store.cutlings.map { ($0.id, $0.sortOrder) }, group: order))
+    }
+
+    private func dragCancelled() {
+        draggingID = nil
+        dragOrder = nil
+        dragOver = nil
+        dragEndedAt = Date()
     }
 
     var filtered: [Cutling] {
@@ -931,11 +1000,18 @@ struct MainContentView: View {
                 beginDisappear(item)
             },
             isTutorialAnchor: isTutorialTargetCard(item),
-            tutorialMode: cardTutorialMode(for: item)
+            tutorialMode: cardTutorialMode(for: item),
+            onDragBegan: { beginDrag(of: item.id) }
         )
         .frame(height: cardHeight)
-        .opacity(isDisappearing ? 0 : 1)
+        .opacity(isDisappearing ? 0 : (draggingID == item.id ? 0.25 : 1))
+        .modifier(LegacyGridDrop(delegate: GridDropDelegate(
+            accepts: { canReorder },
+            entered: { dragEntered(item.id) },
+            landed: dragLanded
+        )))
         .animation(reduceMotion ? .easeOut(duration: 0.15) : .spring(duration: 0.35, bounce: 0.2), value: isDisappearing)
+        .animation(reduceMotion ? .easeOut(duration: 0.15) : .spring(duration: 0.35, bounce: 0.2), value: draggingID)
         .transition(.asymmetric(
             insertion: .scale(scale: 0.85).combined(with: .opacity),
             removal: .identity
@@ -1009,13 +1085,13 @@ struct MainContentView: View {
                     if grouped {
                         Section {
                             if !pinnedFolded {
-                                ForEach(groups.pinned) { gridCard($0) }
+                                reorderableCards(groups.pinned, pinned: true)
                             }
                         } header: {
                             pinnedHeader(count: groups.pinned.count)
                         }
                         Section {
-                            ForEach(groups.rest) { gridCard($0) }
+                            reorderableCards(groups.rest, pinned: false)
                         } header: {
                             Text("Cutlings")
                                 .font(.title3.bold())
@@ -1025,9 +1101,14 @@ struct MainContentView: View {
                                 .accessibilityAddTraits(.isHeader)
                         }
                     } else {
-                        ForEach(filtered) { gridCard($0) }
+                        reorderableCards(filtered, pinned: false)
                     }
                 }
+                .modifier(ReorderGridModifier(
+                    isEnabled: mode == .browsing && searchText.isEmpty,
+                    move: applyReorder,
+                    payloads: { ids in ids.compactMap { id in store.cutlings.first { $0.id == id }.map(store.dragPayload) } }
+                ))
                 .padding()
 //                #if os(iOS)
 //                .padding(.bottom, searchIsPresented ? 0 : 160)
@@ -1037,6 +1118,13 @@ struct MainContentView: View {
                 .animation(reduceMotion ? .easeOut(duration: 0.15) : .spring(duration: 0.35, bounce: 0.2), value: filtered.map(\.id))
             }
         }
+        // A drop on the grid between cards lands the card where it is held; a drag that left the app ends here too.
+        .modifier(LegacyGridDrop(delegate: GridDropDelegate(accepts: { canReorder }, entered: {}, landed: dragLanded)))
+        // A drag that ends where nothing of the grid takes it (out of the app, onto the search field) reports nothing back.
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active { dragCancelled() }
+        }
+        .onChange(of: searchText) { dragCancelled() }
         #if os(iOS)
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { gridWidth = $0 }
         .environment(\.cardPreviewWidth, gridWidth > 40 ? min(gridWidth - 40, 350) : 350)
@@ -1789,6 +1877,62 @@ struct MainContentView: View {
             message: String(localized: "A matching cutling already exists.")
         )
     }
+}
+
+// MARK: - Grid Drag Drop
+
+/// From iOS and macOS 27 the grid's cards move with Apple's own reorder container and leave the app through its drag
+/// container (reordering-items-in-lists-stacks-grids-and-custom-layouts, WWDC26 session 271): `reorderContainer` scopes
+/// the move, with a collection per group, `dragContainer` gives the dragged card its transfer representations, and the
+/// outer `dropDestination` still takes what other apps drop in. Before 27 this does nothing and `LegacyGridDrop` works.
+private struct ReorderGridModifier: ViewModifier {
+    let isEnabled: Bool
+    /// The cards that moved, whether the group they landed in is the pinned one, and the card they landed before (nil: the end).
+    let move: (_ sources: [UUID], _ pinned: Bool, _ before: UUID?) -> Void
+    let payloads: ([UUID]) -> [CutlingPayload]
+
+    func body(content: Content) -> some View {
+        if #available(iOS 27, macOS 27, *) {
+            content
+                .reorderContainer(for: CutlingPayload.self, in: Bool.self, isEnabled: isEnabled) { difference in
+                    switch difference.destination.position {
+                    case .before(let id): move(difference.sources, difference.destination.collectionID, id)
+                    case .end: move(difference.sources, difference.destination.collectionID, nil)
+                    }
+                }
+                .dragContainer(for: CutlingPayload.self) { payloads($0) }
+        } else {
+            content
+        }
+    }
+}
+
+/// The drop side of the card's own drag before iOS and macOS 27.
+private struct LegacyGridDrop: ViewModifier {
+    let delegate: GridDropDelegate
+
+    func body(content: Content) -> some View {
+        if #available(iOS 27, macOS 27, *) {
+            content
+        } else {
+            content.onDrop(of: [.cutling], delegate: delegate)
+        }
+    }
+}
+
+/// The drop side of dragging a card to a new place: it takes only the grid's own drag, says "move" so no copy badge
+/// shows, tells the grid when the card enters a cell, and when it lands.
+private struct GridDropDelegate: DropDelegate {
+    let accepts: () -> Bool
+    let entered: () -> Void
+    let landed: () -> Bool
+
+    func validateDrop(info: DropInfo) -> Bool { accepts() }
+    func dropEntered(info: DropInfo) { entered() }
+    /// Entering can come before the drag's item is asked for (iOS 17), so a card the finger rests on is also tried on update;
+    /// the grid ignores a card it has already traded with.
+    func dropUpdated(info: DropInfo) -> DropProposal? { entered(); return DropProposal(operation: .move) }
+    func performDrop(info: DropInfo) -> Bool { landed() }
 }
 
 // MARK: - Dropped Item Transferable
