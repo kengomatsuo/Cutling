@@ -71,4 +71,25 @@ final class TryItFrameUITests: SetupMockTestCase {
             try shot.pngRepresentation.write(to: URL(fileURLWithPath: dir).appendingPathComponent("\(language).png"))
         }
     }
+
+    /// Store capture 02_MainGrid: the seeded grid in light mode, as fastlane snapshot's testTakeScreenshots shoots it,
+    /// without the Settings walk that capture does first. FRAME_TEST=testMainGridFrame scripts/frame04.sh runs it.
+    @MainActor func testMainGridFrame() throws {
+        let env = ProcessInfo.processInfo.environment
+        let language = env["FRAME_LANGUAGE"] ?? "en-US"
+        let app = XCUIApplication()
+        app.launchArguments += ["-SNAPSHOT_MODE", "-hasSeenInteractiveTutorial", "YES",
+                                "-AppleLanguages", "(\(language))", "-AppleLocale", language.replacingOccurrences(of: "-", with: "_")]
+        app.launch()
+        let card = app.descendants(matching: .any).matching(identifier: "cutlingCard").firstMatch
+        XCTAssertTrue(card.waitForExistence(timeout: 30), "Seed data cards did not appear")
+        sleep(2)
+        let shot = XCUIScreen.main.screenshot()
+        let attachment = XCTAttachment(screenshot: shot)
+        attachment.lifetime = .keepAlways
+        add(attachment)
+        if let dir = env["FRAME_SHOTS"] {
+            try shot.pngRepresentation.write(to: URL(fileURLWithPath: dir).appendingPathComponent("\(language).png"))
+        }
+    }
 }

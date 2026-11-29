@@ -2,7 +2,7 @@
 # Runs scripts/frame04.sh for every store language on store-size simulators (iPhone 18 Pro Max for the 6.9-inch
 # set, iPad Air 13-inch (M4) for the 13-inch set), then hands the device queue back its usual pool.
 #
-#   UI_TEST_BUILD=<build-for-testing dir> scripts/frame04-store.sh
+#   [FRAME_TEST=testMainGridFrame] [IPHONE_LOCALES="it hu"] UI_TEST_BUILD=<build-for-testing dir> scripts/frame04-store.sh
 #
 # The queue keeps one iPhone and one iPad booted (~/claude-house-rules/docs/device-queue.md) and refuses a third,
 # and its pool (an iPhone Duo and an iPad Pro 11-inch) is no App Store screenshot size. A runner picks its pool
@@ -22,7 +22,7 @@ half=$(( ${#locales[@]} / 2 ))
 
 until ! runner_alive; do echo "$(date +%H:%M) waiting for the queue runner to leave"; sleep 60; done
 submit() { DEVICE_QUEUE_SIM_SOURCE=$STORE_IPHONE DEVICE_QUEUE_IPAD=$STORE_IPAD dq submit ios-sim --form "$1" --tree "$repo" \
-  --who cutling-2-release --cap "$2" --cmd "UI_TEST_BUILD=$build scripts/frame04.sh $3" | awk 'NR==1{print $1}'; }
+  --who cutling-2-release --cap "$2" --cmd "FRAME_TEST=${FRAME_TEST:-testTryItFrame} UI_TEST_BUILD=$build scripts/frame04.sh $3" | awk 'NR==1{print $1}'; }
 # One language first on each form: a failure here stops the run before it holds the queue for two hours.
 tickets=($(submit iphone 15 en-US) $(submit ipad 15 en-US))
 for t in "${tickets[@]}"; do dq wait "$t" --timeout 60 >/dev/null 2>&1; echo "trial $t: $(dq status "$t" | head -1)"; done

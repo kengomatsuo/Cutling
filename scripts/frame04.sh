@@ -6,7 +6,8 @@
 #     --cmd 'UI_TEST_BUILD=<dir> scripts/frame04.sh [locale ...]'
 #
 # Shots land in $DEVICE_QUEUE_OUT/<locale>.png; copy them to fastlane/screenshots/<locale>/<Device>-04_KeyboardGuide.png
-# and run ./deploy.sh frame. Store sizes need a 6.9-inch iPhone and a 13-inch iPad in the pool
+# and run ./deploy.sh frame. FRAME_TEST=testMainGridFrame shoots capture 02_MainGrid instead (no keyboard needed);
+# copy those to fastlane/screenshots/<locale>/<Device>-02_MainGrid.png. Store sizes need a 6.9-inch iPhone and a 13-inch iPad in the pool
 # (docs/aso/frame04.md). Prints every 20 s, since the queue ends a job whose log stays quiet for a minute.
 set -u
 repo="$(cd "$(dirname "$0")/.." && pwd)"
@@ -18,7 +19,9 @@ udid="${DEVICE_QUEUE_UDID:?}"
 locales=("$@")
 [ ${#locales[@]} -eq 0 ] && locales=($(cd "$repo/fastlane/screenshots" && ls -d */ | tr -d /))
 
+test="${FRAME_TEST:-testTryItFrame}"
 defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
+if [ "$test" = testTryItFrame ]; then
 xcrun simctl spawn "$udid" defaults write com.apple.keyboard.preferences AutomaticMinimizationEnabled -bool NO
 xcrun simctl spawn "$udid" defaults write com.apple.keyboard.preferences HardwareKeyboardLastSeen -bool NO
 # Writing Cutling into iOS's keyboard list directly left the store simulators with only the Emoji key, and General >
@@ -36,6 +39,8 @@ wait $pid && echo "keyboard added" || { echo "adding the keyboard FAILED"; grep 
 # still on the iPhone, 2026-11-22): keep US English and Cutling, so each globe tap flips between the two.
 xcrun simctl spawn "$udid" defaults write -g AppleKeyboards -array "en_US@sw=QWERTY;hw=Automatic" "$kb"
 echo "keyboards: $(xcrun simctl spawn "$udid" defaults read -g AppleKeyboards 2>/dev/null | tr -d '\n ')"
+fi
+xcrun simctl ui "$udid" appearance light
 # Apple's marketing status bar, as fastlane snapshot's override_status_bar sets it.
 xcrun simctl status_bar "$udid" override --time 9:41 --dataNetwork wifi --wifiMode active --wifiBars 3 \
   --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
@@ -46,7 +51,7 @@ for loc in "${locales[@]}"; do
  for try in 1 2; do
   log="$out/$loc.log"
   TEST_RUNNER_FRAME_LANGUAGE="$loc" TEST_RUNNER_FRAME_SHOTS="$out" xcodebuild test-without-building -xctestrun "$xctestrun" \
-    -destination "id=$udid" -parallel-testing-enabled NO -only-testing:CutlingUITests/TryItFrameUITests/testTryItFrame \
+    -destination "id=$udid" -parallel-testing-enabled NO -only-testing:CutlingUITests/TryItFrameUITests/$test \
     >"$log" 2>&1 &
   pid=$!; start=$SECONDS
   while kill -0 $pid 2>/dev/null; do sleep 20; echo "$loc: $((SECONDS - start)) s"; done
