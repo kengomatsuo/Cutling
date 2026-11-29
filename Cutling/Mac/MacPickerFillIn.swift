@@ -155,7 +155,8 @@ struct MacPickerFillInBody: View {
 
     private var chunks: [Chunk] {
         let template = Placeholders(session.cutling.plainValue, marked: true)
-        let context = Placeholders.Context.now(values: nil, clipboard: NSPasteboard.general.string(forType: .string) ?? "")
+        // The engine's chunks: dates and the clipboard read in, each If and lookup decided by the values so far.
+        let context = Placeholders.Context.now(values: session.values, clipboard: NSPasteboard.general.string(forType: .string) ?? "")
         var out: [Chunk] = []
         func words(_ text: String) {
             // Each word keeps the space after it, so lines break where text would.
@@ -166,17 +167,14 @@ struct MacPickerFillInBody: View {
             }
             if !current.isEmpty { out.append(.word(out.count, current)) }
         }
-        for piece in template.pieces {
-            switch piece {
+        for chunk in template.chunks(context) {
+            switch chunk {
             case .text(let run): words(run)
-            case .field(let field, _):
+            case .field(let field):
                 let value = session.values[field.key] ?? ""
                 let state: BlankState = field.key == session.field.key ? .now : (value.isEmpty ? .idle : .done)
                 let shown = value.isEmpty ? field.label : value
                 out.append(.blank(out.count, label: field.label, shown: shown, state: state))
-            case .stamp(let stamp): words(Placeholders.format(stamp, context))
-            case .info(let info): words(Placeholders.value(info, context))
-            case .clipboard: words(context.clipboard ?? "")
             case .cursor: break
             }
         }

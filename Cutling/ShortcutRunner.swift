@@ -23,22 +23,6 @@ import CoreServices
 import UIKit
 #endif
 
-nonisolated enum ShortcutRun: Equatable, Sendable {
-    case value(String)
-    /// The shortcut ran and returned no text.
-    case nothing
-    /// It took longer than the runner waits.
-    case timedOut
-    /// It stopped with an error, with Shortcuts' own message when it gave one.
-    case failed(String?)
-    /// No shortcut has this name.
-    case missing
-    /// macOS: the person said no to Cutling controlling Shortcuts Events.
-    case notAllowed
-    /// iOS: the person cancelled it in Shortcuts.
-    case cancelled
-}
-
 @MainActor
 final class ShortcutRunner {
     static let shared = ShortcutRunner()

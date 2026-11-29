@@ -113,3 +113,20 @@ nonisolated enum ShortcutResults {
         return formatter.localizedString(for: min(entry.date, now), relativeTo: now)
     }
 }
+
+/// How a run of a shortcut ended (ShortcutRunner.swift runs it; the app and the Mac only).
+nonisolated enum ShortcutRun: Equatable, Sendable {
+    case value(String)
+    /// The shortcut ran and returned no text.
+    case nothing
+    /// It took longer than the runner waits.
+    case timedOut
+    /// It stopped with an error, with Shortcuts' own message when it gave one.
+    case failed(String?)
+    /// No shortcut has this name.
+    case missing
+    /// macOS: the person said no to Cutling controlling Shortcuts Events.
+    case notAllowed
+    /// iOS: the person cancelled it in Shortcuts.
+    case cancelled
+}

@@ -118,13 +118,14 @@ struct FillACutlingView: View {
     /// The cutling's text with each blank drawn as its value, or as its name when nothing fills it.
     private func filledText(_ cutling: Cutling, _ values: [String: String]) -> Text {
         var out = Text("")
-        for piece in Placeholders(cutling.plainValue, marked: true).pieces {
-            switch piece {
+        // The engine's chunks: dates read in, each If and lookup decided by these values.
+        for chunk in Placeholders(cutling.plainValue, marked: true).chunks(.now(values: values, clipboard: nil)) {
+            switch chunk {
             case .text(let run): out = out + Text(run)
-            case .field(let field, _):
+            case .field(let field):
                 if let value = values[field.key], !value.isEmpty { out = out + Text(value).foregroundColor(.accentColor).bold() }
                 else { out = out + Text(field.label).italic() }
-            default: break
+            case .cursor: break
             }
         }
         return out

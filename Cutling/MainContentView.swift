@@ -248,7 +248,8 @@ struct MainContentView: View {
                         .environmentObject(store)
                 }
                 .sheet(item: $fillRequest) { request in
-                    FillInForm(cutling: request.item, actionTitle: "Copy") { values in
+                    FillInForm(cutling: request.item, actionTitle: "Copy",
+                               runShortcut: { await ShortcutRunner.shared.run($0, input: $1) }) { values in
                         copyFilled(request, values: values)
                     } onCancel: {
                         fillRequest = nil
