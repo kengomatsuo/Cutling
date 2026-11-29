@@ -103,13 +103,23 @@ final class ShortcutRunner {
         if let input { event.setParam(NSAppleEventDescriptor(string: input), forKeyword: fourCC("inpt")) }
         do {
             let reply = try event.sendEvent(options: [.waitForReply, .canInteract], timeout: timeout)
+            // An error the shortcut or Shortcuts Events raised comes back inside the reply, not as a thrown error.
+            if let code = reply.paramDescriptor(forKeyword: fourCC("errn"))?.int32Value, code != 0 {
+                let message = reply.paramDescriptor(forKeyword: fourCC("errs"))?.stringValue
+                switch Int(code) {
+                case Int(errAENoSuchObject): return .missing
+                case Int(errAEEventNotPermitted), Int(errAEEventWouldRequireUserConsent): return .notAllowed
+                case Int(errAETimeout): return .timedOut
+                default: return .failed(message)
+                }
+            }
             return result(of: reply.paramDescriptor(forKeyword: keyDirectObject))
         } catch {
             let code = (error as NSError).code
             switch code {
             case Int(errAEEventNotPermitted), Int(errAEEventWouldRequireUserConsent): return .notAllowed
             case Int(errAETimeout): return .timedOut
-            case Int(errAENoSuchObject), -1728: return .missing
+            case Int(errAENoSuchObject): return .missing
             default: return .failed((error as NSError).userInfo[NSLocalizedDescriptionKey] as? String)
             }
         }
