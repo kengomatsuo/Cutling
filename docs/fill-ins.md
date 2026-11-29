@@ -19,6 +19,9 @@ A text cutling can hold placeholders in braces, the way Raycast and Alfred write
 | `{clipboard}` | the clipboard's text when used |
 | `{argument name="Tone" default="warm" options="warm, formal"}`, `{date format="yyyy-MM-dd" offset="+2d" locale="fr-FR"}` | Raycast's own forms |
 | `\{date}` | literal braces |
+| `{shortcut name="Today's rate" input="Currency" fresh="1h"}` | a Shortcut's result: run live on the Mac (Shortcuts Events) and in the iPhone app (Shortcuts' x-callback); the keyboard, the share and Action sheets and Siri type its latest value while it is fresh (`fresh`, default 1 hour) and offer an older one with its age. `input` names the blank handed to the shortcut. The Update Cutling Value action keeps a value fresh from an automation. Full account: [plans/programmable-cutlings/README.md](plans/programmable-cutlings/README.md) |
+| `{#if Plan is "Pro"}…{:else if day is weekend}…{:else}…{/if}` | text typed only when its condition holds: `is`, `is not`, `contains`, `is empty`, `is not empty` on a blank or a Shortcut result, `day is weekend|weekday|Monday…`, `time before 12:00` / `time after 17:00`; Ifs nest, and only the blanks of the arm the values choose are asked for |
+| `{#lookup Courier: JNE = jne.co.id \| J&T = jet.co.id \| * = our page}` | the row whose key matches the blank's value, else `*`; its keys become the blank's choices; `\|` and `\=` escape (one token, up to 4,000 characters) |
 
 Blanks with the same label (ignoring case) are filled once and repeat. Braces that are not a known word or a label, such as `{ return x }`, JSON or anything spanning lines, stay text. **Code cutlings are typed byte for byte and carry no placeholders.** Formatted cutlings keep their formatting; inserted values are Markdown-escaped (`Cutling.filled(_:)` in `Cutling/FillIn.swift`).
 
