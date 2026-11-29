@@ -45,8 +45,17 @@ extension MacPickerModel {
 
     /// Runs each Shortcut result of the open fill-in that has its input and no value yet, one at a time.
     func runShortcuts(again: Bool = false, askPermission: Bool = false) {
-        guard let session = fill, session.running == nil else { return }
+        guard fill?.running == nil else { return }
         if again { update { $0.tried = [] } }
+        // A result Cutling put in for one input goes when its input changes, and runs again for the new one.
+        update { session in
+            for field in session.fields where field.shortcut != nil && session.suggested.contains(field.key)
+                && !(session.values[field.key] ?? "").isEmpty && !session.tried.contains(Self.runKey(field, session.values)) {
+                session.values[field.key] = nil
+                session.suggested.remove(field.key)
+            }
+        }
+        guard let session = fill else { return }
         let ready = session.fields.filter { field in
             guard let ref = field.shortcut, (session.values[field.key] ?? "").isEmpty else { return false }
             if ref.input != nil, ShortcutResults.input(of: field, values: session.values)?.isEmpty != false { return false }

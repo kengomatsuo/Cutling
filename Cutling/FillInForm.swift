@@ -219,6 +219,12 @@ struct FillInForm: View {
     /// Runs the next Shortcut result that has its input and no value, one at a time; copies afterwards when Copy waits.
     private func runNextShortcut() {
         guard let runShortcut, running == nil else { return }
+        // A result put in for one input goes when its input changes, and runs again for the new one.
+        for field in fields where field.shortcut != nil && suggested.contains(field.key) && !(values[field.key] ?? "").isEmpty
+            && !tried.contains(field.key + "\u{1F}" + (ShortcutResults.input(of: field, values: values) ?? "")) {
+            values[field.key] = nil
+            suggested.remove(field.key)
+        }
         let ready = fields.first { field in
             guard let ref = field.shortcut, (values[field.key] ?? "").isEmpty else { return false }
             let input = ShortcutResults.input(of: field, values: values)

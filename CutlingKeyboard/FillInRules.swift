@@ -52,7 +52,9 @@ struct FillSession: Codable, Equatable {
     mutating func refresh() {
         guard let source else { return }
         let template = Placeholders(source, marked: true)
-        var filled = auto ?? []
+        // A latest value put in for one input goes when its input changes; the fresh value for the new input takes its place.
+        for key in auto ?? [] { values[key] = nil }
+        var filled: Set<String> = []
         for (key, value) in ShortcutResults.fresh(template.fields, values: values) where (values[key] ?? "").isEmpty {
             values[key] = value
             filled.insert(key)
