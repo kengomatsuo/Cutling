@@ -1,0 +1,15 @@
+# fil back-check
+
+Filipino as sellers and riders write it, which is Taglish: English words (order, tracking, shipping fee, contact number) sit beside Tagalog ones, so the English entries here are the forms Filipinos use that the English list lacks. Filipino puts the head noun first (petsa ng order is "date of the order"), so bare nouns that end labels about something else are left out: the order entries start with numero ng or end in no, and bayad (payment) appears only in petsa ng bayad. address ng customer, tirahan ng customer and address ng tatanggap tie with the name words and go to address.
+
+- name: pangalan name; buong pangalan full name; pangalan ng customer customer's name; kustomer customer (Filipino spelling); mamimili buyer; tatanggap recipient; pangalan ng tatanggap recipient's name; para kay for (a person); suki regular customer (unsure: a term of address in "Salamat, {suki}", which may be filled with a name or left as the word).
+- phone: telepono telephone; numero ng telepono phone number; cellphone; cellphone number; selpon cellphone (Filipino spelling); cp cellphone (everyday abbreviation); cp no; cp number; mobile number; contact number; contact no; gcash number GCash wallet number, which is the mobile number; viber Viber, tied to the phone number.
+- email: email; e-mail; imeyl email (Filipino spelling); email add email address (everyday short form); gmail (used for any email); mail.
+- address: tirahan residence, address; adres address (Filipino spelling); address ng customer customer's address; tirahan ng customer customer's residence; address ng tatanggap recipient's address; ihahatid sa to be delivered to; kalye street; barangay barangay, the local district written in every address (unsure: may ask for the barangay only); brgy barangay (abbreviation).
+- date: petsa date; araw day; kailan when; takdang petsa set date, due date; takdang araw set day; petsa ng padala sending date; petsa ng bayad payment date; araw ng delivery delivery day.
+- order: numero ng order order number; order no; order number; numero ng resibo receipt number; resibo no receipt no.; numero ng tiket ticket number; numero ng reserbasyon reservation number; booking no; tracking number; tracking no; waybill (J&T and LBC slips); reference no; ref no; invoice no.
+- amount: halaga amount, value; kabuuan total; kabuuang halaga total amount; presyo price; babayaran amount to pay; singil charge; sukli change given back; balanse balance; shipping fee; downpayment; utang debt, amount owed (unsure: also used for favours owed).
+
+Left out: numero alone (numero ng order would turn into a phone, which wins at once), kay alone, bayad alone (would make petsa ng bayad an amount), kaso (case, but also "but" in speech), sf (shipping fee, but too short to trust), dp (downpayment, but also display picture), lugar (any place).
+
+English words in `labelWords` are matched for every language, so petsa ng order still reads as an order (the word order ties with the date phrase and order comes later in the kind list).

@@ -1,0 +1,9 @@
+{
+  "name": ["name", "vorname", "nachname", "familienname", "kundenname", "kunde", "kundin", "kunden", "empfänger", "empfängerin", "empfängers", "ansprechpartner", "ansprechpartnerin", "kontaktperson", "kontakt", "gast", "käufer", "käuferin"],
+  "phone": ["telefon", "tel", "telefonnummer", "telefonnr", "rufnummer", "handy", "handynummer", "mobil", "mobilnummer", "mobiltelefon", "festnetz", "whatsapp"],
+  "email": ["e-mail", "email", "mail", "e-mailadresse", "emailadresse", "mailadresse"],
+  "address": ["adresse", "anschrift", "lieferadresse", "lieferanschrift", "versandadresse", "rechnungsadresse", "zustelladresse", "kundenadresse", "postanschrift", "straße", "strasse", "hausnummer", "plz", "postleitzahl", "wohnort", "lieferort"],
+  "date": ["datum", "termin", "lieferdatum", "liefertermin", "zustelltermin", "bestelldatum", "rechnungsdatum", "buchungsdatum", "frist", "fällig", "fälligkeit", "fälligkeitsdatum", "zahlungsziel", "abgabetermin", "deadline", "wann", "anreise", "abreise", "wochentag", "stichtag"],
+  "order": ["bestellung", "bestellnummer", "bestellnr", "bestell-nr", "auftragsnummer", "rechnung", "rechnungsnummer", "ticket", "ticketnummer", "buchung", "buchungsnummer", "reservierung", "reservierungsnummer", "sendungsnummer", "trackingnummer", "vorgangsnummer", "kundennummer", "referenz", "aktenzeichen", "nr"],
+  "amount": ["betrag", "gesamtbetrag", "rechnungsbetrag", "endbetrag", "summe", "gesamtsumme", "gesamt", "preis", "gesamtpreis", "kosten", "versandkosten", "gebühr", "gebühren", "saldo", "erstattung", "rückerstattung", "zahlung", "anzahlung", "kaution"]
+}

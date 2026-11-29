@@ -1,0 +1,7 @@
+{"name": ["tên", "họ tên", "họ và tên", "khách hàng", "tên khách", "quý khách", "người nhận", "tên người nhận", "người liên hệ", "người đặt", "người đặt hàng"],
+ "phone": ["số điện thoại", "điện thoại", "sđt", "sdt", "đt", "di động", "số di động", "zalo", "số zalo", "hotline", "whatsapp"],
+ "email": ["email", "e-mail", "mail", "gmail", "thư điện tử", "địa chỉ email"],
+ "address": ["địa chỉ", "địa chỉ giao hàng", "địa chỉ nhận hàng", "địa chỉ khách hàng", "địa chỉ người nhận", "nơi nhận", "nơi giao", "số nhà"],
+ "date": ["ngày", "ngày giao", "ngày giao hàng", "ngày nhận hàng", "ngày hẹn", "lịch hẹn", "hạn chót", "thời hạn", "hạn thanh toán", "khi nào"],
+ "order": ["mã đơn", "mã đơn hàng", "số đơn hàng", "đơn hàng số", "số hóa đơn", "số hoá đơn", "mã hóa đơn", "mã hoá đơn", "mã vé", "số vé", "mã đặt chỗ", "mã đặt phòng", "mã booking", "mã vận đơn", "vận đơn", "số biên lai", "mã tham chiếu", "mã giao dịch"],
+ "amount": ["số tiền", "tổng tiền", "tổng cộng", "tổng số tiền", "tổng đơn", "tổng thanh toán", "tiền", "giá", "giá tiền", "số dư", "hoàn tiền", "tiền hoàn", "phí", "phí ship", "phí vận chuyển", "cước phí", "chi phí", "tiền cọc", "tiền thanh toán"]}

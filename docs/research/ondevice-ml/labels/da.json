@@ -1,0 +1,9 @@
+{
+  "name": ["navn", "navnet", "fornavn", "efternavn", "kunde", "kunden", "kundens", "kundenavn", "modtager", "modtageren", "modtagerens", "kontaktperson", "kontakt", "køber", "gæst"],
+  "phone": ["telefon", "telefonnummer", "telefonnr", "tlf", "tel", "mobil", "mobilnummer", "mobiltelefon", "whatsapp"],
+  "email": ["e-mail", "email", "mail", "e-mailadresse", "emailadresse", "mailadresse"],
+  "address": ["adresse", "adressen", "leveringsadresse", "postadresse", "faktureringsadresse", "vej", "vejnavn", "gade", "husnummer", "postnummer", "postnr"],
+  "date": ["dato", "datoen", "dag", "deadline", "frist", "betalingsfrist", "forfaldsdato", "forfaldsdag", "leveringsdato", "leveringsdag", "ordredato", "fakturadato", "bestillingsdato", "hvornår"],
+  "order": ["ordre", "ordren", "ordrenummer", "ordrenr", "bestilling", "bestillingsnummer", "faktura", "fakturaen", "fakturanummer", "billet", "sag", "sagsnummer", "booking", "bookingnummer", "reservation", "trackingnummer", "pakkenummer", "reference", "kvittering", "kundenummer"],
+  "amount": ["beløb", "beløbet", "total", "totalbeløb", "i alt", "pris", "prisen", "saldo", "refusion", "tilbagebetaling", "gebyr", "omkostninger", "fragt", "betaling", "depositum", "fakturabeløb", "at betale"]
+}

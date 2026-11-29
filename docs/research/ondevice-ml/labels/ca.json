@@ -1,0 +1,9 @@
+{
+  "name": ["nom", "cognom", "cognoms", "client", "clienta", "destinatari", "destinatària", "contacte", "comprador", "compradora", "hoste", "titular"],
+  "phone": ["telèfon", "telefon", "tel", "tlf", "mòbil", "mobil", "whatsapp"],
+  "email": ["correu", "correu electrònic", "correu electronic", "email", "e-mail", "mail", "adreça electrònica", "adreça electronica"],
+  "address": ["adreça", "adreca", "adreça del client", "domicili", "carrer", "codi postal", "lliurar a", "punt de recollida"],
+  "date": ["data", "dia", "termini", "venciment", "cita", "quan", "data de la comanda", "data de comanda", "data de la factura", "data de pagament", "data de la reserva"],
+  "order": ["comanda", "factura", "tiquet", "ticket", "reserva", "número de seguiment", "codi de seguiment", "cas", "referència", "referencia", "ref", "rebut", "expedient", "incidència", "localitzador", "número de client", "pressupost"],
+  "amount": ["import", "import de la comanda", "total", "total de la comanda", "preu", "suma", "saldo", "reemborsament", "cost", "tarifa", "pagament", "despeses", "quota", "comissió", "bestreta", "dipòsit", "a pagar"]
+}

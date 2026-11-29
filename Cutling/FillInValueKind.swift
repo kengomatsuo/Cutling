@@ -25,12 +25,23 @@ nonisolated enum FillInValueKind: String, CaseIterable, Codable, Sendable {
     /// "order" in it. Within one language email and phone win over the rest ("email address" asks for an email); otherwise the
     /// word nearest the end wins ("order date" asks for a date), and of two ending together the longer ("fecha del pedido").
     static func infer(fromLabel label: String, languages: [String] = Locale.preferredLanguages) -> FillInValueKind? {
-        let text = " " + label.precomposedStringWithCanonicalMapping.lowercased() + " "
+        let label = label.precomposedStringWithCanonicalMapping
+        let plain = fold(" " + label.lowercased() + " ")
         var tried = Set<String>()
         for code in searchOrder(languages) where tried.insert(code).inserted {
+            // Turkish lower-cases I to ı and İ to i, which the language-blind rule does not.
+            let text = code == "tr" ? fold(" " + label.lowercased(with: Locale(identifier: "tr")) + " ") : plain
             if let words = labelWordsByLanguage[code], let kind = infer(text, words) { return kind }
         }
         return nil
+    }
+
+    /// Letters one language writes two ways: Greek's final sigma and its accents (dropped in capitals), and the Arabic and
+    /// Persian yeh and kaf. The word lists are written folded the same way (scripts/label-words.py).
+    static func fold(_ text: String) -> String {
+        guard text.unicodeScalars.contains(where: { (0x0370...0x03FF).contains($0.value) || (0x1F00...0x1FFF).contains($0.value) || (0x0600...0x06FF).contains($0.value) }) else { return text }
+        let greek = text.unicodeScalars.contains { (0x0370...0x03FF).contains($0.value) || (0x1F00...0x1FFF).contains($0.value) }
+        return (greek ? text.folding(options: .diacriticInsensitive, locale: nil) : text).replacingOccurrences(of: "ς", with: "σ").replacingOccurrences(of: "ي", with: "ی").replacingOccurrences(of: "ك", with: "ک")
     }
 
     /// Language codes of the lists, in the order they are tried.
@@ -59,10 +70,10 @@ nonisolated enum FillInValueKind: String, CaseIterable, Codable, Sendable {
     }
 
     /// The offset after the last whole-word occurrence of `word` in `text` (spaces pad both ends); nil when absent.
-    /// Words in scripts written without spaces (Thai, Chinese, Japanese, Korean) match anywhere.
+    /// Words in Thai, Chinese and Japanese, written without spaces, and in Korean, whose labels join nouns (주문번호), match anywhere.
     private static func lastEnd(of word: String, in text: String) -> Int? {
         let spaced = !word.unicodeScalars.contains { s in
-            switch s.value { case 0x0E00...0x0EFF, 0x1000...0x109F, 0x1780...0x17FF, 0x2E80...0x9FFF, 0xF900...0xFAFF: true; default: false }
+            switch s.value { case 0x0E00...0x0EFF, 0x1000...0x109F, 0x1780...0x17FF, 0x2E80...0x9FFF, 0xAC00...0xD7AF, 0xF900...0xFAFF: true; default: false }
         }
         var searchEnd = text.endIndex
         while let range = text.range(of: word, options: .backwards, range: text.startIndex..<searchEnd) {
@@ -81,13 +92,13 @@ nonisolated enum FillInValueKind: String, CaseIterable, Codable, Sendable {
     // BEGIN GENERATED label words (scripts/label-words.py)
     static let labelWordsByLanguage: [String: [FillInValueKind: [String]]] = [
         "ar": [
-            .name: ["الاسم", "اسم", "الأسم", "إسم", "أسم", "اسمك", "الاسم الكامل", "اسم العميل", "اسم الزبون", "اسم المستلم", "اسم المرسل إليه"],
-            .phone: ["الهاتف", "هاتف", "هاتفك", "رقم الهاتف", "رقم هاتف", "الجوال", "جوال", "رقم الجوال", "الموبايل", "موبايل", "المحمول", "تلفون", "التلفون", "رقم التواصل", "رقم الاتصال", "واتساب", "الواتساب", "واتس", "واتس اب", "whatsapp"],
-            .email: ["البريد الإلكتروني", "البريد الالكتروني", "بريد إلكتروني", "بريد الكتروني", "بريدك الإلكتروني", "بريدك الالكتروني", "الإيميل", "الايميل", "إيميل", "ايميل", "email", "e-mail"],
-            .address: ["العنوان", "عنوان", "عنوانك", "عنوان التوصيل", "عنوان الشحن", "عنوان المستلم", "العنوان الوطني", "الشارع", "شارع", "مكان التسليم", "مكان التوصيل"],
-            .date: ["التاريخ", "تاريخ", "تاريخ التسليم", "تاريخ التوصيل", "تاريخ الاستحقاق", "الموعد", "موعد", "موعد التسليم", "الموعد النهائي", "آخر موعد", "اليوم", "يوم", "متى"],
-            .order: ["رقم الطلب", "رقم طلب", "رقم الطلبية", "كود الطلب", "رقم الفاتورة", "رقم فاتورة", "رقم الحجز", "رقم حجز", "رمز الحجز", "رقم التتبع", "رقم تتبع", "رقم الشحنة", "رقم البوليصة", "بوليصة الشحن", "رقم التذكرة", "رقم الإيصال", "رقم الايصال", "الرقم المرجعي", "رقم المرجع", "رقم الشكوى"],
-            .amount: ["المبلغ", "مبلغ", "المبلغ المستحق", "الإجمالي", "الاجمالي", "إجمالي", "اجمالي", "المجموع", "السعر", "سعر", "التكلفة", "تكلفة", "الرصيد", "رصيد", "الرسوم", "رسوم", "القيمة", "قيمة", "الخصم", "العربون"],
+            .name: ["الاسم", "اسم", "الأسم", "إسم", "أسم", "اسمک", "الاسم الکامل", "اسم العمیل", "اسم الزبون", "اسم المستلم", "اسم المرسل إلیه"],
+            .phone: ["الهاتف", "هاتف", "هاتفک", "رقم الهاتف", "رقم هاتف", "الجوال", "جوال", "رقم الجوال", "الموبایل", "موبایل", "المحمول", "تلفون", "التلفون", "رقم التواصل", "رقم الاتصال", "واتساب", "الواتساب", "واتس", "واتس اب", "whatsapp"],
+            .email: ["البرید الإلکترونی", "البرید الالکترونی", "برید إلکترونی", "برید الکترونی", "بریدک الإلکترونی", "بریدک الالکترونی", "الإیمیل", "الایمیل", "إیمیل", "ایمیل", "email", "e-mail"],
+            .address: ["العنوان", "عنوان", "عنوانک", "عنوان التوصیل", "عنوان الشحن", "عنوان المستلم", "العنوان الوطنی", "الشارع", "شارع", "مکان التسلیم", "مکان التوصیل"],
+            .date: ["التاریخ", "تاریخ", "تاریخ التسلیم", "تاریخ التوصیل", "تاریخ الاستحقاق", "الموعد", "موعد", "موعد التسلیم", "الموعد النهائی", "آخر موعد", "الیوم", "یوم", "متى"],
+            .order: ["رقم الطلب", "رقم طلب", "رقم الطلبیة", "کود الطلب", "رقم الفاتورة", "رقم فاتورة", "رقم الحجز", "رقم حجز", "رمز الحجز", "رقم التتبع", "رقم تتبع", "رقم الشحنة", "رقم البولیصة", "بولیصة الشحن", "رقم التذکرة", "رقم الإیصال", "رقم الایصال", "الرقم المرجعی", "رقم المرجع", "رقم الشکوى"],
+            .amount: ["المبلغ", "مبلغ", "المبلغ المستحق", "الإجمالی", "الاجمالی", "إجمالی", "اجمالی", "المجموع", "السعر", "سعر", "التکلفة", "تکلفة", "الرصید", "رصید", "الرسوم", "رسوم", "القیمة", "قیمة", "الخصم", "العربون"],
         ],
         "bg": [
             .name: ["име", "името", "вашето име", "имена", "три имена", "име и фамилия", "фамилия", "име на клиента", "име на клиент", "име на получателя", "лице за контакт"],
@@ -144,13 +155,13 @@ nonisolated enum FillInValueKind: String, CaseIterable, Codable, Sendable {
             .amount: ["betrag", "gesamtbetrag", "rechnungsbetrag", "endbetrag", "summe", "gesamtsumme", "gesamt", "preis", "gesamtpreis", "kosten", "versandkosten", "gebühr", "gebühren", "saldo", "erstattung", "rückerstattung", "zahlung", "anzahlung", "kaution"],
         ],
         "el": [
-            .name: ["όνομα", "ονομα", "ονοματεπώνυμο", "ονοματεπωνυμο", "επώνυμο", "πελάτης", "παραλήπτης", "αγοραστής", "επαφή", "υπεύθυνος επικοινωνίας"],
-            .phone: ["τηλέφωνο", "τηλεφωνο", "τηλεφώνου", "τηλ", "αριθμός τηλεφώνου", "τηλέφωνο επικοινωνίας", "κινητό", "κινητο", "κινητού", "viber", "whatsapp"],
-            .email: ["email", "e-mail", "mail", "μέιλ", "μειλ", "ηλεκτρονικό ταχυδρομείο", "ηλεκτρονικού ταχυδρομείου", "ηλ. ταχυδρομείο"],
-            .address: ["διεύθυνση", "διευθυνση", "διεύθυνσης", "διεύθυνση αποστολής", "διεύθυνση παράδοσης", "οδός", "οδος", "σημείο παραλαβής"],
-            .date: ["ημερομηνία", "ημερομηνια", "ημερομηνίας", "ημ/νία", "ημ/νια", "ημερομηνία παράδοσης", "ημερομηνία αποστολής", "προθεσμία", "ημέρα", "μέρα", "πότε", "ραντεβού"],
-            .order: ["παραγγελία", "παραγγελια", "αριθμός παραγγελίας", "αρ. παραγγελίας", "κωδικός παραγγελίας", "τιμολόγιο", "αριθμός τιμολογίου", "απόδειξη", "κράτηση", "αριθμός κράτησης", "κωδικός κράτησης", "voucher", "αριθμός αποστολής", "tracking", "αριθμός αιτήματος", "ticket"],
-            .amount: ["ποσό", "ποσο", "συνολικό ποσό", "σύνολο", "συνολο", "τιμή", "τιμη", "κόστος", "υπόλοιπο", "επιστροφή χρημάτων", "επιστροφή ποσού", "χρέωση", "πληρωμή", "αντικαταβολή", "μεταφορικά", "έκπτωση", "οφειλή"],
+            .name: ["ονομα", "ονοματεπωνυμο", "επωνυμο", "πελατησ", "παραληπτησ", "αγοραστησ", "επαφη", "υπευθυνοσ επικοινωνιασ"],
+            .phone: ["τηλεφωνο", "τηλεφωνου", "τηλ", "αριθμοσ τηλεφωνου", "τηλεφωνο επικοινωνιασ", "κινητο", "κινητου", "viber", "whatsapp"],
+            .email: ["email", "e-mail", "mail", "μειλ", "ηλεκτρονικο ταχυδρομειο", "ηλεκτρονικου ταχυδρομειου", "ηλ. ταχυδρομειο"],
+            .address: ["διευθυνση", "διευθυνσησ", "διευθυνση αποστολησ", "διευθυνση παραδοσησ", "οδοσ", "σημειο παραλαβησ"],
+            .date: ["ημερομηνια", "ημερομηνιασ", "ημ/νια", "ημερομηνια παραδοσησ", "ημερομηνια αποστολησ", "προθεσμια", "ημερα", "μερα", "ποτε", "ραντεβου"],
+            .order: ["παραγγελια", "αριθμοσ παραγγελιασ", "αρ. παραγγελιασ", "κωδικοσ παραγγελιασ", "τιμολογιο", "αριθμοσ τιμολογιου", "αποδειξη", "κρατηση", "αριθμοσ κρατησησ", "κωδικοσ κρατησησ", "voucher", "αριθμοσ αποστολησ", "tracking", "αριθμοσ αιτηματοσ", "ticket"],
+            .amount: ["ποσο", "συνολικο ποσο", "συνολο", "τιμη", "κοστοσ", "υπολοιπο", "επιστροφη χρηματων", "επιστροφη ποσου", "χρεωση", "πληρωμη", "αντικαταβολη", "μεταφορικα", "εκπτωση", "οφειλη"],
         ],
         "en": [
             .name: ["name", "first name", "full name", "customer", "client", "recipient", "contact", "to", "guest", "buyer"],
