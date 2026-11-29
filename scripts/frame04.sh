@@ -56,7 +56,11 @@ for loc in "${locales[@]}"; do
   pid=$!; start=$SECONDS
   while kill -0 $pid 2>/dev/null; do sleep 20; echo "$loc: $((SECONDS - start)) s"; done
   wait $pid; status=$?
-  if [ $status -eq 0 ] && [ -f "$out/$loc.png" ]; then echo "$loc ok $((SECONDS - start)) s"; break; fi
+  if [ $status -eq 0 ] && [ -f "$out/$loc.png" ]; then
+    # The queue keeps only a device's two newest runs' folders, so each shot is copied out at once.
+    [ -n "${FRAME_KEEP:-}" ] && mkdir -p "$FRAME_KEEP" && cp "$out/$loc.png" "$FRAME_KEEP/"
+    echo "$loc ok $((SECONDS - start)) s"; break
+  fi
   echo "$loc try $try FAILED: $(grep -h 'error:' "$log" | grep -v debugger | head -1 | sed 's/.*\] : //' | cut -c1-120)"
   [ $try -eq 2 ] && failed+=("$loc")
  done

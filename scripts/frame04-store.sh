@@ -22,7 +22,7 @@ half=$(( ${#locales[@]} / 2 ))
 
 until ! runner_alive; do echo "$(date +%H:%M) waiting for the queue runner to leave"; sleep 60; done
 submit() { DEVICE_QUEUE_SIM_SOURCE=$STORE_IPHONE DEVICE_QUEUE_IPAD=$STORE_IPAD dq submit ios-sim --form "$1" --tree "$repo" \
-  --who cutling-2-release --cap "$2" --cmd "FRAME_TEST=${FRAME_TEST:-testTryItFrame} UI_TEST_BUILD=$build scripts/frame04.sh $3" | awk 'NR==1{print $1}'; }
+  --who cutling-2-release --cap "$2" --cmd "FRAME_TEST=${FRAME_TEST:-testTryItFrame} FRAME_KEEP=$HOME/Shared/cutling-frames/${FRAME_TEST:-testTryItFrame}/$1 UI_TEST_BUILD=$build scripts/frame04.sh $3" | awk 'NR==1{print $1}'; }
 # One language first on each form: a failure here stops the run before it holds the queue for two hours.
 tickets=($(submit iphone 15 en-US) $(submit ipad 15 en-US))
 for t in "${tickets[@]}"; do dq wait "$t" --timeout 60 >/dev/null 2>&1; echo "trial $t: $(dq status "$t" | head -1)"; done
@@ -44,4 +44,4 @@ until ! runner_alive; do echo "$(date +%H:%M) waiting to hand the pool back"; sl
 t=$(DEVICE_QUEUE_SIM_SOURCE=$POOL_IPHONE DEVICE_QUEUE_IPAD=$POOL_IPAD dq submit ios-sim --tree "$repo" --who cutling-2-release --cap 5 --cmd true | awk 'NR==1{print $1}')
 dq wait "$t" --timeout 30 >/dev/null 2>&1
 echo "pool now: $(cat ~/Shared/device-queue/ios-sim/pool.json)"
-for t in "${tickets[@]}"; do echo "$t -> ~/Shared/device-queue/ios-sim/$t/out"; done
+echo "shots: ~/Shared/cutling-frames/${FRAME_TEST:-testTryItFrame}/{iphone,ipad}/<locale>.png"
