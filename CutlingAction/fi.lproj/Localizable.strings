@@ -84,6 +84,32 @@
 "Offer in the Keyboard for 10 Minutes" = "Tarjoa näppäimistössä 10 minuuttia";
 "Fill a Cutling" = "Täytä Cutling";
 
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Fill" = "Täytä";
+"All Text" = "Kaikki teksti";
+"Select Text" = "Valitse tekstiä";
+"Already Saved" = "Jo tallennettu";
+"Tracking Number" = "Seurantanumero";
+"QR Code" = "QR-koodi";
+"Select" = "Valitse";
+"Deselect" = "Poista valinta";
+"Fill from the Screen" = "Täytä näytöltä";
+"One press reads the chat you’re in." = "Yksi painallus lukee keskustelun, jossa olet.";
+"Add the shortcut." = "Lisää pikakomento.";
+"In Settings, choose it for the Action button or Back Tap." = "Valitse se Asetuksissa toimintopainikkeelle tai kohtaan Napautus takaosaan.";
+"In a chat, press. Then tap a cutling in the keyboard." = "Paina painiketta keskustelussa. Napauta sitten cutlingia näppäimistössä.";
+"The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Kuvakaappaus luetaan tällä iPhonella, eikä sitä tallenneta. Löydetyt tiedot pysyvät näppäimistössä 10 minuuttia.";
+"Add Shortcut" = "Lisää pikakomento";
+"Fill from Screenshot" = "Täytä kuvakaappauksesta";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "Lisää Pikakomennoissa ”Ota kuvakaappaus” ja sitten ”Täytä kuvakaappauksesta”.";
+"Found %@." = "Löydetty: %@.";
+"On" = "Päällä";
+"Off" = "Pois";
+"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "Lukee kuvakaappauksen tällä iPhonella ja täyttää cutlingisi sen löytämillä tiedoilla. Kuvakaappausta ei tallenneta.";
+"Copy Filled Cutling" = "Kopioi täytetty cutling";
+"Card" = "Kortti";
+"Selected Text" = "Valittu teksti";
+"Not Now" = "Ehkä myöhemmin";
 /* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
 "If %@" = "Jos %@";
 "Otherwise If %@" = "Muuten jos %@";

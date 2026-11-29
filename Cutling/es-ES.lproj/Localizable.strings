@@ -819,6 +819,29 @@
 "Fill from a Screenshot of the Window…" = "Rellenar desde una captura de la ventana…";
 "Cutling Settings…" = "Ajustes de Cutling…";
 
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Fill" = "Rellenar";
+"All Text" = "Todo el texto";
+"Select Text" = "Seleccionar texto";
+"Tracking Number" = "Número de seguimiento";
+"QR Code" = "Código QR";
+"Select" = "Seleccionar";
+"Deselect" = "Deseleccionar";
+"Fill from the Screen" = "Rellenar desde la pantalla";
+"One press reads the chat you’re in." = "Una pulsación lee el chat en el que estás.";
+"Add the shortcut." = "Añade el atajo.";
+"In Settings, choose it for the Action button or Back Tap." = "En Ajustes, asígnalo al botón de acción o a Tocar atrás.";
+"In a chat, press. Then tap a cutling in the keyboard." = "En un chat, pulsa el botón. Luego toca un cutling en el teclado.";
+"The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "La captura de pantalla se lee en este iPhone y no se guarda. Lo que se encuentra se queda en el teclado durante 10 minutos.";
+"Add Shortcut" = "Añadir atajo";
+"Fill from Screenshot" = "Rellenar desde captura de pantalla";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "En Atajos, añade «Hacer captura de pantalla» y luego «Rellenar desde captura de pantalla».";
+"Found %@." = "Encontrado: %@.";
+"On" = "Sí";
+"Off" = "No";
+"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "Lee una captura de pantalla en este iPhone y rellena tus cutlings con lo que encuentra. La captura de pantalla no se guarda.";
+"Copy Filled Cutling" = "Copiar cutling rellenado";
+"Card" = "Tarjeta";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "Campos sugeridos";
 "Suggest for Words" = "Sugerir para palabras";

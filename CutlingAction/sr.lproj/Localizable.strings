@@ -84,6 +84,32 @@
 "Offer in the Keyboard for 10 Minutes" = "Понуди на тастатури 10 минута";
 "Fill a Cutling" = "Попуни Катлинг";
 
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Fill" = "Попуни";
+"All Text" = "Сав текст";
+"Select Text" = "Изабери текст";
+"Already Saved" = "Већ сачувано";
+"Tracking Number" = "Број пошиљке";
+"QR Code" = "QR кôд";
+"Select" = "Изабери";
+"Deselect" = "Поништи избор";
+"Fill from the Screen" = "Попуни са екрана";
+"One press reads the chat you’re in." = "Један притисак чита ћаскање у којем си.";
+"Add the shortcut." = "Додај пречицу.";
+"In Settings, choose it for the Action button or Back Tap." = "У Подешавањима је додели дугмету за радњу или додиру позади.";
+"In a chat, press. Then tap a cutling in the keyboard." = "У ћаскању притисни дугме. Затим додирни катлинг на тастатури.";
+"The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Снимак екрана се чита на овом iPhone уређају и не чува се. Оно што се пронађе остаје на тастатури 10 минута.";
+"Add Shortcut" = "Додај пречицу";
+"Fill from Screenshot" = "Попуни са снимка екрана";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "У Пречицама додај „Сними екран“, па „Попуни са снимка екрана“.";
+"Found %@." = "Пронађено: %@.";
+"On" = "Укључено";
+"Off" = "Искључено";
+"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "Чита снимак екрана на овом iPhone уређају и попуњава твоје катлинге оним што пронађе. Снимак екрана се не чува.";
+"Copy Filled Cutling" = "Копирај попуњени катлинг";
+"Card" = "Картица";
+"Selected Text" = "Изабрани текст";
+"Not Now" = "Можда касније";
 /* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
 "If %@" = "Ако %@";
 "Otherwise If %@" = "У супротном, ако %@";

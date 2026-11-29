@@ -37,6 +37,14 @@ struct FillInSuggestionsSettings: View {
                 Text("For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.")
             }
             Section {
+                NavigationLink {
+                    ScreenFillSetup()
+                } label: {
+                    LabeledContent("Fill from the Screen", value: ScreenFill.hasRun && offerShared ? String(localized: "On") : String(localized: "Off"))
+                }
+                .accessibilityIdentifier("screenFillRow")
+            }
+            Section {
                 Toggle("Suggest for Words", isOn: $suggestByWords)
             } footer: {
                 Text("A cutling comes first when you type words it is about. The words stay on this device.")

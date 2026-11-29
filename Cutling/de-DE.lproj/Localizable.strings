@@ -819,6 +819,29 @@
 "Fill from a Screenshot of the Window…" = "Aus einem Bildschirmfoto des Fensters ausfüllen …";
 "Cutling Settings…" = "Cutling-Einstellungen …";
 
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Fill" = "Ausfüllen";
+"All Text" = "Gesamter Text";
+"Select Text" = "Text auswählen";
+"Tracking Number" = "Sendungsnummer";
+"QR Code" = "QR-Code";
+"Select" = "Auswählen";
+"Deselect" = "Auswahl aufheben";
+"Fill from the Screen" = "Vom Bildschirm ausfüllen";
+"One press reads the chat you’re in." = "Ein Druck liest den Chat, in dem du gerade bist.";
+"Add the shortcut." = "Füge den Kurzbefehl hinzu.";
+"In Settings, choose it for the Action button or Back Tap." = "Wähle ihn in den Einstellungen für die Aktionstaste oder „Auf Rückseite tippen“.";
+"In a chat, press. Then tap a cutling in the keyboard." = "Drücke in einem Chat die Taste. Tippe dann in der Tastatur auf ein Cutling.";
+"The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Das Bildschirmfoto wird auf diesem iPhone gelesen und nicht gespeichert. Was gefunden wird, bleibt 10 Minuten lang in der Tastatur.";
+"Add Shortcut" = "Kurzbefehl hinzufügen";
+"Fill from Screenshot" = "Aus Bildschirmfoto ausfüllen";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "Füge in Kurzbefehle „Bildschirmfoto aufnehmen“ und dann „Aus Bildschirmfoto ausfüllen“ hinzu.";
+"Found %@." = "Gefunden: %@.";
+"On" = "Ein";
+"Off" = "Aus";
+"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "Liest ein Bildschirmfoto auf diesem iPhone und füllt deine Cutlings mit dem aus, was es findet. Das Bildschirmfoto wird nicht gespeichert.";
+"Copy Filled Cutling" = "Ausgefülltes Cutling kopieren";
+"Card" = "Karte";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "Vorgeschlagene Eingabefelder";
 "Suggest for Words" = "Für Wörter vorschlagen";

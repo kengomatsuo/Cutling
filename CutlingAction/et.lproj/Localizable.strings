@@ -84,6 +84,32 @@
 "Offer in the Keyboard for 10 Minutes" = "Paku klaviatuuril 10 minutit";
 "Fill a Cutling" = "Täida Cutling";
 
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Fill" = "Täida";
+"All Text" = "Kogu tekst";
+"Select Text" = "Vali tekst";
+"Already Saved" = "Juba salvestatud";
+"Tracking Number" = "Jälgimisnumber";
+"QR Code" = "QR-kood";
+"Select" = "Vali";
+"Deselect" = "Tühista valik";
+"Fill from the Screen" = "Täida ekraanilt";
+"One press reads the chat you’re in." = "Üks vajutus loeb vestlust, milles oled.";
+"Add the shortcut." = "Lisa otsetee.";
+"In Settings, choose it for the Action button or Back Tap." = "Vali see Sätetes toimingunupule või tagaküljele koputamisele.";
+"In a chat, press. Then tap a cutling in the keyboard." = "Vajuta vestluses nuppu. Seejärel puuduta klaviatuuril cutlingit.";
+"The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Ekraanipilti loetakse selles iPhone’is ja seda ei salvestata. Leitu jääb klaviatuuri 10 minutiks.";
+"Add Shortcut" = "Lisa otsetee";
+"Fill from Screenshot" = "Täida ekraanipildilt";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "Lisa rakenduses Shortcuts „Take Screenshot“ ja seejärel „Täida ekraanipildilt“.";
+"Found %@." = "Leitud: %@.";
+"On" = "Sees";
+"Off" = "Väljas";
+"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "Loeb selles iPhone’is ekraanipilti ja täidab sinu cutlingid leitud andmetega. Ekraanipilti ei salvestata.";
+"Copy Filled Cutling" = "Kopeeri täidetud cutling";
+"Card" = "Kaart";
+"Selected Text" = "Valitud tekst";
+"Not Now" = "Mitte praegu";
 /* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
 "If %@" = "Kui %@";
 "Otherwise If %@" = "Muidu, kui %@";

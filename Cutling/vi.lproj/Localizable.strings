@@ -829,6 +829,29 @@
 "Fill from a Screenshot of the Window…" = "Điền từ ảnh chụp cửa sổ…";
 "Cutling Settings…" = "Cài đặt Cutling…";
 
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Fill" = "Điền";
+"All Text" = "Tất cả văn bản";
+"Select Text" = "Chọn văn bản";
+"Tracking Number" = "Mã vận đơn";
+"QR Code" = "Mã QR";
+"Select" = "Chọn";
+"Deselect" = "Bỏ chọn";
+"Fill from the Screen" = "Điền từ màn hình";
+"One press reads the chat you’re in." = "Nhấn một lần để đọc cuộc trò chuyện bạn đang mở.";
+"Add the shortcut." = "Thêm phím tắt.";
+"In Settings, choose it for the Action button or Back Tap." = "Trong Cài đặt, chọn phím tắt này cho nút Tác vụ hoặc Chạm vào mặt sau.";
+"In a chat, press. Then tap a cutling in the keyboard." = "Trong cuộc trò chuyện, nhấn nút. Sau đó chạm vào một cutling trong bàn phím.";
+"The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Ảnh chụp màn hình được đọc trên iPhone này và không được lưu. Những gì tìm thấy sẽ ở lại trong bàn phím trong 10 phút.";
+"Add Shortcut" = "Thêm phím tắt";
+"Fill from Screenshot" = "Điền từ ảnh chụp màn hình";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "Trong Phím tắt, thêm “Chụp ảnh màn hình”, sau đó thêm “Điền từ ảnh chụp màn hình”.";
+"Found %@." = "Đã tìm thấy: %@.";
+"On" = "Bật";
+"Off" = "Tắt";
+"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "Đọc ảnh chụp màn hình trên iPhone này và điền các cutling của bạn bằng những gì tìm thấy. Ảnh chụp màn hình không được lưu.";
+"Copy Filled Cutling" = "Sao chép cutling đã điền";
+"Card" = "Thẻ";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "Chỗ trống được gợi ý";
 "Suggest for Words" = "Gợi ý cho từ";

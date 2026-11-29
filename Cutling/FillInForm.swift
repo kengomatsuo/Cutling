@@ -171,7 +171,7 @@ struct FillInForm: View {
         guard field.options.count < 2, let kind = field.valueKind else { return [:] }
         var out: [String: (symbol: String, order: Int)] = [:]
         #if canImport(UIKit)
-        for entry in FillInShared.read() ?? [] where entry.kind == kind { out[entry.value] = ("square.and.arrow.up", out.count) }
+        for entry in FillInShared.read() ?? [] where entry.kind == kind { out[entry.value] = (entry.picture == true ? "viewfinder" : "square.and.arrow.up", out.count) }
         #endif
         for candidate in offered where candidate.kind == kind && out[candidate.value] == nil {
             out[candidate.value] = (candidate.route == .picture ? "viewfinder" : "text.alignleft", out.count)

@@ -84,6 +84,32 @@
 "Offer in the Keyboard for 10 Minutes" = "Erbjud på tangentbordet i 10 minuter";
 "Fill a Cutling" = "Fyll i en Cutling";
 
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Fill" = "Fyll i";
+"All Text" = "All text";
+"Select Text" = "Markera text";
+"Already Saved" = "Redan sparad";
+"Tracking Number" = "Spårningsnummer";
+"QR Code" = "QR-kod";
+"Select" = "Markera";
+"Deselect" = "Avmarkera";
+"Fill from the Screen" = "Fyll i från skärmen";
+"One press reads the chat you’re in." = "Ett tryck läser chatten du är i.";
+"Add the shortcut." = "Lägg till genvägen.";
+"In Settings, choose it for the Action button or Back Tap." = "Välj den i Inställningar för åtgärdsknappen eller Baksidestryck.";
+"In a chat, press. Then tap a cutling in the keyboard." = "Tryck på knappen i en chatt. Tryck sedan på en cutling i tangentbordet.";
+"The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Skärmavbilden läses på den här iPhonen och sparas inte. Det som hittas finns kvar i tangentbordet i 10 minuter.";
+"Add Shortcut" = "Lägg till genväg";
+"Fill from Screenshot" = "Fyll i från skärmavbild";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "Lägg till ”Ta skärmavbild” och sedan ”Fyll i från skärmavbild” i Genvägar.";
+"Found %@." = "Hittat: %@.";
+"On" = "På";
+"Off" = "Av";
+"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "Läser en skärmavbild på den här iPhonen och fyller i dina cutlings med det den hittar. Skärmavbilden sparas inte.";
+"Copy Filled Cutling" = "Kopiera ifylld cutling";
+"Card" = "Kort";
+"Selected Text" = "Markerad text";
+"Not Now" = "Inte nu";
 /* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
 "If %@" = "Om %@";
 "Otherwise If %@" = "Annars om %@";

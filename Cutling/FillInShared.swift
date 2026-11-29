@@ -17,6 +17,9 @@ struct FillInSharedValues: Codable, Equatable {
     struct Entry: Codable, Equatable {
         var kind: FillInValueKind
         var value: String
+        /// Read from a screenshot by Fill from Screenshot: marked with a viewfinder, and a sure one fills its blank on iPhone
+        /// (drawn filled; the person's tap types it). nil in a file an earlier build wrote.
+        var picture: Bool? = nil
     }
     var expires: Date
     var entries: [Entry]

@@ -66,6 +66,20 @@ struct FillSession: Codable, Equatable {
         index = current.flatMap { key in fields.firstIndex { $0.key == key } } ?? min(index, max(fields.count - 1, 0))
     }
 
+    /// Every blank's value as the finished text types it: what was given, else the blank's default.
+    var finishedValues: [String: String] {
+        var out = values
+        for field in fields where out[field.key] == nil { out[field.key] = field.options.first ?? "" }
+        return out
+    }
+
+    /// The values the person gave, to offer next time: never a suggestion (a clock date, a found or shared value) and
+    /// never a Shortcut result's latest value.
+    var rememberedValues: [String: String] {
+        let skip = (suggested ?? []).union(auto ?? [])
+        return finishedValues.filter { !$0.value.isEmpty && !skip.contains($0.key) }
+    }
+
     static func load() -> FillSession? {
         guard let data = defaults?.data(forKey: storeKey),
               let session = try? JSONDecoder().decode(FillSession.self, from: data),
@@ -238,12 +252,13 @@ enum FillInValues {
         let kind = field.valueKind
         let fromCopied = looked.filter { $0.kind == kind }.map(\.value)
         let fromShared = shared.filter { $0.kind == kind }.map(\.value)
+        let fromScreen = Set(shared.filter { $0.kind == kind && $0.picture == true }.map(\.value))
         var texts: [String] = []
         for text in [current].compactMap({ $0 }) + fromCopied + fromShared + clock.map(\.value) + field.options + FillInMemory.recent(for: field) where !texts.contains(text) {
             texts.append(text)
         }
         return texts.prefix(room).map { text in
-            let mark = fromCopied.contains(text) ? "doc.on.clipboard" : fromShared.contains(text) ? "square.and.arrow.up" : clock.contains { $0.value == text } ? "calendar" : nil
+            let mark = fromCopied.contains(text) ? "doc.on.clipboard" : fromScreen.contains(text) ? "viewfinder" : fromShared.contains(text) ? "square.and.arrow.up" : clock.contains { $0.value == text } ? "calendar" : nil
             return FillInValueChoice(text: text, chosen: text == current, mark: mark)
         }
     }

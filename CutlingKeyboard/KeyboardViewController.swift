@@ -763,6 +763,18 @@ class KeyboardViewController: UIInputViewController {
         keyboardState.lookedValues = []
         keyboardState.look = .hidden
         keyboardState.sharedValues = FillInShared.read() ?? []
+        // Values one press read from the screen fill their blanks when each has one sure value (iphone-context IC5): drawn filled,
+        // typed only by the green key. An iPad screenshot can hold two apps, so there they are only offered.
+        let fromScreen = keyboardState.sharedValues.filter { $0.picture == true }.map { FillInCandidate(kind: $0.kind, value: $0.value, quote: "", route: .picture) }
+        if !fromScreen.isEmpty, UIDevice.current.userInterfaceIdiom == .phone, var current = keyboardState.fill, current.cutlingID == session.cutlingID {
+            var suggested = current.suggested ?? []
+            for (key, value) in FillInFinder.fill(current.fields, with: fromScreen, pictures: true) where (current.values[key] ?? "").isEmpty {
+                current.values[key] = value
+                suggested.insert(key)
+            }
+            current.suggested = suggested
+            show(current)
+        }
         let hasStrings = UIPasteboard.general.hasStrings
         #if DEBUG
         Logger(subsystem: "com.matsuokengo.Cutling.fillin", category: "look").notice("begin: fullAccess=\(self.hasFullAccess) blanksWithKind=\(session.fields.contains { $0.valueKind != nil }) hasStrings=\(hasStrings)")

@@ -84,6 +84,32 @@
 "Offer in the Keyboard for 10 Minutes" = "Siūlyti klaviatūroje 10 minučių";
 "Fill a Cutling" = "Užpildyti „Cutling“";
 
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Fill" = "Užpildyti";
+"All Text" = "Visas tekstas";
+"Select Text" = "Pasirinkti tekstą";
+"Already Saved" = "Jau išsaugota";
+"Tracking Number" = "Siuntos numeris";
+"QR Code" = "QR kodas";
+"Select" = "Pasirinkti";
+"Deselect" = "Atšaukti pasirinkimą";
+"Fill from the Screen" = "Užpildyti iš ekrano";
+"One press reads the chat you’re in." = "Vienas paspaudimas nuskaito pokalbį, kuriame esi.";
+"Add the shortcut." = "Pridėk komandą.";
+"In Settings, choose it for the Action button or Back Tap." = "Nustatymuose priskirk ją veiksmo mygtukui arba bakstelėjimui galinėje dalyje.";
+"In a chat, press. Then tap a cutling in the keyboard." = "Pokalbyje paspausk mygtuką. Tada klaviatūroje bakstelėk cutlingą.";
+"The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Ekrano kopija nuskaitoma šiame iPhone ir neišsaugoma. Kas rasta, klaviatūroje lieka 10 minučių.";
+"Add Shortcut" = "Pridėti komandą";
+"Fill from Screenshot" = "Užpildyti iš ekrano kopijos";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "Programoje „Komandos“ pridėk „Daryti ekrano kopiją“, tada „Užpildyti iš ekrano kopijos“.";
+"Found %@." = "Rasta: %@.";
+"On" = "Įjungta";
+"Off" = "Išjungta";
+"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "Nuskaito ekrano kopiją šiame iPhone ir užpildo tavo cutlingus tuo, ką randa. Ekrano kopija neišsaugoma.";
+"Copy Filled Cutling" = "Kopijuoti užpildytą cutlingą";
+"Card" = "Kortelė";
+"Selected Text" = "Pažymėtas tekstas";
+"Not Now" = "Ne dabar";
 /* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
 "If %@" = "Jei %@";
 "Otherwise If %@" = "Kitu atveju, jei %@";

@@ -1,0 +1,528 @@
+//
+//  PictureReader.swift
+//  Cutling
+//
+//  A picture in, what it holds out: whether it is a screenshot, a document, a card, a code or a photo; each value
+//  (address, phone, email, link, order and tracking number, amount, date, a code's payload) with the box where it was
+//  read; the chat's name from the band under the status bar; all its words; and which of Image, Text or Fill the share
+//  sheet opens on. Read on the device with Vision, the finder's rules and Apple's data detectors. Pure: nothing stored,
+//  nothing sent. One function holds the rule and every screen calls it.
+//  Full account: docs/plans/iphone-context/README.md (IC1)
+//
+//  Copyright (c) 2026 Kenneth Johannes Fang. All rights reserved.
+//
+
+import CoreGraphics
+import Foundation
+import ImageIO
+import Vision
+
+/// What a value read from a picture is, as a row and as the text cutling it becomes.
+nonisolated enum PictureValueKind: String, Sendable, CaseIterable {
+    case selectedText, address, phone, email, link, name, order, tracking, amount, date, code, allText
+
+    var title: String {
+        switch self {
+        case .selectedText: String(localized: "Selected Text")
+        case .address: String(localized: "Address")
+        case .phone: String(localized: "Phone Number")
+        case .email: String(localized: "Email")
+        case .link: String(localized: "URL")
+        case .name: String(localized: "Name")
+        case .order: String(localized: "Order Number")
+        case .tracking: String(localized: "Tracking Number")
+        case .amount: String(localized: "Amount")
+        case .date: String(localized: "Date")
+        case .code: String(localized: "QR Code")
+        case .allText: String(localized: "All Text")
+        }
+    }
+
+    var icon: String {
+        switch self {
+        case .selectedText: "character.textbox"
+        case .address: "mappin.and.ellipse"
+        case .phone: "phone.fill"
+        case .email: "envelope.fill"
+        case .link: "link"
+        case .name: "person.fill"
+        case .order: "number"
+        case .tracking: "shippingbox.fill"
+        case .amount: "banknote.fill"
+        case .date: "calendar"
+        case .code: "qrcode"
+        case .allText: "text.alignleft"
+        }
+    }
+
+    /// The kinds the keyboard already suggests by field: the first of these found is the one ticked.
+    static let byField: [PictureValueKind] = [.address, .phone, .email, .link, .name]
+}
+
+nonisolated struct PictureValue: Identifiable, Equatable, Sendable {
+    var id = UUID()
+    var kind: PictureValueKind
+    var value: String
+    /// Where it was read, in the picture's unit square with the origin at the top left; empty when it has no place (All Text).
+    var boxes: [CGRect] = []
+    /// Read in a script the person's languages do not include, or at half confidence: listed, never ticked.
+    var unsure = false
+}
+
+nonisolated struct PictureReading: Sendable {
+    enum Kind: String, Sendable { case screenshot, document, card, code, photo }
+    enum Segment: String, Sendable { case image, text, fill }
+
+    var kind: Kind = .photo
+    var values: [PictureValue] = []
+    /// Every line read, top to bottom, the status bar left out.
+    var allText = ""
+    var lineCount = 0
+    /// The share of the picture the words cover.
+    var textArea: CGFloat = 0
+    /// The share of the picture the largest code covers.
+    var codeArea: CGFloat = 0
+    /// The person or group the chat is with, read from the band under the status bar; nil for a phone number, two names, a
+    /// name read at half confidence or in a script the person's languages do not include.
+    var chatName: (first: String, full: String)?
+    /// Most of the words are in a script the person reads.
+    var readable = false
+    /// Where a card's edges are, when it is a card.
+    var cardBox: CGRect?
+    var size: CGSize = .zero
+
+    /// The values as the fill-in finder's candidates: read from a picture, so offered and filled only where a picture may fill.
+    var candidates: [FillInCandidate] {
+        var out: [FillInCandidate] = []
+        if let name = chatName {
+            out.append(FillInCandidate(kind: .name, value: name.full, quote: "", route: .picture))
+            if name.first != name.full { out.append(FillInCandidate(kind: .name, value: name.first, quote: "", route: .picture)) }
+        }
+        for value in values where !value.unsure || [.phone, .email, .order].contains(value.kind) {
+            let kind: FillInValueKind? = switch value.kind {
+            case .address: .address
+            case .phone: .phone
+            case .email: .email
+            case .order: .order
+            case .amount: .amount
+            case .date: .date
+            default: nil
+            }
+            guard let kind, !out.contains(where: { $0.kind == kind && $0.value == value.value }) else { continue }
+            out.append(FillInCandidate(kind: kind, value: value.value, quote: "", rank: 0, route: .picture, date: value.kind == .date ? date[value.value] : nil))
+        }
+        return out
+    }
+
+    /// The day each date value means, by its written form.
+    var date: [String: Date] = [:]
+
+    /// Something to offer under Text: a value, or words in a script the reader reads.
+    var hasText: Bool { !values.isEmpty || (readable && !allText.isEmpty) }
+
+    /// Where the sheet opens (spec.json `rule`, lines 2 to 6; line 1, several pictures, is the sheet's own list).
+    /// `fillFits` says whether the values fill a cutling with blanks, which only the sheet knows.
+    func opening(fillFits: Bool) -> Segment {
+        let codeLines = lineCount
+        if codeArea >= PictureReader.codeArea && codeLines < PictureReader.codeOtherLines { return .image }
+        if kind == .screenshot, chatName != nil, fillFits { return .fill }
+        let wordy = [.screenshot, .document, .card].contains(kind) || textArea >= PictureReader.textAreaShare
+        // Words in a script the reader cannot read: the picture is kept; Text still offers the numbers it read.
+        guard readable else { return .image }
+        if values.contains(where: { $0.kind != .code && !$0.unsure }), wordy { return .text }
+        if [.screenshot, .document].contains(kind), lineCount >= PictureReader.proseLines, readable { return .text }
+        return .image
+    }
+
+    /// The values ticked when Text opens: the first of a kind the keyboard suggests by field, else the first other value;
+    /// a card's phone, email and address; All Text alone for prose; nothing already saved.
+    func ticked(saved: (String) -> Bool) -> Set<UUID> {
+        let open = values.filter { !$0.unsure && !saved($0.value) && $0.kind != .allText }
+        if kind == .card {
+            let contact = open.filter { [.phone, .email, .address].contains($0.kind) }
+            if !contact.isEmpty { return Set(contact.map(\.id)) }
+        }
+        if let first = open.first(where: { PictureValueKind.byField.contains($0.kind) }) ?? open.first(where: { $0.kind != .code }) ?? open.first {
+            return [first.id]
+        }
+        if readable, let all = values.first(where: { $0.kind == .allText }), !saved(all.value) { return [all.id] }
+        return []
+    }
+}
+
+nonisolated enum PictureReader {
+    // spec.json rule.thresholds
+    static let codeArea: CGFloat = 0.2
+    static let codeOtherLines = 3
+    static let classifier: Float = 0.5
+    static let textAreaShare: CGFloat = 0.15
+    static let proseLines = 4
+    static let cardValues = 2
+    static let nameConfidence: Float = 0.5
+    /// All Text longer than this has no row.
+    static let allTextLimit = 10_000
+    /// The picture is read at this size on its long side: a 12-megapixel photo decoded whole is 48 MB, over an extension's memory.
+    static let longSide: CGFloat = 2_000
+
+    /// A picture's bytes as a CGImage no longer than `longSide` on its long side, its orientation applied.
+    static func image(from data: Data) -> CGImage? {
+        guard let source = CGImageSourceCreateWithData(data as CFData, nil) else { return nil }
+        let options: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceThumbnailMaxPixelSize: longSide,
+            kCGImageSourceShouldCacheImmediately: true,
+        ]
+        return CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary)
+    }
+
+    /// Reads `data`. `own` holds the person's saved cutlings' texts, which are never values (their keyboard may be in a screenshot).
+    static func read(_ data: Data, own: Set<String> = [], preferred: [String] = Locale.preferredLanguages) async -> PictureReading {
+        guard let image = image(from: data) else { return PictureReading() }
+        return await read(image, own: own, preferred: preferred)
+    }
+
+    static func read(_ image: CGImage, own: Set<String> = [], preferred: [String] = Locale.preferredLanguages) async -> PictureReading {
+        let width = CGFloat(image.width), height = CGFloat(image.height)
+        var reading = PictureReading()
+        reading.size = CGSize(width: width, height: height)
+
+        // One handler, four requests, on a background queue: Vision's perform is synchronous.
+        let found: Found = await withCheckedContinuation { continuation in
+            DispatchQueue.global(qos: .userInitiated).async {
+                continuation.resume(returning: runVision(image, preferred: preferred))
+            }
+        }
+
+        // What kind of picture.
+        let labels = found.labels
+        func score(_ id: String) -> Float { labels[id] ?? 0 }
+        var screenshot = score("screenshot")
+        let document = max(score("document"), score("receipt"), score("ticket"))
+        reading.codeArea = found.codes.map { $0.box.width * $0.box.height }.max() ?? 0
+
+        // The status bar: lines in the top 6 percent of a tall picture (the clock, the carrier). Never a value.
+        let tall = height / max(width, 1) > 1.6
+        let barBottom: CGFloat = tall ? 0.062 : 0
+        let lines = found.lines.filter { !(tall && $0.box.maxY <= barBottom + 0.01 && looksLikeBar($0.text)) }
+        reading.lineCount = lines.count
+        reading.textArea = lines.reduce(0) { $0 + $1.box.width * $1.box.height }
+
+        // Which scripts the person reads; a line in another script, or read at half confidence, is unsure.
+        let scripts = personScripts(preferred)
+        func sure(_ line: Line) -> Bool { line.confidence > nameConfidence && script(of: line.text).map { scripts.contains($0) } ?? true }
+        // Readable: most letters are in a script the person reads, read above half confidence. Lines without letters (a phone
+        // number, a chevron) say nothing either way.
+        let letters = lines.map { line in (line, line.text.unicodeScalars.filter(\.properties.isAlphabetic).count) }.filter { $0.1 > 0 }
+        let sureLetters = letters.filter { sure($0.0) }.reduce(0) { $0 + $1.1 }
+        let allLetters = letters.reduce(0) { $0 + $1.1 }
+        reading.readable = allLetters > 0 && Double(sureLetters) >= Double(allLetters) * 0.6
+        // A clock in the status bar band of a phone-shaped picture is a screenshot whatever the classifier says.
+        let clock = tall && found.lines.contains { $0.box.maxY <= barBottom + 0.01 && looksLikeBar($0.text) && $0.text.contains(where: { $0 == ":" || $0 == "." }) }
+        if clock { screenshot = max(screenshot, 0.9) }
+
+        // Values, on the joined text, then placed on the lines they came from.
+        let joined = lines.map(\.text).joined(separator: "\n")
+        reading.allText = joined
+        var offsets: [Int] = []
+        var at = 0
+        for line in lines { offsets.append(at); at += (line.text as NSString).length + 1 }
+        func boxes(for value: String) -> ([CGRect], Bool) {
+            // Each line holding a part of the value: an address runs over two or three lines.
+            let words = value.split(whereSeparator: { $0.isWhitespace || $0 == "," }).map(String.init).filter { $0.count > 1 }
+            var out: [CGRect] = []
+            var allSure = true
+            for line in lines {
+                if let range = line.text.range(of: value) {
+                    out.append(line.boxFor(range) ?? line.box); allSure = allSure && sure(line); return (out, allSure)
+                }
+                let hits = words.filter { line.text.contains($0) }
+                if !words.isEmpty, hits.count * 2 >= min(words.count, line.text.split(separator: " ").count), hits.count >= min(2, words.count) {
+                    out.append(line.box); allSure = allSure && sure(line)
+                }
+            }
+            return (out, allSure)
+        }
+
+        var values: [PictureValue] = []
+        func add(_ kind: PictureValueKind, _ value: String, boxes given: [CGRect]? = nil, unsure: Bool? = nil) {
+            let value = value.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !value.isEmpty, !own.contains(FillInFinder.normal(value)),
+                  !values.contains(where: { $0.kind == kind && FillInFinder.normal($0.value) == FillInFinder.normal(value) }) else { return }
+            let placed = given.map { ($0, true) } ?? boxes(for: value)
+            var unsureValue = unsure ?? !placed.1
+            // Phone numbers, emails, links and Latin order numbers read right in every script tried.
+            if [.phone, .email, .link, .code].contains(kind) || (kind == .order && value.allSatisfy(\.isASCII)) { unsureValue = false }
+            values.append(PictureValue(kind: kind, value: value, boxes: placed.0, unsure: unsureValue))
+        }
+
+        // Codes first: what they hold is read without any language.
+        for code in found.codes {
+            let isLink = URL(string: code.payload).map { ["http", "https"].contains($0.scheme?.lowercased() ?? "") } ?? false
+            add(isLink ? .link : .code, code.payload, boxes: [code.box], unsure: false)
+        }
+
+        let candidates = await FillInFinder.find(in: joined, route: .picture, own: own)
+        for candidate in candidates {
+            switch candidate.kind {
+            case .order: add(candidate.rank == 0 ? .order : .tracking, candidate.value)
+            case .phone: add(.phone, candidate.value)
+            case .email: add(.email, candidate.value)
+            case .address: add(.address, candidate.value)
+            case .amount: add(.amount, candidate.value)
+            case .date:
+                guard let day = candidate.date else { continue }
+                // The day is written in the person's locale; its box is the line a detector reads the same day in.
+                let calendar = Calendar.current
+                let line = lines.first { line in
+                    dates(in: line.text).contains { calendar.isDate($0.date, inSameDayAs: day) && !$0.timeOnly }
+                }
+                // "Open until 9 PM" is a time, not a day to keep.
+                if line == nil, lines.contains(where: { line in dates(in: line.text).contains { calendar.isDate($0.date, inSameDayAs: day) } }) { continue }
+                add(.date, candidate.value, boxes: line.map { [$0.box] } ?? [], unsure: line.map { !sure($0) } ?? true)
+                reading.date[candidate.value] = day
+            default: break
+            }
+        }
+        // A row labelled as an address ("Address", "Alamat", "住所") holds one on the next line, even where a detector misreads it.
+        for (i, line) in lines.enumerated() where i + 1 < lines.count && addressLabels.contains(line.text.lowercased().trimmingCharacters(in: .punctuationCharacters.union(.whitespaces))) {
+            let next = lines[i + 1]
+            if next.text.contains(where: \.isNumber), next.text.count >= 8, !values.contains(where: { $0.kind == .address }) {
+                add(.address, next.text, boxes: [next.box], unsure: !sure(next))
+            }
+        }
+        for link in links(in: joined) where !values.contains(where: { $0.kind == .email && link.contains($0.value) }) {
+            add(.link, link)
+        }
+
+        // The chat's name: the largest words in the band under the status bar, by position.
+        if tall, screenshot >= classifier, looksLikeChat(lines) {
+            let band = lines.filter { $0.box.minY >= barBottom - 0.005 && $0.box.maxY <= 0.16 && !looksLikeBar($0.text) }
+            if let biggest = band.max(by: { $0.box.height < $1.box.height }) {
+                let text = biggest.text.trimmingCharacters(in: .whitespaces)
+                let digits = text.filter(\.isNumber).count
+                if digits >= 7, text.allSatisfy({ $0.isNumber || " +-().".contains($0) }) {
+                    add(.phone, text, boxes: [biggest.box], unsure: false)
+                } else if sure(biggest), !text.contains("&"), !text.contains("、"), !text.contains("+"),
+                          let name = FillInFinder.chatName(text) {
+                    reading.chatName = name
+                    values.insert(PictureValue(kind: .name, value: name.full, boxes: [biggest.box]), at: 0)
+                }
+            }
+        }
+
+        // A card: its edges found, and two or more contact values on it.
+        let contact = values.filter { [.phone, .email, .address].contains($0.kind) }.count
+        if let card = found.document, contact >= cardValues, screenshot < classifier {
+            reading.kind = .card
+            reading.cardBox = card
+            // The name on a card is its first, largest line.
+            if let first = lines.filter({ card.contains(CGPoint(x: $0.box.midX, y: $0.box.midY)) }).max(by: { $0.box.height < $1.box.height }),
+               sure(first), let name = FillInFinder.recipientName(first.text), !first.text.contains(where: \.isNumber) {
+                values.append(PictureValue(kind: .name, value: name.full, boxes: [first.box]))
+            }
+        } else if reading.codeArea >= codeArea && lines.count < codeOtherLines {
+            reading.kind = .code
+        } else if screenshot >= classifier && screenshot >= document {
+            reading.kind = .screenshot
+        } else if document >= classifier || score("credit_card") >= classifier {
+            reading.kind = .document
+        } else {
+            reading.kind = .photo
+        }
+
+        // Top to bottom, as the picture reads.
+        values.sort { ($0.boxes.first?.minY ?? 2) < ($1.boxes.first?.minY ?? 2) }
+        if reading.readable, !joined.isEmpty, (joined as NSString).length <= allTextLimit, lines.count >= 2 {
+            values.append(PictureValue(kind: .allText, value: joined))
+        }
+        reading.values = values
+        return reading
+    }
+
+    // MARK: Vision
+
+    struct Line: Sendable {
+        var text: String
+        var confidence: Float
+        /// Unit square, origin top left.
+        var box: CGRect
+        /// The boxes of each character range, measured while the observation was alive: [(utf16 start, utf16 end, box)].
+        var pieces: [Piece]
+
+        struct Piece: Sendable { var start: Int; var end: Int; var box: CGRect }
+
+        func boxFor(_ range: Range<String.Index>) -> CGRect? {
+            let ns = NSRange(range, in: text)
+            let hits = pieces.filter { $0.start < ns.location + ns.length && $0.end > ns.location }
+            guard let first = hits.first else { return nil }
+            return hits.dropFirst().reduce(first.box) { $0.union($1.box) }
+        }
+    }
+
+    struct Found: Sendable {
+        var labels: [String: Float] = [:]
+        struct Code: Sendable { var payload: String; var box: CGRect }
+        var codes: [Code] = []
+        var lines: [Line] = []
+        var document: CGRect?
+    }
+
+    /// Vision's rectangles have the origin at the bottom left; the sheet draws from the top left.
+    private static func flip(_ rect: CGRect) -> CGRect {
+        CGRect(x: rect.minX, y: 1 - rect.maxY, width: rect.width, height: rect.height)
+    }
+
+    private static func runVision(_ image: CGImage, preferred: [String]) -> Found {
+        var found = Found()
+        let classify = VNClassifyImageRequest()
+        let codes = VNDetectBarcodesRequest()
+        let text = VNRecognizeTextRequest()
+        text.recognitionLevel = .accurate
+        text.usesLanguageCorrection = true
+        if let supported = try? text.supportedRecognitionLanguages() {
+            text.recognitionLanguages = FillInFinder.readingLanguages(supported: supported, preferred: preferred)
+        }
+        text.automaticallyDetectsLanguage = true
+        let edges = VNDetectDocumentSegmentationRequest()
+        let handler = VNImageRequestHandler(cgImage: image, options: [:])
+        try? handler.perform([classify, codes, text, edges])
+
+        for observation in classify.results ?? [] where observation.confidence >= 0.05 {
+            found.labels[observation.identifier] = observation.confidence
+        }
+        for code in codes.results ?? [] {
+            guard let payload = code.payloadStringValue, !payload.isEmpty,
+                  !found.codes.contains(where: { $0.payload == payload }) else { continue }
+            found.codes.append(Found.Code(payload: payload, box: flip(code.boundingBox)))
+        }
+        for observation in text.results ?? [] {
+            guard let top = observation.topCandidates(1).first else { continue }
+            let string = top.string
+            var pieces: [Line.Piece] = []
+            // A box per word, so a value inside a longer line is boxed alone.
+            string.enumerateSubstrings(in: string.startIndex..<string.endIndex, options: .byWords) { _, range, _, _ in
+                if let box = try? top.boundingBox(for: range)?.boundingBox {
+                    let ns = NSRange(range, in: string)
+                    pieces.append(Line.Piece(start: ns.location, end: ns.location + ns.length, box: flip(box)))
+                }
+            }
+            found.lines.append(Line(text: string, confidence: top.confidence, box: flip(observation.boundingBox), pieces: pieces))
+        }
+        // Top to bottom, then left to right within a row.
+        found.lines.sort { abs($0.box.midY - $1.box.midY) < min($0.box.height, $1.box.height) / 2 ? $0.box.minX < $1.box.minX : $0.box.minY < $1.box.minY }
+        if let doc = edges.results?.first, doc.confidence >= 0.5 {
+            let box = flip(doc.boundingBox)
+            if box.width * box.height >= 0.1 && box.width * box.height <= 0.95 { found.document = box }
+        }
+        return found
+    }
+
+    // MARK: Words
+
+    private static let addressLabels: Set<String> = ["address", "ship to", "deliver to", "shipping address", "alamat", "alamat pengiriman",
+        "住所", "お届け先", "adresse", "dirección", "direccion", "endereço", "indirizzo", "adres", "地址", "주소", "адрес", "địa chỉ"]
+
+    /// The words a chat shows under its name (a status, a handle) or in its empty message field, in the languages written so
+    /// far: a screenshot without any of them is an app's page, and its header is a page's title, not a person.
+    private static let statusWords = ["online", "last seen", "active", "typing", "tap here", "en línea", "últ. vez", "en ligne", "vu à",
+        "zuletzt", "terakhir", "daring", "sedang mengetik", "オンライン", "最終", "入力中", "在线", "線上", "온라인", "çevrimiçi", "в сети",
+        "был", "была", "ostatnio", "visto", "attivo", "actif", "aktiv", "trực tuyến", "ออนไลน์"]
+    private static let composerWords = ["message", "imessage", "text message", "mensaje", "mensagem", "pesan", "nachricht", "メッセージ",
+        "메시지", "消息", "訊息", "messaggio", "bericht", "wiadomo", "сообщение", "mesaj", "tin nhắn", "ข้อความ", "send a message", "reply"]
+
+    /// A chat: a status or handle under the name in the header band, or a message field's placeholder near the bottom.
+    static func looksLikeChat(_ lines: [Line]) -> Bool {
+        let band = lines.filter { $0.box.maxY <= 0.17 }
+        let status = band.contains { line in
+            let t = line.text.lowercased()
+            return statusWords.contains(where: t.contains) || t.hasPrefix("@")
+                || t.range(of: #"^[a-z0-9][a-z0-9._]{2,29}$"#, options: .regularExpression) != nil && (t.contains(".") || t.contains("_"))
+        }
+        let composer = lines.contains { line in
+            guard line.box.minY >= 0.55 else { return false }
+            let t = line.text.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: " .…"))
+            return composerWords.contains { t == $0 || t.hasPrefix($0) } && t.count <= 24
+        }
+        return status || composer
+    }
+
+    /// A status bar's own words: a clock, a carrier's signal, a battery percentage.
+    static func looksLikeBar(_ text: String) -> Bool {
+        let t = text.trimmingCharacters(in: .whitespaces)
+        if t.range(of: #"^\d{1,2}[:.]\d{2}(\s?(AM|PM|am|pm))?$"#, options: .regularExpression) != nil { return true }
+        if t.range(of: #"^\d{1,3}\s?%$"#, options: .regularExpression) != nil { return true }
+        return t.count <= 4 && ["LTE", "5G", "4G", "3G", "SOS", "5GE", "5G+", "5GUC"].contains(t.uppercased())
+    }
+
+    private static func links(in text: String) -> [String] {
+        guard let detector = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.link.rawValue) else { return [] }
+        let ns = text as NSString
+        return detector.matches(in: text, range: NSRange(location: 0, length: ns.length)).compactMap { match in
+            guard let url = match.url, let scheme = url.scheme?.lowercased(), ["http", "https"].contains(scheme) else { return nil }
+            return ns.substring(with: match.range)
+        }
+    }
+
+    /// Each date a detector reads in a line, and whether its words are a time alone ("9 PM", "21.00").
+    private static func dates(in text: String) -> [(date: Date, timeOnly: Bool)] {
+        guard let detector = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.date.rawValue) else { return [] }
+        let ns = text as NSString
+        return detector.matches(in: text, range: NSRange(location: 0, length: ns.length)).compactMap { match in
+            guard let date = match.date else { return nil }
+            let words = ns.substring(with: match.range).trimmingCharacters(in: .whitespaces)
+            let timeOnly = words.range(of: #"^(until |at |by )?\d{1,2}([:.]\d{2})?\s?(AM|PM|am|pm|a\.m\.|p\.m\.)?$"#, options: .regularExpression) != nil
+            return (date, timeOnly)
+        }
+    }
+
+    // MARK: Scripts
+
+    /// The ISO 15924 scripts of the person's languages, plus Latin, which every language's numbers, links and names share.
+    static func personScripts(_ preferred: [String]) -> Set<String> {
+        var out: Set<String> = ["Latn"]
+        for id in preferred {
+            let full = Locale.Language(identifier: id).maximalIdentifier
+            for part in full.split(separator: "-") where part.count == 4 && part.first!.isUppercase { out.insert(String(part)) }
+        }
+        // Japanese reads its own kana and the Han characters; Chinese and Korean likewise.
+        if out.contains("Jpan") { out.formUnion(["Hira", "Kana", "Hani"]) }
+        if out.contains("Hans") || out.contains("Hant") { out.insert("Hani") }
+        if out.contains("Kore") { out.formUnion(["Hang", "Hani"]) }
+        return out
+    }
+
+    /// The script most of a line's letters are in; nil when it has no letters.
+    static func script(of text: String) -> String? {
+        var counts: [String: Int] = [:]
+        for scalar in text.unicodeScalars where scalar.properties.isAlphabetic {
+            counts[scriptCode(scalar.value), default: 0] += 1
+        }
+        return counts.max { $0.value < $1.value }?.key
+    }
+
+    private static func scriptCode(_ v: UInt32) -> String {
+        switch v {
+        case 0x0000...0x024F, 0x1E00...0x1EFF: "Latn"
+        case 0x0370...0x03FF, 0x1F00...0x1FFF: "Grek"
+        case 0x0400...0x052F: "Cyrl"
+        case 0x0590...0x05FF: "Hebr"
+        case 0x0600...0x06FF, 0x0750...0x077F, 0xFB50...0xFDFF, 0xFE70...0xFEFF: "Arab"
+        case 0x0900...0x097F: "Deva"
+        case 0x0980...0x09FF: "Beng"
+        case 0x0A00...0x0A7F: "Guru"
+        case 0x0A80...0x0AFF: "Gujr"
+        case 0x0B00...0x0B7F: "Orya"
+        case 0x0B80...0x0BFF: "Taml"
+        case 0x0C00...0x0C7F: "Telu"
+        case 0x0C80...0x0CFF: "Knda"
+        case 0x0D00...0x0D7F: "Mlym"
+        case 0x0E00...0x0E7F: "Thai"
+        case 0x1100...0x11FF, 0xAC00...0xD7AF, 0x3130...0x318F: "Hang"
+        case 0x3040...0x309F: "Hira"
+        case 0x30A0...0x30FF: "Kana"
+        case 0x4E00...0x9FFF, 0x3400...0x4DBF: "Hani"
+        default: "Zyyy"
+        }
+    }
+}

@@ -84,6 +84,32 @@
 "Offer in the Keyboard for 10 Minutes" = "عرضها في لوحة المفاتيح لمدة 10 دقائق";
 "Fill a Cutling" = "تعبئة كاتلينج";
 
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Fill" = "تعبئة";
+"All Text" = "النص كاملًا";
+"Select Text" = "تحديد النص";
+"Already Saved" = "محفوظ مسبقًا";
+"Tracking Number" = "رقم التتبع";
+"QR Code" = "رمز QR";
+"Select" = "تحديد";
+"Deselect" = "إلغاء التحديد";
+"Fill from the Screen" = "التعبئة من الشاشة";
+"One press reads the chat you’re in." = "ضغطة واحدة تقرأ الدردشة المفتوحة.";
+"Add the shortcut." = "أضف الاختصار.";
+"In Settings, choose it for the Action button or Back Tap." = "في الإعدادات، اختره لزر الإجراءات أو للنقر على الظهر.";
+"In a chat, press. Then tap a cutling in the keyboard." = "في الدردشة، اضغط الزر. ثم اضغط على كاتلينج في لوحة المفاتيح.";
+"The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "تُقرأ لقطة الشاشة على هذا الـ iPhone ولا تُحفظ. يبقى ما يُعثر عليه في لوحة المفاتيح لمدة 10 دقائق.";
+"Add Shortcut" = "إضافة اختصار";
+"Fill from Screenshot" = "التعبئة من لقطة الشاشة";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "في الاختصارات، أضف «التقاط لقطة شاشة» ثم «التعبئة من لقطة الشاشة».";
+"Found %@." = "ما وُجد: %@.";
+"On" = "تشغيل";
+"Off" = "إيقاف";
+"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "يقرأ لقطة شاشة على هذا الـ iPhone ويعبئ الكاتلينج الخاصة بك بما يجده. لا تُحفظ لقطة الشاشة.";
+"Copy Filled Cutling" = "نسخ الكاتلينج المعبأ";
+"Card" = "بطاقة";
+"Selected Text" = "النص المحدد";
+"Not Now" = "ليس الآن";
 /* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
 "If %@" = "إذا %@";
 "Otherwise If %@" = "وإلا إذا %@";

@@ -819,6 +819,29 @@
 "Fill from a Screenshot of the Window…" = "Vypĺňanie zo snímky okna…";
 "Cutling Settings…" = "Nastavenia Cutlingu…";
 
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Fill" = "Vyplniť";
+"All Text" = "Celý text";
+"Select Text" = "Vybrať text";
+"Tracking Number" = "Číslo zásielky";
+"QR Code" = "QR kód";
+"Select" = "Vybrať";
+"Deselect" = "Zrušiť výber";
+"Fill from the Screen" = "Vyplniť z obrazovky";
+"One press reads the chat you’re in." = "Jedno stlačenie prečíta chat, v ktorom si.";
+"Add the shortcut." = "Pridaj skratku.";
+"In Settings, choose it for the Action button or Back Tap." = "V Nastaveniach ju priraď tlačidlu akcií alebo ťuknutiu na zadnú stranu.";
+"In a chat, press. Then tap a cutling in the keyboard." = "V chate stlač tlačidlo. Potom na klávesnici klepni na cutling.";
+"The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Snímka obrazovky sa prečíta v tomto iPhone a neukladá sa. Čo sa nájde, zostane na klávesnici 10 minút.";
+"Add Shortcut" = "Pridať skratku";
+"Fill from Screenshot" = "Vyplniť zo snímky obrazovky";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "V apke Skratky pridaj „Vytvoriť snímku obrazovky“ a potom „Vyplniť zo snímky obrazovky“.";
+"Found %@." = "Nájdené: %@.";
+"On" = "Zapnuté";
+"Off" = "Vypnuté";
+"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "Prečíta snímku obrazovky v tomto iPhone a vyplní tvoje cutlingy tým, čo nájde. Snímka obrazovky sa neukladá.";
+"Copy Filled Cutling" = "Skopírovať vyplnený cutling";
+"Card" = "Karta";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "Navrhované polia";
 "Suggest for Words" = "Navrhovať pre slová";

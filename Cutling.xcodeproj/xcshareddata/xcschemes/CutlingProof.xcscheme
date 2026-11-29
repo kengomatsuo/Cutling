@@ -43,10 +43,7 @@
             </BuildableReference>
             <SelectedTests>
                <Test
-                  Identifier = "MessagesAppUITests/testCompactExpandedAndInserts()">
-               </Test>
-               <Test
-                  Identifier = "MessagesAppUITests/testEmptyCreatesInApp()">
+                  Identifier = "PictureShareUITests">
                </Test>
             </SelectedTests>
          </TestableReference>

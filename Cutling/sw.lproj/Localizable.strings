@@ -825,6 +825,29 @@
 "Fill from a Screenshot of the Window…" = "Jaza kutoka Picha ya Skrini ya Dirisha…";
 "Cutling Settings…" = "Mipangilio ya Cutling…";
 
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Fill" = "Jaza";
+"All Text" = "Maandishi Yote";
+"Select Text" = "Chagua Maandishi";
+"Tracking Number" = "Namba ya Ufuatiliaji";
+"QR Code" = "Msimbo wa QR";
+"Select" = "Chagua";
+"Deselect" = "Ondoa Uteuzi";
+"Fill from the Screen" = "Jaza kutoka Skrini";
+"One press reads the chat you’re in." = "Bonyeza mara moja kusoma gumzo ulilomo.";
+"Add the shortcut." = "Ongeza njia ya mkato.";
+"In Settings, choose it for the Action button or Back Tap." = "Katika Mipangilio, ichague kwa kitufe cha Kitendo au Gusa Nyuma.";
+"In a chat, press. Then tap a cutling in the keyboard." = "Kwenye gumzo, bonyeza kitufe. Kisha gusa cutling kwenye kibodi.";
+"The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Picha ya skrini inasomwa kwenye iPhone hii na haihifadhiwi. Kilichopatikana kinabaki kwenye kibodi kwa dakika 10.";
+"Add Shortcut" = "Ongeza Njia ya Mkato";
+"Fill from Screenshot" = "Jaza kutoka Picha ya Skrini";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "Katika Njia za Mkato, ongeza “Piga Picha ya Skrini”, kisha “Jaza kutoka Picha ya Skrini”.";
+"Found %@." = "Vilivyopatikana: %@.";
+"On" = "Imewashwa";
+"Off" = "Imezimwa";
+"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "Husoma picha ya skrini kwenye iPhone hii na kujaza cutling zako kwa kilichopatikana. Picha ya skrini haihifadhiwi.";
+"Copy Filled Cutling" = "Nakili Cutling Iliyojazwa";
+"Card" = "Kadi";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "Nafasi za kujaza zinazopendekezwa";
 "Suggest for Words" = "Pendekeza kwa Maneno";

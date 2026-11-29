@@ -819,6 +819,29 @@
 "Fill from a Screenshot of the Window…" = "Izpolnjevanje iz posnetka okna…";
 "Cutling Settings…" = "Nastavitve Cutlinga…";
 
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Fill" = "Izpolni";
+"All Text" = "Vse besedilo";
+"Select Text" = "Izberi besedilo";
+"Tracking Number" = "Številka pošiljke";
+"QR Code" = "Koda QR";
+"Select" = "Izberi";
+"Deselect" = "Prekliči izbiro";
+"Fill from the Screen" = "Izpolni z zaslona";
+"One press reads the chat you’re in." = "En pritisk prebere klepet, v katerem si.";
+"Add the shortcut." = "Dodaj bližnjico.";
+"In Settings, choose it for the Action button or Back Tap." = "V Nastavitvah jo dodeli gumbu za dejanje ali dotiku zadaj.";
+"In a chat, press. Then tap a cutling in the keyboard." = "V klepetu pritisni gumb. Nato se na tipkovnici dotakni cutlinga.";
+"The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Posnetek zaslona se prebere v tem iPhonu in se ne shrani. Kar se najde, ostane na tipkovnici 10 minut.";
+"Add Shortcut" = "Dodaj bližnjico";
+"Fill from Screenshot" = "Izpolni iz posnetka zaslona";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "V Bližnjicah dodaj »Zajemi zaslon«, nato »Izpolni iz posnetka zaslona«.";
+"Found %@." = "Najdeno: %@.";
+"On" = "Vklopljeno";
+"Off" = "Izklopljeno";
+"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "Prebere posnetek zaslona v tem iPhonu in izpolni tvoje cutlinge s tem, kar najde. Posnetek zaslona se ne shrani.";
+"Copy Filled Cutling" = "Kopiraj izpolnjen cutling";
+"Card" = "Kartica";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "Predlagana polja";
 "Suggest for Words" = "Predlagaj za besede";

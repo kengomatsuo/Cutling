@@ -84,6 +84,32 @@
 "Offer in the Keyboard for 10 Minutes" = "10分間キーボードに表示";
 "Fill a Cutling" = "Cutlingを入力";
 
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Fill" = "入力";
+"All Text" = "すべてのテキスト";
+"Select Text" = "テキストを選択";
+"Already Saved" = "保存済み";
+"Tracking Number" = "追跡番号";
+"QR Code" = "QRコード";
+"Select" = "選択";
+"Deselect" = "選択解除";
+"Fill from the Screen" = "画面から入力";
+"One press reads the chat you’re in." = "1回押すだけで、開いているチャットを読み取ります。";
+"Add the shortcut." = "ショートカットを追加します。";
+"In Settings, choose it for the Action button or Back Tap." = "“設定”で、アクションボタンまたは“背面タップ”に割り当てます。";
+"In a chat, press. Then tap a cutling in the keyboard." = "チャットでボタンを押します。次に、キーボードでカットリングをタップします。";
+"The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "スクリーンショットはこのiPhone上で読み取られ、保存されません。見つかったものは10分間キーボードに残ります。";
+"Add Shortcut" = "ショートカットを追加";
+"Fill from Screenshot" = "スクリーンショットから入力";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "“ショートカット”で“スクリーンショットを撮る”を追加し、次に“スクリーンショットから入力”を追加します。";
+"Found %@." = "見つかったもの：%@。";
+"On" = "オン";
+"Off" = "オフ";
+"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "このiPhone上でスクリーンショットを読み取り、見つかった内容でカットリングに入力します。スクリーンショットは保存されません。";
+"Copy Filled Cutling" = "入力済みのカットリングをコピー";
+"Card" = "カード";
+"Selected Text" = "選択中のテキスト";
+"Not Now" = "今はしない";
 /* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
 "If %@" = "%@なら";
 "Otherwise If %@" = "そうでなく%@なら";

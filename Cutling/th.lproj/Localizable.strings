@@ -819,6 +819,29 @@
 "Fill from a Screenshot of the Window…" = "เติมจากภาพหน้าจอของหน้าต่าง…";
 "Cutling Settings…" = "การตั้งค่าคัตลิง…";
 
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Fill" = "เติม";
+"All Text" = "ข้อความทั้งหมด";
+"Select Text" = "เลือกข้อความ";
+"Tracking Number" = "หมายเลขพัสดุ";
+"QR Code" = "โค้ด QR";
+"Select" = "เลือก";
+"Deselect" = "เลิกเลือก";
+"Fill from the Screen" = "เติมจากหน้าจอ";
+"One press reads the chat you’re in." = "กดครั้งเดียวเพื่ออ่านแชทที่คุณเปิดอยู่";
+"Add the shortcut." = "เพิ่มคำสั่งลัด";
+"In Settings, choose it for the Action button or Back Tap." = "ในการตั้งค่า ให้เลือกคำสั่งลัดนี้สำหรับปุ่มแอ็คชั่นหรือการแตะด้านหลัง";
+"In a chat, press. Then tap a cutling in the keyboard." = "ในแชท ให้กดปุ่ม แล้วแตะคัตลิงในคีย์บอร์ด";
+"The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "ภาพหน้าจอจะถูกอ่านบน iPhone เครื่องนี้และไม่ถูกบันทึก สิ่งที่พบจะอยู่ในคีย์บอร์ดเป็นเวลา 10 นาที";
+"Add Shortcut" = "เพิ่มคำสั่งลัด";
+"Fill from Screenshot" = "เติมจากภาพหน้าจอ";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "ในคำสั่งลัด ให้เพิ่ม “ถ่ายภาพหน้าจอ” แล้วเพิ่ม “เติมจากภาพหน้าจอ”";
+"Found %@." = "พบ: %@";
+"On" = "เปิด";
+"Off" = "ปิด";
+"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "อ่านภาพหน้าจอบน iPhone เครื่องนี้และเติมคัตลิงของคุณด้วยสิ่งที่พบ ภาพหน้าจอจะไม่ถูกบันทึก";
+"Copy Filled Cutling" = "คัดลอกคัตลิงที่เติมแล้ว";
+"Card" = "การ์ด";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "ช่องกรอกที่แนะนำ";
 "Suggest for Words" = "แนะนำสำหรับคำ";

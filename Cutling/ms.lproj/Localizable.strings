@@ -824,6 +824,29 @@
 "Fill from a Screenshot of the Window…" = "Isi daripada Tangkapan Skrin Tetingkap…";
 "Cutling Settings…" = "Tetapan Cutling…";
 
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Fill" = "Isi";
+"All Text" = "Semua Teks";
+"Select Text" = "Pilih Teks";
+"Tracking Number" = "Nombor Penjejakan";
+"QR Code" = "Kod QR";
+"Select" = "Pilih";
+"Deselect" = "Nyahpilih";
+"Fill from the Screen" = "Isi daripada Skrin";
+"One press reads the chat you’re in." = "Satu tekanan membaca sembang yang anda buka.";
+"Add the shortcut." = "Tambah pintasan.";
+"In Settings, choose it for the Action button or Back Tap." = "Dalam Tetapan, pilih pintasan ini untuk butang Tindakan atau Ketik Belakang.";
+"In a chat, press. Then tap a cutling in the keyboard." = "Dalam sembang, tekan butang. Kemudian ketik cutling dalam papan kekunci.";
+"The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Tangkapan skrin dibaca pada iPhone ini dan tidak disimpan. Apa yang ditemui kekal dalam papan kekunci selama 10 minit.";
+"Add Shortcut" = "Tambah Pintasan";
+"Fill from Screenshot" = "Isi daripada Tangkapan Skrin";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "Dalam Pintasan, tambah “Ambil Tangkapan Skrin”, kemudian “Isi daripada Tangkapan Skrin”.";
+"Found %@." = "Ditemui: %@.";
+"On" = "Hidup";
+"Off" = "Mati";
+"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "Membaca tangkapan skrin pada iPhone ini dan mengisi cutling anda dengan apa yang ditemui. Tangkapan skrin tidak disimpan.";
+"Copy Filled Cutling" = "Salin Cutling Terisi";
+"Card" = "Kad";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "Medan Dicadangkan";
 "Suggest for Words" = "Cadangkan untuk perkataan";

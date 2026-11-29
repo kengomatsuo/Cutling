@@ -12,12 +12,15 @@
 
 import SwiftUI
 import UIKit
-import Vision
 import UniformTypeIdentifiers
 
 struct FillACutlingView: View {
-    let extensionContext: NSExtensionContext
+    /// What was shared; nil when the share sheet's Fill segment hands in a picture it has already read.
+    var extensionContext: NSExtensionContext?
     let dismiss: () -> Void
+    /// Candidates already read from a picture (the share sheet's Fill segment), and the rows above the list there (its control).
+    var preread: [FillInCandidate]? = nil
+    var top: AnyView? = nil
 
     @State private var found: [FillInCandidate] = []
     @State private var loaded = false
@@ -37,22 +40,44 @@ struct FillACutlingView: View {
     private var rows: [Row] {
         // A cutling shows when a found value fits one of its blanks, filled or only offered (a screenshot's values are never filled).
         cutlings.compactMap { cutling in
-            let values = FillInFinder.fill(cutling.fillInFields, with: found)
+            let values = FillInFinder.fill(cutling.fillInFields, with: found, pictures: Self.picturesFill)
             let kinds = Set(cutling.fillInFields.compactMap(\.valueKind))
             return values.isEmpty && !found.contains(where: { kinds.contains($0.kind) }) ? nil : Row(cutling: cutling, values: values)
         }
         .sorted { $0.values.count > $1.values.count }
     }
 
+    /// On an iPhone a screenshot shows one app, so its values may draw a row filled, offered with Copy (iphone-context approval 5).
+    /// An iPad screenshot can hold two apps side by side: there its values are only listed, as on the Mac.
+    static var picturesFill: Bool { UIDevice.current.userInterfaceIdiom == .phone }
+
     var body: some View {
-        NavigationStack {
+        if top != nil {
+            content.task { await load() }
+        } else {
+            NavigationStack {
+                content
+                    .navigationTitle("Fill a Cutling")
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button(action: dismiss) { Image(systemName: "xmark") }.accessibilityLabel("Cancel")
+                        }
+                    }
+            }
+            .task { await load() }
+        }
+    }
+
+    private var content: some View {
             Group {
                 if !loaded {
                     ProgressView()
                 } else if rows.isEmpty {
-                    List { Text("Nothing here fits a blank") }
+                    List { if let top { top }; Text("Nothing here fits a blank") }
                 } else {
                     List {
+                        if let top { top }
                         Section("Found") { chips }
                         Section("Cutlings") { ForEach(rows) { row in rowView(row) } }
                         Section {
@@ -62,25 +87,23 @@ struct FillACutlingView: View {
                     }
                 }
             }
-            .navigationTitle("Fill a Cutling")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(action: dismiss) { Image(systemName: "xmark") }.accessibilityLabel("Cancel")
-                }
-            }
             .sheet(item: $opened) { cutling in
-                FillInForm(cutling: cutling, actionTitle: "Copy", initialValues: FillInFinder.fill(cutling.fillInFields, with: found), offered: found,
-                           onDone: { values in copy(cutling, values) }, onCancel: { opened = nil })
+                FillInForm(cutling: cutling, actionTitle: "Copy", initialValues: FillInFinder.fill(cutling.fillInFields, with: found, pictures: Self.picturesFill),
+                           offered: found, onDone: { values in copy(cutling, values) }, onCancel: { opened = nil })
             }
+    }
+
+    /// The chips: a first name is left out beside the full name it begins ("Budi" beside "Budi Santoso").
+    private var chipValues: [FillInCandidate] {
+        found.filter { candidate in
+            !(candidate.kind == .name && found.contains { $0.kind == .name && $0.value.count > candidate.value.count && $0.value.hasPrefix(candidate.value + " ") })
         }
-        .task { await load() }
     }
 
     private var chips: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack {
-                ForEach(Array(found.enumerated()), id: \.offset) { _, candidate in
+                ForEach(Array(chipValues.enumerated()), id: \.offset) { _, candidate in
                     Label(candidate.value, systemImage: candidate.kind.icon)
                         .font(.footnote)
                         .padding(.horizontal, 10).padding(.vertical, 6)
@@ -152,15 +175,23 @@ struct FillACutlingView: View {
         cutlings = CutlingStore.shared.cutlings.filter { $0.kind == .text && !$0.fillInFields.isEmpty }
         var text = ""
         var route = FillInCandidate.Route.shared
-        for item in extensionContext.inputItems.compactMap({ $0 as? NSExtensionItem }) {
+        var picture: [FillInCandidate]? = preread
+        for item in (extensionContext?.inputItems ?? []).compactMap({ $0 as? NSExtensionItem }) {
             for provider in item.attachments ?? [] {
                 if provider.hasItemConformingToTypeIdentifier(UTType.plainText.identifier),
                    let shared = await Self.string(from: provider) { text += shared + "\n" }
-                else if provider.hasItemConformingToTypeIdentifier(UTType.image.identifier), text.isEmpty,
-                        let image = await Self.image(from: provider) { text = await Self.recognise(image); route = .picture }
+                else if provider.hasItemConformingToTypeIdentifier(UTType.image.identifier), text.isEmpty, picture == nil,
+                        let data = await Self.imageData(from: provider) {
+                    // The picture reader: values, and the chat's name from the band under the status bar (iphone-context IC1).
+                    let own = FillInFinder.own(fromCutlingTexts: CutlingStore.shared.cutlings.filter { $0.kind == .text }.map(\.plainValue))
+                    let reading = await PictureReader.read(data, own: own)
+                    picture = reading.candidates
+                    text = reading.allText
+                    route = .picture
+                }
             }
         }
-        found = await FillInFinder.find(in: text, route: route)
+        if let picture { found = picture } else { found = await FillInFinder.find(in: text, route: route) }
         loaded = true
         if offer { writeShared() }
         // The model's names arrive late, as more chips.
@@ -181,35 +212,11 @@ struct FillACutlingView: View {
         return nil
     }
 
-    private static func image(from provider: NSItemProvider) async -> UIImage? {
+    /// The picture's bytes; the reader cuts it down while decoding (a screenshot 30,000 points tall would be 140 MB decoded).
+    private static func imageData(from provider: NSItemProvider) async -> Data? {
         guard let item = try? await provider.loadItem(forTypeIdentifier: UTType.image.identifier) else { return nil }
-        // Cut down while decoding: a screenshot 30,000 points tall would be 140 MB decoded, over an extension's memory.
-        if let url = item as? URL, let data = try? Data(contentsOf: url, options: .alwaysMapped) { return loadDisplayImage(from: data, maxPixels: 2_000) }
-        if let data = item as? Data { return loadDisplayImage(from: data, maxPixels: 2_000) }
-        return item as? UIImage
-    }
-
-    /// The words in a picture, read on the device. A large screenshot is made smaller first: an extension has little memory.
-    private static func recognise(_ image: UIImage) async -> String {
-        let longest = max(image.size.width, image.size.height)
-        let scale = min(1, 2_000 / max(longest, 1))
-        let target = CGSize(width: image.size.width * scale, height: image.size.height * scale)
-        let format = UIGraphicsImageRendererFormat(); format.scale = 1
-        let small = UIGraphicsImageRenderer(size: target, format: format).image { _ in image.draw(in: CGRect(origin: .zero, size: target)) }
-        guard let cg = small.cgImage else { return "" }
-        return await withCheckedContinuation { continuation in
-            let request = VNRecognizeTextRequest { request, _ in
-                let lines = (request.results as? [VNRecognizedTextObservation])?.compactMap { $0.topCandidates(1).first?.string } ?? []
-                continuation.resume(returning: lines.joined(separator: "\n"))
-            }
-            request.recognitionLevel = .accurate
-            request.automaticallyDetectsLanguage = true
-            if let supported = try? request.supportedRecognitionLanguages() {
-                request.recognitionLanguages = FillInFinder.readingLanguages(supported: supported)
-            }
-            DispatchQueue.global(qos: .userInitiated).async {
-                do { try VNImageRequestHandler(cgImage: cg).perform([request]) } catch { continuation.resume(returning: "") }
-            }
-        }
+        if let url = item as? URL { return try? Data(contentsOf: url, options: .alwaysMapped) }
+        if let data = item as? Data { return data }
+        return (item as? UIImage)?.pngData()
     }
 }

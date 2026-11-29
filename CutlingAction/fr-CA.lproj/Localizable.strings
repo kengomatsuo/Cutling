@@ -84,6 +84,32 @@
 "Offer in the Keyboard for 10 Minutes" = "Proposer dans le clavier pendant 10 minutes";
 "Fill a Cutling" = "Remplir un Cutling";
 
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Fill" = "Remplir";
+"All Text" = "Tout le texte";
+"Select Text" = "Sélectionner du texte";
+"Already Saved" = "Déjà enregistré";
+"Tracking Number" = "Numéro de suivi";
+"QR Code" = "Code QR";
+"Select" = "Sélectionner";
+"Deselect" = "Désélectionner";
+"Fill from the Screen" = "Remplir depuis l’écran";
+"One press reads the chat you’re in." = "Une pression lit la conversation ouverte.";
+"Add the shortcut." = "Ajoutez le raccourci.";
+"In Settings, choose it for the Action button or Back Tap." = "Dans Réglages, attribuez-le au bouton Action ou à « Toucher le dos ».";
+"In a chat, press. Then tap a cutling in the keyboard." = "Dans une conversation, appuyez sur le bouton. Touchez ensuite un cutling dans le clavier.";
+"The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "La capture d’écran est lue sur cet iPhone et n’est pas enregistrée. Ce qui est trouvé reste dans le clavier pendant 10 minutes.";
+"Add Shortcut" = "Ajouter le raccourci";
+"Fill from Screenshot" = "Remplir depuis une capture d’écran";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "Dans Raccourcis, ajoutez « Prendre une capture d’écran », puis « Remplir depuis une capture d’écran ».";
+"Found %@." = "Trouvé : %@.";
+"On" = "Oui";
+"Off" = "Non";
+"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "Lit une capture d’écran sur cet iPhone et remplit vos cutlings avec ce qu’elle contient. La capture d’écran n’est pas enregistrée.";
+"Copy Filled Cutling" = "Copier le cutling rempli";
+"Card" = "Carte";
+"Selected Text" = "Texte sélectionné";
+"Not Now" = "Plus tard";
 /* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
 "If %@" = "Si %@";
 "Otherwise If %@" = "Sinon, si %@";
