@@ -646,6 +646,8 @@ final class MacPickerModel {
     /// `-SNAPSHOT_KEYS "down down return"` sends those keys through the app's own event path (so the key monitor sees them)
     /// to the picker window, and writes the picker's state after each one to stderr as `PICKERKEYS` lines. Tokens: down, up,
     /// return, tab, esc, delete, `wait` (3 s), `type:abc`, and modifiers as in `cmd+y`, `shift+cmd+p`, `opt+return`.
+    /// A film take sets its own rhythm: `pace:180` types each letter of a `type:` 180 ms apart, as a person types,
+    /// `gap:900` waits 900 ms after each token instead of 400, and `pause:1500` holds 1.5 s once.
     func runDebugKeys() async {
         guard CutlingStore.isMacSnapshotMode, let spec = UserDefaults.standard.string(forKey: "SNAPSHOT_KEYS") else { return }
         func log(_ line: String) { FileHandle.standardError.write(Data(("PICKERKEYS " + line + "\n").utf8)) }
@@ -661,14 +663,23 @@ final class MacPickerModel {
             NSApp.sendEvent(event)
         }
         let letters: [Character: UInt16] = ["1": 18, "2": 19, "y": 16, "p": 35, "s": 1, "d": 2, "e": 14, ",": 43, "n": 45]
+        var pace = 0, gap = 400
         for token in spec.split(separator: " ").map(String.init) {
+            if let ms = token.split(separator: ":").last.flatMap({ Int($0) }), token.hasPrefix("pace:") || token.hasPrefix("gap:") || token.hasPrefix("pause:") {
+                if token.hasPrefix("pace:") { pace = ms } else if token.hasPrefix("gap:") { gap = ms } else { try? await Task.sleep(for: .milliseconds(ms)) }
+                log(token)
+                continue
+            }
             if token == "wait" {
                 // A pause for a capture of the state so far.
                 try? await Task.sleep(for: .seconds(3))
                 continue
             }
             if token.hasPrefix("type:") {
-                for ch in token.dropFirst(5) { send(letters[ch] ?? 0, String(ch), []) }
+                for ch in token.dropFirst(5) {
+                    send(letters[ch] ?? 0, String(ch), [])
+                    if pace > 0 { try? await Task.sleep(for: .milliseconds(pace)) }
+                }
             } else {
                 var flags: NSEvent.ModifierFlags = []
                 var name = token
@@ -684,7 +695,7 @@ final class MacPickerModel {
                 if let (code, chars) = codes[name] { send(code, chars, flags) }
                 else if let ch = name.first, let code = letters[ch] { send(code, name, flags) }
             }
-            try? await Task.sleep(for: .milliseconds(400))
+            try? await Task.sleep(for: .milliseconds(gap))
             let entries = entries
             let selected = selectedID(in: entries).flatMap { id in entries.compactMap { e -> String? in if case .row(let r) = e, r.cutling.id == id { r.cutling.name } else { nil } }.first }
             log("\(token) | tab=\(tab) search=\"\(searchText)\" selected=\(selected ?? "-") preview=\(previewing != nil) armed=\(clearArmed) copied=\(copied != nil) fill=\(fill.map { "\($0.step + 1)/\($0.fields.count) text=\($0.text)" } ?? "-") clipboard=\(NSPasteboard.general.string(forType: .string) ?? "-") saved=\(store.cutlings.count) history=\(store.historyCutlings.count)")
