@@ -40,3 +40,6 @@
 "%lld of %lld free · Unlock to save this" = "免费 %lld/%lld 已存满，轻点解锁就能存下这个";
 /* MARK: - Pinning (ASG262) */
 "Pinned" = "已置顶";
+
+"Look in Copied Text" = "查看已拷贝的文本";
+"Nothing Found in Copied Text" = "在已拷贝的文本中未找到内容";
