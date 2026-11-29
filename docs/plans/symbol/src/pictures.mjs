@@ -3,7 +3,7 @@
 import { writeFileSync, mkdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { homedir } from "node:os";
-const here = import.meta.dir, dest = `${homedir()}/Downloads/Claude/cutling-symbol`;
+const here = import.meta.dir, dest = `${homedir()}/Downloads/Claude/cutling-symbol/v3`;
 export const PICTURES = [["01-symbol", "symbol", 1500], ["02-mac-menu-bar", "menubar", 1560], ["03-control-center-iphone", "control", 940], ["04-share-sheet-iphone", "share", 940], ["05-mac-welcome-window", "welcome", 1180], ["06-shortcuts", "shortcuts", 920]];
 if (import.meta.main) {
   mkdirSync(dest, { recursive: true }); mkdirSync(`${here}/out`, { recursive: true });

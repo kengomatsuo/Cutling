@@ -1,0 +1,164 @@
+
+
+Context Awareness | Wispr Flow Help Center
+
+ All systems operational
+ View status page
+
+[img https://assets.usepylon.com/968d194e-70a2-41bb-8b23-55910e24d9a4%2F1775584889804-logo-full-dark.png?Expires=253370764800&Signature=UWA7qYP8AAQXsGCOiPtX4dkk81ey6y5XM0zNPWjszxJ54Xh0NK57iMuxdh0TMXT8lVidmYuV1HfaJ2cu7oms7YXg2TUZMaLcNH2j5zS94~L7n1AgGxxqvupik9eIB1Rhy6qKfq8YsZmGSH4Um~PfvT0POkYiXqCaOw4DgWC8um9Us-lS2HV79EXr047B~mrQsOodVhvfYzj5JNVfmDw3rJGazpszmazSQb6WpZfPVwiV4rBWLl~edpIq4N~6oiUHCTqOucT-u61UDb7o8Y5XGnSrUEJS5N2KT9hrKmE8dPP3vlho5jmdT8bzvvvb341Y7gxiL3SOE-GzBKr16H1IQw__&Key-Pair-Id=K3NV4LZ47N8M46 alt=Wispr Flow]
+
+[img https://assets.usepylon.com/968d194e-70a2-41bb-8b23-55910e24d9a4%2F1775584884398-logo-full-light.png?Expires=253370764800&Signature=oMFz~irLDdv7~o0uDY40I5-yv1EH-ZbJ4nbqSEPFEo9afO3pIP9dDZZkTbfFaaZf480WQ26LmOOpWuUTpvb-I77y0gqaH6W5mxd3DxC6CqjgoyTtf~r7S-e4VT3pDntw2Q17Po4PgiwF7t-UQEnDfd3koNNjmKNjJ1s7FUgh8hTfN5Yj-AGKEH0pXIe3SmNOfDMD7MkVOJynarjmD3BEu26AkwRJXWdAc6SevEOijeyUbBy-4XlNdeCC4EyLF4aU2hA7xN3aD6TU99cxXSFRtycS8Fr5pDCRm9rYJyZJfjiVREP6E7ZzqF919q5wJWuPVTd2~WsgWHcEZtS9NZIwrA__&Key-Pair-Id=K3NV4LZ47N8M46 alt=Wispr Flow]
+
+ Trust Center
+ Contact
+
+ Download Wispr Flow
+
+ All Collections›Privacy, Security & Data
+
+Context Awareness
+
+ Last updated 4 days ago
+
+Available on: Mac, Windows, iOS (limited to the focused text field)
+Context Awareness uses limited, relevant text from the app you're dictating in to spell names correctly and better understand you. It's on by default on Mac and Windows.
+
+How it works in Flow
+On Mac, grant accessibility permissions in System Settings for Context Awareness to work; Windows requires none. The field must also be readable — unavailable text provides no textbox context.
+Flow recognizes six app categories, in priority order when categories overlap: AI, Email, Work messaging, Personal messaging, Document and Other — for example ChatGPT, Gmail, Slack, WhatsApp and Google Docs. Terminal apps count as Other, except AI tools such as Warp and Ghostty. Missive uses your Email style in a browser and on Mac, but its Windows desktop app counts as Other.
+In browsers, the website determines the category: Slack in Chrome is Work messaging, Gmail is Email. Without a recognized site, the browser has no site-specific category.
+
+Platform
+Browsers with site recognition
+
+Mac
+Chrome, Safari, Arc, Dia, Brave, Edge, Firefox, Opera, Vivaldi, Zen Browser, Yandex Browser, Sidekick and Shift.
+
+Windows
+Chrome, Edge, Firefox, Opera and Brave only.
+Slack's Mac desktop app also supports site recognition. If Flow cannot identify a site promptly, it falls back to the browser name. App and site changes are not always recognized immediately — changing tabs or pages on Mac does not guarantee an immediate update — and dictation can proceed without app information.
+
+Formatting on desktop
+Flow uses on-screen names to recognize proper nouns and preserve capitalization, and matches capitalization, spacing and punctuation to surrounding text. A starting proper noun keeps its capitalization; a single-word dictation must match your first or last name, your personal or team dictionary, or an on-screen name to receive this exception.
+Trailing “!” and “?” are removed only when continuing before existing text mid-sentence, or replacing selected text that does not already end in punctuation.
+Writing styles and final periods
+Email apps use your Email style, personal messaging uses Personal, work messaging uses Work, and other apps use Other; the style takes priority over the messaging-app default, including outside messaging apps. Email formatting applies beyond Gmail, including Outlook and other recognized mail apps. Casual reduces commas and salutation line breaks; Very casual also uses lowercase; Excited adds more exclamation marks.
+The rule below removes only a final period — not “!” or “?” — and applies only when nothing is selected and the surrounding line contains no “.”, “!” or “?”.
+
+Style
+Final-period rule
+
+Formal
+Keeps it at any length.
+
+Casual
+Drops it for dictations up to 10 sentences.
+
+Very casual
+Drops it at virtually any length.
+
+No style set
+Messaging apps drop it for one- or two-sentence dictations.
+
+Sentence boundaries and spacing
+
+Emoji, inline images, closing quotes, closing brackets, dashes, slashes, colons, semicolons, commas, trademark symbols and URLs can continue the current sentence, keeping the next dictation lowercase and adding space only where needed.
+Punctuation emoji (‼️ ⁉️ ❗ ❕ ❓ ❔), a preceding period or an opening quotation mark start a capitalized sentence instead. Only the current line matters: a lone emoji or an emoji on a new line starts a capitalized sentence, and after a newline no leading space is added. The proper-noun exception still applies, and casing after an @mention is unaffected.
+Chinese and Japanese text and full-width punctuation receive no extra leading or trailing space; Korean keeps word spacing. Flow also adjusts spacing around bullets, numbered lists and hyphens.
+
+Unreadable text and placeholders
+
+On Mac, a selection spanning two separate blocks of text in apps such as Arc, Chrome or Slack counts as no readable context — your dictation still completes, but casing and spacing cues may not apply. Backward selections with unreadable positions and very large fields can also provide no usable context.
+An empty message box showing only its placeholder or label is treated as empty, so your first word is capitalized and no leading space is added. Both Mac and Windows recognize text matching a field's own label or hint; the Windows check applies to short, unselected text. Existing text is never deleted. On Mac, an empty editor in Safari or a Firefox-family browser is also treated as empty: other text on the page is not captured as context.
+Google Messages placeholders include “Text message”, “RCS message” and “SMS message”, in the installed app or at messages.google.com. For this correction, context is left untouched when you have text selected or there is text after your cursor.
+Mac also recognizes “Reply to Claude...”, “Tip: Hit ⌘J for AI” and “Enter text”. Textbox context is omitted when preceding text ends in “Reply to Claude...”, “Tip: Hit ⌘J for AI” or “Tip: Hit Ctrl+J for AI”. Unrecognized hints can still be sent as context.
+Formatting is skipped inside Flow on Windows. In Notion, it is skipped when nothing is selected, nothing follows the cursor, and preceding text has at most two words or ends in “...”.
+
+Privacy and data use
+Desktop context can include app information, on-screen text, conversation text and participants, and coding variable and file names. On Mac, it can include the focused area's content and formatting; captured text excludes link destinations and image URLs, but can include image descriptions.
+On Mac and Windows, Flow also sends the text before and after a highlight when it can locate the highlight confidently, so rewrites fit the rest of the field; otherwise only the highlighted text is sent.
+Screenshots require both Context Awareness and a separate screen-capture option, which is off by default. With both enabled, Flow takes and sends a screenshot during dictation to read names.
+Captured text, extracted names and counts for a dictation are cleared when that dictation ends. This does not delete saved context: screenshots and extracted words can remain in local dictation history, Slack context and coding-app file names can be reused for later dictations in those apps, and Flow retains the last app's name, address and window title.
+Standard password fields are excluded on Mac, Windows and iPhone, and your audio is still transcribed as normal. Custom or web-based password fields on Mac may be read like normal text fields if they are not identified as secure.
+Flow excludes sensitive and numeric-only fields and browser URL bars, filters out placeholder and hint text, and skips context reading entirely in banking and financial apps and inside Wispr Flow. On Windows, textbox context is also unavailable in Google Docs. On Mac and Windows, the title of the window you switch to never appears in diagnostic or error reports.
+
+Turn off Context Awareness on desktop
+
+Important: For sensitive environments (legal, healthcare or regulated data), turn Context Awareness off.
+
+Open Wispr Flow's Settings.
+
+Select Data and Privacy.
+
+Turn off Context awareness.
+If your organization disables it, the switch is off and locked, with the tooltip “This setting is managed by your organization.”
+What remains active
+On Mac and Windows, Flow still reads the text immediately around your cursor, but uses it only on your device to match capitalization, spacing and punctuation; that text isn't sent, and no other on-screen text is read. Windows may have less surrounding text available for these adjustments.
+App identity and category still accompany dictation. Website addresses normally include only the domain, without “www.”; meet.google.com, discord.com, zoom.us and zoomgov.com retain paths, including their subdomains.
+Your name, personal and team dictionary words (including starred words, subject to limits), languages, writing styles, account identifier, session and app/device information, and apps used for dictation in the session are also still sent. Command Mode and Polish send the text you're editing so it can be changed.
+
+Context Awareness on iPhone
+There's no Context Awareness switch on iPhone, but the app follows your organization's policy. When allowed, the keyboard sends text before and after the cursor and any selected text from the focused field. Context is captured at recording start and again when you press Stop; the position at Stop is used, not changes reversed before Stop or made afterward.
+Context depends on what the host app reports; some apps report changes late, and unavailable text is treated as empty. App identity is still sent, and a keyboard style override can make that identity reflect the style rather than the host app.
+On iPhone, the final period is dropped in messaging apps whatever your style, at any length, when nothing is selected and the current line has no period; this rule does not remove “!” or “?”.
+When your organization disables Context Awareness, dictations omit text before, after and selected around the cursor. On-device spacing and capitalization still use nearby text, as does the text you're editing with Polish or Command Mode. The last received policy stays in place if your iPhone can't reach the network and is cleared when you sign out; if no policy has been received, Context Awareness remains allowed.
+
+Organization controls
+On Growth, each person controls their own setting and administrators cannot enforce it off. Only Enterprise admins can change the organization policy in the Admin Portal.
+
+Option
+Effect
+
+Managed individually (default)
+Leaves the feature available without forcing members' desktop switches on.
+
+Disabled for everyone
+Disables Context Awareness on Mac, Windows and iPhone.
+Switching to Disabled for everyone requires an active subscription; if your organization's subscription has lapsed, admins can still switch back to Managed individually. The read-only control shows “Only admins can modify this” for non-admin Enterprise members, or “Upgrade to Enterprise plan to modify this” on other plans.
+
+Other privacy settings and HIPAA
+Turning off Improve the model for everyone (on by default for Free and Pro, off for Enterprise) stops Wispr keeping your dictation text, but it doesn't turn off Context Awareness; check that setting separately. Your organization can also lock data sharing off.
+For HIPAA workflows, sign the applicable Business Associate Agreement (BAA), which locks Improve the model for everyone and Dictation cloud storage off; disable Context Awareness separately if needed. Organization BAAs are managed by authorized administrators in the Admin Portal, not signed or revoked in the app.
+
+Important: Revoking a personal BAA in Settings → Data and Privacy removes that agreement's locks, but not other organization restrictions. Review the implications before using Revoke BAA.
+
+Need a hand?
+
+Reach the Flow team and we’ll help you get unblocked.
+
+ Contact support
+
+Related Articles
+
+ Security and privacy overview
+
+ Manage data sharing, cloud storage and local history
+
+[img https://assets.usepylon.com/968d194e-70a2-41bb-8b23-55910e24d9a4%2F1775584889804-logo-full-dark.png?Expires=253370764800&Signature=UWA7qYP8AAQXsGCOiPtX4dkk81ey6y5XM0zNPWjszxJ54Xh0NK57iMuxdh0TMXT8lVidmYuV1HfaJ2cu7oms7YXg2TUZMaLcNH2j5zS94~L7n1AgGxxqvupik9eIB1Rhy6qKfq8YsZmGSH4Um~PfvT0POkYiXqCaOw4DgWC8um9Us-lS2HV79EXr047B~mrQsOodVhvfYzj5JNVfmDw3rJGazpszmazSQb6WpZfPVwiV4rBWLl~edpIq4N~6oiUHCTqOucT-u61UDb7o8Y5XGnSrUEJS5N2KT9hrKmE8dPP3vlho5jmdT8bzvvvb341Y7gxiL3SOE-GzBKr16H1IQw__&Key-Pair-Id=K3NV4LZ47N8M46 alt=Wispr Flow]
+
+[img https://assets.usepylon.com/968d194e-70a2-41bb-8b23-55910e24d9a4%2F1775584884398-logo-full-light.png?Expires=253370764800&Signature=oMFz~irLDdv7~o0uDY40I5-yv1EH-ZbJ4nbqSEPFEo9afO3pIP9dDZZkTbfFaaZf480WQ26LmOOpWuUTpvb-I77y0gqaH6W5mxd3DxC6CqjgoyTtf~r7S-e4VT3pDntw2Q17Po4PgiwF7t-UQEnDfd3koNNjmKNjJ1s7FUgh8hTfN5Yj-AGKEH0pXIe3SmNOfDMD7MkVOJynarjmD3BEu26AkwRJXWdAc6SevEOijeyUbBy-4XlNdeCC4EyLF4aU2hA7xN3aD6TU99cxXSFRtycS8Fr5pDCRm9rYJyZJfjiVREP6E7ZzqF919q5wJWuPVTd2~WsgWHcEZtS9NZIwrA__&Key-Pair-Id=K3NV4LZ47N8M46 alt=Wispr Flow]
+
+The fastest way to write. Just speak, and Flow types for you in any app, in over 100 languages.
+
+ Mac
+ Windows
+
+Help Center
+ Getting Started
+ Using Wispr Flow
+ Transcription Accuracy & Voice Quality
+ Billing & Plans
+
+More
+ Troubleshooting
+ Privacy, Security & Data
+ Known Issues
+
+Wispr Flow
+ Website
+ Trust Center
+ Contact Support
+
+ © Wispr Flow
+
+

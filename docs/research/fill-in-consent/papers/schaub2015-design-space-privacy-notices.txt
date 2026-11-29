@@ -1,0 +1,1224 @@
+                     A Design Space for Effective Privacy Notices
+
+                  Florian Schaub,1 Rebecca Balebako,2 ∗ Adam L. Durity,3 ∗ Lorrie Faith Cranor1
+              1
+                  Carnegie Mellon University                       RAND Corporation
+                                                                   2
+                                                                                                                  Google
+                                                                                                                    3
+
+                    Pittsburgh, PA, USA                           Pittsburgh, PA, USA                     Mountain View, CA, USA
+           { fschaub, lorrie }@cmu.edu                          balebako@rand.org                         adurity@google.com
+
+
+ ABSTRACT                                                                          website, or linked to from mobile app stores or mobile apps,
+ Notifying users about a system’s data practices is supposed                       to signs posted in public places to inform about CCTV cam-
+ to enable users to make informed privacy decisions. Yet,                          eras in operation. Even an LED indicating that a camera
+ current notice and choice mechanisms, such as privacy poli-                       or microphone is active and recording constitutes a privacy
+ cies, are often ineffective because they are neither usable                       notice, albeit one with limited information about the data
+ nor useful, and are therefore ignored by users. Constrained                       practices associated with the recording. Providing notice
+ interfaces on mobile devices, wearables, and smart home de-                       about data practices is an essential aspect of data protec-
+ vices connected in an Internet of Things exacerbate the is-                       tion frameworks and regulation around the world [57]. While
+ sue. Much research has studied usability issues of privacy                        transparency has been emphasized as an important practice
+ notices and many proposals for more usable privacy notices                        for decades, existing privacy notices often fail to help users
+ exist. Yet, there is little guidance for designers and develop-                   make informed choices. They can be lengthy or overly com-
+ ers on the design aspects that can impact the effectiveness of                    plex, discouraging users from reading them.
+ privacy notices. In this paper, we make multiple contribu-                           Smartphones and mobile apps introduce additional pri-
+ tions to remedy this issue. We survey the existing literature                     vacy issues as they support recording of sensor and behav-
+ on privacy notices and identify challenges, requirements, and                     ioral information that enables inference of behavior patterns
+ best practices for privacy notice design. Further, we map out                     and profiling of users. Yet, comparatively smaller screens
+ the design space for privacy notices by identifying relevant                      and other device restrictions constrain how users can be
+ dimensions. This provides a taxonomy and consistent ter-                          given notice about and control over data practices.
+ minology of notice approaches to foster understanding and                            The increasing adoption of wearable devices, such as smart
+ reasoning about notice options available in the context of                        watches or fitness trackers, as well as smart home devices,
+ specific systems. Our systemization of knowledge and the                          such as smart thermostats, connected light bulbs, or smart
+ developed design space can help designers, developers, and                        meters, represents a trend towards smaller devices that are
+ researchers identify notice and choice requirements and de-                       even more constrained in terms of interaction capabilities,
+ velop a comprehensive notice concept for their system that                        but are also highly connected with each other and the cloud.
+ addresses the needs of different audiences and considers the                      While providing notice and choice is still considered essential
+ system’s limitations and opportunities for providing notice.                      in the “Internet of Things” (IoT) [48, 74], finding appropriate
+                                                                                   and usable notice and choice mechanisms can be challenging.
+                                                                                      The challenges of providing usable privacy notice have
+ 1.    INTRODUCTION                                                                been recognized by regulators and researchers. For instance,
+   The purpose of a privacy notice is to make a system’s users                     FTC chairwoman Edith Ramirez [107] stated in the IoT con-
+ or a company’s customers aware of data practices involving                        text: “In my mind, the question is not whether consumers
+ personal information. Internal practices with regard to the                       should be given a say over unexpected uses of their data;
+ collection, processing, retention, and sharing of personal in-                    rather, the question is how to provide simplified notice and
+ formation should be transparent to users. The privacy notice                      choice.” An extensive body of research has studied usability
+ acts as a public announcement of those practices. Privacy                         issues of privacy notices (e.g., [14, 33, 64, 51]) and proposed
+ notices can take different shapes and leverage different chan-                    improved notice interfaces (e.g., [34, 66, 67]), as well as tech-
+ nels, ranging from a privacy policy document posted on a                          nical means to support them (e.g., [75, 127, 131]). Multi-
+ ∗
+  Rebecca Balebako and Adam Durity performed this work                             stakeholder processes have been initiated in the wake of the
+ while at Carnegie Mellon University.                                              White House’s proposed Consumer Bill of Rights [122] to
+                                                                                   tackle transparency and control issues of mobile privacy [92]
+                                                                                   and facial recognition [93]. While such efforts have resulted
+                                                                                   in guidance for notices in the context of particular systems,
+                                                                                   they have given little consideration to usability [14].
+                                                                                      Existing frameworks and processes for building privacy-
+                                                                                   friendly systems, such as Privacy by Design [36] or privacy
+ Copyright is held by the author/owner. Permission to make digital or hard         impact assessments [136], focus on the analysis of a system’s
+ copies of all or part of this work for personal or classroom use is granted
+ without fee.
+                                                                                   data practices and less so on the design of notices. Even the
+ Symposium on Usable Privacy and Security (SOUPS) 2015, July 22–24,                OECD report on “making privacy notices simple” [94] basi-
+ 2015, Ottawa, Canada.
+
+
+                                                                               1
+
+USENIX Association                                                                              2015 Symposium on Usable Privacy and Security 1
+ cally states that one should design a simplified notice, con-        plain their purpose and intentions in order to gain user ac-
+ duct usability tests, and deploy it – the crucial point of how       ceptance and avoid backlash. Furthermore, companies that
+ to design a simplified notice is not addressed. Common pro-          provide privacy-friendly and secure systems can leverage pri-
+ posals to improve the usability of privacy notices are the use       vacy notices to make users aware of privacy-friendly data
+ of multi-layered notices [9, 26] or just-in-time notices [47].       practices. Implementing and highlighting good security and
+    Despite the previous work on privacy notices, transparency        privacy practices can further create a competitive advantage
+ tools, and privacy mechanisms, a system designer or devel-           as users may perceive the system as more trustworthy.
+ oper has very little guidance on how to arrive at a privacy             Regulators, such as data protection authorities or the FTC,
+ notice design suitable and appropriate for their specific sys-       rely on companies’ privacy notices – primarily their privacy
+ tem and its respective characteristics. Existing best prac-          policies – as an important tool to investigate and enforce reg-
+ tices are spread throughout the literature and have not pre-         ulatory compliance [31]. If a company violates its privacy
+ viously been organized into a comprehensive design frame-            policy, it provides regulators with a basis to take action;
+ work. As a result, privacy notices are often hastily bolted          for example, the FTC may treat a violation as an unfair
+ on rather than well-integrated into a system’s interaction de-       or deceptive trade practice [45, 116]. Further, data protec-
+ sign. Designers may not be aware of the many alternatives            tion authorities in Europe and other countries may assess
+ for designing usable privacy notices and therefore do not            whether the described practices meet more stringent crite-
+ systematically consider the options. Furthermore, designers          ria, such as use limitation, proportionality of data practices,
+ and researchers do not yet have a standard vocabulary for            and user access options [41, 43].
+ describing privacy notice options.
+    In this paper, we make multiple contributions to ease the
+ design of privacy notices and their integration into a system.       2.2    Hurdles to Effective Privacy Notices
+ The goal is to help developers embed privacy notices and
+                                                                         While privacy notices fulfill many roles for different stake-
+ choice options into their system design where relevant, with
+                                                                      holders, in practice most privacy notices are ineffective at in-
+ minimal disruption to the system’s interaction flow. First,
+                                                                      forming consumers [33, 83]. This ineffectiveness stems from
+ we identify challenges, requirements, and best practices for
+                                                                      hurdles that can be attributed not only to general shortcom-
+ the design of privacy notices. Based on a survey of existing
+                                                                      ings of the notice and choice concept [25, 33, 116], but also
+ literature and privacy notice examples, we develop a design
+                                                                      to the challenges in designing effective privacy notices.
+ space of privacy notices. This design space and its dimen-
+                                                                         Notice complexity. The different roles of privacy notices
+ sions provide a systemization of knowledge and a taxonomy
+                                                                      result in a conflation of requirements. Besides informing
+ to foster understanding and reasoning about opportunities
+                                                                      users about data practices and their choices, privacy notices
+ for privacy notices and controls. We demonstrate the util-
+                                                                      serve to demonstrate compliance with (self-)regulation and
+ ity of our design space by discussing existing privacy notice
+                                                                      limit the system provider’s liability [23]. As a result, pri-
+ approaches in different domains.
+                                                                      vacy notices often take the shape of long privacy policies or
+                                                                      terms of service that are necessarily complex because the
+ 2.    BACKGROUND                                                     respective laws, regulations, and business practices are com-
+    The concept of privacy notices is founded on the idea that        plex [25]. For instance, website privacy policies are typically
+ users of services and systems that collect or process personal       long, complex documents laden with legal jargon. Indeed
+ information should be informed about what information is             it has been estimated that to read the privacy policies for
+ collected about them and for which purposes, with whom it            all the websites an American Internet user visits annually
+ is shared, how long it is stored, and their options for con-         would take about 244 hours per year [83]. Privacy policies
+ trolling or preventing certain data practices [45, 95]. Given        also read like contracts because regulators aim to enforce
+ such transparency, users should be able to make informed             them like contracts [25]. Notices may further be purpose-
+ privacy and consent decisions.                                       fully vague to avoid limiting potential future uses of collected
+                                                                      data [116]. The effect is that these notices are difficult for
+ 2.1   Roles of Privacy Notices                                       most people to understand [83, 111].
+    Privacy notices serve different roles depending on a stake-          Lack of choices. Many privacy notices inform about data
+ holder’s perspective. Consumers, companies, and regulators           practices but do not offer real choices. Using a website, an
+ see privacy notices in different ways.                               app, a wearable device, or a smart home appliance is inter-
+    For companies, privacy notices serve multiple purposes,           preted as consent to the data practices – regardless of the
+ including demonstrating legal compliance and building cus-           user having seen or read them. Even if notices are seen by
+ tomer trust. Privacy notices are often primarily a neces-            users, they largely describe a system’s data practices, with
+ sity to ensure compliance with legal and regulatory require-         few choices to opt-out of certain practices, such as sharing
+ ments, rather than a tool to create transparency for users.          data for marketing purposes. Thus, users are effectively left
+ For instance, the European Data Protection directives have           with a take-it-or-leave-it choice – give up your privacy or go
+ strict notice requirements [41, 43]. In the U.S., not provid-        elsewhere [116]. Users almost always grant consent if it is re-
+ ing notice could be interpreted as a deceptive trade practice        quired to receive the service they want [25]. In the extreme
+ by the FTC [45] or violate federal, state, or sector-specific        case, privacy notices are turned into mere warnings that do
+ privacy legislation, such as CalOPPA [96] or HIPAA [27].             not empower individuals to make informed choices [25] (e.g.,
+    Yet, there are also intrinsic reasons why businesses and          “Warning: CCTV in use” signs). Yet, privacy notices can
+ system designers should aim to provide privacy notices that          only be effective if they are actionable and offer meaningful
+ are meaningful to users. Being upfront about data prac-              choices [33]. Awareness of data practices can enable users
+ tices – especially about those that may be unexpected or             to make informed privacy decisions, but privacy controls are
+ could be misinterpreted – provides the opportunity to ex-            needed in order to realize them [113].
+
+
+                                                                  2
+
+2 2015 Symposium on Usable Privacy and Security                                                                    USENIX Association
+    Notice fatigue. Notice complexity and the lack of choices           impact assessments [136], and proposals for layered notice
+ mean that most privacy notices are largely meaningless to              design [9, 26, 94].
+ consumers [25]. Users may feel it is pointless to read them,              Together with the design space presented in the next sec-
+ and most users don’t. A recent White House report [106]                tion, the requirements and best practices discussed in this
+ stated, “Only in some fantasy world do users actually read             section provide guidelines and a toolbox for system design-
+ these notices and understand their implications before click-          ers and researchers that can aid them in the development of
+ ing to indicate their consent.” Furthermore, businesses may            usable and more effective privacy notices for their systems.
+ change their data practices and notices at any time, which
+ means any effort spent on understanding the notice may                 3.1    Understand Privacy in the System
+ have been in vain [116]. Privacy notices and security warn-
+                                                                           The first step in designing effective privacy notices is to
+ ings are often shown at inopportune times when they conflict
+                                                                        understand a system’s information flows and data practices
+ with the user’s primary task [63], therefore they are dis-
+                                                                        in order to determine whether privacy notices are needed,
+ missed or accepted without scrutiny. Frequent exposure to
+                                                                        who should be notified, and about what. Such an assess-
+ seemingly irrelevant privacy notices results in habituation,
+                                                                        ment can be conducted as part of a privacy impact assess-
+ i.e., notices are dismissed without even registering their con-
+                                                                        ment (PIA) [136], which further serves the purpose of iden-
+ tent [6, 56]. Further, a notice’s framing, distractions or time
+                                                                        tifying privacy risks associated with the system and making
+ delays can reduce the notice’s effectiveness [3].
+                                                                        recommendations for privacy-friendly systems design. PIAs
+    Decoupled notices. Some systems decouple a privacy no-
+                                                                        are becoming an essential – in some countries mandatory
+ tice from the actual system or device, for example by provid-
+                                                                        – aspect of systems design [134]. They serve the broader
+ ing it on a website or in a manual. Privacy notices are not
+                                                                        goal of ensuring a system’s legal and regulatory compliance,
+ only relevant for websites, mobile apps, or surveillance cam-
+                                                                        as well as informing privacy by design and risk mitigation.
+ eras, but for the whole gamut of systems and devices that
+                                                                        A common approach in existing PIA frameworks [135, 136]
+ process user information. Designing and providing appropri-
+                                                                        is to first assess if the system collects or processes privacy-
+ ate notices for novel systems, such as smart home appliances
+                                                                        sensitive information to determine if a full PIA is required.
+ or wearable devices, is challenging [48]. The straightforward
+                                                                        The next step is to describe the system in detail, including
+ approach is to decouple the privacy notice from the system.
+                                                                        its information flows and stakeholders. This description is
+ For example, many manufacturers of fitness tracking devices
+                                                                        the basis for analyzing the system’s privacy implications and
+ provide a privacy policy on their websites, while the actual
+                                                                        risks [36, 37]. A PIA produces a report detailing identified
+ device does not provide any privacy notices [103]. As a re-
+                                                                        issues and recommendations on how to address them.
+ sult, users are less likely to read the notice and may therefore
+                                                                           The resulting recommendations for privacy improvements
+ be surprised when they realize that their mental models do
+                                                                        may include changing collection practice, or identifying op-
+ not match the system’s actual data practices [48].
+                                                                        portunities for data minimization. Data minimization re-
+    These issues paint a somewhat dire picture of the state
+                                                                        duces the risk of using data in ways that deviate from users’
+ of privacy notices. However, just abandoning the concept
+                                                                        expectations as well as liability risks associated with data
+ of notice is not a viable option, as the transparency notices
+                                                                        theft and unintended disclosure [48]. As an additional ben-
+ should provide is essential for users, businesses, and regu-
+                                                                        efit, it also reduces the complexity of data practices that
+ lators alike [107]. We argue that many of these issues can
+                                                                        need to be communicated to users in privacy notices. If
+ be addressed by placing the emphasis on how privacy no-
+                                                                        done early in a system’s design process, this may also be
+ tices are designed. Instead of providing notice merely to
+                                                                        an opportunity to consider and improve system constraints
+ fulfill legal and regulatory requirements, notices should ef-
+                                                                        related to privacy. For example, recognizing that a video
+ fectively inform users about data practices and provide ap-
+                                                                        camera is collecting information, the device designers may
+ propriate choices. Some proposed solutions point in that
+                                                                        decide to include a light or other signal indicating when the
+ direction, such as multi-layered privacy notices [9], just-in-
+                                                                        camera is on. The PIA report and data practices should be
+ time notices [101], and notices focused on unexpected data
+                                                                        updated to reflect any privacy-friendly improvements. This
+ practices [48, 107]. However, so far, there is little guid-
+                                                                        process may involve multiple iterations.
+ ance on the actual design and integration of such notices
+                                                                           Conducting a PIA informs notice design by helping to
+ into real-world systems. Next, we identify requirements and
+                                                                        determine if notices are necessary in the first place, providing
+ best practices for effective and usable privacy notice design.
+                                                                        an overview of data practices for which notice should be
+                                                                        given, potentially reducing the complexity of data practices,
+ 3.   REQUIREMENTS & BEST PRACTICES                                     and determining the audiences that need to be considered in
+                                                                        notice design. The outcome of a PIA is a deep understanding
+      FOR PRIVACY NOTICE DESIGN                                         of a system’s privacy characteristics, which can be codified
+   In order to make privacy notices effective and usable, they          in a comprehensive privacy policy.
+ should not be tacked on after the system has been completed               A privacy policy describes a system’s data practices in-
+ but instead be integrated into a system’s design. Privacy              cluding all relevant parameters, namely what data is being
+ notices and choice options can then be designed for specific           collected about users (and why), how this information is be-
+ audiences and their notice requirements, and take into ac-             ing used (and why), whether it is shared with third parties
+ count a system’s opportunities and constraints.                        and for what purposes, how long information is retained, as
+   In this section, we identify common requirements, nec-               well as available choice and access mechanisms [45]. This
+ essary considerations, and best practices for privacy notice.          full privacy policy serves as the definitive (and legally bind-
+ These aspects are based on a survey of the usable privacy lit-         ing) privacy notice. As such, it may be a long and complex
+ erature and an analysis of existing privacy design and assess-         document, which primarily serves the company to demon-
+ ment frameworks, such as Privacy by Design [36], privacy               strate transparency and regulatory compliance. It is there-
+
+
+                                                                    3
+
+USENIX Association                                                                   2015 Symposium on Usable Privacy and Security 3
+ fore mainly relevant for businesses and regulators and less            But would they expect this information to be shared with
+ interesting or useful to users. However, a well-defined pri-           data brokers or marketing firms? Probably not.” In these
+ vacy policy can serve as the basis for designing concise, user-        cases, users need clear privacy notices.
+ friendly privacy notices as it maps out the different data                If possible, one should not only rely on estimations of
+ practices about which users may need to be informed.                   what may be expected or unexpected. User surveys and ex-
+                                                                        periments can reveal actual privacy expectations. Creating
+ 3.2    Different Notices for Different Audiences                       personas [90] that represent different members of a specific
+    Privacy impact assessments and the creation of privacy              audience group can help ensure that less obvious concerns
+ policies are well-known and established concepts, but notice           are appropriately considered.
+ design often stops with the privacy policy. Whereas the full              For each data practice, all parameters relevant for creat-
+ privacy policy may be sufficient for businesses and regula-            ing a notice should be gathered. For instance, for a data
+ tors, the key challenge is to design effective privacy notices         collection practice this may include by whom information is
+ for users. Therefore, one needs to understand which audi-              collected, why, how it is used, for how long it is retained, and
+ ences have to be addressed by notices [23]. While determin-            if and how it is eventually deleted. For third-party sharing
+ ing a website’s audience may be straightforward (typically             practices, it is relevant with whom information is shared,
+ the visitors of the website), mobile applications, wearables,          why, and whether and how usage is restricted or limited in
+ smart cars, or smart home appliances expand the audiences              time. Data protection regulation may also provide specific
+ and user groups that need to be considered. Such systems               notice requirements (e.g., [41, 42, 43]).
+ may have a primary user, but potentially also multiple users              Regardless of regulatory requirements, additional infor-
+ with different privacy preferences. For example, a home lock           mation should be compiled about data practices – especially
+ automation system may collect information about all family             unexpected ones – to ensure the effectiveness of notices pro-
+ or household members, including guests [123]. Wearables,               vided to users. The notice should help the recipient make
+ such as Google Glass, may incidentally collect information             informed privacy decisions. This can be achieved by iden-
+ about bystanders. Social media and mobile applications en-             tifying reasons or benefits for the practice with regard to
+ able users to share information with and about others, e.g.,           a specific audience, determining implications and risks for
+ by tagging someone in a geo-referenced photo.                          the respective audience, and identifying remedies or choices
+    To determine the different audiences for privacy notices,           available to the respective audience. Providing reasons of-
+ the set of all data practices specified in the privacy pol-            fers the opportunity to explain the purpose of a potentially
+ icy needs to be analyzed to determine which data practices             unexpected, yet benign data practice [85]. Communicating
+ affect which audience. Typical audience groups are the pri-            risks [16], for instance with examples [59], supports an indi-
+ mary user of a system; secondary users, such as household              vidual’s assessment of privacy implications, especially when
+ members, having potentially less control over the system;              data practices are complex or abstract. Offering specific
+ and incidental users, such as bystanders, who may not even             choices makes the information actionable.
+ be aware that information about them is collected by a sys-
+ tem. Depending on the system, other or additional audience             3.4    System Constraints and Opportunities
+ groups may need to be considered. There may also be reg-                  A specific system may impose constraints on privacy no-
+ ulatory requirements applying to specific audience groups,             tices that need to be considered in their design. In general,
+ such as children [85], that have to be considered.                     aspects to consider are the different interfaces provided by a
+    While some audience groups may be affected by the same              system, including their input and output modalities, as well
+ data practices (e.g., data collection about the primary user           as their relation to specific audience groups. Specific inter-
+ and other household members by a smart home system),                   faces may have further constraints, such as limited screen
+ other groups may only be affected by very specific data prac-          real estate. For instance, the FTC [48] notes that providing
+ tices (e.g., while all of a wearable’s data practices affect the       notice and choice in the context of the IoT can be challenging
+ primary user, bystanders are only effected if they’re inciden-         due to the ubiquity of devices, persistence of collection, and
+ tally recorded by the device, for instance, when the primary           practical obstacles for providing information if devices lack
+ user takes a photo or video with a wearable device).                   displays or explicit user interfaces. Similar issues have al-
+                                                                        ready been recognized in the context of ubiquitous comput-
+ 3.3    Relevant and Actionable Information                             ing [74]. Designing notices for specific audiences may further
+    To be effective and draw the user’s attention, privacy no-          be limited by how the respective audience can be reached or
+ tices must contain relevant information. For each audience,            how they can communicate their privacy choices [103].
+ one should identify those data practices that are likely un-              Systems may also provide opportunities that can be lever-
+ expected for this audience in the prevalent transaction or             aged to provide a layered and contextualized notice concept
+ context. Those practices are relevant because they cross               for each audience, and potentially even integrate privacy no-
+ contextual boundaries [82] and thus violate contextual in-             tices and controls into a user’s primary activity [113]. By
+ tegrity [15, 91]. Providing notice and choice for such prac-           recognizing the constraints, designers may be able to find
+ tices should be prioritized. The FTC notes with respect to             creative and perhaps novel ways for giving notice. For in-
+ the IoT that not every data collection requires choice, but            stance, the lack of explicit user interfaces on a device can
+ that users should have control over unexpected data prac-              be compensated with privacy dashboards, video tutorials,
+ tices, such as data sharing with third parties [48]. FTC               privacy icons or barcodes on the device, and offering choices
+ chairwoman Ramirez explains this rationale as follows [107]:           at the point of sale or in setup wizards [48]. Identified con-
+ “Consumers know, for instance, that a smart thermostat is              straints may also be addressed by considering notice mech-
+ gathering information about their heating habits, and that a           anisms as part of the system design, i.e., adjusting system
+ fitness band is collecting data about their physical activity.         features to accommodate notices and controls.
+
+
+                                                                    4
+
+4 2015 Symposium on Usable Privacy and Security                                                                      USENIX Association
+ 3.5    Layered and Contextualized Notices                               motion detection is active or whether video and audio are
+    While it may be essential to be transparent about many               being recorded and potentially sent to a server. Users can
+ aspects of a system’s data practices, showing everything at             further access a full privacy notice through the screen to
+ once in a single notice is rarely effective. Instead, all but the       which the Xbox is connected, as well as on the Xbox web-
+ most simple notices should consist of multiple layers. Multi-           site [137]. Unfortunately, the LED indicators alone cannot
+ layered notices constitute a set of complementary privacy               make users aware of what information is being collected or
+ notices that are tailored to the respective audience and the            shared for what purposes, whereas the policy will likely be
+ prevalent contexts in which they are presented. The granu-              ignored by most users. Thus, additional notice layers could
+ larity of information provided in a specific notice layer must          enhance awareness and obtain informed consent from users.
+ be appropriate for the respective context. For example, a                  In Section 4 we introduce a design space for privacy notices
+ full privacy policy can be complemented by short and con-               that supports the development of a layered and contextual-
+ densed notices summarizing the key data practices [9, 85].              ized notice concept by exposing the relevant dimensions that
+ Just-in-time or transactional notices provide notice about              can be leveraged in the design of individual notices, namely
+ a specific data practice when it becomes relevant for the               the timing, channel, and modality of notices, as well as the
+ user [47], for example, informing about how contact infor-              control options a notice may provide.
+ mation is used or whether it is shared with third parties
+ when a user registers on a website.
+                                                                         3.6    User-centered Design and Evaluation
+    A multi-layered notice concept combines notices shown at                Once a notice concept has been developed for each audi-
+ different times, using different modalities and interfaces, and         ence, individual notices can be designed and evaluated in a
+ varying in terms of content and granularity in a structured             user-centered design process, or by engaging users in par-
+ approach. For example, some data practices may not require              ticipatory design [130]. When conceptual notices for differ-
+ an immediate notice, particularly those that are consistent             ent audiences overlap in terms of timing, channel, modality
+ with users’ expectations [46]. It can be expected that a fit-           and content, they can potentially be combined into a single
+ ness tracker collects information about the user’s physical             notice serving multiple audiences, as long as the resulting
+ activities – this is the main purpose of the device – thus              notice meets the requirements of each audience group.
+ this collection does not necessarily require prior notice. Au-             User testing and usability evaluation of notices can be in-
+ tomatically uploading a user’s activity data to a server or             tegrated into a system’s overall evaluation and quality assur-
+ sharing it with other apps may be less expected, thus ap-               ance processes. One should evaluate the individual notices,
+ propriate notice and choice should be given [85].                       as well as their combination and the overall notice concept.
+    Any specific notice should include only the information              Notices should be evaluated in the context of the actual sys-
+ and control options most relevant and meaningful to a spe-              tem or system prototypes to ensure that they integrate well
+ cific audience at that time. Following the details-on-demand            into the system’s interaction design. The effectiveness of no-
+ pattern [118], initial notices can either point towards addi-           tices and warnings can be evaluated along multiple dimen-
+ tional information and controls or be complemented with                 sions, such as user attention, comprehension, and recall [8,
+ alternative user interfaces to review data practices or pri-            12]. It is also important to evaluate whether notices help
+ vacy settings. Deciding what information to include in an               users make informed choices, both about using a particular
+ initial short notice is a crucial aspect at this stage, because         service and about exercising choice options [40, 66, 67].
+ users are more likely to provide consent to the short notice               Typically, notices should be evaluated in rigorous user
+ than click through to a more detailed privacy notice. Thus,             studies. However, budget and time constraints may not al-
+ if such a short notice does not capture all relevant informa-           ways allow for extensive evaluation. In such cases, expert
+ tion it may hide information and impair transparency [84].              evaluation with usability heuristics [89] can provide at least
+ This is especially an issue for unexpected data practices.              some indication of the notices’ effectiveness. Crowdsourcing
+ Therefore, the notice concept should structure notice layers            platforms also offer an opportunity for conducting quick and
+ hierarchically in such a way that the smallest notice either            inexpensive evaluations of privacy notice design [14].
+ already captures the main aspects of the data practice or                  The outlined best practices support the development of a
+ draws attention to more expressive notices. Subsequent lay-             comprehensive set of privacy notices tailored to a system’s
+ ers may add additional characteristics.                                 different audiences. In the next section, we describe the
+    Designers further need to be aware of not overwhelming               design space of privacy notices in detail to effectively support
+ users with privacy notices. While many data practices may               the design of individual notices as well as audience-specific
+ warrant a notice, providing too many or repetitive privacy              notice concepts.
+ notices can result in habituation – users click notices away
+ without considering their content. After a few repetitions,             4.    DESIGN SPACE OF PRIVACY NOTICES
+ the content of a warning literally does not register anymore               The design practices outlined in the previous section help
+ in the user’s brain [5, 6]. Finding the appropriate number of           to integrate notice design into a system’s development pro-
+ notices may require user testing. Polymorphic messages [5]              cess. The purpose of the design space described in this sec-
+ or forcing interaction with the notice [21, 22] can reduce              tion is to aid the design of specific notices by supporting
+ habituation effects. A good practice is to prioritize what and          system designers and privacy engineers in considering the
+ when notices are shown based on privacy risks associated                design dimensions of privacy notices. The design space also
+ with the respective data practice [49].                                 provides a taxonomy and vocabulary to compare, categorize,
+    An example for multi-layered design is the Microsoft Kinect          and communicate about different notice designs – within a
+ sensor. This device uses video, depth-cameras, and audio                product team as well as with other involved stakeholders,
+ to enable users to interact with games through motion and               such as the legal department, responsible for drafting the pri-
+ speech. The Kinect has two LEDs that indicate whether                   vacy policy, and management. The design space approach
+
+
+                                                                     5
+
+USENIX Association                                                                    2015 Symposium on Usable Privacy and Security 5
+ has also been used in other privacy and security research,                                                Privacy Notice
+ for example, for the creation of a taxonomy of social net-
+ work data [112], the investigation of web browser Privacy
+ Enhancing Technologies (PETs) [138], and the examination                     Timing            Channel               Modality           Control
+ of interfaces for anti-phishing systems [28].
+    We constructed our design space according to design sci-                   at setup          primary                visual            blocking
+
+ ence principles [102, 126]. Following Peffers et al.’s research
+                                                                              just in time      secondary              auditory         non-blocking
+ methodology [102], we developed and refined the design space
+ in an iterative process, starting with an extensive literature                context-
+                                                                                                  public                haptic           decoupled
+                                                                              dependent
+ review and the collection and assessment of multiple existing
+                                                                                                                       machine-
+ information systems and their privacy notices. This resulted                  periodic
+                                                                                                                       readable
+ in an initial privacy notice taxonomy, for which we collected
+                                                                              persistent
+ feedback in informal discussions with about 20 privacy ex-
+ perts and professionals in summer 2014 at the Symposium                      on demand
+ on Usable Privacy and Security [120] and at the Workshop
+ on the Future of Privacy Notice and Choice [30]. In further
+ iterations, we refined the design space by taking the expert                   Figure 1: The privacy notice design space.
+ feedback into consideration and assessing the applicability
+ and expressiveness of the design space in the context of sev-
+                                                                          example, a form to sign up for an email newsletter may con-
+ eral scenarios grounded in existing privacy notices.
+                                                                          tain a concise statement that email addresses are not shared
+    Figure 1 provides an overview of the design space. Its
+                                                                          with third parties [24]. Setup notices also provide the oppor-
+ main dimensions are a notice’s timing (when it is provided),
+                                                                          tunity to explain unexpected data practices that may have
+ channel (how it is delivered), modality (what interaction
+                                                                          a benign purpose in the context of the system [85]. Such
+ modes are used), and control (how are choices provided). In
+                                                                          explanations can be integrated into the system’s setup wiz-
+ the following, we describe each dimension in detail. Note,
+                                                                          ard or video tutorials. Showing privacy information before a
+ that it often makes sense to consider these dimensions in
+                                                                          website is visited can even impact purchase decisions. Egel-
+ parallel rather than in sequence, as different dimensions can
+                                                                          man et al. found that participants were more likely to pay
+ impact each other. Furthermore, the options for each di-
+                                                                          a premium at a privacy-protective website when they saw
+ mension presented here are not meant to be exclusive. The
+                                                                          privacy information in search results, as opposed to on the
+ design space can be extended to accommodate novel systems
+                                                                          website after selecting a search result [40].
+ and interaction methods.
+                                                                            However, privacy notices at setup also have multiple short-
+                                                                          comings. Users have become largely habituated to install-
+ 4.1     Timing                                                           time notices, such as end-user license agreements, and ig-
+    Timing has been shown to have a significant impact on                 nore them [19]. At setup time, users may have difficulty
+ the effectiveness of notices [12, 40, 56, 100]. Showing a no-            making informed decisions because they have not used the
+ tice at an inopportune time may result in users ignoring the             system yet and cannot fully assess its utility or weigh privacy
+ notice rather than shifting their attention to it [132]. De-             trade-offs. Furthermore, users may be focused on the pri-
+ lays between seeing a notice and making a privacy decision               mary task, namely completing the setup process to be able
+ (e.g., caused by distractions) can change the user’s percep-             to use the system, and fail to pay attention to notices [56].
+ tion of the notice [98] and even cancel out a notice’s effect [3].       Therefore, privacy notices provided at setup time should be
+ Thus, users may make different decisions at different points             concise and focus on data practices immediately relevant
+ in time, depending on what primary task they are engaged                 to the primary user rather than presenting extensive terms
+ in, information provided in a notice, and other contextual               of service [85]. Integrating privacy information into other
+ factors [2]. A comprehensive notice concept should provide               materials that explain the functionality of the system may
+ notices at different times tailored to a user’s needs in that            further increase the chance that users do not ignore it.
+ context. We describe six possible timing opportunities here.
+                                                                          4.1.2        Just in time
+ 4.1.1    At setup                                                           A privacy notice can be shown when a data practice is ac-
+    Notice can be provided when a system is used for the first            tive, for example when information is being collected, used,
+ time [85]. For instance, as part of a software installation              or shared. Such notices are referred to as “contextualized” or
+ process users are shown and have to accept the system’s                  “just-in-time” notices [13, 68, 85]. Patrick and Kenny [101]
+ terms of use. Receiving and acknowledging a HIPAA privacy                first proposed just-in-time click through agreements in order
+ notice [125] when checking into a doctor’s office in the U.S.            to provide notice and obtain consent with a concise dialog
+ can also be considered a setup notice – even if provided on              specific to a certain data practice or transactional context.
+ paper. Typically, privacy notices shown at setup time are                An example of notices triggered by data collection are cookie
+ complemented by a persistently available privacy policy that             consent notices shown on websites in Europe [43]. Just-in-
+ can be accessed retrospectively by users on demand.                      time notices can complement or replace setup notices.
+    An advantage of providing notices at setup time is that                  Just-in-time notices and obtaining express consent are
+ users can inspect a system’s data practices before using or              particularly relevant for data practices considered sensitive
+ purchasing it. The system developer may also prefer to pro-              or unexpected [48, 85]. For instance, in the case of mobile
+ vide information about data practices before use for liabil-             apps, access to sensitive information such as the user’s lo-
+ ity and transparency reasons. Setup notices can be used to               cation, contacts, photos, calendars, or the ability to record
+ make affirmative privacy statements to gain user trust. For              audio and video should be accompanied by just-in-time no-
+
+
+                                                                      6
+
+6 2015 Symposium on Usable Privacy and Security                                                                                   USENIX Association
+ tices [47]. Another example are cars with automatic head-             carefully [5] and their frequency needs to be balanced with
+ lamps that continually sense ambient light conditions; pro-           user needs. Data practices that are reasonably expected as
+ viding notice about this type of data collection might not be         part of the system may require only a single notice, whereas
+ necessary. However, privacy expectations may be violated              practices falling outside the expected context of use may
+ when this information is shared with an insurance company             warrant repeated notices. In general, it is also advisable to
+ to determine how often the car is driven at night. In such            show a notice anew if a data practice has changed.
+ cases, privacy notice as well as choices should be provided.             Periodic reminders of data practices can further help users
+ While just-in-time notices enhance transparency and enable            maintain awareness of privacy-sensitive information flows.
+ users to make privacy decisions in context, users have also           Reminders are especially appropriate if data practices are
+ been shown to more freely share information if they are given         largely invisible [10]. For example, in the health domain,
+ relevant explanations at the time of data collection [68].            patient monitoring devices in the home may remind users
+    Typically, just-in-time notices are shown before data are          on a weekly basis that data is being collected. Those mes-
+ collected, used, or shared if express user consent is required.       sages make the user aware of the on-going practice and can
+ On websites, information about how collected data will be             provide control options. Almuhimedi et al. [4] find that pe-
+ used can be presented near input fields in online forms [68].         riodic reminders of how often a user’s location and other
+ Just-in-time summary dialogs [7] can show summarized trans-           information has been accessed by mobile apps caused par-
+ action data before it is sent to a service provider. This ap-         ticipants to adjust and refine their privacy settings. Another
+ proach is often used before applications send error or crash          example of periodic reminders are the annual privacy notices
+ reports. Small delays to avoid interrupting the user’s pri-           U.S. financial institutions must provide to customers [35].
+ mary task may be acceptable [100, 98].                                   A challenge with periodic notices is that they must be
+                                                                       relevant to users in order to be not perceived as annoying.
+ 4.1.3    Context-dependent                                            Reminders should not be shown too frequently and should
+    The user’s and system’s context can also be considered to          focus on data practices about which users may not be aware.
+ show additional notices or controls if deemed necessary [113].        If a system has too many data practices requiring reminders,
+ Relevant context may be determined by a change of loca-               data practices can be prioritized based on their potential pri-
+ tion, additional users included in or receiving the data, and         vacy impact or a combined notice can remind about multiple
+ other situational parameters. Some locations may be par-              data practices. Individual reminders can also be integrated
+ ticularly sensitive, therefore users may appreciate being re-         into an overall notification schedule to ensure that users are
+ minded that they are sharing their location when they are in          not overwhelmed. Rotating warnings or changing their look
+ a new place, or when they are sharing other information that          can further reduce habituation effects [5, 132].
+ may be sensitive in a specific context. For example, Wang
+ et al. [129] proposed a notice that provides cues to Face-            4.1.5    Persistent
+ book users about the audience of their future post to help               Persistent notices can provide awareness of ongoing data
+ avoid oversharing. Facebook introduced a privacy checkup              practices in a less obtrusive manner. A persistent indica-
+ message in 2014 that is displayed under certain conditions            tor is typically non-blocking and may be shown whenever
+ before posting publicly. It acts as a “nudge” [1, 29] to make         a data practices is active, for instance when information is
+ users aware that the post will be public and to help them             being collected continuously or when information is being
+ manage who can see their posts (see Figure 2). In sensor-             transmitted [34, 47]. When inactive or not shown, persis-
+ equipped environments, such as smart homes, new users or              tent notices also indicate that the respective data practice is
+ visitors should also be made aware of what information is             currently not active. For instance, Android and iOS display
+ being collected and how it is used [74]. Privacy-preserving           a small icon in the status bar whenever an application ac-
+ proximity testing could help determine when the user is near          cesses the user’s location, if the icon is not shown the user’s
+ a sensor [10, 75].                                                    location is not being accessed. Privacy browser plugins, such
+    Challenges in providing context-dependent notices are de-          as Privacy Bird [34] or Ghostery [54], place an icon in the
+ tecting relevant situations and context changes. Further-             browser’s toolbar to inform users about the data practices
+ more, determining whether a context is relevant to an in-             or third party trackers of the website visited. Recording
+ dividual’s privacy concerns could in itself require access to         lights are examples of persistent notices that indicate when
+ that person’s sensitive data and privacy preferences [113].           a sensor is active. Camcorders, webcams, the Kinect sensor,
+ However, providing context-specific support may help users            Google Glass, and other devices feature such indicators.
+ make privacy decisions that are more aligned with their de-              An issue with such ambient indicators is that they often go
+ sired level of privacy in the respective situation and thus           unnoticed [105] and that most systems can only accommo-
+ foster trust in the system.                                           date such indicators for a small number of data practices. A
+                                                                       system should only provide a small set of persistent indica-
+ 4.1.4    Periodic                                                     tors to indicate activity of especially critical data practices.
+    Notices can be shown once, the first couple of times a data        Furthermore, persistent indicators should be designed to be
+ practice occurs, or every time. The sensitivity of the data           noticeable when they are active.
+ practice may determine the appropriate frequency. Addi-
+ tionally, if the notice includes a consent or control option,         4.1.6    On demand
+ it may be appropriate to obtain consent on different occa-               All previous timing options pertain to the system actively
+ sions, depending on the context, user action, or data being           providing notices to users. Users may also actively seek pri-
+ collected. However, showing a notice more than once can be            vacy information and request a privacy notice. Therefore,
+ overbearing and can lead to notice fatigue [18] and habitu-           systems should expose opportunities to access privacy no-
+ ation [6, 22]. Thus, repeating notices need to be designed            tices on demand [85]. A typical example is posting a pri-
+
+
+                                                                   7
+
+USENIX Association                                                                  2015 Symposium on Usable Privacy and Security 7
+ vacy policy at a persistent location [74] and providing links         text. A secondary channel leverages out-of-band communi-
+ to it from a website, app, or other privacy notices in the            cation to notify primary and secondary users. For instance,
+ system. A better option are privacy settings interfaces or            secondary channels can be used to provide setup notices.
+ privacy dashboards within the system that provide infor-              Rather than showing privacy information on the respective
+ mation about data practices; controls to manage consent;              device, choices could be provided at the point of sale (e.g.,
+ summary reports of what information has been collected,               opt-outs or opt-ins for specific data practices) or as part of
+ used, and shared by the system; as well as options to man-            video tutorials [48]. Just-in-time, context-dependent, and
+ age or delete collected information. Contact information for          periodic notices can be delivered as text messages or emails,
+ a privacy office should be provided to enable users to make           or any other available communication channel. This requires
+ written requests.                                                     that the user agrees to receive such notices and provides re-
+                                                                       spective contact information during setup [48]. For instance,
+ 4.2     Channel                                                       the iOS update process gives the option to email oneself the
+   Privacy notices can be delivered through different chan-            terms of service instead of reading them on the phone.
+ nels. We distinguish primary, secondary, and public chan-                On-demand notices can be made persistently available at
+ nels. A system may leverage multiple channels to provide              a well-defined location [74], such as posting a (multi-layered)
+ different types of notices.                                           privacy policy on the system’s website. Pointers to the pri-
+                                                                       vacy policy from the system or device (e.g., using visual
+ 4.2.1    Primary                                                      markers [10, 48]) can ease access to that privacy notice layer.
+    When a privacy notice is provided on the same platform                An increasingly common approach is to make privacy no-
+ or device a user interacts with, a primary channel is used            tices and controls available on a companion device, e.g., on
+ for delivering the notice. One example is a privacy notice            a paired smartphone rather than directly on the wearable
+ shown on the user’s smartphone that is either provided by             or IoT device. Such companion devices provide larger dis-
+ the app in use or the operating system. Another example               plays and more input and output options to make notices
+ are privacy notices shown on websites. The defining charac-           more accessible. Companion devices can also act as privacy
+ teristic of a primary channel is that the notice is provided          proxies [75] for a larger number of constrained devices and
+ within the user’s interaction with the system, i.e., the user         systems. Examples are centralized control centers for smart
+ is not required to change contexts. Thus, a browser plugin            home and IoT devices [48], or privacy and permission man-
+ that provides privacy information about a website (e.g., Pri-         agers on mobile devices [4, 47].
+ vacy Bird [34]) would also be considered a primary channel
+ as the notice is provided within the browsing context.                4.2.3    Public
+    Using a primary channel is typically preferable, because              Primary and secondary channels are targeted at specific
+ the notice is presented within the context of the system,             users. However, some systems are not aware of the iden-
+ which supports users in evaluating privacy implications and           tity of their users, especially secondary and incidental users.
+ their privacy preferences [97, 113]. The primary channel is           In such cases, public channels can be leveraged to provide
+ particularly suitable to provide notice to primary users, but         notice and potentially choices. Examples of public channel
+ can also be used to provide notices to secondary users. For           privacy notices are signs posted in public places to inform
+ instance, other household members can also be addressed by            about video surveillance or a camera’s recording indicator.
+ a smart home appliance’s privacy indicators.                             Public notices can also be supported by technology. IoT
+                                                                       devices and other systems may broadcast data practice spec-
+ 4.2.2    Secondary                                                    ifications wirelessly to other devices nearby [10] in so called
+    Some systems may have no or only limited primary chan-             privacy beacons [75]. For instance, a camera could inform
+ nels that can be leveraged for privacy notices and obtaining          about the purpose of its recordings, how long recordings are
+ consent [10]. Wearables, smart home appliances, and IoT               retained and who may access them. Such beacons can also
+ devices are examples of systems with constrained interac-             inform about available privacy controls [69].
+ tion capabilities. Such devices may have very small or no                Public channels can also be leveraged by users to commu-
+ displays, which makes it difficult to display notices in an in-       nicate their privacy preferences. Markers can be placed on
+ formative way [103]. For instance, privacy policies are more          physical objects to control object or face recognition [109].
+ difficult to read on mobile devices [119]. LEDs and other             A privacy beaconing approach can be used to broadcast pref-
+ output features could serve as persistent privacy indicators          erences to others nearby, for instance transmitting the wish
+ but are often insufficient to communicate relevant aspects            to not be photographed to camera phones nearby [70].
+ of data practices, such as for what purposes data is being
+ collected or with whom it is being shared. Moreover, IoT de-          4.3     Modality
+ vices may be installed in remote or less accessible locations.          Different modalities can be used to communicate privacy
+ The user may not be near the sensor device when a notice              notices to users. Which modality should be selected de-
+ is generated. The user’s context may further constrain the            pends on what the specific notice strives to achieve, the
+ use of primary channels for privacy notices. For instance,            user’s likely attention level, and the system’s opportunities
+ car owners cannot read detailed privacy notices while driv-           and constraints. According to the C-HIP model [32, 132],
+ ing; users of Internet-connected gym equipment may only               users process warning messages by switching their attention
+ want basic information about data sharing while they exer-            to them, extracting relevant information from the warning,
+ cise, but may be interested in learning more about privacy            and comprehending the information; a user’s attitudes and
+ implications when at home.                                            beliefs determine if the user acts on the warning. Privacy
+    In such cases, privacy notices can be provided via sec-            notices can target each aspect of this process and the choice
+ ondary channels, i.e., outside the respective system or con-          of modality can increase the effectiveness. For example, if
+
+
+                                                                   8
+
+8 2015 Symposium on Usable Privacy and Security                                                                    USENIX Association
+ users are engaged in a task that requires visual attention             dustry [38, 78, 104, 108] and in research projects [29, 34,
+ (e.g., driving), using audio to convey privacy information             55, 61], with varying levels of success. For example, the
+ may be more appropriate. Note that not all modalities may              AdChoices icon used by the online advertising industry and
+ be consistently available or effective. Accessibility issues due       placed on web ads has been shown to have low user com-
+ to physical or visual impairments need to be considered in             prehension [78]. Physical indicators, such as LEDs, may use
+ notice design [128]. Users may also not hear or see a notice           light to visually indicate data practices. LEDs do not have
+ due to distractions, blocked line of site, or headphone use.           to be binary (on or off) but could leverage colors and blink-
+ Thus, it is important to evaluate the saliency of different            ing patterns to convey different information [60]. Google
+ modalities used in notice design [132].                                Glass’ display is a transparent glass block that is visibly il-
+    We first discuss visual notices, including text and icons, as       luminated if the device is in use, which gives bystanders an
+ they are most common. Auditory and haptic signals can also             indication of whether the device is active.
+ be used to communicate privacy information. However, they                 The meaning of abstract indicators, such as icons or LEDs,
+ have a lower capacity for conveying information compared               often needs to be learned, thus requiring user education.
+ to visual notices, which may result in a user preference for           Users may also not notice them [105]. However, when done
+ visual or textual notices [28]. Quite often, modalities are            well pictorial symbols increase the salience and likelihood of
+ combined; for example, an audio signal may be used to draw             a warning being noticed [132], thus, combining icons with
+ attention to a visual notice displayed on a screen. Finally,           textual explanations in privacy notices may improve the ef-
+ machine-readable privacy notices enable the use of different           fectiveness of the notice, yet, does not require that users
+ modalities and representations depending on context.                   learn the exact meaning of the icon.
+                                                                           Visceral notices take an experiential rather than descrip-
+ 4.3.1    Visual                                                        tive approach [23]. For example, eyes appearing and grow-
+                                                                        ing on a smartphone’s home screen relative to how often the
+    Visual notices can be provided as text, images, icons, or
+                                                                        user’s location has been accessed [114] can leverage strong
+ a combination thereof. Presentation and layout are impor-
+                                                                        reactions to anthropomorphic design [23] to provide an am-
+ tant aspects in the design of visual notices [132], including
+                                                                        bient sense of exposure.
+ colors, fonts, and white space, all of which can impact users’
+ attention and comprehension of the notice [28, 29].
+    Textual notices can convey complex ideas to users. How-
+                                                                        4.3.2    Auditory
+ ever, linguistic properties have been shown to influence the              Auditory notices can take at least two forms: spoken word
+ perception of warning messages [58]; a notice’s framing af-            and sounds. Spoken word may be the form of an announce-
+ fects sharing decisions [3]. Specialized terms and jargon may          ment, pre-recorded or otherwise. One familiar example is
+ lead to low understanding or the inability to make appro-              the announcement when calling a hotline that the call might
+ priate privacy decisions [14, 77]. Thus, designers should pay          be recorded before being connected to a representative.
+ attention to a notice’s wording [132], including user test-               Sounds can be specialized for the device, or based on well-
+ ing [14].                                                              known sounds in that culture. Calo discusses several exam-
+    While today’s website privacy policies are often lengthy [64,       ples of visceral notices in which audio signals can “leverage
+ 83], privacy notices do not have to be. Relevant information           a consumer’s familiarity with an old technology” [23]. One
+ can often be expressed more concisely than in prose. For               example are digital cameras; although some digital cameras
+ instance, short notices for smartphone apps have been pro-             and smartphones do not have a physical shutter, they are
+ posed that convey useful privacy information in the form               often configured to emit a shutter sound to make secondary
+ of risk or expectation scores [53, 79, 80, 88]. Privacy ta-            users (i.e., the subjects of the picture) and passersby (in-
+ bles and privacy nutrition labels have also been proposed to           cidental users) aware that the device is collecting data by
+ summarize websites’ data practices [66, 84, 87]. Some pri-             taking a picture. A bill was proposed in the US Congress in
+ vacy notice formats have also been standardized by industry            2009 to make such camera shutter sounds mandatory [23].
+ or regulators, e.g., financial privacy notices in the U.S. [52].       The bill was not passed, however, some Asian countries have
+ Standardized notices offer a familiar interface for users, and         had such requirements for many years.
+ ease comparison of products [66].                                         Auditory warnings can also draw attention to data prac-
+    The effectiveness of notices can be increased by personal-          tices or other notices [132]. For example, the P3P browser
+ izing them to the specific user; for instance by including the         plugin Privacy Bird emitted different bird chirping sounds
+ user’s name in the notice [133] or leveraging other user char-         depending on whether the website’s privacy policy matched
+ acteristics, such as their demographics or familiarity with a          the user’s specified privacy preferences [34]. Balebako et
+ system [132]. An aspect related to personalization is the              al. [13] used sounds to draw attention to occasions when
+ translation of textual privacy notices into the user’s lan-            game apps accessed the user’s location and other data during
+ guage. Failing to translate may leave international users              game play. Auditory notices face similar challenges as icons
+ uninformed about the privacy policy or unable to exercise              – unless familiar [23], their meanings need to be learned.
+ control over their privacy settings [124].                             However, they can draw attention to ongoing data practices
+    Images, icons, and LEDs are further options for convey-             or privacy notices requiring user attention, especially for sys-
+ ing privacy information visually. Icons can quickly convey             tems and devices with constrained interaction capabilities.
+ privacy settings or currently active data practices. They
+ can be combined with a control switch to activate or deacti-           4.3.3    Haptic and other
+ vate the data practice [48]. However, due to privacy’s often             While not widely used for privacy notices yet, haptic feed-
+ abstract nature, images or icons depicting privacy concepts            back provides a potential modality to communicate privacy
+ can be difficult to develop. A number of icon sets have been           information. For instance, Balebako et al. [13] combined
+ proposed to represent various privacy concepts, both in in-            sound and vibration to notify users about data sharing on
+
+
+                                                                    9
+
+USENIX Association                                                                   2015 Symposium on Usable Privacy and Security 9
+ smartphones. Similar approaches could be used in wearable               tings need to be carefully considered [85], as they may be
+ devices without displays.                                               kept unchanged out of convenience or because they are in-
+   Other modalities taking advantage of human senses, such               terpreted as implicit recommendations [2]. Notice can also
+ as smell, wind, ambient lighting, or even taste [71], could             give explicit recommendations, for example, as nudges that
+ be potentially leveraged for privacy notices as well. For               highlight beneficial choices [1, 4], or with social navigation
+ instance, olfactory displays [72] could use chemical com-               cues that inform about others’ privacy choices [17, 99].
+ pounds to generate a pleasant or disgusting smell depending                Controls can be directly integrated into the notice, in
+ on whether a system or app is privacy-friendly or invasive.             which case they may be blocking or non-blocking, or they
+ Such approaches may warrant further exploration.                        can be decoupled to be used on demand by users. This may
+                                                                         be desirable if the control panel is complex or if the notice
+ 4.3.4    Machine-readable                                               provides only limited opportunities for integrating control.
+    The previous modalities directly engage the user’s senses.
+ An additional modality offered by technical systems is to en-           4.4.1    Blocking
+ code data practices in a machine-readable format and com-                  Setup, just-in-time, context-dependent, and periodic no-
+ municate them to other systems or devices where the infor-              tices may include blocking controls. A blocking notice re-
+ mation is rendered into a privacy notice. This way, the ori-            quires the user to make a choice or provide consent based
+ gin system only needs to specify the data practices and can             on the information provided in the notice. Until the user
+ leave it to the recipient how the information is presented to           provides a choice he or she cannot continue and the respec-
+ the user, leveraging that system’s input and output capabili-           tive data practice is blocked. Blocking notices typically con-
+ ties. This also provides the opportunity to present notices in          stitute opt-in consent, e.g., when terms of service must be
+ different formats on different devices, or differently for spe-         accepted in order to use the service, but ideally should pro-
+ cific audiences. However, there is also a risk that machine-            vide more meaningful choices. For example, if a smartphone
+ readable data practices are misinterpreted or misrepresented            privacy notice states that the camera app can access the de-
+ by a device. Transparent documentation, certification, or               vice’s location, users should be able to selectively allow or
+ established guidelines on how the machine-readable format               deny this access while still being able to use the app.
+ should be interpreted may alleviate this issue [110].                      An issue with such clickthrough agreements [101] is that
+    Maganis et al. equipped devices with small displays that             users may click without reading the provided information.
+ show active QR codes, which encode recent data collection               Moving away from just presenting yes and no buttons can
+ history and the device’s privacy policy [81]. Privacy bea-              increase engagement with the dialog. For instance, Fischer-
+ cons [75] have already been mentioned as an approach to                 Hübner et al. propose using a map metaphor on which the
+ transmit machine-readable data practices to other devices.              user has to drag and drop data onto areas corresponding
+    The Platform for Privacy Preferences (P3P) is a stan-                to their sharing preference [50]. Bravo-Lillo et al. found
+ dard machine-readable format for expressing data practices.             that forcing users to interact with relevant information in
+ Websites provide a P3P policy that P3P user agents, such                the notice, e.g., by having to move the mouse cursor over a
+ as Privacy Bird [34] or Internet Explorer, can obtain and               specific text, can effectively address habituation [21, 22].
+ render. While P3P failed to reach widespread adoption [33],
+ communicating data practices in a machine-readable format               4.4.2    Non-blocking
+ may gain acceptance in the IoT context [10, 113]. Smart-                  Blocking controls require engagement, which can be ob-
+ phone apps or centralized command centers could aggregate               trusive. Non-blocking controls can provide control options
+ privacy information from multiple constrained devices and               without forcing user interaction. For instance, Facebook and
+ offer a unified notice format and privacy controls.                     Google+ provide integrated sharing controls when users cre-
+                                                                         ate a post. Users who do not interact with these controls
+ 4.4     Control                                                         have their posts shared according to the same settings as
+    Whenever possible, privacy notices should not only pro-              their previous posts. The same dialog can also inform about
+ vide information about data practices but also include pri-             a post’s audience [129]. Privacy notices can also link to a
+ vacy choices or control options. Choices make the informa-              system’s privacy settings to ease access to privacy controls
+ tion in privacy notices actionable and enable users to express          without blocking the interaction flow.
+ their consent and their privacy preferences.
+    The typical choice models are opt-in, i.e., the user must            4.4.3    Decoupled
+ explicitly agree to a data practice, and opt-out, i.e., the user           Some notices may not provide any integrated privacy con-
+ may advise the system provider to stop a specific practice.             trols due to system or device constraints. They can be
+ However, choices need not be binary. Instead users can be               complemented by privacy controls that are decoupled from
+ provided with controls to refine purposes for which collected           the specific privacy notice. For instance privacy dashboards
+ information can be used, specify recipients of information              and privacy managers enable users to review and change
+ sharing, or vary the granularity of information collected or            privacy settings when needed [47, 48]. Online companies,
+ shared. The goal should be to provide means for users to                like Google, offer such privacy dashboards to control pri-
+ express preferences globally and selectively [74] instead of a          vacy settings across multiple of their services; advertising
+ take-it-or-leave-it approach. Controls need to be designed              associations provide websites to allow web users to opt out
+ well in order to not overwhelm the user with choices [115].             of targeted advertising for all partners. Apple’s iOS provides
+    Furthermore, offering elaborate privacy controls can lead            a settings menu to control privacy settings for installed apps.
+ to oversharing over time, either because users feel in control             Decoupled privacy controls may also take a more holistic
+ and thus share more [20], or just because of the usability              approach by attempting to learn users’ privacy preferences
+ cost of managing the settings [65]. Therefore, default set-             from their control choices. Those learned preferences could
+
+
+                                                                    10
+
+10 2015 Symposium on Usable Privacy and Security                                                                     USENIX Association
+ then be applied to other systems, for example, when a new
+ device is connected to the user’s smart home system [48].
+
+ 5.    USE CASES
+    The description of the privacy notice design space high-
+ lights the variety of potential privacy notice designs. In this
+ section, we discuss privacy notice approaches in three dif-
+ ferent domains, how they map onto our design space, and
+ identify potential design alternatives.
+                                                                          Figure 2: Facebook’s privacy checkup notice warns
+ 5.1    Website & Social Media Privacy Policies                           the user before posting publicly.
+    The prevalent approach for providing notice on websites
+ is to post the website’s privacy policy on a dedicated page.
+ Audiences of a website’s privacy policy are primary and sec-             required by European data protection regulation have been
+ ondary users, as well as regulators. Websites typically pro-             implemented as blocking notices, as well as non-blocking no-
+ vide notices on demand (timing), i.e., users need to seek                tices, e.g., a banner shown at the top of a page that does
+ and access the privacy policy if they want to learn about a              not impair use of the website.
+ website’s data practices. Website notices typically use the
+ primary channel, because websites are not tied to a specific             5.2   Smartphone app permissions
+ hardware or screen size, and are largely visual (modality).                 In contrast to websites’ privacy policies, privacy and per-
+ Privacy controls are often decoupled from a privacy notice               mission management on smartphones employs a more in-
+ (control ), i.e., the privacy policy may point to a settings page        teractive approach. Whereas websites manage privacy on
+ that allows users to manage privacy, typically by opting-out             their own, mobile platforms regulate who installed apps ac-
+ of certain practices, such as data sharing with advertisers.             cess sensors and user resources (e.g., contacts and text mes-
+    The status quo of website privacy notices is a major rea-             sages). Currently, the two major platforms, Android and
+ son why notice and choice is considered ineffective [25, 33,             iOS, take different approaches in terms of how they pro-
+ 116]. However, some websites have developed more effective               vide privacy notices and controls to users concerning apps’
+ notice concepts. For instance, Microsoft [86], Facebook [44],            access to resources. In the following, we discuss how their
+ and others have implemented multi-layered privacy policies               approaches utilize different parts of the design space. We fo-
+ that are also interactive. Explanations are integrated into              cus on the current versions of those platforms (iOS 8.x and
+ the privacy page and details are provided on demand rather               Android 5.x).
+ than showing a long privacy policy. But improving the pre-                  For both iOS and Android the smartphone itself is the
+ sentation of the privacy policy is not sufficient if users do not        primary channel. Both systems show privacy notices mainly
+ access it. Users require notices integrated into the website             on the device. Apps can also be installed via a secondary
+ in addition to a privacy policy.                                         channel, namely a Web store for Android and the iTunes
+    One approach is to leverage different timing options, such            application for iOS. While this secondary channel is available
+ as just-in-time and contextual notices. Notices can be shown             via a computer, the notice design is almost identical to app
+ when a data practice occurs for the first time or when the               installation directly on the device.
+ user uses a specific feature for the first time. Notices can                In terms of modality, both systems primarily use visual
+ be integrated into online forms to make users aware of how               notices. Android further requires apps to declare requested
+ their provided data is used and with whom it may be shared.              permissions in a manifest (machine-readable), while iOS apps
+ Browsers also provide just-in-time notices for resource ac-              may specify usage descriptions for access of restricted re-
+ cess, e.g., when a website wants to use the user’s location.             sources (e.g., location or contacts).
+ Contextual notices can be used to warn about potentially                    In their app stores, both platforms provide links to an
+ unintended settings. For instance, Facebook introduced a                 app’s privacy policy, which users may access on demand.
+ privacy checkup warning when posting publicly, see Figure 2.             Android further integrates privacy notices into an app’s in-
+ This blocking notice explains the potential issue and offers             stallation process (at setup). The user sees a screen that
+ integrated privacy controls. The same notice could be re-                lists the requested app permissions, and the user must ei-
+ alized with non-blocking controls, e.g., as a banner below               ther accept all permissions (blocking) or not install the app.
+ the post entry field; by blocking the publishing of the post,            When an app update changes the requested permissions, a
+ users are forced to validate their settings. Also note that              similar notice is shown (periodic).
+ the dialog does not contain an “OK” button; the user needs                  The app installation process on iOS does not include any
+ to make a specific choice.                                               privacy notices. Instead, iOS shows notices when an app
+    Varying a notice’s channel is not meaningful for most web-            wants to access a resource for the first time, see Figure 3.
+ sites, because the primary channel is well accessible. How-              These notices are blocking and ask the user to allow or deny
+ ever, secondary channels, such as email, SMS, and mobile                 the access request. The notice may contain a developer-
+ app notifications, are being used by social media sites to pro-          specified explanation [121]. In addition, many iOS apps in-
+ vide privacy-relevant notifications, for instance, when one              tegrate explanations into the application flow before the ac-
+ has been tagged in a photo or receives a friend request.                 cess request is shown. As of iOS 8, the app developer can
+    Most privacy controls on websites are decoupled from spe-             also choose to show the authorization notice in advance, but
+ cific notices. But account registration forms may require                iOS enforces that a resource cannot be accessed without user
+ users to provide opt-in consent for certain data practices be-           authorization. In iOS 8, permission requests are not periodic
+ fore the account can be created. Cookie consent notices as               and are only requested once [76]. However, iOS shows peri-
+
+
+                                                                     11
+
+USENIX Association                                                                    2015 Symposium on Usable Privacy and Security 11
+                                                                          determine whom to contact, which introduces additional pri-
+                                                                          vacy implications. Another option is to use a public channel,
+                                                                          for instance by wirelessly broadcasting a machine-readable
+                                                                          notice that a photo has been taken. The incidental user’s
+                                                                          device could render the notice visually and use sound or vi-
+                                                                          bration to draw attention to the visual notice (modalities).
+                                                                          A blocking control option does not make much sense in the
+                                                                          context of taking photos and videos, as the primary user
+                                                                          would have to wait until consent is collected from all by-
+ Figure 3: iOS’s just-in-time notice with purpose ex-                     standers, even though bystanders and the user may be in mo-
+ planation (left) and periodic reminder (right).                          tion. Thus, incidental users could be given the non-blocking
+                                                                          option to retroactively opt-out of being photographed. This
+                                                                          choice would need to be relayed back to the primary user’s
+ odic reminders for apps that have permission to access the               device, which could then either delete the photo or detect
+ user’s location in the background, see Figure 3. Both iOS                and remove or blur the incidental user (which poses addi-
+ and Android also use a persistent location icon in the toolbar           tional technical challenges that would need to be addressed).
+ indicating that location information is being accessed.                  While this could provide a viable solution, it also requires
+    On iOS, users can access a privacy settings menu that                 bystanders to express their consent any time someone takes
+ facilitates inspection and adjustment of privacy settings for            a photo nearby, which may become cumbersome in crowded
+ specific resources, globally as well as for specific apps (on de-        places or at popular tourist spots. An incidental user’s pref-
+ mand, decoupled ). Android provided a similar option (Ap-                erences could either be stored on their device, which then
+ pOps) in a previous version, but the current version does                could automatically respond to such photo notifications, or
+ not allow users to change an app’s permissions. Users can                the incidental user’s photo preferences could be broadcast
+ inspect an app’s permissions in the app store but the only               to photographers nearby [70].
+ option for privacy control is to uninstall the app.
+    Thus, the main difference between the platforms is the                6.   CONCLUSIONS
+ level of control afforded to the user. iOS users may choose                 We presented a design space that provides a structured
+ to deny an app access to any specific resource requested,                approach and vocabulary to discuss and compare different
+ yet continue to use the app. In contrast, Android users                  privacy notice designs. This can support the design of pri-
+ must accept all of an app’s permissions in order to use it.              vacy notices and controls. The design space should be lever-
+ Android could make better use of different timing options                aged as part of a comprehensive design process that focuses
+ for notices and offer more controls; iOS leverages the options           on audience-specific privacy notice requirements and con-
+ in the privacy notice design space more comprehensively at               siders a system’s opportunities and constraints, in order to
+ the time of writing. However, Google announced in May                    develop a notice and choice concept that is well integrated
+ 2015 that Android will also allow users to grant or revoke               with the respective system, rather than bolted on. Notices
+ permissions selectively in the future [39].                              should be evaluated in user studies.
+                                                                             A key aspect of effective notice design is the realization
+ 5.3    Photo & Video Lifelogging                                         that a privacy policy, which may be necessary for regulatory
+    Lifelogging [117] aims to support memorization and re-                compliance, is insufficient and often unsuitable for informing
+ trieval of everyday events. A common aspect of lifelogging               users. Privacy policies need to be accompanied by a notice
+ approaches is the recording of photos and videos at frequent             concept that leverages the options provided in the notice
+ intervals, e.g., with GoPro cameras or neck-worn cameras                 design space to provide information relevant to the targeted
+ that automatically take a picture every few minutes. A ma-               audience and to make that information actionable by provid-
+ jor issue with those technologies is that they not only record           ing real choices. Actionability is important, because privacy
+ the primary user but also bystanders (incidental users) [62].            notices without control may leave users feeling helpless [100].
+ Yet, privacy notices for lifelogging devices, such as the Au-            Empowering users with privacy controls increases their trust
+ tographer camera [11] or Google Glass, are mainly targeted               and may result in increased use and disclosure [20].
+ at the primary user. They typically provide a privacy policy                Novel technologies and integrated devices, such as wear-
+ on the manufacturer’s website, privacy settings in a mobile              ables or the Internet of Things, pose new challenges for the
+ companion app, or a web portal to control sharing and access             design of privacy notices and controls. Information collec-
+ to the data stream (secondary channel, on demand, decou-                 tion is continuous and sharing paramount [73]. Public pol-
+ pled ). Incidental users neither receive privacy notices nor             icy, legislation, and technological approaches need to work
+ have options to control being recorded, except for a record-             together to enable users to manage their privacy in such sys-
+ ing indicator light or a shutter sound on some devices.                  tems. The identified best practices and the proposed design
+    Based on the design space, we can consider alternatives               space provide the means to reason about meaningful design
+ to notify and give control to incidental users. Ideally, in-             options for notice and control in such systems. For instance,
+ cidental users should be informed at the moment they are                 by leveraging alternative channels or modalities, and pro-
+ being recorded or soon afterwards (just-in-time) and should              viding notices and control options at different times in the
+ be given the opportunity to withdraw consent (control ). No-             information lifecycle. A future challenge is to develop and
+ tices on the device (primary channel ) are likely not effective,         provide tools to support the identification of notice require-
+ as they may not be salient. In order to leverage a secondary             ments, system opportunities, and applicable options in the
+ channel, e.g., send a notification to the bystander’s smart-             design space, and explore the (semi-)automated generation
+ phone, the bystander would need to be identified in order to             of notice and control interfaces.
+
+
+                                                                     12
+
+12 2015 Symposium on Usable Privacy and Security                                                                      USENIX Association
+ Acknowledgments                                                        [15] L. Barkhuus. The Mismeasurement of Privacy: Using
+ This research was partially funded by NSF grants CNS-                       Contextual Integrity to Reconsider Privacy in HCI.
+ 1012763, CNS-1330596, and DGE-0903659, as well as by                        In Proc. CHI ’12. ACM, 2012.
+ Facebook. The authors would like to thank Aditya Marella               [16] L. Bauer, C. Bravo-Lillo, L. F. Cranor, and
+ and Maritza Johnson for initial contributions to this project;              E. Fragkaki. Warning design guidelines. Tech. report
+ the privacy and usability experts who provided feedback on                  CMU-CyLab-13-002, CyLab, Carnegie Mellon
+ iterations of the design space; as well as Alessandro Acquisti,             University, 2013.
+ Sameer Patil, Yang Wang, our shepherd Andrew Patrick,                  [17] A. Besmer, J. Watson, and H. R. Lipford. The
+ and our reviewers for feedback on earlier drafts.                           impact of social navigation on privacy policy
+                                                                             configuration. In Proc. SOUPS ’10. ACM, 2010.
+ 7.   REFERENCES                                                        [18] R. Böhme and J. Grossklags. The security cost of
+                                                                             cheap user interaction. In Proc. Workshop on New
+   [1] A. Acquisti. Nudging privacy: The behavioral                          Security Paradigms. ACM, 2011.
+       economics of personal information. IEEE Security
+                                                                        [19] R. Böhme and S. Köpsell. Trained to accept?: A field
+       Privacy, 7(6):82–85, 2009.
+                                                                             experiment on consent dialogs. In Proc. CHI ’10.
+   [2] A. Acquisti, L. Brandimarte, and G. Loewenstein.                      ACM, 2010.
+       Privacy and human behavior in the age of
+                                                                        [20] L. Brandimarte, A. Acquisti, and G. Loewenstein.
+       information. Science, 347(6221):509–514, 2015.
+                                                                             Misplaced confidences privacy and the control
+   [3] I. Adjerid, A. Acquisti, L. Brandimarte, and                          paradox. Social Psychological and Personality
+       G. Loewenstein. Sleights of privacy: Framing,                         Science, 4(3):340–347, 2013.
+       disclosures, and the limits of transparency. In Proc.
+                                                                        [21] C. Bravo-Lillo, L. F. Cranor, S. Komanduri,
+       SOUPS ’13, page 9. ACM, 2013.
+                                                                             S. Schechter, and M. Sleeper. Harder to ignore?
+   [4] H. Almuhimedi, F. Schaub, N. Sadeh, I. Adjerid,                       Revisiting pop-up fatigue and approaches to prevent
+       A. Acquisti, J. Gluck, L. F. Cranor, and Y. Agarwal.                  it. In Proc. SOUPS ’14, 2014.
+       Your location has been shared 5,398 times! a field
+                                                                        [22] C. Bravo-Lillo, S. Komanduri, L. F. Cranor, R. W.
+       study on mobile app privacy nudging. In Proc. CHI
+                                                                             Reeder, M. Sleeper, J. Downs, and S. Schechter. Your
+       ’15. ACM, 2015.
+                                                                             attention please: Designing security-decision uis to
+   [5] B. Anderson, B. Kirwan, D. Eargle, S. Howard, and                     make genuine risks harder to ignore. In Proc. SOUPS
+       A. Vance. How polymorphic warnings reduce                             ’13. ACM, 2013.
+       habituation in the brain – insights from an fMRI
+                                                                        [23] R. Calo. Against notice skepticism in privacy (and
+       study. In Proc. CHI ’15. ACM, 2015.
+                                                                             elsewhere). Notre Dame Law Review,
+   [6] B. Anderson, A. Vance, B. Kirwan, E. D., and                          87(3):1027–1072, 2012.
+       S. Howard. Users aren’t (necessarily) lazy: Using
+                                                                        [24] J. Cannon. Privacy in Technology. IAPP, 2014.
+       NeuroIS to explain habituation to security warnings.
+                                                                        [25] F. Cate. The Limits of Notice and Choice. IEEE
+       In Proc. ICIS ’14, 2014.
+                                                                             Security Privacy, 8(2):59–62, Mar. 2010.
+   [7] J. Angulo, S. Fischer-Hübner, T. Pulls, and
+                                                                        [26] Center for Information Policy Leadership. Ten Steps
+       U. König. HCI for Policy Display and
+                                                                             to Develop a Multilayered Privacy Notice. White
+       Administration. In Privacy and Identity Management
+                                                                             paper, Mar. 2007.
+       for Life, pages 261–277. Springer, 2011.
+                                                                        [27] Centers for Medicare & Medicaid Services. The
+   [8] J. J. Argo and K. J. Main. Meta-Analyses of the
+                                                                             Health Insurance Portability and Accountability Act
+       Effectiveness of Warning Labels. Journal of Public
+                                                                             of 1996 (HIPAA). http://www.cms.hhs.gov/hipaa/,
+       Policy & Marketing, 23(2):193–208, Oct. 2004.
+                                                                             1996.
+   [9] Article 29 Data Protection Working Party. Opinion
+                                                                        [28] Y. Chen, F. M. Zahedi, and A. Abbasi. Interface
+       10/2004 on More Harmonised Information
+                                                                             design elements for anti-phishing systems. In
+       Provisions. WP 100, Nov. 2004.
+                                                                             Service-Oriented Perspectives in Design Science
+  [10] Article 29 Data Protection Working Party. Opinion
+                                                                             Research, pages 253–265. Springer, 2011.
+       8/2014 on the Recent Developments on the Internet
+                                                                        [29] E. Choe, J. Jung, B. Lee, and K. Fisher. Nudging
+       of Things. WP 223, Sept. 2014.
+                                                                             people away from privacy-invasive mobile apps
+  [11] Autographer. http://www.autographer.com, 2012.
+                                                                             through visual framing. In Proc. INTERACT ’13.
+       accessed: 2015-06-01.
+                                                                             Springer, 2013.
+  [12] R. Balebako. Mitigating the Risks of Smartphone
+                                                                        [30] CMU CyLab. Workshop on the future of privacy
+       Data Sharing: Identifying Opportunities and
+                                                                             notice and choice.
+       Evaluating Notice. PhD thesis, Engineering and
+                                                                             https://www.cylab.cmu.edu/news events/events/fopnac/,
+       Public Policy, Carnegie Mellon University, 2014.
+                                                                             June 27 2015.
+  [13] R. Balebako, J. Jung, W. Lu, L. F. Cranor, and
+                                                                        [31] L. Cranor. Giving notice: Why privacy policies and
+       C. Nguyen. Little brothers watching you: Raising
+                                                                             security breach notifications aren’t enough. IEEE
+       awareness of data leaks on smartphones. In Proc.
+                                                                             Communications Magazine, 43(8):18–19, Aug. 2005.
+       SOUPS ’13. ACM, 2013.
+                                                                        [32] L. F. Cranor. A framework for reasoning about the
+  [14] R. Balebako, R. Shay, and L. F. Cranor. Is your
+                                                                             human in the loop. In Proc. UPSEC ’08. USENIX
+       inseam a biometric? a case study on the role of
+                                                                             Assoc., 2008.
+       usability studies in developing public policy. In Proc.
+                                                                        [33] L. F. Cranor. Necessary but not sufficient:
+       USEC ’14, 2014.
+                                                                             Standardized mechanisms for privacy notice and
+
+
+                                                                   13
+
+USENIX Association                                                               2015 Symposium on Usable Privacy and Security 13
+       choice. Journal on Telecommunications and High                    M. Hansen, S. Pearson, and M. C. Mont. HCI
+       Technology Law, 10:273, 2012.                                     Designs for Privacy-Enhancing Identity Management.
+  [34] L. F. Cranor, P. Guduru, and M. Arjula. User                      In Digital Privacy: Theory, Technologies, and
+       interfaces for privacy agents. ACM TOCHI,                         Practices, pages 229–252. Auerbach Pub., 2008.
+       13(2):135–178, 2006.                                         [51] H. Fu, Y. Yang, N. Shingte, J. Lindqvist, and
+  [35] L. F. Cranor, K. Idouchi, P. G. Leon, M. Sleeper,                 M. Gruteser. A field study of run-time location
+       and B. Ur. Are they actually any different?                       access disclosures on android smartphones. In Proc.
+       Comparing thousands of financial institutions’                    USEC ’14, 2014.
+       privacy practices. In Proc. WEIS ’13, 2013.                  [52] L. Garrison, M. Hastak, J. M. Hogarth, S. Kleimann,
+  [36] G. Danezis, J. Domingo-Ferrer, M. Hansen, J.-H.                   and A. S. Levy. Designing Evidence-based
+       Hoepman, D. Le Métayer, R. Tirtea, and S. Schiffner.             Disclosures: A Case Study of Financial Privacy
+       Privacy and Data Protection by Design – from policy               Notices. Journal of Consumer Affairs, 46(2):204–234,
+       to engineering. report, ENISA, Dec. 2014.                         June 2012.
+  [37] M. Deng, K. Wuyts, R. Scandariato, B. Preneel, and           [53] C. Gates, N. Li, H. Peng, B. Sarma, Y. Qi,
+       W. Joosen. A privacy threat analysis framework:                   R. Potharaju, C. Nita-Rotaru, and I. Molloy.
+       supporting the elicitation and fulfillment of privacy             Generating summary risk scores for mobile
+       requirements. Requirements Engineering, 16(1):3–32,               applications. IEEE Trans. Dependable and Secure
+       Nov. 2010.                                                        Computing, 11(3):238–251, May 2014.
+  [38] Disconnect.me. Privacy policies are too complicated:         [54] Ghostery. https://www.ghostery.com. accessed:
+       We’ve simplified them. https://disconnect.me/icons,               2015-06-01.
+       Dec. 2014. accessed: 2015-06-01.                             [55] J. Gomez, T. Pinnick, and A. Soltani. KnowPrivacy.
+  [39] J. Eason. Android M developer preview & tools.                    Final report, UC Berkeley, School of Information,
+       Android Developers Blog, May 28 2015.                             2009.
+       http://android-                                              [56] N. S. Good, J. Grossklags, D. K. Mulligan, and J. A.
+       developers.blogspot.com/2015/05/android-m-                        Konstan. Noticing notice: a large-scale experiment
+       developer-preview-tools.html, accessed:                           on the timing of software license agreements. In Proc.
+       2015-06-01.                                                       CHI ’07. ACM, 2007.
+  [40] S. Egelman, J. Tsai, L. F. Cranor, and A. Acquisti.          [57] G. Greenleaf. Sheherezade and the 101 data privacy
+       Timing is everything?: the effects of timing and                  laws: Origins, significance and global trajectories.
+       placement of online privacy indicators. In Proc. CHI              Journal of Law, Information and Science, 23(1):4–49,
+       ’09. ACM, 2009.                                                   2014.
+  [41] European Parliament and Council. Directive                   [58] M. Harbach, S. Fahl, P. Yakovleva, and M. Smith.
+       95/46/EC on the protection of individuals with                    Sorry, I don’t get it: An analysis of warning message
+       regard to the processing of personal data and on the              texts. In Proc. USEC ’13. Springer, 2013.
+       free movement of such data. Official Journal of the          [59] M. Harbach, M. Hettig, S. Weber, and M. Smith.
+       European Communities, (L 281):31–50, 1995.                        Using personal examples to improve risk
+  [42] European Parliament and Council. Directive                        communication for security & privacy decisions. In
+       2002/58/EC concerning the processing of personal                  Proc. CHI ’14. ACM, 2014.
+       data and the protection of privacy in the electronic         [60] C. Harrison, J. Horstman, G. Hsieh, and S. Hudson.
+       communications sector (Directive on privacy and                   Unlocking the expressivity of point lights. In Proc.
+       electronic communications). Official Journal of the               CHI ’12. ACM, 2012.
+       European Communities, (L 201), 2002.                         [61] L.-E. Holtz, H. Zwingelberg, and M. Hansen. Privacy
+  [43] European Parliament and Council. Directive                        Policy Icons. In Privacy and Identity Management
+       2009/136/EC. Official Journal of the European                     for Life, pages 279–285. Springer, 2011.
+       Communities, (L 337), 2009.                                  [62] G. Iachello, K. N. Truong, G. D. Abowd, G. R.
+  [44] Facebook. Data policy.                                            Hayes, and M. Stevens. Prototyping and sampling
+       https://www.facebook.com/privacy/explanation,                     experience to evaluate ubiquitous computing privacy
+       2015. accessed: 2015-06-01.                                       in the real world. In Proc. CHI ’06. ACM, 2006.
+  [45] Federal Trade Commission. Privacy online: a report           [63] P. G. Inglesant and M. A. Sasse. The True Cost of
+       to Congress. FTC report, 1998.                                    Unusable Password Policies: Password Use in the
+  [46] Federal Trade Commission. Protecting consumer                     Wild. In Proc. CHI ’10. ACM, 2010.
+       privacy in an era of rapid change. FTC report, 2012.         [64] C. Jensen and C. Potts. Privacy policies as
+  [47] Federal Trade Commission. Mobile privacy                          decision-making tools: an evaluation of online
+       disclosures: Building trust through transparency.                 privacy notices. In Proc. CHI ’04. ACM, 2004.
+       FTC staff report, Feb. 2013.                                 [65] M. J. Keith, C. Maynes, P. B. Lowry, and J. Babb.
+  [48] Federal Trade Commission. Internet of things:                     Privacy fatigue: The effect of privacy control
+       Privacy & security in a connected world. FTC staff                complexity on consumer electronic information
+       report, Jan. 2015.                                                disclosure. In Proc. ICIS ’14. SSRN, 2014.
+  [49] A. Felt, S. Egelman, M. Finifter, D. Akhawe, and             [66] P. G. Kelley, L. Cesca, J. Bresee, and L. F. Cranor.
+       D. Wagner. How to ask for permission. In Proc.                    Standardizing privacy notices: an online study of the
+       HOTSEC ’12, 2012.                                                 nutrition label approach. In Proc. CHI ’10. ACM,
+  [50] S. Fischer-Hübner, J. S. Pettersson, M. Bergmann,
+
+
+                                                               14
+
+14 2015 Symposium on Usable Privacy and Security                                                             USENIX Association
+       2010.                                                                2008.
+  [67] P. G. Kelley, L. F. Cranor, and N. Sadeh. Privacy as            [84] A. M. Mcdonald, R. W. Reeder, P. G. Kelley, and
+       part of the app decision-making process. In Proc.                    L. F. Cranor. A comparative study of online privacy
+       CHI ’13. ACM, 2013.                                                  policies and formats. In Proc. PETS ’09. Springer,
+  [68] A. Kobsa and M. Teltzrow. Contextualized                             2009.
+       communication of privacy practices and                          [85] Microsoft. Privacy Guidelines for Developing
+       personalization benefits: Impacts on users’ data                     Software Products and Services. Technical Report
+       sharing and purchase behavior. In Proc. PETS ’05.                    version 3.1, 2008.
+       Springer, 2005.                                                 [86] Microsoft. Microsoft.com privacy statement.
+  [69] B. Könings, F. Schaub, and M. Weber. PriFi beacons:                 https://www.microsoft.com/privacystatement/en-
+       piggybacking privacy implications on wifi beacons. In                us/core/default.aspx, 2014. accessed:
+       Ubicomp ’13 Adjunct Proceedings. ACM, 2013.                          2015-06-01.
+  [70] B. Könings, S. Thoma, F. Schaub, and M. Weber.                 [87] G. R. Milne, M. J. Culnan, and H. Greene. A
+       Pripref broadcaster: Enabling users to broadcast                     longitudinal assessment of online privacy notice
+       privacy preferences in their physical proximity. In                  readability. Journal of Public Policy & Marketing,
+       Proc. MUM ’14. ACM, 2014.                                            25(2):238–249, 2006.
+  [71] P. Kortum. HCI beyond the GUI: Design for haptic,               [88] A. Mylonas, M. Theoharidou, and D. Gritzalis.
+       speech, olfactory, and other nontraditional interfaces.              Assessing privacy risks in android: A user-centric
+       Morgan Kaufmann, 2008.                                               approach. In Workshop on Risk Assessment and
+  [72] P. Kortum. HCI beyond the GUI: Design for haptic,                    Risk-Driven Testing. Springer, 2014.
+       speech, olfactory, and other nontraditional interfaces.         [89] J. Nielsen and R. Molich. Heuristic evaluation of user
+       Morgan Kaufmann, 2008.                                               interfaces. In Proc. CHI ’90. ACM, 1990.
+  [73] S. Landau. Control use of data to protect privacy.              [90] L. Nielsen. Personas. In The Encyclopedia of
+       Science, 347(6221):504–506, Jan. 2015.                               Human-Computer Interaction. The Interaction
+  [74] M. Langheinrich. Privacy by design – principles of                   Design Foundation, 2nd ed. edition, 2014.
+       privacy-aware ubiquitous systems. In Proc. UbiComp                   https://www.interaction-
+       ’01. Springer, 2001.                                                 design.org/encyclopedia/personas.html.
+  [75] M. Langheinrich. A Privacy Awareness System for                 [91] H. Nissenbaum. A contextual approach to privacy
+       Ubiquitous Computing Environments. In Proc.                          online. Daedalus, 140(4):32–48, 2011.
+       UbiComp ’02. Springer, 2002.                                    [92] NTIA. Short form notice code of conduct to promote
+  [76] M. Lazer-Walker. Core location in ios 8.                             transparency in mobile app practices. Redline draft,
+       http://nshipster.com/core-location-in-ios-8/, 2014.                  July 2013.
+       accessed: 2015-06-01.                                                http://www.ntia.doc.gov/files/ntia/publications/july
+  [77] P. Leon, B. Ur, R. Shay, Y. Wang, R. Balebako, and                    25 code draft.pdf.
+       L. Cranor. Why Johnny can’t opt out: A usability                [93] NTIA. Privacy multistakeholder process: Facial
+       evaluation of tools to limit online behavioral                       recognition technology, 2014.
+       advertising. In Proc. CHI ’12. ACM, 2012.                            http://www.ntia.doc.gov/other-
+  [78] P. G. Leon, J. Cranshaw, L. F. Cranor, J. Graves,                    publication/2014/privacy-multistakeholder-process-
+       M. Hastak, B. Ur, and G. Xu. What do online                          facial-recognition-technology, accessed:
+       behavioral advertising privacy disclosures                           2015-06-01.
+       communicate to users? In Proc. WPES ’12. ACM,                   [94] OECD. Making Privacy Notices Simple. Digital
+       2012.                                                                Economy Papers 120, July 2006. http://www.oecd-
+  [79] I. Liccardi, J. Pato, D. J. Weitzner, H. Abelson, and                ilibrary.org/science-and-technology/making-privacy-
+       D. De Roure. No technical understanding required:                    notices-simple 231428216052.
+       Helping users make informed choices about access to             [95] OECD. The OECD Privacy Framework. Report,
+       their personal data. In Proc. MOBIQUITOUS ’14.                       2013.
+       ICST, 2014.                                                          http://www.oecd.org/sti/ieconomy/oecd privacy
+  [80] J. Lin, S. Amini, J. I. Hong, N. Sadeh, J. Lindqvist,                framework.pdf.
+       and J. Zhang. Expectation and purpose:                          [96] Official California Legislative Information. The
+       understanding users’ mental models of mobile app                     Online Privacy Protection Act of 2003, 2003.
+       privacy through crowdsourcing. In Proc. UbiComp                 [97] L. Palen and P. Dourish. Unpacking “privacy” for a
+       ’12. ACM, 2012.                                                      networked world. In Proc. CHI ’03. ACM, 2003.
+  [81] G. Maganis, J. Jung, T. Kohno, A. Sheth, and                    [98] S. Patil, R. Hoyle, R. Schlegel, A. Kapadia, and A. J.
+       D. Wetherall. Sensor tricorder: What does that                       Lee. Interrupt now or inform later?: Comparing
+       sensor know about me? In Proc. HotMobile ’11.                        immediate and delayed privacy feedback. In Proc.
+       ACM, 2011.                                                           CHI ’15. ACM, 2015.
+  [82] G. Marx. Murky conceptual waters: The public and                [99] S. Patil, X. Page, and A. Kobsa. With a little help
+       the private. Ethics and Information technology, pages                from my friends: Can social navigation inform
+       157–169, 2001.                                                       interpersonal privacy preferences? In Proc. CSCW
+  [83] A. M. McDonald and L. F. Cranor. The Cost of                         ’11. ACM, 2011.
+       Reading Privacy Policies. I/S: A Journal of Law and            [100] S. Patil, R. Schlegel, A. Kapadia, and A. J. Lee.
+       Policy for the Information Society, 4(3):540–565,
+
+
+                                                                 15
+
+USENIX Association                                                               2015 Symposium on Usable Privacy and Security 15
+       Reflection or action?: How feedback and control                      Less. HarperCollins Publishers, 2004.
+       affect location sharing decisions. In Proc. CHI ’14.           [116] P. M. Schwartz and D. Solove. Notice & Choice. In
+       ACM, 2014.                                                           The Second NPLAN/BMSG Meeting on Digital
+ [101] A. Patrick and S. Kenny. From privacy legislation to                 Media and Marketing to Children, 2009.
+       interface design: Implementing information privacy             [117] A. J. Sellen and S. Whittaker. Beyond total capture:
+       in human-computer interactions. In Proc. PET ’03.                    A constructive critique of lifelogging. Commun.
+       Springer, 2003.                                                      ACM, 53(5):70–77, May 2010.
+ [102] K. Peffers, T. Tuunanen, M. A. Rothenberger, and               [118] B. Shneiderman. The eyes have it: A task by data
+       S. Chatterjee. A design science research methodology                 type taxonomy for information visualizations. In
+       for information systems research. Journal of                         Proc. Symp. on Visual Languages. IEEE, 1996.
+       management information systems, 24(3):45–77, 2007.             [119] R. I. Singh, M. Sumeeth, and J. Miller. Evaluating
+ [103] S. R. Peppet. Regulating the Internet of Things:                     the readability of privacy policies in mobile
+       First Steps Toward Managing Discrimination,                          environments. International Journal of Mobile
+       Privacy, Security, and Consent. Texas Law Review,                    Human Computer Interaction, 3(1):55–78, 2011.
+       93(85):85–176, 2014.                                           [120] SOUPS 2014 organizing committee. Tenth
+ [104] T. Pinnick. Privacy short notice design. TRUSTe                      Symposium on Usable Privacy and Security.
+       blog, Feb. 2011.                                                     http://cups.cs.cmu.edu/soups/2014/, July 9–11 2014.
+       http://www.truste.com/blog/2011/02/17/privacy-                 [121] J. Tan, K. Nguyen, M. Theodorides,
+       short-notice-design/, accessed:                                      H. Negrón-Arroyo, C. Thompson, S. Egelman, and
+       2015-06-01.                                                          D. Wagner. The effect of developer-specified
+ [105] R. S. Portnoff, L. N. Lee, S. Egelman, P. Mishra,                    explanations for permission requests on smartphone
+       D. Leung, and D. Wagner. Somebody’s watching me?                     user behavior. In Proc. CHI ’14. ACM, 2014.
+       assessing the effectiveness of webcam indicator lights.        [122] The White House. Consumer data privacy in a
+       In Proc. CHI ’15, 2015.                                              networked world. Technical report, Feb. 2012.
+ [106] President’s Concil of Advisors on Science and                        http://www.whitehouse.gov/sites/default/files/privacy-
+       Technology. Big data and privacy: A technological                    final.pdf.
+       perspective. Report to the President, Executive                [123] B. Ur, J. Jung, and S. Schechter. Intruders versus
+       Office of the President, May 2014.                                   intrusiveness: teens’ and parents’ perspectives on
+ [107] E. Ramirez. Privacy and the IoT: Navigating policy                   home-entryway surveillance. In Proc. UbiComp ’14.
+       issues. CES Opening Remarks, 2015. FTC public                        ACM, 2014.
+       statement.                                                     [124] B. Ur, M. Sleeper, and L. F. Cranor. Privacy policies
+ [108] A. Raskin. Privacy icons: Alpha release.                             in social media: Providing translated privacy notice.
+       http://www.azarask.in/blog/post/privacy-icons/.                      I/S: A Journal of Law and Policy for the
+       accessed: 2015-06-01.                                                Information Society, 9(2), 2013.
+ [109] N. Raval, A. Srivastava, K. Lebeck, L. Cox, and                [125] U.S. Department of Health & Human Services.
+       A. Machanavajjhala. Markit: Privacy markers for                      Notice of privacy practices for protected health
+       protecting visual secrets. In UbiComp ’14 Adjunct                    information, April 2003.
+       Proceedings. ACM, 2014.                                        [126] R. H. von Alan, S. T. March, J. Park, and S. Ram.
+ [110] J. Reidenberg and L. F. Cranor. Can User Agents                      Design science in information systems research. MIS
+       Accurately Represent Privacy Policies? Available at                  quarterly, 28(1):75–105, 2004.
+       SSRN: http://papers.ssrn.com/abstract=328860,                  [127] W3C. Tracking protection working group.
+       2002.                                                                http://www.w3.org/2011/tracking-protection/.
+ [111] J. R. Reidenberg, T. Breaux, L. F. Cranor,                           accessed: 2015-06-01.
+       B. French, A. Grannis, J. T. Graves, F. Liu, A. M.             [128] W3C. Web accessibility and usability working
+       McDonald, T. B. Norton, R. Ramanath, N. C.                           together. http://www.w3.org/WAI/intro/usable.
+       Russell, N. Sadeh, and F. Schaub. Disagreeable                       accessed: 2015-06-01.
+       privacy policies: Mismatches between meaning and               [129] Y. Wang, P. G. Leon, A. Acquisti, L. F. Cranor,
+       users’ understanding. Berkeley Technology Law                        A. Forget, and N. Sadeh. A field trial of privacy
+       Journal, 30, 2015.                                                   nudges on facebook. In Proc. CHI ’14. ACM, 2014.
+ [112] C. Richthammer, M. Netter, M. Riesner, J. Sänger,             [130] S. Weber, M. Harbach, and M. Smith. Participatory
+       and G. Pernul. Taxonomy of social network data                       Design for Security-Related User Interfaces. In Proc.
+       types. EURASIP Journal on Information Security,                      USEC ’15, 2015.
+       2014(1):1–17, 2014.                                            [131] R. Wenning, M. Schunter, L. Cranor, B. Dobbs,
+ [113] F. Schaub, B. Könings, and M. Weber.                                S. Egelman, G. Hogben, J. Humphrey,
+       Context-adaptive privacy: Leveraging context                         M. Langheinrich, M. Marchiori, M. Presler-Marshall,
+       awareness to support privacy decision making. IEEE                   J. Reagle, and D. A. Stampley. The Platform for
+       Pervasive Computing, 14(1):34–43, 2015.                              Privacy Preferences 1.1 (P3P 1.1) Specification.
+ [114] R. Schlegel, A. Kapadia, and A. J. Lee. Eyeing your                  http://www.w3.org/TR/P3P11/, 2006. accessed:
+       exposure: Quantifying and controlling information                    2015-06-01.
+       sharing for improved privacy. In Proc. SOUPS ’11.              [132] M. S. Wogalter, V. C. Conzola, and T. L.
+       ACM, 2011.                                                           Smith-Jackson. Research-based guidelines for
+ [115] B. Schwartz. The Paradox of Choice: Why More is                      warning design and evaluation. Applied Ergonomics,
+
+
+                                                                 16
+
+16 2015 Symposium on Usable Privacy and Security                                                               USENIX Association
+       33(3):219–230, 2002.                                      [136] D. Wright, K. Wadhwa, P. D. Hert, D. Kloza, and
+ [133] M. S. Wogalter, B. M. Racicot, M. J. Kalsher, and               D. G. Justice. A Privacy Impact Assessment
+       S. Noel Simpson. Personalization of warning signs:              Framework for data protection and privacy rights.
+       The role of perceived relevance on behavioral                   Deliverable September, PIAF project, 2011.
+       compliance. International Journal of Industrial           [137] Xbox.com. Kinect and Xbox One privacy FAQ.
+       Ergonomics, 14(3):233–242, Oct. 1994.                           http://www.xbox.com/en-
+ [134] D. Wright. Should privacy impact assessments be                 US/kinect/privacyandonlinesafety.
+       mandatory? Communications of the ACM,                     [138] H. Xu, R. E. Crossler, and F. Bélanger. A value
+       54(8):121–131, Aug. 2011.                                       sensitive design investigation of privacy enhancing
+ [135] D. Wright. Making Privacy Impact Assessment More                tools in web browsers. Decision Support Systems,
+       Effective. The Information Society, 29(5):307–315,              54(1):424–433, 2012.
+       Oct. 2013.
+
+
+
+
+                                                            17
+
+USENIX Association                                                          2015 Symposium on Usable Privacy and Security 17
+

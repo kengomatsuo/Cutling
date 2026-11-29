@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en" prefix="og: http://ogp.me/ns#">
+<head>
+	<meta charset="UTF-8"/>
+	<title>macOS 15 Sequoia’s Excessive Permissions Prompts Will Hurt Security - TidBITS</title>
+	<link rel="stylesheet" property="stylesheet" href="https://tidbits.com/wp-content/themes/tidbits/styles/main.css?id=443b61d4b858ad65a50a">
+	<link rel="stylesheet" property="stylesheet" href="https://tidbits.com/wp-content/themes/tidbits/styles/print.css?id=e8628b0faa034c13a615" media="print">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<link rel="manifest" href="/site.webmanifest">
+	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#80298e">
+	<meta name="apple-mobile-web-app-title" content="TidBITS">
+	<meta name="application-name" content="TidBITS">
+	<meta name="msapplication-TileColor" content="#80298e">
+	<meta name="theme-color" content="#ffffff">
+	<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+
+	<!-- This site is optimized with the Yoast SEO plugin v28.8 - https://yoast.com/product/yoast-seo-wordpress/ -->
+	<title>macOS 15 Sequoia’s Excessive Permissions Prompts Will Hurt Security - TidBITS</title>
+	<meta name="description" content="macOS 15 Sequoia displays permissions prompts for apps that require screen recording permissions—more than just screenshot apps—at least once per week and after every restart or logout. Adam Engst explains why this is both unnecessary and counter-productive." />
+	<link rel="canonical" href="https://tidbits.com/2024/08/12/macos-15-sequoias-excessive-permissions-prompts-will-hurt-security/" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="macOS 15 Sequoia’s Excessive Permissions Prompts Will Hurt Security - TidBITS" />
+	<meta property="og:description" content="macOS 15 Sequoia displays permissions prompts for apps that require screen recording permissions—more than just screenshot apps—at least once per week and after every restart or logout. Adam Engst explains why this is both unnecessary and counter-productive." />
+	<meta property="og:url" content="https://tidbits.com/2024/08/12/macos-15-sequoias-excessive-permissions-prompts-will-hurt-security/" />
+	<meta property="og:site_name" content="TidBITS" />
+	<meta property="article:published_time" content="2024-08-12T16:10:46+00:00" />
+	<meta property="article:modified_time" content="2024-08-14T19:26:59+00:00" />
+	<meta property="og:image" content="https://tidbits.com/wp/../uploads/2024/08/CleanShot-X-one-dialog.png" />
+	<meta name="author" content="Adam Engst" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:creator" content="@adamengst" />
+	<meta name="twitter:label1" content="Written by" />
+	<meta name="twitter:data1" content="Adam Engst" />
+	<meta name="twitter:label2" content="Est. reading time" />
+	<meta name="twitter:data2" content="8 minutes" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https:\/\/schema.org","@graph":[{"@type":"Article","@id":"https:\/\/tidbits.com\/2024\/08\/12\/macos-15-sequoias-excessive-permissions-prompts-will-hurt-security\/#article","isPartOf":{"@id":"https:\/\/tidbits.com\/2024\/08\/12\/macos-15-sequoias-excessive-permissions-prompts-will-hurt-security\/"},"author":{"name":"Adam Engst","@id":"https:\/\/tidbits.com\/#\/schema\/person\/2fb6ca59300ebc9148f8b043154f52e2"},"headline":"macOS 15 Sequoia’s Excessive Permissions Prompts Will Hurt Security","datePublished":"2024-08-12T16:10:46+00:00","dateModified":"2024-08-14T19:26:59+00:00","mainEntityOfPage":{"@id":"https:\/\/tidbits.com\/2024\/08\/12\/macos-15-sequoias-excessive-permissions-prompts-will-hurt-security\/"},"wordCount":1753,"commentCount":0,"image":{"@id":"https:\/\/tidbits.com\/2024\/08\/12\/macos-15-sequoias-excessive-permissions-prompts-will-hurt-security\/#primaryimage"},"thumbnailUrl":"https:\/\/tidbits.com\/wp\/..\/uploads\/2024\/08\/CleanShot-X-one-dialog.png","keywords":["Sequoia"],"articleSection":["Mac &amp; macOS","Opinion","Problem Solving","Security"],"inLanguage":"en-US","potentialAction":[{"@type":"CommentAction","name":"Comment","target":["https:\/\/tidbits.com\/2024\/08\/12\/macos-15-sequoias-excessive-permissions-prompts-will-hurt-security\/#respond"]}]},{"@type":"WebPage","@id":"https:\/\/tidbits.com\/2024\/08\/12\/macos-15-sequoias-excessive-permissions-prompts-will-hurt-security\/","url":"https:\/\/tidbits.com\/2024\/08\/12\/macos-15-sequoias-excessive-permissions-prompts-will-hurt-security\/","name":"macOS 15 Sequoia’s Excessive Permissions Prompts Will Hurt Security - TidBITS","isPartOf":{"@id":"https:\/\/tidbits.com\/#website"},"primaryImageOfPage":{"@id":"https:\/\/tidbits.com\/2024\/08\/12\/macos-15-sequoias-excessive-permissions-prompts-will-hurt-security\/#primaryimage"},"image":{"@id":"https:\/\/tidbits.com\/2024\/08\/12\/macos-15-sequoias-excessive-permissions-prompts-will-hurt-security\/#primaryimage"},"thumbnailUrl":"https:\/\/tidbits.com\/wp\/..\/uploads\/2024\/08\/CleanShot-X-one-dialog.png","datePublished":"2024-08-12T16:10:46+00:00","dateModified":"2024-08-14T19:26:59+00:00","author":{"@id":"https:\/\/tidbits.com\/#\/schema\/person\/2fb6ca59300ebc9148f8b043154f52e2"},"description":"macOS 15 Sequoia displays permissions prompts for apps that require screen recording permissions—more than just screenshot apps—at least once per week and after every restart or logout. Adam Engst explains why this is both unnecessary and counter-productive.","breadcrumb":{"@id":"https:\/\/tidbits.com\/2024\/08\/12\/macos-15-sequoias-excessive-permissions-prompts-will-hurt-security\/#breadcrumb"},"inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https:\/\/tidbits.com\/2024\/08\/12\/macos-15-sequoias-excessive-permissions-prompts-will-hurt-security\/"]}]},{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/tidbits.com\/2024\/08\/12\/macos-15-sequoias-excessive-permissions-prompts-will-hurt-security\/#primaryimage","url":"https:\/\/tidbits.com\/wp\/..\/uploads\/2024\/08\/CleanShot-X-one-dialog.png","contentUrl":"https:\/\/tidbits.com\/wp\/..\/uploads\/2024\/08\/CleanShot-X-one-dialog.png"},{"@type":"BreadcrumbList","@id":"https:\/\/tidbits.com\/2024\/08\/12\/macos-15-sequoias-excessive-permissions-prompts-will-hurt-security\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https:\/\/tidbits.com\/"},{"@type":"ListItem","position":2,"name":"macOS 15 Sequoia’s Excessive Permissions Prompts Will Hurt Security"}]},{"@type":"WebSite","@id":"https:\/\/tidbits.com\/#website","url":"https:\/\/tidbits.com\/","name":"TidBITS","description":"Thoughtful, detailed coverage of everything Apple for 36 years&lt;br&gt; and the &lt;a href=&quot;https:\/\/tcn.tidbits.com\/apple-pros\/&quot;&gt;TidBITS Content Network&lt;\/a&gt; for Apple professionals","potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/tidbits.com\/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US"},{"@type":"Person","@id":"https:\/\/tidbits.com\/#\/schema\/person\/2fb6ca59300ebc9148f8b043154f52e2","name":"Adam Engst","image":{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/secure.gravatar.com\/avatar\/63f9f9e170ded168f001280cadfc7041c8da39d04457ce311563621c2ce2b1f6?s=96&d=retro&r=g","url":"https:\/\/secure.gravatar.com\/avatar\/63f9f9e170ded168f001280cadfc7041c8da39d04457ce311563621c2ce2b1f6?s=96&d=retro&r=g","contentUrl":"https:\/\/secure.gravatar.com\/avatar\/63f9f9e170ded168f001280cadfc7041c8da39d04457ce311563621c2ce2b1f6?s=96&d=retro&r=g","caption":"Adam Engst"},"description":"Adam C. Engst is the publisher of TidBITS. He has written numerous books, including the best-selling Internet Starter Kit series, and many magazine articles thanks to Contributing Editor positions at MacUser, MacWEEK, and now Macworld. His innovations include the creation of the first advertising program to support an Internet publication in 1992, the first flat-rate accounts for graphical Internet access in 1993, and the Take Control electronic book series now owned and operated by alt concepts. His awards include the MDJ Power 25 ranking as the most influential person in the Macintosh industry outside of Apple every year since 2000, inclusion on the MacTech 25 list of influential people in the Macintosh technical community, and being named one of MacDirectory's top ten visionaries. And yes, he has been turned into an action figure.","sameAs":["https:\/\/x.com\/adamengst"],"url":"https:\/\/tidbits.com\/author\/adam-engst-2-2\/"}]}</script>
+	<!-- / Yoast SEO plugin. -->
+
+
+<link rel="alternate" type="application/rss+xml" title="TidBITS &raquo; Feed" href="https://tidbits.com/feed/" />
+<link rel="alternate" type="application/rss+xml" title="TidBITS &raquo; Comments Feed" href="https://tidbits.com/comments/feed/" />
+<link rel="alternate" type="application/rss+xml" title="TidBITS Podcast" href="https://tidbits.com/feed/podcast/" />
+<link rel="alternate" type="application/rss+xml" title="TidBITS &raquo; macOS 15 Sequoia’s Excessive Permissions Prompts Will Hurt Security Comments Feed" href="https://tidbits.com/2024/08/12/macos-15-sequoias-excessive-permissions-prompts-will-hurt-security/feed/" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<link rel='stylesheet' id='eu-cookie-law-style-css' href='https://tidbits.com/wp-content/plugins/jetpack/modules/widgets/eu-cookie-law/style.css?ver=16.4' media='all' />
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link rel='stylesheet' id='pmpro_frontend_base-css' href='https://tidbits.com/wp-content/plugins/paid-memberships-pro/css/frontend/base.css?ver=3.9.1' media='all' />
+<link rel='stylesheet' id='pmpro_frontend_variation_1-css' href='https://tidbits.com/wp-content/plugins/paid-memberships-pro/css/frontend/variation_1.css?ver=3.9.1' media='all' />
+<link rel='stylesheet' id='username-changer-css' href='https://tidbits.com/wp-content/plugins/username-changer/assets/css/frontend.css?ver=3.3.1' media='all' />
+<link rel='stylesheet' id='comment_styles-css' href='https://tidbits.com/wp-content/plugins/wp-discourse/lib/../css/comments.css?ver=1787145707' media='all' />
+<link rel='stylesheet' id='jetpack-instant-search-css' href='https://tidbits.com/wp-content/plugins/jetpack/jetpack_vendor/automattic/jetpack-search/build/instant-search/jp-search.chunk-main-payload.css?minify=false&#038;ver=27571e87d0bcc8dadeff' media='all' />
+<style id="jetpack-stats-inline-css">
+img#wpstats{display:none}
+/*# sourceURL=jetpack-stats-inline-css */
+</style>
+<link rel='stylesheet' id='cryout-serious-slider-style-css' href='https://tidbits.com/wp-content/plugins/cryout-serious-slider/resources/style.css?ver=1.4.2' media='all' />
+<script id="jquery-core-js" src="https://tidbits.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="https://tidbits.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>
+<link rel='shortlink' href='https://tidbits.com/?p=67604' />
+<style id="pmpro_colors">:root {
+	--pmpro--color--base: #ffffff;
+	--pmpro--color--contrast: #222222;
+	--pmpro--color--accent: #0c3d54;
+	--pmpro--color--accent--variation: hsl( 199,75%,28.5% );
+	--pmpro--color--border--variation: hsl( 0,0%,91% );
+}</style><style type="text/css">
+.sfs-subscriber-count, .sfs-count, .sfs-count span, .sfs-stats { -webkit-box-sizing: initial; -moz-box-sizing: initial; box-sizing: initial; }
+.sfs-subscriber-count { width: 88px; overflow: hidden; height: 26px; color: #424242; font: 9px Verdana, Geneva, sans-serif; letter-spacing: 1px; }
+.sfs-count { width: 86px; height: 17px; line-height: 17px; margin: 0 auto; background: #ccc; border: 1px solid #909090; border-top-color: #fff; border-left-color: #fff; }
+.sfs-count span { display: inline-block; height: 11px; line-height: 12px; margin: 2px 1px 2px 2px; padding: 0 2px 0 3px; background: #e4e4e4; border: 1px solid #a2a2a2; border-bottom-color: #fff; border-right-color: #fff; }
+.sfs-stats { font-size: 6px; line-height: 6px; margin: 1px 0 0 1px; word-spacing: 2px; text-align: center; text-transform: uppercase; }
+</style>
+<link rel="icon" href="https://tidbits.com/uploads/2025/01/cropped-TidBITS-TB-for-WordPress-favicon-512-x512-32x32.png" sizes="32x32" />
+<link rel="icon" href="https://tidbits.com/uploads/2025/01/cropped-TidBITS-TB-for-WordPress-favicon-512-x512-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://tidbits.com/uploads/2025/01/cropped-TidBITS-TB-for-WordPress-favicon-512-x512-180x180.png" />
+<meta name="msapplication-TileImage" content="https://tidbits.com/uploads/2025/01/cropped-TidBITS-TB-for-WordPress-favicon-512-x512-270x270.png" />
+<style id="wp-custom-css">
+/* For Serious Slider, move the caption container to the bottom */
+.seriousslider-caption {
+  position: absolute !important;
+  bottom: 5% !important;
+  top: auto !important;
+  left: 0;
+  width: 100%;
+  text-align: center !important;
+  transform: none !important;
+  display: block !important;
+}
+
+/* Style and position the title */
+.seriousslider-caption-title {
+  font-size: 3em !important;
+  line-height: 1.2 !important;
+  margin: 0 auto !important;
+  color: white !important;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.75) !important;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Fix Jetpack Search styling */
+.jetpack-instant-search__overlay a,
+.jetpack-instant-search__overlay a:visited {
+  color: #265281 !important;
+  text-decoration: underline !important;
+}
+
+.jetpack-instant-search__overlay a:hover,
+.jetpack-instant-search__overlay a:focus-visible {
+  color: #4f3f87 !important;
+  text-decoration: none !important;
+}
+</style>
+
+	
+	<script>
+		(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+		(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+		m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+		})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+		ga('create', 'UA-276924-3', 'auto');
+		ga('send', 'pageview', {
+			'dimension1': '',
+			'dimension2': 'Adam Engst',
+			'dimension3': 'no'
+		});
+	</script>
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-29LHKMYPPR"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+		gtag('config', 'G-29LHKMYPPR');
+		gtag('send', 'page_view', {
+			'logged_in': 'no',
+			'membership_level': '',
+			'post_author': 'Adam Engst',
+		});
+	</script>
+</head>
+
+<body class="pmpro-variation_1 wp-singular post-template-default single single-post postid-67604 single-format-standard wp-theme-tidbits pmpro-body-has-access jps-theme-tidbits">
+			<header class="o-wrapper c-header">
+	<a href="#content" class="c-header__skip-link">Skip to content</a>
+
+	<div class="c-header__branding">
+		<a href="https://tidbits.com" rel="home" class="c-header__logo">
+			<span class="u-hidden-visually">TidBITS</span>
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 632 152" width="200" height="45" fill-rule="evenodd"><title>TidBITS</title><path d="M258 2v137c0 4-3 8-8 8h-22v-11l-2 2-5 5c-7 5-15 7-25 7-29 0-50-22-50-54 0-31 21-54 50-54 12 0 21 4 30 12V10c0-5 3-8 8-8h24zM128 147h-24V50c0-4 3-8 8-8h24v97c0 4-3 8-8 8zM111 2L94 31c-2 2-4 4-7 4H67v112H38c-4 0-8-4-8-9V35H1V11c0-5 4-9 9-9h101zm63 94c0-15 11-25 26-25s26 10 26 25-11 26-26 26-26-11-26-26z" fill="#303030"/><path d="M555 100c5 0 8 3 9 7 2 8 7 12 14 12 8 0 14-6 14-13s-4-12-15-16a471 471 0 0 1-34-17c-9-7-14-18-14-30 0-24 22-42 50-42 16 0 30 6 39 16 7 8 9 14 10 28h-30c-4 0-7-2-8-5-2-6-6-8-12-8-7 0-13 4-13 10s4 11 13 15l17 8c24 11 34 22 34 41 0 28-19 44-50 44-33 0-53-17-53-45v-5h29zm-134 47h-28c-5 0-9-4-9-9V10c0-4 4-8 8-8h29v145zm-106 0h-38c-5 0-8-4-8-8V2h45c24 0 33 2 41 8 8 7 13 18 13 30 0 13-6 23-16 29 15 5 24 17 24 34 0 12-5 23-14 31-11 10-20 13-47 13zm170 0h-28V35h-26V2h106l-17 29c-1 2-4 4-7 4h-19v103c0 5-4 9-9 9zM304 88v26h18c12 0 18-5 18-13 0-9-6-13-18-13h-18zm2-53v22h13c11 0 16-4 16-12 0-7-5-10-16-10h-13zM138 4V2h-2c-1 0-15 0-23 9-7 9-5 23-5 24v2h2c1 0 15 0 23-9 7-9 5-24 5-24z" fill="#80298e"/></svg>
+
+		</a>
+		<div class="c-header__tagline">
+			Thoughtful, detailed coverage of everything Apple for 36 years<br> and the <a href="https://tcn.tidbits.com/apple-pros/">TidBITS Content Network</a> for Apple professionals
+		</div>
+	</div>
+	<button type="button" class="c-header__toggle" data-toggle="drawer">
+		<span class="u-hidden-visually">Menu</span>
+	</button>
+	<div id="drawer" class="c-header__drawer">
+		<div class="c-header__search">
+			<form role="search" method="get" id="searchform" action="https://tidbits.com" class="c-form c-search">
+    <div class="c-form__field c-form__field--inplace c-search__field js-inplace">
+        <input type="text" name="s" id="header-search" value="" class="c-form__input c-search__input">
+        <label for="header-search" class="c-form__label c-search__label">Enter Search</label>
+    </div>
+    <button type="submit" class="c-btn-unstyled c-form__button c-search__submit">
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 32 32"><title>Search</title><path d="M31 27.2l-7.6-6.4c-.8-.7-1.6-1-2.3-1a12 12 0 1 0-1.3 1.3c0 .7.3 1.5 1 2.3l6.4 7.6c1.1 1.2 3 1.3 4 .2s1-2.9-.2-4zM12 20a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/></svg>
+    </button>
+</form>
+		</div>
+		<div class="c-header__links">
+							<a href="/login/" class="c-btn-unstyled c-header__link" data-toggle="header-login-form">Log In</a>
+				<div id="header-login-form" class="c-header__login">
+					<form class="c-form c-login" method="post" action="/tb-login/">
+    <input type="hidden" name="action" value="login">
+	<input type="hidden" name="rememberme" value="forever">
+
+    <div class="c-form__field">
+        <label for="login-username" class="c-form__label">Username or Email Address</label>
+        <input id="login-username" class="c-form__input" type="text" name="log" autocomplete="username email">
+    </div>
+
+    <div class="c-form__field">
+        <label for="login-password" class="c-form__label">Password</label>
+        <input id="login-password" class="c-form__input" type="password" name="pwd" autocomplete="current-password">
+    </div>
+
+    <div class="c-form__buttons">
+        <button class="c-btn c-btn--primary" type="submit">Log In</button>
+		<a href="https://tidbits.com/tb-login/?action=lostpassword" class="c-form__link">Forgot password?</a>
+    </div>
+
+</form>
+				</div>
+					</div>
+		    
+    <nav class="c-nav c-nav--decorated c-header__nav">
+        <ul class="c-nav__list">
+                            <li class=" menu-item menu-item-type-custom menu-item-object-custom menu-item-25068 menu-item-has-children c-nav__item">
+                                            <button class="c-nav__link">Weekly Issues</button>
+                                            <ul class="c-nav__dropdown">
+                                                            <li class=" menu-item menu-item-type-issue menu-item-object-issue menu-item-76207 c-nav__subitem">
+                                    <a href="https://tidbits.com/issues/1828/" class="c-nav__sublink">#1828: OS Bluetooth and Messages security fixes, Apple Creator Studio upgrades, Apple Q4 2026 earnings, Voice Control dictation woes</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-issue menu-item-object-issue menu-item-76146 c-nav__subitem">
+                                    <a href="https://tidbits.com/issues/1827/" class="c-nav__sublink">#1827: OLED iPad mini, touchscreen MacBook Pro with PROLED XDR Display, M6 MacBook Pro and iMac, PubKeep opens Microsoft Publisher files</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-issue menu-item-object-issue menu-item-76027 c-nav__subitem">
+                                    <a href="https://tidbits.com/issues/1826/" class="c-nav__sublink">#1826: OS 27.2, Apple Home Collection, Arc kicked to the curb, Apple Health answers  memory loss mysteries, PHP vulnerabilities</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-issue menu-item-object-issue menu-item-75998 c-nav__subitem">
+                                    <a href="https://tidbits.com/issues/1825/" class="c-nav__sublink">#1825: Apple “Pro and tell” event, Apple HomeView, HomePod mini 2, fourth-generation Apple TV 4K</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-issue menu-item-object-issue menu-item-75894 c-nav__subitem">
+                                    <a href="https://tidbits.com/issues/1824/" class="c-nav__sublink">#1824: Apple smarthome product launch, fixing Full Disk Access, RetroMac and Reframe, iPhone 18 Pro Max cellular issues</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-custom menu-item-object-custom menu-item-25142 c-nav__subitem">
+                                    <a href="/issues/" class="c-nav__sublink">All Back Issues</a>
+                                </li>
+                                                    </ul>
+                                    </li>
+                            <li class=" menu-item menu-item-type-custom menu-item-object-custom menu-item-57444 menu-item-has-children c-nav__item">
+                                            <a href="https://talk.tidbits.com/" class="c-nav__link">TidBITS Talk</a>
+                                            <ul class="c-nav__dropdown">
+                                                            <li class=" menu-item menu-item-type-custom menu-item-object-custom menu-item-57445 c-nav__subitem">
+                                    <a href="https://talk.tidbits.com/c/comments/5" class="c-nav__sublink">Post Comments</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-custom menu-item-object-custom menu-item-57446 c-nav__subitem">
+                                    <a href="https://talk.tidbits.com/c/tidbits-talk/6" class="c-nav__sublink">Discussions</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-custom menu-item-object-custom menu-item-57447 c-nav__subitem">
+                                    <a href="https://talk.tidbits.com/c/site-feedback/3" class="c-nav__sublink">Site Feedback</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-custom menu-item-object-custom menu-item-28764 c-nav__subitem">
+                                    <a href="https://join.slack.com/t/slackbits/shared_invite/zt-36src1dac-HEhPniFV4tYbRTV0IGToVw" class="c-nav__sublink">SlackBITS 🗣</a>
+                                </li>
+                                                    </ul>
+                                    </li>
+                            <li class=" menu-item menu-item-type-custom menu-item-object-custom menu-item-25145 menu-item-has-children c-nav__item">
+                                            <button class="c-nav__link">Membership</button>
+                                            <ul class="c-nav__dropdown">
+                                                            <li class=" menu-item menu-item-type-post_type menu-item-object-page menu-item-21762 c-nav__subitem">
+                                    <a href="https://tidbits.com/membership/benefits/" class="c-nav__sublink">Benefits</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-post_type menu-item-object-page menu-item-25077 c-nav__subitem">
+                                    <a href="https://tidbits.com/membership/levels/" class="c-nav__sublink">Join TidBITS!</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-post_type menu-item-object-page menu-item-28753 c-nav__subitem">
+                                    <a href="https://tidbits.com/members/" class="c-nav__sublink">TidBITS Members</a>
+                                </li>
+                                                    </ul>
+                                    </li>
+                            <li class=" menu-item menu-item-type-custom menu-item-object-custom menu-item-25094 menu-item-has-children c-nav__item">
+                                            <button class="c-nav__link">Get TidBITS</button>
+                                            <ul class="c-nav__dropdown">
+                                                            <li class=" menu-item menu-item-type-post_type menu-item-object-page menu-item-25102 c-nav__subitem">
+                                    <a href="https://tidbits.com/mailing-lists/" class="c-nav__sublink">Email</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-custom menu-item-object-custom menu-item-30771 c-nav__subitem">
+                                    <a href="https://apple.news/TjCWZPx-CS2u2x6rWr-PwkQ" class="c-nav__sublink">Apple News</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-custom menu-item-object-custom menu-item-25100 c-nav__subitem">
+                                    <a href="https://bsky.app/profile/tidbits.com" class="c-nav__sublink">Bluesky</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-custom menu-item-object-custom menu-item-34311 c-nav__subitem">
+                                    <a href="https://news.google.com/publications/CAAqBwgKMKD4hgsw-ZaFAw" class="c-nav__sublink">Google News</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-custom menu-item-object-custom menu-item-35129 c-nav__subitem">
+                                    <a href="https://itunes.apple.com/us/app/tidbits-news/id348629441?mt=8" class="c-nav__sublink">iOS App</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-custom menu-item-object-custom menu-item-25099 c-nav__subitem">
+                                    <a href="https://mastodon.social/@TidBITS" class="c-nav__sublink">Mastodon</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-custom menu-item-object-custom menu-item-25097 c-nav__subitem">
+                                    <a href="https://tidbits.com/feed/" class="c-nav__sublink">RSS</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-custom menu-item-object-custom menu-item-34369 c-nav__subitem">
+                                    <a href="https://www.youtube.com/channel/UC6FJi0g8Dc8Ou3D1YmW8nCA" class="c-nav__sublink">YouTube</a>
+                                </li>
+                                                    </ul>
+                                    </li>
+                            <li class=" menu-item menu-item-type-custom menu-item-object-custom menu-item-25146 menu-item-has-children c-nav__item">
+                                            <button class="c-nav__link">Categories</button>
+                                            <ul class="c-nav__dropdown">
+                                                            <li class=" menu-item menu-item-type-taxonomy menu-item-object-category menu-item-29406 c-nav__subitem">
+                                    <a href="https://tidbits.com/category/aapl/" class="c-nav__sublink">Apple Inc.</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-taxonomy menu-item-object-category menu-item-29407 c-nav__subitem">
+                                    <a href="https://tidbits.com/category/apple-tv/" class="c-nav__sublink">Apple TV</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-taxonomy menu-item-object-category menu-item-21728 c-nav__subitem">
+                                    <a href="https://tidbits.com/category/apple-watch/" class="c-nav__sublink">Apple Watch</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-taxonomy menu-item-object-category menu-item-70734 c-nav__subitem">
+                                    <a href="https://tidbits.com/category/artificial-intelligence/" class="c-nav__sublink">Artificial Intelligence</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-taxonomy menu-item-object-category menu-item-29408 c-nav__subitem">
+                                    <a href="https://tidbits.com/category/enterprise/" class="c-nav__sublink">Enterprise</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-taxonomy menu-item-object-category menu-item-21732 c-nav__subitem">
+                                    <a href="https://tidbits.com/category/entertainment/" class="c-nav__sublink">Entertainment</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-taxonomy menu-item-object-category menu-item-28402 c-nav__subitem">
+                                    <a href="https://tidbits.com/category/automation/" class="c-nav__sublink">Home Automation</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-taxonomy menu-item-object-category menu-item-21735 c-nav__subitem">
+                                    <a href="https://tidbits.com/category/inside/" class="c-nav__sublink">Inside TidBITS</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-taxonomy menu-item-object-category menu-item-21736 c-nav__subitem">
+                                    <a href="https://tidbits.com/category/ios/" class="c-nav__sublink">iPhone, iPad, &amp; iOS</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-taxonomy menu-item-object-category menu-item-21737 c-nav__subitem">
+                                    <a href="https://tidbits.com/category/fun/" class="c-nav__sublink">Just for Fun</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-taxonomy menu-item-object-category current-post-ancestor current-menu-parent current-post-parent menu-item-21739 c-nav__subitem">
+                                    <a href="https://tidbits.com/category/mac/" class="c-nav__sublink">Mac &amp; macOS</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-custom menu-item-object-custom menu-item-25093 c-nav__subitem">
+                                    <a href="/watchlist" class="c-nav__sublink">Mac App Updates</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-taxonomy menu-item-object-category menu-item-21740 c-nav__subitem">
+                                    <a href="https://tidbits.com/category/creative/" class="c-nav__sublink">Media Creation</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-taxonomy menu-item-object-category menu-item-21743 c-nav__subitem">
+                                    <a href="https://tidbits.com/category/net/" class="c-nav__sublink">Networking</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-taxonomy menu-item-object-category current-post-ancestor current-menu-parent current-post-parent menu-item-21744 c-nav__subitem">
+                                    <a href="https://tidbits.com/category/opinion/" class="c-nav__sublink">Opinion</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-taxonomy menu-item-object-category current-post-ancestor current-menu-parent current-post-parent menu-item-21748 c-nav__subitem">
+                                    <a href="https://tidbits.com/category/problem-solving/" class="c-nav__sublink">Problem Solving</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-taxonomy menu-item-object-category menu-item-21729 c-nav__subitem">
+                                    <a href="https://tidbits.com/category/productivity/" class="c-nav__sublink">Productivity</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-taxonomy menu-item-object-category current-post-ancestor current-menu-parent current-post-parent menu-item-21747 c-nav__subitem">
+                                    <a href="https://tidbits.com/category/security/" class="c-nav__sublink">Security</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-taxonomy menu-item-object-category menu-item-21749 c-nav__subitem">
+                                    <a href="https://tidbits.com/category/tech/" class="c-nav__sublink">Tech News</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-taxonomy menu-item-object-category menu-item-25214 c-nav__subitem">
+                                    <a href="https://tidbits.com/category/tip/" class="c-nav__sublink">Tip</a>
+                                </li>
+                                                            <li class=" menu-item menu-item-type-taxonomy menu-item-object-category menu-item-73376 c-nav__subitem">
+                                    <a href="https://tidbits.com/category/vidbits/" class="c-nav__sublink">VidBITS</a>
+                                </li>
+                                                    </ul>
+                                    </li>
+                    </ul>
+    </nav>
+	</div>
+</header>
+	
+	<main id="content" class="o-wrapper o-wrapper--narrow" tabindex="-1">
+			<article id="post-67604" class="c-post">
+															<header class="c-post__header ">
+									<a href="https://tidbits.com/author/adam-engst-2-2/" class="c-post__author" style="background-color:#80298f">Adam Engst</a>
+								<time pubdate="pubdate" datetime="2024-08-12T12:10:46-04:00" class="c-post__date">
+					12 August 2024
+				</time>
+													<a href="#discussion" class="c-post__comments">
+						34
+						comments
+					</a>
+								<h1 class="c-post__title">macOS 15 Sequoia’s Excessive Permissions Prompts Will Hurt Security</h1>
+			</header>
+												
+		<div class="c-post__content">
+			<div class="c-post__sharing js-sticky">
+				
+			</div>
+
+			
+							<p>I rarely write about Apple’s betas because something significant may change between when I publish an article and when Apple updates the beta or releases the production version. I don’t want to waste your time or mine.</p>
+<p>But it’s a different story when things <i>should</i> change, as is the case with what feels like one of Apple’s biggest potential missteps currently in the macOS beta—one from which it could still pull back. macOS 15 Sequoia constantly asks for permission to reauthorize apps that rely on screen recording, which is true of many utilities beyond screenshot apps. It’s bad for usability, increases user frustration, and decreases security awareness.</p>
+<h2>Continue to Allow</h2>
+<p>A few days after installing the developer beta of macOS 15.1 Sequoia on my M1 MacBook Air, I realized something was very wrong. I rely on <a href="https://cleanshot.com/">CleanShot X</a> for the many screenshots I take while writing TidBITS and TCN articles, and I wasn’t surprised on my first use after upgrading to be asked if I wanted to continue granting CleanShot X permission to capture my screen. After a complete operating system upgrade, I can see Apple’s desire to have us verify previously granted permissions we hadn’t thought about in a while. (For some people, that’s when they discover they’re still running a utility or other app they haven’t used in years.)</p>
+<p><a href="https://tidbits.com/wp/../uploads/2024/08/CleanShot-X-one-dialog.png"><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-67605" src="https://tidbits.com/wp/../uploads/2024/08/CleanShot-X-one-dialog.png" alt="Sequioa Continue To Allow request" width="262" height="330" /></a></p>
+<p>However, I was taken aback to receive the same prompt again a short time later. And increasingly irritated when I was asked again after another day or two. And again. And again. Eventually, with my usability hat aflame, I decided to write something about it and tried to capture a screenshot of the dialog. That proved tricky because until I clicked Continue To Allow (and yes, the <a href="https://support.apple.com/guide/applestyleguide/c-apsgb744e4a3/1.0/web/1.0">Apple Style Guide’s rules on capitalization</a> clearly state that it should be “Continue to Allow”), CleanShot X didn’t have permission to capture a screenshot. Triggering a screenshot stacked a second dialog on top of the first, and macOS stopped responding for a few minutes. Eventually, I was able to click Continue To Allow in both dialogs and continue working. The problem was that CleanShot X was capturing all mouse clicks as I tried to select the dialog for the screenshot, so I couldn’t properly click Continue To Allow. The correct way to capture these screenshots was to press Escape to cancel CleanShot X’s screenshot-capturing mode and use Apple’s built-in screenshot tools, which, unsurprisingly, require no permissions. Weirdly, it turns out that clicking Open System Settings has the same effect as Continue To Allow, and System Settings provides no additional information explaining the request.</p>
+<p><a href="https://tidbits.com/wp/../uploads/2024/08/CleanShot-X-two-dialogs.png"><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-67606" src="https://tidbits.com/wp/../uploads/2024/08/CleanShot-X-two-dialogs.png" alt="Sequioa Continue To Allow request" width="339" height="404" /></a></p>
+<p>Before I finished writing this piece, Chance Miller at 9to5Mac published “<a href="https://9to5mac.com/2024/08/06/macos-sequoia-screen-recording-privacy-prompt/">macOS Sequoia adds weekly permission prompt for screenshot and screen recording apps</a>.” He does a good job covering the situation, noting that this prompt repetition is intentional on Apple’s part, not a bug. The prompts recur weekly, whenever you reboot, or, as I discovered, when you log out and log back in. Although an update to Miller’s article quotes well-known developer Craig Hockenberry as noting that there may be an entitlement developers can request from Apple to sidestep these prompts, the company has shared no information about that. Michael Tsai has also captured the <a href="https://mjtsai.com/blog/2024/08/08/sequoia-screen-recording-prompts-and-the-persistent-content-capture-entitlement/">outrage from the Mac development community</a>, and <a href="https://sixcolors.com/post/2024/08/apples-permissions-features-are-out-of-balance/">Jason Snell</a>, <a href="https://daringfireball.net/2024/08/the_mac_is_a_power_tool">John Gruber</a>, and <a href="https://pxlnv.com/blog/permissions-pollution/">Nick Heer</a> have weighed in.</p>
+<p>While I mostly encountered these dialogs using a screenshot app, many apps request the Screen &amp; System Audio Recording permission in macOS to identify and position onscreen interface elements or perform other tasks. A few of these include Adobe Photoshop, Adobe Premiere, Bartender, Default Folder X, Display Link, Google Chrome, Ice, Keyboard Maestro, Slack, Splashtop, TextSniper, and Zoom. If Apple continues down this path with Sequoia, there will be a lot of approvals to acknowledge every week or more frequently.</p>
+<h2>Security Through Endless Warning Dialogs</h2>
+<p>Many have decried the increase in permissions prompts over the past few years. In “<a href="https://tidbits.com/2018/09/10/mojaves-new-security-and-privacy-protections-face-usability-challenges/">Mojave’s New Security and Privacy Protections Face Usability Challenges</a>” (10 September 2018), security expert Rich Mogull presciently wrote:</p>
+<blockquote><p>Balancing security notifications and authorization requests is notoriously tricky. Prompt users too often and they will both become annoyed and reflexively click OK. A security feature has failed when the noise of so many alerts leads users to stop reading them—and that eventually leads to malware asking for and receiving authorization. It’s a modern-day version of “The Boy Who Cried Wolf.”</p></blockquote>
+<p>We’ve already passed the point of security alert overload. The first time or two that the Sequoia beta prompted me to reauthorize, I admit that I didn’t read the text of the alert beyond determining that I should click Continue To Allow to capture the screenshot I needed for whatever I was writing. The dialog came in direct response to the keyboard shortcut I had just pressed, and I have used and trusted CleanShot X for years. It wasn’t until the dialog popped up a few more times that I read it closely to see if I was missing something. I wasn’t.</p>
+<p>Apple seems to assume that all third-party apps that monitor the screen (or audio) could be malicious. That may not be a problematic foundation on which to develop a security framework, but it’s patently not the case in the real world. I’d guess that over 99% of apps on all Macs are legitimate for the simple reason that no one intends to install a malicious app or run it regularly.</p>
+<p>There have been isolated examples of updates to legitimate apps being compromised (<a href="https://www.malwarebytes.com/blog/news/2017/05/handbrake-hacked-to-drop-new-variant-of-proton-malware">Transmission and Handbrake</a>), but those were in 2016 and 2017—it’s just not an everyday concern for users. We also recently saw the kerfuffle with Bartender, which had long required screen recording permissions, being sold to a new owner without notifying users (see “<a href="https://tidbits.com/2024/06/05/bartender-developer-explains-and-apologizes-for-quiet-acquisition/">Bartender Developer Explains and Apologizes for Quiet Acquisition</a>,” 5 June 2024). In none of these cases would extra prompts have made any difference because users had no way of knowing that anything had changed.</p>
+<p>By prompting for continued permission, Apple is asking if we still trust previously trusted apps. What would change in any short period of time that would have us reconsider this action? We would need new information to make a different choice. I could see an argument for double-checking permissions a few days after the first launch to ensure the user knows the app is still active, but repeated checks? After every restart?</p>
+<p>It made sense when Apple added location permission alerts in iOS that appear occasionally after weeks or months of background location access. The alert shows how many times you’ve been tracked, shows a map with locations your device has provided, and lets you take a sensible action. The dialog lets you switch location permissions to “only while using.” Perhaps you had forgotten you gave an app permission during a trip and didn’t realize it continued tracking you at home. Maybe you don’t remember installing and giving that app permission at all. Whatever the case, the process makes sense—and it pops up only rarely.</p>
+<p>Adding protections against virtually non-existent threats and providing warnings without a sensible action that can be taken actively harms the Mac experience. More than one writer has brought up the specter of Windows Vista, which became known for excessive security dialogs and prompted <a href="https://www.youtube.com/watch?v=FxOIebkmrqs">mockery from Apple</a>. Like most Mac users, I never used Windows Vista when it shipped in 2007, so these second-hand comparisons felt fuzzy until I dug up <a href="https://blog.codinghorror.com/windows-vista-security-through-endless-warning-dialogs/">this 2006 piece</a> from Stack Overflow and Discourse co-founder Jeff Atwood. He warned that “security through endless warning dialogs” doesn’t work for exactly the reason that has proved to be true:</p>
+<blockquote><p>All those earnest warning dialogs eventually blend together into a giant “click here to get work done” button that nobody bothers to read anymore. The operating system cries wolf so much that when a real wolf—in the form of a virus or malware—rolls around, you&#8217;ll mindlessly allow it access to whatever it wants, just out of habit.</p></blockquote>
+<p>It’s depressing to see Apple recapitulating Microsoft’s mistakes from over 15 years ago.</p>
+<h2>Apple’s Actual Motivation?</h2>
+<p>I’m left wondering why Apple is adding these additional permissions prompts. The cheap answer is that Apple’s security team believes that apps regularly go over to the dark side within a week <i>and</i> we will figure that out by getting a prompt to remind us that we have already granted it screen-recording permissions. But that’s patently stupid. If the user trusts an app on Monday and nothing changes with that app by the following Monday, there’s no reason to doubt the previous trust level. If there were, Apple should use its anti-malware systems to block the app from running at all, right? More likely, Apple believes people intentionally install an app that is actually malware, give permissions when prompted, and would only reconsider if prompted repeatedly. That still feels excessive.</p>
+<p>Perhaps the change was prompted by the success of how Apple quietly ratcheted up the <a href="https://support.apple.com/en-ie/guide/security/sec9479035f1/web">passcode requirements for Touch ID and Face ID</a> a while back. In addition to other cases in which you had to enter a passcode for an iPhone or iPad (or a password for a Mac), such as after restarting, Apple added a 6.5-day countdown clock that starts every time you enter your passcode. After that period elapses, a second 4-hour timer starts: if you don’t unlock your device with Touch ID or Face ID within that period, you are prompted to enter your passcode the next time you use it. Although it’s a slight annoyance for users to enter their passcodes at least once per week, it’s an overall security win because the routine reinforcement helps ensure that people don’t forget their passcodes.</p>
+<p>However, with permissions prompts, routine reinforcement is unnecessary and excessive, and it desensitizes us to essential security warnings. Plus, computers should save us from repetitive work, not give us more unnecessary buttons to press.</p>
+<p>We can hope that the public outcry will cause Apple to rethink this problematic path, but additional direct user complaints will also help. If you’re using the public beta of Sequoia, use <a href="https://feedbackassistant.apple.com/">Feedback Assistant</a> to file a bug against these dialogs. Those who aren’t testing the beta can try using Apple’s <a href="https://www.apple.com/feedback/">Feedback</a> page, perhaps for the Mac you plan to upgrade.</p>
+
+
+									</div>
+	</article>
+
+	<div class="c-banner c-banner--success c-cta">
+			<div id="sendgrid_mc_email_subscribe">
+			<h2 class="h4">Subscribe today so you don’t miss any TidBITS articles!</h2>
+			<p>Every week you’ll get tech tips, in-depth reviews, and insightful news analysis for discerning Apple users. For over 36 years, we’ve published professional, member-supported tech journalism that makes you smarter. </p>
+
+			<form action="/tb-login/?action=register" method="post" class="c-form c-form--inline">
+				<div class="c-form__field c-form__field--inplace js-inplace">
+					<input type="email" name="user_email" id="cta-signup-email" class="c-form__input">
+					<label for="cta-signup-email" class="c-form__label">Email Address</label>
+				</div>
+				<input type="hidden" name="user_issue_subscription" value="1">
+				<button type="submit" class="c-btn c-btn--primary c-btn--small">Subscribe</button>
+			</form>
+			<p>Registration confirmation will be emailed to you.</p>
+			<small>
+				<p>
+					This site is protected by reCAPTCHA. The Google
+					<a href="https://policies.google.com/privacy">Privacy Policy</a> and
+					<a href="https://policies.google.com/terms">Terms of Service</a> apply.
+				</p>
+			</small>
+		</div>
+	</div>
+
+				<aside class="o-wrapper__breakout c-ad c-ad--image" data-ad-campaign="TidBITS Articles - hidden-treasures-copy-paste">
+		<div class="c-ad__inner">
+			<a href="https://tidbits.com/2016/06/11/os-x-hidden-treasures-copy-and-paste/"><picture><source srcset="https://tidbits.com/uploads/2018/05/TB-Copy-Paste-ad-640x200.png" media="(max-width: 600px)" type="image/png"><img src="https://tidbits.com/uploads/2018/05/TB-Copy-Paste-ad-1456x180.png" srcset="https://tidbits.com/uploads/2018/05/TB-Copy-Paste-ad-1456x180.png 1456w, https://tidbits.com/uploads/2018/05/TB-Copy-Paste-ad-1456x180-640x79.png 640w" alt="macOS Hidden Treasures: Copy and Paste"></picture></a>
+		</div>
+	</aside>
+	
+			<aside id="related-articles" class="o-wrapper__breakout">
+			<div class="c-posts-callout">
+				<div class="c-post__terms">
+											<a href="https://tidbits.com/category/mac/" class="c-badge">Mac &amp; macOS</a>
+											<a href="https://tidbits.com/category/opinion/" class="c-badge">Opinion</a>
+											<a href="https://tidbits.com/category/problem-solving/" class="c-badge">Problem Solving</a>
+											<a href="https://tidbits.com/category/security/" class="c-badge">Security</a>
+											<a href="https://tidbits.com/tag/sequoia/" class="c-badge">Sequoia</a>
+									</div>
+			</div>
+		</aside>
+	
+			<section id="discussion" class="c-comments">
+			<h2 class="c-comments__title">
+				<span class="u-size-small">Comments About</span>
+				macOS 15 Sequoia’s Excessive Permissions Prompts Will Hurt Security
+			</h2>
+
+					<div id="comments" class="comments-area discourse-comments-area">
+			<div class="comments-title-wrap">
+				<h2 class="comments-title discourse-comments-title">Notable Replies</h2>
+			</div>
+			<ol class="comment-list">		<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/letter_avatar_proxy/v4/letter/d/58f4c7/64.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">Dominic D</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="12 August 2024">12 August 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><p>I look forward to Maps, when I start a route to somewhere Apple considers unsafe, asking me to confirm that I really want to go there, and not letting me do anything on my iPhone until I’ve answered. And  doing the same thing every time I want to go there subsequently.</p></div>
+			</article>
+		</li>
+				<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/letter_avatar_proxy/v4/letter/d/59ef9b/64.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">Doug Miller</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="14 August 2024">14 August 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><p>Regarding the screen recording security prompt, I’m glad that people with a lot of visibility like Jason Snell are raising the issue now, but I’ll get more concerned about it when Sequioa actually ships rather than getting worked-up over a beta.</p>
+<p>I believe I read somewhere that Apple has an API for screen recording and that these prompts affect apps using older methods to screen-grab. But that may also have been wrong.</p>
+<p>I kind of understand why Apple is doing this, especially after <a href="https://arstechnica.com/gadgets/2024/06/microsoft-makes-recall-feature-off-by-default-after-security-and-privacy-backlash/">Microsoft’s Recall debacle</a>. It is a potential security issue for anyone to be grabbing screenshots at any time without us being aware. As mentioned in this thread, frequent security prompting can make a bad habit to always hit allow. But only asking once and never again seems also not to be the right answer.</p></div>
+			</article>
+		</li>
+				<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/letter_avatar_proxy/v4/letter/r/3da27b/64.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">Ryoichi Morita</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="12 August 2024">12 August 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><aside class="quote no-group" data-username="ace" data-post="1" data-topic="28547">
+<div class="title">
+<div class="quote-controls"></div>
+<img loading="lazy" alt="Avatar for ace" width="24" height="24" src="https://talk.tidbits.com/user_avatar/talk.tidbits.com/ace/48/13023_2.png" class="avatar"> Adam Engst:</div>
+<blockquote>
+<p>macOS 15 Sequoia displays permissions prompts for apps that require screen recording permissions—more than just screenshot apps—at least once per week and after every restart or logout.</p>
+</blockquote>
+</aside>
+<p>I get the prompts every time after the machine wakes up from sleep. It is very annoying, to say the least.</p></div>
+			</article>
+		</li>
+				<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/letter_avatar_proxy/v4/letter/t/f0a364/64.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">Paul Rockwell</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="12 August 2024">12 August 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><p>It might be worthwhile for everyone that is impacted by this to provide feedback to Apple indicating that this “feature” severely impacts productivity and usability of macOS and needs to be re-evaluated. (It’s been done in the past).</p>
+<p>Providing examples of applications that would generate these prompts and keeping the feedback fact-based  – eschewing the outrage – might get Apple’s attention if enough of us do this. I, for example, use VMware Fusion which needs screen recording privileges - and it would be an extreme annoyance to re-authorize the function on any regular basis.</p>
+<p>Perhaps the ability to permanently white-list applications, or provide application-by-application control would be preferable than this blanket “authorize everything after 1 week”.</p></div>
+			</article>
+		</li>
+				<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/letter_avatar_proxy/v4/letter/s/d9b06d/64.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">ShermanWilcox</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="12 August 2024">12 August 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><p>Constantly treating users like idiots, destroying their productivity, ultimately does not lead to better security. It leads the user to NOT trust (in fact, to hate) the very entity who is trying to protect them. It’s an ignorant case of the boy who cried wolf.</p></div>
+			</article>
+		</li>
+				<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/letter_avatar_proxy/v4/letter/s/bcef8e/64.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">SciFiOne</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="12 August 2024">12 August 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><p>I agree! Overuse of security, including forcing password reentry and alternate authentications, causes decreased security overall.</p></div>
+			</article>
+		</li>
+				<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/letter_avatar_proxy/v4/letter/r/3da27b/64.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">Ryoichi Morita</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="12 August 2024">12 August 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><p>I installed Sequoia 15.1, Beta 2 this afternoon. Apple changed the “Open System Settings” button to read “Allow for One Week” instead. It’s a lot less annoyance.</p></div>
+			</article>
+		</li>
+				<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/user_avatar/talk.tidbits.com/rcostain/64/285_2.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">robster</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="13 August 2024">13 August 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><p>I’m all for security, but there needs to be more trust left to the user.<br>
+My wife works for a large company that uses Okta for authentication and identity verification. It’s so NOT user-friendly. I can’t tell you how many times over the past few years that she’s been locked out of her work Mac because of permission and login issues caused by Okta security requirements (password changes, session timeouts, multiple levels of login, etc).<br>
+Apple, don’t be Okta. Give your users a little more credit.</p></div>
+			</article>
+		</li>
+				<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/letter_avatar_proxy/v4/letter/h/3d9bf3/64.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">Chris R</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="13 August 2024">13 August 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><div class="youtube-onebox lazy-video-container" data-video-id="8CwoluNRSSc" data-video-title="Mac Vs PC commercials - Cancel or Allow?" data-video-start-time="" data-provider-name="youtube">
+  <a href="https://www.youtube.com/watch?v=8CwoluNRSSc" target="_blank" class="video-thumbnail" rel="noopener nofollow ugc">
+    <img class="youtube-thumbnail" src="https://img.youtube.com/vi/8CwoluNRSSc/hqdefault.jpg" title="Mac Vs PC commercials - Cancel or Allow?" width="480" height="360">
+  </a>
+</div>
+</div>
+			</article>
+		</li>
+				<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/letter_avatar_proxy/v4/letter/s/8491ac/64.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">Andrew Spells</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="14 August 2024">14 August 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><p>Oh dear - I read this with a heavy heart. I am already growing weary of Apple ID security issues with Sonoma where I have had to reset my Apple ID 4 or 5 times in the last few weeks for no apparent reason (and each time to regenerate app-specific password). I have already made my Apple ID password much less secure in order to make the process marginally less painful. I agree - measures like these have the effect of reducing rather than increasing security.</p></div>
+			</article>
+		</li>
+				<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/letter_avatar_proxy/v4/letter/j/8491ac/64.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">Joseph Delaney</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="14 August 2024">14 August 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><p>Don’t forgot the downstream effects - early in the pandemic, we all sat through meetings where someone went to share their screen but couldn’t had to figure out that they had denied the permissions, search for the setting to change it - and quit Zoom (or whatever) then rejoin the meeting for the change to take effect.</p>
+<p>Given a choice, some people  will make the wrong one. And when they do, they’ll go to share their screen, but can’t… and now this has the potential to happen after every reboot, and after every <em><strong>log out</strong></em>? In many workplaces, mandatory logout is required for security, so this can become an everyday occurrence.</p>
+<p>Even people who don’t use a Mac will suffer from it.</p></div>
+			</article>
+		</li>
+				<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/user_avatar/talk.tidbits.com/silbey/64/78_2.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">silbey</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="14 August 2024">14 August 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><p>Aha!  The next beta changes the wait period to a month.</p></div>
+			</article>
+		</li>
+				<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/user_avatar/talk.tidbits.com/ace/64/13023_2.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">Adam Engst</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="14 August 2024">14 August 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><p>In the macOS 15.1 beta, which is what I’m running, Apple changed the text from Continue to Allow to Allow for One Week and made it the default button.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://talk.tidbits.com/uploads/default/original/2X/e/ea3e3b97281c27e3f52a72ebb8a950f5772a8849.png" data-download-href="https://talk.tidbits.com/uploads/default/ea3e3b97281c27e3f52a72ebb8a950f5772a8849" title="Screenshot 2024-08-13 at 3.31.52 PM"><img src="https://talk.tidbits.com/uploads/default/original/2X/e/ea3e3b97281c27e3f52a72ebb8a950f5772a8849.png" alt="Screenshot 2024-08-13 at 3.31.52 PM" data-base62-sha1="xqd3NdxClWI3hXlevsgbimQyLpf" width="372" height="440"><div class="meta"><span class="filename">Screenshot 2024-08-13 at 3.31.52 PM</span><span class="informations">372×440 46.6 KB</span></div></a></div>
+<p>It sounds like the macOS 15 beta is slightly ahead in upping the time to a month. That’s 4 times less annoying than weekly but still 12 times more annoying per year than it should be.</p>
+<p><a href="https://9to5mac.com/2024/08/14/macos-sequoia-screen-recording-prompt-monthly/" class="onebox" target="_blank" rel="noopener">https://9to5mac.com/2024/08/14/macos-sequoia-screen-recording-prompt-monthly/</a></p></div>
+			</article>
+		</li>
+				<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/user_avatar/talk.tidbits.com/silbey/64/78_2.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">silbey</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="14 August 2024">14 August 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><p>What would be reasonable, from your perspective?</p></div>
+			</article>
+		</li>
+				<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/user_avatar/talk.tidbits.com/ace/64/13023_2.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">Adam Engst</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="15 August 2024">15 August 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><p>In thinking about it more, I’m going to stick with what I said in the article, which is the first launch plus another sanity check several days later. It is entirely reasonable to prompt on the first launch because that’s when the user is most aware of what’s happening. But if we assume that the user could have been fooled into installing malware, it’s worth asking again fairly soon so they’ve had a chance to use the app a little and decide what they think. It wouldn’t be entirely unreasonable to ask after an app is updated, but I think that would get annoying for some apps and might dissuade some developers from releasing quick bug fixes.</p>
+<p>Repeated permissions prompting without good reason is like requiring people to change their passwords repeatedly—something that sounds good but actively hurts security. (And that’s just an analogy, not an invitation to change the topic to scheduled password changes.)</p></div>
+			</article>
+		</li>
+				<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/letter_avatar_proxy/v4/letter/d/59ef9b/64.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">Doug Miller</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="15 August 2024">15 August 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><p>The latest episode of Accidental Tech Podcasts reports someone who wrote in reporting the potential scenario of personal abusive behavior - so, for example, a former abusive spouse or partner who has installed some sort of screen recording application, as well as perhaps a keylogger, audio recorder, video recorder, etc., to continue monitoring the person who was abused. (I know someone this happened to, though not in this way - it wasn’t anything like a key logger or screen recorder, but someone who made sure that she had Apple ID access before the relationship was severed, access to the automobile’s account online to keep track of the location of the car, among some other things.) We know that video and (I think) audio show an indication (with hardware or software light indicators). Somebody in that situation may welcome these repeated prompts, if only to make them aware that perhaps they are being spied on.</p>
+<p>Perhaps there is a way for users to be able to say that I don’t need that level of scrutiny, but, again, this is part of a beta process, so maybe Apple is already thinking of this.</p></div>
+			</article>
+		</li>
+				<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/user_avatar/talk.tidbits.com/jzw/64/684_2.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">Jolin</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="15 August 2024">15 August 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><p>There was an excellent discussion of this on this week’s <a href="https://www.relay.fm/upgrade/524">Upgrade (#524)</a> and Jason specifically talks about why an alert some days after first run is important for abusive situations. Highly recommended listen. It’s the fifth chapter at 40m38s.</p></div>
+			</article>
+		</li>
+				<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/user_avatar/talk.tidbits.com/silbey/64/78_2.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">silbey</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="15 August 2024">15 August 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><aside class="quote no-group" data-username="ace" data-post="25" data-topic="28547">
+<div class="title">
+<div class="quote-controls"></div>
+<img loading="lazy" alt="Avatar for ace" width="24" height="24" src="https://talk.tidbits.com/user_avatar/talk.tidbits.com/ace/48/13023_2.png" class="avatar"> Adam Engst:</div>
+<blockquote>
+<p>In thinking about it more, I’m going to stick with what I said in the article, which is the first launch plus another sanity check several days later. It is entirely reasonable to prompt on the first launch because that’s when the user is most aware of what’s happening. But if we assume that the user could have been fooled into installing malware, it’s worth asking again fairly soon so they’ve had a chance to use the app a little and decide what they think</p>
+</blockquote>
+</aside>
+<p>Seems reasonable to me!</p></div>
+			</article>
+		</li>
+				<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/user_avatar/talk.tidbits.com/ace/64/13023_2.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">Adam Engst</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="15 August 2024">15 August 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><aside class="quote no-group" data-username="ddmiller" data-post="26" data-topic="28547">
+<div class="title">
+<div class="quote-controls"></div>
+<img loading="lazy" alt="Avatar for Discourse user" width="24" height="24" src="https://talk.tidbits.com/letter_avatar_proxy/v4/letter/d/59ef9b/48.png" class="avatar"> Doug Miller:</div>
+<blockquote>
+<p>We know that video and (I think) audio show an indication (with hardware or software light indicators). Somebody in that situation may welcome these repeated prompts, if only to make them aware that perhaps they are being spied on.</p>
+</blockquote>
+</aside>
+<p>I think the indicators are a nice, subtle way to show that something is happening that you might want to pay attention to without interrupting what you’re doing, but the personal safety benefit feels overblown.</p>
+<p>If we accept the hypothetical that a former abusive spouse can install monitoring software that evades the audio/video indicators and acknowledge the initial first launch permissions prompt, we’re assuming that they have full administrator access to the physical Mac, at which point all bets are off.</p>
+<p>I’d argue that my suggestion of a several-day-later prompt (on a random schedule, so the miscreant can’t know when it will reappear) is a far better and more effective way of addressing this scenario than a monthly prompt.</p></div>
+			</article>
+		</li>
+				<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/letter_avatar_proxy/v4/letter/j/9de053/64.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">jk2gs</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="15 August 2024">15 August 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><p>I wonder if this issue will affect software like EyeTV4 that records OTA tv channels? It would appear that it would but not sure.</p></div>
+			</article>
+		</li>
+				<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/user_avatar/talk.tidbits.com/adamrice/64/19034_2.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">adamrice</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="16 August 2024">16 August 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><p>I’ve been thinking about this myself. I’d like to see a “privacy review” panel in System Settings that pulls all this stuff together in one place, and instead of individual apps nagging you, have a single notification that reads “Take a few minutes to review your privacy settings.”</p></div>
+			</article>
+		</li>
+				<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/letter_avatar_proxy/v4/letter/s/bbce88/64.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">Sabahattin Gucukoglu</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="16 August 2024">16 August 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><p>Yes, that would be nice, however IIRC an objection to this is that these requests are modal and synchronous: the app can’t continue unless you make your decision one way or the other. So the UX wouldn’t be terrific, even if the permission were simply denied by default, at the very least you’d need to restart affected apps, for instance. I’m not sure how Apple changes this without changing the APIs for requesting access, so even more adjustment and dev frustration.</p></div>
+			</article>
+		</li>
+				<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/user_avatar/talk.tidbits.com/adamrice/64/19034_2.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">adamrice</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="16 August 2024">16 August 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><p>Yeah, I take your point. You’re right. It wouldn’t work for the first launch, but an omnibus view would work for follow-up reconfirmations.</p></div>
+			</article>
+		</li>
+				<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/letter_avatar_proxy/v4/letter/s/6f9a4e/64.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">Richard Soltes</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="18 August 2024">18 August 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><p>I work with users requiring a range of Accessibility issues.<br>
+The lack of as much as a glossary extends the DYSUTILITY of the whole process.<br>
+Being asked for an access/identity constantly, often ending in a lock out and or reset of a password, with poor transparent and even identifiable connection to a location and definition of what has been addressed or changed, is common.<br>
+It results in a risk of literal EXCOMMUNICATION, a risk that correlates with the current level of computer literacy, an Accessibility issue.<br>
+Add this to the feature creep that adds complexity that benefits only a small percentage of users.<br>
+This is a problem across all software, understandably, but add in the wanton marketing to  “make it feel fresh” that seems to be an added layer and one ADDS unfamiliarity that make identification of changes representing security issues approach the impossible for even very computer literate users.<br>
+When one excommunicates, locks out, users, feedback is reified, absent from those whom it fails.</p>
+<p>In the past I worked trying to connect older users.<br>
+Now I work trying to disconnect them from threatening complexity, confusion and increasing risk.<br>
+The process seems to be trying to expand universal use by exclusion rather than inclusion, merely changing the definition of who is included.</p></div>
+			</article>
+		</li>
+				<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/user_avatar/talk.tidbits.com/tommy/64/63_2.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">Tommy Weir</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="18 August 2024">18 August 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><p>Could an app could receive some form of a security certification from Apple, where requested accesses were noted and catalogued.   The OS could validate that certificate, ask the user once and that’s a form of double check.  Let Apple’s team do the work in checking through what these apps actually do, rather than users getting increasingly numb or frustrated depending.</p>
+<p>If an app doesn’t have such a certification then maybe once a month…</p></div>
+			</article>
+		</li>
+				<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/user_avatar/talk.tidbits.com/ace/64/13023_2.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">Adam Engst</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="18 August 2024">18 August 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><p>I think that’s the idea behind the Persistent Content Capture entitlement, which Apple hasn’t said will work for this or not yet.</p>
+<aside class="onebox allowlistedgeneric" data-onebox-src="https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_developer_persistent-content-capture">
+  <img src="https://developer.apple.com/favicon.ico" class="site-icon" width="64" height="64">
+
+      <a href="https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_developer_persistent-content-capture" target="_blank" rel="noopener">Apple Developer Documentation</a>
+  <article class="onebox-body">
+    <div class="aspect-image" style="--aspect-ratio:690/362"><img src="https://docs.developer.apple.com/tutorials/developer-og.jpg" class="thumbnail" width="690" height="362"></div>
+
+<h3><a href="https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_developer_persistent-content-capture" target="_blank" rel="noopener">Persistent Content Capture | Apple Developer Documentation</a></h3>
+
+  <p>A Boolean value that indicates whether a Virtual Network Computing (VNC) app needs persistent access to screen capture.</p>
+
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+</div>
+			</article>
+		</li>
+				<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/user_avatar/talk.tidbits.com/bonobo/64/13356_2.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">Thomas Rohde</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="18 August 2024">18 August 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><p>Just my 0,02 € here:</p>
+<p>I often use my Mac 14–16 hours daily, and have been doing so for several decades.</p>
+<p>I was TERRIBLY annoyed when the public beta began nagging me about these permission prompts, spent hours on the net — and was glad to see that I was not the only one <img src="https://talk.tidbits.com/images/emoji/apple/sweat_smile.png?v=12" title=":sweat_smile:" class="emoji" alt=":sweat_smile:" loading="lazy" width="20" height="20"></p>
+<p>Then it switched from <code>&lt;perceived&gt;</code> daily or every two days to weekly, <em>still</em> horrible.</p>
+<p>And when I read now that it’s probably going to be once per month, I find that … oh well, I <em>can</em> live with that. I have perhaps a dozen apps in that section of the security prefs, and some I actually use many times daily are …</p>
+<ul>
+<li>two screenshot apps: CleanShot X and Shottr</li>
+<li>Default Folder</li>
+<li>Ice (a nice substitute for BarTender)</li>
+<li>plus a few I use much rarer, not even monthly</li>
+<li><small> and once I find the courage to learn Keyboard Maestro that one will be turned on also.</small></li>
+</ul>
+<p>Maybe it’s just the effect of a <em>little</em> pain feeling almost like a relief after having hurt a <em>LOT</em> before …<br>
+BUT …<br>
+I <em>really</em> think that being asked once per month would be totally acceptable for me, for the overall benefit of feeling a little more secure — like, perhaps, <strong>reminding me to <em>check whether Default Folder is <em>still</em> owned by Jon Gotow</em></strong> or something  …? <img src="https://talk.tidbits.com/images/emoji/apple/wink.png?v=12" title=":wink:" class="emoji" alt=":wink:" loading="lazy" width="20" height="20"></p></div>
+			</article>
+		</li>
+				<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/user_avatar/talk.tidbits.com/adamrice/64/19034_2.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">adamrice</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="4 September 2024">4 September 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><p>Having thought about this a little more, here’s another possibility: launch apps in a “permission denied” mode, but accumulate a queue of apps requiring permissions. After the queue stabilizes (no new additions for N minutes), pop up a “review your privacy permissions” reminder and show a Privacy Review panel.</p></div>
+			</article>
+		</li>
+				<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/user_avatar/talk.tidbits.com/panda/64/13420_2.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">Panda</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="18 September 2024">18 September 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><p>How to disable this feature with a wonderfully oldish hack:<br>
+<a href="https://tinyapps.org/blog/202409180700_disable_sequoia_nag.html" class="onebox" target="_blank" rel="noopener nofollow ugc">https://tinyapps.org/blog/202409180700_disable_sequoia_nag.html</a></p>
+<p>(Not having installed Sequoia yet, as not yet fully supported by MullvadVPN, I haven’t tested this hack.)</p></div>
+			</article>
+		</li>
+				<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/user_avatar/talk.tidbits.com/josehill/64/19289_2.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">josehill</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="19 September 2024">19 September 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><p>I’ve been using Sequoia a couple of days now. Overall, it has been solid for me, but today I launched a bunch of different apps I hadn’t opened previously, and the permission requests to “Allow (app) to find devices on local networks?” and the asking for permissions I gave an app in the past with the expectation that I’ll need to repeat the exercise in a month became very annoying very quickly, especially while on a Zoom call. I liked the earlier suggestion someone made of asking once, then asking a few days later, then maybe a final request for confirmation a month later. That feels like a much better solution.</p></div>
+			</article>
+		</li>
+				<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/user_avatar/talk.tidbits.com/tantramar/64/18051_2.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">tantramar</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="20 September 2024">20 September 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><p>This is a hard one.</p>
+<p>While I’m absolutely among those for whom I-made-this-decision-stop-asking is the right answer, there are domestic abuse situations — partners or parents — where spying literally puts people’s lives at risk.</p>
+<p>There is no permanent permission that can’t be abused to hide spying.</p>
+<p>Yes, there’s a serious risk that people grow accustomed to these permissions dialog and blindly click through them — but if you were worried about an abusive, controlling parent or partner, you’d likely be more careful about clicking them. For the rest of us, it’s a pretty small price to pay.</p>
+<p>Apple has to choose <em>some</em> place to land on the security–convenience spectrum — and any choice they make will anger, annoy, or harm someone.</p>
+<p>These situations are not insignificant edge cases, especially at Apple’s scale.</p></div>
+			</article>
+		</li>
+				<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/user_avatar/talk.tidbits.com/ace/64/13023_2.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">Adam Engst</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="20 September 2024">20 September 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><p>I agree, but that’s why I suggested in the article that there be a second prompt, some random number of days after the first prompt. That way, even if a domestic abuser had full access to the computer at some point in time and were able to acknowledge the first prompt, they would have no way of knowing when the second one would come up. Having the prompt appear monthly makes it more regular, so the abuser could more easily arrange to answer it whenever it pops up.</p>
+<p>Plus, remember that a purple menu bar icon always appears whenever the screen is being recorded (or a green camera icon if it’s recording video or an orange mic icon if it’s just audio).</p></div>
+			</article>
+		</li>
+				<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/user_avatar/talk.tidbits.com/tantramar/64/18051_2.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">tantramar</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="21 September 2024">21 September 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><p>All good points, Adam.</p>
+<p>[I’ve been using a Mac almost daily since 1991, though, and I wouldn’t know what (if anything) a purple icon in the menubar would mean.]</p>
+<p>2024-09-22 update: Only been on Sequoia a few days — I’ve just seen the purple menubar icon you mentioned (BetterTouchTool). It’s pretty clear.</p></div>
+			</article>
+		</li>
+				<li class="comment even thread-even depth-1">
+			<article class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt="" src="https://talk.tidbits.com/user_avatar/talk.tidbits.com/josehill/64/19289_2.png" class="avatar avatar-64 photo avatar-default" height="64" width="64">
+						<b class="fn"><a href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547" rel="external" class="url">josehill</a></b>
+					</div>
+					<div class="comment-metadata">
+						<time datetime="19 December 2024">19 December 2024</time>
+					</div>
+				</footer>
+				<div class="comment-content"><aside class="quote no-group quote-modified" data-username="josehill" data-post="40" data-topic="28547">
+<div class="title">
+<div class="quote-controls"></div>
+<img alt="Avatar for josehill" width="24" height="24" src="https://talk.tidbits.com/user_avatar/talk.tidbits.com/josehill/48/19289_2.png" class="avatar"> josehill:</div>
+<blockquote>
+<p>“Allow (app) to find devices on local networks?” and…asking for permissions I gave an app in the past with the expectation that I’ll need to repeat the exercise in a month became very annoying very quickly…I liked the earlier suggestion someone made of asking once, then asking a few days later, then maybe a final request for confirmation a month later. That feels like a much better solution.</p>
+</blockquote>
+</aside>
+<p>I rebooted my Mac today, and I must have seen a dozen of these “Allow (app) to find devices on local networks?” requests since then. It really is the macOS Vista experience! Incredibly annoying and distracting.</p></div>
+			</article>
+		</li>
+		</ol>
+			<div class="respond comment-respond">
+				<h3 id="reply-title" class="comment-reply-title">
+					Join the discussion in 								<a class="wpdc-discourse-topic-link" target="_blank" rel="noreferrer noopener" href="https://talk.tidbits.com/session/sso?return_path=https://talk.tidbits.com/t/macos-15-sequoia-s-excessive-permissions-prompts-will-hurt-security/28547">the TidBITS Discourse forum</a>
+							</h3>
+				<p class="more-replies"></p>
+				<div class="comment-reply-title">
+					<h4 class="discourse-participants">Participants</h4>
+					<p>		<img alt="Avatar for rcostain" src="https://talk.tidbits.com/user_avatar/talk.tidbits.com/rcostain/64/285_2.png" class="avatar avatar-25 photo avatar-default" height="25" width="25">
+				<img alt="Avatar for spells" src="https://talk.tidbits.com/letter_avatar_proxy/v4/letter/s/8491ac/64.png" class="avatar avatar-25 photo avatar-default" height="25" width="25">
+				<img alt="Avatar for Technogeezer" src="https://talk.tidbits.com/letter_avatar_proxy/v4/letter/t/f0a364/64.png" class="avatar avatar-25 photo avatar-default" height="25" width="25">
+				<img alt="Avatar for adamrice" src="https://talk.tidbits.com/user_avatar/talk.tidbits.com/adamrice/64/19034_2.png" class="avatar avatar-25 photo avatar-default" height="25" width="25">
+				<img alt="Avatar for SciFiOne" src="https://talk.tidbits.com/letter_avatar_proxy/v4/letter/s/bcef8e/64.png" class="avatar avatar-25 photo avatar-default" height="25" width="25">
+				<img alt="Avatar for hyperchris" src="https://talk.tidbits.com/letter_avatar_proxy/v4/letter/h/3d9bf3/64.png" class="avatar avatar-25 photo avatar-default" height="25" width="25">
+				<img alt="Avatar for jzw" src="https://talk.tidbits.com/user_avatar/talk.tidbits.com/jzw/64/684_2.png" class="avatar avatar-25 photo avatar-default" height="25" width="25">
+				<img alt="Avatar for soltesr" src="https://talk.tidbits.com/letter_avatar_proxy/v4/letter/s/6f9a4e/64.png" class="avatar avatar-25 photo avatar-default" height="25" width="25">
+				<img alt="Avatar for Dominic_D" src="https://talk.tidbits.com/letter_avatar_proxy/v4/letter/d/58f4c7/64.png" class="avatar avatar-25 photo avatar-default" height="25" width="25">
+				<img alt="Avatar for tantramar" src="https://talk.tidbits.com/user_avatar/talk.tidbits.com/tantramar/64/18051_2.png" class="avatar avatar-25 photo avatar-default" height="25" width="25">
+				<img alt="Avatar for ryoichi" src="https://talk.tidbits.com/letter_avatar_proxy/v4/letter/r/3da27b/64.png" class="avatar avatar-25 photo avatar-default" height="25" width="25">
+				<img alt="Avatar for Panda" src="https://talk.tidbits.com/user_avatar/talk.tidbits.com/panda/64/13420_2.png" class="avatar avatar-25 photo avatar-default" height="25" width="25">
+				<img alt="Avatar for ace" src="https://talk.tidbits.com/user_avatar/talk.tidbits.com/ace/64/13023_2.png" class="avatar avatar-25 photo avatar-default" height="25" width="25">
+				<img alt="Avatar for silbey" src="https://talk.tidbits.com/user_avatar/talk.tidbits.com/silbey/64/78_2.png" class="avatar avatar-25 photo avatar-default" height="25" width="25">
+				<img alt="Avatar for jdelaphant" src="https://talk.tidbits.com/letter_avatar_proxy/v4/letter/j/8491ac/64.png" class="avatar avatar-25 photo avatar-default" height="25" width="25">
+				<img alt="Avatar for Sebby" src="https://talk.tidbits.com/letter_avatar_proxy/v4/letter/s/bbce88/64.png" class="avatar avatar-25 photo avatar-default" height="25" width="25">
+				<img alt="Avatar for josehill" src="https://talk.tidbits.com/user_avatar/talk.tidbits.com/josehill/64/19289_2.png" class="avatar avatar-25 photo avatar-default" height="25" width="25">
+				<img alt="Avatar for Bonobo" src="https://talk.tidbits.com/user_avatar/talk.tidbits.com/bonobo/64/13356_2.png" class="avatar avatar-25 photo avatar-default" height="25" width="25">
+				<img alt="Avatar for ShermanWilcox" src="https://talk.tidbits.com/letter_avatar_proxy/v4/letter/s/d9b06d/64.png" class="avatar avatar-25 photo avatar-default" height="25" width="25">
+				<img alt="Avatar for ddmiller" src="https://talk.tidbits.com/letter_avatar_proxy/v4/letter/d/59ef9b/64.png" class="avatar avatar-25 photo avatar-default" height="25" width="25">
+				<img alt="Avatar for jk2gs" src="https://talk.tidbits.com/letter_avatar_proxy/v4/letter/j/9de053/64.png" class="avatar avatar-25 photo avatar-default" height="25" width="25">
+				<img alt="Avatar for tommy" src="https://talk.tidbits.com/user_avatar/talk.tidbits.com/tommy/64/63_2.png" class="avatar avatar-25 photo avatar-default" height="25" width="25">
+		</p>
+				</div>
+			</div>
+		</div>
+		<div class="discourse-existing-comments-heading"></div>
+
+				<ul class="comment-list">
+			</ul>
+		</section>
+		</main>
+
+			<footer class="o-wrapper c-footer">
+    <div class="c-footer__inner">
+        <p class="c-footer__copyright o-type-small">
+            <strong>TidBITS</strong> is copyright © 2026 TidBITS Publishing Inc.
+            Reuse governed by Creative Commons License.
+        </p>
+            
+    <nav class="c-nav c-footer__nav">
+        <ul class="c-nav__list">
+                            <li class=" menu-item menu-item-type-post_type menu-item-object-page menu-item-21698 c-nav__item">
+                                            <a href="https://tidbits.com/about/" class="c-nav__link">About</a>
+                                    </li>
+                            <li class=" menu-item menu-item-type-post_type menu-item-object-page menu-item-21697 c-nav__item">
+                                            <a href="https://tidbits.com/about/advertise/" class="c-nav__link">Advertise</a>
+                                    </li>
+                            <li class=" menu-item menu-item-type-post_type menu-item-object-page menu-item-28746 c-nav__item">
+                                            <a href="https://tidbits.com/about/code-of-conduct/" class="c-nav__link">Code of Conduct</a>
+                                    </li>
+                            <li class=" menu-item menu-item-type-post_type menu-item-object-page menu-item-21696 c-nav__item">
+                                            <a href="https://tidbits.com/about/contact/" class="c-nav__link">Contact</a>
+                                    </li>
+                            <li class=" menu-item menu-item-type-post_type menu-item-object-page menu-item-21695 c-nav__item">
+                                            <a href="https://tidbits.com/about/copyright/" class="c-nav__link">Copyright</a>
+                                    </li>
+                            <li class=" menu-item menu-item-type-post_type menu-item-object-page menu-item-privacy-policy menu-item-21694 c-nav__item">
+                                            <a href="https://tidbits.com/about/privacy/" class="c-nav__link">Privacy Notice</a>
+                                    </li>
+                    </ul>
+    </nav>
+    </div>
+</footer>
+	 	<div id="eu_cookie_law_widget-2" class="widget widget_eu_cookie_law_widget">
+<div
+	class="hide-on-button"
+	data-hide-timeout="30"
+	data-consent-expiration="365"
+	id="eu-cookie-law"
+>
+	<form method="post" id="jetpack-eu-cookie-law-form">
+		<input type="submit" value="Close and Accept" class="accept" />
+	</form>
+
+	Cookies &amp; Privacy: We wish we were talking about chocolate-chip cookies here, but our Web site—like nearly all others—relies on a few minor digital cookies. Various laws around the world require us to tell you that fact, so consider yourself informed, if not nourished. By continuing to use this site, you agree to our use of these cookies.
+		<a href="https://tidbits.com/about/privacy/" rel="">
+		Cookie and Privacy Notice	</a>
+</div>
+</div>
+
+	<script src="https://tidbits.com/wp-content/themes/tidbits/scripts/main.js?id=d25d71c0f10873c95d4d" defer="defer"></script>
+	<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/tidbits/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+		<div class="jetpack-instant-search__widget-area" style="display: none">
+							<div id="jetpack-search-filters-1" class="widget jetpack-filters widget_search">			<div id="jetpack-search-filters-1-wrapper" class="jetpack-instant-search-wrapper">
+		</div></div>					</div>
+		    <script>
+                const user_verification_scripts_vars = {"siteUrl":"https://tidbits.com"};
+    </script>
+
+<script id="eu-cookie-law-script-js" src="https://tidbits.com/wp-content/plugins/jetpack/_inc/build/widgets/eu-cookie-law/eu-cookie-law.min.js?ver=20180522"></script>
+<script id="wp-hooks-js" src="https://tidbits.com/wp-includes/js/dist/hooks.min.js?ver=f0f188028580e8dc1255"></script>
+<script id="wp-i18n-js" src="https://tidbits.com/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script id="wp-jp-i18n-loader-js" src="https://tidbits.com/wp-content/plugins/jetpack/jetpack_vendor/automattic/jetpack-assets/build/i18n-loader.js?minify=true&#038;ver=f04e415567eda21fe93b"></script>
+<script id="wp-jp-i18n-loader-js-after">
+wp.jpI18nLoader.state = {"baseUrl":"https://tidbits.com/wp-content/languages/","locale":"en_US","domainMap":{"jetpack-account-protection":"plugins/jetpack","jetpack-activity-log":"plugins/jetpack","jetpack-admin-ui":"plugins/jetpack","jetpack-ads-pkg":"plugins/jetpack","jetpack-agents-manager":"plugins/jetpack","jetpack-assets":"plugins/jetpack","jetpack-backup-pkg":"plugins/jetpack","jetpack-blaze":"plugins/jetpack","jetpack-block-delimiter":"plugins/jetpack","jetpack-boost-core":"plugins/jetpack","jetpack-boost-speed-score":"plugins/jetpack","jetpack-classic-theme-helper":"plugins/jetpack","jetpack-comments":"plugins/jetpack","jetpack-compat":"plugins/jetpack","jetpack-config":"plugins/jetpack","jetpack-connection":"plugins/jetpack","jetpack-explat":"plugins/jetpack","jetpack-external-connections":"plugins/jetpack","jetpack-external-media":"plugins/jetpack","jetpack-feature-flags":"plugins/jetpack","jetpack-forms":"plugins/jetpack","jetpack-image-cdn":"plugins/jetpack","jetpack-import":"plugins/jetpack","jetpack-ip":"plugins/jetpack","jetpack-jitm":"plugins/jetpack","jetpack-jwt":"plugins/jetpack","jetpack-knowledge":"plugins/jetpack","jetpack-licensing":"plugins/jetpack","jetpack-masterbar":"plugins/jetpack","jetpack-menu-badges":"plugins/jetpack","jetpack-monitor":"plugins/jetpack","jetpack-my-jetpack":"plugins/jetpack","jetpack-newsletter":"plugins/jetpack","jetpack-password-checker":"plugins/jetpack","jetpack-paypal-payments":"plugins/jetpack","jetpack-plugins-installer":"plugins/jetpack","jetpack-podcast":"plugins/jetpack","jetpack-post-list":"plugins/jetpack","jetpack-post-media":"plugins/jetpack","jetpack-premium-analytics-pkg":"plugins/jetpack","jetpack-protect-models":"plugins/jetpack","jetpack-protect-pkg":"plugins/jetpack","jetpack-protect-status":"plugins/jetpack","jetpack-publicize-pkg":"plugins/jetpack","jetpack-scan-page":"plugins/jetpack","jetpack-search-pkg":"plugins/jetpack","jetpack-seo":"plugins/jetpack","jetpack-sharing-likes":"plugins/jetpack","jetpack-stats-admin":"plugins/jetpack","jetpack-stats-pkg":"plugins/jetpack","jetpack-sync":"plugins/jetpack","jetpack-videopress-pkg":"plugins/jetpack","jetpack-waf":"plugins/jetpack","jetpack-woocommerce-stats-pkg":"plugins/jetpack","jetpack-wp-abilities":"plugins/jetpack","jetpack-wp-build-polyfills":"plugins/jetpack"},"domainPaths":{"jetpack-account-protection":"jetpack_vendor/automattic/jetpack-account-protection/","jetpack-activity-log":"jetpack_vendor/automattic/jetpack-activity-log/","jetpack-admin-ui":"jetpack_vendor/automattic/jetpack-admin-ui/","jetpack-ads-pkg":"jetpack_vendor/automattic/jetpack-ads/","jetpack-agents-manager":"jetpack_vendor/automattic/jetpack-agents-manager/","jetpack-assets":"jetpack_vendor/automattic/jetpack-assets/","jetpack-backup-pkg":"jetpack_vendor/automattic/jetpack-backup/","jetpack-blaze":"jetpack_vendor/automattic/jetpack-blaze/","jetpack-block-delimiter":"jetpack_vendor/automattic/block-delimiter/","jetpack-boost-core":"jetpack_vendor/automattic/jetpack-boost-core/","jetpack-boost-speed-score":"jetpack_vendor/automattic/jetpack-boost-speed-score/","jetpack-classic-theme-helper":"jetpack_vendor/automattic/jetpack-classic-theme-helper/","jetpack-comments":"jetpack_vendor/automattic/jetpack-comments/","jetpack-compat":"jetpack_vendor/automattic/jetpack-compat/","jetpack-config":"jetpack_vendor/automattic/jetpack-config/","jetpack-connection":"jetpack_vendor/automattic/jetpack-connection/","jetpack-explat":"jetpack_vendor/automattic/jetpack-explat/","jetpack-external-connections":"jetpack_vendor/automattic/jetpack-external-connections/","jetpack-external-media":"jetpack_vendor/automattic/jetpack-external-media/","jetpack-feature-flags":"jetpack_vendor/automattic/jetpack-feature-flags/","jetpack-forms":"jetpack_vendor/automattic/jetpack-forms/","jetpack-image-cdn":"jetpack_vendor/automattic/jetpack-image-cdn/","jetpack-import":"jetpack_vendor/automattic/jetpack-import/","jetpack-ip":"jetpack_vendor/automattic/jetpack-ip/","jetpack-jitm":"jetpack_vendor/automattic/jetpack-jitm/","jetpack-jwt":"jetpack_vendor/automattic/jetpack-jwt/","jetpack-knowledge":"jetpack_vendor/automattic/jetpack-knowledge/","jetpack-licensing":"jetpack_vendor/automattic/jetpack-licensing/","jetpack-masterbar":"jetpack_vendor/automattic/jetpack-masterbar/","jetpack-menu-badges":"jetpack_vendor/automattic/jetpack-menu-badges/","jetpack-monitor":"jetpack_vendor/automattic/jetpack-monitor/","jetpack-my-jetpack":"jetpack_vendor/automattic/jetpack-my-jetpack/","jetpack-newsletter":"jetpack_vendor/automattic/jetpack-newsletter/","jetpack-password-checker":"jetpack_vendor/automattic/jetpack-password-checker/","jetpack-paypal-payments":"jetpack_vendor/automattic/jetpack-paypal-payments/","jetpack-plugins-installer":"jetpack_vendor/automattic/jetpack-plugins-installer/","jetpack-podcast":"jetpack_vendor/automattic/jetpack-podcast/","jetpack-post-list":"jetpack_vendor/automattic/jetpack-post-list/","jetpack-post-media":"jetpack_vendor/automattic/jetpack-post-media/","jetpack-premium-analytics-pkg":"jetpack_vendor/automattic/jetpack-premium-analytics/","jetpack-protect-models":"jetpack_vendor/automattic/jetpack-protect-models/","jetpack-protect-pkg":"jetpack_vendor/automattic/jetpack-protect/","jetpack-protect-status":"jetpack_vendor/automattic/jetpack-protect-status/","jetpack-publicize-pkg":"jetpack_vendor/automattic/jetpack-publicize/","jetpack-scan-page":"jetpack_vendor/automattic/jetpack-scan-page/","jetpack-search-pkg":"jetpack_vendor/automattic/jetpack-search/","jetpack-seo":"jetpack_vendor/automattic/jetpack-seo/","jetpack-sharing-likes":"jetpack_vendor/automattic/jetpack-sharing-likes/","jetpack-stats-admin":"jetpack_vendor/automattic/jetpack-stats-admin/","jetpack-stats-pkg":"jetpack_vendor/automattic/jetpack-stats/","jetpack-sync":"jetpack_vendor/automattic/jetpack-sync/","jetpack-videopress-pkg":"jetpack_vendor/automattic/jetpack-videopress/","jetpack-waf":"jetpack_vendor/automattic/jetpack-waf/","jetpack-woocommerce-stats-pkg":"jetpack_vendor/automattic/jetpack-woocommerce-stats/","jetpack-wp-abilities":"jetpack_vendor/automattic/jetpack-wp-abilities/","jetpack-wp-build-polyfills":"jetpack_vendor/automattic/jetpack-wp-build-polyfills/"}};
+//# sourceURL=wp-jp-i18n-loader-js-after
+</script>
+<script id="wp-polyfill-js" src="https://tidbits.com/wp-includes/js/dist/vendor/wp-polyfill.min.js?ver=3.15.0"></script>
+<script id="wp-url-js" src="https://tidbits.com/wp-includes/js/dist/url.min.js?ver=7b0de086d4ae11d55704"></script>
+<script id="jetpack-instant-search-js-before">
+var JetpackInstantSearchOptions={"overlayOptions":{"colorTheme":"light","enableInfScroll":true,"enableFilteringOpensOverlay":true,"enablePostDate":true,"enableProductPrice":true,"enableSort":true,"highlightColor":"#f2ebf9","overlayTrigger":"submit","resultFormat":"expanded","showPoweredBy":false,"defaultSort":"relevance","excludedPostTypes":["advertisement","attachment","page"],"fallbackImageUrl":"","enableFallbackImage":false},"homeUrl":"https://tidbits.com","locale":"en-US","postsPerPage":15,"siteId":144794781,"searchSuggestionsEnabled":false,"postTypes":{"post":{"singular_name":"Post","name":"Posts"},"page":{"singular_name":"Page","name":"Pages"},"attachment":{"singular_name":"Media","name":"Media"},"issue":{"singular_name":"Issue","name":"Weekly Issues"},"watchlist":{"singular_name":"Watchlist Item","name":"Software Watchlist \u0026ndash; Mac App Updates"},"advertisement":{"singular_name":"Ad Campaign","name":"Ad Campaigns"}},"webpackPublicPath":"https://tidbits.com/wp-content/plugins/jetpack/jetpack_vendor/automattic/jetpack-search/build/instant-search/","isPhotonEnabled":false,"isFreePlan":false,"apiRoot":"https://tidbits.com/wp-json/","apiNonce":"38c02fc004","isPrivateSite":false,"isWpcom":false,"hasOverlayWidgets":true,"widgets":[{"filters":[{"name":"Post Types","type":"post_type","count":5,"widget_id":"jetpack-search-filters-1","filter_id":"post_type_0"},{"name":"Sponsors","type":"taxonomy","taxonomy":"ad_sponsor","count":5,"widget_id":"jetpack-search-filters-1","filter_id":"taxonomy_1"},{"name":"Ad Placements","type":"taxonomy","taxonomy":"ad_placement","count":5,"widget_id":"jetpack-search-filters-1","filter_id":"taxonomy_2"},{"name":"Article Series","type":"taxonomy","taxonomy":"series","count":5,"widget_id":"jetpack-search-filters-1","filter_id":"taxonomy_3"},{"name":"Categories","type":"taxonomy","taxonomy":"category","count":5,"widget_id":"jetpack-search-filters-1","filter_id":"taxonomy_4"},{"name":"Tags","type":"taxonomy","taxonomy":"post_tag","count":5,"widget_id":"jetpack-search-filters-1","filter_id":"taxonomy_5"},{"name":"Year","type":"date_histogram","count":5,"field":"post_date","interval":"year","widget_id":"jetpack-search-filters-1","filter_id":"date_histogram_6"}],"widget_id":"jetpack-search-filters-1"}],"widgetsOutsideOverlay":[],"hasNonSearchWidgets":false,"preventTrackingCookiesReset":false,"disableTracking":false,"aiAnswersEnabled":true,"aiMasterEnabled":true};
+//# sourceURL=jetpack-instant-search-js-before
+</script>
+<script id="jetpack-instant-search-js" src="https://tidbits.com/wp-content/plugins/jetpack/jetpack_vendor/automattic/jetpack-search/build/instant-search/jp-search.js?minify=false&#038;ver=27571e87d0bcc8dadeff"></script>
+<script id="jp-tracks-js" src="//stats.wp.com/w.js?ver=202647"></script>
+<script data-wp-strategy="defer" defer id="cryout-serious-slider-jquerymobile-js" src="https://tidbits.com/wp-content/plugins/cryout-serious-slider/resources/jquery.mobile.custom.min.js?ver=1.4.2"></script>
+<script data-wp-strategy="defer" defer id="cryout-serious-slider-script-js" src="https://tidbits.com/wp-content/plugins/cryout-serious-slider/resources/slider.js?ver=1.4.2"></script>
+<script id="jetpack-stats-js-before">
+_stq = window._stq || [];
+_stq.push([ "view", {"v":"ext","blog":"144794781","post":"67604","tz":"-5","srv":"tidbits.com","j":"1:16.4"} ]);
+_stq.push([ "clickTrackerInit", "144794781", "67604" ]);
+//# sourceURL=jetpack-stats-js-before
+</script>
+<script data-wp-strategy="defer" defer fetchpriority="low" id="jetpack-stats-js" src="https://stats.wp.com/e-202647.js"></script>
+
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61fecb87ddd5a7c',t:'MTc5NTkzNzYxMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61fecb87ddd5a7c',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+
+<!-- plugin=object-cache-pro client=phpredis metric#hits=4085 metric#misses=19 metric#hit-ratio=99.5 metric#bytes=3645978 metric#prefetches=0 metric#store-reads=169 metric#store-writes=22 metric#store-hits=362 metric#store-misses=12 metric#sql-queries=58 metric#ms-total=922.85 metric#ms-cache=93.72 metric#ms-cache-avg=0.4933 metric#ms-cache-ratio=10.2 -->

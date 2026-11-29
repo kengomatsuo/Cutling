@@ -1,0 +1,1196 @@
+                                        The Feasibility of Dynamically Granted Permissions:
+                                          Aligning Mobile Privacy with User Preferences
+                                                                 Primal Wijesekera1 , Arjun Baokar2, Lynn Tsai2 , Joel Reardon2,
+                                                                   Serge Egelman2, David Wagner2 , and Konstantin Beznosov1
+                                                                        1 University of British Columbia, Vancouver, Canada,
+
+                                                                                    {primal,beznosov}@ece.ubc.ca
+                                                                         2 University of California, Berkeley, Berkeley, USA,
+
+                                                         {arjunbaokar,lynntsai,joel.reardon}@berkeley.edu, {egelman,daw}@cs.berkeley.edu
+
+
+
+
+arXiv:1703.02090v1 [cs.CR] 6 Mar 2017
+                                           Abstract—Current smartphone operating systems regulate ap-      be exercised, which may cause users to make suboptimal de-
+                                        plication permissions by prompting users on an ask-on-first-use    cisions not aligned with their actual preferences. For example,
+                                        basis. Prior research has shown that this method is ineffective    Egelman et al. observed that when an application requests
+                                        because it fails to account for context: the circumstances under
+                                        which an application first requests access to data may be vastly   access to location data without providing context, users are
+                                        different than the circumstances under which it subsequently       just as likely to see this as a signal for desirable location-
+                                        requests access. We performed a longitudinal 131-person field      based features as they are an invasion of privacy [9]. Asking
+                                        study to analyze the contextuality behind user privacy decisions   users to make permission decisions at runtime—at the moment
+                                        to regulate access to sensitive resources. We built a classifier   when the permission will actually be used by the application—
+                                        to make privacy decisions on the user’s behalf by detecting
+                                        when context has changed and, when necessary, inferring privacy    provides more context (i.e., what they were doing at the
+                                        preferences based on the user’s past decisions and behavior.       time that data was requested) [13]. However, due to the high
+                                        Our goal is to automatically grant appropriate resource requests   frequency of permission requests, it is not feasible to prompt
+                                        without further user intervention, deny inappropriate requests,    the user every time data is accessed [38].
+                                        and only prompt the user when the system is uncertain of the          In iOS and Android M, the user is now prompted at runtime
+                                        user’s preferences. We show that our approach can accurately
+                                        predict users’ privacy decisions 96.8% of the time, which is a     the first time an application attempts to access one of a
+                                        four-fold reduction in error rate compared to current systems.     set of “dangerous” permission types (e.g., location, contacts,
+                                                                                                           etc.). This ask-on-first-use (AOFU) model is an improvement
+                                                              I. I NTRODUCTION                             over ask-on-install (AOI). Prompting users the first time an
+                                                                                                           application uses one of the designated permissions gives users
+                                           One of the roles of a mobile application platform is to         a better sense of context: their knowledge of what they were
+                                        help users avoid unexpected or unwanted use of their per-          doing when the application first tried to access the data should
+                                        sonal data [10]. Mobile platforms currently use permission         help them determine whether the request is appropriate. How-
+                                        systems to regulate access to sensitive resources, relying on      ever, Wijesekera et al. showed that AOFU fails to meet user
+                                        user prompts to determine whether a third-party application        expectations over half the time, because it does not account
+                                        should be granted or denied access to data and resources.          for the varying contexts of future requests [38].
+                                        One critical caveat in this approach, however, is that mobile         The notion of contextual integrity suggests that many per-
+                                        platforms seek the consent of the user the first time a given      mission models fail to protect user privacy because they fail
+                                        application attempts to access a certain data type and then        to account for the context surrounding data flows [29]. That
+                                        enforce the user’s decision for all subsequent cases, regardless   is, privacy violations occur when sensitive resources are used
+                                        of the circumstances surrounding each access. For example, a       in ways that defy users’ expectations. We posit that more
+                                        user may grant an application access to location data because      effective permission models must focus on whether resource
+                                        she is using location-based features, but by doing this, the ap-   accesses are likely to defy users’ expectations in a given
+                                        plication can subsequently access location data for behavioral     context—not simply whether the application was authorized to
+                                        advertising, which may violate the user’s preferences.             receive data the first time it asked for it. Thus, the challenge
+                                           Earlier versions of Android (5.1 and below) asked users to      for system designers is to correctly infer when the context
+                                        make privacy decisions during application installation as an       surrounding a data request has changed, and whether the new
+                                        all-or-nothing ultimatum (ask-on-install): either all requested    context is likely to be deemed “appropriate” or “inappropriate”
+                                        permissions are approved or the application is not installed.      for the given user. Dynamically regulating data access based
+                                        Previous research showed that few people read the requested        on the context requires more user involvement to understand
+                                        permissions at install-time and even fewer correctly under-        users’ contextual preferences. If users are asked to make
+                                        stood them [15]. Furthermore, install-time permissions do not      privacy decisions too frequently, or under circumstances that
+                                        present users with the context in which those permission will      are seen as low-risk, they may become habituated to future,
+more serious, privacy decisions. On the other hand, if users are        these requests are revealed to users, their concerns range from
+asked to make too few privacy decisions, they may find that             annoyance to wanting to seek retribution [14].
+the system has acted against their wishes. Thus, our goal is to            To mitigate some of these problems, systems have been
+automatically determine when and under what circumstances               developed to track information flows across the Android
+to present users with runtime prompts.                                  system [10], [16], [22] or introduce finer-grained permission
+   To this end, we collected real-world Android usage data in           control into Android [1], [19], [34], but many of these solu-
+order to explore whether we could infer users’ future privacy           tions increase user involvement significantly, which can lead to
+decisions based on their past privacy decisions, contextual             habituation. Additionally, many of these proposals are useful
+circumstances surrounding applications’ data requests, and              only to the most-motivated or technically savvy users. For
+users’ behavioral traits. We conducted a field study where              example, many such systems require users to configure com-
+131 participants used Android phones that were instrumented             plicated control panels, which many are unlikely to do [40].
+to gather data over an average of 32 days per participant.              Other approaches involve static analysis in order to better
+Also, their phones periodically prompted them to make privacy           understand how applications could request information [3], [7],
+decisions when applications used sensitive permissions, and             [12], but these say little about how applications actually use
+we logged their decisions. Overall, participants wanted to              information. Dynamic analysis improves upon this by allowing
+block 60% of these requests. We found that AOFU yields 84%              users to see how often this information is requested in real
+accuracy, i.e., its policy agrees with participants’ prompted           time [10], [35], [38], but substantial work is likely needed
+responses 84% of the time. AOI achieves only 25% accuracy.              to present that information to average users in a meaningful
+   We designed new techniques that use machine learning to              way. Solutions that require runtime prompts (or other user
+automatically predict how users would respond to prompts, so            interruptions) need to also minimize user intervention, in order
+that we can avoid prompting them in most cases, thereby re-             to prevent habituation.
+ducing user burden. Our classifier uses the user’s past decisions          Other researchers have developed recommendation systems
+in related situations to predict their response to a particular         to recommend applications based on users’ privacy prefer-
+permission prompt. The classifier outputs a prediction and              ences [41]. Systems have also been developed to predict
+a confidence score; if the classifier is sufficiently confident,        what users would share on mobile social networks [6], which
+we use its prediction, otherwise we prompt the user for their           suggests that future systems could potentially infer what infor-
+decision. We also incorporate information about the user’s              mation users would be willing to share with third-party appli-
+behavior in other security and privacy situations to make               cations. By requiring users to self-report privacy preferences,
+inferences about their preferences: whether they have a screen          clustering algorithms have been used to define user privacy
+lock activated, how often they visit HTTPS websites, and so             profiles even in the face of diverse preferences [33]. However,
+on. We show that our scheme achieves 95% accuracy (a 4×                 researchers have found that the order in which information is
+reduction in error rate over AOFU) with significantly less user         requested has an impact on prediction accuracy [39], which
+involvement than the status quo.                                        could mean that such systems are only likely to be accurate
+   The specific contributions of our work are the following:            when they examine actual user behavior over time (rather than
+   • We conducted the first known large-scale study on quan-            relying on one-time self-reports).
+     tifying the effectiveness of ask-on-first-use permissions.            Liu et al. clustered users by privacy preferences and used
+   • We show that a significant portion of the studied par-             ML techniques to predict whether to allow or deny an appli-
+     ticipants make contextual decisions on permissions us-             cation’s request for sensitive user data [25]. However, their
+     ing the foreground application and the visibility of the           dataset was collected from a set of highly privacy-conscious
+     permission-requesting application.                                 individuals—those choosing to install a permission-control
+   • We show how a machine-learned model can incorporate                mechanism. Furthermore, the researchers removed “conflict-
+     context and better predict users’ privacy decisions.               ing” user decisions, in which a user chose to deny a permission
+   • To our knowledge, we are the first to use passively
+                                                                        for an application, and then later chose to allow it. However,
+     observed traits to infer future privacy decisions on a case-       these conflicting decisions happen nearly 50% of the time in
+     by-case basis at runtime.                                          the real world [38], and accurately reflect the nuances of user
+                                                                        privacy preferences; they are not experimental mistakes, and
+                    II. R ELATED W ORK                                  therefore models need to account for them. In fact, previous
+   There is a large body of work demonstrating that install-            work found that users commonly reassess privacy preferences
+time prompts fail because users do not understand or pay                after usage [2]. Liu et al. also expect users to make 10% of per-
+attention to them [17], [21], [37]. When using install-time             mission decisions manually, which, based on field study results
+prompts, users often do not understand which permission                 from Wijesekera et al., would result in being prompted every
+types correspond to which sensitive resources and are sur-              three minutes [38]. This is obviously impractical. Our goal is
+prised by the ability of background applications to collect             to design a system that can automatically make decisions on
+information [15], [20], [36]. Applications also transmit a large        behalf of users, that accurately models their preferences, while
+amount of location or other sensitive data to third parties             also not over-burdening them with repeated requests.
+without user consent [10]. When possible risks associated with             Closely related to this work, Liu et al. [24] performed a
+
+
+
+                                                                    2
+                                                                           Permission Type                   Activity
+field study to measure the effectiveness of a Privacy Assistant
+                                                                           ACCESS _ WIFI _ STATE             View nearby SSIDs
+that offers recommendations to users on privacy settings that              NFC                               Communicate via NFC
+they could adopt based on each user’s privacy profile—the                  READ _ HISTORY _ BOOKMARKS        Read users’ browser history
+privacy assistant predicts what the user might want based on               ACCESS _ FINE _ LOCATION          Read GPS location
+the inferred privacy profile and static analysis of the third-party                                          Read network-inferred location
+                                                                           ACCESS _ COARSE _ LOCATION
+application. While this approach increased user awareness on                                                 (i.e., cell tower and/or WiFi)
+resource usage, the recommendations are static: they do not                LOCATION _ HARDWARE               Directly access GPS data
+                                                                           READ _ CALL _ LOG                 Read call history
+consider each application’s access to sensitive data on a case-
+                                                                           ADD _ VOICEMAIL                   Read call history
+by-case basis. Such a coarse-grained approach goes against                 READ _ SMS                        Read sent/received/draft SMS
+previous work suggesting that people do want to vary their                 SEND _ SMS                        Send SMS
+decisions based on contextual circumstances [38]. A blanket                * INTERNET                        Access Internet when roaming
+approval or denial of a permission to a given application car-                                               Change application sync
+                                                                           * WRITE _ SYNC _ SETTINGS
+ries a considerable risk of privacy violations or loss of desired                                            settings when roaming
+functionality. In contrast, our work tries to infer the appro-                                         TABLE I
+priateness of a given request by considering the surrounding              F ELT ET AL . PROPOSED GRANTING A SELECT SET OF 12 PERMISSIONS AT
+                                                                            RUNTIME SO THAT USERS HAVE CONTEXTUAL INFORMATION TO INFER
+contextual cues and how the user has behaved in similar                    WHY THE DATA MIGHT BE NEEDED [13]. O UR INSTRUMENTATION OMITS
+situations in the past, in order to make decisions on a case-by-          THE LAST TWO PERMISSION TYPES ( INTERNET & WRITE _ SYNC _ SETTINGS )
+case basis using dynamic analysis. Their dataset was collected                     AND RECORDS INFORMATION ABOUT THE OTHER 10.
+
+from a set of highly privacy-conscious and considerably tech-
+savvy individuals, which might limit the generalization of their
+claims and findings, whereas we conducted a field study on a
+more representative sample.
+   Nissenbaum’s theory of contextual integrity suggests that              a strong contextual cue that influences users’ responses to
+permission models should focus on information flows that are              permission prompts. They also observed that privacy decisions
+likely to defy user expectations [29]. There are three main               were highly nuanced, and therefore a one-size-fits-all model
+components involved in deciding the appropriateness of a                  is unlikely to be sufficient; a given information flow may be
+flow [5]: the context in which the resource request is made, the          deemed appropriate by one user and inappropriate by another
+role played by the agent requesting the resource (i.e., the role          user. They recommended applying machine learning in order
+played by the application under the current context), and the             to infer individual users’ privacy preferences.
+type of resource being accessed. Neither previous nor currently              To achieve this, research is needed to determine what factors
+deployed permission models take all three factors into account.           affect user privacy decisions and how to use those factors to
+This model could be used to improve permission models                     make privacy decisions on the user’s behalf. While we cannot
+by automatically granting access to data when the system                  automatically capture everything involved in Nissenbaum’s
+determines that it is appropriate, denying access when it is              notion of context, we can try for the next-best thing: we can try
+inappropriate, and prompting the user only when a decision                to detect when context has likely changed (insofar as to decide
+cannot be made automatically, thereby reducing user burden.               whether or not a different privacy decision should be made
+   Access Control Gadgets (ACGs) were proposed as a mech-                 for the same application and data type), by seeing whether
+anism to tie sensitive resource access to certain UI ele-                 the circumstances surrounding a data request are similar to
+ments [30]–[32]. Authors posit that such an approach will                 previous requests or not.
+increase user expectations since a significant portion of par-
+                                                                                               III. M ETHODOLOGY
+ticipants expected a UI interaction before a sensitive resource
+usage, giving users an implicit mechanism to control access                  We collected data from 131 participants to understand what
+and increasing the awareness on resource usage. The biggest               factors could be used to infer whether a permission request is
+caveat in this approach is tying a UI interaction to each                 likely to be deemed appropriate by the user.
+sensitive resource access is practically impossible due to the               Previous work by Felt et al. made the argument that certain
+high frequency at which these resources are accessed [38], and            permissions are appropriate for runtime prompts, because
+due to the fact that many legitimate resource accesses occur              they protect sensitive resources—and therefore require user
+without user initiation [13].                                             intervention—and because viewing the prompt at runtime
+   Wijesekera et al. performed a field study [38] to opera-               imparts additional contextual information about why an ap-
+tionalize the notion of “context,” so that an operating system            plication might need the permission [13]. Similarly, Thomp-
+can differentiate between appropriate and inappropriate data              son et al. showed that other permission requests could be
+requests by a single application for a single data type. They             replaced with audit mechanisms, because they represent either
+found that users’ decisions to allow a permission request were            reversible changes or are low enough risk to not warrant
+significantly correlated with that application’s visibility: in           habituating the user to prompts [36]. We collected infor-
+this case, the context is using or not using the requesting               mation about 10 of the 12 permissions Felt et al. suggest
+application. They posit visibility of the application could be            are best-suited for runtime prompts; we omitted INTERNET
+
+
+
+                                                                      3
+                                                                                  Type         Event Recorded
+                                                                                               Changing developer options
+                                                                                               Opening/Closing security settings
+                                                                                               Changing security settings
+                                                                                               Enabling/Disabling NFC
+                                                                                               Changing location mode
+                                                                                               Opening/Closing location settings
+                                                                                               Changing screen-lock type
+                                                                                               Use of two factor authentication
+                                                                                               Log initial settings information
+                                                                                               User locks the screen
+                                                                               Behavioral
+                                                                                               Screen times out
+                                                                             Instrumentation
+                                                                                               App locks the screen
+                                                                                               Audio mode changed
+                                                                                               Enabling/Disabling speakerphone
+                                                                                               Connecting/Disconnecting headphones
+                                                                                               Muting the phone
+                                                                                               Taking an audio call
+                                                                                               Taking a picture (selfie vs. non-selfie)
+                                                                                               Visiting an HTTPS link in Chrome
+                                                                                               Responding to a notification
+                                                                                               Unlocking the phone
+                                                                                Runtime        An application changing the visibility
+                                                                              Information      Platform switches to a new activity
+                                                                               Permission      An app requests a sensitive permission
+                                                                                Requests       ESM prompt for a selected permission
+                                                                                                   TABLE II
+              Fig. 1. A screenshot of an ESM prompt.                            I NSTRUMENTED EVENTS THAT FORM OUR FEATURE SET
+
+
+
+
+and WRITE _ SYNC _ SETTINGS, since we did not expect any                different times, thus we neither have data on all PhoneLab
+participant to be roaming while using our instrumentation, and          participants, nor for the entire period. Our OTA update was
+focused on the remaining 10 permission types (Table I). While           available to participants for a period of six weeks, between
+there are many other sensitive permissions beyond this set,             February 2016 and March 2016. At the end of the study
+Felt et al. concluded that the others are best handled by other         period, we emailed participants a link to an exit survey to
+mechanisms (e.g., install-time prompts, ACGs, etc.).                    collect demographic information. Our study was approved by
+   We used the Experience Sampling Method (ESM) to collect              the relevant institutional review board (IRB).
+ground truth data about users’ privacy preferences [18]. ESM
+involves repeatedly questioning participants in situ about a            A. Instrumentation
+recently observed event; in this case, we probabilistically asked          The goal of our instrumentation was to collect as much
+them about an application’s recent access to data on their              runtime and behavioral data as could be observed from the
+phone, and whether they would have permitted it, if they had            Android platform, with minimal impact on performance. We
+been given the choice. We treated participants’ responses to            collected three categories of data: behavioral information,
+these ESM probes as our main dependent variable (Figure 1).             runtime information, and user decisions. We made no modifi-
+   We also instrumented participants’ smartphones to obtain             cations to any third-party application code, which means that
+data about their privacy-related behaviors and the frequency            our dynamic analysis techniques could be used on any third-
+with which applications accessed protected resources. The               party Android application.
+instrumentation required a set of modifications to the Android             Table II contains the complete list of behavioral and runtime
+operating system and flashing a custom Android version onto             events our instrumentation recorded. The behavioral data fell
+participants’ devices. To facilitate such experiments, the Uni-         under several categories, all chosen based on several hypothe-
+versity of Buffalo offers non-affiliated academic researchers           ses that we had about the types of behaviors that might
+access to the PhoneLab panel [28], which consists of more               correlate with privacy preferences: web browsing behavior,
+than 200 participants. All of these participants had LG Nexus           screen locking behavior, third party application usage behav-
+5 phones running Android 5.1.1 and the phones were period-              ior, audio preferences, call habits, camera usage patterns (selfie
+ically updated over-the-air (OTA) with custom modifications             vs. non-selfie), and behavior related to security settings. For
+to the Android operating system. Participants can decide when           example, we hypothesized that someone who manually locks
+to install the OTA update, which marks their entry into new             their device screen (as opposed to letting it time out) might
+experiments. During our experiment period, different partic-            be more privacy-conscious than someone who takes many
+ipants installed the OTA update with our instrumentation at             speakerphone calls or selfies.
+
+
+
+                                                                    4
+   We also collected runtime information about the context                      Of the 203 participants in our experiment, 53 fully completed
+of each permission request, including the visibility of the                     the survey, and another 14 partially completed it. Of the 53
+requesting application at the time of request (i.e., whether                    participants to fully complete the survey, 21 were male, 31
+it was running in the foreground or not) and what the user                      were female, and 1 undisclosed. Participants ranged from
+was doing when the request was made (i.e., the name of                          20 to 72 years of age (µ = 40.83, σ= 14.32). Participants
+the foreground application). The visibility of an application                   identified themselves as 39.3% staff, 32.1% students, 19.6%
+reflects the extent to which the user was likely aware that                     faculty, and 9% other. Only 21% of the survey respondents
+the application was running; if the application was in the                      had an academic qualification in STEM, which suggests that
+foreground, the user had cues that the application was running,                 the sample is unlikely to be biased towards tech-savvy users.
+but if it was in the background, then the user was likely not
+aware that the application was running and therefore might                      C. Summary
+find the permission request unexpected. We also collected in-                      We collected data from February 5 to March 17, 2016.
+formation about which Android Activity was active in the                        PhoneLab allows any participant to opt-out of an experiment
+application;1 depending on the design of the application, this                  at any time. Thus, of the 203 participants who installed our
+might tell us only that the user was browsing with Firefox or                   custom Android build, there were 131 who used it for more
+might provide fine-grained information such as differentiating                  than 20 days. During the study period, we collected 176M
+between reading a news feed vs. searching for a user’s profile                  events across all participants (31K events per participant/day).
+on Facebook. We monitored processes’ memory priority levels                     Our dataset consists of 1,686 unique applications and 13K
+to determine the visibility of all active processes.                            unique activities. Participants also responded to 4,636 prompts
+   We recorded every time that an application used one of the                   during the study period. We logged 96M sensitive permission
+10 permissions mentioned earlier. We also recorded the exact                    requests, which translates to roughly one sensitive permission
+Android API invoked by a third-party application to determine                   request every 6 seconds per participant. For the remainder of
+precisely what information was requested.                                       the paper, we only consider the data from the 131 participants
+   Finally, once per day we randomly selected one of these                      who used the system for at least 20 days, which corresponds
+permission requests and prompted the user about them at                         to 4,224 ESM prompts.
+runtime (Figure 1). We used weighted reservoir sampling                            Of the 4,224 prompts, 55.3% were in response to ACCESS
+to select a permission request to prompt about. We weight                       _WIFI_STATE, when trying to access Wifi SSID information
+permissions based on their frequency of occurrence seen by                      that could be used to infer the location of the smartphone;
+the instrumentation; the most-frequent permission request has                   21.0%, 17.3%, 5.08%, 0.78%, and 0.54% were from accessing
+a higher probability of being shown to participants using ESM.                  location directly, reading SMS, sending SMS, reading call
+We prompted participants a maximum of three times for each                      logs, and accessing browser history, respectively. A total of
+unique combination of requesting application, permission, and                   137 unique applications triggered prompts during the study
+visibility of the requesting application (i.e., background vs.                  period. Of the 4,224 prompts, participants wanted to deny
+foreground). We tuned the wording of the prompt to make                         60.01% of them, and 57.65% of the prompts were shown when
+it clear that the request had just occurred and their response                  the requesting application was running in the foreground or
+would not affect the system (a deny response would not                          the user had visual cues that the application was running (e.g.,
+actually deny data). These responses serve as the ground truth                  notifications). A Wilcoxon signed rank test with continuity
+for all the analysis mentioned in the remainder of the paper.                   correction revealed a statistically significant difference in par-
+   The intuition behind using weighted reservoir sampling is                    ticipants’ desire to allow or deny a permission request based
+to focus more on the frequently occurring permission requests                   on the visibility of the requesting application (p < 0.0152,
+over rare ones. Common permission requests contribute most                      r = 0.221), which corroborates previous findings [38].
+to user habituation due their high frequency. Thus, it is more
+                                                                                                     IV. T YPES OF U SERS
+important to learn about user privacy decisions on highly
+frequent permission requests over the rare ones, which might                       We hypothesized that there may be different types of users
+not risk user habituation or annoyance (and the context of rare                 based on how they want to disclose their private information
+requests may be less likely to change).                                         with third parties. It is imperative to identify these different
+                                                                                sub-populations since different permission models affect users
+B. Exit Survey                                                                  differently based on their privacy preferences; performance
+   At the end of our data collection period, PhoneLab staff                     numbers averaged across a user population could be mislead-
+emailed participants a link to our online exit survey, which                    ing since different sub-populations might react differently to
+they were incentivized to complete with a raffle for two $100                   the same permission model.
+Amazon gift cards. The survey gathered demographic informa-                        While our study size was too small to effectively apply
+tion and qualitative information on their privacy preferences.                  clustering techniques to generate classes of users, we did
+                                                                                find a meaningful distinction using the denial rate (i.e., the
+  1 An Android Activity represents the application screen and UI elements       percentage of prompts to which users wanted to deny access).
+currently exposed to the user.                                                  We aggregated users by their denial rate in 10% increments
+
+
+
+                                                                            5
+                                                                                                      Policy          Contextuals   Defaulters   Overall   Prompts
+                           15                                                                         AOI                 44.11%        6.00%    25.00%        0.00
+                                                                                                      AOFU-AP            64.49%       93.33%     84.61%       12.34
+                                                                                                      AOFU-APV            64.28%       92.85%    83.33%       15.79
+                                                                                                      AOFU-AF PV          66.67%       98.95%    84.61%       16.91
+                                                                                                      AOFU-VP             58.65%       94.44%    78.04%        6.43
+
+
+
+  Number of Participants
+                           10
+
+                                                                             Category
+                                                                                                      AOFU-VA             63.39%       93.75%    84.21%       12.24
+                                                                                 Contextuals          AOFU-A              64.27%       93.54%    83.33%        9.06
+                                                                                 Defaulters           AOFU-P              57.95%       95.45%    82.14%        3.84
+                                                                                                      AOFU-V              52.27%       95.34%    81.48%        2.00
+                           5
+
+                                                                                                                               TABLE III
+                                                                                                    T HE ACCURACY AND NUMBER OF DIFFERENT POSSIBLE ASK - ON - FIRST-
+                                                                                                   USE COMBINATIONS . A: A PPLICATION REQUESTING THE PERMISSION , P:
+                           0
+                                                                                                     P ERMISSION TYPE REQUESTED , V: V ISIBILITY OF THE APPLICATION
+                                                                                                      REQUESTING THE PERMISSION , A F : A PPLICATION RUNNING IN THE
+                                0        25         50        75     100
+                                                Denial Rate                                         FOREGROUND WHEN THE REQUEST IS MADE . AOFU-AP IS THE POLICY
+                                                                                                   USED IN A NDROID M ARSHMALLOW I . E ., ASKING ( PROMPTING ) THE USER
+                                                                                                   FOR EACH UNIQUE APPLICATION , PERMISSION COMBINATION . T HE TABLE
+Fig. 2. Histogram of users based on their denial rate. Defaulters tended to                        ALSO DIFFERENTIATES POLICY NUMBERS BASED ON THE SUBPOPULATION
+allow or deny almost all requests without regard for contextual cues, whereas                               OF Contextuals, Defaulters, AND ACROSS ALL USERS .
+Contextuals considered the visibility of the requesting application.
+
+
+
+and examined how these different participants considered the
+surrounding contextual circumstances in their decisions.                                           Marshmallow or a higher version [8], and of those, those
+   We discovered that application visibility was a significant                                     who have upgraded from a previous version only see runtime
+factor for users with a denial rate of 10–90%, but not for                                         permission prompts for freshly-installed applications.
+users with a denial rate of 0–10% or 90–100%. We call the                                             For the remaining 75.7% of users, the system policy is
+former group Contextuals, as they care about the surrounding                                       ask-on-install (AOI), which automatically allows all runtime
+context (i.e., they make nuanced decisions), and the latter                                        permission requests. During the study period, all of our partic-
+group Defaulters, because, as we now show, they don’t seem                                         ipants had AOI running as the default permission model. Be-
+to take the surrounding context into account when they make                                        cause all runtime permission requests are allowed in AOI, any
+privacy decisions.                                                                                 of our ESM prompts that the user wanted to deny correspond
+   Defaulters accounted for 53% of 131 participants and Con-                                       to mispredictions under the AOI model (i.e., the AOI model
+textuals accounted for 47%. A Wilcoxon signed-rank test with                                       granted access to the data against users’ actual preferences).
+continuity correction revealed a statistically significant differ-                                 Table III shows the expected median accuracy for AOI, as
+ence in Contextuals’ responses based on requesting application                                     well as several other possible variants that we discuss in this
+visibility (p < 0.013, r = 0.312), while for Defaulters                                            section. The low median accuracy for Defaulters was due to
+there was no statistically significant difference (p = 0.227,                                      the significant number of people who simply denied most of
+r = 0.215). That is, Contextuals used visibility as a contextual                                   the prompts. The prompt count is zero for AOI because it
+cue, when deciding the appropriateness of a given permission                                       does not prompt the user during runtime; users are only shown
+request, whereas Defaulters did not vary their decisions based                                     permission prompts at installation.
+on this cue. Figure 2 shows the distribution of users based on                                        More users will have AOFU in the future, as they upgrade
+their denial rate. Vertical lines indicate the borders between                                     to Android 6.0 and beyond. To the best of our knowledge,
+Contextuals (light gray) and Defaulters (dark gray). Observe                                       no prior work has looked into quantifying the effectiveness of
+that Defaulters appear at both ends of the denial-rate spectrum,                                   AOFU systematically; this section presents analysis of AOFU
+while Contextuals fully occupy the space between them.                                             based on prompt responses collected from participants and cre-
+   In the remainder of the paper, we use our Contextuals–                                          ates a baseline against which to measure our system’s improve-
+Defaulters categorization to measure how current and pro-                                          ment. We simulate how AOFU performs through our ESM
+posed models affect these two sub-populations, issues unique                                       prompt responses. Because AOFU is deterministic, each user’s
+to these sub-populations, and ways to address these issues.                                        response to the first prompt for each application:permission
+                                                                                                   combination tells us how the AOFU model would respond for
+                                    V. A SK -O N -F IRST-U SE P ERMISSIONS
+                                                                                                   subsequent requests by that same combination. For participants
+   Ask-on-first-use (AOFU) is the current Android permission                                       who responded to more than one prompt for each combination,
+model, which was first adopted in Android 6.0 (Marshmallow).                                       we can quantify how often AOFU would have been correct for
+AOFU works by prompting the user whenever an applica-                                              subsequent requests. Similarly, we also measure the accuracy
+tion requests a dangerous permission for the first time; the                                       for other possible policies that the platform could use to decide
+user’s response to this prompt is thereafter applied whenever                                      whether to prompt the user. For example, the status quo is
+the same application requests the same permission. As of                                           for the platform to prompt the user for each new applica-
+November 2016, only 24.3% of Android users have Android                                            tion:permission combination, but how would accuracy (and the
+
+
+
+                                                                                               6
+number of prompts shown) change if the policy were to prompt                         the requesting application has been granted the location per-
+on all new combinations of application:permission:visibility?                        mission, but no location data will actually be revealed to
+   Table III shows the expected median accuracy2 for each                            the application by this particular system call). Our AOFU
+policy based on participants’ responses. For each policy, A                          simulation uses the invoked function to determine if sensitive
+represents the application requesting the permission, P repre-                       data was actually accessed, and only prompts in those cases (in
+sents the requested permission, V represents the visibility of                       the interest of avoiding any false positives). Currently deployed
+the requesting application, and AF represents the application                        AOFU in Marshmallow does not make this distinction. For
+running in the foreground when a sensitive permission request                        example, Android users will see a permission request prompt
+was made. For instance, AOFU-AP is the policy where the                              when the application examines the list of location providers,
+user will be prompted for each new instance of an applica-                           and if the permission is granted, the user will not subsequently
+tion:permission combination, which is the Android 6.0 model.                         see prompts when location data is actually captured. Previous
+The last column shows the number of runtime prompts a                                work showed that 79% of first-time permission requests do
+participant would see under each policy over the duration                            not reveal any sensitive information [38], and nearly 33.9% of
+of the study, if that policy were to be implemented. Both                            applications that request these sensitive permission types do
+AOFU-AP and AOFU-AF PV show about a 4.9× reduction                                   not access sensitive data at all. The majority of AOFU prompts
+in error rate compared to AOI; AOFU-AF PV would require                              in Marshmallow are therefore effectively false positives, which
+more prompts over AOFU-AP, though yields a similar overall                           incorrectly serve as the basis for future decisions. Given this,
+accuracy rate.3 Moving forward, we focus our analysis only                           the average accuracy for AOFU is likely less than the numbers
+on AOFU-AP (i.e., the current standard).                                             presented in Table III. We therefore consider our estimates of
+   Instances where the user wants to deny a permission and the                       AOFU to be an upper bound.
+policy instead allows it (false positives) are privacy violations,
+because they expose more information to the application than                                   VI. L EARNING P RIVACY P REFERENCES
+the user desires. Instances where the user wants to allow
+                                                                                        Table III shows that a significant portion of users (the 47%
+a permission, but the policy denies it (false negatives) are
+                                                                                     classified as Contextuals) make privacy decisions that depend
+functionality losses. This is because the application is likely
+                                                                                     on factors other than the application requesting the permission,
+to lose some functionality that the user desired when it is
+                                                                                     the permission requested, and the visibility of the requesting
+incorrectly denied a permission. Privacy violations and func-
+                                                                                     application. To make decisions on behalf of the user, we must
+tionality losses were approximately evenly split between the
+                                                                                     understand what other factors affect their privacy decisions.
+two categories for AOFU-AP: median privacy violations and
+                                                                                     We built a machine learning model trained and tested on our
+median functionality losses were 6.6% and 5.0%, respectively.
+                                                                                     labeled dataset of 4,224 prompts collected from 131 users over
+   The AOFU policy works well for Defaulters, because—
+                                                                                     the period of 42 days. This approach is equivalent to training a
+by definition—they tend to be consistent after their initial
+                                                                                     model based on runtime prompts from hundreds of users and
+responses for each combination, which increases the accuracy
+                                                                                     using it to predict those users’ future decisions.
+of AOFU. In contrast, the decisions of Contextuals vary due
+                                                                                        We focus the scope of this work by making the following as-
+to other factors beyond just the application requesting the
+                                                                                     sumptions. We assume that the platform, i.e., the Android OS,
+permission and the requested permission type. Hence, the ac-
+                                                                                     is trusted to manage and enforce permissions for applications.
+curacy of AOFU for Contextuals is significantly lower than the
+                                                                                     We assume that applications must go through the platform’s
+accuracy for Defaulters. This distinction shows that learning
+                                                                                     permission system to gain access to protected resources. We
+privacy preferences for a significant portion of users requires a
+                                                                                     assume that we are in a non-adversarial machine-learning
+deeper understanding of other factors affecting their decisions,
+                                                                                     setting wherein the adversary does not attempt to circumvent
+such as behavioral tendencies and contextual cues. As Table III
+                                                                                     the machine-learned classifier by exploiting knowledge of its
+suggests, superficially adding more contextual variables (such
+                                                                                     decision-making process—though we do present a discussion
+as visibility of the requesting application) does not necessarily
+                                                                                     of this problem and potential solutions in Section IX.
+help to increase the accuracy of the AOFU policy.
+   Our estimated accuracy numbers for AOFU may be inflated
+                                                                                     A. Feature Selection
+because AOFU in deployment (Android 6 and above) does
+not filter out permission requests that do not reveal any                               Using the behavioral, contextual, and aggregate features
+sensitive information. For example, an application can request                       shown in Table II, we constructed 16K candidate features,
+the ACCESS _ FINE _ LOCATION permission to check whether                             formed by combinations of specific applications and actions.
+the phone has a specific location provider, which does not                           Then, we selected 20 features by measuring Gini importance
+leak sensitive information (i.e., the system will check whether                      through random forests [26], significance testing for corre-
+                                                                                     lations, and singular value decomposition (SVD). SVD was
+  2 The presented numbers—except for average prompt count, which was nor-
+                                                                                     particularly helpful to address the sparsity and high dimension-
+mally distributed—are median values, because the distributions were skewed.          ality issues caused by features generated based on application
+  3 While AOFU-A PV has greater median accuracy when examining De-
+                   F
+faulters and Contextuals separately, because the distributions are skewed, the       and activity usage. Table IV lists the 20 features used in the
+median overall accuracy is identical to AOFU-AP when combining the groups.           rest of this work.
+
+
+
+                                                                                 7
+ Feature                                                                              Feature Set     Contextuals     Defaulters     Overall
+              Feature                                       Type
+ Group                                                                                R1                  69.30%         95.80%      83.71%
+              Number of times a website is loaded to                                  R2 + B              69.48%         95.92%      83.93%
+                                                            Numerical
+              the Chrome browser.
+              Out of all visited websites, the proportion
+                                                                                      R2 + A              75.45%         99.20%      92.24%
+                                                            Numerical
+              of HTTPS-secured websites.                                                                TABLE V
+ Behavioral   The number of downloads through Chrome.       Numerical            T HE MEDIAN ACCURACY OF THE MACHINE LEARNING MODEL FOR
+ Features     Proportion of websites requested location                         DIFFERENT FEATURE GROUPS ACROSS DIFFERENT SUB POPULATIONS .
+                                                            Numerical
+ (B)          through Chrome.
+              Number of times PIN/Password was used to
+                                                            Numerical
+              unlock the screen.
+              Amount of time spent unlocking the screen.    Numerical
+              Proportion of times screen was timed out
+                                                            Numerical
+              instead of pressing the lock button.
+              Frequency of audio calls.                     Numerical
+                                                                              difference between users in how they perceive the threat
+              Amount of time spent on audio calls.          Numerical         posed by the same set of permission requests, we intro-
+              Proportion of time spent on silent mode.      Numerical         duced a set of aggregate features that could be measured at
+              Application visibility (True/False)           Categorical
+ Runtime
+              Permission type                               Categorical
+                                                                              runtime and that might partly capture users’ privacy prefer-
+ Features                                                                     ences. We compute the average denial rate for each unique
+              User ID                                       Categorical
+ (R1)
+              Time of day of permission request             Numerical         combination of application:permission:visibility (A1) and of
+              Average denial rate for (A1)                                    permission:applicationF 4 :visibility (A2). These aggregate fea-
+ Aggregated                                                 Numerical
+              application:permission:visibility
+ Features                                                                     tures indicate how the user responded to previous prompts
+              Average denial rate for (A2)
+ (A)                                                        Numerical
+              applicationF :permission:visibility                             associated with that combination. As expected, after we in-
+                           TABLE IV                                           troduced the aggregate features, the relative importance of the
+     T HE COMPLETE LIST OF FEATURES USED IN THE ML MODEL                      user ID variable diminished and so we removed it (i.e., users
+EVALUATION . A LL THE NUMERICAL VALUES UNDER BEHAVIORAL GROUP
+    ARE NORMALIZED PER DAY. W E USE ONE - HOT ENCODING FOR
+                                                                              no longer needed to be uniquely identified). We define R2 as
+CATEGORICAL VARIABLES . W E NORMALIZED NUMERICAL VARIABLES BY                 R1 without the user ID.
+   MAKING EACH ONE A Z - SCORE RELATIVE TO ITS OWN AVERAGE .
+                                                                              B. Inference Based on Behavior
+                                                                                 One of our main hypotheses is that passively observing
+                                                                              users’ behaviors could help infer their future privacy decisions.
+                                                                              To this end, we instrumented Android to collect a wide
+   The behavioral features (B) that proved predictive relate to               array of behavioral data, listed in Table II. We categorize
+browsing habits, audio/call traits, and locking behavior. All                 our behavioral instrumentation into interaction with Android
+behavioral features were normalized per day/user and were                     privacy/security settings, locking behavior, audio settings and
+scaled in the actual model. Features relating to browsing                     call habits, web browsing habits, and application usage habits.
+habits included the number of websites visited, the proportion                After the feature selection process (§VI-A), we found that
+of HTTPS-secured links visited, the number of downloads,                      only locking behavior, audio habits, and web browsing habits
+and proportion of sites visited that requested location access.               correlated with privacy behaviors. Please refer Appendix B for
+Features relating to locking behavior included whether users                  more information on feature importance.
+employed a passcode/PIN/pattern, the frequency of screen                         We trained an SVM model with an RBF kernel on only the
+unlocking, the proportion of times they allowed the screen to                 behavioral and runtime features listed in Table IV, excluding
+timeout instead of pressing the lock button, and the average                  user ID. The 5-fold cross validation accuracy (with random
+amount of time spent unlocking the screen. Features under the                 splitting) was 83% across all users. This first setup assumes we
+audio and call category were the frequency of audio calls, the                have prior knowledge of previous privacy decisions to a certain
+amount of time they spend on audio calls, and the proportion                  extent from each user before inferring their future privacy
+of time they spent on silent mode.                                            decisions, so it is primarily relevant after the user has been
+   Our runtime features (R1/R2) include the requesting appli-                 using their phone for a while. However, the biggest advantage
+cation’s visibility, permission requested, and time of day a                  of using behavioral data is that it can be observed passively
+permission request occurred. Initially, we included the user                  without any active user involvement (i.e., no prompting).
+ID to account for user-to-user variance, but as we discuss                       To measure the extent to which we can infer user privacy
+below, we subsequently removed it. Surprisingly, the name of                  decisions with absolutely no user involvement (and without
+the application requesting the permission was not predictive.                 any prior data on a user), we utilized leave-one-out cross
+Other features based on the requesting application, such as                   validation. In this second setup, when a new user starts using a
+application popularity, similarly failed to be predictive.                    smartphone, we assume there is a ML model which is already
+                                                                              trained with behavioral data and privacy decisions collected
+   Different users may have different ways of perceiving
+                                                                              from a selected set of other users. We then measured the effi-
+privacy threats posed by the same permission request. To
+                                                                              cacy of such a model to predict the privacy decisions of a new
+account for this, the learning algorithm should be able to
+determine how each user treats permission requests in order                     4 The application running in the foreground when the permission is re-
+to accurately predict their future decisions. To quantify the                 quested by another application.
+
+
+
+
+                                                                          8
+user, purely based on passively observed behavior, without              the context surrounding a permission. Thus, even without any
+prompting that new user at all. This is an even stricter lower          aggregate features (which do not impart any new information
+bound on user involvement, which essentially mandates that              about this type of user), the model can predict privacy pref-
+a user has to make no effort to indicate privacy preferences,           erences of Defaulters with a high degree of accuracy. On the
+something that no system currently does.                                other hand, Contextuals are more likely to vary their decision
+   We performed leave-one-out cross validation for each of our          for a given permission request. However, as the accuracy
+131 participants, meaning we predicted a single user’s privacy          numbers in Table V suggest, this variance is correlated with
+decisions using a model trained using the data from the other           some contextual cues. The high predictive power of aggregate
+130 users’ privacy decisions and behavioral data. The only              features indicates that they may be capturing the contextual
+input for each test user was the passively observed behavioral          cues used by Contextuals to make decisions.
+data and runtime data surrounding each request. The model                  The fact that both application:permission:visibility and
+yielded a median accuracy of 75%, which is a 3X improvement             applicationF :permission:visibility are highly predictive (Ap-
+over AOI. Furthermore, AOI requires users to make active                pendix A) indicates that user responses for these combina-
+decisions during the installation of an application, which our          tions are consistent. The high consistency could relate to
+second model does not require.                                          the notion that the visibility and the foreground application
+   Examining only behavioral data with leave-one-group-out              (applicationF 5 ) are strong contextual cues people use to make
+cross validation yielded a median accuracy of 56% for Contex-           their privacy decisions; the only previously studied contextual
+tuals, while for Defaulters it was 93.01%. Although, prediction         cue was the visibility of the application requesting the sensitive
+using solely behavioral data fell short of AOFU-AP for Con-             data [38]. We offer a hypothesis for why foreground appli-
+textuals, it yielded a similar median accuracy for Defaulters;          cation could be significant: the sensitivity of the foreground
+AOFU-AP required 12 prompts to reach this level of accuracy,            application (i.e., high-sensitivity applications like banking,
+whereas our model would not have resulted in any prompts.               low-sensitivity applications like games) might impact how
+This relative success presents the significant observation that         users perceive threats posed by requests. Irrespective of the
+behavioral features, observed passively without user involve-           application requesting the data, users may be likely to deny
+ment, are useful in learning user privacy preferences. This             the request because of the elevated sense of risk. We discuss
+provides the potential to open entirely new avenues of user             this further in §IX.
+learning and reduce the risk of habituation.                               The model trained on feature sets R2, A1 and A2 had the best
+                                                                        accuracy (and fewest privacy violations). For the remainder of
+C. Inference Based on Contextual Cues                                   the paper, we will refer to this model unless otherwise noted.
+   Our SVM model with a RBF kernel produced the best ac-                We now compare AOFU-AP (the status quo as of Android
+curacy. The results in the remainder of this section are trained        6.0 and above, presented in Table III) and our model (Table
+and tested with five-fold cross validation with random splitting        V). Across all users, our model reduced the error rate from
+for a SVM model with a RBF kernel using the ksvm library in             15.38% to 7.76%, which is nearly a two-fold improvement.
+R. In all instances, the training set was bootstrapped with an             Mispredictions (errors) in the ML model were split between
+equal number of allow and deny data points to avoid training            privacy violations and functionality losses (54% and 46%).
+a biased model. For each feature group, all hyperparameters             Deciding which error type is more acceptable is subjective
+were tuned through grid search to achieve highest accuracy.             and depends on factors like the usability issues surrounding
+All the numerical values under the behavioral group were                functionality losses and gravity of privacy violations. However,
+normalized per day. We used one-hot encoding for categorical            the (approximately) even split between the two error types
+variables. We normalized numerical variables by making each             shows that the ML is not biased towards one particular deci-
+one a z-score relative to its own average. Table V shows how            sion (denying vs. allowing a request). Furthermore, the area
+the median accuracy changes with different feature groups.              under the ROC curve (AUC), a metric used to measure the
+As a minor note, the addition of the mentioned behavioral               fairness of a classifier, is also significantly better in the ML
+features to runtime features performed only marginally better;          model (0.936 as opposed to 0.796 for AOFU). This indicates
+this could be due to the fact that those two groups do not              that the ML model is equally good at predicting when to
+complement each other in predictions. In this setup, we assume          both allow and deny a permission request, while AOFU tends
+that there is a single model across all the users of Android.           to lean more towards one decision. In particular, with the
+   By incorporating user involvement in the form of prompts,            AOFU policy, users would experience privacy violations for
+we can use our aggregate features to increase the accuracy              10.01% of decisions, compared to just 4.2% with the ML
+for Contextuals, slightly less so for Defaulters. The aggregate         model. Privacy violations are likely more costly to the user
+features primarily capture how consistent users are for particu-        than functionality loss, as denied data can always be granted
+lar combinations (i.e., application:permission:visibility, appli-       at a later time, but disclosed data cannot be taken back.
+cation:permission, appli-cationF :permission:visibility), which
+                                                                           5 Even when the requesting application is running visible to the user, the
+greatly affects accuracy for Contextuals. Defaulters have high
+                                                                        foreground application could still be different from the requesting application
+accuracy with just runtime features (R1), as they are likely            since the only visible cue of the requesting application could be a notification
+to stick with a default allow or deny policy regardless of              on notification bar.
+
+
+
+
+                                                                    9
+   While increasing the number of prompts improves classifier                      A. Bootstrapping
+accuracy, it plateaus after reaching its maximum accuracy, at
+a point we call the steady state. For some users, the classifier                      The bootstrapping phase occurs when the ML model is
+might not be able to infer their privacy preference effectively,                   presented with a new user about whom the model has no
+regardless of the number of prompts. As a metric to measure                        prior information. In this section, we analyze how the accuracy
+the effectiveness of the ML model, we measure the confidence                       improves as we prompt the user. Since the model presented
+of the model in the decisions it makes, based on prediction                        in §VI is a single model trained with data from all users, the
+class probabilities.6 In cases where the confidence of the model                   ML model can still predict a new user’s privacy decisions by
+is below a certain threshold, the system should use a runtime                      leveraging the data collected on other users’ preferences.
+prompt to ask the user to make an explicit decision. Thus,                            We measured the accuracy of the ML model as if it had
+we looked into the prevalence of low-confidence predictions                        to predict each user’s prompt responses using a model trained
+among the current predictions. With a 95% confidence inter-                        using other users’ data. Formally, this is called leave-one-out
+val, on average across five folds, low-confidence predictions                      cross-validation, where we remove all the prompt responses
+accounted for less than 10% of all predictions. The remaining                      from a single user. The training set contains all the prompt re-
+high-confidence predictions (90% of all predictions) had an                        sponses from 130 users and the test set is the prompt responses
+average accuracy of 96.2%, whereas predictions with low                            collected from the single remaining user. The model had a
+confidence were only predicted with an average accuracy of                         median accuracy of 66.6% (56.2% for Contextuals, 86.4%
+72%. §VII-B goes into this aspect in detail and estimates the                      for Defaulters). Although this approach does not prompt new
+rate at which users will see prompts in steady state.                              users, it falls short of AOFU. This no-prompt model behaves
+   The caveat in our ML model is that AOFU-AP only re-                             close to random guessing for Contextuals and significantly
+sulted in 12 prompts on average per user during the study,                         better for Defaulters. Furthermore, Wijesekera et al. found that
+while our model averaged 24. The increased prompting stems                         individuals’ privacy preferences varied a lot [38], suggesting
+from multiple prompts for the same combination of appli-                           that utilizing other users’ decisions to predict decisions for a
+cation:permission:visibility, whereas in AOFU, prompts are                         new user has limited effectiveness, especially for Contextuals;
+shown only once for each application:permission combination.                       some level of prompting is necessary.
+During the study period, users on average saw 2.28 prompts                            There are a few interesting avenues to explore when
+per unique combination. While multiple prompts per combi-                          determining the optimal way to prompt the user in the
+nation help the ML model to predict future decisions more                          learning phase. One option would be to follow the same
+accurately, it risks habituation, which may eventually reduce                      weighted-reservoir sampling algorithm mentioned in §III-A.
+the reliability of the labeled data.                                               The algorithm is weighted by the frequency of each appli-
+   The evaluation setup mentioned in the current section does                      cation:permission:visibility combination. The most frequent
+not have a specific strategy to select the training set. It                        combination will have the highest probability of creating a
+randomly splits the data set into the 5 folds and picks 4 out                      permission prompt and after the given combination reaches
+of 5 as the training set. In a real-world setup, the platform                      a maximum of three prompts, the algorithm will no longer
+needs a strategy to carefully select the training set so that the                  consider that combination for prompting, giving the second
+platform can learn most of the user’s privacy preferences with                     most frequent combination the new highest probability. Due
+a minimum number of prompts. The next section presents an                          to frequency-weighting and multiple prompts per combina-
+in-depth analysis on possible ways to reduce the number of                         tion, the weighted-reservoir sampling approach requires more
+prompts needed to train the ML model.                                              prompts to cover a broader set of combinations. However,
+                                                                                   AOFU prompts only once per combination without frequency-
+                                                                                   weighting. This may be a useful strategy initially for a new
+                    VII. L EARNING S TRATEGY                                       user since it allows the platform to learn about the users’
+                                                                                   privacy preferences for a wide array of combinations with
+   This sections presents a strategy the platform can follow
+                                                                                   minimal user interaction.
+in the learning phase of a new user. The key objective of
+the learning strategy should be to learn most of the user’s                           To simulate such an approach, we extend the aforemen-
+privacy preferences with minimal user involvement (prompts).                       tioned no-prompt model (leave-one-out validation). In the no-
+Once the model reaches adequate training, we can use model                         prompt model, there was no overlap of users in the train and
+decision confidence to analyze how the ML model performs                           test set. In the new approach, the training set includes the
+for different users and examine the tradeoff between user                          data from other users as well as the new user’s responses to
+involvement and accuracy. We also utilize the model’s confi-                       the first occurrence of each unique combination of applica-
+dence on decisions to present a strategy that can further reduce                   tion:permission:visibility. The first occurrence of each unique
+model error through selective permission prompting.                                combination simulates the AOFU policy. That is, this model is
+                                                                                   bootstrapped using data from other users and then adopts the
+  6 To calculate the class probabilities, we used the KSVM library in R. It
+                                                                                   AOFU policy to further learn the current user’s preferences.
+employs a technique proposed by Platt et al. [23] to produce a numerical           The experiment was conducted using the same set of features
+value for each class’s probability.                                                mentioned in §VI-A (R2 + A1 + A2 and an SVM with a
+
+
+
+                                                                              10
+            1.0                x   x    x    x    x   x    x
+                                                                                 increased, the AUC of our predictions also similarly increased.
+        x   x     x   x   x                                o                     Overall, the proposed learning strategy reduced the error by
+                                                   o   o
+                     o    o    o      o   o
+                                               o                                 80% after 12 user prompts over AOFU-AP. Given, Defaulters
+   0.9      o    o
+                                                                                 plateaus early in their learning cycle (after only 6 prompts),
+        o
+                                                                  Population     the proposed learning strategy, on average, need 9 prompts to
+   0.8                                                       +
+
+ Accuracy
+                                                                   + Contextuals
+                                                       +                         reach it’s maximum capacity which is a 25% reduction in user
+                                                                   x Defaulters
+                                                                   o Overall     involvement over AOFU-AP.
+   0.7
+                                          +    +   +                                Contextuals have a higher need for user involvement than
+                               +
+                                      +                                          Defaulters,  primarily because it is easy to learn about De-
+   0.6
+                          +
+            +    +   +                                                           faulters, as they are more likely to be consistent with early
+        +                                                                        decisions. On the other hand, Contextuals vary their decision
+        1   2    3   4    5    6      7
+                             Prompt Count
+                                          8    9   10  11    12
+                                                                                 based on different contextual cues and require more user
+                                                                                 involvement for the model to learn the cues used by each user.
+                                                                                 Thus, it is important to find a way to differentiate between
+ Fig. 3. How the median accuracy varies with the number of seen prompts
+                                                                                 Defaulters and Contextuals early in the bootstrapping phase to
+                                                                                 determine which users require fewer prompts. The analysis of
+                                                                                 our hybrid approach addresses the concern of a high number of
+                                                                                 permission prompts initially for an ML approach. Over time,
+RBF kernel). The test set only contained prompt responses accuracy can always be improved with more prompts.
+collected after the last AOFU prompt to ensure chronological                        Our new hybrid approach of using AOFU-style permission
+consistency.                                                                     prompts in the bootstrapping phase to train our model can
+   Figure 3 shows how accuracy changes with the varying achieve much higher accuracy than AOFU, with significantly
+number of AOFU prompts for Contextuals and Defaulters. fewer prompts. Having a learning strategy (use of AOFU) over
+For each of the 131 users, we ran the experiment varying random selection helped to minimize the user involvement (24
+the AOFU prompts from 1 to 12. We chose this upper bound vs. 9) while significantly reducing the error rate (7.6% vs.
+because, on average, a participant saw 12 different unique ap- 3.2%) over a random selection of the training set.
+plication:permission combinations during the study period—
+the current permission model in Android. AOFU relies on user
+                                                                                 B. Decision Confidence
+prompts for each new combination. The proposed ML model,
+however, has the advantage of leveraging data collected from                        In the previous section, we looked into how we can optimize
+other users to predict a combination not seen by the user; it can the learning phase by merging AOFU and the ML model to
+significantly reduce user involvement in the learning phase. reach higher accuracy with minimal user prompts. However,
+After 12 prompts, accuracy reached 96.8% across all users.                       for a small set of users, more permission prompts will not
+   Each new user starts off with a single model shared by increase accuracy, regardless of user involvement in the boot-
+all new users and then gradually moves onto a separate strapping phase. This could be due to the fact that a portion
+model trained with AOFU prompt responses. We analyze its of users in our dataset are making random decisions, or that
+performance for Defaulters and Contextuals separately, finding the features that our ML model takes into account are not
+that it improves accuracy while reducing user involvement in predictive of those users’ decision processes. While we do
+both cases, compared to the status quo.                                          not have the data to support either explanation, we examine
+   We first examine how our model performs for Defaulters, how we can measure whether the ML model will perform
+53% of our sample. Figure 3 shows that our model trained well for a particular user and quantify how often it does not.
+with AOFU permission-prompt responses outperforms AOFU We present a method to identify difficult-to-predict users and
+from the very beginning. The model starts off with 96.6% reduce permission prompting for those users.
+accuracy (before it reaches close to 100% after 6 prompts),                         While running the experiment in §VII-A, we also measured
+handily exceeding AOFU’s 93.33%. This is a 83.3% reduction how confident the ML model was for each decision it made. To
+in permission prompts compared to AOFU-AP (the status quo). measure the ML model’s confidence, we record the probability
+Even with such a significant reduction in user involvement, for each decision; since it is a binary classification (deny or
+the new approach cuts the prediction error rate in half.                         allow), the closer the probability is to 0.5, the less confident
+   Contextuals needed more prompts to outperform the AOFU it is. We then chose a class probability threshold above which
+policy; the hybrid approach matches AOFU-AP with just 7 a decision would be considered a high-confidence decision.
+prompts, a 42% reduction in prompts. With 12 permission In our analysis, we choose a class probability threshold of
+prompts, same as needed for AOFU-AP, the new approach 0.6, since this value resulted in >96% accuracy for our fully-
+had reduced the error by 43% over AOFU-AP(the status quo). trained model (≈25 prompts per user) for high-confidence
+The number of prompts needed to reach this level of accuracy decisions, but this is a tunable threshold. Thus, in the re-
+in the new approach is 25% less than what is needed for mainder of our analysis, decisions that the ML model made
+AOFU-APV. We also observed that as the number of prompts with a probability of >0.60 were labeled as high-confidence
+
+
+
+                                                                       11
+decisions, while those made with a probability of <0.60 were            prompts in the learning phase, the ML model achieves a
+labeled as low-confidence decisions.                                    84.61% reduction in error rate as compared to AOFU.
+   Since the most accurate version of AOFU uses 12 prompts,               While our model may not perform well for all users, it does
+we also evaluate the confidence of our model after 12 AOFU-             seem to work quite well for the majority of users (92.37% of
+style prompts. This setup is identical to the bootstrapping             our sample). We provide a way of quickly identifying users for
+approach; the model we evaluate here is trained on responses            whom our system does not perform well, and propose limiting
+from other users and the first 12 prompts chosen by AOFU.               prompts to avoid excessive user burden for those users, at the
+With this scheme, we found that 10 users (7.63% of 131                  cost of reduced efficacy. In the worst case, we could simply
+users) had at least one decision predicted with low confidence.         employ the AOFU model for users our system does not work
+The remaining 92.37% of users had all privacy decisions                 well for, resulting in a multifaceted approach that is at least
+predicted with high confidence. Among those users whose                 as good as the status quo for all users.
+decisions were predicted with low confidence, the proportion
+of low-confidence decisions on average accounted for 17.63%
+(median = 16.67%) out of all their predicted decisions. With            C. Online Model
+a sensitive permission request once every 15 seconds [38],
+prompting even for 17.63% of predictions is not practical.                 Our proposed system relies on training models on a trusted
+Users who had low-confidence predictions had a median accu-             server, sending it to client phones (i.e., as a weight vector),
+racy of 60.17%, compared to 98% accuracy for the remaining              and having phones make classifications. By utilizing an online
+set of users with only high-confidence predictions. Out of the          learning model, we can train models incrementally as users
+10 users who had low-confidence predictions, there were no              respond to prompts over time. There are two key advantages
+Defaulters. This further supports the observation in Figure 3           to this: (i) this model adapts to changing user preferences over
+that Defaulters require a shorter learning period.                      time; (ii) training models on multiple users’ data allows more
+   In a real-world scenario, after the platform (ML model)              labeled data points for training.
+prompts the user for the first 12 AOFU prompts, the plat-                  Our scheme requires two components: a feature extraction
+form can measure the confidence of predicting unlabeled                 and storage mechanism on the phone (a small extension to our
+data (sensitive permission requests for which the platform              existing instrumentation) and a machine learning pipeline on
+did not prompt the user). If the proportion of low-confidence           a trusted server. The phone sends feature vectors to the server
+predictions is below some threshold, the ML model can                   every few prompts, and the server responds with a weight
+be deemed to have successfully learned user privacy pref-               vector representing the newly trained classifier. To bootstrap
+erences and the platform should keep on using the regu-                 the process, the server’s models can be initialized with a model
+lar permission-prompting strategy. Otherwise, the platform              trained on a few hundred users, such as our single model across
+may choose to limit prompts (i.e., two per unique applica-              all users. Since each user contributes data points over time,
+tion:permission:visibility combination). It should also be noted        the online model adapts to changing privacy preferences even
+that rather than having a fixed number of prompts (e.g., 12) to         if they conflict with previous data. When using this scheme,
+measure the low-confidence proportion, the platform can keep            each model takes less than 10 KB to store. With our current
+track of the low-confidence proportion as it prompts the user           model, each feature and weight vector are at most 3 KB each,
+according to any heuristic (i.e., unique combinations). If the          resulting in at most 6 KB of data transfer per day.
+proportion does not decrease with the number of prompts, we                To evaluate the accuracy of our online model, we trained
+can infer that the ML model is not learning user preferences            a classifier using stochastic gradient descent (SGD) with five-
+effectively or the user is making random decisions, indicating          fold cross validation on our 4,224-point data set. This served
+that limiting prompts and accepting lower accuracy could                as the bootstrapping phase. We then simulated receiving the
+be a better option for that specific user, to avoid excessive           remaining data one-at-a-time in timestamp order. Any features
+prompting. However, depending on which group the user is                that changed with time (e.g., running averages for aggregate
+in (Contextual or Defaulter), the point at which the platform           features, event counts) were computed with each incoming
+could make the decision to continue or limit prompting could            data point, creating a snapshot of features as the phone would
+change. In general, the platform should be able to reach this           see it. We then tested accuracy on the chronologically last
+deciding point relatively quickly for Defaulters.                       20% of our dataset. Our SGD classifier had 93.8% accuracy
+   Among participants with no low-confidence predictions, we            (AUC=0.929). We attribute the drop in accuracy (compared
+had a median error rate of 2% (using the new hybrid approach            to our offline model) to the fact that running averages take
+after just 12 AOFU prompts); for the same set of users, AOFU            multiple data points to reach steady-state, causing some earlier
+reached a median error rate of 13.3%. However, using AOFU,              predictions to be incorrect.
+a user in that set would have needed an average of 15.11                   A natural concern with a trusted server is compromise.
+prompts to reach that accuracy. Using the ML model, a user              To address this concern, we do not send any personally-
+would need just 9 prompts on average (Defaulters require far            identifiable data to the server. Furthermore, features sent to
+fewer prompts, dropping the average); the model only requires           the server have been scaled; they are reported in standard
+60% of the prompts that AOFU requires. Even with far fewer              deviations from the mean, not in raw values.
+
+
+
+                                                                   12
+               VIII. C ONTEXTUAL I NTEGRITY                                We believe that this is the reason why the visibility of the
+                                                                           requesting application is significant: it helps the user to infer
+   Contextual integrity is a conceptual framework that helps               the role played by the application requesting the permission.
+explain why most permission models fail to protect user
+privacy—they often do not take the context surrounding pri-                   The user expects applications in certain roles to access re-
+vacy decisions into account. In addressing this issue, we pro-             sources depending on the context in which the request is made.
+pose an ML model that infers when context has changed. That                We believe that the foreground application sets this context.
+is, if the system knows that a user is comfortable sharing data            Thus a combination of the role and the context decides whether
+with a particular application under one set of circumstances,              an information flow is expected to occur or not. Automatically
+it should not bother her with a permission request when the                inferring the exact context of a request (e.g., how data will be
+same application requests access to the same data under similar            used, whether it will be shared with others, etc.) is likely an
+circumstances in the future. However, it should behave dif-                intractable problem. However, for our purposes, it is possible
+ferently when those circumstances have changed. We believe                 that we need to only infer when context has changed, or
+that this is an important first step towards operationalizing the          rather, when data is being requested in a context that is no
+notion of contextual integrity. In this section, we explain the            longer acceptable to the user. Based on our data, we believe
+observations that we made in §VI-C within the context of the               that features based on foreground application and visibility
+contextual integrity framework proposed by Barth et al. [5].               are most useful for this purpose, amongst the features that we
+   Contextual integrity provides a conceptual framework to                 collected during this study.
+better understand how users make privacy decisions; we use
+Barth et al.’s formalized model [5] as a framework in which to                We now combine all of this into a concrete example within
+view Android permission models. Barth et al. model parties as              the contextual integrity framework: If a user is using Google
+communicating agents (P ) knowing information represented                  Maps to reach a destination, the application can play the
+as attributes (T ). A knowledge state κ is defined as a subset             role of a navigator in a geolocation context, whereby the
+of P ×P ×T . We use κ = (p, q, t) to mean that agent p knows               user feels comfortable sharing her location. In contrast, if the
+attribute t of agent q. Agents play roles (R) in contexts (C).             same application requests location while running as a service
+   For example, an agent can be a game application, and                    invisible to the user, the user may not want to give this service
+                                                                           the same information. Background applications play the role
+have the role of a game provider in an entertainment context.
+                                                                           of “passive listeners” in most contexts; this role as perceived
+Knowledge transfer happens when information is communi-
+cated between agents; all communications can be represented                by the user may be why background applications are likelier
+                                                                           to violate privacy expectations and consequently be denied
+through a series of traces (κ, (p, r), a), which are combinations
+                                                                           information by users.
+of a knowledge state κ, a role state (p, r), and a communica-
+tion action a (information sent). The role an agent plays in a                AOFU primarily focuses on controlling access through
+given context helps determine whether an information flow is               rules for application:permission combinations. Thus, AOFU
+acceptable for a user. Communications can only occur when                  neglects the role played by the application (visibility) and
+they follow the norms of context; the relationship between the             relies purely on the agent (the application) and the information
+agent sending the information and the role of the agent ((p, r))           subject (permission type). This explains why AOFU is wrong
+receiving it must follow these norms, too.                                 in nearly one-fifth of cases. Based on Table III, both AOFU-
+   With the Android permission model, the same framework                   VA (possibly identifying the role played by the application)
+can be applied. Both the user and the third-party applica-                 and AOFU-AF PV (possibly identifying the current context
+tion are communicating agents, and the information to be                   because of the current foreground application-AF ) have higher
+transferred is the sensitive data requested by the applica-                accuracy than the other AOFU combinations. However, as the
+tion. When a third-party application requests permission to                contextual integrity framework suggests, the permission model
+access a guarded resource (e.g., location), knowledge of the               has to take both the role and the current context into account
+guarded resource is transferred from the one agent (i.e., the              before making an accurate decision. AOFU (and other models
+user/platform) to another agent (i.e., the third-party applica-            that only consider the application name and permission type)
+tion). The extent to which a user expects a given request                  only makes it possible to consider a single aspect, a limitation
+depends not on the agent (the application requesting the data),            that does not apply to our model.
+but on the role that agent is playing in that context. This
+explains why the application as a feature itself (i.e., application           While the data presented in this work suggest the impor-
+name) was not predictive in our models: this feature does not              tance of capturing context to more accurately protect user
+represent the role when determining whether it is unexpected.              privacy, more work is needed along these lines to fully under-
+While it is hard, from the platform, to determine the exact role           stand how people use context to make decisions in the Android
+an application is playing, the visibility of the application hints         permission model. Crucially, research to better define context.
+at its role. For instance, when the user is using Google Maps to           Nevertheless, we believe we contribute a significant initial step
+navigate, it is playing a different role from when Google Maps             towards applying contextual integrity to improve smartphone
+is running in the background without the user’s knowledge.                 privacy by dynamically regulating permissions.
+
+
+
+                                                                      13
+                       IX. D ISCUSSION                                      Our research shows that many users make neither random
+                                                                         nor fixed decisions: the environmental context plays a signif-
+   The primary goal of this research was to improve the
+                                                                         icant role in user decision-making. Automatically detecting
+accuracy of the Android permission system so that it more
+                                                                         the precise context surrounding a request for sensitive data is
+correctly aligns with user privacy preferences. We began with
+                                                                         an incredibly difficult problem (e.g., inferring how data will
+four hypotheses: (i) that the currently deployed AOFU policy
+                                                                         be used), and is potentially intractable. However, to better
+frequently violates user privacy; (ii) that the contextual infor-
+                                                                         support user privacy, that problem does not need to be solved;
+mation it ignores is useful; (iii) that a ML-based classifier can
+                                                                         instead, we show that systems can be improved by using
+account for this contextual information and thus improve on
+                                                                         environmental data to infer when context has changed. We
+the status quo; and (iv) that passively observable behavioral
+                                                                         found that the most predictive factors in the environmental
+traits can be used to infer privacy preferences.
+                                                                         context were whether the application requesting the permission
+   To test these hypotheses, we performed the first large-scale
+                                                                         is visible, and if not, what foreground application actually
+study on the effectiveness of AOFU permission systems in
+                                                                         was visible. These are both strong contextual cues used by
+the wild, which showed that hypotheses (i) and (ii) hold.
+                                                                         users, insofar as they allowed us to better predict changes
+We further built an ML classifier that took user permission
+                                                                         in context. Our results show that ML techniques have great
+decisions along with observations of user behaviors and the
+                                                                         potential in improving user privacy, by allowing us to infer
+context surrounding those decisions to show that (iii) and (iv)
+                                                                         when context has changed, and therefore when users would
+hold. Our results show that existing systems have significant
+                                                                         want data requests to be brought to their attention.
+room for improvement, and other permission-granting systems
+may benefit from applying our results.                                   C. Reducing the User Burden
+A. Limitations of Permission Models                                         Our work is also novel in using passively observable data
+                                                                         to infer privacy decisions: we show that we can predict
+   Our field study confirms that users care about their privacy          a user’s preferences without any permission prompts. Our
+and are wary of permission requests that violate their expec-            model trained solely on behavioral traits yields a three-fold
+tations. We observed that 95% of participants chose to block             improvement over AOI; for Defaulters—who account for 53%
+at least one permission request; in fact, the average denial             of our sample—it was as accurate as AOFU-AP. These results
+rate was 60%—a staggering amount given that Android’s                    demonstrate that we can match the status quo without any
+earlier AOI model permits all permission requests once an                active user involvement (i.e., the need for obtrusive prompts).
+application is installed. This denial rate implies that AOI              These results imply that learning privacy preferences may be
+correctly regulates permission requests only one in four times.          done entirely passively, which, to our knowledge, has not
+   While AOFU improves over the AOI model, it still violates             yet been attempted in this domain. Our behavioral feature
+user privacy around one in seven times, as users deviate from            set provides a promising new direction to guide research in
+their initial responses to permission requests. This amount is           creating permission models that minimize user burden.
+significant because of the high frequency of sensitive permis-              The ML model trained with contextual data and past
+sion requests: a 15% error rate yields thousands of privacy              decisions also significantly reduced the user burden while
+violations for each user per day. It further shows that AOFU’s           achieving higher accuracy than AOFU. The model yielded
+correctness assumption—that users make binary decisions                  an 81% reduction in prediction errors while reducing user
+based only on the application:permission combination—is                  involvement by 25%. The significance of this observation is
+incorrect. Users take a richer space of information into account         that by reducing the risk of habituation, it increases reliability
+when making decisions about permission requests.                         when user input is needed.
+B. Our ML-Based Model                                                    D. User- and Permission-Tailored Models
+   We show that ML techniques are effective at learning from                Our ML-based model incorporates data from all users into
+both the user’s previous decisions and the current environmen-           a single predictive model. It may be the case, however, that
+tal context in order to predict whether to grant permissions on          a collection of models tailored to particular types of users
+the user’s behalf. In fact, our techniques achieve better results        outperforms our general-purpose model—provided that the
+than the methods currently deployed on millions of phones                correct model is used for the particular user and permission.
+worldwide—while imposing significantly less user burden.                 To determine if this is true, we clustered users into groups
+   Our work incorporates elements of the environmental con-              based first on their behavioral features, and then their denial
+text into a machine-learning model. This better approximates             rate, to see if we could build superior cluster-tailored ML
+user decisions by finding factors relevant for users that are            models. Having data for only 131 users, however, resulted
+not encapsulated by the AOFU model. In fact, our ML model                in clusters too small to carry out an effective analysis. We
+reduces the errors made by the AOFU model by 75%. Our                    note that we also created a separate model for each sensitive
+ML model’s 97% accuracy is a substantial improvement over                permission type, using data only for that permission. Our
+AOFU’s 85% and AOI’s 25%; the latter two of which comprise               experiments determined, however, that these models were no
+the status quo in the Android ecosystem.                                 better (and often worse) than our general model. It is possible
+
+
+
+                                                                    14
+that such tailored models may be more useful when our system            permissions are denied [11]. As a first step towards build-
+is implemented at scale.                                                ing a platform that does not force users to choose between
+                                                                        their privacy preferences and required functionality, we must
+E. Attacking the ML Model                                               develop an environment where permissions appear—to the
+   Attacking the ML model to get access to users’ data without          application—to be allowed, but in reality only spurious or
+prompting is a legitimate concern [4]. There are multiple ways          artificial data is provided.
+an adversary can influence the proposed permission model: (i)              We leave as future work the replication of this experiment
+imposing an adversarial ML environment [27]; (ii) polluting             with consequences for denied application permissions. We ex-
+the training set to bias the model to accept permissions; and           pect that a considerable portion of the default-deny contingent
+(iii) manipulating input features in order to get access without        would become more selective with their privacy preferences
+user notification. We assume in this work that the platform is          in the presence of actual permission denial. Such a change,
+not compromised; a compromised platform will degrade any                however, will not limit this contribution, since our proposed
+permission model’s ability to protect resources.                        model was effective in guarding resources of the users who
+   A thorough analysis on this topic is outside of our scope.           are selective in their decision making—the proposed classifier
+Despite that, we looked at the possibility of manipulating              was able to reduce the error rate of Contextuals by 44%.
+features to get access to resources without user consent. None
+of the behavioral features used in the model can be influ-              G. Types of Users
+enced, since that would require compromising the platform.                 We presented a categorization of users based on the sig-
+An adversary can control the runtime features for a given               nificance that the application’s visibility played towards their
+permission request by specifically choosing when to request             individual privacy decisions. We believe that in an actual
+the permission. We generated feature vectors that encompassed           permission denial setting, the distribution will be different
+every adversary-controlled value and combination from our               from what was observed in our study. Our categorization’s
+dataset, and tested them on our model. We did not find any              significance, however, motivates a deeper analysis on under-
+conclusive evidence that the adversary can exploit the ML               standing the factors that divide Contextuals and Defaulters.
+model by manipulating the input features to get access to               We believe that visibility is an important factor in this division
+resources without user consent.                                         but there may be others that are more significant. More work
+   As this is not a comprehensive analysis on attack vectors,           needs to be done to explore how Contextuals make decisions
+it is possible that there exists a scenario where the adversary         and which behaviors correlate with their decisions.
+is able to access sensitive resources without prompting the
+user first. Our preliminary analysis suggests that they may             H. User Interface Panel
+be non-trivial, but more work is needed to study and prevent
+such attacks. In particular, to protect against adversarial ML             Any model that predicts user decisions has the risk of
+techniques and formally examining feature brittleness.                  making incorrect predictions. Making predictions on a user’s
+                                                                        behalf, however, is necessary because permissions are re-
+F. Experimental Caveat                                                  quested by applications with too high a frequency for manual
+   We repeat a caveat about our experimental data: users were           examination. Thus, platforms need to make these predictions
+free to deny permissions without any consequences. We ex-               and should strive to be as accurate as possible. While we do
+plicitly informed participants in our study that their decisions        not expect any system to be able to obtain perfect accuracy,
+to deny permission requests would have no impact on the                 we do expect that our 97% accuracy can be improved upon.
+actual behavior of their applications. This is important to note           One plausible way of improving the accuracy of the per-
+because if an application is denied a permission, it may exhibit        mission model is to empower the user to review and make
+undefined behavior or lose important functionality. If these            changes on how the ML model makes decisions through a user
+consequences are imposed on users, they may decide that the             feedback panel. A major benefit is that users would be able to
+functionality is more important than their privacy decision.            go back and review the decisions made by the ML model. It
+   If we actually denied permissions, users’ decisions may              would also allow users to adjust these decisions according to
+skew towards a decreased denial rate. The denial rates in               their preferences, thereby correcting errors. This gives users
+our experiments therefore represent the actual privacy prefer-          recourse to correct undesirable decisions. The UI panel could
+ences of users and their expectations of reasonable application         also be used to reduce the usability issues and functionality
+behavior—not the result of choosing between application func-           loss stemming from permission denial. The panel should help
+tionality and privacy. We believe that how people react when            the user figure out which rule incurred the functionality loss
+choosing between functionality and privacy preferences is an            and to change it accordingly. A user may also use this to adjust
+important research question beyond the scope of this paper.             their settings as their privacy preferences evolve over time.
+   We believe that there are important unanswered questions
+about how to solve the technical hurdles surrounding enforcing          I. Conclusions
+restrictive preferences with minimal usability issues. In fact,           We have shown a number of important results. Users care
+researchers have noted that many applications crash when                about their privacy: they deny a significant number of requests
+
+
+
+                                                                   15
+to access sensitive data. Existing permission models for An-                       [10] W. Enck, P. Gilbert, B.-G. Chun, L. P. Cox, J. Jung,
+droid phones still result in significant privacy violations. Users                      P. McDaniel, and A. N. Sheth, “Taintdroid: an information-flow
+                                                                                        tracking system for realtime privacy monitoring on smartphones,”
+may allow permissions some times, while denying them at                                 in Proceedings of the 9th USENIX Conference on Operating
+others, which means that there are more factors that go into the                        Systems Design and Implementation, ser. OSDI’10. Berkeley, CA,
+decision-making process than simply the application name and                            USA: USENIX Association, 2010, pp. 1–6. [Online]. Available:
+                                                                                        http://dl.acm.org/citation.cfm?id=1924943.1924971
+the permission type. We collected real-world data from 131                         [11] Z. Fang, W. Han, D. Li, Z. Guo, D. Guo, X. S. Wang, Z. Qian, and
+users and found that application visibility and the current fore-                       H. Chen, “revdroid: Code analysis of the side effects after dynamic
+ground application were important factors in user decisions.                            permission revocation of android apps,” in Proceedings of the 11th ACM
+                                                                                        Asia Conference on Computer and Communications Security (ASIACCS
+We used the data we collected to build a machine-learning                               2016). Xi’an, China: ACM, 2016.
+model to make automatic permission decisions. One of our                           [12] A. P. Felt, E. Chin, S. Hanna, D. Song, and D. Wagner, “Android
+models, without any user prompting, had a comparable error                              permissions demystified,” in Proc. of the ACM Conf. on Comp. and
+                                                                                        Comm. Sec., ser. CCS ’11. New York, NY, USA: ACM, 2011, pp. 627–
+rate to what AOFU has, and another of our models reduced                                638. [Online]. Available: http://doi.acm.org/10.1145/2046707.2046779
+the number of errors by 81% with even less prompting.                              [13] A. P. Felt, S. Egelman, M. Finifter, D. Akhawe, and D. Wagner, “How
+                                                                                        to ask for permission,” in Proc. of the 7th USENIX conference on Hot
+                       ACKNOWLEDGMENTS                                                  Topics in Security. Berkeley, CA, USA: USENIX Association, 2012.
+                                                                                        [Online]. Available: http://dl.acm.org/citation.cfm?id=2372387.2372394
+   This research was supported by the United States Depart-                        [14] A. P. Felt, S. Egelman, and D. Wagner, “I’ve got 99 problems,
+ment of Homeland Security’s Science and Technology Direc-                               but vibration ain’t one: a survey of smartphone users’ concerns,”
+                                                                                        in Proc. of the 2nd ACM workshop on Security and Privacy
+torate under contract FA8750-16-C-0140, the Center for Long-                            in Smartphones and Mobile devices, ser. SPSM ’12.                    New
+Term Cybersecurity (CLTC) at UC Berkeley, and the National                              York, NY, USA: ACM, 2012, pp. 33–44. [Online]. Available:
+Science Foundation under grant CNS-1318680. The content of                              http://doi.acm.org/10.1145/2381934.2381943
+                                                                                   [15] A. P. Felt, E. Ha, S. Egelman, A. Haney, E. Chin, and D. Wagner,
+this document does not necessarily reflect the position or the                          “Android permissions: user attention, comprehension, and behavior,” in
+policy of the U.S. Government and no official endorsement                               Proc. of the Eighth Symposium on Usable Privacy and Security, ser.
+should be inferred.                                                                     SOUPS ’12. New York, NY, USA: ACM, 2012. [Online]. Available:
+                                                                                        http://doi.acm.org/10.1145/2335356.2335360
+                                                                                   [16] C. Gibler, J. Crussell, J. Erickson, and H. Chen, “Androidleaks:
+                             R EFERENCES                                                Automatically detecting potential privacy leaks in android applications
+                                                                                        on a large scale,” in Proc. of the 5th Intl. Conf. on
+ [1] H. M. Almohri, D. D. Yao, and D. Kafura, “Droidbarrier: Know                       Trust and Trustworthy Computing, ser. TRUST’12.                    Berlin,
+     what is executing on your android,” in Proc. of the 4th ACM Conf.                  Heidelberg: Springer-Verlag, 2012, pp. 291–307. [Online]. Available:
+     on Data and Application Security and Privacy, ser. CODASPY ’14.                    http://dx.doi.org/10.1007/978-3-642-30921-2_17
+     New York, NY, USA: ACM, 2014, pp. 257–264. [Online]. Available:
+                                                                                   [17] A. Gorla, I. Tavecchia, F. Gross, and A. Zeller, “Checking app
+     http://doi.acm.org/10.1145/2557547.2557571
+                                                                                        behavior against app descriptions,” in Proceedings of the 36th
+ [2] H. Almuhimedi, F. Schaub, N. Sadeh, I. Adjerid, A. Acquisti, J. Gluck,
+                                                                                        International Conference on Software Engineering, ser. ICSE 2014.
+     L. F. Cranor, and Y. Agarwal, “Your location has been shared 5,398
+                                                                                        New York, NY, USA: ACM, 2014, pp. 1025–1035. [Online]. Available:
+     times!: A field study on mobile app privacy nudging,” in Proc. of the
+                                                                                        http://doi.acm.org/10.1145/2568225.2568276
+     33rd Annual ACM Conference on Human Factors in Computing Systems.
+     ACM, 2015, pp. 787–796.                                                       [18] S. E. Hormuth, “The sampling of experiences in situ,” Journal of
+ [3] K. W. Y. Au, Y. F. Zhou, Z. Huang, and D. Lie, “Pscout: Analyzing                  personality, vol. 54, no. 1, pp. 262–293, 1986.
+     the android permission specification,” in Proc. of the 2012 ACM               [19] P. Hornyack, S. Han, J. Jung, S. Schechter, and D. Wetherall, “These
+     Conf. on Computer and Communications Security, ser. CCS ’12.                       aren’t the droids you’re looking for: retrofitting android to protect data
+     New York, NY, USA: ACM, 2012, pp. 217–228. [Online]. Available:                    from imperious applications,” in Proc. of the ACM Conf. on Comp. and
+     http://doi.acm.org/10.1145/2382196.2382222                                         Comm. Sec., ser. CCS ’11. New York, NY, USA: ACM, 2011, pp. 639–
+ [4] M. Barreno, B. Nelson, R. Sears, A. D. Joseph, and J. D. Tygar,                    652. [Online]. Available: http://doi.acm.org/10.1145/2046707.2046780
+     “Can machine learning be secure?” in Proceedings of the 2006 ACM              [20] J. Jung, S. Han, and D. Wetherall, “Short paper: Enhancing mobile
+     Symposium on Information, computer and communications security.                    application permissions with runtime feedback and constraints,”
+     ACM, 2006, pp. 16–25.                                                              in Proceedings of the Second ACM Workshop on Security and
+ [5] A. Barth, A. Datta, J. C. Mitchell, and H. Nissenbaum, “Privacy                    Privacy in Smartphones and Mobile Devices, ser. SPSM ’12. New
+     and contextual integrity: Framework and applications,” in Proc. of                 York, NY, USA: ACM, 2012, pp. 45–50. [Online]. Available:
+     the 2006 IEEE Symposium on Security and Privacy, ser. SP ’06.                      http://doi.acm.org/10.1145/2381934.2381944
+     Washington, DC, USA: IEEE Computer Society, 2006. [Online].                   [21] P. G. Kelley, S. Consolvo, L. F. Cranor, J. Jung, N. Sadeh, and
+     Available: http://dx.doi.org/10.1109/SP.2006.32                                    D. Wetherall, “A conundrum of permissions: Installing applications
+ [6] I. Bilogrevic, K. Huguenin, B. Agir, M. Jadliwala, and J.-P.                       on an android smartphone,” in Proc. of the 16th Intl. Conf.
+     Hubaux, “Adaptive information-sharing for privacy-aware mobile social              on Financial Cryptography and Data Sec., ser. FC’12. Berlin,
+     networks,” in Proceedings of the 2013 ACM International Joint                      Heidelberg: Springer-Verlag, 2012, pp. 68–79. [Online]. Available:
+     Conference on Pervasive and Ubiquitous Computing, ser. UbiComp                     http://dx.doi.org/10.1007/978-3-642-34638-5_6
+     ’13. New York, NY, USA: ACM, 2013, pp. 657–666. [Online].                     [22] W. Klieber, L. Flynn, A. Bhosale, L. Jia, and L. Bauer, “Android taint
+     Available: http://doi.acm.org/10.1145/2493432.2493510                              flow analysis for app sets,” in Proceedings of the 3rd ACM SIGPLAN
+ [7] E. Bodden, “Easily instrumenting android applications for security                 International Workshop on the State of the Art in Java Program
+     purposes,” in Proc. of the ACM Conf. on Comp. and Comm. Sec.,                      Analysis, ser. SOAP ’14, New York, NY, USA, 2014. [Online].
+     ser. CCS ’13. NY, NY, USA: ACM, 2013, pp. 1499–1502. [Online].                     Available: http://doi.acm.org/10.1145/2614628.2614633
+     Available: http://doi.acm.org/10.1145/2508859.2516759                         [23] H.-T. Lin, C.-J. Lin, and R. C. Weng, “A note on platt’s probabilistic
+ [8] G.       Developer,      “Distribution    of     android    versions,”             outputs for support vector machines,” Machine learning, vol. 68, no. 3,
+     http://developer.android.com/about/dashboards/index.html,    accessed:             pp. 267–276, 2007.
+     November 9, 2016.                                                             [24] B. Liu, M. S. Andersen, F. Schaub, H. Almuhimedi, S. A. Zhang,
+ [9] S. Egelman, A. P. Felt, and D. Wagner, “Choice architecture and                    N. Sadeh, Y. Agarwal, and A. Acquisti, “Follow my recommendations:
+     smartphone privacy: There’s a price for that,” in The 2012 Workshop                A personalized assistant for mobile app permissions,” in Twelfth Sym-
+     on the Economics of Information Security (WEIS), 2012.                             posium on Usable Privacy and Security (SOUPS 2016), 2016.
+
+
+
+
+                                                                              16
+[25] B. Liu, J. Lin, and N. Sadeh, “Reconciling mobile app privacy                                               A PPENDIX A
+     and usability on smartphones: Could user privacy profiles help?” in                          I NFORMATION G AIN OF F EATURES
+     Proceedings of the 23rd International Conference on World Wide Web,
+     ser. WWW ’14. New York, NY, USA: ACM, 2014, pp. 201–212.
+     [Online]. Available: http://doi.acm.org/10.1145/2566486.2568035                                          Contextuals    Defaulters  Overall
+[26] G. Louppe, L. Wehenkel, A. Sutera, and P. Geurts, “Understanding                         A1              0.4839         0.6444      0.5717
+     variable importances in forests of randomized trees,” in Advances                        A2              0.4558         0.6395      0.5605
+     in Neural Information Processing Systems 26, C. J. C.                                    Permission      0.0040         0.0038      0.0050
+     Burges, L. Bottou, M. Welling, Z. Ghahramani, and K. Q.                                  Time            0.0487         0.1391      0.0130
+     Weinberger, Eds. Curran Associates, Inc., 2013. [Online]. Available:                     Visibility      0.0015         0.0007      0.0010
+     http://papers.nips.cc/paper/4928-understanding-variable-importances-in-forests-of-randomized-trees.pdf        TABLE VI
+[27] D. Lowd and C. Meek, “Adversarial learning,” in Proceedings of the                     F EATURE I MPORTANCE OF C ONTEXTUAL F EATURES
+     eleventh ACM SIGKDD international conference on Knowledge discov-
+     ery in data mining. ACM, 2005, pp. 641–647.
+[28] A. Nandugudi, A. Maiti, T. Ki, F. Bulut, M. Demirbas, T. Kosar, C. Qiao,
+     S. Y. Ko, and G. Challen, “Phonelab: A large programmable smartphone                                        A PPENDIX B
+     testbed,” in Proceedings of First International Workshop on Sensing and
+     Big Data Mining. ACM, 2013, pp. 1–6.
+                                                                                       I NFORMATION G AIN OF B EHAVIORAL F EATURES
+[29] H. Nissenbaum, “Privacy as contextual integrity,” Washington Law
+     Review, vol. 79, p. 119, February 2004.                                             Feature                                        Importance
+[30] T. Ringer, D. Grossman, and F. Roesner, “Audacious: User-driven access              Amount of time spent on audio calls            0.327647825
+     control with unmodified operating systems,” in Proceedings of the 2016              Frequency of audio calls                       0.321291184
+     ACM SIGSAC Conference on Computer and Communications Security.                      Proportion of times screen was timed out
+                                                                                                                                        0.317631096
+     ACM, 2016, pp. 204–216.                                                             instead of pressing the lock button
+[31] F. Roesner and T. Kohno, “Securing embedded user interfaces: Android                Number of times PIN was used to
+                                                                                                                                        0.305287288
+     and beyond,” in Presented as part of the 22nd USENIX Security Sym-                  unlock the screen.
+     posium (USENIX Security 13), 2013, pp. 97–112.                                      Number     of screen unlock attempts           0.299564131
+[32] F. Roesner, T. Kohno, A. Moshchuk, B. Parno, H. J. Wang, and                        Amount of time spent unlocking the screen      0.29930659
+     C. Cowan, “User-driven access control: Rethinking permission granting               Proportion of time spent on loud mode          0.163166296
+     in modern operating systems,” in 2012 IEEE Symposium on Security                    Proportion of time spent on silent mode        0.138469725
+     and Privacy. IEEE, 2012, pp. 224–238.                                               Number of times a website is loaded to
+[33] J. L. B. L. N. Sadeh and J. I. Hong, “Modeling users’ mobile app                                                                   0.094996437
+                                                                                         the Chrome browser
+     privacy preferences: Restoring usability in a sea of permission settings,”          Out of all visited websites, the proportion
+     in Symposium on Usable Privacy and Security (SOUPS), 2014.                                                                         0.071096898
+                                                                                         of HTTPS-secured websites.
+[34] B. Shebaro, O. Oluwatimi, D. Midi, and E. Bertino, “Identidroid:                    Number of times Password was used to
+     Android can finally wear its anonymous suit,” Trans. Data                                                                          0.067999523
+                                                                                         unlock the screen
+     Privacy, vol. 7, no. 1, pp. 27–50, Apr. 2014. [Online]. Available:                  Proportion of websites requested location
+     http://dl.acm.org/citation.cfm?id=2612163.2612165                                                                                  0.028404167
+                                                                                         through Chrome
+[35] M. Spreitzenbarth, F. Freiling, F. Echtler, T. Schreck, and J. Hoffmann,            Time                                           0.019799623
+     “Mobile-sandbox: Having a deeper look into android applications,”                   The number of downloads through Chrome         0.014619351
+     in Proceedings of the 28th Annual ACM Symposium on Applied                          Permission                                     0.001461635
+     Computing, ser. SAC ’13. New York, NY, USA: ACM, 2013.                              Visibility                                     0.000162166
+     [Online]. Available: http://doi.acm.org/10.1145/2480362.2480701                                               TABLE VII
+[36] C. Thompson, M. Johnson, S. Egelman, D. Wagner, and J. King, “When                      F EATURE I MPORTANCE OF B EHAVIORAL F EATURES
+     it’s better to ask forgiveness than get permission: Designing usable audit
+     mechanisms for mobile permissions,” in Proc. of the 2013 Symposium
+     on Usable Privacy and Security (SOUPS), 2013.
+[37] X. Wei, L. Gomez, I. Neamtiu, and M. Faloutsos, “Permission
+     evolution in the android ecosystem,” in Proceedings of the 28th
+     Annual Computer Security Applications Conference, ser. ACSAC ’12.
+     New York, NY, USA: ACM, 2012, pp. 31–40. [Online]. Available:
+     http://doi.acm.org/10.1145/2420950.2420956
+[38] P. Wijesekera, A. Baokar, A. Hosseini, S. Egelman, D. Wagner,
+     and K. Beznosov, “Android permissions remystified: A field
+     study on contextual integrity,” in 24th USENIX Security
+     Symposium (USENIX Security 15). Washington, D.C.: USENIX
+     Association, Aug. 2015, pp. 499–514. [Online]. Available:
+     https://www.usenix.org/conference/usenixsecurity15/technical-sessions/presentation/wijesekera
+[39] H. Wu, B. P. Knijnenburg, and A. Kobsa, “Improving the prediction of
+     users’ disclosure behavior by making them disclose more predictably?”
+     in Symposium on Usable Privacy and Security (SOUPS), 2014.
+[40] K.-P. Yee, “Guidelines and strategies for secure interaction design,”
+     Security and Usability: Designing Secure Systems That People Can Use,
+     vol. 247, 2005.
+[41] H. Zhu, H. Xiong, Y. Ge, and E. Chen, “Mobile app recommendations
+     with security and privacy awareness,” in Proc. of the 20th ACM
+     SIGKDD International Conference on Knowledge Discovery and Data
+     Mining. New York, NY, USA: ACM, 2014. [Online]. Available:
+     http://doi.acm.org/10.1145/2623330.2623705
+
+
+
+
+                                                                           17
+

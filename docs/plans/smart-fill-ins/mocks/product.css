@@ -1,0 +1,124 @@
+/* What smart fill-ins add to Cutling's own surfaces. Every size and colour is a variable set from spec.json (or the Mac
+   picker's spec.json) by product.js; check.mjs fails on a literal that neither file holds. The picker's own parts
+   (panel, field, card, pills, choices, foot, bar) come from ../../mac-picker/mocks/picker.css, unchanged. */
+
+/* ---- Mac picker: the fill-in with suggestions ---- */
+.field .typed.picked { background: var(--c-fieldSel); border-radius: var(--sel-radius); padding: 0 var(--sel-padX); }
+.cap { height: var(--cap-h); margin-top: var(--cap-top); padding: 0 var(--cap-padX); display: flex; align-items: center; gap: var(--cap-gap); font-size: var(--cap-font); color: var(--c-secondary); flex: none; white-space: nowrap; overflow: hidden; }
+.cap .sym { width: var(--cap-icon); height: var(--cap-icon); color: var(--c-accentText); }
+.cap.quiet .sym { color: var(--c-tertiary); }
+.cap b { font-weight: 600; color: var(--c-label); }
+.cap span { overflow: hidden; text-overflow: ellipsis; }
+.spin { width: var(--spin-size); height: var(--spin-size); border-radius: 50%; border: var(--spin-stroke) solid var(--c-tertiary); border-top-color: var(--c-accentText); flex: none; }
+.choices.tight { padding-top: 0; }
+.sug { height: var(--sug-h); border-radius: var(--sug-radius); display: flex; align-items: center; gap: var(--sug-gap); padding: 0 var(--sug-padX); }
+.sug .g { width: var(--sug-glyph); height: var(--sug-glyph); border-radius: 50%; background: var(--c-sugGlyph); color: var(--c-sugGlyphInk); display: grid; place-items: center; flex: none; }
+.sug .g .sym { width: var(--sug-glyphIcon); height: var(--sug-glyphIcon); }
+.sug .w { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--sug-lineGap); }
+.sug .t { font-size: var(--sug-title); line-height: var(--sug-titleLine); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sug .s { font-size: var(--sug-sub); line-height: var(--sug-subLine); color: var(--c-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sug.sel { background: var(--c-accent); color: var(--c-onAccent); }
+.sug.sel .s { color: var(--c-onAccentSecondary); }
+.sug.sel .g { background: var(--c-selTile); color: var(--c-onAccent); }
+.sug.wait .t { color: var(--c-secondary); font-weight: 400; }
+.sug.wait .g { background: var(--c-quietGlyph); }
+.foot .hint.second { margin-right: var(--hint-gap); margin-left: 0; padding-left: 0; }
+.foot .hint.first { margin-right: auto; }
+
+.offer { margin: var(--offer-top) var(--panel-pad) 0; border-radius: var(--offer-radius); background: var(--c-offer); padding: var(--offer-pad); display: flex; flex-direction: column; gap: var(--offer-gap); box-shadow: inset 0 0 0 var(--hairline) var(--c-separator); flex: none; }
+.offer .head { display: flex; align-items: center; gap: var(--offer-gap); }
+.offer .ic { width: var(--offer-icon); height: var(--offer-icon); border-radius: var(--offer-iconRadius); background: var(--c-accent); color: var(--c-onAccent); display: grid; place-items: center; flex: none; }
+.offer .ic .sym { width: var(--offer-iconGlyph); height: var(--offer-iconGlyph); }
+.offer .h { font-size: var(--offer-title); font-weight: 600; line-height: var(--offer-bodyLine); }
+.offer .b { font-size: var(--offer-body); line-height: var(--offer-bodyLine); color: var(--c-label); }
+.offer .f { font-size: var(--offer-foot); color: var(--c-secondary); display: flex; align-items: center; gap: var(--cap-gap); }
+.offer .f .sym { width: var(--cap-icon); height: var(--cap-icon); }
+.offer .acts { display: flex; justify-content: flex-end; gap: var(--offer-buttonGap); }
+.offer .btn { height: var(--offer-button); font-size: var(--offer-buttonFont); padding: 0 var(--offer-buttonPadX); }
+
+.undo { position: absolute; left: var(--undo-inset); right: var(--undo-inset); bottom: var(--undo-inset); height: var(--undo-h); border-radius: var(--undo-radius); background: var(--c-bar); box-shadow: var(--bar-shadow); display: flex; align-items: center; gap: var(--row-gap); padding: 0 var(--undo-padX); font-size: var(--undo-font); font-weight: 500; }
+.undo .sym { width: var(--row-title); height: var(--row-title); color: var(--c-accentText); }
+.undo .grow { flex: 1; }
+
+/* ---- Mac Settings: the section this card adds (the window's own look belongs to ASG272) ---- */
+.setwin { position: absolute; width: var(--set-w); border-radius: var(--panel-radius); background: var(--c-setWindow); padding: var(--set-pad); display: flex; flex-direction: column; gap: var(--set-gap); color: var(--c-label); box-shadow: var(--glass-shadow); }
+.setwin h4 { font-size: var(--set-header); font-weight: 600; color: var(--c-secondary); margin-bottom: calc(var(--set-gap) * -0.5); padding: 0 var(--set-padX); }
+.setgroup { border-radius: var(--set-radius); background: var(--c-setGroup); box-shadow: inset 0 0 0 var(--hairline) var(--c-separator); }
+.setrow { min-height: var(--set-rowH); display: flex; align-items: center; gap: var(--row-gap); padding: 0 var(--set-padX); font-size: var(--set-title); }
+.setrow + .setrow, .setnote + .setrow { box-shadow: inset 0 var(--hairline) 0 var(--c-separator); }
+.setrow .grow { flex: 1; }
+.setrow .app { width: var(--set-appIcon); height: var(--set-appIcon); border-radius: var(--set-appRadius); background: var(--c-control); display: grid; place-items: center; color: var(--c-secondary); }
+.setrow .app .sym { width: var(--cap-icon); height: var(--cap-icon); }
+.setrow .act { color: var(--c-accentText); font-weight: 500; }
+.setnote { font-size: var(--set-note); line-height: var(--set-noteLine); color: var(--c-secondary); padding: 0 var(--set-padX) var(--row-gap); margin-top: calc(var(--pill-padY) * -1); }
+.sw { width: var(--set-switchW); height: var(--set-switchH); border-radius: var(--set-switchH); background: var(--c-switchOff); position: relative; flex: none; }
+.sw::after { content: ""; position: absolute; top: var(--pill-padY); left: var(--pill-padY); width: var(--set-knob); height: var(--set-knob); border-radius: 50%; background: var(--c-knob); box-shadow: var(--thumb-shadow); }
+.sw.on { background: var(--c-switchOn); }
+.sw.on::after { left: auto; right: var(--pill-padY); }
+
+/* ---- iPhone keyboard: Cutling's own keys, unchanged, plus the suggestion mark on a value key ---- */
+.kb { background: var(--k-bg); color: var(--k-label); display: flex; flex-direction: column; gap: var(--kb-spacing); padding: var(--kb-spacing) 0 var(--kb-underline); }
+.kb .kbar { height: calc(var(--kb-keyH) + var(--kb-spacing)); padding: 0 var(--kb-padX); display: flex; align-items: center; gap: var(--kb-barGap); font-size: var(--kb-buttonText); }
+.kb .kbar .sent { flex: 1; min-width: 0; padding: 0 var(--kb-barPadX); white-space: nowrap; overflow: hidden; text-align: center; }
+.kb .kbar .now { color: var(--k-green); text-decoration: underline; text-decoration-color: var(--k-green); text-decoration-thickness: var(--kb-underline); text-underline-offset: var(--kb-underlineDrop); }
+.kb .kbar .idle { color: var(--k-secondary); text-decoration: underline; }
+.kb .kbar .x { width: var(--kb-keyH); height: var(--kb-keyH); display: grid; place-items: center; flex: none; }
+.kb .kbar .x .sym, .kb .kbar .lead .sym { width: var(--kb-buttonIcon); height: var(--kb-buttonIcon); }
+.kb .kbar .lead { flex: 1; display: flex; align-items: center; justify-content: center; gap: var(--kb-valueGap); }
+.kb .kgrid { height: var(--kb-gridH); padding: 0 var(--kb-padX); display: flex; flex-direction: column; gap: var(--kb-spacing); overflow: hidden; }
+.kb .own { height: var(--kb-ownKeyH); border-radius: var(--kb-radius); background: var(--k-key); color: var(--k-green); display: flex; align-items: center; justify-content: center; gap: var(--kb-valuePadX); font-size: var(--kb-buttonText); font-weight: 600; flex: none; }
+.kb .own .sym { width: var(--kb-buttonIcon); height: var(--kb-buttonIcon); }
+.kb .vals { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--kb-spacing); }
+.kb .val { height: var(--kb-keyH); border-radius: var(--kb-radius); background: var(--k-key); display: flex; align-items: center; justify-content: center; gap: var(--kb-valueGap); padding: 0 var(--kb-valuePadX); font-size: var(--kb-buttonText); min-width: 0; }
+.kb .val span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kb .val .sym { width: var(--kb-icon); height: var(--kb-icon); color: var(--k-secondary); }
+.kb .val .sym.src { width: var(--kb-sugIcon); height: var(--kb-sugIcon); color: var(--k-green); margin-right: calc(var(--kb-sugGap) - var(--kb-valueGap)); }
+.kb .val .sym.tick { color: var(--k-green); }
+.kb .cards { display: grid; grid-template-columns: 1fr 1fr; gap: var(--kb-spacing); }
+.kb .krow { height: var(--kb-keyH); padding: 0 var(--kb-padX); display: flex; gap: var(--kb-spacing); }
+.kb .krow > div { border-radius: var(--kb-radius); background: var(--k-key); display: grid; place-items: center; }
+.kb .krow .del { width: var(--kb-smallKeyW); }
+.kb .krow .space { flex: 1; }
+.kb .krow .ret { width: var(--kb-returnW); }
+.kb .krow .ret.go { background: var(--k-green); color: var(--k-onGreen); }
+.kb .krow .sym { width: var(--kb-buttonIcon); height: var(--kb-buttonIcon); }
+
+/* ---- iPhone sheets: a SwiftUI Form and List; only the tile, the chips, the pills and the green are Cutling's ---- */
+.isheet { background: var(--i-sheet); color: var(--i-label); border-radius: var(--ios-sheetRadius) var(--ios-sheetRadius) 0 0; display: flex; flex-direction: column; overflow: hidden; }
+.isheet .nav { height: var(--ios-navH); display: flex; align-items: center; padding: 0 var(--ios-inset); font-size: var(--ios-title); font-weight: 600; flex: none; }
+.isheet .nav .t { flex: 1; text-align: center; }
+.isheet .nav .nb { min-width: var(--ios-navButton); height: var(--ios-navButton); border-radius: var(--ios-navButton); background: var(--i-group); display: grid; place-items: center; font-weight: 400; padding: 0 var(--ios-chipPadX); }
+.isheet .nav .nb.go { background: var(--i-green); color: var(--i-onGreen); font-weight: 600; }
+.isheet .nav .nb .sym { width: var(--ios-tileGlyph); height: var(--ios-tileGlyph); }
+.isheet .nav .nb.none { background: none; }
+.isheet .sh { font-size: var(--ios-header); color: var(--i-secondary); padding: var(--ios-inset) calc(var(--ios-inset) * 2) var(--ios-chipGap); font-weight: 500; }
+.isheet .grp { margin: 0 var(--ios-inset); border-radius: var(--ios-groupRadius); background: var(--i-group); overflow: hidden; flex: none; }
+.isheet .irow { min-height: var(--ios-rowH); display: flex; align-items: center; gap: var(--ios-chipGap); padding: var(--ios-chipGap) var(--ios-rowPadX); font-size: var(--ios-body); }
+.isheet .irow + .irow { box-shadow: inset 0 var(--hairline) 0 var(--i-separator); }
+.isheet .irow .grow { flex: 1; min-width: 0; }
+.isheet .irow .v { color: var(--i-secondary); display: flex; align-items: center; gap: var(--ios-pillPadX); }
+.isheet .irow .v .sym { width: var(--ios-chipIcon); height: var(--ios-chipIcon); }
+.isheet .irow .ph { color: var(--i-tertiary); }
+.isheet .irow .name { font-weight: 600; }
+.isheet .irow .prev { font-size: var(--ios-sub); line-height: calc(var(--ios-sub) + var(--ios-pillPadX)); color: var(--i-label); margin-top: var(--pill-padY); }
+.isheet .ft { font-size: var(--ios-foot); line-height: var(--ios-footLine); color: var(--i-secondary); padding: var(--ios-chipGap) calc(var(--ios-inset) * 2) 0; }
+.isheet .chips { display: flex; flex-wrap: wrap; gap: var(--ios-chipGap); padding: 0 var(--ios-inset); }
+.isheet .chips.inrow { padding: 0; flex-wrap: nowrap; overflow: hidden; }
+.ichip { height: var(--ios-chipH); border-radius: var(--ios-chipH); background: var(--i-group); display: inline-flex; align-items: center; gap: var(--ios-pillPadX); padding: 0 var(--ios-chipPadX); font-size: var(--ios-chipFont); white-space: nowrap; flex: none; }
+.ichip.plain { background: var(--i-fill); }
+.ichip.on { background: var(--i-green); color: var(--i-onGreen); }
+.ichip .sym { width: var(--ios-chipIcon); height: var(--ios-chipIcon); color: var(--i-greenText); }
+.ichip.on .sym { color: var(--i-onGreen); }
+.ichip em { font-style: normal; color: var(--i-secondary); }
+.itile { width: var(--ios-tile); height: var(--ios-tile); border-radius: var(--ios-tileRadius); display: grid; place-items: center; color: var(--c-onTile); flex: none; align-self: flex-start; }
+.itile .sym { width: var(--ios-tileGlyph); height: var(--ios-tileGlyph); }
+.ipill { border-radius: var(--ios-pillRadius); padding: 0 var(--ios-pillPadX); background: var(--i-pill); color: var(--i-label); }
+.ipill.idle { background: var(--i-pillIdle); color: var(--i-secondary); }
+.icopy { height: var(--ios-copyH); border-radius: var(--ios-copyH); background: var(--i-green); color: var(--i-onGreen); font-size: var(--ios-copyFont); font-weight: 600; padding: 0 var(--ios-copyPadX); display: inline-flex; align-items: center; gap: var(--ios-pillPadX); flex: none; align-self: center; }
+.icopy .sym { width: var(--ios-chipIcon); height: var(--ios-chipIcon); }
+.icopy.quiet { background: var(--i-fill); color: var(--i-label); font-weight: 500; }
+.ithumb { width: var(--ios-thumbW); height: var(--ios-thumbH); border-radius: var(--ios-thumbRadius); background: var(--i-group); box-shadow: inset 0 0 0 var(--hairline) var(--i-separator); flex: none; overflow: hidden; }
+.isw { width: calc(var(--set-switchW) + var(--ios-chipPadX)); height: calc(var(--set-switchH) + var(--ios-chipGap)); border-radius: var(--ios-chipH); background: var(--i-fill); position: relative; flex: none; }
+.isw::after { content: ""; position: absolute; top: var(--pill-padY); left: var(--pill-padY); width: calc(var(--set-knob) + var(--ios-chipGap)); height: calc(var(--set-knob) + var(--ios-chipGap)); border-radius: var(--ios-chipH); background: var(--c-knob); box-shadow: var(--thumb-shadow); }
+.isw.on { background: var(--i-green); }
+.isw.on::after { left: auto; right: var(--pill-padY); }

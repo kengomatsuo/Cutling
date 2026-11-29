@@ -1,0 +1,245 @@
+
+
+ Granting Alfred Permissions on Your Mac - Getting Started with Alfred - Alfred Help and Support
+
+Alfred
+
+Powerpack
+
+Workflows
+
+Forum
+
+Blog
+
+Help
+
+Search
+
+ Help and Support > Getting Started with Alfred > Granting Alfred Permissions on Your Mac
+
+Granting Alfred Permissions on Your Mac
+
+In order to perform certain actions on your Mac, Alfred requires various permissions. This allows Alfred to simulate key combinations, perform text replacement when using snippet keywords, as well as showing Contacts and Bookmarks in your search results.
+
+Alfred will ask for permissions on first launch, but you can also find a quick-access Request Permissions... button in Alfred's General Permissions.
+
+Need some more help?
+
+Ensure Alfred is up to date
+
+Granting Alfred permissions for macOS integrations
+
+Re-granting permissions when they don't appear to work
+
+How can I give Alfred permissions if I said no when prompted?
+
+Update Alfred to the latest update
+
+First, ensure that you're using the latest Alfred update. Download Alfred from our website, and check for updates to ensure you're on the most recent version available.
+
+Click on the bowler hat in the menu bar to see which version you're using, or open Alfred's preferences to the Update tab. 
+
+macOS Integration
+
+Apple have made a number of changes to the granularity of permissions over the past few years, so you'll need to take a few seconds to give Alfred necessary permissions.
+
+These permissions are needed for various features, such as snippet expansion, simulating key events (e.g. in workflows and the clipboard), searching for Contacts and Bookmarks, and to run scripts.
+
+Alfred will ask you to grant permissions during the onboarding when you launch this version of Alfred for the first time.
+
+[img alfred-onboarding.png alt=Alfred Onboarding]
+
+You can also open Alfred's Preferences to the General tab and click on the Request Permissions... button to grant these. 
+
+[img alfred-permissions.png alt=Permissions Buttons in General Preferences]
+
+Security & Privacy permissions will then be opened to the Accessibility tab for you to grant access by checking the box next to Alfred.
+
+What are the permissions Alfred needs?
+
+Accessibility
+
+Alfred requires accessibility access on your Mac if you'd like to use snippet expansion, or to simulate key events (from workflows, file selection, clipboard integration and system commands).
+
+[img alfred6-accessibility-access.png alt=Granting Accessibility]
+
+Full Disk Access
+
+Allowing Full Disk Access gives Alfred access to the user-level files on your Disk. This is essential if you'd like Alfred to be able to search for your browser bookmarks.
+
+Once you've clicked the Full Disk Access prompt from Alfred's Request Permissions... dropdown, your System Settings will pop up to the relevant permissions window. At this point, you'll need to click the + button and add Alfred.
+
+You'll then see a notice that "Alfred will not have full disk access until it is quit", allowing you to quit and relaunch Alfred.
+
+[img alfred6-full-disk-access.png alt=Granting Full Disk Access]
+
+Contacts
+
+Search contacts and show contact data.
+
+[img alfred6-contacts-access.png alt=Granting Contacts access]
+
+Automation
+
+Running AppleScript and System Events to control your Mac, Open Terminal and run a command.
+
+Important
+
+There's no need to manually add Alfred to Automation, as this will be requested automatically by macOS when needed.
+
+[img alfred6-automation-access.png alt=Granting Automation Access]
+
+Granting Input Monitoring permissions
+
+In most instances, the permissions above will suffice. However, some users have found that macOS did not allow snippet expansion and other features requiring Accessibility after it was granted.
+
+When this occurs, granting Input Monitoring from the same macOS System Settings > Privacy & Security section seems to resolve the issue.
+
+Note
+
+This permission is only available from macOS 10.15 Catalina onwards.
+
+I've granted macOS permissions but they don't seem to work. What can I do?
+
+Alfred can appear to have the right permissions in macOS, but the features relating to these permissions don't work (e.g. your snippets don't expand). This occurs most frequently following a macOS upgrade or setup using a Time Machine backup.
+
+Reset macOS permissions for Alfred
+
+Launch Terminal, then quit Alfred. Paste the following command in Terminal and press ↩.
+tccutil reset All com.runningwithcrayons.Alfred
+
+The instruction above tells macOS to forget the permissions you had previously granted to Alfred. You can follow the instructions to re-grant permissions.
+
+How can I give Alfred permissions if I said no when prompted?
+
+If you accidentally denied Alfred control when prompted, you can grant control by clicking the Request Permissions... box again, and choosing the relevant preferences.
+
+You can also go directly to System Settings > Privacy & Security where you'll be able to access the right permissions and manually grant Alfred access to the relevant permissions.
+
+ Search
+
+Page Index
+
+Need some more help?
+
+Update Alfred to the latest update
+
+macOS Integration
+
+What are the permissions Alfred needs?
+
+Accessibility
+
+Full Disk Access
+
+Contacts
+
+Automation
+
+Granting Input Monitoring permissions
+
+I've granted macOS permissions but they don't seem to work. What can I do?
+
+Reset macOS permissions for Alfred
+
+How can I give Alfred permissions if I said no when prompted?
+
+Help Sections
+
+Home
+
+Getting Started
+
+Guides and Tutorials
+
+General
+
+Features
+
+Workflows
+
+Appearance
+
+Advanced
+
+Remote
+
+Alfred UI Toolkit
+
+Powerpack
+
+Update
+
+Troubleshooting
+
+Recover License
+
+Report a Bug
+
+Contact Us
+
+ Latest Blog Post: What is the Alfred UI Toolkit? 
+
+Alfred
+
+Download Alfred
+
+Alfred Powerpack
+
+Alfred Remote
+
+Alfred Gallery
+
+Why Alfred?
+
+Resources
+
+Support
+
+Getting Started
+
+Change Log
+
+Tutorials
+
+Labs
+
+Community
+
+Our Blog
+
+Testimonials
+
+Forum
+
+Buy Goodies
+
+Company
+
+[img /media/logos/Twitter.svg alt=Twitter Logo]
+Twitter
+
+[img /media/logos/Facebook.svg alt=Facebook Logo]
+Facebook
+
+[img /media/logos/Person.svg alt=About Logo]
+About Us
+
+[img /media/logos/Contact.svg alt=Contact ]
+Contact Us
+
+Handcrafted
+
+Alfred is meticulously handcrafted by an independent team of passionate Mac users. We care about every tiny detail, keeping Alfred reliable day after day.
+
+[img /media/logos/cachefly.png alt=CacheFly]
+
+[img /media/logos/campaignmonitor.png alt=Campaign Monitor]
+
+ "Alfred" is a registered trademark of Running with Crayons Ltd.
+ ©2026 Running with Crayons Ltd. All rights reserved.
+
+Terms & Conditions, Privacy Policy, Cookies.
+
+

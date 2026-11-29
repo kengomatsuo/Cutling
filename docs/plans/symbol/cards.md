@@ -5,8 +5,15 @@ scale) and `src/places.data.js` (per surface: neighbours, variant, size, weight)
 `~/Downloads/Claude/cutling-symbol/`. Contexts and Neighbours follow
 `~/claude-house-rules/docs/design-questions.md` sections 1, 2 and 6.
 
-**The rule every card keeps:** on each surface the symbol is drawn the way its neighbours are (outline or fill,
-weight, size). Each card's proof therefore includes the neighbours in the same capture.
+**The rule every card keeps:** on each surface the symbol is drawn the way its neighbours are: rendering mode
+(monochrome or hierarchical), outline or fill, weight and size. Each card's proof therefore includes the neighbours
+in the same capture, measured with `src/measure-layers.swift` and `src/measure-capture.swift`.
+
+| Surface | Glyph | Mode |
+|---|---|---|
+| Mac menu bar, welcome window | `cutling.fill` | hierarchical (1.00 / 0.50 / 0.30) |
+| Share sheet action | `cutling` | monochrome |
+| Control Center | `cutling.badge.plus` | monochrome |
 
 No card draws a text field: **keyboard on iPhone and Android: n/a, no field is drawn; Cutling has no Android app.**
 
@@ -26,8 +33,9 @@ symbol in Xcode's asset catalog viewer at Regular, medium scale, beside the top 
 | Fan | 50, 24 and −2 degrees | |
 | Variants per symbol | 27 (nine weights, three scales) | |
 | Layers | back tag tertiary, middle secondary, front primary, badge primary | |
+| Rendering intent | hierarchical (`Contents.json`); AppKit draws 1.00 / 0.50 / 0.30 | |
 
-**Change.** Copy `Symbols/cutling.symbolset` and `Symbols/cutling.fill.symbolset` into `Cutling/Assets.xcassets/`,
+**Change.** Copy `Symbols/cutling.fill.symbolset` and `Symbols/cutling.symbolset` into `Cutling/Assets.xcassets/`,
 and `Symbols/cutling.badge.plus.symbolset` into `CutlingWidgets/Assets.xcassets/`. No code changes.
 `cutling.fill.badge.plus` stays in `docs/` until a place needs it.
 
@@ -43,35 +51,40 @@ SYM-2 to SYM-5 · the keyboard extension (77 MB limit) does not gain the catalog
 **Acceptance.**
 1. `Image("cutling")` and `Image("cutling.fill")` resolve in the app target on iOS and macOS; `Image("cutling.badge.plus")` resolves in the widget extension.
 2. Each follows `.font(.system(size:weight:))` and `.imageScale`: a Medium request draws ink 115.299 by 118.409 units scaled to the point size, within half a point.
-3. `.symbolRenderingMode(.hierarchical)` draws the back tags lighter than the front tag.
+3. With no rendering mode set, each symbol draws three opacity levels (1.00 / 0.50 / 0.30 of its colour); with `.symbolRenderingMode(.monochrome)` it draws one.
 4. `check.mjs --system` prints "all checks pass" with the installed Xcode.
 5. The symbolset files in the catalogs are byte-identical to `docs/plans/symbol/Symbols/`.
 
-## SYM-2 · The Mac menu bar icon is Cutling's, drawn like its neighbours
+## SYM-2 · The Mac menu bar icon is Cutling's: filled and hierarchical
 
-**Mock:** `02-mac-menu-bar.png`: the real strip "After" (this Mac's bar with the glyph in place) and the drawn light
-and dark bars. **Proof:** the builder's captures of the real menu bar with the build running, on this Mac's
-appearance and in light and dark, on a Retina display and a 1x external display, each measured with
-`src/measure-capture.swift` and set beside the mock, and the table filled in.
+**Mock:** `02-mac-menu-bar.png`: the real strip "After" (this Mac's bar with AppKit's render of the symbol set in) and
+the drawn light and dark bars. **Proof:** the builder's captures of the real menu bar with the build running, on
+this Mac's appearance and in light and dark, on a Retina display and a 1x external display, each measured with
+`src/measure-layers.swift` and `src/measure-capture.swift` and set beside the mock, and the table filled in.
 
 | Part | Mock value (`places.data.js` `menuBar`, `spec.json` Medium-M) | Built (measured) |
 |---|---|---|
-| Glyph | `cutling` (outline) | |
+| Glyph | `cutling.fill` | |
+| Mode | hierarchical | |
+| Opacity levels, as shares of the bar's full level | 1.00 (front tag), 0.50 (middle tag), 0.30 (back tag) | |
+| The bar's full level in the capture | the same as the items beside it (0.90 on this Mac's wallpaper) | |
 | Size and weight | the bar's own, 13 pt Medium (what it gives `doc.on.clipboard` today) | |
 | Ink | 15.0 by 15.4 pt | |
-| Stroke | 1.24 pt | |
-| Inked share of its box | within the neighbours' 27 to 61 % | |
 | Vertical centre | the same line as the items beside it (14.5 pt from the top on this Mac) | |
-| Colour | the bar's own (template image), one colour | |
+| Colour | the bar's own (template image); no tint of its own | |
 
-**Change.** `Cutling/Mac/MacApp.swift:284`: `MenuBarExtra("Cutling", image: "cutling", isInserted: $showMenuBarIcon)`
-(`SwiftUI.swiftinterface` line 2442). If the capture shows another weight than Medium, the label closure form sets
-it (`MenuBarExtra(isInserted:content:label:)`, line 2379) and the card records which form shipped.
+**Change.** `Cutling/Mac/MacApp.swift:284`: `MenuBarExtra("Cutling", image: "cutling.fill", isInserted: $showMenuBarIcon)`
+(`SwiftUI.swiftinterface` line 2442). The symbolset asks for hierarchical rendering itself. **First check:** measure
+the capture. If it shows one level, the bar ignored the asset's intent (it draws today's Apple glyph in one level),
+and the label form sets the mode: `MenuBarExtra(isInserted:content:label:)` (line 2379) with
+`Image("cutling.fill").symbolRenderingMode(.hierarchical)`. The card records which form shipped.
 
-**Contexts:** light, dark, clear bar over any wallpaper, Reduce Transparency, Increase Contrast: the glyph takes the
-bar's colour · the item pressed: highlighted as the system draws it · "Show menu bar icon" off: no item, as today ·
-a notch Mac with a crowded bar: hides as any item does · a 1x display: the back tags are still told apart from the
-front tag · macOS 14, 15, 26 and 27 · VoiceOver reads "Cutling" · both Mac builds · languages: n/a, no words.
+**Contexts:** light, dark, clear bar over any wallpaper: three levels of the bar's colour in each · Reduce
+Transparency and Increase Contrast: the back tag (0.30) is still told from the bar; if it is not under Increase
+Contrast, that setting draws the symbol in one colour · the item pressed: highlighted as the system draws it, layers
+kept or flattened by the system · "Show menu bar icon" off: no item, as today · a notch Mac with a crowded bar:
+hides as any item does · a 1x display: both gaps are still lighter than the tags · macOS 14, 15, 26 and 27
+(`preferringHierarchical` is macOS 13) · VoiceOver reads "Cutling" · both Mac builds · languages: n/a, no words.
 
 **Neighbours:** n/a for writes · the closed list of everything that shows or names the menu bar icon: the welcome
 window's drawn bar and sentence and the first-launch hint (SYM-3), `docs/mac-strings-brief.md` (SYM-3), the Mac
@@ -79,9 +92,9 @@ store screenshots under `fastlane/frames/*/mac-0*.png` wherever the bar is in fr
 screenshots are next taken) · the hint's arrow is placed from the status item, not from the glyph, so it does not move.
 
 **Acceptance.**
-1. With Cutling running, the bar shows the outline fan; no Apple clipboard glyph is in the bar.
-2. Measured in a capture, its ink is 15.0 by 15.4 pt within half a point and its stroke 1.1 to 1.4 pt.
-3. It is an outline: its inked share is under 60 %, as the measured neighbours' are.
+1. With Cutling running, the bar shows the filled fan; no Apple clipboard glyph is in the bar.
+2. `measure-layers.swift` on a capture finds three levels in Cutling's glyph, within 0.07 of 1.00, 0.50 and 0.30 of the level its neighbours show.
+3. Its ink is 15.0 by 15.4 pt within half a point, centred on the neighbours' line.
 4. It takes the bar's colour in light, dark and over a colourful wallpaper, with no tint of its own.
 5. Clicking it opens the picker, the shortcut still opens it, and hiding and showing the icon in Settings removes and restores the same glyph.
 
@@ -93,13 +106,15 @@ window's second step and of the hint, light and dark, beside it, and the table f
 | Part | Mock value (`places.data.js` `welcome`) | Built (measured) |
 |---|---|---|
 | Ring | 28 by 22 pt, radius 5, BrandGreen at 25 % fill and 1.5 pt stroke (unchanged) | |
-| Glyph | `cutling`, 12 pt Semibold, tinted (the font already set at `WelcomeWindow.swift:214`) | |
+| Glyph | `cutling.fill`, hierarchical, 12 pt Semibold, tinted (the font already set at `WelcomeWindow.swift:214`) | |
+| Opacity levels | 1.00 / 0.50 / 0.30 of the tint | |
 | Glyph ink | 14.0 by 14.3 pt | |
 | Neighbours in the drawn bar | `wifi`, `battery.75percent`, `switch.2` at 12 pt Regular (unchanged) | |
 | Welcome sentence | "The Cutling icon at the top of your screen opens Cutling any time. Click it to see your saved cutlings and recent clipboard history." | |
 | Hint sentence | "Click the Cutling icon, or press %@ from any app to open the picker." | |
 
-**Change.** `Cutling/Mac/WelcomeWindow.swift:213`: `Image("cutling")` with the font and tint it has now.
+**Change.** `Cutling/Mac/WelcomeWindow.swift:213`: `Image("cutling.fill")` with the font and tint it has now, and
+`.symbolRenderingMode(.hierarchical)` if SYM-2 needed it.
 `WelcomeWindow.swift:180` and `Cutling/Mac/MenuBarHintWindow.swift:214`: the two sentences above. The old keys leave
 all 76 `Localizable.strings` and the new keys enter them; `docs/mac-strings-brief.md` (row M57 and the welcome
 sentence's row) changes its meaning from "the clipboard icon" to "Cutling's own icon in the menu bar", and each
@@ -115,7 +130,7 @@ gates `./deploy.sh build`, `dist` and `mas` on every literal having a key in all
 old keys.
 
 **Acceptance.**
-1. The ringed glyph is the same symbol as the real menu bar item (SYM-2).
+1. The ringed glyph is the same symbol in the same mode as the real menu bar item (SYM-2): three levels of the tint.
 2. No string in any `Localizable.strings` says "clipboard icon" or its translation for the menu bar item; both new keys exist in all 76 files.
 3. `python3 check_mac_ui_strings.py` passes.
 4. In five spot-checked languages (one right-to-left, one CJK, German, Indonesian, one Indic) both sentences fit without truncation.
@@ -132,6 +147,7 @@ and on the newest iOS, beside the mock, with Cutling's glyph measured against it
 | Part | Mock value (`places.data.js` `controlCenter`) | Built (measured) |
 |---|---|---|
 | Glyph | `cutling.badge.plus`: outline fan, Apple's solid plus badge | |
+| Mode | monochrome, as the system draws every control (one level; if the capture shows layers, `.symbolRenderingMode(.monochrome)` is set) | |
 | Size and weight | the system's, the same as it gives the two siblings (drawn here at 25 pt Medium: ink 33.2 by 33.2 pt) | |
 | Stroke | equal to `photo.badge.plus`'s in the same capture, within 0.3 pt | |
 | Colour | the control's own, one colour | |
@@ -167,7 +183,7 @@ iOS 17, iOS 18 and the newest iOS, light and dark, beside the mock, with the tab
 
 | Part | Mock value (`places.data.js` `shareSheet`, `action-icon/`) | Built (measured) |
 |---|---|---|
-| Artwork | `action-icon/AppIcon.png`, 1024 px, black on clear, `cutling` outline at Regular | |
+| Artwork | `action-icon/AppIcon.png`, 1024 px, black on clear, `cutling` outline at Regular, one opacity | |
 | Ink in the square | 775 by 800 px, centred | |
 | Glyph height in the row | Copy's, within 1 pt (drawn here at 21 pt against Copy's 20 pt symbol) | |
 | Stroke in the row | Copy's, within 0.3 pt | |

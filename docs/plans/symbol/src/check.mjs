@@ -20,6 +20,8 @@ for (const name of FAMILY) {
   if (readFileSync(join(set, `${name}.svg`), "utf8") !== svg) fail(`${name}: the symbolset's svg differs from templates/${name}.svg`);
   const c = JSON.parse(readFileSync(join(set, "Contents.json"), "utf8"));
   if (c.symbols?.[0]?.filename !== `${name}.svg`) fail(`${name}: Contents.json does not name ${name}.svg`);
+  if (c.properties?.["symbol-rendering-intent"] !== "hierarchical") fail(`${name}: the symbolset does not ask for hierarchical rendering`);
+  for (const lv of ["hierarchical-0:tertiary", "hierarchical-1:secondary", "hierarchical-2:primary"]) if (!svg.includes(lv)) fail(`${name}: layer annotation ${lv} missing`);
   for (const s of SCALES) for (const id of [`Baseline-${s}`, `Capline-${s}`]) if (!svg.includes(`id="${id}"`)) fail(`${name}: guide ${id} missing`);
   for (const s of SCALES) for (const w of WEIGHTS) {
     const key = `${w}-${s}`, want = spec.symbols[name][key]; checked++;
@@ -75,6 +77,14 @@ try {
       const want = spec.symbols[name][`${m[1]}-${m[2]}`].ink;
       if (Math.abs(+m[3] - want[0]) > 0.4 || Math.abs(+m[4] - want[1]) > 0.4) fail(`${name} ${m[1]}-${m[2]}: AppKit draws ${m[3]} x ${m[4]}, spec ${want}`);
     }
+    // the layers as AppKit draws them: three opacity levels by default (the asset's intent) and at 13 to 16 pt, one when monochrome is asked for
+    const hp = spawnSync("swift", [join(here, "hier-proof.swift"), join(tmp, "out", "Assets.car"), join(here, "real")], { encoding: "utf8" });
+    const hl = hp.stdout.split("\n").filter((l) => /default:|pt: image/.test(l)); let hn = 0;
+    for (const l of hl) { hn++;
+      const d = l.match(/default: ([\d. \/]+) \| preferringHierarchical: ([\d. \/]+) \| preferringMonochrome: ([\d. \/]+)/);
+      if (d) { if (d[1].trim() !== "1.00 / 0.50 / 0.30" || d[2].trim() !== d[1].trim() || d[3].trim() !== "1.00") fail(`AppKit layers: ${l.trim()}`); }
+      else if (!/levels at 2x: 1\.00 \/ 0\.50 \/ 0\.30/.test(l)) fail(`AppKit layers: ${l.trim()}`); }
+    if (hn !== FAMILY.length + 4) fail(`AppKit layers: ${hn} lines read, expected ${FAMILY.length + 4}`); else console.log(`AppKit layers: ${FAMILY.length} symbols draw 1.00 / 0.50 / 0.30 by default and 1.00 in monochrome; cutling.fill keeps all three levels at 13, 14, 15 and 16 pt`);
     if (!n) fail("AppKit: nothing was drawn"); else console.log(`AppKit: ${n} weight and scale renders match spec.json within 0.4 units (drawn at 400 pt); hierarchical and 13 pt renders written to src/out/sys`);
   }
 } finally { rmSync(tmp, { recursive: true, force: true }); }
