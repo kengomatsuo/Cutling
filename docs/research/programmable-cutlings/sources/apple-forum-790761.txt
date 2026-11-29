@@ -1,0 +1,1 @@
+Fetched 2026-11-29 via Chrome. https://developer.apple.com/forums/thread/790761 (Jun 2025). Sandboxed NSAppleScript to Safari; DTS: add com.apple.security.temporary-exception.apple-events plus com.apple.security.scripting-targets { bundleid: [groups] } with the target app's bundle id. OP says they are "going back and forth with TestFlight review kind of shooting in the dark".
