@@ -60,18 +60,26 @@ final class MessagesAppUITests: XCTestCase {
         return (field.value as? String) ?? ""
     }
 
-    /// A new message to a number, the field focused, then + and Cutling (on its More page when it is not in the list).
+    /// A conversation (the first one listed, else a new message to a number), the field focused, then + and Cutling
+    /// (on its More page when it is not in the list). Messages keeps + greyed while a new recipient is still being looked up.
     private func openCutling() {
-        messages.open(URL(string: "sms:5555550123")!)
+        messages.terminate()
+        messages.activate()
         XCTAssertTrue(messages.wait(for: .runningForeground, timeout: 20))
+        sleep(3)
+        let existing = messages.cells.matching(NSPredicate(format: "NOT (label CONTAINS 'New Message')")).firstMatch
+        if existing.waitForExistence(timeout: 4) {
+            existing.tap()
+        } else {
+            messages.open(URL(string: "sms:5555550123")!)
+        }
         sleep(3)
         let field = messageField()
         if field.exists { field.tap() }
-        sleep(1)
+        let add = messages.buttons.matching(NSPredicate(format: "label == 'add'")).firstMatch
+        for _ in 0..<20 where add.exists && !add.isEnabled { sleep(1) }
         shot("00-conversation")
-        let plusLabels = ["Apps", "Add", "Plus", "More", "App Store", "add"]
-        let plus = messages.buttons.matching(NSPredicate(format: "label IN %@ OR identifier IN %@", plusLabels, ["appsButton", "plusButton", "AppStoreButton"])).firstMatch
-        if plus.waitForExistence(timeout: 5) { plus.tap() } else {
+        if add.waitForExistence(timeout: 5), add.isEnabled { add.tap() } else {
             // The + sits at the field's leading edge.
             let frame = field.frame
             messages.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: max(20, frame.minX - 26), dy: frame.midY)).tap()
