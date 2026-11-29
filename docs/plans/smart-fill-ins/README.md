@@ -1,15 +1,25 @@
 # Smart fill-ins (ASG273): Cutling fills the blanks from what you are doing
 
-Nothing here is built. This page holds the design, the words that ask for consent, where every suggested value comes
-from on each OS version with its fallback, what needs the owner's yes, and the cards for a tester and a builder.
-What is possible was measured first: [docs/research/smart-fill-ins/README.md](../../research/smart-fill-ins/README.md)
-(section 13 and `notes.md`; numbers in square brackets below are its note rows).
+Nothing here is built. The owner picked **A** (fill what is sure, name the source) and **both Mac routes** (text
+through Accessibility in the direct download, a picture of the window in both builds). This page holds the design,
+how and when the feature is explained and asks for a yes, where every suggested value comes from on each OS version
+with its fallback, what still needs the owner's yes, and the cards for a tester and a builder.
 
-**Pictures:** `~/Downloads/Claude/cutling-smart-fill-ins/`, one flow per picture, each labelled Today and With
-suggestions. `00 Contact sheet.png` is all of them on one page.
+It rests on four other pages, each read whole:
 
-**Recommended: A. Cutling fills the blanks it is sure of, says where each value came from, and one Return (one tap on
-iPhone) sends it.** Picture 16 sets A beside offering only (B) and pasting at once (C).
+- what is possible: [docs/research/smart-fill-ins/README.md](../../research/smart-fill-ins/README.md) (numbers in
+  square brackets are its note rows);
+- how to explain it: [docs/research/fill-in-consent/README.md](../../research/fill-in-consent/README.md) ("consent
+  research" below);
+- what the first version got wrong: [engineering-review.md](engineering-review.md) (W1 to W17, R1 to R10);
+- how three people who had never seen it reacted: [user-tests/](user-tests/).
+
+**Pictures.** `~/Downloads/Claude/cutling-smart-fill-ins/` holds the first version, one flow per picture
+(`00 Contact sheet.png` is all of them). `~/Downloads/Claude/cutling-smart-fill-ins/v2/` holds the redesigned
+explanation and consent flow, twelve pictures, each a Before (first version) and After pair
+(`00 Contact sheet v2.png`). Where the two disagree, v2 is the design. First-version pictures 01, 03, 05, 07, 08, 13,
+15 and 16 still stand, and 10 and 11 still show the way into and out of the share sheet; 02, 04, 06, 09, 12 and 14,
+and the sheet inside 10 and 11, are replaced by v2.
 
 ## The job
 
@@ -29,44 +39,50 @@ Read from `Cutling/Mac/MacPickerFillIn.swift`, `CutlingKeyboard/FillInPanel.swif
 4. On the iPhone keyboard, Paste puts the whole copied message into a blank, when the person wanted the order number
    inside it.
 
-## The design in eight rules
+## The design in nine rules
 
 1. **A blank has a kind.** Name, Phone Number, Email, Address, Date, Order Number (any reference: invoice, ticket,
    booking, tracking), Amount, or Nothing. Cutling works the kind out from the blank's label in the person's
    language; the editor shows what it took and lets the person change it (picture 15).
-2. **Cutling reads only at the moment the person asks.** On the Mac, when the picker is opened, the window that was in
-   front. On the iPhone, the text copied or shared by the person. Never in the background, never on a timer.
+2. **Cutling reads only when a fill-in opens.** On the Mac, the window that was in front, and only for a cutling with
+   at least one blank of a known kind. At the shortcut it notes which window that was and reads nothing (W2). On the
+   iPhone, text the person copied is looked at when they tap, and text or a picture when they share it.
 3. **Values are found on the device.** Rules and Apple's data detectors find emails, phones, addresses, dates, order
    numbers and amounts in under a second. Apple's on-device model finds names in running text, in 2 to 5 seconds,
-   where the device has it. Nothing is sent anywhere.
-4. **One candidate fills, more than one asks.** A blank is filled when exactly one value of its kind was found and
-   exactly one empty blank wants that kind. Two forms of one name (Sari, Sari Wulandari) are one candidate. With two
-   order numbers in the message, the blank stays empty and lists both, the likeliest selected.
-5. **Every value says where it came from.** A line under the text names the app and window that was read ("From
-   Mail · Re: Where is my order?"). Each suggested row carries the place ("To") or the sentence it was found in. On
-   the iPhone a value key carries a small mark: calendar, clipboard, or share.
-6. **Return sends when nothing is empty.** Return pastes (or copies) when no blank is empty; otherwise it moves to the
+   where the device has it. What Cutling reads is not sent anywhere.
+4. **One sure value fills; anything less is listed.** A blank is filled when exactly one value of its kind was found
+   in text the app shared and exactly one empty blank wants that kind. Two forms of one name (Sari, Sari Wulandari)
+   are one candidate. With two candidates the blank stays empty and lists both.
+5. **A picture is only ever listed from.** A picture of a window also holds its sidebar and chat list, so another
+   customer's number can be in it (W4). Values read from a picture are rows with the words they were found beside;
+   none is filled for the person (v2 picture 06).
+6. **Every value says where it came from.** A line under the text names what was read: "From Mail · Re: Where is my
+   order?", or "From a picture of WhatsApp". Each suggested row carries the place ("To") or the sentence it was
+   found in. On the iPhone a value key carries a small mark: calendar, clipboard, or share.
+7. **Return sends when nothing is empty.** Return pastes (or copies) when no blank is empty; otherwise it moves to the
    next empty blank. Tab and Shift-Tab step through every blank. A filled value sits in the field selected, so typing
    replaces it. On the iPhone the green key is Insert as soon as nothing is empty.
-7. **The person's own details are never offered.** A value equal to one of their own cutlings (their email, phone,
-   address) or to the compose window's From line is theirs, and is dropped.
-8. **It never waits and never moves what is on screen.** The fill-in opens at once with what the rules found. A name
-   that arrives later fades in as a row and fills the field only if the person has not typed. After 8 seconds the
-   search stops quietly. When nothing is found the fill-in is exactly today's, with one quiet line saying so.
+8. **What arrives late is a row, never a fill.** The fill-in opens at once with what the rules found. A value found
+   afterwards (a name from the model, a picture's values) fades in as a row and never changes the field (v2 picture
+   08). After 8 seconds the search stops quietly. When nothing is found the fill-in is exactly today's, with one
+   quiet line saying so.
+9. **What it reads is not kept.** The text read is released when the fill-in closes. A value that came from a
+   suggestion is not remembered as a recent value; typed values are, as today. The person's own details (a value
+   equal to one of their own cutlings, or the From line) are never offered.
 
-Full wording of rules 4 to 8 for the build is in `mocks/spec.json` (`rules`, `timing`, `motion`).
+Full wording for the build is in `mocks/spec.json` (`rules`, `timing`, `motion`).
 
 ## Surface by surface
 
-### Mac picker (pictures 01 to 07)
+### Mac picker (pictures 01, 03, 05, 07; v2 pictures 01 to 08)
 
 The fill-in keeps the shape built for ASG271: the blank typed where the search was, the text with its blanks drawn in
 place, a list under it, Cancel and one green button. Four things are added.
 
 | Part | What it is | Picture |
 |---|---|---|
-| Filled blanks | Suggested values are drawn in the sentence as filled pills; the blank being edited shows its value in the field, selected | 01, 02 |
-| Source line | One line under the text, 26 pt high, always the same height: "From Mail · subject", "Nothing to suggest from Notes", "Passwords is never read", or absent when the feature is off | 01, 05 |
+| Filled blanks | Suggested values are drawn in the sentence as filled pills; the blank being edited shows its value in the field, selected | 01 |
+| The line | One line under the text, 26 pt high, always the same height. It says what was read, why nothing was, or what is missing, with one link when a click fixes it. Eleven states | v2 07 |
 | Suggestion rows | Two-line rows above the recent values: the value, then where it was found. 44 pt, the source's glyph on a disc, the selected row green with the Return key cap | 01 right, 03 |
 | Next Blank hint | A Tab key cap in the foot when blanks are filled, because Return now pastes | 01 |
 
@@ -74,118 +90,236 @@ A date blank always lists Today, Tomorrow and In a Week under any date found in 
 date it will type (picture 03). A date found in words ("next Friday") is shown as the date it means with the words
 beside it, because the system detector reads some phrases wrongly in some languages [23].
 
-A name that needs the model shows a row "Finding the name…" until it arrives or 8 seconds pass (picture 06).
-
-### iPhone keyboard (pictures 08, 09, 11, 12)
+### iPhone keyboard (pictures 08; v2 picture 11)
 
 iOS shows a keyboard only the text field it types into: not the chat above it, not who it is with [28]. So the
-keyboard's context is the clock, the text the person copied, and what they shared with Cutling in the last 10
-minutes. The keyboard's look is frozen (house rule), so nothing is added but a mark on Cutling's own value key.
+keyboard's context is the clock, the text the person copied, and what they shared with Cutling. The keyboard's look
+is frozen (house rule), so nothing is added but a mark on Cutling's own value key and one key of the existing green
+kind.
 
 - **Date blank:** Today, Tomorrow, In a Week as value keys with a calendar mark. No permission, no Full Access.
-- **Copied text:** values found in the copied text come first, with a clipboard mark, the single candidate ticked and
-  already in the sentence. Paste stays, for the whole clipboard. Needs Full Access, as Paste does today.
-- **Shared with Cutling:** values from Fill a Cutling come first with a share mark, for 10 minutes.
-- **First time:** a second green key under Type with Your Keyboard, "Suggest from Copied Text", shown only when
-  something is copied. One tap turns the setting on and the key never returns (picture 12).
+- **Copied text:** a key under Type with Your Keyboard, **Look in Copied Text**, shown when something that could fit
+  was copied. A tap looks once, the way Paste pastes once: values found come first with a clipboard mark, the single
+  candidate ticked and in the sentence. Nothing found: the key says so for that fill-in. No setting changes on a tap.
+- **Shared with Cutling:** values from Fill a Cutling come first with a share mark, for 10 minutes, if the person
+  turned that on in the sheet.
 - **A name on the keyboard** comes only from what was shared, or from typing it before tapping the cutling, which
-  works today. Copied chat messages rarely hold the customer's name; the pictures say so.
+  works today.
 
-### Fill a Cutling, in the share sheet (pictures 10, 11)
+### Fill a Cutling, in the share sheet (v2 picture 12; flow in pictures 10 and 11)
 
-Cutling has two entries in the iOS share sheet today, and both save a cutling (`CutlingShare`, `CutlingAction`,
-both titled "Add to Cutling"). The second becomes **Fill a Cutling**. Select a message, or share a screenshot of a
-chat, and the sheet shows what was found as chips, then every cutling whose blanks those values fit, drawn filled.
-A row with nothing missing has a Copy button; a row with a blank left opens today's fill-in sheet for the rest.
-The found values (never the text or the picture) are kept 10 minutes for the keyboard.
+Cutling has two entries in the iOS share sheet today, and both save a cutling. The second becomes **Fill a
+Cutling**. Select a message, or share a screenshot of a chat, and the sheet shows what was found as chips, then every
+cutling whose blanks those values fit, drawn filled. A row with nothing missing has a Copy button; a row with a blank
+left opens today's fill-in sheet for the rest. Under the title, every time: "Read on this iPhone. Cutling doesn't
+keep a copy of what you share." At the foot, a switch, off until the person turns it on: Offer These in the Keyboard.
 
-A screenshot is the way around apps whose text cannot be selected and around the keyboard's blindness to the chat
-header: Live Text reads the name at the top of the chat [81].
+### iPhone and iPad app (picture 13), editor (picture 15), Settings (v2 pictures 09, 10)
 
-### iPhone and iPad app (picture 13)
+Today's fill-in sheet gains the same suggestions as chips in front of the recent values. The blank's editor gains
+one row, **Suggest**, showing "Automatic · Order Number". Settings gains one section per platform and per build.
 
-Today's fill-in sheet gains the same suggestions as chips in front of the recent values, with the same marks.
+## How it is explained, and when
 
-### Editor (picture 15) and Settings (picture 14)
+The owner's question. The answer comes from the consent research, checked against what each build can truthfully
+promise (engineering review, section 2) and against what three people said they would need to hear.
 
-One new row in the blank's editor: **Suggest**, showing "Automatic · Order Number". The menu lists the seven kinds
-with an example each, and Nothing. Settings gains one section per platform, a switch and a plain sentence per source.
+### The answer in six lines
 
-## Three ways to be bold (picture 16)
+1. **Explain it, always, in Cutling's own words.** macOS's prompts say what, never why, and describe Accessibility
+   and Screen Recording at their most alarming. All three testers stopped at those two words.
+2. **When: at the first fill-in with a blank Cutling could fill.** Never at launch, never in onboarding. People
+   cannot weigh a benefit they have not seen.
+3. **Where: inside the picker, in the place the suggestions will fill.** A card, not an alert, so it cannot be taken
+   for the system's.
+4. **Then, every time it reads: the line under the text.** It does more for trust than the question does, because it
+   keeps each read visible. It is also where denial and revocation are said.
+5. **Any time: Settings,** one true sentence under each switch, everything that reads another app off until the
+   person turns it on.
+6. **Before any macOS prompt: one more card that says what macOS is about to say, and why.** Then the fill-in is
+   kept through the prompt, System Settings and a relaunch.
 
-| | What it does | For | Against |
-|---|---|---|---|
-| **A · recommended** | Fills what it is sure of, shows where from, stops once; Return pastes | No typing when Cutling is right; one look catches a wrong guess; ambiguity always asks | Return on the first blank now pastes when everything is filled, a change from today |
-| B · Offers only | Lists what it found; nothing is filled until picked | Cannot send a guess unseen | A Return per blank even when there is only one possible value; reads as a longer list, not as help |
-| C · Pastes at once | No fill-in at all when every blank was found; a banner offers Undo | Fastest | A wrong name reaches the customer's chat field before it is seen; Undo depends on the other app |
+### The moments
 
-The research's own advice was "never type it silently" [README section 4]. A keeps that: nothing is typed into
-the other app until the person presses Return on a sentence they can read whole.
-
-## Privacy and consent
-
-### What is read, when, and what happens to it
-
-| | Mac | iPhone |
+| Moment | What appears | Picture |
 |---|---|---|
-| When | Only when the picker is opened, and only after the person turned the feature on | Only while a fill-in is open on the keyboard (copied text), or when the person sends something to Fill a Cutling |
-| What | The text of the one window that was in front, up to 8,000 characters and 3,000 elements [12]; the latest copied text | The copied text; the text or picture shared |
-| Never | Password fields (`AXSecureTextField` [7]); any window of an app on the Never Read list (seeded with Passwords, 1Password, Keychain Access); Cutling's own windows; other windows, tabs or the chat list | Secure fields (iOS never shows them to a keyboard) |
-| Where it goes | Memory, until the picker closes. Not written to disk, not logged, not synced, not sent | The found values are kept in the App Group for 10 minutes for the keyboard, then deleted. The shared text and picture are not kept |
-| A picture of a window | One window, cropped to its content, read with Vision on the Mac, then released. Off unless the second switch is on | The screenshot the person shared, read with Live Text, not kept |
-| The model | Apple's on-device model only (`SystemLanguageModel`). Private Cloud Compute is never used [15] | Same |
-| What stays | A value the person actually used becomes a recent value for that blank, as a typed one does today (`FillInMemory`: five per blank, this device only, never synced) | Same |
+| Launch, onboarding | Nothing about reading other apps. The keyboard guide's Full Access sentence gains one clause (below) | none |
+| First fill-in with a blank of a known kind, direct download | The question card in the list's place: Not Now, Turn On | v2 01 |
+| Not Now | The card never returns. For the rest of that one fill-in the line reads "Suggestions are off" with a Settings… link | v2 01 |
+| Turn On, Accessibility already on | Read at once, the fill-in fills. The question is still asked, because that grant was explained as "does not read other apps" (W8) | v2 01 |
+| Turn On, Accessibility not on | A second card, one button: what macOS will say and why. Then macOS's prompt and System Settings. The fill-in is saved first and reopens with the next ⌘⇧V within 10 minutes | v2 02 |
+| First time the app in front shares no text, if the first switch is on | The picture question, asked once, app named; then its own "what macOS will ask" card; then macOS, the reopen, and "Getting ready to read pictures" | v2 03, 04 |
+| First fill-in with a blank of a known kind, App Store build | Its own question (a picture is its only route), only if SF0 proves the route works there. If not: no question, dates and copied text only | v2 05 |
+| Every read | The line: what was read, or why nothing was | v2 07 |
+| Permission denied, never granted, or revoked later | The line says what is missing, with a link to the right page of System Settings. No bar, no second card, nothing outside a fill-in that could use it | v2 07 |
+| Settings, any time | A switch and a sentence per source, per build; a status under a switch macOS is refusing | v2 09, 10 |
+| iPhone keyboard, something copied | The Look in Copied Text key. Tapping it is the yes, each time | v2 11 |
+| Fill a Cutling | Invoking it is the yes. One line under the title every time; storing values for the keyboard is a switch in the sheet | v2 12 |
+| The practice changes (a new source, a new purpose) | Asked again | none |
 
-The visible sign that something was read is the source line (Mac) and the mark on the key (iPhone), every time.
-App Review 2.5.14 asks for consent and a visible indication when user activity is recorded [6]; this is both.
-The App Privacy label does not change: nothing is collected.
+### The words
 
-### The words (all in `mocks/spec.json`, `strings`)
+All in `mocks/spec.json` (`strings`); the first version's are kept beside them as `stringsV1` only to draw the
+Before tiles. `mocks/check.mjs` counts the words and fails on a phrase the review found untrue.
 
-**First fill-in on the Mac with a blank Cutling could fill (picture 04):**
+**Direct download, the question** (title 7 words, body 35):
 
 > **Fill blanks from the app in front?**
-> Cutling can read the window you were in when you opened it, and offer the names, dates and numbers it finds. It is
-> read on this Mac. Nothing is kept or sent.
-> Password fields are never read.
+> When you open a fill-in, Cutling can read the window you were in and fill the names, dates and numbers it finds. It
+> is read **on this Mac**. What it reads isn't saved or sent.
+> Fields marked as passwords are never read. You can turn this off in Settings.
 > [Not Now] [Turn On]
 
-Not Now does not ask again; the switch stays in Settings. If Accessibility is not yet allowed, the picker's existing
-bar says "Suggestions need Accessibility access." with Grant…, as it does for Paste Directly today. Apple treats
-posting a keystroke and reading another app as different privileges behind one switch [3], which is why Cutling asks
-in its own words even when Accessibility is already on.
+**Direct download, before macOS's Accessibility prompt** (5 and 33):
 
-**First time an app shares no text (picture 04, last tile), only if the first switch is on:**
+> **Next, macOS will ask you**
+> It will say Cutling wants to control this computer. Cutling uses that only to read the window in front and to
+> paste. Turn Cutling on in the list. Your fill-in will be waiting.
+> [Continue]
 
-> **Read WhatsApp from a picture of its window?**
-> WhatsApp shares no text with other apps. Cutling can take a picture of the window you were in, read the words on
-> this Mac, and delete the picture at once. macOS will ask for Screen Recording.
-> [Not Now] [Allow…]
+**The picture question, direct download** (5 and 36; asked once, the app in front named):
 
-**Settings, Mac:**
+> **Read WhatsApp from a picture?**
+> WhatsApp shares no text with other apps. Cutling can take one picture of its window when you open a fill-in, read
+> it **on this Mac**, and list what it finds. The picture isn't saved or sent.
+> Apps on your Never Read list are never pictured. You can turn this off in Settings.
+> [Not Now] [Turn On]
+
+**App Store build, its one question** (7 and 36):
+
+> **Fill blanks from the window in front?**
+> When you open a fill-in, Cutling can take one picture of the window you were in, read it **on this Mac**, and list
+> the names, dates and numbers it finds. The picture isn't saved or sent.
+> Apps on your Never Read list are never pictured. You can turn this off in Settings.
+> [Not Now] [Turn On]
+
+**Both builds, before macOS's Screen Recording prompt** (5 and 39):
+
+> **Next, macOS will ask you**
+> It calls this Screen & System Audio Recording and warns about your whole screen. Cutling takes one picture, of the
+> window you were in, and no sound. macOS will ask to reopen Cutling, and may ask again each month.
+> [Continue]
+
+"Will ask to reopen" and "each month" are what the engineering review expects (W7); both are confirmed on a real Mac
+in SF0 (items 7 and 8) before the sentence ships, and the sentence loses a clause if either is not so.
+
+**The line under the text** (every state, v2 picture 07):
+
+| Line | Link | When |
+|---|---|---|
+| From Mail · Re: Where is my order? | | Text the app shared was read |
+| From a picture of WhatsApp | | A picture was read; values are listed |
+| Nothing to suggest from Notes | | Read; nothing of a wanted kind |
+| Passwords is never read | | Never Read list, or a password field had the cursor |
+| Suggestions are off | Settings… | Only in the fill-in where Not Now was pressed |
+| Needs Accessibility access | Open System Settings | Switch on; grant missing, denied or revoked |
+| Screen Recording is off for Cutling | Open System Settings | Picture switch on; grant missing or revoked; the app in front shares no text |
+| Reopen Cutling to finish turning this on | Reopen | Screen Recording turned on, Cutling not yet relaunched |
+| Getting ready to read pictures (about 2 minutes, once) | | Vision's first run (W17) |
+| Reading WhatsApp… | | A picture being read, or Chrome's first read |
+| (no line) | | Feature off, or no blank of a known kind |
+
+**Settings, direct download** (off until turned on; v2 picture 09):
 
 | Switch | Sentence under it | Default |
 |---|---|---|
-| Suggest from the App in Front | When you open the picker, Cutling reads the text of the window you were in and offers the names, dates, numbers and amounts it finds for your blanks. Everything is read on this Mac. Nothing is saved, and nothing leaves it. | Off until Turn On |
-| Read Windows That Share No Text | Takes a picture of that one window, reads the words, then deletes the picture. Needs Screen Recording. | Off |
-| Suggest from Copied Text | (none) | On |
-| Find Names with Apple Intelligence | Runs on this device. Without it, Cutling still finds emails, phone numbers, addresses, dates, order numbers and amounts. | On, shown only where the model is available |
-| Never Read (a list, Add App…) | Cutling never reads password fields, or any window of these apps. | Passwords, 1Password, Keychain Access |
+| Suggest from the App in Front | When you open a fill-in, Cutling reads the window you were in and fills the names, dates and numbers it finds. Read on this Mac; not saved or sent. | Off until Turn On |
+| Read Windows That Share No Text | Takes one picture of that window when you open a fill-in, reads it on this Mac and lists what it finds. The picture isn't saved. Needs Screen & System Audio Recording. | Off |
+| Suggest from Copied Text | Looks in the text you last copied when you open a fill-in. | Follows the History setting (W12) |
+| Find Names with Apple Intelligence | Apple's model on this Mac finds names in what was read. Nothing is sent to Apple, and nothing trains a model. | On, shown only where the model is available |
+| (under the group) | To read Chrome and apps built like Slack, Cutling turns on their accessibility support, which can slow them slightly until they quit. | |
+| Never Read (a list, Add App…) | Cutling never reads or pictures any window of these apps. Fields marked as passwords are never read. | Passwords, 1Password, Keychain Access, matched by bundle ID |
 
-**Settings, iPhone:** Suggest Dates (on); Suggest from Copied Text (off until the keyboard's key is tapped: "The
-keyboard looks at copied text only while a fill-in is open. Needs Full Access."); Suggest from What You Share (on:
-"Text or a screenshot you send to Fill a Cutling is read on this iPhone and offered in the keyboard for 10 minutes,
-then forgotten."); Find Names with Apple Intelligence.
+A switch that is on while macOS refuses it stays on and says so under itself: "Accessibility is off for Cutling in
+System Settings. Open System Settings", and for the grant that shows on and does not work (one bundle ID, two
+signatures): "On there and still not working? Remove Cutling from the list with the minus button, then add it again."
 
-### Permissions
+**Settings, App Store build:** one switch in place of the first two, Suggest from a Picture of the Window in Front:
+"Takes one picture of the window in front when you open a fill-in, reads it on this Mac and lists what it finds. The
+picture isn't saved or sent. Needs Screen & System Audio Recording." Its Never Read sentence: "Cutling never
+pictures any window of these apps."
 
-| Permission | Asked when | Without it |
+**Settings, iPhone** (v2 picture 10):
+
+| Switch | Sentence under it | Default |
 |---|---|---|
-| None | Dates from the clock; copied text on the Mac (Cutling's History already holds it) | n/a |
-| Accessibility (Mac) | Turn On, if not already allowed for Paste Directly | Dates and copied text only |
-| Screen Recording (Mac) | Allow… on the second question | Apps that share no text give no suggestion; the quiet line says so |
-| Full Access (iPhone keyboard) | Already asked for Paste and Add from Clipboard | Dates, and values from Fill a Cutling (the App Group is readable without Full Access [29]) |
-| Contacts, Calendar, Location | Not in this design | The research's "My details", "Saved person", calendar and places are later cards, each with its own ask |
+| Suggest Dates | (none) | On |
+| Look in Copied Text Automatically | When a fill-in opens, the keyboard looks in the text you last copied, from any app, for a value that fits. Off: it looks only when you tap Look in Copied Text. Needs Full Access. | Off; absent unless SF0 item 11 shows no paste notice |
+| Offer Shared Values in the Keyboard | After Fill a Cutling, the values it found are offered in the keyboard for 10 minutes. Cutling stores those values on this iPhone, not the text or picture you shared. | Off until turned on in the sheet |
+| Find Names with Apple Intelligence | Apple's model on this iPhone finds names in what you share. Nothing is sent to Apple, and nothing trains a model. | On where available |
+
+**iPhone keyboard:** Look in Copied Text; after a tap that finds nothing, Nothing to Use in Copied Text.
+
+**Fill a Cutling:** under the title, "Read on this iPhone. Cutling doesn't keep a copy of what you share." The
+switch: Offer These in the Keyboard, "For 10 minutes. Cutling stores these values on this iPhone, not the text or
+picture you shared." After a screenshot: "Your screenshot stays in Photos until you delete it."
+
+**Strings already shipped that must change** (in 76 languages, SF10):
+
+| Where | Today | Becomes |
+|---|---|---|
+| Mac Settings footer under Paste Directly, direct download only (W8) | "…only to send the ⌘V keystroke… It does not read other apps' UI." | "Cutling uses Accessibility to paste into the app you were using and, if you turn on Suggest from the App in Front, to read that window's text when you open a fill-in." The App Store build keeps today's sentence, which stays true there |
+| Welcome window's Accessibility row, direct download only (W8) | "Lets Cutling paste a cutling straight into…" | The same sentence with ", and read the window in front for fill-ins if you turn that on." |
+| iPhone keyboard guide, Full Access (W15) | "…lets the keyboard copy images to your clipboard" | adds "and, if you ask it to, look in text you copied for a name or number while you fill a cutling." |
+
+### Why these words
+
+| Finding | From | What the words do |
+|---|---|---|
+| A title up to 7 words, a body up to about 35, one line for the exception; the benefit first, then what is read and when, then where it goes | Consent research | Every card is counted by `check.mjs`: 7/35, 5/33, 5/36, 7/36, 5/39 |
+| The fact that must sit where the eye lands is "on this Mac" | Consent research; the teacher: "say this on the screen, in big letters" | Bold in each body; the card's type is 13 pt, one size up from the first version |
+| "Nothing is kept or sent" is false three ways | W1, R4; the support agent: "a claim I'd need proven" | "What it reads isn't saved or sent", made true by rule 9: suggested values are not remembered, and the keyboard's saved session holds only accepted values |
+| "Password fields are never read" overclaims; a picture cannot tell at all | W4; consent research | "Fields marked as passwords" for the text route; the Never Read list for pictures |
+| "When you opened it" meant every picker open | W2 | "When you open a fill-in", and the build reads then, not at the shortcut |
+| "Delete the picture at once" cannot be proved; memory cannot be wiped on demand | W1 | "The picture isn't saved or sent" |
+| "Allow" before Apple's prompt is Apple's word | Consent research; HIG | Turn On for Cutling's own choice; Continue, alone, on the card that leads into the prompt |
+| macOS says "control this computer", and "record the screen and system audio", then asks to reopen, and may ask again monthly | W7, W9; all three testers would stop there | Said first, in Cutling's words, on the card before each prompt |
+| The system prompt closes the picker and the reply is lost | W11, R6 | The fill-in is saved before the prompt and reopens within 10 minutes; "Your fill-in will be waiting" |
+| People who refuse need to know they can change their mind | Consent research | "You can turn this off in Settings" on the card; "Suggestions are off · Settings…" after Not Now |
+| "Then forgotten" promises a deletion iOS will not let the keyboard perform | W5; two testers asked where the values sit | "For 10 minutes. Cutling stores these values on this iPhone", and only if the person switches it on |
+| "The picture is not kept": the screenshot stays in Photos | W16; the support agent | "Your screenshot stays in Photos until you delete it." |
+| Nobody would press a key that turns a setting on | All three testers | The key looks once; no setting changes |
+| "Apple Intelligence: does it send my names away?" | The teacher, the shop owner | "Nothing is sent to Apple, and nothing trains a model." |
+| The switch drawn on while the caption said off | The teacher | Settings is drawn off, as it is before a yes |
+
+### What each build may say
+
+From the engineering review's table, as the redesign applies it. A sentence appears only in a build where it holds.
+
+| Promise | Direct download | App Store Mac | iPhone |
+|---|---|---|---|
+| Read only when a fill-in opens | Yes | Yes | On a tap, or on sharing |
+| Read on this device | Yes | Yes | Yes |
+| What it reads isn't saved or sent | Yes, with rule 9 | Yes | "doesn't keep a copy of what you share"; values for the keyboard only by the switch |
+| Fields marked as passwords are never read | Yes (text route) | Not said | Not needed: iOS swaps the keyboard |
+| Only the conversation, not the chat list | Yes on the text route; not said for pictures | Not said. Listed, never filled | n/a |
+| A visible sign every time | The line | The line, and macOS's own capture indicator if SF0 item 6 finds one | The mark on the key or chip |
+
+The App Privacy label does not change: nothing is collected. App Store screenshots and the description must not
+show the direct download's Mail reading (2.3.1); the Review Notes carry a demo cutling and the statement that no
+picture or text is stored or sent (2.5.14).
+
+### How the words are tested
+
+Not by how many say yes: an explanation raises the yes rate even when it is not understood. After a tester sees a
+card, ask three things: what will Cutling read, when, and where does it go. The words pass when the tester answers
+"the window I was in, when I open a fill-in, it stays on my Mac" unprompted, and can find the switch again after
+Not Now. Card SF12.
+
+### Permissions, in the order they are asked
+
+Nothing is asked at launch, in onboarding, or in a fill-in whose blanks are all Nothing or choices. The engineering
+review's section 4 has the calls behind each step.
+
+| Build | Step | Asked when | Without it |
+|---|---|---|---|
+| Direct download | Cutling's question | First fill-in with a blank of a known kind | Dates and copied text only |
+| Direct download | Accessibility (macOS) | After Turn On, if not already on; announced by the second card | The line says so; dates and copied text still work |
+| Direct download | Cutling's picture question, then Screen & System Audio Recording (macOS) | First time the app in front shares no text, first switch on | Such apps give "Nothing to suggest" |
+| App Store Mac | Cutling's question, then Screen & System Audio Recording | First fill-in with a blank of a known kind, only if SF0 item 1 says yes | Dates and copied text only |
+| iPhone | Full Access | Already asked by the keyboard guide for Paste; its sentence gains one clause | Dates and shared values still work |
+| iPhone | Nothing else | Look in Copied Text and Fill a Cutling are each the person's own act | n/a |
+| Any | Contacts, Calendar, Location | Not in this design; no usage string or entitlement is added | n/a |
 
 ## Where each value comes from, per OS version, with its fallback
 
@@ -199,12 +333,14 @@ settles each before anything is built on it.
 |---|---|---|---|---|
 | Accessibility text of the front window: Mail To, Cc, Subject and body by identifier [9, 59]; Safari page [56]; Notes [62]; TextEdit; Chrome and Electron after `AXManualAccessibility` (about 2 to 3 s the first time [57, 58]) | **Direct build only, with the sandbox off.** Apple does not support these APIs in a sandbox [1, 2] | Yes | Yes | The picture route, if its switch is on |
 | The selection, when text is selected: `AXSelectedText`, Safari text markers [64] | Direct | Yes | Yes | The whole window's text |
-| A picture of the front window: `SCScreenshotManager.captureImage` (macOS 14) then Vision | Both builds; **in the sandboxed App Store build this is UNSURE** [README 13.4] | `RecognizeTextRequest` (0.8 s warm) | `RecognizeDocumentsRequest`, which also returns detected data [65, 78] | No suggestion; quiet line |
-| Copied text | Both | Yes (`PasteboardMonitor` already has it) | Yes | n/a |
+| A picture of the front window: `SCScreenshotManager.captureImage` (macOS 14) then Vision. **Values from a picture are listed, never filled** | Both builds; **in the sandboxed App Store build this is UNSURE** [README 13.4]. The whole window is in the picture; the direct download crops to the content pane when Accessibility can find it | `RecognizeTextRequest` (0.8 s warm) | `RecognizeDocumentsRequest`, which also returns detected data [65, 78] | No suggestion; quiet line |
+| Copied text, read when a fill-in opens | Both | Yes. Its switch follows the History setting: with History off this is a new pasteboard read, and whether macOS then shows a paste alert is UNSURE (SF0 item 10) | Yes | n/a |
 | The clock | Both | Yes | Yes | n/a |
 
-Vision's first run takes 87 to 108 seconds [65, 67]. It runs once, in the background, when the second switch is
-turned on, never when the picker opens. A simulated ⌘C to read the selection in the sandboxed build is left out:
+Vision's first run takes 87 to 108 seconds [65, 67]. It runs once, in the background, after the person has said yes
+and macOS has reopened Cutling; the line under the text says "Getting ready to read pictures" until it is done.
+Nothing is read when the picker opens: at the shortcut Cutling notes only which window was in front, and reads it
+when a fill-in opens on a cutling with a blank of a known kind. A simulated ⌘C to read the selection in the sandboxed build is left out:
 it beeps in apps with nothing selected, lands in Cutling's own History, and has drawn a 2.4.5 rejection [3].
 
 ### Reading the text (iPhone)
@@ -212,8 +348,8 @@ it beeps in apps with nothing selected, lands in Cutling's own History, and has 
 | Route | iOS 17 | iOS 18 | iOS 26+ |
 |---|---|---|---|
 | Keyboard: the clock | Yes | Yes | Yes |
-| Keyboard: copied text, with Full Access | `UIPasteboard`, read when a fill-in opens. Whether iOS shows its paste notice for that read is UNSURE (SF0); if it does, the read moves behind a key | same | same |
-| Keyboard: values shared in the last 10 minutes | App Group file | same | same |
+| Keyboard: copied text, with Full Access | When a fill-in opens, only `hasStrings` and `detectPatterns(for:)`, which do not expose the text, decide whether to show the Look in Copied Text key. The text is read on the tap. Reading it as the fill-in opens is a Settings switch, off, offered only if SF0 item 11 shows no paste notice | same | same |
+| Keyboard: values shared in the last 10 minutes | An App Group file holding the values and its own expiry time, written only if the person turned on Offer These in the Keyboard | same | same |
 | Fill a Cutling: shared text, a web page's text [82] | Yes | Yes | Yes |
 | Fill a Cutling: a picture | `VNRecognizeTextRequest` | `RecognizeTextRequest` | `RecognizeDocumentsRequest` [78, 81] |
 
@@ -232,107 +368,144 @@ message being answered wins over older quoted ones.
 
 ## For the owner's yes or no
 
-1. **A, B or C** (picture 16). The cards below assume A.
-2. **The Direct build drops the sandbox** so it can read other apps with Accessibility. It is notarised, not
-   reviewed. The App Store build stays sandboxed and gets dates, copied text and, if card SF0 proves it, the picture
-   route. Without this yes, the Mac has only the picture route in both builds.
+Settled: A, and both Mac routes. Still open:
+
+1. **A value taken from a suggestion is not remembered as a recent value** (this page's rule 9; the first version
+   proposed the opposite). It is what makes "isn't saved" true, and a customer's name is of no use as a recent value.
+2. **The direct download drops the sandbox** so it can read other apps with Accessibility. Settings stored in the
+   sandbox container move, so that release needs a one-time migration (R2, R3, card SF11).
 3. **"Add to Cutling" in the share sheet's action list becomes "Fill a Cutling".** The share-sheet icon still saves.
 4. **Return pastes when no blank is empty** (today Return always goes to the next blank first).
-5. **A suggested value that was used is remembered as a recent value**, as typed ones are today. The other choice is
-   to remember only typed values.
-6. **Screen Recording.** The picture route is the only way into apps with no readable text, and the only route in the
-   App Store build. It is a second switch, off by default. It can be left out of the first release.
+5. **Two cards before a macOS prompt** (the question, then what macOS will say). One more click, once, for people
+   who would otherwise stop at the prompt.
+6. **On the iPhone, copied text is looked at on a tap** (Look in Copied Text), not as the fill-in opens.
+7. **The App Store build's question depends on SF0.** If a sandboxed build cannot take the picture, that build ships
+   dates and copied text only, and the website says which build does what.
 
 ## How it maps to the code
 
-Read this session; nothing was compiled.
+Read this session, with the engineering review's file reads; nothing was compiled.
 
 - **Kind.** `Placeholders.Field` gains `kind: FillInValueKind?`. It is stored in the token in Raycast's attribute
   form, which the parser already reads and which ignores attributes it does not know (`attributes()` in
   `Placeholders.swift`): `{⁠argument name="Order number" suggest="order"}`. A build from before this change reads that
-  token as a plain blank named Order number, so a cutling synced to an older device still works. A blank with no
-  attribute is Automatic: the kind is inferred from the label.
-- **Finder.** A new Foundation-only group beside `Placeholders.swift` (shared by app, keyboard, extensions, Mac):
-  text in, `[FillInCandidate(kind, value, quote, rank)]` out, plus the fill rule. The corpus in
-  `docs/research/smart-fill-ins/code/corpus/` and its `truth.txt` are its first tests.
-- **Mac.** `PickerPanel.swift:148` records the front app before the panel takes focus; the reader starts there.
-  `MacPickerModel` holds the suggestions; `MacPickerFillInBody` gains the source line and the suggestion rows;
-  `fillAdvance` gains rule 6. `PasteboardMonitor` supplies copied text.
+  token as a plain blank named Order number. A blank with no attribute is Automatic.
+- **Finder.** A new Foundation-only group beside `Placeholders.swift`: text in,
+  `[FillInCandidate(kind, value, quote, rank, route)]` out, plus the fill rule, which refuses candidates whose route
+  is a picture. The corpus in `docs/research/smart-fill-ins/code/corpus/` is its first test.
+- **Mac, when it reads.** `PickerPanel.swift:148` records the front app before the panel takes focus; record the
+  focused window beside it and read nothing. The read starts in the model when a fill-in opens on a cutling with a
+  blank of a known kind (W2). No ScreenCaptureKit or `CGWindowListCreateImage` call exists on any path before the
+  picture question was answered yes: any of them makes macOS prompt with no word from Cutling.
+- **Mac, across prompts.** `PickerPanel`'s click-outside monitor (line 223) closes the panel when a system dialog is
+  clicked. Before Continue leads to a prompt, save the fill-in (cutling, blank, typed and accepted values, the
+  remembered target app) and restore it on the next open within 10 minutes (W11).
+- **Mac, what is pasted.** A paste that carries a suggested value is written `.currentHostOnly` and marked
+  `org.nspasteboard.TransientType`, so it does not travel by Universal Clipboard or land in clipboard managers
+  (W6); `PasteboardMonitor` already skips that type.
+- **Per build.** The reader, its cards and its strings are compiled out of the App Store target (a `DIRECT_BUILD`
+  condition), so a binary review finds no call that reads another app's interface (W8, 2.4.5).
 - **Keyboard.** `FillInKeys.values` takes suggestions in front of `FillInMemory.recent`; a `Value` gains a source.
-  `FillSession` is unchanged in shape (values are already a dictionary).
+  `FillSession.values` holds only accepted values, never unaccepted suggestions (W1).
 - **Share sheet.** `CutlingAction/ActionViewController.swift` hosts a new view instead of `ShareView`; its
-  `CFBundleDisplayName` changes in 76 `InfoPlist.strings`.
-- **App.** `FillInForm` (iOS branch) puts suggestions in front of `FillInMemory.choices`.
-- **Strings.** 72 in `spec.json`, 19 already in the app, 53 new (`mocks/check.mjs` lists them).
+  `CFBundleDisplayName` changes in 76 `InfoPlist.strings`. Both extensions gain a `PrivacyInfo.xcprivacy`; the App
+  Group defaults reason `1C8F.1` is added where missing.
+- **Strings.** 102 in `spec.json`, 20 already in the app, 82 new (`mocks/check.mjs` lists them).
 
 ## Files
 
-- `mocks/spec.json`: every size, colour, string, rule, timing and seed value the pictures draw. The Mac picker's
-  own tokens and colours are read from `../mac-picker/mocks/spec.json` at build time, never copied.
+- `mocks/spec.json`: every size, colour, string, rule, timing and seed value the pictures draw. `strings` is
+  version 2; `stringsV1` holds the first version's words for the Before tiles only. The Mac picker's own tokens and
+  colours are read from `../mac-picker/mocks/spec.json` at build time, never copied.
 - `mocks/product.css`, `product.js`: Cutling's own surfaces, drawn only from those two files.
-- `mocks/scene.css`, `scene.js`: scenery (other apps, the phone, the dashed notes). Not the design, not checked.
-- `mocks/flows.js`: the 16 pictures. `build.mjs` renders them, `sheet.mjs` writes the owner's folder.
-- `mocks/check.mjs` output on this tree (its 53 lines naming each new string are left out here):
+- `mocks/scene.css`, `scene.js`: scenery (other apps, the phone, macOS's own prompts as labelled placeholders, the
+  dashed notes). Not the design, not checked.
+- `mocks/flows.js`: the 16 first-version pictures. `mocks/flows2.js`: the 12 before and after pictures.
+  `build.mjs` renders them, `sheet.mjs` writes the owner's folders.
+- `mocks/check.mjs` output on this tree (its 82 lines naming each new string are left out here):
 
   ```
-  strings: 72 in spec.json, 19 already in the app's en.lproj, 53 new
-    in spec.json and not drawn (kept for the build): reading, srcSender, srcSelection, srcCopied, srcShared, srcScreenshot
+    offerTitle 7 words, offerBody 35 words
+    axNextTitle 5 words, axNextBody 33 words
+    pictureTitle 5 words, pictureBody 36 words
+    srNextTitle 5 words, srNextBody 39 words
+    storeTitle 7 words, storeBody 36 words
+  strings: 102 in spec.json, 20 already in the app's en.lproj, 82 new
+    in spec.json and not drawn (kept for the build): srcSender, srcSelection, srcCopied, srcShared, srcScreenshot, accessFooterDirect, welcomeAccessAdd, fullAccessAdd
     section headers and footnotes in the iPhone sheets are the system's own Form styles (3.30:1 here); not Cutling's to set
   contrast: lowest new text ratio 4.70:1 (floor 4.5:1)
     the keyboard's own green on a key is 2.37:1 today (Type with Your Keyboard, the tick, and so the new mark); frozen look, reported, not failed
-  pictures: 16; variables used 154, defined 298
+  pictures: 28; variables used 155, defined 299
   OK: every size, colour, variable and string Cutling's own surfaces draw is in spec.json or the Mac picker's spec.json
   ```
 
-- References with a comparing line each: `~/Shared/inspo/cutling-smart-fill-ins/notes.md` (8 rows, all on disk).
+  It also fails if any string says "Nothing is kept", "Nothing is saved", "then forgotten", "at once", "Password
+  fields are never" or "Allow".
+- References with a comparing line each: `~/Shared/inspo/cutling-smart-fill-ins/notes.md` (8 rows, all on disk); the
+  consent research's own shots are in `docs/research/fill-in-consent/shots/`.
 
 ## Not done, not verified
 
 - Nothing is built. No Swift was compiled or run for this page.
-- **The iPhone keyboard in the pictures is drawn from the code** (`FillInPanel.swift`, `KeyStyle`) and from one real
-  capture of the grid (`fastlane/compose/creative/assets/screens/phone/chat.png`), not from a capture of the fill-in
-  panel: no simulator was touched. Its "Today" tiles are therefore drawings of today, not screenshots. The builder's
-  first proof shot is the real panel beside this mock.
-- The iPhone sheets are drawn as plain grouped forms; the real ones are SwiftUI `Form` and `List` and will take the
-  system's metrics. iPad, landscape, dark iPhone, right-to-left and long translations are stated in the cards and not
-  drawn.
+- **The words were not tested on people.** The three user tests reacted to the first version's pictures; nobody has
+  yet read the v2 cards. Card SF12 does that before the strings are translated.
+- **macOS's own prompts are drawn as labelled placeholders,** not as Apple draws them: no capture of them was taken,
+  and their wording is Apple's. What they say (control this computer; record the screen and system audio; quit and
+  reopen; a monthly ask) is from the engineering review and is confirmed in SF0.
+- **The iPhone keyboard is drawn from the code** (`FillInPanel.swift`, `KeyStyle`) and one real capture of the grid,
+  not from a capture of the fill-in panel: no simulator was touched. The builder's first proof shot is the real panel
+  beside the mock.
+- The iPhone sheets are drawn as plain grouped forms; the real ones are SwiftUI `Form` and `List`. iPad, landscape,
+  dark iPhone, right-to-left and long translations are stated in the cards and not drawn.
 - The Mac Settings window is drawn as a plain grouped form; its look belongs to card ASG272.
-- Whether WhatsApp, Messages, Slack and Telegram expose an open conversation and its title to Accessibility is
-  UNSURE [60, 61]. Picture 02 holds either way: text if it is shared, a picture if not.
-- A sandboxed build capturing another app's window is UNSURE [README 13.4]. The App Store Mac build's reach depends
-  on it.
-- The model inside an iPhone extension is UNSURE; so is a keyboard reading the clipboard without the paste notice.
-- The contrast of the keyboard's green on a white key is 2.37:1 today. The new mark inherits it; changing it would
-  change the frozen keyboard, so it is reported, not changed.
-- B and C are one tile each.
+- Whether WhatsApp, Messages, Slack and Telegram expose an open conversation to Accessibility is UNSURE [60, 61].
+  If they do, the direct download fills from them (first-version picture 02); if not, it lists from a picture
+  (v2 picture 06).
+- A sandboxed build capturing another app's window is UNSURE (R1). The App Store build's question exists only if it
+  can.
+- The App Store build then lists from a picture only, and names need the model: it is the weaker of the two builds
+  by design, and the website and store text must say so.
+- The contrast of the keyboard's green on a white key is 2.37:1 today. The new mark and key inherit it; changing it
+  would change the frozen keyboard, so it is reported, not changed.
+- B and C (first-version picture 16) are one tile each; the owner picked A.
 
 ## Cards
 
 Each card is small enough for one tester and one builder. Mocks are the pictures in
-`~/Downloads/Claude/cutling-smart-fill-ins/` (rendered from `mocks/flows.js`, ids in brackets). A card that changes a
-screen is proved by the builder's screenshots set beside its mock, with a table of the mock's values (size, type,
-spacing, radius, colour, surface, from `spec.json`) against the built screen's measured values. Mac cards shoot
-light and dark; iPhone cards shoot iPhone and iPad. Cutling has no Android app, so Android is n/a on every card.
+`~/Downloads/Claude/cutling-smart-fill-ins/` and its `v2/` folder (rendered from `mocks/flows.js` and `flows2.js`,
+ids in brackets). A card that changes a screen is proved by the builder's screenshots set beside its mock, with a
+table of the mock's values (size, type, spacing, radius, colour, surface, from `spec.json`) against the built
+screen's measured values. Mac cards shoot light and dark; iPhone cards shoot iPhone and iPad. Cutling has no Android
+app, so Android is n/a on every card. Where a card and the engineering review differ, the review's file-level detail
+wins and this page is corrected.
 
-### SF0 · Settle the five unknowns on real builds
+### SF0 · Settle the twelve unknowns on real builds
 
 Before any screen. Each is one probe with a saved output in `docs/research/smart-fill-ins/code/`.
 
-- **Contexts:** Direct build with the sandbox off; App Store build sandboxed and signed; macOS 15 and 27; iPhone on
-  iOS 17 and 27; keyboard with and without Full Access. Plan, role, country, data: n/a, probes read test windows only.
+- **Contexts:** direct download with the sandbox off; App Store build sandboxed and signed through TestFlight; macOS
+  15, 26 and 27; iPhone on iOS 17 and 27; keyboard with and without Full Access. Plan, role, country, data: n/a,
+  probes read test windows only.
 - **Neighbours:** n/a: nothing is written; test windows hold the research corpus, never a real conversation.
-- **Done when:**
-  1. A table says, for a sandboxed signed Cutling with Screen Recording granted, whether `SCScreenshotManager`
-     returns another app's window (yes or no, with the error).
-  2. A table says, for WhatsApp, Messages, Slack and Telegram on macOS 27, whether Accessibility returns the open
-     conversation's title and its last incoming message (test accounts or a conversation with oneself).
-  3. On an iPhone, the keyboard with Full Access reads `UIPasteboard.general.string` when a fill-in opens, and the
-     result says whether iOS showed a paste notice.
-  4. On an iPhone with Apple Intelligence, the action extension runs one `LanguageModelSession` request, and the
-     result says whether it answered and how long it took.
-  5. `NSDataDetector` and the order and amount rules run on the three corpus messages on iOS 17 and macOS 15, with
-     the same results as the research's macOS 27 run or the differences listed.
-- **Verify:** the five outputs exist and README's UNSURE marks are replaced by what was found.
+- **Done when** a table answers each, with the error text where the answer is no:
+  1. Sandboxed, signed, Screen Recording granted: does `SCScreenshotManager` return another app's window?
+  2. WhatsApp, Messages, Slack and Telegram on macOS 27: does Accessibility return the open conversation's title and
+     its last incoming message (test accounts)?
+  3. iPhone keyboard with Full Access: does reading `UIPasteboard.general.string` show a paste notice? (Today's
+     Paste key already does this read.)
+  4. Does the action extension answer one `LanguageModelSession` request, and how fast?
+  5. `NSDataDetector` and the order and amount rules on the three corpus messages on iOS 17 and macOS 15: the same as
+     the macOS 27 run, or the differences listed.
+  6. Does a one-shot capture show macOS's capture indicator, and for how long, on 15, 26, 27?
+  7. After a Screen Recording grant, does capture work without relaunching, on 15 and 27?
+  8. The re-approval alert's real cadence on 15, 26, 27, and what `captureImage` does while it is up.
+  9. Do Accessibility grants survive the update that turns the sandbox off, and is the old container's preferences
+     file still readable?
+  10. With History off, does a Mac pasteboard read show a paste alert on 26 and 27?
+  11. Does the iOS keyboard's `detectPatterns(for:)` stay silent where `.string` notifies?
+  12. `SCContentSharingPicker`: does it capture another app's window with no standing grant and no monthly alert?
+- **Verify:** the twelve outputs exist; README's UNSURE marks, the sentence `srNextBody` and the strings listed in
+  `spec.json` `strings.dependsOnSF0` are corrected to what was found.
 
 ### SF1 · The finder: text in, typed candidates out
 
@@ -347,8 +520,9 @@ Before any screen. Each is one probe with a saved output in `docs/research/smart
   2. "next Friday" with a document date of Sunday 29 November 2026 gives 4 December 2026; "Rp 1.500.000" gives an
      amount; "A-20481" gives an order number and no phone.
   3. A value equal to any saved cutling's text is not returned.
-  4. `fill(blanks, candidates)` fills a blank only when exactly one candidate of its kind exists and exactly one empty
-     blank wants it; "Sari" and "Sari Wulandari" from one source count as one; two order numbers fill nothing.
+  4. `fill(blanks, candidates)` fills a blank only when exactly one candidate of its kind exists, exactly one empty
+     blank wants it, and the candidate's route is not a picture; "Sari" and "Sari Wulandari" from one source count as
+     one; two order numbers fill nothing; one order number from a picture fills nothing.
   5. Recipient strings from the research's ten samples give the names its rule baseline gave [22].
   6. On an OS below 26 the same tests pass with the older detectors.
 - **Verify:** a `Tests/FillInFinder/run.sh` beside `Tests/Placeholders/run.sh`.
@@ -379,20 +553,26 @@ Before any screen. Each is one probe with a saved output in `docs/research/smart
      number.
 - **Proof:** iPhone and iPad screenshots beside picture 15, and the values table.
 
-### SF3 · Mac picker: the fill-in with suggestions
+### SF3 · Mac picker: the fill-in with suggestions and its line
 
-No permission: this card ships with the clock's dates and copied text only, and shows every state.
+No permission: this card ships with the clock's dates and copied text only, and shows every state from seeds.
 
-- **Mock:** pictures 01, 03, 05, 07 (`mac-1-mail`, `mac-3-date`, `mac-5-nothing-found`, `mac-7-dark`).
+- **Mock:** pictures 01, 03, 05, 07 (`mac-1-mail`, `mac-3-date`, `mac-5-nothing-found`, `mac-7-dark`); v2 pictures
+  07, 08 (`v2-07-mac-line-states`, `v2-08-mac-late-name`).
 - **Contexts:** opened by the shortcut and from the menu bar icon (Copy in place of Paste); Paste Directly on and
-  off; light, dark, Reduce Transparency, Increase Contrast; 76 languages and right-to-left (the source line and the
-  rows mirror; a quoted sentence keeps its own direction); a cutling with 1, 2 and 6 blanks; a blank with 0, 1, 2 and
-  12 suggestions (the list scrolls, the selected row stays in view); a suggestion of 200 characters (one line,
-  cut with an ellipsis); a choice blank (unchanged); the feature off (no source line: pixel-equal to today);
-  snapshot and promo modes (a new `-SNAPSHOT_SUGGEST` seed; no reading in a promo take).
-- **Neighbours:** `FillInMemory.remember` still runs on finish and now also stores suggested values that were used
-  (owner's point 5). Every route to finish (Return, ⌘Return, a click on the button, a click on a row) applies the
-  same rule. Cancel leaves no trace: nothing is remembered. Two presses of Return in quick succession paste once.
+  off; light, dark, Reduce Transparency, Increase Contrast; 76 languages and right-to-left (the line and the rows
+  mirror, the link stays at the trailing end; a quoted sentence keeps its own direction); a cutling with 1, 2 and 6
+  blanks; a blank with 0, 1, 2 and 12 suggestions (the list scrolls, the selected row stays in view); a suggestion
+  of 200 characters (one line, cut with an ellipsis); a line too long for 380 pt (the text is cut, the link is never
+  cut); a choice blank (unchanged); the feature off (no line: pixel-equal to today); History off (the copied-text
+  switch off with it, W12); snapshot and promo modes (a `-SNAPSHOT_SUGGEST` seed and a `-SNAPSHOT_LINE <state>` seed;
+  no reading in a promo take).
+- **Neighbours:** `FillInMemory.remember` runs on finish and skips every value that came from a suggestion (rule 9);
+  a suggestion the person then edited counts as typed. Every route to finish (Return, ⌘Return, a click on the
+  button, a click on a row) applies the same rule. Cancel leaves no trace. Two presses of Return in quick succession
+  paste once. A paste that carries a suggested value is written host-only and transient (W6); a test reads the
+  pasteboard's types after such a paste. The `captureClipboardHistory` default mismatch (Settings shows on,
+  `UserDefaults` reads off) is fixed first, with a test, because this card's switch follows it.
 - **Text field:** the picker's field, hardware keyboard only; nothing moves. iPhone and Android: n/a.
 - **Done when:**
   1. A Date blank lists Today, Tomorrow and In a Week as suggestion rows, each showing the date it will type in the
@@ -400,181 +580,289 @@ No permission: this card ships with the clock's dates and copied text only, and 
   2. With every blank filled at open, the button reads Paste (or Copy), Return finishes, and the foot shows the Tab
      hint; with one blank empty, Return moves to it and the button reads Next.
   3. A filled value is in the field, selected; typing a character replaces it; Tab and Shift-Tab move through blanks.
-  4. The source line is 26 pt high in every state and the list's top does not move between "From…", "Nothing to
-     suggest from…" and "… is never read".
-  5. A suggestion row is 44 pt with value and source; the selected row is green with the Return key cap; ↑ and ↓ move
+  4. The line is 26 pt high in each of its ten worded states and the list's top does not move between them.
+  5. A line with a link draws the link at the trailing end in the accent text colour; a click, or Return while the
+     line has keyboard focus, does what the link says.
+  6. A suggestion row is 44 pt with value and source; the selected row is green with the Return key cap; ↑ and ↓ move
      through suggestions and recent values as one list.
-  6. With the feature off, the fill-in matches today's capture pixel for pixel.
-  7. VoiceOver reads a suggestion row as value, then source; a filled blank is announced with its value.
-- **Proof:** Mac shots light and dark beside the four pictures, and the values table (`spec.json` `tokens.sug`,
-  `cap`, `sel`, `hint`).
+  7. A value delivered after the fill-in opened appears as a row within 180 ms, is not selected, and the field's text
+     and selection are unchanged, whether or not the person has typed.
+  8. With the feature off, the fill-in matches today's capture pixel for pixel.
+  9. After a paste with a suggested value, that value is not in `FillInMemory.recent` for its blank.
+  10. VoiceOver reads the line when it changes, reads a suggestion row as value then source, and reads the link as a
+      button.
+- **Proof:** Mac shots light and dark beside the pictures, and the values table (`spec.json` `tokens.sug`, `cap`,
+  `sel`, `hint`).
 
-### SF4 · Mac: read the window in front (Direct build)
+### SF4 · Mac, direct download: the question, the hand-off, and reading the window
 
-Needs the owner's yes on point 2 and SF0's table.
+Needs SF11 (the sandbox) and SF0 items 2 and 9.
 
-- **Mock:** pictures 01, 02, 04, 14 (`mac-1-mail`, `mac-2-whatsapp`, `mac-4-first-time`, `settings`).
-- **Contexts:** the Direct build only; in the App Store build the switch, the question and the bar are absent, not
-  disabled. Accessibility already allowed, never asked, or denied. Front app: Mail compose, Mail viewer, Safari,
-  Chrome (first read after `AXManualAccessibility` may take 3 s: the fill-in shows what it has and adds rows as they
-  come), Notes, an Electron app, an app on the Never Read list, Cutling itself, no app (the desktop). A window of
-  30,000 elements (stops at 3,000 elements or 300 ms). A password field focused. Two displays, a full-screen app, the
-  picker opened twice in a row. The person turns the switch off while the picker is open (nothing more is read; rows
-  already shown stay until it closes).
-- **Neighbours:** the setting lives in the App Group like the picker's others. Not Now writes "asked" once and the
-  question never returns; turning the switch on in Settings later needs no second question. What was read is held by
-  the picker and released when it closes, on every way out (paste, copy, Cancel, Esc, a click outside, the shortcut
-  again). Nothing is written to disk or to the log; a test greps the unified log of a run for the corpus's order
-  number. `setNever` list: adding an app takes effect on the next open.
+- **Mock:** v2 pictures 01, 02, 09 (`v2-01-mac-first-question`, `v2-02-mac-accessibility-handoff`,
+  `v2-09-settings-mac`); pictures 01, 02 (`mac-1-mail`, `mac-2-whatsapp`) for what a read looks like.
+- **Contexts:** the direct download only: in the App Store build the reader, the cards, the switch and their strings
+  are compiled out, not disabled. Accessibility already allowed for Paste Directly, never asked, denied at the
+  prompt, granted then revoked while running, and the stale grant (shows on, `AXIsProcessTrusted` false). Front app:
+  Mail compose, Mail viewer, Safari, Chrome (first read after `AXManualAccessibility` may take 3 s: the line reads
+  "Reading Chrome…" and rows arrive late, as rows), Notes, an Electron app, an app on the Never Read list, Cutling
+  itself, no app. A window of 30,000 elements (stops at 3,000 elements or 300 ms). A password field focused. Two
+  displays, a full-screen app, the picker opened twice in a row. The switch turned off while the picker is open. A
+  cutling with no blank of a known kind (nothing is read and no question is shown). The person quits Cutling between
+  Continue and the grant (the saved fill-in still restores within 10 minutes; after that it is deleted).
+- **Neighbours:** the setting and the "asked" flag live in the App Group like the picker's others. Not Now writes
+  "asked" once and the card never returns; turning the switch on in Settings later shows the "what macOS will ask"
+  card only if the grant is missing. The saved fill-in is one record: written before Continue leads to a prompt,
+  restored by the next open, deleted on restore, on Cancel, and when older than 10 minutes; it holds typed and
+  accepted values only, and the target app, never text that was read. What was read is released when the fill-in
+  closes on every way out (paste, copy, Cancel, Esc, a click outside, the shortcut again, a system dialog taking
+  focus). Nothing is written to the log; a test greps the unified log of a run for the corpus's order number.
+  `AXManualAccessibility` is set on an app only when a fill-in opens on it, never at launch. The Never Read list is
+  matched by bundle ID before any read.
 - **Text field:** none new. Android, iPhone: n/a.
 - **Done when:**
-  1. Before the person has answered, the first fill-in with a blank of a known kind shows the question in the list's
-     place with the recent values under it; never at launch, never in a fill-in whose blanks are all Nothing or
-     choices.
-  2. Turn On with Accessibility allowed reads the remembered front window at once and the blanks fill without
-     closing the fill-in.
-  3. Turn On without Accessibility shows the bar "Suggestions need Accessibility access." with Grant…, and the
-     suggestions appear within 2 seconds of the grant.
-  4. In a Mail reply to the corpus message, Name is the To line's first name, with the full name as the second row,
-     and Order number is the corpus's number; the source line reads "From Mail · <subject>".
-  5. In Safari on the research's test page the Safari tab strip's other titles appear in no row.
-  6. With a password field focused, or an app from Never Read in front, nothing is read and the line says so.
-  7. The Settings section holds the rows of picture 14 with the sentences from `spec.json`.
-- **Proof:** Mac shots beside the pictures; the values table (`tokens.offer`, `set`); the log grep.
+  1. Opening the picker reads nothing: a test with an instrumented reader shows zero reads until a fill-in opens on
+     a cutling with a blank of a known kind.
+  2. Before the person has answered, that first fill-in shows the question card with the strings `offerTitle`,
+     `offerBody`, `offerFoot` and the buttons Not Now and Turn On, the recent values under it; never at launch.
+  3. Not Now: the card is gone, the line reads "Suggestions are off" with Settings…, and no later fill-in shows the
+     card or that line.
+  4. Turn On with Accessibility allowed reads the remembered window at once and the blanks fill without closing the
+     fill-in.
+  5. Turn On without Accessibility shows the second card (`axNextTitle`, `axNextBody`) with the single button
+     Continue; Continue calls the system prompt once per launch.
+  6. A UI test clicks through the system dialog: the picker closes, and the next ⌘⇧V within 10 minutes opens the same
+     fill-in with the same typed values; with the grant made it is read and filled, without it the line reads "Needs
+     Accessibility access" with Open System Settings.
+  7. Revoking Accessibility while Cutling runs: the next fill-in shows that same line, no alert and no retry loop.
+  8. In a Mail reply to the corpus message, Name is the To line's first name, with the full name as the second row,
+     Order number is the corpus's number, and the line reads "From Mail · <subject>".
+  9. In Safari on the research's test page, no other tab's title appears in any row.
+  10. With a password field focused, or an app from Never Read in front, nothing is read and the line says so.
+  11. The Settings section holds the rows and sentences of v2 picture 09 (direct download), every reading switch off
+      on a fresh install, and the status and help lines under a switch that is on while trust is false.
+  12. The Paste Directly footer and the Welcome row read as the README's "Strings already shipped that must change"
+      in this build, and as today in the App Store build.
+- **Proof:** Mac shots light and dark beside the pictures; the values table (`tokens.offer`, `set`, `cap`); the log
+  grep; the App Store binary searched for the reader's symbols and found without them.
 
-### SF5 · Mac: read a window from its picture
+### SF5 · Mac: reading a window from its picture (both builds)
 
-Needs the owner's yes on point 6 and SF0's first result.
+Needs SF0 items 1, 6, 7, 8 and 12.
 
-- **Mock:** pictures 02, 04 last tile, 06 (`mac-2-whatsapp`, `mac-4-first-time`, `mac-6-slow-model`).
-- **Contexts:** both builds if SF0 says the sandbox allows it, else Direct only; macOS 15.0 and 15.1 (crop after
-  capture), 15.2+ (`captureImage(in:)`), 26+ (`RecognizeDocumentsRequest`); Screen Recording never asked, denied,
-  revoked later, re-asked by macOS; Vision not warmed yet (no suggestion and no wait: the quiet line; the warm-up runs
-  after the switch is turned on); a window on another Space, minimised, or closed between the shortcut and the
-  capture (nothing read); a window showing a video (text only).
-- **Neighbours:** the image lives in memory and is released when recognition returns, on success, failure and
-  cancel; a test fails if any file is written under the app's container during a read. Never Read applies before
-  capture. The second question is shown once per app name and only when the first switch is on.
+- **Mock:** v2 pictures 03, 04, 05, 06 (`v2-03-mac-picture-question`, `v2-04-mac-picture-return`,
+  `v2-05-mac-app-store-build`, `v2-06-mac-whatsapp`).
+- **Contexts:** the direct download (asked the first time an app shares no text, only with the first switch on) and
+  the App Store build (its own first question, only if SF0 item 1 says yes; if no, this card ships nothing there);
+  macOS 15.0 and 15.1 (crop after capture), 15.2+ (`captureImage(in:)`), 26+ (`RecognizeDocumentsRequest`); Screen
+  Recording never asked, denied, granted and not yet relaunched, revoked later, the monthly alert appearing mid-read;
+  Vision not warmed yet; a window on another Space, minimised, or closed between the shortcut and the fill-in
+  (nothing read); a window that refuses capture (blank: nothing found); a window showing a video (text only); the
+  person choosing Later on macOS's reopen.
+- **Neighbours:** no ScreenCaptureKit, `CGWindowList…Image` or `CGRequestScreenCaptureAccess` call exists on any path
+  before the picture question was answered yes and Continue pressed; a test fails the build if one is reachable
+  earlier. The image lives in memory and is released when recognition returns, on success, failure and cancel; a
+  test fails if any file is written under the app's container during a read. Never Read is checked by bundle ID
+  before capture. The fill-in is saved before Continue and restored after the relaunch, by the same record as SF4.
+  A capture has a 2 s deadline; past it no rows are added and the fill-in is unaffected. The picture question is
+  asked once, whatever the app.
 - **Done when:**
-  1. With the second switch off and an app that returned no text, the source line reads "Nothing to suggest from
-     <app>" and the question of picture 04 appears once.
-  2. Allow… opens macOS's own prompt; after the grant the next open reads the window.
-  3. On the research's test page the picture route returns the same order number and date as the text route.
-  4. The capture is the one front window; a test with a second window on screen shows none of its text in any row.
-  5. The picker opens no slower than without the feature (the capture starts at the shortcut and the fill-in never
-     waits for it).
-- **Proof:** Mac shots beside the pictures; timings printed for capture and recognition.
+  1. Direct download: with the picture switch off and an app that returned no text, the line reads "Nothing to
+     suggest from <app>" and the question card (`pictureTitle`, `pictureBody`, `pictureFoot`) appears once.
+  2. App Store build: the first fill-in with a blank of a known kind shows `storeTitle`, `storeBody`, `pictureFoot`.
+  3. Turn On shows the second card (`srNextTitle`, `srNextBody`) with the single button Continue; Continue opens
+     macOS's own prompt. No button anywhere reads Allow.
+  4. After the grant and the relaunch, the next ⌘⇧V opens the saved fill-in; the line reads "Getting ready to read
+     pictures (about 2 minutes, once)" until Vision is warm, and the fill-in is usable throughout.
+  5. Granted and not relaunched: the line reads "Reopen Cutling to finish turning this on" with Reopen, which saves
+     the fill-in and relaunches.
+  6. Denied or revoked: the line reads "Screen Recording is off for Cutling" with Open System Settings; the request
+     API is not called again.
+  7. Values from a picture are rows with the words beside them; none is filled and none is selected when the
+     fill-in opens; the line reads "From a picture of <app>".
+  8. On the research's test page the picture route lists the same order number and date as the text route.
+  9. With a second customer's order number in the window's sidebar, both numbers are rows, each with its own words,
+     and neither is filled.
+  10. In the direct download, when Accessibility can find the content pane, the capture is cropped to it and no
+      sidebar text is in any row.
+- **Proof:** Mac shots beside the pictures; timings printed for capture and recognition; the test that searches for
+  an early capture call.
 
 ### SF6 · Names with Apple's on-device model
 
-- **Mock:** picture 06 (`mac-6-slow-model`).
+- **Mock:** picture 06 first and last tiles (`mac-6-slow-model`); v2 picture 08 (`v2-08-mac-late-name`).
 - **Contexts:** macOS and iOS 26+ with the model available; device not eligible, Apple Intelligence off, model not
   ready (each: no waiting row, rules only); a language `supportsLocale()` refuses; a guardrail error (no row); the
-  first call of a session (15.8 s measured: the 8-second limit applies, and the session is prewarmed when the picker
+  first call of a session (15.8 s measured: the 8-second limit applies, and the session is prewarmed when a fill-in
   opens); below 26 (code absent behind `#available`). App, action extension and keyboard: the keyboard never calls
   the model.
-- **Neighbours:** one request per message, newest first, cancelled when the picker closes or the blank is filled by
+- **Neighbours:** one request per message, newest first, cancelled when the fill-in closes or the blank is filled by
   the person. A late answer for a closed fill-in is dropped. Private Cloud Compute is never called; a test fails on
   any reference to `PrivateCloudComputeLanguageModel`.
 - **Done when:**
   1. A Name blank with no structural name shows "Finding the name…" as the first row, not selectable, while a
      request runs.
-  2. When the name arrives and the field is empty and untouched, it fills the field selected and the row appears
-     selected; if the person typed or left the blank, only the row appears.
+  2. When the name arrives it is a row above the recent values; the field's text and selection do not change and no
+     row is selected, whether or not the person has typed.
   3. After 8 seconds, or on any model error, the waiting row is removed and nothing else on screen moves.
   4. With the Settings switch off, no request is made.
   5. On the three corpus messages the addressed person is returned in English, Indonesian and Japanese, honorific
      dropped.
-- **Proof:** a screen recording of the three states beside picture 06.
+- **Proof:** a screen recording of the three states beside the pictures.
 
-### SF7 · iPhone keyboard: dates, copied text, shared values
+### SF7 · iPhone keyboard: dates, Look in Copied Text, shared values
 
-- **Mock:** pictures 08, 09, 11 last tile, 12 (`iphone-1-dates`, `iphone-2-copied-message`, `iphone-4-screenshot`,
-  `iphone-5-first-time-nothing`).
+- **Mock:** picture 08 (`iphone-1-dates`); v2 picture 11 (`v2-11-iphone-copied-text`); picture 11 last tile
+  (`iphone-4-screenshot`) for shared values.
 - **Contexts:** iPhone portrait and landscape, iPad (regular size class: `KeyStyle`'s iPad values); with and without
-  Full Access (without: dates and shared values only, no first-time key); Face ID iPhone and the iPhone Duo (its own
-  globe row); light and dark; 76 languages (Today, Tomorrow, In a Week exist already; a long translation shortens with
-  an ellipsis inside the key); a blank with 0 to 9 values (the grid holds six keys: suggestions first, Paste last);
-  a choice blank (unchanged); a session resumed after the person typed on their own keyboard; the keyboard's memory
-  limit; iOS 17.
-- **Neighbours:** the keyboard's look is frozen: a shot of the same seeded fill-in with the feature off matches a
-  shot from the build before this card pixel for pixel, on iPhone and iPad. The shared-values file is read, never
-  written, by the keyboard; values older than 10 minutes are ignored even if the app has not yet deleted them. The
-  first-time key writes one flag; it is shown again only if the setting is switched off and on in the app.
-  `FillInMemory.remember` runs on Insert as today.
+  Full Access (without: dates and shared values only, no Look key, no Paste); Face ID iPhone and the iPhone Duo (its
+  own globe row); light and dark; 76 languages (a long translation of the key's label shortens with an ellipsis; the
+  key never grows); a blank with 0 to 9 values (the grid holds six value keys; with the Look key shown it holds
+  three, suggestions first, Paste last); a choice blank (unchanged); a session resumed after the person typed on
+  their own keyboard; the keyboard's memory limit; iOS 17; the clipboard holding an image, a URL, nothing.
+- **Neighbours:** the keyboard's look is frozen: a shot of the same seeded fill-in with nothing copied matches a shot
+  from the build before this card pixel for pixel, on iPhone and iPad. When a fill-in opens the keyboard calls only
+  `hasStrings` and `detectPatterns(for:)`; `UIPasteboard.general.string` is read only inside the tap handlers of
+  Look in Copied Text and Paste, unless the Settings switch is on; a test fails on any other read. The shared-values
+  file is read, never written, by the keyboard; its expiry is read from inside the file, never from the file's
+  dates. `FillSession.values` holds accepted values only. `FillInMemory.remember` skips suggested values (rule 9).
 - **Text field:** none: the person's own keyboard is reached with Type with Your Keyboard, unchanged. Android: n/a.
 - **Done when:**
   1. A Date blank shows Today, Tomorrow and In a Week as the first value keys with a calendar mark; tapping one fills
      the blank with the locale's medium date and ticks the key.
-  2. With the setting on and "…order A-20517…" copied, an Order Number blank shows A-20517 first with a clipboard
-     mark, ticked, and the bar shows it in the sentence; the return key is the Insert checkmark.
-  3. With the setting never answered and text copied, a second green key "Suggest from Copied Text" sits under Type
-     with Your Keyboard; tapping it shows the values and it is not shown again.
-  4. Within 10 minutes of Fill a Cutling, a Name blank shows the shared name first with the share mark; after 10
-     minutes it does not.
-  5. With nothing found, the keys are today's: recent values and Paste.
-  6. The mark is an SF Symbol at `KeyStyle.iconSize` in the keyboard's green, before the value; no key colour,
-     height, radius or spacing differs from `KeyStyle`.
-  7. VoiceOver reads a suggested key as its value, then "from copied text", "from what you shared", or the day name.
+  2. With Full Access and something copied that `detectPatterns` says could fit, a second green key "Look in Copied
+     Text" sits under Type with Your Keyboard; with nothing copied, or no Full Access, it is absent.
+  3. Tapping it with "…order A-20517…" copied shows A-20517 first with a clipboard mark, ticked, the bar shows it in
+     the sentence, the return key is the Insert checkmark, and the Look key is gone for that fill-in.
+  4. Tapping it when nothing fits turns it into "Nothing to Use in Copied Text", not tappable, for that fill-in.
+  5. No setting is written by a tap: the next fill-in shows the Look key again.
+  6. Within 10 minutes of Fill a Cutling with its switch on, a Name blank shows the shared name first with the share
+     mark; after 10 minutes, or with the switch off, it does not.
+  7. The mark is an SF Symbol at `KeyStyle.iconSize` in the keyboard's green, before the value; the Look key uses
+     the Type with Your Keyboard key's height, surface, radius, weight and colour; nothing else differs from
+     `KeyStyle`.
+  8. VoiceOver reads a suggested key as its value, then "from copied text", "from what you shared", or the day name.
 - **Proof:** iPhone and iPad shots beside the pictures; the frozen-look pair; the values table (`spec.json` `kb`).
 
 ### SF8 · Fill a Cutling in the share sheet
 
 Needs the owner's yes on point 3.
 
-- **Mock:** pictures 10, 11 (`iphone-3-share-text`, `iphone-4-screenshot`), 12 last tile.
-- **Contexts:** iPhone and iPad (the Mac has no Fill a Cutling: the extension is embedded for iOS only, `platformFilter = ios`, and the Mac picker reads the window itself); shared plain text, a
-  web page from Safari, one picture, 25 pictures (the first is read), a URL only (nothing to read: the nothing-found
-  line); no cutling has a blank (the sheet says so and offers Add to Cutling); the free limit (filling is not
-  limited: nothing is saved); 0, 1, 3 and 40 cutlings with blanks (ranked by blanks filled, then by pin, a scrolling
-  list); a 20,000-character page (cut at 8,000); iOS 17 (older text recognition); the extension's memory limit with
-  a 12-megapixel screenshot (downscaled before recognition).
-- **Neighbours:** the kept values are one App Group file: written whole on each use, replaced by the next share,
-  deleted by the app or the keyboard when older than 10 minutes, deleted when Suggest from What You Share is turned
-  off. It holds values, kinds and a source word, never the text or the picture; a test reads the file after sharing
-  the corpus and finds none of its sentences. Copy uses `CutlingPasteboard.copyFilled`, so counters advance and
-  recent values are remembered as from the app. Cancel writes nothing.
+- **Mock:** v2 picture 12 (`v2-12-iphone-fill-a-cutling`); pictures 10, 11 for the way in and out
+  (`iphone-3-share-text`, `iphone-4-screenshot`).
+- **Contexts:** iPhone and iPad (the Mac has no Fill a Cutling: the extension is embedded for iOS only, and the Mac
+  picker reads the window itself); shared plain text, a web page from Safari, one picture, 25 pictures (the first is
+  read), a URL only (nothing to read: the nothing-found line); no cutling has a blank (the sheet says so and offers
+  Add to Cutling); the free limit (filling is not limited: nothing is saved); 0, 1, 3 and 40 cutlings with blanks
+  (ranked by blanks filled, then by pin, a scrolling list); a 20,000-character page (cut at 8,000); iOS 17 (older
+  text recognition); the extension's memory limit with a 12-megapixel screenshot (downscaled before recognition);
+  the first use (switch off) and later uses (the switch as the person left it).
+- **Neighbours:** the kept values are one App Group file, written only while the switch is on: written whole on each
+  use, replaced by the next share, carrying its own expiry time, excluded from backup, deleted by the app and by
+  both extensions on launch when expired, and deleted at once when the switch is turned off here or in Settings. It
+  holds values, kinds and a source word, never the text or the picture; a test reads the file after sharing the
+  corpus and finds none of its sentences. Copy uses `CutlingPasteboard.copyFilled` with a local-only pasteboard
+  item (W6); counters advance; suggested values are not remembered (rule 9). Cancel writes nothing. Both extensions
+  gain a privacy manifest, and the App Group defaults reason is declared wherever those defaults are read.
 - **Text field:** none in the sheet; a row with a blank left pushes today's `FillInForm`. iPhone: its focused field
   and that field's chip row both stay above the keyboard on the smallest iPhone, the form scrolling if it must.
   Android: n/a.
 - **Done when:**
   1. The share sheet's action list shows Fill a Cutling in all 76 languages; the share icon still opens Add.
-  2. Sharing the corpus's English message shows its name and order number as chips and lists Order shipped filled,
+  2. Under the title the sheet reads "Read on this iPhone. Cutling doesn't keep a copy of what you share." on every
+     open.
+  3. Sharing the corpus's English message shows its name and order number as chips and lists Order shipped filled,
      with Copy.
-  3. Copy puts the finished text on the clipboard, shows Copied, and closes the sheet.
-  4. A cutling with one blank unfilled shows a chevron and opens the fill-in with the found values already in.
-  5. Sharing a screenshot of the test chat finds the chat's name, the order number and the date.
-  6. Nothing found shows "Nothing here fits a blank" and its sentence.
-- **Proof:** iPhone and iPad shots beside the pictures; the values table (`spec.json` `ios`).
+  4. Copy puts the finished text on the clipboard, shows Copied, and closes the sheet.
+  5. A cutling with one blank unfilled shows a chevron and opens the fill-in with the found values already in.
+  6. The switch Offer These in the Keyboard is off on first use; with it off no file exists after the sheet closes;
+     with it on the file exists and holds values only.
+  7. After a shared picture the sheet also reads "Your screenshot stays in Photos until you delete it."
+  8. Sharing a screenshot of the test chat finds the chat's name, the order number and the date.
+  9. Nothing found shows the line, "Nothing here fits a blank" and its sentence.
+- **Proof:** iPhone and iPad shots beside the pictures; the values table (`spec.json` `ios`); the file test.
 
 ### SF9 · The app's fill-in sheet and Settings page (iPhone, iPad)
 
-- **Mock:** pictures 13, 14 right (`iphone-6-app-form`, `settings`).
-- **Contexts:** iPhone, iPad, the Mac's app window does not use this sheet; light and dark; Dynamic Type to the
+- **Mock:** picture 13 (`iphone-6-app-form`); v2 picture 10 (`v2-10-settings-iphone`).
+- **Contexts:** iPhone, iPad; the Mac's app window does not use this sheet; light and dark; Dynamic Type to the
   largest size (chips wrap to a second line rather than shrink); right-to-left; a blank with 12 chips (the row
-  scrolls sideways, suggestions first); the settings page reached from Settings and from the keyboard guide.
-- **Neighbours:** the three iPhone switches are App Group keys the keyboard reads on its next appearance; turning
-  Suggest from What You Share off deletes the kept values at once.
+  scrolls sideways, suggestions first); the settings page reached from Settings and from the keyboard guide; SF0
+  item 11 saying no (the Look in Copied Text Automatically row is absent).
+- **Neighbours:** the iPhone switches are App Group keys the keyboard reads on its next appearance; turning Offer
+  Shared Values in the Keyboard off deletes the kept values at once; the switch in Fill a Cutling and the one here
+  are one setting.
 - **Text field:** today's fields. iPhone: the focused field and its chip row stay above the keyboard; tapping a chip
   fills the field and moves focus to the next blank, as a recent chip does today. Android: n/a.
 - **Done when:**
   1. A Date blank's chip row starts with Today, Tomorrow, In a Week with a calendar mark; tapping one fills the field
      and the preview.
-  2. Values shared in the last 10 minutes are the first chips of a blank of their kind, with the share mark.
-  3. The Settings page holds the four rows and sentences of picture 14 and each switch does what its sentence says.
+  2. Values shared in the last 10 minutes (switch on) are the first chips of a blank of their kind, with the share
+     mark.
+  3. The Settings page holds the rows and sentences of v2 picture 10, with Look in Copied Text Automatically and
+     Offer Shared Values in the Keyboard off on a fresh install.
+  4. The keyboard guide's Full Access sentence carries the added clause.
 - **Proof:** iPhone and iPad shots beside the pictures; the values table.
 
-### SF10 · The words, in 76 languages
+### SF10 · The words, in 76 languages, per build
+
+After SF12.
 
 - **Contexts:** every language the app ships, composed in each, never translated from English (`blind-translation`);
-  right-to-left; the longest translation of each string fits its place (the Mac's question card, the keyboard's
-  second key, the Suggest row).
-- **Neighbours:** n/a: strings only. The unused-key check and `mocks/check.mjs` agree on the 53 new keys.
+  right-to-left; the longest translation of each string fits its place (the question card at 380 pt wide, the
+  keyboard's key, the line with its link, the Suggest row); the two Mac builds (the direct download's strings are
+  absent from the App Store build's bundle).
+- **Neighbours:** n/a: strings only. The unused-key check and `mocks/check.mjs` agree on the 82 new keys. The three
+  shipped strings that change are changed in all 76 languages in the same commit as the code that makes the old
+  sentence untrue.
 - **Done when:**
-  1. Each of the 53 new strings exists in all 76 `Localizable.strings` of the target that draws it, and Fill a
-     Cutling in the action extension's 76 `InfoPlist.strings`.
-  2. For each language a list of label words per kind (name, order, date…) exists, written by a native-level pass,
+  1. Each new string exists in all 76 `Localizable.strings` of the target that draws it, and Fill a Cutling in the
+     action extension's 76 `InfoPlist.strings`.
+  2. In each language the five card titles are short enough to sit on one line at 380 pt, and each body is no longer
+     than its English by more than a third.
+  3. For each language a list of label words per kind (name, order, date…) exists, written by a native-level pass,
      and SF2's inference test passes in three languages chosen by the tester.
-  3. The consent sentences were read back from each language into English by a second pass and say: read on this
-     device, nothing kept or sent, password fields never read.
+  4. The consent sentences were read back from each language into English by a second pass and say: when a fill-in
+     opens; on this Mac (or iPhone); what it reads isn't saved or sent; fields marked as passwords; the Never Read
+     list. No language says "never kept", "deleted", "forgotten" or uses the system's word for Allow on a button.
 - **Verify:** `docs/fill-ins-strings-check.md`'s method, rerun for these keys.
+
+### SF11 · The direct download without the sandbox
+
+Needs the owner's yes on point 2. Clears R2 and R3.
+
+- **Contexts:** a Mac updating by Sparkle from the last sandboxed direct download; a fresh install; a Mac that has
+  both the App Store build and the direct download; macOS 15 and 27; iCloud sync on and off.
+- **Neighbours:** every setting kept in `UserDefaults.standard` (Paste Directly, History, iCloud sync, the hotkey,
+  Welcome state) is carried over once from the old container's preferences, and the migration is replay-safe: a
+  second launch changes nothing. The cutlings are in the App Group and are not touched. The App Store target's
+  entitlements and sandbox setting do not change; the direct download gets its own entitlements file.
+- **Done when:**
+  1. The direct download's target has `ENABLE_APP_SANDBOX = NO` and its own entitlements file; the App Store target's
+     build settings are byte-identical to before.
+  2. After the update, Paste Directly, History, iCloud sync, the hotkey and the Welcome state are as they were.
+  3. The App Group still opens with no "access data from other apps" prompt on macOS 15 and 27.
+  4. Sparkle updates the unsandboxed build from itself.
+  5. Accessibility granted before the update still works after it, or the stale-grant help line is shown (SF0 item
+     9 says which).
+- **Verify:** a walk on a Mac with the last sandboxed build installed, updated in place.
+
+### SF12 · Read the words back
+
+Before SF10. The consent research's test: understanding, not the yes rate.
+
+- **Contexts:** five people who have not seen Cutling's fill-ins, at least two who are not at ease with computers;
+  the cards shown in a build or in the v2 pictures at full size; English first, then the tester's own language where
+  it is one Cutling ships.
+- **Neighbours:** n/a: nothing is written by the app. The answers are kept in `user-tests/` beside the first three.
+- **Done when:**
+  1. After the question card alone, each person is asked what Cutling will read, when, and where it goes; at least
+     four of five answer "the window I was in", "when I open a fill-in", "it stays on this Mac" without prompting.
+  2. After the "Next, macOS will ask you" card, at least four of five can say what macOS is about to show and that
+     the reply will still be there.
+  3. After Not Now, at least four of five find the switch in Settings.
+  4. After the picture card, at least four of five say that a picture is taken of one window, and that values are
+     listed, not filled.
+  5. On the iPhone, at least four of five say what a tap on Look in Copied Text does, and that nothing was read
+     before the tap.
+  6. Any sentence two people misread is rewritten in `spec.json` and the test repeated for that card.
+- **Verify:** five new files in `user-tests/`, each with the answers word for word.

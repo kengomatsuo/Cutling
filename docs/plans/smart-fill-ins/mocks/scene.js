@@ -16,9 +16,10 @@
     },
     whatsapp(o) {
       const c = D.chat;
-      const w = win("", `<span class="ttl">WhatsApp</span>`, `<div class="wa"><div class="side">${[0, 1, 2, 3, 4, 5].map((i) => `<div class="c ${i === 0 ? "on" : ""}"><i></i><div><u></u><u></u></div></div>`).join("")}</div>
+      const w = win("", `<span class="ttl">WhatsApp</span>`, `<div class="wa"><div class="side">${[0, 1, 2, 3, 4, 5].map((i) => { const named = o.side && o.side[i]; return `<div class="c ${i === 0 ? "on" : ""}"><i></i><div>${named ? `<b>${esc(named[0])}</b><em>${o.marks && named[2] ? mark(named[1], named[2], "src-side") : esc(named[1])}</em>` : "<u></u><u></u>"}</div></div>`; }).join("")}</div>
         <div class="conv"><div class="hd"><i></i><span data-m="src-name">${esc(c.name)}</span></div><div class="msgs">${c.bubbles.map(([d, t]) => `<div class="b ${d}">${o.marks ? mark(t, c.order, "src-order") : esc(t)}</div>`).join("")}</div><div class="inp"><div><span class="ibeam"></span></div></div></div></div>`);
       if (o.crop) { w.querySelector(".conv").appendChild(el("crop", "", { inset: "3px" })); }
+    if (o.cropAll) { w.appendChild(el("crop", "", { inset: "3px" })); }
       return w;
     },
     safari(o) {
@@ -53,7 +54,27 @@
       s.appendChild(u);
     }
     for (const n of o.notes || []) s.appendChild(el("note", esc(n.t), { left: n.x + "px", top: n.y + "px" }));
+    for (const b of o.sys || []) s.appendChild(el("sysask at", `<b>${esc(b.t)}</b>${esc(b.s)}`, { left: b.x + "px", top: b.y + "px", width: (b.w || 300) + "px" }));
     s._links = o.links;
+    return s;
+  }
+  // macOS's own steps, as placeholders: Apple's words and buttons are not Cutling's to draw.
+  function sysStage(boxes) {
+    const s = stage(520, 640, "wall");
+    boxes.forEach((b, i) => s.appendChild(el("sysask at", `<b>${esc(b.t)}</b>${esc(b.s)}`, { left: "50px", top: 70 + i * 150 + "px", width: "420px" })));
+    return s;
+  }
+  // Every state of the line under the text, one under another, each with when it shows.
+  function lineCatalogue(items, theme) {
+    const s = stage(880, 640, "wall", theme);
+    const p = el("panel glass", "", { left: "40px", top: "40px", width: "800px", height: "auto", padding: "14px 0" });
+    for (const it of items) {
+      const r = el("catrow");
+      if (it.cap) r.appendChild(P.capLine(it.cap)); else r.appendChild(el("cap none", "<span>(no line)</span>"));
+      r.appendChild(el("when", esc(it.when)));
+      p.appendChild(r);
+    }
+    s.appendChild(p);
     return s;
   }
   // The picker alone on the wallpaper.
@@ -62,13 +83,14 @@
     const p = P.macFill(st, o.theme === "dark");
     p.style.left = "60px"; p.style.top = "40px";
     s.appendChild(p);
-    if (o.sysask) s.appendChild(el("sysask", `<b>macOS’s own Screen Recording prompt appears here</b>Apple’s wording and buttons, not Cutling’s.`, { top: "452px" }));
+    if (o.sysask) s.appendChild(el("sysask", `<b>macOS’s own Screen Recording prompt appears here</b>Apple’s wording and buttons, not Cutling’s.`, { top: (o.sysaskTop || 452) + "px" }));
     return s;
   }
   function macSettings(st) {
     const s = stage(600, 640, "wall");
     const w = P.macSettings(st);
-    w.style.left = "40px"; w.style.top = "34px";
+    w.style.position = "relative"; w.style.margin = "34px 40px";
+    s.style.height = "auto"; s.style.minHeight = "640px"; s.style.display = "flow-root";
     s.appendChild(w);
     return s;
   }
@@ -169,5 +191,5 @@
     for (const t of flow.tiles) drawLinks(t._stage);
   }
 
-  window.SCENE = { macScene, macPanel, macSettings, phone, page, miniChat };
+  window.SCENE = { macScene, macPanel, macSettings, lineCatalogue, sysStage, phone, page, miniChat };
 })();

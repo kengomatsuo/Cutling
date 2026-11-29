@@ -11,7 +11,7 @@
     "sug": { "h": 44, "glyph": 24, "glyphIcon": 12, "title": 13, "titleLine": 16, "sub": 11.5, "subLine": 14, "lineGap": 1, "gap": 10, "padX": 8, "radius": 12 },
     "cap": { "h": 26, "font": 11.5, "icon": 12, "gap": 6, "padX": 16, "top": 4 },
     "sel": { "radius": 3, "padX": 1 },
-    "offer": { "radius": 14, "pad": 14, "icon": 30, "iconGlyph": 15, "iconRadius": 9, "title": 13, "body": 12, "bodyLine": 17, "foot": 11, "gap": 10, "button": 28, "buttonFont": 12.5, "buttonPadX": 14, "buttonGap": 8, "top": 8 },
+    "offer": { "radius": 14, "pad": 14, "icon": 30, "iconGlyph": 15, "iconRadius": 9, "title": 14, "body": 13, "bodyLine": 18, "foot": 11.5, "gap": 10, "button": 28, "buttonFont": 12.5, "buttonPadX": 14, "buttonGap": 8, "top": 8 },
     "spin": { "size": 12, "stroke": 1.5 },
     "hint": { "gap": 14 },
     "undo": { "h": 44, "radius": 14, "padX": 12, "font": 12.5, "inset": 10 },
@@ -43,8 +43,8 @@
   },
 
   "colors": {
-    "light": { "fieldSel": "rgba(23,187,138,0.30)", "sugGlyph": "rgba(23,187,138,0.18)", "sugGlyphInk": "#00543B", "offer": "rgba(255,255,255,0.72)", "quietGlyph": "rgba(0,0,0,0.07)", "switchOn": "#17BB8A", "switchOff": "rgba(0,0,0,0.16)", "knob": "#FFFFFF", "setGroup": "rgba(255,255,255,0.72)", "setWindow": "#ECECEE" },
-    "dark": { "fieldSel": "rgba(23,187,138,0.42)", "sugGlyph": "rgba(23,187,138,0.28)", "sugGlyphInk": "#7CF0CB", "offer": "rgba(255,255,255,0.06)", "quietGlyph": "rgba(255,255,255,0.10)", "switchOn": "#17BB8A", "switchOff": "rgba(255,255,255,0.20)", "knob": "#FFFFFF", "setGroup": "rgba(255,255,255,0.07)", "setWindow": "#262628" }
+    "light": { "fieldSel": "rgba(23,187,138,0.30)", "sugGlyph": "rgba(23,187,138,0.18)", "sugGlyphInk": "#00543B", "offer": "rgba(255,255,255,0.72)", "quietGlyph": "rgba(0,0,0,0.07)", "switchOn": "#17BB8A", "switchOff": "rgba(0,0,0,0.16)", "knob": "#FFFFFF", "setGroup": "rgba(255,255,255,0.72)", "setWindow": "#ECECEE", "warn": "#B25000" },
+    "dark": { "fieldSel": "rgba(23,187,138,0.42)", "sugGlyph": "rgba(23,187,138,0.28)", "sugGlyphInk": "#7CF0CB", "offer": "rgba(255,255,255,0.06)", "quietGlyph": "rgba(255,255,255,0.10)", "switchOn": "#17BB8A", "switchOff": "rgba(255,255,255,0.20)", "knob": "#FFFFFF", "setGroup": "rgba(255,255,255,0.07)", "setWindow": "#262628", "warn": "#FFB340" }
   },
 
   "motion": {
@@ -60,16 +60,19 @@
     "axDeadlineMs": 300, "axNodeCap": 3000, "textCapChars": 8000,
     "captureMs": "253 to 327", "ocrWarmMs": "700 to 830", "ocrColdS": "87 to 108, once, in the background when the switch is turned on",
     "detectorsMs": "under 200", "modelS": "2 to 5 per message", "modelGiveUpS": 8, "modelColdS": 15.8,
-    "sharedKeptMin": 10
+    "sharedKeptMin": 10, "restoreMin": 10, "captureDeadlineS": 2
   },
 
   "rules": {
-    "fill": "A blank is filled when exactly one candidate of its kind was found and exactly one empty blank wants that kind. Two forms of one person's name (Sari, Sari Wulandari) count as one candidate.",
+    "fill": "A blank is filled when exactly one candidate of its kind was found in text the app shared (Accessibility, copied or shared text) and exactly one empty blank wants that kind. Two forms of one person's name (Sari, Sari Wulandari) count as one candidate. Values read from a picture of a window are listed and never filled: a picture also holds the sidebar and the chat list.",
     "ask": "With two or more candidates the blank stays empty and lists them, the likeliest selected.",
     "returnKey": "Return pastes (or copies) when no blank is empty; otherwise it moves to the next empty blank. Tab and Shift-Tab step through every blank. Command-Return finishes at once, as today.",
     "mine": "A value that equals one of the person's own cutlings (their email, phone, address, name), or the compose window's From line, is theirs and is never offered.",
     "order": "Suggestions first, then the blank's own choices, then recent values. In a chat the newest incoming message wins; in a reply the message being answered wins over older quoted ones.",
-    "late": "A value that arrives after the person typed in that blank, or moved past it, only adds a row."
+    "late": "A value that arrives after the fill-in opened only adds a row. It never changes the field and is never selected for the person.",
+    "when": "The window is read when a fill-in opens on a cutling with at least one blank of a known kind, never when the picker opens. At the shortcut Cutling notes only which window was in front.",
+    "remember": "A value that came from a suggestion is not remembered as a recent value. Typed values are, as today.",
+    "restore": "A fill-in in progress is saved before a macOS prompt or a relaunch and restored on the next open within 10 minutes."
   },
 
   "kinds": [
@@ -83,44 +86,95 @@
     { "id": "none", "string": "kindNone", "icon": "minus", "sample": "", "labels": "" }
   ],
 
+  "stringsV1": {
+    "about": "The first version's words for the strings the consent redesign changed, kept only so the before tiles of the v2 pictures can be drawn. Not for the build.",
+    "offerBody": "Cutling can read the window you were in when you opened it, and offer the names, dates and numbers it finds. It is read on this Mac. Nothing is kept or sent.",
+    "offerFoot": "Password fields are never read.",
+    "pictureTitle": "Read %@ from a picture of its window?",
+    "pictureBody": "%@ shares no text with other apps. Cutling can take a picture of the window you were in, read the words on this Mac, and delete the picture at once. macOS will ask for Screen Recording.",
+    "allow": "Allow…", "grant": "Grant…",
+    "needsAccessSuggest": "Suggestions need Accessibility access.",
+    "setFrontNote": "When you open the picker, Cutling reads the text of the window you were in and offers the names, dates, numbers and amounts it finds for your blanks. Everything is read on this Mac. Nothing is saved, and nothing leaves it.",
+    "setPictureNote": "Takes a picture of that one window, reads the words, then deletes the picture. Needs Screen Recording.",
+    "setModelNote": "Runs on this device. Without it, Cutling still finds emails, phone numbers, addresses, dates, order numbers and amounts.",
+    "setNeverNote": "Cutling never reads password fields, or any window of these apps.",
+    "setShared": "Suggest from What You Share",
+    "setSharedNote": "Text or a screenshot you send to Fill a Cutling is read on this iPhone and offered in the keyboard for 10 minutes, then forgotten.",
+    "setCopiedNotePhone": "The keyboard looks at copied text only while a fill-in is open. Needs Full Access.",
+    "kbSuggestCopied": "Suggest from Copied Text",
+    "keptNote": "Also offered in the Cutling keyboard for the next 10 minutes."
+  },
+
   "strings": {
-    "next": "Next", "paste": "Paste", "copy": "Copy", "cancel": "Cancel", "copied": "Copied", "stepOf": "%lld of %lld", "grant": "Grant…",
+    "about": "Version 2, after the consent research, the engineering review and the three user tests. Every sentence here was checked against the review's table of what each build can truthfully promise. Words that depend on a result of card SF0 are listed in strings.dependsOnSF0.",
+    "dependsOnSF0": "srNextBody (reopen: item 7; each month: item 8), setLookAuto and setLookAutoNote (item 11), every store* string (item 1)",
+
+    "next": "Next", "paste": "Paste", "copy": "Copy", "cancel": "Cancel", "copied": "Copied", "stepOf": "%lld of %lld",
     "today": "Today", "tomorrow": "Tomorrow", "inAWeek": "In a Week",
     "kindName": "Name", "kindPhone": "Phone Number", "kindEmail": "Email", "kindAddress": "Address", "kindDate": "Date", "kindOrder": "Order Number", "kindAmount": "Amount", "kindNone": "Nothing",
     "typeOwn": "Type with Your Keyboard", "addFromClipboard": "Add from Clipboard", "kbPaste": "Paste", "done": "Done", "choices": "Choices",
 
-    "from": "From %@", "nothingFound": "Nothing to suggest from %@", "neverRead": "%@ is never read", "reading": "Reading %@…", "findingName": "Finding the name…",
+    "from": "From %@", "fromPicture": "From a picture of %@", "nothingFound": "Nothing to suggest from %@", "neverRead": "%@ is never read", "reading": "Reading %@…", "findingName": "Finding the name…",
     "srcTo": "To", "srcSender": "Sender", "srcChat": "Chat name", "srcSelection": "Your selection", "srcCopied": "Copied text", "srcShared": "Shared text", "srcScreenshot": "Screenshot",
     "nextBlank": "Next Blank",
+
     "offerTitle": "Fill blanks from the app in front?",
-    "offerBody": "Cutling can read the window you were in when you opened it, and offer the names, dates and numbers it finds. It is read on this Mac. Nothing is kept or sent.",
-    "offerFoot": "Password fields are never read.",
-    "turnOn": "Turn On", "notNow": "Not Now", "allow": "Allow…",
-    "pictureTitle": "Read %@ from a picture of its window?",
-    "pictureBody": "%@ shares no text with other apps. Cutling can take a picture of the window you were in, read the words on this Mac, and delete the picture at once. macOS will ask for Screen Recording.",
-    "needsAccessSuggest": "Suggestions need Accessibility access.",
+    "offerBody": "When you open a fill-in, Cutling can read the window you were in and fill the names, dates and numbers it finds. It is read <b>on this Mac</b>. What it reads isn’t saved or sent.",
+    "offerFoot": "Fields marked as passwords are never read. You can turn this off in Settings.",
+    "turnOn": "Turn On", "notNow": "Not Now", "continue": "Continue",
+    "axNextTitle": "Next, macOS will ask you",
+    "axNextBody": "It will say Cutling wants to control this computer. Cutling uses that only to read the window in front and to paste. Turn Cutling on in the list. Your fill-in will be waiting.",
+    "pictureTitle": "Read %@ from a picture?",
+    "pictureBody": "%@ shares no text with other apps. Cutling can take one picture of its window when you open a fill-in, read it <b>on this Mac</b>, and list what it finds. The picture isn’t saved or sent.",
+    "pictureFoot": "Apps on your Never Read list are never pictured. You can turn this off in Settings.",
+    "srNextTitle": "Next, macOS will ask you",
+    "srNextBody": "It calls this Screen & System Audio Recording and warns about your whole screen. Cutling takes one picture, of the window you were in, and no sound. macOS will ask to reopen Cutling, and may ask again each month.",
+    "storeTitle": "Fill blanks from the window in front?",
+    "storeBody": "When you open a fill-in, Cutling can take one picture of the window you were in, read it <b>on this Mac</b>, and list the names, dates and numbers it finds. The picture isn’t saved or sent.",
+
+    "offLine": "Suggestions are off", "settingsLink": "Settings…",
+    "needsAccess": "Needs Accessibility access", "needsRecording": "Screen Recording is off for Cutling", "openSystemSettings": "Open System Settings",
+    "reopenLine": "Reopen Cutling to finish turning this on", "reopen": "Reopen",
+    "warming": "Getting ready to read pictures (about 2 minutes, once)",
     "undoPasted": "Pasted with what was found", "undo": "Undo",
 
     "setTitle": "Fill-In Suggestions",
     "setFront": "Suggest from the App in Front",
-    "setFrontNote": "When you open the picker, Cutling reads the text of the window you were in and offers the names, dates, numbers and amounts it finds for your blanks. Everything is read on this Mac. Nothing is saved, and nothing leaves it.",
+    "setFrontNote": "When you open a fill-in, Cutling reads the window you were in and fills the names, dates and numbers it finds. Read on this Mac; not saved or sent.",
     "setPicture": "Read Windows That Share No Text",
-    "setPictureNote": "Takes a picture of that one window, reads the words, then deletes the picture. Needs Screen Recording.",
+    "setPictureNote": "Takes one picture of that window when you open a fill-in, reads it on this Mac and lists what it finds. The picture isn’t saved. Needs Screen & System Audio Recording.",
+    "setStore": "Suggest from a Picture of the Window in Front",
+    "setStoreNote": "Takes one picture of the window in front when you open a fill-in, reads it on this Mac and lists what it finds. The picture isn’t saved or sent. Needs Screen & System Audio Recording.",
     "setCopied": "Suggest from Copied Text",
+    "setCopiedNote": "Looks in the text you last copied when you open a fill-in.",
     "setModel": "Find Names with Apple Intelligence",
-    "setModelNote": "Runs on this device. Without it, Cutling still finds emails, phone numbers, addresses, dates, order numbers and amounts.",
+    "setModelNote": "Apple’s model on this Mac finds names in what was read. Nothing is sent to Apple, and nothing trains a model.",
+    "setModelNotePhone": "Apple’s model on this iPhone finds names in what you share. Nothing is sent to Apple, and nothing trains a model.",
+    "setChromeNote": "To read Chrome and apps built like Slack, Cutling turns on their accessibility support, which can slow them slightly until they quit.",
     "setNever": "Never Read",
-    "setNeverNote": "Cutling never reads password fields, or any window of these apps.",
+    "setNeverNote": "Cutling never reads or pictures any window of these apps. Fields marked as passwords are never read.",
+    "setNeverNoteStore": "Cutling never pictures any window of these apps.",
     "addApp": "Add App…",
-    "setShared": "Suggest from What You Share",
-    "setSharedNote": "Text or a screenshot you send to Fill a Cutling is read on this iPhone and offered in the keyboard for 10 minutes, then forgotten.",
-    "setCopiedNotePhone": "The keyboard looks at copied text only while a fill-in is open. Needs Full Access.",
-    "setDates": "Suggest Dates",
+    "setAccessOff": "Accessibility is off for Cutling in System Settings.",
+    "setStale": "On there and still not working? Remove Cutling from the list with the minus button, then add it again.",
+    "accessFooterDirect": "Cutling uses Accessibility to paste into the app you were using and, if you turn on Suggest from the App in Front, to read that window’s text when you open a fill-in.",
 
-    "kbSuggestCopied": "Suggest from Copied Text",
+    "welcomeAccessAdd": ", and read the window in front for fill-ins if you turn that on.",
+
+    "setDates": "Suggest Dates",
+    "setLookAuto": "Look in Copied Text Automatically",
+    "setLookAutoNote": "When a fill-in opens, the keyboard looks in the text you last copied, from any app, for a value that fits. Off: it looks only when you tap Look in Copied Text. Needs Full Access.",
+    "setShared": "Offer Shared Values in the Keyboard",
+    "setSharedNote": "After Fill a Cutling, the values it found are offered in the keyboard for 10 minutes. Cutling stores those values on this iPhone, not the text or picture you shared.",
+    "fullAccessAdd": "and, if you ask it to, look in text you copied for a name or number while you fill a cutling.",
+
+    "kbLook": "Look in Copied Text", "kbLookNone": "Nothing to Use in Copied Text",
     "actionName": "Fill a Cutling",
+    "sheetLine": "Read on this iPhone. Cutling doesn’t keep a copy of what you share.",
     "foundShared": "Found in What You Shared", "foundScreenshot": "Found in Your Screenshot",
-    "keptNote": "Also offered in the Cutling keyboard for the next 10 minutes.",
+    "sheetOffer": "Offer These in the Keyboard",
+    "sheetOfferNote": "For 10 minutes. Cutling stores these values on this iPhone, not the text or picture you shared.",
+    "sheetPhotos": "Your screenshot stays in Photos until you delete it.",
     "noFit": "Nothing here fits a blank", "noFitBody": "Cutling found no name, date, number or amount in what you shared.",
     "suggest": "Suggest", "automatic": "Automatic",
     "suggestFoot": "Cutling offers a value of this kind when it finds one in what you are doing."

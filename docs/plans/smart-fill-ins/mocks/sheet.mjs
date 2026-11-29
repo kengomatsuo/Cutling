@@ -6,7 +6,7 @@ import { homedir } from "node:os";
 import { execFileSync } from "node:child_process";
 
 const HERE = dirname(new URL(import.meta.url).pathname);
-const OUT = join(HERE, "out"), DEST = process.argv[2] || join(homedir(), "Downloads", "Claude", "cutling-smart-fill-ins");
+const OUT = join(HERE, "out"), DEST = process.argv.slice(2).find((a) => !a.startsWith("--")) || join(homedir(), "Downloads", "Claude", "cutling-smart-fill-ins");
 const REFS = join(homedir(), "Shared", "inspo", "cutling-smart-fill-ins", "shots");
 mkdirSync(DEST, { recursive: true });
 const order = [
@@ -37,6 +37,31 @@ p.more{font-size:20px;line-height:29px;color:#555;margin-top:18px;max-width:2200
 <h2>Learned from</h2><div class="refs">${refs.map(([f, t, d]) => `<figure><img src="${join(REFS, f)}"><b>${t}</b><span>${d}</span></figure>`).join("")}</div>
 <p class="more">Also read, with a comparing line each in ~/Shared/inspo/cutling-smart-fill-ins/notes.md: Magical (variables pulled from open browser tabs), Superhuman (the recipient’s first name filled, custom braces warned about), Apple’s “Siri found in Mail” and “Maybe:”, Wispr Flow’s context awareness (the consent wording and the two-switch split), and Raycast, TextExpander, Alfred and Espanso, none of which reads the app in front for a snippet.</p>
 <script>addEventListener("load", async () => { await Promise.all([...document.images].map((i) => i.decode().catch(() => {}))); setTimeout(() => { window.__done = true; }, 800); });</script>`;
+// Version 2: the explanation and consent flow, each picture a before and after pair.
+const V2 = join(DEST, "v2");
+mkdirSync(V2, { recursive: true });
+const order2 = [
+  ["v2-01-mac-first-question", "01 Mac direct - the first question"], ["v2-02-mac-accessibility-handoff", "02 Mac direct - through the Accessibility prompt and back"],
+  ["v2-03-mac-picture-question", "03 Mac direct - the picture question"], ["v2-04-mac-picture-return", "04 Mac - back from the Screen Recording prompt"],
+  ["v2-05-mac-app-store-build", "05 Mac App Store build - its own question"], ["v2-06-mac-whatsapp", "06 Mac - WhatsApp, filled from text, listed from a picture"],
+  ["v2-07-mac-line-states", "07 Mac - the line, every state, denial and revocation"], ["v2-08-mac-late-name", "08 Mac - a late name never fills"],
+  ["v2-09-settings-mac", "09 Settings - Mac, per build"], ["v2-10-settings-iphone", "10 Settings - iPhone"],
+  ["v2-11-iphone-copied-text", "11 iPhone keyboard - Look in Copied Text"], ["v2-12-iphone-fill-a-cutling", "12 iPhone - Fill a Cutling"],
+];
+for (const [id, name] of order2) copyFileSync(join(OUT, id + ".png"), join(V2, name + ".png"));
+const html2 = `<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0} body{font-family:-apple-system,"SF Pro Text",sans-serif;background:#f3f3f5;color:#111;width:3400px;padding:60px 60px 80px;-webkit-font-smoothing:antialiased}
+h1{font-size:56px;letter-spacing:-1px} .lede{font-size:25px;line-height:36px;color:#333;max-width:2600px;margin:16px 0 30px} .lede b{color:#006647}
+img.pic{display:block;margin:0 0 26px;border-radius:26px;box-shadow:0 0 0 1px rgba(0,0,0,.08);max-width:none;zoom:.5}
+</style>
+<h1>Smart fill-ins: how it is explained, and when (version 2)</h1>
+<p class="lede">The owner picked A and both Mac routes. This sheet redraws every place the feature is explained or asks for a yes, after the consent research, the engineering review and three people’s reactions. Each picture sets the first version (Before) beside the redesign (After). <b>What changed:</b> every sentence is now one the build can keep; macOS’s own prompts are announced in Cutling’s words before they appear and the half-written reply survives them; the App Store build has its own question; a picture of a window is only ever listed from, never filled from; and on the iPhone nothing looks at copied or shared text until the person taps.</p>
+${order2.map(([id]) => `<img class="pic" src="${join(OUT, id + ".png")}">`).join("")}
+<script>addEventListener("load", async () => { await Promise.all([...document.images].map((i) => i.decode().catch(() => {}))); setTimeout(() => { window.__done = true; }, 800); });</script>`;
+writeFileSync(join(OUT, "sheet2.html"), html2);
+writeFileSync(join(OUT, "sheet2-job.json"), JSON.stringify([{ html: join(OUT, "sheet2.html"), png: join(V2, "00 Contact sheet v2.png"), w: 3400, scale: 1 }]));
+execFileSync("bun", [join(HERE, "render.mjs"), join(OUT, "sheet2-job.json")], { stdio: "inherit" });
+if (process.argv.includes("--v2-only")) process.exit(0);
 writeFileSync(join(OUT, "sheet.html"), html);
 writeFileSync(join(OUT, "sheet-job.json"), JSON.stringify([{ html: join(OUT, "sheet.html"), png: join(DEST, "00 Contact sheet.png"), w: 2460, scale: 1 }]));
 execFileSync("bun", [join(HERE, "render.mjs"), join(OUT, "sheet-job.json")], { stdio: "inherit" });

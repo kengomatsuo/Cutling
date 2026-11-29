@@ -9,7 +9,7 @@ const S = JSON.parse(readFileSync(join(HERE, "spec.json"), "utf8"));
 const P = JSON.parse(readFileSync(join(HERE, "../../mac-picker/mocks/spec.json"), "utf8"));
 const css = readFileSync(join(HERE, "product.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 const js = readFileSync(join(HERE, "product.js"), "utf8").replace(/\/\/.*$/gm, "");
-const flows = readFileSync(join(HERE, "flows.js"), "utf8");
+const flows = readFileSync(join(HERE, "flows2.js"), "utf8");   // version 2 draws from `strings`; flows.js draws the first version from `stringsV1` too
 let bad = 0;
 const fail = (m) => { bad++; console.log("MISSING " + m); };
 
@@ -37,9 +37,10 @@ for (const m of js.replace(/(["'`])(?:\\.|(?!\1).)*\1/gs, (q) => q.replace(/[0-9
 }
 // 4. string keys the drawings ask for
 const keys = new Set([...(js + flows).matchAll(/\bL\.(\w+)/g)].map((m) => m[1]).concat([...(js + flows).matchAll(/say\("(\w+)"/g)].map((m) => m[1])));
-for (const k of keys) if (!(k in S.strings)) fail(`string key ${k} is drawn and not in spec.json`);
+for (const k of keys) if (!(k in S.strings) && !(k in S.stringsV1)) fail(`string key ${k} is drawn and not in spec.json`);
 for (const k of S.kinds) if (!(k.string in S.strings)) fail(`kind ${k.id} has no string`);
-const unused = Object.keys(S.strings).filter((k) => !keys.has(k) && !S.kinds.some((x) => x.string === k));
+const v1keys = new Set([...readFileSync(join(HERE, "flows.js"), "utf8").matchAll(/\bL\.(\w+)/g)].map((m) => m[1]));
+const unused = Object.keys(S.strings).filter((k) => !["about", "dependsOnSF0"].includes(k) && !keys.has(k) && !v1keys.has(k) && !S.kinds.some((x) => x.string === k));
 // 5. which strings the app already has
 const have = new Set();
 for (const f of ["Cutling/en.lproj/Localizable.strings", "CutlingKeyboard/en.lproj/Localizable.strings", "CutlingShare/en.lproj/Localizable.strings"]) {
@@ -47,8 +48,19 @@ for (const f of ["Cutling/en.lproj/Localizable.strings", "CutlingKeyboard/en.lpr
   if (!existsSync(p)) continue;
   for (const m of readFileSync(p, "utf8").matchAll(/^"((?:[^"\\]|\\.)*)"\s*=/gm)) have.add(m[1].replace(/\\"/g, '"').replace(/\\U2026/g, "…").replace(/\\U2019/g, "’"));
 }
-const fresh = Object.entries(S.strings).filter(([, v]) => !have.has(v));
-console.log(`strings: ${Object.keys(S.strings).length} in spec.json, ${Object.keys(S.strings).length - fresh.length} already in the app's en.lproj, ${fresh.length} new`);
+const plain = (v) => v.replace(/<\/?b>/g, "");
+const fresh = Object.entries(S.strings).filter(([k, v]) => !["about", "dependsOnSF0"].includes(k) && !have.has(plain(v)));
+const count = Object.keys(S.strings).length - 2;
+// 5b. the consent research's limits: a question's title up to 7 words, its body up to about 35 (40 is refused)
+const words = (v) => plain(v).replace(/%@/g, "WhatsApp").split(/\s+/).filter(Boolean).length;
+for (const [t, b] of [["offerTitle", "offerBody"], ["axNextTitle", "axNextBody"], ["pictureTitle", "pictureBody"], ["srNextTitle", "srNextBody"], ["storeTitle", "storeBody"]]) {
+  console.log(`  ${t} ${words(S.strings[t])} words, ${b} ${words(S.strings[b])} words`);
+  if (words(S.strings[t]) > 7) fail(`${t} is over 7 words`);
+  if (words(S.strings[b]) > 40) fail(`${b} is over 40 words`);
+}
+for (const k of ["setFrontNote", "setPictureNote", "setStoreNote", "setCopiedNote", "setModelNote", "setLookAutoNote", "setSharedNote"]) if (words(S.strings[k]) > 36) fail(`${k} is ${words(S.strings[k])} words (a Settings sentence stays near 30)`);
+for (const [k, v] of Object.entries(S.strings)) for (const bad of ["Nothing is kept", "Nothing is saved", "then forgotten", "at once", "Password fields are never", "Allow"]) if (v.includes(bad)) fail(`${k} says "${bad}", which the engineering review found untrue or Apple's word`);
+console.log(`strings: ${count} in spec.json, ${count - fresh.length} already in the app's en.lproj, ${fresh.length} new`);
 for (const [k, v] of fresh) console.log(`  new ${k}: "${v}"`);
 if (unused.length) console.log(`  in spec.json and not drawn (kept for the build): ${unused.join(", ")}`);
 
@@ -83,7 +95,7 @@ const K = S.kb.colors.light, key = parse(K.key).slice(0, 3), kgreen = parse(K.gr
 console.log(`  section headers and footnotes in the iPhone sheets are the system's own Form styles (${ratio(over(I.secondary, sheet), sheet).toFixed(2)}:1 here); not Cutling's to set`);
 console.log(`contrast: lowest new text ratio ${worst.toFixed(2)}:1 (floor 4.5:1)`);
 console.log(`  the keyboard's own green on a key is ${ratio(kgreen, key).toFixed(2)}:1 today (Type with Your Keyboard, the tick, and so the new mark); frozen look, reported, not failed`);
-const ids = [...flows.matchAll(/\{ id: "([\w-]+)"/g)].map((m) => m[1]);
+const ids = [...(flows + readFileSync(join(HERE, "flows.js"), "utf8")).matchAll(/\{ id: "([\w-]+)"/g)].map((m) => m[1]);
 console.log(`pictures: ${ids.length}; variables used ${used.size}, defined ${defined.size}`);
 console.log(bad ? `FAIL: ${bad} missing` : "OK: every size, colour, variable and string Cutling's own surfaces draw is in spec.json or the Mac picker's spec.json");
 process.exit(bad ? 1 : 0);
