@@ -1,0 +1,36 @@
+// Sources: MacOSX27.2.sdk and iPhoneOS27.2.sdk Contacts.framework CNContactStore.h CNContact.h, EventKit EKEventStore.h; grep lines copied 2026-11-29 (file:line: text)
+mac/CNContactStore.h:47:    CNAuthorizationStatusLimited NS_ENUM_AVAILABLE_IOS(18_0),
+mac/CNContactStore.h:79: * @discussion Users are able to grant or deny access to contact data on a per-application basis. To request access to contact data, call requestAccessForEntityType:completionHandler:. This will not block t
+mac/CNContactStore.h:86:- (void)requestAccessForEntityType:(CNEntityType)entityType completionHandler:(void (^)(BOOL granted, NSError *__nullable error))completionHandler;
+mac/CNContactStore.h:126:- (nullable CNContact *)unifiedMeContactWithKeysToFetch:(NSArray<id<CNKeyDescriptor>> *)keys error:(NSError **)error NS_AVAILABLE(10_11, NA) __WATCHOS_PROHIBITED;
+mac/CNContact.h:68:@property (readonly, copy, NS_NONATOMIC_IOSONLY) NSString *nickname;
+mac/CNContact.h:167:CONTACTS_EXTERN NSString * const CNContactInstantMessageAddressesKey         NS_AVAILABLE(10_11, 9_0);
+mac/EKEventStore.h:84:- (void)requestFullAccessToEventsWithCompletion:(EKEventStoreRequestAccessCompletionHandler)completion API_AVAILABLE(ios(17.0), macos(14.0), watchos(10.0));
+mac/EKEventStore.h:86:- (void)requestWriteOnlyAccessToEventsWithCompletion:(EKEventStoreRequestAccessCompletionHandler)completion API_AVAILABLE(ios(17.0), macos(14.0), watchos(10.0));
+mac/EKEventStore.h:88:- (void)requestFullAccessToRemindersWithCompletion:(EKEventStoreRequestAccessCompletionHandler)completion API_AVAILABLE(ios(17.0), macos(14.0), watchos(10.0));
+mac/EKEventStore.h:90:- (void)requestAccessToEntityType:(EKEntityType)entityType completion:(EKEventStoreRequestAccessCompletionHandler)completion API_DEPRECATED("Use -requestFullAccessToEventsWithCompletion:, -requestWriteOnlyAcc
+mac/EKEventStore.h:318:    @method     predicateForEventsWithStartDate:endDate:calendars:
+mac/EKEventStore.h:331:- (NSPredicate *)predicateForEventsWithStartDate:(NSDate *)startDate endDate:(NSDate *)endDate calendars:(nullable NSArray<EKCalendar *> *)calendars;
+mac/EKEventStore.h:397:    @method     predicateForIncompleteRemindersWithDueDateStarting:ending:calendars:
+mac/EKEventStore.h:405:- (NSPredicate *)predicateForIncompleteRemindersWithDueDateStarting:(nullable NSDate *)startDate ending:(nullable NSDate *)endDate calendars:(nullable NSArray<EKCalendar *> *)calendars NS_AVAILABLE(10_8, 6_0
+ios/CNContactStore.h:47:    CNAuthorizationStatusLimited NS_ENUM_AVAILABLE_IOS(18_0),
+ios/CNContactStore.h:79: * @discussion Users are able to grant or deny access to contact data on a per-application basis. To request access to contact data, call requestAccessForEntityType:completionHandler:. This will not block t
+ios/CNContactStore.h:86:- (void)requestAccessForEntityType:(CNEntityType)entityType completionHandler:(void (^)(BOOL granted, NSError *__nullable error))completionHandler;
+ios/CNContactStore.h:126:- (nullable CNContact *)unifiedMeContactWithKeysToFetch:(NSArray<id<CNKeyDescriptor>> *)keys error:(NSError **)error NS_AVAILABLE(10_11, NA) __WATCHOS_PROHIBITED;
+ios/CNContact.h:68:@property (readonly, copy, NS_NONATOMIC_IOSONLY) NSString *nickname;
+ios/CNContact.h:167:CONTACTS_EXTERN NSString * const CNContactInstantMessageAddressesKey         NS_AVAILABLE(10_11, 9_0);
+ios/EKEventStore.h:84:- (void)requestFullAccessToEventsWithCompletion:(EKEventStoreRequestAccessCompletionHandler)completion API_AVAILABLE(ios(17.0), macos(14.0), watchos(10.0));
+ios/EKEventStore.h:86:- (void)requestWriteOnlyAccessToEventsWithCompletion:(EKEventStoreRequestAccessCompletionHandler)completion API_AVAILABLE(ios(17.0), macos(14.0), watchos(10.0));
+ios/EKEventStore.h:88:- (void)requestFullAccessToRemindersWithCompletion:(EKEventStoreRequestAccessCompletionHandler)completion API_AVAILABLE(ios(17.0), macos(14.0), watchos(10.0));
+ios/EKEventStore.h:90:- (void)requestAccessToEntityType:(EKEntityType)entityType completion:(EKEventStoreRequestAccessCompletionHandler)completion API_DEPRECATED("Use -requestFullAccessToEventsWithCompletion:, -requestWriteOnlyAcc
+ios/EKEventStore.h:318:    @method     predicateForEventsWithStartDate:endDate:calendars:
+ios/EKEventStore.h:331:- (NSPredicate *)predicateForEventsWithStartDate:(NSDate *)startDate endDate:(NSDate *)endDate calendars:(nullable NSArray<EKCalendar *> *)calendars;
+ios/EKEventStore.h:397:    @method     predicateForIncompleteRemindersWithDueDateStarting:ending:calendars:
+ios/EKEventStore.h:405:- (NSPredicate *)predicateForIncompleteRemindersWithDueDateStarting:(nullable NSDate *)startDate ending:(nullable NSDate *)endDate calendars:(nullable NSArray<EKCalendar *> *)calendars NS_AVAILABLE(10_8, 6_0
+Contacts.framework/Headers/CNContact+Predicates.h:25:+ (NSPredicate *)predicateForContactsMatchingName:(NSStrin
+Contacts.framework/Headers/CNContact+Predicates.h:36:+ (NSPredicate *)predicateForContactsMatchingEmailAddress:
+Contacts.framework/Headers/CNContact+Predicates.h:49:+ (NSPredicate *)predicateForContactsMatchingPhoneNumber:(
+Contacts.framework/Headers/CNContact+Predicates.h:52:+ (NSPredicate *)predicateForContactsWithIdentifiers:(NSAr
+Contacts.framework/Headers/CNContact+Predicates.h:54:+ (NSPredicate *)predicateForContactsInGroupWithIdentifier
+Contacts.framework/Headers/CNContact+Predicates.h:56:+ (NSPredicate *)predicateForContactsInContainerWithIdenti
+Contacts.framework/Headers/CNContactStore.h:108: * @discussion Due to unification the returned contact may have

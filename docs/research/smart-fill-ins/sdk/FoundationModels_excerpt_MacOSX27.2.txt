@@ -1,0 +1,262 @@
+// Source: /Users/hafang/Repositories/_mac/Xcode/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks/FoundationModels.framework/Versions/A/Modules/FoundationModels.swiftmodule/arm64e-apple-macos.swiftinterface (MacOSX27.2.sdk), excerpts copied 2026-11-29; line numbers are the file's
+// ---- lines 40,72
+  convenience public init(model: FoundationModels::SystemLanguageModel = .default, tools: [any FoundationModels::Tool] = [], @FoundationModels::InstructionsBuilder instructions: () throws -> FoundationModels::Instructions) rethrows
+  convenience public init(model: FoundationModels::SystemLanguageModel = .default, tools: [any FoundationModels::Tool] = [], instructions: FoundationModels::Instructions? = nil)
+  convenience public init(model: FoundationModels::SystemLanguageModel = .default, tools: [any FoundationModels::Tool] = [], transcript: FoundationModels::Transcript)
+}
+@_hasMissingDesignatedInitializers @available(iOS 27.0, macOS 27.0, visionOS 27.0, watchOS 27.0, *)
+@available(tvOS, unavailable)
+final public class PrivateCloudComputeLanguageModel : Swift::Sendable {
+  @objc deinit
+}
+@available(iOS 27.0, macOS 27.0, visionOS 27.0, watchOS 27.0, *)
+@available(tvOS, unavailable)
+extension FoundationModels::PrivateCloudComputeLanguageModel {
+  final public var availability: FoundationModels::PrivateCloudComputeLanguageModel.FoundationModels::Availability {
+    get
+  }
+  @available(iOS 27.0, macOS 27.0, visionOS 27.0, watchOS 27.0, *)
+  @available(tvOS, unavailable)
+  final public var quotaUsage: FoundationModels::PrivateCloudComputeLanguageModel.FoundationModels::QuotaUsage {
+    get
+  }
+  final public var isAvailable: Swift::Bool {
+    get
+  }
+}
+@available(iOS 27.0, macOS 27.0, visionOS 27.0, watchOS 27.0, *)
+@available(tvOS, unavailable)
+extension FoundationModels::PrivateCloudComputeLanguageModel {
+  @available(iOS 27.0, macOS 27.0, visionOS 27.0, watchOS 27.0, *)
+  @available(tvOS, unavailable)
+  convenience public init()
+}
+@available(iOS 27.0, macOS 27.0, visionOS 27.0, watchOS 27.0, *)
+@available(tvOS, unavailable)
+// ---- lines 132,152
+extension FoundationModels::PrivateCloudComputeLanguageModel {
+  #if compiler(>=5.3) && $AsyncExecutionBehaviorAttributes
+  @available(iOS 27.0, macOS 27.0, visionOS 27.0, watchOS 27.0, *)
+  @available(tvOS, unavailable)
+  nonisolated(nonsending) final public var contextSize: Swift::Int {
+    get async throws
+  }
+  #endif
+}
+@available(iOS 27.0, macOS 27.0, visionOS 27.0, watchOS 27.0, *)
+@available(tvOS, unavailable)
+extension FoundationModels::PrivateCloudComputeLanguageModel {
+  #if compiler(>=5.3) && $AsyncExecutionBehaviorAttributes
+  nonisolated(nonsending) final public var supportedLanguages: Swift::Set<Foundation::Locale.Foundation::Language> {
+    get async throws
+  }
+  #endif
+  #if compiler(>=5.3) && $AsyncExecutionBehaviorAttributes
+  nonisolated(nonsending) final public func supportsLocale(_ locale: Foundation::Locale = Locale.current) async throws -> Swift::Bool
+  #endif
+}
+// ---- lines 255,375
+extension FoundationModels::PrivateCloudComputeLanguageModel.FoundationModels::QuotaUsage.FoundationModels::LimitIncreaseSuggestion {
+  public func show()
+}
+@_hasMissingDesignatedInitializers @available(iOS 26.0, macOS 26.0, visionOS 26.0, *)
+@available(watchOS, unavailable)
+@available(tvOS, unavailable)
+final public class SystemLanguageModel : Swift::Sendable {
+  @objc deinit
+}
+@available(iOS 26.0, macOS 26.0, visionOS 26.0, *)
+@available(watchOS, unavailable)
+@available(tvOS, unavailable)
+extension FoundationModels::SystemLanguageModel {
+  final public var availability: FoundationModels::SystemLanguageModel.FoundationModels::Availability {
+    get
+  }
+  final public var isAvailable: Swift::Bool {
+    get
+  }
+}
+@available(iOS 26.0, macOS 26.0, visionOS 26.0, *)
+@available(watchOS, unavailable)
+@available(tvOS, unavailable)
+extension FoundationModels::SystemLanguageModel {
+  @available(iOS 26.0, macOS 26.0, visionOS 26.0, *)
+  @available(watchOS, unavailable)
+  @available(tvOS, unavailable)
+  public struct UseCase : Swift::Sendable, Swift::Equatable {
+    public static let general: FoundationModels::SystemLanguageModel.FoundationModels::UseCase
+    public static let contentTagging: FoundationModels::SystemLanguageModel.FoundationModels::UseCase
+    public static func == (a: FoundationModels::SystemLanguageModel.FoundationModels::UseCase, b: FoundationModels::SystemLanguageModel.FoundationModels::UseCase) -> Swift::Bool
+  }
+}
+@available(iOS 26.0, macOS 26.0, visionOS 26.0, *)
+@available(watchOS, unavailable)
+@available(tvOS, unavailable)
+extension FoundationModels::SystemLanguageModel : nonisolated Observation::Observable {
+}
+@available(iOS 27.0, macOS 27.0, visionOS 27.0, *)
+@available(watchOS, unavailable)
+@available(tvOS, unavailable)
+extension FoundationModels::SystemLanguageModel : FoundationModels::LanguageModel {
+  final public var capabilities: FoundationModels::LanguageModelCapabilities {
+    get
+  }
+  final public var executorConfiguration: FoundationModels::SystemLanguageModel.FoundationModels::Executor.FoundationModels::Configuration {
+    get
+  }
+}
+@available(iOS 27.0, macOS 27.0, visionOS 27.0, *)
+@available(watchOS, unavailable)
+@available(tvOS, unavailable)
+extension FoundationModels::SystemLanguageModel {
+  public struct Executor : FoundationModels::LanguageModelExecutor {
+    public typealias Model = FoundationModels::SystemLanguageModel
+    public init(configuration: FoundationModels::SystemLanguageModel.FoundationModels::Executor.FoundationModels::Configuration)
+    public func prewarm(model: FoundationModels::SystemLanguageModel.FoundationModels::Executor.FoundationModels::Model, transcript: FoundationModels::Transcript)
+    #if compiler(>=5.3) && $AsyncExecutionBehaviorAttributes
+    nonisolated(nonsending) public func respond(to request: FoundationModels::LanguageModelExecutorGenerationRequest, model: FoundationModels::SystemLanguageModel, streamingInto channel: FoundationModels::LanguageModelExecutorGenerationChannel) async throws
+    #endif
+  }
+}
+@available(iOS 27.0, macOS 27.0, visionOS 27.0, *)
+@available(watchOS, unavailable)
+@available(tvOS, unavailable)
+extension FoundationModels::SystemLanguageModel.FoundationModels::Executor {
+  public struct Configuration : Swift::Hashable & Swift::Sendable {
+    public static func == (a: FoundationModels::SystemLanguageModel.FoundationModels::Executor.FoundationModels::Configuration, b: FoundationModels::SystemLanguageModel.FoundationModels::Executor.FoundationModels::Configuration) -> Swift::Bool
+    public func hash(into hasher: inout Swift::Hasher)
+    public var hashValue: Swift::Int {
+      get
+    }
+  }
+}
+@available(iOS 26.0, macOS 26.0, visionOS 26.0, *)
+@available(watchOS, unavailable)
+@available(tvOS, unavailable)
+extension FoundationModels::SystemLanguageModel {
+  @available(iOS 26.0, macOS 26.0, visionOS 26.0, *)
+  @available(watchOS, unavailable)
+  @available(tvOS, unavailable)
+  public struct Guardrails : Swift::Sendable {
+  }
+}
+@available(iOS 26.0, macOS 26.0, visionOS 26.0, *)
+@available(watchOS, unavailable)
+@available(tvOS, unavailable)
+extension FoundationModels::SystemLanguageModel.FoundationModels::Guardrails {
+  public static let `default`: FoundationModels::SystemLanguageModel.FoundationModels::Guardrails
+  public static let permissiveContentTransformations: FoundationModels::SystemLanguageModel.FoundationModels::Guardrails
+}
+@available(iOS 26.0, macOS 26.0, visionOS 26.0, *)
+@available(watchOS, unavailable)
+@available(tvOS, unavailable)
+extension FoundationModels::SystemLanguageModel {
+  @available(iOS 26.0, macOS 26.0, visionOS 26.0, *)
+  @available(watchOS, unavailable)
+  @available(tvOS, unavailable)
+  @frozen public enum Availability : Swift::Equatable, Swift::Sendable {
+    case available
+    case unavailable(FoundationModels::SystemLanguageModel.FoundationModels::Availability.FoundationModels::UnavailableReason)
+    public static func == (a: FoundationModels::SystemLanguageModel.FoundationModels::Availability, b: FoundationModels::SystemLanguageModel.FoundationModels::Availability) -> Swift::Bool
+  }
+}
+@available(iOS 26.0, macOS 26.0, visionOS 26.0, *)
+@available(watchOS, unavailable)
+@available(tvOS, unavailable)
+extension FoundationModels::SystemLanguageModel.FoundationModels::Availability {
+  @available(iOS 26.0, macOS 26.0, visionOS 26.0, *)
+  @available(watchOS, unavailable)
+  @available(tvOS, unavailable)
+  public enum UnavailableReason : Swift::Equatable, Swift::Sendable {
+    case deviceNotEligible
+    case appleIntelligenceNotEnabled
+    case modelNotReady
+    public static func == (a: FoundationModels::SystemLanguageModel.FoundationModels::Availability.FoundationModels::UnavailableReason, b: FoundationModels::SystemLanguageModel.FoundationModels::Availability.FoundationModels::UnavailableReason) -> Swift::Bool
+    public func hash(into hasher: inout Swift::Hasher)
+    public var hashValue: Swift::Int {
+      get
+    }
+  }
+113:    public func prewarm(model: FoundationModels::PrivateCloudComputeLanguageModel.FoundationModels::Executor.FoundationModels::Model, transcript: FoundationModels::Transcript)
+136:  nonisolated(nonsending) final public var contextSize: Swift::Int {
+311:    public func prewarm(model: FoundationModels::SystemLanguageModel.FoundationModels::Executor.FoundationModels::Model, transcript: FoundationModels::Transcript)
+411:  nonisolated(nonsending) final public func tokenCount(for prompt: some PromptRepresentable) async throws -> Swift::Int
+417:  nonisolated(nonsending) final public func tokenCount(for instructions: FoundationModels::Instructions) async throws -> Swift::Int
+423:  nonisolated(nonsending) final public func tokenCount(for tools: [any FoundationModels::Tool]) async throws -> Swift::Int
+429:  nonisolated(nonsending) final public func tokenCount(for schema: FoundationModels::GenerationSchema) async throws -> Swift::Int
+435:  nonisolated(nonsending) final public func tokenCount(for transcriptEntries: some Collection<Transcript.Entry>) async throws -> Swift::Int
+446:  final public var contextSize: Swift::Int {
+449:      return _contextSize
+461:  final internal var _contextSize: Swift::Int {
+1134:@attached(extension, conformances: FoundationModels::Generable, names: named(init(_:)), named(generatedContent)) @attached(member, names: arbitrary) public macro Generable(description: Swift::String? = nil) = #externalMacro(module: "FoundationModelsMacros", type: "GenerableMacro")
+1137:@attached(extension, conformances: FoundationModels::Generable, names: named(init(_:)), named(generatedContent)) @attached(member, names: arbitrary) public macro Generable(description: Swift::String? = nil, representNilExplicitlyInGeneratedContent: Swift::Bool) = #externalMacro(module: "FoundationModelsMacros", type: "GenerableMacro")
+1140:@attached(extension, conformances: FoundationModels::Generable, names: named(init(_:)), named(generatedContent)) @attached(member, names: arbitrary) public macro Generable(name: Swift::String, description: Swift::String? = nil, representNilExplicitlyInGeneratedContent: Swift::Bool = false) = #externalMacro(module: "FoundationModelsMacros", type: "GenerableMacro")
+1143:@attached(peer) public macro Guide<T>(description: Swift::String? = nil, _ guides: FoundationModels::GenerationGuide<T>...) = #externalMacro(module: "FoundationModelsMacros", type: "GuideMacro") where T : FoundationModels::Generable
+1146:@attached(peer) public macro Guide<RegexOutput>(description: Swift::String? = nil, _ guides: _StringProcessing::Regex<RegexOutput>) = #externalMacro(module: "FoundationModelsMacros", type: "GuideMacro")
+1149:@attached(peer) public macro Guide(description: Swift::String) = #externalMacro(module: "FoundationModelsMacros", type: "GuideMacro")
+1556:  case contextSizeExceeded(FoundationModels::LanguageModelError.FoundationModels::ContextSizeExceeded)
+1570:  case contextSizeExceeded(FoundationModels::LanguageModelError.FoundationModels::ContextSizeExceeded)
+1585:    public var contextSize: Swift::Int
+9:283:    public static let general: FoundationModels::SystemLanguageModel.FoundationModels::UseCase
+10:284:    public static let contentTagging: FoundationModels::SystemLanguageModel.FoundationModels::UseCase
+11:285:    public static func == (a: FoundationModels::SystemLanguageModel.FoundationModels::UseCase, b: FoundationModels::SystemLanguageModel.FoundationModels::UseCase) -> Swift::Bool
+33:390:  convenience public init(useCase: FoundationModels::SystemLanguageModel.FoundationModels::UseCase = .general, guardrails: FoundationModels::SystemLanguageModel.FoundationModels::Guardrails = Guardrails.default)
+34:397:  convenience public init(adapter: FoundationModels::SystemLanguageModel.FoundationModels::Adapter, guardrails: FoundationModels::SystemLanguageModel.FoundationModels::Guardrails = .default)
+45:525:extension FoundationModels::SystemLanguageModel.FoundationModels::Adapter {
+46:536:extension FoundationModels::SystemLanguageModel.FoundationModels::Adapter {
+47:543:  @_silgen_name("$s16FoundationModels19SystemLanguageModelC7AdapterV12isCompatibleySb16BackgroundAssets9AssetPackVFZ")
+48:560:extension FoundationModels::SystemLanguageModel.FoundationModels::Adapter {
+49:565:    case invalidAsset(FoundationModels::SystemLanguageModel.FoundationModels::Adapter.FoundationModels::AssetError.FoundationModels::Context)
+  final public var executorConfiguration: FoundationModels::SystemLanguageModel.FoundationModels::Executor.FoundationModels::Configuration {
+    get
+  }
+}
+@available(iOS 27.0, macOS 27.0, visionOS 27.0, *)
+@available(watchOS, unavailable)
+@available(tvOS, unavailable)
+extension FoundationModels::SystemLanguageModel {
+  public struct Executor : FoundationModels::LanguageModelExecutor {
+    public typealias Model = FoundationModels::SystemLanguageModel
+    public init(configuration: FoundationModels::SystemLanguageModel.FoundationModels::Executor.FoundationModels::Configuration)
+    public func prewarm(model: FoundationModels::SystemLanguageModel.FoundationModels::Executor.FoundationModels::Model, transcript: FoundationModels::Transcript)
+    #if compiler(>=5.3) && $AsyncExecutionBehaviorAttributes
+    nonisolated(nonsending) public func respond(to request: FoundationModels::LanguageModelExecutorGenerationRequest, model: FoundationModels::SystemLanguageModel, streamingInto channel: FoundationModels::LanguageModelExecutorGenerationChannel) async throws
+    #endif
+  }
+}
+@available(iOS 27.0, macOS 27.0, visionOS 27.0, *)
+@available(watchOS, unavailable)
+@available(tvOS, unavailable)
+extension FoundationModels::SystemLanguageModel.FoundationModels::Executor {
+  public struct Configuration : Swift::Hashable & Swift::Sendable {
+    public static func == (a: FoundationModels::SystemLanguageModel.FoundationModels::Executor.FoundationModels::Configuration, b: FoundationModels::SystemLanguageModel.FoundationModels::Executor.FoundationModels::Configuration) -> Swift::Bool
+    public func hash(into hasher: inout Swift::Hasher)
+    public var hashValue: Swift::Int {
+      get
+    }
+  }
+}
+@available(iOS 26.0, macOS 26.0, visionOS 26.0, *)
+@available(watchOS, unavailable)
+@available(tvOS, unavailable)
+extension FoundationModels::SystemLanguageModel {
+  @available(iOS 26.0, macOS 26.0, visionOS 26.0, *)
+  @available(watchOS, unavailable)
+  @available(tvOS, unavailable)
+  public struct Guardrails : Swift::Sendable {
+  }
+}
+@available(iOS 26.0, macOS 26.0, visionOS 26.0, *)
+@available(watchOS, unavailable)
+@available(tvOS, unavailable)
+extension FoundationModels::SystemLanguageModel.FoundationModels::Guardrails {
+  public static let `default`: FoundationModels::SystemLanguageModel.FoundationModels::Guardrails
+  public static let permissiveContentTransformations: FoundationModels::SystemLanguageModel.FoundationModels::Guardrails
+}
+@available(iOS 26.0, macOS 26.0, visionOS 26.0, *)
+@available(watchOS, unavailable)
+@available(tvOS, unavailable)
+extension FoundationModels::SystemLanguageModel {
+  @available(iOS 26.0, macOS 26.0, visionOS 26.0, *)
+  @available(watchOS, unavailable)
+  @available(tvOS, unavailable)

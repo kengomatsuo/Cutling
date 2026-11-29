@@ -1,0 +1,28 @@
+# ax-probe on TextEdit with a test file made for this run, 2026-11-29, macOS 27.2.1; shell process was AXIsProcessTrusted()==true
+trusted: true pid: 21184 name: TextEdit
+== application attribute names: AXFunctionRowTopLevelElements,AXFrame,AXChildren,AXFocusedUIElement,AXFrontmost,AXRole,AXExtrasMenuBar,AXMainWindow,AXFocusedWindow,AXTitle,AXChildrenInNavigationOrder,AXEnhancedUserInterface,AXPreferredLanguage,AXRoleDescription,AXHidden,AXMenuBar,AXWindows,AXSize,AXPosition
+== focused window: Role=AXWindow Subrole=AXStandardWindow RoleDescription=standard window Identifier=_NS:31 Title.len=14[probe-test.txt] Document=present
+   window attribute names: AXFocused,AXFullScreen,AXTitle,AXChildrenInNavigationOrder,AXFrame,AXPosition,AXGrowArea,AXMinimizeButton,AXDocument,AXSections,AXCloseButton,AXMain,AXActivationPoint,AXFullScreenButton,AXProxy,AXDefaultButton,AXMinimized,AXChildren,AXRole,AXParent,AXTitleUIElement,AXCancelButton,AXModal,AXSubrole,AXZoomButton,AXRoleDescription,AXSize,AXToolbarButton,AXIdentifier
+== focused element: Role=AXTextArea RoleDescription=text entry area Identifier=First Text View Value.len=46[Dear Sari,
+Please send the invoice by Friday.
+]
+   attribute names: AXFocused,AXChildrenInNavigationOrder,AXSelectedText,AXFrame,AXInsertionPointLineNumber,AXPosition,AXNumberOfCharacters,AXSharedTextUIElements,AXSelectedTextRange,AXHelp,AXChildren,AXRole,AXParent,AXTopLevelUIElement,AXSharedCharacterRange,AXSelectedTextRanges,AXVisibleCharacterRange,AXDescription,AXValue,AXRoleDescription,AXSize,AXIdentifier,AXWindow,AXTextInputMarkedRange
+== tree under focused window (depth 4)
+Role=AXWindow Subrole=AXStandardWindow RoleDescription=standard window Identifier=_NS:31 Title.len=14[probe-test.txt] Document=present
+  Role=AXScrollArea RoleDescription=scroll area Identifier=_NS:8
+    Role=AXTextArea RoleDescription=text entry area Identifier=First Text View Value.len=46[Dear Sari,
+Please send the invoice by Friday.
+]
+    Role=AXScrollBar RoleDescription=scroll bar Identifier=_NS:24
+    Role=AXScrollBar RoleDescription=scroll bar Identifier=_NS:27
+  Role=AXButton Subrole=AXCloseButton RoleDescription=close button
+  Role=AXButton Subrole=AXFullScreenButton RoleDescription=full screen button Help.len=49[this button also has an action to zoom the window]
+    Role=AXGroup RoleDescription=group
+      Role=AXGroup RoleDescription=group
+  Role=AXButton Subrole=AXMinimizeButton RoleDescription=minimise button
+  Role=AXMenuButton RoleDescription=menu button Description.len=16[document actions]
+  Role=AXImage RoleDescription=image Title.len=14[probe-test.txt]
+  Role=AXStaticText RoleDescription=text Value.len=14[probe-test.txt]
+set: 0
+get: 0 Sari
+stringForRange: 0 Dear Sari,

@@ -1,0 +1,55 @@
+# ax-probe on a Mail compose window opened by mailto:sari.wulandari@example.com?subject=ax%20probe (a test address, nothing sent), 2026-11-29, macOS 27.2.1
+trusted: true pid: 21476 name: Mail
+== application attribute names: AXFunctionRowTopLevelElements,AXFrame,AXChildren,AXFocusedUIElement,AXFrontmost,AXRole,AXExtrasMenuBar,AXMainWindow,AXFocusedWindow,AXTitle,AXChildrenInNavigationOrder,AXEnhancedUserInterface,AXPreferredLanguage,AXRoleDescription,AXHidden,AXMenuBar,AXWindows,AXSize,AXPosition
+== focused or main window: Role=AXWindow Subrole=AXStandardWindow RoleDescription=standard window Identifier=_NS:41 Title.len=8[ax probe]
+   window attribute names: AXFocused,AXFullScreen,AXTitle,AXChildrenInNavigationOrder,AXFrame,AXPosition,AXGrowArea,AXMinimizeButton,AXDocument,AXSections,AXCloseButton,AXMain,AXActivationPoint,AXFullScreenButton,AXProxy,AXDefaultButton,AXMinimized,AXChildren,AXRole,AXParent,AXTitleUIElement,AXCancelButton,AXModal,AXSubrole,AXZoomButton,AXRoleDescription,AXSize,AXToolbarButton,AXIdentifier
+== focused element: Role=AXWebArea RoleDescription=HTML content Description.len=28[redacted: an unrelated message in the main window] URL=present
+   attribute names: AXURL,AXPostsOwnLiveRegionAnnouncements,AXPreventKeyboardDOMEventDispatch,AXCustomActions,AXRoleDescription,AXParent,AXFocused,AXTitle,AXStartTextMarker,AXDOMIdentifier,AXHelp,AXVisited,AXLayoutCount,AXChildren,AXPerformsOwnTextStitching,AXIdentifier,AXDOMClassList,AXLoadingProgress,AXDescription,AXEnabled,AXTopLevelUIElement,AXSize,AXWindow,AXRole,AXBlockQuoteLevel,AXTextInputMarkedRange,AXTextInputMarkedTextMarkerRange,AXVisibleCharacterRange,_AXPrimaryScreenHeight,AXLinkUIElements,AXLoaded,AXCaretBrowsingEnabled,AXElementBusy,AXEndTextMarker,AXValue,AXLinkedUIElements,AXSelected,AXChildrenInNavigationOrder,AXPosition,AXCustomContent,AXSelectedTextMarkerRange,AXLanguage,AXFrame
+== tree under focused window (depth 12)
+Role=AXWindow Subrole=AXStandardWindow RoleDescription=standard window Identifier=_NS:41 Title.len=8[ax probe]
+  Role=AXGroup RoleDescription=group
+    Role=AXGroup RoleDescription=group
+      Role=AXScrollArea RoleDescription=scroll area
+        Role=AXWebArea RoleDescription=HTML content URL=present
+        Role=AXScrollBar RoleDescription=scroll bar
+  Role=AXStaticText RoleDescription=text Identifier=lablel_to Value.len=3[To:]
+  Role=AXTextField RoleDescription=text field Identifier=Mail.toField Value.len=1[￼]
+    Role=AXTextField Subrole=AXTextAttachment RoleDescription=attached text Value.len=26[sari.wulandari@example.com]
+  Role=AXButton RoleDescription=button Description.len=12[add contacts]
+  Role=AXStaticText RoleDescription=text Identifier=label_cc Value.len=3[Cc:]
+  Role=AXTextField RoleDescription=text field Identifier=Mail.ccField
+  Role=AXButton RoleDescription=button Description.len=12[add contacts]
+  Role=AXStaticText RoleDescription=text Identifier=label_subject Value.len=8[Subject:]
+  Role=AXTextField RoleDescription=text field Identifier=Mail.subjectField Value.len=8[ax probe]
+  Role=AXGroup RoleDescription=group Description.len=10[Formatting]
+    Role=AXMenuButton RoleDescription=menu button Description.len=15[paragraph style] Help.len=24[Choose a paragraph style]
+    Role=AXPopUpButton RoleDescription=pop-up button Description.len=8[typeface] Value.len=9[Helvetica] Help.len=19[Choose the typeface]
+    Role=AXPopUpButton RoleDescription=pop-up button Description.len=5[style] Value.len=7[Regular] Help.len=16[Choose the style]
+    Role=AXPopUpButton RoleDescription=pop-up button Description.len=9[font size] Value.len=2[12] Help.len=17[Set the font size]
+    Role=AXButton RoleDescription=button Description.len=11[text colour] Value.len=5[Clear] Help.len=31[Click to choose the text colour]
+    Role=AXButton RoleDescription=button Description.len=22[text background colour] Value.len=5[Clear] Help.len=42[Click to choose the text background colour]
+    Role=AXGroup RoleDescription=group
+      Role=AXCheckBox Subrole=AXSegment RoleDescription=tickbox Description.len=4[bold] Help.len=9[Bold text]
+      Role=AXCheckBox Subrole=AXSegment RoleDescription=tickbox Description.len=6[italic] Help.len=14[Italicise text]
+      Role=AXCheckBox Subrole=AXSegment RoleDescription=tickbox Description.len=9[underline] Help.len=14[Underline text]
+      Role=AXCheckBox Subrole=AXSegment RoleDescription=tickbox Description.len=13[strikethrough] Help.len=18[Strikethrough text]
+    Role=AXGroup RoleDescription=group
+      Role=AXCheckBox Subrole=AXSegment RoleDescription=tickbox Description.len=10[align left] Help.len=18[Align text to left]
+      Role=AXCheckBox Subrole=AXSegment RoleDescription=tickbox Description.len=12[align centre] Help.len=11[Centre text]
+      Role=AXCheckBox Subrole=AXSegment RoleDescription=tickbox Description.len=11[align right] Help.len=19[Align text to right]
+    Role=AXMenuButton RoleDescription=menu button Description.len=4[List]
+  Role=AXStaticText RoleDescription=text Identifier=label_from Value.len=5[From:]
+  Role=AXPopUpButton RoleDescription=pop-up button Identifier=popup_from Value.len=40[redacted: the From account] Help.len=46[Choose which address to send this message from]
+  Role=AXToolbar RoleDescription=toolbar
+    Role=AXButton RoleDescription=button Description.len=5[Reply]
+    Role=AXRadioButton RoleDescription=radio button Description.len=6[Format]
+    Role=AXButton RoleDescription=button Description.len=15[Emoji & Symbols]
+    Role=AXButton RoleDescription=button Description.len=13[Writing Tools] Help.len=24[Show Writing Tools Panel]
+    Role=AXMenuButton RoleDescription=menu button Description.len=13[Header Fields]
+    Role=AXMenuButton RoleDescription=menu button Description.len=6[Attach]
+    Role=AXMenuButton RoleDescription=menu button Identifier=sendLater Description.len=10[Send Later]
+    Role=AXButton RoleDescription=button Identifier=send Description.len=4[Send]
+  Role=AXButton Subrole=AXCloseButton RoleDescription=close button
+  Role=AXButton Subrole=AXFullScreenButton RoleDescription=full screen button Help.len=49[this button also has an action to zoom the window]
+    Role=AXGroup RoleDescription=group
+  Role=AXButton Subrole=AXMinimizeButton RoleDescription=minimise button

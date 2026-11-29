@@ -1,0 +1,306 @@
+// Source: /Users/hafang/Repositories/_mac/Xcode/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks/ApplicationServices.framework/Frameworks/HIServices.framework/Headers (MacOSX27.2.sdk), lines copied 2026-11-29; format file:line: text
+AXAttributeConstants.h:45:	kAXRoleAttribute
+AXAttributeConstants.h:46:	kAXSubroleAttribute
+AXAttributeConstants.h:48:	kAXTitleAttribute
+AXAttributeConstants.h:49:	kAXDescriptionAttribute
+AXAttributeConstants.h:50:	kAXHelpAttribute
+AXAttributeConstants.h:54:	kAXChildrenAttribute
+AXAttributeConstants.h:59:	kAXTitleUIElementAttribute
+AXAttributeConstants.h:62:    kAXSharedFocusElementsAttribute
+AXAttributeConstants.h:71:	kAXValueAttribute
+AXAttributeConstants.h:80:	kAXSelectedTextAttribute
+AXAttributeConstants.h:81:	kAXSelectedTextRangeAttribute
+AXAttributeConstants.h:82:    kAXSelectedTextRangesAttribute
+AXAttributeConstants.h:83:	kAXVisibleCharacterRangeAttribute
+AXAttributeConstants.h:84:	kAXNumberOfCharactersAttribute
+AXAttributeConstants.h:112:	kAXFrontmostAttribute
+AXAttributeConstants.h:114:	kAXMainWindowAttribute
+AXAttributeConstants.h:115:	kAXFocusedWindowAttribute
+AXAttributeConstants.h:116:	kAXFocusedUIElementAttribute
+AXAttributeConstants.h:159:	kAXTabsAttribute
+AXAttributeConstants.h:168:	kAXDocumentAttribute
+AXAttributeConstants.h:173:	kAXURLAttribute
+AXAttributeConstants.h:175:	kAXLabelValueAttribute
+AXAttributeConstants.h:187:	@defined kAXRoleAttribute
+AXAttributeConstants.h:197:	kAXSubroleAttribute.
+AXAttributeConstants.h:208:	the kAXRoleAttribute, it must also provide the kAXRoleDescriptionAttribute.
+AXAttributeConstants.h:210:#define kAXRoleAttribute				CFSTR("AXRole")
+AXAttributeConstants.h:214:	@defined kAXSubroleAttribute
+AXAttributeConstants.h:218:	by kAXRoleAttribute.
+AXAttributeConstants.h:229:	Required only when an element's kAXRoleAttribute alone doesn't provide an assistive
+AXAttributeConstants.h:232:	An example element that offers the kAXSubroleAttribute is a window's close box. Its
+AXAttributeConstants.h:233:	kAXRoleAttribute value is kAXButtonRole and its kAXSubroleAttribute is
+AXAttributeConstants.h:241:	the kAXSubroleAttribute, it must also provide the kAXRoleDescriptionAttribute.
+AXAttributeConstants.h:243:#define kAXSubroleAttribute				CFSTR("AXSubrole")
+AXAttributeConstants.h:255:	Two elements with the same kAXRoleAttribute and kAXSubroleAttribute should have the
+AXAttributeConstants.h:276:	@define kAXHelpAttribute
+AXAttributeConstants.h:289:#define kAXHelpAttribute				CFSTR("AXHelp")
+AXAttributeConstants.h:292:	@defined kAXTitleAttribute
+AXAttributeConstants.h:308:#define kAXTitleAttribute				CFSTR("AXTitle")
+AXAttributeConstants.h:314:	@defined kAXValueAttribute
+AXAttributeConstants.h:319:	and whether a check box is checked are all communicated by the kAXValueAttribute of
+AXAttributeConstants.h:327:	role that offers kAXValueAttribute will specify the type of data that will be used
+AXAttributeConstants.h:333:	a kAXScrollBar's kAXValueAttribute is writable because it allows an efficient way
+AXAttributeConstants.h:335:	contrast, a kAXCheckBox's kAXValueAttribute is not settable because underlying
+AXAttributeConstants.h:337:	changes its own kAXValueAttribute appropriately in response to the kAXPressAction.
+AXAttributeConstants.h:342:#define kAXValueAttribute				CFSTR("AXValue")
+AXAttributeConstants.h:348:    Used to supplement kAXValueAttribute.  This attribute returns a string description that best 
+AXAttributeConstants.h:349:    describes the current value stored in kAXValueAttribute.  This is useful for things like
+AXAttributeConstants.h:350:    slider where the numeric value in kAXValueAttribute does not always convey enough information
+AXAttributeConstants.h:360:    Recommended for elements that support kAXValueAttribute.
+AXAttributeConstants.h:369:	Only used in conjunction with kAXValueAttribute and kAXMaxValueAttribute, this
+AXAttributeConstants.h:372:	of how much the kAXValueAttribute can vary.
+AXAttributeConstants.h:374:	Value: Same data type as the element's kAXValueAttribute.
+AXAttributeConstants.h:378:	Required for many user maniipulatable elements. See kAXValueAttribute for more
+AXAttributeConstants.h:387:	Only used in conjunction with kAXValueAttribute and kAXMinValueAttribute, this
+AXAttributeConstants.h:390:	of how much the kAXValueAttribute can vary.
+AXAttributeConstants.h:392:	Value: Same data type as the element's kAXValueAttribute.
+AXAttributeConstants.h:396:	Required for many user maniipulatable elements. See kAXValueAttribute for more
+AXAttributeConstants.h:405:	Only used in conjunction with kAXValueAttribute, this attribute represents the amount
+AXAttributeConstants.h:410:	Value: Same data type as the element's kAXValueAttribute.
+AXAttributeConstants.h:424:	Value: A CFArrayRef of whatever type the element uses for its kAXValueAttribute.
+AXAttributeConstants.h:435:	kAXPlaceholderValueAttribute
+AXAttributeConstants.h:445:#define kAXPlaceholderValueAttribute			CFSTR("AXPlaceholderValue")
+AXAttributeConstants.h:515:	@define kAXChildrenAttribute
+AXAttributeConstants.h:518:	group's kAXChildrenAttribute is an array of tab radio button elements. A window's
+AXAttributeConstants.h:519:	kAXChildrenAttribute is an array of the first-order views elements within the window.
+AXAttributeConstants.h:520:	A menu's kAXChildrenAttribute is an array of the menu item elements.
+AXAttributeConstants.h:532:#define kAXChildrenAttribute				CFSTR("AXChildren")
+AXAttributeConstants.h:539:	This is a the subset of the element's kAXChildrenAttribute that are selected. This is
+AXAttributeConstants.h:559:	This is a the subset of the element's kAXChildrenAttribute that a sighted user can
+AXAttributeConstants.h:663:	@define kAXDescriptionAttribute
+AXAttributeConstants.h:667:	is less wordy than the kAXHelpAttribute. Typically, the description should be
+AXAttributeConstants.h:679:#define kAXDescriptionAttribute			CFSTR("AXDescription")
+AXAttributeConstants.h:684:	@define kAXSelectedTextAttribute
+AXAttributeConstants.h:694:#define kAXSelectedTextAttribute			CFSTR("AXSelectedText")
+AXAttributeConstants.h:698:	@define kAXSelectedTextRangeAttribute
+AXAttributeConstants.h:709:#define kAXSelectedTextRangeAttribute			CFSTR("AXSelectedTextRange")
+AXAttributeConstants.h:712:	@define kAXSelectedTextRangesAttribute
+AXAttributeConstants.h:723:#define kAXSelectedTextRangesAttribute			CFSTR("AXSelectedTextRanges")
+AXAttributeConstants.h:727:	@define kAXVisibleCharacterRangeAttribute
+AXAttributeConstants.h:736:	Required for elements of role kAXTextAreaRole. Not required for any other
+AXAttributeConstants.h:737:	elements, including those of role kAXTextFieldRole.
+AXAttributeConstants.h:740:#define kAXVisibleCharacterRangeAttribute		CFSTR("AXVisibleCharacterRange")
+AXAttributeConstants.h:744:	@define kAXNumberOfCharactersAttribute
+AXAttributeConstants.h:754:#define kAXNumberOfCharactersAttribute			CFSTR("AXNumberOfCharacters")
+AXAttributeConstants.h:782:    @define kAXSharedFocusElementsAttribute
+AXAttributeConstants.h:789:    array returned for kAXSharedFocusElementsAttribute.
+AXAttributeConstants.h:795:#define kAXSharedFocusElementsAttribute         CFSTR("AXSharedFocusElements")
+AXAttributeConstants.h:799:	@define kAXInsertionPointLineNumberAttribute
+AXAttributeConstants.h:801:#define kAXInsertionPointLineNumberAttribute		CFSTR("AXInsertionPointLineNumber")
+AXAttributeConstants.h:1005:#define kAXFrontmostAttribute				CFSTR("AXFrontmost")
+AXAttributeConstants.h:1007:#define kAXMainWindowAttribute				CFSTR("AXMainWindow")
+AXAttributeConstants.h:1008:#define kAXFocusedWindowAttribute			CFSTR("AXFocusedWindow")
+AXAttributeConstants.h:1009:#define kAXFocusedUIElementAttribute			CFSTR("AXFocusedUIElement") 
+AXAttributeConstants.h:1030:#define kAXTabsAttribute				CFSTR("AXTabs")
+AXAttributeConstants.h:1031:#define kAXTitleUIElementAttribute			CFSTR("AXTitleUIElement")
+AXAttributeConstants.h:1040:#define kAXDocumentAttribute				CFSTR("AXDocument")
+AXAttributeConstants.h:1085:	Value: A AXUIElementRef of role kAXTextFieldRole that is used to edit the
+AXAttributeConstants.h:1100:	Value: A AXUIElementRef of role kAXTextFieldRole that is used to edit the
+AXAttributeConstants.h:1115:	Value: A AXUIElementRef of role kAXTextFieldRole that is used to edit the
+AXAttributeConstants.h:1130:	Value: A AXUIElementRef of role kAXTextFieldRole that is used to edit the
+AXAttributeConstants.h:1145:	Value: A AXUIElementRef of role kAXTextFieldRole that is used to edit the
+AXAttributeConstants.h:1160:	Value: A AXUIElementRef of role kAXTextFieldRole that is used to edit the
+AXAttributeConstants.h:1175:	Value: A AXUIElementRef of role kAXTextFieldRole that is used to edit the
+AXAttributeConstants.h:1192:	@define kAXURLAttribute
+AXAttributeConstants.h:1200:#define kAXURLAttribute					CFSTR("AXURL")
+AXAttributeConstants.h:1202:#define kAXLabelValueAttribute				CFSTR("AXLabelValue")
+AXAttributeConstants.h:1297:#define kAXIdentifierAttribute				CFSTR("AXIdentifier")
+AXAttributeConstants.h:1309:#define kAXStringForRangeParameterizedAttribute        	CFSTR("AXStringForRange")
+AXAttributeConstants.h:1314:#define kAXAttributedStringForRangeParameterizedAttribute CFSTR("AXAttributedStringForRange")
+AXRoleConstants.h:350:#define kAXComboBoxRole					CFSTR("AXComboBox")
+AXRoleConstants.h:360:#define kAXTextFieldRole 				CFSTR("AXTextField")
+AXRoleConstants.h:361:#define	kAXTextAreaRole					CFSTR("AXTextArea")
+AXRoleConstants.h:408:#define kAXSecureTextFieldSubrole			CFSTR("AXSecureTextField")
+AXUIElement.h:33: return <code>kAXErrorNotImplemented</code>.
+AXUIElement.h:38: <dt><code>kAXErrorCannotComplete</code></dt><dd>There is a problem with messaging (such as when messaging to the server fails or when the accessible application is unresponsive
+AXUIElement.h:49: @deprecated  In OS X 10.9 and later. Use AXIsProcessTrustedWithOptions instead.
+AXUIElement.h:55: @function AXIsProcessTrustedWithOptions
+AXUIElement.h:59: KEY: kAXTrustedCheckOptionPrompt
+AXUIElement.h:64:extern Boolean AXIsProcessTrustedWithOptions (CFDictionaryRef __nullable options) CF_AVAILABLE_MAC(10_9);
+AXUIElement.h:66:extern CFStringRef kAXTrustedCheckOptionPrompt CF_AVAILABLE_MAC(10_9);
+AXUIElement.h:69: @function AXIsProcessTrusted
+AXUIElement.h:74:extern Boolean AXIsProcessTrusted (void) CF_AVAILABLE_MAC(10_4);
+AXUIElement.h:127: <dt><code>kAXErrorCannotComplete</code></dt><dd>The function cannot complete because messaging has failed in some way.</dd>
+AXUIElement.h:128: <dt><code>kAXErrorNotImplemented</code></dt><dd>The process does not fully support the accessibility API.</dd></dl>
+AXUIElement.h:133: @function AXUIElementCopyAttributeValue
+AXUIElement.h:140: @result If unsuccessful, <code>AXUIElementCopyAttributeValue</code> may return one of the following error codes, among others:
+AXUIElement.h:145: <dt><code>kAXErrorCannotComplete</code></dt><dd>The function cannot complete because messaging has failed in some way.</dd>
+AXUIElement.h:146: <dt><code>kAXErrorNotImplemented</code></dt><dd>The process does not fully support the accessibility API.</dd></dl>
+AXUIElement.h:148:extern AXError	AXUIElementCopyAttributeValue (AXUIElementRef element, CFStringRef attribute, CFTypeRef __nullable * __nonnull CF_RETURNS_RETAINED value);
+AXUIElement.h:162: <dt><code>kAXErrorCannotComplete</code></dt><dd>The function cannot complete because messaging has failed in some way.</dd>
+AXUIElement.h:163: <dt><code>kAXErrorNotImplemented</code></dt><dd>The process does not fully support the accessibility API.</dd></dl>
+AXUIElement.h:168: @function AXUIElementCopyAttributeValues
+AXUIElement.h:178: @result If unsuccessful, <code>AXUIElementCopyAttributeValues</code> may return one of the following error codes, among others:
+AXUIElement.h:182: <dt><code>kAXErrorCannotComplete</code></dt><dd>The function cannot complete because messaging has failed in some way.</dd>
+AXUIElement.h:183: <dt><code>kAXErrorNotImplemented</code></dt><dd>The process does not fully support the accessibility API.</dd></dl>
+AXUIElement.h:185:extern AXError  AXUIElementCopyAttributeValues (AXUIElementRef element, CFStringRef attribute, CFIndex index, CFIndex maxValues, CFArrayRef __nullable * __nonnull CF_RETURNS_RETAINED values);
+AXUIElement.h:190: @discussion If you receive a <code>kAXErrorCannotComplete</code> error from this function, you might want to repeat the request or change the timeout value.
+AXUIElement.h:197: <dl><dt><code>kAXErrorCannotComplete</code></dt><dd>The function cannot complete because messaging has failed in some way (often due to a timeout).</dd>
+AXUIElement.h:202: <dt><code>kAXErrorNotImplemented</code></dt><dd>The process does not fully support the accessibility API.</dd></dl>
+AXUIElement.h:220: <dt><code>kAXErrorCannotComplete</code></dt><dd>The function cannot complete because messaging has failed in some way.</dd>
+AXUIElement.h:221: <dt><code>kAXErrorNotImplemented</code></dt><dd>The process does not fully support the accessibility API.</dd></dl>
+AXUIElement.h:241: <dt><code>kAXErrorCannotComplete</code></dt><dd>The function cannot complete because messaging has failed in some way.</dd>
+AXUIElement.h:242: <dt><code>kAXErrorNotImplemented</code></dt><dd>The process does not fully support the accessibility API.</dd></dl>
+AXUIElement.h:258: <dt><code>kAXErrorCannotComplete</code></dt><dd>The function cannot complete because messaging has failed in some way.</dd>
+AXUIElement.h:259: <dt><code>kAXErrorNotImplemented</code></dt><dd>The process does not fully support the accessibility API.</dd></dl>
+AXUIElement.h:264: @function AXUIElementCopyParameterizedAttributeValue
+AXUIElement.h:272: @result If unsuccessful, <code>AXUIElementCopyParameterizedAttributeValue</code> may return one of the following error codes, among others:
+AXUIElement.h:277: <dt><code>kAXErrorCannotComplete</code></dt><dd>The function cannot complete because messaging has failed in some way.</dd>
+AXUIElement.h:278: <dt><code>kAXErrorNotImplemented</code></dt><dd>The process does not fully support the accessibility API.</dd></dl>
+AXUIElement.h:280:extern AXError	AXUIElementCopyParameterizedAttributeValue (AXUIElementRef element, CFStringRef parameterizedAttribute, CFTypeRef parameter, CFTypeRef __nullable * __nonnull CF_RETURNS_RETAINED result) CF_AVAILABLE_MAC(10_3);
+AXUIElement.h:292: <dt><code>kAXErrorCannotComplete</code></dt><dd>The function cannot complete because messaging has failed in some way.</dd>
+AXUIElement.h:293: <dt><code>kAXErrorNotImplemented</code></dt><dd>The process does not fully support the accessibility API.</dd></dl>
+AXUIElement.h:309: <dt><code>kAXErrorCannotComplete</code></dt><dd>The function cannot complete because messaging has failed in some way.</dd>
+AXUIElement.h:310: <dt><code>kAXErrorNotImplemented</code></dt><dd>The process does not fully support the accessibility API.</dd></dl>
+AXUIElement.h:317: @discussion It is possible to receive the <code>kAXErrorCannotComplete</code> error code from this function because accessible applications often need to
+AXUIElement.h:320: can try to call this function again. Also, you may be able to increase the timeout value (see @link AXUIElementSetMessagingTimeout AXUIElementSetMessagingTimeout@/link).
+AXUIElement.h:328: <dt><code>kAXErrorCannotComplete</code></dt><dd>The function cannot complete because messaging has failed in some way or the application has not yet responded.</dd>
+AXUIElement.h:329: <dt><code>kAXErrorNotImplemented</code></dt><dd>The process does not fully support the accessibility API.</dd></dl>
+AXUIElement.h:334: @function AXUIElementCopyElementAtPosition
+AXUIElement.h:346: @result If unsuccessful, <code>AXUIElementCopyElementAtPosition</code> may return one of the following error codes, among others:
+AXUIElement.h:350: <dt><code>kAXErrorCannotComplete</code></dt><dd>The function cannot complete because messaging has failed in some way.</dd>
+AXUIElement.h:351: <dt><code>kAXErrorNotImplemented</code></dt><dd>The process does not fully support the accessibility API.</dd></dl>
+AXUIElement.h:353:extern AXError	AXUIElementCopyElementAtPosition (AXUIElementRef application, float x,float y, AXUIElementRef __nullable * __nonnull CF_RETURNS_RETAINED element);
+AXUIElement.h:356: @function AXUIElementCreateApplication
+AXUIElement.h:362:extern AXUIElementRef  AXUIElementCreateApplication (pid_t pid);
+AXUIElement.h:365: @function AXUIElementCreateSystemWide
+AXUIElement.h:371:extern AXUIElementRef  AXUIElementCreateSystemWide (void);
+AXUIElement.h:387: @function AXUIElementSetMessagingTimeout
+AXUIElement.h:389: @discussion Pass the system-wide accessibility object (see @link AXUIElementCreateSystemWide AXUIElementCreateSystemWide@/link) if you want to set the timeout globally for this process.
+AXUIElement.h:398: @result If unsuccessful, <code>AXUIElementSetMessagingTimeout</code> may return one of the following error codes, among others:
+AXUIElement.h:402:extern AXError AXUIElementSetMessagingTimeout (AXUIElementRef element, float timeoutInSeconds) CF_AVAILABLE_MAC(10_4);
+AXUIElement.h:423: <dt><code>kAXErrorCannotComplete</code></dt><dd>The function cannot complete because messaging has failed in some way.</dd>
+AXUIElement.h:424: <dt><code>kAXErrorNotImplemented</code></dt><dd>The process does not fully support the accessibility API.</dd></dl>
+AXUIElement.h:579: @function AXObserverCreate
+AXUIElement.h:587: @result If unsuccessful, <code>AXObserverCreate</code> may return one of the following error codes, among others:
+AXUIElement.h:591:extern AXError AXObserverCreate (pid_t application, AXObserverCallback callback, AXObserverRef __nullable * __nonnull CF_RETURNS_RETAINED outObserver);
+AXUIElement.h:594: @function AXObserverCreateWithInfoCallback
+AXUIElement.h:602: @result If unsuccessful, <code>AXObserverCreateWithInfoCallback</code> may return one of the following error codes, among others:
+AXUIElement.h:606:extern AXError AXObserverCreateWithInfoCallback (pid_t application, AXObserverCallbackWithInfo callback, AXObserverRef __nullable * __nonnull CF_RETURNS_RETAINED outObserver);
+AXUIElement.h:612: @param observer The observer object created from a call to @link AXObserverCreate AXObserverCreate@/link.
+AXUIElement.h:622: <dt><code>kAXErrorCannotComplete</code></dt><dd>The function cannot complete because messaging has failed in some way.</dd>
+AXUIElement.h:631: @param observer The observer object created from a call to @link AXObserverCreate AXObserverCreate@/link.
+AXUIElement.h:640: <dt><code>kAXErrorCannotComplete</code></dt><dd>The function cannot complete because messaging has failed in some way.</dd>
+AXUIElement.h:657: @param observer The observer object (created from a call to @link AXObserverCreate AXObserverCreate@/link) for which to get the run loop source.
+AXWebConstants.h:100:#define kAXDOMIdentifierAttribute CFSTR("AXDOMIdentifier")
+AXError.h:49:    kAXErrorCannotComplete			= -25204,
+AXError.h:61:    kAXErrorNotImplemented			= -25208,
+// --- AXUIElement.h AXIsProcessTrusted block
+37- <dt><code>kAXErrorIllegalArgument</code></dt><dd>At least one of the arguments is illegal (for example, NIL passed in for a pointer).</dd>
+38- <dt><code>kAXErrorCannotComplete</code></dt><dd>There is a problem with messaging (such as when messaging to the server fails or when the accessible application is unresponsive
+39- or waiting for user input). All functions that perform messaging can return this error code.</dd>
+40- <dt><code>kAXErrorAPIDisabled</code></dt><dd>The accessibility API is disabled. All functions that perform messaging can return this error code.</dd>
+41- </dl>
+42- 
+43- For more information on the definition and use of accessibility objects and on Mac OS X accessibility support in general, see {@linkdoc //apple_ref/doc/uid/TP40001078 Accessibility Overview}.
+44- */
+45-
+46-/*!
+47- @function AXAPIEnabled
+48- @abstract Returns whether the accessibility API is enabled.
+49: @deprecated  In OS X 10.9 and later. Use AXIsProcessTrustedWithOptions instead.
+50- @result Returns TRUE if the accessibility API is currently enabled, otherwise FALSE.
+51- */
+52-extern Boolean AXAPIEnabled (void) CF_DEPRECATED_MAC(10_0, 10_9);
+53-
+54-/*!
+55: @function AXIsProcessTrustedWithOptions
+56- @abstract Returns whether the current process is a trusted accessibility client.
+57- @param options A dictionary of options, or NULL to specify no options. The following options are available:
+58-     
+59- KEY: kAXTrustedCheckOptionPrompt
+60- VALUE: ACFBooleanRef indicating whether the user will be informed if the current process is untrusted. This could be used, for example, on application startup to always warn a user if accessibility is not enabled for the current process. Prompting occurs asynchronously and does not affect the return value.
+61-     
+62- @result Returns TRUE if the current process is a trusted accessibility client, FALSE if it is not.
+63- */
+64:extern Boolean AXIsProcessTrustedWithOptions (CFDictionaryRef __nullable options) CF_AVAILABLE_MAC(10_9);
+65-    
+66-extern CFStringRef kAXTrustedCheckOptionPrompt CF_AVAILABLE_MAC(10_9);
+67-
+68-/*!
+69: @function AXIsProcessTrusted
+70- @abstract Returns whether the current process is a trusted accessibility client.
+71- 
+72- @result Returns TRUE if the current process is a trusted accessibility client, FALSE if it is not.
+73- */
+74:extern Boolean AXIsProcessTrusted (void) CF_AVAILABLE_MAC(10_4);
+// --- selected text doc block AXAttributeConstants.h 680-710
+#define kAXDescription					CFSTR("AXDescription") // old name
+
+
+/*!
+	@define kAXSelectedTextAttribute
+	
+	The selected text of an editable text element.
+	
+	Value: A CFStringRef with the currently selected text of the element.
+	
+	Writable? No.
+	
+	Required for all editable text elements.
+*/
+#define kAXSelectedTextAttribute			CFSTR("AXSelectedText")
+
+
+/*!
+	@define kAXSelectedTextRangeAttribute
+	
+	The range of characters (not bytes) that defines the current selection of an
+	editable text element.
+	
+	Value: An AXValueRef of type kAXValueCFRange.
+	
+	Writable? Yes.
+	
+	Required for all editable text elements.
+*/
+#define kAXSelectedTextRangeAttribute			CFSTR("AXSelectedTextRange")
+
+	kAXOverflowButtonAttribute
+	kAXFilenameAttribute
+	kAXExpandedAttribute
+	kAXSelectedAttribute
+	kAXSplittersAttribute
+	kAXContentsAttribute
+	kAXNextContentsAttribute
+	kAXPreviousContentsAttribute
+	kAXDocumentAttribute
+	kAXIncrementorAttribute
+	kAXDecrementButtonAttribute
+	kAXIncrementButtonAttribute
+	kAXColumnTitleAttribute
+	kAXURLAttribute
+	kAXLabelUIElementsAttribute
+	kAXLabelValueAttribute
+	kAXShownMenuUIElementAttribute
+308- <dt><code>kAXErrorInvalidUIElement</code></dt><dd>The AXUIElementRef is invalid.</dd>
+309- <dt><code>kAXErrorCannotComplete</code></dt><dd>The function cannot complete because messaging has failed in some way.</dd>
+310- <dt><code>kAXErrorNotImplemented</code></dt><dd>The process does not fully support the accessibility API.</dd></dl>
+311- */
+312-extern AXError	AXUIElementCopyActionDescription (AXUIElementRef element, CFStringRef action, CFStringRef __nullable * __nonnull CF_RETURNS_RETAINED description);
+313-
+314-/*!
+315- @function AXUIElementPerformAction
+316- @abstract Requests that the specified accessibility object perform the specified action.
+317- @discussion It is possible to receive the <code>kAXErrorCannotComplete</code> error code from this function because accessible applications often need to
+318- perform some sort of modal processing inside their action callbacks and they may not return within the timeout value set by the accessibility API.
+319- This does not necessarily mean that the function has failed, however. If appropriate, your assistive application
+320: can try to call this function again. Also, you may be able to increase the timeout value (see @link AXUIElementSetMessagingTimeout AXUIElementSetMessagingTimeout@/link).
+--
+375- @abstract Returns the process ID associated with the specified accessibility object.
+376- 
+377- @param element The AXUIElementRef representing an accessibility object.
+378- @param pid On return, the process ID associated with the specified accessibility object.
+379- 
+380- @result If unsuccessful, <code>AXUIElementGetPid</code> may return one of the following error codes, among others:
+381- <dl><dt><code>kAXErrorIllegalArgument</code></dt><dd>One or more of the arguments is an illegal value.</dd>
+382- <dt><code>kAXErrorInvalidUIElement</code></dt><dd>The AXUIElementRef is invalid.</dd></dl>
+383- */
+384-extern AXError  AXUIElementGetPid (AXUIElementRef element, pid_t *pid);
+385-
+386-/*!
+387: @function AXUIElementSetMessagingTimeout
+388- @abstract Sets the timeout value used in the accessibility API.
+389- @discussion Pass the system-wide accessibility object (see @link AXUIElementCreateSystemWide AXUIElementCreateSystemWide@/link) if you want to set the timeout globally for this process.
+390- Setting the timeout on another accessibility object sets it only for that object, not for other accessibility objects that are equal to it.

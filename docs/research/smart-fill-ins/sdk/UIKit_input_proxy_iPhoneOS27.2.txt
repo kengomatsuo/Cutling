@@ -1,0 +1,121 @@
+// Source: iPhoneOS27.2.sdk UIKit UIInputViewController.h lines 1-70 and UITextInputTraits.h textContentType list, copied 2026-11-29
+#if (defined(USE_UIKIT_PUBLIC_HEADERS) && USE_UIKIT_PUBLIC_HEADERS) || !__has_include(<UIKitCore/UIInputViewController.h>)
+//
+//  UIInputViewController.h
+//  UIKit
+//
+//  Copyright (c) 2014-2018 Apple Inc. All rights reserved.
+//
+
+#import <Foundation/Foundation.h>
+#import <UIKit/UIViewController.h>
+#import <UIKit/UIKitDefines.h>
+#import <UIKit/UIInputView.h>
+#import <UIKit/UITextInput.h>
+
+NS_HEADER_AUDIT_BEGIN(nullability, sendability)
+
+@class UILexicon;
+
+API_UNAVAILABLE(watchos) NS_SWIFT_UI_ACTOR
+@protocol UITextDocumentProxy <UIKeyInput>
+
+@property (nullable, nonatomic, readonly) NSString *documentContextBeforeInput;
+@property (nullable, nonatomic, readonly) NSString *documentContextAfterInput;
+@property (nullable, nonatomic, readonly) NSString *selectedText API_AVAILABLE(ios(11.0)) API_UNAVAILABLE(watchos);
+
+// An app can store UITextInputMode in its document context, when user switches to the document, the host will pass the inputMode as documentInputMode to the UIInputViewController,
+// which can switch to the inputMode and set primaryLanguage if it supports it.
+@property (nullable, nonatomic, readonly) UITextInputMode *documentInputMode API_AVAILABLE(ios(10.0)) API_UNAVAILABLE(watchos);
+
+@property (nonatomic, readonly, copy) NSUUID *documentIdentifier API_AVAILABLE(ios(11.0)) API_UNAVAILABLE(watchos);
+
+- (void)adjustTextPositionByCharacterOffset:(NSInteger)offset;
+
+// Setting marked text either replaces the existing marked text or, if none is present, inserts it in place of the current input location.
+- (void)setMarkedText:(NSString *)markedText selectedRange:(NSRange)selectedRange API_AVAILABLE(ios(13.0)) API_UNAVAILABLE(watchos);
+
+// Unmark the currently marked text.
+- (void)unmarkText API_AVAILABLE(ios(13.0)) API_UNAVAILABLE(watchos);
+
+@end
+
+UIKIT_EXTERN API_AVAILABLE(ios(8.0)) API_UNAVAILABLE(watchos) NS_SWIFT_UI_ACTOR
+@interface UIInputViewController : UIViewController <UITextInputDelegate>
+
+@property (nullable, nonatomic, strong) UIInputView *inputView;
+
+@property (nonatomic, readonly) id <UITextDocumentProxy> textDocumentProxy;
+
+// The primary language of the UIInputViewController.  A BCP 47 language identifier such as en-US
+// If specified, this will supersede any PrimaryLanguage in the Info.plist.
+@property (nullable, nonatomic, copy) NSString *primaryLanguage;
+
+// When this property is set to YES, the system dictation key, if provided, will be disabled. 
+@property (nonatomic) BOOL hasDictationKey;
+
+@property (nonatomic, readonly) BOOL hasFullAccess API_AVAILABLE(ios(11.0)) API_UNAVAILABLE(watchos);
+@property (nonatomic, readonly) BOOL needsInputModeSwitchKey API_AVAILABLE(ios(11.0)) API_UNAVAILABLE(watchos);
+
+- (void)dismissKeyboard;
+- (void)advanceToNextInputMode;
+
+// Launch inputMode list above the view when long pressing or swiping up from the view,
+// Advance to nextInputMode when short tapping on the view.
+// Example: [KeyboardButton addTarget:self action:@selector(handleInputModeListFromView:withEvent:) forControlEvents:UIControlEventAllTouchEvents].
+- (void)handleInputModeListFromView:(nonnull UIView *)view withEvent:(nonnull UIEvent *)event API_AVAILABLE(ios(10.0)) API_UNAVAILABLE(watchos);
+
+// This will not provide a complete repository of a language's vocabulary.
+// It is solely intended to supplement existing lexicons.
+- (void)requestSupplementaryLexiconWithCompletion:(void (^)(UILexicon *))completionHandler;
+
+// ---- UITextInputTraits.h UITextContentType constants
+273:@property(null_unspecified,nonatomic,copy) UITextContentType textContentType API_AVAILABLE(ios(10.0)) API_UNAVAILABLE(watchos); // default is nil
+296:UIKIT_EXTERN UITextContentType const UITextContentTypeName                      API_AVAILABLE(ios(10.0)) API_UNAVAILABLE(watchos);
+297:UIKIT_EXTERN UITextContentType const UITextContentTypeNamePrefix                API_AVAILABLE(ios(10.0)) API_UNAVAILABLE(watchos);
+298:UIKIT_EXTERN UITextContentType const UITextContentTypeGivenName                 API_AVAILABLE(ios(10.0)) API_UNAVAILABLE(watchos);
+299:UIKIT_EXTERN UITextContentType const UITextContentTypeMiddleName                API_AVAILABLE(ios(10.0)) API_UNAVAILABLE(watchos);
+300:UIKIT_EXTERN UITextContentType const UITextContentTypeFamilyName                API_AVAILABLE(ios(10.0)) API_UNAVAILABLE(watchos);
+301:UIKIT_EXTERN UITextContentType const UITextContentTypeNameSuffix                API_AVAILABLE(ios(10.0)) API_UNAVAILABLE(watchos);
+302:UIKIT_EXTERN UITextContentType const UITextContentTypeNickname                  API_AVAILABLE(ios(10.0)) API_UNAVAILABLE(watchos);
+303:UIKIT_EXTERN UITextContentType const UITextContentTypeJobTitle                  API_AVAILABLE(ios(10.0)) API_UNAVAILABLE(watchos);
+304:UIKIT_EXTERN UITextContentType const UITextContentTypeOrganizationName          API_AVAILABLE(ios(10.0)) API_UNAVAILABLE(watchos);
+305:UIKIT_EXTERN UITextContentType const UITextContentTypeLocation                  API_AVAILABLE(ios(10.0)) API_UNAVAILABLE(watchos);
+306:UIKIT_EXTERN UITextContentType const UITextContentTypeFullStreetAddress         API_AVAILABLE(ios(10.0)) API_UNAVAILABLE(watchos);
+307:UIKIT_EXTERN UITextContentType const UITextContentTypeStreetAddressLine1        API_AVAILABLE(ios(10.0)) API_UNAVAILABLE(watchos);
+308:UIKIT_EXTERN UITextContentType const UITextContentTypeStreetAddressLine2        API_AVAILABLE(ios(10.0)) API_UNAVAILABLE(watchos);
+309:UIKIT_EXTERN UITextContentType const UITextContentTypeAddressCity               API_AVAILABLE(ios(10.0)) API_UNAVAILABLE(watchos);
+310:UIKIT_EXTERN UITextContentType const UITextContentTypeAddressState              API_AVAILABLE(ios(10.0)) API_UNAVAILABLE(watchos);
+311:UIKIT_EXTERN UITextContentType const UITextContentTypeAddressCityAndState       API_AVAILABLE(ios(10.0)) API_UNAVAILABLE(watchos);
+312:UIKIT_EXTERN UITextContentType const UITextContentTypeSublocality               API_AVAILABLE(ios(10.0)) API_UNAVAILABLE(watchos);
+313:UIKIT_EXTERN UITextContentType const UITextContentTypeCountryName               API_AVAILABLE(ios(10.0)) API_UNAVAILABLE(watchos);
+314:UIKIT_EXTERN UITextContentType const UITextContentTypePostalCode                API_AVAILABLE(ios(10.0)) API_UNAVAILABLE(watchos);
+315:UIKIT_EXTERN UITextContentType const UITextContentTypeTelephoneNumber           API_AVAILABLE(ios(10.0)) API_UNAVAILABLE(watchos);
+316:UIKIT_EXTERN UITextContentType const UITextContentTypeEmailAddress              API_AVAILABLE(ios(10.0)) API_UNAVAILABLE(watchos);
+317:UIKIT_EXTERN UITextContentType const UITextContentTypeURL                       API_AVAILABLE(ios(10.0)) API_UNAVAILABLE(watchos);
+318:UIKIT_EXTERN UITextContentType const UITextContentTypeCreditCardNumber          API_AVAILABLE(ios(10.0)) API_UNAVAILABLE(watchos);
+319:UIKIT_EXTERN UITextContentType const UITextContentTypeUsername                  API_AVAILABLE(ios(11.0)) API_UNAVAILABLE(watchos);
+320:UIKIT_EXTERN UITextContentType const UITextContentTypePassword                  API_AVAILABLE(ios(11.0)) API_UNAVAILABLE(watchos);
+321:UIKIT_EXTERN UITextContentType const UITextContentTypeNewPassword               API_AVAILABLE(ios(12.0)) API_UNAVAILABLE(watchos);
+322:UIKIT_EXTERN UITextContentType const UITextContentTypeOneTimeCode               API_AVAILABLE(ios(12.0)) API_UNAVAILABLE(watchos);
+325:UIKIT_EXTERN UITextContentType const UITextContentTypeShipmentTrackingNumber    API_AVAILABLE(ios(15.0)) API_UNAVAILABLE(watchos);
+328:UIKIT_EXTERN UITextContentType const UITextContentTypeFlightNumber              API_AVAILABLE(ios(15.0)) API_UNAVAILABLE(watchos);
+331:UIKIT_EXTERN UITextContentType const UITextContentTypeDateTime                  API_AVAILABLE(ios(15.0)) API_UNAVAILABLE(watchos);
+333:UIKIT_EXTERN UITextContentType const UITextContentTypeBirthdate                 API_AVAILABLE(ios(17.0)) API_UNAVAILABLE(watchos);
+334:UIKIT_EXTERN UITextContentType const UITextContentTypeBirthdateDay              API_AVAILABLE(ios(17.0)) API_UNAVAILABLE(watchos);
+335:UIKIT_EXTERN UITextContentType const UITextContentTypeBirthdateMonth            API_AVAILABLE(ios(17.0)) API_UNAVAILABLE(watchos);
+336:UIKIT_EXTERN UITextContentType const UITextContentTypeBirthdateYear             API_AVAILABLE(ios(17.0)) API_UNAVAILABLE(watchos);
+337:UIKIT_EXTERN UITextContentType const UITextContentTypeCreditCardSecurityCode    API_AVAILABLE(ios(17.0)) API_UNAVAILABLE(watchos);
+338:UIKIT_EXTERN UITextContentType const UITextContentTypeCreditCardName            API_AVAILABLE(ios(17.0)) API_UNAVAILABLE(watchos);
+339:UIKIT_EXTERN UITextContentType const UITextContentTypeCreditCardGivenName       API_AVAILABLE(ios(17.0)) API_UNAVAILABLE(watchos);
+340:UIKIT_EXTERN UITextContentType const UITextContentTypeCreditCardMiddleName      API_AVAILABLE(ios(17.0)) API_UNAVAILABLE(watchos);
+341:UIKIT_EXTERN UITextContentType const UITextContentTypeCreditCardFamilyName      API_AVAILABLE(ios(17.0)) API_UNAVAILABLE(watchos);
+342:UIKIT_EXTERN UITextContentType const UITextContentTypeCreditCardExpiration      API_AVAILABLE(ios(17.0)) API_UNAVAILABLE(watchos);
+343:UIKIT_EXTERN UITextContentType const UITextContentTypeCreditCardExpirationMonth API_AVAILABLE(ios(17.0)) API_UNAVAILABLE(watchos);
+344:UIKIT_EXTERN UITextContentType const UITextContentTypeCreditCardExpirationYear  API_AVAILABLE(ios(17.0)) API_UNAVAILABLE(watchos);
+345:UIKIT_EXTERN UITextContentType const UITextContentTypeCreditCardType            API_AVAILABLE(ios(17.0)) API_UNAVAILABLE(watchos);
+350:UIKIT_EXTERN UITextContentType const UITextContentTypeCellularEID               API_AVAILABLE(ios(17.4)) API_UNAVAILABLE(watchos);
+352:UIKIT_EXTERN UITextContentType const UITextContentTypeCellularIMEI              API_AVAILABLE(ios(17.4)) API_UNAVAILABLE(watchos);
+354:UIKIT_EXTERN UITextContentType const UITextContentTypeCellularIMEI1             API_AVAILABLE(ios(27.0)) API_UNAVAILABLE(watchos);
+356:UIKIT_EXTERN UITextContentType const UITextContentTypeCellularIMEI2             API_AVAILABLE(ios(27.0)) API_UNAVAILABLE(watchos);
+358:UIKIT_EXTERN UITextContentType const UITextContentTypeCellularNAL               API_AVAILABLE(ios(27.0)) API_UNAVAILABLE(watchos);
