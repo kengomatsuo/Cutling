@@ -89,40 +89,55 @@ struct MacPickerView: View {
 
     // MARK: Top bar
 
-    /// Search, New and More, or the fill-in's Back and field. On macOS 26 and later one `GlassEffectContainer` holds both sets,
-    /// each piece with a `glassEffectID` in one namespace, so a change between them morphs in place
-    /// (SwiftUICore.swiftinterface:11708, :22766, :3085).
+    /// One field between Back and New/More. On macOS 26 and later they sit in one `GlassEffectContainer`, each with a
+    /// `glassEffectID`: the field keeps its glass and moves, Back materialises, and New and More, leaving with
+    /// `.matchedGeometry`, flow into the field (SwiftUICore.swiftinterface:3530 GlassEffectTransition, :11708, :22766, :3085).
     private var header: some View {
         Group {
             if #available(macOS 26.0, *) {
                 GlassEffectContainer(spacing: Style.Circle.gap) {
                     HStack(spacing: Style.Circle.gap) {
-                        if let session = model.fill {
-                            MacPickerFillInBar(model: model, session: session, glassNamespace: glassNamespace)
-                        } else {
-                            searchField
-                                .glassEffect(.regular, in: .capsule)
-                                .glassEffectID("field", in: glassNamespace)
-                            plusMenu.glassEffectID("plus", in: glassNamespace)
-                            moreMenu.glassEffectID("more", in: glassNamespace)
+                        if model.fill != nil {
+                            MacPickerFillInBack(model: model)
+                                .glassEffectID("back", in: glassNamespace)
+                                .glassEffectTransition(.materialize)
+                        }
+                        barField
+                            .glassEffect(.regular, in: .capsule)
+                            .glassEffectID("field", in: glassNamespace)
+                        if model.fill == nil {
+                            // Leaving, each morphs into the nearest glass in the container: the field beside it.
+                            plusMenu.glassEffectID("plus", in: glassNamespace).glassEffectTransition(.matchedGeometry)
+                            moreMenu.glassEffectID("more", in: glassNamespace).glassEffectTransition(.matchedGeometry)
                         }
                     }
                 }
             } else {
                 HStack(spacing: Style.Circle.gap) {
-                    if let session = model.fill {
-                        MacPickerFillInBar(model: model, session: session, glassNamespace: glassNamespace)
-                    } else {
-                        searchField
-                            .background(Style.Palette.control, in: Capsule())
-                        plusMenu
-                        moreMenu
+                    if model.fill != nil { MacPickerFillInBack(model: model).transition(.opacity) }
+                    barField.background(Style.Palette.control, in: Capsule())
+                    if model.fill == nil {
+                        plusMenu.transition(.opacity)
+                        moreMenu.transition(.opacity)
                     }
                 }
             }
         }
         .padding(.horizontal, Style.Panel.pad)
         .padding(.top, Style.Panel.pad)
+    }
+
+    /// The toolbar's one field: it holds the search, or the fill-in's blank. It stays the same view, so when a form opens it
+    /// slides over to make room for Back and stretches across New and More, and only its contents cross-fade.
+    private var barField: some View {
+        ZStack {
+            if let session = model.fill {
+                MacPickerFillInField(model: model, session: session).transition(.opacity)
+            } else {
+                searchField.transition(.opacity)
+            }
+        }
+        .frame(maxWidth: .infinity)
     }
 
     private var searchField: some View {
