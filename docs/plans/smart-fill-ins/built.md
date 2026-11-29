@@ -131,3 +131,11 @@ until written; the blind read-back, the length-fit check at 380 pt and right-to-
 - [ ] **iPad (1180 x 820) and iPhone captures beside v3/v6 with pixel measurement:** not done. The Mac card captures are in `built/lang/`.
 - [ ] **SF11:** not run. No Developer ID identity is in the keychain, the last sandboxed direct build is only the published 1.5.4 DMG (downloading it needs the owner's yes), and an in-place update would touch the owner's real container and App Group. `bash Tests/LegacyPrefs/run.sh`: ALL PASS. The debug direct build is now signed with team PM3K35YS39 and unsandboxed with the App Group entitlement; the snapshot run opened no App Group container, so "opens with no prompt on macOS 27" is not proven, and macOS 15 was not available.
 - [ ] Instagram and TikTok in Chrome, Messages, Discord, Slack, Telegram, Notes (see above).
+
+### Update after the iOS 27.2 run (`built/ios27-iphone-r2/`)
+- [x] **Keyboard Look in Copied Text on iOS 27.2:** the key shows under Type with Your Keyboard with a message copied (`smart_light-kb-1-name.png`) and not with nothing copied (`testKeyboardWithNothingCopied` passed). The first run had no key because `detectPatterns` did not answer in the extension; it now waits one second (log: `matched=0 wantsName=true`).
+  Open: the tap turned the key into "Nothing Found in Copied Text", so the text read on the tap came back empty in the simulator (iOS's paste permission); not shown to work yet.
+- [x] **App's fill-in sheet:** the Delivery date blank lists the clock's dates first with the calendar mark (`smart_light-app-2-date.png`: Nov 29, Nov 30, Dec …, chips scroll sideways).
+- [x] **Settings page:** passes in light (fresh values 1, 0, 0); the dark run failed because the keyboard process crashed (`CutlingKeyboard` aborts in an ExtensionKit host callback, no Cutling frame in the stack; seven such reports since 18:44 on the shared simulator).
+- [ ] **Picture share:** the actions of an image share sit under View More; the test now opens it. Text share passes (`Fill a Cutling` opens and ran).
+- [ ] Re-runs queued after these test fixes: iOS 27.2 `t1795956686646-24fa` (`built/ios27-iphone-r3`), iOS 17.2 `t1795956686707-5006` (`built/ios17-iphone`).
