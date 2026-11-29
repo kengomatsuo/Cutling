@@ -35,6 +35,14 @@ struct FillInSuggestionsSettings: View {
             } footer: {
                 Text("For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.")
             }
+            Section {
+                NavigationLink {
+                    ScreenFillSetup()
+                } label: {
+                    LabeledContent("Fill from the Screen", value: ScreenFill.hasRun && offerShared ? String(localized: "On") : String(localized: "Off"))
+                }
+                .accessibilityIdentifier("screenFillRow")
+            }
             if FillInNameModel.available {
                 Section {
                     Toggle("Find Names with Apple Intelligence", isOn: $findNames)

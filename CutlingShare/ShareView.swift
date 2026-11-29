@@ -59,14 +59,26 @@ struct ShareView: View {
     @State private var limitAlertMessage = ""
     /// Unlock was pressed but the extension could not open the app: the item stays in `Pending/` and the notice says so.
     @State private var handoffFailed = false
+    /// One picture shared: what it holds and which of Image, Text or Fill is chosen (iphone-context IC2).
+    @State private var picture: PictureChoice?
+    @State private var pictureImage: UIImage?
 
     private let store = CutlingStore.shared
 
+    /// What the checkmark saves: under Text the ticked values, each its own text cutling, and not the picture.
+    private var toSave: [SharedItem] {
+        if let picture, picture.segment == .text { return picture.toSave }
+        return items
+    }
+
     /// The free limit, not a memory cap, stops this save: the items wait for the unlock sheet instead (all of them,
     /// never some).
-    private var limitBlocks: Bool { store.wouldNeedUnlock(adding: max(1, items.count)) }
+    private var limitBlocks: Bool { store.wouldNeedUnlock(adding: max(1, toSave.count)) }
 
     private var saveDisabled: Bool {
+        if let picture, picture.segment == .text {
+            return isSaving || toSave.isEmpty || toSave.contains { $0.name.isEmpty }
+        }
         if items.isEmpty || isSaving { return true }
         if items.count == 1 {
             let item = items[0]
@@ -98,6 +110,8 @@ struct ShareView: View {
                                 systemImage: "exclamationmark.triangle"
                             )
                         }
+                } else if items.count == 1, let picture, picture.segment == .fill, let reading = picture.reading {
+                    FillACutlingView(dismiss: dismiss, preread: reading.candidates, top: AnyView(Section { pictureControl }.listRowBackground(Color.clear).listRowInsets(EdgeInsets())))
                 } else if items.count == 1 {
                     singleItemFormContent
                 } else {
@@ -123,7 +137,10 @@ struct ShareView: View {
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    if limitBlocks {
+                    if picture?.segment == .fill {
+                        // Fill's Copy is the person's yes; there is nothing to save.
+                        EmptyView()
+                    } else if limitBlocks {
                         limitButton
                     } else if #available(iOS 26, *) {
                         Button {
@@ -211,7 +228,7 @@ struct ShareView: View {
     /// Writes the items, with the names as edited, to `Pending/`, then opens `cutling://unlock`; the app saves them
     /// once the person unlocks. If the app cannot be opened they stay kept and the notice says so.
     private func handOffToUnlock() {
-        let waiting = items.compactMap { makeCutling($0) }
+        let waiting = toSave.compactMap { makeCutling($0) }
         guard !waiting.isEmpty else { dismiss(); return }
         var images: [UUID: Data] = [:]
         for made in waiting { images[made.cutling.id] = made.imageData }
@@ -231,6 +248,14 @@ struct ShareView: View {
         let item = items[0]
         Form {
             limitNotice
+            if picture != nil {
+                Section { pictureControl }
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets())
+            }
+            if let picture, picture.segment == .text {
+                pictureTextSections
+            } else {
             Section("Name") {
                 switch item.content {
                 case .text, .url:
@@ -288,6 +313,7 @@ struct ShareView: View {
                 EmptyView()
             }
 
+            }
             ExpirationPickerSection(autoDeleteEnabled: $items[0].autoDeleteEnabled, deleteAt: $items[0].deleteAt)
         }
         .scrollDismissesKeyboard(.interactively)
@@ -334,6 +360,119 @@ struct ShareView: View {
                     .labelsHidden()
             }
         }
+    }
+
+    // MARK: - One picture: Image, Text or Fill
+
+    private var pictureControl: some View {
+        PictureSegmentControl(segment: Binding(get: { picture?.segment ?? .image }, set: { picture?.segment = $0 }),
+                              reading: picture?.reading == nil, fill: picture?.fillAvailable ?? false)
+    }
+
+    /// Text: the strip, then each value to tick.
+    @ViewBuilder private var pictureTextSections: some View {
+        if let choice = picture, let reading = choice.reading {
+            let boxes = choice.rows.filter { choice.ticked.contains($0.id) || $0.kind != .allText }.flatMap(\.boxes)
+            if let image = pictureImage {
+                Section {
+                    NavigationLink {
+                        SelectTextPage(image: image) { words in addSelected(words) }
+                    } label: {
+                        PictureStrip(image: image, boxes: boxes)
+                            .overlay(alignment: .bottomTrailing) {
+                                Image(systemName: "text.viewfinder")
+                                    .font(.system(size: 15, weight: .semibold))
+                                    .foregroundStyle(.white)
+                                    .frame(width: 30, height: 30)
+                                    .background(.black.opacity(0.55), in: Circle())
+                                    .padding(8)
+                            }
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(!reading.readable || !SelectTextPage.available)
+                    .accessibilityLabel("Select Text")
+                    .accessibilityIdentifier("pictureStrip")
+                }
+                .listRowInsets(EdgeInsets())
+                .listRowBackground(Color.clear)
+            }
+            Section("Found") {
+                ForEach(choice.rows) { value in
+                    let saved = store.findDuplicateText(value: value.value) != nil
+                    NavigationLink {
+                        if picture?.items[value.id] != nil {
+                            SharedItemDetailView(item: Binding(get: { picture?.items[value.id] ?? PictureChoice.item(for: value) },
+                                                               set: { picture?.items[value.id] = $0 }))
+                        }
+                    } label: {
+                        PictureValueRow(value: value, ticked: choice.ticked.contains(value.id), saved: saved) { toggle(value) }
+                    }
+                }
+            }
+        } else {
+            Section {
+                ProgressView().frame(maxWidth: .infinity, minHeight: 120)
+            }
+        }
+    }
+
+    private func toggle(_ value: PictureValue) {
+        guard picture != nil else { return }
+        if picture!.ticked.contains(value.id) { picture!.ticked.remove(value.id) } else { picture!.ticked.insert(value.id) }
+    }
+
+    private func addSelected(_ words: String) {
+        let text = words.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty, picture != nil else { return }
+        if let old = picture!.selected { picture!.ticked.remove(old.id); picture!.items[old.id] = nil }
+        let value = PictureValue(kind: .selectedText, value: text)
+        picture!.selected = value
+        picture!.items[value.id] = PictureChoice.item(for: value)
+        picture!.ticked.insert(value.id)
+    }
+
+    /// Reads the one picture shared, within the budget; past it the sheet opens on Image and Text fills in when the read lands.
+    private func readPicture(_ data: Data) async {
+        let own = FillInFinder.own(fromCutlingTexts: store.cutlings.filter { $0.kind == .text }.map(\.plainValue))
+        let task = Task.detached(priority: .userInitiated) { await PictureReader.read(data, own: own) }
+        pictureImage = PictureReader.image(from: data).map { UIImage(cgImage: $0) }
+        let early: PictureReading? = await withTaskGroup(of: PictureReading?.self) { group in
+            group.addTask { await task.value }
+            group.addTask { try? await Task.sleep(for: PictureChoice.budget); return nil }
+            let first = await group.next() ?? nil
+            group.cancelAll()
+            return first
+        }
+        if let early {
+            apply(early, choose: true)
+        } else {
+            picture = PictureChoice(reading: nil, segment: .image)
+            Task { @MainActor in apply(await task.value, choose: false) }
+        }
+    }
+
+    private func apply(_ reading: PictureReading, choose: Bool) {
+        let blanks = store.cutlings.filter { $0.kind == .text && !$0.fillInFields.isEmpty }
+        let candidates = reading.candidates
+        let kinds = Set(candidates.map(\.kind))
+        let fillAvailable = reading.kind == .screenshot && blanks.contains { cutling in cutling.fillInFields.contains { $0.valueKind.map(kinds.contains) ?? false } }
+        let fillFits = fillAvailable && blanks.contains { !FillInFinder.fill($0.fillInFields, with: candidates, pictures: FillACutlingView.picturesFill).isEmpty }
+        guard reading.hasText || fillAvailable else {
+            // Nothing in it to read: today's sheet, with no control.
+            picture = nil
+            return
+        }
+        var choice = picture ?? PictureChoice()
+        choice.reading = reading
+        choice.fillAvailable = fillAvailable
+        for value in reading.values { choice.items[value.id] = PictureChoice.item(for: value) }
+        let ticked = reading.ticked(saved: { store.findDuplicateText(value: $0) != nil })
+        // A card number is never ticked; its row's page shows today's warning.
+        choice.ticked = ticked.filter { id in choice.items[id]?.sensitiveContentTypes.isEmpty ?? true }
+        if choose { choice.segment = reading.opening(fillFits: fillFits) }
+        // A code kept as a picture is named for what it is.
+        if reading.kind == .code, items.count == 1, items[0].name == String(localized: "Shared Image") { items[0].name = String(localized: "QR Code") }
+        picture = choice
     }
 
     // MARK: - Multi Item Form
@@ -502,6 +641,7 @@ struct ShareView: View {
         } else {
             items = extracted
         }
+        if items.count == 1, case .image(let data) = items[0].content { await readPicture(data) }
         isLoading = false
 
         for i in items.indices {
@@ -583,6 +723,10 @@ struct ShareView: View {
     // MARK: - Save
 
     private func save() {
+        let chosen = toSave
+        // Auto-Delete is set once, on the picture's form, for every value saved from it.
+        let expiry = (self.items.first?.autoDeleteEnabled ?? false, self.items.first?.deleteAt ?? Date())
+        let items = picture?.segment == .text ? chosen.map { var item = $0; item.autoDeleteEnabled = expiry.0; item.deleteAt = expiry.1; return item } : chosen
         guard !items.isEmpty, !limitBlocks else { return }
         isSaving = true
 
@@ -770,7 +914,7 @@ enum ShareCloudKitUpload {
 
 // MARK: - SharedItemDetailView
 
-private struct SharedItemDetailView: View {
+struct SharedItemDetailView: View {
     @Binding var item: SharedItem
     @State private var showIconPicker = false
 

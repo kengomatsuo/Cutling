@@ -268,9 +268,10 @@ enum FillInFinder {
     // MARK: Filling
 
     /// The blanks (by `Field.key`) a value may fill: one whose kind has exactly one sure candidate. Candidates read from a
-    /// picture never fill; candidates of a weaker rank count only when no stronger one exists; two forms of one name
+    /// picture fill only when `pictures` is true (an iPhone screenshot drawn filled and offered with Copy, never typed; the Mac
+    /// and iPad never pass it); candidates of a weaker rank count only when no stronger one exists; two forms of one name
     /// ("Sari", "Sari Wulandari") are one candidate, filled as the shortest. A kind wanted by two blanks fills neither.
-    static func fill(_ blanks: [Placeholders.Field], with candidates: [FillInCandidate]) -> [String: String] {
+    static func fill(_ blanks: [Placeholders.Field], with candidates: [FillInCandidate], pictures: Bool = false) -> [String: String] {
         var wanting: [FillInValueKind: [String]] = [:]
         for field in blanks {
             guard let kind = field.valueKind, !(wanting[kind] ?? []).contains(field.key) else { continue }
@@ -278,7 +279,7 @@ enum FillInFinder {
         }
         var out: [String: String] = [:]
         for (kind, keys) in wanting where keys.count == 1 {
-            let usable = candidates.filter { $0.kind == kind && $0.route != .picture && $0.rank < 2 }
+            let usable = candidates.filter { $0.kind == kind && (pictures || $0.route != .picture) && $0.rank < 2 }
             guard let best = usable.map(\.rank).min() else { continue }
             var values = usable.filter { $0.rank == best }.map(\.value)
             if kind == .name { values = distinctNames(values) }

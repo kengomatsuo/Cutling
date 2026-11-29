@@ -187,11 +187,19 @@
 				DisplayImage.swift,
 				DisplayText.swift,
 				ExpirationPicker.swift,
+				FillIn.swift,
+				FillInEdit.swift,
+				FillInFinder.swift,
+				FillInForm.swift,
+				FillInNameModel.swift,
 				FillInPills.swift,
+				FillInShared.swift,
+				FillInSuggestions.swift,
 				FillInValueKind.swift,
 				FreeLimit.swift,
 				IconPickerView.swift,
 				InputTypePickerSection.swift,
+				PictureReader.swift,
 				Placeholders.swift,
 				RichText.swift,
 				SfSymbolCatalog.swift,
@@ -226,6 +234,7 @@
 				FreeLimit.swift,
 				IconPickerView.swift,
 				InputTypePickerSection.swift,
+				PictureReader.swift,
 				Placeholders.swift,
 				RichText.swift,
 				SfSymbolCatalog.swift,
@@ -235,6 +244,7 @@
 		CFA931792FA66E9100A4ABB6 /* Exceptions for "CutlingShare" folder in "CutlingAction" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				PictureText.swift,
 				ShareView.swift,
 			);
 			target = CFA9315F2FA66CA200A4ABB6 /* CutlingAction */;
@@ -295,6 +305,13 @@
 			);
 			target = CFE7A00C2FFF90000000D78E6 /* CutlingMessages */;
 		};
+		CF1C0A7E2FFFA00000ACC001 /* Exceptions for "CutlingAction" folder in "CutlingShare" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				FillACutlingView.swift,
+			);
+			target = CFA931282FA65E7600A4ABB6 /* CutlingShare */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -338,6 +355,7 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				CFA931732FA66CA200A4ABB6 /* Exceptions for "CutlingAction" folder in "CutlingAction" target */,
+				CF1C0A7E2FFFA00000ACC001 /* Exceptions for "CutlingAction" folder in "CutlingShare" target */,
 			);
 			path = CutlingAction;
 			sourceTree = "<group>";

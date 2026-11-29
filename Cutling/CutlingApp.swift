@@ -225,6 +225,11 @@ struct CutlingApp: App {
                     } else if ProcessInfo.processInfo.arguments.contains("-FORMAT_TEST") {
                         store.seedForFormatTests()
                         UserDefaults.standard.removeObject(forKey: "setupWelcomeSeen")
+                    } else if ProcessInfo.processInfo.arguments.contains("-PICTURES") {
+                        #if os(iOS)
+                        store.seedPictures()
+                        #endif
+                        UserDefaults.standard.removeObject(forKey: "setupWelcomeSeen")
                     } else if ProcessInfo.processInfo.arguments.contains("-FILLIN_TEST") {
                         store.seedForFillInTests()
                         UserDefaults.standard.removeObject(forKey: "setupWelcomeSeen")
@@ -597,7 +602,7 @@ struct CutlingApp: App {
             return
         }
         // UI test seeds start on the grid with no sheet over it, whatever the release ID.
-        let testSeeds: Set<String> = ["-PROMO_SEED", "-FILLIN_TEST", "-FILLIN_MOCK", "-FORMAT_TEST", "-MEMORY_TEST", "-PROMO_MODE", "-PROMO_RELEASE", "-PROMO_NAMES", "-UNLOCK_TEST", "-UITEST"]
+        let testSeeds: Set<String> = ["-PROMO_SEED", "-FILLIN_TEST", "-FILLIN_MOCK", "-FORMAT_TEST", "-MEMORY_TEST", "-PROMO_MODE", "-PROMO_RELEASE", "-PROMO_NAMES", "-UNLOCK_TEST", "-UITEST", "-PICTURES"]
         if ProcessInfo.processInfo.arguments.contains(where: testSeeds.contains) {
             lastWhatsNewSeen = WhatsNewKind.releaseID
             return
