@@ -322,6 +322,7 @@ private struct ClipboardSettingsPane: View {
     @AppStorage(WindowPictureReader.enabledKey, store: FillInDefaults.store) private var suggestPicture = false
     @State private var neverRead = FillInNeverRead.list
     @AppStorage(FillInNameModel.enabledKey) private var findNames = true
+    @AppStorage(CutlingWords.enabledKey, store: UserDefaults(suiteName: "group.com.matsuokengo.Cutling")) private var suggestByWords = true
     @AppStorage("imageSaveBehavior") private var imageSaveBehaviorRaw = ImageSaveService.Behavior.ask.rawValue
     @AppStorage(CutlingPasteboard.alwaysPlainKey, store: UserDefaults(suiteName: "group.com.matsuokengo.Cutling"))
     private var alwaysPastePlainText = false
@@ -492,6 +493,12 @@ private struct ClipboardSettingsPane: View {
                 }
             }
             #endif
+
+            SettingsCard {
+                SettingsRow(title: "Suggest for Words", desc: Text("A cutling comes first when you type words it is about. The words stay on this device.")) {
+                    Toggle("", isOn: $suggestByWords).labelsHidden().toggleStyle(.switch)
+                }
+            }
 
             if FillInNameModel.available {
                 SettingsCard {

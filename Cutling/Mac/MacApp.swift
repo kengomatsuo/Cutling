@@ -146,6 +146,7 @@ final class CutlingAppDelegate: NSObject, NSApplicationDelegate {
         MenuBarPopoverController.shared.start()
         let store = CutlingStore.shared
         store.load()
+        CutlingSenseRunner.shared.start(store: store)
         PurchaseManager.shared.start()
 
         #if DEBUG

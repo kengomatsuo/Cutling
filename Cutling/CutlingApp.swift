@@ -262,6 +262,7 @@ struct CutlingApp: App {
                     configureSyncIfNeeded()
                     syncPreferencesToAppGroup()
                     SpotlightIndexer.shared.reindexAll(from: store)
+                    CutlingSenseRunner.shared.start(store: store)
                     let previousVersion = lastVersionOpened
                     #if os(macOS)
                     lastVersionOpened = currentAppVersion

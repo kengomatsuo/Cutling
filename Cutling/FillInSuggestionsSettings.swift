@@ -17,6 +17,7 @@ struct FillInSuggestionsSettings: View {
     @AppStorage(FillInShared.suggestDatesKey, store: group) private var suggestDates = true
     @AppStorage(FillInShared.lookAutoKey, store: group) private var lookAuto = false
     @AppStorage(FillInNameModel.enabledKey, store: FillInNameModel.defaults) private var findNames = true
+    @AppStorage(CutlingWords.enabledKey, store: group) private var suggestByWords = true
     @State private var offerShared = FillInShared.enabled
 
     var body: some View {
@@ -34,6 +35,11 @@ struct FillInSuggestionsSettings: View {
                     .onChange(of: offerShared) { _, on in FillInShared.setEnabled(on) }
             } footer: {
                 Text("For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.")
+            }
+            Section {
+                Toggle("Suggest for Words", isOn: $suggestByWords)
+            } footer: {
+                Text("A cutling comes first when you type words it is about. The words stay on this device.")
             }
             if FillInNameModel.available {
                 Section {

@@ -62,6 +62,8 @@ final class KeyboardState: ObservableObject {
     @Published var textContentType: UITextContentType?
     /// Letters/digits typed right before the cursor.
     @Published var wordBeforeCursor: String = ""
+    /// The cutlings whose words fit the words before the cursor, best first (CutlingWords.swift).
+    @Published var wordSuggested: [UUID] = []
     /// A cutling with fill-ins waiting at a blank.
     @Published var fill: FillSession?
     /// The Look in Copied Text key for this fill-in: absent, ready, or tapped and nothing found.
@@ -401,6 +403,7 @@ class KeyboardViewController: UIInputViewController {
         super.viewDidLoad()
         launchLog.log("viewDidLoad at \(msSinceProcessStart()) ms")
         installKeyboardView()
+        watchWords()
         heightConstraint = view.heightAnchor.constraint(equalToConstant: currentHeight)
         // Below required, so the system's own height constraint wins for a moment when it must.
         heightConstraint?.priority = UILayoutPriority(999)
@@ -642,9 +645,35 @@ class KeyboardViewController: UIInputViewController {
     // MARK: - Completion
 
     fileprivate func refreshWordBeforeCursor() {
-        let word = Self.trailingWord(in: textDocumentProxy.documentContextBeforeInput ?? "")
+        let before = textDocumentProxy.documentContextBeforeInput ?? ""
+        let word = Self.trailingWord(in: before)
         if keyboardState.wordBeforeCursor != word {
             keyboardState.wordBeforeCursor = word
+        }
+        refreshWordSuggestions(before)
+    }
+
+    /// The words before the cursor, last read: the ranking runs again only when they change or the index does.
+    private var rankedContext: String?
+    private var wordsWatch: AnyCancellable?
+
+    /// At most one row of cutlings whose words fit what is being written. The word being typed counts only once it is finished,
+    /// so the row does not jump on every letter.
+    private func refreshWordSuggestions(_ before: String, force: Bool = false) {
+        let finished = before.last.map { !($0.isLetter || $0.isNumber) } ?? true
+        let context = CutlingWords.lastWords(of: finished ? before : String(before.dropLast(Self.trailingWord(in: before).count)))
+        guard force || context != rankedContext else { return }
+        rankedContext = context
+        let ranked = CutlingWordsLive.shared.rank(context, limit: Self.wordSuggestionLimit)
+        if keyboardState.wordSuggested != ranked { keyboardState.wordSuggested = ranked }
+    }
+
+    static let wordSuggestionLimit = 2
+
+    private func watchWords() {
+        wordsWatch = CutlingWordsLive.shared.$index.dropFirst().sink { [weak self] _ in
+            guard let self else { return }
+            DispatchQueue.main.async { self.refreshWordSuggestions(self.textDocumentProxy.documentContextBeforeInput ?? "", force: true) }
         }
     }
 
@@ -656,6 +685,10 @@ class KeyboardViewController: UIInputViewController {
     /// Stamps and the clipboard are filled in; a cutling with blanks asks for them first (FillInPanel.swift).
     fileprivate func use(_ cutling: Cutling, replacingCount: Int, smartSpacing: Bool) {
         let proxy = textDocumentProxy
+        // The words typed before it, less a name being completed, are what this cutling answers next time.
+        if cutling.kind == .text, let before = proxy.documentContextBeforeInput {
+            CutlingWords.learn(String(before.dropLast(replacingCount)), for: cutling.id, in: store.listsDirectory)
+        }
         for _ in 0..<replacingCount { proxy.deleteBackward() }
         guard let template = cutling.placeholders else {
             // filled(_:) types the text as written, less Cutling's invisible fill-in markers when fill-ins are off.
@@ -1456,7 +1489,10 @@ struct KeyboardView: View {
         let liveCutlings = store.cutlings.filter { !$0.isExpired }
         let matches = wordMatches(from: liveCutlings)
         let matchIDs = Set(matches.map(\.id))
-        let suggested = matches + suggestedCutlings(from: liveCutlings).filter { !matchIDs.contains($0.id) }
+        let byID = Dictionary(liveCutlings.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        let about = state.wordSuggested.compactMap { byID[$0] }.filter { !matchIDs.contains($0.id) }
+        let aboutIDs = matchIDs.union(about.map(\.id))
+        let suggested = matches + about + suggestedCutlings(from: liveCutlings).filter { !aboutIDs.contains($0.id) }
         let suggestedIDs = Set(suggested.map(\.id))
         let remaining = Cutling.pinnedOrdered(liveCutlings.filter { !suggestedIDs.contains($0.id) })
 
@@ -1746,6 +1782,8 @@ struct KeyboardView: View {
         }
 
         store.add(cutling)
+        // Named by the clock: Apple's model may give it a real name the next time the app is open (CutlingSense.swift).
+        CutlingWords.change(in: store.listsDirectory) { $0[cutling.id, default: CutlingWordEntry()].autoNamed = true }
         if let added = store.cutlings.first(where: { $0.id == cutling.id }) {
             KeyboardSyncHelper.upload(added, imagesDirectory: store.imagesDirectory)
         }

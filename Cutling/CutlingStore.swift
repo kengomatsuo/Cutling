@@ -254,7 +254,7 @@ class CutlingStore: ObservableObject {
     private let defaults: UserDefaults
     let imagesDirectory: URL
     /// Holds the StoredList files.
-    private let listsDirectory: URL
+    let listsDirectory: URL
     
     // CRITICAL: Memory-efficient image cache with automatic eviction
     #if os(iOS)
