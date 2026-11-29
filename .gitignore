@@ -61,3 +61,6 @@ fastlane/frames/
 # Installed dependencies and rendered mock output are rebuilt from their sources
 node_modules/
 docs/plans/*/mocks/out/
+
+# build_sets.py renders these
+fastlane/compose/creative/sets/
