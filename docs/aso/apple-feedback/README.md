@@ -12,6 +12,7 @@ Filed 2026-11-30 (Developer Technologies & SDKs > iOS > UIKit > Suggestion; deta
 - 06 phone-pad fields: FB25788708
 - 07 memory limit: FB25788726
 - 08 conversation context: FB25788746
+- 09 keyboard panel 17 pt strip (bug, duplicate of FB24460699): FB25793545
 
 | Rank | Request | Who it helps | Draft |
 |---|---|---|---|

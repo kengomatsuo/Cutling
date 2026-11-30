@@ -22,7 +22,7 @@ Expected. The panel is the input view's height plus the system's bottom row ever
 
 Actual. On the first appearance the panel is 363 pt (17 pt taller), with an empty strip above the extension's first row. Every later appearance is 346 pt.
 
-What we measured (iOS 27.2 simulator, iPhone 18 Pro Max, 440 x 956 pt, read from screenshots by script):
+What we measured (iOS 27.2 simulator runtime 24B8117, iPhone 18 Pro Max, 440 x 956 pt, read from screenshots by script):
 - First appearance on a cold process: panel 363.0 pt. Later appearances in the same run: 346.0 pt (panel top at 610.0).
 - A probe in the extension's `viewDidLayoutSubviews` on that cold start: the input view's height goes 956, then 245 (the system default for a cold switch), then 272 at 0.4 s and stays 272. Our height constraint reads 272 from the first layout, the size class is already known (horizontal compact, vertical regular) and the safe area insets are 0.
 - So the extension's view is the right height from 0.4 s on; the extra 17 pt is outside it, in the part of the panel the system draws. Nothing in the extension sets it.
