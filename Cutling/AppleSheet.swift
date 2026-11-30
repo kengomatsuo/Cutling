@@ -42,6 +42,12 @@ struct AppleSheetPage<Content: View, Footer: View>: View {
     let content: Content
     let footer: Footer
     @State private var readToEnd = false
+    @State private var bottomSafeArea: CGFloat = 0
+    @State private var width: CGFloat = 0
+
+    /// Apple's sheets set title, rows and button 38 from the sides on an iPhone and 88 on a wide sheet (an iPad's
+    /// form sheet is 580 wide and reports a compact size class, so the width decides).
+    private var sideInset: CGFloat { width >= 500 ? 88 : 38 }
 
     init(title: LocalizedStringKey, subtitle: LocalizedStringKey? = nil, topPadding: CGFloat = 56,
          buttonTitle: LocalizedStringKey, buttonEnabled: Bool = true, buttonID: String = "sheetPrimaryButton",
@@ -66,11 +72,11 @@ struct AppleSheetPage<Content: View, Footer: View>: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 AppleSheetHeader(title: title, subtitle: subtitle)
-                    .padding(.bottom, 28)
+                    .padding(.bottom, 25)
                 content
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 36)
+            .padding(.horizontal, sideInset)
             .padding(.top, topPadding)
             .padding(.bottom, 24)
         }
@@ -91,10 +97,17 @@ struct AppleSheetPage<Content: View, Footer: View>: View {
                 AppleSheetButton(title: buttonTitle, id: buttonID, action: action)
                     .disabled(!buttonEnabled || (requiresReadingToEnd && !readToEnd && !snapshotMode))
             }
-            .padding(.horizontal, 36)
-            .padding(.bottom, 12)
+            .padding(.horizontal, sideInset)
+            // Apple's button stands 37.5 above the sheet's bottom edge: the home-indicator area counts toward it.
+            .padding(.bottom, max(4, 37.5 - bottomSafeArea))
             .background(Color(.systemBackground))
         }
+        .background(GeometryReader { geo in
+            Color.clear
+                .onAppear { bottomSafeArea = geo.safeAreaInsets.bottom; width = geo.size.width }
+                .onChange(of: geo.size.width) { _, new in width = new }
+                .onChange(of: geo.safeAreaInsets.bottom) { _, inset in bottomSafeArea = inset }
+        })
         .background(Color(.systemBackground))
     }
 }
@@ -151,7 +164,7 @@ struct AppleSheetRows: View {
     let rows: [AppleSheetRow]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 26) {
+        VStack(alignment: .leading, spacing: 22) {
             ForEach(rows) { row in
                 AppleSheetRowView(row: row)
             }
@@ -166,10 +179,10 @@ struct AppleSheetHeader: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
-            // Apple's iOS 27 sheets set the title near .title, not .largeTitle: "What's New in
-            // Calendar" fits one line (apple/shots/sim/apple_calendar.png).
+            // Apple's iOS 27 sheets set the title in 22 pt bold (.title2), measured in Reminders and Passwords
+            // (docs/research/apple-match/measurements.md).
             Text(title)
-                .font(.title.bold())
+                .font(.title2.bold())
                 .accessibilityAddTraits(.isHeader)
             if let subtitle {
                 Text(subtitle)
@@ -185,11 +198,12 @@ struct AppleSheetRowView: View {
     let row: AppleSheetRow
 
     var body: some View {
-        HStack(alignment: .top, spacing: 16) {
+        // Apple's icon is centred 24 from the content edge and its text starts 59 from it.
+        HStack(alignment: .top, spacing: 11) {
             Image(systemName: row.symbol)
-                .font(.system(size: 30))
+                .font(.system(size: 34))
                 .foregroundStyle(.tint)
-                .frame(width: 40)
+                .frame(width: 48)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(row.title).font(.headline)
@@ -213,7 +227,7 @@ struct AppleSheetButton: View {
             Text(title)
                 .font(.headline)
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 10)
+                .padding(.vertical, 8.5)
         }
         .modifier(ProminentCapsuleButton())
         .accessibilityIdentifier(id)

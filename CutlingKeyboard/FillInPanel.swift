@@ -145,7 +145,7 @@ struct FillInKeys: View {
             }
             Spacer(minLength: 0)
         }
-        .padding(.horizontal, KeyStyle.horizontalPadding)
+        .padding(.horizontal, KeyStyle.horizontalPadding(for: horizontalSizeClass))
     }
 
     /// Same height, surface, radius, weight and colour as Type with Your Keyboard; after a tap that found nothing it is not tappable.

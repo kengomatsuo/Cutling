@@ -256,3 +256,49 @@ Try It field (`Cutling/SetupFlows.swift`):
 29. Shape and height. Apple's search field is a 44 high capsule; Cutling's is 70.33 high with a continuous 16 corner.
     `.lineLimit(2...4)` :123, `.padding(14)` :124, `RoundedRectangle(cornerRadius: 16, ...)` :127. Apple puts no field on
     a welcome sheet, so a search field is the nearest Apple field, not a like-for-like page.
+
+## After: the same scripts, the same devices (iPhone 18 Pro Max, iPad Air 13-inch, iOS 27.2)
+
+Shots: `shots/<device>/after-*.png` (taken by `CutlingUITests/AppleMatchShotsUITests.swift`), pairs
+`shots/<device>/after-pair-keyboard-{light,dark}.png`. Build `~/Builds/cutling-applematch`. A step is 1/3 pt on iPhone and
+1/2 pt on iPad. Row numbers are the list above.
+
+| # | Property | Apple | Before | After | State |
+|---|---|---|---|---|---|
+| 1 | Keyboard height, iPhone / iPad | 346 / 402 | 368 / 476 | 346 / 402 | equal |
+| 3 | Key height, iPhone / iPad | 45 / 61 | 44 / 64 | 45 / 61 | equal |
+| 4 | Gap across, iPad | 7 | 8 | 7 | equal |
+| 5 | Gap between rows, iPad / iPhone | 7 / 11 | 8 / 6 | 7 / 10 (grid to bottom row; the grid takes the rest of the 11) | within 1 pt, see notes |
+| 6 | Key edge to side, iPhone / iPad | 6.67, 5.67 / 3.5, 3.0 | 6.0, 5.33 / 6.0, 5.5 | 6.67, 5.66 / 3.5, 3.0 | equal |
+| 7 | Bottom row top, iPhone / iPad | 829 / 1281 | 835 / 1280 | 829 / 1281 | equal |
+| 7 | Last row to globe row (iPhone) / to panel bottom (iPad) | 28.67 / 24 | 23.67 / 22 | 28.67 / 24 | equal |
+| 8 | iPad globe key width | 93.5 | 72 | 93.5 | equal |
+| 8 | Return, iPhone / iPad's last bottom key | 102.33 / 144.5 | 92 / 92 | 102 / 144.5 | equal |
+| 9 | Key corner fit, iPhone light / dark | 8.5 / 8.83 | 11.0 / 11.33 | 8.67 / 9.0 | within one step |
+| 9 | Key corner fit, iPad light / dark | 13.0 / 13.25 | 11.5 / 11.75 | 13.0 / 13.0 | equal / within half a step |
+| 10 | Key fill, dark, iPhone / iPad | #464646 / #444444 | #434344 / #424242 | #464646 / #444444 | equal |
+| 14 | Title size (What's New, W height) iPhone / iPad | 16.0 / 16.0 | 20.33 / 20.5 | 15.67 / 15.5 | equal (22 pt) |
+| 16 | Title left, iPhone / iPad from sheet edge | 38.67 / 88.5 | 36.67 / 36.5 | 38.67 / 88.5 | equal |
+| 19 | Row pitch (Reminders), iPhone | 42.0 | 46-47 | 42.0 | equal |
+| 20 | Row text left, iPhone / iPad from sheet edge | 97.0 / 147.0 | 93.0 / 93.0 | 97.3 / 147.5-148.5 | within 1.5 |
+| 20 | Icon centre, iPhone | 62.0 | 56.0 | 61.8 | equal |
+| 21 | Icon width (carrot-sized glyph) | 33.3 | 29.3 | 33.3 | equal |
+| 22 | Button height, iPhone / iPad | 53.33 / 51.67, 53.0 / 51.5 | 55.67 / 55.5 | 52.67 / 52.5 | between Reminders and Passwords |
+| 23 | Button side inset, iPhone / iPad (Passwords) | 37.33 / 87.5 | 35.33 / 35.5 | 37.33 / 87.5 | equal |
+| 24 | Button bottom to sheet bottom, iPhone / iPad | 37.33 / 37.5 | 45.33 / 11.5 | 37.33 / 37.0 | equal |
+| 25 | Button label top gap | 19.67 / 19.0 | 21.0 / 20.5 | 19.67 (iPhone) / 19.0 (iPad) | equal |
+| 28 | Try It fill (light) | #EFEFF0 | #F2F2F7 | tertiarySystemFill (`Color(.tertiarySystemFill)`), shot `after-*` Try It page | by construction, not re-measured |
+| 29 | Try It shape and height | capsule, 44 | 16 corner, 70.33 | corner 22, one line = 44 (lineLimit 1...4) | by construction, visible in `iphone/after-cutling-keyboard-light.png` |
+
+Not changed, with the reason:
+- Row 2 (first run only): the iPhone panel still stands 363 (17 more than 346) on the first keyboard of a fresh install
+  (`shots/iphone/after-cutling-keyboard-dark.png`, the first test run); every later shot is 346. Not touched.
+- Row 5: the iPhone grid-to-bottom-row gap reads 10 against Apple's 11 because the grid's own bottom inset sits inside it.
+- Rows 15 and 17 (title place under an app icon; subtitle): Apple's sheets have an icon above the title and no subtitle,
+  Cutling's have neither; left as designed. The subtitle stays 22 pt regular.
+- Row 26: the button stays green.
+- Row 11: iPad light key #FEFFFF against #FFFFFF is one step, left.
+- The setup guide's welcome page was not re-shot: the test's launch arguments could not bring back the first page after an
+  earlier run, so only What's New (the same `AppleSheetPage`) measures the sheet.
+- The keyboard's whole-key count at rest: iPhone 6 before and 6 after (2 columns, 3 rows); iPad 15 before (5 columns,
+  3 rows) and 10 after (2 rows). The iPad grid has 236 pt where 3 rows of 80 need 261: Apple's 402 pt panel leaves no room.

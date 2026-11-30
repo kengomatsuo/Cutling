@@ -120,11 +120,11 @@ struct TryField: View {
         VStack(alignment: .leading, spacing: 12) {
             TextField("Tap here", text: $text, axis: .vertical)
                 .focused($focused)
-                .lineLimit(2...4)
-                .padding(14)
-                // The page is systemBackground, which secondarySystemGroupedBackground equals in light mode, so the field took the
-                // grey one step off it to read as a field in both appearances.
-                .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .lineLimit(1...4)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 11)
+                // Apple's search field: tertiarySystemFill, 44 high on one line, a capsule that rounds its corners at 22 as it grows.
+                .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
                 .accessibilityIdentifier("keyboardTestField")
                 #if DEBUG
                 .background(ConversationContextProbe())

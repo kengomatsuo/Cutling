@@ -45,7 +45,7 @@ extension UIColor {
     /// Light: rgb(254,254,254)  Dark: rgb(59,59,59)
     static let keyBackground = UIColor { traits in
         traits.userInterfaceStyle == .dark
-        ? UIColor(white: 145/255, alpha: 0.30)
+        ? UIColor(white: 145/255, alpha: 0.32)
         : UIColor(white: 1.05, alpha: 0.75)
     }
 }
@@ -1064,49 +1064,72 @@ class KeyboardViewController: UIInputViewController {
 // MARK: - Key Styling
 
 enum KeyStyle {
-    static let cornerRadius: CGFloat = 10
-    static let horizontalPadding: CGFloat = 6
+    /// Fitted to Apple's keys on an iPhone 18 Pro Max (8.5 against a nominal 10's 11.0) and an iPad Air 13-inch
+    /// (13.0 against 11.5): Apple's keys are squarer on iPhone and rounder on iPad. The idiom stands in for the size
+    /// class, which this static default cannot read.
+    @MainActor static var cornerRadius: CGFloat { UIDevice.current.userInterfaceIdiom == .pad ? 11.5 : 7.8 }
+
+    /// Key edge to panel side: Apple's letter rows end 3.5 from the iPad's sides and 6.5 from the iPhone's.
+    static func horizontalPadding(for sizeClass: UserInterfaceSizeClass?) -> CGFloat {
+        sizeClass == .regular ? 3.5 : 6.5
+    }
     static let keyColor = Color(UIColor.keyBackground)
     
     static func keyHeight(for sizeClass: UserInterfaceSizeClass?, isLandscape: Bool) -> CGFloat {
         // iPad uses regular size class in both orientations
         if sizeClass == .regular {
-            return 64
+            return 61
         }
         // iPhone in landscape
         if isLandscape {
             return 32
         }
         // iPhone in portrait (default)
-        return 44
+        return 45
     }
     
     static func gridHeight(for sizeClass: UserInterfaceSizeClass?, isLandscape: Bool) -> CGFloat {
         // iPad uses regular size class in both orientations
         if sizeClass == .regular {
-            return 240
+            return 174
         }
         // iPhone in landscape
         if isLandscape {
             return 120
         }
         // iPhone in portrait (default)
-        return 180
+        return 141
+    }
+
+    /// The gap between rows: Apple's iPhone rows stand 11 apart in portrait, its iPad rows 7 apart (the same as the
+    /// gap across); landscape keeps the gap across.
+    static func rowSpacing(for sizeClass: UserInterfaceSizeClass?, isLandscape: Bool) -> CGFloat {
+        if sizeClass == .regular || isLandscape { return keySpacing(for: sizeClass) }
+        return 11
+    }
+
+    /// Under the bottom row, in the input view: iOS draws 20 more under it on the iPad (Apple's last key row ends 24
+    /// above the panel's bottom) and the globe row on the iPhone.
+    static func bottomPadding(for sizeClass: UserInterfaceSizeClass?, isLandscape: Bool) -> CGFloat {
+        if sizeClass == .regular { return 4 }
+        return isLandscape ? 2 : 7
     }
     
     /// The whole keyboard's height, as KeyboardView stacks it: top pad, suggestion bar, grid, bottom row,
-    /// the spacing between them and 2 pt under the bottom row. Known before SwiftUI lays anything out,
+    /// the row spacing between them and the padding under the bottom row. Known before SwiftUI lays anything out,
     /// so the input view has its height from its first frame on a cold launch.
     static func keyboardHeight(for sizeClass: UserInterfaceSizeClass?, isLandscape: Bool) -> CGFloat {
         let key = keyHeight(for: sizeClass, isLandscape: isLandscape)
         let spacing = keySpacing(for: sizeClass)
-        return spacing + (key + spacing) + spacing + gridHeight(for: sizeClass, isLandscape: isLandscape) + spacing + key + 2
+        let row = rowSpacing(for: sizeClass, isLandscape: isLandscape)
+        return spacing + (key + spacing) + row + gridHeight(for: sizeClass, isLandscape: isLandscape) + row + key
+            + bottomPadding(for: sizeClass, isLandscape: isLandscape)
     }
 
     static func smallKeyWidth(for sizeClass: UserInterfaceSizeClass?, isLandscape: Bool) -> CGFloat {
         // iPad uses regular size class in both orientations
         if sizeClass == .regular {
-            return 72
+            return 93.5
         }
         // iPhone in landscape
         if isLandscape {
@@ -1116,10 +1139,16 @@ enum KeyStyle {
         return 52
     }
     
+    /// The return key's width: Apple's last bottom key is 144.5 on the iPad and its return 102.33 on the iPhone.
+    static func returnKeyWidth(for sizeClass: UserInterfaceSizeClass?, isLandscape: Bool) -> CGFloat {
+        if sizeClass == .regular { return 144.5 }
+        return isLandscape ? 92 : 102
+    }
+
     static func keySpacing(for sizeClass: UserInterfaceSizeClass?) -> CGFloat {
         // iPad uses larger spacing for better touch targets
         if sizeClass == .regular {
-            return 8
+            return 7
         }
         // iPhone uses tighter spacing
         return 6
@@ -1398,6 +1427,18 @@ struct KeyboardView: View {
         KeyStyle.keySpacing(for: horizontalSizeClass)
     }
 
+    private var rowSpacing: CGFloat {
+        KeyStyle.rowSpacing(for: horizontalSizeClass, isLandscape: isLandscape)
+    }
+
+    private var sidePadding: CGFloat {
+        KeyStyle.horizontalPadding(for: horizontalSizeClass)
+    }
+
+    private var returnKeyWidth: CGFloat {
+        KeyStyle.returnKeyWidth(for: horizontalSizeClass, isLandscape: isLandscape)
+    }
+
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var fillActive: Bool { state.fill?.field != nil }
@@ -1411,8 +1452,12 @@ struct KeyboardView: View {
 
     /// The grid's height: today's, or with the top row's place (its top pad, its slot and the gap under it) when the
     /// row is not shown, so the keyboard's height never changes.
+    /// The grid's height with Apple's wider row gap (11 against the 6 between rows) given to the grid instead of left
+    /// empty above and below it, so the grid shows as many whole keys as the gap's room allows.
+    private var stackedGridHeight: CGFloat { gridHeight + 2 * (rowSpacing - keySpacing) }
+
     private var shownGridHeight: CGFloat {
-        topRowShown ? gridHeight : gridHeight + keyHeight + keySpacing * 3
+        topRowShown ? stackedGridHeight : stackedGridHeight + keyHeight + keySpacing * 3
     }
 
     private static let topRowSpring = Animation.spring(duration: 0.35, bounce: 0.2)
@@ -1428,7 +1473,7 @@ struct KeyboardView: View {
                         topRow
                     }
                 }
-                    .padding(.horizontal, KeyStyle.horizontalPadding)
+                    .padding(.horizontal, sidePadding)
                     .frame(height: keyHeight + keySpacing)
                     .padding(.top, keySpacing)
                     .transition(.opacity)
@@ -1449,7 +1494,7 @@ struct KeyboardView: View {
             .transaction(value: topRowShown) { if reduceMotion { $0.animation = nil } }
 
             bottomRow
-                .padding(.horizontal, KeyStyle.horizontalPadding)
+                .padding(.horizontal, sidePadding)
                 .frame(height: keyHeight)
         }
         .animation(reduceMotion ? .easeInOut(duration: 0.2) : Self.topRowSpring, value: topRowShown)
@@ -1458,7 +1503,7 @@ struct KeyboardView: View {
             if has { state.topRowHeld = true }
         }
         .accessibilityIdentifier("CutlingKeyboardView")
-        .padding(.bottom, 2)
+        .padding(.bottom, KeyStyle.bottomPadding(for: horizontalSizeClass, isLandscape: isLandscape))
         .tint(Color(hex: 0x00be86))
         .background(Color.clear)
     }
@@ -1549,7 +1594,7 @@ struct KeyboardView: View {
             }
         }
         .padding(.top, keySpacing * 1.5)
-        .padding(.horizontal, KeyStyle.horizontalPadding)
+        .padding(.horizontal, sidePadding)
         .animation(.spring(duration: 0.35, bounce: 0.2), value: showAddedToast)
         .animation(.spring(duration: 0.35, bounce: 0.2), value: showEmptyClipboardToast)
         .animation(.spring(duration: 0.35, bounce: 0.2), value: showLimitToast)
@@ -1654,7 +1699,7 @@ struct KeyboardView: View {
                     cardHeight: KeyStyle.cardHeight(for: horizontalSizeClass),
                     cardMinWidth: KeyStyle.cardMinWidth(for: horizontalSizeClass),
                     spacing: keySpacing,
-                    horizontalPadding: KeyStyle.horizontalPadding,
+                    horizontalPadding: sidePadding,
                     scrollTarget: existedID ?? newlyAddedID,
                     hidesTopEdgeEffect: true
                 ) { cutling in
@@ -1700,8 +1745,8 @@ struct KeyboardView: View {
     /// (a 320 pt wide iPhone with Cutling's own globe), where the small keys go to 44 and return to 76.
     private func bottomRowWidths(for width: CGFloat) -> (small: CGFloat, return: CGFloat) {
         let smallKeys: CGFloat = state.needsInputModeSwitchKey ? 3 : 2
-        let space = width - smallKeys * smallKeyWidth - 92 - keySpacing * smallKeys
-        return space < 76 ? (44, 76) : (smallKeyWidth, 92)
+        let space = width - smallKeys * smallKeyWidth - returnKeyWidth - keySpacing * smallKeys
+        return space < 76 ? (44, 76) : (smallKeyWidth, returnKeyWidth)
     }
 
     private func bottomRowKeys(info: ReturnKeyInfo, smallKey: CGFloat, returnWidth: CGFloat) -> some View {
