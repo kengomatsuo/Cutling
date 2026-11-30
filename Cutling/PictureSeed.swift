@@ -133,11 +133,13 @@ enum PictureSeed {
     static var qr: Data? {
         guard let filter = CIFilter(name: "CIQRCodeGenerator") else { return nil }
         filter.setValue(Data("https://pay.example/sari-bakery".utf8), forKey: "inputMessage")
-        guard let output = filter.outputImage?.transformed(by: CGAffineTransform(scaleX: 30, y: 30)),
+        guard let output = filter.outputImage?.samplingNearest().transformed(by: CGAffineTransform(scaleX: 30, y: 30)),
               let cg = CIContext().createCGImage(output, from: output.extent) else { return nil }
-        return draw(CGSize(width: 400, height: 500)) { _ in
+        return draw(CGSize(width: 400, height: 500)) {
             text("Sari Bakery", 130, 30, size: 26, bold: true)
             text("Scan to pay", 150, 64, size: 15, color: .gray)
+            // Modules stay hard-edged: smoothing blurs them and Vision no longer finds the code.
+            $0.interpolationQuality = .none
             UIImage(cgImage: cg).draw(in: CGRect(x: 40, y: 100, width: 320, height: 320))
         }
     }

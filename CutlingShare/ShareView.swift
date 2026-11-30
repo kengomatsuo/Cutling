@@ -370,7 +370,7 @@ struct ShareView: View {
     // MARK: - One picture: Image, Text or Fill
 
     private var pictureControl: some View {
-        PictureSegmentControl(segment: Binding(get: { picture?.segment ?? .image }, set: { picture?.segment = $0 }),
+        PictureSegmentControl(segment: Binding(get: { picture?.segment ?? .image }, set: { picture?.segment = $0; picture?.touched = true }),
                               reading: picture?.reading == nil, fill: picture?.fillAvailable ?? false)
     }
 
@@ -407,7 +407,7 @@ struct ShareView: View {
                     NavigationLink {
                         if picture?.items[value.id] != nil {
                             SharedItemDetailView(item: Binding(get: { picture?.items[value.id] ?? PictureChoice.item(for: value) },
-                                                               set: { picture?.items[value.id] = $0 }))
+                                                               set: { picture?.items[value.id] = $0; picture?.touched = true }))
                         }
                     } label: {
                         PictureValueRow(value: value, ticked: choice.ticked.contains(value.id), saved: saved) { toggle(value) }
@@ -441,12 +441,14 @@ struct ShareView: View {
 
     private func toggle(_ value: PictureValue) {
         guard picture != nil else { return }
+        picture!.touched = true
         if picture!.ticked.contains(value.id) { picture!.ticked.remove(value.id) } else { picture!.ticked.insert(value.id) }
     }
 
     private func addSelected(_ words: String) {
         let text = words.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty, picture != nil else { return }
+        picture!.touched = true
         if let old = picture!.selected { picture!.ticked.remove(old.id); picture!.items[old.id] = nil }
         let value = PictureValue(kind: .selectedText, value: text)
         picture!.selected = value
@@ -454,9 +456,11 @@ struct ShareView: View {
         picture!.ticked.insert(value.id)
     }
 
-    /// Reads the one picture shared, within the budget; past it the sheet opens on Image and Text fills in when the read lands.
+    /// Reads the one picture shared, within the budget; past it the sheet opens on Image and Text fills in when the read lands,
+    /// and moves to the reading's page if the person has not touched the sheet by then.
     private func readPicture(_ data: Data) async {
         let own = FillInFinder.own(fromCutlingTexts: store.cutlings.filter { $0.kind == .text }.map(\.plainValue))
+        let name = items.first?.name
         let task = Task.detached(priority: .userInitiated) { await PictureReader.read(data, own: own) }
         pictureImage = PictureReader.image(from: data).map { UIImage(cgImage: $0) }
         // Whichever comes first, the read or the budget. Not a task group: a group waits for every child at its end, and
@@ -470,7 +474,11 @@ struct ShareView: View {
             apply(early, choose: true)
         } else {
             picture = PictureChoice(reading: nil, segment: .image)
-            Task { @MainActor in apply(await task.value, choose: false) }
+            Task { @MainActor in
+                let reading = await task.value
+                let untouched = !(picture?.touched ?? false) && items.first?.name == name
+                apply(reading, choose: untouched)
+            }
         }
     }
 

@@ -20,6 +20,8 @@ struct PictureChoice {
     /// nil while the picture is still being read past the budget: Text shows a spinner.
     var reading: PictureReading?
     var segment: PictureReading.Segment = .image
+    /// The person changed the segment, ticked a value or edited one: a late read never moves what they chose.
+    var touched = false
     var ticked: Set<UUID> = []
     /// Each value as the cutling it becomes, edited on its row's page.
     var items: [UUID: SharedItem] = [:]
