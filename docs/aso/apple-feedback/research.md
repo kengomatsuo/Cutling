@@ -2,6 +2,21 @@
 
 Each finding: source, date read, what it says. Written as each lands. Anything not backed by a source is marked GUESS.
 
+## Filed in Feedback Assistant (2026-11-30)
+
+All eight went in as Developer Technologies & SDKs, platform iOS, technology UIKit, type Suggestion. The iOS & iPadOS topic has no UIKit area (its nearest is the end-user "Keyboard" area) and it starts gathering a sysdiagnose from the paired iPhone, so the API topic was used. Each description is the draft's Description in plain text: "GUESS" reads as "unverified" or "our guess", references to other drafts carry their FB numbers, and draft 08's "Before sending" notes were left out. The clips are the iOS 27.2 simulator clips with demo data from `~/Downloads/Claude/cutling-apple-feedback/`, not phone recordings, because the owner's iPhone runs App Store 1.6.2 with his own snippets (bank account, student IDs, address) on the keyboard.
+
+| Draft | FB number | Attachment |
+|---|---|---|
+| 01 insert images and files | FB25788606 | clip-01-image-copy-paste.mp4 |
+| 02 deliver without Full Access | FB25788625 | clip-02-no-full-access.mp4 |
+| 03 accepted content types | FB25788642 | none |
+| 04 attributed text and Genmoji | FB25788662 | none |
+| 05 open containing app | FB25788687 | clip-05-open-app.mp4 |
+| 06 phone-pad fields | FB25788708 | none |
+| 07 memory limit | FB25788726 | none |
+| 08 conversation context | FB25788746 | none |
+
 ## SDK headers (iPhoneOS27.2.sdk, Xcode on this Mac), read 2026-11-29
 
 - `UIKit.framework/Headers/UIInputViewController.h`: `UITextDocumentProxy` conforms to `UIKeyInput` and adds only `documentContextBeforeInput`, `documentContextAfterInput`, `selectedText` (iOS 11), `documentInputMode` (iOS 10), `documentIdentifier` (iOS 11), `adjustTextPositionByCharacterOffset:`, `setMarkedText:selectedRange:` and `unmarkText` (iOS 13). Nothing was added after iOS 13, through the iOS 27.2 SDK. `UIInputViewController` adds `hasFullAccess` and `needsInputModeSwitchKey` (iOS 11), `dismissKeyboard`, `advanceToNextInputMode`, `handleInputModeListFromView:withEvent:` (iOS 10) and `requestSupplementaryLexiconWithCompletion:`. No image, file, attributed-text, URL-opening, haptic or content-type API.

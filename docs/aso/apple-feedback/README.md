@@ -1,8 +1,17 @@
 # Feedback Assistant requests for custom keyboards
 
-Eight requests to Apple, ranked by how much each would change things for Cutling's users. Each file is a ready draft: paste the Title, choose **Area: Keyboard / UIKit** (in Feedback Assistant: iOS & iPadOS, then UIKit), **Type: Suggestion**, and paste the Description. Every claim is sourced in `research.md`; anything unproven is marked GUESS.
+Eight requests to Apple, ranked by how much each would change things for Cutling's users. Each file is a ready draft: paste the Title, choose **Developer Technologies & SDKs**, platform **iOS**, technology **UIKit** (the iOS & iPadOS topic has no UIKit area), **Type: Suggestion**, and paste the Description. Every claim is sourced in `research.md`; anything unproven is marked GUESS.
 
-Nothing has been filed.
+Filed 2026-11-30 (Developer Technologies & SDKs > iOS > UIKit > Suggestion; details in `research.md`):
+
+- 01 insert images and files: FB25788606
+- 02 deliver without Full Access: FB25788625
+- 03 accepted content types: FB25788642
+- 04 attributed text and Genmoji: FB25788662
+- 05 open containing app: FB25788687
+- 06 phone-pad fields: FB25788708
+- 07 memory limit: FB25788726
+- 08 conversation context: FB25788746
 
 | Rank | Request | Who it helps | Draft |
 |---|---|---|---|
