@@ -1052,7 +1052,7 @@ class CutlingStore: ObservableObject {
         return (try? (data as Data).write(to: thumbnailURL, options: .atomic)) != nil
     }
 
-    #if DEBUG
+    #if DEBUG && MAIN_APP
     /// Deletes every picture file, and its thumbnail, that no cutling, history item or recently deleted cutling uses.
     /// A test seed replaces the whole store, and without this the pictures of the replaced store stayed on disk: 1,720
     /// files, 13 GB, on one shared simulator, which slowed every query the UI tests made.
