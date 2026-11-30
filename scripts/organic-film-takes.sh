@@ -29,7 +29,9 @@ xcrun simctl ui "$udid" appearance "${ORGANIC_APPEARANCE:-light}"
 xcrun simctl spawn "$udid" defaults write com.apple.keyboard.preferences AutomaticMinimizationEnabled -bool NO
 xcrun simctl spawn "$udid" defaults write com.apple.keyboard.preferences HardwareKeyboardLastSeen -bool NO
 simslim enable "$udid" pim apps messaging search photos >/dev/null 2>&1 || true
-simslim enable "$udid" com.apple.StatusKitAgent >/dev/null 2>&1 || true
+simslim enable "$udid" com.apple.StatusKitAgent com.apple.contactsd >/dev/null 2>&1 || true
+# The test renames the stock thread's contact through CNContactStore, which needs contactsd up.
+xcrun simctl spawn "$udid" launchctl kickstart system/com.apple.contactsd >/dev/null 2>&1 || true
 for app in com.apple.MobileSMS; do xcrun simctl privacy "$udid" grant contacts "$app" 2>/dev/null; done
 
 was_languages=($(xcrun simctl spawn "$udid" defaults read -g AppleLanguages 2>/dev/null | tr -d '()", ' | grep -v '^$'))
