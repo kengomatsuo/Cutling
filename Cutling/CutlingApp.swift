@@ -158,6 +158,11 @@ struct CutlingApp: App {
         #if DEBUG
         // A UI test that looks at a tip's place on a screen shows every tip.
         if ProcessInfo.processInfo.arguments.contains("-SHOW_ALL_TIPS") { Tips.showAllTipsForTesting() }
+        // `-RESET_TIPS`: every tip is unseen again, so a journey meets each at the moment a person first would.
+        if ProcessInfo.processInfo.arguments.contains("-RESET_TIPS") { try? Tips.resetDatastore() }
+        #if os(iOS)
+        JourneyTextSize.observe()
+        #endif
         #endif
         try? Tips.configure()
         PurchaseManager.shared.start()
@@ -239,6 +244,7 @@ struct CutlingApp: App {
                         UserDefaults.standard.removeObject(forKey: "setupWelcomeSeen")
                     } else if ProcessInfo.processInfo.arguments.contains("-FILLIN_TEST") {
                         store.seedForFillInTests()
+                        if ProcessInfo.processInfo.arguments.contains("-EDITORS_JOURNEY") { store.addEditorsJourneyCutlings() }
                         UserDefaults.standard.removeObject(forKey: "setupWelcomeSeen")
                     } else if ProcessInfo.processInfo.arguments.contains("-UNLOCK_TEST") {
                         store.seedForUnlockFilm()
@@ -254,6 +260,7 @@ struct CutlingApp: App {
                             store.seedForEveryApp()
                         } else if ProcessInfo.processInfo.arguments.contains("-PROMO_MODE") {
                             store.seedForPromo()
+                            if ProcessInfo.processInfo.arguments.contains("-LIBRARY_JOURNEY") { store.addLibraryJourneyCutlings() }
                         } else {
                             store.seedForSnapshots()
                         }
