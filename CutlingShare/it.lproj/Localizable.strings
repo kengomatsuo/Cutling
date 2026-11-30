@@ -157,3 +157,6 @@
 "%@ returned nothing" = "%@ non ha restituito nulla";
 "Needs permission to run shortcuts" = "Serve il permesso di eseguire i comandi rapidi";
 "%@ didn’t finish" = "%@ non è terminato";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Wi-Fi Password" = "Password Wi-Fi";

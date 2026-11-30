@@ -367,6 +367,39 @@ private enum LaunchMarks {
     }
 }
 
+/// The display link's target: holds the controller weakly and ends the link when the controller is gone.
+@MainActor private final class FrameTarget: NSObject {
+    private weak var controller: KeyboardViewController?
+    init(_ controller: KeyboardViewController) { self.controller = controller }
+    @objc func tick(_ link: CADisplayLink) {
+        guard let controller else { link.invalidate(); return }
+        controller.frameTick()
+    }
+}
+
+/// The keyboard controller as the keys' closures hold it: weakly, so the closures (kept alive by the hosting controller the
+/// controller itself holds) make no cycle. Every call does nothing once the controller is gone.
+@MainActor private final class ControllerRef {
+    private weak var controller: KeyboardViewController?
+    init(_ controller: KeyboardViewController) { self.controller = controller }
+
+    var proxy: UITextDocumentProxy? { controller?.textDocumentProxy }
+    func insertText(_ text: String) {
+        controller?.textDocumentProxy.insertText(text)
+        controller?.refreshWordBeforeCursor()
+    }
+    func refreshWordBeforeCursor() { controller?.refreshWordBeforeCursor() }
+    func moveCursor(characters: Int, lines: Int) { controller?.moveCursor(characters: characters, lines: lines) }
+    func use(_ cutling: Cutling, replacingCount: Int, smartSpacing: Bool) { controller?.use(cutling, replacingCount: replacingCount, smartSpacing: smartSpacing) }
+    func fillPick(_ value: String) { controller?.fillPick(value) }
+    func fillPaste() { controller?.fillPaste() }
+    func fillLook() { controller?.fillLook() }
+    func fillNext() { controller?.fillNext() }
+    func fillTypeOnOwnKeyboard() { controller?.fillTypeOnOwnKeyboard() }
+    func fillCancel() { controller?.fillCancel() }
+    func advanceToNextInputMode() { controller?.advanceToNextInputMode() }
+}
+
 class KeyboardViewController: UIInputViewController {
 
     private var hostingController: UIHostingController<KeyboardView>?
@@ -442,15 +475,23 @@ class KeyboardViewController: UIInputViewController {
         // Below required, so the system's own height constraint wins for a moment when it must.
         heightConstraint?.priority = UILayoutPriority(999)
         heightConstraint?.isActive = true
-        frameLink = CADisplayLink(target: self, selector: #selector(frameTick))
+        // A display link holds its target: this one holds a stand-in that holds the controller weakly, so a keyboard switched away
+        // before its third frame is not kept (and drawn for) for ever.
+        frameLink = CADisplayLink(target: FrameTarget(self), selector: #selector(FrameTarget.tick(_:)))
         frameLink?.add(to: .main, forMode: .common)
         launchLog.log("viewDidLoad done at \(msSinceProcessStart()) ms")
     }
 
     /// Times the keyboard's first frames on screen for the launch log, then stops.
     private var frameLink: CADisplayLink?
+    /// The block observer of memory warnings: NotificationCenter holds it until it is removed, so it goes with the controller.
+    nonisolated(unsafe) private var memoryWarningObserver: NSObjectProtocol?
+
+    deinit {
+        if let memoryWarningObserver { NotificationCenter.default.removeObserver(memoryWarningObserver) }
+    }
     private var framesInWindow = 0
-    @objc private func frameTick() {
+    fileprivate func frameTick() {
         guard view.window != nil else { return }
         framesInWindow += 1
         LaunchMarks.once("frame \(framesInWindow) in a window")
@@ -462,6 +503,8 @@ class KeyboardViewController: UIInputViewController {
 
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
+        frameLink?.invalidate()
+        frameLink = nil
         // The clip stays in Pending/ (the bar's link may have just opened the app); only the bar goes.
         keyboardState.handOff = false
         keyboardState.needsFullAccess = false
@@ -541,13 +584,17 @@ class KeyboardViewController: UIInputViewController {
     private func installKeyboardView() {
         // Only create the hosting controller once
         if hostingController == nil {
-            let inputVC = self
+            // The keys' closures live in the hosting controller this controller holds, so they hold it only weakly: a strong
+            // reference made a cycle, and every keyboard the system showed again stayed in memory (about 5 MB each: filmed on the
+            // iPad simulator, the footprint rose 45 to 88 MB over ten switches away from Cutling and back). Weak, not unowned: a
+            // backspace that repeats can outlive the controller by a tick, and then does nothing.
+            let inputVC = ControllerRef(self)
 
             // Type-safe hosting controller — no AnyView overhead
             let keyboardView = KeyboardView(
                 store: store,
                 state: keyboardState,
-                onInsertText: { inputVC.textDocumentProxy.insertText($0); inputVC.refreshWordBeforeCursor() },
+                onInsertText: { inputVC.insertText($0) },
                 onMoveCursor: { inputVC.moveCursor(characters: $0, lines: $1) },
                 onUseCutling: { inputVC.use($0, replacingCount: $1, smartSpacing: $2) },
                 onFillPick: { inputVC.fillPick($0) },
@@ -570,15 +617,13 @@ class KeyboardViewController: UIInputViewController {
                     UIPasteboard.general.setData(data, forPasteboardType: uti)
                 },
                 onBackspace: {
-                    let proxy = inputVC.textDocumentProxy
-                    guard proxy.hasText else { return false }
+                    guard let proxy = inputVC.proxy, proxy.hasText else { return false }
                     proxy.deleteBackward()
                     inputVC.refreshWordBeforeCursor()
                     return true
                 },
                 onDeleteWord: { wordCount in
-                    let proxy = inputVC.textDocumentProxy
-                    guard proxy.hasText else { return false }
+                    guard let proxy = inputVC.proxy, proxy.hasText else { return false }
 
                     func isWordChar(_ ch: Character) -> Bool {
                         ch.isLetter || ch.isNumber || ch == "_"
@@ -645,7 +690,7 @@ class KeyboardViewController: UIInputViewController {
             hostingController = hc
             
             // Listen for memory warnings and clear image cache
-            NotificationCenter.default.addObserver(
+            memoryWarningObserver = NotificationCenter.default.addObserver(
                 forName: UIApplication.didReceiveMemoryWarningNotification,
                 object: nil,
                 queue: .main
@@ -709,7 +754,7 @@ class KeyboardViewController: UIInputViewController {
     private func watchWords() {
         wordsWatch = CutlingWordsLive.shared.$index.dropFirst().sink { [weak self] _ in
             guard let self else { return }
-            DispatchQueue.main.async { self.refreshWordSuggestions(self.textDocumentProxy.documentContextBeforeInput ?? "", force: true) }
+            DispatchQueue.main.async { [weak self] in self?.refreshWordSuggestions(self?.textDocumentProxy.documentContextBeforeInput ?? "", force: true) }
         }
     }
 
@@ -1241,6 +1286,8 @@ struct BackspaceRepeat: ViewModifier {
                     onCancel: { releaseBackspace() }
                 )
             )
+            // A keyboard taken away while delete is held would repeat for ever.
+            .onDisappear { repeatTask?.cancel(); repeatTask = nil }
     }
 
     private func startRepeat() {

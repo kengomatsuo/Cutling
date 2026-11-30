@@ -157,3 +157,6 @@
 "%@ returned nothing" = "%@ gaf niets terug";
 "Needs permission to run shortcuts" = "Toestemming nodig om opdrachten uit te voeren";
 "%@ didn’t finish" = "%@ is niet afgerond";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Wi-Fi Password" = "Wifiwachtwoord";

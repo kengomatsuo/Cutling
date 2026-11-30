@@ -143,3 +143,6 @@
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "In Control Center, add it as a control." = "在控制中心中，将它添加为控制。";
 "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "屏幕截图在这台 iPad 上读取，不会存储。找到的内容会在键盘中保留 10 分钟。";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Wi-Fi Password" = "无线局域网密码";

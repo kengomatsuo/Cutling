@@ -29,9 +29,11 @@ final class PictureShareUITests: XCTestCase {
         }
     }
 
-    private func launch() -> XCUIApplication {
+    /// Seeds the three replies and only `picture`, which keeps the store under the free limit of 5.
+    private func launch(_ picture: String = "Chat Budi") -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments += ["-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-PICTURES", "-hasCompletedSetup", "YES", "-hasSeenInteractiveTutorial", "YES"]
+        app.launchArguments += ["-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-PICTURES", "-PICTURE_ONLY", picture,
+                                "-hasCompletedSetup", "YES", "-hasSeenInteractiveTutorial", "YES"]
         app.launch()
         return app
     }
@@ -70,7 +72,7 @@ final class PictureShareUITests: XCTestCase {
 
     @MainActor
     func testAddressOpensOnText() throws {
-        let app = launch()
+        let app = launch("Shop Address")
         share("Shop Address", in: app)
         shot("address-0-text")
         XCTAssertTrue(isSelected("Text", in: app), "An address screenshot did not open on Text")
@@ -89,11 +91,12 @@ final class PictureShareUITests: XCTestCase {
 
     @MainActor
     func testCodeStaysOnImage() throws {
-        let app = launch()
+        let app = launch("Pay Code")
         share("Pay Code", in: app)
         shot("code-0-image")
         XCTAssertTrue(isSelected("Image", in: app), "A QR code did not open on Image")
-        XCTAssertTrue(app.textFields.matching(NSPredicate(format: "value == 'QR Code'")).firstMatch.exists, "The picture is not named QR Code")
+        // The seeded picture's own name, Pay Code, is kept: only a placeholder or a camera file name becomes QR Code.
+        XCTAssertTrue(app.textFields.matching(NSPredicate(format: "value == 'Pay Code'")).firstMatch.exists, "The picture's own name was replaced")
         segment("Text", in: app).tap()
         sleep(1)
         shot("code-1-text")
@@ -102,7 +105,7 @@ final class PictureShareUITests: XCTestCase {
 
     @MainActor
     func testPhotoHasNoControl() throws {
-        let app = launch()
+        let app = launch("Coffee")
         share("Coffee", in: app)
         shot("photo-0")
         XCTAssertFalse(segment("Text", in: app).exists, "A photo got the Image or Text control")
@@ -110,7 +113,7 @@ final class PictureShareUITests: XCTestCase {
 
     @MainActor
     func testChatOpensOnFill() throws {
-        let app = launch()
+        let app = launch("Chat Budi")
         share("Chat Budi", in: app)
         shot("chat-0-fill")
         if UIDevice.current.userInterfaceIdiom == .pad {
@@ -147,7 +150,7 @@ final class PictureShareUITests: XCTestCase {
 
     @MainActor
     func testGroupGivesNoName() throws {
-        let app = launch()
+        let app = launch("Chat Group")
         share("Chat Group", in: app)
         shot("group-0")
         XCTAssertFalse(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Order shipped' AND label CONTAINS 'Copy'")).firstMatch.exists,
@@ -156,7 +159,7 @@ final class PictureShareUITests: XCTestCase {
 
     @MainActor
     func testNumberGivesNoName() throws {
-        let app = launch()
+        let app = launch("Chat Number")
         share("Chat Number", in: app)
         shot("number-0")
         XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label == 'Hi +62'")).firstMatch.exists)
@@ -164,7 +167,7 @@ final class PictureShareUITests: XCTestCase {
 
     @MainActor
     func testTamilOpensOnImage() throws {
-        let app = launch()
+        let app = launch("Chat Tamil")
         share("Chat Tamil", in: app)
         shot("tamil-0-image")
         XCTAssertTrue(isSelected("Image", in: app), "A Tamil chat did not open on Image")
@@ -177,7 +180,7 @@ final class PictureShareUITests: XCTestCase {
 
     @MainActor
     func testOrderAndSelectText() throws {
-        let app = launch()
+        let app = launch("Order Page")
         share("Order Page", in: app)
         shot("order-0-text")
         XCTAssertTrue(isSelected("Text", in: app), "An order confirmation did not open on Text")
@@ -194,10 +197,11 @@ final class PictureShareUITests: XCTestCase {
     @MainActor
     func testKeyboardAfterOnePress() throws {
         let app = XCUIApplication()
-        app.launchArguments += ["-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-PICTURES", "-SCREENFILL", "-hasCompletedSetup", "YES", "-hasSeenInteractiveTutorial", "YES"]
+        app.launchArguments += ["-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-PICTURES", "-PICTURE_ONLY", "Chat Budi", "-SCREENFILL",
+                                "-hasCompletedSetup", "YES", "-hasSeenInteractiveTutorial", "YES"]
         app.launch(); sleep(45); app.terminate()
         addCutlingKeyboardInSettings()
-        app.launchArguments.removeAll { $0 == "-SCREENFILL" || $0 == "-PICTURES" }
+        app.launchArguments.removeAll { ["-SCREENFILL", "-PICTURES", "-PICTURE_ONLY", "Chat Budi"].contains($0) }
         app.launchArguments += ["-UITEST"]
         app.launch()
         _ = openKeyboardTestField(in: app)
@@ -222,6 +226,8 @@ final class PictureShareUITests: XCTestCase {
         if !link.waitForExistence(timeout: 5) { app.swipeUp() }
         link.tap()
         let row = app.buttons["screenFillRow"].firstMatch
+        // The page grew rows above it (Suggest for Words): scroll until it shows.
+        for _ in 0..<3 where !row.waitForExistence(timeout: 2) { app.swipeUp() }
         XCTAssertTrue(row.waitForExistence(timeout: 5), "No Fill from the Screen row")
         shot("setup-0-row")
         row.tap()

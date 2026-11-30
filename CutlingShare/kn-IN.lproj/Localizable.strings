@@ -157,3 +157,6 @@
 "%@ returned nothing" = "%@ ಏನನ್ನೂ ಹಿಂತಿರುಗಿಸಲಿಲ್ಲ";
 "Needs permission to run shortcuts" = "ಶಾರ್ಟ್‌ಕಟ್‌ಗಳನ್ನು ರನ್ ಮಾಡಲು ಅನುಮತಿ ಬೇಕು";
 "%@ didn’t finish" = "%@ ಪೂರ್ಣಗೊಳ್ಳಲಿಲ್ಲ";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Wi-Fi Password" = "Wi-Fi ಪಾಸ್‌ವರ್ಡ್";

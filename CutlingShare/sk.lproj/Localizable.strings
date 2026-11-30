@@ -157,3 +157,6 @@
 "%@ returned nothing" = "%@ nič nevrátila";
 "Needs permission to run shortcuts" = "Vyžaduje povolenie spúšťať skratky";
 "%@ didn’t finish" = "%@ sa nedokončila";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Wi-Fi Password" = "Heslo Wi-Fi";

@@ -157,3 +157,6 @@
 "%@ returned nothing" = "%@ nu a returnat nimic";
 "Needs permission to run shortcuts" = "Necesită permisiunea de a executa scurtături";
 "%@ didn’t finish" = "%@ nu s-a terminat";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Wi-Fi Password" = "Parolă Wi-Fi";

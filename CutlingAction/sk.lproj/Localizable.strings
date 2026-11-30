@@ -143,3 +143,6 @@
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "In Control Center, add it as a control." = "V ovládacom centre ju pridaj ako ovládací prvok.";
 "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Snímka obrazovky sa prečíta v tomto iPade a neukladá sa. Čo sa nájde, zostane na klávesnici 10 minút.";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Wi-Fi Password" = "Heslo Wi-Fi";

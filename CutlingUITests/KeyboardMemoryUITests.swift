@@ -78,8 +78,14 @@ final class KeyboardMemoryUITests: XCTestCase {
         // MEMTEST_TYPE: words typed before Cutling comes up, so the keyboard ranks the whole word index on its first read and on each change.
         if environment["MEMTEST_TYPE"] != nil { testField.typeText("snippet text about the order and the warehouse "); mark("typed") }
         mark("switch_start")
-        switchToCutlingKeyboard(in: app, showing: firstName)
-        XCTAssertTrue(cutlingKeyboardIsUp(in: app, showing: firstName), "Cutling keyboard did not come up (keys: \(app.keys.count))")
+        // The stress set's first key is looked for by being any Cutling key, not by its name: on the iPad seat the named key was never
+        // found though the keyboard was up (its footprint stood at 45 MB, the grid built), and the helper then kept switching
+        // away from Cutling and back, which also grew the footprint. The keyboard is up when its root shows and no system key does.
+        let upName = stress ? nil : firstName
+        switchToCutlingKeyboard(in: app, showing: upName)
+        XCTAssertTrue(cutlingKeyboardIsUp(in: app, showing: upName), "Cutling keyboard did not come up (keys: \(app.keys.count))")
+        // What the keyboard shows, for a run that cannot find the first key.
+        print("CUTLING-KEYS: " + (cutlingKeys(in: app) ?? []).prefix(14).map { "\($0.label)@\(Int($0.frame.minX)),\(Int($0.frame.minY))" }.joined(separator: " | "))
         mark("keyboard_up")
         sleep(3)
         guard let firstName else {
@@ -90,7 +96,10 @@ final class KeyboardMemoryUITests: XCTestCase {
 
         // Fling through the whole grid and back, so every card and thumbnail is built once. The first key's row
         // tops a grid at least 180 points tall on every screen shape.
-        let first = cutlingKeyFrame(firstName, in: app) ?? .zero
+        // The named key, else the first Cutling key in the lower half (a key's label is its name, a comma and its text).
+        let half = app.frame.height / 2
+        let first = cutlingKeyFrame(firstName, in: app)
+            ?? cutlingKeys(in: app)?.first { $0.frame.midY > half && $0.label.contains(",") }?.frame ?? .zero
         // Each drag starts inside the grid and may end past it.
         let low = screenPoint(first.midX, first.minY + 140, in: app)
         let high = screenPoint(first.midX, first.minY + 10, in: app)

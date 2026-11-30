@@ -15,7 +15,8 @@ NEW_KEYS = ["Fill", "All Text", "Select Text", "Already Saved", "Tracking Number
     "Add Shortcut", "Fill from Screenshot", "In Shortcuts, add Take Screenshot, then Fill from Screenshot.", "Found %@.",
     "On", "Off", "Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved.",
     "Copy Filled Cutling", "Card", "In Control Center, add it as a control.",
-    "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes."]
+    "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes.",
+    "Wi-Fi Password"]
 # Existing keys the share extension now shows (its Text rows and Fill a Cutling), taken from the other bundles.
 BORROW = ["Found", "Selected Text", "Address", "Phone Number", "Email", "URL", "Name", "Order Number", "Amount", "Date",
     "Cutlings", "Offer in the Keyboard for 10 Minutes", "Nothing here fits a blank", "Fill a Cutling", "Copy", "Copied", "Not Now"]

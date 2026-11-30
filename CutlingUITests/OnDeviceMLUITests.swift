@@ -49,7 +49,8 @@ final class OnDeviceMLUITests: XCTestCase {
         for _ in 0..<10 { frame = cutlingKeys(in: app)?.first { $0.label == name || $0.label.hasPrefix(name) }?.frame; if frame != nil { break }; usleep(500_000) }
         XCTAssertNotNil(frame, "No \(name) key: \(keys(app))")
         sleep(1)
-        screenPoint(frame!.midX, frame!.midY, in: app).tap()
+        // The top of the key: a card in the last visible row is cut off by the keys under it, so its middle is not on screen.
+        screenPoint(frame!.midX, frame!.minY + 15, in: app).tap()
     }
 
     /// Back to the system keyboard through the globe (one tap goes to the keyboard used last).
@@ -97,6 +98,12 @@ final class OnDeviceMLUITests: XCTestCase {
         XCTAssertEqual(k2.first?.hasPrefix("Thanks"), true, "Thanks not first after 'late ': \(k2)")
     }
 
+    /// A Date blank's keys read as dates ("Nov 30, 2026" for Today): the day's name is not in the key's label, so the year is.
+    private func hasDateKeys(_ app: XCUIApplication) -> Bool {
+        let year = String(Calendar.current.component(.year, from: .now))
+        return keys(app).filter { $0.contains(year) }.count >= 3
+    }
+
     func testFillInKinds() throws {
         let app = launch()
         _ = openKeyboardTestField(in: app)
@@ -105,13 +112,13 @@ final class OnDeviceMLUITests: XCTestCase {
         continueAfterFailure = false
         tapKey("Lieferung", in: app); sleep(2)
         print("KEYS de: \(keys(app))"); shot("fill_de")
-        XCTAssertTrue(keys(app).contains { $0.contains("Today") || $0.contains("Heute") }, "No dates for Lieferdatum: \(keys(app))")
+        XCTAssertTrue(hasDateKeys(app), "No dates for Lieferdatum: \(keys(app))")
         // leave the step, then the Spanish one
         for label in ["Cancel", "Close", "Back", "Abbrechen"] { if let f = cutlingKeys(in: app)?.first(where: { $0.label == label })?.frame { screenPoint(f.midX, f.midY, in: app).tap(); break } }
         sleep(2)
         tapKey("Entrega", in: app); sleep(2)
         print("KEYS es: \(keys(app))"); shot("fill_es")
-        XCTAssertTrue(keys(app).contains { $0.contains("Today") || $0.contains("Hoy") }, "No dates for Fecha del pedido: \(keys(app))")
+        XCTAssertTrue(hasDateKeys(app), "No dates for Fecha del pedido: \(keys(app))")
     }
 
     func testEditor() throws {

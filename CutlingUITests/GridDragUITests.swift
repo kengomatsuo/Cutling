@@ -166,7 +166,8 @@ final class GridDragUITests: XCTestCase {
         // The stress seed's 43 cards scroll on every screen; the eleven of the promo seed fit an iPad.
         let app = launch(seeded: true, stress: true)
         let firstBefore = cards(app)[0].frame.minY
-        let bottom = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.9))
+        // The edge zone is a fixed distance from the bottom: 0.9 of an iPhone is 96 pt away, of an iPad 136 pt, outside it.
+        let bottom = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 1 - 60 / app.frame.height))
         drag(cards(app)[0], to: bottom, hold: 4.0)
         shot("edge_scroll_after")
         XCTAssertNotEqual(cards(app).first?.frame.minY, firstBefore, "Held at the bottom edge the grid did not scroll")
@@ -244,7 +245,10 @@ final class GridDragUITests: XCTestCase {
             if done.waitForExistence(timeout: 3) { done.tap() } else { app.navigationBars.buttons.firstMatch.tap() }
             sleep(2)
         }
-        return tileList()
+        let tiles = tileList()
+        // Round 2: the runner trapped on an iPad library with fewer tiles than the tests index.
+        guard tiles.count >= 6 else { throw XCTSkip("The Shortcuts library shows \(tiles.count) tiles, six are needed") }
+        return tiles
     }
 
     /// The same gesture on Apple's own tiles, for the side-by-side.

@@ -157,3 +157,6 @@
 "%@ returned nothing" = "%@ returnerade inget";
 "Needs permission to run shortcuts" = "Behöver behörighet att köra genvägar";
 "%@ didn’t finish" = "%@ blev inte klar";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Wi-Fi Password" = "Wi-Fi-lösenord";

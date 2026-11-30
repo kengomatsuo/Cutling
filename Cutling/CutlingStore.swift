@@ -980,7 +980,7 @@ class CutlingStore: ObservableObject {
         Self.thumbnailQueue.async { [weak self] in
             let made = Self.writeThumbnail(from: fileURL, to: thumbnailURL, side: side)
             guard made else { return }
-            Task { @MainActor in self?.objectWillChange.send() }
+            Task { @MainActor [weak self] in self?.objectWillChange.send() }
         }
         #endif
     }
@@ -1011,7 +1011,7 @@ class CutlingStore: ObservableObject {
             for (filename, thumbnailURL) in thumbnailURLs {
                 _ = Self.writeThumbnail(from: directory.appendingPathComponent(filename), to: thumbnailURL, side: side)
             }
-            Task { @MainActor in self?.objectWillChange.send() }
+            Task { @MainActor [weak self] in self?.objectWillChange.send() }
         }
         #endif
     }

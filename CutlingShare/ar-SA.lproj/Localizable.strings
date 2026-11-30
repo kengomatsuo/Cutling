@@ -157,3 +157,6 @@
 "%@ returned nothing" = "لم يُرجع %@ شيئًا";
 "Needs permission to run shortcuts" = "يحتاج إذنًا لتشغيل الاختصارات";
 "%@ didn’t finish" = "لم يكتمل %@";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Wi-Fi Password" = "كلمة سر Wi-Fi";

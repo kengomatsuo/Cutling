@@ -50,8 +50,11 @@ final class GridStatesUITests: XCTestCase {
     /// starts with cutlingCard and that are card-sized (their icon, name and ••• button carry the plain identifier and are small).
     @MainActor private func cards(_ app: XCUIApplication) -> [XCUIElement] {
         var seen = Set<String>()
-        // Buttons only: a snapshot of every element of the tree crashed the app on iOS 17.2 (XCTAutomationSupport's fault logging).
-        return app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'cutlingCard'")).allElementsBoundByIndex
+        // Not one query over every element type: a snapshot of the whole tree crashed the app on iOS 17.2 (XCTAutomationSupport's
+        // fault logging). The card is a Button at rest and another type in Select mode (round 2: this query found none there).
+        let predicate = NSPredicate(format: "identifier BEGINSWITH 'cutlingCard'")
+        let found = [app.buttons, app.cells, app.otherElements].flatMap { $0.matching(predicate).allElementsBoundByIndex }
+        return found
             .filter { $0.frame.width > 120 && $0.frame.height > 100 && $0.frame.minY > 0 && seen.insert("\($0.frame)").inserted }
             .sorted { ($0.frame.minY.rounded(), $0.frame.minX) < ($1.frame.minY.rounded(), $1.frame.minX) }
     }
@@ -231,7 +234,8 @@ final class GridStatesUITests: XCTestCase {
         for _ in 0..<12 { app.swipeUp(velocity: .fast) }
         print("BIG 12 flings \(Date().timeIntervalSince(start)) s")
         shot("big_scrolled")
-        app.statusBars.firstMatch.tap()
+        // Back to the top by flinging down: the status bar is not in the app's element tree (round 2: a tap on it found no match).
+        for _ in 0..<12 { app.swipeDown(velocity: .fast) }
         sleep(2)
         let field = app.searchFields.firstMatch
         field.tap()

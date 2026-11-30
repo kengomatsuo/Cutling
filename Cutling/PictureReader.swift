@@ -19,7 +19,7 @@ import Vision
 
 /// What a value read from a picture is, as a row and as the text cutling it becomes.
 nonisolated enum PictureValueKind: String, Sendable, CaseIterable {
-    case selectedText, address, phone, email, link, name, order, tracking, amount, date, code, allText
+    case selectedText, address, phone, email, link, name, order, tracking, amount, date, wifi, code, allText
 
     var title: String {
         switch self {
@@ -33,6 +33,7 @@ nonisolated enum PictureValueKind: String, Sendable, CaseIterable {
         case .tracking: String(localized: "Tracking Number")
         case .amount: String(localized: "Amount")
         case .date: String(localized: "Date")
+        case .wifi: String(localized: "Wi-Fi Password")
         case .code: String(localized: "QR Code")
         case .allText: String(localized: "All Text")
         }
@@ -50,6 +51,7 @@ nonisolated enum PictureValueKind: String, Sendable, CaseIterable {
         case .tracking: "shippingbox.fill"
         case .amount: "banknote.fill"
         case .date: "calendar"
+        case .wifi: "wifi"
         case .code: "qrcode"
         case .allText: "text.alignleft"
         }
@@ -67,6 +69,9 @@ nonisolated struct PictureValue: Identifiable, Equatable, Sendable {
     var boxes: [CGRect] = []
     /// Read in a script the person's languages do not include, or at half confidence: listed, never ticked.
     var unsure = false
+    /// What the row and the cutling are called when the kind alone says too little: "Wi-Fi · Sari Bakery", or a link's
+    /// page title once it arrives.
+    var label: String? = nil
 }
 
 nonisolated struct PictureReading: Sendable {
@@ -90,6 +95,8 @@ nonisolated struct PictureReading: Sendable {
     /// Where a card's edges are, when it is a card.
     var cardBox: CGRect?
     var size: CGSize = .zero
+    /// A code's own name for what it is (a QRIS payment code's merchant): the picture's name under Image.
+    var codeName: String?
 
     /// The values as the fill-in finder's candidates: read from a picture, so offered and filled only where a picture may fill.
     var candidates: [FillInCandidate] {
@@ -217,7 +224,13 @@ nonisolated enum PictureReader {
         let letters = lines.map { line in (line, line.text.unicodeScalars.filter(\.properties.isAlphabetic).count) }.filter { $0.1 > 0 }
         let sureLetters = letters.filter { sure($0.0) }.reduce(0) { $0 + $1.1 }
         let allLetters = letters.reduce(0) { $0 + $1.1 }
-        reading.readable = allLetters > 0 && Double(sureLetters) >= Double(allLetters) * 0.6
+        // Words Vision found but returned no letters for (Tamil on the iOS Simulator) count against it too.
+        let unread = found.regions.filter { region in
+            !found.lines.contains { $0.box.intersection(region).width * $0.box.intersection(region).height >= region.width * region.height * 0.3 }
+        }
+        let regionArea = found.regions.reduce(0) { $0 + $1.width * $1.height }
+        let unreadArea = unread.reduce(0) { $0 + $1.width * $1.height }
+        reading.readable = allLetters > 0 && Double(sureLetters) >= Double(allLetters) * 0.6 && (regionArea == 0 || unreadArea < regionArea * 0.3)
         // A clock in the status bar band of a phone-shaped picture is a screenshot whatever the classifier says.
         let clock = tall && found.lines.contains { $0.box.maxY <= barBottom + 0.01 && looksLikeBar($0.text) && $0.text.contains(where: { $0 == ":" || $0 == "." }) }
         if clock { screenshot = max(screenshot, 0.9) }
@@ -257,10 +270,18 @@ nonisolated enum PictureReader {
             values.append(PictureValue(kind: kind, value: value, boxes: placed.0, unsure: unsureValue))
         }
 
-        // Codes first: what they hold is read without any language.
+        // Codes first: what they hold is read without any language, and a known kind of code says what it is.
         for code in found.codes {
-            let isLink = URL(string: code.payload).map { ["http", "https"].contains($0.scheme?.lowercased() ?? "") } ?? false
-            add(isLink ? .link : .code, code.payload, boxes: [code.box], unsure: false)
+            let parsed = codeContents(code.payload)
+            if let name = parsed.name, reading.codeName == nil { reading.codeName = name }
+            if parsed.values.isEmpty, parsed.name == nil {
+                let isLink = URL(string: code.payload).map { ["http", "https"].contains($0.scheme?.lowercased() ?? "") } ?? false
+                add(isLink ? .link : .code, code.payload, boxes: [code.box], unsure: false)
+            }
+            for item in parsed.values {
+                add(item.kind, item.value, boxes: [code.box], unsure: false)
+                if let label = item.label, let i = values.lastIndex(where: { $0.kind == item.kind && $0.value == item.value }) { values[i].label = label }
+            }
         }
 
         let candidates = await FillInFinder.find(in: joined, route: .picture, own: own)
@@ -298,7 +319,8 @@ nonisolated enum PictureReader {
 
         // The chat's name: the largest words in the band under the status bar, by position.
         if tall, screenshot >= classifier, looksLikeChat(lines) {
-            let band = lines.filter { $0.box.minY >= barBottom - 0.005 && $0.box.maxY <= 0.16 && !looksLikeBar($0.text) }
+            // A status or handle under the name ("online", "@budi") is never the name, even when the name could not be read.
+            let band = lines.filter { $0.box.minY >= barBottom - 0.005 && $0.box.maxY <= 0.16 && !looksLikeBar($0.text) && !isStatus($0.text) }
             if let biggest = band.max(by: { $0.box.height < $1.box.height }) {
                 let text = biggest.text.trimmingCharacters(in: .whitespaces)
                 let digits = text.filter(\.isNumber).count
@@ -367,6 +389,8 @@ nonisolated enum PictureReader {
         var codes: [Code] = []
         var lines: [Line] = []
         var document: CGRect?
+        /// Where Vision sees words, read or not.
+        var regions: [CGRect] = []
     }
 
     /// Vision's rectangles have the origin at the bottom left; the sheet draws from the top left.
@@ -386,11 +410,12 @@ nonisolated enum PictureReader {
         }
         text.automaticallyDetectsLanguage = true
         let edges = VNDetectDocumentSegmentationRequest()
+        let regions = VNDetectTextRectanglesRequest()
         // One request at a time: Vision fails a whole batch when one request fails, and the classifier and the document
         // edges need a model context the iOS Simulator cannot create ("Failed to create espresso context"). Without
         // them the picture is still read: a screenshot is then known by its status-bar clock, a card is not detected.
         let handler = VNImageRequestHandler(cgImage: image, options: [:])
-        for request in (classifies ? [classify, codes, text, edges] : [codes, text]) as [VNRequest] {
+        for request in (classifies ? [classify, codes, text, edges, regions] : [codes, text, regions]) as [VNRequest] {
             do { try handler.perform([request]) } catch { continue }
         }
 
@@ -417,11 +442,125 @@ nonisolated enum PictureReader {
         }
         // Top to bottom, then left to right within a row.
         found.lines.sort { abs($0.box.midY - $1.box.midY) < min($0.box.height, $1.box.height) / 2 ? $0.box.minX < $1.box.minX : $0.box.minY < $1.box.minY }
+        found.regions = (regions.results ?? []).map { flip($0.boundingBox) }
         if let doc = edges.results?.first, doc.confidence >= 0.5 {
             let box = flip(doc.boundingBox)
             if box.width * box.height >= 0.1 && box.width * box.height <= 0.95 { found.document = box }
         }
         return found
+    }
+
+    // MARK: Codes
+
+    struct CodeValue: Equatable { var kind: PictureValueKind; var value: String; var label: String? = nil }
+
+    /// What a code's payload holds, read on the device with no request anywhere: a Wi-Fi network's password, a contact card's
+    /// name, phone, email and address, a mailto, tel or sms link, a WhatsApp or Maps link's phone or address, or a QRIS
+    /// payment code's merchant (`name`, for the picture). Empty for a plain link or text, which stay as they are.
+    static func codeContents(_ payload: String) -> (values: [CodeValue], name: String?) {
+        let text = payload.trimmingCharacters(in: .whitespacesAndNewlines)
+        let upper = text.uppercased()
+        // WIFI:T:WPA;S:Sari Bakery;P:roti1234;;
+        if upper.hasPrefix("WIFI:") {
+            let fields = mecard(String(text.dropFirst(5)))
+            guard let password = fields["P"], !password.isEmpty else { return ([], nil) }
+            let ssid = fields["S"] ?? ""
+            return ([CodeValue(kind: .wifi, value: password, label: ssid.isEmpty ? nil : "Wi-Fi · \(ssid)")], nil)
+        }
+        // MECARD:N:Santoso,Budi;TEL:+62...;EMAIL:...;ADR:...;;
+        if upper.hasPrefix("MECARD:") {
+            let f = mecard(String(text.dropFirst(7)))
+            var out: [CodeValue] = []
+            if let n = f["N"] { out.append(CodeValue(kind: .name, value: n.split(separator: ",").reversed().joined(separator: " ").trimmingCharacters(in: .whitespaces))) }
+            if let v = f["TEL"] { out.append(CodeValue(kind: .phone, value: v)) }
+            if let v = f["EMAIL"] { out.append(CodeValue(kind: .email, value: v)) }
+            if let v = f["ADR"] { out.append(CodeValue(kind: .address, value: v.replacingOccurrences(of: ",", with: ", "))) }
+            if let v = f["URL"] { out.append(CodeValue(kind: .link, value: v)) }
+            return (out, nil)
+        }
+        if upper.hasPrefix("BEGIN:VCARD") {
+            var out: [CodeValue] = []
+            for line in text.components(separatedBy: .newlines) {
+                guard let colon = line.firstIndex(of: ":") else { continue }
+                let key = line[..<colon].split(separator: ";").first.map { $0.uppercased() } ?? ""
+                let value = String(line[line.index(after: colon)...]).trimmingCharacters(in: .whitespaces)
+                guard !value.isEmpty else { continue }
+                switch key {
+                case "FN": out.append(CodeValue(kind: .name, value: value))
+                case "TEL": out.append(CodeValue(kind: .phone, value: value))
+                case "EMAIL": out.append(CodeValue(kind: .email, value: value))
+                case "ADR": out.append(CodeValue(kind: .address, value: value.split(separator: ";").filter { !$0.isEmpty }.joined(separator: ", ")))
+                case "URL": out.append(CodeValue(kind: .link, value: value))
+                default: break
+                }
+            }
+            return (out, nil)
+        }
+        if upper.hasPrefix("MAILTO:") {
+            let address = String(text.dropFirst(7)).components(separatedBy: "?")[0]
+            return (address.isEmpty ? [] : [CodeValue(kind: .email, value: address.removingPercentEncoding ?? address)], nil)
+        }
+        for scheme in ["TEL:", "SMSTO:", "SMS:"] where upper.hasPrefix(scheme) {
+            let number = String(text.dropFirst(scheme.count)).components(separatedBy: CharacterSet(charactersIn: ":?"))[0]
+            return (number.isEmpty ? [] : [CodeValue(kind: .phone, value: number)], nil)
+        }
+        // EMVCo merchant codes (QRIS in Indonesia, PromptPay, DuitNow, SGQR...): 000201 then tags; 59 is the merchant's name.
+        if text.hasPrefix("000201") {
+            let tags = emv(text)
+            let merchant = tags["59"]?.trimmingCharacters(in: .whitespaces)
+            let scheme = text.contains("ID.CO.QRIS") ? "QRIS" : nil
+            let name = [scheme, merchant].compactMap { $0 }.joined(separator: " · ")
+            return ([], name.isEmpty ? nil : name)
+        }
+        if let url = URL(string: text), let host = url.host?.lowercased() {
+            // wa.me/6281255550142 and api.whatsapp.com/send?phone=...
+            if host == "wa.me" || host.hasSuffix("whatsapp.com") {
+                let digits = (host == "wa.me" ? url.path : URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "phone" }?.value ?? "")
+                    .filter(\.isNumber)
+                if digits.count >= 7 { return ([CodeValue(kind: .phone, value: "+" + digits, label: "WhatsApp")], nil) }
+            }
+            // maps.apple.com/?address=... or ?q=..., google.com/maps?q=...
+            if host.hasPrefix("maps.") || host.contains("google.") && url.path.hasPrefix("/maps") {
+                let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+                if let place = (items.first { $0.name == "address" } ?? items.first { $0.name == "q" })?.value,
+                   place.contains(where: \.isLetter) {
+                    return ([CodeValue(kind: .address, value: place), CodeValue(kind: .link, value: text)], nil)
+                }
+            }
+        }
+        return ([], nil)
+    }
+
+    /// A MECARD-style body: KEY:value; pairs, with \; and \: escaped.
+    private static func mecard(_ body: String) -> [String: String] {
+        var out: [String: String] = [:]
+        var key = "", value = "", inValue = false, escape = false
+        for ch in body {
+            if escape { if inValue { value.append(ch) } else { key.append(ch) }; escape = false; continue }
+            switch ch {
+            case "\\": escape = true
+            case ":" where !inValue: inValue = true
+            case ";":
+                if !key.isEmpty, out[key.uppercased()] == nil { out[key.uppercased()] = value }
+                key = ""; value = ""; inValue = false
+            default: if inValue { value.append(ch) } else { key.append(ch) }
+            }
+        }
+        if !key.isEmpty, out[key.uppercased()] == nil { out[key.uppercased()] = value }
+        return out
+    }
+
+    /// EMVCo tag-length-value: two digits of tag, two of length, then the value.
+    private static func emv(_ text: String) -> [String: String] {
+        var out: [String: String] = [:]
+        var rest = Substring(text)
+        while rest.count >= 4 {
+            let tag = String(rest.prefix(2))
+            guard let length = Int(rest.dropFirst(2).prefix(2)), rest.count >= 4 + length else { break }
+            out[tag] = String(rest.dropFirst(4).prefix(length))
+            rest = rest.dropFirst(4 + length)
+        }
+        return out
     }
 
     // MARK: Words
@@ -437,14 +576,17 @@ nonisolated enum PictureReader {
     private static let composerWords = ["message", "imessage", "text message", "mensaje", "mensagem", "pesan", "nachricht", "メッセージ",
         "메시지", "消息", "訊息", "messaggio", "bericht", "wiadomo", "сообщение", "mesaj", "tin nhắn", "ข้อความ", "send a message", "reply"]
 
+    /// A chat's status or a handle, the line under its name.
+    static func isStatus(_ text: String) -> Bool {
+        let t = text.lowercased().trimmingCharacters(in: .whitespaces)
+        return statusWords.contains(where: t.contains) || t.hasPrefix("@")
+            || t.range(of: #"^[a-z0-9][a-z0-9._]{2,29}$"#, options: .regularExpression) != nil && (t.contains(".") || t.contains("_"))
+    }
+
     /// A chat: a status or handle under the name in the header band, or a message field's placeholder near the bottom.
     static func looksLikeChat(_ lines: [Line]) -> Bool {
         let band = lines.filter { $0.box.maxY <= 0.17 }
-        let status = band.contains { line in
-            let t = line.text.lowercased()
-            return statusWords.contains(where: t.contains) || t.hasPrefix("@")
-                || t.range(of: #"^[a-z0-9][a-z0-9._]{2,29}$"#, options: .regularExpression) != nil && (t.contains(".") || t.contains("_"))
-        }
+        let status = band.contains { isStatus($0.text) }
         let composer = lines.contains { line in
             guard line.box.minY >= 0.55 else { return false }
             let t = line.text.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: " .…"))

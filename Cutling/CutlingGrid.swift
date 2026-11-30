@@ -446,10 +446,12 @@ final class CutlingGridController: UIViewController {
 
     // MARK: Card shape of the lift and the menu
 
-    /// The card's outline for the lift and the drop: continuous corners, no background.
+    /// The card's outline for the lift and the drop: continuous corners, no background. Its radius is 25.1 pt, not the card's 24:
+    /// lifted at x1.047 it then measures 26.3 pt, the corner of Shortcuts' lifted tile (round 2: 25.3 against 26.3). The
+    /// larger radius only cuts the lifted copy's corners a little deeper, inside the card's own.
     private func shapeOf(_ path: IndexPath) -> UIBezierPath? {
         guard let cell = collectionView.cellForItem(at: path) else { return nil }
-        return UIBezierPath(cgPath: cardShape.path(in: cell.bounds).cgPath)
+        return UIBezierPath(cgPath: RoundedRectangle(cornerRadius: 25.1, style: .continuous).path(in: cell.bounds).cgPath)
     }
 
     private func isCard(_ path: IndexPath) -> Bool { dataSource.itemIdentifier(for: path)?.cardID != nil }
@@ -518,7 +520,9 @@ extension CutlingGridController: UICollectionViewDelegate {
         if cutling.kind == .text, cutling.textFormat == .rich {
             items.append(UIAction(title: String(localized: "Copy as Plain Text"), image: UIImage(systemName: "textformat")) { _ in actions.copyPlain(cutling) })
         }
-        items.append(UIAction(title: String(localized: "Edit"), image: UIImage(systemName: "pencil")) { [weak self] _ in self?.edit(cutling.id) })
+        let editAction = UIAction(title: String(localized: "Edit"), image: UIImage(systemName: "pencil")) { [weak self] _ in self?.edit(cutling.id) }
+        editAction.accessibilityIdentifier = "editButton"   // UI tests find Edit by it in every language, as when the menu was SwiftUI's
+        items.append(editAction)
         items.append(UIAction(title: String(localized: "Duplicate"), image: UIImage(systemName: "plus.square.on.square")) { _ in actions.duplicate(cutling) })
         items.append(UIAction(title: String(localized: "Get Info"), image: UIImage(systemName: "info.circle")) { _ in actions.info(cutling) })
         items.append(UIMenu(options: .displayInline, children: [

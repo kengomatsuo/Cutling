@@ -157,3 +157,6 @@
 "%@ returned nothing" = "%@ ei tagastanud midagi";
 "Needs permission to run shortcuts" = "Otseteede käivitamiseks on vaja luba";
 "%@ didn’t finish" = "%@ ei jõudnud lõpuni";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Wi-Fi Password" = "Wi-Fi parool";

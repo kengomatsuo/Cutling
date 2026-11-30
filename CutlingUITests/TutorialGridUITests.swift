@@ -63,7 +63,8 @@ final class TutorialGridUITests: SetupMockTestCase {
 
     /// Prints the card's frame and its ••• button's frame from the accessibility tree, to set beside the spotlight in the shot.
     @MainActor private func reportFrames(_ app: XCUIApplication, _ state: String) {
-        let card = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'cutlingCard'")).allElementsBoundByIndex
+        // Buttons only: a snapshot of the whole tree crashed the app on iOS 17.2 (XCTAutomationSupport's fault logging).
+        let card = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'cutlingCard'")).allElementsBoundByIndex
             .filter { $0.frame.width > 120 && $0.frame.height > 100 }.first
         if let card { print("TUTORIAL \(state) card \(card.frame)") }
         let more = app.buttons.matching(NSPredicate(format: "identifier == 'cutlingCard' AND label == 'More'")).firstMatch

@@ -157,3 +157,6 @@
 "%@ returned nothing" = "%@ nem adott vissza semmit";
 "Needs permission to run shortcuts" = "Engedély kell a parancsok futtatásához";
 "%@ didn’t finish" = "%@ nem fejeződött be";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Wi-Fi Password" = "Wi-Fi-jelszó";

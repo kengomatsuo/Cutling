@@ -68,5 +68,23 @@ let photo = await read("photo", Corpus.photo)
 check("photo opens on Image", photo.opening(fillFits: true), .image)
 check("photo offers no Text", photo.hasText, false)
 
+// What a code holds, read without any request.
+func code(_ payload: String) -> [String] { PictureReader.codeContents(payload).values.map { "\($0.kind.rawValue)=\($0.value)\($0.label.map { " [\($0)]" } ?? "")" } }
+check("Wi-Fi code", code("WIFI:T:WPA;S:Sari Bakery;P:roti1234;;"), ["wifi=roti1234 [Wi-Fi · Sari Bakery]"])
+check("Wi-Fi code with an escaped semicolon", code("WIFI:S:Cafe\\;Two;T:WPA;P:a\\;b;;"), ["wifi=a;b [Wi-Fi · Cafe;Two]"])
+check("MECARD", code("MECARD:N:Santoso,Budi;TEL:+628125550142;EMAIL:budi@nusatekstil.example;;"),
+      ["name=Budi Santoso", "phone=+628125550142", "email=budi@nusatekstil.example"])
+check("vCard", code("BEGIN:VCARD\nVERSION:3.0\nFN:Budi Santoso\nTEL;TYPE=CELL:+62 812-5550-142\nADR;TYPE=WORK:;;Jl. Asia Afrika No. 8;Bandung;;40111;\nEND:VCARD"),
+      ["name=Budi Santoso", "phone=+62 812-5550-142", "address=Jl. Asia Afrika No. 8, Bandung, 40111"])
+check("mailto", code("mailto:sari@example.com?subject=Hi"), ["email=sari@example.com"])
+check("tel", code("tel:+6281255550142"), ["phone=+6281255550142"])
+check("WhatsApp link", code("https://wa.me/6281255550142"), ["phone=+6281255550142 [WhatsApp]"])
+check("Maps link", code("https://maps.apple.com/?address=Jl.%20Melati%20No.%2012,%20Jakarta"), ["address=Jl. Melati No. 12, Jakarta", "link=https://maps.apple.com/?address=Jl.%20Melati%20No.%2012,%20Jakarta"])
+func tlv(_ tag: String, _ value: String) -> String { tag + String(format: "%02d", value.count) + value }
+let qris = tlv("00", "01") + tlv("01", "11") + tlv("26", tlv("00", "ID.CO.QRIS.WWW") + tlv("01", "936009153000000000")) + tlv("52", "5812")
+    + tlv("53", "360") + tlv("58", "ID") + tlv("59", "Sari Bakery") + tlv("60", "JAKARTA") + tlv("63", "ABCD")
+check("QRIS names its merchant", PictureReader.codeContents(qris).name, "QRIS · Sari Bakery")
+check("a plain link is left as it is", code("https://saribakery.example"), [])
+
 print(failed == 0 ? "all passed" : "\(failed) failed")
 exit(failed == 0 ? 0 : 1)

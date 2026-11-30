@@ -157,3 +157,6 @@
 "%@ returned nothing" = "%@ neko neatgrieza";
 "Needs permission to run shortcuts" = "Nepieciešama atļauja izpildīt īsceļus";
 "%@ didn’t finish" = "%@ netika pabeigts";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Wi-Fi Password" = "Wi-Fi parole";

@@ -157,3 +157,6 @@
 "%@ returned nothing" = "%@ چیزی برنگرداند";
 "Needs permission to run shortcuts" = "برای اجرای میان‌برها اجازه لازم است";
 "%@ didn’t finish" = "%@ کامل نشد";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Wi-Fi Password" = "گذرواژه Wi-Fi";

@@ -157,3 +157,6 @@
 "%@ returned nothing" = "%@ không trả về gì";
 "Needs permission to run shortcuts" = "Cần quyền để chạy phím tắt";
 "%@ didn’t finish" = "%@ chưa chạy xong";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Wi-Fi Password" = "Mật khẩu Wi-Fi";

@@ -421,6 +421,24 @@ struct ShareView: View {
         }
     }
 
+    /// A link's page title names its row and its cutling, and, for a code that is only a link, the picture: fetched without the
+    /// page's images, at most 5 seconds, and never for a link that may be a one-time key.
+    private func fetchLinkTitles(_ reading: PictureReading) {
+        let pictureIsLink = reading.kind == .code && reading.values.filter { $0.kind != .allText }.count == 1
+        for value in reading.values where value.kind == .link && value.label == nil && !PictureChoice.looksLikeToken(value.value) {
+            Task { @MainActor in
+                guard let title = await InputTypeCategory.fetchURLTitle(from: value.value), !title.isEmpty,
+                      var choice = picture, let index = choice.reading?.values.firstIndex(where: { $0.id == value.id }) else { return }
+                choice.reading?.values[index].label = title
+                if var item = choice.items[value.id], item.name == value.kind.title { item.name = title; choice.items[value.id] = item }
+                picture = choice
+                if pictureIsLink, items.count == 1, items[0].name == String(localized: "QR Code") || PictureChoice.isPlaceholderName(items[0].name) {
+                    items[0].name = title
+                }
+            }
+        }
+    }
+
     private func toggle(_ value: PictureValue) {
         guard picture != nil else { return }
         if picture!.ticked.contains(value.id) { picture!.ticked.remove(value.id) } else { picture!.ticked.insert(value.id) }
@@ -441,12 +459,12 @@ struct ShareView: View {
         let own = FillInFinder.own(fromCutlingTexts: store.cutlings.filter { $0.kind == .text }.map(\.plainValue))
         let task = Task.detached(priority: .userInitiated) { await PictureReader.read(data, own: own) }
         pictureImage = PictureReader.image(from: data).map { UIImage(cgImage: $0) }
-        let early: PictureReading? = await withTaskGroup(of: PictureReading?.self) { group in
-            group.addTask { await task.value }
-            group.addTask { try? await Task.sleep(for: PictureChoice.budget); return nil }
-            let first = await group.next() ?? nil
-            group.cancelAll()
-            return first
+        // Whichever comes first, the read or the budget. Not a task group: a group waits for every child at its end, and
+        // awaiting the read's value cannot be cancelled, so the sheet would wait for the read however long it takes.
+        let gate = PictureChoice.FirstOf()
+        let early: PictureReading? = await withCheckedContinuation { continuation in
+            Task { let reading = await task.value; if gate.claim() { continuation.resume(returning: reading) } }
+            Task { try? await Task.sleep(for: PictureChoice.budget); if gate.claim() { continuation.resume(returning: nil) } }
         }
         if let early {
             apply(early, choose: true)
@@ -476,8 +494,11 @@ struct ShareView: View {
         choice.ticked = ticked.filter { id in choice.items[id]?.sensitiveContentTypes.isEmpty ?? true }
         if choose { choice.segment = reading.opening(fillFits: fillFits) }
         // A code kept as a picture is named for what it is.
-        if reading.kind == .code, items.count == 1, items[0].name == String(localized: "Shared Image") { items[0].name = String(localized: "QR Code") }
+        if reading.kind == .code, items.count == 1, PictureChoice.isPlaceholderName(items[0].name) {
+            items[0].name = reading.codeName ?? String(localized: "QR Code")
+        }
         picture = choice
+        fetchLinkTitles(reading)
     }
 
     // MARK: - Multi Item Form
@@ -871,7 +892,7 @@ enum ShareCloudKitUpload {
             let db = container.privateCloudDatabase
             let zoneID = CKRecordZone.ID(zoneName: zoneName)
             let record = buildRecord(for: cutling, zoneID: zoneID, imagesDirectory: imagesDirectory)
-            try await db.save(record)
+            _ = try await db.save(record)
             return true
         } catch let error as CKError where error.code == .serverRecordChanged {
             return true
@@ -880,7 +901,7 @@ enum ShareCloudKitUpload {
                 let container = CKContainer(identifier: containerID)
                 let db = container.privateCloudDatabase
                 let zoneID = CKRecordZone.ID(zoneName: zoneName)
-                try await db.save(CKRecordZone(zoneID: zoneID))
+                _ = try await db.save(CKRecordZone(zoneID: zoneID))
                 return await performUpload(cutling, imagesDirectory: imagesDirectory, allowZoneCreate: false)
             } catch {
                 log.error("Zone create failed: \(error.localizedDescription)")

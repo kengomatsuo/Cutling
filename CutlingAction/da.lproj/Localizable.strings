@@ -143,3 +143,6 @@
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "In Control Center, add it as a control." = "Tilføj den som en betjeningsmulighed i Kontrolcenter.";
 "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Skærmbilledet læses på denne iPad og gemmes ikke. Det, der findes, bliver i tastaturet i 10 minutter.";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Wi-Fi Password" = "Wi-Fi-adgangskode";

@@ -143,3 +143,6 @@
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "In Control Center, add it as a control." = "కంట్రోల్ సెంటర్‌లో దీన్ని ఒక కంట్రోల్‌గా జోడించండి.";
 "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "స్క్రీన్‌షాట్ ఈ iPadలోనే చదవబడుతుంది, సేవ్ కాదు. దొరికినవి 10 నిమిషాలు కీబోర్డ్‌లో ఉంటాయి.";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Wi-Fi Password" = "Wi-Fi పాస్‌వర్డ్";

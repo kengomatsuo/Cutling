@@ -157,3 +157,6 @@
 "%@ returned nothing" = "%@ no ha devuelto nada";
 "Needs permission to run shortcuts" = "Necesita permiso para ejecutar atajos";
 "%@ didn’t finish" = "%@ no ha terminado";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Wi-Fi Password" = "Contraseña de la red Wi-Fi";

@@ -9,6 +9,7 @@
 #if os(macOS)
 import SwiftUI
 import AppKit
+import NaturalLanguage
 
 private typealias Style = MacPickerStyle
 
@@ -164,6 +165,16 @@ struct MacPickerFillInBody: View {
         return out
     }
 
+    @Environment(\.layoutDirection) private var uiDirection
+
+    /// The direction of the cutling's own text: Arabic or Hebrew runs right to left, English left to right, whatever the interface language is.
+    private var textDirection: LayoutDirection {
+        let recognizer = NLLanguageRecognizer()
+        recognizer.processString(session.cutling.plainValue)
+        guard let language = recognizer.dominantLanguage, language != .undetermined else { return uiDirection }
+        return Locale.Language(identifier: language.rawValue).characterDirection == .rightToLeft ? .rightToLeft : .leftToRight
+    }
+
     private var card: some View {
         FlowLayout(lineHeight: Style.Fill.cardLine) {
             ForEach(chunks) { chunk in
@@ -175,8 +186,11 @@ struct MacPickerFillInBody: View {
                 }
             }
         }
-        .padding(Style.Fill.cardPad)
+        // The cutling's words keep the direction of their own language; only the layout around them follows the interface.
+        .environment(\.layoutDirection, textDirection)
         .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(Style.Fill.cardPad)
+        .frame(maxWidth: .infinity)
         .background(Style.Palette.card, in: RoundedRectangle(cornerRadius: Style.Fill.cardRadius, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: Style.Fill.cardRadius, style: .continuous)
             .strokeBorder(Style.Palette.separator, lineWidth: Style.hairline))

@@ -157,3 +157,6 @@
 "%@ returned nothing" = "%@ tidak mengembalikan apa-apa";
 "Needs permission to run shortcuts" = "Perlukan kebenaran untuk menjalankan pintasan";
 "%@ didn’t finish" = "%@ tidak selesai";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Wi-Fi Password" = "Kata Laluan Wi-Fi";

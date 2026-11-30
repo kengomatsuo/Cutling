@@ -20,6 +20,15 @@ final class KeyboardBarUITests: XCTestCase {
         MainActor.assumeIsolated { dismissesSystemPrompts() }
     }
 
+    /// Ends each test on the Home Screen, so the keyboard is dismissed by its host before the next test terminates that
+    /// host. Killing a host with the Cutling keyboard still up made iOS 27.2's ExtensionKit send the live keyboard
+    /// process a request with no host ("spurious launch"), which aborted it inside ExtensionFoundation
+    /// (`-[_NSXPCDistantObject ___nsx_pingHost:]: unrecognized selector`, integration round 2).
+    override func tearDownWithError() throws {
+        MainActor.assumeIsolated { XCUIApplication(bundleIdentifier: "com.apple.springboard").activate() }
+        sleep(2)
+    }
+
     private func shot(_ name: String) {
         let data = XCUIScreen.main.screenshot().pngRepresentation
         let tag = ProcessInfo.processInfo.environment["KBBAR_TAG"].map { "\($0)-" } ?? ""
@@ -93,10 +102,18 @@ final class KeyboardBarUITests: XCTestCase {
         return (app, field)
     }
 
-    /// Closes the Add key's menu with a tap outside it: on the focused field, which keeps the keyboard up and types nothing.
+    /// Closes the Add key's menu with a tap outside it, on the keyboard's own empty ground: below the cards on an iPad, the
+    /// strip above the first row of cards on an iPhone (the row under the keys is the system's, not the keyboard's). A tap in
+    /// the host's field never reaches the keyboard process's menu (round 2: the menu stayed while the field took the tap).
     @MainActor
-    private func tapOutsideMenu(_ field: XCUIElement) {
-        field.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+    private func tapOutsideMenu(_ app: XCUIApplication) {
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.85)).tap()
+        } else {
+            let keyboard = app.keyboards.firstMatch
+            let top = keyboard.exists ? keyboard.frame.minY : app.frame.height * 0.6
+            app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: app.frame.midX, dy: top + 15)).tap()
+        }
         sleep(1)
     }
 
@@ -118,7 +135,8 @@ final class KeyboardBarUITests: XCTestCase {
             XCTAssertNotNil(keyboardElement("Add from Clipboard", in: app), "The menu has no Add from Clipboard")
             XCTAssertNotNil(keyboardElement("Open Cutling", in: app), "The menu has no Open Cutling")
             XCTAssertNil(keyboardElement("Enable Full Access for Clipboard", in: app), "Full Access line shown with Full Access on")
-            tapOutsideMenu(field)
+            tapOutsideMenu(app)
+            shot("03-after-outside-tap")
             XCTAssertNil(keyboardElement("Open Cutling", in: app), "The menu stayed after a tap outside it")
             XCTAssertTrue(cutlingKeyboardIsUp(in: app, showing: "Bank Account"), "The keyboard went down with the menu")
             XCTAssertEqual(field.value as? String ?? "", before, "A tap outside the menu typed into the field")
@@ -169,7 +187,7 @@ final class KeyboardBarUITests: XCTestCase {
             XCTAssertNotNil(keyboardElement("Enable Full Access for Clipboard", in: app), "No Full Access line in the menu")
             XCTAssertNotNil(keyboardElement("Open Cutling", in: app), "The menu has no Open Cutling")
             XCTAssertNil(keyboardElement("Add from Clipboard", in: app), "Add from Clipboard shown without Full Access")
-            tapOutsideMenu(field)
+            tapOutsideMenu(app)
         }
         let image = "Size chart"
         for _ in 0..<6 where cutlingKeyFrame(image, in: app) == nil {

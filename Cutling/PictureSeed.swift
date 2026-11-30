@@ -24,7 +24,9 @@ extension CutlingStore {
             Cutling(name: "Refund sent", value: "Hi {\u{2060}Name}, your refund of {\u{2060}Amount} for order {\u{2060}Order number} is on its way.",
                     icon: "banknote", sortOrder: 2, color: "green"),
         ]
-        for (name, data) in PictureSeed.all {
+        // `-PICTURE_ONLY <name>` seeds that one picture, so a test stays under the free limit (5).
+        let only = UserDefaults.standard.string(forKey: "PICTURE_ONLY")
+        for (name, data) in PictureSeed.all where only == nil || only == name {
             let id = UUID()
             if let filename = saveImageData(data, for: id) {
                 seeded.append(Cutling(id: id, name: name, value: "", icon: "photo", kind: .image, imageFilename: filename, sortOrder: seeded.count))

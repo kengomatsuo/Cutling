@@ -143,3 +143,6 @@
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "In Control Center, add it as a control." = "В Контролния център го добави като контрола.";
 "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Снимката на екрана се прочита на този iPad и не се запазва. Намереното остава в клавиатурата 10 минути.";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Wi-Fi Password" = "Парола за Wi-Fi";

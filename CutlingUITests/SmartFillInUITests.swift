@@ -247,7 +247,8 @@ final class SmartFillInUITests: XCTestCase {
         _ = action.waitForExistence(timeout: 25)
         // For a picture the actions sit under View More.
         if !action.exists {
-            let more = app.buttons["View More"].firstMatch
+            // The share sheet is another process's view: its "View More" is not always a Button in the app's tree.
+            let more = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'View More'")).firstMatch
             if more.exists { more.tap(); sleep(2) }
             // The list of actions is long for a picture: scroll it until Fill a Cutling shows (the sheet's own list first, then the page).
             for _ in 0..<6 where !action.exists {

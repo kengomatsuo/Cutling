@@ -143,3 +143,6 @@
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "In Control Center, add it as a control." = "Vadības centrā pievieno to kā vadīklu.";
 "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Ekrānuzņēmums tiek nolasīts šajā iPad planšetdatorā un netiek saglabāts. Atrastais paliek tastatūrā 10 minūtes.";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Wi-Fi Password" = "Wi-Fi parole";

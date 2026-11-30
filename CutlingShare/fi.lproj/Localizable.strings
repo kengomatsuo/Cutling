@@ -157,3 +157,6 @@
 "%@ returned nothing" = "%@ ei palauttanut mitään";
 "Needs permission to run shortcuts" = "Tarvitsee luvan pikakomentojen suorittamiseen";
 "%@ didn’t finish" = "%@ ei valmistunut";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Wi-Fi Password" = "Wi-Fi-salasana";

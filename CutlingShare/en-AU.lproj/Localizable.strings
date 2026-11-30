@@ -148,3 +148,6 @@
 "%@ returned nothing" = "%@ returned nothing";
 "Needs permission to run shortcuts" = "Needs permission to run shortcuts";
 "%@ didn’t finish" = "%@ didn’t finish";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Wi-Fi Password" = "Wi-Fi Password";

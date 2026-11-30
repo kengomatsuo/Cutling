@@ -41,10 +41,35 @@ struct PictureChoice {
     /// The share sheet's budget for the read before it draws (spec.json timing.budgetMs).
     static let budget: Duration = .milliseconds(1_200)
 
+    /// A name nobody chose: the sheet's own, or a camera's or screenshot's file name. A name the person gave is kept.
+    static func isPlaceholderName(_ name: String) -> Bool {
+        name == String(localized: "Shared Image")
+            || name.range(of: #"^(IMG|PXL|DSC|DCIM|Photo|Image|Screenshot|Screen Shot)[ _-]?.*\d"#, options: [.regularExpression, .caseInsensitive]) != nil
+            || name.allSatisfy { $0.isNumber || "_- ".contains($0) }
+    }
+
+    /// A link that may be a one-time key (a login, a payment, a reset): its page is never fetched, since opening it could use
+    /// it up or act on it. Only its address is shown.
+    static func looksLikeToken(_ link: String) -> Bool {
+        guard let parts = URLComponents(string: link), let scheme = parts.scheme?.lowercased(), ["http", "https"].contains(scheme) else { return true }
+        let keys: Set<String> = ["token", "code", "otp", "auth", "key", "sig", "signature", "session", "ticket", "nonce", "invite", "reset", "login", "pay", "payment"]
+        if (parts.queryItems ?? []).contains(where: { keys.contains($0.name.lowercased()) || ($0.value ?? "").count >= 20 }) { return true }
+        return parts.path.split(separator: "/").contains { segment in
+            segment.count >= 20 && segment.allSatisfy { $0.isLetter || $0.isNumber || $0 == "-" || $0 == "_" }
+        } || parts.path.lowercased().split(separator: "/").contains { keys.contains(String($0)) }
+    }
+
+    /// Lets the first of two racers through, once.
+    final class FirstOf: @unchecked Sendable {
+        private let lock = NSLock()
+        private var taken = false
+        func claim() -> Bool { lock.withLock { defer { taken = true }; return !taken } }
+    }
+
     /// The cutling a value becomes: named by its kind, with that kind's icon and the input types its text suggests.
     static func item(for value: PictureValue) -> SharedItem {
         let suggestion = InputTypeCategory.suggest(from: value.value, defaultIcon: value.kind.icon, defaultName: value.kind.title)
-        return SharedItem(name: value.kind.title, icon: value.kind.icon, content: .text(value.value),
+        return SharedItem(name: value.label ?? value.kind.title, icon: value.kind.icon, content: .text(value.value),
                           inputTypeTriggers: value.kind == .allText || value.kind == .selectedText ? [] : suggestion.triggers,
                           sensitiveContentTypes: SensitiveContentType.detect(in: value.value))
     }
@@ -153,7 +178,7 @@ struct PictureValueRow: View {
                 .background(Cutling.defaultTint, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
                 .opacity(saved ? 0.4 : 1)
             VStack(alignment: .leading, spacing: 1) {
-                Text(value.kind.title)
+                Text(value.label ?? value.kind.title)
                     .font(.system(size: 17, weight: .semibold))
                     .foregroundStyle(saved ? .secondary : .primary)
                 Text(saved ? String(localized: "Already Saved") : value.value.replacingOccurrences(of: "\n", with: " "))
@@ -167,7 +192,7 @@ struct PictureValueRow: View {
         .frame(minHeight: 52)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(Text("\(value.kind.title), \(saved ? String(localized: "Already Saved") : value.value)"))
+        .accessibilityLabel(Text("\(value.label ?? value.kind.title), \(saved ? String(localized: "Already Saved") : value.value)"))
         .accessibilityAddTraits(ticked ? .isSelected : [])
         .accessibilityAction(named: Text(ticked ? "Deselect" : "Select")) { if !saved { toggle() } }
         .accessibilityIdentifier("pictureRow-\(value.kind.rawValue)")

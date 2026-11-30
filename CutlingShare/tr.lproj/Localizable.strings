@@ -157,3 +157,6 @@
 "%@ returned nothing" = "%@ bir şey döndürmedi";
 "Needs permission to run shortcuts" = "Kestirmeleri çalıştırmak için izin gerekiyor";
 "%@ didn’t finish" = "%@ tamamlanmadı";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Wi-Fi Password" = "Wi-Fi Parolası";

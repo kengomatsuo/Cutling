@@ -157,3 +157,6 @@
 "%@ returned nothing" = "%@ nije ništa vratio";
 "Needs permission to run shortcuts" = "Potrebno je dopuštenje za pokretanje prečaca";
 "%@ didn’t finish" = "%@ nije dovršen";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Wi-Fi Password" = "Lozinka za Wi-Fi";

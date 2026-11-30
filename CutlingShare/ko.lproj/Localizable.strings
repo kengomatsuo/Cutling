@@ -157,3 +157,6 @@
 "%@ returned nothing" = "%@에서 반환된 값이 없습니다";
 "Needs permission to run shortcuts" = "단축어를 실행할 권한이 필요합니다";
 "%@ didn’t finish" = "%@이(가) 완료되지 않았습니다";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Wi-Fi Password" = "Wi-Fi 암호";

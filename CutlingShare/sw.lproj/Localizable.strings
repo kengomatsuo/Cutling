@@ -157,3 +157,6 @@
 "%@ returned nothing" = "%@ haikurudisha chochote";
 "Needs permission to run shortcuts" = "Inahitaji ruhusa ya kuendesha njia za mkato";
 "%@ didn’t finish" = "%@ haikumalizika";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Wi-Fi Password" = "Nenosiri la Wi-Fi";

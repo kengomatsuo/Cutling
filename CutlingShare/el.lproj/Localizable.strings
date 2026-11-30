@@ -157,3 +157,6 @@
 "%@ returned nothing" = "Η συντόμευση %@ δεν επέστρεψε τίποτα";
 "Needs permission to run shortcuts" = "Χρειάζεται άδεια για εκτέλεση συντομεύσεων";
 "%@ didn’t finish" = "Η συντόμευση %@ δεν ολοκληρώθηκε";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Wi-Fi Password" = "Συνθηματικό Wi-Fi";

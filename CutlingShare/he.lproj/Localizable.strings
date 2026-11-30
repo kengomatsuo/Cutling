@@ -157,3 +157,6 @@
 "%@ returned nothing" = "%@ לא החזיר דבר";
 "Needs permission to run shortcuts" = "נדרשת הרשאה להפעלת קיצורים";
 "%@ didn’t finish" = "%@ לא הסתיים";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Wi-Fi Password" = "סיסמת Wi-Fi";

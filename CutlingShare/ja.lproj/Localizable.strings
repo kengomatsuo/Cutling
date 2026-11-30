@@ -157,3 +157,6 @@
 "%@ returned nothing" = "%@は何も返しませんでした";
 "Needs permission to run shortcuts" = "ショートカットを実行する許可が必要です";
 "%@ didn’t finish" = "%@は完了しませんでした";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Wi-Fi Password" = "Wi-Fiのパスワード";

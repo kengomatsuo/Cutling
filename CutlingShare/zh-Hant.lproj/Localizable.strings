@@ -157,3 +157,6 @@
 "%@ returned nothing" = "「%@」沒有回傳內容";
 "Needs permission to run shortcuts" = "需要執行捷徑的權限";
 "%@ didn’t finish" = "「%@」未執行完成";
+
+/* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
+"Wi-Fi Password" = "Wi-Fi 密碼";
