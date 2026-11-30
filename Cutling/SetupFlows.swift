@@ -122,7 +122,9 @@ struct TryField: View {
                 .focused($focused)
                 .lineLimit(2...4)
                 .padding(14)
-                .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                // The page is systemBackground, which secondarySystemGroupedBackground equals in light mode, so the field took the
+                // grey one step off it to read as a field in both appearances.
+                .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 .accessibilityIdentifier("keyboardTestField")
                 #if DEBUG
                 .background(ConversationContextProbe())
@@ -207,6 +209,9 @@ struct SetupGuide: View {
             StarterCutling.addIfEmpty(to: store)
             status.startPolling()
             // Back after a relaunch: straight to the step the buyer was on, with no push.
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("-OPEN_TRY_IT") { welcomeSeen = true }
+            #endif
             if welcomeSeen, path.isEmpty {
                 var restore = Transaction()
                 restore.disablesAnimations = true
