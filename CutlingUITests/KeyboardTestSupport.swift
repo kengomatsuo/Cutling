@@ -272,7 +272,13 @@ extension XCTestCase {
         XCTAssertTrue(cutlingKeyboardIsUp(in: app, showing: name) || keyboardGlobe(in: app).waitForExistence(timeout: 10),
                       "No globe key (keys: \(app.keys.count))")
         // The keyboard's own buttons, named in the log, so a run that never reaches Cutling shows what it tapped.
-        print("KEYBOARD-BUTTONS: " + app.keyboards.buttons.allElementsBoundByIndex.map { "\($0.identifier)|\($0.label)" }.joined(separator: ", "))
+        // Read from one snapshot: two attributes of each element of a query cost a whole-tree query each (about 100 a call).
+        if let keyboard = try? app.keyboards.firstMatch.snapshot() {
+            func buttons(_ node: XCUIElementSnapshot) -> [String] {
+                (node.elementType == .button ? ["\(node.identifier)|\(node.label)"] : []) + node.children.flatMap(buttons)
+            }
+            print("KEYBOARD-BUTTONS: " + buttons(keyboard).joined(separator: ", "))
+        }
         // As a person does it: hold the globe and, in the same touch, slide up its list and let go on Cutling. The list
         // grows up from the globe in Settings' order, Cutling last, so its row is the first one above the globe; each
         // try lets go one row higher until the Cutling keyboard is up.
