@@ -1052,6 +1052,21 @@ class CutlingStore: ObservableObject {
         return (try? (data as Data).write(to: thumbnailURL, options: .atomic)) != nil
     }
 
+    #if DEBUG
+    /// Deletes every picture file, and its thumbnail, that no cutling, history item or recently deleted cutling uses.
+    /// A test seed replaces the whole store, and without this the pictures of the replaced store stayed on disk: 1,720
+    /// files, 13 GB, on one shared simulator, which slowed every query the UI tests made.
+    func removeUnusedImageFiles() {
+        let used = Set((cutlings + historyCutlings + recentlyDeleted.map(\.cutling)).compactMap(\.imageFilename))
+        let files = (try? FileManager.default.contentsOfDirectory(atPath: imagesDirectory.path)) ?? []
+        for name in files where !used.contains(name) {
+            let url = imagesDirectory.appendingPathComponent(name)
+            guard (try? url.resourceValues(forKeys: [.isDirectoryKey]))?.isDirectory == false else { continue }
+            deleteImageFile(named: name)
+        }
+    }
+    #endif
+
     func deleteImageFile(named filename: String) {
         let fileURL = imagesDirectory.appendingPathComponent(filename)
         try? FileManager.default.removeItem(at: fileURL)

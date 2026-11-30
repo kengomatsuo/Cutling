@@ -91,6 +91,11 @@ extension CutlingApp {
 
 @main
 struct CutlingApp: App {
+    #if DEBUG
+    /// Launch arguments whose seed replaces the store's cutlings.
+    static let storeSeeds: Set<String> = ["-PROMO_SEED", "-MEMORY_TEST", "-STRESS_TEST", "-FORMAT_TEST", "-PICTURES", "-FILLIN_TEST",
+                                          "-UNLOCK_TEST", "-PROMO_NAMES", "-PROMO_RELEASE", "-SNAPSHOT_MODE"]
+    #endif
     #if os(iOS)
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     #endif
@@ -260,6 +265,8 @@ struct CutlingApp: App {
                         store.seedIfEmpty()
                         UserDefaults(suiteName: "group.com.matsuokengo.Cutling")?.removeObject(forKey: "snapshotLanguage")
                     }
+                    // A test seed replaces the store; the pictures of the store it replaced are no cutling's now.
+                    if ProcessInfo.processInfo.arguments.contains(where: Self.storeSeeds.contains) { store.removeUnusedImageFiles() }
                     #else
                     store.seedIfEmpty()
                     #endif
