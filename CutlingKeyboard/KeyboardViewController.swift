@@ -1456,6 +1456,10 @@ struct KeyboardView: View {
     /// empty above and below it, so the grid shows as many whole keys as the gap's room allows.
     private var stackedGridHeight: CGFloat { gridHeight + 2 * (rowSpacing - keySpacing) }
 
+    /// The cards end 4 pt above the grid's bottom, which with the stack's 6 made the gap to the bottom row 10; lifting the
+    /// grid 1 pt (its frame taller by the same, so the bottom row stays) makes it Apple's 11 where the rows stand 11 apart.
+    private var gridLift: CGFloat { rowSpacing > keySpacing ? 1 : 0 }
+
     private var shownGridHeight: CGFloat {
         topRowShown ? stackedGridHeight : stackedGridHeight + keyHeight + keySpacing * 3
     }
@@ -1489,7 +1493,8 @@ struct KeyboardView: View {
                     cutlingGrid
                 }
             }
-            .frame(height: shownGridHeight)
+            .frame(height: shownGridHeight + gridLift)
+            .padding(.top, -gridLift)
             // Under Reduce Motion the row fades and the grid takes its new place at once.
             .transaction(value: topRowShown) { if reduceMotion { $0.animation = nil } }
 

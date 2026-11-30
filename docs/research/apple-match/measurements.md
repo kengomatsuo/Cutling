@@ -302,3 +302,19 @@ Not changed, with the reason:
   earlier run, so only What's New (the same `AppleSheetPage`) measures the sheet.
 - The keyboard's whole-key count at rest: iPhone 6 before and 6 after (2 columns, 3 rows); iPad 15 before (5 columns,
   3 rows) and 10 after (2 rows). The iPad grid has 236 pt where 3 rows of 80 need 261: Apple's 402 pt panel leaves no room.
+
+### Follow-up: row 5 fixed, row 2 explained but not fixed
+
+Row 5, iPhone gap from the grid's last card to the bottom row: Apple 11.0, before 10.0, after 11.0
+(`shots/iphone/after-cutling-keyboard-light.png`, `row_gaps [6.0, 11.0, 28.67]`; dark the same). The cards end 4 pt above the
+grid's bottom and the stack adds 6, so the grid is lifted 1 pt with its frame taller by 1 (`gridLift`,
+`KeyboardViewController.swift`); the bottom row stays at 829 and the iPad (rows 7 apart, no lift) is unchanged.
+
+Row 2, the first keyboard of a run on the iPhone: the panel is 363 (17 more than 346) in `shots/iphone/after-cutling-keyboard-dark.png`
+(the first keyboard of that run), 346 in every later one (light, same run: 346.0, top 610.0). A probe logged in
+`viewDidLayoutSubviews` of the keyboard on that cold start: the input view's own height goes 956, 245 (the system's default
+for a cold switch), then 272 at 0.4 s and stays 272; the constraint and `KeyStyle.keyboardHeight` read 272 at the first
+layout (size class known: horizontal compact, vertical regular), and the safe area is 0. So Cutling's input view is 272 from
+0.4 s on, and the extra 17 pt sits above it, in the system's part of the panel on a cold process (the keys stand where they
+should; the strip above the first card is empty). It is not Cutling's height, constraint or size class, and nothing in the
+extension sets it; the probe is removed and the row stays open.
