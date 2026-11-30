@@ -211,11 +211,12 @@ struct CardView: View {
             .padding(.vertical, 8)
 
         if #available(iOS 26.0, macOS 26.0, *) {
-            // Per Apple's docs, .glassEffectTransition only animates when the
-            // glass effect is inside a GlassEffectContainer. Without the
-            // container, the transition falls back to a plain fade.
-            GlassEffectContainer(spacing: 0) {
-                if isCopied {
+            // The container exists only while the pill shows. An empty one on every card kept a
+            // glass element with endless match animations alive, and with a card's menu open on
+            // iOS 27 XCUITest never saw the app go idle. Per Apple's docs, .glassEffectTransition
+            // only animates inside a GlassEffectContainer, so the pill's own container carries it.
+            if isCopied {
+                GlassEffectContainer(spacing: 0) {
                     content
                         .glassEffect(.regular, in: Capsule())
                         .glassEffectTransition(.materialize)
