@@ -54,13 +54,14 @@ xcrun simctl spawn "$DEVICE_QUEUE_UDID" launchctl stop com.apple.SpringBoard 2>/
 xcrun simctl terminate "$DEVICE_QUEUE_UDID" com.apple.mobilesafari >/dev/null 2>&1
 sdata="$(xcrun simctl get_app_container "$DEVICE_QUEUE_UDID" com.apple.mobilesafari data 2>/dev/null)"
 [ -n "$sdata" ] && rm -f "$sdata"/Library/Safari/SafariTabs.db* 2>/dev/null
-# KeyboardJourneyUITests opens scripts/fixtures/long-insert.html from the Mac on port 8765; its server runs for this job only.
+# KeyboardJourneyUITests opens scripts/fixtures/long-insert.html from the Mac. Each job serves it on a port of its own, which the test
+# reads as FIXTURE_PORT, so a job on the other seat that ends first never takes this job's server down.
 server=""
 case " $* " in *KeyboardJourneyUITests*)
-  if ! curl -s -m 2 -o /dev/null http://127.0.0.1:8765/long-insert.html; then
-    python3 -m http.server 8765 --bind 127.0.0.1 --directory "$repo/scripts/fixtures" >/dev/null 2>&1 &
-    server=$!
-  fi ;;
+  port="$(python3 -c 'import socket; s = socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])')"
+  python3 -m http.server "$port" --bind 127.0.0.1 --directory "$repo/scripts/fixtures" >/dev/null 2>&1 &
+  server=$!
+  export TEST_RUNNER_FIXTURE_PORT="$port" ;;
 esac
 trap '[ -n "$server" ] && kill "$server" 2>/dev/null' EXIT
 # UI_APPEARANCE=light|dark pins the look, since the shared simulator keeps whatever the last job left.

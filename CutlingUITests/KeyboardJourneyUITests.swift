@@ -34,7 +34,9 @@ final class Screen {
         func walk(_ node: XCUIElementSnapshot) { flat.append(node); node.children.forEach(walk) }
         walk(tree)
         nodes = flat
-        systemKeys = flat.filter { $0.elementType == .key }.count
+        // A keyboard that iOS has slid below the screen (hardware key events from typeText hide it in some runs) keeps its keys in the
+        // tree: only the keys on the screen count, so a hidden keyboard reads as none and the field is tapped for it.
+        systemKeys = flat.filter { $0.elementType == .key && $0.frame.midY < tree.frame.height }.count
     }
 
     /// The keyboard on screen: the host of Cutling's root, whose own frame is on screen (the keys under it are in keyboard coordinates).
@@ -331,8 +333,21 @@ final class KeyboardJourneyUITests: XCTestCase {
         return screen
     }
 
-    private func typeIn(_ screen: Screen, _ string: String, host: XCUIApplication? = nil) {
-        (host.map { $0.webViews.textViews.firstMatch } ?? field).typeText(string)
+    /// Types on the system keyboard. In the app it touches the keys, read from one snapshot: typeText arrives as hardware key events,
+    /// and in some runs iOS then slid the keyboard away mid-word, which left the test tapping the field for it and moved the caret. A
+    /// web page's box is typed with typeText. Letters and spaces only; `shifted` is whether the keyboard starts with shift on, and a
+    /// capital is typed by touching shift first unless it is the first character of a keyboard that starts shifted.
+    private func typeIn(_ screen: Screen, _ string: String, host: XCUIApplication? = nil, shifted: Bool = true) {
+        if let host { return host.webViews.textViews.firstMatch.typeText(string) }
+        let keys = screen.nodes.filter { $0.elementType == .key && $0.frame.width > 0 }
+        func point(_ node: XCUIElementSnapshot?) -> XCUICoordinate? { node.map { screenPoint($0.frame.midX, $0.frame.midY, in: app) } }
+        let shift = point(screen.nodes.first { ($0.elementType == .key || $0.elementType == .button) && $0.label.lowercased() == "shift" && $0.frame.width > 0 })
+        for (index, character) in string.enumerated() {
+            if character.isUppercase, !(index == 0 && shifted) { shift?.tap() }
+            let label = character == " " ? "space" : String(character).lowercased()
+            guard let key = point(keys.first { $0.label.lowercased() == label }) else { XCTFail("No \(label) key to type \(string)"); return }
+            key.tap()
+        }
     }
 
     // MARK: - Keyboards
@@ -342,7 +357,8 @@ final class KeyboardJourneyUITests: XCTestCase {
     private func keyboardUp(_ host: XCUIApplication? = nil) -> Screen {
         var screen = read(host)
         for _ in 0..<6 where screen.keys == nil && screen.systemKeys == 0 {
-            if let f = screen.nodes.first(where: { $0.identifier == "keyboardTestField" })?.frame { tap(at: f, host: host) }
+            // At the field's right end: a tap there leaves the caret after the typed text, where a tap in the middle puts it inside.
+            if let f = screen.nodes.first(where: { $0.identifier == "keyboardTestField" })?.frame { tap(at: CGRect(x: f.maxX - 12, y: f.midY, width: 0, height: 0), host: host) }
             screen = wait(host, timeout: 6) { $0.keys != nil || $0.systemKeys > 0 } ?? read(host)
         }
         return screen
@@ -612,7 +628,7 @@ final class KeyboardJourneyUITests: XCTestCase {
             tap("Reply", then: { self.hasKey($0, "Sarah") && self.hasKey($0, "Type with Your Keyboard") })
             shot("10-saved-value")
             tap("Type with Your Keyboard", then: { $0.systemKeys > 0 })
-            typeIn(read(), "Sam")
+            typeIn(read(), "Sam", shifted: false)
             toCutling()
             tap("Next", then: { self.hasKey($0, "Insert", prefix: true) })
             tap("Insert", prefix: true, then: {
