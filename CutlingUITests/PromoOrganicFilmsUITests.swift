@@ -71,15 +71,18 @@ final class PromoOrganicFilmsUITests: XCTestCase {
 
     /// The Cutling keyboard up in the focused field, showing `key`.
     private func cutlingUp(_ app: XCUIApplication, showing key: String) {
-        if !cutlingKeyboardIsUp(in: app, showing: key) {
+        // A tap on the globe goes back to the keyboard used last; with two keyboards in the list that is Cutling. A press that
+        // lands on the globe menu's Keyboard Settings opens Settings, so the app is brought back and the tap tried again.
+        for _ in 0..<3 where !cutlingKeyboardIsUp(in: app, showing: key) {
+            if app.state != .runningForeground { app.activate(); sleep(2) }
             let globe = keyboardGlobe(in: app)
-            if globe.waitForExistence(timeout: 5) {
-                let g = globe.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
-                mark("globe at \(Int(g.screenPoint.x)),\(Int(g.screenPoint.y))")
-                g.tap()
-                sleep(2)
-            }
+            guard globe.waitForExistence(timeout: 5) else { break }
+            let g = globe.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            mark("globe at \(Int(g.screenPoint.x)),\(Int(g.screenPoint.y))")
+            g.tap()
+            sleep(2)
         }
+        if app.state != .runningForeground { app.activate(); sleep(2) }
         if !cutlingKeyboardIsUp(in: app, showing: key) {
             continueAfterFailure = true
             switchToCutlingKeyboard(in: app, showing: key)
@@ -114,6 +117,17 @@ final class PromoOrganicFilmsUITests: XCTestCase {
             let inApp = app.buttons.matching(NSPredicate(format: "label IN %@", labels)).firstMatch
             let alert = springboard.alerts.buttons.matching(NSPredicate(format: "label IN %@", labels)).firstMatch
             if inApp.exists && inApp.isHittable { inApp.tap(); sleep(1) } else if alert.exists { alert.tap(); sleep(1) } else { return }
+        }
+    }
+
+    /// Opens a page in Safari until `ready` shows: a Safari that is still launching can keep its Start Page.
+    private func openPage(_ url: String, until ready: () -> XCUIElement) {
+        for _ in 0..<4 {
+            XCUIDevice.shared.system.open(URL(string: url)!)
+            _ = safari.wait(for: .runningForeground, timeout: 30)
+            sleep(4)
+            clearWelcome(safari)
+            if ready().waitForExistence(timeout: 8) { return }
         }
     }
 
@@ -220,10 +234,8 @@ final class PromoOrganicFilmsUITests: XCTestCase {
             ?? seedList.first { ($0["value"] as? String ?? "").contains("{clipboard}") }?["name"] as? String ?? ""
         UIPasteboard.general.string = ""
         // The text to copy: a page of notes in Safari (the pool simulator has no Notes, and Messages shows no seeded message).
-        XCUIDevice.shared.system.open(URL(string: "http://localhost:\(env["ORGANIC_PORT"] ?? "8768")/notes-\(language).html")!)
-        _ = safari.wait(for: .runningForeground, timeout: 30)
-        sleep(4)
-        clearWelcome(safari)
+        let textQuery = { self.safari.webViews.descendants(matching: .any).matching(NSPredicate(format: "elementType == %d OR elementType == %d", XCUIElement.ElementType.textView.rawValue, XCUIElement.ElementType.textField.rawValue)).firstMatch }
+        openPage("http://localhost:\(env["ORGANIC_PORT"] ?? "8768")/notes-\(language).html", until: textQuery)
         let text = safari.webViews.descendants(matching: .any).matching(NSPredicate(format: "elementType == %d OR elementType == %d", XCUIElement.ElementType.textView.rawValue, XCUIElement.ElementType.textField.rawValue)).firstMatch
         XCTAssertTrue(text.waitForExistence(timeout: 15), "No notes page")
         shot("notes")
@@ -237,6 +249,16 @@ final class PromoOrganicFilmsUITests: XCTestCase {
         // A long press selects a word; on iOS 27 the edit menu can wait for a tap on the selection.
         if !selectAll.waitForExistence(timeout: 3) {
             press("tap selection", CGRect(x: f.minX + 60, y: f.minY + 120, width: 20, height: 20), in: safari)
+            sleep(1)
+        }
+        // The edit menu pages its items: Select All can sit behind its next-page arrow, the rightmost button on the menu's row.
+        for _ in 0..<3 where !selectAll.waitForExistence(timeout: 2) {
+            let anyItem = safari.menuItems.firstMatch
+            guard anyItem.exists else { break }
+            let row = anyItem.frame.midY
+            let next = safari.buttons.allElementsBoundByIndex.filter { abs($0.frame.midY - row) < 12 }.max { $0.frame.midX < $1.frame.midX }
+            guard let next else { break }
+            press("menu next", next, in: safari)
             sleep(1)
         }
         if !selectAll.waitForExistence(timeout: 3) { shot("no-select-all"); print(safari.debugDescription) }
@@ -299,10 +321,7 @@ final class PromoOrganicFilmsUITests: XCTestCase {
         sleep(4)
         // The page in Safari, each field tapped and filled by its key.
         mark("open page")
-        XCUIDevice.shared.system.open(URL(string: "http://localhost:\(env["ORGANIC_PORT"] ?? "8768")/arrival-\(language).html")!)
-        _ = safari.wait(for: .runningForeground, timeout: 30)
-        sleep(4)
-        clearWelcome(safari)
+        openPage("http://localhost:\(env["ORGANIC_PORT"] ?? "8768")/arrival-\(language).html", until: { self.safari.webViews.textFields.firstMatch })
         let inputs = safari.webViews.textFields
         XCTAssertTrue(inputs.firstMatch.waitForExistence(timeout: 15), "No form")
         shot("form")

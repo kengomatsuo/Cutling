@@ -36,7 +36,9 @@ extension CutlingStore {
             let expires = entry.expiresInDays.map { days in
                 Calendar.current.date(bySettingHour: 21, minute: 0, second: 0, of: Date().addingTimeInterval(days * 86_400))
             } ?? nil
-            return Cutling(name: entry.name, value: entry.value, icon: entry.icon, sortOrder: index, expiresAt: expires, color: entry.color)
+            // A field is "{" then a word joiner (U+2060), as the editor writes one; plain braces in the words become fields.
+            let value = entry.value.replacingOccurrences(of: "{\u{2060}", with: "{").replacingOccurrences(of: "{", with: "{\u{2060}")
+            return Cutling(name: entry.name, value: value, icon: entry.icon, sortOrder: index, expiresAt: expires, color: entry.color)
         }
         save()
         // Words learned or written in an earlier run would rank this run's cutlings (CutlingWords.swift).
