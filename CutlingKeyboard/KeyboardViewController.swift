@@ -1572,6 +1572,8 @@ struct KeyboardView: View {
         Link(destination: URL(string: "cutling://unlock")!) {
             HStack(spacing: 6) {
                 Text("\(Unlock.freeLimit) of \(Unlock.freeLimit) free · Unlock to save this", bundle: snapshotBundle)
+                    // On the text, the bar's one element a test can read: a container's identifier was not exposed in the tree.
+                    .accessibilityIdentifier("keyboardUnlockBar")
                     .font(.system(size: 17, weight: .semibold))
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
@@ -1590,7 +1592,7 @@ struct KeyboardView: View {
         }
         .buttonStyle(.plain)
         .transition(AsymmetricTransition(insertion: .scale(0.85).combined(with: .opacity), removal: .opacity))
-        .accessibilityIdentifier("keyboardUnlockBar")
+
     }
 
     // MARK: - Toasts

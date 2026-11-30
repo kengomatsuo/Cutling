@@ -40,6 +40,7 @@ fi
 # A setup test meets the keyboard as a new buyer does, not yet added: scripts/without-cutling-keyboard.sh
 # sets CUTLING_KEYBOARD=off, and the list is then the US keyboard alone.
 kb=com.matsuokengo.Cutling.CutlingKeyboard
+kb_id=$kb
 [ "${CUTLING_KEYBOARD:-on}" = off ] && kb=""
 # EXTRA_KEYBOARD adds one more system keyboard between them (emoji@sw=Emoji), for a test that switches between two
 # of Apple's own keyboards as the reference for switching to Cutling's.
@@ -62,13 +63,19 @@ if [ -n "$kb" ] && [ -f "$tcc" ]; then
   xcrun simctl spawn "$DEVICE_QUEUE_UDID" launchctl stop com.apple.tccd 2>/dev/null
 fi
 export TEST_RUNNER_CUTLING_KEYBOARD_READY=$ready
+# The keyboard journey's fields open on Cutling, as they do for a person who used it last, so no test holds the globe to reach it.
+case " $* " in *KeyboardJourneyUITests*)
+  prefs=com.apple.keyboard.preferences
+  xcrun simctl spawn "$DEVICE_QUEUE_UDID" defaults write $prefs KeyboardLastUsed -string "$kb_id"
+  xcrun simctl spawn "$DEVICE_QUEUE_UDID" defaults write $prefs KeyboardLastUsedForLanguage -dict-add en_US "$kb_id" ASCIICapable "$kb_id" ;;
+esac
 # Safari opens its test pages in a fresh tab stack: tabs left by film jobs (one a can't-open-page tab) kept pages from loading.
 xcrun simctl terminate "$DEVICE_QUEUE_UDID" com.apple.mobilesafari >/dev/null 2>&1
 # The tabs live in the simulator's own Library/Safari, not in Safari's app container.
 rm -f "$HOME/Library/Developer/CoreSimulator/Devices/$DEVICE_QUEUE_UDID/data/Library/Safari/"{SafariTabs,BrowserState}.db* 2>/dev/null
 # LongInsertUITests opens scripts/fixtures/long-insert.html from the Mac on port 8765; its server runs for this job only.
 server=""
-case " $* " in *LongInsertUITests*)
+case " $* " in *LongInsertUITests*|*KeyboardJourneyUITests*)
   if ! curl -s -m 2 -o /dev/null http://127.0.0.1:8765/long-insert.html; then
     python3 -m http.server 8765 --bind 127.0.0.1 --directory "$repo/scripts/fixtures" >/dev/null 2>&1 &
     server=$!

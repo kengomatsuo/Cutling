@@ -63,6 +63,8 @@ final class PurchaseManager: ObservableObject {
     /// load the real App Store product) shows the US price and treats Unlock as an instant test purchase, without Apple's
     /// purchase sheet.
     static let demoStore = ProcessInfo.processInfo.arguments.contains("-UnlockDemoStore")
+    /// The Keyboard page's debug switch "Free limit reached": the free state in the running app, with no relaunch and no launch argument.
+    static let debugFreeLimitKey = "debugFreeLimit"
     #endif
 
     func refresh() async {
@@ -82,6 +84,7 @@ final class PurchaseManager: ObservableObject {
     /// nil when the App Store could not be asked (offline on first launch); the stored answer then stands.
     private func boughtBeforeFree() async -> Bool? {
         #if DEBUG
+        if UserDefaults.standard.bool(forKey: Self.debugFreeLimitKey) { return false }
         if ProcessInfo.processInfo.arguments.contains("-UnlockAsNewUser") { return false }
         // The free state is kept in the App Group, so it outlives the run that asked for it; a run that needs the
         // unlocked copy says so, and the keyboard's tests no longer inherit the hand-off test's limit.

@@ -421,6 +421,12 @@ struct MainContentView: View {
         // hasCompletedSetup flips true) and existing users on update (caught on
         // appear). Always skippable; never shown again once seen or skipped.
         .onAppear { startTutorialIfUnseen() }
+        #if DEBUG && os(iOS)
+        .onAppear {
+            // `-OPEN_TRY_IT`: the keyboard journey starts on the setup guide's Try It page, with no taps through the toolbar and the guide.
+            if ProcessInfo.processInfo.arguments.contains("-OPEN_TRY_IT") { DispatchQueue.main.async { activeSheet = .keyboardSetup } }
+        }
+        #endif
         .onChange(of: hasCompletedSetup) { _, _ in startTutorialIfUnseen() }
         // Search can filter the target card out of the grid, leaving the
         // spotlight with nothing to resolve, so it stays shut for the duration.

@@ -212,6 +212,8 @@ struct CutlingApp: App {
                             }
                         }
                     }
+                    // `-CLIPBOARD_TEXT <text>`: this app puts the text on the clipboard, as a person's copy would, for the keyboard's Add from Clipboard.
+                    if let text = UserDefaults.standard.string(forKey: "CLIPBOARD_TEXT") { UIPasteboard.general.string = text }
                     #endif
                     // Only a screenshot run sets the keyboard's language; any other run clears what one left behind,
                     // or a later test finds the keyboard in that run's language (a Traditional Chinese "Next" key).

@@ -50,6 +50,7 @@ struct FillInSuggestionsSettings: View {
             }
             Section {
                 Toggle("Suggest by Keywords", isOn: $suggestByWords)
+                    .accessibilityIdentifier("suggestByKeywordsSwitch")
             } footer: {
                 Text("A cutling comes first when you type words it is about. The words stay on this device.")
             }

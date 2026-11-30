@@ -373,9 +373,9 @@ extension CutlingStore {
     }
     #endif
 
-    /// One cutling per format, for FormattingUITests.
-    func seedForFormatTests() {
-        cutlings = [
+    /// The cutlings of `-FORMAT_TEST`, also part of the keyboard journey's seed.
+    static var formatTestCutlings: [Cutling] {
+        [
             Cutling(name: "Rich", value: "**Bold** and [link](https://example.com)", icon: "textformat", sortOrder: 0, format: .rich),
             Cutling(name: "Code", value: "print(\"a_b\")", icon: "chevron.left.forwardslash.chevron.right", sortOrder: 1, format: .code),
             Cutling(name: "Plain", value: "Hello", icon: "document", sortOrder: 2),
@@ -388,6 +388,11 @@ extension CutlingStore {
             // Underlined across the 400th character, where previews stop laying out text.
             Cutling(name: "Long", value: String(repeating: "word ", count: 76) + "^[an underlined phrase](underline: true) and **bold words** then ^[a highlight](highlight: true)", icon: "text.alignleft", sortOrder: 7, format: .rich),
         ]
+    }
+
+    /// One cutling per format, for FormattingUITests.
+    func seedForFormatTests() {
+        cutlings = Self.formatTestCutlings
         save()
     }
 
@@ -409,6 +414,8 @@ extension CutlingStore {
         if let url = ShortcutResults.url { try? FileManager.default.removeItem(at: url) }
         // `-FILLIN_OFF` leaves the switch off, to check that shipped builds type braces as written.
         group?.set(ProcessInfo.processInfo.arguments.contains("-FILLIN_OFF"), forKey: FillIns.offKey)
+        // The Keyboard page's debug switch for the free limit (PurchaseManager.debugFreeLimitKey) starts off in every run.
+        UserDefaults.standard.removeObject(forKey: "debugFreeLimit")
         // `-PROGRAMMABLE` adds programmable cutlings (docs/plans/programmable-cutlings): a Shortcut result with a fresh latest
         // value, a choice that decides an If, a lookup table, and a Shortcut result that reads a blank with a 3-hour-old value.
         if ProcessInfo.processInfo.arguments.contains("-PROGRAMMABLE") {
@@ -444,6 +451,27 @@ extension CutlingStore {
             save()
         }
         #endif
+        // `-KEYBOARD_JOURNEY` adds what the rest of the keyboard journey (KeyboardJourneyUITests) types, so one launch walks it all:
+        // one cutling per format, the on-device words and blank kinds, a text with no words, and one at the full 10,000 characters.
+        if ProcessInfo.processInfo.arguments.contains("-KEYBOARD_JOURNEY") {
+            let m = String(Placeholders.marker)
+            let long = String(String(repeating: "Invoice 2026-118 for **Alex Chen**, see [terms](https://example.com/terms). "
+                + "お振込みは月末までにお願いいたします。 Überweisung bis Monatsende 🙂 "
+                + "func pay(_ amount: Int) -> Bool { amount > 0 } ", count: 100).prefix(CutlingStore.maxTextLength))
+            // Word suggestions move cutlings into a Suggestions row after every typed text, so the grid shifts under a tap: off, and
+            // the journey switches them on for the one step that checks them.
+            UserDefaults(suiteName: "group.com.matsuokengo.Cutling")?.set(false, forKey: CutlingWords.enabledKey)
+            cutlings += Self.formatTestCutlings + [
+                Cutling(name: "Shipped note", value: "Your order left our warehouse today and is on its way to you. Thanks for your patience!", icon: "shippingbox.fill", sortOrder: 0, color: "blue"),
+                Cutling(name: "Thanks", value: "Thank you so much, that really helps.", icon: "heart", sortOrder: 0),
+                Cutling(name: "Lieferung", value: "Ihre Bestellung kommt am {\(m)Lieferdatum} an.", icon: "shippingbox", sortOrder: 0),
+                Cutling(name: "Entrega", value: "Su pedido llega el {\(m)Fecha del pedido}.", icon: "box.truck", sortOrder: 0),
+                Cutling(name: "Account number", value: "8830021765", icon: "number", sortOrder: 0),
+                Cutling(name: "Snippet 1", value: long, icon: "doc.text", sortOrder: 0, color: "blue"),
+            ]
+            for index in cutlings.indices { cutlings[index].sortOrder = index }
+            save()
+        }
     }
 
     #if os(iOS)
