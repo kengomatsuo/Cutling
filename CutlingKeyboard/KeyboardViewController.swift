@@ -448,20 +448,29 @@ class KeyboardViewController: UIInputViewController {
         UserDefaults(suiteName: "group.com.matsuokengo.Cutling")?.set(fullAccess, forKey: "hasFullAccess")
         keyboardState.hasFullAccess = fullAccess
         if fullAccess { keyboardState.needsFullAccess = false }
-        keyboardState.returnKeyType = textDocumentProxy.returnKeyType ?? .default
         keyboardState.needsInputModeSwitchKey = needsInputModeSwitchKey
+        cacheTextReplacements()
+        // Back from typing a blank on the person's own keyboard: the session is picked up here, its typed value read from
+        // the field in viewDidAppear.
+        if keyboardState.fill == nil, let session = FillSession.load() {
+            keyboardState.fill = session
+        }
+        installKeyboardView()
+        updateHeight()
+    }
+
+    /// What the keyboard reads from the field as it appears. Read in viewDidAppear, never viewWillAppear: when the keyboard
+    /// shows again soon after it hid (Open Cutling, then back to the app), UIKit can still hold the freed state of the
+    /// last field, and a trait read there crashed in `-[_UITextDocumentInterface _controllerState]`
+    /// (KeyboardJourneyUITests on iOS 27.2; the same race is reported in Apple forum threads 804509 and 808049 and fixed
+    /// this way in Cranpose PR 2585). textDidChange keeps these current while the keyboard is up.
+    private func readField() {
+        keyboardState.returnKeyType = textDocumentProxy.returnKeyType ?? .default
         keyboardState.keyboardType = textDocumentProxy.keyboardType ?? .default
         let contentType: UITextContentType? = textDocumentProxy.textContentType
         keyboardState.textContentType = contentType
         refreshWordBeforeCursor()
-        cacheTextReplacements()
-        // Back from typing a blank on the person's own keyboard: pick up the value and carry on.
-        if keyboardState.fill == nil, let session = FillSession.load() {
-            keyboardState.fill = session
-        }
         pickUpTypedValue()
-        installKeyboardView()
-        updateHeight()
     }
 
     // The keyboard is built and sized as the controller loads, not when it is about to appear: a cold
@@ -529,6 +538,7 @@ class KeyboardViewController: UIInputViewController {
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         launchLog.log("viewDidAppear at \(msSinceProcessStart()) ms, height \(self.view.bounds.height)")
+        readField()
         deliverTouchesAtOnce()
         logConversationContext("viewDidAppear")
     }
