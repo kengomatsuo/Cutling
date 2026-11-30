@@ -241,30 +241,16 @@ final class PromoOrganicFilmsUITests: XCTestCase {
         shot("notes")
         mark("ready")
         sleep(2)
-        let f = text.frame
-        press("hold message", CGRect(x: f.minX + 60, y: f.minY + 120, width: 20, height: 20), in: safari, hold: 1.0)
+        // As a person selects a whole note: a long press on the first word, then the finger dragged to the end of the last line.
+        let lines = safari.webViews.staticTexts.allElementsBoundByIndex.filter { $0.frame.height > 0 && $0.frame.height < 80 }
+        let firstLine = lines.min { $0.frame.minY < $1.frame.minY }?.frame ?? CGRect(x: 20, y: 140, width: 300, height: 24)
+        let lastLine = lines.max { $0.frame.maxY < $1.frame.maxY }?.frame ?? firstLine
+        let from = CGPoint(x: firstLine.minX + 12, y: firstLine.midY), to = CGPoint(x: lastLine.maxX - 2, y: lastLine.midY)
+        mark("hold message at \(Int(from.x)),\(Int(from.y))")
+        mark("drag to \(Int(to.x)),\(Int(to.y))")
+        screenPoint(from.x, from.y, in: safari).press(forDuration: 0.9, thenDragTo: screenPoint(to.x, to.y, in: safari), withVelocity: .slow, thenHoldForDuration: 0.3)
         sleep(1)
         let menu = { (labels: [String]) in self.safari.descendants(matching: .any).matching(NSPredicate(format: "label IN %@", labels)).firstMatch }
-        let selectAll = menu(["Select All", "Pilih Semua", "すべてを選択"])
-        // A long press selects a word; on iOS 27 the edit menu can wait for a tap on the selection.
-        if !selectAll.waitForExistence(timeout: 3) {
-            press("tap selection", CGRect(x: f.minX + 60, y: f.minY + 120, width: 20, height: 20), in: safari)
-            sleep(1)
-        }
-        // The edit menu pages its items: Select All can sit behind its next-page arrow, the rightmost button on the menu's row.
-        for _ in 0..<3 where !selectAll.waitForExistence(timeout: 2) {
-            let anyItem = safari.menuItems.firstMatch
-            guard anyItem.exists else { break }
-            let row = anyItem.frame.midY
-            let next = safari.buttons.allElementsBoundByIndex.filter { abs($0.frame.midY - row) < 12 }.max { $0.frame.midX < $1.frame.midX }
-            guard let next else { break }
-            press("menu next", next, in: safari)
-            sleep(1)
-        }
-        if !selectAll.waitForExistence(timeout: 3) { shot("no-select-all"); print(safari.debugDescription) }
-        XCTAssertTrue(selectAll.exists, "No Select All")
-        press("select all", selectAll, in: safari)
-        sleep(1)
         let copy = menu(["Copy", "Salin", "コピー"])
         XCTAssertTrue(copy.waitForExistence(timeout: 5), "No Copy")
         sleep(1)

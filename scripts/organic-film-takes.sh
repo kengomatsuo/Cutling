@@ -68,7 +68,9 @@ for film in "${films[@]}"; do
   stem="$out/$lang-$film"; sd="$out/shots/$lang-$film"; mkdir -p "$sd"
   test="test$(echo "${film:0:1}" | tr a-z A-Z)${film:1}"
   xcrun simctl terminate "$udid" com.apple.MobileSMS >/dev/null 2>&1
-  for app in com.apple.mobilenotes com.apple.mobilesafari com.matsuokengo.Cutling; do xcrun simctl terminate "$udid" "$app" >/dev/null 2>&1; done
+  for app in com.apple.mobilesafari com.matsuokengo.Cutling; do xcrun simctl terminate "$udid" "$app" >/dev/null 2>&1; done
+  # The keyboard extension outlives a take and keeps the last seed's keys: it is ended, so this film's seed is what it reads.
+  for pid in $(pgrep -f "Devices/$udid/data/Containers/Bundle/.*CutlingKeyboard.appex"); do kill "$pid" 2>/dev/null; done
   xcrun simctl io "$udid" recordVideo --codec=h264 --force "$stem.mov" 2>"$stem.reclog" &
   rec=$!
   for _ in $(seq 1 100); do grep -q "Recording started" "$stem.reclog" 2>/dev/null && break; sleep 0.1; done
