@@ -77,24 +77,29 @@ esac
 trap '[ -n "$server" ] && kill "$server" 2>/dev/null' EXIT
 # UI_APPEARANCE=light|dark pins the look, since the shared simulator keeps whatever the last job left.
 [ -n "${UI_APPEARANCE:-}" ] && xcrun simctl ui "$DEVICE_QUEUE_UDID" appearance "$UI_APPEARANCE"
-# Serial: parallel testing runs on clones of the queue's simulator, and the device queue allows no clones.
+# UI_TEST_WORKERS=N runs the classes on N clones of the job's simulator at once, which Xcode makes from it after the setup
+# above (so each clone has the keyboard, Full Access and paste) and deletes afterwards; Xcode hands each clone whole classes.
+# The job's own simulator is not recorded then, since the tests run on the clones. Default 1: serial, recorded.
+workers="${UI_TEST_WORKERS:-1}"
+if [ "$workers" -gt 1 ]; then parallel=(-parallel-testing-enabled YES -parallel-testing-worker-count "$workers"); else parallel=(-parallel-testing-enabled NO); fi
 TEST_RUNNER_FORMAT_TEST_SHOTS="$out/shots" xcodebuild test-without-building -xctestrun "$xctestrun" -destination "id=${DEVICE_QUEUE_UDID:?}" \
-  -parallel-testing-enabled NO "${only[@]}" -resultBundlePath "$out/result.xcresult" >"$out/test.log" 2>&1 &
+  "${parallel[@]}" "${only[@]}" -resultBundlePath "$out/result.xcresult" >"$out/test.log" 2>&1 &
 pid=$!; start=$SECONDS
 # The simulator's screen for the whole run, for a clip of what the test did.
 # A device with two screens (iPhone Duo) refuses without --display and lists them; take its primary.
 record() { xcrun simctl io "$DEVICE_QUEUE_UDID" recordVideo $display --codec h264 --force "$out/run.mp4" >"$out/record.log" 2>&1 & rec=$!; }
-display=""; record; sleep 2
-if ! kill -0 $rec 2>/dev/null; then
+display=""; rec=""
+[ "$workers" -gt 1 ] || { record; sleep 2; }
+if [ -n "$rec" ] && ! kill -0 $rec 2>/dev/null; then
   display="$(grep -E -- '--display=[0-9]+ +[A-Za-z]+ \(primary\)' "$out/record.log" | grep -oE -- '--display=[0-9]+' | head -1)"
   [ -n "$display" ] && record
 fi
 # The wall clock of the recording's first frame, so a test's MARK lines map to times in run.mp4.
-for _ in $(seq 50); do grep -q "Recording started" "$out/record.log" 2>/dev/null && break; sleep 0.1; done
+[ -n "$rec" ] && for _ in $(seq 50); do grep -q "Recording started" "$out/record.log" 2>/dev/null && break; sleep 0.1; done
 python3 -c 'import time; print(time.time())' > "$out/record-start"
 while kill -0 $pid 2>/dev/null; do sleep 20; echo "$name: $((SECONDS - start)) s"; done
 wait $pid; status=$?
-kill -INT $rec 2>/dev/null; wait $rec 2>/dev/null
+[ -n "$rec" ] && { kill -INT $rec 2>/dev/null; wait $rec 2>/dev/null; }
 grep -E "Test Case|error:|failed|passed" "$out/test.log" | tail -20
 echo "$name exit $status"
 exit $status
