@@ -17,6 +17,8 @@ All eight went in as Developer Technologies & SDKs, platform iOS, technology UIK
 | 07 memory limit | FB25788726 | none |
 | 08 conversation context | FB25788746 | none |
 
+Draft 06 checked on a device after filing (2026-11-30, owner's iPhone 15, iOS 27.2.1, App Store Cutling 1.6.2): in Contacts > New Contact, Cutling's keyboard was up in the name fields; tapping the phone field replaced it with the system phone keypad, which has no globe key, so the person cannot switch back to Cutling in that field. Apple's current UIKit pages (Creating a custom keyboard, UIInputViewController) no longer mention phone pads; the archived guide is the only written source, and the device behaviour matches it. So the limit is the system's, not Cutling's. One thing is Cutling's own: `Cutling/Cutling.swift:289` and `:405-406` offer phone-field triggers keyed to `.phonePad` and `.namePhonePad`, which can never fire because the keyboard never runs in those fields.
+
 ## SDK headers (iPhoneOS27.2.sdk, Xcode on this Mac), read 2026-11-29
 
 - `UIKit.framework/Headers/UIInputViewController.h`: `UITextDocumentProxy` conforms to `UIKeyInput` and adds only `documentContextBeforeInput`, `documentContextAfterInput`, `selectedText` (iOS 11), `documentInputMode` (iOS 10), `documentIdentifier` (iOS 11), `adjustTextPositionByCharacterOffset:`, `setMarkedText:selectedRange:` and `unmarkText` (iOS 13). Nothing was added after iOS 13, through the iOS 27.2 SDK. `UIInputViewController` adds `hasFullAccess` and `needsInputModeSwitchKey` (iOS 11), `dismissKeyboard`, `advanceToNextInputMode`, `handleInputModeListFromView:withEvent:` (iOS 10) and `requestSupplementaryLexiconWithCompletion:`. No image, file, attributed-text, URL-opening, haptic or content-type API.
