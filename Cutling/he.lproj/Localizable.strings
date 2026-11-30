@@ -845,8 +845,6 @@
 "Card" = "כרטיס";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "שדות מוצעים";
-"Suggest for Words" = "הצע למילים";
-"Type one of these words and this cutling comes first." = "הקלד אחת מהמילים האלה וקאטלינג זה יופיע ראשון.";
 "Add a word" = "הוסף מילה";
 "Add Blank" = "הוספת שדה";
 "Hide Suggested Blanks" = "הסתר שדות מוצעים";
@@ -947,3 +945,8 @@
 /* MARK: - Find Names footer on iPhone and iPad (ASG121) */
 "Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "פועל ב-iPhone הזה. שום דבר לא נשלח ל-Apple ולא משמש לאימון מודל.";
 "Runs on this iPad. Nothing is sent to Apple or used to train a model." = "פועל ב-iPad הזה. שום דבר לא נשלח ל-Apple ולא משמש לאימון מודל.";
+
+/* MARK: - Keywords (ASG121) */
+"Keywords" = "מילות מפתח";
+"Type one of these and this cutling comes first." = "הקלד אחת מהן וקאטלינג זה יופיע ראשון.";
+"Suggest by Keywords" = "הצע לפי מילות מפתח";

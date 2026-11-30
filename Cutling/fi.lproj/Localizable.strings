@@ -848,8 +848,6 @@
 "Card" = "Kortti";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "Ehdotetut kentät";
-"Suggest for Words" = "Ehdota sanoille";
-"Type one of these words and this cutling comes first." = "Kirjoita jokin näistä sanoista, niin tämä cutling näkyy ensimmäisenä.";
 "Add a word" = "Lisää sana";
 "Add Blank" = "Lisää kenttä";
 "Hide Suggested Blanks" = "Piilota ehdotetut kentät";
@@ -950,3 +948,8 @@
 /* MARK: - Find Names footer on iPhone and iPad (ASG121) */
 "Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "Toimii tällä iPhonella. Mitään ei lähetetä Applelle eikä käytetä mallin kouluttamiseen.";
 "Runs on this iPad. Nothing is sent to Apple or used to train a model." = "Toimii tällä iPadilla. Mitään ei lähetetä Applelle eikä käytetä mallin kouluttamiseen.";
+
+/* MARK: - Keywords (ASG121) */
+"Keywords" = "Avainsanat";
+"Type one of these and this cutling comes first." = "Kirjoita jokin niistä, niin tämä cutling näkyy ensimmäisenä.";
+"Suggest by Keywords" = "Ehdota avainsanojen perusteella";

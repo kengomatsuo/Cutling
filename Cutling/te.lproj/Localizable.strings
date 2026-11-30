@@ -844,8 +844,6 @@
 "Card" = "కార్డ్";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "సూచించిన ఖాళీలు";
-"Suggest for Words" = "పదాలకు సూచన";
-"Type one of these words and this cutling comes first." = "వీటిలో ఒక పదాన్ని టైప్ చేస్తే ఈ కట్లింగ్ ముందుగా వస్తుంది.";
 "Add a word" = "పదాన్ని జోడించు";
 "Add Blank" = "ఖాళీ జోడింపు";
 "Hide Suggested Blanks" = "సూచించిన ఖాళీలను దాచు";
@@ -946,3 +944,8 @@
 /* MARK: - Find Names footer on iPhone and iPad (ASG121) */
 "Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "ఈ iPhone లోనే నడుస్తుంది. Apple కు ఏదీ పంపదు, ఏ మోడల్‌కూ శిక్షణ ఇవ్వడానికీ వాడదు.";
 "Runs on this iPad. Nothing is sent to Apple or used to train a model." = "ఈ iPad లోనే నడుస్తుంది. Apple కు ఏదీ పంపదు, ఏ మోడల్‌కూ శిక్షణ ఇవ్వడానికీ వాడదు.";
+
+/* MARK: - Keywords (ASG121) */
+"Keywords" = "కీవర్డ్‌లు";
+"Type one of these and this cutling comes first." = "వీటిలో ఒకదాన్ని టైప్ చేస్తే ఈ కట్లింగ్ ముందుగా వస్తుంది.";
+"Suggest by Keywords" = "కీవర్డ్‌ల ఆధారంగా సూచన";

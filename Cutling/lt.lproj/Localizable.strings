@@ -844,8 +844,6 @@
 "Card" = "Kortelė";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "Siūlomi laukai";
-"Suggest for Words" = "Siūlyti pagal žodžius";
-"Type one of these words and this cutling comes first." = "Įveskite vieną iš šių žodžių ir šis cutlingas bus rodomas pirmas.";
 "Add a word" = "Pridėti žodį";
 "Add Blank" = "Pridėti lauką";
 "Hide Suggested Blanks" = "Slėpti siūlomus laukus";
@@ -946,3 +944,8 @@
 /* MARK: - Find Names footer on iPhone and iPad (ASG121) */
 "Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "Veikia šiame „iPhone“. Nieko nesiunčiama „Apple“ ir nenaudojama modeliui mokyti.";
 "Runs on this iPad. Nothing is sent to Apple or used to train a model." = "Veikia šiame „iPad“. Nieko nesiunčiama „Apple“ ir nenaudojama modeliui mokyti.";
+
+/* MARK: - Keywords (ASG121) */
+"Keywords" = "Raktažodžiai";
+"Type one of these and this cutling comes first." = "Įveskite vieną iš jų ir šis cutlingas bus rodomas pirmas.";
+"Suggest by Keywords" = "Siūlyti pagal raktažodžius";

@@ -842,8 +842,6 @@
 "Card" = "கார்டு";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "பரிந்துரைக்கப்பட்ட காலியிடங்கள்";
-"Suggest for Words" = "சொற்களுக்குப் பரிந்துரை";
-"Type one of these words and this cutling comes first." = "இவற்றில் ஒரு சொல்லைத் தட்டச்சு செய்தால் இந்தக் கட்லிங் முதலில் வரும்.";
 "Add a word" = "சொல்லைச் சேர்";
 "Add Blank" = "காலியிடம் சேர்த்தல்";
 "Hide Suggested Blanks" = "பரிந்துரைக்கப்பட்ட காலியிடங்களை மறை";
@@ -944,3 +942,8 @@
 /* MARK: - Find Names footer on iPhone and iPad (ASG121) */
 "Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "இந்த iPhone-இலேயே இயங்கும். Apple க்கு எதுவும் அனுப்பப்படாது, எந்த மாடலுக்கும் பயிற்சி அளிக்கவும் பயன்படுத்தப்படாது.";
 "Runs on this iPad. Nothing is sent to Apple or used to train a model." = "இந்த iPad-இலேயே இயங்கும். Apple க்கு எதுவும் அனுப்பப்படாது, எந்த மாடலுக்கும் பயிற்சி அளிக்கவும் பயன்படுத்தப்படாது.";
+
+/* MARK: - Keywords (ASG121) */
+"Keywords" = "முக்கிய சொற்கள்";
+"Type one of these and this cutling comes first." = "இவற்றில் ஒன்றைத் தட்டச்சு செய்தால் இந்தக் கட்லிங் முதலில் வரும்.";
+"Suggest by Keywords" = "முக்கிய சொற்களின்படி பரிந்துரை";

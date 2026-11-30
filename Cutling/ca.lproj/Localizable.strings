@@ -844,8 +844,6 @@
 "Card" = "Targeta";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "Camps suggerits";
-"Suggest for Words" = "Suggerir per a paraules";
-"Type one of these words and this cutling comes first." = "Escriu una d’aquestes paraules i aquest cutling apareixerà primer.";
 "Add a word" = "Afegeix una paraula";
 "Add Blank" = "Afegeix un camp";
 "Hide Suggested Blanks" = "Amaga els camps suggerits";
@@ -946,3 +944,8 @@
 /* MARK: - Find Names footer on iPhone and iPad (ASG121) */
 "Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "S’executa en aquest iPhone. No s’envia res a Apple ni s’usa per entrenar cap model.";
 "Runs on this iPad. Nothing is sent to Apple or used to train a model." = "S’executa en aquest iPad. No s’envia res a Apple ni s’usa per entrenar cap model.";
+
+/* MARK: - Keywords (ASG121) */
+"Keywords" = "Paraules clau";
+"Type one of these and this cutling comes first." = "Escriu una d’aquestes i aquest cutling apareixerà primer.";
+"Suggest by Keywords" = "Suggerir per paraules clau";

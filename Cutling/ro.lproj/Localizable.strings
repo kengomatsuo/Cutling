@@ -844,8 +844,6 @@
 "Card" = "Card";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "Câmpuri sugerate";
-"Suggest for Words" = "Sugerează pentru cuvinte";
-"Type one of these words and this cutling comes first." = "Scrie unul dintre aceste cuvinte și acest cutling apare primul.";
 "Add a word" = "Adaugă un cuvânt";
 "Add Blank" = "Adaugă un câmp";
 "Hide Suggested Blanks" = "Ascunde câmpurile sugerate";
@@ -946,3 +944,8 @@
 /* MARK: - Find Names footer on iPhone and iPad (ASG121) */
 "Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "Rulează pe acest iPhone. Nimic nu se trimite la Apple și nu se folosește la antrenarea unui model.";
 "Runs on this iPad. Nothing is sent to Apple or used to train a model." = "Rulează pe acest iPad. Nimic nu se trimite la Apple și nu se folosește la antrenarea unui model.";
+
+/* MARK: - Keywords (ASG121) */
+"Keywords" = "Cuvinte cheie";
+"Type one of these and this cutling comes first." = "Scrie unul dintre ele și acest cutling apare primul.";
+"Suggest by Keywords" = "Sugerează după cuvinte cheie";

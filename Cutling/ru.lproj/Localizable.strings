@@ -845,8 +845,6 @@
 "Card" = "Карточка";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "Предлагаемые поля";
-"Suggest for Words" = "Предлагать для слов";
-"Type one of these words and this cutling comes first." = "Введите одно из этих слов, и этот катлинг окажется первым.";
 "Add a word" = "Добавить слово";
 "Add Blank" = "добавление поля";
 "Hide Suggested Blanks" = "Скрыть предлагаемые поля";
@@ -947,3 +945,8 @@
 /* MARK: - Find Names footer on iPhone and iPad (ASG121) */
 "Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "Работает на этом iPhone. Ничего не отправляется в Apple и не используется для обучения модели.";
 "Runs on this iPad. Nothing is sent to Apple or used to train a model." = "Работает на этом iPad. Ничего не отправляется в Apple и не используется для обучения модели.";
+
+/* MARK: - Keywords (ASG121) */
+"Keywords" = "Ключевые слова";
+"Type one of these and this cutling comes first." = "Введите одно из них, и этот катлинг окажется первым.";
+"Suggest by Keywords" = "Предлагать по ключевым словам";

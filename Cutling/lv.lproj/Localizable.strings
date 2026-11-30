@@ -844,8 +844,6 @@
 "Card" = "Kartīte";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "Ieteiktie lauki";
-"Suggest for Words" = "Ieteikt vārdiem";
-"Type one of these words and this cutling comes first." = "Ierakstiet kādu no šiem vārdiem, un šis cutling tiks rādīts pirmais.";
 "Add a word" = "Pievienot vārdu";
 "Add Blank" = "lauka pievienošana";
 "Hide Suggested Blanks" = "Paslēpt ieteiktos laukus";
@@ -946,3 +944,8 @@
 /* MARK: - Find Names footer on iPhone and iPad (ASG121) */
 "Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "Darbojas šajā iPhone datorā. Nekas netiek sūtīts Apple vai izmantots modeļa apmācībai.";
 "Runs on this iPad. Nothing is sent to Apple or used to train a model." = "Darbojas šajā iPad datorā. Nekas netiek sūtīts Apple vai izmantots modeļa apmācībai.";
+
+/* MARK: - Keywords (ASG121) */
+"Keywords" = "Atslēgvārdi";
+"Type one of these and this cutling comes first." = "Ierakstiet kādu no tiem, un šis cutling tiks rādīts pirmais.";
+"Suggest by Keywords" = "Ieteikt pēc atslēgvārdiem";

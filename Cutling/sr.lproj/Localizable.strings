@@ -845,8 +845,6 @@
 "Card" = "Картица";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "Предложена поља";
-"Suggest for Words" = "Предложи за речи";
-"Type one of these words and this cutling comes first." = "Унесите једну од ових речи и овај катлинг ће се приказати први.";
 "Add a word" = "Додај реч";
 "Add Blank" = "додавање поља";
 "Hide Suggested Blanks" = "Сакриј предложена поља";
@@ -947,3 +945,8 @@
 /* MARK: - Find Names footer on iPhone and iPad (ASG121) */
 "Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "Ради на овом iPhone рачунару. Ништа се не шаље компанији Apple нити користи за обуку модела.";
 "Runs on this iPad. Nothing is sent to Apple or used to train a model." = "Ради на овом iPad рачунару. Ништа се не шаље компанији Apple нити користи за обуку модела.";
+
+/* MARK: - Keywords (ASG121) */
+"Keywords" = "Кључне речи";
+"Type one of these and this cutling comes first." = "Унесите једну од њих и овај катлинг ће се приказати први.";
+"Suggest by Keywords" = "Предложи према кључним речима";

@@ -844,8 +844,6 @@
 "Card" = "การ์ด";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "ช่องกรอกที่แนะนำ";
-"Suggest for Words" = "แนะนำสำหรับคำ";
-"Type one of these words and this cutling comes first." = "พิมพ์คำใดคำหนึ่งเหล่านี้ แล้วคัตลิงนี้จะขึ้นมาเป็นอันดับแรก";
 "Add a word" = "เพิ่มคำ";
 "Add Blank" = "เพิ่มช่องกรอก";
 "Hide Suggested Blanks" = "ซ่อนช่องกรอกที่แนะนำ";
@@ -946,3 +944,8 @@
 /* MARK: - Find Names footer on iPhone and iPad (ASG121) */
 "Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "ทำงานบน iPhone เครื่องนี้ ไม่มีสิ่งใดถูกส่งไปยัง Apple หรือใช้ฝึกโมเดล";
 "Runs on this iPad. Nothing is sent to Apple or used to train a model." = "ทำงานบน iPad เครื่องนี้ ไม่มีสิ่งใดถูกส่งไปยัง Apple หรือใช้ฝึกโมเดล";
+
+/* MARK: - Keywords (ASG121) */
+"Keywords" = "คำสำคัญ";
+"Type one of these and this cutling comes first." = "พิมพ์คำใดคำหนึ่งเหล่านี้ แล้วคัตลิงนี้จะขึ้นมาเป็นอันดับแรก";
+"Suggest by Keywords" = "แนะนำตามคำสำคัญ";

@@ -854,8 +854,6 @@
 "Card" = "Thẻ";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "Chỗ trống được gợi ý";
-"Suggest for Words" = "Gợi ý cho từ";
-"Type one of these words and this cutling comes first." = "Nhập một trong các từ này để cutling này hiện lên đầu tiên.";
 "Add a word" = "Thêm từ";
 "Add Blank" = "Thêm chỗ trống";
 "Hide Suggested Blanks" = "Ẩn chỗ trống được gợi ý";
@@ -956,3 +954,8 @@
 /* MARK: - Find Names footer on iPhone and iPad (ASG121) */
 "Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "Chạy ngay trên iPhone này. Không gửi gì cho Apple và không dùng để huấn luyện mô hình.";
 "Runs on this iPad. Nothing is sent to Apple or used to train a model." = "Chạy ngay trên iPad này. Không gửi gì cho Apple và không dùng để huấn luyện mô hình.";
+
+/* MARK: - Keywords (ASG121) */
+"Keywords" = "Từ khóa";
+"Type one of these and this cutling comes first." = "Nhập một trong số này để cutling này hiện lên đầu tiên.";
+"Suggest by Keywords" = "Gợi ý theo từ khóa";

@@ -844,8 +844,6 @@
 "Card" = "Kaart";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "Soovitatud väljad";
-"Suggest for Words" = "Soovita sõnadele";
-"Type one of these words and this cutling comes first." = "Kui kirjutad ühe neist sõnadest, kuvatakse see cutling esimesena.";
 "Add a word" = "Lisa sõna";
 "Add Blank" = "välja lisamine";
 "Hide Suggested Blanks" = "Peida soovitatud väljad";
@@ -946,3 +944,8 @@
 /* MARK: - Find Names footer on iPhone and iPad (ASG121) */
 "Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "Töötab selles iPhone’is. Apple’ile ei saadeta midagi ja mudelit sellega ei treenita.";
 "Runs on this iPad. Nothing is sent to Apple or used to train a model." = "Töötab selles iPadis. Apple’ile ei saadeta midagi ja mudelit sellega ei treenita.";
+
+/* MARK: - Keywords (ASG121) */
+"Keywords" = "Märksõnad";
+"Type one of these and this cutling comes first." = "Kui kirjutad ühe neist, kuvatakse see cutling esimesena.";
+"Suggest by Keywords" = "Soovita märksõnade järgi";

@@ -844,8 +844,6 @@
 "Card" = "Κάρτα";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "Προτεινόμενα πεδία";
-"Suggest for Words" = "Πρόταση για λέξεις";
-"Type one of these words and this cutling comes first." = "Πληκτρολογήστε μία από αυτές τις λέξεις και αυτό το cutling θα εμφανιστεί πρώτο.";
 "Add a word" = "Προσθήκη λέξης";
 "Add Blank" = "προσθήκη πεδίου";
 "Hide Suggested Blanks" = "Απόκρυψη προτεινόμενων πεδίων";
@@ -946,3 +944,8 @@
 /* MARK: - Find Names footer on iPhone and iPad (ASG121) */
 "Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "Εκτελείται σε αυτό το iPhone. Τίποτα δεν στέλνεται στην Apple ούτε χρησιμοποιείται για εκπαίδευση μοντέλου.";
 "Runs on this iPad. Nothing is sent to Apple or used to train a model." = "Εκτελείται σε αυτό το iPad. Τίποτα δεν στέλνεται στην Apple ούτε χρησιμοποιείται για εκπαίδευση μοντέλου.";
+
+/* MARK: - Keywords (ASG121) */
+"Keywords" = "Λέξεις-κλειδιά";
+"Type one of these and this cutling comes first." = "Πληκτρολογήστε ένα από αυτά και αυτό το cutling θα εμφανιστεί πρώτο.";
+"Suggest by Keywords" = "Πρόταση βάσει λέξεων-κλειδιών";

@@ -844,8 +844,6 @@
 "Card" = "Karta";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "Navrhované polia";
-"Suggest for Words" = "Navrhovať pre slová";
-"Type one of these words and this cutling comes first." = "Zadajte jedno z týchto slov a tento cutling sa zobrazí ako prvý.";
 "Add a word" = "Pridať slovo";
 "Add Blank" = "Pridanie poľa";
 "Hide Suggested Blanks" = "Skryť navrhované polia";
@@ -946,3 +944,8 @@
 /* MARK: - Find Names footer on iPhone and iPad (ASG121) */
 "Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "Beží v tomto iPhone. Nič sa neposiela Applu ani nepoužíva na trénovanie modelu.";
 "Runs on this iPad. Nothing is sent to Apple or used to train a model." = "Beží v tomto iPade. Nič sa neposiela Applu ani nepoužíva na trénovanie modelu.";
+
+/* MARK: - Keywords (ASG121) */
+"Keywords" = "Kľúčové slová";
+"Type one of these and this cutling comes first." = "Zadajte jedno z nich a tento cutling sa zobrazí ako prvý.";
+"Suggest by Keywords" = "Navrhovať podľa kľúčových slov";

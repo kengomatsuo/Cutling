@@ -509,7 +509,7 @@ struct TextDetailView: View {
         SettingsCard {
             if CutlingWords.enabled {
                 VStack(alignment: .leading, spacing: 0) {
-                    SettingsRow(title: "Suggest for Words", desc: Text("Type one of these words and this cutling comes first."))
+                    SettingsRow(title: "Keywords", desc: Text("Type one of these and this cutling comes first."))
                     WordChips(words: shownWords, compact: true, add: addWord, remove: removeWord)
                         .padding(.horizontal, 14).padding(.bottom, 9)
                 }
@@ -748,9 +748,9 @@ struct TextDetailView: View {
                     WordChips(words: shownWords, add: addWord, remove: removeWord)
                         .padding(.vertical, 4)
                 } header: {
-                    Text("Suggest for Words")
+                    Text("Keywords")
                 } footer: {
-                    Text("Type one of these words and this cutling comes first.")
+                    Text("Type one of these and this cutling comes first.")
                 }
             }
             InputTypePickerSection(selectedTriggers: undoHandler.binding($inputTypeTriggers, actionName: String(localized: "Change Input Types")), userSetInputType: $userSetInputType)

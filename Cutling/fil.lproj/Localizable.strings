@@ -852,8 +852,6 @@
 "Card" = "Card";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "Mga Iminumungkahing Patlang";
-"Suggest for Words" = "Imungkahi para sa Mga Salita";
-"Type one of these words and this cutling comes first." = "Mag-type ng isa sa mga salitang ito at mauuna ang cutling na ito.";
 "Add a word" = "Magdagdag ng salita";
 "Add Blank" = "Pagdagdag ng patlang";
 "Hide Suggested Blanks" = "Itago ang mga iminumungkahing patlang";
@@ -954,3 +952,8 @@
 /* MARK: - Find Names footer on iPhone and iPad (ASG121) */
 "Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "Tumatakbo sa iPhone na ito. Walang ipinapadala sa Apple o ginagamit sa pagsasanay ng model.";
 "Runs on this iPad. Nothing is sent to Apple or used to train a model." = "Tumatakbo sa iPad na ito. Walang ipinapadala sa Apple o ginagamit sa pagsasanay ng model.";
+
+/* MARK: - Keywords (ASG121) */
+"Keywords" = "Mga Keyword";
+"Type one of these and this cutling comes first." = "Mag-type ng isa sa mga ito at mauuna ang cutling na ito.";
+"Suggest by Keywords" = "Imungkahi ayon sa Mga Keyword";

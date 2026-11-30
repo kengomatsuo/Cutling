@@ -844,8 +844,6 @@
 "Card" = "Tarjeta";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "Campos sugeridos";
-"Suggest for Words" = "Sugerir para palabras";
-"Type one of these words and this cutling comes first." = "Escribe una de estas palabras y este cutling aparecerá primero.";
 "Add a word" = "Añadir una palabra";
 "Add Blank" = "Añadir campo";
 "Hide Suggested Blanks" = "Ocultar campos sugeridos";
@@ -946,3 +944,8 @@
 /* MARK: - Find Names footer on iPhone and iPad (ASG121) */
 "Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "Se ejecuta en este iPhone. No se envía nada a Apple ni se usa para entrenar un modelo.";
 "Runs on this iPad. Nothing is sent to Apple or used to train a model." = "Se ejecuta en este iPad. No se envía nada a Apple ni se usa para entrenar un modelo.";
+
+/* MARK: - Keywords (ASG121) */
+"Keywords" = "Palabras clave";
+"Type one of these and this cutling comes first." = "Escribe una de ellas y este cutling aparecerá primero.";
+"Suggest by Keywords" = "Sugerir por palabras clave";

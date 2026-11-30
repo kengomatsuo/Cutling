@@ -844,8 +844,6 @@
 "Card" = "Kaart";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "Voorgestelde invoervelden";
-"Suggest for Words" = "Voorstellen voor woorden";
-"Type one of these words and this cutling comes first." = "Typ een van deze woorden en deze cutling komt bovenaan.";
 "Add a word" = "Voeg een woord toe";
 "Add Blank" = "Invoerveld toevoegen";
 "Hide Suggested Blanks" = "Verberg voorgestelde invoervelden";
@@ -946,3 +944,8 @@
 /* MARK: - Find Names footer on iPhone and iPad (ASG121) */
 "Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "Draait op deze iPhone. Er wordt niets naar Apple gestuurd of gebruikt om een model te trainen.";
 "Runs on this iPad. Nothing is sent to Apple or used to train a model." = "Draait op deze iPad. Er wordt niets naar Apple gestuurd of gebruikt om een model te trainen.";
+
+/* MARK: - Keywords (ASG121) */
+"Keywords" = "Trefwoorden";
+"Type one of these and this cutling comes first." = "Typ er een van en deze cutling komt bovenaan.";
+"Suggest by Keywords" = "Voorstellen op basis van trefwoorden";

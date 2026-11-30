@@ -762,8 +762,6 @@
 "Copy Filled Cutling" = "Copy Filled Cutling";
 "Card" = "Card";
 "Suggested Blanks" = "Suggested Blanks";
-"Suggest for Words" = "Suggest for Words";
-"Type one of these words and this cutling comes first." = "Type one of these words and this cutling comes first.";
 "Add a word" = "Add a word";
 "Add Blank" = "Add Blank";
 "Hide Suggested Blanks" = "Hide Suggested Blanks";
@@ -863,3 +861,8 @@
 
 /* MARK: - Find Names footer on iPad (ASG121) */
 "Runs on this iPad. Nothing is sent to Apple or used to train a model." = "Runs on this iPad. Nothing is sent to Apple or used to train a model.";
+
+/* MARK: - Keywords (ASG121) */
+"Keywords" = "Keywords";
+"Type one of these and this cutling comes first." = "Type one of these and this cutling comes first.";
+"Suggest by Keywords" = "Suggest by Keywords";

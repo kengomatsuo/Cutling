@@ -844,8 +844,6 @@
 "Card" = "카드";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "제안된 입력란";
-"Suggest for Words" = "단어에 제안";
-"Type one of these words and this cutling comes first." = "이 단어 중 하나를 입력하면 이 컷링이 맨 앞에 표시됩니다.";
 "Add a word" = "단어 추가";
 "Add Blank" = "입력란 추가";
 "Hide Suggested Blanks" = "제안된 입력란 가리기";
@@ -946,3 +944,8 @@
 /* MARK: - Find Names footer on iPhone and iPad (ASG121) */
 "Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "이 iPhone에서 실행됩니다. Apple로 아무것도 전송되지 않으며 모델 학습에도 쓰이지 않습니다.";
 "Runs on this iPad. Nothing is sent to Apple or used to train a model." = "이 iPad에서 실행됩니다. Apple로 아무것도 전송되지 않으며 모델 학습에도 쓰이지 않습니다.";
+
+/* MARK: - Keywords (ASG121) */
+"Keywords" = "키워드";
+"Type one of these and this cutling comes first." = "이 중 하나를 입력하면 이 컷링이 맨 앞에 표시됩니다.";
+"Suggest by Keywords" = "키워드로 제안";

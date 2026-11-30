@@ -844,8 +844,6 @@
 "Card" = "بطاقة";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "حقول مقترحة";
-"Suggest for Words" = "اقتراح للكلمات";
-"Type one of these words and this cutling comes first." = "اكتب إحدى هذه الكلمات ليظهر هذا الكاتلينج أولًا.";
 "Add a word" = "إضافة كلمة";
 "Add Blank" = "إضافة حقل";
 "Hide Suggested Blanks" = "إخفاء الحقول المقترحة";
@@ -946,3 +944,8 @@
 /* MARK: - Find Names footer on iPhone and iPad (ASG121) */
 "Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "يعمل على جهاز iPhone هذا. لا يُرسل شيء إلى Apple ولا يُستخدم لتدريب أي نموذج.";
 "Runs on this iPad. Nothing is sent to Apple or used to train a model." = "يعمل على جهاز iPad هذا. لا يُرسل شيء إلى Apple ولا يُستخدم لتدريب أي نموذج.";
+
+/* MARK: - Keywords (ASG121) */
+"Keywords" = "الكلمات الرئيسية";
+"Type one of these and this cutling comes first." = "اكتب إحدى هذه الكلمات ليظهر هذا الكاتلينج أولًا.";
+"Suggest by Keywords" = "الاقتراح حسب الكلمات الرئيسية";

@@ -844,8 +844,6 @@
 "Card" = "Kártya";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "Javasolt mezők";
-"Suggest for Words" = "Javaslat szavakhoz";
-"Type one of these words and this cutling comes first." = "Ha beírod valamelyik szót, ez a cutling jelenik meg elsőként.";
 "Add a word" = "Szó hozzáadása";
 "Add Blank" = "mező hozzáadása";
 "Hide Suggested Blanks" = "Javasolt mezők elrejtése";
@@ -946,3 +944,8 @@
 /* MARK: - Find Names footer on iPhone and iPad (ASG121) */
 "Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "Ezen az iPhone-on fut. Semmit nem küld az Apple-nek, és nem használja modell tanítására.";
 "Runs on this iPad. Nothing is sent to Apple or used to train a model." = "Ezen az iPaden fut. Semmit nem küld az Apple-nek, és nem használja modell tanítására.";
+
+/* MARK: - Keywords (ASG121) */
+"Keywords" = "Kulcsszavak";
+"Type one of these and this cutling comes first." = "Ha beírod valamelyiket, ez a cutling jelenik meg elsőként.";
+"Suggest by Keywords" = "Javaslat kulcsszavak alapján";

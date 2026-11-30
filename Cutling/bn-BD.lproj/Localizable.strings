@@ -843,8 +843,6 @@
 "Card" = "কার্ড";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "প্রস্তাবিত শূন্যস্থান";
-"Suggest for Words" = "শব্দের জন্য পরামর্শ";
-"Type one of these words and this cutling comes first." = "এই শব্দগুলোর যেকোনো একটি টাইপ করলে এই কাটলিং সবার আগে আসবে।";
 "Add a word" = "শব্দ যোগ করুন";
 "Add Blank" = "শূন্যস্থান যোগ";
 "Hide Suggested Blanks" = "প্রস্তাবিত শূন্যস্থান লুকান";
@@ -945,3 +943,8 @@
 /* MARK: - Find Names footer on iPhone and iPad (ASG121) */
 "Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "এই iPhone-এই চলে। Apple-কে কিছু পাঠানো হয় না, কোনো মডেল শেখানোর কাজেও লাগে না।";
 "Runs on this iPad. Nothing is sent to Apple or used to train a model." = "এই iPad-এই চলে। Apple-কে কিছু পাঠানো হয় না, কোনো মডেল শেখানোর কাজেও লাগে না।";
+
+/* MARK: - Keywords (ASG121) */
+"Keywords" = "কীওয়ার্ড";
+"Type one of these and this cutling comes first." = "এগুলোর যেকোনো একটি টাইপ করলে এই কাটলিং সবার আগে আসবে।";
+"Suggest by Keywords" = "কীওয়ার্ড অনুযায়ী পরামর্শ";

@@ -845,8 +845,6 @@
 "Card" = "Carte";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "Champs suggérés";
-"Suggest for Words" = "Suggérer pour les mots";
-"Type one of these words and this cutling comes first." = "Saisissez l’un de ces mots et ce cutling apparaît en premier.";
 "Add a word" = "Ajouter un mot";
 "Add Blank" = "Ajouter un champ";
 "Hide Suggested Blanks" = "Masquer les champs suggérés";
@@ -947,3 +945,8 @@
 /* MARK: - Find Names footer on iPhone and iPad (ASG121) */
 "Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "Fonctionne sur cet iPhone. Rien n’est envoyé à Apple ni utilisé pour entraîner un modèle.";
 "Runs on this iPad. Nothing is sent to Apple or used to train a model." = "Fonctionne sur cet iPad. Rien n’est envoyé à Apple ni utilisé pour entraîner un modèle.";
+
+/* MARK: - Keywords (ASG121) */
+"Keywords" = "Mots-clés";
+"Type one of these and this cutling comes first." = "Saisissez l’un d’eux et ce cutling apparaît en premier.";
+"Suggest by Keywords" = "Suggérer selon les mots-clés";

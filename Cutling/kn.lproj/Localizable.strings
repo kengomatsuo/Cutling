@@ -844,8 +844,6 @@
 "Card" = "ಕಾರ್ಡ್";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "ಸೂಚಿಸಿದ ಖಾಲಿ ಜಾಗಗಳು";
-"Suggest for Words" = "ಪದಗಳಿಗೆ ಸಲಹೆ";
-"Type one of these words and this cutling comes first." = "ಇವುಗಳಲ್ಲಿ ಒಂದು ಪದವನ್ನು ಟೈಪ್ ಮಾಡಿದರೆ ಈ ಕಟ್ಲಿಂಗ್ ಮೊದಲು ಬರುತ್ತದೆ.";
 "Add a word" = "ಪದವನ್ನು ಸೇರಿಸಿ";
 "Add Blank" = "ಖಾಲಿ ಜಾಗ ಸೇರ್ಪಡೆ";
 "Hide Suggested Blanks" = "ಸೂಚಿಸಿದ ಖಾಲಿ ಜಾಗಗಳನ್ನು ಮರೆಮಾಡಿ";
@@ -946,3 +944,8 @@
 /* MARK: - Find Names footer on iPhone and iPad (ASG121) */
 "Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "ಈ iPhone ನಲ್ಲೇ ನಡೆಯುತ್ತದೆ. Apple ಗೆ ಏನನ್ನೂ ಕಳುಹಿಸುವುದಿಲ್ಲ, ಯಾವುದೇ ಮಾಡೆಲ್‌ಗೆ ತರಬೇತಿ ನೀಡಲೂ ಬಳಸುವುದಿಲ್ಲ.";
 "Runs on this iPad. Nothing is sent to Apple or used to train a model." = "ಈ iPad ನಲ್ಲೇ ನಡೆಯುತ್ತದೆ. Apple ಗೆ ಏನನ್ನೂ ಕಳುಹಿಸುವುದಿಲ್ಲ, ಯಾವುದೇ ಮಾಡೆಲ್‌ಗೆ ತರಬೇತಿ ನೀಡಲೂ ಬಳಸುವುದಿಲ್ಲ.";
+
+/* MARK: - Keywords (ASG121) */
+"Keywords" = "ಕೀವರ್ಡ್‌ಗಳು";
+"Type one of these and this cutling comes first." = "ಇವುಗಳಲ್ಲಿ ಒಂದನ್ನು ಟೈಪ್ ಮಾಡಿದರೆ ಈ ಕಟ್ಲಿಂಗ್ ಮೊದಲು ಬರುತ್ತದೆ.";
+"Suggest by Keywords" = "ಕೀವರ್ಡ್‌ಗಳ ಮೂಲಕ ಸಲಹೆ";

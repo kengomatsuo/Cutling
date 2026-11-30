@@ -849,8 +849,6 @@
 "Card" = "Kort";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "Foreslåtte felt";
-"Suggest for Words" = "Foreslå for ord";
-"Type one of these words and this cutling comes first." = "Skriv ett av disse ordene, så vises denne cutlingen først.";
 "Add a word" = "Legg til et ord";
 "Add Blank" = "Legg til felt";
 "Hide Suggested Blanks" = "Skjul foreslåtte felt";
@@ -951,3 +949,8 @@
 /* MARK: - Find Names footer on iPhone and iPad (ASG121) */
 "Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "Kjører på denne iPhonen. Ingenting sendes til Apple eller brukes til å trene en modell.";
 "Runs on this iPad. Nothing is sent to Apple or used to train a model." = "Kjører på denne iPaden. Ingenting sendes til Apple eller brukes til å trene en modell.";
+
+/* MARK: - Keywords (ASG121) */
+"Keywords" = "Nøkkelord";
+"Type one of these and this cutling comes first." = "Skriv ett av dem, så vises denne cutlingen først.";
+"Suggest by Keywords" = "Foreslå etter nøkkelord";

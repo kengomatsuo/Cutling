@@ -844,8 +844,6 @@
 "Card" = "卡片";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
 "Suggested Blanks" = "建議的填寫欄位";
-"Suggest for Words" = "為詞語建議";
-"Type one of these words and this cutling comes first." = "輸入其中任一詞語，此剪切片段就會排在最前面。";
 "Add a word" = "加入詞語";
 "Add Blank" = "加入填寫欄位";
 "Hide Suggested Blanks" = "隱藏建議的填寫欄位";
@@ -946,3 +944,8 @@
 /* MARK: - Find Names footer on iPhone and iPad (ASG121) */
 "Runs on this iPhone. Nothing is sent to Apple or used to train a model." = "在這部 iPhone 上執行。不會向 Apple 傳送任何內容，也不會用來訓練模型。";
 "Runs on this iPad. Nothing is sent to Apple or used to train a model." = "在這部 iPad 上執行。不會向 Apple 傳送任何內容，也不會用來訓練模型。";
+
+/* MARK: - Keywords (ASG121) */
+"Keywords" = "關鍵字";
+"Type one of these and this cutling comes first." = "輸入其中任意一個，此剪切片段就會排在最前面。";
+"Suggest by Keywords" = "依關鍵字建議";

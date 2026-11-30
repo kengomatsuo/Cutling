@@ -495,7 +495,7 @@ private struct ClipboardSettingsPane: View {
             #endif
 
             SettingsCard {
-                SettingsRow(title: "Suggest for Words", desc: Text("A cutling comes first when you type words it is about. The words stay on this device.")) {
+                SettingsRow(title: "Suggest by Keywords", desc: Text("A cutling comes first when you type words it is about. The words stay on this device.")) {
                     Toggle("", isOn: $suggestByWords).labelsHidden().toggleStyle(.switch)
                 }
             }

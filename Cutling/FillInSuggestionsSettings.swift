@@ -19,6 +19,10 @@ struct FillInSuggestionsSettings: View {
     @AppStorage(FillInNameModel.enabledKey, store: FillInNameModel.defaults) private var findNames = true
     @AppStorage(CutlingWords.enabledKey, store: group) private var suggestByWords = true
     @State private var offerShared = FillInShared.enabled
+    #if DEBUG
+    @AppStorage(FillIns.offKey, store: group) private var fillInsOff = false
+    @AppStorage(PurchaseManager.debugFreeLimitKey) private var freeLimitReached = false
+    #endif
 
     var body: some View {
         Form {
@@ -45,7 +49,7 @@ struct FillInSuggestionsSettings: View {
                 .accessibilityIdentifier("screenFillRow")
             }
             Section {
-                Toggle("Suggest for Words", isOn: $suggestByWords)
+                Toggle("Suggest by Keywords", isOn: $suggestByWords)
             } footer: {
                 Text("A cutling comes first when you type words it is about. The words stay on this device.")
             }
@@ -58,6 +62,18 @@ struct FillInSuggestionsSettings: View {
                         : Text("Runs on this iPhone. Nothing is sent to Apple or used to train a model.")
                 }
             }
+            #if DEBUG
+            // Lets the keyboard journey (UI tests) reach these two states in the running app instead of by a relaunch.
+            Section {
+                Toggle(isOn: $fillInsOff) { Text(verbatim: "Fill-ins off") }
+                    .accessibilityIdentifier("debugFillInsOff")
+                Toggle(isOn: $freeLimitReached) { Text(verbatim: "Free limit reached") }
+                    .accessibilityIdentifier("debugFreeLimit")
+                    .onChange(of: freeLimitReached) { _, _ in Task { await PurchaseManager.shared.refresh() } }
+            } header: {
+                Text(verbatim: "Testing")
+            }
+            #endif
         }
         .navigationTitle("Fill-In Suggestions")
         .navigationBarTitleDisplayMode(.inline)
