@@ -220,15 +220,17 @@ extension XCTestCase {
     }
 
     /// Cutling's keys are buttons, not keys, so zero keys with Cutling's root in the tree means Cutling is up;
-    /// given a cutling's name, its key must show too. Keys also read zero mid-switch, so it must hold for two seconds.
+    /// given a cutling's name, its key must show too. Keys also read zero mid-switch, so it must still hold a second later.
+    /// Each look takes a whole-tree snapshot (about 0.75 s on a simulator), so the key count is read only once Cutling
+    /// shows, and two looks a second apart settle it: four took about a third of every keyboard test's time.
     @MainActor
     func cutlingKeyboardIsUp(in app: XCUIApplication, showing name: String? = nil) -> Bool {
         var steady = 0
-        for _ in 0..<10 {
+        for _ in 0..<6 {
             let shown = name.map { cutlingKeyFrame($0, in: app) != nil } ?? (cutlingKeys(in: app) != nil)
-            steady = app.keys.count == 0 && shown ? steady + 1 : 0
-            if steady >= 4 { return true }
-            usleep(500_000)
+            steady = shown && app.keys.count == 0 ? steady + 1 : 0
+            if steady >= 2 { return true }
+            usleep(steady > 0 ? 1_000_000 : 500_000)
         }
         return false
     }
