@@ -26,7 +26,9 @@ extension CutlingStore {
     /// True when `-PROMO_SEED` was given and its cutlings replaced the store's.
     @discardableResult
     func seedFromPromoArgument() -> Bool {
-        guard let json = UserDefaults.standard.string(forKey: "PROMO_SEED"), let data = json.data(using: .utf8),
+        // Read from the raw arguments: UserDefaults parses a "[...]" argument as a property-list array, not the JSON string.
+        let args = ProcessInfo.processInfo.arguments
+        guard let at = args.firstIndex(of: "-PROMO_SEED"), at + 1 < args.count, let data = args[at + 1].data(using: .utf8),
               let entries = try? JSONDecoder().decode([PromoSeedEntry].self, from: data) else { return false }
         for filename in cutlings.compactMap(\.imageFilename) { deleteImageFile(named: filename) }
         cutlings = entries.enumerated().map { index, entry in

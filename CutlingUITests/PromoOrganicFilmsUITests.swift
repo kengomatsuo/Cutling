@@ -232,10 +232,15 @@ final class PromoOrganicFilmsUITests: XCTestCase {
         let f = text.frame
         press("hold message", CGRect(x: f.minX + 60, y: f.minY + 120, width: 20, height: 20), in: safari, hold: 1.0)
         sleep(1)
-        let menu = { (labels: [String]) in self.safari.descendants(matching: .any).matching(NSPredicate(format: "label IN %@ AND (elementType == %d OR elementType == %d)",
-            labels, XCUIElement.ElementType.button.rawValue, XCUIElement.ElementType.menuItem.rawValue)).firstMatch }
+        let menu = { (labels: [String]) in self.safari.descendants(matching: .any).matching(NSPredicate(format: "label IN %@", labels)).firstMatch }
         let selectAll = menu(["Select All", "Pilih Semua", "すべてを選択"])
-        XCTAssertTrue(selectAll.waitForExistence(timeout: 5), "No Select All")
+        // A long press selects a word; on iOS 27 the edit menu can wait for a tap on the selection.
+        if !selectAll.waitForExistence(timeout: 3) {
+            press("tap selection", CGRect(x: f.minX + 60, y: f.minY + 120, width: 20, height: 20), in: safari)
+            sleep(1)
+        }
+        if !selectAll.waitForExistence(timeout: 3) { shot("no-select-all"); print(safari.debugDescription) }
+        XCTAssertTrue(selectAll.exists, "No Select All")
         press("select all", selectAll, in: safari)
         sleep(1)
         let copy = menu(["Copy", "Salin", "コピー"])
