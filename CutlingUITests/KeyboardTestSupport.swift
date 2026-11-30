@@ -11,11 +11,23 @@
 
 import XCTest
 
+/// What this test process already set up in Settings. Adding the keyboard walks Settings (about 55 s), and every keyboard
+/// test asked for it again; once it is added with Full Access it stays so for the rest of the run, until a test turns Full
+/// Access off through `setFullAccess`.
+@MainActor
+enum KeyboardSetup {
+    static var addedWithFullAccess = false
+}
+
 extension XCTestCase {
 
     /// Adds the Cutling keyboard with Full Access through Settings when it isn't there yet.
     @MainActor
     func addCutlingKeyboardInSettings() {
+        // scripts/ui-test.sh adds the keyboard and grants Full Access and paste in the simulator's own records before the
+        // run (TEST_RUNNER_CUTLING_KEYBOARD_READY), so no test needs to walk Settings for it.
+        if ProcessInfo.processInfo.environment["CUTLING_KEYBOARD_READY"] == "1" { KeyboardSetup.addedWithFullAccess = true }
+        if KeyboardSetup.addedWithFullAccess { return }
         let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
         settings.launch()
         for label in ["General", "Keyboard", "Keyboards"] {
@@ -43,6 +55,7 @@ extension XCTestCase {
             if allow.waitForExistence(timeout: 3) { allow.tap() }
         }
         settings.terminate()
+        KeyboardSetup.addedWithFullAccess = true
     }
 
     /// A sheet's own close button in its top bar: the xmark on iOS 26 and later, Done before.
@@ -174,8 +187,8 @@ extension XCTestCase {
     /// the globe), not on the keys or the root itself. iOS 27 reports the keyboard's elements in its own coordinates (the
     /// root reads 0,0), so a tap at a key's frame lands on the app above; the host of the root's size gives the offset.
     @MainActor
-    func cutlingKeys(in app: XCUIApplication) -> [(label: String, frame: CGRect)]? {
-        guard let tree = try? app.snapshot() else { return nil }
+    func cutlingKeys(in app: XCUIApplication, tree given: XCUIElementSnapshot? = nil) -> [(label: String, frame: CGRect)]? {
+        guard let tree = given ?? (try? app.snapshot()) else { return nil }
         func find(_ node: XCUIElementSnapshot, _ ancestors: [XCUIElementSnapshot]) -> [(label: String, frame: CGRect)]? {
             if node.identifier == "CutlingKeyboardView" {
                 // Up from the first marked element: the keyboard's root reads 0,0, and the first element above it
@@ -235,9 +248,15 @@ extension XCTestCase {
     @MainActor
     func cutlingKeyboardIsUp(in app: XCUIApplication, showing name: String? = nil) -> Bool {
         var steady = 0
+        // One snapshot per look answers both questions; `app.keys.count` was a second whole-tree query each time.
+        func systemKeys(_ node: XCUIElementSnapshot) -> Int {
+            (node.elementType == .key ? 1 : 0) + node.children.reduce(0) { $0 + systemKeys($1) }
+        }
         for _ in 0..<6 {
-            let shown = name.map { cutlingKeyFrame($0, in: app) != nil } ?? (cutlingKeys(in: app) != nil)
-            steady = shown && app.keys.count == 0 ? steady + 1 : 0
+            let tree = try? app.snapshot()
+            let keys = tree.flatMap { cutlingKeys(in: app, tree: $0) }
+            let shown = name.map { n in keys?.contains { $0.label == n || $0.label.hasPrefix(n + ",") || $0.label.hasPrefix(n + "、") || $0.label.hasSuffix(", " + n) } ?? false } ?? (keys != nil)
+            steady = shown && tree.map(systemKeys) == 0 ? steady + 1 : 0
             if steady >= 2 { return true }
             usleep(steady > 0 ? 1_000_000 : 500_000)
         }
@@ -322,7 +341,9 @@ extension XCTestCase {
             sleep(1)
         }
         XCTAssertEqual(access.value as? String, on ? "1" : "0", "Full Access is not \(on ? "on" : "off")")
+        let fullAccessOn = access.value as? String == "1"
         settings.terminate()
+        KeyboardSetup.addedWithFullAccess = on && fullAccessOn
     }
 
     /// Every labelled element in the Cutling keyboard's process that has `label`, with its frame on screen. iOS 27 reports a

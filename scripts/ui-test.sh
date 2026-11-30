@@ -48,6 +48,20 @@ keyboards="$(xcrun simctl spawn "$DEVICE_QUEUE_UDID" defaults read -g AppleKeybo
 if [ "$keyboards" != "$want_keyboard$extra$kb" ]; then
   xcrun simctl spawn "$DEVICE_QUEUE_UDID" defaults write -g AppleKeyboards -array "$want_keyboard" ${extra:+"$extra"} ${kb:+"$kb"}
 fi
+# Full Access and paste, granted in the simulator's privacy records as Settings and the paste alert would grant them
+# (kTCCServiceKeyboardNetwork 2 is Allow Full Access, kTCCServicePasteboard 2 is Allow Paste), so no keyboard test walks
+# Settings for them: that walk took about 55 s a test. A setup test (CUTLING_KEYBOARD=off) meets neither.
+tcc="$HOME/Library/Developer/CoreSimulator/Devices/$DEVICE_QUEUE_UDID/data/Library/TCC/TCC.db"
+ready=0
+if [ -n "$kb" ] && [ -f "$tcc" ]; then
+  sqlite3 "$tcc" "insert or replace into access (service, client, client_type, auth_value, auth_reason, auth_version, flags)
+    values ('kTCCServiceKeyboardNetwork', 'com.matsuokengo.Cutling', 0, 2, 4, 1, 0),
+           ('kTCCServiceKeyboardNetwork', 'com.matsuokengo.Cutling.CutlingKeyboard', 0, 2, 4, 1, 0),
+           ('kTCCServicePasteboard', 'com.matsuokengo.Cutling', 0, 2, 4, 1, 0);" && ready=1
+  # tccd keeps its answers in memory; it starts again on the next request and reads the records.
+  xcrun simctl spawn "$DEVICE_QUEUE_UDID" launchctl stop com.apple.tccd 2>/dev/null
+fi
+export TEST_RUNNER_CUTLING_KEYBOARD_READY=$ready
 # Safari opens its test pages in a fresh tab stack: tabs left by film jobs (one a can't-open-page tab) kept pages from loading.
 xcrun simctl terminate "$DEVICE_QUEUE_UDID" com.apple.mobilesafari >/dev/null 2>&1
 # The tabs live in the simulator's own Library/Safari, not in Safari's app container.
