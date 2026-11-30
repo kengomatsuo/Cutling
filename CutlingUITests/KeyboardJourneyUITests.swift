@@ -40,8 +40,24 @@ final class Screen {
     }
 
     /// The keyboard on screen: the host of Cutling's root, whose own frame is on screen (the keys under it are in keyboard coordinates).
+    /// For a failure message: each marked root's chain of ancestor frames (the host is picked from it), and where the Reply key came out.
+    func hostChains() -> [String] {
+        var chains: [String] = []
+        func find(_ node: XCUIElementSnapshot, _ ancestors: [XCUIElementSnapshot]) {
+            if node.identifier == "CutlingKeyboardView" {
+                chains.append((ancestors + [node]).suffix(7).map { "\($0.elementType.rawValue)@\(Int($0.frame.minX)),\(Int($0.frame.minY)),\(Int($0.frame.width))x\(Int($0.frame.height))" }.joined(separator: " > "))
+                return
+            }
+            for child in node.children { find(child, ancestors + [node]) }
+        }
+        find(tree, [])
+        return chains
+    }
+
     lazy var keyboardFrame: CGRect? = {
-        func find(_ node: XCUIElementSnapshot, _ ancestors: [XCUIElementSnapshot]) -> CGRect? {
+        // Every marked root, preferring the one whose host is on the screen (a keyboard slid below it can stay in the tree).
+        var frames: [CGRect] = []
+        func find(_ node: XCUIElementSnapshot, _ ancestors: [XCUIElementSnapshot]) {
             if node.identifier == "CutlingKeyboardView" {
                 var rootSize: CGSize?
                 var host: XCUIElementSnapshot?
@@ -51,12 +67,13 @@ final class Screen {
                     if ancestor.frame.size == known { host = ancestor }
                     break
                 }
-                return (host ?? ancestors.last ?? node).frame
+                frames.append((host ?? ancestors.last ?? node).frame)
+                return
             }
-            for child in node.children { if let found = find(child, ancestors + [node]) { return found } }
-            return nil
+            for child in node.children { find(child, ancestors + [node]) }
         }
-        return find(tree, [])
+        find(tree, [])
+        return frames.first { $0.minY < size.height } ?? frames.first
     }()
     /// Where the grid's first row starts at rest, once known (the host frame above is not a reliable top on a phone).
     var gridTop: CGFloat?
@@ -114,7 +131,8 @@ final class Screen {
     /// keyboard's own coordinates (its root reads 0,0); the first ancestor above that root with the root's size and a real
     /// origin is its host on screen, which gives the offset (as `cutlingKeys(in:)` does).
     func keyboardElement(_ label: String, inKeyboardProcess: Bool = false) -> CGRect? {
-        func find(_ node: XCUIElementSnapshot, _ ancestors: [XCUIElementSnapshot]) -> CGRect? {
+        var found: [CGRect] = []
+        func find(_ node: XCUIElementSnapshot, _ ancestors: [XCUIElementSnapshot]) {
             if node.label == label, node.frame.width > 0 {
                 var rootSize: CGSize?
                 var offset = CGPoint.zero
@@ -124,12 +142,13 @@ final class Screen {
                     if ancestor.frame.size == known { offset = ancestor.frame.origin }
                     break
                 }
-                if !inKeyboardProcess || rootSize != nil { return node.frame.offsetBy(dx: offset.x, dy: offset.y) }
+                if !inKeyboardProcess || rootSize != nil { found.append(node.frame.offsetBy(dx: offset.x, dy: offset.y)) }
             }
-            for child in node.children { if let found = find(child, ancestors + [node]) { return found } }
-            return nil
+            for child in node.children { find(child, ancestors + [node]) }
         }
-        return find(tree, [])
+        find(tree, [])
+        // The one on the screen: a keyboard slid below it can stay in the tree with the same labels.
+        return found.first { $0.minY < size.height } ?? found.first
     }
 }
 
@@ -204,6 +223,7 @@ final class KeyboardJourneyUITests: XCTestCase {
         let last = read(host)
         let controls = last.nodes.filter { [.button, .menuItem, .switch, .alert, .sheet].contains($0.elementType) }.prefix(40).map { "\($0.elementType.rawValue):\($0.identifier)|\($0.label)" }
         shot("fail")
+        print("JOURNEY host chains: \(last.hostChains()) screen \(last.size)")
         XCTFail("Not reached in \(Int(timeout)) s: \(what) (last tap: \(lastTap); keys: \(last.keyLabels), field: \(fieldText(last) ?? "none"), controls: \(controls))", file: file, line: line)
         return last
     }

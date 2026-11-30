@@ -189,9 +189,12 @@ extension XCTestCase {
     @MainActor
     func cutlingKeys(in app: XCUIApplication, tree given: XCUIElementSnapshot? = nil) -> [(label: String, frame: CGRect)]? {
         guard let tree = given ?? (try? app.snapshot()) else { return nil }
-        func find(_ node: XCUIElementSnapshot, _ ancestors: [XCUIElementSnapshot]) -> [(label: String, frame: CGRect)]? {
+        // Every marked root in the tree, each with the host frame that places it: a keyboard iOS has slid below the screen (or shows
+        // twice during a switch) leaves a root whose host is off screen, and keys placed from it land off the screen.
+        var candidates: [(keys: [(label: String, frame: CGRect)], hostOnScreen: Bool)] = []
+        func find(_ node: XCUIElementSnapshot, _ ancestors: [XCUIElementSnapshot]) {
             if node.identifier == "CutlingKeyboardView" {
-                // Up from the first marked element: the keyboard's root reads 0,0, and the first element above it
+                // Up from the marked element: the keyboard's root reads 0,0, and the first element above it
                 // of the same size with a real origin is its host on screen. Without such a pair the frames are
                 // already on screen.
                 var rootSize: CGSize?
@@ -211,14 +214,13 @@ extension XCTestCase {
                 }
                 // The host's own frame is on screen; only what sits under it is in keyboard coordinates.
                 scope.children.forEach(collect)
-                return keys
+                candidates.append((keys, host.map { $0.frame.minY < tree.frame.height } ?? true))
+                return
             }
-            for child in node.children {
-                if let found = find(child, ancestors + [node]) { return found }
-            }
-            return nil
+            for child in node.children { find(child, ancestors + [node]) }
         }
-        return find(tree, [])
+        find(tree, [])
+        return (candidates.first { $0.hostOnScreen } ?? candidates.first)?.keys
     }
 
     /// A cutling's key on screen, by the cutling's name. Its label is the name, then the text after a comma (「、」 in Japanese);
