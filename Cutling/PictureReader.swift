@@ -416,7 +416,13 @@ nonisolated enum PictureReader {
         // them the picture is still read: a screenshot is then known by its status-bar clock, a card is not detected.
         let handler = VNImageRequestHandler(cgImage: image, options: [:])
         for request in (classifies ? [classify, codes, text, edges, regions] : [codes, text, regions]) as [VNRequest] {
-            do { try handler.perform([request]) } catch { continue }
+            do { try handler.perform([request]) } catch {
+                // The newest barcode revision is a model the iOS Simulator cannot create a context for; the first revision reads the same codes.
+                if request === codes, let first = VNDetectBarcodesRequest.supportedRevisions.min() {
+                    codes.revision = first
+                    try? handler.perform([codes])
+                }
+            }
         }
 
         for observation in classify.results ?? [] where observation.confidence >= 0.05 {
