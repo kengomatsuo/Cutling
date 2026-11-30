@@ -307,11 +307,15 @@ final class KeyboardJourneyUITests: XCTestCase {
     @discardableResult
     private func tapKeyboardLabel(_ label: String, host: XCUIApplication? = nil, file: StaticString = #filePath, line: UInt = #line) -> Screen {
         var screen = until("\(label) on the keyboard", host: host, file: file, line: line) { $0.keyboardElement(label) != nil }
-        // A menu springs open: the line is tapped where it has come to rest, once two reads agree on its place.
-        for _ in 0..<8 {
-            let again = read(host)
-            if again.keyboardElement(label) == screen.keyboardElement(label) { break }
-            screen = again
+        // A menu springs open and takes no touch until it has settled (a tap on a line 0.6 s after the Add tap left the menu open in
+        // one run of three, with the line's place unchanged for two reads): the line is tapped once its place has held for 0.5 s.
+        var place = screen.keyboardElement(label)
+        var heldSince = Date()
+        let giveUp = Date().addingTimeInterval(4)
+        while Date().timeIntervalSince(heldSince) < 0.5, Date() < giveUp {
+            screen = read(host)
+            let now = screen.keyboardElement(label)
+            if now != place { place = now; heldSince = Date() }
         }
         if let f = screen.keyboardElement(label) {
             let raw = screen.nodes.first { $0.label == label && $0.frame.width > 0 }?.frame
@@ -319,7 +323,8 @@ final class KeyboardJourneyUITests: XCTestCase {
             let rawAdd = screen.nodes.first { $0.label == "Add" && $0.identifier == "CutlingKeyboardView" }?.frame
             lastTap = "\(label) corrected \(f) raw \(String(describing: raw)) Add corrected \(String(describing: add)) Add raw \(String(describing: rawAdd))"
             print("TAPLABEL \(lastTap)")
-            tap(at: f, host: host)
+            // A menu line takes a press that lasts a moment: a quick tap on it left the menu open in some runs.
+            screenPoint(f.midX, f.midY, in: host ?? app).press(forDuration: 0.15)
         }
         return screen
     }
@@ -368,6 +373,11 @@ final class KeyboardJourneyUITests: XCTestCase {
         let last = read(host)
         print("JOURNEY no Cutling keyboard: keys=\(String(describing: last.keys?.count)) systemKeys=\(last.systemKeys) globe=\(String(describing: globe(last))) keyboard=\(String(describing: last.keyboardFrame))")
         shot("fail-no-cutling-keyboard")
+        // Where the keyboard's elements went: the lower half of this app's tree, and the same in SpringBoard's.
+        for (name, tree) in [("app", last), ("springboard", read(XCUIApplication(bundleIdentifier: "com.apple.springboard")))] {
+            let low = tree.nodes.filter { $0.frame.midY > tree.size.height / 2 }
+            print("JOURNEY tree \(name): \(tree.nodes.count) nodes, \(low.count) in the lower half: \(low.prefix(30).map { "\($0.elementType.rawValue):\($0.identifier)|\($0.label)|\(Int($0.frame.minX)),\(Int($0.frame.minY)),\(Int($0.frame.width))x\(Int($0.frame.height))" })")
+        }
         XCTFail("Cutling keyboard did not come up")
     }
 
@@ -429,8 +439,19 @@ final class KeyboardJourneyUITests: XCTestCase {
             if !screen.has(id: "keyboardSetupGuide"), let toolbar = screen.frame(id: "keyboardToolbarButton") { tap(at: toolbar) }
             // The Keyboard sheet's list builds its rows as they scroll into view: scrolled until the guide's row is there.
             screen = read()
-            for _ in 0..<8 where !screen.has(id: "keyboardSetupGuide") {
-                app.swipeUp()
+            // The sheet can come back scrolled (after Open Cutling), and its list builds its rows as they scroll into view: the row is
+            // tapped once it is clear of the sheet's top bar. The drags start on a row of the sheet (on an iPad it is a card, and a swipe
+            // from the screen's middle can miss it); the first three go toward the top, the rest down through the list.
+            func barBottom(_ s: Screen) -> CGFloat {
+                s.nodes.filter { $0.elementType == .navigationBar && $0.frame.width > 0 }.map(\.frame.maxY).max() ?? s.size.height * 0.15
+            }
+            for attempt in 0..<8 where (screen.frame(id: "keyboardSetupGuide")?.minY ?? 0) < barBottom(screen) {
+                let guide = screen.frame(id: "keyboardSetupGuide")
+                print("JOURNEY guide row search \(attempt): row \(String(describing: guide)) bar \(barBottom(screen)) texts \(screen.nodes.filter { $0.elementType == .staticText && $0.frame.width > 0 }.prefix(8).map { "\($0.label)@\(Int($0.frame.minY))" })")
+                // Slow drags below the bar, so the sheet itself does not follow the finger; down to bring the top in, up for what is below.
+                let x = guide?.midX ?? screen.size.width / 2, from = barBottom(screen) + 150
+                let toward = guide != nil || attempt < 3 ? CGFloat(150) : CGFloat(-150)
+                screenPoint(x, from, in: app).press(forDuration: 0.05, thenDragTo: screenPoint(x, from + toward, in: app), withVelocity: .slow, thenHoldForDuration: 0.2)
                 screen = read()
             }
             if let row = screen.frame(id: "keyboardSetupGuide") { tap(at: row) }
@@ -527,15 +548,17 @@ final class KeyboardJourneyUITests: XCTestCase {
             // An iPad's shortcut bar has a Copy of its own, in the app's tree; the key's menu line is the one in the keyboard's process.
             func copyLine(_ s: Screen) -> CGRect? { s.keyboardElement("Copy", inKeyboardProcess: true) }
             var menu = until("Copy on the long press") { copyLine($0) != nil }
-            // The menu springs open: Copy is tapped where it has come to rest, once two reads agree on its place.
-            for _ in 0..<8 {
+            // The menu springs open and takes no touch until it has settled: Copy is tapped once its place has held for 0.5 s.
+            var heldSince = Date()
+            let giveUp = Date().addingTimeInterval(4)
+            while Date().timeIntervalSince(heldSince) < 0.5, Date() < giveUp {
                 let again = read()
-                if copyLine(again) == copyLine(menu) { break }
+                if copyLine(again) != copyLine(menu) { heldSince = Date() }
                 menu = again
             }
             if let copy = copyLine(menu) {
                 lastTap = "Copy menu line at \(copy), keyboard-process Copy nodes \(menu.nodes.filter { $0.label == "Copy" }.map { "\($0.elementType.rawValue):\($0.identifier):\($0.frame)" })"
-                tap(at: copy)
+                screenPoint(copy.midX, copy.midY, in: app).press(forDuration: 0.15)
             }
             let after = until("the copy menu closed") { copyLine($0) == nil }
             XCTAssertEqual(text(after), "Bold and linkprint(\"a_b\") Hello", "Copy should not type")
@@ -659,7 +682,13 @@ final class KeyboardJourneyUITests: XCTestCase {
             // Safari's first-run page can come first: its close button is tapped; the page's box has the label of the fixture's textarea.
             var box = read(safari)
             let boxEnd = Date().addingTimeInterval(40)
-            while !box.nodes.contains(where: { $0.label == "Long insert box" }), Date() < boxEnd {
+            // The box is tapped once its frame has stopped moving: on the phone Safari reports the box 62 pt above where it ends up
+            // while the app is still coming forward, and a tap then is lost.
+            var previous: CGRect?
+            while Date() < boxEnd {
+                let frame = box.nodes.first(where: { $0.label == "Long insert box" })?.frame
+                if let frame, frame == previous { break }
+                previous = frame
                 if let close = box.button(label: "close") { tap(at: close, host: safari) }
                 box = read(safari)
             }
@@ -678,14 +707,7 @@ final class KeyboardJourneyUITests: XCTestCase {
             tap("Next", host: safari, then: { self.hasKey($0, "Pro") })
             screen = tap("Pro", host: safari, then: { self.text($0).contains("Hi Sarah, your Pro order ships") && self.text($0).contains("Thanks!") }) ?? screen
             // Open Cutling, from another app's field, brings Cutling to the front.
-            tapKeyboardLabel("Add", host: safari)
-            tapKeyboardLabel("Open Cutling", host: safari)
-            let end = Date().addingTimeInterval(20)
-            while app.state != .runningForeground, Date() < end {
-                if let tree = try? safari.snapshot(), let open = Screen(tree, keys: nil).button(label: "Open") { tap(at: open, host: safari) }
-            }
-            if app.state != .runningForeground { shot("fail-open-cutling") }
-            XCTAssertEqual(app.state, .runningForeground, "Open Cutling did not bring Cutling to the front")
+            openCutlingFromKeyboard(in: safari)
             shot("21-cutling-opened")
             // Back to Safari's box for the long text.
             safari.activate()
@@ -794,23 +816,51 @@ final class KeyboardJourneyUITests: XCTestCase {
             app.activate()
             toCutling()
             shot("26-rest-no-full-access")
+            // The keys leave the tree while the menu is open: the grid's first row is read before it.
+            let rest = read()
+            let firstRow = (rest.keys ?? []).filter { rest.shows($0.frame, grid: true) }.map(\.frame.minY).min() ?? 0
             tapKeyboardLabel("Add")
             let menu = until("the menu without Full Access") { $0.keyboardElement("Enable Full Access for Clipboard") != nil && $0.keyboardElement("Open Cutling") != nil }
             XCTAssertNil(menu.keyboardElement("Add from Clipboard"), "Add from Clipboard shown without Full Access")
             shot("27-menu-no-full-access")
-            screenPoint(menu.size.width / 2, menu.size.height * (isPad ? 0.85 : 0.6) + (isPad ? 0 : 15), in: app).tap()
+            // The same place as the full-access menu's outside tap: below the cards on an iPad, on the grid's first row on an iPhone.
+            screenPoint(menu.size.width / 2, isPad ? menu.size.height * 0.85 : firstRow + 40, in: app).tap()
             until("the menu closed") { $0.keyboardElement("Open Cutling") == nil && $0.cutlingUp }
             // An image tap shows the Full Access line; a typed cutling clears it and its place stays (Account number's text has no
             // words, so no Suggestions row moves the grid).
             tap("Chat", then: { $0.keyboardElement("Enable Full Access for Clipboard") != nil })
             shot("28-full-access-line")
             guard let account = frameOfKey("Account number") else { return XCTFail("No Account number key") }
-            tap(at: account)
-            let typed = until("the Full Access line gone after typing") { $0.keyboardElement("Enable Full Access for Clipboard") == nil && self.text($0).hasSuffix("8830021765") }
+            // The key is tapped low in it, above the bottom row, which covers its lower part.
+            let typed = tap("Account number", then: { $0.keyboardElement("Enable Full Access for Clipboard") == nil && self.text($0).hasSuffix("8830021765") }) ?? read()
             XCTAssertEqual(typed.keys?.first { Self.matches($0.label, "Account number") }?.frame.minY ?? 0, account.minY, accuracy: 1, "The grid moved after typing")
             shot("29-after-typing")
+            // Without Full Access Open Cutling still opens the app: the keyboard asks the system, and a refusal would leave the menu open.
+            let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+            safari.activate()
+            let page = until("Safari's box", host: safari, timeout: 20) { $0.nodes.contains { $0.label == "Long insert box" } }
+            // The box is still focused from before, and a tap on a focused box does not bring its keyboard back: the page is tapped
+            // first, below the box, so the box takes focus afresh.
+            screenPoint(page.size.width / 2, page.size.height * 0.9, in: safari).tap()
+            if let f = page.nodes.first(where: { $0.label == "Long insert box" })?.frame { tap(at: f, host: safari) }
+            until("a keyboard in Safari without Full Access", host: safari, timeout: 20) { $0.keys != nil || $0.systemKeys > 0 }
+            toCutling(host: safari)
+            openCutlingFromKeyboard(in: safari)
+            shot("30-opened-no-full-access")
         }
         print("JOURNEY total \(String(format: "%.0f", Date().timeIntervalSince(started))) s")
+    }
+
+    /// The Add key's menu, then Open Cutling: Cutling comes to the front (an iOS confirmation, when it asks, is answered with Open).
+    private func openCutlingFromKeyboard(in host: XCUIApplication) {
+        tapKeyboardLabel("Add", host: host)
+        tapKeyboardLabel("Open Cutling", host: host)
+        let end = Date().addingTimeInterval(20)
+        while app.state != .runningForeground, Date() < end {
+            if let tree = try? host.snapshot(), let open = Screen(tree, keys: nil).button(label: "Open") { tap(at: open, host: host) }
+        }
+        if app.state != .runningForeground { shot("fail-open-cutling") }
+        XCTAssertEqual(app.state, .runningForeground, "Open Cutling did not bring Cutling to the front")
     }
 
     // MARK: - Switches and iOS Settings
@@ -896,11 +946,12 @@ final class KeyboardJourneyUITests: XCTestCase {
         let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
         settings.activate()
         func row(_ s: Screen, _ matches: (String) -> Bool) -> CGRect? {
-            s.nodes.first { $0.elementType == .staticText && matches($0.label) && $0.frame.width > 0 }?.frame
+            // The lowest match: a page's title can carry the same words as the row that leads to it (Keyboards).
+            s.nodes.filter { $0.elementType == .staticText && matches($0.label) && $0.frame.width > 0 }.max { $0.frame.minY < $1.frame.minY }?.frame
         }
         for _ in 0..<20 {
             let s = read(settings)
-            print("SETTINGS-APP \(s.nodes.filter { $0.elementType == .staticText || $0.elementType == .switch }.prefix(14).map { "\($0.elementType.rawValue):\($0.label)" })")
+            print("SETTINGS-APP \(s.nodes.filter { $0.elementType == .staticText || $0.elementType == .switch }.map { "\($0.label)@\(Int($0.frame.minX)),\(Int($0.frame.minY))" })")
             let shown = Set(s.nodes.filter { $0.elementType == .staticText }.map(\.label))
             func go(_ frame: CGRect) {
                 tap(at: frame, host: settings)
@@ -910,7 +961,18 @@ final class KeyboardJourneyUITests: XCTestCase {
             if let access = s.nodes.first(where: { $0.elementType == .switch && $0.label.localizedCaseInsensitiveContains("Allow Full Access") }) {
                 let control = access.children.first { $0.elementType == .switch } ?? access
                 if (control.value as? String) != "0" {
-                    tap(at: control.frame, host: settings)
+                    // The page is still sliding in when its switch first shows (a tap then left the switch on): tapped once its place has held for 0.5 s.
+                    func place(_ s: Screen) -> CGRect? {
+                        s.nodes.first { $0.elementType == .switch && $0.label.localizedCaseInsensitiveContains("Allow Full Access") }
+                            .map { ($0.children.first { $0.elementType == .switch } ?? $0).frame }
+                    }
+                    var heldSince = Date(), last = place(s)
+                    let giveUp = Date().addingTimeInterval(4)
+                    while Date().timeIntervalSince(heldSince) < 0.5, Date() < giveUp {
+                        let now = place(read(settings))
+                        if now != last { last = now; heldSince = Date() }
+                    }
+                    tap(at: last ?? control.frame, host: settings)
                     until("Allow Full Access off", host: settings) { screen in
                         screen.nodes.first { $0.elementType == .switch && $0.label.localizedCaseInsensitiveContains("Allow Full Access") }
                             .map { ($0.children.first { $0.elementType == .switch } ?? $0).value as? String == "0" } ?? false
@@ -930,6 +992,7 @@ final class KeyboardJourneyUITests: XCTestCase {
                 go(back)
             }
         }
+        shot("fail-settings")
         XCTFail("Allow Full Access not reached in Settings")
     }
 }

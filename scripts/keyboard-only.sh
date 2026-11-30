@@ -54,9 +54,9 @@ xcrun simctl spawn "$DEVICE_QUEUE_UDID" launchctl stop com.apple.SpringBoard 2>/
 xcrun simctl terminate "$DEVICE_QUEUE_UDID" com.apple.mobilesafari >/dev/null 2>&1
 sdata="$(xcrun simctl get_app_container "$DEVICE_QUEUE_UDID" com.apple.mobilesafari data 2>/dev/null)"
 [ -n "$sdata" ] && rm -f "$sdata"/Library/Safari/SafariTabs.db* 2>/dev/null
-# LongInsertUITests opens scripts/fixtures/long-insert.html from the Mac on port 8765; its server runs for this job only.
+# KeyboardJourneyUITests opens scripts/fixtures/long-insert.html from the Mac on port 8765; its server runs for this job only.
 server=""
-case " $* " in *LongInsertUITests*)
+case " $* " in *KeyboardJourneyUITests*)
   if ! curl -s -m 2 -o /dev/null http://127.0.0.1:8765/long-insert.html; then
     python3 -m http.server 8765 --bind 127.0.0.1 --directory "$repo/scripts/fixtures" >/dev/null 2>&1 &
     server=$!

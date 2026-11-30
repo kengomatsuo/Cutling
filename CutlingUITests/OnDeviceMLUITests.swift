@@ -62,63 +62,10 @@ final class OnDeviceMLUITests: XCTestCase {
         }
     }
 
-    func testKeyboardWords() throws {
-        let app = launch()
-        let field = openKeyboardTestField(in: app)
-        field.typeText("Has the parcel left the warehouse ")
-        shot("kb0_typed_system")
-        continueAfterFailure = true
-        switchToCutlingKeyboard(in: app)
-        continueAfterFailure = false
-        sleep(3)
-        let k = keys(app); print("KEYS warehouse: \(k)")
-        shot("kb1_warehouse_suggestions")
-        XCTAssertEqual(k.first?.hasPrefix("Order shipped"), true, "Order shipped not first after 'warehouse ': \(k)")
-        // Teach: words no cutling holds, then pick Thanks.
-        toSystemKeyboard(app)
-        let n = (field.value as? String)?.count ?? 40
-        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: n))
-        field.typeText("sorry your parcel is late ")
-        shot("kb2_typed_late_system")
-        switchToCutlingKeyboard(in: app)
-        sleep(3)
-        print("KEYS before teach: \(keys(app))")
-        shot("kb3_before_pick")
-        tapKey("Thanks", in: app)
-        sleep(2)
-        shot("kb4_after_pick")
-        toSystemKeyboard(app)
-        let m = (field.value as? String)?.count ?? 80
-        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: m))
-        field.typeText("late ")
-        switchToCutlingKeyboard(in: app)
-        sleep(3)
-        let k2 = keys(app); print("KEYS late: \(k2)")
-        shot("kb5_late_learned")
-        XCTAssertEqual(k2.first?.hasPrefix("Thanks"), true, "Thanks not first after 'late ': \(k2)")
-    }
-
     /// A Date blank's keys read as dates ("Nov 30, 2026" for Today): the day's name is not in the key's label, so the year is.
     private func hasDateKeys(_ app: XCUIApplication) -> Bool {
         let year = String(Calendar.current.component(.year, from: .now))
         return keys(app).filter { $0.contains(year) }.count >= 3
-    }
-
-    func testFillInKinds() throws {
-        let app = launch()
-        _ = openKeyboardTestField(in: app)
-        continueAfterFailure = true
-        switchToCutlingKeyboard(in: app, showing: "Lieferung")
-        continueAfterFailure = false
-        tapKey("Lieferung", in: app); sleep(2)
-        print("KEYS de: \(keys(app))"); shot("fill_de")
-        XCTAssertTrue(hasDateKeys(app), "No dates for Lieferdatum: \(keys(app))")
-        // leave the step, then the Spanish one
-        for label in ["Cancel", "Close", "Back", "Abbrechen"] { if let f = cutlingKeys(in: app)?.first(where: { $0.label == label })?.frame { screenPoint(f.midX, f.midY, in: app).tap(); break } }
-        sleep(2)
-        tapKey("Entrega", in: app); sleep(2)
-        print("KEYS es: \(keys(app))"); shot("fill_es")
-        XCTAssertTrue(hasDateKeys(app), "No dates for Fecha del pedido: \(keys(app))")
     }
 
     func testEditor() throws {
