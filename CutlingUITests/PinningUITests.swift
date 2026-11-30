@@ -14,8 +14,14 @@ import XCTest
 
 final class PinningUITests: SetupMockTestCase {
 
+    /// The index-th card in reading order: a button whose identifier starts with cutlingCard and that is card-sized (its icon,
+    /// name and ••• carry the plain identifier; a hold on the ••• button never reaches the card's menu, round 2 on the iPhone).
     @MainActor private func card(_ index: Int, in app: XCUIApplication) -> XCUIElement {
-        app.descendants(matching: .any).matching(identifier: "cutlingCard").element(boundBy: index)
+        var seen = Set<String>()
+        let all = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'cutlingCard'")).allElementsBoundByIndex
+            .filter { $0.frame.width > 120 && $0.frame.height > 100 && seen.insert("\($0.frame)").inserted }
+            .sorted { ($0.frame.minY.rounded(), $0.frame.minX) < ($1.frame.minY.rounded(), $1.frame.minX) }
+        return index < all.count ? all[index] : app.buttons["no card \(index)"]
     }
 
     @MainActor private func menuAction(_ name: String, onCard index: Int, in app: XCUIApplication) {
