@@ -454,8 +454,9 @@ class KeyboardViewController: UIInputViewController {
         keyboardState.needsInputModeSwitchKey = UserDefaults.standard.bool(forKey: "needsInputModeSwitchKey")
         cacheTextReplacements()
         // Back from typing a blank on the person's own keyboard: the session is picked up here, its typed value read from
-        // the field in viewDidAppear.
-        if keyboardState.fill == nil, let session = FillSession.load() {
+        // the field in viewDidAppear. Only a session that left for that keyboard (it has an anchor) is picked up: a saved one
+        // that never did showed its old panel in another field after the keyboard restarted (KeyboardJourneyUITests, iPad).
+        if keyboardState.fill == nil, let session = FillSession.load(), session.anchor != nil {
             keyboardState.fill = session
         }
         installKeyboardView()

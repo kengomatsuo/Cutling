@@ -134,6 +134,8 @@ final class Screen {
 @MainActor
 final class KeyboardJourneyUITests: XCTestCase {
     private let env = ProcessInfo.processInfo.environment
+    /// The fixture page of this job's own server (scripts/ui-test.sh passes its port as FIXTURE_PORT).
+    private var fixturePage: String { env["LONG_INSERT_PAGE"] ?? "http://localhost:\(env["FIXTURE_PORT"] ?? "8765")/long-insert.html" }
     private var app = XCUIApplication()
     private var field: XCUIElement!
     /// What the test field reads while it is empty (its placeholder).
@@ -678,7 +680,7 @@ final class KeyboardJourneyUITests: XCTestCase {
         }
 
         step("another app's field: Safari") {
-            let page = env["LONG_INSERT_PAGE"] ?? "http://localhost:8765/long-insert.html"
+            let page = fixturePage
             let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
             safari.open(URL(string: page)!)
             XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 20), "Safari did not open")
@@ -842,7 +844,7 @@ final class KeyboardJourneyUITests: XCTestCase {
             let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
             // Safari comes back with its box still focused but no keyboard (the Full Access switch restarted the keyboards while the page
             // was in the background), and a tap on a focused box brings nothing: the page is opened again, so the box takes focus afresh.
-            safari.open(URL(string: env["LONG_INSERT_PAGE"] ?? "http://localhost:8765/long-insert.html")!)
+            safari.open(URL(string: fixturePage)!)
             var page = until("Safari's box", host: safari, timeout: 20) { $0.nodes.contains { $0.label == "Long insert box" } }
             var boxPlace: CGRect?
             while let frame = page.nodes.first(where: { $0.label == "Long insert box" })?.frame, frame != boxPlace {

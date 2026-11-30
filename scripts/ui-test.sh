@@ -69,17 +69,37 @@ case " $* " in *KeyboardJourneyUITests*)
   xcrun simctl spawn "$DEVICE_QUEUE_UDID" defaults write $prefs KeyboardLastUsed -string "$kb_id"
   xcrun simctl spawn "$DEVICE_QUEUE_UDID" defaults write $prefs KeyboardLastUsedForLanguage -dict-add en_US "$kb_id" ASCIICapable "$kb_id" ;;
 esac
+# The editors journey types on Apple's keyboard, which the system keyboard's keys and the arrow keys need: the field opens on it.
+case " $* " in *EditorsJourneyUITests*)
+  prefs=com.apple.keyboard.preferences
+  us="en_US@sw=QWERTY;hw=Automatic"
+  xcrun simctl spawn "$DEVICE_QUEUE_UDID" defaults write $prefs KeyboardLastUsed -string "$us"
+  xcrun simctl spawn "$DEVICE_QUEUE_UDID" defaults write $prefs KeyboardLastUsedForLanguage -dict-add en_US "$us" ASCIICapable "$us" ;;
+esac
+# Full-screen apps on an iPad: another job can leave the windowed layout (Cutling in a small window beside Settings), where nothing
+# lays out as the tests expect. Settings > Multitasking & Gestures > Full Screen Apps writes these two keys to SpringBoard's defaults
+# (found by diffing them around that switch on the iOS 27.2 simulator); SpringBoard restarts only when one of them changes.
+if xcrun simctl list devices | grep "$DEVICE_QUEUE_UDID" | grep -qi ipad; then
+  for key in SBChamoisWindowingEnabled SBMedusaMultitaskingEnabled; do
+    if [ "$(xcrun simctl spawn "$DEVICE_QUEUE_UDID" defaults read com.apple.springboard $key 2>/dev/null)" != 0 ]; then
+      xcrun simctl spawn "$DEVICE_QUEUE_UDID" defaults write com.apple.springboard $key -bool NO
+      windowing_changed=1
+    fi
+  done
+fi
+[ -n "${windowing_changed:-}" ] && { xcrun simctl spawn "$DEVICE_QUEUE_UDID" launchctl stop com.apple.SpringBoard; sleep 5; }
 # Safari opens its test pages in a fresh tab stack: tabs left by film jobs (one a can't-open-page tab) kept pages from loading.
 xcrun simctl terminate "$DEVICE_QUEUE_UDID" com.apple.mobilesafari >/dev/null 2>&1
 # The tabs live in the simulator's own Library/Safari, not in Safari's app container.
 rm -f "$HOME/Library/Developer/CoreSimulator/Devices/$DEVICE_QUEUE_UDID/data/Library/Safari/"{SafariTabs,BrowserState}.db* 2>/dev/null
-# KeyboardJourneyUITests opens scripts/fixtures/long-insert.html from the Mac on port 8765; its server runs for this job only.
+# KeyboardJourneyUITests opens scripts/fixtures/long-insert.html from the Mac. Each job serves it on a port of its own, which the test
+# reads as FIXTURE_PORT, so a job on the other seat that ends first never takes this job's server down.
 server=""
 case " $* " in *KeyboardJourneyUITests*)
-  if ! curl -s -m 2 -o /dev/null http://127.0.0.1:8765/long-insert.html; then
-    python3 -m http.server 8765 --bind 127.0.0.1 --directory "$repo/scripts/fixtures" >/dev/null 2>&1 &
-    server=$!
-  fi ;;
+  port="$(python3 -c 'import socket; s = socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])')"
+  python3 -m http.server "$port" --bind 127.0.0.1 --directory "$repo/scripts/fixtures" >/dev/null 2>&1 &
+  server=$!
+  export TEST_RUNNER_FIXTURE_PORT="$port" ;;
 esac
 trap '[ -n "$server" ] && kill "$server" 2>/dev/null' EXIT
 # UI_APPEARANCE=light|dark pins the look, since the shared simulator keeps whatever the last job left.
