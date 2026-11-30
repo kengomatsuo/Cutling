@@ -817,9 +817,20 @@ extension FormattedTextEditor: UIViewRepresentable {
                 view.attributedText = shown
                 view.selectedRange = NSRange(location: location, length: 0)
             } else if normal.string == source.string, !FillInPills.expanded(shown).isEqual(to: source) {
-                let selection = view.selectedRange
-                view.attributedText = shown
-                view.selectedRange = selection
+                // Only the styles differ: they are set on the letters in place, so the text is never replaced while the
+                // person types and the caret, the marked text and undo are left exactly as they are.
+                let storage = view.textStorage
+                if shown.string == storage.string {
+                    storage.beginEditing()
+                    shown.enumerateAttributes(in: NSRange(location: 0, length: shown.length)) { attributes, range, _ in
+                        storage.setAttributes(attributes, range: range)
+                    }
+                    storage.endEditing()
+                } else {
+                    let selection = view.selectedRange
+                    view.attributedText = shown
+                    view.selectedRange = selection
+                }
             } else if normal.string != source.string, RichText.listKinds(text).contains(where: { $0 != nil }) {
                 // A list pasted from another app takes the list's own markers, and numbers go back in order:
                 // the text itself changes, and the cursor keeps its place from the end.
