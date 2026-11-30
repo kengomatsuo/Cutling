@@ -209,8 +209,12 @@ final class SmartFillInUITests: XCTestCase {
         XCTAssertTrue(card("Order shipped", in: app).waitForExistence(timeout: 30))
         app.buttons["keyboardToolbarButton"].firstMatch.tap()
         let link = app.buttons["fillInSuggestionsLink"].firstMatch
-        if !link.waitForExistence(timeout: 5) { app.swipeUp() }
-        XCTAssertTrue(link.waitForExistence(timeout: 5), "No Fill-In Suggestions row")
+        // The page is a lazy list in a short sheet on an iPad: scroll in small steps until the row is below the title bar,
+        // since a swipe that overshoots leaves it under the bar, where a tap lands on the bar.
+        for _ in 0..<8 where !(link.exists && link.isHittable) {
+            if link.exists { app.swipeDown(velocity: .slow) } else { app.swipeUp(velocity: .slow) }
+        }
+        XCTAssertTrue(link.isHittable, "No Fill-In Suggestions row")
         shot("set-1-keyboard-page")
         link.tap()
         XCTAssertTrue(app.switches["Suggest Dates"].firstMatch.waitForExistence(timeout: 5), "No Suggest Dates switch")

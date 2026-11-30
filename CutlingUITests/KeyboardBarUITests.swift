@@ -89,6 +89,7 @@ final class KeyboardBarUITests: XCTestCase {
                             clipboard: String? = nil) -> (XCUIApplication, XCUIElement) {
         let app = XCUIApplication()
         app.launchArguments += ["-lastWhatsNewSeen", WhatsNewSkip.releaseID] + seed
+        if !seed.contains("-UnlockAsNewUser") { app.launchArguments.append("-UnlockAsPastBuyer") }
         app.launch()
         app.terminate()
         addCutlingKeyboardInSettings()
@@ -205,15 +206,16 @@ final class KeyboardBarUITests: XCTestCase {
         sleep(2)
         shot("13-full-access-line")
         XCTAssertNotNil(keyboardElement("Enable Full Access for Clipboard", in: app), "No Full Access line after an image tap")
-        // A typed cutling clears the line; on the new build its place stays.
-        if let text = cutlingKeyFrame("Home address", in: app) {
+        // A typed cutling clears the line; on the new build its place stays. Account number's text has no words, so
+        // typing it adds no Suggestions row (a cutling's own words rank it, as Home address's do), which would move the grid.
+        if let text = cutlingKeyFrame("Account number", in: app) {
             screenPoint(text.midX, text.midY, in: app).tap()
             sleep(2)
             shot("14-after-typing")
             if hasAddKey(in: app) {
                 XCTAssertNil(keyboardElement("Enable Full Access for Clipboard", in: app), "The Full Access line stayed after typing")
-                XCTAssertNotNil(cutlingKeyFrame("Home address", in: app), "The keys moved after typing")
-                XCTAssertEqual(cutlingKeyFrame("Home address", in: app)?.minY ?? 0, text.minY, accuracy: 1, "The grid moved after typing")
+                XCTAssertNotNil(cutlingKeyFrame("Account number", in: app), "The keys moved after typing")
+                XCTAssertEqual(cutlingKeyFrame("Account number", in: app)?.minY ?? 0, text.minY, accuracy: 1, "The grid moved after typing")
             }
         }
     }
@@ -248,7 +250,7 @@ final class KeyboardBarUITests: XCTestCase {
     @MainActor
     func testOpenCutlingFromMessages() throws {
         let app = XCUIApplication()
-        app.launchArguments += ["-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-SNAPSHOT_MODE"]
+        app.launchArguments += ["-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-SNAPSHOT_MODE", "-UnlockAsPastBuyer"]
         app.launch()
         app.terminate()
         addCutlingKeyboardInSettings()

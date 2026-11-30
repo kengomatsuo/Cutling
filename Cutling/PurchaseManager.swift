@@ -83,6 +83,9 @@ final class PurchaseManager: ObservableObject {
     private func boughtBeforeFree() async -> Bool? {
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("-UnlockAsNewUser") { return false }
+        // The free state is kept in the App Group, so it outlives the run that asked for it; a run that needs the
+        // unlocked copy says so, and the keyboard's tests no longer inherit the hand-off test's limit.
+        if ProcessInfo.processInfo.arguments.contains("-UnlockAsPastBuyer") { return true }
         #endif
         guard let result = try? await AppTransaction.shared else { return nil }
         guard case .verified(let app) = result else { return false }
