@@ -378,6 +378,9 @@ final class KeyboardJourneyUITests: XCTestCase {
             let low = tree.nodes.filter { $0.frame.midY > tree.size.height / 2 }
             print("JOURNEY tree \(name): \(tree.nodes.count) nodes, \(low.count) in the lower half: \(low.prefix(30).map { "\($0.elementType.rawValue):\($0.identifier)|\($0.label)|\(Int($0.frame.minX)),\(Int($0.frame.minY)),\(Int($0.frame.width))x\(Int($0.frame.height))" })")
         }
+        // The same app through a new proxy: tells a stale connection to the keyboard's old process from a keyboard that exposes nothing.
+        let fresh = read(XCUIApplication(bundleIdentifier: "com.matsuokengo.Cutling"))
+        print("JOURNEY fresh proxy: keys=\(String(describing: fresh.keys?.count)) nodes=\(fresh.nodes.count)")
         XCTFail("Cutling keyboard did not come up")
     }
 
@@ -837,12 +840,16 @@ final class KeyboardJourneyUITests: XCTestCase {
             shot("29-after-typing")
             // Without Full Access Open Cutling still opens the app: the keyboard asks the system, and a refusal would leave the menu open.
             let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
-            safari.activate()
-            let page = until("Safari's box", host: safari, timeout: 20) { $0.nodes.contains { $0.label == "Long insert box" } }
-            // The box is still focused from before, and a tap on a focused box does not bring its keyboard back: the page is tapped
-            // first, below the box, so the box takes focus afresh.
-            screenPoint(page.size.width / 2, page.size.height * 0.9, in: safari).tap()
-            if let f = page.nodes.first(where: { $0.label == "Long insert box" })?.frame { tap(at: f, host: safari) }
+            // Safari comes back with its box still focused but no keyboard (the Full Access switch restarted the keyboards while the page
+            // was in the background), and a tap on a focused box brings nothing: the page is opened again, so the box takes focus afresh.
+            safari.open(URL(string: env["LONG_INSERT_PAGE"] ?? "http://localhost:8765/long-insert.html")!)
+            var page = until("Safari's box", host: safari, timeout: 20) { $0.nodes.contains { $0.label == "Long insert box" } }
+            var boxPlace: CGRect?
+            while let frame = page.nodes.first(where: { $0.label == "Long insert box" })?.frame, frame != boxPlace {
+                boxPlace = frame
+                page = read(safari)
+            }
+            if let f = boxPlace { tap(at: f, host: safari) }
             until("a keyboard in Safari without Full Access", host: safari, timeout: 20) { $0.keys != nil || $0.systemKeys > 0 }
             toCutling(host: safari)
             openCutlingFromKeyboard(in: safari)

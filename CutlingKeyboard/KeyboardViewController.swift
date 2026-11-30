@@ -448,7 +448,10 @@ class KeyboardViewController: UIInputViewController {
         UserDefaults(suiteName: "group.com.matsuokengo.Cutling")?.set(fullAccess, forKey: "hasFullAccess")
         keyboardState.hasFullAccess = fullAccess
         if fullAccess { keyboardState.needsFullAccess = false }
-        keyboardState.needsInputModeSwitchKey = needsInputModeSwitchKey
+        // The last answer, not a read of the system's: needsInputModeSwitchKey asks UIKit for the field's state, which a keyboard
+        // shown again soon after it hid can still hold freed (the crash in `readField`'s note, seen here on a restart after the
+        // Full Access switch). It belongs to the device; viewDidAppear reads it and saves it in the keyboard's own defaults (the shared ones take no write without Full Access).
+        keyboardState.needsInputModeSwitchKey = UserDefaults.standard.bool(forKey: "needsInputModeSwitchKey")
         cacheTextReplacements()
         // Back from typing a blank on the person's own keyboard: the session is picked up here, its typed value read from
         // the field in viewDidAppear.
@@ -538,6 +541,9 @@ class KeyboardViewController: UIInputViewController {
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         launchLog.log("viewDidAppear at \(msSinceProcessStart()) ms, height \(self.view.bounds.height)")
+        let needsSwitchKey = needsInputModeSwitchKey
+        keyboardState.needsInputModeSwitchKey = needsSwitchKey
+        UserDefaults.standard.set(needsSwitchKey, forKey: "needsInputModeSwitchKey")
         readField()
         deliverTouchesAtOnce()
         logConversationContext("viewDidAppear")
