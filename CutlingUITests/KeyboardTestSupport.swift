@@ -117,9 +117,11 @@ extension XCTestCase {
             }
             if !guide.waitForExistence(timeout: patience) { app.swipeUp() }
             XCTAssertTrue(guide.waitForExistence(timeout: patience))
-            // The sheet can still be animating in; retry until the guide opens.
-            for _ in 0..<3 where !app.buttons["continueButton"].firstMatch.waitForExistence(timeout: patience) {
+            // The guide opens on a tap of its row, so tap first and then wait; the sheet can still be animating in, so tap
+            // again if it did not open. (Waiting before the first tap cost every keyboard test the full 45 s.)
+            for _ in 0..<3 {
                 guide.tap()
+                if app.buttons["continueButton"].firstMatch.waitForExistence(timeout: patience) { break }
             }
         }
         // The guide reopens on its last page: step back to the first, then forward to the test page.
@@ -141,9 +143,16 @@ extension XCTestCase {
         // On a loaded Mac the first tap can land before the field takes focus; tap until a keyboard shows.
         // A retry taps only while no keyboard shows: a rising keyboard scrolls the page, and a tap at the
         // field's old place lands on whatever moved there (Continue, or empty space that closes the keyboard).
+        // The Cutling keyboard is no system Keyboard element, so a field that comes up on Cutling (the keyboard used last)
+        // counts too; waiting for a system keyboard alone ran out three times, a minute a test.
         for _ in 0..<3 {
             if field.isHittable { field.tap() }
-            if app.keyboards.firstMatch.waitForExistence(timeout: 20) { break }
+            var up = false
+            for _ in 0..<20 where !up {
+                up = app.keyboards.firstMatch.exists || cutlingKeys(in: app) != nil
+                if !up { sleep(1) }
+            }
+            if up { break }
         }
         sleep(2)
         return field
