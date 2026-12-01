@@ -42,13 +42,20 @@ for line in open(log, errors='replace'):
     m = re.match(r'ICONWALK shortcuts page (\d+) ([BTO]) id=(.*?) label=(.*?) frame=(-?\d+),(-?\d+),(\d+),(\d+)', line)
     if m: pages.setdefault(int(m.group(1)), []).append((m.group(2), m.group(4), *map(int, m.group(5, 6, 7, 8))))
 
-rows, seen, section = [], set(), ''
+rows, seen, section, order = [], set(), '', []
 for k in sorted(pages):
     if k >= len(files): break
     img = np.asarray(Image.open(files[k]).convert('L'))
-    for kind, label, x, y, w, h in sorted(pages[k], key=lambda e: (e[3], e[2])):
+    items = sorted(pages[k], key=lambda e: (e[3], e[2]))
+    heads = [e for e in items if e[0] in 'TO' and e[4] > 300 and e[5] < 50 and 'scroll bar' not in e[1]]
+    for h in heads:
+        if h[1] not in order: order.append(h[1])
+    # Symbols above the page's first title belong to the section before that title (the previous page showed them).
+    if heads and order.index(heads[0][1]) > 0: section = order[order.index(heads[0][1]) - 1]
+    for kind, label, x, y, w, h in items:
         if kind in 'TO' and w > 300 and h < 50 and 'scroll bar' not in label: section = label; continue
         if kind != 'B' or w != 50 or h != 50: continue
+        if y < 130: continue  # under the top bar's blur: seen whole on the page before
         key = (section, label)
         if key in seen: continue
         seen.add(key)
@@ -57,22 +64,21 @@ for k in sorted(pages):
         if v is None: continue
         v = v.ravel(); v = v / (np.linalg.norm(v) + 1e-6)
         sc = C @ v; top = list(np.argsort(-sc)[:12])
-        # Shapes within 0.03 of the best are a tie the spoken name breaks: the most of its words inside the symbol's name.
-        words = [w for w in re.split(r'[^a-z0-9]+', label.lower()) if w]
-        def told(i): return sum(w in cnames[i].split('.') for w in words)
+        # Shapes within 0.03 of the best are a tie the spoken name breaks: the most of its words among the name's parts.
+        words = [w_ for w_ in re.split(r'[^a-z0-9]+', label.lower()) if w_]
+        def told(i): return sum(w_ in cnames[i].split('.') for w_ in words)
         best = sc[top[0]]
         near = [i for i in top if sc[i] >= best - 0.03]
         pick = max(near, key=lambda i: (told(i), sc[i]))
         other = next(i for i in top if i != pick)
         how = 'shape'
         if sc[pick] < 0.88:
-            # A page read mid-scroll spoils the cut: the symbol whose name holds every word of the spoken one, filled first.
-            named = [n for n in cnames if words and all(w in n.split('.') or w.replace('-', '') in n.split('.') for w in words)]
+            named = [n for n in cnames if words and all(w_ in n.split('.') or w_.replace('-', '') in n.split('.') for w_ in words)]
             if named:
                 named.sort(key=lambda n: (not n.endswith('.fill'), len(n)))
                 pick = cnames.index(named[0]); how = 'name'
             elif sc[pick] < 0.8:
-                how = 'none'  # Shortcuts' own drawing, not an SF Symbol
+                how = 'none'
         rows.append((section, label, cnames[pick], float(sc[pick]), cnames[other], float(sc[other]), how))
 
 with open(out, 'w') as f:

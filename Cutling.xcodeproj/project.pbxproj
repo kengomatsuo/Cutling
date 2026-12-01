@@ -213,6 +213,7 @@
 				RichText.swift,
 				SfSymbolCatalog.swift,
 				ShortcutResults.swift,
+				ShortcutsSymbolCatalog.swift,
 			);
 			target = CFA931282FA65E7600A4ABB6 /* CutlingShare */;
 		};
@@ -249,6 +250,7 @@
 				RichText.swift,
 				SfSymbolCatalog.swift,
 				ShortcutResults.swift,
+				ShortcutsSymbolCatalog.swift,
 			);
 			target = CFA9315F2FA66CA200A4ABB6 /* CutlingAction */;
 		};
@@ -1357,9 +1359,9 @@
 				CURRENT_PROJECT_VERSION = 21;
 				DEVELOPMENT_TEAM = PM3K35YS39;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSPrincipalClass = CutlingUITestsPrincipal;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;
-				INFOPLIST_KEY_NSPrincipalClass = CutlingUITestsPrincipal;
 				PRODUCT_BUNDLE_IDENTIFIER = com.matsuokengo.CutlingUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -1380,9 +1382,9 @@
 				CURRENT_PROJECT_VERSION = 21;
 				DEVELOPMENT_TEAM = PM3K35YS39;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSPrincipalClass = CutlingUITestsPrincipal;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;
-				INFOPLIST_KEY_NSPrincipalClass = CutlingUITestsPrincipal;
 				PRODUCT_BUNDLE_IDENTIFIER = com.matsuokengo.CutlingUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;

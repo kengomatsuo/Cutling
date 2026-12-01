@@ -1,0 +1,972 @@
+Maps	Car	car.fill	0.983	car.rear.fill	0.901	shape
+Maps	Bus	bus.fill	0.979	bus.doubledecker.fill	0.816	shape
+Maps	Bus Double Decker	bus.doubledecker.fill	0.979	bus.fill	0.767	shape
+Maps	Tram	tram.fill	0.974	lightswitch.on.fill	0.788	shape
+Maps	Bicycle	bicycle	0.978	icloud.fill	0.677	shape
+Maps	Fuel Station	fuelpump.fill	0.980	cylinder.fill	0.816	shape
+Maps	Binoculars	binoculars.fill	0.983	binoculars	0.815	shape
+Maps	Map	map.fill	0.974	rectangle.split.3x1.fill	0.940	shape
+Maps	Person Walking	figure.walk	0.968	figure.hiking	0.857	shape
+Maps	Person Walking Suitcase	figure.walk.suitcase.rolling	0.970	figure.walk.departure	0.761	shape
+Maps	Location Arrow	location.fill	0.976	paperplane.fill	0.895	shape
+Maps	Location Pin	mappin.and.ellipse	0.921	lamp.ceiling.inverse	0.712	shape
+Maps	Move Arrows	arrow.up.and.down.and.arrow.left.and.right	0.959	speaker.wave.1.arrowtriangles.up.right.down.left	0.816	shape
+Maps	Directions Arrow Diamond	arrow.trianglehead.turn.up.right.diamond.fill	0.980	checkmark.diamond.fill	0.935	shape
+Maps	Directions Arrow	arrow.turn.up.right	0.956	arrow.right	0.840	shape
+Maps	Waveform	waveform	0.928	waveform.mid	0.687	shape
+Maps	Figure Wave	figure.wave	0.986	figure.stand	0.860	shape
+Maps	App Connected To App Below	app.connected.to.app.below.fill	0.984	point.topleft.down.to.point.bottomright.curvepath.fill	0.938	shape
+Maps	Point Top Left Down To Point Bottom Right Curve Path	point.topleft.down.to.point.bottomright.curvepath	0.971	point.topleft.filled.down.to.point.bottomright.curvepath	0.922	shape
+Maps	Point Bottom Left Forward To Point Top Right S Curve Path	point.bottomleft.forward.to.point.topright.scurvepath	0.976	point.bottomleft.forward.to.point.topright.filled.scurvepath	0.949	shape
+Devices	Car	car.fill	0.983	car.rear.fill	0.901	shape
+Devices	Car Multiple	car.2.fill	0.973	sofa.fill	0.771	shape
+Devices	Bolt Car	bolt.car.fill	0.990	button.roundedtop.horizontal.fill	0.893	shape
+Devices	Watch	applewatch	0.924	exclamationmark.applewatch	0.912	shape
+Devices	Laptop	macbook.gen1	0.906	laptopcomputer	0.906	shape
+Devices	Keyboard	keyboard.fill	0.993	keyboard.onehanded.left.fill	0.933	shape
+Devices	Printer	printer.filled.and.paper.inverse	0.973	printer.fill	0.973	shape
+Devices	Server	server.rack	0.947	tablecells	0.883	shape
+Devices	Television	tv.fill	0.988	music.note.tv.fill	0.958	shape
+Devices	Game Controller	gamecontroller.fill	0.996	vision.pro.fill	0.860	shape
+Devices	Headphones	headphones	0.973	headphones.over.ear	0.947	shape
+Devices	Hearing Aid	hearingdevice.ear.fill	0.995	ear.fill	0.912	shape
+Devices	Hi-Fi Speaker	hifispeaker.fill	0.974	questionmark.text.page.fill.ar	0.944	shape
+Devices	TV And Hi-Fi Speaker	hifispeaker.fill	0.962	questionmark.text.page.fill	0.937	shape
+Devices	EarPods	earpods	0.979	airpods	0.962	shape
+Devices	AirPods	airpods	0.977	earpods	0.954	shape
+Devices	AirPods Pro	airpods.pro.chargingcase.wireless.fill	0.583	app.grid.2x2.fill	0.764	name
+Devices	Apple TV	appletv.fill	0.981	chevron.up.square.fill	0.939	shape
+Devices	HomePod	mustache.fill	0.907	macmini.gen2.fill	0.896	shape
+Devices	Apple Watch Waves	applewatch	0.926	exclamationmark.applewatch	0.913	shape
+Devices	iPhone Icon	iphone	0.888	iphone.gen3	0.888	shape
+Devices	iPhone Radio Waves	iphone	0.907	iphone.gen3	0.907	shape
+Devices	iPhone Apps	apps.iphone	0.923	iphone.rear.camera	0.837	shape
+Devices	iPad Icon	ipad.gen2	0.902	iphone.duo.open.portrait	0.907	shape
+Devices	iPad Landscape	ipad.landscape	0.885	iphone.duo.open.landscape	0.889	shape
+Devices	iPod	ipod	0.969	lightswitch.on.fill	0.929	shape
+Devices	Scanner	scanner.fill	0.982	rectangle.grid.1x2.fill	0.846	shape
+Devices	Apple Watch Side Right	paddleshifter.right.fill	0.753	arrowshape.down.fill	0.775	none
+Devices	Media Stick	beats.solobuds.chargingcase.fill	0.945	ruler.fill	0.943	shape
+Devices	Tv	tv	0.904	music.note.tv	0.870	shape
+Devices	Vision Pro Spatial Computer	vision.pro	0.910	vision.pro.fill	0.812	shape
+Devices	Arcade Stick Console	arcade.stick.console.fill	0.958	rectangle.ratio.16.to.9.fill	0.906	shape
+Devices	Pc	pc	0.952	square.bottomhalf.filled	0.818	shape
+Devices	Mac Pro Gen3	macpro.gen3.fill	0.994	macpro.gen1.fill	0.918	shape
+Devices	Mac Pro Gen2	macpro.gen2.fill	0.991	rectangle.ratio.9.to.16.fill	0.952	shape
+Devices	Mac Pro Gen1	macpro.gen1.fill	0.983	macpro.gen3.fill	0.914	shape
+Devices	HomePod Mini	mustache.fill	0.884	convertible.side.fill	0.875	shape
+Devices	HomePod Stereo Pair	alternatingcurrent	0.683	macmini.gen2.fill	0.665	none
+Devices	Flip Phone	flipphone	0.958	lightswitch.off.fill	0.796	shape
+Transportation	Car	car.fill	0.983	car.rear.fill	0.901	shape
+Transportation	Car Multiple	car.2.fill	0.973	sofa.fill	0.771	shape
+Transportation	Bolt Car	bolt.car.fill	0.990	button.roundedtop.horizontal.fill	0.893	shape
+Transportation	Bus	bus.fill	0.979	bus.doubledecker.fill	0.816	shape
+Transportation	Bus Double Decker	bus.doubledecker.fill	0.979	bus.fill	0.767	shape
+Transportation	Tram	tram.fill	0.974	lightswitch.on.fill	0.788	shape
+Transportation	Tram Tunnel	tram.fill.tunnel	0.966	airtag.fill	0.708	shape
+Transportation	Bicycle	bicycle	0.978	icloud.fill	0.677	shape
+Transportation	Motorcycle	motorcycle.fill	0.951	motorcycle	0.892	shape
+Transportation	Airplane	airplane	0.984	arrowshape.backward.fill	0.743	shape
+Transportation	Sailboat	sailboat.fill	0.973	sailboat	0.802	shape
+Transportation	Fuel Station	fuelpump.fill	0.980	cylinder.fill	0.816	shape
+Transportation	Airplane Landed	airplane.landed	0.973	button.horizontal.top.fill	0.758	shape
+Transportation	Airplane Cloud	airplane.cloud	0.990	minus.plus.batteryblock.fill	0.701	shape
+Transportation	Airplane Ticket	airplane.ticket.perforated.fill	0.985	ticket.perforated.fill	0.934	shape
+Transportation	Airplane Seat	airplaneseat	0.994	carseat.right.fill	0.729	shape
+Transportation	Car Ferry	car.ferry.fill	0.973	lanyardcard.fill	0.776	shape
+Transportation	Person Walking	figure.walk	0.968	figure.hiking	0.857	shape
+Transportation	Person Walking Suitcase	figure.walk.suitcase.rolling	0.970	figure.walk.departure	0.761	shape
+Transportation	Figure Wave	figure.wave	0.986	figure.stand	0.860	shape
+Transportation	Moped	moped.fill	0.978	moped	0.868	shape
+Transportation	Scooter	scooter	0.952	tray.badge.fill	0.610	shape
+Transportation	Airplane Departure	airplane.departure	0.984	digitalcrown.horizontal.fill	0.667	shape
+Transportation	Airplane Arrival	airplane.arrival	0.928	chart.bar.xaxis.descending	0.651	shape
+Transportation	Cablecar	cablecar.fill	0.987	plus.rectangle.portrait.fill	0.813	shape
+Transportation	Light Rail	lightrail.fill	0.969	circle.filled.iphone.fill	0.809	shape
+Transportation	Ferry Boat	ferry.fill	0.980	oval.portrait.fill	0.856	shape
+Transportation	Box Truck	truck.box.fill	0.996	bubble.left.and.exclamationmark.bubble.right.fill	0.857	shape
+Transportation	Ev Charger	ev.charger.fill	0.938	fuelpump.fill	0.860	shape
+Automotive	Car	car.fill	0.983	car.rear.fill	0.901	shape
+Automotive	Car Multiple	car.2.fill	0.973	sofa.fill	0.771	shape
+Automotive	Bolt Car	bolt.car.fill	0.990	button.roundedtop.horizontal.fill	0.893	shape
+Automotive	Fuel Station	fuelpump.fill	0.980	cylinder.fill	0.816	shape
+Automotive	Key	key.fill	0.982	lightbulb.fill	0.863	shape
+Automotive	Gauge	gauge.with.dots.needle.bottom.50percent	0.949	gauge.with.dots.needle.bottom.0percent	0.907	shape
+Automotive	Speedometer	gauge.with.dots.needle.67percent	0.953	gauge.with.dots.needle.0percent	0.919	shape
+Automotive	Alert Triangle	exclamationmark.triangle.fill	0.971	info.triangle.fill	0.954	shape
+Automotive	Fan	fan.fill	0.974	square.split.2x2.fill	0.909	shape
+Automotive	Horn	horn.fill	0.993	pano.fill	0.846	shape
+Automotive	Snowflake	snowflake	0.955	snowflake.slash	0.809	shape
+Automotive	Ev Charger	ev.charger.fill	0.938	fuelpump.fill	0.860	shape
+Automotive	Road Lanes	road.lanes	0.957	snowflake.road.lane	0.764	shape
+Automotive	Book Wrench	book.and.wrench.fill	0.956	book.fill	0.891	shape
+Automotive	Key Radiowaves	key.radiowaves.forward.fill	0.971	hand.thumbsdown.fill	0.751	shape
+Automotive	Engine Combustion	engine.combustion.fill	0.996	cloud.fill	0.899	shape
+Automotive	Oil Can	oilcan.fill	0.970	oilcan	0.775	shape
+Automotive	Suv Side	suv.side.fill	0.981	suv.side.front.open.fill	0.969	shape
+Automotive	Car Side	car.side.fill	0.984	car.side.front.open.fill	0.970	shape
+Automotive	Convertible Side	convertible.side.fill	0.986	wave.3.down.convertible.side.fill	0.971	shape
+Automotive	Horn Blast	horn.blast.fill	0.994	horn.blast	0.792	shape
+Automotive	Road Lanes Curved Left	road.lanes.curved.left	0.968	road.lanes	0.609	shape
+Automotive	Road Lanes Curved Right	road.lanes.curved.right	0.981	car.rear.tilt.road.lanes.curved.right	0.658	shape
+Health	Ambulance	cross.fill	0.979	dpad.fill	0.918	shape
+Health	Hearing Aid	hearingdevice.ear.fill	0.995	ear.fill	0.912	shape
+Health	Heart	heart.fill	0.983	suit.heart.fill	0.983	shape
+Health	Pills	pills.fill	0.978	cube.plane.bottom.right.detached.fill	0.772	shape
+Health	Medicine Bottle	cross.vial.fill	0.985	magicmouse.fill	0.870	shape
+Health	Bandage	bandage.fill	0.978	skateboard.fill	0.872	shape
+Health	Stethoscope	stethoscope	0.945	rectangle.fill.on.rectangle.fill	0.597	shape
+Health	Syringe	syringe.fill	0.963	syringe	0.823	shape
+Health	Face Mask	facemask.fill	0.973	beats.solobuds.chargingcase.fill	0.864	shape
+Health	Bed	bed.double.fill	0.994	bolt.car.fill	0.838	shape
+Health	Heart Badge Bolt	heart.badge.bolt	0.971	heart.badge.bolt.fill	0.663	shape
+Health	Brain Head Profile	brain.filled.head.profile	0.966	brain.head.profile	0.865	shape
+Health	Brain	brain.fill	0.973	pip.fill	0.827	shape
+Health	Asterisk	staroflife.fill	0.992	square.2.layers.3d.fill	0.842	shape
+Health	List Bullet Clipboard	list.bullet.clipboard.fill	0.992	list.clipboard.fill	0.965	shape
+Health	Medical Thermometer Temperature	medical.thermometer.fill	0.918	snowboard.fill	0.801	shape
+Health	Heart Clipboard Doctor	heart.text.clipboard.fill	0.990	sparkle.text.clipboard.fill	0.982	shape
+Health	Iv Fluid Bag	ivfluid.bag.fill	0.989	building.fill	0.764	shape
+Health	Apple Meditate	apple.meditate	0.944	arrowtriangle.down.fill	0.584	shape
+Health	Sparkle Text Clipboard	sparkle.text.clipboard	0.958	heart.text.clipboard	0.924	shape
+Objects & Tools	Sailboat	sailboat.fill	0.973	sailboat	0.802	shape
+Objects & Tools	Buildings	building.2.fill	0.957	button.angledtop.vertical.right.fill	0.816	shape
+Objects & Tools	Shopping Cart	cart.fill	0.980	rectangle.fill.badge.person.crop	0.771	shape
+Objects & Tools	Take Out Bag And Cup	takeoutbag.and.cup.and.straw.fill	0.985	bubble.middle.top.fill	0.890	shape
+Objects & Tools	Handbag	bag.fill	0.996	pentagon.fill	0.926	shape
+Objects & Tools	Utensils	fork.knife	0.962	key.card.fill	0.719	shape
+Objects & Tools	Fuel Station	fuelpump.fill	0.980	cylinder.fill	0.816	shape
+Objects & Tools	Umbrella	umbrella.fill	0.987	umbrella.percent.fill.ar	0.925	shape
+Objects & Tools	Directions Signs	signpost.right.and.left.fill	0.977	signpost.right.and.left	0.790	shape
+Objects & Tools	Binoculars	binoculars.fill	0.983	binoculars	0.815	shape
+Objects & Tools	Filmstrip	film.fill	0.980	rectangle.split.1x2.fill	0.934	shape
+Objects & Tools	Camera	camera.fill	0.966	arrow.trianglehead.2.clockwise.rotate.90.camera.fill	0.930	shape
+Objects & Tools	Clipboard glyph	document.on.clipboard.fill	0.991	document.on.document.fill	0.951	shape
+Objects & Tools	Calendar	calendar	0.963	10.calendar.ar	0.919	shape
+Objects & Tools	Soaring Paper Airplane	paperplane.fill	0.982	location.fill	0.873	shape
+Objects & Tools	Briefcase	briefcase.fill	0.980	case.fill	0.930	shape
+Objects & Tools	Folder	folder.fill	0.988	questionmark.folder.fill	0.937	shape
+Objects & Tools	Folder With Gear	folder.fill.badge.gearshape	0.995	folder.fill.badge.minus	0.978	shape
+Objects & Tools	Credit Card	creditcard.fill	0.983	creditcard.rewards.fill	0.976	shape
+Objects & Tools	Printer	printer.filled.and.paper.inverse	0.973	printer.fill	0.973	shape
+Objects & Tools	Hard Drive	internaldrive.fill	0.964	externaldrive.fill	0.940	shape
+Objects & Tools	Network Storage	externaldrive.connected.to.line.below.fill	0.994	circlebadge.fill	0.837	shape
+Objects & Tools	Archive	archivebox.fill	0.979	airpods.chargingcase.wireless.fill	0.903	shape
+Objects & Tools	Cube	cube.fill	0.973	shippingbox.fill	0.960	shape
+Objects & Tools	Game Controller	gamecontroller.fill	0.996	vision.pro.fill	0.860	shape
+Objects & Tools	Two Prong Puzzle Piece	puzzlepiece.fill	0.996	arrowshape.bounce.right.fill	0.848	shape
+Objects & Tools	One Prong Puzzle Piece	puzzlepiece.extension.fill	0.987	delete.right.fill	0.889	shape
+Objects & Tools	Headphones	headphones	0.973	headphones.over.ear	0.947	shape
+Objects & Tools	Speaker Wave1	speaker.wave.1.fill	0.985	cross.fill	0.850	shape
+Objects & Tools	Speaker Wave2	speaker.wave.2.fill	0.987	speaker.zzz.fill	0.835	shape
+Objects & Tools	Speaker Wave3	speaker.wave.3.fill	0.979	speaker.wave.3	0.810	shape
+Objects & Tools	Speaker Slash	speaker.slash.fill	0.963	speaker.slash	0.861	shape
+Objects & Tools	Speaker	speaker.fill	0.980	trapezoid.and.line.horizontal.fill	0.843	shape
+Objects & Tools	Bookshelf	books.vertical.fill	0.971	bubble.middle.top.fill	0.847	shape
+Objects & Tools	Open Book	book.fill	0.987	rectangle.split.2x1.fill	0.960	shape
+Objects & Tools	Book Closed	book.closed.fill	0.978	text.book.closed.fill	0.955	shape
+Objects & Tools	Glasses	eyeglasses	0.982	eyeglasses.slash	0.866	shape
+Objects & Tools	Movie Ticket	ticket.fill	0.973	button.horizontal.fill	0.868	shape
+Objects & Tools	Drama Masks	theatermasks.fill	0.984	capsule.long.fill	0.855	shape
+Objects & Tools	Dice	dice.fill	0.951	square.fill.on.square.fill	0.919	shape
+Objects & Tools	Tennis Ball	tennisball.fill	0.979	octagon.fill	0.928	shape
+Objects & Tools	Life Preserver	lifepreserver.fill	0.971	smallcircle.filled.circle.fill	0.914	shape
+Objects & Tools	Clock	clock.fill	0.980	exclamationmark.octagon.fill	0.968	shape
+Objects & Tools	Alarm Clock	alarm.fill	0.985	stopwatch.fill	0.914	shape
+Objects & Tools	Stopwatch	stopwatch.fill	0.981	i.circle.fill	0.937	shape
+Objects & Tools	Bell	bell.fill	0.996	bell.badge.fill	0.920	shape
+Objects & Tools	Trophy	trophy.fill	0.983	wineglass.fill	0.860	shape
+Objects & Tools	Light Bulb	lightbulb.fill	0.997	lightbulb.led.fill	0.963	shape
+Objects & Tools	Flag	flag.fill	0.985	bubble.right.fill	0.886	shape
+Objects & Tools	Tag	tag.fill	0.981	tag.slash.fill	0.921	shape
+Objects & Tools	Key	key.fill	0.982	lightbulb.fill	0.863	shape
+Objects & Tools	Hourglass	hourglass	0.966	hourglass.tophalf.filled	0.905	shape
+Objects & Tools	Lock	lock.fill	0.984	exclamationmark.lock.fill	0.971	shape
+Objects & Tools	Unlock	lock.open.fill	0.984	rotate.left.fill	0.841	shape
+Objects & Tools	Battery	battery.100percent	0.992	battery.100percent.bolt	0.936	shape
+Objects & Tools	Magic Wand With Stars	wand.and.sparkles.inverse	0.928	wand.and.sparkles	0.843	shape
+Objects & Tools	Magic Wand	wand.and.rays.inverse	0.983	wand.and.rays	0.935	shape
+Objects & Tools	Paintbrush	paintbrush.fill	0.962	paintbrush.slash.fill	0.877	shape
+Objects & Tools	Pencil	pencil	0.970	applepencil.gen1	0.942	shape
+Objects & Tools	Paper Clip	paperclip	0.901	pill.fill	0.660	shape
+Objects & Tools	Scissors	scissors	0.966	person.fill.turn.right	0.689	shape
+Objects & Tools	Magnifying Glass	magnifyingglass	0.966	minus.magnifyingglass	0.927	shape
+Objects & Tools	Chain Link	link	0.976	pill	0.761	shape
+Objects & Tools	Color Dropper	eyedropper.halffull	0.987	eyedropper.full	0.965	shape
+Objects & Tools	Hammer	hammer.fill	0.968	hammer.slash.fill	0.863	shape
+Objects & Tools	Wrench	wrench.adjustable.fill	0.978	snowboard.fill	0.784	shape
+Objects & Tools	Gears	gear	0.990	gear.badge	0.900	shape
+Objects & Tools	Screwdriver	screwdriver.fill	0.976	eyedropper.full	0.829	shape
+Objects & Tools	Trash	trash.fill	0.994	arrow.up.trash.fill	0.928	shape
+Objects & Tools	Mug	cup.and.saucer.fill	0.983	capsule.fill	0.834	shape
+Objects & Tools	Carrot	carrot.fill	0.987	snowboard.fill	0.822	shape
+Objects & Tools	Cake	birthday.cake.fill	0.983	arrowtriangle.up.fill	0.841	shape
+Objects & Tools	Martini Glass	wineglass.fill	0.984	trophy.fill	0.875	shape
+Objects & Tools	Clothes Hanger	hanger	0.901	hazardsign.fill	0.635	shape
+Objects & Tools	Laundry Machine	washer.fill	0.956	squareshape.fill	0.801	shape
+Objects & Tools	Stove	stove.fill	0.977	squareshape.fill	0.843	shape
+Objects & Tools	Shirt	tshirt.fill	0.983	heart.fill	0.907	shape
+Objects & Tools	Bathtub	bathtub.fill	0.976	button.angledbottom.horizontal.right.fill	0.856	shape
+Objects & Tools	Shower	shower.fill	0.980	shower	0.871	shape
+Objects & Tools	Pills	pills.fill	0.978	cube.plane.bottom.right.detached.fill	0.772	shape
+Objects & Tools	Medicine Bottle	cross.vial.fill	0.985	magicmouse.fill	0.870	shape
+Objects & Tools	Bandage	bandage.fill	0.978	skateboard.fill	0.872	shape
+Objects & Tools	Inhaler	inhaler.fill	0.989	button.vertical.left.fill	0.758	shape
+Objects & Tools	Stethoscope	stethoscope	0.945	rectangle.fill.on.rectangle.fill	0.597	shape
+Objects & Tools	Syringe	syringe.fill	0.963	syringe	0.823	shape
+Objects & Tools	Face Mask	facemask.fill	0.973	beats.solobuds.chargingcase.fill	0.864	shape
+Objects & Tools	Graduate Cap	graduationcap.fill	0.992	tshirt.fill	0.789	shape
+Objects & Tools	Gift	gift.fill	0.982	rectangle.portrait.split.2x1.fill	0.861	shape
+Objects & Tools	Bed	bed.double.fill	0.994	bolt.car.fill	0.838	shape
+Objects & Tools	Map	map.fill	0.974	rectangle.split.3x1.fill	0.940	shape
+Objects & Tools	Gauge	gauge.with.dots.needle.bottom.50percent	0.949	gauge.with.dots.needle.bottom.0percent	0.907	shape
+Objects & Tools	Speedometer	gauge.with.dots.needle.67percent	0.953	gauge.with.dots.needle.0percent	0.919	shape
+Objects & Tools	Barometer	barometer	0.954	slash.circle	0.911	shape
+Objects & Tools	Note Icon	pad.header	0.963	1.calendar.ar	0.937	shape
+Objects & Tools	Note Text	text.pad.header	0.965	5.calendar.ar	0.918	shape
+Objects & Tools	Note Text Badge Plus	text.pad.header.badge.plus	0.974	text.pad.header.badge.clock	0.961	shape
+Objects & Tools	Radio	radio.fill	0.993	bubble.middle.top.fill	0.887	shape
+Objects & Tools	Suitcase Rolling And Suitcase	suitcase.rolling.and.suitcase.fill	0.974	bag.fill	0.795	shape
+Objects & Tools	Pet Carrier	pet.carrier.fill	0.973	cross.case.fill	0.940	shape
+Objects & Tools	Theater Mask And Paintbrush	theatermask.and.paintbrush	0.957	shield.fill	0.641	shape
+Objects & Tools	Clock Badge Airplane	clock.badge.airplane	0.959	checkmark.circle.badge.airplane	0.848	shape
+Objects & Tools	Power Outlet Strip	poweroutlet.strip	0.911	macmini.gen2.fill	0.743	shape
+Objects & Tools	Dehumidifier	dehumidifier.fill	0.982	rectangle.ratio.3.to.4.fill	0.858	shape
+Objects & Tools	Air Purifier	air.purifier.fill	0.974	dehumidifier.fill	0.847	shape
+Objects & Tools	Heater Vertical	heater.vertical.fill	0.962	air.conditioner.vertical.fill	0.946	shape
+Objects & Tools	Air Conditioner Vertical	air.conditioner.vertical.fill	0.955	heater.vertical.fill	0.943	shape
+Objects & Tools	Sprinkler And Droplets	sprinkler.and.droplets	0.970	sprinkler.and.droplets.fill	0.894	shape
+Objects & Tools	Spigot	spigot.fill	0.990	engine.combustion.fill	0.760	shape
+Objects & Tools	Chair	chair.fill	0.980	bookmark.fill	0.901	shape
+Objects & Tools	Robotic Vacuum	robotic.vacuum.fill	0.913	capsule.long.fill	0.865	shape
+Objects & Tools	Receipt	receipt.fill	0.987	text.page.fill	0.957	shape
+Objects & Tools	Pizza Slice	pizza.slice.fill	0.981	diamond.fill	0.769	shape
+Objects & Tools	Bookmark	bookmark.fill	0.966	rectangle.ratio.9.to.16.fill	0.949	shape
+Objects & Tools	Document	document.fill	0.980	text.document.fill	0.955	shape
+Objects & Tools	Document Filled	text.document.fill	0.973	arrow.down.document.fill	0.939	shape
+Objects & Tools	Location Pin	mappin.and.ellipse	0.921	lamp.ceiling.inverse	0.712	shape
+Objects & Tools	Crop	crop	0.951	selection.pin.in.out	0.849	shape
+Objects & Tools	Three Overlapping Circles	circlebadge	0.913	moonphase.full.moon	0.877	shape
+Objects & Tools	Calendar Badge Plus	calendar.badge.plus	0.973	calendar.badge.clock	0.960	shape
+Objects & Tools	Calendar Badge Exclamation	calendar.badge.exclamationmark	0.975	calendar.badge.clock	0.966	shape
+Objects & Tools	Timer	timer	0.953	gauge.with.needle	0.896	shape
+Objects & Tools	Compose	square.and.pencil	0.894	app.badge	0.755	shape
+Objects & Tools	Dial Min	dial.low.fill	0.979	dial.medium.fill	0.933	shape
+Objects & Tools	Dial Max	dial.high.fill	0.980	dial.medium.fill	0.933	shape
+Objects & Tools	Camera Viewfinder	camera.viewfinder	0.951	creditcard.viewfinder	0.876	shape
+Objects & Tools	Wallet Pass	wallet.pass.fill	0.981	rectangle.portrait.fill	0.949	shape
+Objects & Tools	Eraser	eraser.fill	0.987	eraser.slash.fill	0.875	shape
+Objects & Tools	Pencil And Scribble	pencil.and.scribble	0.971	applepencil.and.scribble	0.555	shape
+Objects & Tools	Clipboard Alternate	clipboard.fill	0.995	sparkle.text.clipboard.fill	0.959	shape
+Objects & Tools	List Bullet Clipboard	list.bullet.clipboard.fill	0.992	list.clipboard.fill	0.965	shape
+Objects & Tools	Calendar Badge Clock	calendar.badge.clock	0.985	calendar.badge.plus	0.978	shape
+Objects & Tools	Calendar Badge Minus	calendar.badge.minus	0.975	calendar.badge.plus	0.968	shape
+Objects & Tools	Calendar Badge Checkmark	calendar.badge.checkmark	0.974	calendar.badge.minus	0.956	shape
+Objects & Tools	Menucard	menucard.fill	0.986	greetingcard.fill	0.914	shape
+Objects & Tools	Magazine	magazine.fill	0.969	rectangle.portrait.fill	0.901	shape
+Objects & Tools	Photo Art Frame	photo.artframe	0.942	light.panel	0.838	shape
+Objects & Tools	Dumbbell	dumbbell.fill	0.990	vision.pro.fill	0.802	shape
+Objects & Tools	Tennis Racket	tennis.racket	0.946	carrot.fill	0.732	shape
+Objects & Tools	Skateboard	skateboard.fill	0.993	pill.fill	0.886	shape
+Objects & Tools	Duffle Bag	duffle.bag.fill	0.969	batteryblock.fill	0.795	shape
+Objects & Tools	Flag2 Crossed	flag.2.crossed.fill	0.971	flag.pattern.checkered.2.crossed	0.871	shape
+Objects & Tools	Flag Checkered2 Crossed	flag.pattern.checkered.2.crossed	0.926	flag.2.crossed.fill	0.858	shape
+Objects & Tools	Flashlight On	flashlight.on.fill	0.982	flashlight.off.fill	0.956	shape
+Objects & Tools	Flashlight Slash	flashlight.slash	0.983	flashlight.on.fill	0.858	shape
+Objects & Tools	Paint Palette	paintpalette.fill	0.998	message.fill	0.868	shape
+Objects & Tools	Gear Shape	gearshape.fill	0.996	smallcircle.filled.circle.fill	0.916	shape
+Objects & Tools	Gearshape2	gearshape.2.fill	0.997	capsule.on.capsule.fill	0.741	shape
+Objects & Tools	Metronome  	metronome.fill	0.964	exclamationmark.triangle.fill	0.872	shape
+Objects & Tools	Piano Keys Inverse	pianokeys.inverse	0.986	rectangle.split.2x1.fill	0.863	shape
+Objects & Tools	Paintbrush Pointed  	paintbrush.pointed.fill	0.977	snowboard.fill	0.799	shape
+Objects & Tools	Scroll	scroll.fill	0.986	rectangle.portrait.fill	0.869	shape
+Objects & Tools	Scanner	scanner.fill	0.982	rectangle.grid.1x2.fill	0.846	shape
+Objects & Tools	Handbag Alternate	handbag.fill	0.985	rectangle.stack.fill	0.840	shape
+Objects & Tools	Suitcase Rolling	suitcase.rolling.fill	0.990	macpro.gen2.fill	0.901	shape
+Objects & Tools	Lamp Desk	lamp.desk.fill	0.976	lamp.desk	0.741	shape
+Objects & Tools	Lamp Ceiling	lamp.ceiling.fill	0.951	flask.fill	0.826	shape
+Objects & Tools	Fan Floor	fan.floor.fill	0.977	wineglass	0.715	shape
+Objects & Tools	Fan	fan.fill	0.974	square.split.2x2.fill	0.909	shape
+Objects & Tools	Fan Ceiling	fan.ceiling.fill	0.984	fan.and.light.ceiling.fill	0.953	shape
+Objects & Tools	Lamp Floor	lamp.floor.fill	0.981	wineglass.fill	0.876	shape
+Objects & Tools	Power Plug	powerplug.fill	0.964	fish.fill	0.861	shape
+Objects & Tools	Balloon	balloon.fill	0.983	key.fill	0.872	shape
+Objects & Tools	Fireworks	fireworks	0.880	checkmark.shield.fill	0.561	shape
+Objects & Tools	Party Popper	party.popper.fill	0.987	party.popper	0.859	shape
+Objects & Tools	Popcorn	popcorn.fill	0.990	placeholdertext.fill	0.850	shape
+Objects & Tools	Frying Pan	frying.pan.fill	0.943	frying.pan	0.840	shape
+Objects & Tools	Sofa	sofa.fill	0.989	vision.pro.fill	0.893	shape
+Objects & Tools	Watch Analog	watch.analog	0.980	applewatch.watchface	0.802	shape
+Objects & Tools	Guitars	guitars.fill	0.973	guitars	0.776	shape
+Objects & Tools	Stroller	stroller.fill	0.960	stroller	0.768	shape
+Objects & Tools	Comb	comb.fill	0.984	comb	0.829	shape
+Objects & Tools	Horn	horn.fill	0.993	pano.fill	0.846	shape
+Objects & Tools	Teddybear	teddybear.fill	0.962	rectangle.portrait.fill	0.843	shape
+Objects & Tools	Crown	crown.fill	0.993	star.fill	0.794	shape
+Objects & Tools	Movie Clapper	movieclapper.fill	0.987	0.square.fill.ar	0.877	shape
+Objects & Tools	Film Stack	film.stack.fill	0.979	rectangle.stack.fill	0.920	shape
+Objects & Tools	Compass Drawing	compass.drawing	0.981	location.north.fill	0.712	shape
+Objects & Tools	Low Battery	battery.25percent	0.945	battery.50percent	0.848	shape
+Objects & Tools	Charging Charge Battery	battery.100percent.bolt	0.992	battery.100percent	0.924	shape
+Objects & Tools	Medical Thermometer Temperature	medical.thermometer.fill	0.914	carrot.fill	0.804	shape
+Objects & Tools	Calendar Person	calendar.and.person	0.967	calendar.day.and.person	0.917	shape
+Objects & Tools	Fire Extinguisher	fire.extinguisher.fill	0.986	paddleshifter.left.fill	0.833	shape
+Objects & Tools	Wallet Bifold	wallet.bifold.fill	0.993	bubble.middle.top.fill	0.913	shape
+Objects & Tools	Keys Ring	key.2.on.ring.fill	0.989	bookmark.fill	0.787	shape
+Objects & Tools	Helmet	helmet.fill	0.983	cloud.drizzle.fill	0.859	shape
+Objects & Tools	Coat	coat.fill	0.986	y.circle.fill	0.882	shape
+Objects & Tools	Jacket	jacket.fill	0.990	case.fill	0.859	shape
+Objects & Tools	Heart Clipboard Doctor	heart.text.clipboard.fill	0.990	sparkle.text.clipboard.fill	0.982	shape
+Objects & Tools	Ev Charger	ev.charger.fill	0.938	fuelpump.fill	0.860	shape
+Objects & Tools	Checkered Flag	flag.pattern.checkered	0.969	flag.fill	0.834	shape
+Objects & Tools	Arcade Stick Console	arcade.stick.console.fill	0.958	rectangle.ratio.16.to.9.fill	0.906	shape
+Objects & Tools	Personal Hotspot	personalhotspot	0.946	personalhotspot.slash	0.781	shape
+Objects & Tools	Antenna Radiowaves	antenna.radiowaves.left.and.right	0.975	antenna.radiowaves.left.and.right.slash	0.709	shape
+Objects & Tools	Oven	oven.fill	0.950	rectangle.grid.1x2.fill	0.835	shape
+Objects & Tools	Microwave	microwave.fill	0.960	rectangle.ratio.16.to.9.fill	0.865	shape
+Objects & Tools	Refrigerator	refrigerator.fill	0.986	rectangle.ratio.9.to.16.fill	0.909	shape
+Objects & Tools	Toilet	toilet.fill	0.976	applepencil.adapter.usb.c.fill	0.835	shape
+Objects & Tools	Light Bulb Led	lightbulb.led.fill	0.994	lightbulb.fill	0.953	shape
+Objects & Tools	Light Bulb Led Alternate	lightbulb.led.wide.fill	0.985	lightbulb.fill	0.864	shape
+Objects & Tools	Medal	medal.fill	0.965	pedal.accelerator.fill	0.789	shape
+Objects & Tools	Fossil Shell	fossil.shell.fill	0.975	capsule.fill	0.796	shape
+Objects & Tools	Hat Cap	hat.cap.fill	0.981	vision.pro.badge.play.fill	0.816	shape
+Objects & Tools	Book Wrench	book.and.wrench.fill	0.956	book.fill	0.891	shape
+Objects & Tools	Key Radiowaves	key.radiowaves.forward.fill	0.971	hand.thumbsdown.fill	0.751	shape
+Objects & Tools	Shipping Box	shippingbox.fill	0.980	cube.transparent.fill	0.922	shape
+Objects & Tools	Bell Badge	bell.badge.fill	0.978	bell.fill	0.923	shape
+Objects & Tools	Bell Badge Waveform	bell.badge.waveform.fill	0.981	bell.badge.waveform.slash.fill	0.878	shape
+Objects & Tools	Bell Slash	bell.slash.fill	0.980	bell.badge.slash.fill.rtl	0.925	shape
+Objects & Tools	Bell And Waves	bell.and.waves.left.and.right.fill	0.984	sensor.radiowaves.left.and.right.fill	0.892	shape
+Objects & Tools	Swatch Palette	swatchpalette.fill	0.966	rectangle.portrait.and.arrow.forward.fill	0.794	shape
+Objects & Tools	Mug Alternate	mug.fill	0.996	app.fill	0.896	shape
+Objects & Tools	Oil Can	oilcan.fill	0.970	oilcan	0.775	shape
+Objects & Tools	Newspaper	newspaper.fill	0.991	tengesign.square.fill	0.854	shape
+Objects & Tools	Megaphone	megaphone.fill	0.980	pano.fill	0.802	shape
+Objects & Tools	Basket	basket.fill	0.977	pentagon.fill	0.812	shape
+Objects & Tools	Level	level.fill	0.987	macmini.gen3.fill	0.906	shape
+Objects & Tools	Fireplace	fireplace.fill	0.934	archivebox.fill	0.864	shape
+Objects & Tools	Cabinet	cabinet.fill	0.996	rectangle.portrait.split.2x1.fill	0.938	shape
+Objects & Tools	Dryer	dryer.fill	0.936	dishwasher.fill	0.836	shape
+Objects & Tools	Sink	sink.fill	0.979	hand.thumbsup.fill	0.849	shape
+Objects & Tools	Pin	pin.fill	0.990	arrowtriangle.down.2.fill	0.832	shape
+Objects & Tools	Shoe	shoe.fill	0.997	battery.100percent	0.817	shape
+Objects & Tools	Water Bottle	waterbottle.fill	0.986	appletvremote.gen3.fill	0.832	shape
+Objects & Tools	Sd Card	sdcard.fill	0.978	rectangle.portrait.fill	0.937	shape
+Objects & Tools	Sim Card	simcard.fill	0.973	text.rectangle.page.fill	0.895	shape
+Objects & Tools	esim	esim.fill	0.974	dot.squareshape.fill	0.907	shape
+Objects & Tools	Scale Mass	scalemass.fill	0.994	arrowtriangle.up.fill	0.905	shape
+Objects & Tools	Hockey Puck	hockey.puck.fill	0.987	digitalcrown.horizontal.fill	0.937	shape
+Objects & Tools	Australian Football	australian.football.fill	0.973	american.football.professional.fill	0.977	shape
+Objects & Tools	American Football	american.football.fill	0.950	american.football.professional.fill	0.892	shape
+Objects & Tools	Beach Umbrella	beach.umbrella.fill	0.977	beach.umbrella	0.765	shape
+Objects & Tools	Shower Handheld	shower.handheld.fill	0.974	shower.handheld	0.758	shape
+Objects & Tools	Signpost Right	signpost.right.fill	0.982	signpost.and.arrowtriangle.up.fill	0.853	shape
+Objects & Tools	Horn Blast	horn.blast.fill	0.994	horn.blast	0.792	shape
+Objects & Tools	Iv Fluid Bag	ivfluid.bag.fill	0.989	building.fill	0.764	shape
+Objects & Tools	Hat Wide Brim	hat.widebrim.fill	0.997	cloud.fill	0.894	shape
+Objects & Tools	Globe Desk	globe.desk.fill	0.973	capsule.portrait.fill	0.838	shape
+Objects & Tools	Cup And Heat Waves	cup.and.heat.waves.fill	0.977	cup.and.heat.waves	0.811	shape
+Objects & Tools	Wrench Adjustable	wrench.adjustable.fill	0.978	snowboard.fill	0.784	shape
+Objects & Tools	Shield Fill	shield.fill	0.998	exclamationmark.shield.fill	0.973	shape
+Objects & Tools	Chart X Y Axis Line	chart.xyaxis.line	0.968	chart.line.uptrend.xyaxis	0.801	shape
+Objects & Tools	Sparkle Text Clipboard	sparkle.text.clipboard	0.967	heart.text.clipboard	0.929	shape
+Gaming	Home	house.fill	0.980	play.house.fill	0.946	shape
+Gaming	Game Controller	gamecontroller.fill	0.996	vision.pro.fill	0.860	shape
+Gaming	Plus	plus	0.965	sparkle	0.883	shape
+Gaming	Target	circle.circle	0.953	power.circle	0.918	shape
+Gaming	Flag2 Crossed	flag.2.crossed.fill	0.980	flag.pattern.checkered.2.crossed	0.882	shape
+Gaming	Flag Checkered2 Crossed	flag.pattern.checkered.2.crossed	0.926	flag.2.crossed.fill	0.858	shape
+Gaming	X	multiply	0.974	stroke.line.diagonal.slash	0.946	shape
+Gaming	Checkered Flag	flag.pattern.checkered	0.969	flag.fill	0.834	shape
+Gaming	Arcade Stick Console	arcade.stick.console.fill	0.958	rectangle.ratio.16.to.9.fill	0.906	shape
+Gaming	Gearshift Manual Six Speed Transmission	gearshift.layout.sixspeed	0.980	signal.meter.horizontal.bars.4	0.717	shape
+Gaming	Phone Game Controller	formfitting.gamecontroller.fill	0.972	videoprojector.fill	0.770	shape
+Gaming	D Pad	dpad.fill	0.993	circle.grid.cross.fill	0.930	shape
+Home	Home	house.fill	0.978	play.house.fill	0.944	shape
+Home	Light Bulb	lightbulb.fill	0.997	lightbulb.led.fill	0.963	shape
+Home	Laundry Machine	washer.fill	0.956	squareshape.fill	0.801	shape
+Home	Stove	stove.fill	0.977	squareshape.fill	0.843	shape
+Home	Bathtub	bathtub.fill	0.976	button.angledbottom.horizontal.right.fill	0.856	shape
+Home	Shower	shower.fill	0.980	shower	0.871	shape
+Home	Bed	bed.double.fill	0.994	bolt.car.fill	0.838	shape
+Home	Staircase	stairs	0.968	eyedropper.full	0.612	shape
+Home	Power Outlet Strip	poweroutlet.strip	0.911	macmini.gen2.fill	0.743	shape
+Home	Dehumidifier	dehumidifier.fill	0.982	rectangle.ratio.3.to.4.fill	0.858	shape
+Home	Air Purifier	air.purifier.fill	0.974	dehumidifier.fill	0.847	shape
+Home	Heater Vertical	heater.vertical.fill	0.962	air.conditioner.vertical.fill	0.946	shape
+Home	Air Conditioner Vertical	air.conditioner.vertical.fill	0.955	heater.vertical.fill	0.943	shape
+Home	Sprinkler And Droplets	sprinkler.and.droplets	0.969	sprinkler.and.droplets.fill	0.897	shape
+Home	Spigot	spigot.fill	0.990	engine.combustion.fill	0.760	shape
+Home	Sensor	sensor.fill	0.985	video.fill	0.877	shape
+Home	Chair	chair.fill	0.980	bookmark.fill	0.901	shape
+Home	Robotic Vacuum	robotic.vacuum.fill	0.913	capsule.long.fill	0.865	shape
+Home	Homekit	apple.homekit	0.920	music.note.house.fill	0.783	shape
+Home	Lamp Desk	lamp.desk.fill	0.976	lamp.desk	0.741	shape
+Home	Lamp Ceiling	lamp.ceiling.fill	0.951	flask.fill	0.826	shape
+Home	Fan Floor	fan.floor.fill	0.977	wineglass	0.715	shape
+Home	Fan	fan.fill	0.974	square.split.2x2.fill	0.909	shape
+Home	Fan Ceiling	fan.ceiling.fill	0.984	fan.and.light.ceiling.fill	0.953	shape
+Home	Lamp Floor	lamp.floor.fill	0.981	wineglass.fill	0.876	shape
+Home	Balloon	balloon.fill	0.983	key.fill	0.872	shape
+Home	Party Popper	party.popper.fill	0.980	party.popper	0.848	shape
+Home	Popcorn	popcorn.fill	0.990	placeholdertext.fill	0.850	shape
+Home	Frying Pan	frying.pan.fill	0.943	frying.pan	0.840	shape
+Home	Sofa	sofa.fill	0.989	vision.pro.fill	0.893	shape
+Home	House WiFi	house.badge.wifi.fill	0.975	house.badge.exclamationmark.fill	0.912	shape
+Home	Oven	oven.fill	0.950	rectangle.grid.1x2.fill	0.835	shape
+Home	Microwave	microwave.fill	0.960	rectangle.ratio.16.to.9.fill	0.865	shape
+Home	Refrigerator	refrigerator.fill	0.986	rectangle.ratio.9.to.16.fill	0.909	shape
+Home	Toilet	toilet.fill	0.976	applepencil.adapter.usb.c.fill	0.835	shape
+Home	Light Bulb Led	lightbulb.led.fill	0.994	lightbulb.fill	0.953	shape
+Home	Light Bulb Led Alternate	lightbulb.led.wide.fill	0.985	lightbulb.fill	0.864	shape
+Home	Fireplace	fireplace.fill	0.934	archivebox.fill	0.864	shape
+Home	Cabinet	cabinet.fill	0.996	rectangle.portrait.split.2x1.fill	0.938	shape
+Home	Dryer	dryer.fill	0.925	dishwasher.fill	0.836	shape
+Home	Sink	sink.fill	0.979	hand.thumbsup.fill	0.849	shape
+Home	Shower Handheld	shower.handheld.fill	0.974	shower.handheld	0.758	shape
+Commerce	Shopping Cart	cart.fill	0.980	rectangle.fill.badge.person.crop	0.771	shape
+Commerce	Handbag	bag.fill	0.996	pentagon.fill	0.926	shape
+Commerce	Credit Card	creditcard.fill	0.983	creditcard.rewards.fill	0.976	shape
+Commerce	Dollar Sign With Line	dollarsign	0.965	guaranisign	0.804	shape
+Commerce	Euro Sign	eurosign	0.967	lirasign	0.680	shape
+Commerce	Pound Sign	sterlingsign	0.943	lirasign	0.824	shape
+Commerce	Yen Sign	chineseyuanrenminbisign	0.946	yensign	0.946	shape
+Commerce	Bitcoin Symbol	bitcoinsign	0.953	bahtsign	0.851	shape
+Commerce	Signature	signature	0.983	smoke.fill	0.636	shape
+Commerce	Basket	basket.fill	0.977	pentagon.fill	0.812	shape
+Commerce	Banknote	banknote.fill	0.948	rectangle.ratio.16.to.9.fill	0.879	shape
+Objects	Grocery Store	storefront.fill	0.951	square.fill	0.823	shape
+Objects	Web Compass	safari.fill	0.977	pill.circle.fill	0.954	shape
+Objects	Message Bubbles	cloud.fill	0.897	capsule.long.fill	0.895	shape
+Objects	Calculator	lightswitch.on.fill	0.816	iphone.duo.case	0.807	shape
+Objects	Database Cylinder Stack	cylinder.split.1x2.fill	0.992	cylinder.fill	0.940	shape
+Objects	Music Beamed Eighth Notes	rectangle.portrait.badge.plus.fill	0.689	beats.solobuds.left	0.675	none
+Objects	Baseball	octagon.fill	0.933	moonphase.full.moon.inverse	0.924	shape
+Objects	Basketball	octagon.fill	0.918	moonphase.full.moon.inverse	0.916	shape
+Objects	Soccer Ball	figure.hockey.circle.fill	0.870	play.circle.fill	0.863	shape
+Objects	Football	american.football.fill	0.756	app.badge.fill	0.797	name
+Objects	Horse	bubble.middle.top.fill	0.816	button.roundedtop.horizontal.fill	0.815	shape
+Objects	Cartoon Heart	heart.fill	0.942	suit.heart.fill	0.942	shape
+Objects	Two Cartoon Hearts	pill.fill	0.788	surfboard.fill	0.772	none
+Objects	Star	star.fill	0.970	star.slash.fill	0.888	shape
+Objects	Star Half Filled	star.leadinghalf.filled	0.955	star.fill	0.856	shape
+Objects	Fruit	apple.logo	0.906	square.and.arrow.down.fill	0.896	shape
+Objects	Cat	cat.fill	0.683	lanyardcard.fill	0.858	name
+Objects	Dog	dog.fill	0.575	heart.fill	0.844	name
+Objects	Bear	square.fill	0.863	app.fill	0.862	shape
+Objects	Tiger	square.fill	0.847	app.fill	0.846	shape
+Objects	Monkey	homepod.mini.fill	0.787	viewfinder.circle.fill	0.758	none
+Objects	Ram	message.badge.filled.fill	0.815	message.badge.fill	0.809	shape
+Objects	Rabbit	lanyardcard.fill	0.833	iphone.duo.case	0.827	shape
+Objects	Snake	document.badge.ellipsis.fill	0.712	airpods.gen4.chargingcase.wireless.fill	0.710	none
+Objects	Chicken	circlebadge.fill	0.844	moonphase.full.moon.inverse	0.843	shape
+Objects	Pig	button.angledtop.vertical.right.fill	0.828	button.angledtop.vertical.left.fill	0.826	shape
+Objects	Mouse	bubble.middle.bottom.fill	0.856	bubble.right.fill	0.848	shape
+Objects	Cow	seal.fill	0.844	diamond.fill	0.840	shape
+Objects	Dragon	heart.fill	0.737	suit.heart.fill	0.737	none
+Objects	Alien	ev.plug.dc.chademo.fill	0.894	shoe.circle.fill	0.885	shape
+Objects	Alien Monster	button.roundedbottom.horizontal.fill	0.829	button.horizontal.fill	0.826	shape
+Objects	Robot	bubble.middle.top.fill	0.853	pentagon.fill	0.837	shape
+Objects	Ghost	pentagon.fill	0.847	message.fill	0.825	shape
+Objects	Pile Of Poop	triangle.fill	0.852	arrowtriangle.up.fill	0.847	shape
+Objects	Skull	shield.fill	0.807	web.camera.fill	0.805	shape
+Objects	Rocket	tag.fill	0.815	location.fill	0.798	shape
+Objects	2×2 Rectangle Grid	rectangle.grid.2x2.fill	0.987	rectangle.split.2x2.fill	0.954	shape
+Objects	Rectangle Split In Two	rectangle.split.2x1.fill	0.988	plus.rectangle.fill	0.957	shape
+Objects	Rectangle Split In Three	rectangle.split.3x1.fill	0.986	map.fill	0.923	shape
+Objects	Square Stack	square.stack.fill	0.989	music.note.square.stack.fill	0.945	shape
+Objects	Paint Bucket Classic	paint.bucket.classic	0.978	smallcircle.circle.fill	0.656	shape
+Variable	Thermometer	thermometer.medium	0.973	thermometer.low	0.957	shape
+Variable	Bar Graph	chart.bar.fill	0.995	rectangle.split.3x1.fill	0.896	shape
+Variable	Speaker Wave1	speaker.wave.1.fill	0.985	cross.fill	0.850	shape
+Variable	Speaker Wave2	speaker.wave.2.fill	0.987	speaker.zzz.fill	0.835	shape
+Variable	Speaker Wave3	speaker.wave.3.fill	0.979	speaker.wave.3	0.810	shape
+Variable	Magic Wand	wand.and.rays.inverse	0.983	wand.and.rays	0.935	shape
+Variable	Shower	shower.fill	0.980	shower	0.871	shape
+Variable	Three D Square Stack	square.stack.3d.down.right.fill	0.971	square.stack.3d.down.forward.fill	0.971	shape
+Variable	Apple Watch Waves	applewatch	0.926	exclamationmark.applewatch	0.913	shape
+Variable	iPhone Radio Waves	iphone	0.907	iphone.gen3	0.907	shape
+Variable	Sprinkler And Droplets	sprinkler.and.droplets	0.970	sprinkler.and.droplets.fill	0.894	shape
+Variable	Sensor	sensor.fill	0.985	video.fill	0.877	shape
+Variable	Ellipsis	ellipsis	0.960	guidepoint.horizontal	0.759	shape
+Variable	Loading Indicator	rays	0.980	wand.and.rays	0.860	shape
+Variable	Target	circle.circle	0.953	power.circle	0.918	shape
+Variable	Feed	dot.radiowaves.right	0.956	dot.radiowaves.forward	0.956	shape
+Variable	Wi-Fi	wifi	0.951	field.of.view.wide.fill	0.782	shape
+Variable	AirPlay Audio	airplay.audio	0.903	xmark.octagon.fill	0.771	shape
+Variable	Waveform	waveform	0.928	waveform.mid	0.687	shape
+Variable	Music Live Photo	livephoto	0.984	livephoto.play	0.776	shape
+Variable	Slowmo	slowmo	0.969	timelapse	0.797	shape
+Variable	Timelapse	timelapse	0.971	slowmo	0.799	shape
+Variable	Homekit	apple.homekit	0.920	music.note.house.fill	0.783	shape
+Variable	House WiFi	house.badge.wifi.fill	0.975	house.badge.exclamationmark.fill	0.912	shape
+Variable	Humidity	humidity.fill	0.973	humidity	0.863	shape
+Variable	Thermometer Sun	thermometer.sun.fill	0.935	thermometer.sun	0.835	shape
+Variable	Thermometer Snowflake	thermometer.snowflake	0.910	thermometer.variable.badge.clock	0.765	shape
+Variable	Antenna Radiowaves	antenna.radiowaves.left.and.right	0.975	antenna.radiowaves.left.and.right.slash	0.709	shape
+Variable	Key Radiowaves	key.radiowaves.forward.fill	0.971	hand.thumbsdown.fill	0.751	shape
+Variable	Bell Badge Waveform	bell.badge.waveform.fill	0.981	bell.badge.waveform.slash.fill	0.878	shape
+Variable	Bell And Waves	bell.and.waves.left.and.right.fill	0.984	sensor.radiowaves.left.and.right.fill	0.892	shape
+Variable	Shower Handheld	shower.handheld.fill	0.974	shower.handheld	0.758	shape
+Variable	Chart Dots Scatter	chart.dots.scatter	0.957	chart.line.uptrend.xyaxis	0.663	shape
+Variable	Chart Bar X Axis	chart.bar.xaxis	0.986	chart.bar.xaxis.descending	0.879	shape
+Variable	Chart Bar Y Axis	chart.bar.yaxis	0.952	octagon.fill	0.796	shape
+Variable	Chart Bar X Axis Ascending	chart.bar.xaxis.ascending	0.985	chart.bar.xaxis	0.835	shape
+Variable	Chart Bar X Axis Descending	chart.bar.xaxis.descending	0.986	chart.bar.xaxis	0.877	shape
+Weather	Thermometer	thermometer.medium	0.973	thermometer.low	0.957	shape
+Weather	Degrees Celsius Temperature	degreesign.celsius	0.915	ipod.shuffle.gen2	0.581	shape
+Weather	Degrees Farenheit Temperature	degreesign.fahrenheit	0.960	plus	0.643	shape
+Weather	Humidity	humidity.fill	0.973	humidity	0.863	shape
+Weather	Sparkles Stars	sparkles	0.958	carseat.right.up.and.down.fill	0.613	shape
+Weather	Moon Haze	moon.haze.fill	0.879	moon.haze	0.879	name
+Weather	Moon Stars	moon.stars.fill	0.962	moon.zzz.fill	0.832	shape
+Weather	Sun	sun.max.fill	0.982	sun.lefthalf.filled	0.920	shape
+Weather	Moon	moon.fill	0.986	powersleep	0.857	shape
+Weather	Snowflake	snowflake	0.955	snowflake.slash	0.809	shape
+Weather	Cloud	cloud.fill	0.976	icloud.fill	0.944	shape
+Weather	Cloud Raining	cloud.rain.fill	0.993	cloud.heavyrain.fill	0.979	shape
+Weather	Cloud Hail	cloud.hail.fill	0.994	cloud.snow.fill	0.961	shape
+Weather	Cloud Sleet	cloud.sleet.fill	0.986	cloud.snow.fill	0.961	shape
+Weather	Cloud Bolt	cloud.bolt.fill	0.995	cloud.bolt.rain.fill	0.973	shape
+Weather	Cloud Bolt Rain	cloud.bolt.rain.fill	0.990	cloud.bolt.fill	0.967	shape
+Weather	Cloud Sun	cloud.sun.fill	0.993	cloud.moon.fill	0.823	shape
+Weather	Cloud Sun Rain	cloud.sun.rain.fill	0.980	cloud.sun.bolt.fill	0.917	shape
+Weather	Cloud Sun Bolt	cloud.sun.bolt.fill	0.985	cloud.sun.rain.fill	0.892	shape
+Weather	Cloud Moon	cloud.moon.fill	0.989	cloud.fill	0.849	shape
+Weather	Cloud Moon Rain	cloud.moon.rain.fill	0.989	cloud.moon.bolt.fill	0.938	shape
+Weather	Cloud Moon Bolt	cloud.moon.bolt.fill	0.983	cloud.moon.rain.fill	0.934	shape
+Weather	Wind	wind	0.928	wind.snow	0.618	shape
+Weather	Wind Snow	wind.snow	0.941	wind	0.720	shape
+Weather	Tornado Twister	tornado	0.985	pedal.accelerator.fill	0.645	shape
+Weather	Thermometer Sun	thermometer.sun.fill	0.935	thermometer.sun	0.835	shape
+Weather	Thermometer Snowflake	thermometer.snowflake	0.910	thermometer.variable.badge.clock	0.765	shape
+Weather	Sunset	sunset.fill	0.979	sunrise.fill	0.932	shape
+Weather	Sunrise	sunrise.fill	0.978	sunset.fill	0.929	shape
+Nature	Fire	flame.fill	0.978	lock.document.fill	0.870	shape
+Nature	Mountains	mountain.2.fill	0.969	truck.pickup.side.lock.open.fill	0.798	shape
+Nature	Lightning Bolt	bolt.fill	0.977	bolt	0.873	shape
+Nature	Water Drop	drop.fill	0.998	cone.fill	0.915	shape
+Nature	Carrot	carrot.fill	0.987	snowboard.fill	0.822	shape
+Nature	Fish	fish.fill	0.987	arrowshape.forward.fill	0.917	shape
+Nature	Atom	atom	0.962	hexagon.fill	0.801	shape
+Nature	Pawprint	pawprint.fill	0.986	26.circle.fill.ar	0.843	shape
+Nature	Tortoise	tortoise.fill	0.985	beats.solobuds.chargingcase.fill	0.763	shape
+Nature	Hare	hare.fill	0.988	shift.fill	0.833	shape
+Nature	Dog Alternate	dog.fill	0.988	service.dog.fill	0.957	shape
+Nature	Cat Alternate	cat.fill	0.994	dog.fill	0.800	shape
+Nature	Lizard	lizard.fill	0.973	lizard	0.787	shape
+Nature	Bird	bird.fill	0.991	arrowshape.up.fill	0.807	shape
+Nature	Ant	ant.fill	0.968	placeholdertext.fill	0.842	shape
+Nature	Ladybug	ladybug.fill	0.974	ladybug.slash.fill	0.887	shape
+Nature	Leaf	leaf.fill	0.982	button.angledbottom.horizontal.left.fill	0.855	shape
+Nature	Humidity	humidity.fill	0.973	humidity	0.863	shape
+Nature	Sparkles Stars	sparkles	0.958	carseat.right.up.and.down.fill	0.613	shape
+Nature	Moon Haze	moon.haze.fill	0.879	moon.haze	0.879	name
+Nature	Moon Stars	moon.stars.fill	0.962	moon.zzz.fill	0.832	shape
+Nature	Sun	sun.max.fill	0.982	sun.lefthalf.filled	0.920	shape
+Nature	Moon	moon.fill	0.986	powersleep	0.857	shape
+Nature	Snowflake	snowflake	0.955	snowflake.slash	0.809	shape
+Nature	Cloud	cloud.fill	0.976	icloud.fill	0.944	shape
+Nature	Cloud Raining	cloud.rain.fill	0.993	cloud.heavyrain.fill	0.979	shape
+Nature	Cloud Hail	cloud.hail.fill	0.994	cloud.snow.fill	0.961	shape
+Nature	Cloud Sleet	cloud.sleet.fill	0.986	cloud.snow.fill	0.961	shape
+Nature	Cloud Bolt	cloud.bolt.fill	0.995	cloud.bolt.rain.fill	0.973	shape
+Nature	Cloud Bolt Rain	cloud.bolt.rain.fill	0.990	cloud.bolt.fill	0.967	shape
+Nature	Cloud Sun	cloud.sun.fill	0.993	cloud.moon.fill	0.823	shape
+Nature	Cloud Sun Rain	cloud.sun.rain.fill	0.980	cloud.sun.bolt.fill	0.917	shape
+Nature	Cloud Sun Bolt	cloud.sun.bolt.fill	0.985	cloud.sun.rain.fill	0.892	shape
+Nature	Cloud Moon	cloud.moon.fill	0.989	cloud.fill	0.849	shape
+Nature	Cloud Moon Rain	cloud.moon.rain.fill	0.989	cloud.moon.bolt.fill	0.938	shape
+Nature	Cloud Moon Bolt	cloud.moon.bolt.fill	0.983	cloud.moon.rain.fill	0.934	shape
+Nature	Wind	wind	0.928	wind.snow	0.618	shape
+Nature	Wind Snow	wind.snow	0.941	wind	0.720	shape
+Nature	Tornado Twister	tornado	0.985	pedal.accelerator.fill	0.645	shape
+Nature	Thermometer Sun	thermometer.sun.fill	0.935	thermometer.sun	0.835	shape
+Nature	Thermometer Snowflake	thermometer.snowflake	0.910	thermometer.variable.badge.clock	0.765	shape
+Nature	Sunset	sunset.fill	0.979	sunrise.fill	0.932	shape
+Nature	Sunrise	sunrise.fill	0.978	sunset.fill	0.929	shape
+Nature	Fossil Shell	fossil.shell.fill	0.975	capsule.fill	0.796	shape
+Nature	Apple Meditate	apple.meditate	0.944	arrowtriangle.down.fill	0.584	shape
+Human	Footprints	shoeprints.fill	0.994	align.vertical.bottom.fill	0.802	shape
+Human	Hearing Aid	hearingdevice.ear.fill	0.995	ear.fill	0.912	shape
+Human	Man	figure.stand	0.985	figure.teen	0.981	shape
+Human	Person In Wheelchair	figure.roll	0.952	lightswitch.off.fill	0.657	shape
+Human	Person	person.fill	0.996	flask.fill	0.885	shape
+Human	People Two Overlapping	person.2.fill	0.988	person.fill.checkmark.and.xmark.rtl	0.827	shape
+Human	People Three Overlapping	person.3.fill	0.990	person.3.sequence.fill	0.927	shape
+Human	Person Dancing	figure.dance	0.990	pointer.arrow	0.689	shape
+Human	Person Lifting Weight	figure.strengthtraining.traditional	0.993	figure.arms.open	0.784	shape
+Human	Person Skiing	figure.skiing.crosscountry	0.960	triangle.fill	0.645	shape
+Human	Person Snowboarding	figure.snowboarding	0.950	figure.surfing	0.697	shape
+Human	Person Swimming	figure.pool.swim	0.952	vision.pro.and.arrow.forward.fill	0.633	shape
+Human	Person Hiking	figure.hiking	0.980	figure.walk	0.831	shape
+Human	Person Walking	figure.walk	0.968	figure.hiking	0.857	shape
+Human	Person Running	figure.run	0.985	figure.indoor.soccer	0.695	shape
+Human	Brain Head Profile	brain.filled.head.profile	0.966	brain.head.profile	0.865	shape
+Human	Brain	brain.fill	0.973	pip.fill	0.827	shape
+Human	Hand With Spread Fingers	hand.raised.fill	0.985	hand.raised.palm.facing.fill	0.974	shape
+Human	Hand Raised With Slash	hand.raised.slash.fill	0.981	drop.degreesign.slash.fill.rtl	0.809	shape
+Human	Thumbs Up	hand.thumbsup.fill	0.983	sink.fill	0.836	shape
+Human	Person Walking Suitcase	figure.walk.suitcase.rolling	0.970	figure.walk.departure	0.761	shape
+Human	Person Number Sign Rectangle	person.number.sign.rectangle	0.949	person.text.rectangle	0.873	shape
+Human	Person Badge Creditcard	person.badge.creditcard	0.943	person.badge.shield.exclamationmark	0.768	shape
+Human	Braille	hand.point.up.braille.fill	0.967	hand.point.up.fill	0.813	shape
+Human	Smiley Face	face.smiling.inverse	0.981	octagon.fill	0.960	shape
+Human	Figure Wave	figure.wave	0.986	figure.stand	0.860	shape
+Human	Calendar Person	calendar.and.person	0.967	calendar.day.and.person	0.917	shape
+Human	Person Contact Magnifying Glass	person.crop.circle.badge.magnifyingglass.fill	0.986	person.crop.circle.badge.moon.fill	0.850	shape
+Human	Figure Run Treadmill	figure.run.treadmill	0.992	figure.walk.treadmill	0.727	shape
+Human	Figure Walk Treadmill	figure.walk.treadmill	0.993	figure.run.treadmill	0.737	shape
+Human	Figure Ice Skating	figure.ice.skating	0.993	hand.thumbsdown.fill	0.610	shape
+Human	Wheelchair	wheelchair	0.861	rectangle.stack.and.person.fill	0.599	name
+Human	Person Archery	figure.archery	0.980	figure.basketball	0.651	shape
+Human	Person Basketball	figure.basketball	0.977	figure.boxing	0.667	shape
+Human	Person Climbing	figure.climbing	0.972	dial.low.fill	0.658	shape
+Human	Person Stretch Cooldown	figure.cooldown	0.990	figure.wave	0.633	shape
+Human	Person Core Training	figure.core.training	0.978	mediastick	0.735	shape
+Human	Person Curling	figure.curling	0.966	triangleshape.fill	0.641	shape
+Human	Person Elliptical	figure.elliptical	0.995	figure.martial.arts	0.703	shape
+Human	Person Fencing	figure.fencing	0.989	figure.pickleball	0.707	shape
+Human	Person Gymnastics	figure.gymnastics	0.950	hand.point.right.fill	0.702	shape
+Human	Person Interval Training	figure.highintensity.intervaltraining	0.950	figure	0.717	shape
+Human	Person Hockey	figure.hockey	0.921	figure.field.hockey	0.819	shape
+Human	Person Ice Hockey	figure.ice.hockey	0.974	nose.fill	0.698	shape
+Human	Person Indoor Cycle	figure.indoor.cycle	0.968	iphone.case	0.684	shape
+Human	Person Cycle Bike	figure.outdoor.cycle	0.964	binoculars.fill	0.712	shape
+Human	Person Rowing	figure.outdoor.rowing	0.929	square.stack.fill	0.688	shape
+Human	Person Skateboarding	figure.skateboarding	0.982	suitcase.rolling.fill	0.652	shape
+Human	Person Stair Stepper	figure.stair.stepper	0.964	figure.stairs	0.711	shape
+Human	Hand Point Up Left	hand.point.up.left.fill	0.990	button.angledtop.vertical.right.fill	0.835	shape
+Human	Hand Tap	hand.tap.fill	0.972	hand.point.up.left.fill	0.800	shape
+Human	Hand Draw	hand.draw.fill	0.960	hand.point.up.left.and.text.fill	0.823	shape
+Human	Accessibility	accessibility.fill	0.976	figure.child.circle.fill	0.953	shape
+Human	Mustache	mustache.fill	0.986	macmini.gen2.fill	0.890	shape
+Keyboard	Globe	globe	0.956	octagon.fill	0.814	shape
+Keyboard	Keyboard	keyboard.fill	0.993	keyboard.onehanded.left.fill	0.933	shape
+Keyboard	Power	power	0.949	clock	0.819	shape
+Keyboard	Command	command	0.960	squareshape.split.3x3	0.818	shape
+Keyboard	Sun	sun.max.fill	0.982	sun.lefthalf.filled	0.920	shape
+Camera & Photos	Mountain Picture	photo.fill	0.982	photo.slash.fill	0.895	shape
+Camera & Photos	Camera	camera.fill	0.966	arrow.trianglehead.2.clockwise.rotate.90.camera.fill	0.930	shape
+Camera & Photos	Lightning Bolt	bolt.fill	0.977	bolt	0.873	shape
+Camera & Photos	Rectangle Stack	rectangle.stack.fill	0.989	checkmark.rectangle.stack.fill	0.964	shape
+Camera & Photos	Photo Stack	photo.fill.on.rectangle.fill	0.982	photo.on.rectangle.angled.fill	0.910	shape
+Camera & Photos	Photo Stack Angled	photo.on.rectangle.angled	0.968	photo.on.rectangle	0.805	shape
+Camera & Photos	Camera Aperture	camera.aperture	0.962	circle.circle	0.875	shape
+Camera & Photos	Left Chevron Arrow	chevron.left	0.925	chevron.backward	0.925	shape
+Camera & Photos	Right Chevron Arrow	chevron.right	0.941	chevron.forward	0.941	shape
+Camera & Photos	Up Chevron Arrow	chevron.up	0.943	control	0.943	shape
+Camera & Photos	Down Chevron Arrow	chevron.down	0.945	steeringwheel.arrow.trianglehead.counterclockwise.and.clockwise	0.609	shape
+Camera & Photos	Shrink Arrows	arrow.down.right.and.arrow.up.left	0.961	arrow.down.forward.and.arrow.up.backward	0.961	shape
+Camera & Photos	Sync Arrows	arrow.trianglehead.2.clockwise.rotate.90	0.968	exclamationmark.arrow.trianglehead.2.clockwise.rotate.90	0.913	shape
+Camera & Photos	Three Overlapping Circles	circlebadge	0.913	moonphase.full.moon	0.877	shape
+Camera & Photos	Music Live Photo Play	livephoto.play	0.984	livephoto	0.773	shape
+Camera & Photos	Music Live Photo	livephoto	0.984	livephoto.play	0.776	shape
+Camera & Photos	Camera Viewfinder	camera.viewfinder	0.951	creditcard.viewfinder	0.876	shape
+Communication	Movie Camera	video.fill	0.988	questionmark.video.fill	0.963	shape
+Communication	Microphone	microphone.fill	0.967	microphone.slash.fill	0.852	shape
+Communication	Chat Bubble	message.fill	0.992	exclamationmark.message.fill	0.975	shape
+Communication	Message Bubble	text.bubble.fill	0.974	bubble.fill	0.950	shape
+Communication	Mail Envelope	envelope.fill	0.985	envelope.front.fill.rtl	0.889	shape
+Communication	Mail Envelope Open	envelope.open.fill	0.986	pentagon.bottomhalf.filled	0.828	shape
+Communication	Phone	phone.fill	0.990	phone.arrow.up.right.fill	0.889	shape
+Communication	Send Message	arrow.up.message.fill	0.988	exclamationmark.message.fill	0.969	shape
+Communication	Add Message	plus.message.fill	0.988	exclamationmark.message.fill	0.968	shape
+Communication	Recording Tape	recordingtape	0.943	circle.grid.2x1	0.920	shape
+Communication	Quote Bubble	quote.bubble.fill	0.976	backward.bubble.fill	0.951	shape
+Communication	Waveform	waveform	0.928	waveform.mid	0.687	shape
+Media	Video Symbol	play.rectangle.fill	0.988	plus.rectangle.fill	0.962	shape
+Media	Play	play.fill	0.988	arrowtriangle.forward.fill	0.945	shape
+Media	Rewind	backward.fill	0.996	speaker.badge.exclamationmark.fill	0.826	shape
+Media	Stop	stop.fill	0.971	squareshape.fill	0.975	shape
+Media	Fast Forward	forward.fill	0.997	battery.100percent	0.843	shape
+Media	Infinity	infinity	0.955	circle.grid.2x1	0.871	shape
+Media	Shuffle Arrows	shuffle	0.966	eyes.inverse	0.646	shape
+Media	Text Append	text.append	0.951	text.justify.right	0.784	shape
+Media	Text Insert	text.insert	0.946	text.quote	0.795	shape
+Connectivity	Network Storage	externaldrive.connected.to.line.below.fill	0.994	circlebadge.fill	0.837	shape
+Connectivity	Network	network	0.958	network.slash	0.838	shape
+Connectivity	Cloud Service	icloud.fill	0.991	exclamationmark.icloud.fill	0.975	shape
+Connectivity	Feed	dot.radiowaves.right	0.956	dot.radiowaves.forward	0.956	shape
+Connectivity	Wi-Fi	wifi	0.951	field.of.view.wide.fill	0.782	shape
+Connectivity	Personal Hotspot	personalhotspot	0.946	personalhotspot.slash	0.781	shape
+Connectivity	Bolt	bolt.horizontal.fill	0.994	bolt.horizontal	0.800	shape
+Connectivity	Bonjour Networking	bonjour	0.967	arrow.down.heart.fill	0.699	shape
+Connectivity	Antenna Radiowaves	antenna.radiowaves.left.and.right	0.975	antenna.radiowaves.left.and.right.slash	0.709	shape
+Fitness	Game Controller	gamecontroller.fill	0.996	vision.pro.fill	0.860	shape
+Fitness	Tennis Ball	tennisball.fill	0.978	octagon.fill	0.928	shape
+Fitness	Trophy	trophy.fill	0.983	wineglass.fill	0.860	shape
+Fitness	Person In Wheelchair	figure.roll	0.952	lightswitch.off.fill	0.657	shape
+Fitness	Person Dancing	figure.dance	0.990	pointer.arrow	0.689	shape
+Fitness	Person Lifting Weight	figure.strengthtraining.traditional	0.993	figure.arms.open	0.784	shape
+Fitness	Person Skiing	figure.skiing.crosscountry	0.960	triangle.fill	0.645	shape
+Fitness	Person Snowboarding	figure.snowboarding	0.950	figure.surfing	0.697	shape
+Fitness	Person Swimming	figure.pool.swim	0.952	vision.pro.and.arrow.forward.fill	0.633	shape
+Fitness	Person Hiking	figure.hiking	0.980	figure.walk	0.831	shape
+Fitness	Person Walking	figure.walk	0.968	figure.hiking	0.857	shape
+Fitness	Person Running	figure.run	0.985	figure.indoor.soccer	0.695	shape
+Fitness	Dumbbell	dumbbell.fill	0.990	vision.pro.fill	0.802	shape
+Fitness	Sports Court	sportscourt.fill	0.996	book.fill	0.872	shape
+Fitness	Tennis Racket	tennis.racket	0.908	carrot.fill	0.723	shape
+Fitness	Skateboard	skateboard.fill	0.993	pill.fill	0.886	shape
+Fitness	Duffle Bag	duffle.bag.fill	0.969	batteryblock.fill	0.795	shape
+Fitness	Flag2 Crossed	flag.2.crossed.fill	0.971	flag.pattern.checkered.2.crossed	0.871	shape
+Fitness	Flag Checkered2 Crossed	flag.pattern.checkered.2.crossed	0.926	flag.2.crossed.fill	0.858	shape
+Fitness	Figure Run Treadmill	figure.run.treadmill	0.992	figure.walk.treadmill	0.727	shape
+Fitness	Figure Walk Treadmill	figure.walk.treadmill	0.993	figure.run.treadmill	0.737	shape
+Fitness	Figure Ice Skating	figure.ice.skating	0.993	hand.thumbsdown.fill	0.610	shape
+Fitness	Checkered Flag	flag.pattern.checkered	0.969	flag.fill	0.834	shape
+Fitness	Person Archery	figure.archery	0.980	figure.basketball	0.651	shape
+Fitness	Person Basketball	figure.basketball	0.977	figure.boxing	0.667	shape
+Fitness	Person Climbing	figure.climbing	0.972	dial.low.fill	0.658	shape
+Fitness	Person Stretch Cooldown	figure.cooldown	0.990	figure.wave	0.633	shape
+Fitness	Person Core Training	figure.core.training	0.978	mediastick	0.735	shape
+Fitness	Person Curling	figure.curling	0.966	triangleshape.fill	0.641	shape
+Fitness	Person Elliptical	figure.elliptical	0.995	figure.martial.arts	0.703	shape
+Fitness	Person Fencing	figure.fencing	0.989	figure.pickleball	0.707	shape
+Fitness	Person Gymnastics	figure.gymnastics	0.950	hand.point.right.fill	0.702	shape
+Fitness	Person Interval Training	figure.highintensity.intervaltraining	0.950	figure	0.717	shape
+Fitness	Person Hockey	figure.hockey	0.921	figure.field.hockey	0.819	shape
+Fitness	Person Ice Hockey	figure.ice.hockey	0.974	nose.fill	0.698	shape
+Fitness	Person Indoor Cycle	figure.indoor.cycle	0.965	iphone.case	0.684	shape
+Fitness	Person Cycle Bike	figure.outdoor.cycle	0.964	binoculars.fill	0.712	shape
+Fitness	Person Rowing	figure.outdoor.rowing	0.929	square.stack.fill	0.688	shape
+Fitness	Person Skateboarding	figure.skateboarding	0.982	suitcase.rolling.fill	0.652	shape
+Fitness	Person Stair Stepper	figure.stair.stepper	0.964	figure.stairs	0.711	shape
+Fitness	Medal	medal.fill	0.965	pedal.accelerator.fill	0.789	shape
+Fitness	Hockey Puck	hockey.puck.fill	0.987	digitalcrown.horizontal.fill	0.937	shape
+Fitness	Australian Football	australian.football.fill	0.974	american.football.professional.fill	0.977	shape
+Fitness	American Football	american.football.fill	0.950	american.football.professional.fill	0.892	shape
+Accessibility	Hearing Aid	hearingdevice.ear.fill	0.995	ear.fill	0.914	shape
+Accessibility	Person In Wheelchair	figure.roll	0.952	lightswitch.off.fill	0.657	shape
+Accessibility	Person	figure	0.996	figure.arms.open	0.793	shape
+Accessibility	Braille	hand.point.up.braille.fill	0.967	hand.point.up.fill	0.813	shape
+Accessibility	Move Arrows	arrow.up.and.down.and.arrow.left.and.right	0.959	speaker.wave.1.arrowtriangles.up.right.down.left	0.816	shape
+Accessibility	Quote Bubble	quote.bubble.fill	0.976	backward.bubble.fill	0.951	shape
+Accessibility	Tortoise	tortoise.fill	0.985	beats.solobuds.chargingcase.fill	0.763	shape
+Accessibility	Hare	hare.fill	0.988	shift.fill	0.833	shape
+Accessibility	Text Format Size	textformat.size	0.955	4a	0.668	shape
+Accessibility	Wheelchair	wheelchair	0.861	rectangle.stack.and.person.fill	0.599	name
+Accessibility	Hand Tap	hand.tap.fill	0.972	hand.point.up.left.fill	0.800	shape
+Accessibility	Accessibility	accessibility.fill	0.976	figure.child.circle.fill	0.953	shape
+Accessibility	Siri	siri	0.953	siri.gen1	0.953	shape
+Time	Clock	clock.fill	0.980	exclamationmark.octagon.fill	0.968	shape
+Time	Alarm Clock	alarm.fill	0.985	stopwatch.fill	0.914	shape
+Time	Stopwatch	stopwatch.fill	0.981	i.circle.fill	0.937	shape
+Time	Hourglass	hourglass	0.966	hourglass.tophalf.filled	0.905	shape
+Time	Clock Badge Airplane	clock.badge.airplane	0.959	checkmark.circle.badge.airplane	0.848	shape
+Time	Timer	timer	0.953	gauge.with.needle	0.896	shape
+Privacy & Security	Key	key.fill	0.982	lightbulb.fill	0.863	shape
+Privacy & Security	Lock	lock.fill	0.984	exclamationmark.lock.fill	0.971	shape
+Privacy & Security	Unlock	lock.open.fill	0.984	rotate.left.fill	0.841	shape
+Privacy & Security	Hand With Spread Fingers	hand.raised.fill	0.985	hand.raised.palm.facing.fill	0.974	shape
+Privacy & Security	Hand Raised With Slash	hand.raised.slash.fill	0.981	drop.degreesign.slash.fill.rtl	0.809	shape
+Privacy & Security	Alert Triangle	exclamationmark.triangle.fill	0.973	info.triangle.fill	0.956	shape
+Privacy & Security	Checkmark	checkmark	0.943	carseat.left.fill	0.608	shape
+Privacy & Security	No Sign	nosign	0.952	circle.slash	0.914	shape
+Privacy & Security	Key Radiowaves	key.radiowaves.forward.fill	0.971	hand.thumbsdown.fill	0.751	shape
+Privacy & Security	Firewall	firewall.fill	0.996	person.2.shield.fill	0.942	shape
+Privacy & Security	Seal Fill	seal.fill	0.977	circlebadge.fill	0.965	shape
+Privacy & Security	Shield Fill	shield.fill	0.998	exclamationmark.shield.fill	0.973	shape
+Editing	Magic Wand With Stars	wand.and.sparkles.inverse	0.928	wand.and.sparkles	0.843	shape
+Editing	Magic Wand	wand.and.rays.inverse	0.983	wand.and.rays	0.935	shape
+Editing	Paintbrush	paintbrush.fill	0.962	paintbrush.slash.fill	0.877	shape
+Editing	Pencil	pencil	0.970	applepencil.gen1	0.942	shape
+Editing	Scissors	scissors	0.966	person.fill.turn.right	0.689	shape
+Editing	Color Dropper	eyedropper.halffull	0.987	eyedropper.full	0.965	shape
+Editing	Bandage	bandage.fill	0.978	skateboard.fill	0.872	shape
+Editing	Crop	crop	0.951	selection.pin.in.out	0.849	shape
+Editing	Sliders	slider.horizontal.3	0.921	rectangle.grid.1x3.fill	0.708	shape
+Editing	Three Overlapping Circles	circlebadge	0.913	moonphase.full.moon	0.877	shape
+Editing	Compose	square.and.pencil	0.886	app.badge	0.758	shape
+Editing	Dial Min	dial.low.fill	0.981	dial.medium.fill	0.935	shape
+Editing	Dial Max	dial.high.fill	0.982	dial.medium.fill	0.935	shape
+Editing	Eraser	eraser.fill	0.987	eraser.slash.fill	0.875	shape
+Editing	Scribble Variable	scribble.variable	0.943	scribble	0.821	shape
+Editing	Pencil And Scribble	pencil.and.scribble	0.971	applepencil.and.scribble	0.555	shape
+Editing	Signature	signature	0.983	smoke.fill	0.636	shape
+Editing	Paintbrush Pointed  	paintbrush.pointed.fill	0.977	snowboard.fill	0.799	shape
+Editing	Three D Move	move.3d	0.982	scale.3d	0.869	shape
+Editing	Bezier Curve	beziercurve	0.951	snowboard.fill	0.650	shape
+People	Person Giving Speech	iphone.case	0.747	macpro.gen2.fill	0.735	none
+People	Person Run Motion	suit.heart.fill	0.596	heart.fill	0.596	none
+People	Noise Cancellation	magsafe.batterypack.fill	0.825	lanyardcard.fill	0.800	shape
+People	Transparency	magsafe.batterypack.fill	0.772	clipboard.fill	0.768	none
+People	Grinning Face	face.smiling.inverse	0.911	octagon.fill	0.906	shape
+People	Face Smiling With Smiling Eyes	face.smiling.inverse	0.949	octagon.fill	0.951	shape
+People	Face Grinning With Squinting Eyes	face.smiling.inverse	0.890	ev.plug.ac.type.1.fill	0.901	shape
+People	Face With Tears Of Joy	hexagon.fill	0.860	circlebadge.fill	0.845	shape
+People	Face Rolling On The Floor Laughing	circle.dotted.circle.fill	0.830	circlebadge.fill	0.828	shape
+People	Face Winking With Stuck Out Tongue	face.smiling.inverse	0.908	chart.line.flattrend.xyaxis.circle.fill	0.909	shape
+People	Face Grimacing	face.smiling.inverse	0.927	person.2.circle.fill	0.923	shape
+People	Face Smiling With Heart Eyes	flag.2.crossed.circle.fill	0.879	poweroutlet.type.c.fill	0.867	shape
+People	Face Blowing A Kiss	face.smiling.inverse	0.910	circle.fill	0.918	shape
+People	Face Smiling With Hearts	hexagon.fill	0.864	circlebadge.fill	0.858	shape
+People	Face Smiling With Sunglasses	poweroutlet.type.k.fill	0.912	poweroutlet.type.c.fill	0.909	shape
+People	Face With Starry Eyes	face.smiling.inverse	0.840	octagon.fill	0.851	shape
+People	Memoji	person.2.shield.fill	0.834	shield.fill	0.823	shape
+People	Thumbs Up Emoji	hand.thumbsup.fill	0.848	suit.club.fill	0.837	shape
+People	Peace Hand Sign	macpro.gen2.fill	0.837	rectangle.ratio.9.to.16.fill	0.832	shape
+People	Love You Gesture	mug.fill	0.789	rectangle.portrait.and.arrow.forward.fill	0.768	none
+People	Closed Fist	tv.and.mediabox.fill	0.848	button.roundedtop.horizontal.fill	0.847	shape
+Symbols	Shortcuts Icon	hexagon.fill	0.945	square.2.layers.3d.fill	0.939	shape
+Symbols	Barcode	barcode	0.988	rectangle.fill	0.826	shape
+Symbols	QR Code	qrcode	0.931	square.grid.2x2	0.813	shape
+Symbols	Download Arrow	square.and.arrow.down.fill	0.974	square.and.arrow.up.fill	0.895	shape
+Symbols	Upload Arrow	square.and.arrow.up	0.965	document	0.757	shape
+Symbols	Question Mark	questionmark	0.958	questionmark.ar	0.701	shape
+Symbols	Info	info	0.947	arrowtriangle.up.2.fill	0.693	shape
+Symbols	Four Squares	square.grid.2x2.fill	0.971	app.grid.2x2.fill	0.967	shape
+Symbols	Twelve Squares	square.grid.4x3.fill	0.968	square.grid.month	0.883	shape
+Symbols	Connected Share Dots	point.3.filled.connected.trianglepath.dotted	0.972	point.3.connected.trianglepath.dotted	0.875	shape
+Symbols	Loading Indicator	circle.dotted	0.814	gauge.range.33to100.dotted.with.needle	0.751	shape
+Symbols	Podcasts	apple.podcasts.pages.fill	0.602	r.joystick.tilt.down.fill	0.774	name
+Symbols	Peace Sign	peacesign	0.960	togglepower	0.869	shape
+Symbols	AirDrop	beats.powerbeats.pro.2.chargingcase.fill	0.687	octagon.fill	0.679	none
+Symbols	AirPlay Video	airplay.video	0.978	tv	0.857	shape
+Symbols	Music Note List	music.note.list	0.978	lock.heart.fill	0.614	shape
+Symbols	Music Note	music.note	0.992	music.note.slash	0.823	shape
+Symbols	Music Square Stack	music.note.square.stack.fill	0.938	figure.run.square.stack.fill	0.930	shape
+Symbols	Music Waveform Path	waveform.path	0.984	rhombus.fill	0.769	shape
+Symbols	Duplicate	plus.square.fill.on.square.fill	0.953	star.square.on.square.fill	0.926	shape
+Symbols	Night Shift	sun.righthalf.filled	0.941	sun.max	0.905	shape
+Symbols	True Tone	sun.max.fill	0.852	sun.lefthalf.filled	0.826	shape
+Symbols	QR Code Viewfinder	qrcode.viewfinder	0.919	barcode.viewfinder	0.823	shape
+Symbols	Appearance	moonphase.waning.gibbous.inverse	0.892	moonphase.waxing.crescent	0.892	shape
+Symbols	Rich Text Page News Article	richtext.page.fill	0.973	richtext.page.fill.ja	0.966	shape
+Symbols	Text Page	text.page.fill	0.980	receipt.fill	0.961	shape
+Symbols	Append Page	append.page.fill	0.976	info.circle.text.page.fill	0.947	shape
+Symbols	Apple Terminal	apple.terminal.fill	0.985	rectangle.fill	0.968	shape
+Symbols	Quicknote	15.calendar.hi	0.896	ellipsis.calendar	0.895	shape
+Symbols	Apple Classical	apple.classical.pages.fill	0.440	figure.teen	0.718	name
+Symbols	Bluetooth	arrow.up.and.down	0.707	button.vertical.right.fill	0.706	none
+Symbols	Mail Stack	mail.stack.fill	0.984	rectangle.stack.fill	0.938	shape
+Symbols	Mail	mail.fill	0.982	rectangle.fill	0.949	shape
+Symbols	Wallet	rectangle.bottomhalf.filled	0.883	plus.rectangle.fill	0.869	shape
+Symbols	Applescript  	applescript.fill	0.978	paddleshifter.left.fill	0.811	shape
+Symbols	Building Columns	building.classical.columns.fill	0.963	building.classical.columns	0.918	shape
+Symbols	Regatta Sailboat	sailboat.fill	0.919	sailboat	0.800	shape
+Symbols	Torus	torus	0.934	eye.half.closed	0.766	shape
+Symbols	Macintosh Classic	iphone.duo.open.portrait	0.756	person.crop.artframe	0.755	none
+Symbols	Finder	finder	0.932	info.square	0.836	shape
+Symbols	Shazam Logo	shazam.logo.fill	0.972	theatermasks.circle.fill	0.921	shape
+Symbols	Calendar Chart	calendar.badge.minus	0.836	calendar.badge.checkmark	0.832	shape
+Symbols	Journal	square.split.2x1.fill	0.853	square.split.2x2.fill	0.841	shape
+Symbols	Arcade Joystick Controller	pyramid.fill	0.815	suit.club.fill	0.798	shape
+Symbols	Satellite	surfboard.fill	0.773	carrot.fill	0.754	none
+Symbols	Usb	applepencil.adapter.usb.c.fill	0.586	airpods.pro.left	0.660	name
+Symbols	Hdmi Port	macmini.fill	0.707	macmini.gen3.fill	0.707	none
+Symbols	Thunderbolt Port	ticket.fill	0.760	envelope.front.fill	0.752	none
+Symbols	Usb C Port	macmini.gen3.fill	0.754	macmini.fill	0.754	none
+Symbols	Usb A Port	ruler	0.809	macstudio.fill	0.806	shape
+Symbols	Usb B Port	drop.keypad.rectangle	0.826	r2.button.roundedtop.horizontal	0.804	shape
+Symbols	Ethernet Port	ipod.shuffle.gen4	0.818	character.square.si	0.816	shape
+Symbols	Vga Port	button.horizontal.top	0.778	macstudio	0.774	none
+Symbols	Thunderbolt	bolt.fill	0.737	paddleshifter.left.fill	0.694	none
+Symbols	Firewire	arrowtriangle.down.fill	0.691	person.fill.turn.down	0.687	none
+Symbols	Ethernet	poweroutlet.type.n	0.642	arrow.left.and.line.vertical.and.arrow.right	0.628	none
+Symbols	Apple Intelligence	apple.intelligence	0.961	apple.writing.tools	0.842	shape
+Symbols	File Vault	music.note.house.fill	0.901	play.house.fill	0.894	shape
+Symbols	Building Block	chevron.down.circle.fill	0.858	chineseyuanrenminbisign.circle.fill	0.854	shape
+Symbols	Suit Spade	suit.spade.fill	0.978	suit.club.fill	0.959	shape
+Symbols	Suit Diamond	suit.diamond.fill	0.979	rhombus.fill	0.979	shape
+Symbols	Suit Club	suit.club.fill	0.994	suit.spade.fill	0.932	shape
+Symbols	Vaccination Card	apple.terminal.fill	0.928	rectangle.fill	0.928	shape
+Symbols	Network Connected To Line Below	externaldrive.connected.to.line.below.fill	0.754	placeholdertext.fill	0.745	none
+Symbols	App Store	textformat.size.smaller	0.738	nose.fill	0.709	none
+Symbols	Car Play	cruzeirosign	0.764	earbuds.bone.conduction.right	0.706	none
+Symbols	Apple Cash	rhombus.fill	0.770	suit.diamond.fill	0.770	none
+Symbols	Apple Math Notes	percent.ar	0.600	graph.2d	0.596	none
+Symbols	Apple Mindfulness	0.circle.fill.ar	0.753	figure.mixed.cardio.circle.fill	0.753	none
+Symbols	Apple Breathe	circle.dotted.circle.fill	0.648	tengesign.circle.fill	0.640	none
+Symbols	Apple Reflect	airplay.audio	0.717	airtag.fill	0.700	none
+Symbols	Apple State Of Mind	staroflife.fill	0.673	asterisk	0.645	none
+Symbols	Apple Cycle Tracking	rays	0.747	progress.indicator	0.657	none
+Symbols	Apple News	die.face.2.fill	0.796	squareshape.fill	0.785	none
+Symbols	Apple Health Trends	speaker.fill	0.670	point.and.arrow.3.forward.fill	0.662	none
+Symbols	Apple Pages	apple.books.pages.fill	0.435	eyedropper.halffull	0.798	name
+Symbols	Apple Keynote	burn	0.758	square.tophalf.filled	0.743	none
+Symbols	Apple Numbers	bag.fill	0.810	suit.club.fill	0.807	shape
+Symbols	Sparkle	sparkle	0.982	plus	0.867	shape
+Symbols	Text Quote	text.quote	0.952	text.justify	0.815	shape
+Symbols	Apple Classical Pages	apple.classical.pages.fill	0.943	apple.podcasts.pages.fill	0.900	shape
+Symbols	Math Operators A R	checklist.checked.rtl	0.644	circle.grid.2x2.fill	0.626	none
+Symbols	Chart Pie	chart.pie	0.951	figure.lacrosse.circle	0.857	shape
+Symbols	Chart Line Uptrend X Y Axis	chart.line.uptrend.xyaxis	0.969	chart.xyaxis.line	0.814	shape
+Symbols	Chart Line Downtrend X Y Axis	chart.line.downtrend.xyaxis	0.965	chart.line.flattrend.xyaxis	0.754	shape
+Symbols	Pointer Arrow I Pad	pointer.arrow.ipad	0.986	play.fill	0.858	shape
+Symbols	Apple Sing Microphone	microphone.dynamic.on.stand	0.890	eyedropper	0.852	shape
+Arrows	Arrow Curved Left	arrowshape.turn.up.left.fill	0.982	arrowshape.turn.up.backward.fill	0.982	shape
+Arrows	Arrow Curved Right	arrowshape.turn.up.right.fill	0.982	arrowshape.turn.up.forward.fill	0.982	shape
+Arrows	Left Chevron Arrow	chevron.left	0.925	chevron.backward	0.925	shape
+Arrows	Right Chevron Arrow	chevron.right	0.941	chevron.forward	0.941	shape
+Arrows	Up Chevron Arrow	chevron.up	0.943	control	0.943	shape
+Arrows	Down Chevron Arrow	chevron.down	0.945	steeringwheel.arrow.trianglehead.counterclockwise.and.clockwise	0.609	shape
+Arrows	Recycle	arrow.3.trianglepath	0.972	hand.raised.circle.fill	0.627	shape
+Arrows	Location Arrow	location.fill	0.980	paperplane.fill	0.896	shape
+Arrows	Shrink Arrows	arrow.down.right.and.arrow.up.left	0.958	arrow.down.forward.and.arrow.up.backward	0.958	shape
+Arrows	Move Arrows	arrow.up.and.down.and.arrow.left.and.right	0.962	speaker.wave.1.arrowtriangles.up.right.down.left	0.823	shape
+Arrows	Repost Arrows	arrow.2.squarepath	0.950	squareshape.on.pattern.diagonalline	0.673	shape
+Arrows	Sync Arrows	arrow.trianglehead.2.clockwise.rotate.90	0.968	exclamationmark.arrow.trianglehead.2.clockwise.rotate.90	0.913	shape
+Arrows	Shuffle Arrows	shuffle	0.966	eyes.inverse	0.646	shape
+Arrows	Directions Arrow Diamond	arrow.trianglehead.turn.up.right.diamond.fill	0.980	checkmark.diamond.fill	0.935	shape
+Arrows	Directions Arrow	arrow.turn.up.right	0.956	arrow.right	0.840	shape
+Arrows	Left Arrow	arrow.left	0.954	arrow.backward	0.954	shape
+Arrows	Right Arrow	arrow.right	0.953	arrow.forward	0.953	shape
+Arrows	Up Arrow	arrow.up	0.961	arrow.turn.left.up	0.856	shape
+Arrows	Down Arrow	arrow.down	0.959	arrow.turn.left.down	0.853	shape
+Arrows	Text Append	text.append	0.951	text.justify.right	0.784	shape
+Arrows	Arrow Up Right	arrow.up.right	0.946	arrow.up.forward	0.946	shape
+Arrows	Arrow Up Left	arrow.up.left	0.946	arrow.up.backward	0.946	shape
+Arrows	Text Insert	text.insert	0.946	text.quote	0.795	shape
+Shapes	Box Filled	squareshape.fill	0.977	stop.fill	0.975	shape
+Shapes	Circle Fill	circle.fill	0.983	octagon.fill	0.987	shape
+Shapes	Capsule Portrait Fill	capsule.portrait.fill	0.992	oval.portrait.fill	0.972	shape
+Shapes	Rectangle Fill	rectangle.fill	0.990	rectangle.ratio.4.to.3.fill	0.976	shape
+Shapes	Rectangle Portrait Fill	rectangle.portrait.fill	0.983	minus.rectangle.portrait.fill	0.966	shape
+Shapes	Oval Fill	oval.fill	0.999	capsule.fill	0.986	shape
+Shapes	Oval Portrait Fill	oval.portrait.fill	0.993	capsule.portrait.fill	0.989	shape
+Shapes	Triangle Fill	triangle.fill	0.979	exclamationmark.triangle.fill	0.957	shape
+Shapes	Diamond Fill	diamond.fill	0.984	minus.diamond.fill	0.964	shape
+Shapes	Octagon Fill	octagon.fill	0.996	circle.fill	0.979	shape
+Shapes	Hexagon Fill	hexagon.fill	0.983	circlebadge.fill	0.980	shape
+Shapes	Pentagon Fill	pentagon.fill	0.989	circlebadge.fill	0.958	shape
+Shapes	Seal Fill	seal.fill	0.977	circlebadge.fill	0.965	shape
+Shapes	Rhombus Fill	rhombus.fill	0.979	suit.diamond.fill	0.979	shape
+Shapes	Shield Fill	shield.fill	0.998	exclamationmark.shield.fill	0.973	shape
+Math	Plus	plus	0.965	sparkle	0.883	shape
+Math	X Square Root	radicand.squareroot	0.901	chair.lounge.fill	0.601	shape
+Math	Function	function	0.958	forward.end.alt.fill	0.607	shape
+Math	Percent	percent	0.952	00.square.fill.ar	0.608	shape
+Math	Sum	sum	0.945	hourglass.tophalf.filled	0.695	shape
+Math	Compass Drawing	compass.drawing	0.981	location.north.fill	0.712	shape
+Math	Angle	angle	0.970	pencil.line	0.677	shape
+Math	Graph2 D	graph.2d	0.960	arrow.down.and.line.horizontal.and.arrow.up	0.593	shape
+Indices	Euro Sign	eurosign	0.967	lirasign	0.680	shape
+Indices	Pound Sign	sterlingsign	0.943	lirasign	0.824	shape
+Indices	Yen Sign	chineseyuanrenminbisign	0.946	yensign	0.946	shape
+Indices	Bitcoin Symbol	bitcoinsign	0.953	bahtsign	0.851	shape
+Indices	Parking Symbol	parkingsign.square.fill	0.965	p.square.fill	0.965	shape
+Indices	Text Symbol	t.square.fill	0.967	tugriksign.square.fill	0.957	shape
+Text Formatting	List	list.bullet	0.968	list.triangle	0.946	shape
+Text Formatting	Checklist	checklist	0.985	checklist.checked	0.937	shape
+Text Formatting	Text Box	character.textbox	0.920	character.textbox.mr	0.836	shape
+Text Formatting	Signature	signature	0.983	smoke.fill	0.636	shape
+Text Formatting	Numbers	numbers	0.932	level	0.650	shape
+Text Formatting	Text Format Characters	textformat.characters	0.976	textformat.characters.ru	0.830	shape
+Text Formatting	Text Format	textformat	0.977	textformat.alt	0.883	shape
+Text Formatting	Text Format Size	textformat.size	0.955	4a	0.668	shape
+Text Formatting	Text Format Superscript	textformat.superscript	0.949	macpro.gen1.badge.checkmark.fill	0.667	shape
+Text Formatting	Text Format Subscript	textformat.subscript	0.958	truck.box.fill	0.605	shape
+Text Formatting	Bold Italic Underline	bold.italic.underline	0.964	videoprojector.fill	0.692	shape
+Text Formatting	Characters Lowercase	characters.lowercase	0.950	characters.lowercase.ru	0.820	shape
+Text Formatting	Characters Uppercase	characters.uppercase	0.928	characters.uppercase.ru	0.826	shape
+Text Formatting	Text Append	text.append	0.951	text.justify.right	0.784	shape
+Text Formatting	Text Insert	text.insert	0.946	text.quote	0.795	shape
+Text Formatting	Text Align Left	text.alignleft	0.941	text.justify.left	0.891	shape
+Text Formatting	Text Align Center	text.aligncenter	0.941	text.justify	0.855	shape
+Text Formatting	Text Align Right	text.alignright	0.942	text.justify.right	0.892	shape
+Text Formatting	Text Justify	text.justify	0.942	text.justify.trailing	0.895	shape
+Text Formatting	Text Square Filled	text.square.filled	0.978	text.badge.minus	0.929	shape
+Text Formatting	Character Text Justify	character.text.justify	0.974	character.text.justify.th	0.854	shape

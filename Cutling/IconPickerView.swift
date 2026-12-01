@@ -47,9 +47,14 @@ struct IconPickerView: View {
         return LinearGradient(colors: [top, color], startPoint: .top, endPoint: .bottom)
     }
 
-    /// As many symbols a row as fit 52 pt each, 60 pt between rows: seven on an iPhone, ten in the iPad's sheet, as
-    /// Shortcuts measures.
-    private let symbolColumns = [GridItem(.adaptive(minimum: 52), spacing: 0)]
+    /// Shortcuts draws its symbols in iOS's system grey (142, 142, 147 in light), lighter than SwiftUI's `gray`.
+    #if os(iOS)
+    private static let symbolGrey = Color(uiColor: .systemGray)
+    #else
+    private static let symbolGrey = Color(nsColor: .systemGray)
+    #endif
+    /// The symbol card's inner width, which sets how many symbols a row holds.
+    @State private var symbolRowWidth: CGFloat = 384
     private var tint: Color { color?.wrappedValue ?? Cutling.defaultTint }
 
     /// The sheet behind the cards: Shortcuts' is a neutral grey (244, 244, 244) in light, not the grouped background's blue-grey.
@@ -161,13 +166,16 @@ struct IconPickerView: View {
         .background(cardFill, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
     }
 
+    /// Gaps measured on Shortcuts (iPhone, iOS 27.2): a section title's ink 26 pt under the field, its symbols' row
+    /// 7 pt under the title, and the next title after a section's last row.
     private var symbolCard: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 0) {
             #if os(iOS)
             // iOS's own search field, as Shortcuts uses: its magnifier, placeholder, dictation mic and clear button.
             SystemSearchField(text: $searchText, placeholder: String(localized: "Search Symbols"))
                 .frame(height: 44)
                 .padding(.horizontal, 3)
+                .padding(.bottom, 21)
             #else
             TextField("Search Symbols", text: $searchText)
                 .textFieldStyle(.roundedBorder)
@@ -175,13 +183,13 @@ struct IconPickerView: View {
             #endif
 
             if searchText.isEmpty {
-                ForEach(SFSymbolCatalog.Category.allCases) { category in
+                ForEach(ShortcutsSymbolCatalog.sections) { section in
                     // In line with the first symbol's glyph, 18 pt inside the card, as Shortcuts sets its section titles.
-                    Text(LocalizedStringKey(category.rawValue)).font(.title3.weight(.semibold)).padding(.leading, 6)
-                    symbols(category.entries)
+                    Text(section.title).font(.title3.weight(.semibold)).padding(.leading, 6).padding(.bottom, 8)
+                    symbols(section.symbols).padding(.bottom, 20)
                 }
             } else {
-                let found = SFSymbolCatalog.search(searchText)
+                let found = ShortcutsSymbolCatalog.search(searchText)
                 if found.isEmpty {
                     ContentUnavailableView.search(text: searchText).frame(maxWidth: .infinity)
                 } else {
@@ -192,25 +200,30 @@ struct IconPickerView: View {
         .padding(.top, 13)
         .padding(.bottom, 16)
         .padding(.horizontal, 12)
+        .onGeometryChange(for: CGFloat.self) { $0.size.width - 24 } action: { symbolRowWidth = max(50, $0) }
         .background(cardFill, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
     }
 
-    private func symbols(_ entries: [SFSymbolEntry]) -> some View {
-        LazyVGrid(columns: symbolColumns, spacing: 6) {
+    /// Shortcuts' symbol grid: 50 pt cells, as many a row as leave 2 pt between them (seven on an iPhone, ten in the
+    /// iPad's sheet), spread to fill the row, rows 58 pt apart.
+    private func symbols(_ entries: [ShortcutsSymbol]) -> some View {
+        let perRow = max(1, Int((symbolRowWidth + 2) / 52))
+        let gap = perRow > 1 ? (symbolRowWidth - CGFloat(perRow) * 50) / CGFloat(perRow - 1) : 0
+        return LazyVGrid(columns: Array(repeating: GridItem(.fixed(50), spacing: gap), count: perRow), spacing: 8) {
             ForEach(entries) { entry in
-                let chosen = selectedIcon == entry.name
-                Button { selectedIcon = entry.name } label: {
-                    // Filled and system grey, about 28 pt, as Shortcuts draws its symbols.
-                    Image(systemName: entry.name)
-                        .symbolVariant(.fill)
-                        .font(.system(size: 26))
-                        .foregroundStyle(chosen ? AnyShapeStyle(.white) : AnyShapeStyle(Color.gray))
-                        .frame(maxWidth: .infinity, minHeight: 54)
+                let chosen = selectedIcon == entry.id
+                Button { selectedIcon = entry.id } label: {
+                    // The exact symbol Shortcuts shows (filled where it is), system grey.
+                    Image(systemName: entry.id)
+                        .font(.system(size: 27))
+                        .foregroundStyle(chosen ? AnyShapeStyle(.white) : AnyShapeStyle(Self.symbolGrey))
+                        .frame(width: 50, height: 50)
                         .background(chosen ? tint : .clear, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(entry.name)
+                // VoiceOver reads iOS's own name for the symbol, in the reader's language; tests find it by its name.
+                .accessibilityIdentifier(entry.id)
                 .accessibilityAddTraits(chosen ? .isSelected : [])
             }
         }
