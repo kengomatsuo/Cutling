@@ -179,7 +179,7 @@ extension XCTestCase {
         let label = NSPredicate(format: "label ==[c] 'Next keyboard' OR label ==[c] 'Papan Ketik Berikutnya' OR label ==[c] '次のキーボード'")
         // Buttons and keys only: an any-type match found a non-key element whose press closed the keyboard.
         return onKeyboard(app.buttons.matching(label), in: app) ?? onKeyboard(app.keys.matching(label), in: app)
-            ?? app.buttons["no globe key"]
+            ?? globeByPlace(in: app) ?? app.buttons["no globe key"]
     }
 
     /// The Cutling keyboard's buttons, with their frames on screen, read from one accessibility snapshot; nil while
@@ -245,6 +245,27 @@ extension XCTestCase {
     }
 
     /// The first element of `query` in the lower half of the screen.
+    /// Apple's globe carries no identifier and its label is in the app's language ("Siguiente teclado", "Nächste Tastatur"), so
+    /// in a language the label list lacks it is found by place: the leftmost button or key of the lowest row in the screen's
+    /// bottom half (under the keys on a Face ID iPhone, first in the bottom row on an iPad). Read from one snapshot.
+    @MainActor
+    func globeByPlace(in app: XCUIApplication) -> XCUIElement? {
+        guard let tree = try? app.snapshot() else { return nil }
+        var found: [(type: XCUIElement.ElementType, frame: CGRect, label: String)] = []
+        func walk(_ node: XCUIElementSnapshot) {
+            if node.elementType == .button || node.elementType == .key, node.frame.midY > tree.frame.height / 2, node.frame.width > 0,
+               node.identifier != "CutlingKeyboardView", node.identifier != "dictation" {
+                found.append((node.elementType, node.frame, node.label))
+            }
+            node.children.forEach(walk)
+        }
+        walk(tree)
+        guard let lowest = found.map({ $0.frame.midY }).max() else { return nil }
+        guard let pick = found.filter({ abs($0.frame.midY - lowest) < 8 }).min(by: { $0.frame.minX < $1.frame.minX }) else { return nil }
+        guard !pick.label.isEmpty else { return nil }
+        return onKeyboard(app.descendants(matching: pick.type).matching(NSPredicate(format: "label == %@", pick.label)), in: app)
+    }
+
     @MainActor
     func onKeyboard(_ query: XCUIElementQuery, in app: XCUIApplication) -> XCUIElement? {
         let half = app.frame.height / 2
