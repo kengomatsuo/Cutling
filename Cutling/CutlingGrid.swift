@@ -502,13 +502,10 @@ extension CutlingGridController: UICollectionViewDelegate {
         guard indexPaths.count == 1, let indexPath = indexPaths.first else { return nil }
         guard !props.isSelecting, let id = dataSource.itemIdentifier(for: indexPath)?.cardID, let cutling = cutlings[id],
               props.tutorial.mode(of: id) == .normal else { return nil }
-        let width = view.bounds.width > 40 ? min(view.bounds.width - 40, 350) : 350
-        return UIContextMenuConfiguration(identifier: id as NSUUID, previewProvider: { [store = props.store] in
-            let preview = UIHostingController(rootView: CardPreviewContent(item: cutling, width: width).environmentObject(store))
-            preview.view.backgroundColor = .clear
-            preview.preferredContentSize = preview.sizeThatFits(in: CGSize(width: width, height: .greatestFiniteMagnitude))
-            return preview
-        }, actionProvider: { [weak self] _ in self?.menu(for: cutling) })
+        // No preview controller: the system lifts the card itself at its own size, as Shortcuts lifts a tile, so the menu
+        // opens under it on iPhone and iPad alike (a wider preview of the whole text pushed the iPad's menu to its side).
+        return UIContextMenuConfiguration(identifier: id as NSUUID, previewProvider: nil,
+                                          actionProvider: { [weak self] _ in self?.menu(for: cutling) })
     }
 
     // No highlight or dismissal preview is given: the system lifts the cell itself, at its own scale (x1.06 in Shortcuts).

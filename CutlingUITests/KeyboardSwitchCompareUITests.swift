@@ -38,20 +38,6 @@ final class KeyboardSwitchCompareUITests: XCTestCase {
         app.keys["あ"].exists || app.buttons["あ"].exists
     }
 
-    /// English is up: letter keys, and neither Kana nor Cutling.
-    private func englishIsUp(_ app: XCUIApplication) -> Bool {
-        app.keys["Q"].exists || app.keys["q"].exists
-    }
-
-    /// Taps the globe until English is up (a tap goes back to the keyboard used before).
-    private func backToEnglish(_ app: XCUIApplication) {
-        for _ in 0..<4 where !englishIsUp(app) {
-            let globe = keyboardGlobe(in: app)
-            if globe.waitForExistence(timeout: 5) { globe.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
-            sleep(2)
-        }
-    }
-
     /// As a person does it: holds the globe, slides up its list and lets go on a row, one row higher each try.
     private func switchFromGlobe(_ app: XCUIApplication, until isUp: () -> Bool) {
         for row in 1...10 where !isUp() {

@@ -171,6 +171,22 @@ extension XCTestCase {
         return field
     }
 
+    /// English is up: letter keys, and neither Kana nor Cutling.
+    @MainActor
+    func englishIsUp(_ app: XCUIApplication) -> Bool {
+        app.keys["Q"].exists || app.keys["q"].exists
+    }
+
+    /// Taps the globe until English is up (a tap goes back to the keyboard used before).
+    @MainActor
+    func backToEnglish(_ app: XCUIApplication) {
+        for _ in 0..<4 where !englishIsUp(app) {
+            let globe = keyboardGlobe(in: app)
+            if globe.waitForExistence(timeout: 5) { globe.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
+            sleep(2)
+        }
+    }
+
     /// The globe key, found by name: simulators place it differently (under the keys on most iPhones,
     /// in the bottom row of a wide one's), so no screen fraction finds it everywhere.
     /// Labels for the languages the tests and films run in.

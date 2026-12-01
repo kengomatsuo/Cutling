@@ -43,8 +43,8 @@ final class ShortcutsDragComparisonUITests: XCTestCase {
         sleep(1)
     }
 
-    /// Apple's Shortcuts library with six tiles (Duplicate in a tile's menu until there are six), in reading order.
-    @MainActor private func shortcutsTiles(_ app: XCUIApplication) throws -> [XCUIElement] {
+    /// Apple's Shortcuts library with at least `count` tiles (made with the + until there are), in reading order.
+    @MainActor private func shortcutsTiles(_ app: XCUIApplication, count needed: Int = 6) throws -> [XCUIElement] {
         func tileList() -> [XCUIElement] {
             // The tree lists each cell twice, so tiles are told apart by their frames.
             var seen = Set<String>()
@@ -57,7 +57,7 @@ final class ShortcutsDragComparisonUITests: XCTestCase {
         // Six tiles are made with the + (round 1: the tile's menu offered no Duplicate on the integration seats, which is
         // Shortcuts' own state, so the tiles no longer depend on it; iOS 17's editor closes with its back button).
         var guardCount = 0
-        while tileList().count < 6 && guardCount < 8 {
+        while tileList().count < needed && guardCount < 8 {
             guardCount += 1
             // The iPad's split view puts the + over the detail column under another identifier: found by its label too.
             let plus = app.buttons.matching(NSPredicate(format: "identifier == 'main.button.newshortcut' OR label IN {'New Shortcut', 'Add', 'Create Shortcut'}")).firstMatch
@@ -70,14 +70,16 @@ final class ShortcutsDragComparisonUITests: XCTestCase {
         }
         let tiles = tileList()
         // Round 2: the runner trapped on an iPad library with fewer tiles than the tests index.
-        guard tiles.count >= 6 else { throw XCTSkip("The Shortcuts library shows \(tiles.count) tiles, six are needed") }
+        guard tiles.count >= needed else { throw XCTSkip("The Shortcuts library shows \(tiles.count) tiles, \(needed) are needed") }
         return tiles
     }
 
     /// Apple's zoom from a tile into its editor and back, the reference for Cutling's card-to-editor zoom (MARK lines time it).
     @MainActor func testShortcutsOpenAndCloseZoom() throws {
+        // The iPad's Shortcuts shows its library beside the open shortcut, so a tile opens in that column with no zoom.
+        if UIDevice.current.userInterfaceIdiom == .pad { throw XCTSkip("Shortcuts on iPad opens a shortcut in its detail column, without a zoom") }
         let app = XCUIApplication(bundleIdentifier: "com.apple.shortcuts")
-        let tiles = try shortcutsTiles(app)
+        let tiles = try shortcutsTiles(app, count: 1)
         sleep(1)
         mark("open tap")
         // The tile's own name opens its editor (its play button runs it).
@@ -94,7 +96,7 @@ final class ShortcutsDragComparisonUITests: XCTestCase {
     /// Apple's tile menu and its Choose Icon sheet, the reference for Cutling's card menu and icon sheet on each device.
     @MainActor func testShortcutsMenuAndChooseIcon() throws {
         let app = XCUIApplication(bundleIdentifier: "com.apple.shortcuts")
-        let tiles = try shortcutsTiles(app)
+        let tiles = try shortcutsTiles(app, count: 1)
         shot("ref_0_library")
         mark("menu press")
         centre(tiles[0]).press(forDuration: 1.2)
@@ -120,6 +122,8 @@ final class ShortcutsDragComparisonUITests: XCTestCase {
         let field = app.textFields.firstMatch
         if field.waitForExistence(timeout: 5) { field.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.93)).tap() }
         sleep(2)
+        // Safari opens on whichever keyboard was used last, Cutling's on a seat that just ran its tests.
+        backToEnglish(app)
         app.typeText("The quick brown fox jumps over the lazy dog")
         sleep(1)
         let space = app.keys["space"].firstMatch

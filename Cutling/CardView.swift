@@ -371,62 +371,6 @@ private struct EllipsisFrameReporter: ViewModifier {
     }
 }
 
-#if os(iOS)
-/// What the long-press menu shows above its actions: the whole cutling, as wide as the grid allows.
-struct CardPreviewContent: View {
-    @EnvironmentObject var store: CutlingStore
-    let item: Cutling
-    let width: CGFloat
-
-    @ViewBuilder
-    var body: some View {
-        switch item.kind {
-        case .text:
-            VStack(alignment: .leading, spacing: 12) {
-                HStack {
-                    Image(systemName: item.icon)
-                        .font(.title2)
-                        .foregroundStyle(item.tintColor)
-                    Text(item.shownName)
-                        .font(.headline)
-                    Spacer()
-                }
-
-                TextPreviewView(text: item.value, format: item.textFormat, style: .body, maxLines: 18, hidesCursor: true)
-            }
-            .padding()
-            .frame(width: width, alignment: .leading)
-            .fixedSize(horizontal: false, vertical: true)
-            .background(.background)
-
-        case .image:
-            VStack(spacing: 0) {
-                HStack {
-                    Image(systemName: item.icon)
-                        .foregroundStyle(item.tintColor)
-                    Text(item.shownName)
-                        .font(.headline)
-                    Spacer()
-                }
-                .padding()
-                .background(.background)
-
-                if let filename = item.imageFilename,
-                   let data = store.loadImageData(named: filename),
-                   let img = loadDisplayImage(from: data) {
-                    Image(platformImage: img)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(minHeight: 100, maxHeight: 500)
-                }
-            }
-            .frame(width: width)
-            .background(.background)
-        }
-    }
-}
-#endif
-
 // MARK: - Get Info View
 
 struct CutlingInfoView: View {
