@@ -790,7 +790,7 @@
 "Fields marked as passwords are never read." = "Felt merket som passord blir aldri lest.";
 "Turn On" = "Slå på";
 "Next, macOS will ask you" = "Deretter spør macOS deg";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS sier at Cutling vil «kontrollere denne datamaskinen». Det er macOS’ ord for alle apper som leser andre vinduer. Cutling bruker det bare til å lese vinduet du skrev i og til å lime inn. Slå på Cutling i Personvern og sikkerhet › Enhetskontroll og datatilgang.";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS sier at Cutling vil «styre denne Macen og få tilgang til dataene dine». Det er macOS’ ord for alle apper som leser andre vinduer. Cutling bruker det bare til å lese vinduet du skrev i og til å lime inn. Slå på Cutling i Personvern og sikkerhet › Enhetskontroll og datatilgang.";
 "Fill from Other Windows" = "Fyll ut fra andre vinduer";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "Leser vinduet du skrev i når du åpner et svar med tomme felt. Leses på denne Macen, lagres eller sendes ikke.";
 "Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "«Enhetskontroll og datatilgang» lar Cutling lime inn i appen du brukte og, med «Fyll ut fra andre vinduer» på, lese det vinduet.";

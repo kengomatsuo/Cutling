@@ -785,7 +785,7 @@
 "Fields marked as passwords are never read." = "الحقول المحدَّدة ككلمات مرور لا تُقرأ أبدًا.";
 "Turn On" = "تشغيل";
 "Next, macOS will ask you" = "بعد ذلك سيسألك macOS";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "سيعرض macOS أن كاتلينج يريد «التحكم في هذا الكمبيوتر». هذه هي صياغة macOS لأي تطبيق يقرأ نوافذ أخرى. يستخدم كاتلينج ذلك فقط لقراءة النافذة التي كنت تكتب فيها وللصق. فعّل كاتلينج في الخصوصية والأمن › التحكم في الأجهزة والوصول إلى البيانات.";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "سيعرض macOS أن كاتلينج يرغب في «التحكم بهذا الـ Mac والوصول إلى بياناتك». هذه هي صياغة macOS لأي تطبيق يقرأ نوافذ أخرى. يستخدم كاتلينج ذلك فقط لقراءة النافذة التي كنت تكتب فيها وللصق. فعّل كاتلينج في الخصوصية والأمن › التحكم في الأجهزة والوصول إلى البيانات.";
 "Fill from Other Windows" = "التعبئة من النوافذ الأخرى";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "يقرأ النافذة التي كنت تكتب فيها عند فتح ردٍّ فيه حقول للتعبئة. تتم القراءة على جهاز Mac هذا، دون حفظ أو إرسال.";
 "Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "يتيح «التحكم في الأجهزة والوصول إلى البيانات» لكاتلينج اللصق في التطبيق الذي كنت تستخدمه، وقراءة تلك النافذة عند تشغيل «التعبئة من النوافذ الأخرى».";

@@ -786,7 +786,7 @@
 "Fields marked as passwords are never read." = "שדות שסומנו כסיסמאות לעולם לא נקראים.";
 "Turn On" = "הפעל";
 "Next, macOS will ask you" = "בשלב הבא macOS ישאל אותך";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS יציג שקאטלינג רוצה ״לשלוט במחשב זה״. כך macOS מנסח זאת לכל אפליקציה שקוראת חלונות אחרים. קאטלינג משתמש בזה רק כדי לקרוא את החלון שהקלדת בו ולהדביק. הפעל את קאטלינג בפרטיות ואבטחה › שליטה במכשיר וגישה לנתונים.";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS יציג שקאטלינג רוצה ״לשלוט ב-Mac זה ולגשת לנתונים שלך״. כך macOS מנסח זאת לכל אפליקציה שקוראת חלונות אחרים. קאטלינג משתמש בזה רק כדי לקרוא את החלון שהקלדת בו ולהדביק. הפעל את קאטלינג בפרטיות ואבטחה › שליטה במכשיר וגישה לנתונים.";
 "Fill from Other Windows" = "מילוי מחלונות אחרים";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "קורא את החלון שהקלדת בו כשפותחים תשובה עם שדות למילוי. הקריאה מתבצעת ב-Mac הזה, בלי שמירה ובלי שליחה.";
 "Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "“שליטה במכשיר וגישה לנתונים” מאפשר לקאטלינג להדביק באפליקציה שבה השתמשת, וכש״מילוי מחלונות אחרים״ פועל, גם לקרוא את אותו חלון.";

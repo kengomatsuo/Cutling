@@ -786,7 +786,7 @@
 "Fields marked as passwords are never read." = "パスワードとして設定されたフィールドは読み取りません。";
 "Turn On" = "オンにする";
 "Next, macOS will ask you" = "次にmacOSが確認します";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOSは、Cutlingが「このコンピュータを制御」しようとしていると表示します。これは他のウインドウを読み取るすべてのアプリにmacOSが使う言い方です。Cutlingは、入力していたウインドウを読み取ることと、貼り付けることにだけ使います。「プライバシーとセキュリティ」›「デバイスの制御とデータへのアクセス」でCutlingをオンにしてください。";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOSは、Cutlingから「このMacの制御とデータへのアクセス権」を求められていると表示します。これは他のウインドウを読み取るすべてのアプリにmacOSが使う言い方です。Cutlingは、入力していたウインドウを読み取ることと、貼り付けることにだけ使います。「プライバシーとセキュリティ」›「デバイスの制御とデータへのアクセス」でCutlingをオンにしてください。";
 "Fill from Other Windows" = "他のウインドウから入力";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "空欄のある返信を開いたとき、入力していたウインドウを読み取ります。このMac上で読み取り、保存も送信もしません。";
 "Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "「デバイスの制御とデータへのアクセス」により、Cutlingは使っていたアプリに貼り付けられ、「他のウインドウから入力」がオンなら、そのウインドウを読み取れます。";

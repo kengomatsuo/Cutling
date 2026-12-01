@@ -785,7 +785,7 @@
 "Fields marked as passwords are never read." = "標示為密碼的欄位絕不會被讀取。";
 "Turn On" = "開啟";
 "Next, macOS will ask you" = "接下來 macOS 會詢問你";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS 會顯示 Cutling 想要「控制這部電腦」。這是 macOS 對所有讀取其他視窗的 App 使用的說法。Cutling 只用它來讀取你剛才輸入的視窗並貼上。請在「隱私權與安全性」›「裝置控制和資料取用」中開啟 Cutling。";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS 會顯示 Cutling 想要「控制此Mac並取用你的資料」。這是 macOS 對所有讀取其他視窗的 App 使用的說法。Cutling 只用它來讀取你剛才輸入的視窗並貼上。請在「隱私權與安全性」›「裝置控制和資料取用」中開啟 Cutling。";
 "Fill from Other Windows" = "從其他視窗填寫";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "打開有空白的回覆時，讀取你剛才輸入的視窗。在這部 Mac 上讀取，不儲存也不傳送。";
 "Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "「裝置控制和資料取用」讓 Cutling 能貼到你使用的 App，並在「從其他視窗填寫」開啟時讀取該視窗。";
