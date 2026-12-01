@@ -326,12 +326,14 @@ extension XCTestCase {
             while Date() < end { if cutlingKeyboardIsUp(in: app) { return true }; sleep(1) }
             return false
         }
-        // With two keyboards in the list (a store capture keeps US English and Cutling) one tap on the globe is the
-        // other one; a slide is only needed past that.
-        if !cutlingKeyboardIsUp(in: app) {
+        // With two keyboards in the list (a store capture keeps US English and Cutling) a tap on the globe is the other
+        // one. Up to four taps come before any slide: Cutling sometimes comes up with no accessibility tree, and switching
+        // away and back brings the tree, where ten slides first cost the iPhone about 220 s a language.
+        for _ in 0..<4 where !cutlingKeyboardIsUp(in: app) {
             let globe = keyboardGlobe(in: app)
-            if globe.waitForExistence(timeout: 5) { globe.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
-            _ = settled()
+            guard globe.waitForExistence(timeout: 5) else { break }
+            globe.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+            if settled() { break }
         }
         for row in 1...10 where !cutlingKeyboardIsUp(in: app) {
             let globe = keyboardGlobe(in: app)
