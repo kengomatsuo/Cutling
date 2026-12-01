@@ -108,14 +108,29 @@ struct CutlingKeyGrid<Key: View>: UIViewRepresentable {
                         layoutSize: NSCollectionLayoutSize(widthDimension: .fractionalWidth(1), heightDimension: .absolute(grid.cardHeight)),
                         repeatingSubitem: item, count: columns)
                     row.interItemSpacing = .fixed(grid.spacing)
-                    let rowCount = (keyCount + columns - 1) / columns
-                    let block = NSCollectionLayoutGroup.vertical(
-                        layoutSize: NSCollectionLayoutSize(
-                            widthDimension: .fractionalWidth(1),
-                            heightDimension: .absolute(CGFloat(rowCount) * grid.cardHeight + CGFloat(rowCount - 1) * grid.spacing)),
-                        repeatingSubitem: row, count: rowCount)
-                    block.interItemSpacing = .fixed(grid.spacing)
-                    groups.append(block)
+                    // Whole rows, then a last row with only as many slots as it has keys: a last row of `columns`
+                    // slots took the section's next item (its divider) into its empty slot, beside the keys.
+                    let fullRows = keyCount / columns
+                    let rest = keyCount % columns
+                    if fullRows > 0 {
+                        let block = NSCollectionLayoutGroup.vertical(
+                            layoutSize: NSCollectionLayoutSize(
+                                widthDimension: .fractionalWidth(1),
+                                heightDimension: .absolute(CGFloat(fullRows) * grid.cardHeight + CGFloat(fullRows - 1) * grid.spacing)),
+                            repeatingSubitem: row, count: fullRows)
+                        block.interItemSpacing = .fixed(grid.spacing)
+                        if rest > 0 { block.edgeSpacing = NSCollectionLayoutEdgeSpacing(leading: nil, top: nil, trailing: nil, bottom: .fixed(grid.spacing)) }
+                        groups.append(block)
+                    }
+                    if rest > 0 {
+                        let last = NSCollectionLayoutGroup.horizontal(
+                            layoutSize: NSCollectionLayoutSize(
+                                widthDimension: .absolute(keyWidth * CGFloat(rest) + grid.spacing * CGFloat(rest - 1)),
+                                heightDimension: .absolute(grid.cardHeight)),
+                            repeatingSubitem: item, count: rest)
+                        last.interItemSpacing = .fixed(grid.spacing)
+                        groups.append(last)
+                    }
                 }
                 if rows.contains(where: { if case .divider = $0 { true } else { false } }) {
                     let size = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1), heightDimension: .absolute(0.5 + grid.spacing * 2))

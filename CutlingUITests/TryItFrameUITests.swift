@@ -48,7 +48,8 @@ final class TryItFrameUITests: SetupMockTestCase {
         if env["FRAME_SETTINGS"] == "1" { addCutlingKeyboardInSettings() }
 
         let app = XCUIApplication()
-        app.launchArguments += ["-SNAPSHOT_MODE", "-SNAPSHOT_DARK", "YES", "-hasSeenInteractiveTutorial", "YES",
+        // -OPEN_TRY_IT opens the guide's Try It page itself: walking the guide there missed its Continue on the iPad.
+        app.launchArguments += ["-SNAPSHOT_MODE", "-SNAPSHOT_DARK", "YES", "-hasSeenInteractiveTutorial", "YES", "-OPEN_TRY_IT",
                                 "-AppleLanguages", "(\(Self.appLanguage(language)))", "-AppleLocale", language.replacingOccurrences(of: "-", with: "_")]
         app.launch()
         _ = openKeyboardTestField(in: app)

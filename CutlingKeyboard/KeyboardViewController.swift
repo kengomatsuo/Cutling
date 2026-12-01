@@ -680,6 +680,14 @@ class KeyboardViewController: UIInputViewController {
             addChild(hc)
             view.addSubview(hc.view)
             hc.didMove(toParent: self)
+            #if DEBUG
+            // A store capture gives the keyboard its language's strings (snapshotLanguage) while the extension keeps the
+            // simulator's English layout; an Arabic or Hebrew capture must read right to left, as it does for that buyer.
+            if let lang = UserDefaults(suiteName: "group.com.matsuokengo.Cutling")?.string(forKey: "snapshotLanguage"),
+               Locale.Language(identifier: lang).characterDirection == .rightToLeft {
+                setOverrideTraitCollection(UITraitCollection(layoutDirection: .rightToLeft), forChild: hc)
+            }
+            #endif
 
             // The keys keep their own height and sit on the bottom edge; only their top yields. On a cold switch iOS
             // holds the input view at its default 245 pt before taking Cutling's height, and a view stretched to

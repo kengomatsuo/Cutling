@@ -300,8 +300,16 @@ extension XCTestCase {
         // keyboard's elements seconds after it draws, and a next try made in that gap held the globe of Cutling's own
         // keyboard, whose list is taller, so the slide let go on Keyboard Settings and left for Settings.
         func settled() -> Bool {
-            for _ in 0..<8 { if cutlingKeyboardIsUp(in: app) { return true }; sleep(1) }
+            let end = Date().addingTimeInterval(12)
+            while Date() < end { if cutlingKeyboardIsUp(in: app) { return true }; sleep(1) }
             return false
+        }
+        // With two keyboards in the list (a store capture keeps US English and Cutling) one tap on the globe is the
+        // other one; a slide is only needed past that.
+        if !cutlingKeyboardIsUp(in: app) {
+            let globe = keyboardGlobe(in: app)
+            if globe.waitForExistence(timeout: 5) { globe.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
+            _ = settled()
         }
         for row in 1...10 where !cutlingKeyboardIsUp(in: app) {
             let globe = keyboardGlobe(in: app)
