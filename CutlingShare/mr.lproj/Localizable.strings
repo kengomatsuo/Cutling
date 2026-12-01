@@ -65,7 +65,7 @@
 "Fill from the Screen" = "स्क्रीनवरून भरा";
 "One press reads the chat you’re in." = "एकदा दाबताच उघडी चॅट वाचली जाते.";
 "Add the shortcut." = "शॉर्टकट जोडा.";
-"In Settings, choose it for the Action button or Back Tap." = "सेटिंग्जमध्ये ते ॲक्शन बटण किंवा बॅक टॅपसाठी निवडा.";
+"In Settings, choose it for the Action button or Back Tap." = "सेटिंगमध्ये ते ॲक्शन बटण किंवा बॅक टॅपसाठी निवडा.";
 "In a chat, press. Then tap a cutling in the keyboard." = "चॅटमध्ये बटण दाबा. मग कीबोर्डमधील एखाद्या कटलिंगवर टॅप करा.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "स्क्रीनशॉट याच iPhone वर वाचला जातो आणि सेव्ह होत नाही. जे सापडते ते १० मिनिटे कीबोर्डमध्ये राहते.";
 "Add Shortcut" = "शॉर्टकट जोडा";
@@ -152,8 +152,8 @@
 "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "स्क्रीनशॉट याच iPad वर वाचला जातो आणि सेव्ह होत नाही. जे सापडते ते १० मिनिटे कीबोर्डमध्ये राहते.";
 "Running %@…" = "%@ चालू आहे…";
 "Run Again" = "पुन्हा चालवा";
-"No answer from Shortcuts" = "Shortcuts कडून उत्तर आले नाही";
-"Stopped in Shortcuts" = "Shortcuts मध्ये थांबवले";
+"No answer from Shortcuts" = "शॉर्टकट कडून उत्तर आले नाही";
+"Stopped in Shortcuts" = "शॉर्टकट मध्ये थांबवले";
 "%@ returned nothing" = "%@ ने काहीही परत दिले नाही";
 "Needs permission to run shortcuts" = "शॉर्टकट चालवण्यासाठी परवानगी हवी";
 "%@ didn’t finish" = "%@ पूर्ण झाला नाही";

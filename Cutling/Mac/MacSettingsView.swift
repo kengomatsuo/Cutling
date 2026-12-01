@@ -432,7 +432,7 @@ private struct ClipboardSettingsPane: View {
                             .buttonStyle(.borderedProminent)
                         }
                         if isDebugBuild {
-                            SettingsRow(desc: Text("Debug build detected. macOS treats each rebuild as a different app, so Accessibility access has to be granted to *this* .app bundle. Click \u{201C}Show Cutling.app in Finder\u{201D}, then drag it into System Settings → Privacy & Security → Accessibility and tick the box. For a permanent setup, run the Release build (⌘R → Product › Scheme › Edit Scheme → Run → Release)."))
+                            SettingsRow(desc: Text("Debug build detected. macOS treats each rebuild as a different app, so Device Control and Data Access has to be granted to *this* .app bundle. Click \u{201C}Show Cutling.app in Finder\u{201D}, then drag it into System Settings → Privacy & Security → Device Control and Data Access and tick the box. For a permanent setup, run the Release build (⌘R → Product › Scheme › Edit Scheme → Run → Release)."))
                         }
                     }
                 }

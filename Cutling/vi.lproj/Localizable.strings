@@ -361,7 +361,7 @@
 "You're all set" = "Bạn đã sẵn sàng";
 "Launch at login" = "Khởi chạy khi đăng nhập";
 "Open Cutling automatically when you sign in." = "Tự động mở Cutling khi bạn đăng nhập.";
-"Accessibility access" = "Quyền truy cập trợ năng";
+"Accessibility access" = "Điều khiển thiết bị và truy cập dữ liệu";
 "Granted. Cutling can paste directly into other apps." = "Đã cấp. Cutling có thể dán trực tiếp vào các ứng dụng khác.";
 "Lets Cutling paste a cutling straight into the app you were using." = "Cho phép Cutling dán một cutling thẳng vào ứng dụng bạn đang sử dụng.";
 "Grant" = "Cấp quyền";
@@ -396,8 +396,8 @@
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "Dán trực tiếp vào các ứng dụng khác";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "Khi bật, chọn một Cutling từ trình chọn được mở bằng phím tắt sẽ gửi một lần nhấn ⌘V đến ứng dụng đang ở phía trước, để Cutling được dán tại con trỏ. Mặc định tắt. Khi tắt, Cutling sao chép vào bảng tạm và bạn dán thủ công bằng ⌘V.";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Cutling chỉ sử dụng quyền truy cập trợ năng để gửi phím ⌘V đến ứng dụng từng được focus sau khi bạn chọn một Cutling. Nó không đọc giao diện của các ứng dụng khác và không điều khiển máy tính của bạn.";
-"Direct paste needs Accessibility access." = "Dán trực tiếp cần quyền truy cập trợ năng.";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Cutling chỉ sử dụng “Điều khiển thiết bị và truy cập dữ liệu” để gửi phím ⌘V đến ứng dụng từng được focus sau khi bạn chọn một Cutling. Nó không đọc giao diện của các ứng dụng khác và không điều khiển máy tính của bạn.";
+"Direct paste needs Accessibility access." = "Dán trực tiếp cần “Điều khiển thiết bị và truy cập dữ liệu”.";
 
 /* MARK: - Interactive Tutorial (iOS walkthrough) */
 "How to Use Cutling" = "Cách sử dụng Cutling";
@@ -567,7 +567,7 @@
 "Bold" = "Đậm";
 "Italic" = "Nghiêng";
 "Underline" = "Gạch chân";
-"Strikethrough" = "Gạch ngang";
+"Strikethrough" = "Gạch xuyên";
 "Highlight" = "Tô sáng";
 "Monospace" = "Đơn cách";
 "Add Link" = "Thêm liên kết";
@@ -795,19 +795,19 @@
 "Fields marked as passwords are never read." = "Ô được đánh dấu là mật khẩu sẽ không bao giờ bị đọc.";
 "Turn On" = "Bật";
 "Next, macOS will ask you" = "Tiếp theo, macOS sẽ hỏi bạn";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS sẽ báo Cutling muốn “điều khiển máy tính này”. Đó là cách macOS gọi mọi ứng dụng đọc cửa sổ khác. Cutling chỉ dùng quyền này để đọc cửa sổ bạn đang gõ và để dán. Bật Cutling trong Quyền riêng tư & Bảo mật › Trợ năng.";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS sẽ báo Cutling muốn “điều khiển máy tính này”. Đó là cách macOS gọi mọi ứng dụng đọc cửa sổ khác. Cutling chỉ dùng quyền này để đọc cửa sổ bạn đang gõ và để dán. Bật Cutling trong Quyền riêng tư & Bảo mật › Điều khiển thiết bị và truy cập dữ liệu.";
 "Fill from Other Windows" = "Điền từ cửa sổ khác";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "Đọc cửa sổ bạn đang gõ khi bạn mở một câu trả lời có chỗ trống cần điền. Đọc ngay trên Mac này, không lưu, không gửi đi.";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "Trợ năng cho phép Cutling dán vào ứng dụng bạn đang dùng và, khi bật Điền từ cửa sổ khác, đọc cửa sổ đó.";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "“Điều khiển thiết bị và truy cập dữ liệu” cho phép Cutling dán vào ứng dụng bạn đang dùng và, khi bật Điền từ cửa sổ khác, đọc cửa sổ đó.";
 "Read %@ from a screenshot?" = "Đọc %@ từ ảnh chụp màn hình?";
 "%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ không cho ứng dụng khác đọc chữ của nó, nên Cutling có thể dùng một ảnh chụp cửa sổ đó, đọc **ngay trên Mac này**, để liệt kê những gì tìm được. Ảnh chụp không được lưu hay gửi đi. Bạn có thể tắt bất cứ lúc nào trong Cài đặt Cutling, mục Điền từ ảnh chụp cửa sổ.";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "Cutling không thấy được ô mật khẩu trong ảnh chụp. Trình quản lý mật khẩu và các ứng dụng khác trong danh sách Không bao giờ đọc của bạn không bao giờ bị chụp.";
 "When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window." = "Khi bạn mở một câu trả lời có chỗ trống cần điền, Cutling chụp một ảnh cửa sổ bạn đang gõ, đọc chữ trong ảnh **ngay trên Mac này**, rồi liệt kê các tên, ngày và số tìm được. Ảnh chụp không được lưu hay gửi đi. Bạn có thể tắt bất cứ lúc nào trong Cài đặt Cutling, mục Điền từ ảnh chụp cửa sổ.";
-"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOS cảnh báo về toàn bộ màn hình của bạn. Cutling chỉ chụp một ảnh của cửa sổ bạn đang gõ và không ghi âm. Bật Cutling trong Quyền riêng tư & Bảo mật › Ghi màn hình & âm thanh hệ thống. macOS sẽ yêu cầu mở lại Cutling và có thể hỏi lại mỗi tháng. Lần đọc đầu tiên mất khoảng 2 phút để trình đọc văn bản trên thiết bị của Apple sẵn sàng.";
+"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOS cảnh báo về toàn bộ màn hình của bạn. Cutling chỉ chụp một ảnh của cửa sổ bạn đang gõ và không ghi âm. Bật Cutling trong Quyền riêng tư & Bảo mật › Bản ghi âm thanh hệ thống & màn hình. macOS sẽ yêu cầu mở lại Cutling và có thể hỏi lại mỗi tháng. Lần đọc đầu tiên mất khoảng 2 phút để trình đọc văn bản trên thiết bị của Apple sẵn sàng.";
 "Use a Screenshot When an App Shares No Text" = "Dùng ảnh chụp khi ứng dụng không chia sẻ văn bản";
-"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "Chụp một ảnh cửa sổ đó khi bạn mở câu trả lời có chỗ trống cần điền và đọc trên Mac này. Ảnh chụp không được lưu. Cần quyền Ghi màn hình & âm thanh hệ thống.";
+"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "Chụp một ảnh cửa sổ đó khi bạn mở câu trả lời có chỗ trống cần điền và đọc trên Mac này. Ảnh chụp không được lưu. Cần quyền Bản ghi âm thanh hệ thống & màn hình.";
 "Fill from a Screenshot of the Window" = "Điền từ ảnh chụp cửa sổ";
-"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "Chụp một ảnh cửa sổ bạn đang gõ khi bạn mở câu trả lời có chỗ trống cần điền và đọc trên Mac này. Ảnh chụp không được lưu hay gửi đi. Cần quyền Ghi màn hình & âm thanh hệ thống.";
+"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "Chụp một ảnh cửa sổ bạn đang gõ khi bạn mở câu trả lời có chỗ trống cần điền và đọc trên Mac này. Ảnh chụp không được lưu hay gửi đi. Cần quyền Bản ghi âm thanh hệ thống & màn hình.";
 "Never Read" = "Không bao giờ đọc";
 "Add App…" = "Thêm ứng dụng…";
 "Remove %@" = "Xóa %@";

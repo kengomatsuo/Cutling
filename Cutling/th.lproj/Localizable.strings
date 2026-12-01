@@ -163,7 +163,7 @@
 "Set Up Your Keyboard" = "ตั้งค่าคีย์บอร์ดของคุณ";
 "Your Cutling keyboard is ready! While typing anywhere, tap the 🌐 globe icon on your keyboard to switch to Cutling." = "คีย์บอร์ดคัตลิงของคุณพร้อมแล้ว! ขณะพิมพ์ในที่ใดก็ได้ แตะไอคอน 🌐 ลูกโลกบนคีย์บอร์ดเพื่อเปลี่ยนเป็นคัตลิง";
 "Follow the two simple steps below to start using your custom keyboard. This page will automatically update as you complete each step." = "ทำตามสองขั้นตอนง่ายๆ ด้านล่างเพื่อเริ่มใช้คีย์บอร์ดที่กำหนดเองของคุณ หน้านี้จะอัปเดตอัตโนมัติเมื่อคุณทำแต่ละขั้นตอนเสร็จ";
-"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**ขั้นตอนที่ 1:** แตะ 'เปิดการตั้งค่าคัตลิง' ด้านล่าง ไปที่ **คีย์บอร์ด** และเลือก **คัตลิง** จากรายการ";
+"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**ขั้นตอนที่ 1:** แตะ 'เปิดการตั้งค่าคัตลิง' ด้านล่าง ไปที่ **แป้นพิมพ์** และเลือก **คัตลิง** จากรายการ";
 "**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**ขั้นตอนที่ 2:** ตรวจสอบให้แน่ใจว่า **อนุญาตการเข้าถึงเต็มรูปแบบ** เปิดอยู่ สิ่งนี้ช่วยให้คีย์บอร์ดคัดลอกรูปภาพไปยังคลิปบอร์ดของคุณ ข้อมูลของคุณยังคงเป็นส่วนตัวและไม่ถูกส่งไปที่ใด";
 "**Step 3:** Tap on the text input and choose \"Cutling\" using the 🌐 globe icon on your keyboard to update the \"Full Access\" status." = "**ขั้นตอนที่ 3:** แตะที่ช่องป้อนข้อความและเลือก \"คัตลิง\" โดยใช้ไอคอน 🌐 ลูกโลกบนคีย์บอร์ดเพื่ออัปเดตสถานะ \"สิทธิ์เข้าถึงเต็มรูปแบบ\"";
 "**Step 4:** You're good to go! The usage guide is provided below." = "**ขั้นตอนที่ 4:** พร้อมใช้งานแล้ว! คู่มือการใช้งานอยู่ด้านล่าง";
@@ -205,7 +205,7 @@
 
 /* MARK: - Setup Guide Instructions */
 "Open Cutling in your device's **Settings** app." = "เปิด Cutling ในแอป **การตั้งค่า** ของอุปกรณ์คุณ";
-"Tap **Keyboards** and enable **Cutling**." = "แตะ **คีย์บอร์ด** แล้วเปิด **Cutling**";
+"Tap **Keyboards** and enable **Cutling**." = "แตะ **แป้นพิมพ์** แล้วเปิด **Cutling**";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "เปิด **อนุญาตการเข้าถึงเต็มรูปแบบ** เพื่อให้คีย์บอร์ดคัดลอกภาพไปยังคลิปบอร์ดได้";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "แตะช่องข้อความด้านล่าง แล้วใช้ปุ่ม 🌐 ลูกโลกเพื่อสลับไปยัง **Cutling** เพื่อยืนยันว่าทุกอย่างตั้งค่าถูกต้อง";
 "iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "การซิงก์ iCloud เป็น **ฟีเจอร์ทดลอง** อาจไม่ทำงานถูกต้องในทุกสถานการณ์ ซึ่งอาจทำให้ข้อมูลสูญหายได้ คุณสามารถเปลี่ยนตัวเลือกนี้ได้ในการตั้งค่าทุกเมื่อ";
@@ -351,7 +351,7 @@
 "You're all set" = "พร้อมใช้งานแล้ว";
 "Launch at login" = "เปิดเมื่อเข้าสู่ระบบ";
 "Open Cutling automatically when you sign in." = "เปิด คัตลิง โดยอัตโนมัติเมื่อคุณลงชื่อเข้าใช้";
-"Accessibility access" = "สิทธิ์การช่วยการเข้าถึง";
+"Accessibility access" = "การควบคุมอุปกรณ์และการเข้าถึงข้อมูล";
 "Granted. Cutling can paste directly into other apps." = "ได้รับอนุญาตแล้ว คัตลิง สามารถวางลงในแอปอื่นได้โดยตรง";
 "Lets Cutling paste a cutling straight into the app you were using." = "ให้ คัตลิง วาง คัตลิง ลงในแอปที่คุณกำลังใช้อยู่ได้โดยตรง";
 "Grant" = "อนุญาต";
@@ -386,8 +386,8 @@
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "วางในแอปอื่นโดยตรง";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "เมื่อเปิดอยู่ การเลือกคัตลิงจากตัวเลือกที่เรียกขึ้นมาด้วยปุ่มลัดจะส่งการกด ⌘V หนึ่งครั้งไปยังแอปที่อยู่หน้าสุด ทำให้คัตลิงถูกวางที่เคอร์เซอร์ ปิดไว้โดยค่าเริ่มต้น เมื่อปิดอยู่ คัตลิงจะคัดลอกไปยังคลิปบอร์ดและคุณวางเองด้วย ⌘V";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "คัตลิงใช้สิทธิ์การช่วยการเข้าถึงเพื่อส่งการกด ⌘V ไปยังแอปที่โฟกัสก่อนหน้านี้หลังจากที่คุณเลือกคัตลิงเท่านั้น มันไม่ได้อ่าน UI ของแอปอื่นหรือควบคุมคอมพิวเตอร์ของคุณ";
-"Direct paste needs Accessibility access." = "การวางโดยตรงต้องการสิทธิ์การช่วยการเข้าถึง";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "คัตลิงใช้“การควบคุมอุปกรณ์และการเข้าถึงข้อมูล”เพื่อส่งการกด ⌘V ไปยังแอปที่โฟกัสก่อนหน้านี้หลังจากที่คุณเลือกคัตลิงเท่านั้น มันไม่ได้อ่าน UI ของแอปอื่นหรือควบคุมคอมพิวเตอร์ของคุณ";
+"Direct paste needs Accessibility access." = "การวางโดยตรงต้องการ“การควบคุมอุปกรณ์และการเข้าถึงข้อมูล”";
 
 /* MARK: - Interactive Tutorial (iOS walkthrough) */
 "How to Use Cutling" = "วิธีใช้คัตลิง";
@@ -785,19 +785,19 @@
 "Fields marked as passwords are never read." = "ช่องที่ระบุว่าเป็นรหัสผ่านจะไม่ถูกอ่านเลย";
 "Turn On" = "เปิด";
 "Next, macOS will ask you" = "ถัดไป macOS จะถามคุณ";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS จะแจ้งว่าคัตลิงต้องการ “ควบคุมคอมพิวเตอร์เครื่องนี้” ซึ่งเป็นถ้อยคำที่ macOS ใช้กับแอปทุกตัวที่อ่านหน้าต่างอื่น คัตลิงใช้สิทธิ์นี้เพื่ออ่านหน้าต่างที่คุณกำลังพิมพ์อยู่และวางข้อความเท่านั้น เปิดคัตลิงใน ความเป็นส่วนตัวและความปลอดภัย › การช่วยการเข้าถึง";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS จะแจ้งว่าคัตลิงต้องการ “ควบคุมคอมพิวเตอร์เครื่องนี้” ซึ่งเป็นถ้อยคำที่ macOS ใช้กับแอปทุกตัวที่อ่านหน้าต่างอื่น คัตลิงใช้สิทธิ์นี้เพื่ออ่านหน้าต่างที่คุณกำลังพิมพ์อยู่และวางข้อความเท่านั้น เปิดคัตลิงใน ความเป็นส่วนตัวและความปลอดภัย › การควบคุมอุปกรณ์และการเข้าถึงข้อมูล";
 "Fill from Other Windows" = "เติมจากหน้าต่างอื่น";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "อ่านหน้าต่างที่คุณกำลังพิมพ์อยู่ เมื่อคุณเปิดคำตอบที่มีช่องว่างให้เติม อ่านบน Mac เครื่องนี้ ไม่บันทึกและไม่ส่งออกไป";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "การช่วยการเข้าถึงทำให้คัตลิงวางลงในแอปที่คุณใช้อยู่ได้ และเมื่อเปิด “เติมจากหน้าต่างอื่น” ก็อ่านหน้าต่างนั้นได้ด้วย";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "“การควบคุมอุปกรณ์และการเข้าถึงข้อมูล”ทำให้คัตลิงวางลงในแอปที่คุณใช้อยู่ได้ และเมื่อเปิด “เติมจากหน้าต่างอื่น” ก็อ่านหน้าต่างนั้นได้ด้วย";
 "Read %@ from a screenshot?" = "อ่าน %@ จากภาพหน้าจอไหม";
 "%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ ไม่อนุญาตให้แอปอื่นอ่านข้อความ คัตลิงจึงใช้ภาพหน้าจอของหน้าต่างนั้นหนึ่งภาพแทนได้ โดยอ่าน**บน Mac เครื่องนี้** เพื่อรวบรวมสิ่งที่พบเป็นรายการ ภาพหน้าจอจะไม่ถูกบันทึกหรือส่งออกไป ปิดได้ทุกเมื่อในการตั้งค่าคัตลิง ใต้ “เติมจากภาพหน้าจอของหน้าต่าง”";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "คัตลิงมองไม่เห็นช่องรหัสผ่านในภาพหน้าจอ ตัวจัดการรหัสผ่านและแอปอื่นในรายการ “ห้ามอ่าน” ของคุณจะไม่ถูกจับภาพเลย";
 "When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window." = "เมื่อคุณเปิดคำตอบที่มีช่องว่างให้เติม คัตลิงจะจับภาพหน้าต่างที่คุณกำลังพิมพ์อยู่หนึ่งภาพ อ่านข้อความในภาพ**บน Mac เครื่องนี้** แล้วแสดงรายชื่อ วันที่ และตัวเลขที่พบ ภาพหน้าจอจะไม่ถูกบันทึกหรือส่งออกไป ปิดได้ทุกเมื่อในการตั้งค่าคัตลิง ใต้ “เติมจากภาพหน้าจอของหน้าต่าง”";
-"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOS จะเตือนเรื่องหน้าจอทั้งหมดของคุณ แต่คัตลิงจับภาพเพียงหนึ่งภาพ เฉพาะหน้าต่างที่คุณกำลังพิมพ์อยู่ และไม่บันทึกเสียงใดๆ เปิดคัตลิงใน ความเป็นส่วนตัวและความปลอดภัย › การบันทึกหน้าจอและเสียงของระบบ macOS จะขอให้เปิดคัตลิงใหม่ และอาจถามอีกทุกเดือน การอ่านครั้งแรกใช้เวลาประมาณ 2 นาที ระหว่างที่ตัวอ่านข้อความในเครื่องของ Apple เตรียมพร้อม";
+"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOS จะเตือนเรื่องหน้าจอทั้งหมดของคุณ แต่คัตลิงจับภาพเพียงหนึ่งภาพ เฉพาะหน้าต่างที่คุณกำลังพิมพ์อยู่ และไม่บันทึกเสียงใดๆ เปิดคัตลิงใน ความเป็นส่วนตัวและความปลอดภัย › การบันทึกหน้าจอและเสียงระบบ macOS จะขอให้เปิดคัตลิงใหม่ และอาจถามอีกทุกเดือน การอ่านครั้งแรกใช้เวลาประมาณ 2 นาที ระหว่างที่ตัวอ่านข้อความในเครื่องของ Apple เตรียมพร้อม";
 "Use a Screenshot When an App Shares No Text" = "ใช้ภาพหน้าจอเมื่อแอปไม่ให้ข้อความ";
-"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "จับภาพหน้าต่างนั้นหนึ่งภาพเมื่อคุณเปิดคำตอบที่มีช่องว่างให้เติม แล้วอ่านบน Mac เครื่องนี้ ภาพหน้าจอจะไม่ถูกบันทึก ต้องใช้สิทธิ์การบันทึกหน้าจอและเสียงของระบบ";
+"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "จับภาพหน้าต่างนั้นหนึ่งภาพเมื่อคุณเปิดคำตอบที่มีช่องว่างให้เติม แล้วอ่านบน Mac เครื่องนี้ ภาพหน้าจอจะไม่ถูกบันทึก ต้องใช้สิทธิ์การบันทึกหน้าจอและเสียงระบบ";
 "Fill from a Screenshot of the Window" = "เติมจากภาพหน้าจอของหน้าต่าง";
-"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "จับภาพหน้าต่างที่คุณกำลังพิมพ์อยู่หนึ่งภาพเมื่อคุณเปิดคำตอบที่มีช่องว่างให้เติม แล้วอ่านบน Mac เครื่องนี้ ภาพหน้าจอจะไม่ถูกบันทึกหรือส่งออกไป ต้องใช้สิทธิ์การบันทึกหน้าจอและเสียงของระบบ";
+"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "จับภาพหน้าต่างที่คุณกำลังพิมพ์อยู่หนึ่งภาพเมื่อคุณเปิดคำตอบที่มีช่องว่างให้เติม แล้วอ่านบน Mac เครื่องนี้ ภาพหน้าจอจะไม่ถูกบันทึกหรือส่งออกไป ต้องใช้สิทธิ์การบันทึกหน้าจอและเสียงระบบ";
 "Never Read" = "ห้ามอ่าน";
 "Add App…" = "เพิ่มแอป…";
 "Remove %@" = "นำ %@ ออก";

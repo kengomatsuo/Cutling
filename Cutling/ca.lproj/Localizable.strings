@@ -3,7 +3,7 @@
 "Select Items" = "Selecciona elements";
 "%lld Selected" = "%lld seleccionats";
 "Reorder" = "Reordena";
-"Settings" = "Ajustaments";
+"Settings" = "Configuració";
 "Keyboard Setup" = "Configuració del teclat";
 "New" = "Nou";
 "Choose Icon" = "Tria una icona";
@@ -155,7 +155,7 @@
 
 /* MARK: - Keyboard Setup */
 "Setup Progress" = "Progrés de la configuració";
-"Open Cutling Settings" = "Obre els ajustaments de Cutling";
+"Open Cutling Settings" = "Obre la configuració de Cutling";
 "Tap here, then switch to Cutling" = "Toca aquí, llavors canvia a Cutling";
 "How to Use Your Keyboard" = "Com fer servir el teu teclat";
 "Storage Limits" = "Límits d’emmagatzematge";
@@ -163,7 +163,7 @@
 "Set Up Your Keyboard" = "Configura el teu teclat";
 "Your Cutling keyboard is ready! While typing anywhere, tap the 🌐 globe icon on your keyboard to switch to Cutling." = "El teu teclat Cutling és a punt! Mentre escrius en qualsevol lloc, toca la icona 🌐 globus del teclat per canviar a Cutling.";
 "Follow the two simple steps below to start using your custom keyboard. This page will automatically update as you complete each step." = "Segueix els dos senzills passos de sota per començar a fer servir el teu teclat personalitzat. Aquesta pàgina s’actualitzarà automàticament quan completis cada pas.";
-"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**Pas 1:** Toca ‘Obre els ajustaments de Cutling’ a sota, ves a **Teclats** i selecciona **Cutling** de la llista.";
+"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**Pas 1:** Toca ‘Obre la configuració de Cutling’ a sota, ves a **Teclats** i selecciona **Cutling** de la llista.";
 "**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**Pas 2:** Assegura’t que **Permet accés complet** està activat. Això permet que el teclat copiï imatges al porta-retalls. Les teves dades segueixen sent privades i no s’envien enlloc.";
 "**Step 3:** Tap on the text input and choose \"Cutling\" using the 🌐 globe icon on your keyboard to update the \"Full Access\" status." = "**Pas 3:** Toca el camp de text i tria \"Cutling\" amb la icona 🌐 globus del teclat per actualitzar l’estat de \"Accés complet\".";
 "**Step 4:** You're good to go! The usage guide is provided below." = "**Pas 4:** Tot a punt! A sota tens la guia d’ús.";
@@ -204,11 +204,11 @@
 "Ask Siri to add, copy, or search your cutlings hands-free." = "Demaneu a Siri que afegeixi, copiï o cerqui els vostres cutlings sense les mans.";
 
 /* MARK: - Setup Guide Instructions */
-"Open Cutling in your device's **Settings** app." = "Obre Cutling a l’app **Ajustaments** del teu dispositiu.";
+"Open Cutling in your device's **Settings** app." = "Obre Cutling a l’app **Configuració** del teu dispositiu.";
 "Tap **Keyboards** and enable **Cutling**." = "Toca **Teclats** i activa **Cutling**.";
-"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Activa **Permetre accés complet** perquè el teclat pugui copiar imatges al teu porta-retalls.";
+"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Activa **Permet l’accés complet** perquè el teclat pugui copiar imatges al teu porta-retalls.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Toca el camp de text de sota i fes servir la tecla 🌐 globus per canviar a **Cutling**. Això comprova que tot està configurat correctament.";
-"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "La sincronització amb iCloud és una **funció experimental**. Pot ser que no funcioni correctament en totes les situacions, cosa que podria provocar pèrdua de dades. Sempre pots canviar-ho més tard als Ajustaments.";
+"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "La sincronització amb iCloud és una **funció experimental**. Pot ser que no funcioni correctament en totes les situacions, cosa que podria provocar pèrdua de dades. Sempre pots canviar-ho més tard a Configuració.";
 
 /* MARK: - Recently Deleted */
 "Recently Deleted" = "Eliminats recentment";
@@ -351,7 +351,7 @@
 "You're all set" = "Tot a punt";
 "Launch at login" = "Obrir en iniciar sessió";
 "Open Cutling automatically when you sign in." = "Obre Cutling automàticament quan inicies sessió.";
-"Accessibility access" = "Accés d'accessibilitat";
+"Accessibility access" = "Control de dispositius i accés a les dades";
 "Granted. Cutling can paste directly into other apps." = "Concedit. Cutling pot enganxar directament a altres apps.";
 "Lets Cutling paste a cutling straight into the app you were using." = "Permet que Cutling enganxi un cutling directament a l'app que estaves utilitzant.";
 "Grant" = "Concedeix";
@@ -374,7 +374,7 @@
 "History" = "Historial";
 "No saved cutlings yet" = "Encara no hi ha cap cutling desat";
 "Copy something to see it here" = "Copia alguna cosa per veure-la aquí";
-"Clipboard history is off. Enable it in Settings." = "L’historial del porta-retalls està desactivat. Activa’l a Ajustaments.";
+"Clipboard history is off. Enable it in Settings." = "L’historial del porta-retalls està desactivat. Activa’l a Configuració.";
 "Spotlight" = "Spotlight";
 "Include in Spotlight Search" = "Incloure a la cerca d’Spotlight";
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "Fes que els teus cutlings es puguin cercar des de Spotlight. El contingut sensible (targetes de crèdit, claus d’API, tokens JWT, frases llavor, claus privades) mai no s’indexa.";
@@ -386,8 +386,8 @@
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "Enganxa directament a altres apps";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "Quan està activat, escollir un cutling des del selector invocat amb la drecera envia una pulsació de ⌘V a l'app que era a primer pla, de manera que el cutling s'enganxa al cursor. Desactivat per defecte. Quan està desactivat, Cutling copia al porta-retalls i pots enganxar manualment amb ⌘V.";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Cutling només fa servir l'accés d'accessibilitat per enviar la pulsació ⌘V a l'app que tenia el focus després que esculls un cutling. No llegeix la interfície d'altres apps ni controla el teu ordinador.";
-"Direct paste needs Accessibility access." = "L'enganxament directe necessita accés d'accessibilitat.";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Cutling només fa servir «Control de dispositius i accés a les dades» per enviar la pulsació ⌘V a l'app que tenia el focus després que esculls un cutling. No llegeix la interfície d'altres apps ni controla el teu ordinador.";
+"Direct paste needs Accessibility access." = "L'enganxament directe necessita «Control de dispositius i accés a les dades».";
 
 /* MARK: - Interactive Tutorial (iOS walkthrough) */
 "Tap the ⋯ button on a card to open and edit it." = "Toca el botó ⋯ d'una targeta per obrir-la i editar-la.";
@@ -419,7 +419,7 @@
 "Leave Tutorial?" = "Vols sortir del tutorial?";
 "Leave" = "Surt";
 "Continue Tutorial" = "Continua el tutorial";
-"You can restart it anytime from How to Use Cutling in the keyboard settings." = "El pots reiniciar en qualsevol moment des de Com fer servir Cutling als ajustaments del teclat.";
+"You can restart it anytime from How to Use Cutling in the keyboard settings." = "El pots reiniciar en qualsevol moment des de Com fer servir Cutling a la configuració del teclat.";
 
 /* MARK: - Updates (macOS, direct-download build) */
 "Updates" = "Actualitzacions";
@@ -525,7 +525,7 @@
 "Turn on Cutling in Settings, then come back." = "Activa Cutling a Configuració i torna a aquesta app";
 "About Full Access" = "Sobre l'accés complet";
 "Open Settings" = "Obre Configuració";
-"Video of the Settings steps: tap Keyboards, turn on Cutling, then turn on Allow Full Access and tap Allow." = "Vídeo dels passos a Configuració: toca Teclats, activa Cutling, activa Permetre accés complet i toca Permetre";
+"Video of the Settings steps: tap Keyboards, turn on Cutling, then turn on Allow Full Access and tap Allow." = "Vídeo dels passos a Configuració: toca Teclats, activa Cutling, activa Permet l’accés complet i toca Permetre";
 "Play the Settings steps" = "Reprodueix els passos";
 "Cutling types your text without it." = "Cutling escriu el teu text sense l'accés";
 "Images and Clipboard" = "Imatges i porta-retalls";
@@ -557,7 +557,7 @@
 "Bold" = "Negreta";
 "Italic" = "Cursiva";
 "Underline" = "Subratllat";
-"Strikethrough" = "Barrat";
+"Strikethrough" = "Ratllat";
 "Highlight" = "Ressaltat";
 "Monospace" = "Monoespaiat";
 "Add Link" = "Afegeix un enllaç";
@@ -728,7 +728,7 @@
 /* Mac picker (ASG271): the More button, the armed Clear History, Settings in the More menu. */
 "More" = "Més";
 "Clear History?" = "Elimina l’historial?";
-"Settings…" = "Ajustaments…";
+"Settings…" = "Configuració…";
 "Clipboard" = "Porta-retalls";
 "Waiting for you to allow Cutling in Login Items." = "Esperant que permetis Cutling a Elements d’inici de sessió.";
 "Login Items…" = "Elements d’inici de sessió…";
@@ -781,23 +781,23 @@
 "Order Number" = "Número de comanda";
 "Amount" = "Import";
 "Fill this reply from your other window?" = "Vols omplir aquesta resposta des de l’altra finestra?";
-"When you open a reply with blanks to fill, Cutling reads the words in the window you were typing in, **on this Mac**, and puts in the names, dates and numbers it finds. Nothing it reads is saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "Quan obres una resposta amb camps per omplir, Cutling llegeix les paraules de la finestra on escrivies, **en aquest Mac**, i hi posa els noms, les dates i els números que hi troba. No desa ni envia res del que llegeix. Pots desactivar-ho quan vulguis a Ajustaments de Cutling, a Omple des d’altres finestres.";
+"When you open a reply with blanks to fill, Cutling reads the words in the window you were typing in, **on this Mac**, and puts in the names, dates and numbers it finds. Nothing it reads is saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "Quan obres una resposta amb camps per omplir, Cutling llegeix les paraules de la finestra on escrivies, **en aquest Mac**, i hi posa els noms, les dates i els números que hi troba. No desa ni envia res del que llegeix. Pots desactivar-ho quan vulguis a Configuració de Cutling, a Omple des d’altres finestres.";
 "Fields marked as passwords are never read." = "Els camps marcats com a contrasenyes no es llegeixen mai.";
 "Turn On" = "Activa";
 "Next, macOS will ask you" = "A continuació, macOS et demanarà permís";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS dirà que Cutling vol «controlar aquest ordinador». Així parla macOS de qualsevol app que llegeix altres finestres. Cutling ho fa servir només per llegir la finestra on escrivies i per enganxar. Activa Cutling a Privadesa i seguretat › Accessibilitat.";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS dirà que Cutling vol «controlar aquest ordinador». Així parla macOS de qualsevol app que llegeix altres finestres. Cutling ho fa servir només per llegir la finestra on escrivies i per enganxar. Activa Cutling a Privacitat i seguretat › Control de dispositius i accés a les dades.";
 "Fill from Other Windows" = "Omple des d’altres finestres";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "Llegeix la finestra on escrivies quan obres una resposta amb camps per omplir. Es llegeix en aquest Mac, sense desar ni enviar res.";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "Accessibilitat permet que Cutling enganxi a l’app que feies servir i, amb Omple des d’altres finestres activat, en llegeixi la finestra.";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "«Control de dispositius i accés a les dades» permet que Cutling enganxi a l’app que feies servir i, amb Omple des d’altres finestres activat, en llegeixi la finestra.";
 "Read %@ from a screenshot?" = "Vols llegir una captura de %@?";
-"%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ no deixa que altres apps en llegeixin el text, així que Cutling pot fer servir una captura de la seva finestra, llegida **en aquest Mac**, per llistar el que hi troba. La captura no es desa ni s’envia. Pots desactivar-ho quan vulguis a Ajustaments de Cutling, a Omple des d’altres finestres.";
+"%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ no deixa que altres apps en llegeixin el text, així que Cutling pot fer servir una captura de la seva finestra, llegida **en aquest Mac**, per llistar el que hi troba. La captura no es desa ni s’envia. Pots desactivar-ho quan vulguis a Configuració de Cutling, a Omple des d’altres finestres.";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "Cutling no pot veure els camps de contrasenya en una captura. Els gestors de contrasenyes i la resta d’apps de la teva llista No llegir mai no es capturen mai.";
-"When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window." = "Quan obres una resposta amb camps per omplir, Cutling fa una captura de la finestra on escrivies, en llegeix el text **en aquest Mac** i llista els noms, les dates i els números que hi troba. La captura no es desa ni s’envia. Pots desactivar-ho quan vulguis a Ajustaments de Cutling, a Omple des d’una captura de la finestra.";
-"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOS avisa sobre tota la pantalla. Cutling fa una sola captura, de la finestra on escrivies, i no grava so. Activa Cutling a Privadesa i seguretat › Gravació de pantalla i àudio del sistema. macOS demanarà tornar a obrir Cutling i potser ho preguntarà de nou cada mes. La primera lectura triga uns 2 minuts, mentre es prepara el lector de text d’Apple del dispositiu.";
+"When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window." = "Quan obres una resposta amb camps per omplir, Cutling fa una captura de la finestra on escrivies, en llegeix el text **en aquest Mac** i llista els noms, les dates i els números que hi troba. La captura no es desa ni s’envia. Pots desactivar-ho quan vulguis a Configuració de Cutling, a Omple des d’una captura de la finestra.";
+"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOS avisa sobre tota la pantalla. Cutling fa una sola captura, de la finestra on escrivies, i no grava so. Activa Cutling a Privacitat i seguretat › Gravació de la pantalla i de l’àudio del sistema. macOS demanarà tornar a obrir Cutling i potser ho preguntarà de nou cada mes. La primera lectura triga uns 2 minuts, mentre es prepara el lector de text d’Apple del dispositiu.";
 "Use a Screenshot When an App Shares No Text" = "Fes servir una captura si l’app no comparteix text";
-"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "Fa una captura d’aquesta finestra quan obres una resposta amb camps per omplir i la llegeix en aquest Mac. La captura no es desa. Cal Gravació de pantalla i àudio del sistema.";
+"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "Fa una captura d’aquesta finestra quan obres una resposta amb camps per omplir i la llegeix en aquest Mac. La captura no es desa. Cal Gravació de la pantalla i de l’àudio del sistema.";
 "Fill from a Screenshot of the Window" = "Omple des d’una captura de la finestra";
-"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "Fa una captura de la finestra on escrivies quan obres una resposta amb camps per omplir i la llegeix en aquest Mac. La captura no es desa ni s’envia. Cal Gravació de pantalla i àudio del sistema.";
+"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "Fa una captura de la finestra on escrivies quan obres una resposta amb camps per omplir i la llegeix en aquest Mac. La captura no es desa ni s’envia. Cal Gravació de la pantalla i de l’àudio del sistema.";
 "Never Read" = "No llegir mai";
 "Add App…" = "Afegeix una app…";
 "Remove %@" = "Elimina %@";
@@ -817,7 +817,7 @@
 "Never Read…" = "No llegir mai…";
 "Fill from Other Windows…" = "Omple des d’altres finestres…";
 "Fill from a Screenshot of the Window…" = "Omple des d’una captura de la finestra…";
-"Cutling Settings…" = "Ajustaments de Cutling…";
+"Cutling Settings…" = "Configuració de Cutling…";
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "Fill" = "Omple";
@@ -830,7 +830,7 @@
 "Fill from the Screen" = "Omple des de la pantalla";
 "One press reads the chat you’re in." = "Amb una pulsació es llegeix el xat on ets.";
 "Add the shortcut." = "Afegeix la drecera.";
-"In Settings, choose it for the Action button or Back Tap." = "A Ajustaments, assigna-la al botó d’acció o a Tocar al darrere.";
+"In Settings, choose it for the Action button or Back Tap." = "A Configuració, assigna-la al botó d’acció o a Toc posterior.";
 "In a chat, press. Then tap a cutling in the keyboard." = "En un xat, prem el botó. Després toca un cutling al teclat.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "La captura de pantalla es llegeix en aquest iPhone i no es desa. El que es troba es queda al teclat durant 10 minuts.";
 "Add Shortcut" = "Afegeix la drecera";

@@ -395,7 +395,7 @@
 "You're all set" = "You're all set";
 "Launch at login" = "Launch at login";
 "Open Cutling automatically when you sign in." = "Open Cutling automatically when you sign in.";
-"Accessibility access" = "Accessibility access";
+"Accessibility access" = "Device Control and Data Access";
 "Granted. Cutling can paste directly into other apps." = "Granted. Cutling can paste directly into other apps.";
 "Lets Cutling paste a cutling straight into the app you were using." = "Lets Cutling paste a cutling straight into the app you were using.";
 "Grant" = "Grant";
@@ -415,8 +415,8 @@
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "Paste directly into other apps";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V.";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer.";
-"Direct paste needs Accessibility access." = "Direct paste needs Accessibility access.";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Cutling uses Device Control and Data Access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer.";
+"Direct paste needs Accessibility access." = "Direct paste needs Device Control and Data Access.";
 
 /* MARK: - Updates (macOS, direct-download build) */
 "Updates" = "Updates";
@@ -792,3 +792,5 @@
 "Keywords" = "Keywords";
 "Type one of these and this cutling comes first." = "Type one of these and this cutling comes first.";
 "Suggest by Keywords" = "Suggest by Keywords";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "Device Control and Data Access lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window.";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Device Control and Data Access.";

@@ -206,7 +206,7 @@
 /* MARK: - Setup Guide Instructions */
 "Open Cutling in your device's **Settings** app." = "Open Cutling in de app **Instellingen** op je apparaat.";
 "Tap **Keyboards** and enable **Cutling**." = "Tik op **Toetsenborden** en schakel **Cutling** in.";
-"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Schakel **Volledige toegang toestaan** in zodat het toetsenbord afbeeldingen naar je klembord kan kopiëren.";
+"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Schakel **Geef volledige toegang** in zodat het toetsenbord afbeeldingen naar je klembord kan kopiëren.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Tik op het tekstveld hieronder en gebruik vervolgens de 🌐 wereldbol-toets om naar **Cutling** te schakelen. Hiermee controleer je of alles juist is ingesteld.";
 "iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "iCloud-synchronisatie is een **experimentele functie**. Hij werkt mogelijk niet in alle situaties correct, wat kan leiden tot gegevensverlies. Je kunt dit later altijd wijzigen in Instellingen.";
 
@@ -351,7 +351,7 @@
 "You're all set" = "Alles is klaar";
 "Launch at login" = "Open bij aanmelden";
 "Open Cutling automatically when you sign in." = "Open Cutling automatisch wanneer je je aanmeldt.";
-"Accessibility access" = "Toegang tot Toegankelijkheid";
+"Accessibility access" = "Apparaatbeheer en gegevenstoegang";
 "Granted. Cutling can paste directly into other apps." = "Verleend. Cutling kan rechtstreeks in andere apps plakken.";
 "Lets Cutling paste a cutling straight into the app you were using." = "Hiermee kan Cutling een cutling rechtstreeks plakken in de app die je gebruikte.";
 "Grant" = "Verlenen";
@@ -386,8 +386,8 @@
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "Direct plakken in andere apps";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "Wanneer dit aanstaat, stuurt het kiezen van een Cutling uit de met de sneltoets opgeroepen kiezer één ⌘V-toetsaanslag naar de app die op de voorgrond stond, zodat de Cutling op de cursor wordt geplakt. Standaard uit. Wanneer uit, kopieert Cutling naar het klembord en plak je handmatig met ⌘V.";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Cutling gebruikt Toegang tot Toegankelijkheid uitsluitend om de ⌘V-toetsaanslag naar de eerder gefocuste app te sturen nadat je een Cutling hebt gekozen. Het leest de UI van andere apps niet en bestuurt je computer niet.";
-"Direct paste needs Accessibility access." = "Direct plakken vereist Toegang tot Toegankelijkheid.";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Cutling gebruikt “Apparaatbeheer en gegevenstoegang” uitsluitend om de ⌘V-toetsaanslag naar de eerder gefocuste app te sturen nadat je een Cutling hebt gekozen. Het leest de UI van andere apps niet en bestuurt je computer niet.";
+"Direct paste needs Accessibility access." = "Direct plakken vereist “Apparaatbeheer en gegevenstoegang”.";
 
 /* MARK: - Interactive Tutorial (iOS walkthrough) */
 "How to Use Cutling" = "Cutling gebruiken";
@@ -785,19 +785,19 @@
 "Fields marked as passwords are never read." = "Velden die als wachtwoord zijn gemarkeerd worden nooit gelezen.";
 "Turn On" = "Zet aan";
 "Next, macOS will ask you" = "Hierna vraagt macOS je";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS zegt dat Cutling ‘deze computer wil bedienen’. Zo noemt macOS dat voor elke app die andere vensters leest. Cutling gebruikt het alleen om het venster te lezen waarin je typte en om te plakken. Zet Cutling aan in Privacy en beveiliging › Toegankelijkheid.";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS zegt dat Cutling ‘deze computer wil bedienen’. Zo noemt macOS dat voor elke app die andere vensters leest. Cutling gebruikt het alleen om het venster te lezen waarin je typte en om te plakken. Zet Cutling aan in Privacy en beveiliging › Apparaatbeheer en gegevenstoegang.";
 "Fill from Other Windows" = "Invullen vanuit andere vensters";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "Leest het venster waarin je typte als je een antwoord met lege plekken opent. Gelezen op deze Mac, niet bewaard of verzonden.";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "Met toegankelijkheid kan Cutling plakken in de app die je gebruikte en, als ‘Invullen vanuit andere vensters’ aan staat, dat venster lezen.";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "Met “Apparaatbeheer en gegevenstoegang” kan Cutling plakken in de app die je gebruikte en, als ‘Invullen vanuit andere vensters’ aan staat, dat venster lezen.";
 "Read %@ from a screenshot?" = "%@ lezen uit een schermafbeelding?";
 "%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ laat andere apps zijn woorden niet lezen, dus Cutling kan in plaats daarvan één schermafbeelding van het venster gebruiken, gelezen **op deze Mac**, om op te sommen wat het vindt. De schermafbeelding wordt niet bewaard of verzonden. Je kunt dit altijd uitzetten in de Cutling-instellingen, onder ‘Invullen vanuit andere vensters’.";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "Cutling kan wachtwoordvelden in een schermafbeelding niet zien. Wachtwoordbeheerders en andere apps op je lijst ‘Nooit lezen’ worden nooit vastgelegd.";
 "When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window." = "Als je een antwoord met lege plekken opent, maakt Cutling één schermafbeelding van het venster waarin je typte, leest de woorden daarin **op deze Mac** en somt de namen, datums en nummers op die het vindt. De schermafbeelding wordt niet bewaard of verzonden. Je kunt dit altijd uitzetten in de Cutling-instellingen, onder ‘Invullen vanuit een schermafbeelding van het venster’.";
 "macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOS waarschuwt voor je hele scherm. Cutling maakt één schermafbeelding van het venster waarin je typte en neemt geen geluid op. Zet Cutling aan in Privacy en beveiliging › Scherm- en systeemaudio-opname. macOS vraagt je Cutling opnieuw te openen en vraagt het mogelijk elke maand opnieuw. De eerste keer lezen duurt ongeveer 2 minuten terwijl Apples tekstlezer op deze Mac klaarkomt.";
 "Use a Screenshot When an App Shares No Text" = "Schermafbeelding gebruiken als een app geen tekst deelt";
-"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "Maakt een schermafbeelding van dat venster als je een antwoord met lege plekken opent en leest die op deze Mac. De schermafbeelding wordt niet bewaard. Vereist scherm- en systeemaudio-opname.";
+"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "Maakt een schermafbeelding van dat venster als je een antwoord met lege plekken opent en leest die op deze Mac. De schermafbeelding wordt niet bewaard. Vereist Scherm- en systeemaudio-opname.";
 "Fill from a Screenshot of the Window" = "Invullen vanuit een schermafbeelding van het venster";
-"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "Maakt een schermafbeelding van het venster waarin je typte als je een antwoord met lege plekken opent en leest die op deze Mac. De schermafbeelding wordt niet bewaard of verzonden. Vereist scherm- en systeemaudio-opname.";
+"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "Maakt een schermafbeelding van het venster waarin je typte als je een antwoord met lege plekken opent en leest die op deze Mac. De schermafbeelding wordt niet bewaard of verzonden. Vereist Scherm- en systeemaudio-opname.";
 "Never Read" = "Nooit lezen";
 "Add App…" = "Voeg app toe…";
 "Remove %@" = "Verwijder %@";

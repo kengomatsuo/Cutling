@@ -125,8 +125,8 @@
 "time is after %@" = "সময় %@-এর পরে হয়";
 "Running %@…" = "%@ চালানো হচ্ছে…";
 "Run Again" = "আবার চালান";
-"No answer from Shortcuts" = "Shortcuts থেকে কোনো উত্তর আসেনি";
-"Stopped in Shortcuts" = "Shortcuts-এ থামানো হয়েছে";
+"No answer from Shortcuts" = "শর্টকাট থেকে কোনো উত্তর আসেনি";
+"Stopped in Shortcuts" = "শর্টকাট-এ থামানো হয়েছে";
 "%@ returned nothing" = "%@ কিছু ফেরত দেয়নি";
 "No shortcut named %@ on this Mac" = "এই Mac-এ %@ নামে কোনো শর্টকাট নেই";
 "Needs permission to run shortcuts" = "শর্টকাট চালানোর অনুমতি দরকার";

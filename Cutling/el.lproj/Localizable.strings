@@ -351,7 +351,7 @@
 "You're all set" = "Είστε έτοιμοι";
 "Launch at login" = "Εκκίνηση κατά τη σύνδεση";
 "Open Cutling automatically when you sign in." = "Άνοιγμα του Cutling αυτόματα κατά τη σύνδεσή σας.";
-"Accessibility access" = "Πρόσβαση στην Προσβασιμότητα";
+"Accessibility access" = "Έλεγχος συσκευής και πρόσβαση σε δεδομένα";
 "Granted. Cutling can paste directly into other apps." = "Παραχωρήθηκε. Το Cutling μπορεί να επικολλά απευθείας σε άλλες εφαρμογές.";
 "Lets Cutling paste a cutling straight into the app you were using." = "Επιτρέπει στο Cutling να επικολλά ένα Cutling απευθείας στην εφαρμογή που χρησιμοποιούσατε.";
 "Grant" = "Παραχώρηση";
@@ -386,8 +386,8 @@
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "Άμεση επικόλληση σε άλλες εφαρμογές";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "Όταν είναι ενεργό, η επιλογή ενός Cutling από τον επιλογέα που εμφανίζεται με τη συντόμευση στέλνει ένα πάτημα ⌘V στην εφαρμογή που βρισκόταν σε πρώτο πλάνο, ώστε το Cutling να επικολληθεί στη θέση του δρομέα. Απενεργοποιημένο από προεπιλογή. Όταν είναι απενεργοποιημένο, το Cutling αντιγράφει στο πρόχειρο και επικολλάς χειροκίνητα με ⌘V.";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Το Cutling χρησιμοποιεί την πρόσβαση στην Προσβασιμότητα μόνο για να στείλει το πάτημα ⌘V στην εφαρμογή που είχε εστίαση μετά την επιλογή ενός Cutling. Δεν διαβάζει το περιβάλλον άλλων εφαρμογών ούτε ελέγχει τον υπολογιστή σου.";
-"Direct paste needs Accessibility access." = "Η άμεση επικόλληση χρειάζεται πρόσβαση στην Προσβασιμότητα.";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Το Cutling χρησιμοποιεί «Έλεγχος συσκευής και πρόσβαση σε δεδομένα» μόνο για να στείλει το πάτημα ⌘V στην εφαρμογή που είχε εστίαση μετά την επιλογή ενός Cutling. Δεν διαβάζει το περιβάλλον άλλων εφαρμογών ούτε ελέγχει τον υπολογιστή σου.";
+"Direct paste needs Accessibility access." = "Η άμεση επικόλληση χρειάζεται «Έλεγχος συσκευής και πρόσβαση σε δεδομένα».";
 
 /* MARK: - Interactive Tutorial (iOS walkthrough) */
 "How to Use Cutling" = "Πώς να χρησιμοποιήσετε το Cutling";
@@ -557,7 +557,7 @@
 "Bold" = "Έντονα";
 "Italic" = "Πλάγια";
 "Underline" = "Υπογράμμιση";
-"Strikethrough" = "Διαγράμμιση";
+"Strikethrough" = "Διακριτή διαγραφή";
 "Highlight" = "Επισήμανση";
 "Monospace" = "Μονοδιαστημική";
 "Add Link" = "Προσθήκη συνδέσμου";
@@ -785,10 +785,10 @@
 "Fields marked as passwords are never read." = "Τα πεδία που έχουν οριστεί ως κωδικοί δεν διαβάζονται ποτέ.";
 "Turn On" = "Ενεργοποίηση";
 "Next, macOS will ask you" = "Στη συνέχεια, το macOS θα σου ζητήσει άδεια";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "Το macOS θα πει ότι το Cutling θέλει να «ελέγχει αυτόν τον υπολογιστή». Έτσι το λέει το macOS για κάθε εφαρμογή που διαβάζει άλλα παράθυρα. Το Cutling το χρησιμοποιεί μόνο για να διαβάσει το παράθυρο όπου έγραφες και για επικόλληση. Ενεργοποίησε το Cutling στο Απόρρητο και ασφάλεια › Προσβασιμότητα.";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "Το macOS θα πει ότι το Cutling θέλει να «ελέγχει αυτόν τον υπολογιστή». Έτσι το λέει το macOS για κάθε εφαρμογή που διαβάζει άλλα παράθυρα. Το Cutling το χρησιμοποιεί μόνο για να διαβάσει το παράθυρο όπου έγραφες και για επικόλληση. Ενεργοποίησε το Cutling στο Απόρρητο και ασφάλεια › Έλεγχος συσκευής και πρόσβαση σε δεδομένα.";
 "Fill from Other Windows" = "Συμπλήρωση από άλλα παράθυρα";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "Διαβάζει το παράθυρο όπου έγραφες όταν ανοίγεις μια απάντηση με κενά προς συμπλήρωση. Η ανάγνωση γίνεται σε αυτό το Mac, χωρίς αποθήκευση ή αποστολή.";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "Η Προσβασιμότητα επιτρέπει στο Cutling να κάνει επικόλληση στην εφαρμογή που χρησιμοποιούσες και, με ενεργή τη «Συμπλήρωση από άλλα παράθυρα», να διαβάζει το παράθυρό της.";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "Η επιλογή «Έλεγχος συσκευής και πρόσβαση σε δεδομένα» επιτρέπει στο Cutling να κάνει επικόλληση στην εφαρμογή που χρησιμοποιούσες και, με ενεργή τη «Συμπλήρωση από άλλα παράθυρα», να διαβάζει το παράθυρό της.";
 "Read %@ from a screenshot?" = "Να διαβαστεί το %@ από στιγμιότυπο;";
 "%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "Το %@ δεν αφήνει άλλες εφαρμογές να διαβάσουν το κείμενό του, οπότε το Cutling μπορεί να χρησιμοποιήσει ένα στιγμιότυπο του παραθύρου του, που διαβάζεται **σε αυτό το Mac**, για να καταγράψει ό,τι βρίσκει. Το στιγμιότυπο δεν αποθηκεύεται ούτε στέλνεται. Απενεργοποίησέ το όποτε θέλεις στις Ρυθμίσεις του Cutling, στην ενότητα «Συμπλήρωση από άλλα παράθυρα».";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "Το Cutling δεν βλέπει τα πεδία κωδικών σε ένα στιγμιότυπο. Οι διαχειριστές κωδικών και οι άλλες εφαρμογές στη λίστα «Να μη διαβάζονται ποτέ» δεν αποτυπώνονται ποτέ.";
@@ -830,7 +830,7 @@
 "Fill from the Screen" = "Συμπλήρωση από την οθόνη";
 "One press reads the chat you’re in." = "Ένα πάτημα διαβάζει τη συνομιλία στην οποία βρίσκεσαι.";
 "Add the shortcut." = "Πρόσθεσε τη συντόμευση.";
-"In Settings, choose it for the Action button or Back Tap." = "Στις Ρυθμίσεις, όρισέ τη στο κουμπί Ενέργειας ή στο Πάτημα στο πίσω μέρος.";
+"In Settings, choose it for the Action button or Back Tap." = "Στις Ρυθμίσεις, όρισέ τη στο κουμπί Ενέργειας ή στο Πίσω άγγιγμα.";
 "In a chat, press. Then tap a cutling in the keyboard." = "Σε μια συνομιλία, πάτησε το κουμπί. Μετά άγγιξε ένα cutling στο πληκτρολόγιο.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Το στιγμιότυπο οθόνης διαβάζεται σε αυτό το iPhone και δεν αποθηκεύεται. Ό,τι βρεθεί μένει στο πληκτρολόγιο για 10 λεπτά.";
 "Add Shortcut" = "Προσθήκη συντόμευσης";

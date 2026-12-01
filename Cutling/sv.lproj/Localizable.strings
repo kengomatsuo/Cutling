@@ -389,7 +389,7 @@
 "You're all set" = "Allt är klart";
 "Launch at login" = "Starta vid inloggning";
 "Open Cutling automatically when you sign in." = "Öppna Cutling automatiskt när du loggar in.";
-"Accessibility access" = "Hjälpmedelsåtkomst";
+"Accessibility access" = "Enhetskontroll och dataåtkomst";
 "Granted. Cutling can paste directly into other apps." = "Beviljad. Cutling kan klistra in direkt i andra appar.";
 "Lets Cutling paste a cutling straight into the app you were using." = "Låter Cutling klistra in en cutling direkt i appen du använde.";
 "Grant" = "Bevilja";
@@ -424,8 +424,8 @@
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "Klistra in direkt i andra appar";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "När den är på skickar val av en Cutling från väljaren som öppnas med kortkommandot en ⌘V-tangenttryckning till appen som var längst fram, så att Cutlingen klistras in vid markören. Av som standard. När den är av kopierar Cutling till urklipp och du klistrar in manuellt med ⌘V.";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Cutling använder bara hjälpmedelsåtkomst för att skicka ⌘V-tangenttryckningen till den senast fokuserade appen efter att du valt en Cutling. Den läser inte gränssnittet i andra appar och styr inte din dator.";
-"Direct paste needs Accessibility access." = "Direkt inklistring kräver hjälpmedelsåtkomst.";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Cutling använder bara ”Enhetskontroll och dataåtkomst” för att skicka ⌘V-tangenttryckningen till den senast fokuserade appen efter att du valt en Cutling. Den läser inte gränssnittet i andra appar och styr inte din dator.";
+"Direct paste needs Accessibility access." = "Direkt inklistring kräver ”Enhetskontroll och dataåtkomst”.";
 
 /* MARK: - Updates (macOS, direct-download build) */
 "Updates" = "Uppdateringar";
@@ -560,7 +560,7 @@
 
 /* MARK: - Text page, Format card and Variables (docs/text-page-strings-brief.md) */
 "Format" = "Format";
-"Bold" = "Fetstil";
+"Bold" = "Fet";
 "Italic" = "Kursiv";
 "Underline" = "Understruken";
 "Strikethrough" = "Genomstruken";
@@ -791,10 +791,10 @@
 "Fields marked as passwords are never read." = "Fält markerade som lösenord läses aldrig.";
 "Turn On" = "Slå på";
 "Next, macOS will ask you" = "Därefter frågar macOS dig";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS säger att Cutling vill ”styra den här datorn”. Så kallar macOS det för alla appar som läser andra fönster. Cutling använder det bara för att läsa fönstret du skrev i och för att klistra in. Slå på Cutling i Integritet och säkerhet › Tillgänglighet.";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS säger att Cutling vill ”styra den här datorn”. Så kallar macOS det för alla appar som läser andra fönster. Cutling använder det bara för att läsa fönstret du skrev i och för att klistra in. Slå på Cutling i Integritet och säkerhet › Enhetskontroll och dataåtkomst.";
 "Fill from Other Windows" = "Fyll i från andra fönster";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "Läser fönstret du skrev i när du öppnar ett svar med tomma fält. Läses på den här Macen, sparas eller skickas inte.";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "Med tillgänglighet kan Cutling klistra in i appen du använde och, om ”Fyll i från andra fönster” är på, läsa det fönstret.";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "Med ”Enhetskontroll och dataåtkomst” kan Cutling klistra in i appen du använde och, om ”Fyll i från andra fönster” är på, läsa det fönstret.";
 "Read %@ from a screenshot?" = "Läsa %@ från en skärmdump?";
 "%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ låter inte andra appar läsa dess ord, så Cutling kan i stället använda en skärmdump av dess fönster, läst **på den här Macen**, för att lista vad det hittar. Skärmdumpen sparas eller skickas inte. Du kan stänga av det när som helst i Cutlings inställningar, under ”Fyll i från andra fönster”.";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "Cutling kan inte se lösenordsfält i en skärmdump. Lösenordshanterare och andra appar på din lista ”Läs aldrig” fångas aldrig.";
@@ -836,7 +836,7 @@
 "Fill from the Screen" = "Fyll i från skärmen";
 "One press reads the chat you’re in." = "Ett tryck läser chatten du är i.";
 "Add the shortcut." = "Lägg till genvägen.";
-"In Settings, choose it for the Action button or Back Tap." = "Välj den i Inställningar för åtgärdsknappen eller Baksidestryck.";
+"In Settings, choose it for the Action button or Back Tap." = "Välj den i Inställningar för snabbknappen eller Baksidestryck.";
 "In a chat, press. Then tap a cutling in the keyboard." = "Tryck på knappen i en chatt. Tryck sedan på en cutling i tangentbordet.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Skärmavbilden läses på den här iPhonen och sparas inte. Det som hittas finns kvar i tangentbordet i 10 minuter.";
 "Add Shortcut" = "Lägg till genväg";

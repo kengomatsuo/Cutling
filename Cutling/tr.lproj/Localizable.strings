@@ -206,7 +206,7 @@
 /* MARK: - Setup Guide Instructions */
 "Open Cutling in your device's **Settings** app." = "Cihazındaki **Ayarlar** uygulamasında Cutling’i aç.";
 "Tap **Keyboards** and enable **Cutling**." = "**Klavyeler**’e dokun ve **Cutling**’i aç.";
-"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Klavyenin görselleri panona kopyalayabilmesi için **Tam erişime izin ver**’i aç.";
+"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Klavyenin görselleri panona kopyalayabilmesi için **Tam Erişime İzin Ver**’i aç.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Aşağıdaki metin alanına dokun, ardından **Cutling**’e geçmek için 🌐 küre tuşunu kullan. Bu, her şeyin doğru kurulduğunu doğrular.";
 "iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "iCloud Eşitleme **deneysel bir özelliktir**. Her durumda doğru çalışmayabilir, bu da veri kaybına yol açabilir. Bunu daha sonra Ayarlar’dan istediğin zaman değiştirebilirsin.";
 
@@ -383,7 +383,7 @@
 "You're all set" = "Her şey hazır";
 "Launch at login" = "Girişte başlat";
 "Open Cutling automatically when you sign in." = "Oturum açtığınızda Cutling'i otomatik olarak aç.";
-"Accessibility access" = "Erişilebilirlik izni";
+"Accessibility access" = "Aygıt Denetimi ve Veri Erişimi";
 "Granted. Cutling can paste directly into other apps." = "Verildi. Cutling, diğer uygulamalara doğrudan yapıştırabilir.";
 "Lets Cutling paste a cutling straight into the app you were using." = "Cutling'in, kullandığınız uygulamaya doğrudan bir cutling yapıştırmasına olanak tanır.";
 "Grant" = "İzin Ver";
@@ -418,8 +418,8 @@
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "Diğer uygulamalara doğrudan yapıştır";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "Açıkken, kısayolla çağrılan seçiciden bir Cutling seçmek önceden ön planda olan uygulamaya bir ⌘V tuşa basışı gönderir ve Cutling imleç konumuna yapıştırılır. Varsayılan olarak kapalıdır. Kapalıyken, Cutling panoya kopyalar ve sen ⌘V ile manuel olarak yapıştırırsın.";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Cutling, sen bir Cutling seçtikten sonra önceki odakta olan uygulamaya ⌘V tuşa basışını göndermek için yalnızca Erişilebilirlik iznini kullanır. Diğer uygulamaların arayüzünü okumaz ve bilgisayarını kontrol etmez.";
-"Direct paste needs Accessibility access." = "Doğrudan yapıştırma için Erişilebilirlik izni gerekiyor.";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Cutling, sen bir Cutling seçtikten sonra önceki odakta olan uygulamaya ⌘V tuşa basışını göndermek için yalnızca “Aygıt Denetimi ve Veri Erişimi”ni kullanır. Diğer uygulamaların arayüzünü okumaz ve bilgisayarını kontrol etmez.";
+"Direct paste needs Accessibility access." = "Doğrudan yapıştırma için “Aygıt Denetimi ve Veri Erişimi” gerekiyor.";
 
 /* MARK: - Updates (macOS, direct-download build) */
 "Updates" = "Güncellemeler";
@@ -785,19 +785,19 @@
 "Fields marked as passwords are never read." = "Parola olarak işaretli alanlar asla okunmaz.";
 "Turn On" = "Aç";
 "Next, macOS will ask you" = "Sonra macOS size soracak";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS, Cutling’in “bu bilgisayarı denetlemek” istediğini söyleyecek. macOS bunu diğer pencereleri okuyan her uygulama için böyle ifade eder. Cutling bunu yalnızca yazdığınız pencereyi okumak ve yapıştırmak için kullanır. Cutling’i Gizlilik ve Güvenlik › Erişilebilirlik içinde açın.";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS, Cutling’in “bu bilgisayarı denetlemek” istediğini söyleyecek. macOS bunu diğer pencereleri okuyan her uygulama için böyle ifade eder. Cutling bunu yalnızca yazdığınız pencereyi okumak ve yapıştırmak için kullanır. Cutling’i Gizlilik ve Güvenlik › Aygıt Denetimi ve Veri Erişimi içinde açın.";
 "Fill from Other Windows" = "Diğer Pencerelerden Doldur";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "Boşlukları olan bir yanıtı açtığınızda yazdığınız pencereyi okur. Bu Mac’te okunur, kaydedilmez veya gönderilmez.";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "Erişilebilirlik, Cutling’in kullandığınız uygulamaya yapıştırmasını ve “Diğer Pencerelerden Doldur” açıkken o pencereyi okumasını sağlar.";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "“Aygıt Denetimi ve Veri Erişimi”, Cutling’in kullandığınız uygulamaya yapıştırmasını ve “Diğer Pencerelerden Doldur” açıkken o pencereyi okumasını sağlar.";
 "Read %@ from a screenshot?" = "%@ ekran görüntüsünden okunsun mu?";
 "%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ diğer uygulamaların kelimelerini okumasına izin vermez; bu yüzden Cutling onun yerine pencerenin bir ekran görüntüsünü kullanıp **bu Mac’te** okuyarak bulduklarını listeleyebilir. Ekran görüntüsü kaydedilmez veya gönderilmez. Bunu istediğiniz zaman Cutling Ayarları’nda “Diğer Pencerelerden Doldur” altında kapatabilirsiniz.";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "Cutling bir ekran görüntüsündeki parola alanlarını göremez. Parola yöneticileri ve “Asla Okuma” listenizdeki diğer uygulamalar asla yakalanmaz.";
 "When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window." = "Boşlukları olan bir yanıtı açtığınızda Cutling, yazdığınız pencerenin bir ekran görüntüsünü alır, içindeki kelimeleri **bu Mac’te** okur ve bulduğu adları, tarihleri ve sayıları listeler. Ekran görüntüsü kaydedilmez veya gönderilmez. Bunu istediğiniz zaman Cutling Ayarları’nda “Pencerenin Ekran Görüntüsünden Doldur” altında kapatabilirsiniz.";
-"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOS tüm ekranınız hakkında uyarır. Cutling yazdığınız pencerenin bir ekran görüntüsünü alır ve ses kaydetmez. Cutling’i Gizlilik ve Güvenlik › Ekran ve Sistem Ses Kaydı içinde açın. macOS Cutling’i yeniden açmanızı ister ve her ay yeniden sorabilir. İlk okuma, Apple’ın metin okuyucusu bu Mac’te hazırlanırken yaklaşık 2 dakika sürer.";
+"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOS tüm ekranınız hakkında uyarır. Cutling yazdığınız pencerenin bir ekran görüntüsünü alır ve ses kaydetmez. Cutling’i Gizlilik ve Güvenlik › Ekran ve Sistem Sesi Kaydı içinde açın. macOS Cutling’i yeniden açmanızı ister ve her ay yeniden sorabilir. İlk okuma, Apple’ın metin okuyucusu bu Mac’te hazırlanırken yaklaşık 2 dakika sürer.";
 "Use a Screenshot When an App Shares No Text" = "Uygulama metin paylaşmıyorsa ekran görüntüsü kullan";
-"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "Boşlukları olan bir yanıtı açtığınızda o pencerenin bir ekran görüntüsünü alır ve bu Mac’te okur. Ekran görüntüsü kaydedilmez. Ekran ve Sistem Ses Kaydı gerekir.";
+"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "Boşlukları olan bir yanıtı açtığınızda o pencerenin bir ekran görüntüsünü alır ve bu Mac’te okur. Ekran görüntüsü kaydedilmez. Ekran ve Sistem Sesi Kaydı gerekir.";
 "Fill from a Screenshot of the Window" = "Pencerenin Ekran Görüntüsünden Doldur";
-"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "Boşlukları olan bir yanıtı açtığınızda yazdığınız pencerenin bir ekran görüntüsünü alır ve bu Mac’te okur. Ekran görüntüsü kaydedilmez veya gönderilmez. Ekran ve Sistem Ses Kaydı gerekir.";
+"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "Boşlukları olan bir yanıtı açtığınızda yazdığınız pencerenin bir ekran görüntüsünü alır ve bu Mac’te okur. Ekran görüntüsü kaydedilmez veya gönderilmez. Ekran ve Sistem Sesi Kaydı gerekir.";
 "Never Read" = "Asla Okuma";
 "Add App…" = "Uygulama Ekle…";
 "Remove %@" = "%@ Öğesini Kaldır";

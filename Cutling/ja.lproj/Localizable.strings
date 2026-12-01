@@ -352,7 +352,7 @@
 "You're all set" = "準備完了";
 "Launch at login" = "ログイン時に起動";
 "Open Cutling automatically when you sign in." = "サインイン時にカットリングを自動的に開きます。";
-"Accessibility access" = "アクセシビリティアクセス";
+"Accessibility access" = "デバイスの制御とデータへのアクセス";
 "Granted. Cutling can paste directly into other apps." = "許可済み。カットリングは他のAppに直接貼り付けできます。";
 "Lets Cutling paste a cutling straight into the app you were using." = "使用中のAppにカットリングを直接貼り付けられるようにします。";
 "Grant" = "許可する";
@@ -387,8 +387,8 @@
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "他のAppに直接ペースト";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "オンの場合、ホットキーで呼び出すピッカーからカットリングを選ぶと、直前に最前面だったAppに⌘Vのキーストロークを1回送信し、カーソル位置にカットリングがペーストされます。デフォルトはオフです。オフの場合、カットリングはクリップボードにコピーされるので、⌘Vで手動でペーストしてください。";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "カットリングは、あなたがカットリングを選んだあと、直前にフォーカスのあったAppに⌘Vのキーストロークを送るためだけにアクセシビリティアクセスを使用します。他のAppのUIを読み取ったり、コンピュータを操作したりはしません。";
-"Direct paste needs Accessibility access." = "直接ペーストにはアクセシビリティアクセスが必要です。";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "カットリングは、あなたがカットリングを選んだあと、直前にフォーカスのあったAppに⌘Vのキーストロークを送るためだけに「デバイスの制御とデータへのアクセス」を使用します。他のAppのUIを読み取ったり、コンピュータを操作したりはしません。";
+"Direct paste needs Accessibility access." = "直接ペーストには「デバイスの制御とデータへのアクセス」が必要です。";
 
 /* MARK: - Interactive Tutorial (iOS walkthrough) */
 "How to Use Cutling" = "カットリングの使い方";
@@ -557,9 +557,9 @@
 "Format" = "フォーマット";
 "Bold" = "ボールド";
 "Italic" = "イタリック";
-"Underline" = "下線";
+"Underline" = "アンダーライン";
 "Strikethrough" = "取り消し線";
-"Highlight" = "ハイライト";
+"Highlight" = "強調表示";
 "Monospace" = "等幅";
 "Add Link" = "リンクを追加";
 "Remove Link" = "リンクを削除";
@@ -786,19 +786,19 @@
 "Fields marked as passwords are never read." = "パスワードとして設定されたフィールドは読み取りません。";
 "Turn On" = "オンにする";
 "Next, macOS will ask you" = "次にmacOSが確認します";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOSは、Cutlingが「このコンピュータを制御」しようとしていると表示します。これは他のウインドウを読み取るすべてのアプリにmacOSが使う言い方です。Cutlingは、入力していたウインドウを読み取ることと、貼り付けることにだけ使います。「プライバシーとセキュリティ」›「アクセシビリティ」でCutlingをオンにしてください。";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOSは、Cutlingが「このコンピュータを制御」しようとしていると表示します。これは他のウインドウを読み取るすべてのアプリにmacOSが使う言い方です。Cutlingは、入力していたウインドウを読み取ることと、貼り付けることにだけ使います。「プライバシーとセキュリティ」›「デバイスの制御とデータへのアクセス」でCutlingをオンにしてください。";
 "Fill from Other Windows" = "他のウインドウから入力";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "空欄のある返信を開いたとき、入力していたウインドウを読み取ります。このMac上で読み取り、保存も送信もしません。";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "アクセシビリティにより、Cutlingは使っていたアプリに貼り付けられ、「他のウインドウから入力」がオンなら、そのウインドウを読み取れます。";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "「デバイスの制御とデータへのアクセス」により、Cutlingは使っていたアプリに貼り付けられ、「他のウインドウから入力」がオンなら、そのウインドウを読み取れます。";
 "Read %@ from a screenshot?" = "%@をスクリーンショットから読み取りますか？";
 "%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@は他のアプリに文字を読み取らせないため、代わりにCutlingがそのウインドウのスクリーンショットを1枚使い、**このMac上で**読み取って、見つかったものを一覧にします。スクリーンショットは保存も送信もされません。Cutling設定の「他のウインドウから入力」でいつでもオフにできます。";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "Cutlingはスクリーンショットの中のパスワードフィールドを見分けられません。パスワード管理アプリや「読み取らない」リストのアプリは撮影しません。";
 "When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window." = "空欄のある返信を開くと、Cutlingは入力していたウインドウのスクリーンショットを1枚撮り、その文字を**このMac上で**読み取って、見つかった名前・日付・数字を一覧にします。スクリーンショットは保存も送信もされません。Cutling設定の「ウインドウのスクリーンショットから入力」でいつでもオフにできます。";
-"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOSは画面全体について警告します。Cutlingは入力していたウインドウのスクリーンショットを1枚撮り、音は録音しません。「プライバシーとセキュリティ」›「画面と システムオーディオの録音」でCutlingをオンにしてください。macOSからCutlingの再起動を求められ、毎月再確認されることがあります。最初の読み取りには、Appleのテキスト認識がこのMacで準備できるまで約2分かかります。";
+"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOSは画面全体について警告します。Cutlingは入力していたウインドウのスクリーンショットを1枚撮り、音は録音しません。「プライバシーとセキュリティ」›「画面収録とシステムオーディオ録音」でCutlingをオンにしてください。macOSからCutlingの再起動を求められ、毎月再確認されることがあります。最初の読み取りには、Appleのテキスト認識がこのMacで準備できるまで約2分かかります。";
 "Use a Screenshot When an App Shares No Text" = "アプリがテキストを共有しないときはスクリーンショットを使う";
-"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "空欄のある返信を開いたとき、そのウインドウのスクリーンショットを1枚撮り、このMac上で読み取ります。スクリーンショットは保存されません。「画面とシステムオーディオの録音」が必要です。";
+"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "空欄のある返信を開いたとき、そのウインドウのスクリーンショットを1枚撮り、このMac上で読み取ります。スクリーンショットは保存されません。「画面収録とシステムオーディオ録音」が必要です。";
 "Fill from a Screenshot of the Window" = "ウインドウのスクリーンショットから入力";
-"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "空欄のある返信を開いたとき、入力していたウインドウのスクリーンショットを1枚撮り、このMac上で読み取ります。スクリーンショットは保存も送信もされません。「画面とシステムオーディオの録音」が必要です。";
+"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "空欄のある返信を開いたとき、入力していたウインドウのスクリーンショットを1枚撮り、このMac上で読み取ります。スクリーンショットは保存も送信もされません。「画面収録とシステムオーディオ録音」が必要です。";
 "Never Read" = "読み取らない";
 "Add App…" = "Appを追加…";
 "Remove %@" = "%@を削除";

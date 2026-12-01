@@ -3,7 +3,7 @@
 "Select Items" = "Selectează elementele";
 "%lld Selected" = "%lld selectate";
 "Reorder" = "Reordonează";
-"Settings" = "Setări";
+"Settings" = "Configurări";
 "Keyboard Setup" = "Configurare tastatură";
 "New" = "Nou";
 "Choose Icon" = "Alege pictograma";
@@ -67,7 +67,7 @@
 "Change Icon" = "Schimbă pictograma";
 "Paste from Clipboard" = "Lipește din clipboard";
 "Delete Cutling" = "Șterge Cutling";
-"Open Settings to Enable" = "Deschide Setări pentru activare";
+"Open Settings to Enable" = "Deschide Configurări pentru activare";
 "Photos Library" = "Biblioteca foto";
 "Choose File" = "Alege fișier";
 "Choose from Photos" = "Alege din Fotografii";
@@ -155,7 +155,7 @@
 
 /* MARK: - Keyboard Setup */
 "Setup Progress" = "Progresul configurării";
-"Open Cutling Settings" = "Deschide setările Cutling";
+"Open Cutling Settings" = "Deschide configurările Cutling";
 "Tap here, then switch to Cutling" = "Atinge aici, apoi comută pe Cutling";
 "How to Use Your Keyboard" = "Cum să folosești tastatura";
 "Storage Limits" = "Limite de stocare";
@@ -163,7 +163,7 @@
 "Set Up Your Keyboard" = "Configurează-ți tastatura";
 "Your Cutling keyboard is ready! While typing anywhere, tap the 🌐 globe icon on your keyboard to switch to Cutling." = "Tastatura ta Cutling este gata! În timp ce scrii oriunde, atinge pictograma 🌐 glob de pe tastatură pentru a comuta pe Cutling.";
 "Follow the two simple steps below to start using your custom keyboard. This page will automatically update as you complete each step." = "Urmează cei doi pași simpli de mai jos pentru a începe să-ți folosești tastatura personalizată. Această pagină se va actualiza automat pe măsură ce parcurgi fiecare pas.";
-"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**Pasul 1:** Atinge ‘Deschide setările Cutling’ mai jos, mergi la **Tastaturi** și selectează **Cutling** din listă.";
+"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**Pasul 1:** Atinge ‘Deschide configurările Cutling’ mai jos, mergi la **Tastaturi** și selectează **Cutling** din listă.";
 "**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**Pasul 2:** Asigură-te că **Permite acces complet** este activat. Asta permite tastaturii să copieze imagini în clipboard-ul tău. Datele tale rămân private și nu sunt trimise niciodată în altă parte.";
 "**Step 3:** Tap on the text input and choose \"Cutling\" using the 🌐 globe icon on your keyboard to update the \"Full Access\" status." = "**Pasul 3:** Atinge câmpul de text și alege \"Cutling\" cu pictograma 🌐 glob de pe tastatură pentru a actualiza starea \"Acces complet\".";
 "**Step 4:** You're good to go! The usage guide is provided below." = "**Pasul 4:** Gata! Ghidul de utilizare este mai jos.";
@@ -204,11 +204,11 @@
 "Ask Siri to add, copy, or search your cutlings hands-free." = "Roagă-o pe Siri să adauge, să copieze sau să caute cutlings fără să folosești mâinile.";
 
 /* MARK: - Setup Guide Instructions */
-"Open Cutling in your device's **Settings** app." = "Deschide Cutling în aplicația **Setări** de pe dispozitivul tău.";
+"Open Cutling in your device's **Settings** app." = "Deschide Cutling în aplicația **Configurări** de pe dispozitivul tău.";
 "Tap **Keyboards** and enable **Cutling**." = "Apasă pe **Tastaturi** și activează **Cutling**.";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Activează **Permite acces complet** pentru ca tastatura să poată copia imagini în clipboard-ul tău.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Apasă pe câmpul de text de mai jos, apoi folosește tasta 🌐 glob pentru a comuta la **Cutling**. Acest lucru verifică dacă totul este configurat corect.";
-"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "Sincronizarea iCloud este o **funcție experimentală**. S-ar putea să nu funcționeze corect în toate situațiile, ceea ce poate duce la pierderea datelor. Poți schimba oricând acest lucru mai târziu în Setări.";
+"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "Sincronizarea iCloud este o **funcție experimentală**. S-ar putea să nu funcționeze corect în toate situațiile, ceea ce poate duce la pierderea datelor. Poți schimba oricând acest lucru mai târziu în Configurări.";
 
 /* MARK: - Recently Deleted */
 "Recently Deleted" = "Șterse recent";
@@ -351,7 +351,7 @@
 "You're all set" = "Totul e gata";
 "Launch at login" = "Pornire la autentificare";
 "Open Cutling automatically when you sign in." = "Deschide Cutling automat când te autentifici.";
-"Accessibility access" = "Acces de accesibilitate";
+"Accessibility access" = "Control al dispozitivului și acces la date";
 "Granted. Cutling can paste directly into other apps." = "Acordat. Cutling poate lipi direct în alte aplicații.";
 "Lets Cutling paste a cutling straight into the app you were using." = "Permite Cutling să lipească un cutling direct în aplicația pe care o foloseai.";
 "Grant" = "Acordă";
@@ -374,7 +374,7 @@
 "History" = "Istoric";
 "No saved cutlings yet" = "Încă nu există cutling-uri salvate";
 "Copy something to see it here" = "Copiază ceva pentru a-l vedea aici";
-"Clipboard history is off. Enable it in Settings." = "Istoricul clipboard-ului este dezactivat. Activează-l în Setări.";
+"Clipboard history is off. Enable it in Settings." = "Istoricul clipboard-ului este dezactivat. Activează-l în Configurări.";
 "Spotlight" = "Spotlight";
 "Include in Spotlight Search" = "Include în căutarea Spotlight";
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "Fă cutling-urile tale căutabile din Spotlight. Conținutul sensibil (carduri de credit, chei API, token-uri JWT, fraze seed, chei private) nu este niciodată indexat.";
@@ -386,8 +386,8 @@
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "Lipește direct în alte aplicații";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "Când este activat, alegerea unui Cutling din selectorul invocat prin scurtătură trimite o singură apăsare ⌘V către aplicația care era în prim-plan, astfel încât Cutling-ul este lipit la cursor. Dezactivat în mod implicit. Când este dezactivat, Cutling copiază în clipboard și lipești manual cu ⌘V.";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Cutling folosește accesul de accesibilitate doar pentru a trimite apăsarea ⌘V aplicației care a fost focalizată anterior după ce alegi un Cutling. Nu citește interfața altor aplicații și nu îți controlează computerul.";
-"Direct paste needs Accessibility access." = "Lipirea directă necesită acces de accesibilitate.";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Cutling folosește “Control al dispozitivului și acces la date” doar pentru a trimite apăsarea ⌘V aplicației care a fost focalizată anterior după ce alegi un Cutling. Nu citește interfața altor aplicații și nu îți controlează computerul.";
+"Direct paste needs Accessibility access." = "Lipirea directă necesită “Control al dispozitivului și acces la date”.";
 
 /* MARK: - Interactive Tutorial (iOS walkthrough) */
 "Touch and hold a deleted cutling, then tap Recover." = "Ține apăsat un cutling șters, apoi apasă Recuperează.";
@@ -419,7 +419,7 @@
 "Leave Tutorial?" = "Ieși din ghid?";
 "Leave" = "Ieși";
 "Continue Tutorial" = "Continuă ghidul";
-"You can restart it anytime from How to Use Cutling in the keyboard settings." = "Îl poți relua oricând din Cum să folosești Cutling în setările tastaturii.";
+"You can restart it anytime from How to Use Cutling in the keyboard settings." = "Îl poți relua oricând din Cum să folosești Cutling în configurările tastaturii.";
 
 /* MARK: - Updates (macOS, direct-download build) */
 "Updates" = "Actualizări";
@@ -427,7 +427,7 @@
 "Check for updates automatically" = "Caută actualizări automat";
 "Automatic updates" = "Actualizări automate";
 "Let Cutling check for and install new versions on its own." = "Lasă Cutling să caute și să instaleze singur versiuni noi.";
-"A few quick settings so Cutling can work the way you'd expect. You can change any of these later in Settings." = "Câteva setări rapide pentru ca Cutling să funcționeze așa cum te aștepți. Le poți schimba pe oricare mai târziu din Setări.";
+"A few quick settings so Cutling can work the way you'd expect. You can change any of these later in Settings." = "Câteva configurări rapide pentru ca Cutling să funcționeze așa cum te aștepți. Le poți schimba pe oricare mai târziu din Configurări.";
 
 /* macOS Settings, picker and welcome (Mac-only) */
 "Record" = "Înregistrează";
@@ -522,11 +522,11 @@
 "Images Too" = "Merg și imaginile";
 "Copy a saved image with one tap and paste it anywhere." = "Copiază o imagine salvată cu o atingere și lipește-o oriunde";
 "Add the Keyboard" = "Adaugă tastatura";
-"Turn on Cutling in Settings, then come back." = "Activează Cutling în Setări, apoi revino în aplicație";
+"Turn on Cutling in Settings, then come back." = "Activează Cutling în Configurări, apoi revino în aplicație";
 "About Full Access" = "Despre Acces complet";
-"Open Settings" = "Deschide Setări";
-"Video of the Settings steps: tap Keyboards, turn on Cutling, then turn on Allow Full Access and tap Allow." = "Un videoclip cu pașii din Setări: atinge Tastaturi, activează Cutling, activează Permite acces complet și atinge Permite";
-"Play the Settings steps" = "Redă pașii din Setări";
+"Open Settings" = "Deschide Configurări";
+"Video of the Settings steps: tap Keyboards, turn on Cutling, then turn on Allow Full Access and tap Allow." = "Un videoclip cu pașii din Configurări: atinge Tastaturi, activează Cutling, activează Permite acces complet și atinge Permite";
+"Play the Settings steps" = "Redă pașii din Configurări";
 "Cutling types your text without it." = "Cutling scrie textul și fără el";
 "Images and Clipboard" = "Imagini și clipboard";
 "Full Access lets the keyboard copy a saved image and add what you copied." = "Cu acces complet, tastatura poate copia o imagine salvată și adăuga ce ai copiat";
@@ -557,7 +557,7 @@
 "Bold" = "Aldin";
 "Italic" = "Cursiv";
 "Underline" = "Subliniat";
-"Strikethrough" = "Text tăiat";
+"Strikethrough" = "Tăiat cu o linie";
 "Highlight" = "Evidențiere";
 "Monospace" = "Lățime fixă";
 "Add Link" = "Adaugă un link";
@@ -728,14 +728,14 @@
 /* Mac picker (ASG271): the More button, the armed Clear History, Settings in the More menu. */
 "More" = "Mai multe";
 "Clear History?" = "Șterge istoricul?";
-"Settings…" = "Setări…";
+"Settings…" = "Configurări…";
 "Clipboard" = "Clipboard";
 "Waiting for you to allow Cutling in Login Items." = "Se așteaptă să permiteți Cutling în Elementele de conectare.";
 "Login Items…" = "Elemente de conectare…";
 "macOS may ask you to allow this." = "macOS vă poate cere permisiunea.";
 "Another app uses that shortcut. Cutling kept %@." = "O altă aplicație folosește acea comandă rapidă. Cutling a păstrat %@.";
 "Opens Cutling beside the pointer, from any app." = "Deschide Cutling lângă cursor, din orice aplicație.";
-"If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision." = "Dacă nu răspunde, verificați un conflict în Setări de sistem → Tastatură → Comenzi rapide de la tastatură.";
+"If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision." = "Dacă nu răspunde, verificați un conflict în Configurări sistem → Tastatură → Comenzi rapide de la tastatură.";
 "When off, Cutling keeps running and opens with %@." = "Când este oprit, Cutling rămâne pornit și se deschide cu %@.";
 "Show Again" = "Arată din nou";
 "Show the picker's tips once more." = "Arată încă o dată sfaturile selectorului.";
@@ -771,7 +771,7 @@
 "Reading %@…" = "Se citește %@…";
 "Copied text" = "Text copiat";
 "Filling from other windows is off" = "Completarea din alte ferestre este dezactivată";
-"Open System Settings" = "Deschide Setări de sistem";
+"Open System Settings" = "Deschide Configurări sistem";
 "Needs permission to read windows" = "Necesită permisiunea de a citi ferestrele";
 "Needs permission to see the window" = "Necesită permisiunea de a vedea fereastra";
 "On after Cutling reopens" = "Se activează după redeschiderea Cutling";
@@ -781,19 +781,19 @@
 "Order Number" = "Număr de comandă";
 "Amount" = "Sumă";
 "Fill this reply from your other window?" = "Completezi acest răspuns din altă fereastră?";
-"When you open a reply with blanks to fill, Cutling reads the words in the window you were typing in, **on this Mac**, and puts in the names, dates and numbers it finds. Nothing it reads is saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "Când deschizi un răspuns cu câmpuri de completat, Cutling citește cuvintele din fereastra în care scriai, **pe acest Mac**, și introduce numele, datele și numerele găsite. Nimic din ce citește nu se salvează și nu se trimite. Poți opri oricând: Setări Cutling › Completare din alte ferestre.";
+"When you open a reply with blanks to fill, Cutling reads the words in the window you were typing in, **on this Mac**, and puts in the names, dates and numbers it finds. Nothing it reads is saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "Când deschizi un răspuns cu câmpuri de completat, Cutling citește cuvintele din fereastra în care scriai, **pe acest Mac**, și introduce numele, datele și numerele găsite. Nimic din ce citește nu se salvează și nu se trimite. Poți opri oricând: Configurări Cutling › Completare din alte ferestre.";
 "Fields marked as passwords are never read." = "Câmpurile marcate ca parole nu sunt citite niciodată.";
 "Turn On" = "Activează";
 "Next, macOS will ask you" = "Apoi, macOS te va întreba";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS va spune că Cutling vrea să „controleze acest computer”. Așa descrie macOS orice aplicație care citește alte ferestre. Cutling folosește asta doar ca să citească fereastra în care scriai și ca să lipească. Activează Cutling în Confidențialitate și securitate › Accesibilitate.";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS va spune că Cutling vrea să „controleze acest computer”. Așa descrie macOS orice aplicație care citește alte ferestre. Cutling folosește asta doar ca să citească fereastra în care scriai și ca să lipească. Activează Cutling în Intimitate și securitate › Control al dispozitivului și acces la date.";
 "Fill from Other Windows" = "Completare din alte ferestre";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "Citește fereastra în care scriai când deschizi un răspuns cu câmpuri de completat. Citirea are loc pe acest Mac, fără salvare sau trimitere.";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "Accesibilitatea permite Cutling să lipească în aplicația folosită și, cu Completare din alte ferestre activată, să citească fereastra ei.";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "“Control al dispozitivului și acces la date” permite Cutling să lipească în aplicația folosită și, cu Completare din alte ferestre activată, să citească fereastra ei.";
 "Read %@ from a screenshot?" = "Folosești o captură de ecran pentru %@?";
-"%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ nu permite altor aplicații să-i citească textul, așa că Cutling poate folosi în schimb o captură a ferestrei lui, citită **pe acest Mac**, ca să listeze ce găsește. Captura nu se salvează și nu se trimite. Poți opri oricând: Setări Cutling › Completare din alte ferestre.";
+"%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ nu permite altor aplicații să-i citească textul, așa că Cutling poate folosi în schimb o captură a ferestrei lui, citită **pe acest Mac**, ca să listeze ce găsește. Captura nu se salvează și nu se trimite. Poți opri oricând: Configurări Cutling › Completare din alte ferestre.";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "Cutling nu vede câmpurile de parolă într-o captură de ecran. Managerele de parole și alte aplicații din lista „Nu citi niciodată” nu sunt capturate niciodată.";
-"When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window." = "Când deschizi un răspuns cu câmpuri de completat, Cutling face o captură a ferestrei în care scriai, citește cuvintele din ea **pe acest Mac** și listează numele, datele și numerele găsite. Captura nu se salvează și nu se trimite. Poți opri oricând: Setări Cutling › Completare din captura ferestrei.";
-"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOS avertizează despre tot ecranul. Cutling face o singură captură, a ferestrei în care scriai, și nu înregistrează sunet. Activează Cutling în Confidențialitate și securitate › Înregistrare ecran și audio sistem. macOS va cere redeschiderea Cutling și poate întreba din nou în fiecare lună. Prima citire durează circa 2 minute, cât se pregătește cititorul de text Apple de pe dispozitiv.";
+"When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window." = "Când deschizi un răspuns cu câmpuri de completat, Cutling face o captură a ferestrei în care scriai, citește cuvintele din ea **pe acest Mac** și listează numele, datele și numerele găsite. Captura nu se salvează și nu se trimite. Poți opri oricând: Configurări Cutling › Completare din captura ferestrei.";
+"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOS avertizează despre tot ecranul. Cutling face o singură captură, a ferestrei în care scriai, și nu înregistrează sunet. Activează Cutling în Intimitate și securitate › Înregistrare ecran și audio sistem. macOS va cere redeschiderea Cutling și poate întreba din nou în fiecare lună. Prima citire durează circa 2 minute, cât se pregătește cititorul de text Apple de pe dispozitiv.";
 "Use a Screenshot When an App Shares No Text" = "Folosește o captură când o aplicație nu oferă text";
 "Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "Când deschizi un răspuns cu câmpuri de completat, face o captură a acelei ferestre și o citește pe acest Mac. Captura nu se salvează. Necesită: Înregistrare ecran și audio sistem.";
 "Fill from a Screenshot of the Window" = "Completare din captura ferestrei";
@@ -817,7 +817,7 @@
 "Never Read…" = "Nu citi niciodată…";
 "Fill from Other Windows…" = "Completare din alte ferestre…";
 "Fill from a Screenshot of the Window…" = "Completare din captura ferestrei…";
-"Cutling Settings…" = "Setări Cutling…";
+"Cutling Settings…" = "Configurări Cutling…";
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "Fill" = "Completează";
@@ -830,7 +830,7 @@
 "Fill from the Screen" = "Completează din ecran";
 "One press reads the chat you’re in." = "O apăsare citește conversația în care ești.";
 "Add the shortcut." = "Adaugă scurtătura.";
-"In Settings, choose it for the Action button or Back Tap." = "În Setări, alege-o pentru butonul de acțiune sau pentru Atingere spate.";
+"In Settings, choose it for the Action button or Back Tap." = "În Configurări, alege-o pentru butonul de acțiune sau pentru Apăsare spate.";
 "In a chat, press. Then tap a cutling in the keyboard." = "Într-o conversație, apasă butonul. Apoi atinge un cutling în tastatură.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Captura de ecran este citită pe acest iPhone și nu este salvată. Ce se găsește rămâne în tastatură 10 minute.";
 "Add Shortcut" = "Adaugă scurtătura";

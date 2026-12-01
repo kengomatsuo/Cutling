@@ -351,7 +351,7 @@
 "You're all set" = "Vše je připraveno";
 "Launch at login" = "Spouštět při přihlášení";
 "Open Cutling automatically when you sign in." = "Otevírat Cutling automaticky po přihlášení.";
-"Accessibility access" = "Přístup k funkcím přístupnosti";
+"Accessibility access" = "Ovládání zařízení a přístup k datům";
 "Granted. Cutling can paste directly into other apps." = "Uděleno. Cutling může vkládat přímo do jiných aplikací.";
 "Lets Cutling paste a cutling straight into the app you were using." = "Umožňuje Cutlingu vložit cutling přímo do aplikace, kterou jste používali.";
 "Grant" = "Udělit";
@@ -386,8 +386,8 @@
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "Vložit přímo do jiných aplikací";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "Když je zapnuto, výběr Cutlingu ze selektoru vyvolaného klávesovou zkratkou pošle jediné stisknutí ⌘V do aplikace, která byla v popředí, takže se Cutling vloží na pozici kurzoru. Ve výchozím nastavení vypnuto. Pokud je vypnuto, Cutling zkopíruje obsah do schránky a vy vložíte ručně pomocí ⌘V.";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Cutling používá přístup k funkcím přístupnosti pouze k odeslání stisku ⌘V do dříve zaměřené aplikace poté, co vyberete Cutling. Nečte uživatelské rozhraní jiných aplikací ani neovládá váš počítač.";
-"Direct paste needs Accessibility access." = "Přímé vložení vyžaduje přístup k funkcím přístupnosti.";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Cutling používá „Ovládání zařízení a přístup k datům“ pouze k odeslání stisku ⌘V do dříve zaměřené aplikace poté, co vyberete Cutling. Nečte uživatelské rozhraní jiných aplikací ani neovládá váš počítač.";
+"Direct paste needs Accessibility access." = "Přímé vložení vyžaduje „Ovládání zařízení a přístup k datům“.";
 
 /* MARK: - Interactive Tutorial (iOS walkthrough) */
 "Touch and hold a deleted cutling, then tap Recover." = "Dlouze stiskni smazaný cutling a poté klepni na Obnovit.";
@@ -785,19 +785,19 @@
 "Fields marked as passwords are never read." = "Pole označená jako hesla se nikdy nečtou.";
 "Turn On" = "Zapnout";
 "Next, macOS will ask you" = "Dále se vás zeptá macOS";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS řekne, že Cutling chce „ovládat tento počítač“. Tak macOS říká každé aplikaci, která čte jiná okna. Cutling to používá jen ke čtení okna, ve kterém jste psali, a k vkládání. Zapněte Cutling v části Soukromí a zabezpečení › Zpřístupnění.";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS řekne, že Cutling chce „ovládat tento počítač“. Tak macOS říká každé aplikaci, která čte jiná okna. Cutling to používá jen ke čtení okna, ve kterém jste psali, a k vkládání. Zapněte Cutling v části Soukromí a zabezpečení › Ovládání zařízení a přístup k datům.";
 "Fill from Other Windows" = "Vyplňování z jiných oken";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "Čte okno, ve kterém jste psali, když otevřete odpověď s poli k vyplnění. Čtení probíhá na tomto Macu, nic se neukládá ani neodesílá.";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "Zpřístupnění umožňuje Cutlingu vkládat do aplikace, kterou jste používali, a při zapnutém Vyplňování z jiných oken číst její okno.";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "„Ovládání zařízení a přístup k datům“ umožňuje Cutlingu vkládat do aplikace, kterou jste používali, a při zapnutém Vyplňování z jiných oken číst její okno.";
 "Read %@ from a screenshot?" = "Přečíst %@ ze snímku obrazovky?";
 "%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ nedovoluje jiným aplikacím číst svůj text, proto může Cutling místo toho použít jeden snímek jeho okna, přečtený **na tomto Macu**, a vypsat, co najde. Snímek se neukládá ani neodesílá. Kdykoli to vypnete: Nastavení Cutlingu › Vyplňování z jiných oken.";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "Cutling na snímku obrazovky nevidí pole s hesly. Správci hesel a další aplikace ze seznamu „Nikdy nečíst“ se nikdy nezachytávají.";
 "When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window." = "Když otevřete odpověď s poli k vyplnění, Cutling pořídí jeden snímek okna, ve kterém jste psali, přečte v něm slova **na tomto Macu** a vypíše nalezená jména, data a čísla. Snímek se neukládá ani neodesílá. Kdykoli to vypnete: Nastavení Cutlingu › Vyplňování ze snímku okna.";
-"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOS upozorní na celou obrazovku. Cutling pořídí jeden snímek okna, ve kterém jste psali, a nenahrává žádný zvuk. Zapněte Cutling v části Soukromí a zabezpečení › Nahrávání obrazovky a zvuku systému. macOS požádá o opětovné otevření Cutlingu a může se ptát znovu každý měsíc. První čtení trvá asi 2 minuty, než se připraví čtečka textu Apple přímo v zařízení.";
+"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOS upozorní na celou obrazovku. Cutling pořídí jeden snímek okna, ve kterém jste psali, a nenahrává žádný zvuk. Zapněte Cutling v části Soukromí a zabezpečení › Záznam obrazovky a systémového zvuku. macOS požádá o opětovné otevření Cutlingu a může se ptát znovu každý měsíc. První čtení trvá asi 2 minuty, než se připraví čtečka textu Apple přímo v zařízení.";
 "Use a Screenshot When an App Shares No Text" = "Použít snímek, když aplikace nesdílí text";
-"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "Při otevření odpovědi s poli k vyplnění pořídí jeden snímek toho okna a přečte ho na tomto Macu. Snímek se neukládá. Vyžaduje: Nahrávání obrazovky a zvuku systému.";
+"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "Při otevření odpovědi s poli k vyplnění pořídí jeden snímek toho okna a přečte ho na tomto Macu. Snímek se neukládá. Vyžaduje: Záznam obrazovky a systémového zvuku.";
 "Fill from a Screenshot of the Window" = "Vyplňování ze snímku okna";
-"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "Při otevření odpovědi s poli k vyplnění pořídí jeden snímek okna, ve kterém jste psali, a přečte ho na tomto Macu. Snímek se neukládá ani neodesílá. Vyžaduje: Nahrávání obrazovky a zvuku systému.";
+"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "Při otevření odpovědi s poli k vyplnění pořídí jeden snímek okna, ve kterém jste psali, a přečte ho na tomto Macu. Snímek se neukládá ani neodesílá. Vyžaduje: Záznam obrazovky a systémového zvuku.";
 "Never Read" = "Nikdy nečíst";
 "Add App…" = "Přidat aplikaci…";
 "Remove %@" = "Odebrat %@";
@@ -830,7 +830,7 @@
 "Fill from the Screen" = "Vyplnit z obrazovky";
 "One press reads the chat you’re in." = "Jedno stisknutí přečte chat, ve kterém jsi.";
 "Add the shortcut." = "Přidej zkratku.";
-"In Settings, choose it for the Action button or Back Tap." = "V Nastavení ji přiřaď tlačítku Akce nebo klepnutí na zadní stranu.";
+"In Settings, choose it for the Action button or Back Tap." = "V Nastavení ji přiřaď akčnímu tlačítku nebo klepnutí na zadní stranu.";
 "In a chat, press. Then tap a cutling in the keyboard." = "V chatu stiskni tlačítko. Pak na klávesnici klepni na cutling.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Snímek obrazovky se přečte na tomto iPhonu a neukládá se. Co se najde, zůstane na klávesnici 10 minut.";
 "Add Shortcut" = "Přidat zkratku";

@@ -206,7 +206,7 @@
 /* MARK: - Setup Guide Instructions */
 "Open Cutling in your device's **Settings** app." = "Otvori Cutling u aplikaciji **Postavke** na svom uređaju.";
 "Tap **Keyboards** and enable **Cutling**." = "Dodirni **Tipkovnice** i uključi **Cutling**.";
-"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Uključi **Dopusti puni pristup** kako bi tipkovnica mogla kopirati slike u tvoj međuspremnik.";
+"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Uključi **Dozvoli puni pristup** kako bi tipkovnica mogla kopirati slike u tvoj međuspremnik.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Dodirni tekstualno polje ispod, a zatim tipkom globusa 🌐 prebaci na **Cutling**. Time potvrđuješ da je sve ispravno postavljeno.";
 "iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "iCloud sinkronizacija je **eksperimentalna značajka**. U nekim slučajevima možda neće raditi ispravno, što može dovesti do gubitka podataka. Ovo uvijek možeš promijeniti kasnije u Postavkama.";
 
@@ -351,7 +351,7 @@
 "You're all set" = "Sve je spremno";
 "Launch at login" = "Pokreni pri prijavi";
 "Open Cutling automatically when you sign in." = "Automatski otvori Cutling pri prijavi.";
-"Accessibility access" = "Pristup pristupačnosti";
+"Accessibility access" = "Upravljanje uređajem i pristup podacima";
 "Granted. Cutling can paste directly into other apps." = "Odobreno. Cutling može lijepiti izravno u druge aplikacije.";
 "Lets Cutling paste a cutling straight into the app you were using." = "Omogućuje Cutlingu da zalijepi cutling izravno u aplikaciju koju ste koristili.";
 "Grant" = "Odobri";
@@ -386,8 +386,8 @@
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "Zalijepi izravno u druge aplikacije";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "Kada je uključeno, odabir Cutlinga iz birača koji se otvara prečacem šalje jedan ⌘V pritisak tipke aplikaciji koja je bila u prvom planu, pa se Cutling zalijepi na poziciji kursora. Po zadanom je isključeno. Kada je isključeno, Cutling kopira u međuspremnik, a ti ručno lijepiš pomoću ⌘V.";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Cutling koristi pristup pristupačnosti samo za slanje ⌘V pritiska tipke na aplikaciju koja je prethodno bila u fokusu nakon što odabereš Cutling. Ne čita sučelja drugih aplikacija i ne upravlja tvojim računalom.";
-"Direct paste needs Accessibility access." = "Izravno lijepljenje zahtijeva pristup pristupačnosti.";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Cutling koristi „Upravljanje uređajem i pristup podacima“ samo za slanje ⌘V pritiska tipke na aplikaciju koja je prethodno bila u fokusu nakon što odabereš Cutling. Ne čita sučelja drugih aplikacija i ne upravlja tvojim računalom.";
+"Direct paste needs Accessibility access." = "Izravno lijepljenje zahtijeva „Upravljanje uređajem i pristup podacima“.";
 
 /* MARK: - Interactive Tutorial (iOS walkthrough) */
 "Touch and hold a deleted cutling, then tap Recover." = "Dodirni i drži izbrisani cutling, zatim dodirni Vrati.";
@@ -785,10 +785,10 @@
 "Fields marked as passwords are never read." = "Polja označena kao zaporke nikad se ne čitaju.";
 "Turn On" = "Uključi";
 "Next, macOS will ask you" = "Zatim će vas macOS pitati";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS će reći da Cutling želi „upravljati ovim računalom”. Tako macOS opisuje svaku aplikaciju koja čita druge prozore. Cutling to koristi samo za čitanje prozora u kojem ste tipkali i za lijepljenje. Uključite Cutling ovdje: Privatnost i sigurnost › Pristupačnost.";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS će reći da Cutling želi „upravljati ovim računalom”. Tako macOS opisuje svaku aplikaciju koja čita druge prozore. Cutling to koristi samo za čitanje prozora u kojem ste tipkali i za lijepljenje. Uključite Cutling ovdje: Privatnost i sigurnost › Upravljanje uređajem i pristup podacima.";
 "Fill from Other Windows" = "Popunjavanje iz drugih prozora";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "Čita prozor u kojem ste tipkali kad otvorite odgovor s poljima za popunjavanje. Čita se na ovom Macu, ništa se ne sprema niti šalje.";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "Pristupačnost omogućuje Cutlingu lijepljenje u aplikaciju koju ste koristili i, uz uključeno Popunjavanje iz drugih prozora, čitanje njezina prozora.";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "„Upravljanje uređajem i pristup podacima“ omogućuje Cutlingu lijepljenje u aplikaciju koju ste koristili i, uz uključeno Popunjavanje iz drugih prozora, čitanje njezina prozora.";
 "Read %@ from a screenshot?" = "Pročitati %@ sa snimke zaslona?";
 "%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ ne dopušta drugim aplikacijama čitanje svojeg teksta pa Cutling umjesto toga može upotrijebiti jednu snimku njegova prozora, pročitanu **na ovom Macu**, da navede što pronađe. Snimka se ne sprema niti šalje. Isključiti možete bilo kada: Postavke Cutlinga › Popunjavanje iz drugih prozora.";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "Cutling na snimci zaslona ne vidi polja za zaporke. Upravitelji zaporki i druge aplikacije s popisa „Nikad ne čitaj” nikad se ne snimaju.";
@@ -830,7 +830,7 @@
 "Fill from the Screen" = "Popuni sa zaslona";
 "One press reads the chat you’re in." = "Jedan pritisak čita razgovor u kojem si.";
 "Add the shortcut." = "Dodaj prečac.";
-"In Settings, choose it for the Action button or Back Tap." = "U Postavkama ga dodijeli tipki Radnja ili dodiru straga.";
+"In Settings, choose it for the Action button or Back Tap." = "U Postavkama ga dodijeli tipki postupka ili dodiru po poleđini.";
 "In a chat, press. Then tap a cutling in the keyboard." = "U razgovoru pritisni tipku. Zatim dodirni cutling na tipkovnici.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Snimka zaslona čita se na ovom iPhoneu i ne sprema se. Ono što se pronađe ostaje na tipkovnici 10 minuta.";
 "Add Shortcut" = "Dodaj prečac";

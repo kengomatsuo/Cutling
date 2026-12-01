@@ -1,5 +1,5 @@
 /* Widget Intents - Existing translations */
-"Add from Clipboard" = "Dodaj iz privremene memorije";
+"Add from Clipboard" = "Додај из привремене меморије";
 "New Text Cutling" = "Нови текстуални Катлинг";
 "New Image Cutling" = "Нови Катлинг са сликом";
 
@@ -12,8 +12,8 @@
 /* Intent Feedback */
 "Saved!" = "Сачувано!";
 "Clipboard is empty." = "Клипборд је празан.";
-"Cannot add more text cutlings." = "Nije moguće dodati više tekstualnih Катлингa.";
-"Cannot add more image cutlings." = "Nije moguće dodati više slikovnih Катлингa.";
+"Cannot add more text cutlings." = "Није могуће додати више текстуалних Катлинга.";
+"Cannot add more image cutlings." = "Није могуће додати више сликовних Катлинга.";
 
 /* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
 "If %@" = "Ако %@";

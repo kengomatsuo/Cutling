@@ -351,7 +351,7 @@
 "You're all set" = "Vse je pripravljeno";
 "Launch at login" = "Zaženi ob prijavi";
 "Open Cutling automatically when you sign in." = "Samodejno odpri Cutling ob prijavi.";
-"Accessibility access" = "Dostop do dostopnosti";
+"Accessibility access" = "Upravljanje naprave in dostop do podatkov";
 "Granted. Cutling can paste directly into other apps." = "Odobreno. Cutling lahko lepi neposredno v druge aplikacije.";
 "Lets Cutling paste a cutling straight into the app you were using." = "Omogoča Cutlingu, da prilepi cutling neposredno v aplikacijo, ki ste jo uporabljali.";
 "Grant" = "Odobri";
@@ -386,8 +386,8 @@
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "Prilepi neposredno v druge aplikacije";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "Ko je vključeno, izbira Cutlinga iz izbirnika, priklicanega s tipko za bližnjico, pošlje en pritisk ⌘V aplikaciji, ki je bila v ospredju, in tako se Cutling prilepi na mesto kazalca. Privzeto izklopljeno. Ko je izklopljeno, Cutling kopira v odložišče in prilepiš ročno s ⌘V.";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Cutling uporablja dostop do dostopnosti samo za pošiljanje pritiska ⌘V predhodno aktivni aplikaciji po izbiri Cutlinga. Ne bere uporabniškega vmesnika drugih aplikacij in ne upravlja tvojega računalnika.";
-"Direct paste needs Accessibility access." = "Neposredno lepljenje zahteva dostop do dostopnosti.";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Cutling uporablja „Upravljanje naprave in dostop do podatkov“ samo za pošiljanje pritiska ⌘V predhodno aktivni aplikaciji po izbiri Cutlinga. Ne bere uporabniškega vmesnika drugih aplikacij in ne upravlja tvojega računalnika.";
+"Direct paste needs Accessibility access." = "Neposredno lepljenje zahteva „Upravljanje naprave in dostop do podatkov“.";
 
 /* MARK: - Interactive Tutorial (iOS walkthrough) */
 "Touch and hold a deleted cutling, then tap Recover." = "Pridrži izbrisani cutling, nato tapni Obnovi.";
@@ -555,7 +555,7 @@
 /* MARK: - Text page, Format card and Variables (docs/text-page-strings-brief.md) */
 "Format" = "Oblikovanje";
 "Bold" = "Krepko";
-"Italic" = "Poševno";
+"Italic" = "Ležeče";
 "Underline" = "Podčrtano";
 "Strikethrough" = "Prečrtano";
 "Highlight" = "Označi";
@@ -785,19 +785,19 @@
 "Fields marked as passwords are never read." = "Polja, označena kot gesla, se nikoli ne preberejo.";
 "Turn On" = "Vklopi";
 "Next, macOS will ask you" = "Nato vas bo vprašal macOS";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS bo rekel, da Cutling želi „upravljati ta računalnik“. Tako macOS imenuje vsako aplikacijo, ki bere druga okna. Cutling to uporablja samo za branje okna, v katerem ste tipkali, in za lepljenje. Vklopite Cutling tukaj: Zasebnost in varnost › Dostopnost.";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS bo rekel, da Cutling želi „upravljati ta računalnik“. Tako macOS imenuje vsako aplikacijo, ki bere druga okna. Cutling to uporablja samo za branje okna, v katerem ste tipkali, in za lepljenje. Vklopite Cutling tukaj: Zasebnost in varnost › Upravljanje naprave in dostop do podatkov.";
 "Fill from Other Windows" = "Izpolnjevanje iz drugih oken";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "Prebere okno, v katerem ste tipkali, ko odprete odgovor s polji za izpolnitev. Bere se na tem Macu, nič se ne shrani ali pošlje.";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "Dostopnost omogoča Cutlingu lepljenje v aplikacijo, ki ste jo uporabljali, in ob vklopljenem Izpolnjevanju iz drugih oken branje njenega okna.";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "„Upravljanje naprave in dostop do podatkov“ omogoča Cutlingu lepljenje v aplikacijo, ki ste jo uporabljali, in ob vklopljenem Izpolnjevanju iz drugih oken branje njenega okna.";
 "Read %@ from a screenshot?" = "Prebrati %@ iz posnetka zaslona?";
 "%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ drugim aplikacijam ne dovoli brati svojega besedila, zato lahko Cutling namesto tega uporabi en posnetek njegovega okna, prebran **na tem Macu**, in našteje, kaj najde. Posnetek se ne shrani ali pošlje. Izklopite lahko kadar koli: Nastavitve Cutlinga › Izpolnjevanje iz drugih oken.";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "Cutling na posnetku zaslona ne vidi polj za gesla. Upravljalniki gesel in druge aplikacije s seznama „Nikoli ne beri“ se nikoli ne zajamejo.";
 "When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window." = "Ko odprete odgovor s polji za izpolnitev, Cutling naredi en posnetek okna, v katerem ste tipkali, prebere besede na njem **na tem Macu** in našteje najdena imena, datume in številke. Posnetek se ne shrani ali pošlje. Izklopite lahko kadar koli: Nastavitve Cutlinga › Izpolnjevanje iz posnetka okna.";
-"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOS opozori na ves zaslon. Cutling naredi en posnetek okna, v katerem ste tipkali, in ne snema zvoka. Vklopite Cutling tukaj: Zasebnost in varnost › Snemanje zaslona in zvoka sistema. macOS bo zaprosil za ponovno odprtje Cutlinga in vas lahko vpraša znova vsak mesec. Prvo branje traja približno 2 minuti, medtem ko se pripravlja Applov bralnik besedila v napravi.";
+"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOS opozori na ves zaslon. Cutling naredi en posnetek okna, v katerem ste tipkali, in ne snema zvoka. Vklopite Cutling tukaj: Zasebnost in varnost › Snemanje zaslona in sistemskega zvoka. macOS bo zaprosil za ponovno odprtje Cutlinga in vas lahko vpraša znova vsak mesec. Prvo branje traja približno 2 minuti, medtem ko se pripravlja Applov bralnik besedila v napravi.";
 "Use a Screenshot When an App Shares No Text" = "Uporabi posnetek, ko aplikacija ne deli besedila";
-"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "Ko odprete odgovor s polji za izpolnitev, naredi en posnetek tega okna in ga prebere na tem Macu. Posnetek se ne shrani. Potrebno: Snemanje zaslona in zvoka sistema.";
+"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "Ko odprete odgovor s polji za izpolnitev, naredi en posnetek tega okna in ga prebere na tem Macu. Posnetek se ne shrani. Potrebno: Snemanje zaslona in sistemskega zvoka.";
 "Fill from a Screenshot of the Window" = "Izpolnjevanje iz posnetka okna";
-"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "Ko odprete odgovor s polji za izpolnitev, naredi en posnetek okna, v katerem ste tipkali, in ga prebere na tem Macu. Posnetek se ne shrani ali pošlje. Potrebno: Snemanje zaslona in zvoka sistema.";
+"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "Ko odprete odgovor s polji za izpolnitev, naredi en posnetek okna, v katerem ste tipkali, in ga prebere na tem Macu. Posnetek se ne shrani ali pošlje. Potrebno: Snemanje zaslona in sistemskega zvoka.";
 "Never Read" = "Nikoli ne beri";
 "Add App…" = "Dodaj aplikacijo…";
 "Remove %@" = "Odstrani %@";
@@ -830,7 +830,7 @@
 "Fill from the Screen" = "Izpolni z zaslona";
 "One press reads the chat you’re in." = "En pritisk prebere klepet, v katerem si.";
 "Add the shortcut." = "Dodaj bližnjico.";
-"In Settings, choose it for the Action button or Back Tap." = "V Nastavitvah jo dodeli gumbu za dejanje ali dotiku zadaj.";
+"In Settings, choose it for the Action button or Back Tap." = "V Nastavitvah jo dodeli akcijskemu gumbu ali možnosti Tap hrbtne strani.";
 "In a chat, press. Then tap a cutling in the keyboard." = "V klepetu pritisni gumb. Nato se na tipkovnici dotakni cutlinga.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Posnetek zaslona se prebere v tem iPhonu in se ne shrani. Kar se najde, ostane na tipkovnici 10 minut.";
 "Add Shortcut" = "Dodaj bližnjico";

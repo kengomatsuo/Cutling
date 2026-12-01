@@ -165,7 +165,7 @@
 "Your Cutling keyboard is ready! While typing anywhere, tap the 🌐 globe icon on your keyboard to switch to Cutling." = "Вашата Кътлинг клавиатура е готова! Докато пишете навсякъде, докоснете иконата 🌐 глобус на клавиатурата, за да превключите към Кътлинг.";
 "Follow the two simple steps below to start using your custom keyboard. This page will automatically update as you complete each step." = "Следвайте двете прости стъпки по-долу, за да започнете да използвате персонализираната си клавиатура. Тази страница ще се актуализира автоматично, докато завършвате всяка стъпка.";
 "**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**Стъпка 1:** Докоснете „Отвори настройките на Кътлинг“ по-долу, отидете на **Клавиатури** и изберете **Кътлинг** от списъка.";
-"**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**Стъпка 2:** Уверете се, че **Разреши пълен достъп** е включено. Това позволява на клавиатурата да копира изображения в клипборда ви. Данните ви остават поверителни и никога не се изпращат никъде.";
+"**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**Стъпка 2:** Уверете се, че **Позволи пълен достъп** е включено. Това позволява на клавиатурата да копира изображения в клипборда ви. Данните ви остават поверителни и никога не се изпращат никъде.";
 "**Step 3:** Tap on the text input and choose \"Cutling\" using the 🌐 globe icon on your keyboard to update the \"Full Access\" status." = "**Стъпка 3:** Докоснете текстовото поле за въвеждане и изберете „Кътлинг“ чрез иконата 🌐 глобус на клавиатурата, за да актуализирате статуса „Пълен достъп“.";
 "**Step 4:** You're good to go! The usage guide is provided below." = "**Стъпка 4:** Готови сте! Ръководството за употреба е предоставено по-долу.";
 "While typing in any app, tap or hold the 🌐 globe key at the bottom-left of your keyboard, then select Cutling" = "Докато пишете в което и да е приложение, докоснете или задръжте клавиша 🌐 глобус в долния ляв ъгъл на клавиатурата, след което изберете Кътлинг";
@@ -207,7 +207,7 @@
 /* MARK: - Setup Guide Instructions */
 "Open Cutling in your device's **Settings** app." = "Отвори Кътлинг в апликацията **Настройки** на устройството си.";
 "Tap **Keyboards** and enable **Cutling**." = "Докосни **Клавиатури** и включи **Кътлинг**.";
-"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Включи **Разреши пълен достъп**, за да може клавиатурата да копира изображения в клипборда ти.";
+"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Включи **Позволи пълен достъп**, за да може клавиатурата да копира изображения в клипборда ти.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Докосни текстовото поле по-долу, после с клавиша глобус 🌐 превключи на **Кътлинг**. Това потвърждава, че всичко е настроено правилно.";
 "iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "Синхронизацията с iCloud е **експериментална функция**. В някои ситуации може да не работи правилно, което може да доведе до загуба на данни. Винаги можеш да промениш това по-късно в Настройките.";
 
@@ -352,7 +352,7 @@
 "You're all set" = "Всичко е готово";
 "Launch at login" = "Стартирай при влизане";
 "Open Cutling automatically when you sign in." = "Отваряй Кътлинг автоматично при влизане.";
-"Accessibility access" = "Достъп до достъпност";
+"Accessibility access" = "Device Control and Data Access";
 "Granted. Cutling can paste directly into other apps." = "Предоставено. Кътлинг може да поставя директно в други приложения.";
 "Lets Cutling paste a cutling straight into the app you were using." = "Позволява на Кътлинг да постави кътлинг директно в приложението, което сте използвали.";
 "Grant" = "Предостави";
@@ -387,8 +387,8 @@
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "Директно поставяне в други приложения";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "Когато е включено, избирането на Кътлинг от изскачащия с клавишна комбинация инструмент изпраща едно натискане на ⌘V към приложението, което е било на преден план, така че Кътлингът се поставя на курсора. По подразбиране е изключено. Когато е изключено, Кътлинг копира в клипборда и ще трябва ръчно да поставите с ⌘V.";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Кътлинг използва достъпа до достъпност само за да изпрати натискане на ⌘V към последно фокусираното приложение, след като изберете Кътлинг. Не чете интерфейса на други приложения и не управлява компютъра ви.";
-"Direct paste needs Accessibility access." = "Директното поставяне изисква достъп до достъпност.";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Кътлинг използва „Device Control and Data Access“ само за да изпрати натискане на ⌘V към последно фокусираното приложение, след като изберете Кътлинг. Не чете интерфейса на други приложения и не управлява компютъра ви.";
+"Direct paste needs Accessibility access." = "Директното поставяне изисква „Device Control and Data Access“.";
 
 /* MARK: - Interactive Tutorial (iOS walkthrough) */
 "How to Use Cutling" = "Как да използвате Кътлинг";
@@ -526,7 +526,7 @@
 "Turn on Cutling in Settings, then come back." = "Включи Кътлинг в Настройки, после се върни в приложението";
 "About Full Access" = "За пълния достъп";
 "Open Settings" = "Отвори Настройки";
-"Video of the Settings steps: tap Keyboards, turn on Cutling, then turn on Allow Full Access and tap Allow." = "Видео със стъпките в Настройки: докосни Клавиатури, включи Кътлинг, включи Разреши пълен достъп и докосни Разреши";
+"Video of the Settings steps: tap Keyboards, turn on Cutling, then turn on Allow Full Access and tap Allow." = "Видео със стъпките в Настройки: докосни Клавиатури, включи Кътлинг, включи Позволи пълен достъп и докосни Разреши";
 "Play the Settings steps" = "Пусни стъпките в Настройки";
 "Cutling types your text without it." = "Кътлинг пише текста ти и без него";
 "Images and Clipboard" = "Изображения и клипборд";
@@ -786,19 +786,19 @@
 "Fields marked as passwords are never read." = "Полетата, отбелязани като пароли, никога не се четат.";
 "Turn On" = "Включи";
 "Next, macOS will ask you" = "След това macOS ще ви попита";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS ще каже, че Кътлинг иска да „управлява този компютър“. Така macOS нарича всяко приложение, което чете други прозорци. Кътлинг го използва само за четене на прозореца, в който сте писали, и за поставяне. Включете Кътлинг в Поверителност и сигурност › Достъпност.";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS ще каже, че Кътлинг иска да „управлява този компютър“. Така macOS нарича всяко приложение, което чете други прозорци. Кътлинг го използва само за четене на прозореца, в който сте писали, и за поставяне. Включете Кътлинг в Privacy & Security › Device Control and Data Access.";
 "Fill from Other Windows" = "Попълване от други прозорци";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "Чете прозореца, в който сте писали, когато отворите отговор с полета за попълване. Четенето е на този Mac, без запазване и изпращане.";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "Достъпността позволява на Кътлинг да поставя в приложението, което сте ползвали, и при включено Попълване от други прозорци да чете неговия прозорец.";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "„Device Control and Data Access“ позволява на Кътлинг да поставя в приложението, което сте ползвали, и при включено Попълване от други прозорци да чете неговия прозорец.";
 "Read %@ from a screenshot?" = "Да се прочете ли %@ от снимка на екрана?";
 "%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ не позволява на други приложения да четат текста му, затова Кътлинг може вместо това да използва една снимка на неговия прозорец, прочетена **на този Mac**, за да изброи намереното. Снимката не се запазва и не се изпраща. Можете да изключите това по всяко време: Настройки на Кътлинг › Попълване от други прозорци.";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "Кътлинг не вижда полетата за пароли на снимка на екрана. Мениджърите на пароли и другите приложения от списъка „Никога не чети“ никога не се заснемат.";
 "When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window." = "Когато отворите отговор с полета за попълване, Кътлинг прави една снимка на прозореца, в който сте писали, чете думите в нея **на този Mac** и изброява намерените имена, дати и номера. Снимката не се запазва и не се изпраща. Можете да изключите това по всяко време: Настройки на Кътлинг › Попълване от снимка на прозореца.";
-"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOS предупреждава за целия екран. Кътлинг прави една снимка на прозореца, в който сте писали, и не записва звук. Включете Кътлинг в Поверителност и сигурност › Запис на екрана и системното аудио. macOS ще поиска Кътлинг да се отвори отново и може да пита пак всеки месец. Първото четене отнема около 2 минути, докато се подготвя четецът на текст на Apple на устройството.";
+"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOS предупреждава за целия екран. Кътлинг прави една снимка на прозореца, в който сте писали, и не записва звук. Включете Кътлинг в Privacy & Security › Screen & System Audio Recording. macOS ще поиска Кътлинг да се отвори отново и може да пита пак всеки месец. Първото четене отнема около 2 минути, докато се подготвя четецът на текст на Apple на устройството.";
 "Use a Screenshot When an App Shares No Text" = "Използвай снимка, когато приложение не споделя текст";
-"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "Когато отворите отговор с полета за попълване, прави една снимка на този прозорец и я чете на този Mac. Снимката не се запазва. Изисква: Запис на екрана и системното аудио.";
+"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "Когато отворите отговор с полета за попълване, прави една снимка на този прозорец и я чете на този Mac. Снимката не се запазва. Изисква: Screen & System Audio Recording.";
 "Fill from a Screenshot of the Window" = "Попълване от снимка на прозореца";
-"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "Когато отворите отговор с полета за попълване, прави една снимка на прозореца, в който сте писали, и я чете на този Mac. Снимката не се запазва и не се изпраща. Изисква: Запис на екрана и системното аудио.";
+"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "Когато отворите отговор с полета за попълване, прави една снимка на прозореца, в който сте писали, и я чете на този Mac. Снимката не се запазва и не се изпраща. Изисква: Screen & System Audio Recording.";
 "Never Read" = "Никога не чети";
 "Add App…" = "Добави приложение…";
 "Remove %@" = "Премахни %@";
@@ -831,7 +831,7 @@
 "Fill from the Screen" = "Попълване от екрана";
 "One press reads the chat you’re in." = "Едно натискане прочита чата, в който си.";
 "Add the shortcut." = "Добави прекия път.";
-"In Settings, choose it for the Action button or Back Tap." = "В Настройки го задай на бутона за действие или на докосването отзад.";
+"In Settings, choose it for the Action button or Back Tap." = "В Настройки го задай на бутона Действие или на Докосване на гърба.";
 "In a chat, press. Then tap a cutling in the keyboard." = "В чат натисни бутона. После докосни кътлинг в клавиатурата.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Снимката на екрана се прочита на този iPhone и не се запазва. Намереното остава в клавиатурата 10 минути.";
 "Add Shortcut" = "Добави пряк път";

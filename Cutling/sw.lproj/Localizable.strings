@@ -389,7 +389,7 @@
 "You're all set" = "Uko tayari kabisa";
 "Launch at login" = "Anzisha unapoingia";
 "Open Cutling automatically when you sign in." = "Fungua Cutling kiotomatiki unapoingia.";
-"Accessibility access" = "Ufikiaji wa Ufikivu";
+"Accessibility access" = "Device Control and Data Access";
 "Granted. Cutling can paste directly into other apps." = "Imeruhusiwa. Cutling inaweza kubandika moja kwa moja kwenye programu nyingine.";
 "Lets Cutling paste a cutling straight into the app you were using." = "Inaruhusu Cutling kubandika cutling moja kwa moja kwenye programu uliyokuwa unaitumia.";
 "Grant" = "Ruhusu";
@@ -424,8 +424,8 @@
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "Bandika moja kwa moja kwenye programu zingine";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "Ikiwa imewashwa, kuchagua Cutling kutoka kichagua kinachofunguliwa kwa funguo ya mkato hutuma mbofyo mmoja wa ⌘V kwa programu iliyokuwa mbele, hivyo Cutling inabandikwa kwenye kishale. Imezimwa kwa chaguo-msingi. Ikiwa imezimwa, Cutling inanakili kwenye ubao wa kunakili na unabandika kwa mkono kwa kutumia ⌘V.";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Cutling hutumia Ufikiaji wa Ufikivu pekee kutuma mbofyo wa ⌘V kwa programu iliyokuwa imelenga awali baada ya kuchagua Cutling. Haisomi UI ya programu zingine au kudhibiti kompyuta yako.";
-"Direct paste needs Accessibility access." = "Bandika moja kwa moja kunahitaji Ufikiaji wa Ufikivu.";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Cutling hutumia “Device Control and Data Access” pekee kutuma mbofyo wa ⌘V kwa programu iliyokuwa imelenga awali baada ya kuchagua Cutling. Haisomi UI ya programu zingine au kudhibiti kompyuta yako.";
+"Direct paste needs Accessibility access." = "Bandika moja kwa moja kunahitaji “Device Control and Data Access”.";
 
 /* MARK: - Updates (macOS, direct-download build) */
 "Updates" = "Masasisho";
@@ -791,10 +791,10 @@
 "Fields marked as passwords are never read." = "Sehemu zilizowekwa alama kuwa nywila hazisomwi kamwe.";
 "Turn On" = "Washa";
 "Next, macOS will ask you" = "Kisha, macOS itakuomba ruhusa";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS itasema kuwa Cutling inataka “kudhibiti kompyuta hii”. Hivyo ndivyo macOS inavyoeleza programu yoyote inayosoma madirisha mengine. Cutling inatumia hilo tu kusoma dirisha ulilokuwa ukiandikia na kubandika. Washa Cutling katika Privacy & Security › Accessibility.";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS itasema kuwa Cutling inataka “kudhibiti kompyuta hii”. Hivyo ndivyo macOS inavyoeleza programu yoyote inayosoma madirisha mengine. Cutling inatumia hilo tu kusoma dirisha ulilokuwa ukiandikia na kubandika. Washa Cutling katika Privacy & Security › Device Control and Data Access.";
 "Fill from Other Windows" = "Jaza kutoka Madirisha Mengine";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "Husoma dirisha ulilokuwa ukiandikia unapofungua jibu lenye nafasi za kujaza. Husomwa kwenye Mac hii, bila kuhifadhiwa wala kutumwa.";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "Accessibility huruhusu Cutling kubandika kwenye programu uliyokuwa ukitumia na, Jaza kutoka Madirisha Mengine ikiwa imewashwa, kusoma dirisha hilo.";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "“Device Control and Data Access” huruhusu Cutling kubandika kwenye programu uliyokuwa ukitumia na, Jaza kutoka Madirisha Mengine ikiwa imewashwa, kusoma dirisha hilo.";
 "Read %@ from a screenshot?" = "Kusoma picha ya skrini ya %@?";
 "%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ hairuhusu programu nyingine kusoma maneno yake, kwa hivyo Cutling inaweza kutumia picha moja ya skrini ya dirisha lake, inayosomwa **kwenye Mac hii**, kuorodhesha inachopata. Picha ya skrini haihifadhiwi wala kutumwa. Izime wakati wowote katika Mipangilio ya Cutling, chini ya Jaza kutoka Madirisha Mengine.";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "Cutling haiwezi kuona sehemu za nywila kwenye picha ya skrini. Wasimamizi wa nywila na programu nyingine kwenye orodha yako ya Kamwe Usisome hazinaswi kamwe.";

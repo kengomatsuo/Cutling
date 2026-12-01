@@ -351,7 +351,7 @@
 "You're all set" = "Está tudo pronto";
 "Launch at login" = "Abrir ao iniciar sessão";
 "Open Cutling automatically when you sign in." = "Abrir o Cutling automaticamente quando iniciar sessão.";
-"Accessibility access" = "Acesso de acessibilidade";
+"Accessibility access" = "Controlo do dispositivo e acesso a dados";
 "Granted. Cutling can paste directly into other apps." = "Concedido. O Cutling pode colar diretamente noutras apps.";
 "Lets Cutling paste a cutling straight into the app you were using." = "Permite ao Cutling colar um cutling diretamente na app que estava a utilizar.";
 "Grant" = "Conceder";
@@ -386,8 +386,8 @@
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "Colar diretamente noutras apps";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "Quando está ativado, escolher um cutling no seletor invocado pelo atalho envia uma única pressão de ⌘V para a app que estava em primeiro plano, pelo que o cutling é colado na posição do cursor. Desativado por predefinição. Quando está desativado, o Cutling copia para a área de transferência e colas manualmente com ⌘V.";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "O Cutling usa o acesso de acessibilidade apenas para enviar a pressão de ⌘V para a app que estava em foco depois de escolheres um cutling. Não lê a interface de outras apps nem controla o teu computador.";
-"Direct paste needs Accessibility access." = "A colagem direta precisa de acesso de acessibilidade.";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "O Cutling usa “Controlo do dispositivo e acesso a dados” apenas para enviar a pressão de ⌘V para a app que estava em foco depois de escolheres um cutling. Não lê a interface de outras apps nem controla o teu computador.";
+"Direct paste needs Accessibility access." = "A colagem direta precisa de “Controlo do dispositivo e acesso a dados”.";
 
 /* MARK: - Interactive Tutorial (iOS walkthrough) */
 "Tap the ⋯ button on a card to open and edit it." = "Toque no botão ⋯ de um cartão para o abrir e editar.";
@@ -557,8 +557,8 @@
 "Bold" = "Negrito";
 "Italic" = "Itálico";
 "Underline" = "Sublinhado";
-"Strikethrough" = "Rasurado";
-"Highlight" = "Realçar";
+"Strikethrough" = "Riscado";
+"Highlight" = "Destaque";
 "Monospace" = "Monoespaçado";
 "Add Link" = "Adicionar ligação";
 "Remove Link" = "Remover ligação";
@@ -785,19 +785,19 @@
 "Fields marked as passwords are never read." = "Campos marcados como senha nunca são lidos.";
 "Turn On" = "Ativar";
 "Next, macOS will ask you" = "Em seguida, o macOS vai perguntar";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "O macOS vai dizer que o Cutling quer “controlar este computador”. É a forma como o macOS chama qualquer app que lê outras janelas. O Cutling usa isso apenas para ler a janela em que você estava digitando e para colar. Ative o Cutling em Privacidade e Segurança › Acessibilidade.";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "O macOS vai dizer que o Cutling quer “controlar este computador”. É a forma como o macOS chama qualquer app que lê outras janelas. O Cutling usa isso apenas para ler a janela em que você estava digitando e para colar. Ative o Cutling em Privacidade e segurança › Controlo do dispositivo e acesso a dados.";
 "Fill from Other Windows" = "Preencher a partir de outras janelas";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "Lê a janela em que você estava digitando quando abre uma resposta com espaços a preencher. Lida neste Mac, sem salvar nem enviar.";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "A acessibilidade permite ao Cutling colar no app que você estava usando e, com “Preencher a partir de outras janelas” ativado, ler essa janela.";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "“Controlo do dispositivo e acesso a dados” permite ao Cutling colar no app que você estava usando e, com “Preencher a partir de outras janelas” ativado, ler essa janela.";
 "Read %@ from a screenshot?" = "Ler %@ a partir de uma captura de tela?";
 "%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ não deixa outros apps lerem suas palavras, então o Cutling pode usar, em vez disso, uma captura de tela da janela dele, lida **neste Mac**, para listar o que encontra. A captura não é salva nem enviada. Você pode desativar isso quando quiser nos Ajustes do Cutling, em “Preencher a partir de outras janelas”.";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "O Cutling não vê campos de senha em uma captura de tela. Gerenciadores de senhas e outros apps da sua lista “Nunca ler” nunca são capturados.";
 "When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window." = "Quando você abre uma resposta com espaços a preencher, o Cutling faz uma captura de tela da janela em que você estava digitando, lê as palavras dela **neste Mac** e lista os nomes, datas e números que encontra. A captura não é salva nem enviada. Você pode desativar isso quando quiser nos Ajustes do Cutling, em “Preencher a partir de uma captura da janela”.";
-"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "O macOS avisa sobre a tela inteira. O Cutling faz uma captura de tela da janela em que você estava digitando e não grava som. Ative o Cutling em Privacidade e Segurança › Gravação de Tela e Áudio do Sistema. O macOS vai pedir para reabrir o Cutling e pode perguntar de novo todo mês. A primeira leitura leva cerca de 2 minutos enquanto o leitor de texto da Apple se prepara neste Mac.";
+"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "O macOS avisa sobre a tela inteira. O Cutling faz uma captura de tela da janela em que você estava digitando e não grava som. Ative o Cutling em Privacidade e segurança › Gravação do ecrã e de áudio do sistema. O macOS vai pedir para reabrir o Cutling e pode perguntar de novo todo mês. A primeira leitura leva cerca de 2 minutos enquanto o leitor de texto da Apple se prepara neste Mac.";
 "Use a Screenshot When an App Shares No Text" = "Usar uma captura quando um app não compartilha texto";
-"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "Faz uma captura de tela dessa janela quando você abre uma resposta com espaços a preencher e a lê neste Mac. A captura não é salva. Precisa de Gravação de Tela e Áudio do Sistema.";
+"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "Faz uma captura de tela dessa janela quando você abre uma resposta com espaços a preencher e a lê neste Mac. A captura não é salva. Precisa de Gravação do ecrã e de áudio do sistema.";
 "Fill from a Screenshot of the Window" = "Preencher a partir de uma captura da janela";
-"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "Faz uma captura de tela da janela em que você estava digitando quando abre uma resposta com espaços a preencher e a lê neste Mac. A captura não é salva nem enviada. Precisa de Gravação de Tela e Áudio do Sistema.";
+"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "Faz uma captura de tela da janela em que você estava digitando quando abre uma resposta com espaços a preencher e a lê neste Mac. A captura não é salva nem enviada. Precisa de Gravação do ecrã e de áudio do sistema.";
 "Never Read" = "Nunca ler";
 "Add App…" = "Adicionar app…";
 "Remove %@" = "Remover %@";
@@ -830,7 +830,7 @@
 "Fill from the Screen" = "Preencher a partir do ecrã";
 "One press reads the chat you’re in." = "Basta premir para ler a conversa aberta.";
 "Add the shortcut." = "Adicione o atalho.";
-"In Settings, choose it for the Action button or Back Tap." = "Em Definições, escolha-o para o botão Ação ou para Toque posterior.";
+"In Settings, choose it for the Action button or Back Tap." = "Em Definições, escolha-o para o botão Ação ou para Toque na parte de trás.";
 "In a chat, press. Then tap a cutling in the keyboard." = "Numa conversa, prima o botão. Depois toque num cutling no teclado.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "A captura de ecrã é lida neste iPhone e não é guardada. O que for encontrado fica no teclado durante 10 minutos.";
 "Add Shortcut" = "Adicionar atalho";

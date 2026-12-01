@@ -163,7 +163,7 @@
 "Set Up Your Keyboard" = "Atur Keyboard Anda";
 "Your Cutling keyboard is ready! While typing anywhere, tap the 🌐 globe icon on your keyboard to switch to Cutling." = "Keyboard Cutling Anda siap! Saat mengetik di mana saja, ketuk ikon 🌐 bola dunia di keyboard untuk beralih ke Cutling.";
 "Follow the two simple steps below to start using your custom keyboard. This page will automatically update as you complete each step." = "Ikuti dua langkah sederhana di bawah untuk mulai menggunakan keyboard kustom Anda. Halaman ini akan diperbarui otomatis saat Anda menyelesaikan setiap langkah.";
-"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**Langkah 1:** Ketuk 'Buka Pengaturan Cutling' di bawah, buka **Keyboard** dan pilih **Cutling** dari daftar.";
+"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**Langkah 1:** Ketuk 'Buka Pengaturan Cutling' di bawah, buka **Papan Ketik** dan pilih **Cutling** dari daftar.";
 "**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**Langkah 2:** Pastikan **Izinkan Akses Penuh** dalam keadaan AKTIF. Ini memungkinkan keyboard menyalin gambar ke papan klip Anda. Data Anda tetap privat dan tidak pernah dikirim ke mana pun.";
 "**Step 3:** Tap on the text input and choose \"Cutling\" using the 🌐 globe icon on your keyboard to update the \"Full Access\" status." = "**Langkah 3:** Ketuk pada input teks dan pilih \"Cutling\" menggunakan ikon 🌐 bola dunia di keyboard untuk memperbarui status \"Akses Penuh\".";
 "**Step 4:** You're good to go! The usage guide is provided below." = "**Langkah 4:** Anda siap! Panduan penggunaan tersedia di bawah.";
@@ -212,7 +212,7 @@
 
 /* MARK: - Setup Guide Instructions */
 "Open Cutling in your device's **Settings** app." = "Buka Cutling di aplikasi **Pengaturan** pada perangkat Anda.";
-"Tap **Keyboards** and enable **Cutling**." = "Ketuk **Keyboard** dan aktifkan **Cutling**.";
+"Tap **Keyboards** and enable **Cutling**." = "Ketuk **Papan Ketik** dan aktifkan **Cutling**.";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Aktifkan **Izinkan Akses Penuh** agar keyboard dapat menyalin gambar ke papan klip Anda.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Ketuk bidang teks di bawah, lalu gunakan tombol 🌐 globe untuk beralih ke **Cutling**. Ini memastikan semuanya sudah disiapkan dengan benar.";
 "iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "Sinkronisasi iCloud adalah **fitur eksperimental**. Mungkin tidak bekerja dengan benar dalam semua situasi, yang dapat menyebabkan kehilangan data. Anda selalu dapat mengubahnya nanti di Pengaturan.";
@@ -390,7 +390,7 @@
 "You're all set" = "Semua sudah siap";
 "Launch at login" = "Jalankan saat masuk";
 "Open Cutling automatically when you sign in." = "Buka Cutling secara otomatis saat Anda masuk.";
-"Accessibility access" = "Akses Aksesibilitas";
+"Accessibility access" = "Kontrol Perangkat dan Akses Data";
 "Granted. Cutling can paste directly into other apps." = "Diberikan. Cutling dapat menempel langsung ke aplikasi lain.";
 "Lets Cutling paste a cutling straight into the app you were using." = "Memungkinkan Cutling menempel sebuah cutling langsung ke aplikasi yang sedang Anda gunakan.";
 "Grant" = "Berikan";
@@ -425,8 +425,8 @@
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "Tempel langsung ke aplikasi lain";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "Saat aktif, memilih sebuah Cutling dari pemilih yang dimunculkan pintasan akan mengirim satu ketukan ⌘V ke aplikasi yang sebelumnya berada di depan, sehingga Cutling tertempel di posisi kursor. Mati secara baku. Saat mati, Cutling menyalin ke papan klip dan kamu menempelnya secara manual dengan ⌘V.";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Cutling menggunakan Akses Aksesibilitas hanya untuk mengirim ketukan ⌘V ke aplikasi yang sebelumnya berfokus setelah kamu memilih sebuah Cutling. Aplikasi ini tidak membaca UI aplikasi lain atau mengontrol komputermu.";
-"Direct paste needs Accessibility access." = "Tempel langsung memerlukan Akses Aksesibilitas.";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Cutling menggunakan “Kontrol Perangkat dan Akses Data” hanya untuk mengirim ketukan ⌘V ke aplikasi yang sebelumnya berfokus setelah kamu memilih sebuah Cutling. Aplikasi ini tidak membaca UI aplikasi lain atau mengontrol komputermu.";
+"Direct paste needs Accessibility access." = "Tempel langsung memerlukan “Kontrol Perangkat dan Akses Data”.";
 
 /* MARK: - Updates (macOS, direct-download build) */
 "Updates" = "Pembaruan";
@@ -562,7 +562,7 @@
 /* MARK: - Text page, Format card and Variables (docs/text-page-strings-brief.md) */
 "Format" = "Format";
 "Bold" = "Tebal";
-"Italic" = "Miring";
+"Italic" = "Cetak Miring";
 "Underline" = "Garis Bawah";
 "Strikethrough" = "Coret";
 "Highlight" = "Sorot";
@@ -792,10 +792,10 @@
 "Fields marked as passwords are never read." = "Kolom yang ditandai sebagai kata sandi tidak pernah dibaca.";
 "Turn On" = "Aktifkan";
 "Next, macOS will ask you" = "Selanjutnya, macOS akan bertanya kepada Anda";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS akan menyatakan Cutling ingin “mengontrol komputer ini”. Itu istilah macOS untuk semua app yang membaca jendela lain. Cutling hanya memakainya untuk membaca jendela yang sedang Anda ketik dan untuk menempel. Aktifkan Cutling di Privasi & Keamanan › Aksesibilitas.";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS akan menyatakan Cutling ingin “mengontrol komputer ini”. Itu istilah macOS untuk semua app yang membaca jendela lain. Cutling hanya memakainya untuk membaca jendela yang sedang Anda ketik dan untuk menempel. Aktifkan Cutling di Privasi & Keamanan › Kontrol Perangkat dan Akses Data.";
 "Fill from Other Windows" = "Isi dari Jendela Lain";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "Membaca jendela yang sedang Anda ketik saat Anda membuka balasan yang punya bagian kosong. Dibaca di Mac ini, tidak disimpan atau dikirim.";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "Aksesibilitas memungkinkan Cutling menempel ke app yang Anda pakai dan, saat Isi dari Jendela Lain aktif, membaca jendela itu.";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "“Kontrol Perangkat dan Akses Data” memungkinkan Cutling menempel ke app yang Anda pakai dan, saat Isi dari Jendela Lain aktif, membaca jendela itu.";
 "Read %@ from a screenshot?" = "Baca %@ dari tangkapan layar?";
 "%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ tidak mengizinkan app lain membaca teksnya, jadi Cutling bisa memakai satu tangkapan layar jendelanya, dibaca **di Mac ini**, untuk mendaftar apa yang ditemukan. Tangkapan layar tidak disimpan atau dikirim. Matikan kapan saja di Pengaturan Cutling, di bawah Isi dari Tangkapan Layar Jendela.";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "Cutling tidak bisa melihat kolom kata sandi di tangkapan layar. Pengelola kata sandi dan app lain di daftar Jangan Pernah Baca Anda tidak pernah diambil.";
@@ -837,7 +837,7 @@
 "Fill from the Screen" = "Isi dari Layar";
 "One press reads the chat you’re in." = "Sekali tekan membaca obrolan yang sedang Anda buka.";
 "Add the shortcut." = "Tambahkan pintasan.";
-"In Settings, choose it for the Action button or Back Tap." = "Di Pengaturan, pilih pintasan ini untuk tombol Tindakan atau Ketuk Belakang.";
+"In Settings, choose it for the Action button or Back Tap." = "Di Pengaturan, pilih pintasan ini untuk tombol Tindakan atau Ketuk Bagian Belakang.";
 "In a chat, press. Then tap a cutling in the keyboard." = "Di obrolan, tekan tombolnya. Lalu ketuk cutling di keyboard.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Tangkapan layar dibaca di iPhone ini dan tidak disimpan. Yang ditemukan tetap ada di keyboard selama 10 menit.";
 "Add Shortcut" = "Tambahkan Pintasan";

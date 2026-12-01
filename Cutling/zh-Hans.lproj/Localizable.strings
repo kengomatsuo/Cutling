@@ -351,7 +351,7 @@
 "You're all set" = "全部就绪";
 "Launch at login" = "登录时启动";
 "Open Cutling automatically when you sign in." = "登录时自动打开剪切片段。";
-"Accessibility access" = "辅助功能权限";
+"Accessibility access" = "设备控制和数据访问";
 "Granted. Cutling can paste directly into other apps." = "已授予。剪切片段可以直接粘贴到其他 App 中。";
 "Lets Cutling paste a cutling straight into the app you were using." = "让剪切片段可以直接将内容粘贴到你正在使用的 App 中。";
 "Grant" = "授予权限";
@@ -386,8 +386,8 @@
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "直接粘贴到其他 App";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "开启后，从快捷键唤起的选取器中选择一个剪切片段，会向之前最前面的 App 发送一次 ⌘V，从而把剪切片段粘贴到光标处。默认关闭。关闭时，剪切片段会被复制到剪贴板，需要你用 ⌘V 手动粘贴。";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "剪切片段仅在你选取一个剪切片段后，使用辅助功能权限把 ⌘V 发送给之前获得焦点的 App。它不会读取其他 App 的界面，也不会控制你的电脑。";
-"Direct paste needs Accessibility access." = "直接粘贴需要辅助功能权限。";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "剪切片段仅在你选取一个剪切片段后，使用“设备控制和数据访问”把 ⌘V 发送给之前获得焦点的 App。它不会读取其他 App 的界面，也不会控制你的电脑。";
+"Direct paste needs Accessibility access." = "直接粘贴需要“设备控制和数据访问”。";
 
 /* MARK: - Interactive Tutorial (iOS walkthrough) */
 "How to Use Cutling" = "如何使用剪切片段";
@@ -558,7 +558,7 @@
 "Italic" = "斜体";
 "Underline" = "下划线";
 "Strikethrough" = "删除线";
-"Highlight" = "高亮";
+"Highlight" = "高亮标记";
 "Monospace" = "等宽";
 "Add Link" = "添加链接";
 "Remove Link" = "移除链接";
@@ -785,19 +785,19 @@
 "Fields marked as passwords are never read." = "标记为密码的栏位绝不会被读取。";
 "Turn On" = "开启";
 "Next, macOS will ask you" = "接下来 macOS 会询问你";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS 会提示 Cutling 想要“控制这台电脑”。这是 macOS 对所有读取其他窗口的 App 使用的说法。Cutling 只用它来读取你刚才输入的窗口并粘贴。请在“隐私与安全性”›“辅助功能”中开启 Cutling。";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS 会提示 Cutling 想要“控制这台电脑”。这是 macOS 对所有读取其他窗口的 App 使用的说法。Cutling 只用它来读取你刚才输入的窗口并粘贴。请在“隐私与安全”›“设备控制和数据访问”中开启 Cutling。";
 "Fill from Other Windows" = "从其他窗口填写";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "打开带空白的回复时，读取你刚才输入的窗口。在这台 Mac 上读取，不保存也不发送。";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "辅助功能让 Cutling 能粘贴到你使用的 App，并且在“从其他窗口填写”开启时读取该窗口。";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "“设备控制和数据访问”让 Cutling 能粘贴到你使用的 App，并且在“从其他窗口填写”开启时读取该窗口。";
 "Read %@ from a screenshot?" = "从屏幕截图读取%@？";
 "%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@不允许其他 App 读取它的文字，因此 Cutling 可以改用它窗口的一张屏幕截图，**在这台 Mac 上**读取，并列出找到的内容。屏幕截图不会被保存或发送。你可以随时在 Cutling 设置的“从其他窗口填写”中关闭。";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "Cutling 无法在屏幕截图中看出密码栏位。密码管理器和“从不读取”列表中的其他 App 绝不会被截取。";
 "When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window." = "当你打开带空白的回复时，Cutling 会对你刚才输入的窗口截一张屏幕截图，**在这台 Mac 上**读取其中的文字，并列出找到的姓名、日期和数字。屏幕截图不会被保存或发送。你可以随时在 Cutling 设置的“从窗口的屏幕截图填写”中关闭。";
-"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOS 会就整个屏幕发出警告。Cutling 只对你刚才输入的窗口截一张屏幕截图，不录制声音。请在“隐私与安全性”›“屏幕与系统音频录制”中开启 Cutling。macOS 会要求重新打开 Cutling，并可能每月再次询问。首次读取约需 2 分钟，等待 Apple 的文本识别在这台 Mac 上准备就绪。";
+"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOS 会就整个屏幕发出警告。Cutling 只对你刚才输入的窗口截一张屏幕截图，不录制声音。请在“隐私与安全”›“录屏与系统录音”中开启 Cutling。macOS 会要求重新打开 Cutling，并可能每月再次询问。首次读取约需 2 分钟，等待 Apple 的文本识别在这台 Mac 上准备就绪。";
 "Use a Screenshot When an App Shares No Text" = "当 App 不共享文本时使用屏幕截图";
-"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "打开带空白的回复时，对该窗口截一张屏幕截图，并在这台 Mac 上读取。屏幕截图不会被保存。需要“屏幕与系统音频录制”。";
+"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "打开带空白的回复时，对该窗口截一张屏幕截图，并在这台 Mac 上读取。屏幕截图不会被保存。需要“录屏与系统录音”。";
 "Fill from a Screenshot of the Window" = "从窗口的屏幕截图填写";
-"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "打开带空白的回复时，对你刚才输入的窗口截一张屏幕截图，并在这台 Mac 上读取。屏幕截图不会被保存或发送。需要“屏幕与系统音频录制”。";
+"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "打开带空白的回复时，对你刚才输入的窗口截一张屏幕截图，并在这台 Mac 上读取。屏幕截图不会被保存或发送。需要“录屏与系统录音”。";
 "Never Read" = "从不读取";
 "Add App…" = "添加 App…";
 "Remove %@" = "移除%@";

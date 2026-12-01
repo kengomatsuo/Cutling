@@ -206,7 +206,7 @@
 /* MARK: - Setup Guide Instructions */
 "Open Cutling in your device's **Settings** app." = "તમારા ઉપકરણની **સેટિંગ્સ** ઍપમાં Cutling ખોલો.";
 "Tap **Keyboards** and enable **Cutling**." = "**કીબોર્ડ્સ** પર ટૅપ કરો અને **Cutling** ચાલુ કરો.";
-"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "કીબોર્ડ તમારા ક્લિપબોર્ડ પર છબીઓ કૉપી કરી શકે તે માટે **સંપૂર્ણ ઍક્સેસને મંજૂરી આપો** ચાલુ કરો.";
+"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "કીબોર્ડ તમારા ક્લિપબોર્ડ પર છબીઓ કૉપી કરી શકે તે માટે **સંપૂર્ણ ઍક્સેસની અનુમતિ આપો** ચાલુ કરો.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "નીચે ટેક્સ્ટ ફીલ્ડ પર ટૅપ કરો, પછી 🌐 ગ્લોબ કી દ્વારા **Cutling** પર સ્વિચ કરો. આ ખાતરી કરે છે કે બધું યોગ્ય રીતે સેટ થયું છે.";
 "iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "iCloud સિંક એ **પ્રાયોગિક સુવિધા** છે. તે બધી પરિસ્થિતિઓમાં યોગ્ય રીતે કામ ન કરી શકે, જે ડેટા નુકશાન તરફ દોરી શકે છે. તમે આ પાછળથી સેટિંગ્સમાં ગમે ત્યારે બદલી શકો છો.";
 
@@ -349,7 +349,7 @@
 "You're all set" = "બધું તૈયાર છે";
 "Launch at login" = "લૉગિન વખતે ચાલુ કરો";
 "Open Cutling automatically when you sign in." = "તમે સાઇન ઇન કરો ત્યારે કટલિંગ આપોઆપ ખોલો.";
-"Accessibility access" = "ઍક્સેસિબિલિટી ઍક્સેસ";
+"Accessibility access" = "Device Control and Data Access";
 "Granted. Cutling can paste directly into other apps." = "મંજૂર. કટલિંગ સીધું બીજી ઍપ્સમાં પેસ્ટ કરી શકે છે.";
 "Lets Cutling paste a cutling straight into the app you were using." = "કટલિંગને તમે જે ઍપ વાપરી રહ્યા હતા તેમાં સીધું એક કટલિંગ પેસ્ટ કરવા દે છે.";
 "Grant" = "મંજૂરી આપો";
@@ -378,14 +378,14 @@
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "તમારા કટલિંગને Spotlight થી શોધી શકાય તેવા બનાવો. સંવેદનશીલ સામગ્રી (ક્રેડિટ કાર્ડ, API કીઝ, JWT ટોકન્સ, બીજ વાક્યો, ખાનગી કીઝ) ક્યારેય ઇન્ડેક્સ થતી નથી.";
 "Copy Cutling" = "કટલિંગ કૉપિ કરો";
 "Copy a cutling's contents to the clipboard." = "કટલિંગની સામગ્રીને ક્લિપબોર્ડ પર કૉપિ કરે છે.";
-"Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "આ વાક્યો Siri સાથે ઉપયોગ કરો અથવા Shortcuts ઍપમાં બધી Cutling શૉર્ટકટ બ્રાઉઝ કરો.";
+"Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "આ વાક્યો Siri સાથે ઉપયોગ કરો અથવા શૉર્ટકટ ઍપમાં બધી Cutling શૉર્ટકટ બ્રાઉઝ કરો.";
 "Copied \"%@\"" = "“%@” કૉપિ થયું";
 
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "અન્ય ઍપ્સમાં સીધું પેસ્ટ કરો";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "ચાલુ હોય ત્યારે, હૉટકીથી ખુલતા પિકરમાંથી કટલિંગ પસંદ કરવાથી આગળના ઍપ પર એક ⌘V કીસ્ટ્રોક મોકલાય છે, જેથી કટલિંગ કર્સર પર પેસ્ટ થાય. ડિફૉલ્ટ રૂપે બંધ. બંધ હોય ત્યારે, કટલિંગ ક્લિપબોર્ડ પર કૉપિ કરે છે અને તમારે ⌘V વડે જાતે પેસ્ટ કરવું પડે છે.";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "કટલિંગ માત્ર ઍક્સેસિબિલિટી ઍક્સેસનો ઉપયોગ કરીને, જ્યારે તમે કટલિંગ પસંદ કરો છો, ત્યારે અગાઉ ફોકસ થયેલા ઍપ પર ⌘V કીસ્ટ્રોક મોકલે છે. તે અન્ય ઍપ્સના UIને વાંચતું નથી અને તમારા કમ્પ્યુટરને નિયંત્રિત કરતું નથી.";
-"Direct paste needs Accessibility access." = "સીધા પેસ્ટ માટે ઍક્સેસિબિલિટી ઍક્સેસ જરૂરી છે.";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "કટલિંગ માત્ર “Device Control and Data Access”નો ઉપયોગ કરીને, જ્યારે તમે કટલિંગ પસંદ કરો છો, ત્યારે અગાઉ ફોકસ થયેલા ઍપ પર ⌘V કીસ્ટ્રોક મોકલે છે. તે અન્ય ઍપ્સના UIને વાંચતું નથી અને તમારા કમ્પ્યુટરને નિયંત્રિત કરતું નથી.";
+"Direct paste needs Accessibility access." = "સીધા પેસ્ટ માટે “Device Control and Data Access” જરૂરી છે.";
 
 /* MARK: - Interactive Tutorial (iOS walkthrough) */
 "Tap the ⋯ button on a card to open and edit it." = "કાર્ડ ખોલીને તેમાં ફેરફાર કરવા તેના પરના ⋯ બટન પર ટૅપ કરો.";
@@ -783,10 +783,10 @@
 "Fields marked as passwords are never read." = "પાસવર્ડ તરીકે ચિહ્નિત થયેલી જગ્યાઓ ક્યારેય વંચાતી નથી.";
 "Turn On" = "ચાલુ કરો";
 "Next, macOS will ask you" = "પછી macOS તમને પૂછશે";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS કહેશે કે કટલિંગ “control this computer” કરવા માગે છે. બીજી વિન્ડો વાંચતી કોઈ પણ ઍપ માટે macOS આ જ શબ્દો વાપરે છે. કટલિંગ તેનો ઉપયોગ ફક્ત તમે જે વિન્ડોમાં લખતા હતા તે વાંચવા અને પેસ્ટ કરવા માટે કરે છે. Privacy & Security › Accessibilityમાં કટલિંગ ચાલુ કરો.";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS કહેશે કે કટલિંગ “control this computer” કરવા માગે છે. બીજી વિન્ડો વાંચતી કોઈ પણ ઍપ માટે macOS આ જ શબ્દો વાપરે છે. કટલિંગ તેનો ઉપયોગ ફક્ત તમે જે વિન્ડોમાં લખતા હતા તે વાંચવા અને પેસ્ટ કરવા માટે કરે છે. Privacy & Security › Device Control and Data Accessમાં કટલિંગ ચાલુ કરો.";
 "Fill from Other Windows" = "બીજી વિન્ડોમાંથી ભરો";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "ભરવાની જગ્યાઓવાળો જવાબ ખોલો ત્યારે તમે જે વિન્ડોમાં લખતા હતા તે વાંચે છે. આ જ Mac પર વંચાય છે, સાચવાતું કે મોકલાતું નથી.";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "Accessibility કટલિંગને તમે વાપરતા હતા તે ઍપમાં પેસ્ટ કરવા દે છે, અને “બીજી વિન્ડોમાંથી ભરો” ચાલુ હોય તો તે વિન્ડો વાંચવા પણ દે છે.";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "“Device Control and Data Access” કટલિંગને તમે વાપરતા હતા તે ઍપમાં પેસ્ટ કરવા દે છે, અને “બીજી વિન્ડોમાંથી ભરો” ચાલુ હોય તો તે વિન્ડો વાંચવા પણ દે છે.";
 "Read %@ from a screenshot?" = "%@ સ્ક્રીનશૉટમાંથી વાંચીએ?";
 "%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ બીજી ઍપને પોતાના શબ્દો વાંચવા દેતી નથી, એટલે કટલિંગ તેની વિન્ડોનો એક સ્ક્રીનશૉટ વાપરી શકે છે, જે **આ જ Mac પર** વાંચીને જે મળે તેની યાદી બનાવે છે. સ્ક્રીનશૉટ સાચવાતો કે મોકલાતો નથી. તમે ગમે ત્યારે કટલિંગ સેટિંગ્સમાં “બીજી વિન્ડોમાંથી ભરો” હેઠળ તેને બંધ કરી શકો છો.";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "કટલિંગ સ્ક્રીનશૉટમાં પાસવર્ડની જગ્યાઓ જોઈ શકતું નથી. પાસવર્ડ મેનેજર અને “ક્યારેય ન વાંચો” યાદીની બીજી ઍપનો સ્ક્રીનશૉટ ક્યારેય લેવાતો નથી.";
@@ -872,18 +872,18 @@
 "time is after %@" = "સમય %@ પછીનો હોય";
 "Running %@…" = "%@ ચાલી રહ્યું છે…";
 "Run Again" = "ફરી ચલાવો";
-"No answer from Shortcuts" = "Shortcuts તરફથી કોઈ જવાબ નથી";
-"Stopped in Shortcuts" = "Shortcutsમાં રોકવામાં આવ્યું";
+"No answer from Shortcuts" = "શૉર્ટકટ તરફથી કોઈ જવાબ નથી";
+"Stopped in Shortcuts" = "શૉર્ટકટમાં રોકવામાં આવ્યું";
 "%@ returned nothing" = "%@ એ કંઈ પાછું આપ્યું નથી";
 "No shortcut named %@ on this Mac" = "આ Mac પર %@ નામનો કોઈ શૉર્ટકટ નથી";
 "Needs permission to run shortcuts" = "શૉર્ટકટ ચલાવવા માટે પરવાનગી જોઈએ";
 "No shortcut named %@ on this iPhone" = "આ iPhone પર %@ નામનો કોઈ શૉર્ટકટ નથી";
 "%@ didn’t finish" = "%@ પૂરું થયું નથી";
 "%@ took too long" = "%@ એ ઘણો વધારે સમય લીધો";
-"Name in Shortcuts" = "Shortcutsમાં નામ";
+"Name in Shortcuts" = "શૉર્ટકટમાં નામ";
 "Search Shortcuts" = "શૉર્ટકટ શોધો";
 "Loading your shortcuts…" = "તમારા શૉર્ટકટ લોડ થઈ રહ્યા છે…";
-"iOS doesn’t let an app list your shortcuts, so type the name as it is in Shortcuts." = "iOS કોઈ ઍપને તમારા શૉર્ટકટની યાદી જોવા દેતું નથી, તેથી નામ બરાબર એવું જ ટાઇપ કરો જેવું Shortcutsમાં છે.";
+"iOS doesn’t let an app list your shortcuts, so type the name as it is in Shortcuts." = "iOS કોઈ ઍપને તમારા શૉર્ટકટની યાદી જોવા દેતું નથી, તેથી નામ બરાબર એવું જ ટાઇપ કરો જેવું શૉર્ટકટમાં છે.";
 "Input" = "ઇનપુટ";
 "Use Latest Value For" = "નવીનતમ મૂલ્ય આટલો સમય વાપરો";
 "15 Minutes" = "૧૫ મિનિટ";
@@ -893,11 +893,11 @@
 "The keyboard and the share sheet can’t run a shortcut. They type its latest value while it is newer than this." = "કીબોર્ડ અને Share Sheet શૉર્ટકટ ચલાવી શકતા નથી. તેનું નવીનતમ મૂલ્ય આ સમય કરતાં નવું હોય ત્યાં સુધી તેઓ એ જ ટાઇપ કરે છે.";
 "Run Now" = "હમણાં ચલાવો";
 "Latest Value" = "નવીનતમ મૂલ્ય";
-"In Shortcuts, open “%@” and add Update Cutling Value as its last action." = "Shortcutsમાં “%@” ખોલો અને તેની છેલ્લી ઍક્શન તરીકે “કટલિંગનું મૂલ્ય અપડેટ કરો” ઉમેરો.";
+"In Shortcuts, open “%@” and add Update Cutling Value as its last action." = "શૉર્ટકટમાં “%@” ખોલો અને તેની છેલ્લી ઍક્શન તરીકે “કટલિંગનું મૂલ્ય અપડેટ કરો” ઉમેરો.";
 "your shortcut" = "તમારો શૉર્ટકટ";
 "Give it the shortcut’s result." = "તેને શૉર્ટકટનું પરિણામ આપો.";
 "Run the shortcut from an automation: when an app opens, or every morning." = "શૉર્ટકટને ઑટોમેશનથી ચલાવો: કોઈ ઍપ ખૂલે ત્યારે, અથવા દરરોજ સવારે.";
-"Open Shortcuts" = "Shortcuts ખોલો";
+"Open Shortcuts" = "શૉર્ટકટ ખોલો";
 "Keep It Fresh with an Automation" = "ઑટોમેશનથી મૂલ્ય તાજું રાખો";
 "A Blank or Shortcut Result" = "કોઈ જગ્યા અથવા શૉર્ટકટનું પરિણામ";
 "The Day" = "દિવસ";
@@ -923,7 +923,7 @@
 "Shortcut Name" = "શૉર્ટકટનું નામ";
 "For Input" = "ઇનપુટ માટે";
 "Update ${name} to ${value}" = "${name}નું મૂલ્ય ${value} કરો";
-"From Shortcuts · %@" = "Shortcutsમાંથી · %@";
+"From Shortcuts · %@" = "શૉર્ટકટમાંથી · %@";
 "Latest value · %@" = "નવીનતમ મૂલ્ય · %@";
 "macOS will say Cutling wants to control “Shortcuts Events”. That is the part of macOS that runs shortcuts. Cutling uses it only to run the shortcuts your cutlings name, **on this Mac**, and type what they return." = "macOS કહેશે કે કટલિંગ “Shortcuts Events”ને નિયંત્રિત કરવા માગે છે. તે macOSનો એ ભાગ છે જે શૉર્ટકટ ચલાવે છે. કટલિંગ તેનો ઉપયોગ ફક્ત તમારા કટલિંગમાં જેનાં નામ છે તે શૉર્ટકટ **આ Mac પર** ચલાવવા અને તેઓ જે પાછું આપે તે ટાઇપ કરવા માટે કરે છે.";
 
@@ -936,7 +936,7 @@
 "Time of Day" = "દિવસનો સમય";
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
-"In Control Center, add it as a control." = "કંટ્રોલ સેન્ટરમાં તેને કંટ્રોલ તરીકે ઉમેરો.";
+"In Control Center, add it as a control." = "કંટ્રોલ સેંટરમાં તેને કંટ્રોલ તરીકે ઉમેરો.";
 "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "સ્ક્રીનશૉટ આ જ iPad પર વંચાય છે અને સાચવાતો નથી. જે મળે તે ૧૦ મિનિટ કીબોર્ડમાં રહે છે.";
 
 /* MARK: - Find Names footer on iPhone and iPad (ASG121) */

@@ -388,7 +388,7 @@
 "You're all set" = "Du er klar";
 "Launch at login" = "Start ved login";
 "Open Cutling automatically when you sign in." = "Åbn Cutling automatisk, når du logger ind.";
-"Accessibility access" = "Tilgængelighedsadgang";
+"Accessibility access" = "Styring af enhed og adgang til data";
 "Granted. Cutling can paste directly into other apps." = "Tildelt. Cutling kan indsætte direkte i andre apps.";
 "Lets Cutling paste a cutling straight into the app you were using." = "Lader Cutling indsætte en cutling direkte i den app, du brugte.";
 "Grant" = "Tildel";
@@ -423,8 +423,8 @@
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "Indsæt direkte i andre apps";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "Når aktiveret, sender valg af en Cutling fra vælgeren, der kaldes frem med tastaturgenvejen, et enkelt ⌘V-tastetryk til den forreste app, så Cutlingen indsættes ved markøren. Slået fra som standard. Når slået fra, kopierer Cutling til udklipsholderen, og du indsætter manuelt med ⌘V.";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Cutling bruger kun tilgængelighedsadgang til at sende ⌘V-tastetrykket til den senest fokuserede app, efter du har valgt en Cutling. Den læser ikke andre apps' brugerflader og styrer ikke din computer.";
-"Direct paste needs Accessibility access." = "Direkte indsætning kræver tilgængelighedsadgang.";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Cutling bruger kun “Styring af enhed og adgang til data” til at sende ⌘V-tastetrykket til den senest fokuserede app, efter du har valgt en Cutling. Den læser ikke andre apps' brugerflader og styrer ikke din computer.";
+"Direct paste needs Accessibility access." = "Direkte indsætning kræver “Styring af enhed og adgang til data”.";
 
 /* MARK: - Updates (macOS, direct-download build) */
 "Updates" = "Opdateringer";
@@ -563,7 +563,7 @@
 "Italic" = "Kursiv";
 "Underline" = "Understreget";
 "Strikethrough" = "Gennemstreget";
-"Highlight" = "Fremhæv";
+"Highlight" = "Marker";
 "Monospace" = "Monospace";
 "Add Link" = "Tilføj link";
 "Remove Link" = "Fjern link";
@@ -790,19 +790,19 @@
 "Fields marked as passwords are never read." = "Felter markeret som adgangskoder læses aldrig.";
 "Turn On" = "Slå til";
 "Next, macOS will ask you" = "Derefter spørger macOS dig";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS siger, at Cutling vil ”styre denne computer”. Det er macOS’ ord for enhver app, der læser andre vinduer. Cutling bruger det kun til at læse det vindue, du skrev i, og til at indsætte. Slå Cutling til i Anonymitet og sikkerhed › Tilgængelighed.";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS siger, at Cutling vil ”styre denne computer”. Det er macOS’ ord for enhver app, der læser andre vinduer. Cutling bruger det kun til at læse det vindue, du skrev i, og til at indsætte. Slå Cutling til i Anonymitet & sikkerhed › Styring af enhed og adgang til data.";
 "Fill from Other Windows" = "Udfyld fra andre vinduer";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "Læser det vindue, du skrev i, når du åbner et svar med tomme felter. Læses på denne Mac, gemmes eller sendes ikke.";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "Tilgængelighed lader Cutling indsætte i den app, du brugte, og – med ”Udfyld fra andre vinduer” slået til – læse det vindue.";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "“Styring af enhed og adgang til data” lader Cutling indsætte i den app, du brugte, og – med ”Udfyld fra andre vinduer” slået til – læse det vindue.";
 "Read %@ from a screenshot?" = "Læse %@ fra et skærmbillede?";
 "%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ lader ikke andre apps læse sine ord, så Cutling kan i stedet bruge ét skærmbillede af dets vindue, læst **på denne Mac**, til at vise, hvad det finder. Skærmbilledet gemmes eller sendes ikke. Du kan slå det fra når som helst i Cutling-indstillinger under ”Udfyld fra andre vinduer”.";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "Cutling kan ikke se adgangskodefelter i et skærmbillede. Adgangskodeadministratorer og andre apps på din liste ”Læs aldrig” optages aldrig.";
 "When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window." = "Når du åbner et svar med tomme felter, tager Cutling ét skærmbillede af det vindue, du skrev i, læser ordene i det **på denne Mac** og viser de navne, datoer og tal, det finder. Skærmbilledet gemmes eller sendes ikke. Du kan slå det fra når som helst i Cutling-indstillinger under ”Udfyld fra et skærmbillede af vinduet”.";
-"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOS advarer om hele din skærm. Cutling tager ét skærmbillede af det vindue, du skrev i, og optager ingen lyd. Slå Cutling til i Anonymitet og sikkerhed › Skærm- og systemlydoptagelse. macOS beder dig åbne Cutling igen og spørger måske igen hver måned. Den første læsning tager cirka 2 minutter, mens Apples tekstlæser gøres klar på denne Mac.";
+"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOS advarer om hele din skærm. Cutling tager ét skærmbillede af det vindue, du skrev i, og optager ingen lyd. Slå Cutling til i Anonymitet & sikkerhed › Optagelse af skærm og systemlyd. macOS beder dig åbne Cutling igen og spørger måske igen hver måned. Den første læsning tager cirka 2 minutter, mens Apples tekstlæser gøres klar på denne Mac.";
 "Use a Screenshot When an App Shares No Text" = "Brug et skærmbillede, når en app ikke deler tekst";
-"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "Tager ét skærmbillede af det vindue, når du åbner et svar med tomme felter, og læser det på denne Mac. Skærmbilledet gemmes ikke. Kræver Skærm- og systemlydoptagelse.";
+"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "Tager ét skærmbillede af det vindue, når du åbner et svar med tomme felter, og læser det på denne Mac. Skærmbilledet gemmes ikke. Kræver Optagelse af skærm og systemlyd.";
 "Fill from a Screenshot of the Window" = "Udfyld fra et skærmbillede af vinduet";
-"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "Tager ét skærmbillede af det vindue, du skrev i, når du åbner et svar med tomme felter, og læser det på denne Mac. Skærmbilledet gemmes eller sendes ikke. Kræver Skærm- og systemlydoptagelse.";
+"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "Tager ét skærmbillede af det vindue, du skrev i, når du åbner et svar med tomme felter, og læser det på denne Mac. Skærmbilledet gemmes eller sendes ikke. Kræver Optagelse af skærm og systemlyd.";
 "Never Read" = "Læs aldrig";
 "Add App…" = "Tilføj app…";
 "Remove %@" = "Fjern %@";

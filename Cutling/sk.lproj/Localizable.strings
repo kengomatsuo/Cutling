@@ -351,7 +351,7 @@
 "You're all set" = "Všetko je pripravené";
 "Launch at login" = "Spúšťať pri prihlásení";
 "Open Cutling automatically when you sign in." = "Otvárať Cutling automaticky po prihlásení.";
-"Accessibility access" = "Prístup k funkciám prístupnosti";
+"Accessibility access" = "Ovládanie zariadenia a prístup k dátam";
 "Granted. Cutling can paste directly into other apps." = "Udelené. Cutling môže vkladať priamo do iných aplikácií.";
 "Lets Cutling paste a cutling straight into the app you were using." = "Umožňuje Cutlingu vložiť cutling priamo do aplikácie, ktorú ste používali.";
 "Grant" = "Udeliť";
@@ -386,8 +386,8 @@
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "Vložiť priamo do iných aplikácií";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "Keď je zapnuté, výber Cutlingu zo selektora vyvolaného klávesovou skratkou pošle jediné stlačenie ⌘V do aplikácie, ktorá bola v popredí, takže sa Cutling vloží na pozícii kurzora. V predvolenom nastavení vypnuté. Keď je vypnuté, Cutling skopíruje do schránky a ty vložíš manuálne pomocou ⌘V.";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Cutling používa prístup k funkciám prístupnosti len na to, aby po tvojom výbere poslal stlačenie ⌘V predtým zameranej aplikácii. Nečíta používateľské rozhranie iných aplikácií ani neovláda tvoj počítač.";
-"Direct paste needs Accessibility access." = "Priame vloženie vyžaduje prístup k funkciám prístupnosti.";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Cutling používa „Ovládanie zariadenia a prístup k dátam“ len na to, aby po tvojom výbere poslal stlačenie ⌘V predtým zameranej aplikácii. Nečíta používateľské rozhranie iných aplikácií ani neovláda tvoj počítač.";
+"Direct paste needs Accessibility access." = "Priame vloženie vyžaduje „Ovládanie zariadenia a prístup k dátam“.";
 
 /* MARK: - Interactive Tutorial (iOS walkthrough) */
 "Touch and hold a deleted cutling, then tap Recover." = "Dlho stlač vymazaný cutling a potom klepni na Obnoviť.";
@@ -785,10 +785,10 @@
 "Fields marked as passwords are never read." = "Polia označené ako heslá sa nikdy nečítajú.";
 "Turn On" = "Zapnúť";
 "Next, macOS will ask you" = "Potom sa vás opýta macOS";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS povie, že Cutling chce „ovládať tento počítač“. Tak macOS označuje každú aplikáciu, ktorá číta iné okná. Cutling to používa len na čítanie okna, v ktorom ste písali, a na vkladanie. Cutling zapnete tu: Súkromie a bezpečnosť › Prístupnosť.";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS povie, že Cutling chce „ovládať tento počítač“. Tak macOS označuje každú aplikáciu, ktorá číta iné okná. Cutling to používa len na čítanie okna, v ktorom ste písali, a na vkladanie. Cutling zapnete tu: Súkromie a bezpečnosť › Ovládanie zariadenia a prístup k dátam.";
 "Fill from Other Windows" = "Vypĺňanie z iných okien";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "Číta okno, v ktorom ste písali, keď otvoríte odpoveď s poliami na vyplnenie. Čítanie prebieha na tomto Macu, nič sa neukladá ani neodosiela.";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "Prístupnosť umožňuje Cutlingu vkladať do aplikácie, ktorú ste používali, a pri zapnutom Vypĺňaní z iných okien čítať jej okno.";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "„Ovládanie zariadenia a prístup k dátam“ umožňuje Cutlingu vkladať do aplikácie, ktorú ste používali, a pri zapnutom Vypĺňaní z iných okien čítať jej okno.";
 "Read %@ from a screenshot?" = "Prečítať %@ zo snímky obrazovky?";
 "%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ nedovoľuje iným aplikáciám čítať svoj text, preto môže Cutling namiesto toho použiť jednu snímku jeho okna, prečítanú **na tomto Macu**, a vypísať, čo nájde. Snímka sa neukladá ani neodosiela. Kedykoľvek to vypnete: Nastavenia Cutlingu › Vypĺňanie z iných okien.";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "Cutling na snímke obrazovky nevidí polia s heslami. Správcovia hesiel a ďalšie aplikácie zo zoznamu „Nikdy nečítať“ sa nikdy nezachytávajú.";
@@ -830,7 +830,7 @@
 "Fill from the Screen" = "Vyplniť z obrazovky";
 "One press reads the chat you’re in." = "Jedno stlačenie prečíta chat, v ktorom si.";
 "Add the shortcut." = "Pridaj skratku.";
-"In Settings, choose it for the Action button or Back Tap." = "V Nastaveniach ju priraď tlačidlu akcií alebo ťuknutiu na zadnú stranu.";
+"In Settings, choose it for the Action button or Back Tap." = "V Nastaveniach ju priraď akčnému tlačidlu alebo zadnému klepnutiu.";
 "In a chat, press. Then tap a cutling in the keyboard." = "V chate stlač tlačidlo. Potom na klávesnici klepni na cutling.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Snímka obrazovky sa prečíta v tomto iPhone a neukladá sa. Čo sa nájde, zostane na klávesnici 10 minút.";
 "Add Shortcut" = "Pridať skratku";

@@ -294,7 +294,7 @@
 "This looks like a private key or certificate. Store private keys in a secure keychain or vault." = "Ово изгледа као приватни кључ или сертификат. Чувајте приватне кључеве у безбедном привеску за кључеве или трезору.";
 "This looks like an API key or secret token. Avoid storing credentials outside a secure vault." = "Ово изгледа као API кључ или тајни токен. Избегавајте чување акредитива ван безбедног трезора.";
 "This looks like an authentication token. Tokens should be stored securely, not in a clipboard manager." = "Ово изгледа као токен за аутентификацију. Токени би требало да се чувају безбедно, не у менаџеру привремене меморије.";
-"This looks like a recovery phrase. Store seed phrases in a secure, offline location." = "Ово изгледа као фраза за опоравак. Чувајте seed фразе на безбедном месту без мрежне везе.";
+"This looks like a recovery phrase. Store seed phrases in a secure, offline location." = "Ово изгледа као фраза за опоравак. Чувајте фразе за опоравак на безбедном месту без мрежне везе.";
 "Don't Warn About This Again" = "Не упозоравај ме поново о овоме";
 
 /* MARK: - App Shortcuts (Siri / Shortcuts gallery) */
@@ -352,7 +352,7 @@
 "You're all set" = "Све је спремно";
 "Launch at login" = "Покрени при пријави";
 "Open Cutling automatically when you sign in." = "Аутоматски отвори Катлинг при пријави.";
-"Accessibility access" = "Приступ приступачности";
+"Accessibility access" = "Device Control and Data Access";
 "Granted. Cutling can paste directly into other apps." = "Одобрено. Катлинг може директно лепити у друге апликације.";
 "Lets Cutling paste a cutling straight into the app you were using." = "Омогућава Катлингу да налепи катлинг директно у апликацију коју сте користили.";
 "Grant" = "Одобри";
@@ -387,8 +387,8 @@
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "Залепи директно у друге апликације";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "Када је укључено, бирање Катлинга из бирача који се позива пречицом шаље један притисак ⌘V апликацији која је била у првом плану, тако да се Катлинг налепи на положају курсора. Подразумевано искључено. Када је искључено, Катлинг копира у складиште и сами лепите користећи ⌘V.";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Катлинг користи приступ приступачности само да би послао притисак ⌘V претходно фокусираној апликацији након што изаберете Катлинг. Не чита кориснички интерфејс других апликација и не контролише ваш рачунар.";
-"Direct paste needs Accessibility access." = "Директно лепљење захтева приступ приступачности.";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Катлинг користи „Device Control and Data Access“ само да би послао притисак ⌘V претходно фокусираној апликацији након што изаберете Катлинг. Не чита кориснички интерфејс других апликација и не контролише ваш рачунар.";
+"Direct paste needs Accessibility access." = "Директно лепљење захтева „Device Control and Data Access“.";
 
 /* MARK: - Interactive Tutorial (iOS walkthrough) */
 "How to Use Cutling" = "Како користити Катлинг";
@@ -786,19 +786,19 @@
 "Fields marked as passwords are never read." = "Поља означена као лозинке никада се не читају.";
 "Turn On" = "Укључи";
 "Next, macOS will ask you" = "Затим ће вас macOS питати";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS ће рећи да Катлинг жели да „контролише овај рачунар”. Тако macOS описује сваку апликацију која чита друге прозоре. Катлинг то користи само за читање прозора у којем сте куцали и за лепљење. Укључите Катлинг овде: Приватност и безбедност › Приступачност.";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS ће рећи да Катлинг жели да „контролише овај рачунар”. Тако macOS описује сваку апликацију која чита друге прозоре. Катлинг то користи само за читање прозора у којем сте куцали и за лепљење. Укључите Катлинг овде: Privacy & Security › Device Control and Data Access.";
 "Fill from Other Windows" = "Попуњавање из других прозора";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "Чита прозор у којем сте куцали када отворите одговор са пољима за попуњавање. Чита се на овом Mac рачунару, ништа се не чува нити шаље.";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "Приступачност омогућава Катлингу да лепи у апликацију коју сте користили и, уз укључено Попуњавање из других прозора, чита њен прозор.";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "„Device Control and Data Access“ омогућава Катлингу да лепи у апликацију коју сте користили и, уз укључено Попуњавање из других прозора, чита њен прозор.";
 "Read %@ from a screenshot?" = "Прочитати %@ са снимка екрана?";
 "%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ не дозвољава другим апликацијама да читају његов текст, па Катлинг уместо тога може да употреби један снимак његовог прозора, прочитан **на овом Mac рачунару**, да наведе шта пронађе. Снимак се не чува нити шаље. Искључити можете у сваком тренутку: Подешавања Катлинга › Попуњавање из других прозора.";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "Катлинг на снимку екрана не види поља за лозинке. Менаџери лозинки и друге апликације са листе „Никада не читај” никада се не снимају.";
 "When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window." = "Када отворите одговор са пољима за попуњавање, Катлинг направи један снимак прозора у којем сте куцали, прочита речи на њему **на овом Mac рачунару** и наведе пронађена имена, датуме и бројеве. Снимак се не чува нити шаље. Искључити можете у сваком тренутку: Подешавања Катлинга › Попуњавање из снимка прозора.";
-"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOS упозорава на цео екран. Катлинг прави један снимак прозора у којем сте куцали и не снима звук. Укључите Катлинг овде: Приватност и безбедност › Снимање екрана и системског звука. macOS ће затражити поновно отварање Катлинга и може питати опет сваког месеца. Прво читање траје око 2 минута док се припрема читач текста компаније Apple на уређају.";
+"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOS упозорава на цео екран. Катлинг прави један снимак прозора у којем сте куцали и не снима звук. Укључите Катлинг овде: Privacy & Security › Screen & System Audio Recording. macOS ће затражити поновно отварање Катлинга и може питати опет сваког месеца. Прво читање траје око 2 минута док се припрема читач текста компаније Apple на уређају.";
 "Use a Screenshot When an App Shares No Text" = "Користи снимак када апликација не дели текст";
-"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "Када отворите одговор са пољима за попуњавање, прави један снимак тог прозора и чита га на овом Mac рачунару. Снимак се не чува. Потребно: Снимање екрана и системског звука.";
+"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "Када отворите одговор са пољима за попуњавање, прави један снимак тог прозора и чита га на овом Mac рачунару. Снимак се не чува. Потребно: Screen & System Audio Recording.";
 "Fill from a Screenshot of the Window" = "Попуњавање из снимка прозора";
-"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "Када отворите одговор са пољима за попуњавање, прави један снимак прозора у којем сте куцали и чита га на овом Mac рачунару. Снимак се не чува нити шаље. Потребно: Снимање екрана и системског звука.";
+"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "Када отворите одговор са пољима за попуњавање, прави један снимак прозора у којем сте куцали и чита га на овом Mac рачунару. Снимак се не чува нити шаље. Потребно: Screen & System Audio Recording.";
 "Never Read" = "Никада не читај";
 "Add App…" = "Додај апликацију…";
 "Remove %@" = "Уклони %@";

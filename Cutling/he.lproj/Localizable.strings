@@ -165,7 +165,7 @@
 "Your Cutling keyboard is ready! While typing anywhere, tap the 🌐 globe icon on your keyboard to switch to Cutling." = "מקלדת קאטלינג מוכנה! בזמן הקלדה בכל מקום, הקש על סמל 🌐 הגלובוס במקלדת כדי לעבור ל-קאטלינג.";
 "Follow the two simple steps below to start using your custom keyboard. This page will automatically update as you complete each step." = "עקוב אחר שני הצעדים הפשוטים למטה כדי להתחיל להשתמש במקלדת המותאמת. העמוד יתעדכן אוטומטית עם השלמת כל שלב.";
 "**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**שלב 1:** הקש על \"פתח הגדרות קאטלינג\" למטה, עבור אל **מקלדות** ובחר **קאטלינג** מהרשימה.";
-"**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**שלב 2:** ודא ש-**אפשר גישה מלאה** מופעל. זה מאפשר למקלדת להעתיק תמונות ללוח הגזירים. הנתונים שלך נשארים פרטיים ואינם נשלחים לשום מקום.";
+"**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**שלב 2:** ודא ש-**מתן גישה מלאה** מופעל. זה מאפשר למקלדת להעתיק תמונות ללוח הגזירים. הנתונים שלך נשארים פרטיים ואינם נשלחים לשום מקום.";
 "**Step 3:** Tap on the text input and choose \"Cutling\" using the 🌐 globe icon on your keyboard to update the \"Full Access\" status." = "**שלב 3:** הקש על שדה הטקסט ובחר \"קאטלינג\" באמצעות סמל 🌐 הגלובוס במקלדת כדי לעדכן את סטטוס \"גישה מלאה\".";
 "**Step 4:** You're good to go! The usage guide is provided below." = "**שלב 4:** הכל מוכן! מדריך השימוש מופיע למטה.";
 "While typing in any app, tap or hold the 🌐 globe key at the bottom-left of your keyboard, then select Cutling" = "בזמן הקלדה בכל אפליקציה, הקש או החזק את מקש 🌐 הגלובוס בפינה השמאלית התחתונה של המקלדת, ואז בחר קאטלינג";
@@ -207,7 +207,7 @@
 /* MARK: - Setup Guide Instructions */
 "Open Cutling in your device's **Settings** app." = "פתח את Cutling ביישום **הגדרות** במכשיר שלך.";
 "Tap **Keyboards** and enable **Cutling**." = "הקש על **מקלדות** והפעל את **Cutling**.";
-"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "הפעל **אפשר גישה מלאה** כדי שהמקלדת תוכל להעתיק תמונות ללוח הגזירים שלך.";
+"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "הפעל **מתן גישה מלאה** כדי שהמקלדת תוכל להעתיק תמונות ללוח הגזירים שלך.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "הקש על שדה הטקסט למטה, ואז השתמש במקש 🌐 הגלובוס כדי לעבור ל-**Cutling**. זה מאמת שהכל הוגדר כראוי.";
 "iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "סנכרון iCloud הוא **תכונה ניסיונית**. ייתכן שלא יפעל כראוי בכל המצבים, מה שעלול להוביל לאובדן נתונים. ניתן לשנות זאת בכל עת מאוחר יותר בהגדרות.";
 
@@ -384,7 +384,7 @@
 "You're all set" = "הכל מוכן";
 "Launch at login" = "הפעלה בכניסה";
 "Open Cutling automatically when you sign in." = "פתחו את קאטלינג אוטומטית בעת הכניסה לחשבון.";
-"Accessibility access" = "גישת נגישות";
+"Accessibility access" = "שליטה במכשיר וגישה לנתונים";
 "Granted. Cutling can paste directly into other apps." = "ניתנה גישה. קאטלינג יכול להדביק ישירות לאפליקציות אחרות.";
 "Lets Cutling paste a cutling straight into the app you were using." = "מאפשר לקאטלינג להדביק קאטלינג ישירות לאפליקציה שבה השתמשתם.";
 "Grant" = "אשר";
@@ -419,8 +419,8 @@
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "הדבק ישירות באפליקציות אחרות";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "כשהאפשרות מופעלת, בחירת קאטלינג מהבורר שמופעל באמצעות קיצור המקלדת שולחת לחיצה אחת של ⌘V לאפליקציה שהייתה בקדמת המסך, כך שהקאטלינג מודבק במקום הסמן. כבוי כברירת מחדל. כשכבוי, קאטלינג מעתיק ללוח ואתה מדביק ידנית באמצעות ⌘V.";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "קאטלינג משתמש בגישת נגישות אך ורק כדי לשלוח את לחיצת ⌘V לאפליקציה שהייתה במיקוד לאחר שאתה בוחר קאטלינג. הוא אינו קורא את ממשק המשתמש של אפליקציות אחרות ואינו שולט במחשב שלך.";
-"Direct paste needs Accessibility access." = "הדבקה ישירה דורשת גישת נגישות.";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "קאטלינג משתמש ב“שליטה במכשיר וגישה לנתונים” אך ורק כדי לשלוח את לחיצת ⌘V לאפליקציה שהייתה במיקוד לאחר שאתה בוחר קאטלינג. הוא אינו קורא את ממשק המשתמש של אפליקציות אחרות ואינו שולט במחשב שלך.";
+"Direct paste needs Accessibility access." = "הדבקה ישירה דורשת “שליטה במכשיר וגישה לנתונים”.";
 
 /* MARK: - Updates (macOS, direct-download build) */
 "Updates" = "עדכונים";
@@ -526,7 +526,7 @@
 "Turn on Cutling in Settings, then come back." = "הפעל את קאטלינג בהגדרות וחזור לאפליקציה";
 "About Full Access" = "על גישה מלאה";
 "Open Settings" = "פתח הגדרות";
-"Video of the Settings steps: tap Keyboards, turn on Cutling, then turn on Allow Full Access and tap Allow." = "סרטון של השלבים בהגדרות: הקש על מקלדות, הפעל את קאטלינג, הפעל אפשר גישה מלאה והקש על אפשר";
+"Video of the Settings steps: tap Keyboards, turn on Cutling, then turn on Allow Full Access and tap Allow." = "סרטון של השלבים בהגדרות: הקש על מקלדות, הפעל את קאטלינג, הפעל מתן גישה מלאה והקש על אפשר";
 "Play the Settings steps" = "הפעל את שלבי ההגדרות";
 "Cutling types your text without it." = "קאטלינג מקליד את הטקסט גם בלעדיה";
 "Images and Clipboard" = "תמונות ולוח גזירים";
@@ -555,11 +555,11 @@
 
 /* MARK: - Text page, Format card and Variables (docs/text-page-strings-brief.md) */
 "Format" = "עיצוב";
-"Bold" = "מודגש";
+"Bold" = "עבה";
 "Italic" = "נטוי";
 "Underline" = "קו תחתון";
 "Strikethrough" = "קו חוצה";
-"Highlight" = "סימון";
+"Highlight" = "הדגשה";
 "Monospace" = "רוחב קבוע";
 "Add Link" = "הוספת קישור";
 "Remove Link" = "הסרת הקישור";
@@ -786,19 +786,19 @@
 "Fields marked as passwords are never read." = "שדות שסומנו כסיסמאות לעולם לא נקראים.";
 "Turn On" = "הפעל";
 "Next, macOS will ask you" = "בשלב הבא macOS ישאל אותך";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS יציג שקאטלינג רוצה ״לשלוט במחשב זה״. כך macOS מנסח זאת לכל אפליקציה שקוראת חלונות אחרים. קאטלינג משתמש בזה רק כדי לקרוא את החלון שהקלדת בו ולהדביק. הפעל את קאטלינג בפרטיות ואבטחה › נגישות.";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS יציג שקאטלינג רוצה ״לשלוט במחשב זה״. כך macOS מנסח זאת לכל אפליקציה שקוראת חלונות אחרים. קאטלינג משתמש בזה רק כדי לקרוא את החלון שהקלדת בו ולהדביק. הפעל את קאטלינג בפרטיות ואבטחה › שליטה במכשיר וגישה לנתונים.";
 "Fill from Other Windows" = "מילוי מחלונות אחרים";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "קורא את החלון שהקלדת בו כשפותחים תשובה עם שדות למילוי. הקריאה מתבצעת ב-Mac הזה, בלי שמירה ובלי שליחה.";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "נגישות מאפשרת לקאטלינג להדביק באפליקציה שבה השתמשת, וכש״מילוי מחלונות אחרים״ פועל, גם לקרוא את אותו חלון.";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "“שליטה במכשיר וגישה לנתונים” מאפשר לקאטלינג להדביק באפליקציה שבה השתמשת, וכש״מילוי מחלונות אחרים״ פועל, גם לקרוא את אותו חלון.";
 "Read %@ from a screenshot?" = "לקרוא את %@ מצילום מסך?";
 "%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ לא מאפשר לאפליקציות אחרות לקרוא את המילים שלו, ולכן קאטלינג יכול להשתמש במקום זאת בצילום מסך אחד של החלון שלו, שנקרא **ב-Mac הזה** כדי להציג מה שנמצא. צילום המסך לא נשמר ולא נשלח. אפשר לכבות זאת בכל עת בהגדרות קאטלינג, תחת ״מילוי מחלונות אחרים״.";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "קאטלינג לא רואה שדות סיסמה בצילום מסך. מנהלי סיסמאות ואפליקציות אחרות ברשימת ״לעולם לא לקרוא״ לא מצולמים לעולם.";
 "When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window." = "כשפותחים תשובה עם שדות למילוי, קאטלינג מצלם צילום מסך אחד של החלון שהקלדת בו, קורא את המילים שבו **ב-Mac הזה**, ומציג את השמות, התאריכים והמספרים שהוא מוצא. צילום המסך לא נשמר ולא נשלח. אפשר לכבות זאת בכל עת בהגדרות קאטלינג, תחת ״מילוי מצילום מסך של החלון״.";
-"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOS מזהיר על המסך כולו. קאטלינג מצלם צילום מסך אחד, של החלון שהקלדת בו בלבד, ולא מקליט שום קול. הפעל את קאטלינג בפרטיות ואבטחה › הקלטת מסך ושמע מערכת. macOS יבקש לפתוח את קאטלינג מחדש, ואולי יבקש שוב מדי חודש. הקריאה הראשונה אורכת כשתי דקות, עד שקורא הטקסט של Apple במכשיר מוכן.";
+"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOS מזהיר על המסך כולו. קאטלינג מצלם צילום מסך אחד, של החלון שהקלדת בו בלבד, ולא מקליט שום קול. הפעל את קאטלינג בפרטיות ואבטחה › הקלטת המסך ושמע המערכת. macOS יבקש לפתוח את קאטלינג מחדש, ואולי יבקש שוב מדי חודש. הקריאה הראשונה אורכת כשתי דקות, עד שקורא הטקסט של Apple במכשיר מוכן.";
 "Use a Screenshot When an App Shares No Text" = "צילום מסך כשאפליקציה לא משתפת טקסט";
-"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "מצלם צילום מסך אחד של אותו חלון כשפותחים תשובה עם שדות למילוי, וקורא אותו ב-Mac הזה. צילום המסך לא נשמר. נדרשת הקלטת מסך ושמע מערכת.";
+"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "מצלם צילום מסך אחד של אותו חלון כשפותחים תשובה עם שדות למילוי, וקורא אותו ב-Mac הזה. צילום המסך לא נשמר. נדרשת הקלטת המסך ושמע המערכת.";
 "Fill from a Screenshot of the Window" = "מילוי מצילום מסך של החלון";
-"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "מצלם צילום מסך אחד של החלון שהקלדת בו כשפותחים תשובה עם שדות למילוי, וקורא אותו ב-Mac הזה. צילום המסך לא נשמר ולא נשלח. נדרשת הקלטת מסך ושמע מערכת.";
+"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "מצלם צילום מסך אחד של החלון שהקלדת בו כשפותחים תשובה עם שדות למילוי, וקורא אותו ב-Mac הזה. צילום המסך לא נשמר ולא נשלח. נדרשת הקלטת המסך ושמע המערכת.";
 "Never Read" = "לעולם לא לקרוא";
 "Add App…" = "הוסף אפליקציה…";
 "Remove %@" = "הסר את %@";
@@ -831,7 +831,7 @@
 "Fill from the Screen" = "מילוי מהמסך";
 "One press reads the chat you’re in." = "לחיצה אחת קוראת את הצ׳אט הפתוח.";
 "Add the shortcut." = "הוסף את הקיצור.";
-"In Settings, choose it for the Action button or Back Tap." = "ב״הגדרות״, בחר בו עבור כפתור הפעולה או ״הקשה על הגב״.";
+"In Settings, choose it for the Action button or Back Tap." = "ב״הגדרות״, בחר בו עבור כפתור הפעולה או ״הקשה אחורית״.";
 "In a chat, press. Then tap a cutling in the keyboard." = "בצ׳אט, לחץ על הכפתור. אחר כך הקש על קאטלינג במקלדת.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "צילום המסך נקרא ב-iPhone הזה ולא נשמר. מה שנמצא נשאר במקלדת למשך 10 דקות.";
 "Add Shortcut" = "הוסף קיצור";

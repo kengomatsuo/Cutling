@@ -351,7 +351,7 @@
 "You're all set" = "모든 준비가 끝났습니다";
 "Launch at login" = "로그인 시 실행";
 "Open Cutling automatically when you sign in." = "로그인할 때 컷링을 자동으로 엽니다.";
-"Accessibility access" = "손쉬운 사용 접근 권한";
+"Accessibility access" = "기기 제어 및 데이터 접근";
 "Granted. Cutling can paste directly into other apps." = "허용됨. 컷링이 다른 앱에 직접 붙여넣을 수 있습니다.";
 "Lets Cutling paste a cutling straight into the app you were using." = "컷링이 사용 중이던 앱에 컷링을 바로 붙여넣을 수 있게 합니다.";
 "Grant" = "허용";
@@ -386,8 +386,8 @@
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "다른 앱에 바로 붙여넣기";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "켜져 있으면 단축키로 호출한 피커에서 컷링을 선택할 때 직전에 활성화되어 있던 앱에 ⌘V 한 번이 전송되어 컷링이 커서 위치에 붙여넣어집니다. 기본값은 꺼짐입니다. 꺼져 있으면 컷링이 클립보드에 복사되며 ⌘V로 직접 붙여넣어야 합니다.";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "컷링은 컷링을 선택한 후 직전에 포커스가 있던 앱에 ⌘V 키 입력을 보내기 위해서만 손쉬운 사용 접근 권한을 사용합니다. 다른 앱의 UI를 읽거나 컴퓨터를 제어하지 않습니다.";
-"Direct paste needs Accessibility access." = "바로 붙여넣기에는 손쉬운 사용 접근 권한이 필요합니다.";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "컷링은 컷링을 선택한 후 직전에 포커스가 있던 앱에 ⌘V 키 입력을 보내기 위해서만 ‘기기 제어 및 데이터 접근’을 사용합니다. 다른 앱의 UI를 읽거나 컴퓨터를 제어하지 않습니다.";
+"Direct paste needs Accessibility access." = "바로 붙여넣기에는 ‘기기 제어 및 데이터 접근’이 필요합니다.";
 
 /* MARK: - Interactive Tutorial (iOS walkthrough) */
 "How to Use Cutling" = "컷링 사용 방법";
@@ -553,12 +553,12 @@
 /* MARK: - Setup guide and What's New (docs/onboarding-strings-brief.md) */
 
 /* MARK: - Text page, Format card and Variables (docs/text-page-strings-brief.md) */
-"Format" = "서식";
-"Bold" = "굵게";
-"Italic" = "기울임꼴";
+"Format" = "포맷";
+"Bold" = "볼드체";
+"Italic" = "이탤릭체";
 "Underline" = "밑줄";
 "Strikethrough" = "취소선";
-"Highlight" = "하이라이트";
+"Highlight" = "강조";
 "Monospace" = "고정폭";
 "Add Link" = "링크 추가";
 "Remove Link" = "링크 제거";
@@ -785,19 +785,19 @@
 "Fields marked as passwords are never read." = "암호로 표시된 필드는 절대 읽지 않습니다.";
 "Turn On" = "켜기";
 "Next, macOS will ask you" = "다음으로 macOS가 물어봅니다";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS는 Cutling이 ‘이 컴퓨터를 제어’하려 한다고 표시합니다. 다른 윈도우를 읽는 모든 앱에 macOS가 쓰는 표현입니다. Cutling은 입력하던 윈도우를 읽고 붙여넣는 데에만 사용합니다. ‘개인정보 보호 및 보안’ › ‘손쉬운 사용’에서 Cutling을 켜세요.";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS는 Cutling이 ‘이 컴퓨터를 제어’하려 한다고 표시합니다. 다른 윈도우를 읽는 모든 앱에 macOS가 쓰는 표현입니다. Cutling은 입력하던 윈도우를 읽고 붙여넣는 데에만 사용합니다. ‘개인정보 보호 및 보안’ › ‘기기 제어 및 데이터 접근’에서 Cutling을 켜세요.";
 "Fill from Other Windows" = "다른 윈도우에서 채우기";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "빈칸이 있는 답장을 열 때 입력하던 윈도우를 읽습니다. 이 Mac에서 읽으며 저장하거나 전송하지 않습니다.";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "손쉬운 사용을 통해 Cutling은 사용하던 앱에 붙여넣고, ‘다른 윈도우에서 채우기’가 켜져 있으면 그 윈도우를 읽을 수 있습니다.";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "‘기기 제어 및 데이터 접근’을 통해 Cutling은 사용하던 앱에 붙여넣고, ‘다른 윈도우에서 채우기’가 켜져 있으면 그 윈도우를 읽을 수 있습니다.";
 "Read %@ from a screenshot?" = "%@을(를) 스크린샷에서 읽을까요?";
 "%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@은(는) 다른 앱이 글자를 읽지 못하게 하므로, Cutling은 대신 그 윈도우의 스크린샷 한 장을 **이 Mac에서** 읽어 찾은 내용을 나열할 수 있습니다. 스크린샷은 저장되거나 전송되지 않습니다. Cutling 설정의 ‘다른 윈도우에서 채우기’에서 언제든 끌 수 있습니다.";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "Cutling은 스크린샷에서 암호 필드를 구별할 수 없습니다. 암호 관리 앱과 ‘읽지 않음’ 목록의 다른 앱은 절대 캡처하지 않습니다.";
 "When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window." = "빈칸이 있는 답장을 열면 Cutling이 입력하던 윈도우의 스크린샷 한 장을 찍고, 그 안의 글자를 **이 Mac에서** 읽어 찾은 이름, 날짜, 숫자를 나열합니다. 스크린샷은 저장되거나 전송되지 않습니다. Cutling 설정의 ‘윈도우 스크린샷에서 채우기’에서 언제든 끌 수 있습니다.";
-"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOS는 화면 전체에 대해 경고합니다. Cutling은 입력하던 윈도우의 스크린샷 한 장만 찍고 소리는 녹음하지 않습니다. ‘개인정보 보호 및 보안’ › ‘화면 및 시스템 오디오 녹화’에서 Cutling을 켜세요. macOS가 Cutling을 다시 열라고 요청하고 매달 다시 물을 수 있습니다. 첫 읽기는 Apple 텍스트 인식이 이 Mac에서 준비되는 동안 약 2분 걸립니다.";
+"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOS는 화면 전체에 대해 경고합니다. Cutling은 입력하던 윈도우의 스크린샷 한 장만 찍고 소리는 녹음하지 않습니다. ‘개인정보 보호 및 보안’ › ‘화면 및 시스템 오디오 녹음’에서 Cutling을 켜세요. macOS가 Cutling을 다시 열라고 요청하고 매달 다시 물을 수 있습니다. 첫 읽기는 Apple 텍스트 인식이 이 Mac에서 준비되는 동안 약 2분 걸립니다.";
 "Use a Screenshot When an App Shares No Text" = "앱이 텍스트를 공유하지 않을 때 스크린샷 사용";
-"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "빈칸이 있는 답장을 열 때 그 윈도우의 스크린샷 한 장을 찍어 이 Mac에서 읽습니다. 스크린샷은 저장되지 않습니다. ‘화면 및 시스템 오디오 녹화’가 필요합니다.";
+"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "빈칸이 있는 답장을 열 때 그 윈도우의 스크린샷 한 장을 찍어 이 Mac에서 읽습니다. 스크린샷은 저장되지 않습니다. ‘화면 및 시스템 오디오 녹음’가 필요합니다.";
 "Fill from a Screenshot of the Window" = "윈도우 스크린샷에서 채우기";
-"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "빈칸이 있는 답장을 열 때 입력하던 윈도우의 스크린샷 한 장을 찍어 이 Mac에서 읽습니다. 스크린샷은 저장되거나 전송되지 않습니다. ‘화면 및 시스템 오디오 녹화’가 필요합니다.";
+"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "빈칸이 있는 답장을 열 때 입력하던 윈도우의 스크린샷 한 장을 찍어 이 Mac에서 읽습니다. 스크린샷은 저장되거나 전송되지 않습니다. ‘화면 및 시스템 오디오 녹음’가 필요합니다.";
 "Never Read" = "읽지 않음";
 "Add App…" = "앱 추가…";
 "Remove %@" = "%@ 제거";

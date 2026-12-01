@@ -383,7 +383,7 @@
 "You're all set" = "همه چیز آماده است";
 "Launch at login" = "اجرا هنگام ورود";
 "Open Cutling automatically when you sign in." = "هنگام ورود به سیستم، کاتلینگ را به‌طور خودکار باز کنید.";
-"Accessibility access" = "دسترسی Accessibility";
+"Accessibility access" = "Device Control and Data Access";
 "Granted. Cutling can paste directly into other apps." = "اعطا شد. کاتلینگ می‌تواند مستقیماً در سایر برنامه‌ها بچسباند.";
 "Lets Cutling paste a cutling straight into the app you were using." = "به کاتلینگ اجازه می‌دهد یک کاتلینگ را مستقیماً در برنامه‌ای که استفاده می‌کردید بچسباند.";
 "Grant" = "اعطا کنید";
@@ -418,8 +418,8 @@
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "چسباندن مستقیم در سایر برنامه‌ها";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "وقتی روشن باشد، انتخاب یک کاتلینگ از انتخابگری که با کلید میانبر باز می‌شود یک ضربه ⌘V به برنامه‌ای که در پیش‌زمینه بود می‌فرستد، بنابراین کاتلینگ در محل مکان‌نما چسبانده می‌شود. به‌طور پیش‌فرض خاموش است. وقتی خاموش باشد، کاتلینگ به کلیپ‌بورد کپی می‌کند و شما به‌صورت دستی با ⌘V می‌چسبانید.";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "کاتلینگ از دسترسی Accessibility فقط برای ارسال ضربه ⌘V به برنامه‌ای که قبلاً فوکوس داشت پس از انتخاب یک کاتلینگ استفاده می‌کند. رابط کاربری برنامه‌های دیگر را نمی‌خواند و کامپیوتر شما را کنترل نمی‌کند.";
-"Direct paste needs Accessibility access." = "چسباندن مستقیم به دسترسی Accessibility نیاز دارد.";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "کاتلینگ از «Device Control and Data Access» فقط برای ارسال ضربه ⌘V به برنامه‌ای که قبلاً فوکوس داشت پس از انتخاب یک کاتلینگ استفاده می‌کند. رابط کاربری برنامه‌های دیگر را نمی‌خواند و کامپیوتر شما را کنترل نمی‌کند.";
+"Direct paste needs Accessibility access." = "چسباندن مستقیم به «Device Control and Data Access» نیاز دارد.";
 
 /* MARK: - Updates (macOS, direct-download build) */
 "Updates" = "به‌روزرسانی‌ها";
@@ -785,10 +785,10 @@
 "Fields marked as passwords are never read." = "فیلدهای علامت‌خورده به‌عنوان رمز عبور هرگز خوانده نمی‌شوند.";
 "Turn On" = "روشن کردن";
 "Next, macOS will ask you" = "در مرحله بعد macOS از شما می‌پرسد";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS می‌گوید کاتلینگ می‌خواهد «control this computer». این عبارت macOS برای هر برنامه‌ای است که پنجره‌های دیگر را می‌خواند. کاتلینگ فقط برای خواندن پنجره‌ای که در آن تایپ می‌کردید و برای چسباندن از آن استفاده می‌کند. کاتلینگ را در Privacy & Security › Accessibility روشن کنید.";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS می‌گوید کاتلینگ می‌خواهد «control this computer». این عبارت macOS برای هر برنامه‌ای است که پنجره‌های دیگر را می‌خواند. کاتلینگ فقط برای خواندن پنجره‌ای که در آن تایپ می‌کردید و برای چسباندن از آن استفاده می‌کند. کاتلینگ را در Privacy & Security › Device Control and Data Access روشن کنید.";
 "Fill from Other Windows" = "پر کردن از پنجره‌های دیگر";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "وقتی پاسخی با جای خالی برای پر کردن باز می‌کنید، پنجره‌ای را که در آن تایپ می‌کردید می‌خواند. روی همین Mac خوانده می‌شود، بدون ذخیره و ارسال.";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "Accessibility به کاتلینگ اجازه می‌دهد در برنامه‌ای که استفاده می‌کردید بچسباند و، وقتی «پر کردن از پنجره‌های دیگر» روشن است، آن پنجره را بخواند.";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "«Device Control and Data Access» به کاتلینگ اجازه می‌دهد در برنامه‌ای که استفاده می‌کردید بچسباند و، وقتی «پر کردن از پنجره‌های دیگر» روشن است، آن پنجره را بخواند.";
 "Read %@ from a screenshot?" = "%@ از اسکرین‌شات خوانده شود؟";
 "%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ اجازه نمی‌دهد برنامه‌های دیگر کلمه‌هایش را بخوانند؛ پس کاتلینگ می‌تواند به‌جایش یک اسکرین‌شات از پنجره آن بگیرد و آن را **روی همین Mac** بخواند تا آنچه پیدا می‌کند فهرست شود. اسکرین‌شات ذخیره یا ارسال نمی‌شود. هر وقت بخواهید می‌توانید آن را در تنظیمات کاتلینگ، زیر «پر کردن از پنجره‌های دیگر»، خاموش کنید.";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "کاتلینگ فیلدهای رمز عبور را در اسکرین‌شات نمی‌بیند. برنامه‌های مدیریت رمز عبور و برنامه‌های دیگر فهرست «هرگز نخوان» هرگز ضبط نمی‌شوند.";

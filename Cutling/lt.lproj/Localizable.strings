@@ -206,7 +206,7 @@
 /* MARK: - Setup Guide Instructions */
 "Open Cutling in your device's **Settings** app." = "Atidaryk Cutlingą savo įrenginio programėlėje **Nustatymai**.";
 "Tap **Keyboards** and enable **Cutling**." = "Bakstelėk **Klaviatūros** ir įjunk **Cutling**.";
-"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Įjunk **Leisti visišką prieigą**, kad klaviatūra galėtų kopijuoti vaizdus į tavo iškarpinę.";
+"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Įjunk **Leisti visateisę prieigą**, kad klaviatūra galėtų kopijuoti vaizdus į tavo iškarpinę.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Bakstelėk žemiau esantį teksto lauką, tada naudok 🌐 gaublio klavišą, kad perjungtum į **Cutling**. Taip patikrinsi, ar viskas teisingai sukonfigūruota.";
 "iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "iCloud sinchronizavimas yra **eksperimentinė funkcija**. Jis gali tinkamai neveikti visose situacijose, dėl ko gali būti prarasti duomenys. Tai bet kada vėliau gali pakeisti Nustatymuose.";
 
@@ -383,7 +383,7 @@
 "You're all set" = "Viskas paruošta";
 "Launch at login" = "Paleisti prisijungus";
 "Open Cutling automatically when you sign in." = "Automatiškai atverti Cutling prisijungus.";
-"Accessibility access" = "Pritaikymo neįgaliesiems prieiga";
+"Accessibility access" = "Device Control and Data Access";
 "Granted. Cutling can paste directly into other apps." = "Suteikta. Cutling gali įklijuoti tiesiai į kitas programėles.";
 "Lets Cutling paste a cutling straight into the app you were using." = "Leidžia Cutling įklijuoti Cutling tiesiai į programėlę, kurią naudojote.";
 "Grant" = "Suteikti";
@@ -418,8 +418,8 @@
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "Įklijuoti tiesiogiai į kitas programas";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "Kai įjungta, „Cutling“ pasirinkimas iš sparčiaisiais klavišais iškviestos parinkčių lentelės išsiunčia vieną ⌘V paspaudimą priekyje buvusiai programai, todėl „Cutling“ įklijuojamas ties žymekliu. Pagal numatytuosius parametrus išjungta. Kai išjungta, „Cutling“ nukopijuoja į iškarpinę ir įklijuojate rankiniu būdu paspausdami ⌘V.";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "„Cutling“ naudoja pritaikymo neįgaliesiems prieigą tik tam, kad po jūsų pasirinkimo išsiųstų ⌘V paspaudimą prieš tai sutelktai programai. Jis neskaito kitų programų sąsajos ir nevaldo jūsų kompiuterio.";
-"Direct paste needs Accessibility access." = "Tiesioginiam įklijavimui reikia pritaikymo neįgaliesiems prieigos.";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "„Cutling“ naudoja „Device Control and Data Access“ tik tam, kad po jūsų pasirinkimo išsiųstų ⌘V paspaudimą prieš tai sutelktai programai. Jis neskaito kitų programų sąsajos ir nevaldo jūsų kompiuterio.";
+"Direct paste needs Accessibility access." = "Tiesioginiam įklijavimui reikia „Device Control and Data Access“.";
 
 /* MARK: - Updates (macOS, direct-download build) */
 "Updates" = "Atnaujinimai";
@@ -554,8 +554,8 @@
 
 /* MARK: - Text page, Format card and Variables (docs/text-page-strings-brief.md) */
 "Format" = "Formatas";
-"Bold" = "Pusjuodis";
-"Italic" = "Kursyvas";
+"Bold" = "Paryškinta";
+"Italic" = "Pasviras";
 "Underline" = "Pabraukimas";
 "Strikethrough" = "Perbraukimas";
 "Highlight" = "Paryškinimas";
@@ -666,8 +666,8 @@
 "Selected Text" = "Pažymėtas tekstas";
 "Text you selected" = "Jūsų pažymėtas tekstas";
 "Number in Words" = "Skaičius žodžiais";
-"Value from a Shortcut" = "Shortcuts rezultatas";
-"A shortcut’s result" = "Shortcuts pateiktas rezultatas";
+"Value from a Shortcut" = "Sparčiosios komandos rezultatas";
+"A shortcut’s result" = "Sparčiosios komandos pateiktas rezultatas";
 
 /* MARK: - Setup guide and What's New (docs/onboarding-strings-brief.md) */
 "What You Save Is Private" = "Ką išsaugai, yra tik tavo";
@@ -785,19 +785,19 @@
 "Fields marked as passwords are never read." = "Laukai, pažymėti kaip slaptažodžiai, niekada neskaitomi.";
 "Turn On" = "Įjungti";
 "Next, macOS will ask you" = "Toliau „macOS“ paprašys tavo leidimo";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "„macOS“ pasakys, kad „Cutling“ nori „valdyti šį kompiuterį“. Taip „macOS“ vadina bet kurią programą, kuri skaito kitus langus. „Cutling“ tai naudoja tik langui, kuriame rašei, perskaityti ir įklijuoti. Įjunk „Cutling“ skiltyje Privatumas ir sauga › Pritaikymas neįgaliesiems.";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "„macOS“ pasakys, kad „Cutling“ nori „valdyti šį kompiuterį“. Taip „macOS“ vadina bet kurią programą, kuri skaito kitus langus. „Cutling“ tai naudoja tik langui, kuriame rašei, perskaityti ir įklijuoti. Įjunk „Cutling“ skiltyje Privacy & Security › Device Control and Data Access.";
 "Fill from Other Windows" = "Pildyti iš kitų langų";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "Kai atidarai atsakymą su laukais, kuriuos reikia užpildyti, perskaito langą, kuriame rašei. Skaitoma šiame „Mac“, neišsaugoma ir nesiunčiama.";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "Pritaikymas neįgaliesiems leidžia „Cutling“ įklijuoti į programą, kuria naudojaisi, o įjungus Pildyti iš kitų langų, skaityti ir to lango turinį.";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "„Device Control and Data Access“ leidžia „Cutling“ įklijuoti į programą, kuria naudojaisi, o įjungus Pildyti iš kitų langų, skaityti ir to lango turinį.";
 "Read %@ from a screenshot?" = "Skaityti iš ekrano kopijos: %@?";
 "%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "Programa %@ neleidžia kitoms programoms skaityti savo teksto, todėl „Cutling“ gali panaudoti vieną jos lango ekrano kopiją, perskaitytą **šiame „Mac“**, kad surašytų rastus dalykus. Ekrano kopija neišsaugoma ir nesiunčiama. Bet kada išjunk tai „Cutling“ nustatymuose, skiltyje Pildyti iš kitų langų.";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "„Cutling“ ekrano kopijoje nemato slaptažodžių laukų. Slaptažodžių tvarkyklės ir kitos programos tavo sąraše Niekada neskaityti niekada nefiksuojamos.";
 "When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window." = "Kai atidarai atsakymą su laukais, kuriuos reikia užpildyti, „Cutling“ padaro vieną lango, kuriame rašei, ekrano kopiją, perskaito joje esantį tekstą **šiame „Mac“** ir surašo rastus vardus, datas ir numerius. Ekrano kopija neišsaugoma ir nesiunčiama. Bet kada išjunk tai „Cutling“ nustatymuose, skiltyje Pildyti iš lango ekrano kopijos.";
-"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "„macOS“ įspėja dėl viso ekrano. „Cutling“ padaro vieną ekrano kopiją, tik lango, kuriame rašei, ir neįrašo garso. Įjunk „Cutling“ skiltyje Privatumas ir sauga › Ekrano ir sistemos garso įrašymas. „macOS“ paprašys iš naujo atidaryti „Cutling“ ir gali klausti vėl kas mėnesį. Pirmas skaitymas trunka apie 2 minutes, kol pasiruošia „Apple“ skaityklė įrenginyje.";
+"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "„macOS“ įspėja dėl viso ekrano. „Cutling“ padaro vieną ekrano kopiją, tik lango, kuriame rašei, ir neįrašo garso. Įjunk „Cutling“ skiltyje Privacy & Security › Screen & System Audio Recording. „macOS“ paprašys iš naujo atidaryti „Cutling“ ir gali klausti vėl kas mėnesį. Pirmas skaitymas trunka apie 2 minutes, kol pasiruošia „Apple“ skaityklė įrenginyje.";
 "Use a Screenshot When an App Shares No Text" = "Naudoti ekrano kopiją, kai programa nedalijasi tekstu";
-"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "Kai atidarai atsakymą su laukais, kuriuos reikia užpildyti, padaro vieną to lango ekrano kopiją ir perskaito ją šiame „Mac“. Ekrano kopija neišsaugoma. Reikia ekrano ir sistemos garso įrašymo leidimo.";
+"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "Kai atidarai atsakymą su laukais, kuriuos reikia užpildyti, padaro vieną to lango ekrano kopiją ir perskaito ją šiame „Mac“. Ekrano kopija neišsaugoma. Reikia „Screen & System Audio Recording“ leidimo.";
 "Fill from a Screenshot of the Window" = "Pildyti iš lango ekrano kopijos";
-"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "Kai atidarai atsakymą su laukais, kuriuos reikia užpildyti, padaro vieną lango, kuriame rašei, ekrano kopiją ir perskaito ją šiame „Mac“. Ekrano kopija neišsaugoma ir nesiunčiama. Reikia ekrano ir sistemos garso įrašymo leidimo.";
+"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "Kai atidarai atsakymą su laukais, kuriuos reikia užpildyti, padaro vieną lango, kuriame rašei, ekrano kopiją ir perskaito ją šiame „Mac“. Ekrano kopija neišsaugoma ir nesiunčiama. Reikia „Screen & System Audio Recording“ leidimo.";
 "Never Read" = "Niekada neskaityti";
 "Add App…" = "Pridėti programą…";
 "Remove %@" = "Pašalinti %@";
@@ -830,7 +830,7 @@
 "Fill from the Screen" = "Užpildyti iš ekrano";
 "One press reads the chat you’re in." = "Vienas paspaudimas nuskaito pokalbį, kuriame esi.";
 "Add the shortcut." = "Pridėk komandą.";
-"In Settings, choose it for the Action button or Back Tap." = "Nustatymuose priskirk ją veiksmo mygtukui arba bakstelėjimui galinėje dalyje.";
+"In Settings, choose it for the Action button or Back Tap." = "Nustatymuose priskirk ją veiksmo mygtukui arba nugarėlės bakstelėjimui.";
 "In a chat, press. Then tap a cutling in the keyboard." = "Pokalbyje paspausk mygtuką. Tada klaviatūroje bakstelėk cutlingą.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Ekrano kopija nuskaitoma šiame iPhone ir neišsaugoma. Kas rasta, klaviatūroje lieka 10 minučių.";
 "Add Shortcut" = "Pridėti komandą";
@@ -853,8 +853,8 @@
 "Suggestions" = "Pasiūlymai";
 
 /* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
-"Shortcuts and Logic" = "„Shortcuts“ ir logika";
-"Shortcut Result" = "„Shortcuts“ rezultatas";
+"Shortcuts and Logic" = "„Sparčiosios komandos“ ir logika";
+"Shortcut Result" = "„Sparčiosios komandos“ rezultatas";
 "What a shortcut returns" = "Tai, ką grąžina nuoroda";
 "If" = "Jei";
 "Text typed only when…" = "Tekstas, įvedamas tik tada, kai…";
@@ -874,18 +874,18 @@
 "time is after %@" = "laikas po %@";
 "Running %@…" = "Vykdoma: %@…";
 "Run Again" = "Vykdyti dar kartą";
-"No answer from Shortcuts" = "„Shortcuts“ neatsakė";
-"Stopped in Shortcuts" = "Sustabdyta programoje „Shortcuts“";
+"No answer from Shortcuts" = "„Sparčiosios komandos“ neatsakė";
+"Stopped in Shortcuts" = "Sustabdyta programoje „Sparčiosios komandos“";
 "%@ returned nothing" = "%@ nieko negrąžino";
 "No shortcut named %@ on this Mac" = "Šiame „Mac“ nėra nuorodos %@";
 "Needs permission to run shortcuts" = "Reikia leidimo vykdyti nuorodas";
 "No shortcut named %@ on this iPhone" = "Šiame „iPhone“ nėra nuorodos %@";
 "%@ didn’t finish" = "%@ nebaigta";
 "%@ took too long" = "%@ truko per ilgai";
-"Name in Shortcuts" = "Pavadinimas programoje „Shortcuts“";
+"Name in Shortcuts" = "Pavadinimas programoje „Sparčiosios komandos“";
 "Search Shortcuts" = "Ieškoti nuorodų";
 "Loading your shortcuts…" = "Įkeliamos tavo nuorodos…";
-"iOS doesn’t let an app list your shortcuts, so type the name as it is in Shortcuts." = "„iOS“ neleidžia programai matyti tavo nuorodų sąrašo, todėl pavadinimą įvesk tiksliai tokį, koks yra programoje „Shortcuts“.";
+"iOS doesn’t let an app list your shortcuts, so type the name as it is in Shortcuts." = "„iOS“ neleidžia programai matyti tavo nuorodų sąrašo, todėl pavadinimą įvesk tiksliai tokį, koks yra programoje „Sparčiosios komandos“.";
 "Input" = "Įvestis";
 "Use Latest Value For" = "Naujausią reikšmę naudoti";
 "15 Minutes" = "15 minučių";
@@ -895,13 +895,13 @@
 "The keyboard and the share sheet can’t run a shortcut. They type its latest value while it is newer than this." = "Klaviatūra ir bendrinimo meniu negali vykdyti nuorodos. Jie įveda naujausią jos reikšmę, kol ji naujesnė už šį laiką.";
 "Run Now" = "Vykdyti dabar";
 "Latest Value" = "Naujausia reikšmė";
-"In Shortcuts, open “%@” and add Update Cutling Value as its last action." = "Programoje „Shortcuts“ atidaryk „%@“ ir kaip paskutinį veiksmą pridėk „Atnaujinti Cutling reikšmę“.";
+"In Shortcuts, open “%@” and add Update Cutling Value as its last action." = "Programoje „Sparčiosios komandos“ atidaryk „%@“ ir kaip paskutinį veiksmą pridėk „Atnaujinti Cutling reikšmę“.";
 "your shortcut" = "savo nuorodą";
 "Give it the shortcut’s result." = "Perduok jam nuorodos rezultatą.";
 "Run the shortcut from an automation: when an app opens, or every morning." = "Nuorodą vykdyk automatizavimu: kai atidaroma programa arba kiekvieną rytą.";
-"Open Shortcuts" = "Atidaryti „Shortcuts“";
+"Open Shortcuts" = "Atidaryti „Sparčiosios komandos“";
 "Keep It Fresh with an Automation" = "Reikšmę atnaujink automatizavimu";
-"A Blank or Shortcut Result" = "Laukas arba „Shortcuts“ rezultatas";
+"A Blank or Shortcut Result" = "Laukas arba „Sparčiosios komandos“ rezultatas";
 "The Day" = "Savaitės diena";
 "The Time" = "Laikas";
 "Test" = "Sąlyga";
@@ -925,7 +925,7 @@
 "Shortcut Name" = "Nuorodos pavadinimas";
 "For Input" = "Įvesčiai";
 "Update ${name} to ${value}" = "Pakeisti ${name} reikšmę į ${value}";
-"From Shortcuts · %@" = "Šaltinis: „Shortcuts“ · %@";
+"From Shortcuts · %@" = "Šaltinis: „Sparčiosios komandos“ · %@";
 "Latest value · %@" = "Naujausia reikšmė · %@";
 "macOS will say Cutling wants to control “Shortcuts Events”. That is the part of macOS that runs shortcuts. Cutling uses it only to run the shortcuts your cutlings name, **on this Mac**, and type what they return." = "„macOS“ pasakys, kad „Cutling“ nori valdyti „Shortcuts Events“. Tai „macOS“ dalis, kuri vykdo nuorodas. „Cutling“ ją naudoja tik tam, kad **šiame „Mac“** vykdytų tavo cutlinguose nurodytas nuorodas ir įvestų tai, ką jos grąžina.";
 

@@ -96,7 +96,7 @@
 "Fill from the Screen" = "اسکرین سے بھریں";
 "One press reads the chat you’re in." = "ایک بار دبانے سے کھلی ہوئی چیٹ پڑھ لی جاتی ہے۔";
 "Add the shortcut." = "شارٹ کٹ شامل کریں۔";
-"In Settings, choose it for the Action button or Back Tap." = "ترتیبات میں اسے ایکشن بٹن یا بیک ٹیپ کے لیے منتخب کریں۔";
+"In Settings, choose it for the Action button or Back Tap." = "سیٹنگ میں اسے ایکشن بٹن یا «پیچھے ٹیپ کریں» کے لیے منتخب کریں۔";
 "In a chat, press. Then tap a cutling in the keyboard." = "چیٹ میں بٹن دبائیں۔ پھر کی بورڈ میں کسی کٹلنگ پر ٹیپ کریں۔";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "اسکرین شاٹ اسی iPhone پر پڑھا جاتا ہے اور محفوظ نہیں ہوتا۔ جو ملے وہ ۱۰ منٹ تک کی بورڈ میں رہتا ہے۔";
 "Add Shortcut" = "شارٹ کٹ شامل کریں";
@@ -125,8 +125,8 @@
 "time is after %@" = "وقت %@ کے بعد ہو";
 "Running %@…" = "%@ چلایا جا رہا ہے…";
 "Run Again" = "دوبارہ چلائیں";
-"No answer from Shortcuts" = "Shortcuts سے کوئی جواب نہیں ملا";
-"Stopped in Shortcuts" = "Shortcuts میں روک دیا گیا";
+"No answer from Shortcuts" = "شارٹ کٹ سے کوئی جواب نہیں ملا";
+"Stopped in Shortcuts" = "شارٹ کٹ میں روک دیا گیا";
 "%@ returned nothing" = "%@ نے کچھ واپس نہیں کیا";
 "No shortcut named %@ on this Mac" = "اس Mac پر %@ نامی شارٹ کٹ نہیں";
 "Needs permission to run shortcuts" = "شارٹ کٹس چلانے کی اجازت درکار ہے";

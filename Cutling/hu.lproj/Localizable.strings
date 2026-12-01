@@ -351,7 +351,7 @@
 "You're all set" = "Minden készen áll";
 "Launch at login" = "Indítás bejelentkezéskor";
 "Open Cutling automatically when you sign in." = "A Cutling automatikus megnyitása bejelentkezéskor.";
-"Accessibility access" = "Kisegítő lehetőségek hozzáférése";
+"Accessibility access" = "Eszközvezérlés és adathozzáférés";
 "Granted. Cutling can paste directly into other apps." = "Megadva. A Cutling közvetlenül beilleszthet más alkalmazásokba.";
 "Lets Cutling paste a cutling straight into the app you were using." = "Lehetővé teszi a Cutlinghez, hogy egy cutlinget közvetlenül beillesszen abba az alkalmazásba, amelyet használtál.";
 "Grant" = "Megadás";
@@ -386,8 +386,8 @@
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "Közvetlen beillesztés más alkalmazásokba";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "Bekapcsolva egy Cutling kiválasztása a gyorsbillentyűvel megnyitott választóból egyetlen ⌘V billentyűleütést küld az előtérben lévő alkalmazásnak, így a Cutling a kurzorhoz illeszti be. Alapértelmezetten ki van kapcsolva. Kikapcsolt állapotban a Cutling a vágólapra másol, és kézzel ⌘V-vel illesztheted be.";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "A Cutling a kisegítő lehetőségek hozzáférését kizárólag arra használja, hogy egy Cutling kiválasztása után ⌘V billentyűleütést küldjön a korábban fókuszban lévő alkalmazásnak. Nem olvassa más alkalmazások felületét, és nem irányítja a számítógépedet.";
-"Direct paste needs Accessibility access." = "A közvetlen beillesztéshez kisegítő lehetőségek hozzáférése szükséges.";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "A Cutling a(z) „Eszközvezérlés és adathozzáférés” hozzáférést kizárólag arra használja, hogy egy Cutling kiválasztása után ⌘V billentyűleütést küldjön a korábban fókuszban lévő alkalmazásnak. Nem olvassa más alkalmazások felületét, és nem irányítja a számítógépedet.";
+"Direct paste needs Accessibility access." = "A közvetlen beillesztéshez a(z) „Eszközvezérlés és adathozzáférés” hozzáférés szükséges.";
 
 /* MARK: - Interactive Tutorial (iOS walkthrough) */
 "Touch and hold a deleted cutling, then tap Recover." = "Tartsd nyomva egy törölt Cutlingot, majd koppints a Visszaállítás lehetőségre.";
@@ -785,10 +785,10 @@
 "Fields marked as passwords are never read." = "A jelszómezőként megjelölt mezőket soha nem olvassa el.";
 "Turn On" = "Bekapcsolás";
 "Next, macOS will ask you" = "Ezután a macOS engedélyt fog kérni";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "A macOS azt fogja mondani, hogy a Cutling „irányítani szeretné ezt a számítógépet”. A macOS így fogalmaz minden olyan appnál, amely más ablakokat olvas. A Cutling csak annak az ablaknak az elolvasására használja, amelyben írtál, és a beillesztésre. Kapcsold be a Cutlinget az Adatvédelem és biztonság › Kisegítő lehetőségek részben.";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "A macOS azt fogja mondani, hogy a Cutling „irányítani szeretné ezt a számítógépet”. A macOS így fogalmaz minden olyan appnál, amely más ablakokat olvas. A Cutling csak annak az ablaknak az elolvasására használja, amelyben írtál, és a beillesztésre. Kapcsold be a Cutlinget az Adatvédelem és biztonság › Eszközvezérlés és adathozzáférés részben.";
 "Fill from Other Windows" = "Kitöltés más ablakokból";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "Elolvassa azt az ablakot, amelyben írtál, amikor kitöltendő mezőket tartalmazó választ nyitsz meg. Ezen a Macen olvassa, nem menti el és nem küldi el.";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "A Kisegítő lehetőségek teszi lehetővé, hogy a Cutling beillesszen abba az appba, amelyet használtál, és ha a Kitöltés más ablakokból be van kapcsolva, elolvassa annak az ablakát.";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "A(z) „Eszközvezérlés és adathozzáférés” teszi lehetővé, hogy a Cutling beillesszen abba az appba, amelyet használtál, és ha a Kitöltés más ablakokból be van kapcsolva, elolvassa annak az ablakát.";
 "Read %@ from a screenshot?" = "Beolvasod a képernyőképet innen: %@?";
 "%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "Az app (%@) nem engedi, hogy más appok olvassák a szövegét, ezért a Cutling helyette egyetlen képernyőképet használhat az ablakáról, amelyet **ezen a Macen** olvas el, hogy felsorolja, amit talál. A képernyőképet nem menti el és nem küldi el. Bármikor kikapcsolhatod a Cutling-beállításokban, a Kitöltés más ablakokból alatt.";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "A Cutling nem látja a jelszómezőket a képernyőképen. A jelszókezelőket és a Sosem olvasott listán lévő appokat soha nem rögzíti.";

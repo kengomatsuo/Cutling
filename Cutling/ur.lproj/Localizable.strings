@@ -3,7 +3,7 @@
 "Select Items" = "آئٹمز منتخب کریں";
 "%lld Selected" = "%lld منتخب";
 "Reorder" = "دوبارہ ترتیب دیں";
-"Settings" = "ترتیبات";
+"Settings" = "سیٹنگ";
 "Keyboard Setup" = "کیبورڈ سیٹ اپ";
 "New" = "نیا";
 "Choose Icon" = "آئیکن منتخب کریں";
@@ -67,7 +67,7 @@
 "Change Icon" = "آئیکن تبدیل کریں";
 "Paste from Clipboard" = "کلپ بورڈ سے چسپاں کریں";
 "Delete Cutling" = "کٹلنگ حذف کریں";
-"Open Settings to Enable" = "فعال کرنے کے لیے ترتیبات کھولیں";
+"Open Settings to Enable" = "فعال کرنے کے لیے سیٹنگ کھولیں";
 "Photos Library" = "فوٹو لائبریری";
 "Choose File" = "فائل منتخب کریں";
 "Choose from Photos" = "فوٹوز سے منتخب کریں";
@@ -155,7 +155,7 @@
 
 /* MARK: - Keyboard Setup */
 "Setup Progress" = "سیٹ اپ کی پیشرفت";
-"Open Cutling Settings" = "کٹلنگ ترتیبات کھولیں";
+"Open Cutling Settings" = "کٹلنگ سیٹنگ کھولیں";
 "Tap here, then switch to Cutling" = "یہاں ٹیپ کریں، پھر کٹلنگ پر سوئچ کریں";
 "How to Use Your Keyboard" = "اپنا کی بورڈ کیسے استعمال کریں";
 "Storage Limits" = "اسٹوریج کی حدود";
@@ -163,7 +163,7 @@
 "Set Up Your Keyboard" = "اپنا کی بورڈ سیٹ کریں";
 "Your Cutling keyboard is ready! While typing anywhere, tap the 🌐 globe icon on your keyboard to switch to Cutling." = "آپ کا کٹلنگ کی بورڈ تیار ہے! کہیں بھی ٹائپ کرتے ہوئے، کٹلنگ پر سوئچ کرنے کے لیے اپنے کی بورڈ پر 🌐 گلوب آئیکن ٹیپ کریں۔";
 "Follow the two simple steps below to start using your custom keyboard. This page will automatically update as you complete each step." = "اپنا حسب ضرورت کی بورڈ استعمال شروع کرنے کے لیے نیچے دیے گئے دو آسان اقدامات پر عمل کریں۔ ہر قدم مکمل کرنے پر یہ صفحہ خود بخود اپ ڈیٹ ہوگا۔";
-"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**مرحلہ 1:** نیچے 'کٹلنگ ترتیبات کھولیں' ٹیپ کریں، **کی بورڈز** پر جائیں اور فہرست سے **کٹلنگ** منتخب کریں۔";
+"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**مرحلہ 1:** نیچے 'کٹلنگ سیٹنگ کھولیں' ٹیپ کریں، **کی بورڈز** پر جائیں اور فہرست سے **کٹلنگ** منتخب کریں۔";
 "**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**مرحلہ 2:** یقینی بنائیں کہ **مکمل رسائی کی اجازت** آن ہے۔ یہ کی بورڈ کو آپ کے کلپ بورڈ پر تصاویر کاپی کرنے دیتا ہے۔ آپ کا ڈیٹا نجی رہتا ہے اور کبھی کہیں نہیں بھیجا جاتا۔";
 "**Step 3:** Tap on the text input and choose \"Cutling\" using the 🌐 globe icon on your keyboard to update the \"Full Access\" status." = "**مرحلہ 3:** ٹیکسٹ ان پٹ پر ٹیپ کریں اور \"مکمل رسائی\" کی حیثیت کو اپ ڈیٹ کرنے کے لیے اپنے کی بورڈ پر 🌐 گلوب آئیکن استعمال کرکے \"کٹلنگ\" منتخب کریں۔";
 "**Step 4:** You're good to go! The usage guide is provided below." = "**مرحلہ 4:** آپ تیار ہیں! استعمال کی گائیڈ نیچے دی گئی ہے۔";
@@ -204,11 +204,11 @@
 "Ask Siri to add, copy, or search your cutlings hands-free." = "ہاتھ استعمال کیے بغیر اپنے کٹلنگز کو شامل، کاپی، یا تلاش کرنے کے لیے Siri سے کہیں۔";
 
 /* MARK: - Setup Guide Instructions */
-"Open Cutling in your device's **Settings** app." = "اپنے آلے کی **ترتیبات** ایپ میں Cutling کھولیں۔";
+"Open Cutling in your device's **Settings** app." = "اپنے آلے کی **سیٹنگ** ایپ میں Cutling کھولیں۔";
 "Tap **Keyboards** and enable **Cutling**." = "**کیبورڈز** پر ٹیپ کریں اور **Cutling** کو فعال کریں۔";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "**مکمل رسائی کی اجازت دیں** کو آن کریں تاکہ کیبورڈ تصاویر کو آپ کے کلپ بورڈ میں نقل کر سکے۔";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "نیچے ٹیکسٹ فیلڈ پر ٹیپ کریں، پھر **Cutling** پر تبدیل ہونے کے لیے 🌐 گلوب کی استعمال کریں۔ یہ تصدیق کرتا ہے کہ سب کچھ صحیح طریقے سے سیٹ اپ ہے۔";
-"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "iCloud ہم آہنگی ایک **تجرباتی فیچر** ہے۔ یہ ہر صورتحال میں صحیح طریقے سے کام نہیں کر سکتا، جو ڈیٹا کے نقصان کا باعث بن سکتا ہے۔ آپ یہ بعد میں کسی بھی وقت ترتیبات میں تبدیل کر سکتے ہیں۔";
+"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "iCloud ہم آہنگی ایک **تجرباتی فیچر** ہے۔ یہ ہر صورتحال میں صحیح طریقے سے کام نہیں کر سکتا، جو ڈیٹا کے نقصان کا باعث بن سکتا ہے۔ آپ یہ بعد میں کسی بھی وقت سیٹنگ میں تبدیل کر سکتے ہیں۔";
 
 /* MARK: - Recently Deleted */
 "Recently Deleted" = "حال ہی میں حذف";
@@ -352,7 +352,7 @@
 "Leave Tutorial?" = "ٹیوٹوریل چھوڑ دیں؟";
 "Leave" = "چھوڑیں";
 "Continue Tutorial" = "ٹیوٹوریل جاری رکھیں";
-"You can restart it anytime from How to Use Cutling in the keyboard settings." = "آپ اسے کسی بھی وقت کیبورڈ کی ترتیبات میں کٹلنگ کیسے استعمال کریں سے دوبارہ شروع کر سکتے ہیں۔";
+"You can restart it anytime from How to Use Cutling in the keyboard settings." = "آپ اسے کسی بھی وقت کیبورڈ کی سیٹنگ میں کٹلنگ کیسے استعمال کریں سے دوبارہ شروع کر سکتے ہیں۔";
 
 /* MARK: - TipKit */
 "Saved cutlings" = "محفوظ شدہ کٹلنگ";
@@ -383,7 +383,7 @@
 "You're all set" = "آپ تیار ہیں";
 "Launch at login" = "لاگ ان پر شروع کریں";
 "Open Cutling automatically when you sign in." = "جب آپ سائن ان کریں تو کٹلنگ کو خود بخود کھولیں۔";
-"Accessibility access" = "Accessibility رسائی";
+"Accessibility access" = "Device Control and Data Access";
 "Granted. Cutling can paste directly into other apps." = "دے دی گئی۔ کٹلنگ براہ راست دیگر ایپس میں چسپاں کر سکتا ہے۔";
 "Lets Cutling paste a cutling straight into the app you were using." = "کٹلنگ کو اس ایپ میں براہ راست کٹلنگ چسپاں کرنے دیتا ہے جو آپ استعمال کر رہے تھے۔";
 "Grant" = "دیں";
@@ -406,20 +406,20 @@
 "History" = "تاریخ";
 "No saved cutlings yet" = "ابھی تک کوئی محفوظ کٹلنگ نہیں";
 "Copy something to see it here" = "یہاں دیکھنے کے لیے کچھ کاپی کریں";
-"Clipboard history is off. Enable it in Settings." = "کلپ بورڈ تاریخ بند ہے۔ اسے ترتیبات میں آن کریں۔";
+"Clipboard history is off. Enable it in Settings." = "کلپ بورڈ تاریخ بند ہے۔ اسے سیٹنگ میں آن کریں۔";
 "Spotlight" = "Spotlight";
 "Include in Spotlight Search" = "Spotlight تلاش میں شامل کریں";
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "اپنے کٹلنگ کو Spotlight سے قابل تلاش بنائیں۔ حساس مواد (کریڈٹ کارڈ، API کلیدیں، JWT ٹوکن، سیڈ جملے، نجی کلیدیں) کبھی انڈیکس نہیں ہوتا۔";
 "Copy Cutling" = "کٹلنگ کاپی کریں";
 "Copy a cutling's contents to the clipboard." = "کٹلنگ کے مواد کو کلپ بورڈ میں کاپی کرتا ہے۔";
-"Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "ان جملوں کو Siri کے ساتھ استعمال کریں یا Shortcuts ایپ میں تمام Cutling شارٹ کٹس دیکھیں۔";
+"Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "ان جملوں کو Siri کے ساتھ استعمال کریں یا شارٹ کٹ ایپ میں تمام Cutling شارٹ کٹس دیکھیں۔";
 "Copied \"%@\"" = "“%@” کاپی ہو گیا";
 
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "دوسری ایپس میں براہ راست پیسٹ کریں";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "آن ہونے پر، ہاٹ کی سے کھولنے والے پکر سے کٹلنگ منتخب کرنے پر سامنے والی ایپ کو ایک ⌘V کی اسٹروک بھیجا جاتا ہے، تاکہ کٹلنگ کرسر پر پیسٹ ہو جائے۔ ڈیفالٹ کے طور پر بند ہے۔ بند ہونے پر، کٹلنگ کلپ بورڈ پر کاپی کرتا ہے اور آپ ⌘V سے دستی طور پر پیسٹ کرتے ہیں۔";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "آپ کے کٹلنگ منتخب کرنے کے بعد، پہلے فوکس میں رہنے والی ایپ کو ⌘V کی اسٹروک بھیجنے کے لیے ہی کٹلنگ Accessibility رسائی استعمال کرتا ہے۔ یہ دوسری ایپس کا UI نہیں پڑھتا اور آپ کے کمپیوٹر کو کنٹرول نہیں کرتا۔";
-"Direct paste needs Accessibility access." = "براہ راست پیسٹ کے لیے Accessibility رسائی درکار ہے۔";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "آپ کے کٹلنگ منتخب کرنے کے بعد، پہلے فوکس میں رہنے والی ایپ کو ⌘V کی اسٹروک بھیجنے کے لیے ہی کٹلنگ «Device Control and Data Access» استعمال کرتا ہے۔ یہ دوسری ایپس کا UI نہیں پڑھتا اور آپ کے کمپیوٹر کو کنٹرول نہیں کرتا۔";
+"Direct paste needs Accessibility access." = "براہ راست پیسٹ کے لیے «Device Control and Data Access» درکار ہے۔";
 
 /* MARK: - Updates (macOS, direct-download build) */
 "Updates" = "اپ ڈیٹس";
@@ -427,7 +427,7 @@
 "Check for updates automatically" = "اپ ڈیٹس خودکار طور پر چیک کریں";
 "Automatic updates" = "خودکار اپ ڈیٹس";
 "Let Cutling check for and install new versions on its own." = "کٹلنگ کو خود ہی نئے ورژنز چیک اور انسٹال کرنے دیں۔";
-"A few quick settings so Cutling can work the way you'd expect. You can change any of these later in Settings." = "چند فوری ترتیبات تاکہ کٹلنگ اس طرح کام کر سکے جیسا کہ آپ توقع کرتے ہیں۔ آپ بعد میں ترتیبات میں ان میں سے کسی کو بھی تبدیل کر سکتے ہیں۔";
+"A few quick settings so Cutling can work the way you'd expect. You can change any of these later in Settings." = "چند فوری سیٹنگ تاکہ کٹلنگ اس طرح کام کر سکے جیسا کہ آپ توقع کرتے ہیں۔ آپ بعد میں سیٹنگ میں ان میں سے کسی کو بھی تبدیل کر سکتے ہیں۔";
 
 /* macOS Settings, picker and welcome (Mac-only) */
 "Record" = "ریکارڈ";
@@ -522,11 +522,11 @@
 "Images Too" = "تصویریں بھی چلتی ہیں";
 "Copy a saved image with one tap and paste it anywhere." = "محفوظ تصویر ایک ٹیپ سے کاپی کریں اور کہیں بھی چسپاں کریں";
 "Add the Keyboard" = "کی بورڈ شامل کریں";
-"Turn on Cutling in Settings, then come back." = "ترتیبات میں کٹلنگ آن کریں، پھر اس ایپ میں لوٹ آئیں";
+"Turn on Cutling in Settings, then come back." = "سیٹنگ میں کٹلنگ آن کریں، پھر اس ایپ میں لوٹ آئیں";
 "About Full Access" = "مکمل رسائی کے بارے میں";
-"Open Settings" = "ترتیبات کھولیں";
-"Video of the Settings steps: tap Keyboards, turn on Cutling, then turn on Allow Full Access and tap Allow." = "ترتیبات کے مراحل کی ویڈیو: کی بورڈز پر ٹیپ کریں، کٹلنگ آن کریں، مکمل رسائی کی اجازت دیں آن کریں اور اجازت دیں پر ٹیپ کریں";
-"Play the Settings steps" = "ترتیبات کے مراحل چلائیں";
+"Open Settings" = "سیٹنگ کھولیں";
+"Video of the Settings steps: tap Keyboards, turn on Cutling, then turn on Allow Full Access and tap Allow." = "سیٹنگ کے مراحل کی ویڈیو: کی بورڈز پر ٹیپ کریں، کٹلنگ آن کریں، مکمل رسائی کی اجازت دیں آن کریں اور اجازت دیں پر ٹیپ کریں";
+"Play the Settings steps" = "سیٹنگ کے مراحل چلائیں";
 "Cutling types your text without it." = "کٹلنگ اس کے بغیر بھی آپ کا متن ٹائپ کرتا ہے";
 "Images and Clipboard" = "تصاویر اور کلپ بورڈ";
 "Full Access lets the keyboard copy a saved image and add what you copied." = "مکمل رسائی سے کی بورڈ محفوظ تصویر کاپی اور آپ کا کاپی کیا ہوا شامل کر سکتا ہے";
@@ -555,7 +555,7 @@
 /* MARK: - Text page, Format card and Variables (docs/text-page-strings-brief.md) */
 "Format" = "فارمیٹ";
 "Bold" = "بولڈ";
-"Italic" = "ترچھا";
+"Italic" = "اِٹیلک";
 "Underline" = "انڈر لائن";
 "Strikethrough" = "اسٹرائیک تھرو";
 "Highlight" = "ہائی لائٹ";
@@ -728,7 +728,7 @@
 /* Mac picker (ASG271): the More button, the armed Clear History, Settings in the More menu. */
 "More" = "مزید";
 "Clear History?" = "تاریخ صاف کریں؟";
-"Settings…" = "ترتیبات…";
+"Settings…" = "سیٹنگ…";
 "Clipboard" = "کلپ بورڈ";
 "Waiting for you to allow Cutling in Login Items." = "لاگ اِن آئٹمز میں کٹلنگ کو اجازت دینے کا انتظار ہے۔";
 "Login Items…" = "لاگ اِن آئٹمز…";
@@ -781,18 +781,18 @@
 "Order Number" = "آرڈر نمبر";
 "Amount" = "رقم";
 "Fill this reply from your other window?" = "کیا یہ جواب آپ کی دوسری ونڈو سے بھرا جائے؟";
-"When you open a reply with blanks to fill, Cutling reads the words in the window you were typing in, **on this Mac**, and puts in the names, dates and numbers it finds. Nothing it reads is saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "جب آپ بھرنے کے خانوں والا جواب کھولتے ہیں تو کٹلنگ اس ونڈو کے الفاظ پڑھتا ہے جس میں آپ ٹائپ کر رہے تھے، **اسی Mac پر**، اور جو نام، تاریخیں اور نمبر ملتے ہیں انہیں ڈال دیتا ہے۔ جو کچھ پڑھا جاتا ہے وہ نہ محفوظ ہوتا ہے نہ بھیجا جاتا ہے۔ آپ اسے کسی بھی وقت کٹلنگ کی ترتیبات میں «دوسری ونڈوز سے بھریں» کے تحت بند کر سکتے ہیں۔";
+"When you open a reply with blanks to fill, Cutling reads the words in the window you were typing in, **on this Mac**, and puts in the names, dates and numbers it finds. Nothing it reads is saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "جب آپ بھرنے کے خانوں والا جواب کھولتے ہیں تو کٹلنگ اس ونڈو کے الفاظ پڑھتا ہے جس میں آپ ٹائپ کر رہے تھے، **اسی Mac پر**، اور جو نام، تاریخیں اور نمبر ملتے ہیں انہیں ڈال دیتا ہے۔ جو کچھ پڑھا جاتا ہے وہ نہ محفوظ ہوتا ہے نہ بھیجا جاتا ہے۔ آپ اسے کسی بھی وقت کٹلنگ کی سیٹنگ میں «دوسری ونڈوز سے بھریں» کے تحت بند کر سکتے ہیں۔";
 "Fields marked as passwords are never read." = "پاس ورڈ کے طور پر نشان زد خانے کبھی نہیں پڑھے جاتے۔";
 "Turn On" = "آن کریں";
 "Next, macOS will ask you" = "اس کے بعد macOS آپ سے پوچھے گا";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS بتائے گا کہ کٹلنگ “control this computer” چاہتا ہے۔ دوسری ونڈوز پڑھنے والی ہر ایپ کے لیے macOS یہی الفاظ استعمال کرتا ہے۔ کٹلنگ اسے صرف اس ونڈو کو پڑھنے کے لیے استعمال کرتا ہے جس میں آپ ٹائپ کر رہے تھے، اور پیسٹ کرنے کے لیے۔ Privacy & Security › Accessibility میں کٹلنگ کو آن کریں۔";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS بتائے گا کہ کٹلنگ “control this computer” چاہتا ہے۔ دوسری ونڈوز پڑھنے والی ہر ایپ کے لیے macOS یہی الفاظ استعمال کرتا ہے۔ کٹلنگ اسے صرف اس ونڈو کو پڑھنے کے لیے استعمال کرتا ہے جس میں آپ ٹائپ کر رہے تھے، اور پیسٹ کرنے کے لیے۔ Privacy & Security › Device Control and Data Access میں کٹلنگ کو آن کریں۔";
 "Fill from Other Windows" = "دوسری ونڈوز سے بھریں";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "جب آپ بھرنے کے خانوں والا جواب کھولتے ہیں تو وہ ونڈو پڑھتا ہے جس میں آپ ٹائپ کر رہے تھے۔ اسی Mac پر پڑھا جاتا ہے، نہ محفوظ ہوتا ہے نہ بھیجا جاتا ہے۔";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "Accessibility کٹلنگ کو اس ایپ میں پیسٹ کرنے دیتی ہے جو آپ استعمال کر رہے تھے، اور «دوسری ونڈوز سے بھریں» آن ہو تو اس ونڈو کو پڑھنے بھی دیتی ہے۔";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "«Device Control and Data Access» کٹلنگ کو اس ایپ میں پیسٹ کرنے دیتی ہے جو آپ استعمال کر رہے تھے، اور «دوسری ونڈوز سے بھریں» آن ہو تو اس ونڈو کو پڑھنے بھی دیتی ہے۔";
 "Read %@ from a screenshot?" = "کیا %@ کو اسکرین شاٹ سے پڑھا جائے؟";
-"%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ دوسری ایپس کو اپنے الفاظ پڑھنے نہیں دیتی، اس لیے کٹلنگ اس کی ونڈو کا ایک اسکرین شاٹ استعمال کر سکتا ہے، جسے **اسی Mac پر** پڑھ کر وہ جو ملے اس کی فہرست بناتا ہے۔ اسکرین شاٹ نہ محفوظ ہوتا ہے نہ بھیجا جاتا ہے۔ آپ اسے کسی بھی وقت کٹلنگ کی ترتیبات میں «دوسری ونڈوز سے بھریں» کے تحت بند کر سکتے ہیں۔";
+"%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ دوسری ایپس کو اپنے الفاظ پڑھنے نہیں دیتی، اس لیے کٹلنگ اس کی ونڈو کا ایک اسکرین شاٹ استعمال کر سکتا ہے، جسے **اسی Mac پر** پڑھ کر وہ جو ملے اس کی فہرست بناتا ہے۔ اسکرین شاٹ نہ محفوظ ہوتا ہے نہ بھیجا جاتا ہے۔ آپ اسے کسی بھی وقت کٹلنگ کی سیٹنگ میں «دوسری ونڈوز سے بھریں» کے تحت بند کر سکتے ہیں۔";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "کٹلنگ اسکرین شاٹ میں پاس ورڈ کے خانے نہیں دیکھ سکتا۔ پاس ورڈ مینیجرز اور «کبھی نہ پڑھیں» فہرست کی دوسری ایپس کو کبھی کیپچر نہیں کیا جاتا۔";
-"When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window." = "جب آپ بھرنے کے خانوں والا جواب کھولتے ہیں تو کٹلنگ اس ونڈو کا ایک اسکرین شاٹ لیتا ہے جس میں آپ ٹائپ کر رہے تھے، اس کے الفاظ **اسی Mac پر** پڑھتا ہے، اور جو نام، تاریخیں اور نمبر ملتے ہیں ان کی فہرست دکھاتا ہے۔ اسکرین شاٹ نہ محفوظ ہوتا ہے نہ بھیجا جاتا ہے۔ آپ اسے کسی بھی وقت کٹلنگ کی ترتیبات میں «ونڈو کے اسکرین شاٹ سے بھریں» کے تحت بند کر سکتے ہیں۔";
+"When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window." = "جب آپ بھرنے کے خانوں والا جواب کھولتے ہیں تو کٹلنگ اس ونڈو کا ایک اسکرین شاٹ لیتا ہے جس میں آپ ٹائپ کر رہے تھے، اس کے الفاظ **اسی Mac پر** پڑھتا ہے، اور جو نام، تاریخیں اور نمبر ملتے ہیں ان کی فہرست دکھاتا ہے۔ اسکرین شاٹ نہ محفوظ ہوتا ہے نہ بھیجا جاتا ہے۔ آپ اسے کسی بھی وقت کٹلنگ کی سیٹنگ میں «ونڈو کے اسکرین شاٹ سے بھریں» کے تحت بند کر سکتے ہیں۔";
 "macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOS آپ کی پوری اسکرین کے بارے میں خبردار کرتا ہے۔ کٹلنگ صرف ایک اسکرین شاٹ لیتا ہے، اس ونڈو کا جس میں آپ ٹائپ کر رہے تھے، اور کوئی آواز ریکارڈ نہیں کرتا۔ Privacy & Security › Screen & System Audio Recording میں کٹلنگ کو آن کریں۔ macOS کٹلنگ کو دوبارہ کھولنے کو کہے گا، اور ہر مہینے دوبارہ کہہ سکتا ہے۔ پہلی بار پڑھنے میں تقریباً ۲ منٹ لگتے ہیں، جب تک Apple کا ڈیوائس پر چلنے والا ٹیکسٹ ریڈر تیار ہوتا ہے۔";
 "Use a Screenshot When an App Shares No Text" = "جب کوئی ایپ متن شیئر نہ کرے تو اسکرین شاٹ استعمال کریں";
 "Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "جب آپ بھرنے کے خانوں والا جواب کھولتے ہیں تو اس ونڈو کا ایک اسکرین شاٹ لیتا ہے اور اسے اسی Mac پر پڑھتا ہے۔ اسکرین شاٹ محفوظ نہیں ہوتا۔ Screen & System Audio Recording درکار ہے۔";
@@ -817,7 +817,7 @@
 "Never Read…" = "کبھی نہ پڑھیں…";
 "Fill from Other Windows…" = "دوسری ونڈوز سے بھریں…";
 "Fill from a Screenshot of the Window…" = "ونڈو کے اسکرین شاٹ سے بھریں…";
-"Cutling Settings…" = "کٹلنگ کی ترتیبات…";
+"Cutling Settings…" = "کٹلنگ کی سیٹنگ…";
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "Fill" = "بھریں";
@@ -830,7 +830,7 @@
 "Fill from the Screen" = "اسکرین سے بھریں";
 "One press reads the chat you’re in." = "ایک بار دبانے سے کھلی ہوئی چیٹ پڑھ لی جاتی ہے۔";
 "Add the shortcut." = "شارٹ کٹ شامل کریں۔";
-"In Settings, choose it for the Action button or Back Tap." = "ترتیبات میں اسے ایکشن بٹن یا بیک ٹیپ کے لیے منتخب کریں۔";
+"In Settings, choose it for the Action button or Back Tap." = "سیٹنگ میں اسے ایکشن بٹن یا «پیچھے ٹیپ کریں» کے لیے منتخب کریں۔";
 "In a chat, press. Then tap a cutling in the keyboard." = "چیٹ میں بٹن دبائیں۔ پھر کی بورڈ میں کسی کٹلنگ پر ٹیپ کریں۔";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "اسکرین شاٹ اسی iPhone پر پڑھا جاتا ہے اور محفوظ نہیں ہوتا۔ جو ملے وہ ۱۰ منٹ تک کی بورڈ میں رہتا ہے۔";
 "Add Shortcut" = "شارٹ کٹ شامل کریں";
@@ -874,18 +874,18 @@
 "time is after %@" = "وقت %@ کے بعد ہو";
 "Running %@…" = "%@ چلایا جا رہا ہے…";
 "Run Again" = "دوبارہ چلائیں";
-"No answer from Shortcuts" = "Shortcuts سے کوئی جواب نہیں ملا";
-"Stopped in Shortcuts" = "Shortcuts میں روک دیا گیا";
+"No answer from Shortcuts" = "شارٹ کٹ سے کوئی جواب نہیں ملا";
+"Stopped in Shortcuts" = "شارٹ کٹ میں روک دیا گیا";
 "%@ returned nothing" = "%@ نے کچھ واپس نہیں کیا";
 "No shortcut named %@ on this Mac" = "اس Mac پر %@ نامی شارٹ کٹ نہیں";
 "Needs permission to run shortcuts" = "شارٹ کٹس چلانے کی اجازت درکار ہے";
 "No shortcut named %@ on this iPhone" = "اس iPhone پر %@ نامی شارٹ کٹ نہیں";
 "%@ didn’t finish" = "%@ مکمل نہیں ہوا";
 "%@ took too long" = "%@ نے بہت زیادہ وقت لیا";
-"Name in Shortcuts" = "Shortcuts میں نام";
+"Name in Shortcuts" = "شارٹ کٹ میں نام";
 "Search Shortcuts" = "شارٹ کٹس تلاش کریں";
 "Loading your shortcuts…" = "آپ کے شارٹ کٹس لوڈ ہو رہے ہیں…";
-"iOS doesn’t let an app list your shortcuts, so type the name as it is in Shortcuts." = "iOS کسی ایپ کو آپ کے شارٹ کٹس کی فہرست نہیں دیکھنے دیتا، اس لیے نام بالکل ویسے ہی ٹائپ کریں جیسے Shortcuts میں ہے۔";
+"iOS doesn’t let an app list your shortcuts, so type the name as it is in Shortcuts." = "iOS کسی ایپ کو آپ کے شارٹ کٹس کی فہرست نہیں دیکھنے دیتا، اس لیے نام بالکل ویسے ہی ٹائپ کریں جیسے شارٹ کٹ میں ہے۔";
 "Input" = "اِن پٹ";
 "Use Latest Value For" = "تازہ ترین قدر اتنی دیر استعمال کریں";
 "15 Minutes" = "15 منٹ";
@@ -895,11 +895,11 @@
 "The keyboard and the share sheet can’t run a shortcut. They type its latest value while it is newer than this." = "کی بورڈ اور شیئر شیٹ شارٹ کٹ نہیں چلا سکتے۔ جب تک اس کی تازہ ترین قدر اس مدت سے نئی ہو، وہ وہی ٹائپ کرتے ہیں۔";
 "Run Now" = "ابھی چلائیں";
 "Latest Value" = "تازہ ترین قدر";
-"In Shortcuts, open “%@” and add Update Cutling Value as its last action." = "Shortcuts میں “%@” کھولیں اور “کٹلنگ کی قدر اپ ڈیٹ کریں” کو اس کے آخری ایکشن کے طور پر شامل کریں۔";
+"In Shortcuts, open “%@” and add Update Cutling Value as its last action." = "شارٹ کٹ میں “%@” کھولیں اور “کٹلنگ کی قدر اپ ڈیٹ کریں” کو اس کے آخری ایکشن کے طور پر شامل کریں۔";
 "your shortcut" = "آپ کا شارٹ کٹ";
 "Give it the shortcut’s result." = "اسے شارٹ کٹ کا نتیجہ دیں۔";
 "Run the shortcut from an automation: when an app opens, or every morning." = "شارٹ کٹ کو کسی آٹومیشن سے چلائیں: جب کوئی ایپ کھلے، یا ہر صبح۔";
-"Open Shortcuts" = "Shortcuts کھولیں";
+"Open Shortcuts" = "شارٹ کٹ کھولیں";
 "Keep It Fresh with an Automation" = "آٹومیشن سے قدر تازہ رکھیں";
 "A Blank or Shortcut Result" = "کوئی خانہ یا شارٹ کٹ کا نتیجہ";
 "The Day" = "دن";
@@ -925,7 +925,7 @@
 "Shortcut Name" = "شارٹ کٹ کا نام";
 "For Input" = "اِن پٹ کے لیے";
 "Update ${name} to ${value}" = "${name} کی قدر ${value} کر دیں";
-"From Shortcuts · %@" = "Shortcuts سے · %@";
+"From Shortcuts · %@" = "شارٹ کٹ سے · %@";
 "Latest value · %@" = "تازہ ترین قدر · %@";
 "macOS will say Cutling wants to control “Shortcuts Events”. That is the part of macOS that runs shortcuts. Cutling uses it only to run the shortcuts your cutlings name, **on this Mac**, and type what they return." = "macOS بتائے گا کہ کٹلنگ “Shortcuts Events” کو کنٹرول کرنا چاہتا ہے۔ یہ macOS کا وہ حصہ ہے جو شارٹ کٹس چلاتا ہے۔ کٹلنگ اسے صرف وہ شارٹ کٹس چلانے کے لیے استعمال کرتا ہے جن کا نام آپ کے کٹلنگ میں ہے، **اسی Mac پر**، اور جو کچھ وہ واپس دیں اسے ٹائپ کرنے کے لیے۔";
 

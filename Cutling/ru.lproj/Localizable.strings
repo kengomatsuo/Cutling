@@ -352,7 +352,7 @@
 "You're all set" = "Всё готово";
 "Launch at login" = "Запускать при входе";
 "Open Cutling automatically when you sign in." = "Автоматически открывать Катлинг при входе.";
-"Accessibility access" = "Доступ к универсальному доступу";
+"Accessibility access" = "Управление устройством и доступ к данным";
 "Granted. Cutling can paste directly into other apps." = "Предоставлено. Катлинг может вставлять напрямую в другие приложения.";
 "Lets Cutling paste a cutling straight into the app you were using." = "Позволяет Катлингу вставить катлинг прямо в приложение, которое вы использовали.";
 "Grant" = "Предоставить";
@@ -387,8 +387,8 @@
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "Вставлять напрямую в другие приложения";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "Когда включено, выбор Катлинга в пикере, вызываемом горячей клавишей, отправляет одно нажатие ⌘V в приложение, которое было на переднем плане, и Катлинг вставляется в позицию курсора. По умолчанию отключено. Когда отключено, Катлинг копирует в буфер обмена, и вы вставляете вручную с помощью ⌘V.";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Катлинг использует доступ к универсальному доступу только для отправки нажатия ⌘V в приложение, которое было в фокусе ранее, после выбора Катлинга. Он не читает интерфейс других приложений и не управляет вашим компьютером.";
-"Direct paste needs Accessibility access." = "Прямой вставке нужен доступ к универсальному доступу.";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Катлинг использует «Управление устройством и доступ к данным» только для отправки нажатия ⌘V в приложение, которое было в фокусе ранее, после выбора Катлинга. Он не читает интерфейс других приложений и не управляет вашим компьютером.";
+"Direct paste needs Accessibility access." = "Прямой вставке нужно «Управление устройством и доступ к данным».";
 
 /* MARK: - Interactive Tutorial (iOS walkthrough) */
 "How to Use Cutling" = "Как пользоваться Катлингом";
@@ -786,10 +786,10 @@
 "Fields marked as passwords are never read." = "Поля, помеченные как пароли, никогда не читаются.";
 "Turn On" = "Включить";
 "Next, macOS will ask you" = "Дальше macOS спросит вас";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS сообщит, что Cutling хочет «управлять этим компьютером». Так macOS называет это для любого приложения, которое читает другие окна. Cutling использует это только чтобы прочитать окно, где вы печатали, и вставить текст. Включите Cutling в разделе «Конфиденциальность и безопасность» › «Универсальный доступ».";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS сообщит, что Cutling хочет «управлять этим компьютером». Так macOS называет это для любого приложения, которое читает другие окна. Cutling использует это только чтобы прочитать окно, где вы печатали, и вставить текст. Включите Cutling в разделе «Конфиденциальность и безопасность» › «Управление устройством и доступ к данным».";
 "Fill from Other Windows" = "Заполнять из других окон";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "Читает окно, где вы печатали, когда вы открываете ответ с пустыми полями. Читается на этом Mac, не сохраняется и не отправляется.";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "Универсальный доступ позволяет Cutling вставлять текст в приложение, которым вы пользовались, и, если включено «Заполнять из других окон», читать это окно.";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "«Управление устройством и доступ к данным» позволяет Cutling вставлять текст в приложение, которым вы пользовались, и, если включено «Заполнять из других окон», читать это окно.";
 "Read %@ from a screenshot?" = "Прочитать «%@» со снимка экрана?";
 "%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "«%@» не позволяет другим приложениям читать свои слова, поэтому Cutling может вместо этого использовать один снимок его окна, прочитанный **на этом Mac**, и перечислить найденное. Снимок не сохраняется и не отправляется. Выключить это можно в любой момент в настройках Cutling, в разделе «Заполнять из других окон».";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "Cutling не видит поля паролей на снимке экрана. Менеджеры паролей и другие приложения из вашего списка «Не читать» никогда не снимаются.";

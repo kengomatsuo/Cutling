@@ -96,7 +96,7 @@
 "Fill from the Screen" = "Užpildyti iš ekrano";
 "One press reads the chat you’re in." = "Vienas paspaudimas nuskaito pokalbį, kuriame esi.";
 "Add the shortcut." = "Pridėk komandą.";
-"In Settings, choose it for the Action button or Back Tap." = "Nustatymuose priskirk ją veiksmo mygtukui arba bakstelėjimui galinėje dalyje.";
+"In Settings, choose it for the Action button or Back Tap." = "Nustatymuose priskirk ją veiksmo mygtukui arba nugarėlės bakstelėjimui.";
 "In a chat, press. Then tap a cutling in the keyboard." = "Pokalbyje paspausk mygtuką. Tada klaviatūroje bakstelėk cutlingą.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Ekrano kopija nuskaitoma šiame iPhone ir neišsaugoma. Kas rasta, klaviatūroje lieka 10 minučių.";
 "Add Shortcut" = "Pridėti komandą";
@@ -125,8 +125,8 @@
 "time is after %@" = "laikas po %@";
 "Running %@…" = "Vykdoma: %@…";
 "Run Again" = "Vykdyti dar kartą";
-"No answer from Shortcuts" = "„Shortcuts“ neatsakė";
-"Stopped in Shortcuts" = "Sustabdyta programoje „Shortcuts“";
+"No answer from Shortcuts" = "„Sparčiosios komandos“ neatsakė";
+"Stopped in Shortcuts" = "Sustabdyta programoje „Sparčiosios komandos“";
 "%@ returned nothing" = "%@ nieko negrąžino";
 "No shortcut named %@ on this Mac" = "Šiame „Mac“ nėra nuorodos %@";
 "Needs permission to run shortcuts" = "Reikia leidimo vykdyti nuorodas";

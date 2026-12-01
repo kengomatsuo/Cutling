@@ -3,7 +3,7 @@
 "Select Items" = "Вибрати об’єкти";
 "%lld Selected" = "Вибрано: %lld";
 "Reorder" = "Змінити порядок";
-"Settings" = "Налаштування";
+"Settings" = "Параметри";
 "Keyboard Setup" = "Налаштування клавіатури";
 "New" = "Новий";
 "Choose Icon" = "Вибрати піктограму";
@@ -67,7 +67,7 @@
 "Change Icon" = "Змінити іконку";
 "Paste from Clipboard" = "Вставити з буфера обміну";
 "Delete Cutling" = "Видалити Катлінг";
-"Open Settings to Enable" = "Відкрити Налаштування для увімкнення";
+"Open Settings to Enable" = "Відкрити Параметри для увімкнення";
 "Photos Library" = "Бібліотека фото";
 "Choose File" = "Вибрати файл";
 "Choose from Photos" = "Вибрати з Фото";
@@ -155,7 +155,7 @@
 
 /* MARK: - Keyboard Setup */
 "Setup Progress" = "Прогрес налаштування";
-"Open Cutling Settings" = "Відкрити налаштування Катлінг";
+"Open Cutling Settings" = "Відкрити параметри Катлінг";
 "Tap here, then switch to Cutling" = "Натисніть тут, потім перейдіть на Катлінг";
 "How to Use Your Keyboard" = "Як користуватися клавіатурою";
 "Storage Limits" = "Ліміти сховища";
@@ -163,7 +163,7 @@
 "Set Up Your Keyboard" = "Налаштуйте клавіатуру";
 "Your Cutling keyboard is ready! While typing anywhere, tap the 🌐 globe icon on your keyboard to switch to Cutling." = "Клавіатура Катлінг готова! Під час введення тексту натисніть значок 🌐 на клавіатурі, щоб перейти на Катлінг.";
 "Follow the two simple steps below to start using your custom keyboard. This page will automatically update as you complete each step." = "Виконайте два простих кроки нижче, щоб почати використовувати клавіатуру. Ця сторінка автоматично оновлюватиметься після завершення кожного кроку.";
-"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**Крок 1:** Натисніть «Відкрити налаштування Катлінг» нижче, перейдіть до **Клавіатури** та виберіть **Катлінг** зі списку.";
+"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**Крок 1:** Натисніть «Відкрити параметри Катлінг» нижче, перейдіть до **Клавіатури** та виберіть **Катлінг** зі списку.";
 "**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**Крок 2:** Переконайтеся, що **Дозволити повний доступ** УВІМКНЕНО. Це дозволяє клавіатурі копіювати зображення в буфер обміну. Ваші дані залишаються приватними і ніколи нікуди не надсилаються.";
 "**Step 3:** Tap on the text input and choose \"Cutling\" using the 🌐 globe icon on your keyboard to update the \"Full Access\" status." = "**Крок 3:** Натисніть на текстове поле та виберіть «Катлінг» за допомогою значка 🌐 на клавіатурі, щоб оновити статус «Повний доступ».";
 "**Step 4:** You're good to go! The usage guide is provided below." = "**Крок 4:** Все готово! Посібник з використання наведено нижче.";
@@ -204,11 +204,11 @@
 "Ask Siri to add, copy, or search your cutlings hands-free." = "Попросіть Siri додати, скопіювати або знайти ваші Катлінги без використання рук.";
 
 /* MARK: - Setup Guide Instructions */
-"Open Cutling in your device's **Settings** app." = "Відкрий Катлінг у програмі **Налаштування** на твоєму пристрої.";
+"Open Cutling in your device's **Settings** app." = "Відкрий Катлінг у програмі **Параметри** на твоєму пристрої.";
 "Tap **Keyboards** and enable **Cutling**." = "Натисни **Клавіатури** й увімкни **Катлінг**.";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Увімкни **Дозволити повний доступ**, щоб клавіатура могла копіювати зображення в твій буфер обміну.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Натисни на текстове поле нижче, потім скористайся клавішею-глобусом 🌐, щоб перейти на **Катлінг**. Це підтверджує, що все налаштовано правильно.";
-"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "Синхронізація з iCloud — **експериментальна функція**. Вона може працювати некоректно в деяких ситуаціях, що може призвести до втрати даних. Це завжди можна змінити пізніше в Налаштуваннях.";
+"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "Синхронізація з iCloud — **експериментальна функція**. Вона може працювати некоректно в деяких ситуаціях, що може призвести до втрати даних. Це завжди можна змінити пізніше в Параметрах.";
 
 /* MARK: - Recently Deleted */
 "Recently Deleted" = "Нещодавно видалені";
@@ -351,7 +351,7 @@
 "You're all set" = "Усе готово";
 "Launch at login" = "Запускати під час входу";
 "Open Cutling automatically when you sign in." = "Автоматично відкривати Катлінг під час входу.";
-"Accessibility access" = "Доступ до доступності";
+"Accessibility access" = "Керування пристроями й доступ до даних";
 "Granted. Cutling can paste directly into other apps." = "Надано. Катлінг може вставляти безпосередньо в інші застосунки.";
 "Lets Cutling paste a cutling straight into the app you were using." = "Дозволяє Катлінгу вставити катлінг безпосередньо в застосунок, який ви використовували.";
 "Grant" = "Надати";
@@ -374,7 +374,7 @@
 "History" = "Історія";
 "No saved cutlings yet" = "Збережених Катлінгів ще немає";
 "Copy something to see it here" = "Скопіюй щось, щоб побачити тут";
-"Clipboard history is off. Enable it in Settings." = "Історію буфера обміну вимкнено. Увімкни її в Налаштуваннях.";
+"Clipboard history is off. Enable it in Settings." = "Історію буфера обміну вимкнено. Увімкни її в Параметрах.";
 "Spotlight" = "Spotlight";
 "Include in Spotlight Search" = "Включити в пошук Spotlight";
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "Зроби свої Катлінги доступними для пошуку через Spotlight. Конфіденційний вміст (кредитні картки, ключі API, JWT-токени, сід-фрази, приватні ключі) ніколи не індексується.";
@@ -386,8 +386,8 @@
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "Вставляти безпосередньо в інші програми";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "Коли увімкнено, вибір Катлінга з вікна вибору, викликаного гарячою клавішею, надсилає одне натискання ⌘V до програми, що була на передньому плані, тож Катлінг вставляється на позиції курсора. За замовчуванням вимкнено. Коли вимкнено, Катлінг копіює до буфера обміну, і ви вставляєте вручну за допомогою ⌘V.";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Катлінг використовує доступ до доступності лише для надсилання натискання ⌘V до програми, що раніше мала фокус, після того як ви виберете Катлінг. Він не зчитує інтерфейс інших програм і не керує вашим комп'ютером.";
-"Direct paste needs Accessibility access." = "Прямій вставці потрібен доступ до доступності.";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Катлінг використовує «Керування пристроями й доступ до даних» лише для надсилання натискання ⌘V до програми, що раніше мала фокус, після того як ви виберете Катлінг. Він не зчитує інтерфейс інших програм і не керує вашим комп'ютером.";
+"Direct paste needs Accessibility access." = "Прямій вставці потрібен дозвіл: «Керування пристроями й доступ до даних».";
 
 /* MARK: - Interactive Tutorial (iOS walkthrough) */
 "How to Use Cutling" = "Як користуватися Катлінгом";
@@ -419,7 +419,7 @@
 "Leave Tutorial?" = "Вийти з навчання?";
 "Leave" = "Вийти";
 "Continue Tutorial" = "Продовжити навчання";
-"You can restart it anytime from How to Use Cutling in the keyboard settings." = "Ти можеш будь-коли почати його заново через «Як користуватися Катлінгом» у налаштуваннях клавіатури.";
+"You can restart it anytime from How to Use Cutling in the keyboard settings." = "Ти можеш будь-коли почати його заново через «Як користуватися Катлінгом» у параметрах клавіатури.";
 
 /* MARK: - Updates (macOS, direct-download build) */
 "Updates" = "Оновлення";
@@ -427,7 +427,7 @@
 "Check for updates automatically" = "Автоматично перевіряти оновлення";
 "Automatic updates" = "Автоматичні оновлення";
 "Let Cutling check for and install new versions on its own." = "Дозвольте Катлінгу самостійно перевіряти та встановлювати нові версії.";
-"A few quick settings so Cutling can work the way you'd expect. You can change any of these later in Settings." = "Кілька швидких налаштувань, щоб Катлінг працював так, як ви очікуєте. Будь-яке з них можна змінити пізніше в Налаштуваннях.";
+"A few quick settings so Cutling can work the way you'd expect. You can change any of these later in Settings." = "Кілька швидких параметрів, щоб Катлінг працював так, як ви очікуєте. Будь-яке з них можна змінити пізніше в Параметрах.";
 
 /* macOS Settings, picker and welcome (Mac-only) */
 "Record" = "Записати";
@@ -522,10 +522,10 @@
 "Images Too" = "Зображення теж";
 "Copy a saved image with one tap and paste it anywhere." = "Скопіюй збережене зображення одним натисканням і встав куди завгодно";
 "Add the Keyboard" = "Додай клавіатуру";
-"Turn on Cutling in Settings, then come back." = "Увімкни Катлінг у Налаштуваннях і поверніся до застосунку";
+"Turn on Cutling in Settings, then come back." = "Увімкни Катлінг у Параметрах і поверніся до застосунку";
 "About Full Access" = "Про повний доступ";
-"Open Settings" = "Відкрити Налаштування";
-"Video of the Settings steps: tap Keyboards, turn on Cutling, then turn on Allow Full Access and tap Allow." = "Відео кроків у Налаштуваннях: натисни «Клавіатури», увімкни «Катлінг», увімкни «Дозволити повний доступ» і натисни «Дозволити»";
+"Open Settings" = "Відкрити Параметри";
+"Video of the Settings steps: tap Keyboards, turn on Cutling, then turn on Allow Full Access and tap Allow." = "Відео кроків у Параметрах: натисни «Клавіатури», увімкни «Катлінг», увімкни «Дозволити повний доступ» і натисни «Дозволити»";
 "Play the Settings steps" = "Відтворити кроки";
 "Cutling types your text without it." = "Катлінг вводить текст і без нього";
 "Images and Clipboard" = "Зображення й буфер обміну";
@@ -728,7 +728,7 @@
 /* Mac picker (ASG271): the More button, the armed Clear History, Settings in the More menu. */
 "More" = "Більше";
 "Clear History?" = "Очистити історію?";
-"Settings…" = "Налаштування…";
+"Settings…" = "Параметри…";
 "Clipboard" = "Буфер обміну";
 "Waiting for you to allow Cutling in Login Items." = "Очікування вашого дозволу для Катлінга в об’єктах входу.";
 "Login Items…" = "Об’єкти входу…";
@@ -771,7 +771,7 @@
 "Reading %@…" = "Читаю %@…";
 "Copied text" = "Скопійований текст";
 "Filling from other windows is off" = "Заповнення з інших вікон вимкнено";
-"Open System Settings" = "Відкрити Системні налаштування";
+"Open System Settings" = "Відкрити Системні параметри";
 "Needs permission to read windows" = "Потрібен дозвіл на читання вікон";
 "Needs permission to see the window" = "Потрібен дозвіл на перегляд вікна";
 "On after Cutling reopens" = "Увімкнеться після повторного відкриття Катлінга";
@@ -781,23 +781,23 @@
 "Order Number" = "Номер замовлення";
 "Amount" = "Сума";
 "Fill this reply from your other window?" = "Заповнити цю відповідь з іншого вікна?";
-"When you open a reply with blanks to fill, Cutling reads the words in the window you were typing in, **on this Mac**, and puts in the names, dates and numbers it finds. Nothing it reads is saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "Коли ви відкриєте відповідь із полями для заповнення, Катлінг прочитає слова у вікні, де ви друкували, **на цьому Mac**, і підставить знайдені імена, дати й номери. Нічого з прочитаного не зберігається й не надсилається. Вимкнути це можна будь-коли: Налаштування Катлінга › Заповнення з інших вікон.";
+"When you open a reply with blanks to fill, Cutling reads the words in the window you were typing in, **on this Mac**, and puts in the names, dates and numbers it finds. Nothing it reads is saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "Коли ви відкриєте відповідь із полями для заповнення, Катлінг прочитає слова у вікні, де ви друкували, **на цьому Mac**, і підставить знайдені імена, дати й номери. Нічого з прочитаного не зберігається й не надсилається. Вимкнути це можна будь-коли: Параметри Катлінга › Заповнення з інших вікон.";
 "Fields marked as passwords are never read." = "Поля, позначені як паролі, ніколи не читаються.";
 "Turn On" = "Увімкнути";
 "Next, macOS will ask you" = "Далі macOS запитає вас";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS скаже, що Катлінг хоче «керувати цим комп’ютером». Так macOS називає будь-яку програму, що читає інші вікна. Катлінг використовує це лише щоб прочитати вікно, де ви друкували, і щоб вставити текст. Увімкніть Катлінг тут: Конфіденційність і безпека › Універсальний доступ.";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS скаже, що Катлінг хоче «керувати цим комп’ютером». Так macOS називає будь-яку програму, що читає інші вікна. Катлінг використовує це лише щоб прочитати вікно, де ви друкували, і щоб вставити текст. Увімкніть Катлінг тут: Приватність і безпека › Керування пристроями й доступ до даних.";
 "Fill from Other Windows" = "Заповнення з інших вікон";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "Читає вікно, де ви друкували, коли ви відкриваєте відповідь із полями для заповнення. Читається на цьому Mac, нічого не зберігається й не надсилається.";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "Універсальний доступ дає Катлінгу змогу вставляти текст у програму, якою ви користувалися, а коли ввімкнено Заповнення з інших вікон, ще й читати її вікно.";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "«Керування пристроями й доступ до даних» дає Катлінгу змогу вставляти текст у програму, якою ви користувалися, а коли ввімкнено Заповнення з інших вікон, ще й читати її вікно.";
 "Read %@ from a screenshot?" = "Прочитати %@ зі знімка екрана?";
-"%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ не дає іншим програмам читати свій текст, тож Катлінг може натомість зробити один знімок його вікна, прочитаний **на цьому Mac**, і перелічити знайдене. Знімок не зберігається й не надсилається. Вимкнути це можна будь-коли: Налаштування Катлінга › Заповнення з інших вікон.";
+"%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ не дає іншим програмам читати свій текст, тож Катлінг може натомість зробити один знімок його вікна, прочитаний **на цьому Mac**, і перелічити знайдене. Знімок не зберігається й не надсилається. Вимкнути це можна будь-коли: Параметри Катлінга › Заповнення з інших вікон.";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "Катлінг не бачить полів паролів на знімку екрана. Менеджери паролів та інші програми зі списку «Ніколи не читати» ніколи не знімаються.";
-"When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window." = "Коли ви відкриєте відповідь із полями для заповнення, Катлінг зробить один знімок вікна, де ви друкували, прочитає слова на ньому **на цьому Mac** і перелічить знайдені імена, дати й номери. Знімок не зберігається й не надсилається. Вимкнути це можна будь-коли: Налаштування Катлінга › Заповнення зі знімка вікна.";
-"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOS попереджає про весь екран. Катлінг робить один знімок вікна, де ви друкували, і не записує звук. Увімкніть Катлінг тут: Конфіденційність і безпека › Запис екрана та системного звуку. macOS попросить відкрити Катлінг знову й може питати щомісяця. Перше читання триває близько 2 хвилин, поки готується зчитувач тексту Apple на пристрої.";
+"When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window." = "Коли ви відкриєте відповідь із полями для заповнення, Катлінг зробить один знімок вікна, де ви друкували, прочитає слова на ньому **на цьому Mac** і перелічить знайдені імена, дати й номери. Знімок не зберігається й не надсилається. Вимкнути це можна будь-коли: Параметри Катлінга › Заповнення зі знімка вікна.";
+"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOS попереджає про весь екран. Катлінг робить один знімок вікна, де ви друкували, і не записує звук. Увімкніть Катлінг тут: Приватність і безпека › Записування системного звуку й екрана. macOS попросить відкрити Катлінг знову й може питати щомісяця. Перше читання триває близько 2 хвилин, поки готується зчитувач тексту Apple на пристрої.";
 "Use a Screenshot When an App Shares No Text" = "Використовувати знімок, коли програма не ділиться текстом";
-"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "Коли ви відкриваєте відповідь із полями для заповнення, робить один знімок цього вікна й читає його на цьому Mac. Знімок не зберігається. Потрібно: Запис екрана та системного звуку.";
+"Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "Коли ви відкриваєте відповідь із полями для заповнення, робить один знімок цього вікна й читає його на цьому Mac. Знімок не зберігається. Потрібно: Записування системного звуку й екрана.";
 "Fill from a Screenshot of the Window" = "Заповнення зі знімка вікна";
-"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "Коли ви відкриваєте відповідь із полями для заповнення, робить один знімок вікна, де ви друкували, і читає його на цьому Mac. Знімок не зберігається й не надсилається. Потрібно: Запис екрана та системного звуку.";
+"Takes one screenshot of the window you were typing in when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved or sent. Needs Screen & System Audio Recording." = "Коли ви відкриваєте відповідь із полями для заповнення, робить один знімок вікна, де ви друкували, і читає його на цьому Mac. Знімок не зберігається й не надсилається. Потрібно: Записування системного звуку й екрана.";
 "Never Read" = "Ніколи не читати";
 "Add App…" = "Додати програму…";
 "Remove %@" = "Видалити %@";
@@ -817,7 +817,7 @@
 "Never Read…" = "Ніколи не читати…";
 "Fill from Other Windows…" = "Заповнення з інших вікон…";
 "Fill from a Screenshot of the Window…" = "Заповнення зі знімка вікна…";
-"Cutling Settings…" = "Налаштування Катлінга…";
+"Cutling Settings…" = "Параметри Катлінга…";
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "Fill" = "Заповнити";
@@ -830,7 +830,7 @@
 "Fill from the Screen" = "Заповнити з екрана";
 "One press reads the chat you’re in." = "Одне натискання читає відкритий чат.";
 "Add the shortcut." = "Додай швидку команду.";
-"In Settings, choose it for the Action button or Back Tap." = "У Налаштуваннях признач її кнопці дії або торканню ззаду.";
+"In Settings, choose it for the Action button or Back Tap." = "У Параметрах признач її кнопці дії або тильному дотику.";
 "In a chat, press. Then tap a cutling in the keyboard." = "У чаті натисни кнопку. Потім торкнися катлінга на клавіатурі.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Знімок екрана читається на цьому iPhone і не зберігається. Знайдене лишається на клавіатурі 10 хвилин.";
 "Add Shortcut" = "Додати швидку команду";

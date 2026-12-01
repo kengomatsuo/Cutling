@@ -3,7 +3,7 @@
 "Select Items" = "ଆଇଟମ୍ ଚୟନ କରନ୍ତୁ";
 "%lld Selected" = "%lld ଚୟନିତ";
 "Reorder" = "ପୁନଃକ୍ରମ କରନ୍ତୁ";
-"Settings" = "ସେଟିଂସ";
+"Settings" = "ସେଟିଂସ୍";
 "Keyboard Setup" = "କୀବୋର୍ଡ ସେଟଅପ୍";
 "New" = "ନୂଆ";
 "Choose Icon" = "ଆଇକନ୍ ଚୟନ କରନ୍ତୁ";
@@ -67,7 +67,7 @@
 "Change Icon" = "ଆଇକନ୍ ବଦଳାନ୍ତୁ";
 "Paste from Clipboard" = "କ୍ଲିପବୋର୍ଡରୁ ପେଷ୍ଟ କରନ୍ତୁ";
 "Delete Cutling" = "କଟ୍‌ଲିଂ ବିଲୋପ କରନ୍ତୁ";
-"Open Settings to Enable" = "ସକ୍ରିୟ କରିବାକୁ ସେଟିଂସ ଖୋଲନ୍ତୁ";
+"Open Settings to Enable" = "ସକ୍ରିୟ କରିବାକୁ ସେଟିଂସ୍ ଖୋଲନ୍ତୁ";
 "Photos Library" = "ଫଟୋ ଲାଇବ୍ରେରୀ";
 "Choose File" = "ଫାଇଲ ଚୟନ କରନ୍ତୁ";
 "Choose from Photos" = "ଫଟୋରୁ ଚୟନ କରନ୍ତୁ";
@@ -155,7 +155,7 @@
 
 /* MARK: - Keyboard Setup */
 "Setup Progress" = "ସେଟଅପ୍ ପ୍ରଗତି";
-"Open Cutling Settings" = "କଟ୍‌ଲିଂ ସେଟିଂସ ଖୋଲନ୍ତୁ";
+"Open Cutling Settings" = "କଟ୍‌ଲିଂ ସେଟିଂସ୍ ଖୋଲନ୍ତୁ";
 "Tap here, then switch to Cutling" = "ଏଠାରେ ଟ୍ୟାପ୍ କରନ୍ତୁ, ତାପରେ କଟ୍‌ଲିଂ କୁ ସ୍ୱିଚ୍ କରନ୍ତୁ";
 "How to Use Your Keyboard" = "ଆପଣଙ୍କ କୀବୋର୍ଡ କିପରି ବ୍ୟବହାର କରିବେ";
 "Storage Limits" = "ଷ୍ଟୋରେଜ ସୀମା";
@@ -163,7 +163,7 @@
 "Set Up Your Keyboard" = "ଆପଣଙ୍କ କୀବୋର୍ଡ ସେଟ୍ କରନ୍ତୁ";
 "Your Cutling keyboard is ready! While typing anywhere, tap the 🌐 globe icon on your keyboard to switch to Cutling." = "ଆପଣଙ୍କ କଟ୍‌ଲିଂ କୀବୋର୍ଡ ପ୍ରସ୍ତୁତ! ଯେକୌଣସି ସ୍ଥାନରେ ଟାଇପ୍ କରୁଥିବାବେଳେ, କଟ୍‌ଲିଂ କୁ ସ୍ୱିଚ୍ କରିବାକୁ ଆପଣଙ୍କ କୀବୋର୍ଡରେ 🌐 ଗ୍ଲୋବ ଆଇକନ ଟ୍ୟାପ୍ କରନ୍ତୁ।";
 "Follow the two simple steps below to start using your custom keyboard. This page will automatically update as you complete each step." = "ଆପଣଙ୍କ କଷ୍ଟମ କୀବୋର୍ଡ ବ୍ୟବହାର ଆରମ୍ଭ କରିବାକୁ ନିମ୍ନରେ ଥିବା ଦୁଇଟି ସରଳ ପଦକ୍ଷେପ ଅନୁସରଣ କରନ୍ତୁ। ପ୍ରତ୍ୟେକ ପଦକ୍ଷେପ ସମ୍ପୂର୍ଣ୍ଣ କଲାବେଳେ ଏହି ପୃଷ୍ଠା ସ୍ୱୟଂଚାଳିତ ଭାବେ ଅପଡେଟ ହେବ।";
-"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**ପଦକ୍ଷେପ 1:** ନିମ୍ନରେ 'କଟ୍‌ଲିଂ ସେଟିଂସ ଖୋଲନ୍ତୁ' ଟ୍ୟାପ୍ କରନ୍ତୁ, **କୀବୋର୍ଡ** କୁ ଯାଆନ୍ତୁ ଏବଂ ତାଲିକାରୁ **କଟ୍‌ଲିଂ** ଚୟନ କରନ୍ତୁ।";
+"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**ପଦକ୍ଷେପ 1:** ନିମ୍ନରେ 'କଟ୍‌ଲିଂ ସେଟିଂସ୍ ଖୋଲନ୍ତୁ' ଟ୍ୟାପ୍ କରନ୍ତୁ, **କୀ’ବୋର୍ଡ୍** କୁ ଯାଆନ୍ତୁ ଏବଂ ତାଲିକାରୁ **କଟ୍‌ଲିଂ** ଚୟନ କରନ୍ତୁ।";
 "**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**ପଦକ୍ଷେପ 2:** **ସମ୍ପୂର୍ଣ୍ଣ ପ୍ରବେଶ ଅନୁମତି** ଚାଲୁ ଅଛି ବୋଲି ନିଶ୍ଚିତ କରନ୍ତୁ। ଏହା କୀବୋର୍ଡକୁ ଆପଣଙ୍କ କ୍ଲିପବୋର୍ଡରେ ଛବି କପି କରିବାକୁ ଅନୁମତି ଦେଇଥାଏ। ଆପଣଙ୍କ ଡାଟା ବ୍ୟକ୍ତିଗତ ରହେ ଏବଂ କେବେ ବି ପଠାଯାଏ ନାହିଁ।";
 "**Step 3:** Tap on the text input and choose \"Cutling\" using the 🌐 globe icon on your keyboard to update the \"Full Access\" status." = "**ପଦକ୍ଷେପ 3:** ଟେକ୍ସଟ ଇନପୁଟରେ ଟ୍ୟାପ୍ କରନ୍ତୁ ଏବଂ \"ସମ୍ପୂର୍ଣ୍ଣ ପ୍ରବେଶ\" ସ୍ଥିତି ଅପଡେଟ କରିବାକୁ ଆପଣଙ୍କ କୀବୋର୍ଡରେ 🌐 ଗ୍ଲୋବ ଆଇକନ ବ୍ୟବହାର କରି \"କଟ୍‌ଲିଂ\" ଚୟନ କରନ୍ତୁ।";
 "**Step 4:** You're good to go! The usage guide is provided below." = "**ପଦକ୍ଷେପ 4:** ଆପଣ ପ୍ରସ୍ତୁତ! ବ୍ୟବହାର ଗାଇଡ୍ ନିମ୍ନରେ ଦିଆଯାଇଛି।";
@@ -204,11 +204,11 @@
 "Ask Siri to add, copy, or search your cutlings hands-free." = "ହାତ ବ୍ୟବହାର ନକରି ଆପଣଙ୍କ କଟ୍‌ଲିଂ ଯୋଗ କରିବା, କପି କରିବା କିମ୍ବା ଖୋଜିବାକୁ Siri କୁ କୁହନ୍ତୁ।";
 
 /* MARK: - Setup Guide Instructions */
-"Open Cutling in your device's **Settings** app." = "ଆପଣଙ୍କ ଉପକରଣର **ସେଟିଂସ** ଆପରେ Cutling ଖୋଲନ୍ତୁ।";
-"Tap **Keyboards** and enable **Cutling**." = "**କୀବୋର୍ଡ**ରେ ଟ୍ୟାପ୍ କରନ୍ତୁ ଏବଂ **Cutling** ସକ୍ରିୟ କରନ୍ତୁ।";
-"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "କୀବୋର୍ଡ ଆପଣଙ୍କ କ୍ଲିପବୋର୍ଡକୁ ଛବି କପି କରିପାରେ ସେଥିପାଇଁ **ସମ୍ପୂର୍ଣ୍ଣ ପ୍ରବେଶ ଅନୁମତି ଦିଅନ୍ତୁ** ଚାଲୁ କରନ୍ତୁ।";
+"Open Cutling in your device's **Settings** app." = "ଆପଣଙ୍କ ଉପକରଣର **ସେଟିଂସ୍** ଆପରେ Cutling ଖୋଲନ୍ତୁ।";
+"Tap **Keyboards** and enable **Cutling**." = "**କୀ’ବୋର୍ଡ୍**ରେ ଟ୍ୟାପ୍ କରନ୍ତୁ ଏବଂ **Cutling** ସକ୍ରିୟ କରନ୍ତୁ।";
+"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "କୀବୋର୍ଡ ଆପଣଙ୍କ କ୍ଲିପବୋର୍ଡକୁ ଛବି କପି କରିପାରେ ସେଥିପାଇଁ **ସମ୍ପୂର୍ଣ୍ଣ ଆକ୍ସେସ୍ ପାଇଁ ଅନୁମତି ଦିଅନ୍ତୁ** ଚାଲୁ କରନ୍ତୁ।";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "ତଳର ଟେକ୍ସଟ ଫିଲ୍ଡରେ ଟ୍ୟାପ୍ କରନ୍ତୁ, ତାପରେ **Cutling**କୁ ସ୍ୱିଚ୍ କରିବାକୁ 🌐 ଗ୍ଲୋବ୍ କୀ ବ୍ୟବହାର କରନ୍ତୁ। ଏହା ସବୁକିଛି ସଠିକ ଭାବେ ସେଟ୍ ହୋଇଛି ବୋଲି ନିଶ୍ଚିତ କରେ।";
-"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "iCloud ସିଙ୍କ ଏକ **ପରୀକ୍ଷାମୂଳକ ବୈଶିଷ୍ଟ୍ୟ**। ଏହା ସମସ୍ତ ପରିସ୍ଥିତିରେ ସଠିକ ଭାବେ କାମ ନକରିପାରେ, ଯାହା ତଥ୍ୟ କ୍ଷତିକୁ ଆଣିପାରେ। ଆପଣ ଏହାକୁ ପରେ ଯେକୌଣସି ସମୟରେ ସେଟିଂସରେ ବଦଳାଇପାରିବେ।";
+"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "iCloud ସିଙ୍କ ଏକ **ପରୀକ୍ଷାମୂଳକ ବୈଶିଷ୍ଟ୍ୟ**। ଏହା ସମସ୍ତ ପରିସ୍ଥିତିରେ ସଠିକ ଭାବେ କାମ ନକରିପାରେ, ଯାହା ତଥ୍ୟ କ୍ଷତିକୁ ଆଣିପାରେ। ଆପଣ ଏହାକୁ ପରେ ଯେକୌଣସି ସମୟରେ ସେଟିଂସ୍‌ରେ ବଦଳାଇପାରିବେ।";
 
 /* MARK: - Recently Deleted */
 "Recently Deleted" = "ସମ୍ପ୍ରତି ବିଲୋପିତ";
@@ -351,7 +351,7 @@
 "You're all set" = "ସବୁ ପ୍ରସ୍ତୁତ";
 "Launch at login" = "ଲଗଇନ୍‌ ସମୟରେ ଚାଲୁ କରନ୍ତୁ";
 "Open Cutling automatically when you sign in." = "ଆପଣ ସାଇନ୍ ଇନ୍ କଲେ କଟ୍‌ଲିଂ ଆପଣାଆପ ଖୋଲିବ.";
-"Accessibility access" = "ଆକ୍ସେସିବିଲିଟି ଆକ୍ସେସ୍";
+"Accessibility access" = "Device Control and Data Access";
 "Granted. Cutling can paste directly into other apps." = "ମଞ୍ଜୁରୀ. କଟ୍‌ଲିଂ ସିଧାସଳଖ ଅନ୍ୟ ଆପ‌ରେ ପେଷ୍ଟ କରିପାରିବ.";
 "Lets Cutling paste a cutling straight into the app you were using." = "ଆପଣ ବ୍ୟବହାର କରୁଥିବା ଆପ‌ରେ ସିଧାସଳଖ ଗୋଟିଏ କଟ୍‌ଲିଂ ପେଷ୍ଟ କରିବାକୁ କଟ୍‌ଲିଂକୁ ଅନୁମତି ଦିଏ.";
 "Grant" = "ମଞ୍ଜୁରୀ ଦିଅନ୍ତୁ";
@@ -374,20 +374,20 @@
 "History" = "ଇତିହାସ";
 "No saved cutlings yet" = "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ସଞ୍ଚୟ ହୋଇଥିବା କଟ୍‌ଲିଂ ନାହିଁ";
 "Copy something to see it here" = "ଏଠାରେ ଦେଖିବାକୁ କିଛି କପି କରନ୍ତୁ";
-"Clipboard history is off. Enable it in Settings." = "କ୍ଲିପବୋର୍ଡ ଇତିହାସ ବନ୍ଦ ଅଛି। ସେଟିଂସରେ ଚାଲୁ କରନ୍ତୁ।";
+"Clipboard history is off. Enable it in Settings." = "କ୍ଲିପବୋର୍ଡ ଇତିହାସ ବନ୍ଦ ଅଛି। ସେଟିଂସ୍‌ରେ ଚାଲୁ କରନ୍ତୁ।";
 "Spotlight" = "Spotlight";
 "Include in Spotlight Search" = "Spotlight ସନ୍ଧାନରେ ଅନ୍ତର୍ଭୁକ୍ତ କରନ୍ତୁ";
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "ଆପଣଙ୍କର କଟ୍‌ଲିଂଗୁଡ଼ିକୁ Spotlight ରୁ ସନ୍ଧାନଯୋଗ୍ୟ କରନ୍ତୁ। ସମ୍ବେଦନଶୀଳ ବିଷୟବସ୍ତୁ (କ୍ରେଡିଟ କାର୍ଡ, API ଚାବି, JWT ଟୋକନ, ସିଡ ବାକ୍ୟ, ବ୍ୟକ୍ତିଗତ ଚାବି) କେବେ ସୂଚୀଭୁକ୍ତ ହୁଏ ନାହିଁ।";
 "Copy Cutling" = "କଟ୍‌ଲିଂ କପି କରନ୍ତୁ";
 "Copy a cutling's contents to the clipboard." = "ଏକ କଟ୍‌ଲିଂର ବିଷୟବସ୍ତୁକୁ କ୍ଲିପବୋର୍ଡରେ କପି କରେ।";
-"Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "ଏହି ବାକ୍ୟଗୁଡ଼ିକୁ Siri ସହିତ ବ୍ୟବହାର କରନ୍ତୁ କିମ୍ବା Shortcuts ଆପରେ ସମସ୍ତ Cutling ସର୍ଟକଟ ଖୋଜନ୍ତୁ।";
+"Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "ଏହି ବାକ୍ୟଗୁଡ଼ିକୁ Siri ସହିତ ବ୍ୟବହାର କରନ୍ତୁ କିମ୍ବା ଶର୍ଟ୍‌କଟ୍ ଆପରେ ସମସ୍ତ Cutling ସର୍ଟକଟ ଖୋଜନ୍ତୁ।";
 "Copied \"%@\"" = "“%@” କପି ହୋଇଛି";
 
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "ଅନ୍ୟ ଆପ୍ସରେ ସିଧାସଳଖ ପେଷ୍ଟ କରନ୍ତୁ";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "ଅନ୍ ଥିବାବେଳେ, ହଟ୍‍କୀ ଦ୍ୱାରା ଖୋଲାଯାଇଥିବା ପିକର୍‌ରୁ କଟ୍‌ଲିଙ୍ଗ୍ ବାଛିଲେ ସାମ୍ନାରେ ଥିବା ଆପ୍‍କୁ ଗୋଟିଏ ⌘V କୀଷ୍ଟ୍ରୋକ୍ ପଠାଯାଏ, ଯାହାଦ୍ୱାରା କଟ୍‌ଲିଙ୍ଗ୍ କର୍ସର୍‍ରେ ପେଷ୍ଟ ହୁଏ. ଡିଫଲ୍ଟ ଭାବେ ଅଫ୍. ଅଫ୍ ଥିବାବେଳେ, କଟ୍‌ଲିଙ୍ଗ୍ କ୍ଲିପ୍‌ବୋର୍ଡ୍‌କୁ କପି କରେ ଏବଂ ଆପଣ ⌘V ସହିତ ମ୍ୟାନୁଆଲି ପେଷ୍ଟ କରନ୍ତି.";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "ଆପଣ ଗୋଟିଏ କଟ୍‌ଲିଙ୍ଗ୍ ବାଛିବା ପରେ କେବଳ ପୂର୍ବରେ ଫୋକସ୍ ଥିବା ଆପ୍‌କୁ ⌘V କୀଷ୍ଟ୍ରୋକ୍ ପଠାଇବା ପାଇଁ କଟ୍‌ଲିଙ୍ଗ୍ ଆକ୍ସେସିବିଲିଟି ଆକ୍ସେସ୍ ବ୍ୟବହାର କରେ. ଏହା ଅନ୍ୟ ଆପ୍ସର UI ପଢ଼େ ନାହିଁ କିମ୍ବା ଆପଣଙ୍କ କମ୍ପ୍ୟୁଟର ନିୟନ୍ତ୍ରଣ କରେ ନାହିଁ.";
-"Direct paste needs Accessibility access." = "ସିଧାସଳଖ ପେଷ୍ଟ ପାଇଁ ଆକ୍ସେସିବିଲିଟି ଆକ୍ସେସ୍ ଆବଶ୍ୟକ.";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "ଆପଣ ଗୋଟିଏ କଟ୍‌ଲିଙ୍ଗ୍ ବାଛିବା ପରେ କେବଳ ପୂର୍ବରେ ଫୋକସ୍ ଥିବା ଆପ୍‌କୁ ⌘V କୀଷ୍ଟ୍ରୋକ୍ ପଠାଇବା ପାଇଁ କଟ୍‌ଲିଙ୍ଗ୍ “Device Control and Data Access” ବ୍ୟବହାର କରେ. ଏହା ଅନ୍ୟ ଆପ୍ସର UI ପଢ଼େ ନାହିଁ କିମ୍ବା ଆପଣଙ୍କ କମ୍ପ୍ୟୁଟର ନିୟନ୍ତ୍ରଣ କରେ ନାହିଁ.";
+"Direct paste needs Accessibility access." = "ସିଧାସଳଖ ପେଷ୍ଟ ପାଇଁ “Device Control and Data Access” ଆବଶ୍ୟକ.";
 
 /* MARK: - Interactive Tutorial (iOS walkthrough) */
 "How to Use Cutling" = "କଟ୍‌ଲିଂ କିପରି ବ୍ୟବହାର କରିବେ";
@@ -419,7 +419,7 @@
 "Leave Tutorial?" = "ଟ୍ୟୁଟୋରିଆଲ୍ ଛାଡ଼ିବେ?";
 "Leave" = "ଛାଡ଼ନ୍ତୁ";
 "Continue Tutorial" = "ଟ୍ୟୁଟୋରିଆଲ୍ ଜାରି ରଖନ୍ତୁ";
-"You can restart it anytime from How to Use Cutling in the keyboard settings." = "କୀବୋର୍ଡ ସେଟିଂସରେ ଥିବା କଟ୍‌ଲିଂ କିପରି ବ୍ୟବହାର କରିବେ ରୁ ଆପଣ ଏହାକୁ ଯେକୌଣସି ସମୟରେ ପୁନଃ ଆରମ୍ଭ କରିପାରିବେ।";
+"You can restart it anytime from How to Use Cutling in the keyboard settings." = "କୀବୋର୍ଡ ସେଟିଂସ୍‌ରେ ଥିବା କଟ୍‌ଲିଂ କିପରି ବ୍ୟବହାର କରିବେ ରୁ ଆପଣ ଏହାକୁ ଯେକୌଣସି ସମୟରେ ପୁନଃ ଆରମ୍ଭ କରିପାରିବେ।";
 
 /* MARK: - Updates (macOS, direct-download build) */
 "Updates" = "ଅପଡେଟଗୁଡ଼ିକ";
@@ -427,7 +427,7 @@
 "Check for updates automatically" = "ସ୍ୱୟଂଚାଳିତ ଭାବେ ଅପଡେଟ ପାଇଁ ଯାଞ୍ଚ କରନ୍ତୁ";
 "Automatic updates" = "ସ୍ୱୟଂଚାଳିତ ଅପଡେଟ";
 "Let Cutling check for and install new versions on its own." = "କଟ୍‌ଲିଂକୁ ନିଜେ ନୂଆ ସଂସ୍କରଣ ଯାଞ୍ଚ ଓ ସ୍ଥାପନ କରିବାକୁ ଦିଅନ୍ତୁ।";
-"A few quick settings so Cutling can work the way you'd expect. You can change any of these later in Settings." = "କଟ୍‌ଲିଂ ଆପଣ ଆଶା କରୁଥିବା ଭାବେ କାମ କରିବା ପାଇଁ କିଛି ଦ୍ରୁତ ସେଟିଂସ। ଆପଣ ପରେ ସେଟିଂସରେ ଏଥିମଧ୍ୟରୁ ଯେକୌଣସିକୁ ବଦଳାଇପାରିବେ।";
+"A few quick settings so Cutling can work the way you'd expect. You can change any of these later in Settings." = "କଟ୍‌ଲିଂ ଆପଣ ଆଶା କରୁଥିବା ଭାବେ କାମ କରିବା ପାଇଁ କିଛି ଦ୍ରୁତ ସେଟିଂସ୍। ଆପଣ ପରେ ସେଟିଂସ୍‌ରେ ଏଥିମଧ୍ୟରୁ ଯେକୌଣସିକୁ ବଦଳାଇପାରିବେ।";
 
 /* macOS Settings, picker and welcome (Mac-only) */
 "Record" = "ରେକର୍ଡ କରନ୍ତୁ";
@@ -522,11 +522,11 @@
 "Images Too" = "ଛବି ମଧ୍ୟ ଚାଲେ";
 "Copy a saved image with one tap and paste it anywhere." = "ସେଭ୍ ଛବି ଏକ ଟ୍ୟାପ୍‌ରେ କପି କରନ୍ତୁ ଓ ଯେକୌଣସି ସ୍ଥାନରେ ପେଷ୍ଟ କରନ୍ତୁ";
 "Add the Keyboard" = "କୀବୋର୍ଡ ଯୋଡ଼ନ୍ତୁ";
-"Turn on Cutling in Settings, then come back." = "ସେଟିଂସରେ କଟ୍‌ଲିଂ ଚାଲୁ କରନ୍ତୁ, ତାପରେ ଏହି ଆପକୁ ଫେରନ୍ତୁ";
+"Turn on Cutling in Settings, then come back." = "ସେଟିଂସ୍‌ରେ କଟ୍‌ଲିଂ ଚାଲୁ କରନ୍ତୁ, ତାପରେ ଏହି ଆପକୁ ଫେରନ୍ତୁ";
 "About Full Access" = "ସମ୍ପୂର୍ଣ୍ଣ ପ୍ରବେଶ ବିଷୟରେ";
-"Open Settings" = "ସେଟିଂସ ଖୋଲନ୍ତୁ";
-"Video of the Settings steps: tap Keyboards, turn on Cutling, then turn on Allow Full Access and tap Allow." = "ସେଟିଂସ ପଦକ୍ଷେପର ଭିଡିଓ: କୀବୋର୍ଡ ଟ୍ୟାପ୍ କରନ୍ତୁ, କଟ୍‌ଲିଂ ଚାଲୁ କରନ୍ତୁ, ସମ୍ପୂର୍ଣ୍ଣ ପ୍ରବେଶ ଅନୁମତି ଚାଲୁ କରନ୍ତୁ ଏବଂ ଅନୁମତି ଦିଅନ୍ତୁ ଟ୍ୟାପ୍ କରନ୍ତୁ";
-"Play the Settings steps" = "ସେଟିଂସ ପଦକ୍ଷେପ ଚଲାନ୍ତୁ";
+"Open Settings" = "ସେଟିଂସ୍ ଖୋଲନ୍ତୁ";
+"Video of the Settings steps: tap Keyboards, turn on Cutling, then turn on Allow Full Access and tap Allow." = "ସେଟିଂସ୍ ପଦକ୍ଷେପର ଭିଡିଓ: କୀବୋର୍ଡ ଟ୍ୟାପ୍ କରନ୍ତୁ, କଟ୍‌ଲିଂ ଚାଲୁ କରନ୍ତୁ, ସମ୍ପୂର୍ଣ୍ଣ ପ୍ରବେଶ ଅନୁମତି ଚାଲୁ କରନ୍ତୁ ଏବଂ ଅନୁମତି ଦିଅନ୍ତୁ ଟ୍ୟାପ୍ କରନ୍ତୁ";
+"Play the Settings steps" = "ସେଟିଂସ୍ ପଦକ୍ଷେପ ଚଲାନ୍ତୁ";
 "Cutling types your text without it." = "କଟ୍‌ଲିଂ ଏଥିବିନା ମଧ୍ୟ ଟେକ୍ସଟ ଟାଇପ୍ କରେ";
 "Images and Clipboard" = "ଛବି ଓ କ୍ଲିପବୋର୍ଡ";
 "Full Access lets the keyboard copy a saved image and add what you copied." = "ସମ୍ପୂର୍ଣ୍ଣ ପ୍ରବେଶ ଦେଲେ କୀବୋର୍ଡ ସେଭ୍ ଛବି କପି କରିପାରେ ଓ ଆପଣ କପି କରିଥିବା ଜିନିଷ ଯୋଡ଼ିପାରେ";
@@ -728,14 +728,14 @@
 /* Mac picker (ASG271): the More button, the armed Clear History, Settings in the More menu. */
 "More" = "ଅଧିକ";
 "Clear History?" = "ଇତିହାସ ସଫା କରନ୍ତୁ?";
-"Settings…" = "ସେଟିଂସ…";
+"Settings…" = "ସେଟିଂସ୍…";
 "Clipboard" = "କ୍ଲିପବୋର୍ଡ";
 "Waiting for you to allow Cutling in Login Items." = "ଲଗଇନ୍ ଆଇଟମରେ କଟ୍‌ଲିଂକୁ ଅନୁମତି ଦେବା ପାଇଁ ଅପେକ୍ଷା କରୁଛି।";
 "Login Items…" = "ଲଗଇନ୍ ଆଇଟମ…";
 "macOS may ask you to allow this." = "macOS ଆପଣଙ୍କ ଅନୁମତି ମାଗିପାରେ।";
 "Another app uses that shortcut. Cutling kept %@." = "ଅନ୍ୟ ଏକ ଆପ୍ ସେହି ଶର୍ଟକଟ୍ ବ୍ୟବହାର କରେ। କଟ୍‌ଲିଂ %@ ରଖିଛି।";
 "Opens Cutling beside the pointer, from any app." = "ଯେକୌଣସି ଆପ୍‌ରୁ ପଏଣ୍ଟର ପାଖରେ କଟ୍‌ଲିଂ ଖୋଲେ।";
-"If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision." = "କାମ ନକଲେ ସିଷ୍ଟମ୍ ସେଟିଂସ → କୀବୋର୍ଡ → କୀବୋର୍ଡ ଶର୍ଟକଟରେ ଦ୍ୱନ୍ଦ୍ୱ ଯାଞ୍ଚ କରନ୍ତୁ।";
+"If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision." = "କାମ ନକଲେ ସିଷ୍ଟମ୍ ସେଟିଂସ୍ → କୀବୋର୍ଡ → କୀବୋର୍ଡ ଶର୍ଟକଟରେ ଦ୍ୱନ୍ଦ୍ୱ ଯାଞ୍ଚ କରନ୍ତୁ।";
 "When off, Cutling keeps running and opens with %@." = "ବନ୍ଦ ଥିଲେ କଟ୍‌ଲିଂ ଚାଲୁ ରହେ ଏବଂ %@ ଦ୍ୱାରା ଖୋଲେ।";
 "Show Again" = "ପୁଣି ଦେଖାନ୍ତୁ";
 "Show the picker's tips once more." = "ପିକରର ଟିପ୍ସ ଆଉ ଥରେ ଦେଖାନ୍ତୁ।";
@@ -771,7 +771,7 @@
 "Reading %@…" = "%@ ପଢ଼ାଯାଉଛି…";
 "Copied text" = "କପି କରାଯାଇଥିବା ଟେକ୍ସଟ";
 "Filling from other windows is off" = "ଅନ୍ୟ ୱିଣ୍ଡୋରୁ ପୂରଣ ବନ୍ଦ ଅଛି";
-"Open System Settings" = "ସିଷ୍ଟମ୍ ସେଟିଂସ ଖୋଲନ୍ତୁ";
+"Open System Settings" = "ସିଷ୍ଟମ୍ ସେଟିଂସ୍ ଖୋଲନ୍ତୁ";
 "Needs permission to read windows" = "ୱିଣ୍ଡୋ ପଢ଼ିବାକୁ ଅନୁମତି ଦରକାର";
 "Needs permission to see the window" = "ୱିଣ୍ଡୋ ଦେଖିବାକୁ ଅନୁମତି ଦରକାର";
 "On after Cutling reopens" = "କଟ୍‌ଲିଂ ପୁଣି ଖୋଲିବା ପରେ ଚାଲୁ ହେବ";
@@ -781,18 +781,18 @@
 "Order Number" = "ଅର୍ଡର ନମ୍ବର";
 "Amount" = "ରାଶି";
 "Fill this reply from your other window?" = "ଏହି ଉତ୍ତର ଆପଣଙ୍କ ଅନ୍ୟ ୱିଣ୍ଡୋରୁ ପୂରଣ କରିବେ?";
-"When you open a reply with blanks to fill, Cutling reads the words in the window you were typing in, **on this Mac**, and puts in the names, dates and numbers it finds. Nothing it reads is saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "ପୂରଣ କରିବାକୁ ଖାଲି ସ୍ଥାନ ଥିବା ଉତ୍ତର ଖୋଲିଲେ, ଆପଣ ଟାଇପ୍ କରୁଥିବା ୱିଣ୍ଡୋର ଶବ୍ଦ କଟ୍‌ଲିଂ **ଏହି Mac ରେ ହିଁ** ପଢ଼ି, ମିଳୁଥିବା ନାମ, ତାରିଖ ଓ ସଂଖ୍ୟା ଭରିଦିଏ। ପଢ଼ିଥିବା କିଛି ସଞ୍ଚୟ କରାଯାଏ ନାହିଁ କି ପଠାଯାଏ ନାହିଁ। ଯେକୌଣସି ସମୟରେ କଟ୍‌ଲିଂ ସେଟିଂସରେ, ଅନ୍ୟ ୱିଣ୍ଡୋରୁ ପୂରଣ କରନ୍ତୁ ଅଧୀନରେ ବନ୍ଦ କରିପାରିବେ।";
+"When you open a reply with blanks to fill, Cutling reads the words in the window you were typing in, **on this Mac**, and puts in the names, dates and numbers it finds. Nothing it reads is saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "ପୂରଣ କରିବାକୁ ଖାଲି ସ୍ଥାନ ଥିବା ଉତ୍ତର ଖୋଲିଲେ, ଆପଣ ଟାଇପ୍ କରୁଥିବା ୱିଣ୍ଡୋର ଶବ୍ଦ କଟ୍‌ଲିଂ **ଏହି Mac ରେ ହିଁ** ପଢ଼ି, ମିଳୁଥିବା ନାମ, ତାରିଖ ଓ ସଂଖ୍ୟା ଭରିଦିଏ। ପଢ଼ିଥିବା କିଛି ସଞ୍ଚୟ କରାଯାଏ ନାହିଁ କି ପଠାଯାଏ ନାହିଁ। ଯେକୌଣସି ସମୟରେ କଟ୍‌ଲିଂ ସେଟିଂସ୍‌ରେ, ଅନ୍ୟ ୱିଣ୍ଡୋରୁ ପୂରଣ କରନ୍ତୁ ଅଧୀନରେ ବନ୍ଦ କରିପାରିବେ।";
 "Fields marked as passwords are never read." = "ପାସୱାର୍ଡ ବୋଲି ଚିହ୍ନିତ ଫିଲ୍ଡ କେବେ ପଢ଼ାଯାଏ ନାହିଁ।";
 "Turn On" = "ଚାଲୁ କରନ୍ତୁ";
 "Next, macOS will ask you" = "ତା’ପରେ, macOS ଆପଣଙ୍କୁ ପଚାରିବ";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "କଟ୍‌ଲିଂ “control this computer” କରିବାକୁ ଚାହୁଁଛି ବୋଲି macOS କହିବ। ଅନ୍ୟ ୱିଣ୍ଡୋ ପଢ଼ୁଥିବା ଯେକୌଣସି ଆପ୍ ପାଇଁ macOS ଏହି ଶବ୍ଦ ବ୍ୟବହାର କରେ। ଆପଣ ଟାଇପ୍ କରୁଥିବା ୱିଣ୍ଡୋ ପଢ଼ିବା ଓ ପେଷ୍ଟ କରିବା ପାଇଁ ହିଁ କଟ୍‌ଲିଂ ଏହାକୁ ବ୍ୟବହାର କରେ। Privacy & Security › Accessibility ରେ କଟ୍‌ଲିଂ ଚାଲୁ କରନ୍ତୁ।";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "କଟ୍‌ଲିଂ “control this computer” କରିବାକୁ ଚାହୁଁଛି ବୋଲି macOS କହିବ। ଅନ୍ୟ ୱିଣ୍ଡୋ ପଢ଼ୁଥିବା ଯେକୌଣସି ଆପ୍ ପାଇଁ macOS ଏହି ଶବ୍ଦ ବ୍ୟବହାର କରେ। ଆପଣ ଟାଇପ୍ କରୁଥିବା ୱିଣ୍ଡୋ ପଢ଼ିବା ଓ ପେଷ୍ଟ କରିବା ପାଇଁ ହିଁ କଟ୍‌ଲିଂ ଏହାକୁ ବ୍ୟବହାର କରେ। Privacy & Security › Device Control and Data Access ରେ କଟ୍‌ଲିଂ ଚାଲୁ କରନ୍ତୁ।";
 "Fill from Other Windows" = "ଅନ୍ୟ ୱିଣ୍ଡୋରୁ ପୂରଣ କରନ୍ତୁ";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "ପୂରଣ କରିବାକୁ ଖାଲି ସ୍ଥାନ ଥିବା ଉତ୍ତର ଖୋଲିଲେ, ଆପଣ ଟାଇପ୍ କରୁଥିବା ୱିଣ୍ଡୋ ପଢ଼େ। ଏହି Mac ରେ ହିଁ ପଢ଼େ, ସଞ୍ଚୟ କି ପଠାଏ ନାହିଁ।";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "ଆପଣ ବ୍ୟବହାର କରୁଥିବା ଆପ୍‌ରେ ପେଷ୍ଟ କରିବାକୁ କଟ୍‌ଲିଂକୁ ଆକ୍ସେସିବିଲିଟି ଦରକାର। ଅନ୍ୟ ୱିଣ୍ଡୋରୁ ପୂରଣ କରନ୍ତୁ ଚାଲୁ ଥିଲେ ସେହି ୱିଣ୍ଡୋ ପଢ଼ିବାକୁ ମଧ୍ୟ ଦରକାର।";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "ଆପଣ ବ୍ୟବହାର କରୁଥିବା ଆପ୍‌ରେ ପେଷ୍ଟ କରିବାକୁ କଟ୍‌ଲିଂକୁ “Device Control and Data Access” ଦରକାର। ଅନ୍ୟ ୱିଣ୍ଡୋରୁ ପୂରଣ କରନ୍ତୁ ଚାଲୁ ଥିଲେ ସେହି ୱିଣ୍ଡୋ ପଢ଼ିବାକୁ ମଧ୍ୟ ଦରକାର।";
 "Read %@ from a screenshot?" = "%@ କୁ ସ୍କ୍ରିନସଟରୁ ପଢ଼ିବେ?";
-"%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ ଅନ୍ୟ ଆପ୍‌କୁ ଏହାର ଶବ୍ଦ ପଢ଼ିବାକୁ ଦିଏ ନାହିଁ। ତେଣୁ କଟ୍‌ଲିଂ ଏହାର ୱିଣ୍ଡୋର ଗୋଟିଏ ସ୍କ୍ରିନସଟ ବ୍ୟବହାର କରି, **ଏହି Mac ରେ ହିଁ** ପଢ଼ି, ମିଳିଥିବା ସବୁ ତାଲିକାଭୁକ୍ତ କରିପାରେ। ସ୍କ୍ରିନସଟ ସଞ୍ଚୟ କରାଯାଏ ନାହିଁ କି ପଠାଯାଏ ନାହିଁ। ଯେକୌଣସି ସମୟରେ କଟ୍‌ଲିଂ ସେଟିଂସରେ, ୱିଣ୍ଡୋର ସ୍କ୍ରିନସଟରୁ ପୂରଣ କରନ୍ତୁ ଅଧୀନରେ ବନ୍ଦ କରିପାରିବେ।";
+"%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ ଅନ୍ୟ ଆପ୍‌କୁ ଏହାର ଶବ୍ଦ ପଢ଼ିବାକୁ ଦିଏ ନାହିଁ। ତେଣୁ କଟ୍‌ଲିଂ ଏହାର ୱିଣ୍ଡୋର ଗୋଟିଏ ସ୍କ୍ରିନସଟ ବ୍ୟବହାର କରି, **ଏହି Mac ରେ ହିଁ** ପଢ଼ି, ମିଳିଥିବା ସବୁ ତାଲିକାଭୁକ୍ତ କରିପାରେ। ସ୍କ୍ରିନସଟ ସଞ୍ଚୟ କରାଯାଏ ନାହିଁ କି ପଠାଯାଏ ନାହିଁ। ଯେକୌଣସି ସମୟରେ କଟ୍‌ଲିଂ ସେଟିଂସ୍‌ରେ, ୱିଣ୍ଡୋର ସ୍କ୍ରିନସଟରୁ ପୂରଣ କରନ୍ତୁ ଅଧୀନରେ ବନ୍ଦ କରିପାରିବେ।";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "ସ୍କ୍ରିନସଟରେ କଟ୍‌ଲିଂ ପାସୱାର୍ଡ ଫିଲ୍ଡ ଦେଖିପାରେ ନାହିଁ। ପାସୱାର୍ଡ ମ୍ୟାନେଜର ଓ ଆପଣଙ୍କ କେବେ ପଢ଼ନ୍ତୁ ନାହିଁ ତାଲିକାର ଆପ୍‌କୁ କେବେ କ୍ୟାପଚର କରାଯାଏ ନାହିଁ।";
-"When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window." = "ପୂରଣ କରିବାକୁ ଖାଲି ସ୍ଥାନ ଥିବା ଉତ୍ତର ଖୋଲିଲେ, ଆପଣ ଟାଇପ୍ କରୁଥିବା ୱିଣ୍ଡୋର ଗୋଟିଏ ସ୍କ୍ରିନସଟ ନେଇ, ତାହାର ଶବ୍ଦ **ଏହି Mac ରେ ହିଁ** ପଢ଼ି, ମିଳୁଥିବା ନାମ, ତାରିଖ ଓ ସଂଖ୍ୟା ତାଲିକାଭୁକ୍ତ କରେ। ସ୍କ୍ରିନସଟ ସଞ୍ଚୟ କରାଯାଏ ନାହିଁ କି ପଠାଯାଏ ନାହିଁ। ଯେକୌଣସି ସମୟରେ କଟ୍‌ଲିଂ ସେଟିଂସରେ, ୱିଣ୍ଡୋର ସ୍କ୍ରିନସଟରୁ ପୂରଣ କରନ୍ତୁ ଅଧୀନରେ ବନ୍ଦ କରିପାରିବେ।";
+"When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window." = "ପୂରଣ କରିବାକୁ ଖାଲି ସ୍ଥାନ ଥିବା ଉତ୍ତର ଖୋଲିଲେ, ଆପଣ ଟାଇପ୍ କରୁଥିବା ୱିଣ୍ଡୋର ଗୋଟିଏ ସ୍କ୍ରିନସଟ ନେଇ, ତାହାର ଶବ୍ଦ **ଏହି Mac ରେ ହିଁ** ପଢ଼ି, ମିଳୁଥିବା ନାମ, ତାରିଖ ଓ ସଂଖ୍ୟା ତାଲିକାଭୁକ୍ତ କରେ। ସ୍କ୍ରିନସଟ ସଞ୍ଚୟ କରାଯାଏ ନାହିଁ କି ପଠାଯାଏ ନାହିଁ। ଯେକୌଣସି ସମୟରେ କଟ୍‌ଲିଂ ସେଟିଂସ୍‌ରେ, ୱିଣ୍ଡୋର ସ୍କ୍ରିନସଟରୁ ପୂରଣ କରନ୍ତୁ ଅଧୀନରେ ବନ୍ଦ କରିପାରିବେ।";
 "macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOS ଆପଣଙ୍କ ପୂରା ସ୍କ୍ରିନ ବିଷୟରେ ଚେତାବନୀ ଦିଏ। କଟ୍‌ଲିଂ ଆପଣ ଟାଇପ୍ କରୁଥିବା ୱିଣ୍ଡୋର କେବଳ ଗୋଟିଏ ସ୍କ୍ରିନସଟ ନିଏ, ଶବ୍ଦ ରେକର୍ଡ କରେ ନାହିଁ। Privacy & Security › Screen & System Audio Recording ରେ କଟ୍‌ଲିଂ ଚାଲୁ କରନ୍ତୁ। କଟ୍‌ଲିଂ ପୁଣି ଖୋଲିବାକୁ macOS କହିବ, ପ୍ରତି ମାସ ପୁଣି ପଚାରିପାରେ। Apple ର ଡିଭାଇସ୍‌ରେ ଚାଲୁଥିବା ଟେକ୍ସଟ ରିଡର ପ୍ରସ୍ତୁତ ହେବା ପର୍ଯ୍ୟନ୍ତ ପ୍ରଥମ ପଢ଼ାରେ ପ୍ରାୟ 2 ମିନିଟ୍ ଲାଗେ।";
 "Use a Screenshot When an App Shares No Text" = "ଆପ୍ ଟେକ୍ସଟ ନଦେଲେ ସ୍କ୍ରିନସଟ ବ୍ୟବହାର କରନ୍ତୁ";
 "Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "ପୂରଣ କରିବାକୁ ଖାଲି ସ୍ଥାନ ଥିବା ଉତ୍ତର ଖୋଲିଲେ ସେହି ୱିଣ୍ଡୋର ଗୋଟିଏ ସ୍କ୍ରିନସଟ ନେଇ ଏହି Mac ରେ ପଢ଼େ। ସ୍କ୍ରିନସଟ ସଞ୍ଚୟ ହୁଏ ନାହିଁ। Screen & System Audio Recording ଦରକାର।";
@@ -817,7 +817,7 @@
 "Never Read…" = "କେବେ ପଢ଼ନ୍ତୁ ନାହିଁ…";
 "Fill from Other Windows…" = "ଅନ୍ୟ ୱିଣ୍ଡୋରୁ ପୂରଣ କରନ୍ତୁ…";
 "Fill from a Screenshot of the Window…" = "ୱିଣ୍ଡୋର ସ୍କ୍ରିନସଟରୁ ପୂରଣ କରନ୍ତୁ…";
-"Cutling Settings…" = "କଟ୍‌ଲିଂ ସେଟିଂସ…";
+"Cutling Settings…" = "କଟ୍‌ଲିଂ ସେଟିଂସ୍…";
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "Fill" = "ପୂରଣ";
@@ -830,7 +830,7 @@
 "Fill from the Screen" = "ସ୍କ୍ରିନରୁ ପୂରଣ କରନ୍ତୁ";
 "One press reads the chat you’re in." = "ଥରେ ଦବାଇଲେ ଖୋଲା ଚାଟ୍ ପଢ଼ିନିଏ।";
 "Add the shortcut." = "ସର୍ଟକଟ୍ ଯୋଡ଼ନ୍ତୁ।";
-"In Settings, choose it for the Action button or Back Tap." = "ସେଟିଂସରେ ଏହାକୁ ଆକ୍ସନ ବଟନ କିମ୍ବା ବ୍ୟାକ ଟ୍ୟାପ ପାଇଁ ବାଛନ୍ତୁ।";
+"In Settings, choose it for the Action button or Back Tap." = "ସେଟିଂସ୍‌ରେ ଏହାକୁ କାର୍ଯ‍୍ୟ ବଟନ୍ କିମ୍ବା ପଛରେ ଟାପ୍ କରନ୍ତୁ ପାଇଁ ବାଛନ୍ତୁ।";
 "In a chat, press. Then tap a cutling in the keyboard." = "ଚାଟରେ ବଟନ ଦବାନ୍ତୁ। ତା’ପରେ କୀବୋର୍ଡରେ ଏକ କଟ୍‌ଲିଂ ଟ୍ୟାପ କରନ୍ତୁ।";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "ସ୍କ୍ରିନସଟ ଏହି iPhone ରେ ହିଁ ପଢ଼ାଯାଏ ଏବଂ ସେଭ ହୁଏ ନାହିଁ। ଯାହା ମିଳେ ତାହା 10 ମିନିଟ୍ କୀବୋର୍ଡରେ ରହେ।";
 "Add Shortcut" = "ସର୍ଟକଟ୍ ଯୋଡ଼ନ୍ତୁ";
@@ -874,18 +874,18 @@
 "time is after %@" = "ସମୟ %@ ପରେ ହୋଇଥାଏ";
 "Running %@…" = "%@ ଚାଲୁଛି…";
 "Run Again" = "ପୁଣି ଚଲାନ୍ତୁ";
-"No answer from Shortcuts" = "Shortcuts ରୁ କୌଣସି ଉତ୍ତର ଆସିଲା ନାହିଁ";
-"Stopped in Shortcuts" = "Shortcuts ରେ ବନ୍ଦ କରାଗଲା";
+"No answer from Shortcuts" = "ଶର୍ଟ୍‌କଟ୍ ରୁ କୌଣସି ଉତ୍ତର ଆସିଲା ନାହିଁ";
+"Stopped in Shortcuts" = "ଶର୍ଟ୍‌କଟ୍ ରେ ବନ୍ଦ କରାଗଲା";
 "%@ returned nothing" = "%@ କିଛି ଫେରାଇଲା ନାହିଁ";
 "No shortcut named %@ on this Mac" = "ଏହି Mac ରେ %@ ନାମର କୌଣସି ସର୍ଟକଟ ନାହିଁ";
 "Needs permission to run shortcuts" = "ସର୍ଟକଟ ଚଲାଇବାକୁ ଅନୁମତି ଦରକାର";
 "No shortcut named %@ on this iPhone" = "ଏହି iPhone ରେ %@ ନାମର କୌଣସି ସର୍ଟକଟ ନାହିଁ";
 "%@ didn’t finish" = "%@ ସମ୍ପୂର୍ଣ୍ଣ ହେଲା ନାହିଁ";
 "%@ took too long" = "%@ ବହୁତ ବେଶି ସମୟ ନେଲା";
-"Name in Shortcuts" = "Shortcuts ରେ ଥିବା ନାମ";
+"Name in Shortcuts" = "ଶର୍ଟ୍‌କଟ୍ ରେ ଥିବା ନାମ";
 "Search Shortcuts" = "ସର୍ଟକଟ ଖୋଜନ୍ତୁ";
 "Loading your shortcuts…" = "ଆପଣଙ୍କ ସର୍ଟକଟ ଲୋଡ୍ ହେଉଛି…";
-"iOS doesn’t let an app list your shortcuts, so type the name as it is in Shortcuts." = "iOS କୌଣସି ଆପ୍‌କୁ ଆପଣଙ୍କ ସର୍ଟକଟର ତାଲିକା ଦେଖିବାକୁ ଦିଏ ନାହିଁ, ତେଣୁ ନାମଟି Shortcuts ରେ ଯେମିତି ଅଛି ଠିକ୍ ସେମିତି ଟାଇପ୍ କରନ୍ତୁ।";
+"iOS doesn’t let an app list your shortcuts, so type the name as it is in Shortcuts." = "iOS କୌଣସି ଆପ୍‌କୁ ଆପଣଙ୍କ ସର୍ଟକଟର ତାଲିକା ଦେଖିବାକୁ ଦିଏ ନାହିଁ, ତେଣୁ ନାମଟି ଶର୍ଟ୍‌କଟ୍ ରେ ଯେମିତି ଅଛି ଠିକ୍ ସେମିତି ଟାଇପ୍ କରନ୍ତୁ।";
 "Input" = "ଇନପୁଟ୍";
 "Use Latest Value For" = "ସର୍ବଶେଷ ମୂଲ୍ୟ ଏତିକି ସମୟ ବ୍ୟବହାର କରନ୍ତୁ";
 "15 Minutes" = "15 ମିନିଟ୍";
@@ -895,11 +895,11 @@
 "The keyboard and the share sheet can’t run a shortcut. They type its latest value while it is newer than this." = "କୀବୋର୍ଡ ଓ ଅଂଶୀଦାର ସିଟ୍ ସର୍ଟକଟ ଚଲାଇପାରନ୍ତି ନାହିଁ। ଏହାର ସର୍ବଶେଷ ମୂଲ୍ୟ ଏହି ସମୟଠାରୁ ନୂଆ ଥିବା ପର୍ଯ୍ୟନ୍ତ ସେମାନେ ତାହାକୁ ହିଁ ଟାଇପ୍ କରନ୍ତି।";
 "Run Now" = "ଏବେ ଚଲାନ୍ତୁ";
 "Latest Value" = "ସର୍ବଶେଷ ମୂଲ୍ୟ";
-"In Shortcuts, open “%@” and add Update Cutling Value as its last action." = "Shortcuts ରେ “%@” ଖୋଲନ୍ତୁ ଏବଂ ଏହାର ଶେଷ ଆକ୍ସନ ଭାବେ “କଟ୍‌ଲିଂ ମୂଲ୍ୟ ଅପଡେଟ୍ କରନ୍ତୁ” ଯୋଡ଼ନ୍ତୁ।";
+"In Shortcuts, open “%@” and add Update Cutling Value as its last action." = "ଶର୍ଟ୍‌କଟ୍ ରେ “%@” ଖୋଲନ୍ତୁ ଏବଂ ଏହାର ଶେଷ ଆକ୍ସନ ଭାବେ “କଟ୍‌ଲିଂ ମୂଲ୍ୟ ଅପଡେଟ୍ କରନ୍ତୁ” ଯୋଡ଼ନ୍ତୁ।";
 "your shortcut" = "ଆପଣଙ୍କ ସର୍ଟକଟ";
 "Give it the shortcut’s result." = "ତାହାକୁ ସର୍ଟକଟର ଫଳାଫଳ ଦିଅନ୍ତୁ।";
 "Run the shortcut from an automation: when an app opens, or every morning." = "ସର୍ଟକଟକୁ ଏକ ଅଟୋମେସନରୁ ଚଲାନ୍ତୁ: କୌଣସି ଆପ୍ ଖୋଲିଲେ, କିମ୍ବା ପ୍ରତିଦିନ ସକାଳେ।";
-"Open Shortcuts" = "Shortcuts ଖୋଲନ୍ତୁ";
+"Open Shortcuts" = "ଶର୍ଟ୍‌କଟ୍ ଖୋଲନ୍ତୁ";
 "Keep It Fresh with an Automation" = "ଅଟୋମେସନ ଦ୍ୱାରା ମୂଲ୍ୟ ସତେଜ ରଖନ୍ତୁ";
 "A Blank or Shortcut Result" = "ଏକ ଖାଲି ସ୍ଥାନ କିମ୍ବା ସର୍ଟକଟର ଫଳାଫଳ";
 "The Day" = "ଦିନ";
@@ -925,7 +925,7 @@
 "Shortcut Name" = "ସର୍ଟକଟର ନାମ";
 "For Input" = "ଇନପୁଟ୍ ପାଇଁ";
 "Update ${name} to ${value}" = "${name} ର ମୂଲ୍ୟ ${value} କରନ୍ତୁ";
-"From Shortcuts · %@" = "Shortcuts ରୁ · %@";
+"From Shortcuts · %@" = "ଶର୍ଟ୍‌କଟ୍ ରୁ · %@";
 "Latest value · %@" = "ସର୍ବଶେଷ ମୂଲ୍ୟ · %@";
 "macOS will say Cutling wants to control “Shortcuts Events”. That is the part of macOS that runs shortcuts. Cutling uses it only to run the shortcuts your cutlings name, **on this Mac**, and type what they return." = "କଟ୍‌ଲିଂ “Shortcuts Events” କୁ ନିୟନ୍ତ୍ରଣ କରିବାକୁ ଚାହୁଁଛି ବୋଲି macOS କହିବ। ଏହା macOS ର ସେହି ଅଂଶ ଯାହା ସର୍ଟକଟ ଚଲାଏ। ଆପଣଙ୍କ କଟ୍‌ଲିଂଗୁଡ଼ିକରେ ଯେଉଁ ସର୍ଟକଟର ନାମ ଅଛି ସେଗୁଡ଼ିକୁ **ଏହି Mac ରେ** ଚଲାଇବା ଓ ସେମାନେ ଯାହା ଫେରାନ୍ତି ତାହା ଟାଇପ୍ କରିବା ପାଇଁ ହିଁ କଟ୍‌ଲିଂ ଏହାକୁ ବ୍ୟବହାର କରେ।";
 
@@ -938,7 +938,7 @@
 "Time of Day" = "ଦିନର ସମୟ";
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
-"In Control Center, add it as a control." = "କଣ୍ଟ୍ରୋଲ ସେଣ୍ଟରରେ ଏହାକୁ ଏକ କଣ୍ଟ୍ରୋଲ ଭାବେ ଯୋଡ଼ନ୍ତୁ।";
+"In Control Center, add it as a control." = "କଣ୍ଟ୍ରୋଲ୍ ସେଣ୍ଟର୍‌ରେ ଏହାକୁ ଏକ କଣ୍ଟ୍ରୋଲ ଭାବେ ଯୋଡ଼ନ୍ତୁ।";
 "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "ସ୍କ୍ରିନସଟ ଏହି iPad ରେ ହିଁ ପଢ଼ାଯାଏ ଏବଂ ସେଭ ହୁଏ ନାହିଁ। ଯାହା ମିଳେ ତାହା 10 ମିନିଟ୍ କୀବୋର୍ଡରେ ରହେ।";
 
 /* MARK: - Find Names footer on iPhone and iPad (ASG121) */

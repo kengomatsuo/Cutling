@@ -65,7 +65,7 @@
 "Fill from the Screen" = "സ്ക്രീനിൽ നിന്ന് പൂരിപ്പിക്കുക";
 "One press reads the chat you’re in." = "ഒരു തവണ അമർത്തിയാൽ തുറന്നിരിക്കുന്ന ചാറ്റ് വായിക്കും.";
 "Add the shortcut." = "ഷോർട്ട്കട്ട് ചേർക്കുക.";
-"In Settings, choose it for the Action button or Back Tap." = "ക്രമീകരണങ്ങളിൽ ഇത് ആക്ഷൻ ബട്ടണിനോ ബാക്ക് ടാപ്പിനോ തിരഞ്ഞെടുക്കുക.";
+"In Settings, choose it for the Action button or Back Tap." = "ക്രമീകരണത്തിൽ ഇത് ആക്ഷൻ ബട്ടണിനോ ബാക്ക് ടാപ്പിനോ തിരഞ്ഞെടുക്കുക.";
 "In a chat, press. Then tap a cutling in the keyboard." = "ചാറ്റിൽ ബട്ടൺ അമർത്തുക. തുടർന്ന് കീബോർഡിൽ ഒരു കട്ട്‌ലിംഗ് ടാപ്പ് ചെയ്യുക.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "സ്ക്രീൻഷോട്ട് ഈ iPhone-ൽ തന്നെ വായിക്കുന്നു, സേവ് ചെയ്യുന്നില്ല. കണ്ടെത്തിയത് 10 മിനിറ്റ് കീബോർഡിൽ ഉണ്ടാകും.";
 "Add Shortcut" = "ഷോർട്ട്കട്ട് ചേർക്കുക";
@@ -152,8 +152,8 @@
 "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "സ്ക്രീൻഷോട്ട് ഈ iPad-ൽ തന്നെ വായിക്കുന്നു, സേവ് ചെയ്യുന്നില്ല. കണ്ടെത്തിയത് 10 മിനിറ്റ് കീബോർഡിൽ ഉണ്ടാകും.";
 "Running %@…" = "%@ പ്രവർത്തിക്കുന്നു…";
 "Run Again" = "വീണ്ടും പ്രവർത്തിപ്പിക്കുക";
-"No answer from Shortcuts" = "Shortcuts-ൽ നിന്ന് മറുപടിയില്ല";
-"Stopped in Shortcuts" = "Shortcuts-ൽ നിർത്തി";
+"No answer from Shortcuts" = "ഷോർട്ട്കട്ടുകൾ-ൽ നിന്ന് മറുപടിയില്ല";
+"Stopped in Shortcuts" = "ഷോർട്ട്കട്ടുകൾ-ൽ നിർത്തി";
 "%@ returned nothing" = "%@ ഒന്നും തിരികെ നൽകിയില്ല";
 "Needs permission to run shortcuts" = "കുറുക്കുവഴികൾ പ്രവർത്തിപ്പിക്കാൻ അനുമതി വേണം";
 "%@ didn’t finish" = "%@ പൂർത്തിയായില്ല";

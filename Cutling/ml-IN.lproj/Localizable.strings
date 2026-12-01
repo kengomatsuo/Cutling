@@ -3,7 +3,7 @@
 "Select Items" = "ഇനങ്ങൾ തിരഞ്ഞെടുക്കുക";
 "%lld Selected" = "%lld തിരഞ്ഞെടുത്തു";
 "Reorder" = "പുനഃക്രമീകരിക്കുക";
-"Settings" = "ക്രമീകരണങ്ങൾ";
+"Settings" = "ക്രമീകരണം";
 "Keyboard Setup" = "കീബോർഡ് സജ്ജീകരണം";
 "New" = "പുതിയത്";
 "Choose Icon" = "ഐക്കൺ തിരഞ്ഞെടുക്കുക";
@@ -67,7 +67,7 @@
 "Change Icon" = "ഐക്കൺ മാറ്റുക";
 "Paste from Clipboard" = "ക്ലിപ്ബോർഡിൽ നിന്ന് ഒട്ടിക്കുക";
 "Delete Cutling" = "കട്ട്‌ലിംഗ് ഇല്ലാതാക്കുക";
-"Open Settings to Enable" = "സജീവമാക്കാൻ ക്രമീകരണങ്ങൾ തുറക്കുക";
+"Open Settings to Enable" = "സജീവമാക്കാൻ ക്രമീകരണം തുറക്കുക";
 "Photos Library" = "ഫോട്ടോ ലൈബ്രറി";
 "Choose File" = "ഫയൽ തിരഞ്ഞെടുക്കുക";
 "Choose from Photos" = "ഫോട്ടോകളിൽ നിന്ന് തിരഞ്ഞെടുക്കുക";
@@ -155,7 +155,7 @@
 
 /* MARK: - Keyboard Setup */
 "Setup Progress" = "സെറ്റപ്പ് പുരോഗതി";
-"Open Cutling Settings" = "കട്ട്‌ലിംഗ് ക്രമീകരണങ്ങൾ തുറക്കുക";
+"Open Cutling Settings" = "കട്ട്‌ലിംഗ് ക്രമീകരണം തുറക്കുക";
 "Tap here, then switch to Cutling" = "ഇവിടെ ടാപ്പ് ചെയ്യുക, തുടർന്ന് കട്ട്‌ലിംഗിലേക്ക് മാറുക";
 "How to Use Your Keyboard" = "നിങ്ങളുടെ കീബോർഡ് എങ്ങനെ ഉപയോഗിക്കാം";
 "Storage Limits" = "സ്റ്റോറേജ് പരിധികൾ";
@@ -163,7 +163,7 @@
 "Set Up Your Keyboard" = "നിങ്ങളുടെ കീബോർഡ് സജ്ജമാക്കുക";
 "Your Cutling keyboard is ready! While typing anywhere, tap the 🌐 globe icon on your keyboard to switch to Cutling." = "നിങ്ങളുടെ കട്ട്‌ലിംഗ് കീബോർഡ് തയ്യാർ! എവിടെയെങ്കിലും ടൈപ്പ് ചെയ്യുമ്പോൾ, കട്ട്‌ലിംഗിലേക്ക് മാറാൻ നിങ്ങളുടെ കീബോർഡിലെ 🌐 ഗ്ലോബ് ഐക്കൺ ടാപ്പ് ചെയ്യുക.";
 "Follow the two simple steps below to start using your custom keyboard. This page will automatically update as you complete each step." = "നിങ്ങളുടെ ഇഷ്ടാനുസൃത കീബോർഡ് ഉപയോഗിക്കാൻ ചുവടെയുള്ള രണ്ട് ലളിതമായ ഘട്ടങ്ങൾ പിന്തുടരുക. ഓരോ ഘട്ടവും പൂർത്തിയാകുമ്പോൾ ഈ പേജ് സ്വയമേവ അപ്ഡേറ്റ് ചെയ്യും.";
-"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**ഘട്ടം 1:** ചുവടെയുള്ള 'കട്ട്‌ലിംഗ് ക്രമീകരണങ്ങൾ തുറക്കുക' ടാപ്പ് ചെയ്യുക, **കീബോർഡുകൾ** സന്ദർശിക്കുക, ലിസ്റ്റിൽ നിന്ന് **കട്ട്‌ലിംഗ്** തിരഞ്ഞെടുക്കുക.";
+"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**ഘട്ടം 1:** ചുവടെയുള്ള 'കട്ട്‌ലിംഗ് ക്രമീകരണം തുറക്കുക' ടാപ്പ് ചെയ്യുക, **കീബോർഡുകൾ** സന്ദർശിക്കുക, ലിസ്റ്റിൽ നിന്ന് **കട്ട്‌ലിംഗ്** തിരഞ്ഞെടുക്കുക.";
 "**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**ഘട്ടം 2:** **പൂർണ ആക്സസ് അനുവദിക്കുക** ഓൺ ആണെന്ന് ഉറപ്പാക്കുക. ഇത് കീബോർഡിന് നിങ്ങളുടെ ക്ലിപ്ബോർഡിലേക്ക് ചിത്രങ്ങൾ പകർത്താൻ അനുവദിക്കുന്നു. നിങ്ങളുടെ ഡാറ്റ സ്വകാര്യമായി തുടരുന്നു, ഒരിടത്തും അയയ്ക്കുന്നില്ല.";
 "**Step 3:** Tap on the text input and choose \"Cutling\" using the 🌐 globe icon on your keyboard to update the \"Full Access\" status." = "**ഘട്ടം 3:** ടെക്സ്റ്റ് ഇൻപുട്ടിൽ ടാപ്പ് ചെയ്ത് \"പൂർണ ആക്സസ്\" സ്ഥിതി അപ്ഡേറ്റ് ചെയ്യാൻ നിങ്ങളുടെ കീബോർഡിലെ 🌐 ഗ്ലോബ് ഐക്കൺ ഉപയോഗിച്ച് \"കട്ട്‌ലിംഗ്\" തിരഞ്ഞെടുക്കുക.";
 "**Step 4:** You're good to go! The usage guide is provided below." = "**ഘട്ടം 4:** നിങ്ങൾ തയ്യാർ! ഉപയോഗ ഗൈഡ് ചുവടെ നൽകിയിരിക്കുന്നു.";
@@ -204,11 +204,11 @@
 "Ask Siri to add, copy, or search your cutlings hands-free." = "കൈ ഉപയോഗിക്കാതെ കട്ട്‌ലിംഗുകൾ ചേർക്കാനോ പകർത്താനോ തിരയാനോ Siri-യോട് ആവശ്യപ്പെടുക.";
 
 /* MARK: - Setup Guide Instructions */
-"Open Cutling in your device's **Settings** app." = "നിങ്ങളുടെ ഉപകരണത്തിന്റെ **ക്രമീകരണങ്ങൾ** ആപ്പിൽ Cutling തുറക്കുക.";
+"Open Cutling in your device's **Settings** app." = "നിങ്ങളുടെ ഉപകരണത്തിന്റെ **ക്രമീകരണം** ആപ്പിൽ Cutling തുറക്കുക.";
 "Tap **Keyboards** and enable **Cutling**." = "**കീബോർഡുകൾ** ടാപ്പ് ചെയ്ത് **Cutling** പ്രവർത്തനക്ഷമമാക്കുക.";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "കീബോർഡിന് നിങ്ങളുടെ ക്ലിപ്പ്ബോർഡിലേക്ക് ചിത്രങ്ങൾ പകർത്താൻ കഴിയുന്നതിന് **പൂർണ്ണ ആക്സസ് അനുവദിക്കുക** ഓൺ ചെയ്യുക.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "താഴെയുള്ള വാചക ഫീൽഡിൽ ടാപ്പ് ചെയ്യുക, തുടർന്ന് **Cutling** ലേക്ക് മാറാൻ 🌐 ഗ്ലോബ് കീ ഉപയോഗിക്കുക. ഇത് എല്ലാം ശരിയായി സജ്ജീകരിച്ചിട്ടുണ്ടെന്ന് സ്ഥിരീകരിക്കും.";
-"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "iCloud സമന്വയം ഒരു **പരീക്ഷണാത്മക സവിശേഷത** ആണ്. ഇത് എല്ലാ സാഹചര്യങ്ങളിലും ശരിയായി പ്രവർത്തിക്കണമെന്നില്ല, ഇത് ഡാറ്റ നഷ്ടത്തിലേക്ക് നയിച്ചേക്കാം. ക്രമീകരണങ്ങളിൽ ഇത് എപ്പോൾ വേണമെങ്കിലും മാറ്റാം.";
+"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "iCloud സമന്വയം ഒരു **പരീക്ഷണാത്മക സവിശേഷത** ആണ്. ഇത് എല്ലാ സാഹചര്യങ്ങളിലും ശരിയായി പ്രവർത്തിക്കണമെന്നില്ല, ഇത് ഡാറ്റ നഷ്ടത്തിലേക്ക് നയിച്ചേക്കാം. ക്രമീകരണത്തിൽ ഇത് എപ്പോൾ വേണമെങ്കിലും മാറ്റാം.";
 
 /* MARK: - Recently Deleted */
 "Recently Deleted" = "അടുത്തിടെ നീക്കം ചെയ്തവ";
@@ -349,7 +349,7 @@
 "You're all set" = "എല്ലാം തയ്യാർ";
 "Launch at login" = "ലോഗിൻ സമയത്ത് തുടങ്ങുക";
 "Open Cutling automatically when you sign in." = "നിങ്ങൾ സൈൻ ഇൻ ചെയ്യുമ്പോൾ കട്ട്‌ലിംഗ് സ്വയം തുറക്കും.";
-"Accessibility access" = "ആക്സസിബിലിറ്റി ആക്സസ്";
+"Accessibility access" = "Device Control and Data Access";
 "Granted. Cutling can paste directly into other apps." = "അനുവദിച്ചു. കട്ട്‌ലിംഗിന് നേരിട്ട് മറ്റ് ആപ്പുകളിലേക്ക് പേസ്റ്റ് ചെയ്യാം.";
 "Lets Cutling paste a cutling straight into the app you were using." = "നിങ്ങൾ ഉപയോഗിച്ചുകൊണ്ടിരുന്ന ആപ്പിലേക്ക് നേരിട്ട് ഒരു കട്ട്‌ലിംഗ് പേസ്റ്റ് ചെയ്യാൻ കട്ട്‌ലിംഗിനെ അനുവദിക്കുന്നു.";
 "Grant" = "അനുവദിക്കുക";
@@ -372,20 +372,20 @@
 "History" = "ചരിത്രം";
 "No saved cutlings yet" = "ഇതുവരെ സംരക്ഷിച്ച കട്ട്‌ലിംഗുകൾ ഇല്ല";
 "Copy something to see it here" = "ഇവിടെ കാണാൻ എന്തെങ്കിലും പകർത്തുക";
-"Clipboard history is off. Enable it in Settings." = "ക്ലിപ്പ്ബോർഡ് ചരിത്രം ഓഫാണ്. ക്രമീകരണങ്ങളിൽ ഓണാക്കുക.";
+"Clipboard history is off. Enable it in Settings." = "ക്ലിപ്പ്ബോർഡ് ചരിത്രം ഓഫാണ്. ക്രമീകരണത്തിൽ ഓണാക്കുക.";
 "Spotlight" = "Spotlight";
 "Include in Spotlight Search" = "Spotlight തിരയലിൽ ഉൾപ്പെടുത്തുക";
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "നിങ്ങളുടെ കട്ട്‌ലിംഗുകൾ Spotlight ൽ നിന്ന് തിരയാൻ കഴിയുന്നതാക്കുക. സെൻസിറ്റീവ് ഉള്ളടക്കം (ക്രെഡിറ്റ് കാർഡുകൾ, API കീകൾ, JWT ടോക്കണുകൾ, വിത്ത് വാക്യങ്ങൾ, സ്വകാര്യ കീകൾ) ഒരിക്കലും സൂചികപ്പെടുത്തുന്നില്ല.";
 "Copy Cutling" = "കട്ട്‌ലിംഗ് പകർത്തുക";
 "Copy a cutling's contents to the clipboard." = "ഒരു കട്ട്‌ലിംഗിന്റെ ഉള്ളടക്കം ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തുന്നു.";
-"Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "ഈ വാക്യങ്ങൾ Siri യുമായി ഉപയോഗിക്കുക അല്ലെങ്കിൽ Shortcuts ആപ്പിൽ എല്ലാ Cutling കുറുക്കുവഴികളും ബ്രൗസ് ചെയ്യുക.";
+"Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "ഈ വാക്യങ്ങൾ Siri യുമായി ഉപയോഗിക്കുക അല്ലെങ്കിൽ ഷോർട്ട്കട്ടുകൾ ആപ്പിൽ എല്ലാ Cutling കുറുക്കുവഴികളും ബ്രൗസ് ചെയ്യുക.";
 "Copied \"%@\"" = "“%@” പകർത്തി";
 
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "മറ്റ് ആപ്പുകളിലേക്ക് നേരിട്ട് പേസ്റ്റ് ചെയ്യുക";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "ഓൺ ആകുമ്പോൾ, ഹോട്ട്കീ വഴി തുറക്കുന്ന പിക്കറിൽ നിന്ന് കട്ട്‌ലിംഗ് തിരഞ്ഞെടുക്കുമ്പോൾ മുൻഭാഗത്തുണ്ടായിരുന്ന ആപ്പിന് ഒരു ⌘V കീസ്ട്രോക്ക് അയക്കും, അങ്ങനെ കട്ട്‌ലിംഗ് കഴ്സറിൽ പേസ്റ്റ് ചെയ്യും. സ്ഥിരസ്ഥിതിയായി ഓഫ്. ഓഫ് ആകുമ്പോൾ, കട്ട്‌ലിംഗ് ക്ലിപ്പ്ബോർഡിലേക്ക് കോപ്പി ചെയ്യും, ⌘V ഉപയോഗിച്ച് സ്വയം പേസ്റ്റ് ചെയ്യണം.";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "നിങ്ങൾ ഒരു കട്ട്‌ലിംഗ് തിരഞ്ഞെടുത്ത ശേഷം, മുമ്പ് ഫോക്കസ് ഉണ്ടായിരുന്ന ആപ്പിന് ⌘V കീസ്ട്രോക്ക് അയക്കാൻ മാത്രമേ കട്ട്‌ലിംഗ് ആക്സസിബിലിറ്റി ആക്സസ് ഉപയോഗിക്കൂ. അത് മറ്റ് ആപ്പുകളുടെ UI വായിക്കുകയോ നിങ്ങളുടെ കമ്പ്യൂട്ടറിനെ നിയന്ത്രിക്കുകയോ ചെയ്യില്ല.";
-"Direct paste needs Accessibility access." = "നേരിട്ടുള്ള പേസ്റ്റിന് ആക്സസിബിലിറ്റി ആക്സസ് ആവശ്യമാണ്.";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "നിങ്ങൾ ഒരു കട്ട്‌ലിംഗ് തിരഞ്ഞെടുത്ത ശേഷം, മുമ്പ് ഫോക്കസ് ഉണ്ടായിരുന്ന ആപ്പിന് ⌘V കീസ്ട്രോക്ക് അയക്കാൻ മാത്രമേ കട്ട്‌ലിംഗ് “Device Control and Data Access” ഉപയോഗിക്കൂ. അത് മറ്റ് ആപ്പുകളുടെ UI വായിക്കുകയോ നിങ്ങളുടെ കമ്പ്യൂട്ടറിനെ നിയന്ത്രിക്കുകയോ ചെയ്യില്ല.";
+"Direct paste needs Accessibility access." = "നേരിട്ടുള്ള പേസ്റ്റിന് “Device Control and Data Access” ആവശ്യമാണ്.";
 
 /* MARK: - Interactive Tutorial (iOS walkthrough) */
 "How to Use Cutling" = "കട്ട്‌ലിംഗ് എങ്ങനെ ഉപയോഗിക്കാം";
@@ -417,7 +417,7 @@
 "Leave Tutorial?" = "ട്യൂട്ടോറിയൽ ഉപേക്ഷിക്കണോ?";
 "Leave" = "ഉപേക്ഷിക്കുക";
 "Continue Tutorial" = "ട്യൂട്ടോറിയൽ തുടരുക";
-"You can restart it anytime from How to Use Cutling in the keyboard settings." = "കീബോർഡ് ക്രമീകരണങ്ങളിലെ “കട്ട്‌ലിംഗ് എങ്ങനെ ഉപയോഗിക്കാം” എന്നതിൽ നിന്ന് നിങ്ങൾക്ക് ഇത് എപ്പോൾ വേണമെങ്കിലും വീണ്ടും ആരംഭിക്കാം.";
+"You can restart it anytime from How to Use Cutling in the keyboard settings." = "കീബോർഡ് ക്രമീകരണത്തിലെ “കട്ട്‌ലിംഗ് എങ്ങനെ ഉപയോഗിക്കാം” എന്നതിൽ നിന്ന് നിങ്ങൾക്ക് ഇത് എപ്പോൾ വേണമെങ്കിലും വീണ്ടും ആരംഭിക്കാം.";
 
 /* MARK: - Updates (macOS, direct-download build) */
 "Updates" = "അപ്ഡേറ്റുകൾ";
@@ -425,7 +425,7 @@
 "Check for updates automatically" = "അപ്ഡേറ്റുകൾക്കായി സ്വയമേവ പരിശോധിക്കുക";
 "Automatic updates" = "സ്വയമേവയുള്ള അപ്ഡേറ്റുകൾ";
 "Let Cutling check for and install new versions on its own." = "കട്ട്‌ലിംഗ് സ്വയം പുതിയ പതിപ്പുകൾക്കായി പരിശോധിച്ച് ഇൻസ്റ്റാൾ ചെയ്യാൻ അനുവദിക്കുക.";
-"A few quick settings so Cutling can work the way you'd expect. You can change any of these later in Settings." = "കട്ട്‌ലിംഗ് നിങ്ങൾ പ്രതീക്ഷിക്കുന്ന വിധത്തിൽ പ്രവർത്തിക്കാൻ ചില ദ്രുത ക്രമീകരണങ്ങൾ. ഇവയിലേതെങ്കിലും നിങ്ങൾക്ക് പിന്നീട് ക്രമീകരണങ്ങളിൽ മാറ്റാം.";
+"A few quick settings so Cutling can work the way you'd expect. You can change any of these later in Settings." = "കട്ട്‌ലിംഗ് നിങ്ങൾ പ്രതീക്ഷിക്കുന്ന വിധത്തിൽ പ്രവർത്തിക്കാൻ ചില ദ്രുത ക്രമീകരണം. ഇവയിലേതെങ്കിലും നിങ്ങൾക്ക് പിന്നീട് ക്രമീകരണത്തിൽ മാറ്റാം.";
 
 /* macOS Settings, picker and welcome (Mac-only) */
 "Record" = "റെക്കോർഡ്";
@@ -520,10 +520,10 @@
 "Images Too" = "ചിത്രങ്ങളും പ്രവർത്തിക്കും";
 "Copy a saved image with one tap and paste it anywhere." = "സേവ് ചെയ്ത ചിത്രം ഒറ്റ ടാപ്പിൽ പകർത്തി എവിടെയും ഒട്ടിക്കുക";
 "Add the Keyboard" = "കീബോർഡ് ചേർക്കുക";
-"Turn on Cutling in Settings, then come back." = "ക്രമീകരണങ്ങളിൽ കട്ട്‌ലിംഗ് ഓണാക്കി, ഈ ആപ്പിലേക്ക് മടങ്ങുക";
+"Turn on Cutling in Settings, then come back." = "ക്രമീകരണത്തിൽ കട്ട്‌ലിംഗ് ഓണാക്കി, ഈ ആപ്പിലേക്ക് മടങ്ങുക";
 "About Full Access" = "പൂർണ്ണ ആക്സസിനെക്കുറിച്ച്";
-"Open Settings" = "ക്രമീകരണങ്ങൾ തുറക്കുക";
-"Video of the Settings steps: tap Keyboards, turn on Cutling, then turn on Allow Full Access and tap Allow." = "ക്രമീകരണങ്ങളിലെ ഘട്ടങ്ങളുടെ വീഡിയോ: കീബോർഡുകൾ ടാപ്പ് ചെയ്യുക, കട്ട്‌ലിംഗ് ഓണാക്കുക, പൂർണ്ണ ആക്സസ് അനുവദിക്കുക ഓണാക്കി, അനുവദിക്കുക ടാപ്പ് ചെയ്യുക";
+"Open Settings" = "ക്രമീകരണം തുറക്കുക";
+"Video of the Settings steps: tap Keyboards, turn on Cutling, then turn on Allow Full Access and tap Allow." = "ക്രമീകരണത്തിലെ ഘട്ടങ്ങളുടെ വീഡിയോ: കീബോർഡുകൾ ടാപ്പ് ചെയ്യുക, കട്ട്‌ലിംഗ് ഓണാക്കുക, പൂർണ്ണ ആക്സസ് അനുവദിക്കുക ഓണാക്കി, അനുവദിക്കുക ടാപ്പ് ചെയ്യുക";
 "Play the Settings steps" = "ക്രമീകരണ ഘട്ടങ്ങൾ പ്ലേ ചെയ്യുക";
 "Cutling types your text without it." = "ഇതില്ലാതെയും കട്ട്‌ലിംഗ് ടെക്സ്റ്റ് ടൈപ്പ് ചെയ്യും";
 "Images and Clipboard" = "ചിത്രങ്ങളും ക്ലിപ്പ്ബോർഡും";
@@ -726,14 +726,14 @@
 /* Mac picker (ASG271): the More button, the armed Clear History, Settings in the More menu. */
 "More" = "കൂടുതൽ";
 "Clear History?" = "ചരിത്രം മായ്ക്കുക?";
-"Settings…" = "ക്രമീകരണങ്ങൾ…";
+"Settings…" = "ക്രമീകരണം…";
 "Clipboard" = "ക്ലിപ്പ്ബോർഡ്";
 "Waiting for you to allow Cutling in Login Items." = "ലോഗിൻ ഇനങ്ങളിൽ കട്ട്‌ലിംഗിന് അനുമതി നൽകാൻ കാത്തിരിക്കുന്നു.";
 "Login Items…" = "ലോഗിൻ ഇനങ്ങൾ…";
 "macOS may ask you to allow this." = "macOS നിങ്ങളോട് അനുമതി ചോദിച്ചേക്കാം.";
 "Another app uses that shortcut. Cutling kept %@." = "മറ്റൊരു ആപ്പ് ആ ഷോർട്ട്‌കട്ട് ഉപയോഗിക്കുന്നു. കട്ട്‌ലിംഗ് %@ നിലനിർത്തി.";
 "Opens Cutling beside the pointer, from any app." = "ഏത് ആപ്പിൽ നിന്നും പോയിന്ററിന് അരികിൽ കട്ട്‌ലിംഗ് തുറക്കുന്നു.";
-"If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision." = "പ്രവർത്തിക്കുന്നില്ലെങ്കിൽ സിസ്റ്റം ക്രമീകരണങ്ങൾ → കീബോർഡ് → കീബോർഡ് ഷോർട്ട്‌കട്ടുകളിൽ പൊരുത്തക്കേട് പരിശോധിക്കുക.";
+"If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision." = "പ്രവർത്തിക്കുന്നില്ലെങ്കിൽ സിസ്റ്റം ക്രമീകരണം → കീബോർഡ് → കീബോർഡ് ഷോർട്ട്‌കട്ടുകളിൽ പൊരുത്തക്കേട് പരിശോധിക്കുക.";
 "When off, Cutling keeps running and opens with %@." = "ഓഫ് ആയിരിക്കുമ്പോൾ കട്ട്‌ലിംഗ് പ്രവർത്തിച്ചുകൊണ്ടിരിക്കും, %@ ഉപയോഗിച്ച് തുറക്കും.";
 "Show Again" = "വീണ്ടും കാണിക്കുക";
 "Show the picker's tips once more." = "പിക്കറിന്റെ നുറുങ്ങുകൾ ഒരിക്കൽ കൂടി കാണിക്കുക.";
@@ -769,7 +769,7 @@
 "Reading %@…" = "%@ വായിക്കുന്നു…";
 "Copied text" = "പകർത്തിയ വാചകം";
 "Filling from other windows is off" = "മറ്റ് വിൻഡോകളിൽ നിന്ന് പൂരിപ്പിക്കൽ ഓഫാണ്";
-"Open System Settings" = "സിസ്റ്റം ക്രമീകരണങ്ങൾ തുറക്കുക";
+"Open System Settings" = "സിസ്റ്റം ക്രമീകരണം തുറക്കുക";
 "Needs permission to read windows" = "വിൻഡോകൾ വായിക്കാൻ അനുമതി വേണം";
 "Needs permission to see the window" = "വിൻഡോ കാണാൻ അനുമതി വേണം";
 "On after Cutling reopens" = "കട്ട്‌ലിംഗ് വീണ്ടും തുറന്നാൽ ഓണാകും";
@@ -779,18 +779,18 @@
 "Order Number" = "ഓർഡർ നമ്പർ";
 "Amount" = "തുക";
 "Fill this reply from your other window?" = "ഈ മറുപടി നിങ്ങളുടെ മറ്റൊരു വിൻഡോയിൽ നിന്ന് പൂരിപ്പിക്കണോ?";
-"When you open a reply with blanks to fill, Cutling reads the words in the window you were typing in, **on this Mac**, and puts in the names, dates and numbers it finds. Nothing it reads is saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "പൂരിപ്പിക്കേണ്ട ശൂന്യസ്ഥലങ്ങളുള്ള മറുപടി തുറക്കുമ്പോൾ, നിങ്ങൾ ടൈപ്പ് ചെയ്തുകൊണ്ടിരുന്ന വിൻഡോയിലെ വാക്കുകൾ കട്ട്‌ലിംഗ് **ഈ Mac-ൽ തന്നെ** വായിച്ച്, കണ്ടെത്തുന്ന പേരുകളും തീയതികളും നമ്പറുകളും ചേർക്കും. വായിക്കുന്നതൊന്നും സംരക്ഷിക്കുകയോ അയയ്ക്കുകയോ ഇല്ല. കട്ട്‌ലിംഗ് ക്രമീകരണങ്ങളിൽ, മറ്റ് വിൻഡോകളിൽ നിന്ന് പൂരിപ്പിക്കുക എന്നതിന് കീഴിൽ എപ്പോൾ വേണമെങ്കിലും ഓഫാക്കാം.";
+"When you open a reply with blanks to fill, Cutling reads the words in the window you were typing in, **on this Mac**, and puts in the names, dates and numbers it finds. Nothing it reads is saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "പൂരിപ്പിക്കേണ്ട ശൂന്യസ്ഥലങ്ങളുള്ള മറുപടി തുറക്കുമ്പോൾ, നിങ്ങൾ ടൈപ്പ് ചെയ്തുകൊണ്ടിരുന്ന വിൻഡോയിലെ വാക്കുകൾ കട്ട്‌ലിംഗ് **ഈ Mac-ൽ തന്നെ** വായിച്ച്, കണ്ടെത്തുന്ന പേരുകളും തീയതികളും നമ്പറുകളും ചേർക്കും. വായിക്കുന്നതൊന്നും സംരക്ഷിക്കുകയോ അയയ്ക്കുകയോ ഇല്ല. കട്ട്‌ലിംഗ് ക്രമീകരണത്തിൽ, മറ്റ് വിൻഡോകളിൽ നിന്ന് പൂരിപ്പിക്കുക എന്നതിന് കീഴിൽ എപ്പോൾ വേണമെങ്കിലും ഓഫാക്കാം.";
 "Fields marked as passwords are never read." = "പാസ്‌വേഡ് എന്ന് അടയാളപ്പെടുത്തിയ ഫീൽഡുകൾ ഒരിക്കലും വായിക്കില്ല.";
 "Turn On" = "ഓണാക്കുക";
 "Next, macOS will ask you" = "അടുത്തതായി macOS നിങ്ങളോട് ചോദിക്കും";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "കട്ട്‌ലിംഗ് “control this computer” ചെയ്യാൻ ആഗ്രഹിക്കുന്നു എന്ന് macOS പറയും. മറ്റ് വിൻഡോകൾ വായിക്കുന്ന ഏതു ആപ്പിനോടും macOS പറയുന്ന വാക്കാണിത്. നിങ്ങൾ ടൈപ്പ് ചെയ്തുകൊണ്ടിരുന്ന വിൻഡോ വായിക്കാനും ഒട്ടിക്കാനും മാത്രമേ കട്ട്‌ലിംഗ് ഇത് ഉപയോഗിക്കൂ. Privacy & Security › Accessibility-ൽ കട്ട്‌ലിംഗ് ഓണാക്കുക.";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "കട്ട്‌ലിംഗ് “control this computer” ചെയ്യാൻ ആഗ്രഹിക്കുന്നു എന്ന് macOS പറയും. മറ്റ് വിൻഡോകൾ വായിക്കുന്ന ഏതു ആപ്പിനോടും macOS പറയുന്ന വാക്കാണിത്. നിങ്ങൾ ടൈപ്പ് ചെയ്തുകൊണ്ടിരുന്ന വിൻഡോ വായിക്കാനും ഒട്ടിക്കാനും മാത്രമേ കട്ട്‌ലിംഗ് ഇത് ഉപയോഗിക്കൂ. Privacy & Security › Device Control and Data Access-ൽ കട്ട്‌ലിംഗ് ഓണാക്കുക.";
 "Fill from Other Windows" = "മറ്റ് വിൻഡോകളിൽ നിന്ന് പൂരിപ്പിക്കുക";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "പൂരിപ്പിക്കേണ്ട ശൂന്യസ്ഥലങ്ങളുള്ള മറുപടി തുറക്കുമ്പോൾ, നിങ്ങൾ ടൈപ്പ് ചെയ്തുകൊണ്ടിരുന്ന വിൻഡോ വായിക്കും. ഈ Mac-ൽ തന്നെ വായിക്കും, സംരക്ഷിക്കുകയോ അയയ്ക്കുകയോ ഇല്ല.";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "നിങ്ങൾ ഉപയോഗിച്ചിരുന്ന ആപ്പിൽ ഒട്ടിക്കാൻ കട്ട്‌ലിംഗിന് ആക്സസിബിലിറ്റി വേണം. മറ്റ് വിൻഡോകളിൽ നിന്ന് പൂരിപ്പിക്കുക ഓണാണെങ്കിൽ ആ വിൻഡോ വായിക്കാനും വേണം.";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "നിങ്ങൾ ഉപയോഗിച്ചിരുന്ന ആപ്പിൽ ഒട്ടിക്കാൻ കട്ട്‌ലിംഗിന് “Device Control and Data Access” വേണം. മറ്റ് വിൻഡോകളിൽ നിന്ന് പൂരിപ്പിക്കുക ഓണാണെങ്കിൽ ആ വിൻഡോ വായിക്കാനും വേണം.";
 "Read %@ from a screenshot?" = "%@ സ്ക്രീൻഷോട്ടിൽ നിന്ന് വായിക്കണോ?";
-"%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ മറ്റ് ആപ്പുകളെ അതിലെ വാക്കുകൾ വായിക്കാൻ അനുവദിക്കുന്നില്ല. പകരം അതിന്റെ വിൻഡോയുടെ ഒരു സ്ക്രീൻഷോട്ട് ഉപയോഗിച്ച്, **ഈ Mac-ൽ തന്നെ** വായിച്ച്, കണ്ടെത്തുന്നവ കട്ട്‌ലിംഗിന് പട്ടികപ്പെടുത്താം. സ്ക്രീൻഷോട്ട് സംരക്ഷിക്കുകയോ അയയ്ക്കുകയോ ഇല്ല. കട്ട്‌ലിംഗ് ക്രമീകരണങ്ങളിൽ, വിൻഡോയുടെ സ്ക്രീൻഷോട്ടിൽ നിന്ന് പൂരിപ്പിക്കുക എന്നതിന് കീഴിൽ എപ്പോൾ വേണമെങ്കിലും ഓഫാക്കാം.";
+"%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ മറ്റ് ആപ്പുകളെ അതിലെ വാക്കുകൾ വായിക്കാൻ അനുവദിക്കുന്നില്ല. പകരം അതിന്റെ വിൻഡോയുടെ ഒരു സ്ക്രീൻഷോട്ട് ഉപയോഗിച്ച്, **ഈ Mac-ൽ തന്നെ** വായിച്ച്, കണ്ടെത്തുന്നവ കട്ട്‌ലിംഗിന് പട്ടികപ്പെടുത്താം. സ്ക്രീൻഷോട്ട് സംരക്ഷിക്കുകയോ അയയ്ക്കുകയോ ഇല്ല. കട്ട്‌ലിംഗ് ക്രമീകരണത്തിൽ, വിൻഡോയുടെ സ്ക്രീൻഷോട്ടിൽ നിന്ന് പൂരിപ്പിക്കുക എന്നതിന് കീഴിൽ എപ്പോൾ വേണമെങ്കിലും ഓഫാക്കാം.";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "സ്ക്രീൻഷോട്ടിൽ പാസ്‌വേഡ് ഫീൽഡുകൾ കട്ട്‌ലിംഗിന് കാണാനാകില്ല. പാസ്‌വേഡ് മാനേജർമാരെയും നിങ്ങളുടെ ഒരിക്കലും വായിക്കരുത് പട്ടികയിലെ ആപ്പുകളെയും ഒരിക്കലും പകർത്തില്ല.";
-"When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window." = "പൂരിപ്പിക്കേണ്ട ശൂന്യസ്ഥലങ്ങളുള്ള മറുപടി തുറക്കുമ്പോൾ, നിങ്ങൾ ടൈപ്പ് ചെയ്തുകൊണ്ടിരുന്ന വിൻഡോയുടെ ഒരു സ്ക്രീൻഷോട്ട് എടുത്ത്, അതിലെ വാക്കുകൾ **ഈ Mac-ൽ തന്നെ** വായിച്ച്, കണ്ടെത്തുന്ന പേരുകളും തീയതികളും നമ്പറുകളും പട്ടികപ്പെടുത്തും. സ്ക്രീൻഷോട്ട് സംരക്ഷിക്കുകയോ അയയ്ക്കുകയോ ഇല്ല. കട്ട്‌ലിംഗ് ക്രമീകരണങ്ങളിൽ, വിൻഡോയുടെ സ്ക്രീൻഷോട്ടിൽ നിന്ന് പൂരിപ്പിക്കുക എന്നതിന് കീഴിൽ എപ്പോൾ വേണമെങ്കിലും ഓഫാക്കാം.";
+"When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window." = "പൂരിപ്പിക്കേണ്ട ശൂന്യസ്ഥലങ്ങളുള്ള മറുപടി തുറക്കുമ്പോൾ, നിങ്ങൾ ടൈപ്പ് ചെയ്തുകൊണ്ടിരുന്ന വിൻഡോയുടെ ഒരു സ്ക്രീൻഷോട്ട് എടുത്ത്, അതിലെ വാക്കുകൾ **ഈ Mac-ൽ തന്നെ** വായിച്ച്, കണ്ടെത്തുന്ന പേരുകളും തീയതികളും നമ്പറുകളും പട്ടികപ്പെടുത്തും. സ്ക്രീൻഷോട്ട് സംരക്ഷിക്കുകയോ അയയ്ക്കുകയോ ഇല്ല. കട്ട്‌ലിംഗ് ക്രമീകരണത്തിൽ, വിൻഡോയുടെ സ്ക്രീൻഷോട്ടിൽ നിന്ന് പൂരിപ്പിക്കുക എന്നതിന് കീഴിൽ എപ്പോൾ വേണമെങ്കിലും ഓഫാക്കാം.";
 "macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "നിങ്ങളുടെ മുഴുവൻ സ്ക്രീനിനെക്കുറിച്ച് macOS മുന്നറിയിപ്പ് നൽകും. നിങ്ങൾ ടൈപ്പ് ചെയ്തുകൊണ്ടിരുന്ന വിൻഡോയുടെ ഒരു സ്ക്രീൻഷോട്ട് മാത്രമേ കട്ട്‌ലിംഗ് എടുക്കൂ, ശബ്ദം റെക്കോർഡ് ചെയ്യില്ല. Privacy & Security › Screen & System Audio Recording-ൽ കട്ട്‌ലിംഗ് ഓണാക്കുക. കട്ട്‌ലിംഗ് വീണ്ടും തുറക്കാൻ macOS ആവശ്യപ്പെടും, ഓരോ മാസവും വീണ്ടും ചോദിച്ചേക്കാം. Apple-ന്റെ ഓൺ-ഡിവൈസ് ടെക്സ്റ്റ് റീഡർ ഒരുങ്ങുന്നതുവരെ ആദ്യ വായനയ്ക്ക് ഏകദേശം 2 മിനിറ്റ് എടുക്കും.";
 "Use a Screenshot When an App Shares No Text" = "ആപ്പ് വാചകം നൽകുന്നില്ലെങ്കിൽ സ്ക്രീൻഷോട്ട് ഉപയോഗിക്കുക";
 "Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "പൂരിപ്പിക്കേണ്ട ശൂന്യസ്ഥലങ്ങളുള്ള മറുപടി തുറക്കുമ്പോൾ ആ വിൻഡോയുടെ ഒരു സ്ക്രീൻഷോട്ട് എടുത്ത് ഈ Mac-ൽ വായിക്കും. സ്ക്രീൻഷോട്ട് സംരക്ഷിക്കില്ല. Screen & System Audio Recording വേണം.";
@@ -815,7 +815,7 @@
 "Never Read…" = "ഒരിക്കലും വായിക്കരുത്…";
 "Fill from Other Windows…" = "മറ്റ് വിൻഡോകളിൽ നിന്ന് പൂരിപ്പിക്കുക…";
 "Fill from a Screenshot of the Window…" = "വിൻഡോയുടെ സ്ക്രീൻഷോട്ടിൽ നിന്ന് പൂരിപ്പിക്കുക…";
-"Cutling Settings…" = "കട്ട്‌ലിംഗ് ക്രമീകരണങ്ങൾ…";
+"Cutling Settings…" = "കട്ട്‌ലിംഗ് ക്രമീകരണം…";
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "Fill" = "പൂരിപ്പിക്കുക";
@@ -828,7 +828,7 @@
 "Fill from the Screen" = "സ്ക്രീനിൽ നിന്ന് പൂരിപ്പിക്കുക";
 "One press reads the chat you’re in." = "ഒരു തവണ അമർത്തിയാൽ തുറന്നിരിക്കുന്ന ചാറ്റ് വായിക്കും.";
 "Add the shortcut." = "ഷോർട്ട്കട്ട് ചേർക്കുക.";
-"In Settings, choose it for the Action button or Back Tap." = "ക്രമീകരണങ്ങളിൽ ഇത് ആക്ഷൻ ബട്ടണിനോ ബാക്ക് ടാപ്പിനോ തിരഞ്ഞെടുക്കുക.";
+"In Settings, choose it for the Action button or Back Tap." = "ക്രമീകരണത്തിൽ ഇത് ആക്ഷൻ ബട്ടണിനോ ബാക്ക് ടാപ്പിനോ തിരഞ്ഞെടുക്കുക.";
 "In a chat, press. Then tap a cutling in the keyboard." = "ചാറ്റിൽ ബട്ടൺ അമർത്തുക. തുടർന്ന് കീബോർഡിൽ ഒരു കട്ട്‌ലിംഗ് ടാപ്പ് ചെയ്യുക.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "സ്ക്രീൻഷോട്ട് ഈ iPhone-ൽ തന്നെ വായിക്കുന്നു, സേവ് ചെയ്യുന്നില്ല. കണ്ടെത്തിയത് 10 മിനിറ്റ് കീബോർഡിൽ ഉണ്ടാകും.";
 "Add Shortcut" = "ഷോർട്ട്കട്ട് ചേർക്കുക";
@@ -872,18 +872,18 @@
 "time is after %@" = "സമയം %@-ന് ശേഷമാണെങ്കിൽ";
 "Running %@…" = "%@ പ്രവർത്തിക്കുന്നു…";
 "Run Again" = "വീണ്ടും പ്രവർത്തിപ്പിക്കുക";
-"No answer from Shortcuts" = "Shortcuts-ൽ നിന്ന് മറുപടിയില്ല";
-"Stopped in Shortcuts" = "Shortcuts-ൽ നിർത്തി";
+"No answer from Shortcuts" = "ഷോർട്ട്കട്ടുകൾ-ൽ നിന്ന് മറുപടിയില്ല";
+"Stopped in Shortcuts" = "ഷോർട്ട്കട്ടുകൾ-ൽ നിർത്തി";
 "%@ returned nothing" = "%@ ഒന്നും തിരികെ നൽകിയില്ല";
 "No shortcut named %@ on this Mac" = "ഈ Mac-ൽ %@ എന്ന പേരിൽ കുറുക്കുവഴിയില്ല";
 "Needs permission to run shortcuts" = "കുറുക്കുവഴികൾ പ്രവർത്തിപ്പിക്കാൻ അനുമതി വേണം";
 "No shortcut named %@ on this iPhone" = "ഈ iPhone-ൽ %@ എന്ന പേരിൽ കുറുക്കുവഴിയില്ല";
 "%@ didn’t finish" = "%@ പൂർത്തിയായില്ല";
 "%@ took too long" = "%@ വളരെയധികം സമയമെടുത്തു";
-"Name in Shortcuts" = "Shortcuts-ലെ പേര്";
+"Name in Shortcuts" = "ഷോർട്ട്കട്ടുകൾ-ലെ പേര്";
 "Search Shortcuts" = "കുറുക്കുവഴികൾ തിരയുക";
 "Loading your shortcuts…" = "നിങ്ങളുടെ കുറുക്കുവഴികൾ ലോഡ് ചെയ്യുന്നു…";
-"iOS doesn’t let an app list your shortcuts, so type the name as it is in Shortcuts." = "നിങ്ങളുടെ കുറുക്കുവഴികളുടെ പട്ടിക കാണാൻ iOS ഒരു ആപ്പിനെയും അനുവദിക്കുന്നില്ല, അതിനാൽ പേര് Shortcuts-ൽ ഉള്ളതുപോലെ തന്നെ ടൈപ്പ് ചെയ്യുക.";
+"iOS doesn’t let an app list your shortcuts, so type the name as it is in Shortcuts." = "നിങ്ങളുടെ കുറുക്കുവഴികളുടെ പട്ടിക കാണാൻ iOS ഒരു ആപ്പിനെയും അനുവദിക്കുന്നില്ല, അതിനാൽ പേര് ഷോർട്ട്കട്ടുകൾ-ൽ ഉള്ളതുപോലെ തന്നെ ടൈപ്പ് ചെയ്യുക.";
 "Input" = "ഇൻപുട്ട്";
 "Use Latest Value For" = "ഏറ്റവും പുതിയ മൂല്യം ഇത്രനേരം ഉപയോഗിക്കുക";
 "15 Minutes" = "15 മിനിറ്റ്";
@@ -893,11 +893,11 @@
 "The keyboard and the share sheet can’t run a shortcut. They type its latest value while it is newer than this." = "കീബോർഡിനും Share Sheet-നും കുറുക്കുവഴി പ്രവർത്തിപ്പിക്കാനാവില്ല. അതിന്റെ ഏറ്റവും പുതിയ മൂല്യം ഈ സമയത്തേക്കാൾ പുതിയതായിരിക്കുന്നിടത്തോളം അവ അതുതന്നെ ടൈപ്പ് ചെയ്യും.";
 "Run Now" = "ഇപ്പോൾ പ്രവർത്തിപ്പിക്കുക";
 "Latest Value" = "ഏറ്റവും പുതിയ മൂല്യം";
-"In Shortcuts, open “%@” and add Update Cutling Value as its last action." = "Shortcuts-ൽ “%@” തുറന്ന് അതിന്റെ അവസാന ആക്ഷനായി “കട്ട്‌ലിംഗ് മൂല്യം പുതുക്കുക” ചേർക്കുക.";
+"In Shortcuts, open “%@” and add Update Cutling Value as its last action." = "ഷോർട്ട്കട്ടുകൾ-ൽ “%@” തുറന്ന് അതിന്റെ അവസാന ആക്ഷനായി “കട്ട്‌ലിംഗ് മൂല്യം പുതുക്കുക” ചേർക്കുക.";
 "your shortcut" = "നിങ്ങളുടെ കുറുക്കുവഴി";
 "Give it the shortcut’s result." = "അതിന് കുറുക്കുവഴിയുടെ ഫലം നൽകുക.";
 "Run the shortcut from an automation: when an app opens, or every morning." = "ഒരു ഓട്ടോമേഷനിൽ നിന്ന് കുറുക്കുവഴി പ്രവർത്തിപ്പിക്കുക: ഒരു ആപ്പ് തുറക്കുമ്പോൾ, അല്ലെങ്കിൽ എല്ലാ രാവിലെയും.";
-"Open Shortcuts" = "Shortcuts തുറക്കുക";
+"Open Shortcuts" = "ഷോർട്ട്കട്ടുകൾ തുറക്കുക";
 "Keep It Fresh with an Automation" = "ഓട്ടോമേഷൻ വഴി മൂല്യം പുതുമയോടെ നിലനിർത്തുക";
 "A Blank or Shortcut Result" = "ഒരു ശൂന്യസ്ഥലം അല്ലെങ്കിൽ കുറുക്കുവഴിയുടെ ഫലം";
 "The Day" = "ദിവസം";
@@ -923,7 +923,7 @@
 "Shortcut Name" = "കുറുക്കുവഴിയുടെ പേര്";
 "For Input" = "ഈ ഇൻപുട്ടിന്";
 "Update ${name} to ${value}" = "${name} എന്നതിന്റെ മൂല്യം ${value} ആക്കുക";
-"From Shortcuts · %@" = "Shortcuts-ൽ നിന്ന് · %@";
+"From Shortcuts · %@" = "ഷോർട്ട്കട്ടുകൾ-ൽ നിന്ന് · %@";
 "Latest value · %@" = "ഏറ്റവും പുതിയ മൂല്യം · %@";
 "macOS will say Cutling wants to control “Shortcuts Events”. That is the part of macOS that runs shortcuts. Cutling uses it only to run the shortcuts your cutlings name, **on this Mac**, and type what they return." = "കട്ട്‌ലിംഗ് “Shortcuts Events” നിയന്ത്രിക്കാൻ ആഗ്രഹിക്കുന്നു എന്ന് macOS പറയും. കുറുക്കുവഴികൾ പ്രവർത്തിപ്പിക്കുന്ന macOS-ന്റെ ഭാഗമാണത്. നിങ്ങളുടെ കട്ട്‌ലിംഗുകളിൽ പേരുള്ള കുറുക്കുവഴികൾ **ഈ Mac-ൽ** പ്രവർത്തിപ്പിക്കാനും അവ തിരികെ നൽകുന്നത് ടൈപ്പ് ചെയ്യാനും മാത്രമേ കട്ട്‌ലിംഗ് ഇത് ഉപയോഗിക്കൂ.";
 

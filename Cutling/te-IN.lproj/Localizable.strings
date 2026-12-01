@@ -3,7 +3,7 @@
 "Select Items" = "అంశాలను ఎంచుకో";
 "%lld Selected" = "%lld ఎంచుకోబడ్డాయి";
 "Reorder" = "మళ్లీ క్రమం";
-"Settings" = "సెట్టింగ్‌లు";
+"Settings" = "సెట్టింగ్స్";
 "Keyboard Setup" = "కీబోర్డ్ సెటప్";
 "New" = "కొత్తది";
 "Choose Icon" = "చిహ్నాన్ని ఎంచుకో";
@@ -67,7 +67,7 @@
 "Change Icon" = "ఐకాన్ మార్చు";
 "Paste from Clipboard" = "క్లిప్‌బోర్డ్ నుండి అతికించు";
 "Delete Cutling" = "కట్లింగ్ తొలగించు";
-"Open Settings to Enable" = "ప్రారంభించడానికి సెట్టింగ్‌లు తెరవండి";
+"Open Settings to Enable" = "ప్రారంభించడానికి సెట్టింగ్స్ తెరవండి";
 "Photos Library" = "ఫోటో లైబ్రరీ";
 "Choose File" = "ఫైల్ ఎంచుకోండి";
 "Choose from Photos" = "ఫోటోల నుండి ఎంచుకోండి";
@@ -155,7 +155,7 @@
 
 /* MARK: - Keyboard Setup */
 "Setup Progress" = "సెటప్ పురోగతి";
-"Open Cutling Settings" = "కట్లింగ్ సెట్టింగ్‌లు తెరవండి";
+"Open Cutling Settings" = "కట్లింగ్ సెట్టింగ్స్ తెరవండి";
 "Tap here, then switch to Cutling" = "ఇక్కడ నొక్కండి, తర్వాత కట్లింగ్‌కు మారండి";
 "How to Use Your Keyboard" = "మీ కీబోర్డ్‌ను ఎలా ఉపయోగించాలి";
 "Storage Limits" = "నిల్వ పరిమితులు";
@@ -163,7 +163,7 @@
 "Set Up Your Keyboard" = "మీ కీబోర్డ్‌ను సెట్ చేయండి";
 "Your Cutling keyboard is ready! While typing anywhere, tap the 🌐 globe icon on your keyboard to switch to Cutling." = "మీ కట్లింగ్ కీబోర్డ్ సిద్ధంగా ఉంది! ఎక్కడైనా టైప్ చేస్తున్నప్పుడు, కట్లింగ్‌కు మారడానికి మీ కీబోర్డ్‌లో 🌐 గ్లోబ్ ఐకాన్ నొక్కండి.";
 "Follow the two simple steps below to start using your custom keyboard. This page will automatically update as you complete each step." = "మీ కస్టమ్ కీబోర్డ్ ఉపయోగించడం ప్రారంభించడానికి దిగువన ఉన్న రెండు సులభమైన దశలను అనుసరించండి. ప్రతి దశ పూర్తి చేసినప్పుడు ఈ పేజీ స్వయంచాలకంగా అప్‌డేట్ అవుతుంది.";
-"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**దశ 1:** దిగువన 'కట్లింగ్ సెట్టింగ్‌లు తెరవండి' నొక్కండి, **కీబోర్డ్‌లు** కు వెళ్ళి జాబితా నుండి **కట్లింగ్**‌ను ఎంచుకోండి.";
+"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**దశ 1:** దిగువన 'కట్లింగ్ సెట్టింగ్స్ తెరవండి' నొక్కండి, **కీబోర్డ్‌లు** కు వెళ్ళి జాబితా నుండి **కట్లింగ్**‌ను ఎంచుకోండి.";
 "**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**దశ 2:** **పూర్తి యాక్సెస్ అనుమతించు** ఆన్ అయి ఉందని నిర్ధారించుకోండి. ఇది కీబోర్డ్ మీ క్లిప్‌బోర్డ్‌కు చిత్రాలను కాపీ చేయడానికి అనుమతిస్తుంది. మీ డేటా ప్రైవేట్‌గా ఉంటుంది మరియు ఎక్కడికీ పంపబడదు.";
 "**Step 3:** Tap on the text input and choose \"Cutling\" using the 🌐 globe icon on your keyboard to update the \"Full Access\" status." = "**దశ 3:** టెక్స్ట్ ఇన్‌పుట్‌పై నొక్కి, \"పూర్తి యాక్సెస్\" స్థితిని అప్‌డేట్ చేయడానికి మీ కీబోర్డ్‌లో 🌐 గ్లోబ్ ఐకాన్ ఉపయోగించి \"కట్లింగ్\"‌ను ఎంచుకోండి.";
 "**Step 4:** You're good to go! The usage guide is provided below." = "**దశ 4:** మీరు సిద్ధంగా ఉన్నారు! ఉపయోగ గైడ్ దిగువన అందించబడింది.";
@@ -204,11 +204,11 @@
 "Ask Siri to add, copy, or search your cutlings hands-free." = "చేతులు ఉపయోగించకుండా మీ కట్లింగ్‌లను జోడించమని, కాపీ చేయమని లేదా శోధించమని Siri ని అడగండి.";
 
 /* MARK: - Setup Guide Instructions */
-"Open Cutling in your device's **Settings** app." = "మీ పరికరంలోని **సెట్టింగ్‌లు** యాప్‌లో Cutling‌ను తెరవండి.";
+"Open Cutling in your device's **Settings** app." = "మీ పరికరంలోని **సెట్టింగ్స్** యాప్‌లో Cutling‌ను తెరవండి.";
 "Tap **Keyboards** and enable **Cutling**." = "**కీబోర్డ్‌లు** నొక్కి **Cutling** ని ప్రారంభించండి.";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "కీబోర్డ్ చిత్రాలను మీ క్లిప్‌బోర్డ్‌కు కాపీ చేయగలిగేలా **పూర్తి యాక్సెస్‌ను అనుమతించు** ను ఆన్ చేయండి.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "క్రింద ఉన్న వచన ఫీల్డ్‌ను నొక్కి, తర్వాత **Cutling** కి మారడానికి 🌐 గ్లోబ్ కీని ఉపయోగించండి. ఇది అన్నీ సరిగా సెట్ చేయబడ్డాయని ధృవీకరిస్తుంది.";
-"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "iCloud సింక్ ఒక **ప్రయోగాత్మక లక్షణం**. ఇది అన్ని పరిస్థితులలో సరిగా పనిచేయకపోవచ్చు, ఇది డేటా నష్టానికి దారి తీయవచ్చు. మీరు దీన్ని తర్వాత ఎప్పుడైనా సెట్టింగ్‌లలో మార్చవచ్చు.";
+"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "iCloud సింక్ ఒక **ప్రయోగాత్మక లక్షణం**. ఇది అన్ని పరిస్థితులలో సరిగా పనిచేయకపోవచ్చు, ఇది డేటా నష్టానికి దారి తీయవచ్చు. మీరు దీన్ని తర్వాత ఎప్పుడైనా సెట్టింగ్స్‌లో మార్చవచ్చు.";
 
 /* MARK: - Recently Deleted */
 "Recently Deleted" = "ఇటీవల తొలగించబడ్డవి";
@@ -349,7 +349,7 @@
 "You're all set" = "అన్నీ సిద్ధం";
 "Launch at login" = "లాగిన్ సమయంలో ప్రారంభించు";
 "Open Cutling automatically when you sign in." = "మీరు సైన్ ఇన్ చేసినప్పుడు కట్లింగ్ స్వయంచాలకంగా తెరుచుకుంటుంది.";
-"Accessibility access" = "యాక్సెసిబిలిటీ యాక్సెస్";
+"Accessibility access" = "Device Control and Data Access";
 "Granted. Cutling can paste directly into other apps." = "మంజూరు చేయబడింది. కట్లింగ్ ఇతర యాప్‌లలో నేరుగా అతికించగలదు.";
 "Lets Cutling paste a cutling straight into the app you were using." = "మీరు ఉపయోగిస్తున్న యాప్‌లోకి నేరుగా ఒక కట్లింగ్‌ను అతికించడానికి కట్లింగ్‌ను అనుమతిస్తుంది.";
 "Grant" = "మంజూరు చేయి";
@@ -372,20 +372,20 @@
 "History" = "చరిత్ర";
 "No saved cutlings yet" = "ఇంకా సేవ్ చేసిన కట్లింగ్‌లు లేవు";
 "Copy something to see it here" = "ఇక్కడ చూడడానికి ఏదైనా కాపీ చేయండి";
-"Clipboard history is off. Enable it in Settings." = "క్లిప్‌బోర్డ్ చరిత్ర ఆఫ్‌లో ఉంది. సెట్టింగ్‌లలో ఆన్ చేయండి.";
+"Clipboard history is off. Enable it in Settings." = "క్లిప్‌బోర్డ్ చరిత్ర ఆఫ్‌లో ఉంది. సెట్టింగ్స్‌లో ఆన్ చేయండి.";
 "Spotlight" = "Spotlight";
 "Include in Spotlight Search" = "Spotlight శోధనలో చేర్చండి";
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "మీ కట్లింగ్‌లను Spotlight నుండి శోధించదగినవిగా చేయండి. సున్నితమైన కంటెంట్ (క్రెడిట్ కార్డ్‌లు, API కీలు, JWT టోకెన్‌లు, సీడ్ పదబంధాలు, ప్రైవేట్ కీలు) ఎప్పటికీ ఇండెక్స్ చేయబడదు.";
 "Copy Cutling" = "కట్లింగ్‌ను కాపీ చేయండి";
 "Copy a cutling's contents to the clipboard." = "కట్లింగ్ యొక్క కంటెంట్‌ను క్లిప్‌బోర్డ్‌కు కాపీ చేస్తుంది.";
-"Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "ఈ పదబంధాలను Siri తో ఉపయోగించండి లేదా Shortcuts యాప్‌లో అన్ని Cutling షార్ట్‌కట్‌లను బ్రౌజ్ చేయండి.";
+"Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "ఈ పదబంధాలను Siri తో ఉపయోగించండి లేదా షార్ట్‌కట్స్ యాప్‌లో అన్ని Cutling షార్ట్‌కట్‌లను బ్రౌజ్ చేయండి.";
 "Copied \"%@\"" = "“%@” కాపీ చేయబడింది";
 
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "ఇతర యాప్‌లలోకి నేరుగా పేస్ట్ చేయండి";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "ఆన్‌లో ఉన్నప్పుడు, హాట్‌కీతో తెరిచిన పికర్ నుండి కట్లింగ్‌ను ఎంచుకుంటే, ముందుండిన యాప్‌కు ఒక ⌘V కీస్ట్రోక్ పంపబడుతుంది, తద్వారా కట్లింగ్ కర్సర్ వద్ద పేస్ట్ అవుతుంది. డిఫాల్ట్‌గా ఆఫ్. ఆఫ్ ఉన్నప్పుడు, కట్లింగ్ క్లిప్‌బోర్డ్‌కు కాపీ చేస్తుంది, మీరు ⌘V ద్వారా మాన్యువల్‌గా పేస్ట్ చేస్తారు.";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "మీరు ఒక కట్లింగ్‌ను ఎంచుకున్న తర్వాత, ముందుగా ఫోకస్‌లో ఉన్న యాప్‌కు ⌘V కీస్ట్రోక్ పంపేందుకు మాత్రమే కట్లింగ్ యాక్సెసిబిలిటీ యాక్సెస్‌ను ఉపయోగిస్తుంది. ఇది ఇతర యాప్‌ల UIని చదవదు లేదా మీ కంప్యూటర్‌ను నియంత్రించదు.";
-"Direct paste needs Accessibility access." = "నేరుగా పేస్ట్ చేయడానికి యాక్సెసిబిలిటీ యాక్సెస్ అవసరం.";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "మీరు ఒక కట్లింగ్‌ను ఎంచుకున్న తర్వాత, ముందుగా ఫోకస్‌లో ఉన్న యాప్‌కు ⌘V కీస్ట్రోక్ పంపేందుకు మాత్రమే కట్లింగ్ “Device Control and Data Access”‌ను ఉపయోగిస్తుంది. ఇది ఇతర యాప్‌ల UIని చదవదు లేదా మీ కంప్యూటర్‌ను నియంత్రించదు.";
+"Direct paste needs Accessibility access." = "నేరుగా పేస్ట్ చేయడానికి “Device Control and Data Access” అవసరం.";
 
 /* MARK: - Interactive Tutorial (iOS walkthrough) */
 "How to Use Cutling" = "కట్లింగ్‌ను ఎలా ఉపయోగించాలి";
@@ -417,7 +417,7 @@
 "Leave Tutorial?" = "ట్యుటోరియల్ నుండి నిష్క్రమించాలా?";
 "Leave" = "నిష్క్రమించు";
 "Continue Tutorial" = "ట్యుటోరియల్ కొనసాగించు";
-"You can restart it anytime from How to Use Cutling in the keyboard settings." = "కీబోర్డ్ సెట్టింగ్‌లలోని కట్లింగ్‌ను ఎలా ఉపయోగించాలి నుండి మీరు దీన్ని ఎప్పుడైనా మళ్లీ ప్రారంభించవచ్చు.";
+"You can restart it anytime from How to Use Cutling in the keyboard settings." = "కీబోర్డ్ సెట్టింగ్స్‌లోని కట్లింగ్‌ను ఎలా ఉపయోగించాలి నుండి మీరు దీన్ని ఎప్పుడైనా మళ్లీ ప్రారంభించవచ్చు.";
 
 /* MARK: - Updates (macOS, direct-download build) */
 "Updates" = "అప్‌డేట్‌లు";
@@ -425,7 +425,7 @@
 "Check for updates automatically" = "అప్‌డేట్‌ల కోసం ఆటోమేటిక్‌గా తనిఖీ చేయి";
 "Automatic updates" = "ఆటోమేటిక్ అప్‌డేట్‌లు";
 "Let Cutling check for and install new versions on its own." = "కట్లింగ్ తనంతట తానే కొత్త వెర్షన్‌ల కోసం తనిఖీ చేసి ఇన్‌స్టాల్ చేయనివ్వండి.";
-"A few quick settings so Cutling can work the way you'd expect. You can change any of these later in Settings." = "మీరు ఆశించిన విధంగా కట్లింగ్ పని చేయడానికి కొన్ని త్వరిత సెట్టింగ్‌లు. వీటిలో దేన్నైనా మీరు తర్వాత సెట్టింగ్‌లలో మార్చవచ్చు.";
+"A few quick settings so Cutling can work the way you'd expect. You can change any of these later in Settings." = "మీరు ఆశించిన విధంగా కట్లింగ్ పని చేయడానికి కొన్ని త్వరిత సెట్టింగ్స్. వీటిలో దేన్నైనా మీరు తర్వాత సెట్టింగ్స్‌లో మార్చవచ్చు.";
 
 /* macOS Settings, picker and welcome (Mac-only) */
 "Record" = "రికార్డ్ చేయి";
@@ -520,11 +520,11 @@
 "Images Too" = "చిత్రాలూ పనిచేస్తాయి";
 "Copy a saved image with one tap and paste it anywhere." = "సేవ్ చేసిన చిత్రాన్ని ఒక్క నొక్కుతో కాపీ చేసి ఎక్కడైనా అతికించండి";
 "Add the Keyboard" = "కీబోర్డ్‌ను జోడించండి";
-"Turn on Cutling in Settings, then come back." = "సెట్టింగ్‌లలో కట్లింగ్‌ను ఆన్ చేసి, ఈ యాప్‌కు తిరిగి రండి";
+"Turn on Cutling in Settings, then come back." = "సెట్టింగ్స్‌లో కట్లింగ్‌ను ఆన్ చేసి, ఈ యాప్‌కు తిరిగి రండి";
 "About Full Access" = "పూర్తి యాక్సెస్ గురించి";
-"Open Settings" = "సెట్టింగ్‌లు తెరవండి";
-"Video of the Settings steps: tap Keyboards, turn on Cutling, then turn on Allow Full Access and tap Allow." = "సెట్టింగ్‌ల దశల వీడియో: కీబోర్డ్‌లు నొక్కండి, కట్లింగ్‌ను ఆన్ చేయండి, పూర్తి యాక్సెస్‌ను అనుమతించు ఆన్ చేసి, అనుమతించు నొక్కండి";
-"Play the Settings steps" = "సెట్టింగ్‌ల దశలను ప్లే చేయండి";
+"Open Settings" = "సెట్టింగ్స్ తెరవండి";
+"Video of the Settings steps: tap Keyboards, turn on Cutling, then turn on Allow Full Access and tap Allow." = "సెట్టింగ్స్ దశల వీడియో: కీబోర్డ్‌లు నొక్కండి, కట్లింగ్‌ను ఆన్ చేయండి, పూర్తి యాక్సెస్‌ను అనుమతించు ఆన్ చేసి, అనుమతించు నొక్కండి";
+"Play the Settings steps" = "సెట్టింగ్స్ దశలను ప్లే చేయండి";
 "Cutling types your text without it." = "కట్లింగ్ ఇది లేకుండానే టెక్స్ట్ టైప్ చేస్తుంది";
 "Images and Clipboard" = "చిత్రాలు, క్లిప్‌బోర్డ్";
 "Full Access lets the keyboard copy a saved image and add what you copied." = "పూర్తి యాక్సెస్‌తో కీబోర్డ్ సేవ్ చేసిన చిత్రాన్ని కాపీ చేసి, మీరు కాపీ చేసినదాన్ని జోడిస్తుంది";
@@ -555,7 +555,7 @@
 "Bold" = "బోల్డ్";
 "Italic" = "ఇటాలిక్";
 "Underline" = "అండర్‌లైన్";
-"Strikethrough" = "స్ట్రైక్‌త్రూ";
+"Strikethrough" = "కొట్టివేత";
 "Highlight" = "హైలైట్";
 "Monospace" = "మోనోస్పేస్";
 "Add Link" = "లింక్ జోడించు";
@@ -726,14 +726,14 @@
 /* Mac picker (ASG271): the More button, the armed Clear History, Settings in the More menu. */
 "More" = "మరిన్ని";
 "Clear History?" = "చరిత్రను క్లియర్ చేయి?";
-"Settings…" = "సెట్టింగ్‌లు…";
+"Settings…" = "సెట్టింగ్స్…";
 "Clipboard" = "క్లిప్‌బోర్డ్";
 "Waiting for you to allow Cutling in Login Items." = "లాగిన్ ఐటెమ్‌లలో కట్లింగ్‌ను అనుమతించే వరకు వేచి ఉంది.";
 "Login Items…" = "లాగిన్ ఐటెమ్‌లు…";
 "macOS may ask you to allow this." = "macOS మీ అనుమతి అడగవచ్చు.";
 "Another app uses that shortcut. Cutling kept %@." = "మరొక యాప్ ఆ షార్ట్‌కట్‌ను ఉపయోగిస్తోంది. కట్లింగ్ %@ నే ఉంచింది.";
 "Opens Cutling beside the pointer, from any app." = "ఏ యాప్ నుండైనా పాయింటర్ పక్కన కట్లింగ్‌ను తెరుస్తుంది.";
-"If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision." = "పనిచేయకపోతే సిస్టమ్ సెట్టింగ్‌లు → కీబోర్డ్ → కీబోర్డ్ షార్ట్‌కట్‌లలో ఘర్షణ ఉందేమో చూడండి.";
+"If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision." = "పనిచేయకపోతే సిస్టమ్ సెట్టింగ్స్ → కీబోర్డ్ → కీబోర్డ్ షార్ట్‌కట్‌లలో ఘర్షణ ఉందేమో చూడండి.";
 "When off, Cutling keeps running and opens with %@." = "ఆఫ్‌లో ఉన్నప్పుడు కట్లింగ్ నడుస్తూనే ఉంటుంది, %@ తో తెరుచుకుంటుంది.";
 "Show Again" = "మళ్లీ చూపించు";
 "Show the picker's tips once more." = "పికర్ చిట్కాలను మరోసారి చూపించు.";
@@ -769,7 +769,7 @@
 "Reading %@…" = "%@ చదువుతోంది…";
 "Copied text" = "కాపీ చేసిన వచనం";
 "Filling from other windows is off" = "ఇతర విండోల నుండి నింపడం ఆఫ్‌లో ఉంది";
-"Open System Settings" = "సిస్టమ్ సెట్టింగ్‌లు తెరవండి";
+"Open System Settings" = "సిస్టమ్ సెట్టింగ్స్ తెరవండి";
 "Needs permission to read windows" = "విండోలను చదవడానికి అనుమతి కావాలి";
 "Needs permission to see the window" = "విండోను చూడటానికి అనుమతి కావాలి";
 "On after Cutling reopens" = "కట్లింగ్ మళ్లీ తెరిచాక ఆన్ అవుతుంది";
@@ -779,18 +779,18 @@
 "Order Number" = "ఆర్డర్ నంబర్";
 "Amount" = "మొత్తం";
 "Fill this reply from your other window?" = "ఈ జవాబును మీ మరో విండో నుండి నింపాలా?";
-"When you open a reply with blanks to fill, Cutling reads the words in the window you were typing in, **on this Mac**, and puts in the names, dates and numbers it finds. Nothing it reads is saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "నింపాల్సిన ఖాళీలు ఉన్న జవాబును మీరు తెరిచినప్పుడు, మీరు టైప్ చేస్తున్న విండోలోని పదాలను కట్లింగ్ **ఈ Mac లోనే** చదివి, దొరికిన పేర్లు, తేదీలు, సంఖ్యలను నింపుతుంది. చదివినదేదీ సేవ్ చేయదు, పంపదు. ఎప్పుడైనా కట్లింగ్ సెట్టింగ్‌లలో, ఇతర విండోల నుండి నింపండి కింద ఆఫ్ చేయవచ్చు.";
+"When you open a reply with blanks to fill, Cutling reads the words in the window you were typing in, **on this Mac**, and puts in the names, dates and numbers it finds. Nothing it reads is saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "నింపాల్సిన ఖాళీలు ఉన్న జవాబును మీరు తెరిచినప్పుడు, మీరు టైప్ చేస్తున్న విండోలోని పదాలను కట్లింగ్ **ఈ Mac లోనే** చదివి, దొరికిన పేర్లు, తేదీలు, సంఖ్యలను నింపుతుంది. చదివినదేదీ సేవ్ చేయదు, పంపదు. ఎప్పుడైనా కట్లింగ్ సెట్టింగ్స్‌లో, ఇతర విండోల నుండి నింపండి కింద ఆఫ్ చేయవచ్చు.";
 "Fields marked as passwords are never read." = "పాస్‌వర్డ్‌గా గుర్తించిన ఫీల్డ్‌లను ఎప్పుడూ చదవదు.";
 "Turn On" = "ఆన్ చేయి";
 "Next, macOS will ask you" = "తర్వాత, macOS మిమ్మల్ని అడుగుతుంది";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "కట్లింగ్ “control this computer” చేయాలనుకుంటోందని macOS చెబుతుంది. ఇతర విండోలను చదివే ఏ యాప్‌కైనా macOS వాడే మాట అది. మీరు టైప్ చేస్తున్న విండోను చదవడానికి, అతికించడానికి మాత్రమే కట్లింగ్ దీన్ని వాడుతుంది. Privacy & Security › Accessibility లో కట్లింగ్‌ను ఆన్ చేయండి.";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "కట్లింగ్ “control this computer” చేయాలనుకుంటోందని macOS చెబుతుంది. ఇతర విండోలను చదివే ఏ యాప్‌కైనా macOS వాడే మాట అది. మీరు టైప్ చేస్తున్న విండోను చదవడానికి, అతికించడానికి మాత్రమే కట్లింగ్ దీన్ని వాడుతుంది. Privacy & Security › Device Control and Data Access లో కట్లింగ్‌ను ఆన్ చేయండి.";
 "Fill from Other Windows" = "ఇతర విండోల నుండి నింపండి";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "నింపాల్సిన ఖాళీలు ఉన్న జవాబును తెరిచినప్పుడు, మీరు టైప్ చేస్తున్న విండోను చదువుతుంది. ఈ Mac లోనే చదువుతుంది, సేవ్ చేయదు, పంపదు.";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "మీరు వాడుతున్న యాప్‌లో అతికించడానికి కట్లింగ్‌కు యాక్సెసిబిలిటీ కావాలి. ఇతర విండోల నుండి నింపండి ఆన్‌లో ఉంటే ఆ విండోను చదవడానికీ కావాలి.";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "మీరు వాడుతున్న యాప్‌లో అతికించడానికి కట్లింగ్‌కు “Device Control and Data Access” కావాలి. ఇతర విండోల నుండి నింపండి ఆన్‌లో ఉంటే ఆ విండోను చదవడానికీ కావాలి.";
 "Read %@ from a screenshot?" = "%@ ను స్క్రీన్‌షాట్ నుండి చదవాలా?";
-"%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ తన పదాలను ఇతర యాప్‌లు చదవనివ్వదు. అందుకే కట్లింగ్ దాని విండో స్క్రీన్‌షాట్ ఒకటి తీసుకుని, **ఈ Mac లోనే** చదివి, దొరికినవి జాబితా చేయగలదు. స్క్రీన్‌షాట్‌ను సేవ్ చేయదు, పంపదు. ఎప్పుడైనా కట్లింగ్ సెట్టింగ్‌లలో, విండో స్క్రీన్‌షాట్ నుండి నింపండి కింద ఆఫ్ చేయవచ్చు.";
+"%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ తన పదాలను ఇతర యాప్‌లు చదవనివ్వదు. అందుకే కట్లింగ్ దాని విండో స్క్రీన్‌షాట్ ఒకటి తీసుకుని, **ఈ Mac లోనే** చదివి, దొరికినవి జాబితా చేయగలదు. స్క్రీన్‌షాట్‌ను సేవ్ చేయదు, పంపదు. ఎప్పుడైనా కట్లింగ్ సెట్టింగ్స్‌లో, విండో స్క్రీన్‌షాట్ నుండి నింపండి కింద ఆఫ్ చేయవచ్చు.";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "స్క్రీన్‌షాట్‌లో పాస్‌వర్డ్ ఫీల్డ్‌లు కట్లింగ్‌కు కనిపించవు. పాస్‌వర్డ్ మేనేజర్‌లను, మీ ఎప్పుడూ చదవవద్దు జాబితాలోని యాప్‌లను ఎప్పుడూ క్యాప్చర్ చేయదు.";
-"When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window." = "నింపాల్సిన ఖాళీలు ఉన్న జవాబును మీరు తెరిచినప్పుడు, మీరు టైప్ చేస్తున్న విండో స్క్రీన్‌షాట్ ఒకటి తీసి, అందులోని పదాలను **ఈ Mac లోనే** చదివి, దొరికిన పేర్లు, తేదీలు, సంఖ్యలను జాబితా చేస్తుంది. స్క్రీన్‌షాట్‌ను సేవ్ చేయదు, పంపదు. ఎప్పుడైనా కట్లింగ్ సెట్టింగ్‌లలో, విండో స్క్రీన్‌షాట్ నుండి నింపండి కింద ఆఫ్ చేయవచ్చు.";
+"When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window." = "నింపాల్సిన ఖాళీలు ఉన్న జవాబును మీరు తెరిచినప్పుడు, మీరు టైప్ చేస్తున్న విండో స్క్రీన్‌షాట్ ఒకటి తీసి, అందులోని పదాలను **ఈ Mac లోనే** చదివి, దొరికిన పేర్లు, తేదీలు, సంఖ్యలను జాబితా చేస్తుంది. స్క్రీన్‌షాట్‌ను సేవ్ చేయదు, పంపదు. ఎప్పుడైనా కట్లింగ్ సెట్టింగ్స్‌లో, విండో స్క్రీన్‌షాట్ నుండి నింపండి కింద ఆఫ్ చేయవచ్చు.";
 "macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "మీ మొత్తం స్క్రీన్ గురించి macOS హెచ్చరిస్తుంది. మీరు టైప్ చేస్తున్న విండో స్క్రీన్‌షాట్ ఒక్కటే కట్లింగ్ తీస్తుంది, శబ్దాన్ని రికార్డ్ చేయదు. Privacy & Security › Screen & System Audio Recording లో కట్లింగ్‌ను ఆన్ చేయండి. కట్లింగ్‌ను మళ్లీ తెరవమని macOS అడుగుతుంది, ప్రతి నెలా మళ్లీ అడగవచ్చు. Apple ఆన్-డివైస్ టెక్స్ట్ రీడర్ సిద్ధమయ్యే వరకు మొదటి చదవడానికి సుమారు 2 నిమిషాలు పడుతుంది.";
 "Use a Screenshot When an App Shares No Text" = "యాప్ వచనం ఇవ్వకపోతే స్క్రీన్‌షాట్ వాడండి";
 "Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "నింపాల్సిన ఖాళీలు ఉన్న జవాబును తెరిచినప్పుడు ఆ విండో స్క్రీన్‌షాట్ ఒకటి తీసి ఈ Mac లో చదువుతుంది. స్క్రీన్‌షాట్ సేవ్ కాదు. Screen & System Audio Recording కావాలి.";
@@ -815,7 +815,7 @@
 "Never Read…" = "ఎప్పుడూ చదవవద్దు…";
 "Fill from Other Windows…" = "ఇతర విండోల నుండి నింపండి…";
 "Fill from a Screenshot of the Window…" = "విండో స్క్రీన్‌షాట్ నుండి నింపండి…";
-"Cutling Settings…" = "కట్లింగ్ సెట్టింగ్‌లు…";
+"Cutling Settings…" = "కట్లింగ్ సెట్టింగ్స్…";
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "Fill" = "నింపు";
@@ -828,7 +828,7 @@
 "Fill from the Screen" = "స్క్రీన్ నుండి నింపండి";
 "One press reads the chat you’re in." = "ఒకసారి నొక్కితే తెరిచి ఉన్న చాట్‌ను చదువుతుంది.";
 "Add the shortcut." = "షార్ట్‌కట్‌ను జోడించండి.";
-"In Settings, choose it for the Action button or Back Tap." = "సెట్టింగ్‌లలో దీన్ని యాక్షన్ బటన్‌కు లేదా బ్యాక్ ట్యాప్‌కు ఎంచుకోండి.";
+"In Settings, choose it for the Action button or Back Tap." = "సెట్టింగ్స్‌లో దీన్ని యాక్షన్ బటన్‌కు లేదా “వెనుకవైపు ట్యాప్ చేయండి”కు ఎంచుకోండి.";
 "In a chat, press. Then tap a cutling in the keyboard." = "చాట్‌లో బటన్ నొక్కండి. తర్వాత కీబోర్డ్‌లో ఒక కట్లింగ్‌ను ట్యాప్ చేయండి.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "స్క్రీన్‌షాట్ ఈ iPhoneలోనే చదవబడుతుంది, సేవ్ కాదు. దొరికినవి 10 నిమిషాలు కీబోర్డ్‌లో ఉంటాయి.";
 "Add Shortcut" = "షార్ట్‌కట్ జోడించండి";
@@ -872,18 +872,18 @@
 "time is after %@" = "సమయం %@ తర్వాతైతే";
 "Running %@…" = "%@ రన్ అవుతోంది…";
 "Run Again" = "మళ్లీ రన్ చేయి";
-"No answer from Shortcuts" = "Shortcuts నుండి జవాబు రాలేదు";
-"Stopped in Shortcuts" = "Shortcuts లో ఆపివేయబడింది";
+"No answer from Shortcuts" = "షార్ట్‌కట్స్ నుండి జవాబు రాలేదు";
+"Stopped in Shortcuts" = "షార్ట్‌కట్స్ లో ఆపివేయబడింది";
 "%@ returned nothing" = "%@ ఏమీ తిరిగి ఇవ్వలేదు";
 "No shortcut named %@ on this Mac" = "ఈ Mac లో %@ పేరుతో షార్ట్‌కట్ లేదు";
 "Needs permission to run shortcuts" = "షార్ట్‌కట్‌లను రన్ చేయడానికి అనుమతి కావాలి";
 "No shortcut named %@ on this iPhone" = "ఈ iPhone లో %@ పేరుతో షార్ట్‌కట్ లేదు";
 "%@ didn’t finish" = "%@ పూర్తి కాలేదు";
 "%@ took too long" = "%@ చాలా ఎక్కువ సమయం తీసుకుంది";
-"Name in Shortcuts" = "Shortcuts లో ఉన్న పేరు";
+"Name in Shortcuts" = "షార్ట్‌కట్స్ లో ఉన్న పేరు";
 "Search Shortcuts" = "షార్ట్‌కట్‌లను వెతుకు";
 "Loading your shortcuts…" = "మీ షార్ట్‌కట్‌లు లోడ్ అవుతున్నాయి…";
-"iOS doesn’t let an app list your shortcuts, so type the name as it is in Shortcuts." = "మీ షార్ట్‌కట్‌ల జాబితాను చూడటానికి iOS ఏ యాప్‌నూ అనుమతించదు, కాబట్టి పేరును Shortcuts లో ఉన్నట్టే టైప్ చేయండి.";
+"iOS doesn’t let an app list your shortcuts, so type the name as it is in Shortcuts." = "మీ షార్ట్‌కట్‌ల జాబితాను చూడటానికి iOS ఏ యాప్‌నూ అనుమతించదు, కాబట్టి పేరును షార్ట్‌కట్స్ లో ఉన్నట్టే టైప్ చేయండి.";
 "Input" = "ఇన్‌పుట్";
 "Use Latest Value For" = "తాజా విలువను ఇంతసేపు వాడు";
 "15 Minutes" = "15 నిమిషాలు";
@@ -893,11 +893,11 @@
 "The keyboard and the share sheet can’t run a shortcut. They type its latest value while it is newer than this." = "కీబోర్డ్, Share Sheet షార్ట్‌కట్‌ను రన్ చేయలేవు. దాని తాజా విలువ ఈ సమయం కంటే కొత్తదిగా ఉన్నంతవరకు అవి దాన్నే టైప్ చేస్తాయి.";
 "Run Now" = "ఇప్పుడు రన్ చేయి";
 "Latest Value" = "తాజా విలువ";
-"In Shortcuts, open “%@” and add Update Cutling Value as its last action." = "Shortcuts లో “%@”ను తెరిచి, దాని చివరి యాక్షన్‌గా “కట్లింగ్ విలువను అప్‌డేట్ చేయండి”ని జోడించండి.";
+"In Shortcuts, open “%@” and add Update Cutling Value as its last action." = "షార్ట్‌కట్స్ లో “%@”ను తెరిచి, దాని చివరి యాక్షన్‌గా “కట్లింగ్ విలువను అప్‌డేట్ చేయండి”ని జోడించండి.";
 "your shortcut" = "మీ షార్ట్‌కట్";
 "Give it the shortcut’s result." = "దానికి షార్ట్‌కట్ ఫలితాన్ని ఇవ్వండి.";
 "Run the shortcut from an automation: when an app opens, or every morning." = "షార్ట్‌కట్‌ను ఆటోమేషన్ నుండి రన్ చేయండి: ఏదైనా యాప్ తెరిచినప్పుడు, లేదా ప్రతి ఉదయం.";
-"Open Shortcuts" = "Shortcuts తెరువు";
+"Open Shortcuts" = "షార్ట్‌కట్స్ తెరువు";
 "Keep It Fresh with an Automation" = "ఆటోమేషన్‌తో విలువను తాజాగా ఉంచండి";
 "A Blank or Shortcut Result" = "ఒక ఖాళీ లేదా షార్ట్‌కట్ ఫలితం";
 "The Day" = "రోజు";
@@ -923,7 +923,7 @@
 "Shortcut Name" = "షార్ట్‌కట్ పేరు";
 "For Input" = "ఈ ఇన్‌పుట్ కోసం";
 "Update ${name} to ${value}" = "${name} విలువను ${value}గా అప్‌డేట్ చేయి";
-"From Shortcuts · %@" = "Shortcuts నుండి · %@";
+"From Shortcuts · %@" = "షార్ట్‌కట్స్ నుండి · %@";
 "Latest value · %@" = "తాజా విలువ · %@";
 "macOS will say Cutling wants to control “Shortcuts Events”. That is the part of macOS that runs shortcuts. Cutling uses it only to run the shortcuts your cutlings name, **on this Mac**, and type what they return." = "కట్లింగ్ “Shortcuts Events”ను నియంత్రించాలనుకుంటోందని macOS చెబుతుంది. అది షార్ట్‌కట్‌లను రన్ చేసే macOS భాగం. మీ కట్లింగ్‌లలో పేరున్న షార్ట్‌కట్‌లను **ఈ Mac లో** రన్ చేయడానికి, అవి తిరిగి ఇచ్చేదాన్ని టైప్ చేయడానికి మాత్రమే కట్లింగ్ దీన్ని వాడుతుంది.";
 

@@ -116,7 +116,7 @@
 "This will replace the current text with whatever is in your clipboard." = "Tämä korvaa nykyisen tekstin sillä, mitä leikepöydälläsi on.";
 "This will replace the current image with whatever is in your clipboard." = "Tämä korvaa nykyisen kuvan sillä, mitä leikepöydälläsi on.";
 "This cutling will be automatically deleted at the selected date and time." = "Tämä cutling poistetaan automaattisesti valittuna päivänä ja kellonaikana.";
-"Each text cutling can hold up to %lld characters." = "Yksi tekstilcutling voi sisältää enintään %lld merkkiä.";
+"Each text cutling can hold up to %lld characters." = "Yksi teksti-cutling voi sisältää enintään %lld merkkiä.";
 
 /* MARK: - Alerts */
 "Limit Reached" = "Raja saavutettu";
@@ -130,7 +130,7 @@
 /* MARK: - CutlingStore Errors */
 "You've reached the maximum of %lld total cutlings. Delete some to add more." = "Olet saavuttanut enimmäismäärän %lld Cutlingia yhteensä. Poista joitakin lisätäksesi uusia.";
 "You've reached the maximum of %lld image cutlings. Images use significant memory in the keyboard. Delete some images to add more." = "Olet saavuttanut enimmäismäärän %lld kuvacutlingia. Kuvat käyttävät paljon muistia näppäimistössä. Poista joitakin kuvia lisätäksesi uusia.";
-"You've reached the maximum of %lld text cutlings. Delete some to add more." = "Olet saavuttanut enimmäismäärän %lld tekstilcutlingia. Poista joitakin lisätäksesi uusia.";
+"You've reached the maximum of %lld text cutlings. Delete some to add more." = "Olet saavuttanut enimmäismäärän %lld teksti-cutlingia. Poista joitakin lisätäksesi uusia.";
 
 /* MARK: - Input Type Suggestions */
 "Input Type Suggestions" = "Syöttötyypin ehdotukset";
@@ -387,7 +387,7 @@
 "You're all set" = "Kaikki on valmista";
 "Launch at login" = "Käynnistä kirjautuessa";
 "Open Cutling automatically when you sign in." = "Avaa Cutling automaattisesti kirjautuessasi sisään.";
-"Accessibility access" = "Käyttöapuoikeus";
+"Accessibility access" = "Laitehallinta ja tietojen käyttö";
 "Granted. Cutling can paste directly into other apps." = "Myönnetty. Cutling voi liittää suoraan muihin sovelluksiin.";
 "Lets Cutling paste a cutling straight into the app you were using." = "Sallii Cutlingin liittää cutlingin suoraan käyttämääsi sovellukseen.";
 "Grant" = "Myönnä";
@@ -422,8 +422,8 @@
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "Liitä suoraan muihin sovelluksiin";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "Kun käytössä, Cutlingin valinta pikanäppäimellä avatusta valitsimesta lähettää yhden ⌘V-näppäinpainalluksen edustalla olleeseen sovellukseen, jolloin Cutling liitetään kohdistimen kohdalle. Oletuksena pois käytöstä. Kun pois käytöstä, Cutling kopioi leikepöydälle ja sinä liität käsin ⌘V:llä.";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Cutling käyttää käyttöapuoikeutta vain ⌘V-näppäinpainalluksen lähettämiseen aiemmin kohdistuksessa olleeseen sovellukseen, kun valitset Cutlingin. Se ei lue muiden sovellusten käyttöliittymää eikä hallitse tietokonettasi.";
-"Direct paste needs Accessibility access." = "Suora liittäminen vaatii käyttöapuoikeuden.";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "Cutling käyttää toimintoa ”Laitehallinta ja tietojen käyttö” vain ⌘V-näppäinpainalluksen lähettämiseen aiemmin kohdistuksessa olleeseen sovellukseen, kun valitset Cutlingin. Se ei lue muiden sovellusten käyttöliittymää eikä hallitse tietokonettasi.";
+"Direct paste needs Accessibility access." = "Suora liittäminen vaatii toiminnon ”Laitehallinta ja tietojen käyttö”.";
 
 /* MARK: - Updates (macOS, direct-download build) */
 "Updates" = "Päivitykset";
@@ -789,15 +789,15 @@
 "Fields marked as passwords are never read." = "Salasanakentiksi merkittyjä kenttiä ei koskaan lueta.";
 "Turn On" = "Ota käyttöön";
 "Next, macOS will ask you" = "Seuraavaksi macOS kysyy sinulta";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS sanoo, että Cutling haluaa ”ohjata tätä tietokonetta”. Näin macOS kutsuu kaikkia sovelluksia, jotka lukevat muita ikkunoita. Cutling käyttää sitä vain sen ikkunan lukemiseen, jossa kirjoitit, ja liittämiseen. Kytke Cutling päälle kohdassa Tietosuoja ja turvallisuus › Käyttöapu.";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS sanoo, että Cutling haluaa ”ohjata tätä tietokonetta”. Näin macOS kutsuu kaikkia sovelluksia, jotka lukevat muita ikkunoita. Cutling käyttää sitä vain sen ikkunan lukemiseen, jossa kirjoitit, ja liittämiseen. Kytke Cutling päälle kohdassa Tietosuoja ja suojaus › Laitehallinta ja tietojen käyttö.";
 "Fill from Other Windows" = "Täytä muista ikkunoista";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "Lukee ikkunan, jossa kirjoitit, kun avaat vastauksen, jossa on täytettäviä kohtia. Luetaan tällä Macilla, ei tallenneta eikä lähetetä.";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "Käyttöapu antaa Cutlingin liittää käyttämääsi sovellukseen ja, kun ”Täytä muista ikkunoista” on päällä, lukea sen ikkunan.";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "”Laitehallinta ja tietojen käyttö” antaa Cutlingin liittää käyttämääsi sovellukseen ja, kun ”Täytä muista ikkunoista” on päällä, lukea sen ikkunan.";
 "Read %@ from a screenshot?" = "Luetaanko %@ kuvakaappauksesta?";
 "%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ ei anna muiden sovellusten lukea sanojaan, joten Cutling voi käyttää sen sijaan yhtä kuvakaappausta sen ikkunasta, luettuna **tällä Macilla**, ja luetella löytämänsä. Kuvakaappausta ei tallenneta eikä lähetetä. Voit kytkeä tämän pois milloin tahansa Cutlingin asetuksista kohdasta ”Täytä muista ikkunoista”.";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "Cutling ei näe salasanakenttiä kuvakaappauksessa. Salasanojen hallintaohjelmia ja muita ”Älä lue koskaan” -luettelosi sovelluksia ei koskaan kaapata.";
 "When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window." = "Kun avaat vastauksen, jossa on täytettäviä kohtia, Cutling ottaa yhden kuvakaappauksen ikkunasta, jossa kirjoitit, lukee sen sanat **tällä Macilla** ja luettelee löytämänsä nimet, päivämäärät ja numerot. Kuvakaappausta ei tallenneta eikä lähetetä. Voit kytkeä tämän pois milloin tahansa Cutlingin asetuksista kohdasta ”Täytä ikkunan kuvakaappauksesta”.";
-"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOS varoittaa koko näytöstäsi. Cutling ottaa yhden kuvakaappauksen ikkunasta, jossa kirjoitit, eikä tallenna ääntä. Kytke Cutling päälle kohdassa Tietosuoja ja turvallisuus › Näytön ja järjestelmän äänen tallennus. macOS pyytää avaamaan Cutlingin uudelleen ja saattaa kysyä uudelleen joka kuukausi. Ensimmäinen lukeminen kestää noin 2 minuuttia, kun Applen tekstinlukija valmistellaan tällä Macilla.";
+"macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "macOS varoittaa koko näytöstäsi. Cutling ottaa yhden kuvakaappauksen ikkunasta, jossa kirjoitit, eikä tallenna ääntä. Kytke Cutling päälle kohdassa Tietosuoja ja suojaus › Näytön ja järjestelmän äänen tallennus. macOS pyytää avaamaan Cutlingin uudelleen ja saattaa kysyä uudelleen joka kuukausi. Ensimmäinen lukeminen kestää noin 2 minuuttia, kun Applen tekstinlukija valmistellaan tällä Macilla.";
 "Use a Screenshot When an App Shares No Text" = "Käytä kuvakaappausta, kun sovellus ei jaa tekstiä";
 "Takes one screenshot of that window when you open a reply with blanks to fill and reads it on this Mac. The screenshot isn’t saved. Needs Screen & System Audio Recording." = "Ottaa kuvakaappauksen siitä ikkunasta, kun avaat vastauksen, jossa on täytettäviä kohtia, ja lukee sen tällä Macilla. Kuvakaappausta ei tallenneta. Vaatii Näytön ja järjestelmän äänen tallennuksen.";
 "Fill from a Screenshot of the Window" = "Täytä ikkunan kuvakaappauksesta";
@@ -834,7 +834,7 @@
 "Fill from the Screen" = "Täytä näytöltä";
 "One press reads the chat you’re in." = "Yksi painallus lukee keskustelun, jossa olet.";
 "Add the shortcut." = "Lisää pikakomento.";
-"In Settings, choose it for the Action button or Back Tap." = "Valitse se Asetuksissa toimintopainikkeelle tai kohtaan Napautus takaosaan.";
+"In Settings, choose it for the Action button or Back Tap." = "Valitse se Asetuksissa toimintopainikkeelle tai kohtaan Takaosan napautus.";
 "In a chat, press. Then tap a cutling in the keyboard." = "Paina painiketta keskustelussa. Napauta sitten cutlingia näppäimistössä.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Kuvakaappaus luetaan tällä iPhonella, eikä sitä tallenneta. Löydetyt tiedot pysyvät näppäimistössä 10 minuuttia.";
 "Add Shortcut" = "Lisää pikakomento";

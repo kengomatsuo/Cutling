@@ -163,7 +163,7 @@
 "Set Up Your Keyboard" = "உங்கள் விசைப்பலகையை அமைக்கவும்";
 "Your Cutling keyboard is ready! While typing anywhere, tap the 🌐 globe icon on your keyboard to switch to Cutling." = "உங்கள் கட்லிங் விசைப்பலகை தயார்! எங்கு வேண்டுமானாலும் தட்டச்சு செய்யும்போது, கட்லிங்கிற்கு மாற உங்கள் விசைப்பலகையில் 🌐 குளோப் ஐகானைத் தட்டவும்.";
 "Follow the two simple steps below to start using your custom keyboard. This page will automatically update as you complete each step." = "உங்கள் தனிப்பயன் விசைப்பலகையைப் பயன்படுத்தத் தொடங்க கீழே உள்ள இரண்டு எளிய படிகளைப் பின்பற்றவும். ஒவ்வொரு படியையும் முடிக்கும்போது இந்தப் பக்கம் தானாகவே புதுப்பிக்கப்படும்.";
-"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**படி 1:** கீழே உள்ள 'கட்லிங் அமைப்புகளைத் திற' என்பதைத் தட்டி, **விசைப்பலகைகள்** சென்று பட்டியலிலிருந்து **கட்லிங்கு**-ஐ தேர்ந்தெடுக்கவும்.";
+"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**படி 1:** கீழே உள்ள 'கட்லிங் அமைப்புகளைத் திற' என்பதைத் தட்டி, **கீபோர்டுகள்** சென்று பட்டியலிலிருந்து **கட்லிங்கு**-ஐ தேர்ந்தெடுக்கவும்.";
 "**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**படி 2:** **முழு அணுகலை அனுமதி** இயக்கத்தில் உள்ளதா என்று உறுதிசெய்யவும். இது விசைப்பலகை படங்களை உங்கள் கிளிப்போர்டுக்கு நகலெடுக்க அனுமதிக்கிறது. உங்கள் தரவு தனிப்பட்டதாகவே இருக்கும், எங்கும் அனுப்பப்படாது.";
 "**Step 3:** Tap on the text input and choose \"Cutling\" using the 🌐 globe icon on your keyboard to update the \"Full Access\" status." = "**படி 3:** உரை உள்ளீட்டில் தட்டி, \"முழு அணுகல்\" நிலையைப் புதுப்பிக்க உங்கள் விசைப்பலகையில் 🌐 குளோப் ஐகானைப் பயன்படுத்தி \"கட்லிங்கு\"-ஐ தேர்ந்தெடுக்கவும்.";
 "**Step 4:** You're good to go! The usage guide is provided below." = "**படி 4:** நீங்கள் தயார்! பயன்பாட்டு வழிகாட்டி கீழே வழங்கப்பட்டுள்ளது.";
@@ -205,7 +205,7 @@
 
 /* MARK: - Setup Guide Instructions */
 "Open Cutling in your device's **Settings** app." = "உனது சாதனத்தின் **அமைப்புகள்** ஆப்பில் Cutling ஐத் திற.";
-"Tap **Keyboards** and enable **Cutling**." = "**விசைப்பலகைகள்** ஐத் தட்டு மற்றும் **Cutling** ஐ இயக்கு.";
+"Tap **Keyboards** and enable **Cutling**." = "**கீபோர்டுகள்** ஐத் தட்டு மற்றும் **Cutling** ஐ இயக்கு.";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "விசைப்பலகை உனது கிளிப்போர்டுக்குப் படங்களை நகலெடுக்க **முழு அணுகலை அனுமதி** ஐ இயக்கு.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "கீழே உள்ள உரை புலத்தைத் தட்டி, பின்னர் **Cutling** க்கு மாற 🌐 குளோப் விசையைப் பயன்படுத்து. இது அனைத்தும் சரியாக அமைக்கப்பட்டிருப்பதை உறுதிசெய்கிறது.";
 "iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "iCloud ஒத்திசைவு என்பது ஒரு **சோதனை அம்சம்**. இது எல்லா சூழ்நிலைகளிலும் சரியாக வேலை செய்யாமல் போகலாம், இது தரவு இழப்புக்கு வழிவகுக்கலாம். அமைப்புகளில் இதை எப்போது வேண்டுமானாலும் மாற்றலாம்.";
@@ -349,7 +349,7 @@
 "You're all set" = "எல்லாம் தயார்";
 "Launch at login" = "உள்நுழைவின் போது தொடங்கு";
 "Open Cutling automatically when you sign in." = "நீங்கள் உள்நுழையும்போது கட்லிங்கு தானாக திறக்கும்.";
-"Accessibility access" = "அணுகல்தன்மை அணுகல்";
+"Accessibility access" = "Device Control and Data Access";
 "Granted. Cutling can paste directly into other apps." = "வழங்கப்பட்டது. கட்லிங்கு மற்ற ஆப்களில் நேரடியாக ஒட்ட முடியும்.";
 "Lets Cutling paste a cutling straight into the app you were using." = "நீங்கள் பயன்படுத்திக் கொண்டிருந்த ஆப்பில் ஒரு கட்லிங்கு-ஐ நேரடியாக ஒட்ட கட்லிங்கு-க்கு அனுமதிக்கிறது.";
 "Grant" = "வழங்கு";
@@ -378,14 +378,14 @@
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "உங்கள் கட்லிங்குகளை Spotlight இலிருந்து தேடக்கூடியவையாக ஆக்குங்கள். உணர்திறன் கொண்ட உள்ளடக்கம் (கிரெடிட் கார்டுகள், API விசைகள், JWT டோக்கன்கள், விதைச் சொற்றொடர்கள், தனிப்பட்ட விசைகள்) ஒருபோதும் சுட்டிடப்படுவதில்லை.";
 "Copy Cutling" = "கட்லிங்கை நகலெடு";
 "Copy a cutling's contents to the clipboard." = "கட்லிங்கின் உள்ளடக்கத்தைக் கிளிப்போர்டில் நகலெடுக்கிறது.";
-"Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "இந்தச் சொற்றொடர்களை Siri உடன் பயன்படுத்தவும் அல்லது Shortcuts ஆப்பில் அனைத்து Cutling குறுக்குவழிகளையும் உலாவவும்.";
+"Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "இந்தச் சொற்றொடர்களை Siri உடன் பயன்படுத்தவும் அல்லது சுருக்கவழிகள் ஆப்பில் அனைத்து Cutling குறுக்குவழிகளையும் உலாவவும்.";
 "Copied \"%@\"" = "“%@” நகலெடுக்கப்பட்டது";
 
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
 "Paste directly into other apps" = "மற்ற ஆப்களில் நேரடியாக ஒட்டு";
 "When on, picking a cutling from the hotkey-summoned picker sends a single ⌘V keystroke into the app that was frontmost, so the cutling is pasted at the cursor. Off by default. When off, Cutling copies to the clipboard and you paste manually with ⌘V." = "இயக்கப்பட்டிருக்கும்போது, ஹாட்கீ வழியாகத் திறக்கப்படும் தேர்விலிருந்து கட்லிங்கைத் தேர்ந்தெடுத்தால் முன்னணியில் இருந்த ஆப்-க்கு ஒரு ⌘V கீஸ்ட்ரோக் அனுப்பப்படும், எனவே கட்லிங் கர்சரில் ஒட்டப்படும். இயல்பாக ஆஃப் ஆக உள்ளது. ஆஃப் ஆக இருக்கும்போது, கட்லிங் கிளிப்போர்டில் நகலெடுக்கிறது, நீங்கள் ⌘V மூலம் கைமுறையாக ஒட்டுவீர்கள்.";
-"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "நீங்கள் ஒரு கட்லிங்கைத் தேர்ந்தெடுத்த பிறகு, முன்னர் கவனத்தில் இருந்த ஆப்-க்கு ⌘V கீஸ்ட்ரோக் அனுப்ப மட்டுமே கட்லிங் அணுகல்தன்மை அணுகலைப் பயன்படுத்துகிறது. அது மற்ற ஆப்களின் UI-ஐப் படிக்காது அல்லது உங்கள் கணினியைக் கட்டுப்படுத்தாது.";
-"Direct paste needs Accessibility access." = "நேரடி ஒட்டுக்கு அணுகல்தன்மை அணுகல் தேவை.";
+"Cutling uses Accessibility access only to send the ⌘V keystroke to the previously focused app after you pick a cutling. It does not read other apps' UI or control your computer." = "நீங்கள் ஒரு கட்லிங்கைத் தேர்ந்தெடுத்த பிறகு, முன்னர் கவனத்தில் இருந்த ஆப்-க்கு ⌘V கீஸ்ட்ரோக் அனுப்ப மட்டுமே கட்லிங் “Device Control and Data Access”-ஐப் பயன்படுத்துகிறது. அது மற்ற ஆப்களின் UI-ஐப் படிக்காது அல்லது உங்கள் கணினியைக் கட்டுப்படுத்தாது.";
+"Direct paste needs Accessibility access." = "நேரடி ஒட்டுக்கு “Device Control and Data Access” தேவை.";
 
 /* MARK: - Interactive Tutorial (iOS walkthrough) */
 "How to Use Cutling" = "கட்லிங்கை எப்படிப் பயன்படுத்துவது";
@@ -553,7 +553,7 @@
 /* MARK: - Text page, Format card and Variables (docs/text-page-strings-brief.md) */
 "Format" = "வடிவமைப்பு";
 "Bold" = "தடித்த";
-"Italic" = "சாய்வு";
+"Italic" = "இட்டாலிக்";
 "Underline" = "அடிக்கோடு";
 "Strikethrough" = "குறுக்குக்கோடு";
 "Highlight" = "ஹைலைட்";
@@ -783,10 +783,10 @@
 "Fields marked as passwords are never read." = "கடவுச்சொல் எனக் குறிக்கப்பட்ட புலங்கள் ஒருபோதும் படிக்கப்படாது.";
 "Turn On" = "இயக்கு";
 "Next, macOS will ask you" = "அடுத்து, macOS உங்களிடம் கேட்கும்";
-"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "கட்லிங் “control this computer” செய்ய விரும்புவதாக macOS கூறும். பிற சாளரங்களைப் படிக்கும் எந்த ஆப்புக்கும் macOS பயன்படுத்தும் சொல் அது. நீங்கள் தட்டச்சு செய்துகொண்டிருந்த சாளரத்தைப் படிக்கவும் ஒட்டவும் மட்டுமே கட்லிங் இதைப் பயன்படுத்தும். Privacy & Security › Accessibility இல் கட்லிங்கை இயக்குங்கள்.";
+"macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "கட்லிங் “control this computer” செய்ய விரும்புவதாக macOS கூறும். பிற சாளரங்களைப் படிக்கும் எந்த ஆப்புக்கும் macOS பயன்படுத்தும் சொல் அது. நீங்கள் தட்டச்சு செய்துகொண்டிருந்த சாளரத்தைப் படிக்கவும் ஒட்டவும் மட்டுமே கட்லிங் இதைப் பயன்படுத்தும். Privacy & Security › Device Control and Data Access இல் கட்லிங்கை இயக்குங்கள்.";
 "Fill from Other Windows" = "பிற சாளரங்களிலிருந்து நிரப்பு";
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "நிரப்ப வேண்டிய இடங்கள் உள்ள பதிலைத் திறக்கும்போது, நீங்கள் தட்டச்சு செய்துகொண்டிருந்த சாளரத்தைப் படிக்கும். இந்த Mac-இலேயே படிக்கும், சேமிக்காது, அனுப்பாது.";
-"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "நீங்கள் பயன்படுத்திய ஆப்பில் ஒட்ட கட்லிங்குக்கு அணுகல்தன்மை தேவை. பிற சாளரங்களிலிருந்து நிரப்பு இயக்கத்தில் இருந்தால் அந்தச் சாளரத்தைப் படிக்கவும் தேவை.";
+"Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "நீங்கள் பயன்படுத்திய ஆப்பில் ஒட்ட கட்லிங்குக்கு “Device Control and Data Access” தேவை. பிற சாளரங்களிலிருந்து நிரப்பு இயக்கத்தில் இருந்தால் அந்தச் சாளரத்தைப் படிக்கவும் தேவை.";
 "Read %@ from a screenshot?" = "%@ ஐ ஸ்கிரீன்ஷாட்டிலிருந்து படிக்கவா?";
 "%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ தன் சொற்களைப் பிற ஆப்கள் படிக்க அனுமதிப்பதில்லை. அதனால் அதன் சாளரத்தின் ஒரு ஸ்கிரீன்ஷாட்டைக் கொண்டு, **இந்த Mac-இலேயே** படித்து, கிடைப்பவற்றை கட்லிங் பட்டியலிடலாம். ஸ்கிரீன்ஷாட் சேமிக்கப்படாது, அனுப்பப்படாது. எப்போது வேண்டுமானாலும் கட்லிங் அமைப்புகளில், சாளரத்தின் ஸ்கிரீன்ஷாட்டிலிருந்து நிரப்பு என்பதன் கீழ் அணைக்கலாம்.";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "ஸ்கிரீன்ஷாட்டில் கடவுச்சொல் புலங்கள் கட்லிங்குக்குத் தெரியாது. கடவுச்சொல் நிர்வாகிகளும், ஒருபோதும் படிக்காதே பட்டியலில் உள்ள ஆப்களும் ஒருபோதும் படம்பிடிக்கப்படாது.";
@@ -828,7 +828,7 @@
 "Fill from the Screen" = "திரையிலிருந்து நிரப்பு";
 "One press reads the chat you’re in." = "ஒருமுறை அழுத்தினால் திறந்திருக்கும் அரட்டையைப் படிக்கும்.";
 "Add the shortcut." = "ஷார்ட்கட்டைச் சேர்.";
-"In Settings, choose it for the Action button or Back Tap." = "அமைப்புகளில் இதை ஆக்‌ஷன் பட்டனுக்கோ பேக் டேப்புக்கோ தேர்வுசெய்.";
+"In Settings, choose it for the Action button or Back Tap." = "அமைப்புகளில் இதை ஆக்‌ஷன் பட்டனுக்கோ பின்பக்க தட்டுதலுக்கோ தேர்வுசெய்.";
 "In a chat, press. Then tap a cutling in the keyboard." = "அரட்டையில் பட்டனை அழுத்து. பிறகு விசைப்பலகையில் ஒரு கட்லிங்கைத் தட்டு.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "ஸ்கிரீன்ஷாட் இந்த iPhone-இலேயே படிக்கப்படுகிறது, சேமிக்கப்படுவதில்லை. கிடைத்தவை 10 நிமிடம் விசைப்பலகையில் இருக்கும்.";
 "Add Shortcut" = "ஷார்ட்கட்டைச் சேர்";
@@ -872,18 +872,18 @@
 "time is after %@" = "நேரம் %@ க்குப் பின்";
 "Running %@…" = "%@ இயங்குகிறது…";
 "Run Again" = "மீண்டும் இயக்கு";
-"No answer from Shortcuts" = "Shortcuts இலிருந்து பதில் இல்லை";
-"Stopped in Shortcuts" = "Shortcuts இல் நிறுத்தப்பட்டது";
+"No answer from Shortcuts" = "சுருக்கவழிகள் இலிருந்து பதில் இல்லை";
+"Stopped in Shortcuts" = "சுருக்கவழிகள் இல் நிறுத்தப்பட்டது";
 "%@ returned nothing" = "%@ எதையும் திருப்பித் தரவில்லை";
 "No shortcut named %@ on this Mac" = "இந்த Mac-இல் %@ என்ற பெயரில் ஷார்ட்கட் இல்லை";
 "Needs permission to run shortcuts" = "ஷார்ட்கட்களை இயக்க அனுமதி தேவை";
 "No shortcut named %@ on this iPhone" = "இந்த iPhone-இல் %@ என்ற பெயரில் ஷார்ட்கட் இல்லை";
 "%@ didn’t finish" = "%@ முடிவடையவில்லை";
 "%@ took too long" = "%@ அதிக நேரம் எடுத்தது";
-"Name in Shortcuts" = "Shortcuts இல் உள்ள பெயர்";
+"Name in Shortcuts" = "சுருக்கவழிகள் இல் உள்ள பெயர்";
 "Search Shortcuts" = "ஷார்ட்கட்களைத் தேடு";
 "Loading your shortcuts…" = "உங்கள் ஷார்ட்கட்கள் ஏற்றப்படுகின்றன…";
-"iOS doesn’t let an app list your shortcuts, so type the name as it is in Shortcuts." = "உங்கள் ஷார்ட்கட்களின் பட்டியலைப் பார்க்க எந்த ஆப்பையும் iOS அனுமதிப்பதில்லை, எனவே பெயரை Shortcuts இல் உள்ளபடியே தட்டச்சு செய்யுங்கள்.";
+"iOS doesn’t let an app list your shortcuts, so type the name as it is in Shortcuts." = "உங்கள் ஷார்ட்கட்களின் பட்டியலைப் பார்க்க எந்த ஆப்பையும் iOS அனுமதிப்பதில்லை, எனவே பெயரை சுருக்கவழிகள் இல் உள்ளபடியே தட்டச்சு செய்யுங்கள்.";
 "Input" = "உள்ளீடு";
 "Use Latest Value For" = "சமீபத்திய மதிப்பை இவ்வளவு நேரம் பயன்படுத்து";
 "15 Minutes" = "15 நிமிடங்கள்";
@@ -893,11 +893,11 @@
 "The keyboard and the share sheet can’t run a shortcut. They type its latest value while it is newer than this." = "விசைப்பலகையாலும் Share Sheet ஆலும் ஷார்ட்கட்டை இயக்க முடியாது. அதன் சமீபத்திய மதிப்பு இந்த நேரத்தைவிடப் புதியதாக இருக்கும்வரை அவை அதையே தட்டச்சு செய்யும்.";
 "Run Now" = "இப்போது இயக்கு";
 "Latest Value" = "சமீபத்திய மதிப்பு";
-"In Shortcuts, open “%@” and add Update Cutling Value as its last action." = "Shortcuts இல் “%@” ஐத் திறந்து, அதன் கடைசிச் செயலாக “கட்லிங் மதிப்பைப் புதுப்பி” என்பதைச் சேருங்கள்.";
+"In Shortcuts, open “%@” and add Update Cutling Value as its last action." = "சுருக்கவழிகள் இல் “%@” ஐத் திறந்து, அதன் கடைசிச் செயலாக “கட்லிங் மதிப்பைப் புதுப்பி” என்பதைச் சேருங்கள்.";
 "your shortcut" = "உங்கள் ஷார்ட்கட்";
 "Give it the shortcut’s result." = "அதற்கு ஷார்ட்கட்டின் முடிவைக் கொடுங்கள்.";
 "Run the shortcut from an automation: when an app opens, or every morning." = "ஷார்ட்கட்டை ஒரு ஆட்டோமேஷனிலிருந்து இயக்குங்கள்: ஒரு ஆப் திறக்கும்போது, அல்லது தினமும் காலையில்.";
-"Open Shortcuts" = "Shortcuts ஐத் திற";
+"Open Shortcuts" = "சுருக்கவழிகள் ஐத் திற";
 "Keep It Fresh with an Automation" = "ஆட்டோமேஷன் மூலம் மதிப்பைப் புதிதாக வைத்திரு";
 "A Blank or Shortcut Result" = "ஒரு காலியிடம் அல்லது ஷார்ட்கட் முடிவு";
 "The Day" = "நாள்";
@@ -923,7 +923,7 @@
 "Shortcut Name" = "ஷார்ட்கட் பெயர்";
 "For Input" = "இந்த உள்ளீட்டுக்கு";
 "Update ${name} to ${value}" = "${name} இன் மதிப்பை ${value} என மாற்று";
-"From Shortcuts · %@" = "Shortcuts இலிருந்து · %@";
+"From Shortcuts · %@" = "சுருக்கவழிகள் இலிருந்து · %@";
 "Latest value · %@" = "சமீபத்திய மதிப்பு · %@";
 "macOS will say Cutling wants to control “Shortcuts Events”. That is the part of macOS that runs shortcuts. Cutling uses it only to run the shortcuts your cutlings name, **on this Mac**, and type what they return." = "கட்லிங் “Shortcuts Events” ஐக் கட்டுப்படுத்த விரும்புவதாக macOS கூறும். ஷார்ட்கட்களை இயக்கும் macOS இன் பகுதி அது. உங்கள் கட்லிங்குகளில் பெயரிடப்பட்ட ஷார்ட்கட்களை **இந்த Mac-இல்** இயக்கவும், அவை திருப்பித் தருவதைத் தட்டச்சு செய்யவும் மட்டுமே கட்லிங் இதைப் பயன்படுத்தும்.";
 

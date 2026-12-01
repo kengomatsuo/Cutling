@@ -7,29 +7,29 @@
 "Failed to save image." = "Чување слике није успело.";
 
 /* From Main App */
-"Cancel" = "Otkaži";
-"Done" = "Gotovo";
-"OK" = "U redu";
-"Name" = "Naziv";
-"Icon" = "Ikona";
-"Text" = "Tekst";
-"Image" = "Slika";
-"Color" = "Boja";
-"Category" = "Kategorija";
-"e.g. Email" = "npr. E-pošta";
-"e.g. Signature, QR Code" = "npr. Potpis, QR Code";
-"Choose Icon" = "Izaberi ikonu";
-"Search icons" = "Pretraži ikone";
-"Change Icon" = "Promeni ikonu";
-"Auto-Delete" = "Automatsko brisanje";
-"Delete At" = "Obriši u";
-"This cutling will be automatically deleted at the selected date and time." = "Ovaj Катлинг će biti automatski obrisan na izabrani datum i vreme.";
-"Suggest for Input Types" = "Predloži za vrste unosa";
-"When you focus a text field of a matching type, this cutling will appear at the top of the keyboard." = "Kada se fokusirate na tekstualno polje odgovarajuće vrste, ovaj Катлинг će se pojaviti na vrhu tastature.";
-"Email" = "E-pošta";
+"Cancel" = "Откажи";
+"Done" = "Готово";
+"OK" = "У реду";
+"Name" = "Назив";
+"Icon" = "Икона";
+"Text" = "Текст";
+"Image" = "Слика";
+"Color" = "Боја";
+"Category" = "Категорија";
+"e.g. Email" = "нпр. Е-пошта";
+"e.g. Signature, QR Code" = "нпр. Потпис, QR код";
+"Choose Icon" = "Изабери икону";
+"Search icons" = "Претражи иконе";
+"Change Icon" = "Промени икону";
+"Auto-Delete" = "Аутоматско брисање";
+"Delete At" = "Обриши у";
+"This cutling will be automatically deleted at the selected date and time." = "Овај Катлинг ће бити аутоматски обрисан на изабрани датум и време.";
+"Suggest for Input Types" = "Предложи за врсте уноса";
+"When you focus a text field of a matching type, this cutling will appear at the top of the keyboard." = "Када се фокусирате на текстуално поље одговарајуће врсте, овај Катлинг ће се појавити на врху тастатуре.";
+"Email" = "Е-пошта";
 "URL" = "URL";
-"Phone Number" = "Broj telefona";
-"Address" = "Adresa";
+"Phone Number" = "Број телефона";
+"Address" = "Адреса";
 "Default" = "Подразумевано";
 "Red" = "Црвена";
 "Orange" = "Наранџаста";
@@ -44,9 +44,9 @@
 "Pink" = "Розе";
 "Brown" = "Браон";
 "Selected" = "Изабрано";
-"Limit Reached" = "Dostignut limit";
-"Cannot add more text cutlings." = "Nije moguće dodati više tekstualnih Катлингa.";
-"Cannot add more image cutlings." = "Nije moguće dodati više slikovnih Катлингa.";
+"Limit Reached" = "Достигнут лимит";
+"Cannot add more text cutlings." = "Није могуће додати више текстуалних Катлинга.";
+"Cannot add more image cutlings." = "Није могуће додати више сликовних Катлинга.";
 
 /* MARK: - Free limit and unlock (scripts/unlock-l10n, written blind per locale) */
 "Unlock" = "Откључај";
@@ -86,8 +86,8 @@
 "Offer in the Keyboard for 10 Minutes" = "Понуди на тастатури 10 минута";
 "Nothing here fits a blank" = "Ништа овде не одговара пољу";
 "Fill a Cutling" = "Попуни Катлинг";
-"Copy" = "Kopiraj";
-"Copied" = "Kopirano";
+"Copy" = "Копирај";
+"Copied" = "Копирано";
 "Not Now" = "Можда касније";
 "You've reached the maximum of %lld total cutlings. Delete some to add more." = "Достигао си максимум — укупно %lld катлинга. Обриши неке да би додао још.";
 "You've reached the maximum of %lld image cutlings. Images use significant memory in the keyboard. Delete some images to add more." = "Достигао си максимум — %lld сликовних катлинга. Слике у тастатури троше много меморије. Обриши неке слике да би додао још.";
@@ -97,7 +97,7 @@
 "This looks like a private key or certificate. Store private keys in a secure keychain or vault." = "Ово изгледа као приватни кључ или сертификат. Чувајте приватне кључеве у безбедном привеску за кључеве или трезору.";
 "This looks like an API key or secret token. Avoid storing credentials outside a secure vault." = "Ово изгледа као API кључ или тајни токен. Избегавајте чување акредитива ван безбедног трезора.";
 "This looks like an authentication token. Tokens should be stored securely, not in a clipboard manager." = "Ово изгледа као токен за аутентификацију. Токени би требало да се чувају безбедно, не у менаџеру привремене меморије.";
-"This looks like a recovery phrase. Store seed phrases in a secure, offline location." = "Ово изгледа као фраза за опоравак. Чувајте seed фразе на безбедном месту без мрежне везе.";
+"This looks like a recovery phrase. Store seed phrases in a secure, offline location." = "Ово изгледа као фраза за опоравак. Чувајте фразе за опоравак на безбедном месту без мрежне везе.";
 "Paste" = "Лепљење";
 "Images" = "Слике";
 "Today’s Date" = "Данашњи датум";
