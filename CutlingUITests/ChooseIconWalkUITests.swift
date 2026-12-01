@@ -31,16 +31,28 @@ final class ChooseIconWalkUITests: XCTestCase {
         print(String(format: "MARK %.6f %@", Date().timeIntervalSince1970, name))
     }
 
-    /// The section titles and symbol buttons on screen, top to bottom, left to right.
-    private func listPage(_ app: XCUIApplication, _ who: String, page: Int) {
-        let screen = app.frame
-        let items = (app.staticTexts.allElementsBoundByIndex.map { ("T", $0) } + app.buttons.allElementsBoundByIndex.map { ("B", $0) })
-            .filter { !$0.1.frame.isEmpty && $0.1.frame.minY >= 0 && $0.1.frame.maxY <= screen.maxY && $0.1.frame.width < screen.width * 0.6 }
-            .sorted { ($0.1.frame.minY.rounded(), $0.1.frame.minX) < ($1.1.frame.minY.rounded(), $1.1.frame.minX) }
-        for (kind, element) in items {
-            let f = element.frame
-            print("ICONWALK \(who) page \(page) \(kind) id=\(element.identifier) label=\(element.label) frame=\(Int(f.minX)),\(Int(f.minY)),\(Int(f.width)),\(Int(f.height))")
+    /// The section titles and symbol buttons on screen, top to bottom, left to right, read from one snapshot of the
+    /// tree (a query per element took minutes a page). Returns the page's button labels, to tell when nothing moved.
+    @discardableResult
+    private func listPage(_ app: XCUIApplication, _ who: String, page: Int) -> String {
+        guard let root = try? app.snapshot() else { return "" }
+        let screen = root.frame
+        var items: [(String, XCUIElementSnapshot)] = []
+        func visit(_ node: XCUIElementSnapshot) {
+            let f = node.frame
+            if (node.elementType == .button || node.elementType == .staticText), !f.isEmpty, f.minY >= 0, f.maxY <= screen.maxY,
+               f.width < screen.width * 0.6 {
+                items.append((node.elementType == .button ? "B" : "T", node))
+            }
+            node.children.forEach(visit)
         }
+        visit(root)
+        items.sort { ($0.1.frame.minY.rounded(), $0.1.frame.minX) < ($1.1.frame.minY.rounded(), $1.1.frame.minX) }
+        for (kind, node) in items {
+            let f = node.frame
+            print("ICONWALK \(who) page \(page) \(kind) id=\(node.identifier) label=\(node.label) frame=\(Int(f.minX)),\(Int(f.minY)),\(Int(f.width)),\(Int(f.height))")
+        }
+        return items.filter { $0.0 == "B" }.map { "\($0.1.label)@\(Int($0.1.frame.minY))" }.joined(separator: "|")
     }
 
     /// Down the sheet a page at a time until nothing moves, then the search.
@@ -48,8 +60,7 @@ final class ChooseIconWalkUITests: XCTestCase {
         shot("\(who)_sheet")
         var last = ""
         for page in 0..<60 {
-            listPage(app, who, page: page)
-            let now = app.buttons.allElementsBoundByIndex.prefix(80).map(\.label).joined(separator: "|")
+            let now = listPage(app, who, page: page)
             if now == last { break }
             last = now
             app.swipeUp(velocity: .slow)
@@ -79,7 +90,7 @@ final class ChooseIconWalkUITests: XCTestCase {
         shot("\(who)_search_submitted")
     }
 
-    func testShortcutsChooseIcon() throws {
+    func testAShortcutsChooseIcon() throws {
         let app = XCUIApplication(bundleIdentifier: "com.apple.shortcuts")
         app.launch()
         sleep(3)
@@ -95,7 +106,7 @@ final class ChooseIconWalkUITests: XCTestCase {
         walk(app, "shortcuts", searchField: search)
     }
 
-    func testCutlingChooseIcon() throws {
+    func testBCutlingChooseIcon() throws {
         let app = XCUIApplication()
         app.launchArguments += ["-SNAPSHOT_MODE", "-PROMO_MODE", "-PROMO_LANG", "en", "-hasSeenInteractiveTutorial", "YES",
                                 "-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-UnlockAsPastBuyer", "-hasCompletedSetup", "YES"]
