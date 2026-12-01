@@ -74,7 +74,7 @@
 "Found %@." = "見つかったもの：%@。";
 "On" = "オン";
 "Off" = "オフ";
-"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "このiPhone上でスクリーンショットを読み取り、見つかった内容でカットリングに入力します。スクリーンショットは保存されません。";
+"Reads a screenshot and fills your cutlings with what it finds. The screenshot isn’t saved." = "スクリーンショットを読み取り、見つかった内容でカットリングに入力します。スクリーンショットは保存されません。";
 "Copy Filled Cutling" = "入力済みのカットリングをコピー";
 "Card" = "カード";
 "Found" = "見つかったもの";

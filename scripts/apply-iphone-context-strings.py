@@ -13,7 +13,7 @@ NEW_KEYS = ["Fill", "All Text", "Select Text", "Already Saved", "Tracking Number
     "In Settings, choose it for the Action button or Back Tap.", "In a chat, press. Then tap a cutling in the keyboard.",
     "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes.",
     "Add Shortcut", "Fill from Screenshot", "In Shortcuts, add Take Screenshot, then Fill from Screenshot.", "Found %@.",
-    "On", "Off", "Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved.",
+    "On", "Off", "Reads a screenshot and fills your cutlings with what it finds. The screenshot isn’t saved.",
     "Copy Filled Cutling", "Card", "In Control Center, add it as a control.",
     "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes.",
     "Wi-Fi Password"]

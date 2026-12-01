@@ -839,7 +839,7 @@
 "Found %@." = "已找到：%@。";
 "On" = "打开";
 "Off" = "关闭";
-"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "在这台 iPhone 上读取屏幕截图，并用找到的内容填写你的剪切片段。屏幕截图不会存储。";
+"Reads a screenshot and fills your cutlings with what it finds. The screenshot isn’t saved." = "读取屏幕截图，并用找到的内容填写你的剪切片段。屏幕截图不会存储。";
 "Copy Filled Cutling" = "拷贝已填写的剪切片段";
 "Card" = "卡片";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */

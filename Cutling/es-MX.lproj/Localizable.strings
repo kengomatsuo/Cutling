@@ -839,7 +839,7 @@
 "Found %@." = "Encontrado: %@.";
 "On" = "Sí";
 "Off" = "No";
-"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "Lee una captura de pantalla en este iPhone y rellena tus cutlings con lo que encuentra. La captura de pantalla no se guarda.";
+"Reads a screenshot and fills your cutlings with what it finds. The screenshot isn’t saved." = "Lee una captura de pantalla y rellena tus cutlings con lo que encuentra. La captura de pantalla no se guarda.";
 "Copy Filled Cutling" = "Copiar cutling rellenado";
 "Card" = "Tarjeta";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */

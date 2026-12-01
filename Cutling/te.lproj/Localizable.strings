@@ -839,7 +839,7 @@
 "Found %@." = "దొరికినవి: %@.";
 "On" = "ఆన్";
 "Off" = "ఆఫ్";
-"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "ఈ iPhoneలో స్క్రీన్‌షాట్‌ను చదివి, దొరికిన వాటితో మీ కట్లింగ్‌లను నింపుతుంది. స్క్రీన్‌షాట్ సేవ్ కాదు.";
+"Reads a screenshot and fills your cutlings with what it finds. The screenshot isn’t saved." = "స్క్రీన్‌షాట్‌ను చదివి, దొరికిన వాటితో మీ కట్లింగ్‌లను నింపుతుంది. స్క్రీన్‌షాట్ సేవ్ కాదు.";
 "Copy Filled Cutling" = "నింపిన కట్లింగ్‌ను కాపీ చేయండి";
 "Card" = "కార్డ్";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */

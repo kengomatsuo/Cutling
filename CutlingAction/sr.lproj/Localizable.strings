@@ -105,7 +105,7 @@
 "Found %@." = "Пронађено: %@.";
 "On" = "Укључено";
 "Off" = "Искључено";
-"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "Чита снимак екрана на овом iPhone уређају и попуњава твоје катлинге оним што пронађе. Снимак екрана се не чува.";
+"Reads a screenshot and fills your cutlings with what it finds. The screenshot isn’t saved." = "Чита снимак екрана и попуњава твоје катлинге оним што пронађе. Снимак екрана се не чува.";
 "Copy Filled Cutling" = "Копирај попуњени катлинг";
 "Card" = "Картица";
 "Selected Text" = "Изабрани текст";

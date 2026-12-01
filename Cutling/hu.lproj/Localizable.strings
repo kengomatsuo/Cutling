@@ -839,7 +839,7 @@
 "Found %@." = "Találatok: %@.";
 "On" = "Be";
 "Off" = "Ki";
-"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "Beolvas egy képernyőképet ezen az iPhone-on, és kitölti a cutlingjaidat a talált adatokkal. A képernyőképet nem menti.";
+"Reads a screenshot and fills your cutlings with what it finds. The screenshot isn’t saved." = "Beolvas egy képernyőképet, és kitölti a cutlingjaidat a talált adatokkal. A képernyőképet nem menti.";
 "Copy Filled Cutling" = "Kitöltött cutling másolása";
 "Card" = "Kártya";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */

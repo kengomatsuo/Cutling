@@ -840,7 +840,7 @@
 "Found %@." = "Найдено: %@.";
 "On" = "Вкл.";
 "Off" = "Выкл.";
-"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "Читает снимок экрана на этом iPhone и заполняет твои катлинги найденным. Снимок экрана не сохраняется.";
+"Reads a screenshot and fills your cutlings with what it finds. The screenshot isn’t saved." = "Читает снимок экрана и заполняет твои катлинги найденным. Снимок экрана не сохраняется.";
 "Copy Filled Cutling" = "Скопировать заполненный катлинг";
 "Card" = "Карточка";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */

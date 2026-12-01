@@ -74,7 +74,7 @@
 "Found %@." = "Bulundu: %@.";
 "On" = "Açık";
 "Off" = "Kapalı";
-"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "Bu iPhone’da bir ekran görüntüsünü okur ve cutling’lerini bulduklarıyla doldurur. Ekran görüntüsü kaydedilmez.";
+"Reads a screenshot and fills your cutlings with what it finds. The screenshot isn’t saved." = "Bir ekran görüntüsünü okur ve cutling’lerini bulduklarıyla doldurur. Ekran görüntüsü kaydedilmez.";
 "Copy Filled Cutling" = "Doldurulmuş Cutling’i Kopyala";
 "Card" = "Kart";
 "Found" = "Bulundu";

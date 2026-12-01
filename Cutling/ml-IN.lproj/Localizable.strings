@@ -837,7 +837,7 @@
 "Found %@." = "കണ്ടെത്തിയത്: %@.";
 "On" = "ഓൺ";
 "Off" = "ഓഫ്";
-"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "ഈ iPhone-ൽ ഒരു സ്ക്രീൻഷോട്ട് വായിച്ച്, കണ്ടെത്തുന്നവ കൊണ്ട് നിങ്ങളുടെ കട്ട്‌ലിംഗുകൾ പൂരിപ്പിക്കുന്നു. സ്ക്രീൻഷോട്ട് സേവ് ചെയ്യുന്നില്ല.";
+"Reads a screenshot and fills your cutlings with what it finds. The screenshot isn’t saved." = "ഒരു സ്ക്രീൻഷോട്ട് വായിച്ച്, കണ്ടെത്തുന്നവ കൊണ്ട് നിങ്ങളുടെ കട്ട്‌ലിംഗുകൾ പൂരിപ്പിക്കുന്നു. സ്ക്രീൻഷോട്ട് സേവ് ചെയ്യുന്നില്ല.";
 "Copy Filled Cutling" = "പൂരിപ്പിച്ച കട്ട്‌ലിംഗ് പകർത്തുക";
 "Card" = "കാർഡ്";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */

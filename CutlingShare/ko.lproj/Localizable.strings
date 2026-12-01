@@ -74,7 +74,7 @@
 "Found %@." = "찾음: %@.";
 "On" = "켬";
 "Off" = "끔";
-"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "이 iPhone에서 스크린샷을 읽고 찾은 내용으로 컷링을 채웁니다. 스크린샷은 저장되지 않습니다.";
+"Reads a screenshot and fills your cutlings with what it finds. The screenshot isn’t saved." = "스크린샷을 읽고 찾은 내용으로 컷링을 채웁니다. 스크린샷은 저장되지 않습니다.";
 "Copy Filled Cutling" = "채운 컷링 복사";
 "Card" = "카드";
 "Found" = "찾음";

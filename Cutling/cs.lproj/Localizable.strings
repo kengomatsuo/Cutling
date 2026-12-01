@@ -839,7 +839,7 @@
 "Found %@." = "Nalezeno: %@.";
 "On" = "Zapnuto";
 "Off" = "Vypnuto";
-"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "Přečte snímek obrazovky na tomto iPhonu a vyplní tvoje cutlingy tím, co najde. Snímek obrazovky se neukládá.";
+"Reads a screenshot and fills your cutlings with what it finds. The screenshot isn’t saved." = "Přečte snímek obrazovky a vyplní tvoje cutlingy tím, co najde. Snímek obrazovky se neukládá.";
 "Copy Filled Cutling" = "Zkopírovat vyplněný cutling";
 "Card" = "Karta";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */

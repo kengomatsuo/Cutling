@@ -111,7 +111,7 @@ nonisolated enum ScreenFill {
 @available(iOS 26.0, *)
 struct FillFromScreenshotIntent: AppIntent {
     static let title: LocalizedStringResource = "Fill from Screenshot"
-    static let description = IntentDescription("Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved.")
+    static let description = IntentDescription("Reads a screenshot and fills your cutlings with what it finds. The screenshot isn’t saved.")
     static var supportedModes: IntentModes { .background }
 
     @Parameter(title: "Image", supportedTypeIdentifiers: ["public.image"])
@@ -149,7 +149,7 @@ struct ScreenFillCardIntent: SnippetIntent {
 @available(iOS, obsoleted: 26.0)
 struct FillFromScreenshotLegacyIntent: AppIntent {
     static let title: LocalizedStringResource = "Fill from Screenshot"
-    static let description = IntentDescription("Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved.")
+    static let description = IntentDescription("Reads a screenshot and fills your cutlings with what it finds. The screenshot isn’t saved.")
 
     @Parameter(title: "Image", supportedTypeIdentifiers: ["public.image"])
     var image: IntentFile

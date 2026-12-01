@@ -74,7 +74,7 @@
 "Found %@." = "Löydetty: %@.";
 "On" = "Päällä";
 "Off" = "Pois";
-"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "Lukee kuvakaappauksen tällä iPhonella ja täyttää cutlingisi sen löytämillä tiedoilla. Kuvakaappausta ei tallenneta.";
+"Reads a screenshot and fills your cutlings with what it finds. The screenshot isn’t saved." = "Lukee kuvakaappauksen ja täyttää cutlingisi sen löytämillä tiedoilla. Kuvakaappausta ei tallenneta.";
 "Copy Filled Cutling" = "Kopioi täytetty cutling";
 "Card" = "Kortti";
 "Found" = "Löydetty";

@@ -105,7 +105,7 @@
 "Found %@." = "Знайдено: %@.";
 "On" = "Увімк.";
 "Off" = "Вимк.";
-"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "Читає знімок екрана на цьому iPhone і заповнює твої катлінги знайденим. Знімок екрана не зберігається.";
+"Reads a screenshot and fills your cutlings with what it finds. The screenshot isn’t saved." = "Читає знімок екрана і заповнює твої катлінги знайденим. Знімок екрана не зберігається.";
 "Copy Filled Cutling" = "Скопіювати заповнений катлінг";
 "Card" = "Картка";
 "Selected Text" = "Виділений текст";

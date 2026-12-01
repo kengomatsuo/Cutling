@@ -105,7 +105,7 @@
 "Found %@." = "পাওয়া গেছে: %@।";
 "On" = "চালু";
 "Off" = "বন্ধ";
-"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "এই iPhone-এ একটি স্ক্রিনশট পড়ে এবং যা পায় তা দিয়ে আপনার কাটলিং পূরণ করে। স্ক্রিনশটটি সেভ হয় না।";
+"Reads a screenshot and fills your cutlings with what it finds. The screenshot isn’t saved." = "একটি স্ক্রিনশট পড়ে এবং যা পায় তা দিয়ে আপনার কাটলিং পূরণ করে। স্ক্রিনশটটি সেভ হয় না।";
 "Copy Filled Cutling" = "পূরণ করা কাটলিং কপি করুন";
 "Card" = "কার্ড";
 "Selected Text" = "নির্বাচিত টেক্সট";

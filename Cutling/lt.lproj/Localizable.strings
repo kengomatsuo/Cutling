@@ -839,7 +839,7 @@
 "Found %@." = "Rasta: %@.";
 "On" = "Įjungta";
 "Off" = "Išjungta";
-"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "Nuskaito ekrano kopiją šiame iPhone ir užpildo tavo cutlingus tuo, ką randa. Ekrano kopija neišsaugoma.";
+"Reads a screenshot and fills your cutlings with what it finds. The screenshot isn’t saved." = "Nuskaito ekrano kopiją ir užpildo tavo cutlingus tuo, ką randa. Ekrano kopija neišsaugoma.";
 "Copy Filled Cutling" = "Kopijuoti užpildytą cutlingą";
 "Card" = "Kortelė";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */

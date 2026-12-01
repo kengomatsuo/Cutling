@@ -844,7 +844,7 @@
 "Found %@." = "Funnet: %@.";
 "On" = "På";
 "Off" = "Av";
-"Reads a screenshot on this iPhone and fills your cutlings with what it finds. The screenshot isn’t saved." = "Leser et skjermbilde på denne iPhonen og fyller ut cutlingene dine med det den finner. Skjermbildet lagres ikke.";
+"Reads a screenshot and fills your cutlings with what it finds. The screenshot isn’t saved." = "Leser et skjermbilde og fyller ut cutlingene dine med det den finner. Skjermbildet lagres ikke.";
 "Copy Filled Cutling" = "Kopier utfylt cutling";
 "Card" = "Kort";
 /* MARK: - Suggest for Words, Suggested Blanks (ASG121) */
