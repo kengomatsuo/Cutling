@@ -71,10 +71,10 @@ struct IconPickerView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 20) {
+                VStack(spacing: 16) {
                     // 65 pt from the icon to the colours under a top bar, 35 pt where the close button sits in the side
                     // column (the iPhone Duo's outer screen), as Shortcuts measures on each.
-                    preview.padding(.bottom, topInset > 30 ? 45 : 15)
+                    preview.padding(.bottom, topInset > 30 ? 49 : 19)
                     if let color { colorCard(color) }
                     symbolCard
                 }
@@ -150,6 +150,7 @@ struct IconPickerView: View {
             // iOS's own search field, as Shortcuts uses: its magnifier, placeholder, dictation mic and clear button.
             SystemSearchField(text: $searchText, placeholder: String(localized: "Search Symbols"))
                 .frame(height: 44)
+                .padding(.horizontal, 3)
             #else
             TextField("Search Symbols", text: $searchText)
                 .textFieldStyle(.roundedBorder)
@@ -158,7 +159,8 @@ struct IconPickerView: View {
 
             if searchText.isEmpty {
                 ForEach(SFSymbolCatalog.Category.allCases) { category in
-                    Text(LocalizedStringKey(category.rawValue)).font(.title3.weight(.semibold))
+                    // In line with the first symbol's glyph, 18 pt inside the card, as Shortcuts sets its section titles.
+                    Text(LocalizedStringKey(category.rawValue)).font(.title3.weight(.semibold)).padding(.leading, 6)
                     symbols(category.entries)
                 }
             } else {
@@ -170,7 +172,8 @@ struct IconPickerView: View {
                 }
             }
         }
-        .padding(.vertical, 16)
+        .padding(.top, 13)
+        .padding(.bottom, 16)
         .padding(.horizontal, 12)
         .background(cardFill, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
     }
@@ -198,44 +201,48 @@ struct IconPickerView: View {
 }
 
 #if os(iOS)
-/// UIKit's search bar in SwiftUI, minimal style (no bar behind it), the control Shortcuts' Search Symbols is: its grey
-/// field, magnifier, placeholder and clear button, with the system's behaviour.
+/// UIKit's search field in SwiftUI, sized and filled as Shortcuts' Search Symbols measures (iOS 27.2): a 44 pt grey
+/// capsule of the system's tertiary fill, with the system's magnifier, placeholder, clear button and keyboard behaviour.
+/// UISearchBar would add its own margins and fix the field at 36 pt.
 private struct SystemSearchField: UIViewRepresentable {
     @Binding var text: String
     let placeholder: String
 
-    func makeUIView(context: Context) -> UISearchBar {
-        let bar = UISearchBar()
-        bar.searchBarStyle = .minimal
-        bar.placeholder = placeholder
-        bar.autocapitalizationType = .none
-        bar.autocorrectionType = .no
-        bar.returnKeyType = .search
-        bar.delegate = context.coordinator
-        bar.searchTextField.accessibilityIdentifier = "iconSearch"
-        bar.backgroundImage = UIImage()
-        // Shortcuts' field is filled grey with no outline (237 on its white card): the system's tertiary fill.
-        bar.searchTextField.borderStyle = .none
-        bar.searchTextField.backgroundColor = .tertiarySystemFill
-        bar.searchTextField.layer.cornerRadius = 20
-        bar.searchTextField.layer.cornerCurve = .continuous
-        bar.searchTextField.clipsToBounds = true
-        bar.setContentHuggingPriority(.defaultLow, for: .horizontal)
-        return bar
+    func makeUIView(context: Context) -> UISearchTextField {
+        let field = UISearchTextField()
+        // Shortcuts' placeholder is the secondary label grey, and its magnifier full black at medium weight.
+        field.attributedPlaceholder = NSAttributedString(string: placeholder, attributes: [.foregroundColor: UIColor.secondaryLabel])
+        if let glass = field.leftView as? UIImageView {
+            glass.tintColor = .label
+            glass.preferredSymbolConfiguration = UIImage.SymbolConfiguration(weight: .medium)
+        }
+        field.borderStyle = .none
+        field.backgroundColor = .tertiarySystemFill
+        field.layer.cornerRadius = 22
+        field.layer.cornerCurve = .continuous
+        field.clipsToBounds = true
+        field.autocapitalizationType = .none
+        field.autocorrectionType = .no
+        field.returnKeyType = .search
+        field.accessibilityIdentifier = "iconSearch"
+        field.delegate = context.coordinator
+        field.addTarget(context.coordinator, action: #selector(Coordinator.changed(_:)), for: .editingChanged)
+        field.setContentHuggingPriority(.defaultLow, for: .horizontal)
+        return field
     }
 
-    func updateUIView(_ bar: UISearchBar, context: Context) {
-        if bar.text != text { bar.text = text }
+    func updateUIView(_ field: UISearchTextField, context: Context) {
+        if field.text != text { field.text = text }
     }
 
     func makeCoordinator() -> Coordinator { Coordinator(text: $text) }
 
-    final class Coordinator: NSObject, UISearchBarDelegate {
+    final class Coordinator: NSObject, UITextFieldDelegate {
         let text: Binding<String>
         init(text: Binding<String>) { self.text = text }
-        func searchBar(_ bar: UISearchBar, textDidChange searchText: String) { text.wrappedValue = searchText }
+        @objc func changed(_ field: UITextField) { text.wrappedValue = field.text ?? "" }
         /// The keyboard's Search key closes the keyboard and keeps the results, as in Shortcuts.
-        func searchBarSearchButtonClicked(_ bar: UISearchBar) { bar.resignFirstResponder() }
+        func textFieldShouldReturn(_ field: UITextField) -> Bool { field.resignFirstResponder(); return true }
     }
 }
 #endif
