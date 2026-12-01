@@ -1,0 +1,115 @@
+//
+//  ChooseIconWalkUITests.swift
+//  CutlingUITests
+//
+//  Shortcuts' Choose Icon and Cutling's, walked the same way for a page-by-page comparison: the sheet opened from a
+//  tile's or card's menu, each page down to the end screenshotted with the section titles and symbol buttons it shows
+//  printed in order (ICONWALK lines), then the search: the field tapped, a word typed, the results, and the field
+//  cleared. Screenshots go to $FORMAT_TEST_SHOTS as shortcuts_NN_* and cutling_NN_*.
+//
+//  Copyright (c) 2026 Kenneth Johannes Fang. All rights reserved.
+//
+
+import XCTest
+
+@MainActor
+final class ChooseIconWalkUITests: XCTestCase {
+    private var count = 0
+
+    override func setUp() async throws { continueAfterFailure = true }
+
+    private func shot(_ name: String) {
+        count += 1
+        let data = XCUIScreen.main.screenshot().pngRepresentation
+        let attachment = XCTAttachment(data: data, uniformTypeIdentifier: "public.png")
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+        if let dir = ProcessInfo.processInfo.environment["FORMAT_TEST_SHOTS"] {
+            try? data.write(to: URL(fileURLWithPath: dir).appendingPathComponent(String(format: "%@_%02d.png", name, count)))
+        }
+        print(String(format: "MARK %.6f %@", Date().timeIntervalSince1970, name))
+    }
+
+    /// The section titles and symbol buttons on screen, top to bottom, left to right.
+    private func listPage(_ app: XCUIApplication, _ who: String, page: Int) {
+        let screen = app.frame
+        let items = (app.staticTexts.allElementsBoundByIndex.map { ("T", $0) } + app.buttons.allElementsBoundByIndex.map { ("B", $0) })
+            .filter { !$0.1.frame.isEmpty && $0.1.frame.minY >= 0 && $0.1.frame.maxY <= screen.maxY && $0.1.frame.width < screen.width * 0.6 }
+            .sorted { ($0.1.frame.minY.rounded(), $0.1.frame.minX) < ($1.1.frame.minY.rounded(), $1.1.frame.minX) }
+        for (kind, element) in items {
+            let f = element.frame
+            print("ICONWALK \(who) page \(page) \(kind) id=\(element.identifier) label=\(element.label) frame=\(Int(f.minX)),\(Int(f.minY)),\(Int(f.width)),\(Int(f.height))")
+        }
+    }
+
+    /// Down the sheet a page at a time until nothing moves, then the search.
+    private func walk(_ app: XCUIApplication, _ who: String, searchField: XCUIElement) {
+        shot("\(who)_sheet")
+        var last = ""
+        for page in 0..<60 {
+            listPage(app, who, page: page)
+            let now = app.buttons.allElementsBoundByIndex.prefix(80).map(\.label).joined(separator: "|")
+            if now == last { break }
+            last = now
+            app.swipeUp(velocity: .slow)
+            sleep(1)
+            if page < 40 { shot("\(who)_page") }
+        }
+        // Back to the top, then the search as a person uses it.
+        for _ in 0..<60 where !searchField.isHittable { app.swipeDown(velocity: .fast) }
+        sleep(1)
+        searchField.tap()
+        usleep(300_000)
+        shot("\(who)_search_focus_early")
+        sleep(1)
+        shot("\(who)_search_focus")
+        searchField.typeText("star")
+        sleep(1)
+        shot("\(who)_search_typed")
+        listPage(app, "\(who)-search", page: 0)
+        let clear = app.buttons.matching(NSPredicate(format: "label IN {'Clear text', 'Clear'}")).firstMatch
+        if clear.exists { clear.tap(); sleep(1); shot("\(who)_search_cleared") }
+        let cancel = app.buttons["Cancel"].firstMatch
+        if cancel.exists { cancel.tap(); sleep(1); shot("\(who)_search_cancelled") }
+        // The keyboard's Search key.
+        searchField.tap()
+        searchField.typeText("heart\n")
+        sleep(1)
+        shot("\(who)_search_submitted")
+    }
+
+    func testShortcutsChooseIcon() throws {
+        let app = XCUIApplication(bundleIdentifier: "com.apple.shortcuts")
+        app.launch()
+        sleep(3)
+        let tile = app.collectionViews.firstMatch.cells.allElementsBoundByIndex.first { $0.frame.width > 150 && !$0.frame.isEmpty }
+        guard let tile else { throw XCTSkip("No tile in the Shortcuts library") }
+        tile.press(forDuration: 1.2)
+        let choose = app.buttons["Choose Icon"].firstMatch
+        XCTAssertTrue(choose.waitForExistence(timeout: 5), "No Choose Icon in Shortcuts' tile menu")
+        choose.tap()
+        sleep(2)
+        let search = app.searchFields.firstMatch.exists ? app.searchFields.firstMatch : app.textFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5), "No Search Symbols field")
+        walk(app, "shortcuts", searchField: search)
+    }
+
+    func testCutlingChooseIcon() throws {
+        let app = XCUIApplication()
+        app.launchArguments += ["-SNAPSHOT_MODE", "-PROMO_MODE", "-PROMO_LANG", "en", "-hasSeenInteractiveTutorial", "YES",
+                                "-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-UnlockAsPastBuyer", "-hasCompletedSetup", "YES"]
+        app.launch()
+        let card = app.descendants(matching: .any).matching(identifier: "cutlingCard").firstMatch
+        XCTAssertTrue(card.waitForExistence(timeout: 60), "No cards")
+        sleep(2)
+        card.press(forDuration: 1.2)
+        let choose = app.buttons["Choose Icon"].firstMatch
+        XCTAssertTrue(choose.waitForExistence(timeout: 5), "No Choose Icon in the card's menu")
+        choose.tap()
+        sleep(2)
+        let search = app.textFields["iconSearch"]
+        XCTAssertTrue(search.waitForExistence(timeout: 5), "No Search Symbols field")
+        walk(app, "cutling", searchField: search)
+    }
+}
