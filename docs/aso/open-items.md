@@ -1,6 +1,6 @@
 # Open ASO items
 
-Status on 2026-11-27. The owner asked on 2026-10-01 to hear these in the first reply of
+Status on 2026-12-01. The owner asked on 2026-10-01 to hear these in the first reply of
 each new session until they close.
 
 1. **Closed 2026-11-23: frame 4 is in all 50 locales.** It now shows the remade setup guide's Try It page in
@@ -26,12 +26,15 @@ each new session until they close.
    build and submits both; the iOS submission also carries every custom product page version still being prepared:
    v2 of Personal details and Quick replies (both approved and live as v1) and v1 of Text expander, Clipboard
    history and Notes you paste, all continuous sets (ASG250). Submitting waits for the owner's yes.
-6. **Open: the keyboard capture shows the old top bar (board ASG298).** Since commit e3c839ce3 the keyboard has no
-   Add from Clipboard bar at rest: the grid takes its row and a small Add key sits beside delete
-   (docs/plans/keyboard-bar). The raw `01_KeyboardInMessages` and every frame built on it (iPhone, iPad and iPhone Duo,
-   all 50 store languages, the main page and the custom product pages that use it) still show the bar. Time one
-   locale's capture first and state the total, then capture `01_KeyboardInMessages` again everywhere, rebuild the
-   frames and page sets, upload and read back with `fastlane/readback.rb`.
+6. **Open: the store pictures show the keyboard's old top bar (board ASG298).** Since commit e3c839ce3 the keyboard has
+   no Add from Clipboard bar: the grid takes its row and a small Add key sits beside delete; since 3b928f52c its cards
+   soften at the edges only while scrolled. Two kinds of picture still show the bar: the main page's frame 3
+   ("Done.", the dark Try It capture `04_KeyboardGuide` on iPhone, iPad and iPhone Duo, all 50 languages), being
+   reshot with `scripts/frame04-store.sh`; and the custom product pages Personal details, Notes you paste, Quick
+   replies and Clipboard history plus their banners, which draw the keyboard in `cpp/lib.py` (`cutling_keyboard`),
+   now redrawn from the 2.0 captures' measurements. Then `./deploy.sh frame`, the page builds, `banners.py`, upload
+   and `fastlane/readback.rb` once Apple's hold on uploads lifts on 2026-12-02. The main banner and frame 1 show no
+   keyboard and stand.
 
 ## What a screenshot run costs
 
