@@ -16,16 +16,10 @@ struct IconPickerView: View {
     @Binding var selectedIcon: String
     var color: Binding<Color>?
     @Environment(\.dismiss) private var dismiss
-    #if os(iOS)
-    @Environment(\.horizontalSizeClass) private var sizeClass
-    #endif
     @State private var searchText = ""
-    /// What the sheet opened with, so the iPad's close button can put it back (its check button keeps the change).
-    @State private var opened: (icon: String, color: Color?)?
     /// The sheet's top bar height: none on the iPhone Duo's outer screen, where the close button moves to the side column.
     @State private var topInset: CGFloat = 56
-    /// The colour card's inner width: Shortcuts fits as many 48 pt wells a row as leave 15 pt between them, six on an
-    /// iPhone and eight in the iPad's sheet, spread to fill the row.
+    /// The colour card's inner width, which sets how many wells a row holds.
     @State private var swatchRowWidth: CGFloat = 364
 
     init(selectedIcon: Binding<String>, color: Binding<Color>? = nil) {
@@ -45,14 +39,6 @@ struct IconPickerView: View {
     /// As many symbols a row as fit 52 pt each, 60 pt between rows: seven on an iPhone, ten in the iPad's sheet, as
     /// Shortcuts measures.
     private let symbolColumns = [GridItem(.adaptive(minimum: 52), spacing: 0)]
-    /// The iPad's form sheet: Shortcuts gives it a title, a check button and the icon on a card of its own.
-    private var isRegular: Bool {
-        #if os(iOS)
-        sizeClass == .regular
-        #else
-        true
-        #endif
-    }
     private var tint: Color { color?.wrappedValue ?? Cutling.defaultTint }
 
     /// The sheet behind the cards: Shortcuts' is a neutral grey (244, 244, 244) in light, not the grouped background's blue-grey.
@@ -77,7 +63,7 @@ struct IconPickerView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 20) {
-                    if isRegular { previewCard } else { preview.padding(.bottom, 45) }
+                    preview.padding(.bottom, 45)
                     if let color { colorCard(color) }
                     symbolCard
                 }
@@ -90,31 +76,15 @@ struct IconPickerView: View {
             .background(sheetFill)
             .navigationBarTitleDisplayMode(.inline)
             #endif
-            .navigationTitle(isRegular ? Text("Choose Icon") : Text(verbatim: ""))
             .toolbar {
+                // Shortcuts' sheet has only a close button, on iPhone and iPad alike; a pick shows at once.
                 ToolbarItem(placement: .cancellationAction) {
-                    Button {
-                        // On the iPad the check keeps the change and the close puts back what the sheet opened with.
-                        if isRegular, let opened {
-                            selectedIcon = opened.icon
-                            if let original = opened.color { color?.wrappedValue = original }
-                        }
-                        dismiss()
-                    } label: { Image(systemName: "xmark") }
+                    Button { dismiss() } label: { Image(systemName: "xmark") }
                         .accessibilityLabel(Text("Close"))
                         .accessibilityIdentifier("iconPickerClose")
                 }
-                if isRegular {
-                    ToolbarItem(placement: .confirmationAction) {
-                        Button { dismiss() } label: { Image(systemName: "checkmark") }
-                            .buttonStyle(.borderedProminent)
-                            .accessibilityLabel(Text("Done"))
-                            .accessibilityIdentifier("iconPickerDone")
-                    }
-                }
             }
         }
-        .onAppear { if opened == nil { opened = (selectedIcon, color?.wrappedValue) } }
         #if os(iOS)
         .presentationDragIndicator(.hidden)
         #endif
@@ -137,19 +107,6 @@ struct IconPickerView: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text("Icon"))
             .accessibilityIdentifier("iconPreview")
-    }
-
-    /// The iPad's preview, as Shortcuts lays it: the icon at 68 pt, no halo, alone on a white card 180 pt tall.
-    private var previewCard: some View {
-        RoundedRectangle(cornerRadius: 15, style: .continuous)
-            .fill(tint.gradient)
-            .frame(width: 68, height: 68)
-            .overlay(Image(systemName: selectedIcon).symbolVariant(.fill).font(.system(size: 34, weight: .medium)).foregroundStyle(.white))
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Text("Icon"))
-            .accessibilityIdentifier("iconPreview")
-            .frame(maxWidth: .infinity, minHeight: 180)
-            .background(cardFill, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
     }
 
     private func colorCard(_ color: Binding<Color>) -> some View {

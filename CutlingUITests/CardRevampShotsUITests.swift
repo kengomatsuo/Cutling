@@ -92,8 +92,7 @@ final class CardRevampShotsUITests: XCTestCase {
             iconRow.tap()
             sleep(2)
             shot("editor-choose-icon")
-            // A new symbol, kept with the check on iPad (its close puts the old one back), so the closing zoom must land
-            // on the card with the new icon.
+            // A new symbol, so the closing zoom must land on the card with the new icon.
             let search = app.textFields["iconSearch"]
             if search.waitForExistence(timeout: 3) {
                 search.tap()
@@ -102,8 +101,7 @@ final class CardRevampShotsUITests: XCTestCase {
                 app.buttons["heart"].firstMatch.tap()
                 sleep(1)
             }
-            let done = app.buttons["iconPickerDone"]
-            if done.exists { done.tap() } else { app.buttons["iconPickerClose"].tap() }
+            app.buttons["iconPickerClose"].tap()
             sleep(1)
         }
         let keyword = app.textFields["addKeywordField"]
