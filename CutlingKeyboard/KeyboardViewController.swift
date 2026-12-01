@@ -566,6 +566,19 @@ class KeyboardViewController: UIInputViewController {
         updateHeight()
     }
 
+    /// The bounds accessibility last heard about. The keyboard's accessibility root takes its frame when iOS first asks,
+    /// which can be before the first layout: it then stays zero, and VoiceOver and XCUITest find no keys at all (the
+    /// failing store captures read the root as {0,0,0,0}, the passing ones as {0,0,1024,328}). Each new size is announced.
+    private var announcedBounds: CGRect = .zero
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        let bounds = view.bounds
+        guard bounds.width > 0, bounds.height > 0, bounds.size != announcedBounds.size else { return }
+        announcedBounds = bounds
+        UIAccessibility.post(notification: .layoutChanged, argument: nil)
+    }
+
     private var heightConstraint: NSLayoutConstraint?
     /// The keys' own height, kept while iOS holds the input view shorter (see installKeyboardView).
     private var hostHeightConstraint: NSLayoutConstraint?

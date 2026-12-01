@@ -48,7 +48,7 @@ xcrun simctl io "$udid" screenshot "$out/screen-size.png" >/dev/null 2>&1 && sip
 
 failed=()
 for loc in "${locales[@]}"; do
- for try in 1 2; do
+ for try in 1; do
   log="$out/$loc.log"
   if [ "$test" = testTryItFrame ]; then
     # The field opens on Apple's US keyboard, whose keys are always in the accessibility tree; one globe tap then brings up
@@ -70,7 +70,7 @@ for loc in "${locales[@]}"; do
     echo "$loc ok $((SECONDS - start)) s"; break
   fi
   echo "$loc try $try FAILED: $(grep -h 'error:' "$log" | grep -v debugger | head -1 | sed 's/.*\] : //' | cut -c1-120)"
-  [ $try -eq 2 ] && failed+=("$loc")
+  failed+=("$loc")
  done
 done
 xcrun simctl status_bar "$udid" clear
