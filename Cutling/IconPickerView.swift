@@ -72,7 +72,9 @@ struct IconPickerView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 20) {
-                    preview.padding(.bottom, 45)
+                    // 65 pt from the icon to the colours under a top bar, 35 pt where the close button sits in the side
+                    // column (the iPhone Duo's outer screen), as Shortcuts measures on each.
+                    preview.padding(.bottom, topInset > 30 ? 45 : 15)
                     if let color { colorCard(color) }
                     symbolCard
                 }
