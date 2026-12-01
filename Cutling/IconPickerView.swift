@@ -171,7 +171,8 @@ struct IconPickerView: View {
     private var symbolCard: some View {
         VStack(alignment: .leading, spacing: 0) {
             #if os(iOS)
-            // iOS's own search field, as Shortcuts uses: its magnifier, placeholder, dictation mic and clear button.
+            // iOS's own search field: its magnifier, placeholder and clear button. Shortcuts' dictation mic is private to
+            // Apple (no public search control draws it, iOS 27.2: searchable, UISearchBar in each style, UISearchTextField).
             SystemSearchField(text: $searchText, placeholder: String(localized: "Search Symbols"))
                 .frame(height: 44)
                 .padding(.horizontal, 3)
