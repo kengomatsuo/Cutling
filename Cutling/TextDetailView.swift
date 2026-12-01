@@ -906,7 +906,7 @@ struct TextDetailView: View {
 
     /// Handles the custom Back button during the walkthrough's delete step.
     private func handleTutorialBack() {
-        // Backing out of delete without deleting: re-point at the ⋯ button so the
+        // Backing out of delete without deleting: re-point at the card so the
         // walkthrough can't get stuck on an empty editor screen.
         if TutorialCoordinator.shared.step == .deleteConfirm {
             TutorialCoordinator.shared.reset(to: .deleteOpen)

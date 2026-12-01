@@ -46,7 +46,6 @@ enum TutorialScreen {
 /// not by the spotlight, so they need no target.
 enum TutorialTarget: Hashable {
     case addButton          // toolbar +
-    case editEllipsis       // the ⋯ button on a card (opens the editor directly)
     case card               // the whole new card (celebration)
     case recoverCard        // a card in Recently Deleted
     case moreButton         // toolbar ellipsis (post-walkthrough RecoverWhereTip)
@@ -84,7 +83,7 @@ enum TutorialStep: Int, CaseIterable {
     var target: TutorialTarget? {
         switch self {
         case .createAdd: return .addButton
-        case .editOpen, .deleteOpen: return .editEllipsis
+        case .editOpen, .deleteOpen: return .card
         case .createdCelebrate, .recoveredCelebrate: return .card
         case .recoverTap: return .recoverCard
         case .createIntro, .recoverIntro, .createName, .createFillIn, .createSave, .editSave, .deleteConfirm: return nil
@@ -102,9 +101,9 @@ enum TutorialStep: Int, CaseIterable {
         case .createFillIn: return "As you type, tap Ask Each Time above the keyboard to leave a blank you fill in each time. Or tap Next to skip."
         case .createSave: return "Now type the text you want to save."
         case .createdCelebrate: return "Nice! Your cutling is saved."
-        case .editOpen: return "Tap the ⋯ button on a card to open and edit it."
+        case .editOpen: return "Tap a card to open and edit it."
         case .editSave: return "Edit the text, then tap Back. Your changes save automatically."
-        case .deleteOpen: return "To delete, open a cutling with the ⋯ button."
+        case .deleteOpen: return "To delete, tap a cutling to open it."
         case .deleteConfirm: return "Scroll down and tap Delete Cutling to remove it."
         case .recoverIntro: return "Deleted cutlings will appear here for 30 days."
         case .recoverTap: return "Touch and hold a deleted cutling, then tap Recover."
@@ -383,7 +382,7 @@ final class TutorialCoordinator {
         guard isActive else { return .normal }
         switch step {
         case .editOpen, .deleteOpen:
-            return isTarget ? .ellipsisOnly : .disabled
+            return isTarget ? .tapToOpen : .disabled
         default:
             return .disabled
         }
@@ -639,7 +638,7 @@ struct TutorialCoachmark: View {
             // Guard against absurd/offscreen values.
             if f.width > 0, f.height > 0, f.minY > -200, f.minY < size.height + 200 {
                 switch target {
-                case .editEllipsis, .addButton, .moreButton:
+                case .addButton, .moreButton:
                     // Icon / capsule buttons: a square (1:1) box so the circular
                     // ring has equal padding on every side.
                     return squared(f).insetBy(dx: -7, dy: -7)
@@ -667,7 +666,7 @@ struct TutorialCoachmark: View {
     /// Match the spotlight's corner radius to the highlighted element's shape.
     private func cornerRadius(for target: TutorialTarget, rect: CGRect) -> CGFloat {
         switch target {
-        case .editEllipsis, .addButton, .moreButton:
+        case .addButton, .moreButton:
             return rect.height / 2          // circular icon / capsule button
         case .recoverCard, .card:
             return 24                        // card
@@ -682,7 +681,7 @@ struct TutorialCoachmark: View {
         // Fixed side per target so the bubble never flips while frames jitter.
         let above: Bool
         switch target {
-        case .editEllipsis, .card:
+        case .card:
             above = true
         case .addButton, .moreButton, .recoverCard:
             above = false   // deleted card sits near the top; caption goes below

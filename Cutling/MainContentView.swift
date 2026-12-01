@@ -494,7 +494,7 @@ struct MainContentView: View {
             }
             #endif
             if item != nil {
-                // The ⋯ button opens the editor for both the edit and delete steps.
+                // A tap on the card opens the editor for both the edit and delete steps.
                 tutorial.advance(from: .editOpen)
                 tutorial.advance(from: .deleteOpen)
             } else {

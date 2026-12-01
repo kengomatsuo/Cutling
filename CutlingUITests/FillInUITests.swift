@@ -74,13 +74,17 @@ final class FillInUITests: XCTestCase {
         app.launch()
         let card = app.descendants(matching: .any).matching(identifier: "cutlingCard").firstMatch
         XCTAssertTrue(card.waitForExistence(timeout: 30), "No cards")
-        // The card's name, as a person taps it: the "cutlingCard" match is its ⋯ button, which opens the editor.
-        app.staticTexts["Reply"].firstMatch.tap()
+        // The card's Copy button (its corner): with fill-ins off the card copies as written, no fill-in sheet.
+        let reply = app.staticTexts["Reply"].firstMatch
+        XCTAssertTrue(reply.waitForExistence(timeout: 10), "No Reply card")
+        let copy = app.buttons.matching(identifier: "copyButton").allElementsBoundByIndex
+            .first { abs($0.frame.midY - reply.frame.midY) < 80 && $0.frame.minX > reply.frame.minX }
+        XCTAssertNotNil(copy, "No Copy button on the Reply card")
+        copy?.tap()
         XCTAssertFalse(app.textFields["fillInField"].firstMatch.waitForExistence(timeout: 4), "Fill-in sheet opened with the switch off")
         shot("switch_off_copied")
-        // The editor, from the card's ⋯ button: its Text section, without the fill-in menu. The button by type: on iPad the
-        // first element with the card's identifier is its icon, whose tap copies the card.
-        app.buttons.matching(identifier: "cutlingCard").firstMatch.tap()
+        // The editor, from a tap on the card: its Text section, without the fill-in menu.
+        reply.tap()
         XCTAssertTrue(app.buttons["Paste from Clipboard"].firstMatch.waitForExistence(timeout: 10), "Editor's Text section did not load")
         shot("switch_off_editor")
         XCTAssertFalse(app.descendants(matching: .any)["addPlaceholderMenu"].exists, "Editor shows the fill-in menu with the switch off")

@@ -205,10 +205,11 @@ final class LibraryJourneyUITests: JourneyCase {
             until("the grid back at its rest layout") { $0.names == self.restNames }
         }
 
-        step("a tap copies") {
+        step("the Copy button copies") {
             let page = settled()
             let first = page.cards[0]
-            tap(CGRect(x: first.frame.midX, y: first.frame.midY, width: 0, height: 0))
+            guard let copy = page.copyButton(of: first) else { return XCTFail("No Copy button on the first card") }
+            tap(copy)
             let after = read()
             XCTAssertEqual(after.names, page.names, "A tap changed the grid")
             shot("06-copied")
@@ -246,9 +247,9 @@ final class LibraryJourneyUITests: JourneyCase {
             app.swipeUp()
             let page = settled()
             let before = page.cards
-            // The first card whose ••• is clear of the bars (a scrolled grid has cards half under the title).
-            guard let more = page.cards.compactMap({ page.moreButton(of: $0) }).first(where: { $0.minY > 130 && $0.maxY < page.size.height - 130 }) else { return XCTFail("No ••• on a card clear of the bars") }
-            tap(more)
+            // A tap on the first card clear of the bars opens its editor (a scrolled grid has cards half under the title).
+            guard let card = page.cards.first(where: { $0.frame.minY > 130 && $0.frame.maxY < page.size.height - 130 }) else { return XCTFail("No card clear of the bars") }
+            tap(CGRect(x: card.frame.midX, y: card.frame.minY + card.frame.height * 0.7, width: 0, height: 0))
             until("the editor", timeout: 20) { $0.has(id: "detailView") }
             shot("10-editor")
             let editor = until("the editor's back button") { $0.backButton != nil }

@@ -57,7 +57,7 @@ let cardShape = RoundedRectangle(
 enum CardTutorialMode {
     case normal        // full interaction
     case disabled      // fully inert
-    case ellipsisOnly  // only the ⋯ button works (tap-to-copy and menu off)
+    case tapToOpen     // only a tap, which opens the editor, works (the Copy button and the menu are off)
 }
 
 // MARK: - Card View
@@ -145,15 +145,14 @@ struct CardView: View {
     let isSelected: Bool
     /// The card shows its "Copied" confirmation.
     var isCopied = false
-    let onEdit: () -> Void
+    /// The corner button copies the card, as Shortcuts' play button runs a shortcut; a tap on the card opens it.
+    let onCopy: () -> Void
     let onTogglePin: () -> Void
     /// Locks down interaction while the walkthrough runs; `.normal` otherwise.
     var tutorialMode: CardTutorialMode = .normal
-    /// Set on the walkthrough's target card: receives the ••• button's frame inside the card, for the spotlight.
-    var onEllipsisFrame: ((CGRect) -> Void)?
 
-    /// A tap to copy and the long-press menu are live only in `.normal`. In `.ellipsisOnly` just the ⋯ button works;
-    /// `.disabled` makes the whole card inert.
+    /// The Copy button and the long-press menu are live only in `.normal`. In `.tapToOpen` only a tap works, which opens
+    /// the editor; `.disabled` makes the whole card inert.
     private var cardInteractive: Bool { tutorialMode == .normal }
     private var cardFullyDisabled: Bool { tutorialMode == .disabled }
 
@@ -180,14 +179,15 @@ struct CardView: View {
             .accessibilityElement(children: .combine)
             .accessibilityLabel(item.shownName)
             .accessibilityValue(item.kind == .text ? item.writtenText : String(localized: "Image"))
-            .accessibilityHint(isSelecting ? String(localized: "Double tap to toggle selection") : String(localized: "Double tap to copy, long press for options"))
+            .accessibilityHint(isSelecting ? String(localized: "Double tap to toggle selection") : String(localized: "Double tap to open, long press for options"))
             .accessibilityAddTraits(isSelecting && isSelected ? .isSelected : [])
             .accessibilityActions {
                 if !isSelecting && cardInteractive {
+                    Button(action: onCopy) { Text("Copy") }
                     Button(action: onTogglePin) { item.isPinned ? Text("Unpin") : Text("Pin") }
                 }
             }
-            // Tutorial: a `.disabled` card ignores taps and the ⋯ button. `.ellipsisOnly` keeps the ⋯ live.
+            // Tutorial: a `.disabled` card ignores taps and its Copy button.
             .disabled(cardFullyDisabled)
     }
 
@@ -338,35 +338,22 @@ struct CardView: View {
                     .animation(reduceMotion ? .easeOut(duration: 0.15) : .spring(duration: 0.15), value: isSelected)
                     .frame(width: buttonSize, height: buttonSize)
             } else {
-                Button(action: onEdit) {
+                Button(action: onCopy) {
                     ZStack {
                         Circle()
                             .fill(item.kind == .image ? AnyShapeStyle(.thinMaterial) : AnyShapeStyle(.quinary))
-                        Image(systemName: "ellipsis")
+                        // Copies the card, where Shortcuts' tile has its filled play button.
+                        Image(systemName: "doc.on.doc.fill")
                             .font(.subheadline)
                             .foregroundStyle(Color.primary)
-                            .scaleEffect(1.3)
                     }
                     .frame(width: buttonSize, height: buttonSize)
                 }
                 .buttonStyle(.plain)
-                .modifier(EllipsisFrameReporter(report: onEllipsisFrame))
+                .disabled(!cardInteractive)
+                .accessibilityLabel(Text("Copy"))
+                .accessibilityIdentifier("copyButton")
             }
-        }
-    }
-}
-
-/// Reports the view's frame inside its card (the "cutlingCard" space) when something wants it.
-private struct EllipsisFrameReporter: ViewModifier {
-    let report: ((CGRect) -> Void)?
-
-    func body(content: Content) -> some View {
-        if let report {
-            content.onGeometryChange(for: CGRect.self) {
-                $0.frame(in: .named("cutlingCard"))
-            } action: { report($0) }
-        } else {
-            content
         }
     }
 }

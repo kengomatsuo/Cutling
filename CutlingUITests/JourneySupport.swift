@@ -67,9 +67,9 @@ final class Page {
     }()
     var names: [String] { cards.map(\.label) }
 
-    /// The card's ••• button: it opens the editor.
-    func moreButton(of card: Card) -> CGRect? {
-        nodes.last { $0.identifier == "cutlingCard" && $0.label == "More" && card.frame.contains(CGPoint(x: $0.frame.midX, y: $0.frame.midY)) }?.frame
+    /// The card's corner button: it copies the card (a tap on the card opens its editor).
+    func copyButton(of card: Card) -> CGRect? {
+        nodes.last { $0.identifier == "copyButton" && card.frame.contains(CGPoint(x: $0.frame.midX, y: $0.frame.midY)) }?.frame
     }
 
     /// The pushed page's back button: the bar's first button (a wide layout keeps it outside the bar, as BackButton).

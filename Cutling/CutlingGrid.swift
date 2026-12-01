@@ -122,8 +122,6 @@ final class CutlingGridController: UIViewController {
     /// The last place a card was proposed to land, for a release where UIKit reports none.
     private var lastProposed: IndexPath?
     private var lastScrollToken: UUID?
-    /// The ••• button's frame inside the walkthrough's target card, reported by the card.
-    private var ellipsisFrame: CGRect?
 
     private static let gap: CGFloat = 12
     private static let inset: CGFloat = 16
@@ -143,7 +141,6 @@ final class CutlingGridController: UIViewController {
         var isSelecting: Bool
         var isCopied: Bool
         var tutorialMode: CardTutorialMode
-        var isAnchor: Bool
     }
 
     // MARK: Setup
@@ -406,18 +403,16 @@ final class CutlingGridController: UIViewController {
                 let state = CardState(
                     isSelecting: props.isSelecting,
                     isCopied: props.copiedID == id,
-                    tutorialMode: props.tutorial.mode(of: id),
-                    isAnchor: props.tutorial.isActive && id == props.tutorial.targetID
+                    tutorialMode: props.tutorial.mode(of: id)
                 )
                 CardView(
                     item: cutling,
                     isSelecting: state.isSelecting,
                     isSelected: selected,
                     isCopied: state.isCopied,
-                    onEdit: { [weak self] in self?.edit(id) },
+                    onCopy: { [weak self] in self?.copy(id) },
                     onTogglePin: { [weak self] in self?.togglePin(id) },
-                    tutorialMode: state.tutorialMode,
-                    onEllipsisFrame: ellipsisReporter(isAnchor: state.isAnchor)
+                    tutorialMode: state.tutorialMode
                 )
                 .opacity(carriedID == id ? 0 : 1)
                 .environmentObject(props.store)
@@ -428,14 +423,6 @@ final class CutlingGridController: UIViewController {
     private func togglePin(_ id: UUID) {
         guard let cutling = cutlings[id] else { return }
         props.actions.togglePin(cutling)
-    }
-
-    private func ellipsisReporter(isAnchor: Bool) -> ((CGRect) -> Void)? {
-        guard isAnchor else { return nil }
-        return { [weak self] frame in
-            self?.ellipsisFrame = frame
-            self?.publishTutorialFrames()
-        }
     }
 
     private func edit(_ id: UUID) {
@@ -480,9 +467,6 @@ final class CutlingGridController: UIViewController {
         let card = cell.convert(cell.bounds, to: nil)
         let tutorial = TutorialCoordinator.shared
         tutorial.frames[.card] = card
-        if let local = ellipsisFrame {
-            tutorial.frames[.editEllipsis] = local.offsetBy(dx: card.minX, dy: card.minY)
-        }
     }
 
     // MARK: Card shape of the lift and the menu
@@ -509,12 +493,20 @@ extension CutlingGridController: UICollectionViewDelegate {
         props.isSelecting && isCard(indexPath)
     }
 
-    /// Outside Select mode a tap copies the card and the selection it left is cleared at once.
+    /// Outside Select mode a tap opens the card's editor, zooming out of the card, as a tap on a Shortcuts tile opens
+    /// its editor (iOS 27); the selection it left is cleared at once.
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
         guard !props.isSelecting else { return publishSelection() }
         collectionView.deselectItem(at: indexPath, animated: false)
-        guard let id = dataSource.itemIdentifier(for: indexPath)?.cardID, let cutling = cutlings[id],
-              props.tutorial.mode(of: id) == .normal else { return }
+        guard let id = dataSource.itemIdentifier(for: indexPath)?.cardID else { return }
+        let mode = props.tutorial.mode(of: id)
+        guard mode == .normal || mode == .tapToOpen else { return }
+        edit(id)
+    }
+
+    /// The card's Copy button.
+    private func copy(_ id: UUID) {
+        guard let cutling = cutlings[id], props.tutorial.mode(of: id) == .normal else { return }
         Self.tapHaptic.impactOccurred()
         props.actions.tap(cutling)
     }

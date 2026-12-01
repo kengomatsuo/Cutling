@@ -269,6 +269,8 @@ enum WhatsNewKind {
         return (FillIns.isOn ? [fillIns] : []) + [
         AppleSheetRow(symbol: "note.text", title: "Write as You Do in Notes",
                       detail: "A cutling’s text now opens on a page of its own, with bold, underline, highlight and lists."),
+        AppleSheetRow(symbol: "hand.point.up.left.fill", title: "Tap a Card to Edit It",
+                      detail: "Tapping a card now opens it, as in Shortcuts. The button in its corner copies it."),
         AppleSheetRow(symbol: "square.stack.3d.up.fill", title: "Room for \(texts)",
                       detail: "Save up to \(texts) texts and \(images) images."),
         AppleSheetRow(symbol: "hand.tap.fill", title: "Every Key Types",

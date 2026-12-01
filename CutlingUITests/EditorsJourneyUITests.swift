@@ -78,16 +78,15 @@ final class EditorsJourneyUITests: JourneyCase {
         return (read(), Page.Card(label: name, frame: .zero, selected: false))
     }
 
-    /// An editor from a card's ••• button, or from Edit in the card's menu (as the preview pills are seen).
+    /// An editor from a tap on the card, or from Edit in the card's menu (as the preview pills are seen).
     private func openEditor(_ name: String, viaMenu: Bool = false, file: StaticString = #filePath, line: UInt = #line) {
-        let (page, card) = reveal(name, file: file, line: line)
+        let (_, card) = reveal(name, file: file, line: line)
         if viaMenu {
             press(card.frame, 1.6)
             tapMenuLine({ $0.identifier == "editButton" || $0.label == "Edit" }, "Edit", file: file, line: line)
-        } else if let more = page.moreButton(of: card) {
-            tap(more)
         } else {
-            XCTFail("No ••• on the \(name) card", file: file, line: line)
+            // The card's lower half: clear of its corner Copy button.
+            tap(CGRect(x: card.frame.midX, y: card.frame.minY + card.frame.height * 0.7, width: 0, height: 0))
         }
     }
 
