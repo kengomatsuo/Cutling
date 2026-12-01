@@ -23,6 +23,8 @@ final class KeyboardTopRowShotsUITests: SetupMockTestCase {
         app.launchArguments += ["-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-FILLIN_TEST", "-PROGRAMMABLE", "-SMARTFILL", "-KEYBOARD_JOURNEY",
                                 "-UnlockAsPastBuyer", "-hasCompletedSetup", "YES", "-hasSeenInteractiveTutorial", "YES", "-OPEN_TRY_IT",
                                 "-SNAPSHOT_DARK", dark ? "YES" : "NO"]
+        // CLIPBOARD_TEXT (TEST_RUNNER_CLIPBOARD_TEXT from the shell) puts text on the clipboard, so the fill-in shows Look in Copied Text.
+        if let copied = ProcessInfo.processInfo.environment["CLIPBOARD_TEXT"] { app.launchArguments += ["-CLIPBOARD_TEXT", copied] }
         app.launch()
         _ = openKeyboardTestField(in: app)
         sleep(2)

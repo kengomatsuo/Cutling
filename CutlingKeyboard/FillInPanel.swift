@@ -132,9 +132,13 @@ struct FillInKeys: View {
 
     var body: some View {
         VStack(spacing: keySpacing) {
-            yourKeyboardKey
-            if look != .hidden { lookKey }
-            if isShortcut { latestKey }
+            // On the iPad the wide keys share one row: stacked, Type with Your Keyboard and Look in Copied Text took
+            // about 213 pt of the 188 left under the prompt, and the Paste row ran under the bottom keys.
+            if horizontalSizeClass == .regular {
+                HStack(spacing: keySpacing) { wideKeys }
+            } else {
+                wideKeys
+            }
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: keySpacing), count: 3), spacing: keySpacing) {
                 ForEach(values) { value in
                     key(value.text, mark: value.mark, chosen: value.chosen) { onPick(value.text) }
@@ -146,6 +150,12 @@ struct FillInKeys: View {
             Spacer(minLength: 0)
         }
         .padding(.horizontal, KeyStyle.horizontalPadding(for: horizontalSizeClass))
+    }
+
+    @ViewBuilder private var wideKeys: some View {
+        yourKeyboardKey
+        if look != .hidden { lookKey }
+        if isShortcut { latestKey }
     }
 
     /// Same height, surface, radius, weight and colour as Type with Your Keyboard; after a tap that found nothing it is not tappable.
