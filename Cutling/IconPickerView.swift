@@ -27,14 +27,23 @@ struct IconPickerView: View {
         self.color = color
     }
 
-    /// Cutling's own green first, then the system colours in hue order, in rows of six as Shortcuts lays its colours out
-    /// (iOS 27.2, measured on iPhone: 48 pt wells, 15 pt apart, rows 76 pt apart); the last well is the system colour
-    /// picker, so a colour chosen before stays reachable.
+    /// Shortcuts' fifteen colours, in its order, each read at its well's base from its Choose Icon (iOS 27.2); it offers
+    /// no colour wheel, and a card keeps a colour it already has.
     private static let swatches: [Color] = [
-        Cutling.defaultTint, .red, .orange, .yellow, .green,
-        .mint, .teal, .cyan, .blue, .indigo,
-        .purple, .pink, .brown, .gray,
-    ]
+        "fa5665", "ff7d5d", "f7a246", "fab801", "38c554",
+        "01cba7", "01aff6", "1281ff", "3c5dbe", "804cbe",
+        "b671e2", "f583d2", "7f8994", "89a38e", "a78a6a",
+    ].compactMap { Cutling.color(fromHex: $0) }
+
+    /// Shortcuts' fill for a colour: the colour mixed with 11.5 % white at the top, the colour itself at the bottom, a
+    /// straight line between (measured on its wells and its icon; SwiftUI's `.gradient` shifts it about twice as far).
+    static func fill(_ color: Color) -> LinearGradient {
+        let c = color.resolve(in: EnvironmentValues())
+        let lift: Float = 0.115
+        let top = Color(red: Double(c.red + (1 - c.red) * lift), green: Double(c.green + (1 - c.green) * lift),
+                        blue: Double(c.blue + (1 - c.blue) * lift))
+        return LinearGradient(colors: [top, color], startPoint: .top, endPoint: .bottom)
+    }
 
     /// As many symbols a row as fit 52 pt each, 60 pt between rows: seven on an iPhone, ten in the iPad's sheet, as
     /// Shortcuts measures.
@@ -97,7 +106,7 @@ struct IconPickerView: View {
     /// 65 pt above the colours).
     private var preview: some View {
         RoundedRectangle(cornerRadius: 20, style: .continuous)
-            .fill(tint.gradient)
+            .fill(Self.fill(tint))
             .frame(width: 90, height: 90)
             .overlay(Image(systemName: selectedIcon).symbolVariant(.fill).font(.system(size: 44, weight: .medium)).foregroundStyle(.white))
             // A tight glow of the icon's colour, as Shortcuts lights its icon (about 7 pt round it before it fades).
@@ -118,17 +127,13 @@ struct IconPickerView: View {
             ForEach(Array(Self.swatches.enumerated()), id: \.offset) { _, swatch in
                 let chosen = Cutling.hexString(from: swatch) == Cutling.hexString(from: color.wrappedValue)
                 Button { color.wrappedValue = swatch } label: {
-                    Circle().fill(swatch.gradient)
+                    Circle().fill(Self.fill(swatch))
                         .frame(width: 48, height: 48)
                         .overlay(Circle().strokeBorder(chosen ? Color.accentColor : .clear, lineWidth: 3).padding(-5))
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(chosen ? .isSelected : [])
             }
-            ColorPicker(selection: color, supportsOpacity: false) { Text("Other Color") }
-                .labelsHidden()
-                .scaleEffect(1.7)
-                .frame(width: 48, height: 48)
         }
         .padding(.vertical, 21)
         .frame(maxWidth: .infinity)

@@ -793,7 +793,8 @@ struct MainContentView: View {
             GeometryReader { proxy in
                 let origin = proxy.frame(in: .global).origin
                 Group {
-                    if let picture = source.picture { Image(uiImage: picture).resizable() } else { Color.clear }
+                    // A redrawn picture is a new view, so the closing zoom cannot start from a snapshot of the old one.
+                    if let picture = source.picture { Image(uiImage: picture).resizable().id(ObjectIdentifier(picture)) } else { Color.clear }
                 }
                     .frame(width: source.frame.width, height: source.frame.height)
                     .zoomSource(id: source.id, in: zoomNamespace, cornerRadius: 24)
