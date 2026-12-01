@@ -233,40 +233,12 @@ def phone_cap(src, w, aspect, bar="#F2F2F7", dark_text=True):
 # ------------------------------------------------------------------ drawn 2.0 screens
 
 def fill_panel(parts, names, F, width, k, *, pressed=None, cols=3, rtl=False, radius=None):
-    """The Cutling keyboard during a fill-in (2.0's FillInPanel.swift, after the build's capture fillin_06): the
-    sentence with its blank, the close button, "Type with Your Keyboard", the names used before and Paste, then globe,
-    delete, the field and the green return key. k scales the capture's measures (1398 px wide phone); width can be
-    wider (iPad), where the rows stretch."""
-    s = []
-    for kind, t in parts:
-        if kind == "t":
-            s.append(esc(t))
-        elif kind == "blank":
-            s.append(f'<span style="color:#8a8d93;text-decoration:underline;text-decoration-thickness:{3*k}px;text-underline-offset:{8*k}px">{esc(t)}</span>')
-        else:
-            s.append(f'<span style="color:#00be86;text-decoration:underline;text-decoration-thickness:{4*k}px;text-underline-offset:{8*k}px">{esc(t)}</span>')
-    key = lambda inner, extra="": (f'<div style="background:#fff;border-radius:{28*k}px;display:flex;align-items:center;justify-content:center;'
-                                   f'gap:{18*k}px;font-size:{46*k}px;color:#000;white-space:nowrap;overflow:hidden;{extra}">{inner}</div>')
-    cells = [key(esc(n), "background:#c9cbd1;" if pressed == i else "") for i, n in enumerate(names[:cols * 2 - 1])]
-    cells.append(key(f'{symbol("doc.on.clipboard", 50*k, "#8a8d93")}{esc(F["keyboard_paste"])}'))
-    H = 940 * k
-    flip = "transform:scaleX(-1);" if rtl else ""
-    r = radius if radius is not None else 56 * k
+    """The Cutling keyboard during a fill-in at the bottom of a screen (m.fill_keyboard), width px wide; cols=4 is the
+    iPad's, whose bottom row starts with the globe. k scales the capture's measures, so iPad rows stretch wider than they grow."""
+    inner, H, r = m.fill_keyboard(parts, names, F, width, pressed=pressed, cols=cols, rtl=rtl,
+                                  radius=radius, pad=cols >= 4, scale=k)
     return (f'<div style="position:relative;width:{width}px;height:{H}px;border-radius:{r}px {r}px 0 0;background:#e2e3e8;overflow:hidden">'
-            f'<div style="position:absolute;inset-inline-start:{60*k}px;inset-inline-end:{150*k}px;top:{30*k}px;height:{80*k}px;display:flex;align-items:center;'
-            f'font-size:{46*k}px;color:#000;white-space:nowrap;overflow:hidden"><span style="white-space:pre">{"".join(s)}</span></div>'
-            f'<div style="position:absolute;inset-inline-end:{70*k}px;top:{50*k}px">{symbol("xmark", 40*k, "#000")}</div>'
-            f'<div style="position:absolute;left:{39*k}px;right:{39*k}px;top:{168*k}px;height:{155*k}px;background:#fff;border-radius:{28*k}px;'
-            f'display:flex;align-items:center;justify-content:center;gap:{30*k}px;color:#00be86;font-weight:600;font-size:{46*k}px;white-space:nowrap">'
-            f'{symbol("keyboard", 66*k, "#00be86")}{esc(F["keyboard_type_with_your_keyboard"])}</div>'
-            f'<div style="position:absolute;left:{39*k}px;right:{39*k}px;top:{343*k}px;display:grid;grid-template-columns:repeat({cols},1fr);'
-            f'grid-auto-rows:{130*k}px;gap:{18*k}px">{"".join(cells)}</div>'
-            f'<div style="position:absolute;left:{39*k}px;right:{39*k}px;top:{726*k}px;height:{131*k}px;display:flex;gap:{18*k}px">'
-            + key(symbol("globe", 58 * k, "#000"), f"width:{156*k}px;flex:none")
-            + key(symbol("delete.left", 58 * k, "#000"), f"width:{156*k}px;flex:none")
-            + key("", "flex:1")
-            + f'<div style="width:{275*k}px;flex:none;background:#00be86;border-radius:{28*k}px;display:flex;align-items:center;justify-content:center">'
-              f'<span style="display:inline-flex;{flip}">{symbol("arrow.right", 52*k, "#fff")}</span></div></div></div>'), H
+            f'{inner}</div>'), H
 
 
 def messages(pad, contact, thread, panel_html, panel_h, *, field="", rtl=False):
@@ -343,40 +315,48 @@ def split_template(template, values, blank_key):
     return m.split_template(template, values, blank_key)
 
 
-def cutling_keyboard(pad, tiles, *, pressed=None, header="Add from Clipboard", rtl=False):
-    """Cutling's keyboard as the 01 capture draws it (1290 px wide: header at 140, tiles 618 x 186 on a 205 px pitch,
-    the bottom row at 774, globe and mic under it), at the screen's width; iPad: five columns, as its 01 capture.
-    tiles: [(icon key, name, preview)]."""
+def cutling_keyboard(pad, tiles, *, pressed=None, header=None, rtl=False):
+    """Cutling 2.0's keyboard at rest, measured from its iOS 27.2 captures (SoftEdgeShotsUITests, 2026-12-01): no top
+    bar, three whole rows of cards from the panel's top, and the bottom row delete, Add, space, return (the iPad adds
+    the globe first and iOS's undo, redo and paste above the cards). iPhone 1320 px wide: cards 191 px tall on a 210 px
+    pitch from 58, bottom row at 703; iPad 2064 px: cards 152 px on a 166 px pitch from 116, bottom row at 628.
+    The Add key's glyph and the iPad's shortcut bar are cut from those captures (kb20/). `header` is unused: the bar
+    it named left the keyboard in 2.0. tiles: [(icon key, name, preview)]."""
     W = 2064 if pad else 1320
-    k = (W / 1290) if not pad else 1.0
+    k = W / 2048 if pad else 1.0
     cols = 5 if pad else 2
-    th, pitch, top = (150, 165, 250) if pad else (186 * k, 205 * k, 248 * k)
-    H = (940 if pad else 1128 * k)
-    fs_n, fs_p, ic = (36, 30, 38) if pad else (40 * k, 34 * k, 46 * k)
+    if pad:
+        top, th, pitch, gap, side, by, bh, H, radius = 116 * k, 152 * k, 166 * k, 22 * k, 12 * k, 628 * k, 122 * k, 798 * k, 0
+    else:
+        top, th, pitch, gap, side, by, bh, H, radius = 58, 191, 210, 18, 20, 703, 135, 1084, 90
+    fs_n, fs_p, ic = (36, 30, 38) if pad else (40, 34, 46)
     cells = []
     for i, (icon, name, prev) in enumerate(tiles[:cols * 3]):
         s, col = ICONS[icon]
-        bg = "#c9cbd1" if pressed == i else "#FDFDFD"
-        cells.append(f'<div style="background:{bg};border-radius:{30*k}px;padding:{26*k}px {28*k}px;overflow:hidden;height:{th}px;box-sizing:border-box">'
-                     f'<div style="display:flex;align-items:center;gap:{14*k}px;font-weight:600;font-size:{fs_n}px;color:#000;white-space:nowrap">{symbol(s, ic, col)}{esc(name)}</div>'
-                     f'<div style="margin-top:{14*k}px;font-size:{fs_p}px;color:#8a8a8e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{esc(prev)}</div></div>')
-    grid = (f'<div style="position:absolute;left:{18*k}px;right:{18*k}px;top:{top}px;height:{(774*k if not pad else 740)-top-6}px;overflow:hidden">'
-            f'<div style="display:grid;grid-template-columns:repeat({cols},1fr);gap:{18*k}px {18*k}px;grid-auto-rows:{th}px">{"".join(cells)}</div></div>')
-    hdr = (f'<div style="position:absolute;left:0;right:0;top:{(140*k if not pad else 150) - 40}px;height:80px;display:flex;align-items:center;justify-content:center;'
-           f'gap:{20*k}px;font-size:{46*k if not pad else 36}px;color:#000">{symbol("doc.on.clipboard", 50*k if not pad else 40, "#000")}{esc(header)}</div>'
-           f'<div style="position:absolute;inset-inline-end:{58*k}px;top:{(140*k if not pad else 150) - 25}px">{symbol("arrow.up.right.square", 50*k if not pad else 40, "#000")}</div>')
-    by = 774 * k if not pad else 760
-    bh = 128 * k if not pad else 130
-    keyb = lambda inner, w: (f'<div style="{"flex:1" if w is None else f"width:{w}px;flex:none"};height:{bh}px;background:#FDFDFD;border-radius:{30*k}px;'
+        bg = "#c9cbd1" if pressed == i else "#FFFFFF"
+        cells.append(f'<div style="background:{bg};border-radius:{30 if not pad else 26}px;padding:{26 if not pad else 20}px {28 if not pad else 22}px;overflow:hidden;height:{th}px;box-sizing:border-box">'
+                     f'<div style="display:flex;align-items:center;gap:14px;font-weight:600;font-size:{fs_n}px;color:#000;white-space:nowrap">{symbol(s, ic, col)}{esc(name)}</div>'
+                     f'<div style="margin-top:{14 if not pad else 10}px;font-size:{fs_p}px;color:#8a8a8e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{esc(prev)}</div></div>')
+    grid = (f'<div style="position:absolute;left:{side}px;right:{side}px;top:{top}px;height:{by - top}px;overflow:hidden">'
+            f'<div style="display:grid;grid-template-columns:repeat({cols},1fr);gap:{pitch - th}px {gap}px;grid-auto-rows:{th}px">{"".join(cells)}</div></div>')
+    bar = (f'<img src="{(HERE.parent / "assets" / "kb20" / "ipad-bar.png").as_uri()}" style="position:absolute;top:{10 * k}px;inset-inline-start:{30 * k}px;width:{270 * k}px;height:{96 * k}px'
+           f'{";transform:scaleX(-1)" if rtl else ""}">') if pad else ""
+    add = (f'<img src="{(HERE.parent / "assets" / "kb20" / ("add-ipad.png" if pad else "add-iphone.png")).as_uri()}" '
+           f'style="width:{72 * k if pad else 112}px;height:{72 * k if pad else 112}px">')
+    keyb = lambda inner, w: (f'<div style="{"flex:1" if w is None else f"width:{w}px;flex:none"};height:{bh}px;background:#FFFFFF;border-radius:{30 if not pad else 24}px;'
                              f'display:flex;align-items:center;justify-content:center">{inner}</div>')
-    row = (f'<div style="position:absolute;left:{18*k}px;right:{18*k}px;top:{by}px;display:flex;gap:{18*k}px">'
-           + (keyb(symbol("globe", 50, "#000"), 140) if pad else "")
-           + keyb(symbol("delete.left", 60 * k if not pad else 44, "#000"), 152 * k if not pad else 140) + keyb("", None)
-           + keyb(symbol("return", 60 * k if not pad else 44, "#000"), 269 * k if not pad else 180) + '</div>')
-    foot = "" if pad else (f'<div style="position:absolute;left:{85*k}px;top:{1045*k}px">{symbol("globe", 78*k, "#000")}</div>'
-                           f'<div style="position:absolute;right:{85*k}px;top:{1040*k}px">{symbol("mic", 78*k, "#000")}</div>')
-    return (f'<div style="position:relative;width:{W}px;height:{H}px;background:#DFE1E5;border-radius:{90*k}px {90*k}px 0 0;overflow:hidden">'
-            f'{hdr}{grid}{row}{foot}</div>'), H
+    if pad:
+        keys = (keyb(symbol("globe", 44, "#000"), 186 * k) + keyb(symbol("delete.left", 44, "#000"), 186 * k) + keyb(add, 186 * k)
+                + keyb("", None) + keyb(symbol("return", 44, "#000"), 288 * k))
+        row_side, row_gap = 7 * k, 15 * k
+    else:
+        keys = (keyb(symbol("delete.left", 60, "#000"), 156) + keyb(add, 156) + keyb("", None) + keyb(symbol("return", 60, "#000"), 306))
+        row_side, row_gap = 20, 18
+    row = f'<div style="position:absolute;left:{row_side}px;right:{row_side}px;top:{by}px;display:flex;gap:{row_gap}px">{keys}</div>'
+    foot = "" if pad else (f'<div style="position:absolute;left:85px;top:918px">{symbol("globe", 78, "#000")}</div>'
+                           f'<div style="position:absolute;right:85px;top:913px">{symbol("mic", 78, "#000")}</div>')
+    return (f'<div style="position:relative;width:{W}px;height:{H}px;background:{"#DADCE1" if pad else "#E2E3E8"};border-radius:{radius}px {radius}px 0 0;overflow:hidden">'
+            f'{bar}{grid}{row}{foot}</div>'), H
 
 
 def form_page(pad, loc):

@@ -249,13 +249,16 @@ def tag(seed, key, L, *, px, py, angle, z=1, dark=False, chips=False, fan=False,
             f'transform-origin:{hx}px {hy}px;transform:rotate({angle}deg);z-index:{z}">'
             f'<div class="ring" style="left:{hx-L*.036}px;top:{hy-L*.036}px;width:{L*.072}px;height:{L*.072}px"></div>{body}</div>')
 
-def fillbar(parts, names, strings, x, y, w, *, pressed=None, chosen=None, z=4, radius=None, rtl=False, paste=True):
-    """The Cutling keyboard during a fill-in, as 2.0 ships it (CutlingKeyboard/FillInPanel.swift, drawn after the 2.0
-    capture ~/Downloads/cutling-2-walk/iphone/fillin_06): the sentence with its blank underlined and a close button,
-    the "Type with Your Keyboard" key, the names used before and Paste in a three-column grid, then globe, delete,
-    the field and the green return key. Measures are the 1398 px wide capture's, scaled to w.
-    parts: [("t", text) | ("blank", label) | ("value", chosen value)]."""
-    k = w / 1398.0
+def fill_keyboard(parts, names, strings, w, *, pressed=None, chosen=None, cols=3, rtl=False, radius=None, pad=False, paste=True, scale=None):
+    """The Cutling keyboard during a fill-in, as 2.0 ships it (CutlingKeyboard/FillInPanel.swift; measures from the
+    1398 px wide capture fillin_06, scaled to w): the sentence with its blank underlined and a close button, "Type with
+    Your Keyboard", the names used before and Paste, then the bottom row as KeyboardView draws it during a fill-in:
+    delete, the Add key (greyed: it opens nothing until the fill-in ends), the field and the green return key, with
+    the globe first on the iPad (an iPhone with Face ID keeps iOS's globe under the keyboard). The Add glyph is cut
+    from the 2.0 capture (assets/kb20). parts: [("t", text) | ("blank", label) | ("value", chosen value)].
+    scale overrides w / 1398 where the rows stretch wider than the capture (the iPad).
+    Returns (inner html, height, corner radius)."""
+    k = scale or w / 1398.0
     H = 940 * k
     r = radius if radius is not None else 56 * k
     s = []
@@ -270,28 +273,38 @@ def fillbar(parts, names, strings, x, y, w, *, pressed=None, chosen=None, z=4, r
     key = lambda inner, extra="": (f'<div style="background:#fff;border-radius:{28*k}px;display:flex;align-items:center;justify-content:center;'
                                    f'gap:{18*k}px;font-size:{46*k}px;color:#000;white-space:nowrap;overflow:hidden;{extra}">{inner}</div>')
     cells = []
-    for i, n in enumerate(names[:3]):
+    for i, n in enumerate(names[:cols * 2 - 1 if paste else cols * 2]):
         bg = "background:#c9cbd1;" if pressed == i else ""
         chk = symbol("checkmark", 40 * k, "#00be86") if chosen == i else ""
         cells.append(key(f"{esc(n)}{chk}", bg))
     if paste:
         cells.append(key(f'{symbol("doc.on.clipboard", 50*k, "#8a8d93")}{esc(strings["keyboard_paste"])}'))
     grid = (f'<div style="position:absolute;left:{39*k}px;right:{39*k}px;top:{343*k}px;display:grid;'
-            f'grid-template-columns:repeat(3,1fr);grid-auto-rows:{130*k}px;gap:{18*k}px">{"".join(cells)}</div>')
+            f'grid-template-columns:repeat({cols},1fr);grid-auto-rows:{130*k}px;gap:{18*k}px">{"".join(cells)}</div>')
+    add_src = (HERE.parent / "assets" / "kb20" / ("add-ipad.png" if pad else "add-iphone.png")).as_uri()
+    add = key(f'<img src="{add_src}" style="width:{100*k}px;height:{100*k}px;opacity:.35">', f"width:{156*k}px;flex:none;background:rgba(255,255,255,.5)")
     bottom = (f'<div style="position:absolute;left:{39*k}px;right:{39*k}px;top:{726*k}px;height:{131*k}px;display:flex;gap:{18*k}px">'
-              + key(symbol("globe", 58 * k, "#000"), f"width:{156*k}px;flex:none")
+              + (key(symbol("globe", 58 * k, "#000"), f"width:{156*k}px;flex:none") if pad else "")
               + key(symbol("delete.left", 58 * k, "#000"), f"width:{156*k}px;flex:none")
+              + add
               + key("", "flex:1")
               + f'<div style="width:{275*k}px;flex:none;background:#00be86;border-radius:{28*k}px;display:flex;align-items:center;justify-content:center">'
                 f'<span style="display:inline-flex;{flip}">{symbol("arrow.right", 52*k, "#fff")}</span></div></div>')
+    inner = (f'<div style="position:absolute;inset-inline-start:{60*k}px;inset-inline-end:{150*k}px;top:{30*k}px;height:{80*k}px;display:flex;align-items:center;'
+             f'font-size:{46*k}px;color:#000;white-space:nowrap;overflow:hidden"><span style="white-space:pre">{"".join(s)}</span></div>'
+             f'<div style="position:absolute;inset-inline-end:{70*k}px;top:{50*k}px">{symbol("xmark", 40*k, "#000")}</div>'
+             f'<div style="position:absolute;left:{39*k}px;right:{39*k}px;top:{168*k}px;height:{155*k}px;background:#fff;border-radius:{28*k}px;'
+             f'display:flex;align-items:center;justify-content:center;gap:{30*k}px;color:#00be86;font-weight:600;font-size:{46*k}px;white-space:nowrap">'
+             f'{symbol("keyboard", 66*k, "#00be86")}{esc(strings["keyboard_type_with_your_keyboard"])}</div>'
+             f'{grid}{bottom}')
+    return inner, H, r
+
+
+def fillbar(parts, names, strings, x, y, w, *, pressed=None, chosen=None, z=4, radius=None, rtl=False, paste=True):
+    """fill_keyboard placed on the page at (x, y), floating with a soft shadow."""
+    inner, H, r = fill_keyboard(parts, names[:3], strings, w, pressed=pressed, chosen=chosen, rtl=rtl, radius=radius, paste=paste)
     return (f'<div class="abs shadow-soft" style="left:{x}px;top:{y}px;width:{w}px;height:{H}px;border-radius:{r}px;background:#e2e3e8;overflow:hidden;z-index:{z}">'
-            f'<div style="position:absolute;left:{60*k}px;right:{150*k}px;top:{30*k}px;height:{80*k}px;display:flex;align-items:center;'
-            f'font-size:{46*k}px;color:#000;white-space:nowrap;overflow:hidden"><span style="white-space:pre">{"".join(s)}</span></div>'
-            f'<div style="position:absolute;{"left" if rtl else "right"}:{70*k}px;top:{50*k}px">{symbol("xmark", 40*k, "#000")}</div>'
-            f'<div style="position:absolute;left:{39*k}px;right:{39*k}px;top:{168*k}px;height:{155*k}px;background:#fff;border-radius:{28*k}px;'
-            f'display:flex;align-items:center;justify-content:center;gap:{30*k}px;color:#00be86;font-weight:600;font-size:{46*k}px;white-space:nowrap">'
-            f'{symbol("keyboard", 66*k, "#00be86")}{esc(strings["keyboard_type_with_your_keyboard"])}</div>'
-            f'{grid}{bottom}</div>'), H
+            f'{inner}</div>'), H
 
 def split_template(template, values, blank_key=None):
     """'Hi {name}, your order ships {date}.' -> parts for fillbar; {blank_key} stays a blank showing its label."""
