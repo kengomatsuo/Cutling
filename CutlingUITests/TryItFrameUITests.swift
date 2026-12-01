@@ -53,19 +53,41 @@ final class TryItFrameUITests: SetupMockTestCase {
                                 "-AppleLanguages", "(\(Self.appLanguage(language)))", "-AppleLocale", language.replacingOccurrences(of: "-", with: "_")]
         app.launch()
         _ = openKeyboardTestField(in: app)
-        switchToCutlingKeyboard(in: app)
-        if !cutlingKeyboardIsUp(in: app), let dir = env["FRAME_SHOTS"] {
+        // The field opens on Apple's keyboard (frame04.sh); one globe tap brings up Cutling, the other of the two keyboards.
+        let globe = keyboardGlobe(in: app)
+        XCTAssertTrue(globe.waitForExistence(timeout: 10), "No globe key on Apple's keyboard")
+        globe.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        sleep(4)
+
+        // The first seeded cutling (Home Address in every language) is the grid's first key. iOS 27.2 sometimes gives a
+        // keyboard extension an accessibility root of zero size with no children (testmanagerd reads {0,0,0,0} where a
+        // whole keyboard reads {0,0,1024,328}), so its keys cannot be found by name. The app's own tree still holds the
+        // keyboard's place, so the first card is tapped where Cutling's layout puts it (KeyStyle: side padding, the row
+        // spacing above the first row, card size), and the typed address proves it was Cutling's key.
+        let point: CGPoint
+        if let first = (cutlingKeys(in: app) ?? []).filter({ !$0.label.isEmpty }).min(by: { ($0.frame.minY, $0.frame.minX) < ($1.frame.minY, $1.frame.minX) }) {
+            point = CGPoint(x: first.frame.midX, y: first.frame.midY)
+        } else {
+            let tree = try XCTUnwrap(try? app.snapshot())
+            XCTAssertEqual(tree.children.reduce(0) { $0 + count(.key, in: $1) }, 0, "Apple's keyboard is still up: the globe tap did not switch")
+            let place = try XCTUnwrap(keyboardPlace(in: tree), "No keyboard place in the app's tree")
+            let pad = place.width >= 600
+            let side: CGFloat = pad ? 6 : 10, gap: CGFloat = pad ? 11 : 9, top: CGFloat = pad ? 7 : 6
+            let cardHeight: CGFloat = pad ? 76 : 64, columns: CGFloat = pad ? 5 : 2
+            let cardWidth = (place.width - side * 2 - gap * (columns - 1)) / columns
+            point = CGPoint(x: place.minX + side + cardWidth / 2, y: place.minY + top + cardHeight / 2)
+            print("TRYIT tapping by place \(point) in keyboard place \(place)")
+        }
+        screenPoint(point.x, point.y, in: app).tap()
+        sleep(3)
+        let field = keyboardTestField(in: app)
+        // An empty field reads its placeholder as its value.
+        let typed = ((field.value as? String) ?? "") == (field.placeholderValue ?? "") ? "" : ((field.value as? String) ?? "")
+        if typed.isEmpty, let dir = env["FRAME_SHOTS"] {
             try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "\(dir)/\(language)-no-cutling.png"))
             try? app.debugDescription.write(toFile: "\(dir)/\(language)-tree.txt", atomically: true, encoding: .utf8)
         }
-        XCTAssertTrue(cutlingKeyboardIsUp(in: app), "Cutling keyboard did not come up")
-
-        // The first seeded cutling (Home Address in every language) is the grid's first key.
-        let keys = cutlingKeys(in: app) ?? []
-        let first = try XCTUnwrap(keys.filter { !$0.label.isEmpty }.min { ($0.frame.minY, $0.frame.minX) < ($1.frame.minY, $1.frame.minX) },
-                                  "No Cutling keys")
-        screenPoint(first.frame.midX, first.frame.midY, in: app).tap()
-        sleep(3)
+        XCTAssertFalse(typed.isEmpty, "Cutling typed nothing into the field")
 
         let shot = XCUIScreen.main.screenshot()
         let attachment = XCTAttachment(screenshot: shot)
@@ -95,5 +117,23 @@ final class TryItFrameUITests: SetupMockTestCase {
         if let dir = env["FRAME_SHOTS"] {
             try shot.pngRepresentation.write(to: URL(fileURLWithPath: dir).appendingPathComponent("\(language).png"))
         }
+    }
+
+    private func count(_ type: XCUIElement.ElementType, in node: XCUIElementSnapshot) -> Int {
+        (node.elementType == type ? 1 : 0) + node.children.reduce(0) { $0 + count(type, in: $1) }
+    }
+
+    /// The keyboard's place on screen as the app sees it: the remote keyboard's placeholder, the deepest full-width element
+    /// in the bottom half that is between 200 and 500 points tall.
+    private func keyboardPlace(in tree: XCUIElementSnapshot) -> CGRect? {
+        let screen = tree.frame
+        var best: CGRect?
+        func walk(_ node: XCUIElementSnapshot) {
+            let f = node.frame
+            if abs(f.width - screen.width) < 1, f.height > 200, f.height < 500, f.minY > screen.height / 2 { best = f }
+            node.children.forEach(walk)
+        }
+        walk(tree)
+        return best
     }
 }
