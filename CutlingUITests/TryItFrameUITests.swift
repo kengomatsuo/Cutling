@@ -68,7 +68,12 @@ final class TryItFrameUITests: SetupMockTestCase {
         // keyboard's place, so the first card is tapped where Cutling's layout puts it (KeyStyle: side padding, the row
         // spacing above the first row, card size), and the typed address proves it was Cutling's key.
         let point: CGPoint
-        if let first = (cutlingKeys(in: app) ?? []).filter({ !$0.label.isEmpty }).min(by: { ($0.frame.minY, $0.frame.minX) < ($1.frame.minY, $1.frame.minX) }) {
+        // Right to left the grid starts at the right: the first card is the top row's rightmost.
+        let rtl = ["ar", "he", "ur", "fa"].contains(String(language.prefix(2)))
+        let keysOnScreen = (cutlingKeys(in: app) ?? []).filter { !$0.label.isEmpty }
+        let topRow = keysOnScreen.map(\.frame.minY).min()
+        let rowKeys = keysOnScreen.filter { topRow != nil && abs($0.frame.minY - topRow!) < 2 }
+        if let first = rtl ? rowKeys.max(by: { $0.frame.minX < $1.frame.minX }) : rowKeys.min(by: { $0.frame.minX < $1.frame.minX }) {
             point = CGPoint(x: first.frame.midX, y: first.frame.midY)
         } else {
             let tree = try XCTUnwrap(try? app.snapshot())
@@ -82,7 +87,8 @@ final class TryItFrameUITests: SetupMockTestCase {
             let side: CGFloat = pad ? 6 : 10, gap: CGFloat = pad ? 11 : 9, top: CGFloat = pad ? 7 : 6
             let cardHeight: CGFloat = pad ? 76 : 64, columns: CGFloat = pad ? 5 : 2
             let cardWidth = (place.width - side * 2 - gap * (columns - 1)) / columns
-            point = CGPoint(x: place.minX + side + cardWidth / 2, y: place.minY + top + cardHeight / 2)
+            let x = rtl ? place.maxX - side - cardWidth / 2 : place.minX + side + cardWidth / 2
+            point = CGPoint(x: x, y: place.minY + top + cardHeight / 2)
             print("TRYIT tapping by place \(point) in keyboard place \(place)")
         }
         screenPoint(point.x, point.y, in: app).tap()
