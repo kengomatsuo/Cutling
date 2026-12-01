@@ -52,6 +52,7 @@ control. Then the list, to the bottom edge. No footer.
 
 - The first row is selected when the picker opens. ↑ ↓ move, Return copies or pastes, and the selected row says
   which ("Copy ↩" or "Paste ↩").
+- ⌘1 to ⌘9 paste the first nine rows; ⌥⌘1 and ⌥⌘2 switch between Saved and History. Search forgives typos when the letters as typed find nothing.
 - Rows are two lines with a solid tile in the cutling's colour; pictures take the tile's place.
 - History rows say what the copy is and when ("URL · 10:38 AM"), grouped under Today and Yesterday.
 - A cutling with blanks turns the search field into the blank's field. The text sits under it with its blanks drawn
@@ -116,7 +117,7 @@ Every feature read from the code. "Frame" is the picture in `~/Downloads/Claude/
 | 11 | Search matches name or text, in Saved and History together, shown as two headed sections with sticky headers; the tabs hide while searching | Same search and sections. The scope bar stays (nothing jumps) and the scope you are in comes first | A-04 |
 | 12 | A clear button in the field when it holds text | Same; Esc also clears | A-04 |
 | 13 | No results: `ContentUnavailableView.search` | Same view | A-05 |
-| 14 | Tabs Saved (with its count) and History | A segmented control; Saved keeps its count; ⌘1 and ⌘2 (new) | A-01, A-03 |
+| 14 | Tabs Saved (with its count) and History | A segmented control; Saved keeps its count; ⌥⌘1 and ⌥⌘2 (⌘1 to ⌘9 paste the first nine rows) | A-01, A-03 |
 
 ### The saved list
 
@@ -229,7 +230,7 @@ Saved in `~/Shared/inspo/cutling-mac-picker/` (`shots/` the pictures); [research
 |---|---|
 | Spotlight's clipboard list, macOS 26 and 27 (`spotlight-clipboard-tahoe.jpg`) | Field on top; More holds Clear History; two-line rows with kind and time; a round action on a row; no hairlines; no footer |
 | Spotlight filling an action's blanks (`spotlight-action-tahoe.jpg`) | The blank is typed in the field; candidates list below; the chosen row is a rounded fill in the accent |
-| Spotlight's modes (`spotlight-search-tahoe.jpg`) | ⌘1 and ⌘2 for the scopes |
+| Spotlight's modes (`spotlight-search-tahoe.jpg`) | ⌥⌘1 and ⌥⌘2 for the scopes (⌘1 to ⌘9 paste rows, as Maccy) |
 | The Siri panel and windows of macOS 27 (`macos27-macstories-1.png`, `-2.png`, `macos27-9to5-a.jpg`) | One glass sheet with a large radius; a capsule field with round buttons; rounded selection; pictures in rounded tiles |
 | macOS 27 release notes, by way of mjtsai.com, 9 June 2026 | Menus without symbols; glass drawn more frosted, checked at 4.5:1 |
 | Raycast snippets and clipboard history (`raycast-snippets.png`, `raycast-clipboard-history.png`) | A key printed beside every action: Return, ⌘E, ⌘D, ⇧⌘P; direction B whole |

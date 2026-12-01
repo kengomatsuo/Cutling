@@ -158,7 +158,7 @@ caret where they are. iPhone and Android: n/a (see top).
    is pasted into the app that was in front.
 3. The label reads Paste exactly in that case and Copy in every other.
 4. ⌥Return copies a formatted cutling as plain text.
-5. ⌘1 and ⌘2 change scope; ⌘Y opens and closes the preview of the selected row when it qualifies.
+5. ⌥⌘1 and ⌥⌘2 change scope, and ⌘1 to ⌘9 paste the first nine rows; ⌘Y opens and closes the preview of the selected row when it qualifies.
 6. ⇧⌘P pins and unpins the selected saved row; ⌘E opens its editor; ⌘D duplicates it; ⌘⌫ deletes it; ⌘S saves
    the selected history row; none of them acts on a row of the other kind.
 7. Esc clears a search first and closes second.

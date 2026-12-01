@@ -32,7 +32,7 @@ second batch (menu bar icon, glass, menus, tour, Paste Directly) is uncommitted.
 | 11 | Saved and History together under headers, the scope in use first, the scope bar stays | shot (A-04), code |
 | 12 | Clear button; Esc clears | shot, keys |
 | 13 | `ContentUnavailableView.search` | shot (A-05) |
-| 14 | Saved (with its count) and History; ⌘1, ⌘2 | shot, keys |
+| 14 | Saved (with its count) and History; ⌥⌘1, ⌥⌘2; ⌘1 to ⌘9 paste rows 1 to 9 | shot, keys |
 
 ## Saved list
 | # | Result | How |
