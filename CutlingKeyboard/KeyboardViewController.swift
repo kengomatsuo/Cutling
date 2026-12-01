@@ -1168,10 +1168,12 @@ enum KeyStyle {
     // MARK: - Card Sizing
     
     static func cardHeight(for sizeClass: UserInterfaceSizeClass?) -> CGFloat {
+        // Three whole rows at rest in the grid's 256 pt on the iPad (7 + 3 x 76 + 2 x 7 + 7), and 215 pt on the iPhone
+        // (6 + 3 x 64 + 2 x 6 + 5); an 80 pt iPad card left the third row 5 pt short under the keys.
         if sizeClass == .regular {
-            return 80  // Larger cards for iPad
+            return 76
         }
-        return 64  // iPhone
+        return 64
     }
     
     static func cardMinWidth(for sizeClass: UserInterfaceSizeClass?) -> CGFloat {
@@ -1713,8 +1715,7 @@ struct KeyboardView: View {
                     cardMinWidth: KeyStyle.cardMinWidth(for: horizontalSizeClass),
                     spacing: keySpacing,
                     horizontalPadding: sidePadding,
-                    scrollTarget: existedID ?? newlyAddedID,
-                    hidesTopEdgeEffect: true
+                    scrollTarget: existedID ?? newlyAddedID
                 ) { cutling in
                     CutlingKeyView(
                         cutling: cutling,

@@ -30,23 +30,24 @@ struct CutlingKeyGrid<Key: View>: UIViewRepresentable {
     var horizontalPadding: CGFloat
     /// Scrolls to this key when it changes, centred.
     var scrollTarget: UUID?
-    /// Hides iOS 26's blur at the grid's top edge. The keyboard's grid starts at the keyboard's own top when its top
-    /// row is empty, where that blur would cover the first row of keys; before, the bar above kept the keys sharp.
-    var hidesTopEdgeEffect = false
     @ViewBuilder var key: (Cutling) -> Key
 
     func makeCoordinator() -> Coordinator { Coordinator() }
 
     func makeUIView(context: Context) -> UICollectionView {
         let coordinator = context.coordinator
-        let collection = UICollectionView(frame: .zero, collectionViewLayout: coordinator.layout())
+        let collection = KeyGridCollectionView(frame: .zero, collectionViewLayout: coordinator.layout())
         collection.backgroundColor = .clear
         collection.showsVerticalScrollIndicator = false
         collection.alwaysBounceVertical = true
         // Keys highlight on touch-down, as they did in the SwiftUI scroll view; a UIKit scroll view delays it.
         collection.delaysContentTouches = false
-        if #available(iOS 26.0, *), hidesTopEdgeEffect {
+        if #available(iOS 26.0, *) {
+            // Cards scrolled under the keys soften into the panel with Apple's soft edge. The top edge is hidden: in a
+            // keyboard on iPhone, iOS draws its default band of about 90 pt there even at rest, which blurred the whole
+            // first row (taigikeyboard PR 379 hides it for the same reason); KeyGridCollectionView fades that edge instead.
             collection.topEdgeEffect.isHidden = true
+            collection.bottomEdgeEffect.style = .soft
         }
         coordinator.attach(to: collection)
         return collection
@@ -231,4 +232,42 @@ final class KeyGridLayout: UICollectionViewCompositionalLayout {
 
 private extension Array {
     subscript(safe index: Int) -> Element? { indices.contains(index) ? self[index] : nil }
+}
+
+
+/// The grid's collection view. Its top edge fades over 20 pt, only while a card lies scrolled under it, as Apple's
+/// soft edge does in Safari and Notes; at rest the first row stays sharp.
+final class KeyGridCollectionView: UICollectionView {
+    private static let fadeDepth: CGFloat = 20
+    private let fade = CAGradientLayer()
+    private var fading = false
+
+    override init(frame: CGRect, collectionViewLayout layout: UICollectionViewLayout) {
+        super.init(frame: frame, collectionViewLayout: layout)
+        fade.colors = [UIColor.black.cgColor, UIColor.black.cgColor]
+        layer.mask = fade
+    }
+
+    required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        // The mask follows the visible bounds, so it stays at the edge while the content scrolls beneath it.
+        fade.frame = bounds
+        let stop = bounds.height > 0 ? Self.fadeDepth / bounds.height : 0
+        fade.locations = [0, NSNumber(value: Double(stop))]
+        CATransaction.commit()
+        let under = contentOffset.y > -adjustedContentInset.top + 0.5
+        guard under != fading else { return }
+        fading = under
+        let opaque = UIColor.black.cgColor, clear = UIColor.clear.cgColor
+        let animation = CABasicAnimation(keyPath: "colors")
+        let still = UIAccessibility.isReduceMotionEnabled
+        animation.duration = still ? 0 : 0.15
+        animation.fromValue = [under ? opaque : clear, opaque]
+        fade.colors = [under ? clear : opaque, opaque]
+        fade.add(animation, forKey: "fade")
+    }
 }

@@ -296,17 +296,24 @@ extension XCTestCase {
         // finger let go on that row leaves the list open and switches nothing, and a tap on the globe there only goes
         // back to the keyboard used last.
         let iOS17 = ProcessInfo.processInfo.operatingSystemVersion.majorVersion < 18
-        for row in 1...10 where !cutlingKeyboardIsUp(in: app, showing: name) {
+        // Each try waits up to 8 s for Cutling's keys to reach the accessibility tree: iOS lists a freshly switched-in
+        // keyboard's elements seconds after it draws, and a next try made in that gap held the globe of Cutling's own
+        // keyboard, whose list is taller, so the slide let go on Keyboard Settings and left for Settings.
+        func settled() -> Bool {
+            for _ in 0..<8 { if cutlingKeyboardIsUp(in: app) { return true }; sleep(1) }
+            return false
+        }
+        for row in 1...10 where !cutlingKeyboardIsUp(in: app) {
             let globe = keyboardGlobe(in: app)
             guard globe.waitForExistence(timeout: 5) else { break }
             let start = globe.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
             let rise: CGFloat = iOS17 ? 119 + 49 * CGFloat(row - 1) : 44 * CGFloat(row)
             start.press(forDuration: 1.0, thenDragTo: start.withOffset(CGVector(dx: 70, dy: -rise)),
                         withVelocity: .slow, thenHoldForDuration: hold)
-            sleep(2)
+            if settled() { break }
         }
         // Each tap moves to the next keyboard; wait for each switch to land.
-        for _ in 0..<15 where !cutlingKeyboardIsUp(in: app, showing: name) {
+        for _ in 0..<15 where !cutlingKeyboardIsUp(in: app) {
             let globe = keyboardGlobe(in: app)
             // A screen-point tap: the system globe under a Face ID iPhone's keyboard refuses scroll-to-visible.
             if globe.waitForExistence(timeout: 5) { globe.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
