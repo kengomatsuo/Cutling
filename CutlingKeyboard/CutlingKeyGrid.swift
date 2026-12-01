@@ -43,11 +43,11 @@ struct CutlingKeyGrid<Key: View>: UIViewRepresentable {
         // Keys highlight on touch-down, as they did in the SwiftUI scroll view; a UIKit scroll view delays it.
         collection.delaysContentTouches = false
         if #available(iOS 26.0, *) {
-            // Cards scrolled under the keys soften into the panel with Apple's soft edge. The top edge is hidden: in a
-            // keyboard on iPhone, iOS draws its default band of about 90 pt there even at rest, which blurred the whole
-            // first row (taigikeyboard PR 379 hides it for the same reason); KeyGridCollectionView fades that edge instead.
+            // Both of iOS's edge effects are hidden and KeyGridCollectionView fades the edges itself: in a keyboard on
+            // iPhone iOS drew its top band of about 90 pt even at rest, blurring the whole first row (taigikeyboard PR 379
+            // hides it for the same reason), and its bottom effect drew nothing over the peeking row.
             collection.topEdgeEffect.isHidden = true
-            collection.bottomEdgeEffect.style = .soft
+            collection.bottomEdgeEffect.isHidden = true
         }
         coordinator.attach(to: collection)
         return collection
@@ -250,39 +250,49 @@ private extension Array {
 }
 
 
-/// The grid's collection view. Its top edge fades over 20 pt, only while a card lies scrolled under it, as Apple's
-/// soft edge does in Safari and Notes; at rest the first row stays sharp.
+/// The grid's collection view. Its edges fade over about 20 pt only while cards lie beyond them: the top once a card is
+/// scrolled under it, the bottom while cards continue below, which at rest makes the peeking next row melt into the keys
+/// so the grid reads as one that scrolls; a first row at rest and a last row scrolled into view stay sharp.
 final class KeyGridCollectionView: UICollectionView {
-    private static let fadeDepth: CGFloat = 20
+    private static let topDepth: CGFloat = 20
+    private static let bottomDepth: CGFloat = 26
     private let fade = CAGradientLayer()
-    private var fading = false
+    private var fadesTop = false
+    private var fadesBottom = false
 
     override init(frame: CGRect, collectionViewLayout layout: UICollectionViewLayout) {
         super.init(frame: frame, collectionViewLayout: layout)
-        fade.colors = [UIColor.black.cgColor, UIColor.black.cgColor]
+        fade.colors = Self.colors(top: false, bottom: false)
         layer.mask = fade
     }
 
     required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
 
+    private static func colors(top: Bool, bottom: Bool) -> [CGColor] {
+        let opaque = UIColor.black.cgColor, clear = UIColor.clear.cgColor
+        return [top ? clear : opaque, opaque, opaque, bottom ? clear : opaque]
+    }
+
     override func layoutSubviews() {
         super.layoutSubviews()
         CATransaction.begin()
         CATransaction.setDisableActions(true)
-        // The mask follows the visible bounds, so it stays at the edge while the content scrolls beneath it.
+        // The mask follows the visible bounds, so it stays at the edges while the content scrolls beneath it.
         fade.frame = bounds
-        let stop = bounds.height > 0 ? Self.fadeDepth / bounds.height : 0
-        fade.locations = [0, NSNumber(value: Double(stop))]
+        let h = max(bounds.height, 1)
+        fade.locations = [0, NSNumber(value: Double(Self.topDepth / h)), NSNumber(value: Double(1 - Self.bottomDepth / h)), 1]
         CATransaction.commit()
-        let under = contentOffset.y > -adjustedContentInset.top + 0.5
-        guard under != fading else { return }
-        fading = under
-        let opaque = UIColor.black.cgColor, clear = UIColor.clear.cgColor
+        let top = contentOffset.y > -adjustedContentInset.top + 0.5
+        let bottom = contentOffset.y + bounds.height < contentSize.height + adjustedContentInset.bottom - 0.5
+        guard top != fadesTop || bottom != fadesBottom else { return }
+        let from = Self.colors(top: fadesTop, bottom: fadesBottom)
+        fadesTop = top
+        fadesBottom = bottom
         let animation = CABasicAnimation(keyPath: "colors")
         let still = UIAccessibility.isReduceMotionEnabled
         animation.duration = still ? 0 : 0.15
-        animation.fromValue = [under ? opaque : clear, opaque]
-        fade.colors = [under ? clear : opaque, opaque]
+        animation.fromValue = from
+        fade.colors = Self.colors(top: top, bottom: bottom)
         fade.add(animation, forKey: "fade")
     }
 }

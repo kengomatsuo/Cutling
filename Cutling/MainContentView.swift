@@ -760,6 +760,7 @@ struct MainContentView: View {
                 canReorder: mode == .browsing && searchText.isEmpty,
                 showsTip: mode == .selecting,
                 copiedID: copiedID,
+                zoomedID: zoomSource?.id,
                 tutorial: GridTutorial(
                     isActive: tutorial.isActive,
                     targetID: store.lastAddedCutlingID,
@@ -788,12 +789,19 @@ struct MainContentView: View {
     @ViewBuilder
     private var zoomSourceView: some View {
         if let source = zoomSource {
-            Group {
-                if let picture = source.picture { Image(uiImage: picture).resizable() } else { Color.clear }
+            // Laid out (not offset) at the card's window frame: an offset moves only the drawing, so the zoom read the
+            // source's frame at the screen's corner and shrank the editor into the wrong place with the card displaced in it.
+            GeometryReader { proxy in
+                let origin = proxy.frame(in: .global).origin
+                Group {
+                    if let picture = source.picture { Image(uiImage: picture).resizable() } else { Color.clear }
+                }
+                    .frame(width: source.frame.width, height: source.frame.height)
+                    .zoomSource(id: source.id, in: zoomNamespace)
+                    .padding(.leading, source.frame.minX - origin.x)
+                    .padding(.top, source.frame.minY - origin.y)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             }
-                .frame(width: source.frame.width, height: source.frame.height)
-                .offset(x: source.frame.minX, y: source.frame.minY)
-                .zoomSource(id: source.id, in: zoomNamespace)
                 .allowsHitTesting(false)
         }
     }

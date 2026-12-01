@@ -81,6 +81,9 @@ struct CutlingGridView: UIViewControllerRepresentable {
     let canReorder: Bool
     let showsTip: Bool
     let copiedID: UUID?
+    /// The card the editor is zoomed out of: hidden while the editor is open and through both zooms, as iOS hides a
+    /// SwiftUI zoom source, so the card itself seems to become the editor and to come back (the picture laid over it stands in).
+    let zoomedID: UUID?
     let tutorial: GridTutorial
     let scrollRequest: GridScrollRequest?
     @Binding var selectedIDs: Set<UUID>
@@ -408,7 +411,7 @@ final class CutlingGridController: UIViewController {
                     tutorialMode: state.tutorialMode,
                     onEllipsisFrame: ellipsisReporter(isAnchor: state.isAnchor)
                 )
-                .opacity(carriedID == id ? 0 : 1)
+                .opacity(carriedID == id || props.zoomedID == id ? 0 : 1)
                 .environmentObject(props.store)
             }
         }
@@ -433,7 +436,8 @@ final class CutlingGridController: UIViewController {
         let picture = UIGraphicsImageRenderer(bounds: cell.bounds).image { _ in
             cell.drawHierarchy(in: cell.bounds, afterScreenUpdates: false)
         }
-        props.actions.edit(cutling, collectionView.convert(cell.frame, to: view), picture)
+        // In window coordinates, which SwiftUI calls global, wherever the grid sits in the window.
+        props.actions.edit(cutling, cell.convert(cell.bounds, to: nil), picture)
     }
 
     // MARK: Walkthrough frames

@@ -59,7 +59,8 @@ final class ShortcutsDragComparisonUITests: XCTestCase {
         var guardCount = 0
         while tileList().count < 6 && guardCount < 8 {
             guardCount += 1
-            let plus = app.buttons["main.button.newshortcut"].firstMatch
+            // The iPad's split view puts the + over the detail column under another identifier: found by its label too.
+            let plus = app.buttons.matching(NSPredicate(format: "identifier == 'main.button.newshortcut' OR label IN {'New Shortcut', 'Add', 'Create Shortcut'}")).firstMatch
             guard plus.waitForExistence(timeout: 5) else { throw XCTSkip("No + in the Shortcuts library: its state is not the one this comparison needs") }
             plus.tap()
             sleep(2)
@@ -71,6 +72,65 @@ final class ShortcutsDragComparisonUITests: XCTestCase {
         // Round 2: the runner trapped on an iPad library with fewer tiles than the tests index.
         guard tiles.count >= 6 else { throw XCTSkip("The Shortcuts library shows \(tiles.count) tiles, six are needed") }
         return tiles
+    }
+
+    /// Apple's zoom from a tile into its editor and back, the reference for Cutling's card-to-editor zoom (MARK lines time it).
+    @MainActor func testShortcutsOpenAndCloseZoom() throws {
+        let app = XCUIApplication(bundleIdentifier: "com.apple.shortcuts")
+        let tiles = try shortcutsTiles(app)
+        sleep(1)
+        mark("open tap")
+        // The tile's own name opens its editor (its play button runs it).
+        tiles[0].coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.75)).tap()
+        sleep(3)
+        shot("zoom_1_editor")
+        mark("close tap")
+        let done = app.buttons["Done"].firstMatch
+        if done.waitForExistence(timeout: 3) { done.tap() } else { app.navigationBars.buttons.firstMatch.tap() }
+        sleep(3)
+        shot("zoom_2_closed")
+    }
+
+    /// Apple's tile menu and its Choose Icon sheet, the reference for Cutling's card menu and icon sheet on each device.
+    @MainActor func testShortcutsMenuAndChooseIcon() throws {
+        let app = XCUIApplication(bundleIdentifier: "com.apple.shortcuts")
+        let tiles = try shortcutsTiles(app)
+        shot("ref_0_library")
+        mark("menu press")
+        centre(tiles[0]).press(forDuration: 1.2)
+        sleep(1)
+        shot("ref_1_menu")
+        let choose = app.buttons["Choose Icon"].firstMatch
+        XCTAssertTrue(choose.waitForExistence(timeout: 5), "No Choose Icon in Shortcuts' tile menu")
+        mark("choose icon")
+        choose.tap()
+        sleep(2)
+        shot("ref_2_choose_icon")
+        app.swipeUp()
+        sleep(1)
+        shot("ref_3_choose_icon_scrolled")
+    }
+
+    /// Apple's keyboard as a trackpad: hold the space bar, slide left and right, let go. The run's recording holds it frame
+    /// by frame, the reference for Cutling's space bar.
+    @MainActor func testAppleSpaceTrackpad() throws {
+        let app = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        app.launch()
+        sleep(3)
+        let field = app.textFields.firstMatch
+        if field.waitForExistence(timeout: 5) { field.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.93)).tap() }
+        sleep(2)
+        app.typeText("The quick brown fox jumps over the lazy dog")
+        sleep(1)
+        let space = app.keys["space"].firstMatch
+        XCTAssertTrue(space.waitForExistence(timeout: 5), "No space key on Apple's keyboard")
+        shot("trackpad_0_before")
+        mark("trackpad press")
+        let start = centre(space)
+        start.press(forDuration: 1.0, thenDragTo: start.withOffset(CGVector(dx: -160, dy: -60)), withVelocity: .slow, thenHoldForDuration: 1.0)
+        mark("trackpad released")
+        sleep(1)
+        shot("trackpad_1_after")
     }
 
     /// The same gesture on Apple's own tiles, for the side-by-side.

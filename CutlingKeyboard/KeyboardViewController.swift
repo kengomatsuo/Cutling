@@ -56,6 +56,8 @@ extension UIColor {
 /// The VC writes; the SwiftUI view observes.
 final class KeyboardState: ObservableObject {
     @Published var returnKeyType: UIReturnKeyType = .default
+    /// The space bar is held as a trackpad: every key shows its blank cap, as Apple's keyboard does.
+    @Published var trackpad = false
     @Published var hasFullAccess: Bool = false
     @Published var needsInputModeSwitchKey: Bool = false
     @Published var keyboardType: UIKeyboardType = .default
@@ -197,6 +199,8 @@ struct SpaceTrackpad: ViewModifier {
     let enabled: Bool
     let onSpace: () -> Void
     let onMove: (_ characters: Int, _ lines: Int) -> Void
+    /// The trackpad starts (true) and ends (false): the keyboard blanks its keys meanwhile.
+    var onTrackpad: (Bool) -> Void = { _ in }
 
     @Environment(\.colorScheme) private var colorScheme
     @State private var isPressed = false
@@ -206,7 +210,8 @@ struct SpaceTrackpad: ViewModifier {
     @State private var offset = CGSize.zero
     @State private var used = CGSize.zero
 
-    private static let holdTime: Duration = .milliseconds(400)
+    /// Apple's keyboard (iOS 27.2, filmed): the space key darkens on touch and the keys go blank about half a second later.
+    private static let holdTime: Duration = .milliseconds(500)
     private static let cancelThreshold: CGFloat = 40
     private static let stepAcross: CGFloat = 9
     private static let stepDown: CGFloat = 24
@@ -227,6 +232,7 @@ struct SpaceTrackpad: ViewModifier {
             isActive = true
             used = offset
             Self.start.impactOccurred()
+            onTrackpad(true)
         }
     }
 
@@ -249,6 +255,7 @@ struct SpaceTrackpad: ViewModifier {
         hold = nil
         if isActive {
             isActive = false
+            onTrackpad(false)
         } else if typesSpace, isPressed {
             onSpace()
         }
@@ -258,7 +265,8 @@ struct SpaceTrackpad: ViewModifier {
     func body(content: Content) -> some View {
         content
             .background(Color.keyHitTest)
-            .overlay(isPressed || isActive ? RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous).fill(highlight) : nil)
+            // Lit while pressed; once the trackpad starts the space key is a blank cap like every other key.
+            .overlay(isPressed && !isActive ? RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous).fill(highlight) : nil)
             .overlay(
                 KeyTouchSurface(
                     onDown: { down() },
@@ -1176,12 +1184,13 @@ enum KeyStyle {
     // MARK: - Card Sizing
     
     static func cardHeight(for sizeClass: UserInterfaceSizeClass?) -> CGFloat {
-        // Three whole rows at rest in the grid's 256 pt on the iPad (7 + 3 x 76 + 2 x 7 + 7), and 215 pt on the iPhone
-        // (6 + 3 x 64 + 2 x 6 + 5); an 80 pt iPad card left the third row 5 pt short under the keys.
+        // Three whole rows and part of the next at rest, so the grid shows it goes on: the iPad's 256 pt grid holds
+        // 7 + 3 x 70 + 3 x 7 and 18 pt of a fourth row, the iPhone's 215 pt 6 + 3 x 56 + 3 x 6 and 23 pt of one; the
+        // bottom fade lays over that peek. Rows that fit exactly (76 and 64) gave no sign that more cards were below.
         if sizeClass == .regular {
-            return 76
+            return 70
         }
-        return 64
+        return 56
     }
     
     static func cardMinWidth(for sizeClass: UserInterfaceSizeClass?) -> CGFloat {
@@ -1727,6 +1736,7 @@ struct KeyboardView: View {
                 ) { cutling in
                     CutlingKeyView(
                         cutling: cutling,
+                        isBlank: state.trackpad,
                         store: store,
                         isCopied: copiedID == cutling.id || state.applied == cutling.id,
                         isExisted: existedID == cutling.id,
@@ -1777,6 +1787,7 @@ struct KeyboardView: View {
             if state.needsInputModeSwitchKey {
                 Image(systemName: "globe")
                     .font(.system(size: 20, weight: .light))
+                    .opacity(state.trackpad ? 0 : 1)
                     .frame(width: smallKey, height: keyHeight)
                     .background(KeyStyle.keyColor, in: RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous))
                     .accessibilityLabel("Next keyboard")
@@ -1790,6 +1801,7 @@ struct KeyboardView: View {
             // Backspace
             Image(systemName: "delete.left")
                 .font(.system(size: 20, weight: .light))
+                .opacity(state.trackpad ? 0 : 1)
                 .frame(width: smallKey, height: keyHeight)
                 .background(KeyStyle.keyColor, in: RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous))
                 .backspaceRepeat(onDelete: onBackspace, onDeleteWord: onDeleteWord)
@@ -1803,7 +1815,8 @@ struct KeyboardView: View {
                 .background(KeyStyle.keyColor, in: RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous))
                 .modifier(SpaceTrackpad(enabled: state.fill?.field == nil,
                                         onSpace: { onInsertText(" ") },
-                                        onMove: onMoveCursor))
+                                        onMove: onMoveCursor,
+                                        onTrackpad: { on in withAnimation(.easeOut(duration: 0.15)) { state.trackpad = on } }))
                 // An empty Text is no accessibility element: VoiceOver reads the key as Apple's does.
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(Text("Space", bundle: snapshotBundle))
@@ -1814,9 +1827,10 @@ struct KeyboardView: View {
             Image(systemName: info.icon)
                 .font(.system(size: 18, weight: info.isAction ? .semibold : .light))
                 .foregroundStyle(info.isAction ? .white : .primary)
+                .opacity(state.trackpad ? 0 : 1)
                 .frame(width: returnWidth, height: keyHeight)
                 .background(
-                    info.isAction
+                    info.isAction && !state.trackpad
                         ? AnyShapeStyle(Color(hex: 0x01be86))
                         : AnyShapeStyle(KeyStyle.keyColor),
                     in: RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous)
@@ -1853,6 +1867,7 @@ struct KeyboardView: View {
             Image("cutling.badge.plus")
                 .font(.system(size: 20, weight: .light))
                 .foregroundStyle(.primary)
+                .opacity(state.trackpad ? 0 : 1)
                 .frame(width: width, height: keyHeight)
                 .background(KeyStyle.keyColor, in: RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous))
         }
@@ -2155,6 +2170,8 @@ private struct AppliedCheckmark: View {
 
 struct CutlingKeyView: View {
     let cutling: Cutling
+    /// The space bar is held as a trackpad: the card shows its blank plate, as Apple's keys show blank caps.
+    var isBlank = false
     let store: CutlingStore
     let isCopied: Bool
     let isExisted: Bool
@@ -2180,6 +2197,7 @@ struct CutlingKeyView: View {
                 case .image: imageContent
                 }
             }
+            .opacity(isBlank ? 0 : 1)
             .frame(maxWidth: .infinity, minHeight: cardHeight, maxHeight: cardHeight, alignment: .topLeading)
             .background(KeyStyle.keyColor, in: RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous))
             .contentShape(RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous))

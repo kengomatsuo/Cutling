@@ -609,6 +609,9 @@ final class KeyboardJourneyUITests: XCTestCase {
             let columns = Set(restKeys.map { Int($0.frame.minX.rounded()) }).count
             print("JOURNEY whole=\(whole.count) columns=\(columns) top=\(top) bottom=\(bottom) keys=\(restKeys.count)")
             XCTAssertEqual(whole.count, isPad ? columns * 3 : 6, "Whole keys at rest (6 on an iPhone, three rows of the iPad's columns: 15 on a 13-inch iPad)")
+            // The next row peeks under the three whole ones, so a person sees the grid goes on.
+            let peeking = restKeys.filter { $0.frame.minY < bottom - 4 && $0.frame.maxY > bottom + 4 }
+            XCTAssertFalse(peeking.isEmpty, "No row peeks under the whole ones")
             shot("02-rest")
         }
 
