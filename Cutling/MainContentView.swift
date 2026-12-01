@@ -67,9 +67,8 @@ struct MainContentView: View {
     // MARK: Environment
     @EnvironmentObject var store: CutlingStore
     @Environment(\.scenePhase) private var scenePhase
-    #if os(macOS)
-    @Environment(\.openWindow) private var openWindow
-    #endif
+    /// New windows: the Mac's add and edit windows, and a card's editor on iPad and the iPhone Duo.
+    @Environment(\.openWindow) var openWindow
 
     // MARK: Parent Bindings
     @Binding var activeSheet: ActiveSheet?

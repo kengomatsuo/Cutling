@@ -36,6 +36,9 @@ struct GridCardActions {
     /// The zoomed card changed while its editor was open (renamed, a new icon, moved by the sort): its new frame and
     /// picture, so the closing zoom lands on the card as it now is.
     var zoomPicture: (UUID, CGRect, UIImage) -> Void = { _, _, _ in }
+    /// Opens the card's editor in a window of its own, as Shortcuts' Edit in New Window; offered where iOS runs more
+    /// than one of the app's windows (iPad, the iPhone Duo).
+    var editInNewWindow: (Cutling) -> Void = { _ in }
     var duplicate: (Cutling) -> Void
     var rename: (Cutling) -> Void
     var chooseIcon: (Cutling) -> Void
@@ -544,10 +547,11 @@ extension CutlingGridController: UICollectionViewDelegate {
         // (where Shortcuts has Move) and Delete. A tap on the card copies it, so Copy needs no row.
         let editAction = UIAction(title: String(localized: "Edit"), image: UIImage(systemName: "ellipsis.circle")) { [weak self] _ in self?.edit(cutling.id) }
         editAction.accessibilityIdentifier = "editButton"   // UI tests find Edit by it in every language, as when the menu was SwiftUI's
-        var first: [UIMenuElement] = [
-            editAction,
-            UIAction(title: String(localized: "Rename"), image: UIImage(systemName: "pencil")) { _ in actions.rename(cutling) },
-        ]
+        var first: [UIMenuElement] = [editAction]
+        if UIApplication.shared.supportsMultipleScenes {
+            first.append(UIAction(title: String(localized: "Edit in New Window"), image: UIImage(systemName: "plus.square")) { _ in actions.editInNewWindow(cutling) })
+        }
+        first.append(UIAction(title: String(localized: "Rename"), image: UIImage(systemName: "pencil")) { _ in actions.rename(cutling) })
         if cutling.kind == .text {
             first.append(UIAction(title: String(localized: "Choose Icon"), image: UIImage(systemName: "square.dashed")) { _ in actions.chooseIcon(cutling) })
         }

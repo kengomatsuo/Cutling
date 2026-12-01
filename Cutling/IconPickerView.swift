@@ -22,6 +22,8 @@ struct IconPickerView: View {
     @State private var searchText = ""
     /// What the sheet opened with, so the iPad's close button can put it back (its check button keeps the change).
     @State private var opened: (icon: String, color: Color?)?
+    /// The sheet's top bar height: none on the iPhone Duo's outer screen, where the close button moves to the side column.
+    @State private var topInset: CGFloat = 56
     /// The colour card's inner width: Shortcuts fits as many 48 pt wells a row as leave 15 pt between them, six on an
     /// iPhone and eight in the iPad's sheet, spread to fill the row.
     @State private var swatchRowWidth: CGFloat = 364
@@ -83,6 +85,7 @@ struct IconPickerView: View {
                 .padding(.bottom, 24)
             }
             .scrollDismissesKeyboard(.immediately)
+            .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.top } action: { topInset = $0 }
             #if os(iOS)
             .background(sheetFill)
             .navigationBarTitleDisplayMode(.inline)
@@ -120,15 +123,17 @@ struct IconPickerView: View {
         #endif
     }
 
-    /// The icon as it will look: its symbol, white, on its colour, with a wide faint halo of the colour behind, as
-    /// Shortcuts shows it (90 pt, its top 143 pt down the sheet, 65 pt above the colours).
+    /// The icon as it will look: its symbol, white, on its colour, glowing in its colour, as Shortcuts shows it (90 pt,
+    /// 65 pt above the colours).
     private var preview: some View {
         RoundedRectangle(cornerRadius: 20, style: .continuous)
             .fill(tint.gradient)
             .frame(width: 90, height: 90)
             .overlay(Image(systemName: selectedIcon).symbolVariant(.fill).font(.system(size: 44, weight: .medium)).foregroundStyle(.white))
-            .background(Circle().fill(tint.opacity(0.10)).frame(width: 300, height: 300).blur(radius: 50))
-            .padding(.top, 8)
+            // A tight glow of the icon's colour, as Shortcuts lights its icon (about 7 pt round it before it fades).
+            .shadow(color: tint.opacity(0.45), radius: 14, y: 4)
+            // 53 pt under the sheet's top when no top bar holds the close button (measured on the Duo), 8 pt under the bar.
+            .padding(.top, max(8, 53 - topInset))
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text("Icon"))
             .accessibilityIdentifier("iconPreview")
@@ -148,7 +153,9 @@ struct IconPickerView: View {
     }
 
     private func colorCard(_ color: Binding<Color>) -> some View {
-        let perRow = max(1, Int((swatchRowWidth + 15) / 63))
+        // As many 48 pt wells as leave at least 14 pt between them (Shortcuts: 6 on iPhone, 5 on the Duo's outer screen,
+        // 8 in the iPad's sheet), spread to fill the row.
+        let perRow = max(1, Int((swatchRowWidth + 14) / 62))
         let gap = perRow > 1 ? (swatchRowWidth - CGFloat(perRow) * 48) / CGFloat(perRow - 1) : 0
         return LazyVGrid(columns: Array(repeating: GridItem(.fixed(48), spacing: gap), count: perRow), spacing: 28) {
             ForEach(Array(Self.swatches.enumerated()), id: \.offset) { _, swatch in

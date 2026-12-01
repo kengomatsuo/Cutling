@@ -44,6 +44,7 @@ extension MainContentView {
             zoomPicture: { id, frame, picture in
                 if zoomSource?.id == id { zoomSource = ZoomSource(id: id, frame: frame, picture: picture) }
             },
+            editInNewWindow: { openWindow(id: "editCutling", value: $0.id) },
             duplicate: duplicateCard,
             rename: { item in renameDraft = item.name; renameItem = item },
             chooseIcon: { iconItem = $0 },

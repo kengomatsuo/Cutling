@@ -422,6 +422,21 @@ struct CutlingApp: App {
         }
         #endif
 
+        #if os(iOS)
+        // A card's editor in a window of its own (its menu's Edit in New Window, on iPad and the iPhone Duo).
+        WindowGroup("Edit Cutling", id: "editCutling", for: Cutling.ID.self) { $cutlingID in
+            if let cutlingID, let cutling = store.cutlings.first(where: { $0.id == cutlingID }) {
+                NavigationStack {
+                    switch cutling.kind {
+                    case .text: TextDetailView(item: cutling, presentedAsSheet: false)
+                    case .image: ImageDetailView(item: cutling, presentedAsSheet: false)
+                    }
+                }
+                .environmentObject(store)
+            }
+        }
+        #endif
+
         #if os(macOS)
         // Edit existing cutling in a separate window
         WindowGroup("Edit Cutling", id: "editCutling", for: Cutling.ID.self) { $cutlingID in

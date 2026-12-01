@@ -19,7 +19,8 @@ final class TrackpadParityUITests: XCTestCase {
     /// Two wrapped lines and a line break, so up and down have somewhere to go in both kinds of line.
     private let base = "The quick brown fox jumps over the lazy dog and keeps running past the old red barn\nA second line to move into"
     /// (across, down) in points; negative is left and up.
-    private let drags: [(CGFloat, CGFloat)] = [(-5, 0), (-12, 0), (-40, 0), (-140, 0), (0, -26), (30, -26)]
+    private let drags: [(CGFloat, CGFloat)] = [(-3, 0), (-5, 0), (-8, 0), (-12, 0), (-20, 0), (-40, 0), (-80, 0), (-140, 0),
+                                               (0, -14), (0, -26), (0, -50), (30, -26)]
 
     private func launch() -> XCUIApplication {
         addCutlingKeyboardInSettings()
@@ -40,10 +41,17 @@ final class TrackpadParityUITests: XCTestCase {
     /// Empties the field and types the base text with Apple's keyboard, leaving the cursor at its end.
     private func reset(_ field: XCUIElement, in app: XCUIApplication) {
         backToEnglish(app)
-        let now = value(field)
-        if !now.isEmpty { app.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: now.count + 2)) }
+        // The last drag left the cursor inside the text: a tap past the text's end puts it back there, so the deletes
+        // take everything, and a second pass catches what a first one left.
+        for _ in 0..<2 {
+            let now = value(field)
+            if now.isEmpty || now == "Tap here" { break }
+            field.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.92)).tap()
+            app.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: now.count + 2))
+        }
         app.typeText(base)
         sleep(1)
+        XCTAssertEqual(value(field), base, "The field did not start from the base text")
     }
 
     private func slide(on space: XCUIElement, by drag: (CGFloat, CGFloat)) {
@@ -55,29 +63,33 @@ final class TrackpadParityUITests: XCTestCase {
     func testTrackpadLandsWhereApplesDoes() throws {
         let app = launch()
         let field = openKeyboardTestField(in: app)
+        // Apple's keyboard first, every drag: its space bar, then a marker typed where the cursor is.
+        var apple: [Int] = []
         for drag in drags {
-            // Apple's keyboard: its space bar, then a marker typed where the cursor is.
             reset(field, in: app)
             let typed = value(field)
-            let appleSpace = app.keys["space"].firstMatch
-            guard appleSpace.waitForExistence(timeout: 5) else { XCTFail("No space key on Apple's keyboard"); continue }
-            slide(on: appleSpace, by: drag)
+            let space = app.keys["space"].firstMatch
+            guard space.waitForExistence(timeout: 5) else { XCTFail("No space key on Apple's keyboard"); apple.append(-1); continue }
+            slide(on: space, by: drag)
             app.typeText("^")
-            let apple = insertionIndex(typed, value(field))
-
-            // Cutling's: the same text, its space bar, then a card typed where the cursor is.
+            apple.append(insertionIndex(typed, value(field)))
+            print("TRACKPAD apple drag \(Int(drag.0)),\(Int(drag.1)) start \(typed.count) at \(apple.last!)")
+        }
+        // Cutling's: the same text, its space bar, then a card typed where the cursor is.
+        for (drag, theirs) in zip(drags, apple) {
             reset(field, in: app)
+            let typed = value(field)
             switchToCutlingKeyboard(in: app, showing: "Stamp")
             guard cutlingKeyboardIsUp(in: app, showing: "Stamp") else { XCTFail("Cutling did not come up"); continue }
-            let ours = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Space'")).firstMatch
-            guard ours.waitForExistence(timeout: 5) else { XCTFail("No space key on Cutling's keyboard"); continue }
-            slide(on: ours, by: drag)
+            let space = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Space'")).firstMatch
+            guard space.waitForExistence(timeout: 5) else { XCTFail("No space key on Cutling's keyboard"); continue }
+            slide(on: space, by: drag)
             guard let stamp = cutlingKeyFrame("Stamp", in: app) else { XCTFail("No Stamp key"); continue }
             screenPoint(stamp.midX, stamp.midY, in: app).tap()
             sleep(2)
-            let cutling = insertionIndex(typed, value(field))
-            print("TRACKPAD drag \(Int(drag.0)),\(Int(drag.1)) length \(typed.count) apple \(apple) cutling \(cutling)")
-            XCTAssertEqual(cutling, apple, "Drag \(drag): Cutling's cursor landed at \(cutling), Apple's at \(apple)")
+            let ours = insertionIndex(typed, value(field))
+            print("TRACKPAD drag \(Int(drag.0)),\(Int(drag.1)) start \(typed.count) apple \(theirs) cutling \(ours)")
+            XCTAssertEqual(ours, theirs, "Drag \(drag): Cutling's cursor landed at \(ours), Apple's at \(theirs)")
         }
     }
 }
