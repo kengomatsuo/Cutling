@@ -949,3 +949,11 @@
 "Keywords" = "Atslēgvārdi";
 "Type one of these and this cutling comes first." = "Ierakstiet kādu no tiem, un šis cutling tiks rādīts pirmais.";
 "Suggest by Keywords" = "Ieteikt pēc atslēgvārdiem";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "Pārdēvēt";
+"Details" = "Detaļas";
+"Search Symbols" = "Meklēt simbolus";
+"Other Color" = "Cita krāsa";
+"Add Keyword" = "Pievienot atslēgvārdu";
+"Clear text" = "Notīrīt tekstu";

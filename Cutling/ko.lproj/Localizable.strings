@@ -949,3 +949,11 @@
 "Keywords" = "키워드";
 "Type one of these and this cutling comes first." = "이 중 하나를 입력하면 이 컷링이 맨 앞에 표시됩니다.";
 "Suggest by Keywords" = "키워드로 제안";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "이름 변경";
+"Details" = "세부사항";
+"Search Symbols" = "기호 검색";
+"Other Color" = "기타 색상";
+"Add Keyword" = "키워드 추가";
+"Clear text" = "텍스트 지우기";

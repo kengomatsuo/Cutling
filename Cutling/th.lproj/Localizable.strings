@@ -949,3 +949,11 @@
 "Keywords" = "คำสำคัญ";
 "Type one of these and this cutling comes first." = "พิมพ์คำใดคำหนึ่งเหล่านี้ แล้วคัตลิงนี้จะขึ้นมาเป็นอันดับแรก";
 "Suggest by Keywords" = "แนะนำตามคำสำคัญ";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "เปลี่ยนชื่อ";
+"Details" = "รายละเอียด";
+"Search Symbols" = "ค้นหาสัญลักษณ์";
+"Other Color" = "สีอื่น";
+"Add Keyword" = "เพิ่มคำสำคัญ";
+"Clear text" = "ล้างข้อความ";

@@ -949,3 +949,11 @@
 "Keywords" = "Raktažodžiai";
 "Type one of these and this cutling comes first." = "Įveskite vieną iš jų ir šis cutlingas bus rodomas pirmas.";
 "Suggest by Keywords" = "Siūlyti pagal raktažodžius";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "Pervardyti";
+"Details" = "Informacija";
+"Search Symbols" = "Ieškoti simbolių";
+"Other Color" = "Kita spalva";
+"Add Keyword" = "Įtraukti raktažodį";
+"Clear text" = "Išvalyti tekstą";

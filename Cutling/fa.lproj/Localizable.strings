@@ -949,3 +949,11 @@
 "Keywords" = "کلیدواژه‌ها";
 "Type one of these and this cutling comes first." = "یکی از این‌ها را تایپ کنید تا این کاتلینگ اول بیاید.";
 "Suggest by Keywords" = "پیشنهاد بر اساس کلیدواژه‌ها";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "تغییر نام";
+"Details" = "جزئیات";
+"Search Symbols" = "جستجوی نمادها";
+"Other Color" = "رنگ دیگر";
+"Add Keyword" = "افزودن کلیدواژه";
+"Clear text" = "پاک کردن متن";

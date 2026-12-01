@@ -954,3 +954,11 @@
 "Keywords" = "Nøgleord";
 "Type one of these and this cutling comes first." = "Skriv et af dem, så vises denne cutling først.";
 "Suggest by Keywords" = "Foreslå efter nøgleord";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "Omdøb";
+"Details" = "Oplysninger";
+"Search Symbols" = "Søg efter symboler";
+"Other Color" = "Anden farve";
+"Add Keyword" = "Tilføj nøgleord";
+"Clear text" = "Ryd tekst";

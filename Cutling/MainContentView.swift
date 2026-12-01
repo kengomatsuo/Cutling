@@ -99,6 +99,11 @@ struct MainContentView: View {
     /// The card whose "Copied" confirmation shows.
     @State var copiedID: UUID?
     @State var infoItem: Cutling?
+    /// The card being renamed from its menu, and the name being typed.
+    @State var renameItem: Cutling?
+    @State var renameDraft = ""
+    /// The card whose icon and colour its menu's Choose Icon is changing.
+    @State var iconItem: Cutling?
     @State var fillRequest: FillRequest?
     @State private var scrollRequest: GridScrollRequest?
     /// The cards Select mode has selected, which the grid's collection view keeps and tells the screen.
@@ -247,6 +252,7 @@ struct MainContentView: View {
                     CutlingInfoView(item: item)
                         .environmentObject(store)
                 }
+                .background(cardMenuPresenters)
                 .sheet(item: $fillRequest) { request in
                     FillInForm(cutling: request.item, actionTitle: "Copy",
                                runShortcut: { await ShortcutRunner.shared.run($0, input: $1) }) { values in
@@ -482,6 +488,12 @@ struct MainContentView: View {
             if newValue < oldValue { tutorial.advance(from: .deleteConfirm) }
         }
         .onChange(of: selectedItem) { _, item in
+            #if os(iOS)
+            // The card's picture stays only for the closing zoom; after it the live card shows again, as it may have changed.
+            if item == nil, zoomSource != nil {
+                Task { try? await Task.sleep(for: .seconds(0.8)); if selectedItem == nil { zoomSource = nil } }
+            }
+            #endif
             if item != nil {
                 // The ⋯ button opens the editor for both the edit and delete steps.
                 tutorial.advance(from: .editOpen)
@@ -762,7 +774,8 @@ struct MainContentView: View {
             )
             // Under the bars, so the title and the search field follow the cards' scrolling; UIKit insets the cards.
             .ignoresSafeArea()
-            .overlay(alignment: .topLeading) { zoomSourceView }
+            // The stand-in measures from the same corner as the cards: the grid ignores the safe area, so the stand-in does too.
+            .overlay(alignment: .topLeading) { zoomSourceView.ignoresSafeArea() }
             .background(HostWindowReader(host: hostWindow))
             #endif
         }
@@ -770,11 +783,14 @@ struct MainContentView: View {
 
     #if os(iOS)
     /// The editor zooms out of the card it was opened from. The cards live in the collection view, outside SwiftUI's
-    /// transition namespace, so an empty view laid over the card's frame stands in as the zoom's source.
+    /// transition namespace, so a picture of the card laid exactly over it stands in as the zoom's source: the zoom
+    /// morphs the card into the editor and back, as it did when the cards were SwiftUI views.
     @ViewBuilder
     private var zoomSourceView: some View {
         if let source = zoomSource {
-            Color.clear
+            Group {
+                if let picture = source.picture { Image(uiImage: picture).resizable() } else { Color.clear }
+            }
                 .frame(width: source.frame.width, height: source.frame.height)
                 .offset(x: source.frame.minX, y: source.frame.minY)
                 .zoomSource(id: source.id, in: zoomNamespace)

@@ -949,3 +949,11 @@
 "Keywords" = "Kľúčové slová";
 "Type one of these and this cutling comes first." = "Zadajte jedno z nich a tento cutling sa zobrazí ako prvý.";
 "Suggest by Keywords" = "Navrhovať podľa kľúčových slov";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "Premenovať";
+"Details" = "Podrobnosti";
+"Search Symbols" = "Vyhľadajte symboly";
+"Other Color" = "Iná farba";
+"Add Keyword" = "Pridajte kľúčové slovo";
+"Clear text" = "Vymazať text";

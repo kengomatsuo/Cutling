@@ -949,3 +949,11 @@
 "Keywords" = "Anahtar kelimeler";
 "Type one of these and this cutling comes first." = "Bunlardan birini yazdığınızda bu cutling en üstte çıkar.";
 "Suggest by Keywords" = "Anahtar kelimelere göre öner";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "Adını Değiştir";
+"Details" = "Ayrıntılar";
+"Search Symbols" = "Sembol Arayın";
+"Other Color" = "Diğer Renk";
+"Add Keyword" = "Anahtar Kelime Ekle";
+"Clear text" = "Metni sil";

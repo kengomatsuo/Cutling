@@ -949,3 +949,11 @@
 "Keywords" = "Trefwoorden";
 "Type one of these and this cutling comes first." = "Typ er een van en deze cutling komt bovenaan.";
 "Suggest by Keywords" = "Voorstellen op basis van trefwoorden";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "Wijzig naam";
+"Details" = "Details";
+"Search Symbols" = "Zoek symbolen";
+"Other Color" = "Andere kleur";
+"Add Keyword" = "Voeg trefwoord toe";
+"Clear text" = "Wis tekst";

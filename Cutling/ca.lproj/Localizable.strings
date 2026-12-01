@@ -949,3 +949,11 @@
 "Keywords" = "Paraules clau";
 "Type one of these and this cutling comes first." = "Escriu una d’aquestes i aquest cutling apareixerà primer.";
 "Suggest by Keywords" = "Suggerir per paraules clau";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "Canvia el nom";
+"Details" = "Detalls";
+"Search Symbols" = "Cerca símbols";
+"Other Color" = "Altre color";
+"Add Keyword" = "Afegeix paraula clau";
+"Clear text" = "Esborra el text";

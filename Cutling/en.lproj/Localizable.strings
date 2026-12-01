@@ -866,3 +866,11 @@
 "Keywords" = "Keywords";
 "Type one of these and this cutling comes first." = "Type one of these and this cutling comes first.";
 "Suggest by Keywords" = "Suggest by Keywords";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "Rename";
+"Details" = "Details";
+"Search Symbols" = "Search Symbols";
+"Other Color" = "Other Color";
+"Add Keyword" = "Add Keyword";
+"Clear text" = "Clear text";

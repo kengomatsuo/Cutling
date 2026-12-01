@@ -949,3 +949,11 @@
 "Keywords" = "Kulcsszavak";
 "Type one of these and this cutling comes first." = "Ha beírod valamelyiket, ez a cutling jelenik meg elsőként.";
 "Suggest by Keywords" = "Javaslat kulcsszavak alapján";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "Átnevezés";
+"Details" = "Részletek";
+"Search Symbols" = "Szimbólumok keresése";
+"Other Color" = "Egyéb szín";
+"Add Keyword" = "Kulcsszó hozzáadása";
+"Clear text" = "Szöveg törlése";

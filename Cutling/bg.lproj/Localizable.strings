@@ -950,3 +950,11 @@
 "Keywords" = "Ключови думи";
 "Type one of these and this cutling comes first." = "Въведете една от тях и този кътлинг ще се покаже пръв.";
 "Suggest by Keywords" = "Предложи по ключови думи";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "Преименувай";
+"Details" = "Детайли";
+"Search Symbols" = "Търси символи";
+"Other Color" = "Друг цвят";
+"Add Keyword" = "Добави ключова дума";
+"Clear text" = "Изчисти текст";

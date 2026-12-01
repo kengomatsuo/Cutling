@@ -950,3 +950,11 @@
 "Keywords" = "מילות מפתח";
 "Type one of these and this cutling comes first." = "הקלד אחת מהן וקאטלינג זה יופיע ראשון.";
 "Suggest by Keywords" = "הצע לפי מילות מפתח";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "שינוי השם";
+"Details" = "פרטים";
+"Search Symbols" = "חיפוש סמלים";
+"Other Color" = "צבע אחר";
+"Add Keyword" = "הוספת מילת מפתח";
+"Clear text" = "מחיקת המלל";

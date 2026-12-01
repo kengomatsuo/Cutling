@@ -950,3 +950,11 @@
 "Keywords" = "キーワード";
 "Type one of these and this cutling comes first." = "これらのどれかを入力すると、このカットリングが先頭に表示されます。";
 "Suggest by Keywords" = "キーワードで候補を表示";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "名称変更";
+"Details" = "詳細";
+"Search Symbols" = "記号を検索";
+"Other Color" = "その他のカラー";
+"Add Keyword" = "キーワードを追加";
+"Clear text" = "テキストを消去";

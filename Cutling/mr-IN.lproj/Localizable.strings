@@ -947,3 +947,11 @@
 "Keywords" = "कीवर्ड";
 "Type one of these and this cutling comes first." = "यांपैकी एखादा टाइप करा आणि हे कटलिंग सर्वात वर येईल.";
 "Suggest by Keywords" = "कीवर्डनुसार सूचना";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "नाव बदला";
+"Details" = "तपशील";
+"Search Symbols" = "चिन्हे सर्च करा";
+"Other Color" = "इतर रंग";
+"Add Keyword" = "कीवर्ड समाविष्ट करा";
+"Clear text" = "टेक्स्ट क्लिअर करा";

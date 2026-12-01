@@ -950,3 +950,11 @@
 "Keywords" = "Mots-clés";
 "Type one of these and this cutling comes first." = "Saisissez l’un d’eux et ce cutling apparaît en premier.";
 "Suggest by Keywords" = "Suggérer selon les mots-clés";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "Renommer";
+"Details" = "Détails";
+"Search Symbols" = "Rechercher dans les symboles";
+"Other Color" = "Autre couleur";
+"Add Keyword" = "Ajouter un mot-clé";
+"Clear text" = "Effacer le texte";

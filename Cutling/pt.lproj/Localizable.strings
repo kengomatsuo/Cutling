@@ -949,3 +949,11 @@
 "Keywords" = "Palavras-chave";
 "Type one of these and this cutling comes first." = "Digite uma delas e este cutling aparece primeiro.";
 "Suggest by Keywords" = "Sugerir por palavras-chave";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "Renomear";
+"Details" = "Detalhes";
+"Search Symbols" = "Busca de Símbolos";
+"Other Color" = "Outra Cor";
+"Add Keyword" = "Adicionar Palavra-chave";
+"Clear text" = "Limpar texto";

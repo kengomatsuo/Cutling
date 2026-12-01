@@ -957,3 +957,11 @@
 "Keywords" = "Mga Keyword";
 "Type one of these and this cutling comes first." = "Mag-type ng isa sa mga ito at mauuna ang cutling na ito.";
 "Suggest by Keywords" = "Imungkahi ayon sa Mga Keyword";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "Palitan ang pangalan";
+"Details" = "Mga detalye";
+"Search Symbols" = "Maghanap ng mga simbolo";
+"Other Color" = "Ibang kulay";
+"Add Keyword" = "Magdagdag ng keyword";
+"Clear text" = "I-clear ang text";

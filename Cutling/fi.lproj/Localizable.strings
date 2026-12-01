@@ -953,3 +953,11 @@
 "Keywords" = "Avainsanat";
 "Type one of these and this cutling comes first." = "Kirjoita jokin niistä, niin tämä cutling näkyy ensimmäisenä.";
 "Suggest by Keywords" = "Ehdota avainsanojen perusteella";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "Nimeä uudelleen";
+"Details" = "Tiedot";
+"Search Symbols" = "Etsi symboleita";
+"Other Color" = "Muu väri";
+"Add Keyword" = "Lisää avainsana";
+"Clear text" = "Poista teksti";

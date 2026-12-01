@@ -947,3 +947,11 @@
 "Keywords" = "కీవర్డ్‌లు";
 "Type one of these and this cutling comes first." = "వీటిలో ఒకదాన్ని టైప్ చేస్తే ఈ కట్లింగ్ ముందుగా వస్తుంది.";
 "Suggest by Keywords" = "కీవర్డ్‌ల ఆధారంగా సూచన";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "పేరు మార్చండి";
+"Details" = "వివరాలు";
+"Search Symbols" = "చిహ్నాలను శోధించండి";
+"Other Color" = "ఇతర రంగు";
+"Add Keyword" = "కీవర్డ్ జోడించండి";
+"Clear text" = "టెక్స్ట్‌ను క్లియర్ చేయండి";

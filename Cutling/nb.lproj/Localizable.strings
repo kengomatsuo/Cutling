@@ -954,3 +954,11 @@
 "Keywords" = "Nøkkelord";
 "Type one of these and this cutling comes first." = "Skriv ett av dem, så vises denne cutlingen først.";
 "Suggest by Keywords" = "Foreslå etter nøkkelord";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "Endre navn";
+"Details" = "Detaljer";
+"Search Symbols" = "Søk etter symboler";
+"Other Color" = "Annen farge";
+"Add Keyword" = "Legg til nøkkelord";
+"Clear text" = "Fjern tekst";

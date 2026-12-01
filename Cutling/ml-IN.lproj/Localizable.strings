@@ -947,3 +947,11 @@
 "Keywords" = "കീവേഡുകൾ";
 "Type one of these and this cutling comes first." = "ഇവയിൽ ഒന്ന് ടൈപ്പ് ചെയ്താൽ ഈ കട്ട്‌ലിംഗ് ആദ്യം വരും.";
 "Suggest by Keywords" = "കീവേഡുകൾ അനുസരിച്ച് നിർദ്ദേശം";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "പേര് മാറ്റൂ";
+"Details" = "വിശദാംശങ്ങൾ";
+"Search Symbols" = "ചിഹ്നങ്ങളിൽ തിരയൂ";
+"Other Color" = "മറ്റൊരു നിറം";
+"Add Keyword" = "കീവേഡ് ചേർക്കൂ";
+"Clear text" = "ടെക്സ്റ്റ് മായ്ക്കൂ";

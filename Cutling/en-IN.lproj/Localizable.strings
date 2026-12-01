@@ -794,3 +794,11 @@
 "Suggest by Keywords" = "Suggest by Keywords";
 "Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "Device Control and Data Access lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window.";
 "macOS will say Cutling wants to “control this computer”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Accessibility." = "macOS will say Cutling wants to “control this Mac and access your data”. That is macOS’s wording for any app that reads other windows. Cutling uses it only to read the window you were typing in and to paste. Turn Cutling on in Privacy & Security › Device Control and Data Access.";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "Rename";
+"Details" = "Details";
+"Search Symbols" = "Search Symbols";
+"Other Color" = "Other Colour";
+"Add Keyword" = "Add Keyword";
+"Clear text" = "Clear text";

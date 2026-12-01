@@ -947,3 +947,11 @@
 "Keywords" = "முக்கிய சொற்கள்";
 "Type one of these and this cutling comes first." = "இவற்றில் ஒன்றைத் தட்டச்சு செய்தால் இந்தக் கட்லிங் முதலில் வரும்.";
 "Suggest by Keywords" = "முக்கிய சொற்களின்படி பரிந்துரை";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "மறுபெயரிடு";
+"Details" = "விவரங்கள்";
+"Search Symbols" = "சின்னங்களைத் தேடுக";
+"Other Color" = "வேறு நிறம்";
+"Add Keyword" = "முக்கிய சொல்லைச் சேர்";
+"Clear text" = "உரையை அழி";

@@ -949,3 +949,11 @@
 "Keywords" = "Märksõnad";
 "Type one of these and this cutling comes first." = "Kui kirjutad ühe neist, kuvatakse see cutling esimesena.";
 "Suggest by Keywords" = "Soovita märksõnade järgi";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "Nimeta ümber";
+"Details" = "Üksikasjad";
+"Search Symbols" = "Otsi sümboleid";
+"Other Color" = "Muu värv";
+"Add Keyword" = "Lisa märksõna";
+"Clear text" = "Tühjenda tekst";

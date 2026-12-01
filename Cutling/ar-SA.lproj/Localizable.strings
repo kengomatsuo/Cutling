@@ -949,3 +949,11 @@
 "Keywords" = "الكلمات الرئيسية";
 "Type one of these and this cutling comes first." = "اكتب إحدى هذه الكلمات ليظهر هذا الكاتلينج أولًا.";
 "Suggest by Keywords" = "الاقتراح حسب الكلمات الرئيسية";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "إعادة تسمية";
+"Details" = "التفاصيل";
+"Search Symbols" = "البحث في الرموز";
+"Other Color" = "لون آخر";
+"Add Keyword" = "إضافة كلمة رئيسية";
+"Clear text" = "مسح النص";

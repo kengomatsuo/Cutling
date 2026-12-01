@@ -949,3 +949,11 @@
 "Keywords" = "Ключові слова";
 "Type one of these and this cutling comes first." = "Введіть одне з них, і цей катлінг буде першим.";
 "Suggest by Keywords" = "Пропонувати за ключовими словами";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "Перейменувати";
+"Details" = "Деталі";
+"Search Symbols" = "Шукати символи";
+"Other Color" = "Інший колір";
+"Add Keyword" = "Додати ключове слово";
+"Clear text" = "Прибрати текст";

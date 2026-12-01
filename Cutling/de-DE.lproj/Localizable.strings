@@ -949,3 +949,11 @@
 "Keywords" = "Stichwörter";
 "Type one of these and this cutling comes first." = "Tippe eines davon, und dieser Cutling erscheint zuerst.";
 "Suggest by Keywords" = "Nach Stichwörtern vorschlagen";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "Umbenennen";
+"Details" = "Details";
+"Search Symbols" = "Symbole suchen";
+"Other Color" = "Andere Farbe";
+"Add Keyword" = "Stichwort hinzufügen";
+"Clear text" = "Text löschen";

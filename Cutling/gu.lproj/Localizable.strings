@@ -949,3 +949,11 @@
 "Keywords" = "કીવર્ડ";
 "Type one of these and this cutling comes first." = "આમાંથી કોઈ એક ટાઇપ કરો અને આ કટલિંગ સૌથી ઉપર આવશે.";
 "Suggest by Keywords" = "કીવર્ડ મુજબ સૂચન";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "નામ બદલો";
+"Details" = "વિગત";
+"Search Symbols" = "ચિહ્ન સર્ચ કરો";
+"Other Color" = "બીજો રંગ";
+"Add Keyword" = "કીવર્ડ ઉમેરો";
+"Clear text" = "ટેક્સ્ટ ક્લિઅર કરો";

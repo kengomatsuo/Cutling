@@ -949,3 +949,11 @@
 "Keywords" = "关键词";
 "Type one of these and this cutling comes first." = "输入其中任意一个，此剪切片段就会排在最前面。";
 "Suggest by Keywords" = "按关键词建议";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "重新命名";
+"Details" = "详细信息";
+"Search Symbols" = "搜索符号";
+"Other Color" = "其他颜色";
+"Add Keyword" = "添加关键词";
+"Clear text" = "清除文本";

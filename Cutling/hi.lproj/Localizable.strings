@@ -949,3 +949,11 @@
 "Keywords" = "कीवर्ड";
 "Type one of these and this cutling comes first." = "इनमें से कोई एक टाइप करें और यह कटलिंग सबसे ऊपर आएगा।";
 "Suggest by Keywords" = "कीवर्ड के आधार पर सुझाव दें";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "नाम बदलें";
+"Details" = "विवरण";
+"Search Symbols" = "चिह्न खोजें";
+"Other Color" = "अन्य रंग";
+"Add Keyword" = "कीवर्ड जोड़ें";
+"Clear text" = "टेक्स्ट साफ़ करें";

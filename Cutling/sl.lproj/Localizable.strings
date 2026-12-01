@@ -949,3 +949,11 @@
 "Keywords" = "Ključne besede";
 "Type one of these and this cutling comes first." = "Vnesite eno od njih in ta cutling bo prikazan na prvem mestu.";
 "Suggest by Keywords" = "Predlagaj glede na ključne besede";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "Preimenuj";
+"Details" = "Podrobnosti";
+"Search Symbols" = "Poiščite simbole";
+"Other Color" = "Druga barva";
+"Add Keyword" = "Dodajte ključno besedo";
+"Clear text" = "Počisti besedilo";

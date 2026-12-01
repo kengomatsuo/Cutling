@@ -949,3 +949,11 @@
 "Keywords" = "關鍵字";
 "Type one of these and this cutling comes first." = "輸入其中任意一個，此剪切片段就會排在最前面。";
 "Suggest by Keywords" = "依關鍵字建議";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "重新命名";
+"Details" = "詳細資訊";
+"Search Symbols" = "搜尋符號";
+"Other Color" = "其他顏色";
+"Add Keyword" = "加入關鍵字";
+"Clear text" = "清除文字";

@@ -32,6 +32,7 @@ struct TextDetailView: View {
     @State private var value: String
     @State private var icon: String
     @State private var showIconPicker = false
+    @State private var keywordDraft = ""
     @State private var showLeaveTutorialAlert = false
     @State private var showLimitAlert = false
     @State private var limitAlertMessage = ""
@@ -629,57 +630,27 @@ struct TextDetailView: View {
                     }
                 }
             }
-            Section("Icon") {
-                #if os(macOS)
-                HStack {
-                    Image(systemName: icon)
-                        .font(.title2)
-                        .foregroundStyle(pickedColor)
-                    Spacer()
-                    Button("Change Icon") {
-                        showIconPicker = true
-                    }
-                }
-                #endif
-                #if os(iOS)
+            // Icon and colour are one choice, as in Shortcuts: the row shows the icon on its colour and opens Choose Icon.
+            Section {
                 Button {
                     showIconPicker = true
                 } label: {
-                    HStack {
-                        Image(systemName: icon)
-                            .font(.title2)
-                            .foregroundStyle(pickedColor)
+                    HStack(spacing: 12) {
+                        RoundedRectangle(cornerRadius: 9, style: .continuous)
+                            .fill(pickedColor.gradient)
                             .frame(width: 36, height: 36)
-                        Text("Change Icon")
+                            .overlay(Image(systemName: icon).font(.system(size: 18, weight: .medium)).foregroundStyle(.white))
+                        Text("Choose Icon")
                         Spacer()
+                        #if os(iOS)
                         Image(systemName: "chevron.right")
                             .font(.caption)
                             .foregroundStyle(.tertiary)
+                        #endif
                     }
                 }
                 .foregroundStyle(.primary)
-                #endif
-                // ColorPicker's built-in label is hidden so we can place the reset
-                // button between the label and the color well. If layout breaks
-                // here in the future, revert to a normal ColorPicker("Color", ...)
-                // and move the reset button after it.
-                HStack {
-                    Text("Color")
-                    Spacer()
-                    if pickedColor != Cutling.defaultTint {
-                        Button {
-                            withAccessibleAnimation(.easeInOut(duration: 0.2)) {
-                                pickedColor = Cutling.defaultTint
-                            }
-                        } label: {
-                            Image(systemName: "arrow.counterclockwise")
-                                .font(.subheadline)
-                        }
-                        .buttonStyle(.borderless)
-                    }
-                    ColorPicker("", selection: undoHandler.binding($pickedColor, actionName: String(localized: "Change Color")), supportsOpacity: false)
-                        .labelsHidden()
-                }
+                .accessibilityIdentifier("chooseIconRow")
             }
             SensitiveContentWarning(types: sensitiveContentTypes)
             Section {
@@ -744,9 +715,28 @@ struct TextDetailView: View {
                 .font(.caption)
             }
             if CutlingWords.enabled {
+                // A plain list, as Contacts and Settings edit theirs: one row a keyword, swipe to delete, and a field
+                // row that adds what is typed on Return.
                 Section {
-                    WordChips(words: shownWords, add: addWord, remove: removeWord)
-                        .padding(.vertical, 4)
+                    ForEach(shownWords, id: \.self) { word in
+                        Text(verbatim: word)
+                    }
+                    .onDelete { offsets in
+                        let words = shownWords
+                        for index in offsets where words.indices.contains(index) { removeWord(words[index]) }
+                    }
+                    TextField("Add Keyword", text: $keywordDraft)
+                        .onSubmit {
+                            let word = keywordDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+                            keywordDraft = ""
+                            if !word.isEmpty { addWord(word) }
+                        }
+                        .accessibilityIdentifier("addKeywordField")
+                        #if os(iOS)
+                        .submitLabel(.done)
+                        .autocorrectionDisabled()
+                        .textInputAutocapitalization(.never)
+                        #endif
                 } header: {
                     Text("Keywords")
                 } footer: {
@@ -787,7 +777,8 @@ struct TextDetailView: View {
         }
         #endif
         .sheet(isPresented: $showIconPicker, onDismiss: { userDidPickIcon = true }) {
-            IconPickerView(selectedIcon: undoHandler.binding($icon, actionName: String(localized: "Change Icon")))
+            IconPickerView(selectedIcon: undoHandler.binding($icon, actionName: String(localized: "Change Icon")),
+                           color: undoHandler.binding($pickedColor, actionName: String(localized: "Change Color")))
         }
         .limitAlert(isPresented: $showLimitAlert, message: limitAlertMessage, retry: saveAndDismiss)
         .onAppear {

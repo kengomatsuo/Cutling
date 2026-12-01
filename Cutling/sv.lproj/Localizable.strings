@@ -955,3 +955,11 @@
 "Keywords" = "Nyckelord";
 "Type one of these and this cutling comes first." = "Skriv något av dem så visas den här cutlingen först.";
 "Suggest by Keywords" = "Föreslå utifrån nyckelord";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "Byt namn";
+"Details" = "Detaljer";
+"Search Symbols" = "Sök bland symboler";
+"Other Color" = "Annan färg";
+"Add Keyword" = "Lägg till nyckelord";
+"Clear text" = "Rensa text";

@@ -32,8 +32,11 @@ struct GridCardActions {
     var togglePin: (Cutling) -> Void
     var copyPlain: (Cutling) -> Void
     /// The card to edit and its frame in the grid's own coordinates, which the editor's zoom transition starts from.
-    var edit: (Cutling, CGRect) -> Void
+    /// The card, its frame in the grid's view and a picture of it, which the editor's zoom grows out of.
+    var edit: (Cutling, CGRect, UIImage?) -> Void
     var duplicate: (Cutling) -> Void
+    var rename: (Cutling) -> Void
+    var chooseIcon: (Cutling) -> Void
     var info: (Cutling) -> Void
     var delete: (Cutling) -> Void
 }
@@ -427,7 +430,10 @@ final class CutlingGridController: UIViewController {
     private func edit(_ id: UUID) {
         guard let cutling = cutlings[id], let path = dataSource.indexPath(for: .card(id)),
               let cell = collectionView.cellForItem(at: path) else { return }
-        props.actions.edit(cutling, collectionView.convert(cell.frame, to: view))
+        let picture = UIGraphicsImageRenderer(bounds: cell.bounds).image { _ in
+            cell.drawHierarchy(in: cell.bounds, afterScreenUpdates: false)
+        }
+        props.actions.edit(cutling, collectionView.convert(cell.frame, to: view), picture)
     }
 
     // MARK: Walkthrough frames
@@ -505,30 +511,31 @@ extension CutlingGridController: UICollectionViewDelegate {
 
     private func menu(for cutling: Cutling) -> UIMenu {
         let actions = props.actions
-        // Copy, Share and Pin sit in one row, as the SwiftUI ControlGroup showed them.
-        let row = UIMenu(options: .displayInline, children: [
-            UIAction(title: String(localized: "Copy"), image: UIImage(systemName: "doc.on.doc")) { _ in actions.copy(cutling) },
-            UIAction(title: String(localized: "Share"), image: UIImage(systemName: "square.and.arrow.up")) { _ in actions.share(cutling) },
+        // Laid out as Shortcuts lays out a shortcut's menu: what changes the card, then Share; then Duplicate, Pin
+        // (where Shortcuts has Move) and Delete. A tap on the card copies it, so Copy needs no row.
+        let editAction = UIAction(title: String(localized: "Edit"), image: UIImage(systemName: "ellipsis.circle")) { [weak self] _ in self?.edit(cutling.id) }
+        editAction.accessibilityIdentifier = "editButton"   // UI tests find Edit by it in every language, as when the menu was SwiftUI's
+        var first: [UIMenuElement] = [
+            editAction,
+            UIAction(title: String(localized: "Rename"), image: UIImage(systemName: "pencil")) { _ in actions.rename(cutling) },
+        ]
+        if cutling.kind == .text {
+            first.append(UIAction(title: String(localized: "Choose Icon"), image: UIImage(systemName: "square.dashed")) { _ in actions.chooseIcon(cutling) })
+        }
+        first.append(UIAction(title: String(localized: "Details"), image: UIImage(systemName: "info.circle")) { _ in actions.info(cutling) })
+        first.append(UIAction(title: String(localized: "Share"), image: UIImage(systemName: "square.and.arrow.up")) { _ in actions.share(cutling) })
+        // Copy keeps formatting; this drops it.
+        if cutling.kind == .text, cutling.textFormat == .rich {
+            first.append(UIAction(title: String(localized: "Copy as Plain Text"), image: UIImage(systemName: "textformat")) { _ in actions.copyPlain(cutling) })
+        }
+        let second: [UIMenuElement] = [
+            UIAction(title: String(localized: "Duplicate"), image: UIImage(systemName: "plus.square.on.square")) { _ in actions.duplicate(cutling) },
             cutling.isPinned
                 ? UIAction(title: String(localized: "Unpin"), image: UIImage(systemName: "pin.slash")) { _ in actions.togglePin(cutling) }
                 : UIAction(title: String(localized: "Pin"), image: UIImage(systemName: "pin")) { _ in actions.togglePin(cutling) },
-        ])
-        row.preferredElementSize = .medium
-
-        var items: [UIMenuElement] = [row]
-        // Copy keeps formatting; this drops it.
-        if cutling.kind == .text, cutling.textFormat == .rich {
-            items.append(UIAction(title: String(localized: "Copy as Plain Text"), image: UIImage(systemName: "textformat")) { _ in actions.copyPlain(cutling) })
-        }
-        let editAction = UIAction(title: String(localized: "Edit"), image: UIImage(systemName: "pencil")) { [weak self] _ in self?.edit(cutling.id) }
-        editAction.accessibilityIdentifier = "editButton"   // UI tests find Edit by it in every language, as when the menu was SwiftUI's
-        items.append(editAction)
-        items.append(UIAction(title: String(localized: "Duplicate"), image: UIImage(systemName: "plus.square.on.square")) { _ in actions.duplicate(cutling) })
-        items.append(UIAction(title: String(localized: "Get Info"), image: UIImage(systemName: "info.circle")) { _ in actions.info(cutling) })
-        items.append(UIMenu(options: .displayInline, children: [
             UIAction(title: String(localized: "Delete"), image: UIImage(systemName: "trash"), attributes: .destructive) { _ in actions.delete(cutling) },
-        ]))
-        return UIMenu(children: items)
+        ]
+        return UIMenu(children: [UIMenu(options: .displayInline, children: first), UIMenu(options: .displayInline, children: second)])
     }
 }
 

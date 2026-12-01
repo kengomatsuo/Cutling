@@ -950,3 +950,11 @@
 "Keywords" = "Ключевые слова";
 "Type one of these and this cutling comes first." = "Введите одно из них, и этот катлинг окажется первым.";
 "Suggest by Keywords" = "Предлагать по ключевым словам";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "Переименовать";
+"Details" = "Подробнее";
+"Search Symbols" = "Поиск символов";
+"Other Color" = "Другой цвет";
+"Add Keyword" = "Добавить ключевое слово";
+"Clear text" = "Очистить текст";

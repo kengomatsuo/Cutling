@@ -956,3 +956,11 @@
 "Keywords" = "Kata Kunci";
 "Type one of these and this cutling comes first." = "Ketik salah satunya dan cutling ini muncul paling atas.";
 "Suggest by Keywords" = "Sarankan berdasarkan Kata Kunci";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "Ubah Nama";
+"Details" = "Detail";
+"Search Symbols" = "Cari Simbol";
+"Other Color" = "Warna Lainnya";
+"Add Keyword" = "Tambah Kata Kunci";
+"Clear text" = "Bersihkan teks";

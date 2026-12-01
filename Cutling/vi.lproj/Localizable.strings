@@ -959,3 +959,11 @@
 "Keywords" = "Từ khóa";
 "Type one of these and this cutling comes first." = "Nhập một trong số này để cutling này hiện lên đầu tiên.";
 "Suggest by Keywords" = "Gợi ý theo từ khóa";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "Đổi tên";
+"Details" = "Chi tiết";
+"Search Symbols" = "Tìm kiếm biểu tượng";
+"Other Color" = "Màu khác";
+"Add Keyword" = "Thêm từ khóa";
+"Clear text" = "Xóa văn bản";

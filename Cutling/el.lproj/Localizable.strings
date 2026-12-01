@@ -949,3 +949,11 @@
 "Keywords" = "Λέξεις-κλειδιά";
 "Type one of these and this cutling comes first." = "Πληκτρολογήστε ένα από αυτά και αυτό το cutling θα εμφανιστεί πρώτο.";
 "Suggest by Keywords" = "Πρόταση βάσει λέξεων-κλειδιών";
+
+/* MARK: - Card menu, icon picker and keyword field */
+"Rename" = "Μετονομασία";
+"Details" = "Λεπτομέρειες";
+"Search Symbols" = "Αναζήτηση συμβόλων";
+"Other Color" = "Άλλο χρώμα";
+"Add Keyword" = "Προσθήκη λέξης-κλειδιού";
+"Clear text" = "Διαγραφή κειμένου";

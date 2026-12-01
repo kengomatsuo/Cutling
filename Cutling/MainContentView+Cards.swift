@@ -23,6 +23,8 @@ struct FillRequest: Identifiable {
 struct ZoomSource {
     let id: UUID
     let frame: CGRect
+    /// The card as it looked, so the zoom morphs out of the card itself and back into it.
+    let picture: UIImage?
 }
 
 extension MainContentView {
@@ -33,14 +35,51 @@ extension MainContentView {
             share: shareCard,
             togglePin: { store.setPinned(!$0.isPinned, for: [$0.id]) },
             copyPlain: copyCardAsPlainText,
-            edit: { item, frame in
-                zoomSource = ZoomSource(id: item.id, frame: frame)
-                selectedItem = item
+            edit: { item, frame, picture in
+                // The source joins the view tree first and the editor opens on the next turn of the run loop: set in
+                // one update, the push started before the source existed and fell back to a plain slide.
+                zoomSource = ZoomSource(id: item.id, frame: frame, picture: picture)
+                DispatchQueue.main.async { selectedItem = item }
             },
             duplicate: duplicateCard,
+            rename: { item in renameDraft = item.name; renameItem = item },
+            chooseIcon: { iconItem = $0 },
             info: { infoItem = $0 },
             delete: { item in withAccessibleAnimation(.spring(duration: 0.35, bounce: 0.2)) { store.delete(item) } }
         )
+    }
+
+    /// The card menu's Choose Icon sheet and Rename alert, carried by an empty view so the screen's own chain of
+    /// modifiers stays small enough for the type checker.
+    var cardMenuPresenters: some View {
+        Color.clear
+            .sheet(item: $iconItem) { item in
+                IconPickerView(selectedIcon: cardBinding(item, \.icon), color: Binding(
+                    get: { store.cutlings.first { $0.id == item.id }?.tintColor ?? item.tintColor },
+                    set: { color in updateCard(item) { $0.color = Cutling.hexString(from: color) } }))
+            }
+            .alert("Rename", isPresented: Binding(get: { renameItem != nil }, set: { if !$0 { renameItem = nil } })) {
+                TextField("Name", text: $renameDraft)
+                Button("Cancel", role: .cancel) { renameItem = nil }
+                Button("Done") {
+                    let name = renameDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+                    if let item = renameItem, !name.isEmpty { updateCard(item) { $0.name = name } }
+                    renameItem = nil
+                }
+            }
+    }
+
+    /// Changes a card in the store as it stands now, not as the menu saw it.
+    func updateCard(_ item: Cutling, _ change: (inout Cutling) -> Void) {
+        guard var current = store.cutlings.first(where: { $0.id == item.id }) else { return }
+        change(&current)
+        store.update(current)
+    }
+
+    /// A binding to one of a card's values in the store, for a sheet that edits it in place.
+    func cardBinding<Value>(_ item: Cutling, _ key: WritableKeyPath<Cutling, Value>) -> Binding<Value> {
+        Binding(get: { (store.cutlings.first { $0.id == item.id } ?? item)[keyPath: key] },
+                set: { value in updateCard(item) { $0[keyPath: key] = value } })
     }
 
     private func copyCard(_ item: Cutling) {
