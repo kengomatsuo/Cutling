@@ -198,36 +198,38 @@ struct IconPickerView: View {
 }
 
 #if os(iOS)
-/// UIKit's search field in SwiftUI: the control Shortcuts' Search Symbols is, with the system's look and behaviour.
+/// UIKit's search bar in SwiftUI, minimal style (no bar behind it), the control Shortcuts' Search Symbols is: its grey
+/// field, magnifier, placeholder and clear button, with the system's behaviour.
 private struct SystemSearchField: UIViewRepresentable {
     @Binding var text: String
     let placeholder: String
 
-    func makeUIView(context: Context) -> UISearchTextField {
-        let field = UISearchTextField()
-        field.placeholder = placeholder
-        field.autocapitalizationType = .none
-        field.autocorrectionType = .no
-        field.returnKeyType = .search
-        field.accessibilityIdentifier = "iconSearch"
-        field.delegate = context.coordinator
-        field.addTarget(context.coordinator, action: #selector(Coordinator.changed(_:)), for: .editingChanged)
-        field.setContentHuggingPriority(.defaultLow, for: .horizontal)
-        return field
+    func makeUIView(context: Context) -> UISearchBar {
+        let bar = UISearchBar()
+        bar.searchBarStyle = .minimal
+        bar.placeholder = placeholder
+        bar.autocapitalizationType = .none
+        bar.autocorrectionType = .no
+        bar.returnKeyType = .search
+        bar.delegate = context.coordinator
+        bar.searchTextField.accessibilityIdentifier = "iconSearch"
+        bar.backgroundImage = UIImage()
+        bar.setContentHuggingPriority(.defaultLow, for: .horizontal)
+        return bar
     }
 
-    func updateUIView(_ field: UISearchTextField, context: Context) {
-        if field.text != text { field.text = text }
+    func updateUIView(_ bar: UISearchBar, context: Context) {
+        if bar.text != text { bar.text = text }
     }
 
     func makeCoordinator() -> Coordinator { Coordinator(text: $text) }
 
-    final class Coordinator: NSObject, UITextFieldDelegate {
+    final class Coordinator: NSObject, UISearchBarDelegate {
         let text: Binding<String>
         init(text: Binding<String>) { self.text = text }
-        @objc func changed(_ field: UITextField) { text.wrappedValue = field.text ?? "" }
+        func searchBar(_ bar: UISearchBar, textDidChange searchText: String) { text.wrappedValue = searchText }
         /// The keyboard's Search key closes the keyboard and keeps the results, as in Shortcuts.
-        func textFieldShouldReturn(_ field: UITextField) -> Bool { field.resignFirstResponder(); return true }
+        func searchBarSearchButtonClicked(_ bar: UISearchBar) { bar.resignFirstResponder() }
     }
 }
 #endif

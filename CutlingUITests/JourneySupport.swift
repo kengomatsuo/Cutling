@@ -69,7 +69,9 @@ final class Page {
 
     /// The card's corner button: it copies the card (a tap on the card opens its editor).
     func copyButton(of card: Card) -> CGRect? {
-        nodes.last { $0.identifier == "copyButton" && card.frame.contains(CGPoint(x: $0.frame.midX, y: $0.frame.midY)) }?.frame
+        // The card's parts are one element to VoiceOver, so its button carries the card's identifier and the label Copy.
+        nodes.last { ($0.identifier == "copyButton" || ($0.identifier == "cutlingCard" && $0.label == "Copy"))
+            && card.frame.contains(CGPoint(x: $0.frame.midX, y: $0.frame.midY)) }?.frame
     }
 
     /// The pushed page's back button: the bar's first button (a wide layout keeps it outside the bar, as BackButton).

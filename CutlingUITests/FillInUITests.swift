@@ -77,7 +77,8 @@ final class FillInUITests: XCTestCase {
         // The card's Copy button (its corner): with fill-ins off the card copies as written, no fill-in sheet.
         let reply = app.staticTexts["Reply"].firstMatch
         XCTAssertTrue(reply.waitForExistence(timeout: 10), "No Reply card")
-        let copy = app.buttons.matching(identifier: "copyButton").allElementsBoundByIndex
+        // The card's parts are one element to VoiceOver: its button carries the card's identifier and the label Copy.
+        let copy = app.buttons.matching(NSPredicate(format: "identifier == 'copyButton' OR (identifier == 'cutlingCard' AND label == 'Copy')")).allElementsBoundByIndex
             .first { abs($0.frame.midY - reply.frame.midY) < 80 && $0.frame.minX > reply.frame.minX }
         XCTAssertNotNil(copy, "No Copy button on the Reply card")
         copy?.tap()

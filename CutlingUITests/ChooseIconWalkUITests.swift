@@ -119,7 +119,7 @@ final class ChooseIconWalkUITests: XCTestCase {
         XCTAssertTrue(choose.waitForExistence(timeout: 5), "No Choose Icon in the card's menu")
         choose.tap()
         sleep(2)
-        let search = app.searchFields["iconSearch"]
+        let search = app.descendants(matching: .any)["iconSearch"].firstMatch
         XCTAssertTrue(search.waitForExistence(timeout: 5), "No Search Symbols field")
         walk(app, "cutling", searchField: search)
     }
