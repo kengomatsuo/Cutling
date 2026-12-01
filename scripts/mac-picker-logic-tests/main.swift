@@ -47,6 +47,21 @@ check("down from the first takes the second", MacPickerLogic.choice(after: "Sara
 check("up from typed text takes the last", MacPickerLogic.choice(after: "Sa", step: -1, in: ["Sarah", "Alex"]) == "Alex")
 check("no choices gives nothing", MacPickerLogic.choice(after: nil, step: 1, in: []) == nil)
 
+// Search forgives typos: a word may be one slip off from four letters, two from eight, and a half-typed word still counts.
+check("an exact piece matches", MacPickerLogic.fuzzyMatches("addr", in: "home address 12") )
+check("a swapped pair matches", MacPickerLogic.fuzzyMatches("adress", in: "home address 12"))
+check("a missing letter matches", MacPickerLogic.fuzzyMatches("hoem", in: "home address"))
+check("a wrong letter matches", MacPickerLogic.fuzzyMatches("adrdess", in: "home address"))
+check("a half-typed word with a slip matches", MacPickerLogic.fuzzyMatches("adrde", in: "home address"))
+check("every word of the search must match", !MacPickerLogic.fuzzyMatches("hoem zebra", in: "home address"))
+check("two slips in a short word do not match", !MacPickerLogic.fuzzyMatches("hxxe", in: "home address"))
+check("a three-letter word takes no slip", !MacPickerLogic.fuzzyMatches("hxm", in: "home address"))
+check("an unrelated word does not match", !MacPickerLogic.fuzzyMatches("invoice", in: "home address"))
+check("two slips in a long word match", MacPickerLogic.fuzzyMatches("signatrue block", in: "email signature block"))
+check("an empty search matches", MacPickerLogic.fuzzyMatches("", in: "x"))
+check("the quick hotkey digit maps to a row index", MacPickerLogic.rowIndex(forDigit: "1") == 0 && MacPickerLogic.rowIndex(forDigit: "9") == 8)
+check("zero and letters are no row", MacPickerLogic.rowIndex(forDigit: "0") == nil && MacPickerLogic.rowIndex(forDigit: "a") == nil)
+
 // Every string on the selected row clears 4.5:1 (the ink does not change with the appearance, so light and dark are the same numbers).
 for appearance in ["light", "dark"] {
     for (name, ratio) in PickerSelectionInk.strings {

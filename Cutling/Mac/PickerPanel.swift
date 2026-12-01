@@ -37,7 +37,8 @@ final class CutlingPickerPanel: NSPanel {
         hidesOnDeactivate = false
         becomesKeyOnlyIfNeeded = false
         isReleasedWhenClosed = false
-        animationBehavior = .utilityWindow
+        // The picker fades in itself (`CutlingPickerController.show`); the system's window animation would run beside it.
+        animationBehavior = .none
         hasShadow = true
         backgroundColor = .clear
         isOpaque = false
@@ -130,14 +131,43 @@ final class CutlingPickerController {
     }
 
     func toggle() {
-        if let panel, panel.isVisible {
+        if let panel, panel.isVisible, !warming {
             hide()
         } else {
             show()
         }
     }
 
+    private var warming = false
+
+    /// Draws the picker once, invisible, a moment after launch: SwiftUI's first render of the glass and the list stalls the
+    /// main thread for several frames, which is where the first ⌘⇧V showed a grey window and then the panel all at once.
+    func prewarm() {
+        #if DEBUG
+        if CutlingStore.isMacSnapshotMode || PromoTakeDirector.isDirected { return }
+        #endif
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(1))
+            guard panel == nil else { return }
+            let panel = makePanel()
+            self.panel = panel
+            warming = true
+            panel.alphaValue = 0
+            panel.ignoresMouseEvents = true
+            positionNearCursor(panel)
+            panel.orderFrontRegardless()
+            try? await Task.sleep(for: .seconds(0.5))
+            guard warming else { return }
+            warming = false
+            panel.orderOut(nil)
+            panel.ignoresMouseEvents = false
+            model.closed()
+        }
+    }
+
     func show() {
+        warming = false
+        panel?.ignoresMouseEvents = false
         #if DEBUG
         if PromoTakeDirector.isDirected {
             showForPromoTake()
@@ -157,11 +187,23 @@ final class CutlingPickerController {
         // A fill-in kept across macOS's prompt, System Settings or a relaunch comes back for the app it was for.
         if let restored = model.restoreSavedFill() { previousFrontmostBundleID = restored }
         positionNearCursor(panel)
-        NSApp.activate(ignoringOtherApps: true)
+        // The panel is non-activating: it takes the keys without making Cutling the front app, so the window under it
+        // keeps its colour as Spotlight's does. It is drawn once before it is shown, so it never appears empty or outlined.
+        panel.contentView?.layoutSubtreeIfNeeded()
+        panel.contentView?.displayIfNeeded()
+        panel.alphaValue = 0
         panel.makeKeyAndOrderFront(nil)
         panel.invalidateShadow()
+        NSAnimationContext.runAnimationGroup { context in
+            context.duration = Self.fadeIn
+            context.timingFunction = CAMediaTimingFunction(name: .easeOut)
+            panel.animator().alphaValue = 1
+        }
         installClickOutsideMonitor()
     }
+
+    /// Seconds the picker takes to fade in (the mock's open motion is 220 ms of spring; a fade this short never reads as a delay).
+    private static let fadeIn: TimeInterval = 0.12
 
     #if DEBUG
     var isPanelVisible: Bool { panel?.isVisible == true }

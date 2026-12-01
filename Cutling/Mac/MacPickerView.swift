@@ -30,6 +30,12 @@ struct MacPickerView: View {
     /// Fires the first time a cutling lands in Recently Deleted, once the ordered tour has nothing to show.
     private let recentlyDeletedTip = RecentlyDeletedButtonTip()
 
+    /// The History tip shows only while the person is on History: the picker never switches tab by itself, so ⌘⇧V
+    /// always opens on Saved, and nothing pops over the list as it appears.
+    private var shownTip: (any Tip)? {
+        model.tab == .history && tipGroup.currentTip is HistoryTabTip ? tipGroup.currentTip : nil
+    }
+
     private var animation: Animation {
         reduceMotion ? .easeInOut(duration: 0.12) : .spring(response: 0.24, dampingFraction: 0.88)
     }
@@ -82,11 +88,7 @@ struct MacPickerView: View {
             if isList { DispatchQueue.main.async { searchFocused = true } }
         }
         .onChange(of: model.searchText) { _, _ in model.clearArmed = false }
-        .onChange(of: tipGroup.currentTip == nil) { _, _ in model.tourActive = tipGroup.currentTip != nil }
-        // When the tour reaches the History tip, switch to History so the tip describes what is on screen.
-        .onChange(of: tipGroup.currentTip is HistoryTabTip) { _, isHistory in
-            if isHistory { model.choose(.history) }
-        }
+        .onChange(of: shownTip == nil) { _, _ in model.tourActive = shownTip != nil }
     }
 
     // MARK: Top bar
@@ -224,7 +226,7 @@ struct MacPickerView: View {
 
     /// Settings and Recently Deleted share this anchor; the Recently Deleted tip waits until the ordered tour has no tip.
     private var moreTip: (any Tip)? {
-        tipGroup.currentTip == nil ? recentlyDeletedTip : nil
+        shownTip == nil ? recentlyDeletedTip : nil
     }
 
     /// A tip's popover hangs from an empty view behind the menu button: a Menu is not a reliable popover anchor.
@@ -278,7 +280,7 @@ struct MacPickerView: View {
             .background {
                 HStack(spacing: 0) {
                     Color.clear
-                    Color.clear.popoverTip(tipGroup.currentTip is HistoryTabTip ? tipGroup.currentTip : nil, arrowEdge: .top)
+                    Color.clear.popoverTip(shownTip, arrowEdge: .top)
                 }
             }
             .padding(.horizontal, Style.Panel.pad)
@@ -333,8 +335,8 @@ struct MacPickerView: View {
         .buttonStyle(.plain)
         .accessibilityAddTraits(on ? .isSelected : [])
         // Below macOS 26 each segment is a button, so each can carry its own tour tip.
-        if value == .history, tipGroup.currentTip is HistoryTabTip {
-            button.popoverTip(tipGroup.currentTip, arrowEdge: .top)
+        if value == .history, shownTip != nil {
+            button.popoverTip(shownTip, arrowEdge: .top)
         } else {
             button
         }

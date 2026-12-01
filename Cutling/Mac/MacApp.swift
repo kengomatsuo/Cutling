@@ -293,7 +293,7 @@ final class CutlingAppDelegate: NSObject, NSApplicationDelegate {
         }
 
         // Global hotkey + click-outside controller.
-        _ = CutlingPickerController.shared
+        CutlingPickerController.shared.prewarm()
         GlobalHotkey.shared.register()
 
         // Activation policy watcher.

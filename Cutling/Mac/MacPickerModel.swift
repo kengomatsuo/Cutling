@@ -203,7 +203,10 @@ final class MacPickerModel {
     private func filter(_ list: [Cutling]) -> [Cutling] {
         guard !searchText.isEmpty else { return list }
         let q = searchText.lowercased()
-        return list.filter { haystack($0).contains(q) }
+        let exact = list.filter { haystack($0).contains(q) }
+        // A typo is forgiven only when the letters as typed find nothing in this list, so a keystroke that matches costs what it did.
+        guard exact.isEmpty else { return exact }
+        return list.filter { MacPickerLogic.fuzzyMatches(q, in: String(haystack($0).prefix(MacPickerLogic.fuzzyReach))) }
     }
 
     var isSearching: Bool { !searchText.isEmpty }
@@ -304,6 +307,10 @@ final class MacPickerModel {
 
     func selectedID(in entries: [PickerEntry]) -> UUID? {
         MacPickerLogic.effectiveSelection(chosen, in: rowIDs(in: entries))
+    }
+
+    private var rowsInOrder: [PickerRow] {
+        entries.compactMap { if case .row(let row) = $0 { row } else { nil } }
     }
 
     private var selectedRow: PickerRow? {
@@ -667,9 +674,17 @@ final class MacPickerModel {
         default: break
         }
         guard fill == nil else { return false }
+        // ⌘1 to ⌘9 act on the first nine rows, as in Raycast and Maccy; ⌥⌘1 and ⌥⌘2 change scope.
+        if !shift, !flags.contains(.option), let at = MacPickerLogic.rowIndex(forDigit: key) {
+            let rows = rowsInOrder
+            if rows.indices.contains(at) { activate(rows[at].cutling) }
+            return true
+        }
+        if flags.contains(.option), !shift, key == "1" || key == "2" {
+            choose(key == "1" ? .saved : .history)
+            return true
+        }
         switch (key, shift) {
-        case ("1", false): choose(.saved); return true
-        case ("2", false): choose(.history); return true
         case ("y", false): togglePreview(); return true
         case ("p", true):
             if let row = selectedRow, !row.isHistory { togglePin(row.cutling) }

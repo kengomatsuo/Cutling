@@ -78,6 +78,54 @@ enum MacPickerLogic {
             .joined(separator: " ")
     }
 
+    /// The row ⌘1 to ⌘9 paste: the digit's place in the list, nil for anything else.
+    static func rowIndex(forDigit key: String) -> Int? {
+        guard key.count == 1, let n = Int(key), (1...9).contains(n) else { return nil }
+        return n - 1
+    }
+
+    /// Characters of a cutling's name and text a typo is forgiven in: a long text is searched exactly all through, fuzzily at its start.
+    static let fuzzyReach = 400
+
+    /// Search that forgives typos. `haystack` is lower-cased. Every word of the search must be a piece of the text, or sit
+    /// within a slip of a word of it (or of the word's start, for a word still being typed): none for 1 to 3 letters,
+    /// one from 4, two from 8. A slip is a letter added, dropped, changed or swapped with its neighbour.
+    static func fuzzyMatches(_ query: String, in haystack: String) -> Bool {
+        let tokens = query.lowercased().split(whereSeparator: \.isWhitespace).map(Array.init)
+        guard !tokens.isEmpty else { return true }
+        var words: [[Character]]?
+        for token in tokens {
+            if haystack.contains(String(token)) { continue }
+            let allowed = token.count >= 8 ? 2 : token.count >= 4 ? 1 : 0
+            guard allowed > 0 else { return false }
+            if words == nil { words = haystack.split(whereSeparator: { !$0.isLetter && !$0.isNumber }).map(Array.init) }
+            let found = words!.contains { word in
+                (abs(word.count - token.count) <= allowed && slips(token, word, limit: allowed) <= allowed)
+                    || (word.count > token.count && slips(token, Array(word.prefix(token.count)), limit: allowed) <= allowed)
+            }
+            if !found { return false }
+        }
+        return true
+    }
+
+    /// Optimal string alignment distance (adjacent swaps count one), stopping early above `limit`.
+    private static func slips(_ a: [Character], _ b: [Character], limit: Int) -> Int {
+        if a.isEmpty || b.isEmpty { return max(a.count, b.count) }
+        var older = [Int](repeating: 0, count: b.count + 1)
+        var previous = Array(0...b.count)
+        for i in 1...a.count {
+            var row = [i] + [Int](repeating: 0, count: b.count)
+            for j in 1...b.count {
+                row[j] = min(previous[j] + 1, row[j - 1] + 1, previous[j - 1] + (a[i - 1] == b[j - 1] ? 0 : 1))
+                if i > 1, j > 1, a[i - 1] == b[j - 2], a[i - 2] == b[j - 1] { row[j] = min(row[j], older[j - 2] + 1) }
+            }
+            if row.min()! > limit { return limit + 1 }
+            older = previous
+            previous = row
+        }
+        return previous[b.count]
+    }
+
     /// The row an arrow key lands on: one step, stopping at the first and last row.
     static func moved(_ index: Int, by step: Int, count: Int) -> Int {
         max(0, min(count - 1, index + step))
