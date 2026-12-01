@@ -27,6 +27,9 @@ final class CardRevampShotsUITests: XCTestCase {
         }
     }
 
+    /// A wall-clock line in the log, to find a moment in the run's recording.
+    private func mark(_ what: String) { print(String(format: "MARK %.6f %@", Date().timeIntervalSince1970, what)) }
+
     @MainActor func testCardMenuIconAndEditor() throws {
         let app = XCUIApplication()
         app.launchArguments += ["-SNAPSHOT_MODE", "-PROMO_MODE", "-PROMO_LANG", "en", "-hasSeenInteractiveTutorial", "YES",
@@ -65,13 +68,16 @@ final class CardRevampShotsUITests: XCTestCase {
 
         // Edit zooms out of the card; the recording holds the frames.
         card.press(forDuration: 1.2)
+        mark("menu for edit")
         XCTAssertTrue(app.buttons["editButton"].waitForExistence(timeout: 10))
+        mark("edit tap")
         app.buttons["editButton"].tap()
         XCTAssertTrue(app.otherElements["detailView"].waitForExistence(timeout: 5) || app.collectionViews["detailView"].waitForExistence(timeout: 2), "No editor")
         sleep(2)
         shot("editor")
         // Back zooms the editor into the card; then it opens again for the rest.
         let back = app.buttons.matching(NSPredicate(format: "identifier == 'BackButton' OR label == 'Back' OR label == 'Cutlings'")).firstMatch
+        mark("close tap")
         if back.waitForExistence(timeout: 3) { back.tap() } else {
             app.coordinate(withNormalizedOffset: CGVector(dx: 0.01, dy: 0.5)).press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.5)))
         }
@@ -86,7 +92,18 @@ final class CardRevampShotsUITests: XCTestCase {
             iconRow.tap()
             sleep(2)
             shot("editor-choose-icon")
-            app.buttons["iconPickerClose"].tap()
+            // A new symbol, kept with the check on iPad (its close puts the old one back), so the closing zoom must land
+            // on the card with the new icon.
+            let search = app.textFields["iconSearch"]
+            if search.waitForExistence(timeout: 3) {
+                search.tap()
+                search.typeText("heart")
+                sleep(1)
+                app.buttons["heart"].firstMatch.tap()
+                sleep(1)
+            }
+            let done = app.buttons["iconPickerDone"]
+            if done.exists { done.tap() } else { app.buttons["iconPickerClose"].tap() }
             sleep(1)
         }
         let keyword = app.textFields["addKeywordField"]
@@ -97,5 +114,11 @@ final class CardRevampShotsUITests: XCTestCase {
             sleep(1)
             shot("editor-keywords")
         }
+        // Back: the zoom lands on the card as it now is, its new icon (the recording holds the frames).
+        mark("close after icon change")
+        let backAgain = app.buttons.matching(NSPredicate(format: "identifier == 'BackButton' OR label == 'Back' OR label == 'Cutlings'")).firstMatch
+        if backAgain.waitForExistence(timeout: 3) { backAgain.tap() }
+        sleep(2)
+        shot("grid-after-icon-change")
     }
 }

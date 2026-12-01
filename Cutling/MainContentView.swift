@@ -797,7 +797,7 @@ struct MainContentView: View {
                     if let picture = source.picture { Image(uiImage: picture).resizable() } else { Color.clear }
                 }
                     .frame(width: source.frame.width, height: source.frame.height)
-                    .zoomSource(id: source.id, in: zoomNamespace)
+                    .zoomSource(id: source.id, in: zoomNamespace, cornerRadius: 24)
                     .padding(.leading, source.frame.minX - origin.x)
                     .padding(.top, source.frame.minY - origin.y)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -1363,9 +1363,14 @@ extension View {
 
     /// The view a `zoomTransition` with the same id zooms out of (iOS 18).
     @ViewBuilder
-    func zoomSource(id: some Hashable, in namespace: Namespace.ID) -> some View {
+    func zoomSource(id: some Hashable, in namespace: Namespace.ID, cornerRadius: CGFloat? = nil) -> some View {
         if #available(iOS 18, *) {
-            matchedTransitionSource(id: id, in: namespace)
+            if let cornerRadius {
+                // The zoom morphs between the editor and this shape: the card's continuous 24 pt corners, not a square.
+                matchedTransitionSource(id: id, in: namespace) { $0.clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)) }
+            } else {
+                matchedTransitionSource(id: id, in: namespace)
+            }
         } else {
             self
         }

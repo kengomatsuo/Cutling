@@ -46,10 +46,13 @@ final class ShortcutsDragComparisonUITests: XCTestCase {
     /// Apple's Shortcuts library with at least `count` tiles (made with the + until there are), in reading order.
     @MainActor private func shortcutsTiles(_ app: XCUIApplication, count needed: Int = 6) throws -> [XCUIElement] {
         func tileList() -> [XCUIElement] {
+            let keyboard = app.keyboards.firstMatch
+            let keyboardTop = keyboard.exists && !keyboard.frame.isEmpty ? keyboard.frame.minY : app.frame.maxY
             // The tree lists each cell twice, so tiles are told apart by their frames.
             var seen = Set<String>()
             return app.collectionViews.firstMatch.cells.allElementsBoundByIndex
-                .filter { !$0.frame.isEmpty && $0.frame.width > 150 && seen.insert("\($0.frame)").inserted }
+                // Shortcuts' own tiles only: a keyboard's cells (Cutling's cards) sit below its top edge.
+                .filter { !$0.frame.isEmpty && $0.frame.width > 150 && $0.frame.maxY <= keyboardTop && seen.insert("\($0.frame)").inserted }
                 .sorted { ($0.frame.minY.rounded(), $0.frame.minX) < ($1.frame.minY.rounded(), $1.frame.minX) }
         }
         app.launch()

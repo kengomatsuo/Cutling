@@ -206,15 +206,21 @@ struct SpaceTrackpad: ViewModifier {
     @State private var isPressed = false
     @State private var isActive = false
     @State private var hold: Task<Void, Never>?
-    /// The finger's offset from where it landed, and the part of it already turned into cursor steps.
+    /// The finger's offset from where it landed, where it was when the trackpad started, and the steps sent since.
     @State private var offset = CGSize.zero
-    @State private var used = CGSize.zero
+    @State private var origin = CGSize.zero
+    @State private var sent = (across: 0, lines: 0)
 
     /// Apple's keyboard (iOS 27.2, filmed): the space key darkens on touch and the keys go blank about half a second later.
     private static let holdTime: Duration = .milliseconds(500)
     private static let cancelThreshold: CGFloat = 40
-    private static let stepAcross: CGFloat = 9
-    private static let stepDown: CGFloat = 24
+    /// A character of the field's text across (17 pt body text) and a line of it down. Apple's floating cursor follows
+    /// the finger and the caret lands on the nearest character; an extension can only move the caret by characters
+    /// (`UITextDocumentProxy` has no floating cursor, iOS 27.2 SDK), so each step lands once the finger is past half of
+    /// one, with a dead band so a still finger does not jitter between two.
+    static let stepAcross: CGFloat = 9
+    static let stepDown: CGFloat = 22
+    private static let deadBand: CGFloat = 0.15
     private static let press = UIImpactFeedbackGenerator(style: .light)
     private static let start = UIImpactFeedbackGenerator(style: .medium)
 
@@ -230,7 +236,8 @@ struct SpaceTrackpad: ViewModifier {
             try? await Task.sleep(for: Self.holdTime)
             guard !Task.isCancelled, isPressed, !isActive else { return }
             isActive = true
-            used = offset
+            origin = offset
+            sent = (0, 0)
             Self.start.impactOccurred()
             onTrackpad(true)
         }
@@ -242,12 +249,16 @@ struct SpaceTrackpad: ViewModifier {
             if max(abs(to.width), abs(to.height)) >= Self.cancelThreshold { isPressed = false; hold?.cancel() }
             return
         }
-        let across = Int((to.width - used.width) / Self.stepAcross)
-        let lines = Int((to.height - used.height) / Self.stepDown)
-        guard across != 0 || lines != 0 else { return }
-        used.width += CGFloat(across) * Self.stepAcross
-        used.height += CGFloat(lines) * Self.stepDown
-        onMove(across, lines)
+        let across = Self.nearest((to.width - origin.width) / Self.stepAcross, from: sent.across)
+        let lines = Self.nearest((to.height - origin.height) / Self.stepDown, from: sent.lines)
+        guard across != sent.across || lines != sent.lines else { return }
+        onMove(across - sent.across, lines - sent.lines)
+        sent = (across, lines)
+    }
+
+    /// The whole step nearest `position`, kept at `current` until the finger is past the half-way point by the dead band.
+    static func nearest(_ position: CGFloat, from current: Int) -> Int {
+        abs(position - CGFloat(current)) > 0.5 + deadBand ? Int(position.rounded()) : current
     }
 
     private func end(typesSpace: Bool) {
@@ -1000,7 +1011,10 @@ class KeyboardViewController: UIInputViewController {
     /// The space bar's trackpad: moves the cursor `characters` across and `lines` up (negative) or down.
     fileprivate func moveCursor(characters: Int, lines: Int) {
         let proxy = textDocumentProxy
-        let offset = Self.cursorOffset(characters: characters, lines: lines,
+        // The field's width is not told to a keyboard; it is about the keyboard's, less the field's margins, and a line of
+        // its 17 pt text holds about one character per trackpad step.
+        let wrap = max(10, Int((view.bounds.width - 40) / SpaceTrackpad.stepAcross))
+        let offset = Self.cursorOffset(characters: characters, lines: lines, wrap: wrap,
                                        before: proxy.documentContextBeforeInput ?? "", after: proxy.documentContextAfterInput ?? "")
         guard offset != 0 else { return }
         proxy.adjustTextPosition(byCharacterOffset: offset)
@@ -1009,22 +1023,27 @@ class KeyboardViewController: UIInputViewController {
 
     /// The `adjustTextPosition(byCharacterOffset:)` offset (UTF-16, as `cursorLength`) that moves the cursor
     /// `characters` across and `lines` up or down in the text the proxy shows around it, keeping the cursor's column
-    /// from line to line; a line runs between line breaks, and the cursor stops at either end of that text.
-    static func cursorOffset(characters: Int, lines: Int, before: String, after: String) -> Int {
+    /// from line to line. A line is a run of `wrap` characters, as a paragraph wraps in the field, or the paragraph's
+    /// last, shorter run; the cursor stops at either end of that text.
+    static func cursorOffset(characters: Int, lines: Int, wrap: Int = .max, before: String, after: String) -> Int {
         let head = Array(before), text = head + Array(after)
         let start = head.count
         var index = start
         func lineStart(_ i: Int) -> Int { var j = i; while j > 0, !text[j - 1].isNewline { j -= 1 }; return j }
         func lineEnd(_ i: Int) -> Int { var j = i; while j < text.count, !text[j].isNewline { j += 1 }; return j }
         if lines != 0 {
-            let column = index - lineStart(index)
+            let column = (index - lineStart(index)) % wrap
             for _ in 0..<abs(lines) {
+                let first = lineStart(index), end = lineEnd(index)
                 if lines < 0 {
-                    let first = lineStart(index)
+                    if index - first >= wrap { index -= wrap; continue }
                     guard first > 0 else { index = 0; break }
-                    index = min(lineStart(first - 1) + column, first - 1)
+                    // Into the previous paragraph's last wrapped run.
+                    let previous = lineStart(first - 1), runs = (first - 1 - previous) / wrap
+                    index = min(previous + runs * wrap + column, first - 1)
                 } else {
-                    let end = lineEnd(index)
+                    let row = (index - first) / wrap
+                    if row < (end - first) / wrap { index = min(index + wrap, end); continue }
                     guard end < text.count else { index = text.count; break }
                     index = min(end + 1 + column, lineEnd(end + 1))
                 }
