@@ -214,6 +214,12 @@ private struct SystemSearchField: UIViewRepresentable {
         bar.delegate = context.coordinator
         bar.searchTextField.accessibilityIdentifier = "iconSearch"
         bar.backgroundImage = UIImage()
+        // Shortcuts' field is filled grey with no outline (237 on its white card): the system's tertiary fill.
+        bar.searchTextField.borderStyle = .none
+        bar.searchTextField.backgroundColor = .tertiarySystemFill
+        bar.searchTextField.layer.cornerRadius = 20
+        bar.searchTextField.layer.cornerCurve = .continuous
+        bar.searchTextField.clipsToBounds = true
         bar.setContentHuggingPriority(.defaultLow, for: .horizontal)
         return bar
     }
@@ -231,5 +237,16 @@ private struct SystemSearchField: UIViewRepresentable {
         /// The keyboard's Search key closes the keyboard and keeps the results, as in Shortcuts.
         func searchBarSearchButtonClicked(_ bar: UISearchBar) { bar.resignFirstResponder() }
     }
+}
+#endif
+
+#if os(iOS)
+/// Choose Icon as people see it: a sheet over the grid, for comparing with Shortcuts' screens.
+#Preview("Choose Icon sheet") {
+    Color(uiColor: .systemGroupedBackground)
+        .ignoresSafeArea()
+        .sheet(isPresented: .constant(true)) {
+            IconPickerView(selectedIcon: .constant("banknote.fill"), color: .constant(Cutling.color(fromHex: "38c554") ?? .green))
+        }
 }
 #endif

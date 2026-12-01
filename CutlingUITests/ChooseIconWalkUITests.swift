@@ -56,17 +56,27 @@ final class ChooseIconWalkUITests: XCTestCase {
         return items.filter { $0.0 == "B" }.map { "\($0.1.label)@\(Int($0.1.frame.minY))" }.joined(separator: "|")
     }
 
-    /// Down the sheet a page at a time until nothing moves, then the search.
+    /// The page's buttons and where they sit, without printing: two alike mean the page has stopped moving.
+    private func listQuiet(_ app: XCUIApplication) -> String {
+        guard let root = try? app.snapshot() else { return "" }
+        var parts: [String] = []
+        func visit(_ n: XCUIElementSnapshot) { if n.elementType == .button { parts.append("\(n.label)@\(Int(n.frame.minY))") }; n.children.forEach(visit) }
+        visit(root)
+        return parts.joined(separator: "|")
+    }
+
+    /// Down the sheet a page at a time until nothing moves, then the search. Each page is read only once it has come to
+    /// rest (two reads alike), and screenshotted at that moment, so titles, buttons and picture describe the same screen.
     private func walk(_ app: XCUIApplication, _ who: String, searchField: XCUIElement) {
-        shot("\(who)_sheet")
         var last = ""
         for page in 0..<60 {
-            let now = listPage(app, who, page: page)
+            var now = listQuiet(app)
+            for _ in 0..<6 { usleep(300_000); let again = listQuiet(app); if again == now { break }; now = again }
             if now == last { break }
             last = now
+            shot("\(who)_page")
+            listPage(app, who, page: page)
             app.swipeUp(velocity: .slow)
-            sleep(1)
-            if page < 40 { shot("\(who)_page") }
         }
         // Back to the top, then the search as a person uses it.
         for _ in 0..<60 where !searchField.isHittable { app.swipeDown(velocity: .fast) }
