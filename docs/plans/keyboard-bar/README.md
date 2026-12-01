@@ -66,8 +66,8 @@ cut-off row shows 26 of its 64 points, which is the icon and the name.
   iPad. At 320 pt with Cutling's own globe drawn (iPhone SE with Display Zoom) the small keys go to 44 pt and
   return to 76, so the space bar keeps 76.
 - A toast covers part of the first row while it shows. The hand-off and the Full Access line push the grid down by
-  62 pt when they arrive. A typed cutling clears the row but keeps its place, and the grid goes back up when the
-  keyboard next closes, so no key ever moves under the thumb.
+  62 pt when they arrive. A typed cutling clears the row and the grid goes back up in the same spring, since an empty
+  place left open read as a gap in the keyboard.
 - Two new strings in the keyboard's 76 languages (Open Cutling, the Add key's VoiceOver name), and the setup
   guide's line "tap the 'Add from Clipboard' button" is rewritten in all 76.
 - The store's frame 1 on iPhone and iPad shows the bar, so it is captured again.
