@@ -52,7 +52,7 @@ final class CardRevampShotsUITests: XCTestCase {
         XCTAssertTrue(app.otherElements["iconPreview"].waitForExistence(timeout: 5) || app.images["iconPreview"].waitForExistence(timeout: 2), "No Choose Icon sheet")
         sleep(1)
         shot("choose-icon")
-        let search = app.textFields["iconSearch"]
+        let search = app.searchFields["iconSearch"]
         if search.waitForExistence(timeout: 3) {
             search.tap()
             search.typeText("star\n")  // Search closes the keyboard, so the sheet stops moving before the tap
@@ -95,7 +95,7 @@ final class CardRevampShotsUITests: XCTestCase {
             sleep(2)
             shot("editor-choose-icon")
             // A new symbol, so the closing zoom must land on the card with the new icon.
-            let search = app.textFields["iconSearch"]
+            let search = app.searchFields["iconSearch"]
             if search.waitForExistence(timeout: 3) {
                 search.tap()
                 search.typeText("heart\n")  // Search closes the keyboard, so the sheet stops moving before the tap

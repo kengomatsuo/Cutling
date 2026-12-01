@@ -109,8 +109,9 @@ struct IconPickerView: View {
             .fill(Self.fill(tint))
             .frame(width: 90, height: 90)
             .overlay(Image(systemName: selectedIcon).symbolVariant(.fill).font(.system(size: 44, weight: .medium)).foregroundStyle(.white))
-            // A tight glow of the icon's colour, as Shortcuts lights its icon (about 7 pt round it before it fades).
-            .shadow(color: tint.opacity(0.45), radius: 14, y: 4)
+            // A wide soft glow of the icon's colour, as Shortcuts lights its icon.
+            // Shortcuts' fades from 19 levels under the sheet to nothing over about 70 pt (measured on iPad).
+            .shadow(color: tint.opacity(0.32), radius: 32, y: 4)
             // 53 pt under the sheet's top when no top bar holds the close button (measured on the Duo), 8 pt under the bar.
             .padding(.top, max(8, 53 - topInset))
             .accessibilityElement(children: .ignore)
@@ -143,24 +144,15 @@ struct IconPickerView: View {
 
     private var symbolCard: some View {
         VStack(alignment: .leading, spacing: 14) {
-            HStack(spacing: 8) {
-                Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
-                TextField("Search Symbols", text: $searchText)
-                    .accessibilityIdentifier("iconSearch")
-                    #if os(iOS)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    .submitLabel(.search)
-                    #endif
-                if !searchText.isEmpty {
-                    Button { searchText = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary) }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(Text("Clear text"))
-                }
-            }
-            .padding(.horizontal, 14)
-            .frame(height: 44)
-            .background(.fill.tertiary, in: Capsule())
+            #if os(iOS)
+            // iOS's own search field, as Shortcuts uses: its magnifier, placeholder, dictation mic and clear button.
+            SystemSearchField(text: $searchText, placeholder: String(localized: "Search Symbols"))
+                .frame(height: 44)
+            #else
+            TextField("Search Symbols", text: $searchText)
+                .textFieldStyle(.roundedBorder)
+                .accessibilityIdentifier("iconSearch")
+            #endif
 
             if searchText.isEmpty {
                 ForEach(SFSymbolCatalog.Category.allCases) { category in
@@ -202,3 +194,38 @@ struct IconPickerView: View {
         }
     }
 }
+
+#if os(iOS)
+/// UIKit's search field in SwiftUI: the control Shortcuts' Search Symbols is, with the system's look and behaviour.
+private struct SystemSearchField: UIViewRepresentable {
+    @Binding var text: String
+    let placeholder: String
+
+    func makeUIView(context: Context) -> UISearchTextField {
+        let field = UISearchTextField()
+        field.placeholder = placeholder
+        field.autocapitalizationType = .none
+        field.autocorrectionType = .no
+        field.returnKeyType = .search
+        field.accessibilityIdentifier = "iconSearch"
+        field.delegate = context.coordinator
+        field.addTarget(context.coordinator, action: #selector(Coordinator.changed(_:)), for: .editingChanged)
+        field.setContentHuggingPriority(.defaultLow, for: .horizontal)
+        return field
+    }
+
+    func updateUIView(_ field: UISearchTextField, context: Context) {
+        if field.text != text { field.text = text }
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator(text: $text) }
+
+    final class Coordinator: NSObject, UITextFieldDelegate {
+        let text: Binding<String>
+        init(text: Binding<String>) { self.text = text }
+        @objc func changed(_ field: UITextField) { text.wrappedValue = field.text ?? "" }
+        /// The keyboard's Search key closes the keyboard and keeps the results, as in Shortcuts.
+        func textFieldShouldReturn(_ field: UITextField) -> Bool { field.resignFirstResponder(); return true }
+    }
+}
+#endif
