@@ -73,15 +73,12 @@ final class KeyboardState: ObservableObject {
     @Published var sharedValues: [FillInSharedValues.Entry] = []
     /// The cutling whose text was just typed, for the Inserted mark on its key.
     @Published var applied: UUID?
-    /// The free limit stopped a clip: the suggestion bar shows the hand-off to the app's unlock sheet until the
+    /// The free limit stopped a clip: the top row shows the hand-off to the app's unlock sheet until the
     /// keyboard hides or a cutling is typed.
     @Published var handOff = false
     /// An image cutling was tapped with Full Access off: the top row shows "Enable Full Access for Clipboard" until the
     /// keyboard hides, a cutling is typed or Full Access is turned on. Held in memory only.
     @Published var needsFullAccess = false
-    /// The top row was shown since the keyboard last appeared. Its place stays, empty, after its content leaves, so the
-    /// grid never moves up under the thumb; the place closes when the keyboard hides.
-    @Published var topRowHeld = false
 }
 
 // MARK: - Keyboard Sound
@@ -521,7 +518,6 @@ class KeyboardViewController: UIInputViewController {
         // The clip stays in Pending/ (the bar's link may have just opened the app); only the bar goes.
         keyboardState.handOff = false
         keyboardState.needsFullAccess = false
-        keyboardState.topRowHeld = false
     }
 
     /// Debug: whether the host app handed the keyboard a conversation context (iOS 18.4, for Smart Reply), as booleans and counts only.
@@ -1130,9 +1126,9 @@ enum KeyStyle {
         return isLandscape ? 2 : 7
     }
     
-    /// The whole keyboard's height, as KeyboardView stacks it: top pad, suggestion bar, grid, bottom row,
-    /// the row spacing between them and the padding under the bottom row. Known before SwiftUI lays anything out,
-    /// so the input view has its height from its first frame on a cold launch.
+    /// The whole keyboard's height, as KeyboardView stacks it: top pad, the top row's place (the grid's own while the
+    /// row has nothing to say), grid, bottom row, the row spacing between them and the padding under the bottom row.
+    /// Known before SwiftUI lays anything out, so the input view has its height from its first frame on a cold launch.
     static func keyboardHeight(for sizeClass: UserInterfaceSizeClass?, isLandscape: Bool) -> CGFloat {
         let key = keyHeight(for: sizeClass, isLandscape: isLandscape)
         let spacing = keySpacing(for: sizeClass)
@@ -1458,12 +1454,10 @@ struct KeyboardView: View {
 
     private var fillActive: Bool { state.fill?.field != nil }
 
-    /// What the top row has to say: a fill-in, the free-limit hand-off, or the Full Access line. At rest it says
-    /// nothing and the grid takes its place.
-    private var topRowHasContent: Bool { fillActive || state.handOff || state.needsFullAccess }
-
-    /// The top row's place is open while it has content, and stays open, empty, until the keyboard hides.
-    private var topRowShown: Bool { topRowHasContent || state.topRowHeld }
+    /// The top row is there only while it has something to say: a fill-in, the free-limit hand-off, or the Full Access
+    /// line. With nothing to say it has no place and the grid stands in it, at rest and again as soon as the row's
+    /// content leaves: a place kept open and empty until the keyboard hid cost a row of keys and cut the next one.
+    private var topRowShown: Bool { fillActive || state.handOff || state.needsFullAccess }
 
     /// The grid's height: today's, or with the top row's place (its top pad, its slot and the gap under it) when the
     /// row is not shown, so the keyboard's height never changes.
@@ -1519,9 +1513,6 @@ struct KeyboardView: View {
         }
         .animation(reduceMotion ? .easeInOut(duration: 0.2) : Self.topRowSpring, value: topRowShown)
         .overlay(alignment: .top) { toasts }
-        .onChange(of: topRowHasContent, initial: true) { _, has in
-            if has { state.topRowHeld = true }
-        }
         .accessibilityIdentifier("CutlingKeyboardView")
         .padding(.bottom, KeyStyle.bottomPadding(for: horizontalSizeClass, isLandscape: isLandscape))
         .tint(Color(hex: 0x00be86))
@@ -1530,7 +1521,7 @@ struct KeyboardView: View {
 
     // MARK: - Top Row
 
-    /// The hand-off, or the Full Access line with today's open-app arrow; empty once its content has gone.
+    /// The hand-off, or the Full Access line with today's open-app arrow; empty while the row leaves.
     private var topRow: some View {
         HStack(spacing: keySpacing) {
             if state.handOff {
@@ -1563,7 +1554,7 @@ struct KeyboardView: View {
                 .buttonStyle(.plain)
                 .transition(.opacity)
             } else {
-                // A typed cutling cleared the row; its place stays until the keyboard hides.
+                // A typed cutling cleared the row: it is fading out as the grid takes its place back.
                 Color.clear.frame(maxWidth: .infinity)
             }
         }
@@ -2001,6 +1992,14 @@ struct KeyboardView: View {
         flashAdded()
     }
 
+    /// Debug: which way Add from Clipboard went (a UI test of the free limit saw no hand-off in some runs), as words and counts only.
+    private func logClipboardBranch(_ branch: String) {
+        #if DEBUG
+        Logger(subsystem: "com.matsuokengo.Cutling.fillin", category: "clipboard")
+            .notice("add from clipboard: \(branch), cutlings \(self.store.cutlings.count), needsUnlock \(self.store.needsUnlock), unlocked \(Unlock.isUnlocked)")
+        #endif
+    }
+
     private func addTextFromClipboard(_ rawText: String) {
         // Truncate to character limit
         let text = rawText.count > store.textLimit(excluding: nil)
@@ -2008,6 +2007,7 @@ struct KeyboardView: View {
             : rawText
 
         if let existing = store.findDuplicateText(value: text) {
+            logClipboardBranch("existed")
             showExisted(existing.id)
             return
         }
@@ -2032,10 +2032,12 @@ struct KeyboardView: View {
 
         // Check text limit
         guard store.canAdd(.text).allowed else {
+            logClipboardBranch("limit")
             showLimitReached(for: .text, waiting: cutling, imageData: nil)
             return
         }
 
+        logClipboardBranch("added")
         store.add(cutling)
         // Named by the clock: Apple's model may give it a real name the next time the app is open (CutlingSense.swift).
         CutlingWords.change(in: store.listsDirectory) { $0[cutling.id, default: CutlingWordEntry()].autoNamed = true }

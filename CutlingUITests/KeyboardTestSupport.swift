@@ -189,9 +189,17 @@ extension XCTestCase {
     @MainActor
     func cutlingKeys(in app: XCUIApplication, tree given: XCUIElementSnapshot? = nil) -> [(label: String, frame: CGRect)]? {
         guard let tree = given ?? (try? app.snapshot()) else { return nil }
-        // Every marked root in the tree, each with the host frame that places it: a keyboard iOS has slid below the screen (or shows
-        // twice during a switch) leaves a root whose host is off screen, and keys placed from it land off the screen.
-        var candidates: [(keys: [(label: String, frame: CGRect)], hostOnScreen: Bool)] = []
+        return cutlingKeys(from: tree)
+    }
+
+    /// The keys of `cutlingKeys(in:)`, read from a snapshot alone. A keyboard counts as up only while its host lies whole on the
+    /// screen: iOS slides the keyboard down (it keeps its elements in the tree, with the host at the screen's bottom edge or
+    /// below) when hardware key events arrive, and brings it back a moment later. Keys placed from that host land off the
+    /// screen: Safari's Reply key came out at y=1118 on a 956 pt screen (host chain 0,856,440x389 > 0,973,440x272 where the
+    /// resting one is 0,592,440x364 > 0,609,440x272), and the tap went nowhere.
+    @MainActor
+    func cutlingKeys(from tree: XCUIElementSnapshot) -> [(label: String, frame: CGRect)]? {
+        var candidates: [(keys: [(label: String, frame: CGRect)], hostSettled: Bool)] = []
         func find(_ node: XCUIElementSnapshot, _ ancestors: [XCUIElementSnapshot]) {
             if node.identifier == "CutlingKeyboardView" {
                 // Up from the marked element: the keyboard's root reads 0,0, and the first element above it
@@ -214,13 +222,13 @@ extension XCTestCase {
                 }
                 // The host's own frame is on screen; only what sits under it is in keyboard coordinates.
                 scope.children.forEach(collect)
-                candidates.append((keys, host.map { $0.frame.minY < tree.frame.height } ?? true))
+                candidates.append((keys, host.map { $0.frame.minY >= 0 && $0.frame.maxY <= tree.frame.height + 1 } ?? true))
                 return
             }
             for child in node.children { find(child, ancestors + [node]) }
         }
         find(tree, [])
-        return (candidates.first { $0.hostOnScreen } ?? candidates.first)?.keys
+        return candidates.first { $0.hostSettled }?.keys
     }
 
     /// A cutling's key on screen, by the cutling's name. Its label is the name, then the text after a comma (「、」 in Japanese);

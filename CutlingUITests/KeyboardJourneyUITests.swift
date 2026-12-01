@@ -45,7 +45,19 @@ final class Screen {
         var chains: [String] = []
         func find(_ node: XCUIElementSnapshot, _ ancestors: [XCUIElementSnapshot]) {
             if node.identifier == "CutlingKeyboardView" {
-                chains.append((ancestors + [node]).suffix(7).map { "\($0.elementType.rawValue)@\(Int($0.frame.minX)),\(Int($0.frame.minY)),\(Int($0.frame.width))x\(Int($0.frame.height))" }.joined(separator: " > "))
+                // The whole chain from the app's window, a run of equal frames written once with its count.
+                var parts: [String] = []
+                var count = 0
+                var previous = ""
+                for n in ancestors {
+                    let part = "\(n.elementType.rawValue)\(n.identifier.isEmpty ? "" : ":" + n.identifier)@\(Int(n.frame.minX)),\(Int(n.frame.minY)),\(Int(n.frame.width))x\(Int(n.frame.height))"
+                    if part == previous { count += 1; continue }
+                    if count > 1 { parts[parts.count - 1] += "x\(count)" }
+                    parts.append(part); previous = part; count = 1
+                }
+                if count > 1 { parts[parts.count - 1] += "x\(count)" }
+                let chain = parts.joined(separator: " > ")
+                if !chains.contains(chain) { chains.append(chain) }
                 return
             }
             for child in node.children { find(child, ancestors + [node]) }
@@ -99,6 +111,12 @@ final class Screen {
     /// (On a phone the system keyboard's keys can stay in the tree behind Cutling's after the switch; with the system keyboard up
     /// Cutling's root is not in the tree.)
     var cutlingUp: Bool { keys != nil }
+    /// A keyboard on the screen whose elements are missing from the tree: the shortcut bar and the empty input-view containers are all of it
+    /// (70 nodes on the iPad, the same with Apple's keyboard up). The keyboard process runs and has laid out its keys; iOS does not hand them on.
+    var keyboardWithoutElements: Bool {
+        keys == nil && systemKeys == 0
+            && nodes.contains { ($0.identifier == "inputView" || $0.identifier == "SystemInputAssistantView") && $0.frame.height > 0 && $0.frame.minY < size.height }
+    }
     var keyLabels: [String] { keys?.map(\.label) ?? [] }
 
     func has(id: String) -> Bool { nodes.contains { $0.identifier == id } }
@@ -276,6 +294,9 @@ final class KeyboardJourneyUITests: XCTestCase {
     private func frameOfKey(_ name: String, prefix: Bool = false, host: XCUIApplication? = nil) -> CGRect? {
         func isGrid(_ label: String) -> Bool { Self.names.contains { Self.matches(label, $0) } }
         func key(_ s: Screen) -> (label: String, frame: CGRect)? { s.keys?.first { Self.matches($0.label, name, prefix: prefix) } }
+        // A keyboard iOS has slid down reads as not up (its host lies below the screen) and comes back within a few seconds: it is waited
+        // for, and the field is tapped for it when it does not.
+        if read(host).keys == nil, wait(host, timeout: 10, { $0.keys != nil }) == nil { _ = keyboardUp(host) }
         var screen = read(host)
         if let k = key(screen), screen.shows(k.frame, grid: isGrid(k.label)) { return k.frame }
         screen = read(host)  // a bar that is changing shows its new keys one read later
@@ -376,11 +397,46 @@ final class KeyboardJourneyUITests: XCTestCase {
     /// is tapped again.
     private func keyboardUp(_ host: XCUIApplication? = nil) -> Screen {
         var screen = read(host)
+        var emptyLooks = 0
         for _ in 0..<6 where screen.keys == nil && screen.systemKeys == 0 {
+            // The keyboard on screen with no elements in the tree for three looks in a row (12 s; a cold keyboard takes about 3 s to
+            // show its elements) is iOS not exposing it, on the iPad in about one run in four: the app is started again, which gives
+            // the keyboard a new connection. A person with VoiceOver would meet the same empty keyboard.
+            emptyLooks = screen.keyboardWithoutElements ? emptyLooks + 1 : 0
+            if host == nil, emptyLooks >= 3, emptyTreeRecoveries < 2 {
+                emptyLooks = 0
+                screen = recoverKeyboardWithoutElements()
+                continue
+            }
             // At the field's right end: a tap there leaves the caret after the typed text, where a tap in the middle puts it inside.
             if let f = screen.nodes.first(where: { $0.identifier == "keyboardTestField" })?.frame { tap(at: CGRect(x: f.maxX - 12, y: f.midY, width: 0, height: 0), host: host) }
             screen = wait(host, timeout: 6) { $0.keys != nil || $0.systemKeys > 0 } ?? read(host)
         }
+        return screen
+    }
+
+    /// How many times this run started Cutling again because its keyboard showed without elements in the tree.
+    private var emptyTreeRecoveries = 0
+
+    /// The app is terminated and launched again with the journey's seed, and its Try It field focused. Says so in the log, with the
+    /// screen, so a run that needed it is told from one that did not.
+    private func recoverKeyboardWithoutElements() -> Screen {
+        emptyTreeRecoveries += 1
+        print("JOURNEY keyboard without elements in the tree at \(String(format: "%.0f", Date().timeIntervalSince(started))) s (iOS does not expose it): starting Cutling again, recovery \(emptyTreeRecoveries)")
+        shot("empty-keyboard-tree-\(emptyTreeRecoveries)")
+        // Is it Cutling's keyboard or every keyboard: a tap on the globe (bottom left of the keyboard, where the screenshots show it) goes
+        // to the keyboard used last, Apple's, and its keys show in the tree or do not.
+        if let screen = try? app.snapshot().frame.size {
+            screenPoint(50, screen.height - 55, in: app).tap()
+            let apple = wait(timeout: 8) { $0.systemKeys > 0 || $0.keys != nil }
+            print("JOURNEY after the globe: Apple's keys in the tree \(apple?.systemKeys ?? 0), Cutling's keys \(apple?.keys != nil), still without elements \(read().keyboardWithoutElements)")
+            shot("empty-keyboard-tree-globe-\(emptyTreeRecoveries)")
+        }
+        app.terminate()
+        app.launch()
+        openField()
+        let screen = wait(timeout: 10) { $0.keys != nil || $0.systemKeys > 0 } ?? read()
+        print("JOURNEY after starting again: keys \(screen.keys != nil) system keys \(screen.systemKeys) without elements \(screen.keyboardWithoutElements)")
         return screen
     }
 
@@ -736,7 +792,7 @@ final class KeyboardJourneyUITests: XCTestCase {
             XCTAssertTrue(box.nodes.contains { $0.label == "Long insert box" }, "No text box on \(page)")
             if let f = box.nodes.first(where: { $0.label == "Long insert box" })?.frame {
                 print("SAFARI box frame \(f) size \(box.size)")
-                tap(at: f, host: safari)
+                focusBox(f, in: safari)
             }
             var screen = until("a keyboard in Safari", host: safari, timeout: 20) { $0.keys != nil || $0.systemKeys > 0 }
             if screen.systemKeys == 0 { toSystem(host: safari) }
@@ -887,13 +943,22 @@ final class KeyboardJourneyUITests: XCTestCase {
                 boxPlace = frame
                 page = read(safari)
             }
-            if let f = boxPlace { tap(at: f, host: safari) }
+            if let f = boxPlace { focusBox(f, in: safari) }
             until("a keyboard in Safari without Full Access", host: safari, timeout: 20) { $0.keys != nil || $0.systemKeys > 0 }
             toCutling(host: safari)
             openCutlingFromKeyboard(in: safari)
             shot("30-opened-no-full-access")
         }
         print("JOURNEY total \(String(format: "%.0f", Date().timeIntervalSince(started))) s")
+    }
+
+    /// A tap on Safari's box that gives it focus: a tap on the box is sometimes lost (the page shows its box and no keyboard comes, seen
+    /// in the last step), so it is tapped again when no keyboard shows within 8 s, up to three times.
+    private func focusBox(_ frame: CGRect, in safari: XCUIApplication) {
+        for _ in 0..<3 {
+            tap(at: frame, host: safari)
+            if wait(safari, timeout: 8, { $0.keys != nil || $0.systemKeys > 0 }) != nil { return }
+        }
     }
 
     /// The Add key's menu, then Open Cutling: Cutling comes to the front (an iOS confirmation, when it asks, is answered with Open).
