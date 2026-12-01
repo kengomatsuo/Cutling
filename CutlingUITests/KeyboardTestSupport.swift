@@ -247,13 +247,14 @@ extension XCTestCase {
     /// The first element of `query` in the lower half of the screen.
     /// Apple's globe carries no identifier and its label is in the app's language ("Siguiente teclado", "Nächste Tastatur"), so
     /// in a language the label list lacks it is found by place: the leftmost button or key of the lowest row in the screen's
-    /// bottom half (under the keys on a Face ID iPhone, first in the bottom row on an iPad). Read from one snapshot.
+    /// lowest quarter (under the keys on a Face ID iPhone, first in the bottom row on an iPad). Read from one snapshot.
     @MainActor
     func globeByPlace(in app: XCUIApplication) -> XCUIElement? {
         guard let tree = try? app.snapshot() else { return nil }
         var found: [(type: XCUIElement.ElementType, frame: CGRect, label: String)] = []
         func walk(_ node: XCUIElementSnapshot) {
-            if node.elementType == .button || node.elementType == .key, node.frame.midY > tree.frame.height / 2, node.frame.width > 0,
+            // The lowest quarter of the screen only: with the keyboard's tree empty the bottom half held the page's Continue.
+            if node.elementType == .button || node.elementType == .key, node.frame.midY > tree.frame.height * 0.75, node.frame.width > 0,
                node.identifier != "CutlingKeyboardView", node.identifier != "dictation" {
                 found.append((node.elementType, node.frame, node.label))
             }
