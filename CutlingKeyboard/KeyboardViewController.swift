@@ -1060,9 +1060,7 @@ class KeyboardViewController: UIInputViewController {
         if let contentType, spacelessContent.contains(contentType) { return value }
         guard let last = before.last, let first = value.first else { return value }
         if last == " " && first == " " { return String(value.dropFirst()) }
-        let opensSpan = "([{\"'“‘/@#$-\n\t".contains(last)
-        let closesSpan = first.isWhitespace || ".,;:!?)]}…".contains(first)
-        if !last.isWhitespace && !opensSpan && !closesSpan { return " " + value }
+        if FillInText.spaceBetween(last, first) { return " " + value }
         return value
     }
 

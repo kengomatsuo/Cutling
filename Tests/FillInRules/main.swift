@@ -65,5 +65,36 @@ let choice = session("Size {Size: S | M | L}")
 check("a choice shows its options, the first chosen", FillInValues.choices(for: choice, room: 6).map { "\($0.text)\($0.chosen ? "*" : "")" },
       ["S*", "M", "L"])
 
+// Smart spacing follows the script on each side of the insertion point.
+func spaced(_ before: Character, _ first: Character) -> Bool { FillInText.spaceBetween(before, first) }
+check("english words are spaced", spaced("o", "H"), true)
+check("a space already there stays alone", spaced(" ", "H"), false)
+check("no space after a Japanese full stop", spaced("。", "お"), false)
+check("no space after Japanese text", spaced("す", "お"), false)
+check("no space after kanji", spaced("名", "A"), false)
+check("no space before Japanese text", spaced("k", "あ"), false)
+check("no space after a Chinese full stop", spaced("。", "你"), false)
+check("no space after Chinese text", spaced("好", "你"), false)
+check("no space after full-width marks", spaced("！", "你"), false)
+check("no space after a corner bracket", spaced("」", "は"), false)
+check("korean keeps its spaces", spaced("요", "안"), true)
+check("thai keeps its spaces", spaced("ค", "ส"), true)
+check("english then a comma stays tight", spaced("o", ","), false)
+
+// The fill-in bar trims scripts without spaces by their words.
+func shownSentences(_ text: String) -> [String] {
+    let s = session(text)
+    return FillInSentence.trims(s).map { words($0.before) + "[" + s.field!.label + "]" + words($0.after) }
+}
+for (name, text, whole) in [("Japanese", "{名前}さん、ご注文は今日発送されます。", "[名前]さん、ご注文は今日発送されます。"),
+                            ("Chinese", "{姓名}，您的订单今天发货。", "[姓名]，您的订单今天发货。"),
+                            ("Korean", "{이름}님, 주문이 오늘 발송됩니다.", "[이름]님, 주문이 오늘 발송됩니다."),
+                            ("Thai", "{ชื่อ} คำสั่งซื้อของคุณจะจัดส่งวันนี้", "[ชื่อ] คำสั่งซื้อของคุณจะจัดส่งวันนี้")] {
+    let shown = shownSentences(text)
+    check("\(name): the first trim is whole", shown[0], whole)
+    check("\(name): a middle trim keeps words beside the blank", shown.count > 3 && shown[1...(shown.count - 2)].contains { $0.contains("…") && $0.count > 4 }, true)
+}
+check("Japanese: a trim shows words of the cutling, not the blank alone", shownSentences("{名前}さん、ご注文は今日発送されます。")[1].contains("さん"), true)
+
 print(fails == 0 ? "all fill-in rule checks passed" : "\(fails) failed")
 exit(fails == 0 ? 0 : 1)

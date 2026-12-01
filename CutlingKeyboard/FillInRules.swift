@@ -11,6 +11,7 @@
 //
 
 import Foundation
+import NaturalLanguage
 
 /// One cutling waiting for its blanks. Saved in the App Group, because iOS may tear the keyboard
 /// down while the person types in their own keyboard.
@@ -147,13 +148,19 @@ enum FillInSentence {
         for chunk in chunks {
             switch chunk {
             case .text(let run):
-                // Words keep the space after them, so dropping one never glues its neighbours.
-                var word = ""
-                for character in run.replacingOccurrences(of: "\n", with: " ") {
-                    word.append(character)
-                    if character == " " { out.append(.word(word)); word = "" }
+                // Words keep the gap after them (spaces, punctuation), so dropping one never glues its neighbours.
+                // The tokenizer finds the words of scripts without spaces too: Japanese, Chinese, Thai.
+                let text = run.replacingOccurrences(of: "\n", with: " ")
+                let tokenizer = NLTokenizer(unit: .word)
+                tokenizer.string = text
+                var starts: [String.Index] = []
+                tokenizer.enumerateTokens(in: text.startIndex..<text.endIndex) { range, _ in starts.append(range.lowerBound); return true }
+                // The first piece also holds what comes before the first word.
+                starts = starts.isEmpty ? [] : [text.startIndex] + starts.dropFirst()
+                for (i, start) in starts.enumerated() {
+                    out.append(.word(String(text[start..<(i + 1 < starts.count ? starts[i + 1] : text.endIndex)])))
                 }
-                if !word.isEmpty { out.append(.word(word)) }
+                if starts.isEmpty, !text.isEmpty { out.append(.word(text)) }
             case .field(let field): out.append(.field(field))
             case .cursor: break
             }
@@ -198,6 +205,24 @@ enum FillInSentence {
 }
 
 enum FillInText {
+    /// Whether typing `first` right after `last` takes a space between them. Japanese and Chinese run
+    /// words and sentences together, so a space never sits next to their characters or punctuation
+    /// (as Apple's keyboards do); Korean and Thai are written with spaces and keep them.
+    static func spaceBetween(_ last: Character, _ first: Character) -> Bool {
+        if last.isWhitespace || first.isWhitespace || "([{\"'“‘/@#$-".contains(last) || ".,;:!?)]}…".contains(first) { return false }
+        return !(runsTogether(last) || runsTogether(first))
+    }
+
+    /// Han, kana, CJK punctuation and the full-width and half-width forms.
+    private static func runsTogether(_ character: Character) -> Bool {
+        guard let scalar = character.unicodeScalars.first?.value else { return false }
+        switch scalar {
+        case 0x3000...0x30FF, 0x31F0...0x31FF, 0x3400...0x4DBF, 0x4E00...0x9FFF, 0xF900...0xFAFF, 0xFE30...0xFE4F, 0xFF00...0xFFEF, 0x20000...0x2FFFF: return true
+        default: return false
+        }
+    }
+
+
     /// The finished text, and how many UTF-16 units come after `{cursor}` (nil when there is none).
     static func render(_ chunks: [Placeholders.Chunk], values: [String: String]) -> (text: String, afterCursor: Int?) {
         var text = ""
