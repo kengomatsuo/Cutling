@@ -1,0 +1,15 @@
+SOURCE: https://api.github.com/repos/<o>/<r> unauthenticated (gh account is suspended: HTTP 403 'Your account was suspended'), fetched 2026-11-30
+appium/WebDriverAgent                      lic=NOASSERTION  stars=1998   pushed=2026-11-20T05:58:07Z archived=False
+wix/Detox                                  lic=MIT          stars=12058  pushed=2026-11-19T12:24:49Z archived=False
+google/EarlGrey                            lic=Apache-2.0   stars=5704   pushed=2026-11-25T06:11:24Z archived=False
+MobileNativeFoundation/bluepill            lic=BSD-2-Clause stars=3203   pushed=2024-08-12T17:40:02Z archived=False
+square/xcknife                             lic=Apache-2.0   stars=74     pushed=2024-05-16T18:54:33Z archived=False
+KeyboardKit/KeyboardKit                    lic=NOASSERTION  stars=1916   pushed=2026-11-23T21:51:25Z archived=False
+fastlane/fastlane                          lic=MIT          stars=42540  pushed=2026-11-30T00:23:11Z archived=False
+kif-framework/KIF                          lic=NOASSERTION  stars=6247   pushed=2026-10-20T18:38:59Z archived=False
+nalexn/ViewInspector                       lic=MIT          stars=2642   pushed=2026-10-15T14:51:27Z archived=False
+pointfreeco/swift-snapshot-testing         lic=MIT          stars=4401   pushed=2026-10-21T20:29:32Z archived=False
+wix/AppleSimulatorUtils                    lic=NOASSERTION  stars=687    pushed=2025-06-18T08:26:56Z archived=False
+appium/appium-xcuitest-driver              lic=Apache-2.0   stars=907    pushed=2026-11-30T07:22:50Z archived=False
+uber/ios-snapshot-test-case                lic=MIT          stars=1865   pushed=2025-12-02T22:19:46Z archived=False
+linkedin/bluepill redirects (301) to MobileNativeFoundation/bluepill

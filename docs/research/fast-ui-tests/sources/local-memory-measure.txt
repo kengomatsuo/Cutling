@@ -1,0 +1,31 @@
+SOURCE: local measurement on this Mac, 2026-11-30 15:27:00, read-only (ps, vm_stat, sysctl, simctl list)
+17179869184
+8
+15:27  up 1 day, 14:53, 1 user, load averages: 83.01 62.45 46.55
+== booted sims
+== Devices ==
+-- iOS 17.2 --
+-- iOS 27.2 --
+    iPhone 18 Pro Max (626CECA3-66AF-4284-921F-C7A8FD05FA08) (Booted) 
+    iPad Air 13-inch (M4) (178ED08A-840F-43D6-8261-D3C4D641E295) (Booted) 
+-- iOS 27.2 --
+== RSS (MB) by process group under CoreSimulator, sorted
+     194 MB    1 procs  Cutling
+      71 MB    2 procs  CutlingUITests-Runner
+      31 MB    3 procs  xcodebuild
+      30 MB    2 procs  CutlingKeyboard
+      29 MB    2 procs  iOS
+       8 MB    2 procs  launchd_sim
+       1 MB    1 procs  testmanagerd
+       0 MB    1 procs  SimulatorTrampoline
+== total RSS of everything under /CoreSimulator/Devices/
+303 MB over 7 procs
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     6266.
+Pages active:                                 169426.
+Pages inactive:                               162102.
+Pages speculative:                              6355.
+Pages throttled:                                   0.
+Pages wired down:                             262958.
+Pages purgeable:                                   2.
+vm.swapusage: total = 9216.00M  used = 8659.75M  free = 556.25M  (encrypted)

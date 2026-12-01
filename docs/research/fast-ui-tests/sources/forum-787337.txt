@@ -1,0 +1,2 @@
+SOURCE: https://developer.apple.com/forums/thread/787337 (fetched 2026-11-30 through Claude in Chrome get_page_text; page text condensed to the posts)
+iOS 26 Simulator - Extreme Memory Usage on M1 Pro (Jun 2025): M1 Pro 16 GB, iOS 26 simulator consumed all memory; iOS 18.5 simulator "uses very little RAM". Apple DTS asked for a Feedback report; no fix or number given. One reply: after switching Xcode versions it works but RAM use is high.

@@ -1,0 +1,15 @@
+SOURCE: local ps snapshot 2026-11-30 15:27:12: what loads the Mac (top by CPU, grouped by command)
+    83% cpu   1023 MB  13 procs swift-frontend
+    72% cpu   2020 MB  25 procs Application
+    61% cpu    211 MB   1 procs tsc
+    53% cpu    712 MB  16 procs Claude
+    36% cpu   1090 MB 159 procs iOS
+    34% cpu      9 MB   1 procs git
+    33% cpu     49 MB   1 procs WindowServer
+    26% cpu    168 MB   2 procs claude
+    22% cpu      6 MB   1 procs spotlightknowledged.updater
+    20% cpu    157 MB  14 procs node
+    14% cpu    194 MB   1 procs Cutling
+    14% cpu     22 MB   1 procs corespotlightd
+    12% cpu      2 MB   1 procs diagnosticd
+     9% cpu     33 MB   3 procs xcodebuild

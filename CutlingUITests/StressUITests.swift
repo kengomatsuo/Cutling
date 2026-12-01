@@ -46,35 +46,6 @@ final class StressUITests: XCTestCase {
         return app
     }
 
-    /// The grid or list from the top, one screenshot a page.
-    @MainActor
-    private func pages(_ app: XCUIApplication, _ name: String, count: Int) {
-        for page in 0..<count {
-            shot("\(name)\(page)")
-            app.swipeUp(velocity: .slow)
-            sleep(1)
-        }
-    }
-
-    @MainActor
-    func testGridAndModes() {
-        let app = launch()
-        pages(app, "grid", count: Int(environment["STRESS_PAGES"] ?? "") ?? 10)
-        // Select mode over the same content.
-        let more = app.buttons["Select Cutlings"].firstMatch
-        for _ in 0..<12 where !more.exists { app.swipeDown() }
-        let menu = app.buttons.matching(NSPredicate(format: "label CONTAINS 'More' OR identifier == 'moreMenu'")).firstMatch
-        if menu.exists && !more.exists { menu.tap() }
-        if more.waitForExistence(timeout: 3) {
-            more.tap()
-            sleep(1)
-            shot("select0")
-            app.swipeUp(velocity: .slow)
-            sleep(1)
-            shot("select1")
-        }
-    }
-
     /// Opens the first card a search finds and photographs its editor.
     @MainActor
     private func editor(_ app: XCUIApplication, query: String, name: String) {

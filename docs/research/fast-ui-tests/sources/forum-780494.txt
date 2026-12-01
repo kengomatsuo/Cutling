@@ -1,0 +1,2 @@
+SOURCE: https://developer.apple.com/forums/thread/780494 (fetched 2026-11-30 through Claude in Chrome get_page_text; page text condensed to the posts)
+Unexpected behaviour of hardware keyboard focus in UITests (Apr 2025): with "Connect Hardware Keyboard" and Full Keyboard Access on, key events (Tab, arrows) queue 4-10 s and fire after the test ends. Reply: turn off I/O > Keyboard > Connect Hardware Keyboard in Simulator and Full Keyboard Access on macOS, use the software keyboard.

@@ -1,0 +1,126 @@
+SOURCE: local xcrun simctl help, more subcommands (fetched 2026-11-30)
+=== pbcopy
+Copy standard input onto the device pasteboard.
+Usage: simctl pbcopy [-v] <device>
+=== pbpaste
+Print the contents of the device's pasteboard to standard output.
+Usage: simctl pbpaste [-v] <device>
+=== launch
+Launch an application by identifier on a device.
+Usage: simctl launch [-w | --wait-for-debugger] [-a <arch> | --arch=<arch>] [--console|--console-pty] [--stdout=<path>] [--stderr=<path>] [--terminate-running-process] [--checked-allocations] <device> <app bundle identifier> [<argv 1> <argv 2> ... <argv n>]
+
+	--arch Specify an architecture (x86_64 or arm64) to use when spawning a universal binary.  Requires runtime version 26 or newer.
+	--console Block and print the application's stdout and stderr to the current terminal.
+		Signals received by simctl are passed through to the application.
+		(Cannot be combined with --stdout or --stderr)
+	--console-pty Block and print the application's stdout and stderr to the current terminal via a PTY.
+		Signals received by simctl are passed through to the application.
+		(Cannot be combined with --stdout or --stderr)
+	--stdout=<path> Redirect the application's standard output to a file.
+	--stderr=<path> Redirect the application's standard error to a file.
+	--terminate-running-process Terminate any running copy of the application.
+	--checked-allocations Launch the app with checked allocations enabled (if supported).
+		Note: Log output is often directed to stderr, not stdout.
+
+If you want to set environment variables in the resulting environment, set them in the calling environment with a SIMCTL_CHILD_ prefix.
+=== terminate
+Terminate an application by identifier on a device.
+Usage: simctl terminate <device> <app bundle identifier>
+=== get_app_container
+Print the path of the installed app's container
+Usage: simctl get_app_container <device> <app bundle identifier> [<container>]
+
+container   Optionally specify the container. Defaults to app.
+  app                 The .app bundle
+  data                The application's data container
+  groups              The App Group containers
+  <group identifier>  A specific App Group container
+
+
+=== spawn
+Spawn a process by executing a given executable on a device.
+Usage: simctl spawn [-w | --wait-for-debugger] [-s | --standalone] [-a <arch> | --arch=<arch>] [--checked-allocations] <device> <path to executable> [<argv 1> <argv 2> ... <argv n>]
+-w    Start the process suspended.
+-s    Use a NULL mach bootstrap port, meaning the process cannot connect to other services and does not require a booted device. (deprecated)
+-a    Specify an architecture (x86_64 or arm64) to use when spawning a universal binary.
+--checked-allocations Spawns the process with checked allocations enabled (if supported).
+
+The path to the executable is searched using the following rules:
+   <path> contains no / characters: search the device's $PATH. This is similar to how most shells work, but searches the device's path instead of the host's path.
+   <path> starts with /: Assume a literal path to the binary. This must start from the host's root.
+   <path> contains non-leading / characters: search relative to the current directory first, then relative to the device's $SIMULATOR_ROOT.
+
+If you want to set environment variables in the resulting environment, set them in the calling environment with a SIMCTL_CHILD_ prefix.
+=== erase
+Erase a device's contents and settings.
+Usage: simctl erase <device> [... <device n>] | all
+
+Specifying all will erase all existing devices.
+=== shutdown
+Shutdown a device.
+Usage: simctl shutdown <device> | all
+
+Specifying all will shut down all running devices
+=== keychain
+Manipulate a device's keychain
+Usage: simctl keychain <device> <action> [arguments]
+
+    add-root-cert [path]
+        Add a certificate to the trusted root store.
+
+    add-cert [path]
+        Add a certificate to the keychain.
+
+    reset
+        Reset the keychain.
+
+
+=== location
+Control a device's simulated location
+Usage: simctl location <device> <action> [arguments]
+
+    list
+        List available simulation scenarios.
+
+    clear
+        Stop any running scenario and clear any simulated location.
+
+    set <lat1>,<lon1>
+        Set the location to a specific latitude and longitude.
+
+    run <scenario>
+        Run a simulated location scenario (use the list action to get a list of scenarios).
+
+    start [--speed=<meters/sec>] [--distance=<meters per second>|--interval=<seconds>] <lat1>,<lon1> <latN>,<lonN>...
+        Set the location to a series of waypoints specified as 'lat,lon' pairs, interpolating between them over time.
+        At least two waypoints are required. Use '-' to read waypoints from stdin, one waypoint per line.
+
+        Speed specifies how quickly to move between waypoints in meters per second. If not specified 20m/s is used.
+
+        The system will issue location updates along the path between each pair of waypoints. Use distance or interval to 
+        control how often those updates are issued. Distance will issue an update every <meters> travelled without regard
+        for the time between updates. Interval will issue updates at fixed times without regard for how much
+        the location moves between updates.
+=== push
+Send a simulated push notification
+Usage: simctl push <device> [<bundle identifier>] (<json file> | -)
+
+	bundle identifier
+	     The bundle identifier of the target application
+	     If the payload file contains a 'Simulator Target Bundle' top-level key this parameter may be omitted.
+	     If both are provided this argument will override the value from the payload.
+	json file
+	     Path to a JSON payload or '-' to read from stdin. The payload must:
+	       - Contain an object at the top level.
+	       - Contain an 'aps' key with valid Apple Push Notification values.
+	       - Be 4096 bytes or less.
+
+Only application remote push notifications are supported. VoIP, Complication, File Provider, and other types are not supported.
+
+
+=== openurl
+Open a URL in a device.
+Usage: simctl openurl <device> <URL>
+=== listapps
+Show the installed applications.
+Usage: simctl listapps <device>

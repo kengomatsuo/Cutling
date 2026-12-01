@@ -65,45 +65,6 @@ final class FillInUITests: XCTestCase {
         shot("app_sheet_copied")
     }
 
-    /// The editor's way to variables: on iPhone and iPad the Text section's "Variables & Formatting" row
-    /// opens the full Text page, whose bar above the keyboard holds the variables (TextPageUITests walks it).
-    @MainActor
-    func testEditorRowOpensTextPage() throws {
-        let app = XCUIApplication()
-        app.launchArguments += ["-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-FILLIN_TEST", "-hasCompletedSetup", "YES", "-hasSeenInteractiveTutorial", "YES"]
-        app.launch()
-        let card = app.descendants(matching: .any).matching(identifier: "cutlingCard").firstMatch
-        XCTAssertTrue(card.waitForExistence(timeout: 30), "No cards")
-        // The card's menu, not a tap: on iPad a tap copies the cutling and asks for its fill-ins.
-        let edit = app.buttons.matching(NSPredicate(format: "identifier == 'editButton' OR label == 'Edit'")).firstMatch
-        for _ in 0..<3 where !edit.exists {
-            card.press(forDuration: 1.6)
-            _ = edit.waitForExistence(timeout: 8)
-        }
-        XCTAssertTrue(edit.exists, "The card's menu has no Edit")
-        edit.tap()
-        let row = app.descendants(matching: .any)["textPageRow"].firstMatch
-        XCTAssertTrue(row.waitForExistence(timeout: 10), "No Variables & Formatting row in the editor")
-        shot("editor_text_section")
-        // Typing the name shows the keyboard alone: the variables bar belongs to the Text page.
-        let name = app.textFields.firstMatch
-        if name.waitForExistence(timeout: 5) {
-            name.tap()
-            sleep(2)
-            shot("editor_name_keyboard")
-            XCTAssertFalse(app.descendants(matching: .any)["fillInKeyboardBar"].firstMatch.exists, "The variables bar shows while typing the name")
-        }
-        // The one-time tip may be up; its close button first, so the tap reaches the row.
-        let closeTip = app.buttons["Close"].firstMatch
-        if closeTip.waitForExistence(timeout: 2) { closeTip.tap(); sleep(1) }
-        row.tap()
-        XCTAssertTrue(app.descendants(matching: .any)["textPage"].firstMatch.waitForExistence(timeout: 10), "The row did not open the Text page")
-        sleep(2)
-        shot("editor_text_page")
-        XCTAssertTrue(app.descendants(matching: .any)["fillInKeyboardBar"].firstMatch.exists
-                      || app.descendants(matching: .any)["textPageTools"].firstMatch.exists, "No variables on the Text page's bars")
-    }
-
     /// With the fill-ins switch off, as in shipped builds until the redesign is approved, a card
     /// with blanks copies at once with its braces as written and the editor offers no fill-in menu.
     @MainActor

@@ -134,10 +134,18 @@ class JourneyCase: XCTestCase {
     /// that covers what the step needs is closed when it shows.
     func wait(timeout: TimeInterval = 15, _ ok: @MainActor (Page) -> Bool) -> Page? {
         let end = Date().addingTimeInterval(timeout)
+        var lastClose: CGRect?
+        var taps = 0
         repeat {
             let page = read()
             if ok(page) { return page }
-            if let close = obstacle(page) { tap(close) }
+            if let close = obstacle(page) {
+                // A tip's popover left behind by a screen that was popped as the tip came back takes no tap on its own close button: a
+                // tap outside it, on the title's place, closes it as it does any popover.
+                taps = close == lastClose ? taps + 1 : 1
+                lastClose = close
+                if taps > 2 { point(page.size.width / 2, 100).tap() } else { tap(close) }
+            }
         } while Date() < end
         return nil
     }
@@ -174,6 +182,20 @@ class JourneyCase: XCTestCase {
     func tap(_ frame: CGRect) {
         lastAction = "tap \(frame.integral)"
         point(frame).tap()
+    }
+
+    /// Taps what `find` reports once its place has held for two reads in a row: a control that rides on the keyboard (the walkthrough's
+    /// Next) is read at its old place while the keyboard is still coming or going, and a tap there lands on what is under it.
+    func tapWhenStill(_ what: String, timeout: TimeInterval = 20, file: StaticString = #filePath, line: UInt = #line, _ find: @MainActor (Page) -> CGRect?) {
+        let first = until(what, timeout: timeout, file: file, line: line) { find($0) != nil }
+        var frame = find(first)
+        let end = Date().addingTimeInterval(8)
+        while Date() < end {
+            let now = find(read())
+            if now == frame, now != nil { break }
+            frame = now
+        }
+        if let frame { tap(frame) }
     }
 
     func press(_ frame: CGRect, _ seconds: TimeInterval) {
@@ -249,4 +271,23 @@ class JourneyCase: XCTestCase {
     }
 
     func note(_ text: String) { print("JOURNEY \(text)") }
+}
+
+extension XCTestCase {
+    /// Taps the walkthrough's Next on its name step, where the card rides up above whichever keyboard is up. Cutling's
+    /// keyboard is no .keyboard element, so its top is unknown to a snapshot; Next is tapped as an element once iOS calls
+    /// it hittable (nothing covers it) and its frame has stopped moving. A tap by an earlier place hit the keyboard.
+    @MainActor func tapWalkthroughNextAboveKeyboard(in app: XCUIApplication, timeout: TimeInterval = 20) {
+        let next = app.buttons["tutorialNext"].firstMatch
+        XCTAssertTrue(next.waitForExistence(timeout: timeout), "No walkthrough Next on the name step")
+        var last = CGRect.null
+        let deadline = Date().addingTimeInterval(timeout)
+        while Date() < deadline {
+            let frame = next.frame
+            if next.isHittable, frame == last { break }
+            last = frame
+            usleep(300_000)
+        }
+        next.tap()
+    }
 }

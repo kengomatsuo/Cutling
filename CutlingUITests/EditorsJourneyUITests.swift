@@ -27,6 +27,9 @@ final class EditorsJourneyUITests: JourneyCase {
     private static let words = "fang help ini knp"
     private static let message = "Hi Sari, thanks for your message. I've checked order A-20481: it left our warehouse on Nov 29 and should reach you within three days."
 
+    /// A phone's keyboard goes down on the arrow keys; an iPad's page (in a sheet too, where its bar stands above the keyboard) is placed by them.
+    private var phone: Bool { app.frame.width < 600 }
+
     /// The page's layout follows its width: a wide page keeps its tools in the top bar and has no bar above the keyboard.
     private var wide = false
 
@@ -147,6 +150,8 @@ final class EditorsJourneyUITests: JourneyCase {
     /// A bar button in view: the bar slides toward it, alternately, until its place is on screen and has held for a read.
     private func barButton(_ label: String, id: String? = nil) -> CGRect? {
         var toward = true
+        // A phone's bar rides on the keyboard: until the keyboard is on the screen the bar stands below it, still, and its place would hold for two reads.
+        if !wide { _ = wait(timeout: 10) { page in self.keyboardFrame(page).map { $0.minY < page.size.height } ?? false } }
         for attempt in 0..<7 {
             let page = read()
             if let f = barFrame(page, label, id) {
@@ -268,11 +273,11 @@ final class EditorsJourneyUITests: JourneyCase {
 
     /// Types the words, puts the caret just after "ini", then a letter and, a read later, the rest: as a person types a word. The caret
     /// stayed where the person types if the text reads "fang help inifang knp".
-    /// `placing`: how the caret goes mid-text: the arrow keys (they send a phone's keyboard down, so a phone uses a tap with the keyboard up), or a tap with the keyboard down first.
+    /// `placing`: how the caret goes mid-text on a phone: a tap with the keyboard up, or down first (the arrow keys send a phone's keyboard down); an iPad always uses the arrow keys.
     private enum Caret { case arrows, tapKeyboardUp, tapKeyboardDown }
 
     private func typeInTheMiddle(placing: Caret? = nil, words alreadyTyped: Bool = false, what: String) {
-        let placing = placing ?? (wide ? .arrows : .tapKeyboardUp)
+        let placing = phone ? (placing ?? .tapKeyboardUp) : .arrows
         let tapping = placing != .arrows
         systemKeyboard()
         if !alreadyTyped {
@@ -281,10 +286,17 @@ final class EditorsJourneyUITests: JourneyCase {
         }
         let before = text(read())
         if tapping {
+            let font = UIFont.preferredFont(forTextStyle: .body)
+            let box = textBox()
+            // The first touch after typeText (hardware key events) is taken by UIKit's loupe gesture, which throws the caret to the end of
+            // the text: a tap just after the end, where the caret already is, hands touch back (the letter went to the end in 3 of 3 plain
+            // rounds and into the middle in 3 of 3 rounds after this tap, ab-e34-iphone). A person's fingers never meet it.
+            point(box.minX + (before as NSString).size(withAttributes: [.font: font]).width + 6, box.minY + 10).tap()
+            until("the keyboard after the tap at the end") { self.keyboardUp($0) }
             // The owner's way: a tap between "ini" and the space, with the keyboard down.
             if placing == .tapKeyboardDown, let done = read().button(id: "textPageDone") { tap(done); until("the keyboard down") { !self.keyboardUp($0) } }
             let page = read()
-            let width = ("fang help ini" as NSString).size(withAttributes: [.font: UIFont.preferredFont(forTextStyle: .body)]).width
+            let width = ("fang help ini" as NSString).size(withAttributes: [.font: font]).width
             guard let box = textView(page)?.frame else { return XCTFail("No text on the page") }
             point(box.minX + width - 3, box.minY + 10).tap()
             until("the keyboard after the tap") { self.keyboardUp($0) }
@@ -530,12 +542,17 @@ final class EditorsJourneyUITests: JourneyCase {
                 return page.nodes.first { ($0.elementType == .button || $0.elementType == .cell) && $0.frame.width > 0
                     && regex.firstMatch(in: $0.label, range: NSRange($0.label.startIndex..., in: $0.label)) != nil }?.frame
             }
+            /// A row of the sheet's list scrolled into reach: found in the tree wherever it is, the list is dragged toward it (a drag that
+            /// is held before it lifts has no momentum, so one never carries a row past the screen), and read again once it has come to rest.
             @MainActor func reach(_ title: String? = nil, id: String? = nil) -> CGRect? {
-                for _ in 0..<7 {
-                    let page = read()
+                for _ in 0..<8 {
+                    let page = settled()
                     let f = title.flatMap { row(page, $0) } ?? id.flatMap { page.frame(id: $0) }
                     if let f, f.minY > 0, f.maxY < page.size.height - 20 { return f }
-                    point(page.size.width / 2, page.size.height * 0.85).press(forDuration: 0.05, thenDragTo: point(page.size.width / 2, page.size.height * 0.5))
+                    let above = f.map { $0.minY <= 0 } ?? false
+                    let x = page.size.width / 2
+                    let (from, to) = above ? (page.size.height * 0.55, page.size.height * 0.85) : (page.size.height * 0.85, page.size.height * 0.5)
+                    point(x, from).press(forDuration: 0.05, thenDragTo: point(x, to), withVelocity: .slow, thenHoldForDuration: 0.3)
                 }
                 return nil
             }
@@ -580,7 +597,8 @@ final class EditorsJourneyUITests: JourneyCase {
                 let page = read()
                 let customs = page.nodes.filter { $0.elementType == .button && $0.frame.width > 0 && ($0.label == "Custom" || $0.label.hasSuffix(", Custom") || $0.label.hasPrefix("Custom,")) }
                 if customs.count > 1, customs[1].frame.maxY < page.size.height * 0.9, customs[1].frame.minY > 0 { break }
-                point(page.size.width / 2, page.size.height * 0.85).press(forDuration: 0.05, thenDragTo: point(page.size.width / 2, page.size.height * 0.5))
+                point(page.size.width / 2, page.size.height * 0.85).press(forDuration: 0.05, thenDragTo: point(page.size.width / 2, page.size.height * 0.5), withVelocity: .slow, thenHoldForDuration: 0.3)
+                _ = settled()
             }
             let customs = read().nodes.filter { $0.elementType == .button && $0.frame.width > 0 && ($0.label == "Custom" || $0.label.hasSuffix(", Custom") || $0.label.hasPrefix("Custom,")) }
             XCTAssertGreaterThan(customs.count, 1, "No Custom day row")
@@ -660,8 +678,7 @@ final class EditorsJourneyUITests: JourneyCase {
         }
 
         step("a new text: the page, suggested blanks and the caret mid-text") {
-            let add = until("the + button") { $0.button(label: "Add cutling") != nil }
-            tap(add.button(label: "Add cutling")!)
+            tapWhenStill("the + button") { $0.button(label: "Add cutling") }
             tapMenuLine("Text Cutling")
             until("the New sheet's form", timeout: 20) { $0.has(id: "textPageRow") }
             shot("37-new-form")
@@ -713,15 +730,14 @@ final class EditorsJourneyUITests: JourneyCase {
             app.launch()
             @MainActor func next() {
                 let match: @MainActor (XCUIElementSnapshot) -> Bool = { $0.identifier == "tutorialNext" || ($0.label == "Next" && $0.identifier.isEmpty) }
-                let page = until("the walkthrough's Next", timeout: 30) { $0.button(match) != nil }
-                tap(page.button(match)!)
+                tapWhenStill("the walkthrough's Next", timeout: 30) { page in page.button(match) }
             }
             next()
-            let add = until("the + on the add step", timeout: 20) { $0.button(label: "Add cutling") != nil }
-            tap(add.button(label: "Add cutling")!)
+            tapWhenStill("the + on the add step") { $0.button(label: "Add cutling") }
             until("the name field", timeout: 20) { $0.nodes.contains { $0.elementType == .textField && $0.frame.width > 0 } }
             app.typeText("Thanks")
-            next()
+            until("the name typed") { page in page.nodes.contains { $0.elementType == .textField && ($0.value as? String) == "Thanks" } }
+            tapWalkthroughNextAboveKeyboard(in: app)
             until("the walkthrough's text step", timeout: 20) { page in page.nodes.contains { $0.label.contains("As you type") } }
             // The form holds several text views: the box is the tall one, tapped by its place.
             let page = until("the text box") { page in page.nodes.contains { $0.elementType == .textView && $0.frame.height > 60 } }

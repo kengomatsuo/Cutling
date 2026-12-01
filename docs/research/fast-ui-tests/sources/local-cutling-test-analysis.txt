@@ -1,0 +1,133 @@
+SOURCE: local static analysis of /Users/hafang/Repositories/Cutling/CutlingUITests and scripts/ui-test.sh, 2026-11-30
+== func test counts per file (total 193)
+21 PromoTakesUITests.swift
+15 UnlockUITests.swift
+15 GridDragUITests.swift
+10 PictureShareUITests.swift
+9 PromoFilmUITests.swift
+9 GridStatesUITests.swift
+8 SmartFillInUITests.swift
+7 FillInUITests.swift
+6 KeyboardBarUITests.swift
+5 KeyboardMotionUITests.swift
+4 StressUITests.swift
+4 RevampFilmUITests.swift
+4 PromoReleaseUITests.swift
+4 PromoOrganicFilmsUITests.swift
+4 PromoNamesFilmsUITests.swift
+4 KeyboardOnlyUITests.swift
+4 KeyboardColdLaunchUITests.swift
+3 TryItFrameUITests.swift
+3 TextPageUITests.swift
+3 TextPageGestureUITests.swift
+3 SetupMockUITests.swift
+3 SetupChecksUITests.swift
+3 OnDeviceMLUITests.swift
+3 KeyboardPressFeelUITests.swift
+3 GridLayoutUITests.swift
+3 AppleFeedbackClipsUITests.swift
+2 PromoMonholtIntroUITests.swift
+2 PromoEveryAppUITests.swift
+2 OnboardingCaptureUITests.swift
+2 MessagesAppUITests.swift
+2 KeyboardSwitchCompareUITests.swift
+2 KeyboardKanaCompareUITests.swift
+2 FormattingUITests.swift
+2 DateEditorUITests.swift
+2 CutlingUITests.swift
+2 AccessibilityAuditUITests.swift
+1 TutorialLeftoverTipUITests.swift
+1 TutorialGridUITests.swift
+1 TutorialFillInUITests.swift
+1 SettingsDemoRecordingUITests.swift
+1 ProgrammableUITests.swift
+1 PreviewPillsUITests.swift
+1 PinningUITests.swift
+1 LongInsertUITests.swift
+1 KeyboardSwitchUITests.swift
+1 KeyboardMemoryUITests.swift
+1 FormatVariablesUITests.swift
+1 AppleWelcomeCaptureUITests.swift
+1 AppleKeyboardReferenceUITests.swift
+== film, capture and clip classes (judged from each file header comment)
+2 PromoEveryAppUITests.swift
+9 PromoFilmUITests.swift
+2 PromoMonholtIntroUITests.swift
+4 PromoNamesFilmsUITests.swift
+4 PromoOrganicFilmsUITests.swift
+4 PromoReleaseUITests.swift
+21 PromoTakesUITests.swift
+4 RevampFilmUITests.swift
+3 AppleFeedbackClipsUITests.swift
+1 AppleKeyboardReferenceUITests.swift
+1 AppleWelcomeCaptureUITests.swift
+2 OnboardingCaptureUITests.swift
+1 SettingsDemoRecordingUITests.swift
+3 TryItFrameUITests.swift
+4 KeyboardColdLaunchUITests.swift
+2 KeyboardKanaCompareUITests.swift
+2 KeyboardSwitchCompareUITests.swift
+3 KeyboardPressFeelUITests.swift
+72 tests in film/capture/clip classes
+== static sleep() literals
+844 sleep() calls, 1602 s if each ran once
+== other fixed waits: usleep/Thread.sleep      149
+== launch()/terminate() calls: 138 launch, 91 terminate
+== classes using the keyboard walk helpers (helper uses, tests, file)
+16 8 SmartFillInUITests.swift
+13 7 FillInUITests.swift
+8 6 KeyboardBarUITests.swift
+8 3 AppleFeedbackClipsUITests.swift
+6 4 PromoReleaseUITests.swift
+6 4 KeyboardColdLaunchUITests.swift
+6 3 OnDeviceMLUITests.swift
+6 3 KeyboardPressFeelUITests.swift
+5 2 PromoEveryAppUITests.swift
+5 1 ProgrammableUITests.swift
+4 2 KeyboardSwitchCompareUITests.swift
+4 10 PictureShareUITests.swift
+4 1 LongInsertUITests.swift
+4 1 KeyboardSwitchUITests.swift
+4 1 KeyboardMemoryUITests.swift
+3 3 TryItFrameUITests.swift
+2 4 PromoOrganicFilmsUITests.swift
+2 4 PromoNamesFilmsUITests.swift
+2 2 KeyboardKanaCompareUITests.swift
+2 2 FormattingUITests.swift
+1 3 SetupMockUITests.swift
+1 2 PromoMonholtIntroUITests.swift
+1 2 OnboardingCaptureUITests.swift
+1 2 CutlingUITests.swift
+1 1 PinningUITests.swift
+1 1 AppleKeyboardReferenceUITests.swift
+== test targets in Cutling.xcodeproj: name = CutlingUITests; 
+== CLAUDE.md line 9 says: no unit test suite exists
+== Tests/ holds script-style checks:       24 folders, each main.swift + run.sh (no XCTest)
+== queue logs: per-test durations (s), measured at load average 65-83 on 8 cores
+583.208 failed OnDeviceMLUITests.testFillInKinds.
+496.421 passed KeyboardBarUITests.testHandOff.
+410.304 passed KeyboardBarUITests.testFillIn.
+370.427 failed KeyboardBarUITests.testFullAccessOff.
+367.157 failed KeyboardBarUITests.testRestMenuAndAdd.
+360.196 passed KeyboardBarUITests.testWholeKeysAtRest.
+340.656 passed KeyboardBarUITests.testOpenCutlingFromMessages.
+302.990 passed SmartFillInUITests.testConversationContextInTestField.
+284.702 passed SmartFillInUITests.testKeyboardWithNothingCopied.
+269.219 passed SmartFillInUITests.testKeyboardDatesAndLook.
+235.260 failed PictureShareUITests.testKeyboardAfterOnePress.
+214.271 failed SmartFillInUITests.testConversationContextInMessages.
+69.135 passed SmartFillInUITests.testFillACutlingFromScreenshot.
+54.915 failed PictureShareUITests.testCodeStaysOnImage.
+46.474 failed PictureShareUITests.testAddressOpensOnText.
+41.446 failed SmartFillInUITests.testSettingsPage.
+36.535 failed PictureShareUITests.testChatOpensOnFill.
+32.663 failed OnDeviceMLUITests.testEditor.
+31.755 passed PictureShareUITests.testGroupGivesNoName.
+29.612 passed SmartFillInUITests.testFillACutlingFromText.
+26.157 passed SmartFillInUITests.testAppSheetChips.
+24.596 passed PictureShareUITests.testSetupPage.
+24.161 passed PictureShareUITests.testNumberGivesNoName.
+24.046 passed PictureShareUITests.testOrderAndSelectText.
+20.632 passed PictureShareUITests.testTamilOpensOnImage.
+19.821 passed PictureShareUITests.testPhotoHasNoControl.
+15:30  up 1 day, 14:56, 1 user, load averages: 51.05 59.70 48.86

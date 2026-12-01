@@ -608,7 +608,7 @@ final class KeyboardJourneyUITests: XCTestCase {
             let whole = restKeys.filter { $0.frame.minY >= top - 0.5 && $0.frame.maxY <= bottom + 0.5 }
             let columns = Set(restKeys.map { Int($0.frame.minX.rounded()) }).count
             print("JOURNEY whole=\(whole.count) columns=\(columns) top=\(top) bottom=\(bottom) keys=\(restKeys.count)")
-            XCTAssertEqual(whole.count, isPad ? columns * 2 : 6, "Whole keys at rest (6 on an iPhone, two rows of the iPad's columns: 10 on a 13-inch iPad)")
+            XCTAssertEqual(whole.count, isPad ? columns * 3 : 6, "Whole keys at rest (6 on an iPhone, three rows of the iPad's columns: 15 on a 13-inch iPad)")
             shot("02-rest")
         }
 
@@ -923,14 +923,16 @@ final class KeyboardJourneyUITests: XCTestCase {
             // The same place as the full-access menu's outside tap: below the cards on an iPad, on the grid's first row on an iPhone.
             screenPoint(menu.size.width / 2, isPad ? menu.size.height * 0.85 : firstRow + 40, in: app).tap()
             until("the menu closed") { $0.keyboardElement("Open Cutling") == nil && $0.cutlingUp }
-            // An image tap shows the Full Access line; a typed cutling clears it and its place stays (Account number's text has no
-            // words, so no Suggestions row moves the grid).
+            // An image tap shows the Full Access line; a typed cutling clears it and the top row closes, so the cards move up (the
+            // owner's choice over keeping an empty place; Account number's text has no words, so no Suggestions row moves the grid).
             tap("Chat", then: { $0.keyboardElement("Enable Full Access for Clipboard") != nil })
             shot("28-full-access-line")
             guard let account = frameOfKey("Account number") else { return XCTFail("No Account number key") }
             // The key is tapped low in it, above the bottom row, which covers its lower part.
             let typed = tap("Account number", then: { $0.keyboardElement("Enable Full Access for Clipboard") == nil && self.text($0).hasSuffix("8830021765") }) ?? read()
-            XCTAssertEqual(typed.keys?.first { Self.matches($0.label, "Account number") }?.frame.minY ?? 0, account.minY, accuracy: 1, "The grid moved after typing")
+            // The grid shortens under the line and keeps its scroll, so the card moves up by the row's height when it closes (48 pt on
+            // an iPhone 18 Pro Max), not back to its place before the Chat tap scrolled the grid.
+            XCTAssertLessThan(typed.keys?.first { Self.matches($0.label, "Account number") }?.frame.minY ?? .infinity, account.minY - 20, "The cards did not move up once the line cleared")
             shot("29-after-typing")
             // Without Full Access Open Cutling still opens the app: the keyboard asks the system, and a refusal would leave the menu open.
             let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")

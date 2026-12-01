@@ -37,23 +37,18 @@ final class LibraryJourneyUITests: JourneyCase {
         page.button { ($0.identifier == "xmark" || $0.label == "Close" || $0.label == "Cancel") && $0.frame.minY < 160 && $0.identifier != "xmark.circle.fill" }
     }
 
-    /// The keyboard is up (a phone's search is open while it is; an iPad's keyboard is not always in the tree, and its search needs no closing).
-    private func keyboardUp(_ page: Page) -> Bool {
-        page.nodes.contains { $0.elementType == .keyboard && $0.frame.height > 0 && $0.frame.minY < page.size.height }
-            || page.nodes.filter { $0.elementType == .key }.count > 10
-    }
-
-    /// A phone's search closed: the X beside the field, which is not in the accessibility tree, is tapped by its place (at the right end of the
-    /// field's row, just above the keyboard: 0.926 of the width and 0.604 of the height on the iPhone 18 Pro Max).
+    /// A phone's search closed. While it is open the title and the toolbar are gone and an X stands at the right end of the field's row (not in
+    /// the accessibility tree), so the X is tapped by its place, 0.926 of the width along the field's row, until the toolbar is back. An iPad's
+    /// toolbar never leaves, so nothing is tapped there.
     private func closeSearch() {
         for _ in 0..<3 {
             let page = read()
-            note("closing the search: keyboard up \(keyboardUp(page)), keys \(page.nodes.filter { $0.elementType == .key }.count), keyboards \(page.nodes.filter { $0.elementType == .keyboard }.map { "\($0.frame.integral)" }), field \(String(describing: page.searchField))")
-            guard keyboardUp(page), page.size.width < 600 else { break }
-            point(page.size.width * 0.926, page.size.height * 0.604).tap()
-            if wait(timeout: 4, { !self.keyboardUp($0) }) != nil { break }
+            if page.button(label: "More options") != nil { break }
+            guard let field = page.searchField else { continue }
+            point(page.size.width * 0.926, field.midY).tap()
+            if wait(timeout: 4, { $0.button(label: "More options") != nil }) != nil { break }
         }
-        until("the search closed") { !self.keyboardUp($0) && !$0.cards.isEmpty }
+        until("the search closed") { $0.button(label: "More options") != nil && !$0.cards.isEmpty }
     }
 
     private func moveToPlace(_ names: [String], from: Int, to: Int) -> [String] {
@@ -65,10 +60,8 @@ final class LibraryJourneyUITests: JourneyCase {
     // MARK: Acting
 
     private func tapMore() {
-        var page = until("the More options button") { $0.button(label: "More options") != nil }
-        // The More tip's popover takes the first tap as its dismissal.
-        if let close = obstacle(page) { tap(close); page = until("the More options button") { $0.button(label: "More options") != nil && self.obstacle($0) == nil } }
-        tap(page.button(label: "More options")!)
+        // The More tip's popover takes the first tap as its dismissal (a wait closes it); the toolbar's buttons move while a search closes.
+        tapWhenStill("the More options button") { page in self.obstacle(page) == nil ? page.button(label: "More options") : nil }
     }
 
     private func openMenu(onCard index: Int) -> Page {
@@ -339,7 +332,9 @@ final class LibraryJourneyUITests: JourneyCase {
                 after = until("the cards back after clearing") { !$0.cards.isEmpty }
                 closeSearch()
             }
-            XCTAssertEqual(settled().names, before, "A drag let go on the search field changed the order")
+            // (Once the search closes the grid shows another number of rows: the cards seen both times are compared.)
+            let now = settled().names
+            XCTAssertEqual(Array(now.prefix(before.count)), Array(before.prefix(now.count)), "A drag let go on the search field changed the order")
         }
 
         step("held at the bottom edge the grid scrolls") {
@@ -368,7 +363,8 @@ final class LibraryJourneyUITests: JourneyCase {
             typeInSearch("zzzzzz")
             until("a search with no results") { $0.cards.isEmpty }
             shot("20-search-none")
-            if let clear = read().button(label: "Clear text") { tap(clear) }
+            // The field rides up as the keyboard rises: the X is tapped once it has stopped moving, not where it first stood.
+            tapWhenStill("the search's Clear text") { $0.button(label: "Clear text") }
             until("the cards back after clearing the search") { $0.cards.count >= 3 }
             closeSearch()
         }
@@ -447,9 +443,13 @@ final class LibraryJourneyUITests: JourneyCase {
             tapMore()
             tapMenuLine("Select Cutlings")
             until("Select mode") { self.selectClose($0) != nil }
-            let cards = read().cards
+            // The drag-to-select tip arrives above the cards and pushes them down: the cards are read once it stands.
+            until("the drag-to-select tip") { page in page.nodes.contains { $0.label.contains("Drag to select") } }
+            let cards = settled().cards
             tap(cards[1].frame)
-            tap(cards[4].frame)
+            // The grid can move under the first selection (the tip leaving): the second card is read again once the first is selected.
+            let one = until("card 1 selected") { $0.cards.count > 1 && $0.cards[1].selected }
+            tap(one.cards[4].frame)
             until("two selected") { $0.cards.filter(\.selected).count == 2 }
             shot("30-dark-select-two")
             if let close = selectClose(read()) { tap(close) }
@@ -461,7 +461,8 @@ final class LibraryJourneyUITests: JourneyCase {
             typeInSearch("zzzzzz")
             until("no results") { $0.cards.isEmpty }
             shot("32-dark-search-none")
-            if let clear = read().button(label: "Clear text") { tap(clear) }
+            // The field rides up as the keyboard rises: the X is tapped once it has stopped moving, not where it first stood.
+            tapWhenStill("the search's Clear text") { $0.button(label: "Clear text") }
             closeSearch()
             setLook(dark: false)
             order = settled().names
@@ -476,16 +477,17 @@ final class LibraryJourneyUITests: JourneyCase {
             let page = until("the grid after the relaunch", timeout: 60) { $0.cards.count >= 6 }
             XCTAssertEqual(Array(page.names.prefix(order.count)), Array(order.prefix(page.names.count)), "The order did not survive a relaunch")
             @MainActor func next() {
-                let page = until("the walkthrough's Next", timeout: 20) { $0.button { $0.identifier == "tutorialNext" || ($0.label == "Next" && $0.identifier.isEmpty) } != nil }
-                tap(page.button { $0.identifier == "tutorialNext" || ($0.label == "Next" && $0.identifier.isEmpty) }!)
+                tapWhenStill("the walkthrough's Next") { page in
+                    page.button { $0.identifier == "tutorialNext" || ($0.label == "Next" && $0.identifier.isEmpty) }
+                }
             }
             next()
-            let add = until("the + on the add step", timeout: 20) { $0.button(label: "Add cutling") != nil }
-            tap(add.button(label: "Add cutling")!)
+            tapWhenStill("the + on the add step") { $0.button(label: "Add cutling") }
             until("the new cutling's editor", timeout: 20) { $0.has(id: "detailView") || $0.nodes.contains { $0.elementType == .textField } }
             app.typeText("Thanks")
-            next()
-            until("the text step", timeout: 20) { $0.hasText(containing: "As you type") }
+            until("the name typed") { page in page.nodes.contains { $0.elementType == .textField && ($0.value as? String) == "Thanks" } }
+            tapWalkthroughNextAboveKeyboard(in: app)
+            until("the text step", timeout: 20) { page in page.nodes.contains { $0.label.contains("As you type") } }
             shot("33-tutorial-text-step")
         }
     }

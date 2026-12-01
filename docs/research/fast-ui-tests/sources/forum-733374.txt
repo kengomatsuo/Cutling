@@ -1,0 +1,4 @@
+SOURCE: https://developer.apple.com/forums/thread/733374 (fetched 2026-11-30 through Claude in Chrome get_page_text; page text condensed to the posts)
+Q (smajekp, Jul 2023): xcodebuild test -parallel-testing-enabled YES -parallel-testing-worker-count 3 -maximum-concurrent-test-simulator-destinations 4 on an M1 runner, Xcode 14.3.1, Rosetta simulator (ARCHS=x86_64), UI tests ran with only 1 simulator clone.
+A (Apple Developer Tools Engineer, Aug 2023): "If you are running UI Tests, those only run on one device at a time. Unit tests can run on multiple destinations concurrently in parallel."
+OP reply (Oct 2023): "not true", same command on an Intel machine runs UI tests in parallel on clones very well.

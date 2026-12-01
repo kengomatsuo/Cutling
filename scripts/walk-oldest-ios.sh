@@ -22,8 +22,8 @@ run() { N=$1; shift
     | grep -E --line-buffered "Test Case .*(passed|failed)|error:|Executed .* tests|TEST (SUCCEEDED|FAILED)|crash" | cut -c1-300
 }
 run 1 -only-testing:CutlingUITests/OnboardingCaptureUITests/testFirstRun
-run 2 -only-testing:CutlingUITests/FormattingUITests/testKeyboardInsertsByFormat \
-  -only-testing:CutlingUITests/TextPageUITests/testTextPageLight
+run 2 -only-testing:CutlingUITests/KeyboardJourneyUITests \
+  -only-testing:CutlingUITests/EditorsJourneyUITests
 for N in 1 2; do mkdir -p shots/att-$N; xcrun xcresulttool export attachments --path walk-$N.xcresult --output-path shots/att-$N > /dev/null 2>&1; done
 ls shots | head -80
 ls -t ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i cutling | head -5
