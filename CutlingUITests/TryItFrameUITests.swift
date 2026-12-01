@@ -54,10 +54,13 @@ final class TryItFrameUITests: SetupMockTestCase {
         app.launch()
         _ = openKeyboardTestField(in: app)
         // The field opens on Apple's keyboard (frame04.sh); one globe tap brings up Cutling, the other of the two keyboards.
-        let globe = keyboardGlobe(in: app)
-        XCTAssertTrue(globe.waitForExistence(timeout: 10), "No globe key on Apple's keyboard")
-        globe.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
-        sleep(4)
+        // FRAME_OPEN_ON_CUTLING: the field opens on Cutling itself and needs no globe.
+        if (try? app.snapshot()).map({ count(.key, in: $0) }) ?? 0 > 0 {
+            let globe = keyboardGlobe(in: app)
+            XCTAssertTrue(globe.waitForExistence(timeout: 10), "No globe key on Apple's keyboard")
+            globe.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+            sleep(4)
+        }
 
         // The first seeded cutling (Home Address in every language) is the grid's first key. iOS 27.2 sometimes gives a
         // keyboard extension an accessibility root of zero size with no children (testmanagerd reads {0,0,0,0} where a
@@ -69,7 +72,11 @@ final class TryItFrameUITests: SetupMockTestCase {
             point = CGPoint(x: first.frame.midX, y: first.frame.midY)
         } else {
             let tree = try XCTUnwrap(try? app.snapshot())
-            XCTAssertEqual(tree.children.reduce(0) { $0 + count(.key, in: $1) }, 0, "Apple's keyboard is still up: the globe tap did not switch")
+            let systemKeys = tree.children.reduce(0) { $0 + count(.key, in: $1) }
+            if systemKeys > 0, let dir = env["FRAME_SHOTS"] {
+                try? app.debugDescription.write(toFile: "\(dir)/\(language)-globe-tree.txt", atomically: true, encoding: .utf8)
+            }
+            XCTAssertEqual(systemKeys, 0, "Apple's keyboard is still up: the globe tap did not switch")
             let place = try XCTUnwrap(keyboardPlace(in: tree), "No keyboard place in the app's tree")
             let pad = place.width >= 600
             let side: CGFloat = pad ? 6 : 10, gap: CGFloat = pad ? 11 : 9, top: CGFloat = pad ? 7 : 6

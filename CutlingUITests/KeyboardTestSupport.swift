@@ -255,8 +255,7 @@ extension XCTestCase {
         func walk(_ node: XCUIElementSnapshot) {
             // The lowest quarter of the screen only: with the keyboard's tree empty the bottom half held the page's Continue.
             if node.elementType == .button || node.elementType == .key, node.frame.midY > tree.frame.height * 0.75, node.frame.width > 0,
-               node.identifier != "CutlingKeyboardView", node.identifier != "dictation",
-               node.label != "emoji", node.identifier != "emoji" {  // the iPad's emoji key stands left of the globe in some languages
+               node.identifier != "CutlingKeyboardView", node.identifier != "dictation" {
                 found.append((node.elementType, node.frame, node.label))
             }
             node.children.forEach(walk)

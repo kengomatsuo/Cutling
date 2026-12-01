@@ -50,7 +50,11 @@ failed=()
 for loc in "${locales[@]}"; do
  for try in 1; do
   log="$out/$loc.log"
-  if [ "$test" = testTryItFrame ]; then
+  if [ "$test" = testTryItFrame ] && [ -n "${FRAME_OPEN_ON_CUTLING:-}" ]; then
+    # The field opens on Cutling itself; a keyboard iOS gives an empty accessibility tree is tapped by place in the test.
+    xcrun simctl spawn "$udid" defaults write com.apple.keyboard.preferences KeyboardLastUsed -string "$kb"
+    xcrun simctl spawn "$udid" defaults write com.apple.keyboard.preferences KeyboardLastUsedForLanguage -dict-add en_US "$kb" ASCIICapable "$kb"
+  elif [ "$test" = testTryItFrame ]; then
     # The field opens on Apple's US keyboard, whose keys are always in the accessibility tree; one globe tap then brings up
     # Cutling. Opened on Cutling (the keyboard used last), iOS sometimes drew it with no accessibility tree after the
     # relaunch, so no keyboard was found and the language failed both tries (about half of them, 2026-12-01).
