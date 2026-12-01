@@ -17,6 +17,8 @@ struct IconPickerView: View {
     var color: Binding<Color>?
     @Environment(\.dismiss) private var dismiss
     @State private var searchText = ""
+    /// The large icon has scrolled under the top bar: Shortcuts then shows the icon small in the bar's middle.
+    @State private var iconInBar = false
     /// The sheet's top bar height: none on the iPhone Duo's outer screen, where the close button moves to the side column.
     @State private var topInset: CGFloat = 56
     /// The colour card's inner width, which sets how many wells a row holds.
@@ -74,7 +76,7 @@ struct IconPickerView: View {
                 VStack(spacing: 16) {
                     // 65 pt from the icon to the colours under a top bar, 35 pt where the close button sits in the side
                     // column (the iPhone Duo's outer screen), as Shortcuts measures on each.
-                    preview.padding(.bottom, topInset > 30 ? 49 : 19)
+                    preview.padding(.bottom, topInset > 30 ? 48 : 18)
                     if let color { colorCard(color) }
                     symbolCard
                 }
@@ -88,6 +90,14 @@ struct IconPickerView: View {
             .navigationBarTitleDisplayMode(.inline)
             #endif
             .toolbar {
+                // Once the large icon has scrolled away, the icon sits small in the middle of the bar, as in Shortcuts
+                // (26.7 pt, level with the close button).
+                ToolbarItem(placement: .principal) {
+                    iconTile(side: 26.7, corner: 7, glyph: 13)
+                        .opacity(iconInBar ? 1 : 0)
+                        .animation(.easeOut(duration: 0.2), value: iconInBar)
+                        .accessibilityHidden(!iconInBar)
+                }
                 // Shortcuts' sheet has only a close button, on iPhone and iPad alike; a pick shows at once.
                 ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: { Image(systemName: "xmark") }
@@ -106,14 +116,21 @@ struct IconPickerView: View {
 
     /// The icon as it will look: its symbol, white, on its colour, glowing in its colour, as Shortcuts shows it (90 pt,
     /// 65 pt above the colours).
-    private var preview: some View {
-        RoundedRectangle(cornerRadius: 20, style: .continuous)
+    /// The icon as a tile: its symbol, white, on Shortcuts' fill of its colour.
+    private func iconTile(side: CGFloat, corner: CGFloat, glyph: CGFloat) -> some View {
+        RoundedRectangle(cornerRadius: corner, style: .continuous)
             .fill(Self.fill(tint))
-            .frame(width: 90, height: 90)
-            .overlay(Image(systemName: selectedIcon).symbolVariant(.fill).font(.system(size: 44, weight: .medium)).foregroundStyle(.white))
+            .frame(width: side, height: side)
+            .overlay(Image(systemName: selectedIcon).symbolVariant(.fill).font(.system(size: glyph, weight: .medium)).foregroundStyle(.white))
+    }
+
+    private var preview: some View {
+        // 89 pt with Shortcuts' corner (22.5 pt), measured on iPhone against its icon.
+        iconTile(side: 89, corner: 22.5, glyph: 44)
             // A wide soft glow of the icon's colour, as Shortcuts lights its icon.
-            // Shortcuts' fades from 19 levels under the sheet to nothing over about 70 pt (measured on iPad).
-            .shadow(color: tint.opacity(0.32), radius: 32, y: 4)
+            // Shortcuts' reaches 32 pt past the icon on iPhone (measured with the same grey on both).
+            .shadow(color: tint.opacity(0.32), radius: 25, y: 4)
+            .onGeometryChange(for: Bool.self) { $0.frame(in: .scrollView).maxY < 0 } action: { iconInBar = $0 }
             // 53 pt under the sheet's top when no top bar holds the close button (measured on the Duo), 8 pt under the bar.
             .padding(.top, max(8, 53 - topInset))
             .accessibilityElement(children: .ignore)
@@ -138,7 +155,7 @@ struct IconPickerView: View {
                 .accessibilityAddTraits(chosen ? .isSelected : [])
             }
         }
-        .padding(.vertical, 21)
+        .padding(.vertical, 22)
         .frame(maxWidth: .infinity)
         .onGeometryChange(for: CGFloat.self) { $0.size.width - 44 } action: { swatchRowWidth = max(48, $0) }
         .background(cardFill, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
@@ -253,7 +270,8 @@ private struct SystemSearchField: UIViewRepresentable {
     Color(uiColor: .systemGroupedBackground)
         .ignoresSafeArea()
         .sheet(isPresented: .constant(true)) {
-            IconPickerView(selectedIcon: .constant("banknote.fill"), color: .constant(Cutling.color(fromHex: "38c554") ?? .green))
+            // Shortcuts' reference state: its grey, a stack of squares, the grey well chosen.
+            IconPickerView(selectedIcon: .constant("square.stack.3d.up.fill"), color: .constant(Cutling.color(fromHex: "7f8994") ?? .gray))
         }
 }
 #endif

@@ -68,19 +68,7 @@ final class ChooseIconWalkUITests: XCTestCase {
     /// Down the sheet a page at a time until nothing moves, then the search. Each page is read only once it has come to
     /// rest (two reads alike), and screenshotted at that moment, so titles, buttons and picture describe the same screen.
     private func walk(_ app: XCUIApplication, _ who: String, searchField: XCUIElement) {
-        var last = ""
-        for page in 0..<60 {
-            var now = listQuiet(app)
-            for _ in 0..<6 { usleep(300_000); let again = listQuiet(app); if again == now { break }; now = again }
-            if now == last { break }
-            last = now
-            shot("\(who)_page")
-            listPage(app, who, page: page)
-            app.swipeUp(velocity: .slow)
-        }
-        // Back to the top, then the search as a person uses it.
-        for _ in 0..<60 where !searchField.isHittable { app.swipeDown(velocity: .fast) }
-        sleep(1)
+        // The search first, at the top, as a person uses it (scrolling back up afterwards can pull the sheet away).
         searchField.tap()
         usleep(300_000)
         shot("\(who)_search_focus_early")
@@ -99,6 +87,21 @@ final class ChooseIconWalkUITests: XCTestCase {
         searchField.typeText("heart\n")
         sleep(1)
         shot("\(who)_search_submitted")
+        // Leave the field empty and the keyboard down before the pages.
+        if clear.exists { clear.tap() }
+        if app.keyboards.firstMatch.exists { app.typeText("\n") }
+        sleep(1)
+        var last = ""
+        for page in 0..<60 {
+            var now = listQuiet(app)
+            for _ in 0..<6 { usleep(300_000); let again = listQuiet(app); if again == now { break }; now = again }
+            if now == last { break }
+            last = now
+            shot("\(who)_page")
+            listPage(app, who, page: page)
+            app.swipeUp(velocity: .slow)
+        }
+
     }
 
     func testAShortcutsChooseIcon() throws {

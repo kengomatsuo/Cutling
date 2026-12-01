@@ -69,6 +69,9 @@ struct MainContentView: View {
     @Environment(\.scenePhase) private var scenePhase
     /// New windows: the Mac's add and edit windows, and a card's editor on iPad and the iPhone Duo.
     @Environment(\.openWindow) var openWindow
+    #if DEBUG
+    @State private var showDictationProbe = false
+    #endif
 
     // MARK: Parent Bindings
     @Binding var activeSheet: ActiveSheet?
@@ -430,6 +433,9 @@ struct MainContentView: View {
         .onAppear {
             // `-OPEN_TRY_IT`: the keyboard journey starts on the setup guide's Try It page, with no taps through the toolbar and the guide.
             if ProcessInfo.processInfo.arguments.contains("-OPEN_TRY_IT") { DispatchQueue.main.async { activeSheet = .keyboardSetup } }
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("-DICTATION_PROBE") { DispatchQueue.main.async { showDictationProbe = true } }
+            #endif
         }
         #endif
         .onChange(of: hasCompletedSetup) { _, _ in startTutorialIfUnseen() }
@@ -777,6 +783,9 @@ struct MainContentView: View {
             // The stand-in measures from the same corner as the cards: the grid ignores the safe area, so the stand-in does too.
             .overlay(alignment: .topLeading) { zoomSourceView.ignoresSafeArea() }
             .background(HostWindowReader(host: hostWindow))
+            #if DEBUG
+            .sheet(isPresented: $showDictationProbe) { DictationProbeSheet() }
+            #endif
             #endif
         }
     }
