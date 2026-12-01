@@ -55,10 +55,12 @@ final class CardRevampShotsUITests: XCTestCase {
         let search = app.textFields["iconSearch"]
         if search.waitForExistence(timeout: 3) {
             search.tap()
-            search.typeText("star")
+            search.typeText("star\n")  // Search closes the keyboard, so the sheet stops moving before the tap
             sleep(1)
             shot("choose-icon-search")
-            app.buttons["star"].firstMatch.tap()
+            let star = app.buttons["star"].firstMatch
+            XCTAssertTrue(star.waitForExistence(timeout: 3), "No star in the search results")
+            star.tap()
         }
         sleep(1)
         shot("choose-icon-picked")
@@ -96,9 +98,11 @@ final class CardRevampShotsUITests: XCTestCase {
             let search = app.textFields["iconSearch"]
             if search.waitForExistence(timeout: 3) {
                 search.tap()
-                search.typeText("heart")
+                search.typeText("heart\n")  // Search closes the keyboard, so the sheet stops moving before the tap
                 sleep(1)
-                app.buttons["heart"].firstMatch.tap()
+                let heart = app.buttons["heart"].firstMatch
+                XCTAssertTrue(heart.waitForExistence(timeout: 3), "No heart in the search results")
+                heart.tap()
                 sleep(1)
             }
             app.buttons["iconPickerClose"].tap()
