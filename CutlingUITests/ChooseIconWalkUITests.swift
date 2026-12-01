@@ -115,7 +115,8 @@ final class ChooseIconWalkUITests: XCTestCase {
         XCTAssertTrue(choose.waitForExistence(timeout: 5), "No Choose Icon in Shortcuts' tile menu")
         choose.tap()
         sleep(2)
-        let search = app.searchFields.firstMatch.exists ? app.searchFields.firstMatch : app.textFields.firstMatch
+        // The sheet's own field, not the library's search bar behind it.
+        let search = app.descendants(matching: .any).matching(NSPredicate(format: "placeholderValue == 'Search Symbols'")).firstMatch
         XCTAssertTrue(search.waitForExistence(timeout: 5), "No Search Symbols field")
         walk(app, "shortcuts", searchField: search)
     }
