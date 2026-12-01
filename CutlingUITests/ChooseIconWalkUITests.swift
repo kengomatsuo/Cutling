@@ -40,9 +40,10 @@ final class ChooseIconWalkUITests: XCTestCase {
         var items: [(String, XCUIElementSnapshot)] = []
         func visit(_ node: XCUIElementSnapshot) {
             let f = node.frame
-            if (node.elementType == .button || node.elementType == .staticText), !f.isEmpty, f.minY >= 0, f.maxY <= screen.maxY,
-               f.width < screen.width * 0.6 {
-                items.append((node.elementType == .button ? "B" : "T", node))
+            // Section titles run the row's width, so only buttons are held to less than a row.
+            if (node.elementType == .button && f.width < screen.width * 0.6 || node.elementType == .staticText || node.elementType == .other && !node.label.isEmpty),
+               !f.isEmpty, f.minY >= 0, f.maxY <= screen.maxY {
+                items.append((node.elementType == .button ? "B" : node.elementType == .staticText ? "T" : "O", node))
             }
             node.children.forEach(visit)
         }
