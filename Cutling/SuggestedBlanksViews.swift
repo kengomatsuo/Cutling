@@ -113,6 +113,15 @@ struct SuggestedWordChips: View {
 
     var body: some View {
         if pending || !words.isEmpty {
+            suggestions
+                .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }
+                // "Finding keywords…" gives way to the words, and kept or dismissed words leave, in place.
+                .animation(.snappy(duration: 0.25), value: words)
+                .animation(.snappy(duration: 0.25), value: pending)
+        }
+    }
+
+    private var suggestions: some View {
             VStack(alignment: .leading, spacing: 6) {
                 // Says where the words come from, as Apple's guidance asks of generated content.
                 HStack(spacing: 4) {
@@ -158,7 +167,6 @@ struct SuggestedWordChips: View {
         }
     }
 
-}
 
 /// The cutling's words as removable chips and an "Add Keyword" field.
 struct WordChips: View {
@@ -185,6 +193,7 @@ struct WordChips: View {
                 }
                 .padding(.horizontal, compact ? 8 : 10).frame(height: compact ? 22 : 30)
                 .background(compact ? AnyShapeStyle(Color.accentColor.opacity(0.18)) : AnyShapeStyle(.quaternary), in: Capsule())
+                .transition(.scale(scale: 0.8).combined(with: .opacity))
             }
             TextField("Add Keyword", text: $draft)
                 .accessibilityIdentifier("addKeywordField")
@@ -204,6 +213,10 @@ struct WordChips: View {
                 .textInputAutocapitalization(.never)
                 #endif
         }
+        // A token comes and goes in place, and the row grows or shrinks with it, as Mail's To field does.
+        .animation(.snappy(duration: 0.25), value: words)
+        // The list's separator starts at the row's edge, where the tokens start, not at the first token's word.
+        .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }
     }
 
     private func commit() {
@@ -216,7 +229,7 @@ struct WordChips: View {
 #Preview("Suggested keywords") {
     List {
         Section {
-            WordChips(words: ["iban", "rekening"], add: { _ in }, remove: { _ in }).listRowInsets(WordChips.rowInsets)
+            WordChips(words: ["iban", "rekening", "bca", "transfer", "account", "bank account", "norek", "salary", "invoice", "payment", "bill", "kontrak", "gaji", "sewa"], add: { _ in }, remove: { _ in }).listRowInsets(WordChips.rowInsets)
             SuggestedWordChips(words: [], pending: true, keep: { _ in }, dismiss: { _ in }).listRowInsets(WordChips.rowInsets)
         } header: { Text("Keywords") } footer: { Text("Type one of these and this cutling comes first.") }
         Section {
