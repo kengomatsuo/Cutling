@@ -88,12 +88,10 @@ final class KeyboardOnlyUITests: XCTestCase {
     private func openEditorByTouch(_ app: XCUIApplication) {
         let card = any(app, "cutlingCard")
         XCTAssertTrue(card.waitForExistence(timeout: 30), "No cards")
-        let edit = app.buttons.matching(NSPredicate(format: "identifier == 'editButton' OR label == 'Edit'")).firstMatch
-        for _ in 0..<3 where !edit.exists {
-            card.press(forDuration: 1.6)
-            _ = edit.waitForExistence(timeout: 8)
-        }
-        edit.tap()
+        // A tap on a card opens its editor (2.0); the card's whole element, not its icon or name, which carry its identifier too.
+        let whole = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'cutlingCard'")).allElementsBoundByIndex
+            .first { $0.frame.height > 100 && $0.isHittable }
+        (whole ?? card).tap()
         XCTAssertTrue(any(app, "textPageRow").waitForExistence(timeout: 10), "No editor")
         let closeTip = app.buttons["Close"].firstMatch
         if closeTip.waitForExistence(timeout: 2) { closeTip.tap(); sleep(1) }
