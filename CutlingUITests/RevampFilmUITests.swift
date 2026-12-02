@@ -199,6 +199,7 @@ final class RevampFilmUITests: XCTestCase {
     /// T07 (the build before drag): Bank Account held and dragged two cards down; it is carried as a system drag item,
     /// no card moves, and on release the grid is as it was.
     @MainActor func testDragTwoDown() throws {
+        throw XCTSkip("Films the build before drag reordering; since 2.0 a dragged card reorders the grid (testDragThreePlaces)")
         let app = launch(.promo)
         let rest = order(app)
         drag(from: try spot("Home Address", in: app), to: try spot("Signature", in: app))
