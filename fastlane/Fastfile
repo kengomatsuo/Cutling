@@ -1,3 +1,4 @@
+require 'tmpdir'
 # Ensure Homebrew binaries (ImageMagick, etc.) are in PATH.
 ENV["PATH"] = "/opt/homebrew/bin:#{ENV['PATH']}"
 
@@ -205,6 +206,20 @@ end
 
 default_platform(:ios)
 
+# Locale folders the app and site carry that App Store Connect offers no store language for: an upload that
+# names one stops with "The language specified is not listed for localization", so the lanes leave them out.
+NOT_ON_APP_STORE = %w[bg bn-IN en-IN et fa fil lt lv sr sw].freeze
+
+# A copy of a metadata tree without the folders App Store Connect does not offer, for deliver's metadata_path.
+def app_store_metadata(source)
+  dir = Dir.mktmpdir("asc-metadata")
+  Dir.children(source).each do |entry|
+    next if NOT_ON_APP_STORE.include?(entry)
+    FileUtils.cp_r(File.join(source, entry), dir)
+  end
+  dir
+end
+
 platform :ios do
   # The store frames: fastlane/frames/<locale>/{iphone,ipad,mac,duo-inner,duo-outer}-NN.png, built by
   # fastlane/compose/creative/v2/build.py --store C --publish (`./deploy.sh frame`). deliver reads each folder as a
@@ -291,6 +306,7 @@ platform :ios do
       # precheck cannot read in-app purchases via an API key; the rest of
       # the metadata rules still run.
       precheck_include_in_app_purchases: false,
+      metadata_path: app_store_metadata(File.join(__dir__, "metadata")),
       skip_binary_upload: true,
       skip_screenshots: true,
       force: true,
@@ -340,7 +356,7 @@ platform :ios do
   lane :add_new_locales do
     require 'spaceship'
 
-    new_locales = locale_codes_from_json.reject { |locale| BASE_FASTLANE_LOCALES.include?(locale) }
+    new_locales = locale_codes_from_json.reject { |locale| BASE_FASTLANE_LOCALES.include?(locale) || NOT_ON_APP_STORE.include?(locale) }
     metadata_path = File.join(__dir__, "metadata")
 
     asc_login
@@ -636,7 +652,7 @@ platform :mac do
       # the metadata rules still run.
       precheck_include_in_app_purchases: false,
       platform: "osx",
-      metadata_path: "./fastlane/metadata_mac",
+      metadata_path: app_store_metadata(File.join(__dir__, "metadata_mac")),
       skip_binary_upload: true,
       skip_screenshots: true,
       force: true,
