@@ -205,7 +205,8 @@ final class KeyboardOnlyUITests: XCTestCase {
         if !onPage {
             note("w1 text page: TOUCH needed to tap the Text row (no key reached it)")
             any(app, "textPageRow").tap()
-            XCTAssertTrue(page.waitForExistence(timeout: 10), "No Text page")
+            // iOS 26's editor edits the text in its own box, where earlier systems open the Text page.
+            if !page.waitForExistence(timeout: 6) { note("w1 text page: the box edits in place (no separate Text page)") }
         }
         let tip = app.buttons["Continue"].firstMatch
         if tip.waitForExistence(timeout: 3) { tip.tap(); sleep(1); note("w1: a one-time tip asked a TOUCH (Continue)") }
@@ -213,8 +214,11 @@ final class KeyboardOnlyUITests: XCTestCase {
         shot("w1_04_text_page")
         note("w1 text page: software keyboard shown: \(app.keyboards.count > 0); focus: \(focused(app))")
 
-        // 4. Type the text.
-        let text = app.textViews.firstMatch
+        // 4. Type the text, in the box that has the cursor (or, if none has, the editor's box, given it by a touch).
+        let text = app.textViews.matching(NSPredicate(format: "hasKeyboardFocus == true")).firstMatch.exists
+            ? app.textViews.matching(NSPredicate(format: "hasKeyboardFocus == true")).firstMatch
+            : app.descendants(matching: .any).matching(identifier: "detailView").firstMatch.textViews.firstMatch
+        if !((text.value(forKey: "hasKeyboardFocus") as? Bool) ?? false) { text.tap(); sleep(1) }
         text.typeText("Hi ")
         sleep(1)
 
