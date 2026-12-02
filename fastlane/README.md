@@ -146,7 +146,7 @@ Upload macOS App Store metadata from fastlane/metadata_mac
 [bundle exec] fastlane mac upload_screenshots_mac
 ```
 
-Upload captioned Mac screenshots (fastlane/screenshots_mac/<locale>) to the editable macOS version
+Upload the Mac store frames (fastlane/frames/<locale>/mac-*.png) to the editable macOS version
 
 ----
 

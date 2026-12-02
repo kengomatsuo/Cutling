@@ -340,7 +340,7 @@ def cutling_keyboard(pad, tiles, *, pressed=None, header=None, rtl=False):
     grid = (f'<div style="position:absolute;left:{side}px;right:{side}px;top:{top}px;height:{by - top}px;overflow:hidden">'
             f'<div style="display:grid;grid-template-columns:repeat({cols},1fr);gap:{pitch - th}px {gap}px;grid-auto-rows:{th}px">{"".join(cells)}</div></div>')
     bar = (f'<img src="{(HERE.parent / "assets" / "kb20" / "ipad-bar.png").as_uri()}" style="position:absolute;top:{10 * k}px;inset-inline-start:{30 * k}px;width:{270 * k}px;height:{96 * k}px'
-           f'{";transform:scaleX(-1)" if rtl else ""}">') if pad else ""
+           f'{";transform:scaleX(-1)" if rtl else ""}">') if pad else ""  # iOS mirrors its undo, redo and paste too
     add = (f'<img src="{(HERE.parent / "assets" / "kb20" / ("add-ipad.png" if pad else "add-iphone.png")).as_uri()}" '
            f'style="width:{72 * k if pad else 112}px;height:{72 * k if pad else 112}px">')
     keyb = lambda inner, w: (f'<div style="{"flex:1" if w is None else f"width:{w}px;flex:none"};height:{bh}px;background:#FFFFFF;border-radius:{30 if not pad else 24}px;'
@@ -354,8 +354,9 @@ def cutling_keyboard(pad, tiles, *, pressed=None, header=None, rtl=False):
         row_side, row_gap = 20, 18
     row = f'<div style="position:absolute;left:{row_side}px;right:{row_side}px;top:{by}px;display:flex;gap:{row_gap}px">{keys}</div>'
     foot = "" if pad else (f'<div style="position:absolute;left:85px;top:918px">{symbol("globe", 78, "#000")}</div>'
-                           f'<div style="position:absolute;right:85px;top:913px">{symbol("mic", 78, "#000")}</div>')
-    return (f'<div style="position:relative;width:{W}px;height:{H}px;background:{"#DADCE1" if pad else "#E2E3E8"};border-radius:{radius}px {radius}px 0 0;overflow:hidden">'
+                           f'<div style="position:absolute;right:85px;top:913px">{symbol("mic", 78, "#000")}</div>')  # iOS's own row: never mirrored
+    # Right to left the keyboard mirrors as SwiftUI lays it out: cards from the right, return on the left.
+    return (f'<div dir="{"rtl" if rtl else "ltr"}" style="position:relative;width:{W}px;height:{H}px;background:{"#DADCE1" if pad else "#E2E3E8"};border-radius:{radius}px {radius}px 0 0;overflow:hidden">'
             f'{bar}{grid}{row}{foot}</div>'), H
 
 

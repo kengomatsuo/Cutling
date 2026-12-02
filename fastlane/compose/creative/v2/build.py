@@ -297,6 +297,8 @@ def fill_keyboard(parts, names, strings, w, *, pressed=None, chosen=None, cols=3
              f'display:flex;align-items:center;justify-content:center;gap:{30*k}px;color:#00be86;font-weight:600;font-size:{46*k}px;white-space:nowrap">'
              f'{symbol("keyboard", 66*k, "#00be86")}{esc(strings["keyboard_type_with_your_keyboard"])}</div>'
              f'{grid}{bottom}')
+    if rtl:
+        inner = f'<div dir="rtl" style="position:absolute;inset:0">{inner}</div>'
     return inner, H, r
 
 
