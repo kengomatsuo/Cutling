@@ -120,6 +120,9 @@ final class SmartFillInUITests: XCTestCase {
 
     @MainActor
     private func openFillACutling(from name: String, in app: XCUIApplication, shotName: String) {
+        // A first launch's More options tip takes the first touch for its own dismissal (a popover on iOS 17).
+        let tipClose = app.buttons.matching(NSPredicate(format: "label == 'Close' OR identifier == 'Close'")).firstMatch
+        if tipClose.waitForExistence(timeout: 3) { tipClose.tap(); sleep(1) }
         // The card's own element (card-sized), not its name label, which may sit under the floating search field.
         let whole = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'cutlingCard' AND label CONTAINS %@", name))
             .allElementsBoundByIndex.first { $0.frame.height > 100 && $0.isHittable }

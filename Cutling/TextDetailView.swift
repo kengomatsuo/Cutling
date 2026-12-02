@@ -836,11 +836,15 @@ struct TextDetailView: View {
         }
         .onChange(of: TutorialCoordinator.shared.step) { oldStep, newStep in
             focusForTutorialStep()
-            // A blank put in with the text box holding the keyboard (before iOS 26 the box is a SwiftUI field): the keyboard
-            // goes down so the Save tip can point at Save, which it never does over a field in use. iOS 26's box is a UIKit
-            // view SwiftUI reports no focus for, and its tip shows with the keyboard up.
-            if oldStep == .createFillIn, newStep == .createSave, !isEditing, !value.isEmpty, focusedField != nil {
-                focusedField = nil
+            // The blank's sheet is still leaving when its Done moves the walkthrough to Save, and iOS before 26 drops a popover
+            // asked for then and never asks again: once the sheet has gone, the Save tip is shown afresh.
+            if oldStep == .createFillIn, newStep == .createSave, !isEditing {
+                if #unavailable(iOS 26) {
+                    Task { @MainActor in
+                        try? await Task.sleep(for: .seconds(0.7))
+                        TutorialCoordinator.shared.resumeEditorTips()
+                    }
+                }
             }
             // Same-sheet create transition (name → value) has no new appearance,
             // so show the text tip right away — but only if nothing is focused.
