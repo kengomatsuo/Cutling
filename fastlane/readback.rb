@@ -16,9 +16,14 @@ app = Spaceship::ConnectAPI::App.find("com.matsuokengo.Cutling")
 def cell(text) = (text || "").gsub("|", "\\|").gsub("\n", " ")
 
 # "on disk n/N" counts the uploaded screenshots whose checksum matches a file
-# the upload lanes send from this checkout, so stale images show as a shortfall.
+# the upload lanes send from this checkout, so stale images show as a shortfall;
+# deliver re-sends a frame whose upload already landed, and the second copy still
+# matches disk, so a checksum seen twice in one set is named as a duplicate.
 def md5s(glob) = Dir.glob(File.join(__dir__, glob)).map { |f| Digest::MD5.file(f).hexdigest }.to_set
-def on_disk(sums, disk) = "(on disk #{sums.count { |x| disk.include?(x) }}/#{sums.size})"
+def on_disk(sums, disk)
+  dup = sums.size - sums.uniq.size
+  "(on disk #{sums.count { |x| disk.include?(x) }}/#{sums.size}#{dup.positive? ? ", #{dup} DUPLICATE" : ''})"
+end
 DISK_GLOB = { "IOS" => "frames/%s/{iphone,ipad,duo}-*.png", "MAC_OS" => "frames/%s/mac-*.png" }
 
 puts "# App Store Connect read-back, #{Time.now.utc.strftime('%Y-%m-%d %H:%M UTC')}", ""
