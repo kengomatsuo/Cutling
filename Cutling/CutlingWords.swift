@@ -143,6 +143,19 @@ nonisolated enum CutlingWords {
         return out
     }
 
+    /// Most keywords a person adds to one cutling, and the longest one, in characters: the keyboard holds every cutling's
+    /// words in memory (77 MB for the whole extension), and a keyword is a word or two, not a text.
+    static let maxAddedWords = 30
+    static let maxWordLength = 40
+
+    /// What a person typed in a keyword field, as the keywords it holds: commas, semicolons, the ideographic comma and
+    /// line breaks part them, so "home, rumah" is two; each is trimmed and cut to `maxWordLength`.
+    static func keywords(in draft: String) -> [String] {
+        draft.split(whereSeparator: { ",;、，；\n".contains($0) })
+            .map { String($0.trimmingCharacters(in: .whitespacesAndNewlines).prefix(maxWordLength)) }
+            .filter { !$0.isEmpty }
+    }
+
     static func fold(_ word: String) -> String {
         if word.utf8.allSatisfy({ ($0 >= 0x61 && $0 <= 0x7A) || $0 == 0x2D }) { return word }
         if word.allSatisfy(\.isASCII) {
@@ -189,7 +202,8 @@ nonisolated struct CutlingWordIndex: Sendable {
             if let entry {
                 put(entry.model.map(CutlingWords.fold), .model)
                 put(entry.learned, .learned)
-                put(entry.added.map(CutlingWords.fold), .added)
+                // Split as typed text is, so a keyword of two words ("home address") matches either word.
+                put(entry.added.flatMap(CutlingWords.tokens), .added)
             }
             for (word, weight) in best { postings[word, default: []].append(Hit(slot: Int32(slot), weight: weight)) }
         } }

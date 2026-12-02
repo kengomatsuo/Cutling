@@ -727,9 +727,14 @@ struct TextDetailView: View {
                     }
                     TextField("Add Keyword", text: $keywordDraft)
                         .onSubmit {
-                            let word = keywordDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+                            CutlingWords.keywords(in: keywordDraft).forEach(addWord)
                             keywordDraft = ""
-                            if !word.isEmpty { addWord(word) }
+                        }
+                        // A comma ends a keyword as Return does, so a list typed or pasted becomes its keywords.
+                        .onChange(of: keywordDraft) { _, draft in
+                            guard let last = draft.lastIndex(where: { ",;、，；\n".contains($0) }) else { return }
+                            CutlingWords.keywords(in: String(draft[...last])).forEach(addWord)
+                            keywordDraft = String(draft[draft.index(after: last)...])
                         }
                         .accessibilityIdentifier("addKeywordField")
                         #if os(iOS)
@@ -1086,8 +1091,8 @@ struct TextDetailView: View {
     }
 
     private func addWord(_ word: String) {
-        let folded = CutlingWords.fold(word)
-        guard !folded.isEmpty else { return }
+        let folded = CutlingWords.fold(String(word.prefix(CutlingWords.maxWordLength)))
+        guard !folded.isEmpty, shownWords.count < CutlingWords.maxAddedWords || shownWords.contains(where: { CutlingWords.fold($0) == folded }) else { return }
         wordsRemoved.removeAll { $0 == folded }
         if !shownWords.contains(where: { CutlingWords.fold($0) == folded }) { wordsAdded.append(folded) }
     }

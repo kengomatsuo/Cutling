@@ -128,6 +128,12 @@ struct WordChips: View {
                 .font(.system(size: compact ? 12 : 15))
                 .frame(width: compact ? 90 : 120, height: compact ? 22 : 30)
                 .onSubmit { commit() }
+                // A comma ends a word as Return does.
+                .onChange(of: draft) { _, now in
+                    guard let last = now.lastIndex(where: { ",;、，；\n".contains($0) }) else { return }
+                    CutlingWords.keywords(in: String(now[...last])).forEach(add)
+                    draft = String(now[now.index(after: last)...])
+                }
                 #if os(iOS)
                 .submitLabel(.done)
                 .autocorrectionDisabled()
@@ -137,8 +143,7 @@ struct WordChips: View {
     }
 
     private func commit() {
-        let word = draft.trimmingCharacters(in: .whitespacesAndNewlines)
+        CutlingWords.keywords(in: draft).forEach(add)
         draft = ""
-        if !word.isEmpty { add(word) }
     }
 }
