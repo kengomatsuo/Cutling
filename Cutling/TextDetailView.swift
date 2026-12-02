@@ -734,16 +734,10 @@ struct TextDetailView: View {
                     WordChips(words: shownWords, add: addWord, remove: removeWord)
                         .listRowInsets(WordChips.rowInsets)
                     // Apple Intelligence's suggestions in a row under the keywords they would join.
-                    // Two rows of their own, not one row that changes: the list replaces one with the other and animates
-                    // the height, where a row whose content grows jumps to its new height.
-                    if !suggestedWords.isEmpty {
-                        SuggestedWordChips(words: suggestedWords, pending: false, keep: addWord, dismiss: removeWord)
+                    // One row: Apple Intelligence's mark stays while "Finding keywords…" blur-replaces into the suggestions.
+                    if wordsPending || !suggestedWords.isEmpty {
+                        SuggestedWordChips(words: suggestedWords, pending: wordsPending, keep: addWord, dismiss: removeWord)
                             .listRowInsets(WordChips.rowInsets)
-                            .id("suggestedKeywords")
-                    } else if wordsPending {
-                        SuggestedWordChips(words: [], pending: true, keep: addWord, dismiss: removeWord)
-                            .listRowInsets(WordChips.rowInsets)
-                            .id("findingKeywords")
                     }
                 } header: {
                     Text("Keywords")

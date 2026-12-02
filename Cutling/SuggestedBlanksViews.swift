@@ -107,10 +107,15 @@ struct SuggestedBlanksStrip: View {
 extension EnvironmentValues {
     /// How the keyword rows animate their changes; previews slow it down to show the motion in stills.
     @Entry var keywordsAnimation: Animation = .snappy(duration: 0.25)
+    /// How long the old content takes to leave before the new comes in (out first, then in).
+    @Entry var keywordsHandOff: Duration = .milliseconds(200)
 }
 
 struct SuggestedWordChips: View {
     @Environment(\.keywordsAnimation) private var motion
+    @Environment(\.keywordsHandOff) private var handOff
+    /// The suggestions are drawn only once "Finding keywords…" has gone, so the two never blur through each other.
+    @State private var shown: [String] = []
     let words: [String]
     let pending: Bool
     var compact = false
@@ -119,19 +124,31 @@ struct SuggestedWordChips: View {
 
     var body: some View {
         if pending || !words.isEmpty {
+            row
+                .onAppear { shown = words }
+                .onChange(of: words) { old, new in
+                    // First arrival: the line leaves, then the suggestions come. Later changes (one kept or dismissed) at once.
+                    guard old.isEmpty, !new.isEmpty else { withAnimation(motion) { shown = new }; return }
+                    Task { try? await Task.sleep(for: handOff); withAnimation(motion) { shown = new } }
+                }
+        }
+    }
+
+    private var row: some View {
             HStack(alignment: .center, spacing: 10) {
                 Self.mark(size: compact ? 16 : 20)
-                    .modifier(Working(active: pending && words.isEmpty))
+                    .modifier(Working(active: pending && shown.isEmpty))
                     .accessibilityLabel(Text("Suggested") + Text(verbatim: ", Apple Intelligence"))
-                if pending && words.isEmpty {
+                if words.isEmpty && pending {
                     Text("Finding keywords…")
                         .font(.system(size: compact ? 12 : 15))
                         .loadingShine(colors: Color.appleIntelligence)
                         .foregroundStyle(.tertiary)
-                        .transition(.opacity)
-                } else {
+                        // SwiftUI's own replace: the line blurs out as the suggestions blur in.
+                        .transition(.blurReplace)
+                } else if !shown.isEmpty {
                     WrapLayout {
-                        ForEach(words, id: \.self) { word in
+                        ForEach(shown, id: \.self) { word in
                             Button { keep(word) } label: {
                                 HStack(spacing: 4) {
                                     Image(systemName: "plus.circle").foregroundStyle(.tint)
@@ -148,12 +165,12 @@ struct SuggestedWordChips: View {
                             .transition(.scale(scale: 0.8).combined(with: .opacity))
                         }
                     }
+                    .transition(.blurReplace)
                 }
             }
             .animation(motion, value: words)
             .animation(motion, value: pending)
             .alignmentGuide(.listRowSeparatorLeading) { d in d[.leading] }
-        }
     }
 
     /// The mark breathes while the model works (SF Symbols' breathe, iOS 18; a pulse on iOS 17).
@@ -326,17 +343,13 @@ private struct SuggestionArrival: View {
         List {
             Section {
                 WordChips(words: ["iban", "rekening"], add: { _ in }, remove: { _ in }).listRowInsets(WordChips.rowInsets)
-                if done {
-                    SuggestedWordChips(words: ["bank", "transfer", "account number"], pending: false, keep: { _ in }, dismiss: { _ in })
-                        .listRowInsets(WordChips.rowInsets).id("suggestedKeywords")
-                } else {
-                    SuggestedWordChips(words: [], pending: true, keep: { _ in }, dismiss: { _ in })
-                        .listRowInsets(WordChips.rowInsets).id("findingKeywords")
-                }
+                SuggestedWordChips(words: done ? ["bank", "transfer", "account number"] : [], pending: !done, keep: { _ in }, dismiss: { _ in })
+                    .listRowInsets(WordChips.rowInsets)
             } header: { Text("Keywords") } footer: { Text("Type one of these and this cutling comes first.") }
         }
         .animation(.linear(duration: 6), value: done)
-        .environment(\.keywordsAnimation, .linear(duration: 6))
+        .environment(\.keywordsAnimation, .linear(duration: 2))
+        .environment(\.keywordsHandOff, .seconds(2))
         .task { try? await Task.sleep(for: .seconds(1)); done = true }
     }
 }
