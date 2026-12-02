@@ -54,7 +54,12 @@ index = CutlingWordIndex(texts: texts, entries: CutlingWords.load(from: dir))
 check("a two-word keyword matches either word", index.rank("what are your hours", limit: 1).first == ids[3])
 CutlingWords.change(in: dir, notify: false) { $0[ids[1], default: CutlingWordEntry()].model = ["transfer", "payment", "account"] }
 index = CutlingWordIndex(texts: texts, entries: CutlingWords.load(from: dir))
-check("model word ranks", index.rank("can I pay by transfer", limit: 1).first == ids[1])
+check("a model word waits until kept", index.rank("can I pay by transfer", limit: 1).first != ids[1])
+check("a model word is suggested", CutlingWords.load(from: dir)[ids[1]]?.suggested == ["transfer", "payment", "account"])
+CutlingWords.change(in: dir, notify: false) { $0[ids[1], default: CutlingWordEntry()].added.append("transfer") }
+index = CutlingWordIndex(texts: texts, entries: CutlingWords.load(from: dir))
+check("a kept model word ranks", index.rank("can I pay by transfer", limit: 1).first == ids[1])
+check("a kept word is no longer suggested", CutlingWords.load(from: dir)[ids[1]]?.suggested == ["payment", "account"])
 for _ in 0..<30 { CutlingWords.learn("word\(Int.random(in: 0...9999)) x\(UUID().uuidString.prefix(4).filter(\.isLetter))a", for: ids[2], in: dir) }
 check("learned capped at 24", (CutlingWords.load(from: dir)[ids[2]]?.learned.count ?? 0) <= 24)
 

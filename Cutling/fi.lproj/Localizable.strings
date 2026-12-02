@@ -970,3 +970,5 @@
 "Tap a Card to Edit It" = "Muokkaa korttia napauttamalla";
 "Tapping a card now opens it, as in Shortcuts. The button in its corner copies it." = "Kortin napauttaminen avaa nyt sen, kuten Pikakomennoissa. Kortin kulmassa oleva painike kopioi sen.";
 
+/* MARK: - Apple Intelligence keywords (REL-20) */
+"Finding keywords…" = "Etsitään avainsanoja…";

@@ -32,7 +32,6 @@ struct TextDetailView: View {
     @State private var value: String
     @State private var icon: String
     @State private var showIconPicker = false
-    @State private var keywordDraft = ""
     @State private var showLeaveTutorialAlert = false
     @State private var showLimitAlert = false
     @State private var limitAlertMessage = ""
@@ -172,6 +171,18 @@ struct TextDetailView: View {
     private var wordsEntry: CutlingWordEntry? { existingItem.flatMap { wordsLive.entries[$0.id] } }
     private var shownWords: [String] {
         (wordsEntry?.shown ?? []).filter { !wordsRemoved.contains(CutlingWords.fold($0)) } + wordsAdded
+    }
+    /// Apple's model's words not yet kept or dismissed here.
+    private var suggestedWords: [String] {
+        let taken = Set((wordsAdded + wordsRemoved).map(CutlingWords.fold))
+        return (wordsEntry?.suggested ?? []).filter { !taken.contains(CutlingWords.fold($0)) }
+    }
+    /// Apple's model has yet to read this cutling's saved text (it reads a few seconds after a save, on Apple Intelligence
+    /// devices, in the languages it knows; never sensitive text).
+    private var wordsPending: Bool {
+        guard let item = existingItem, item.kind == .text, CutlingSense.supports(item.plainValue),
+              SensitiveContentType.detect(in: item.plainValue).isEmpty else { return false }
+        return wordsEntry?.modelFor != CutlingSense.fingerprint(item.plainValue)
     }
     private var blanksOffered: Bool { FillIns.isOn && format != .code && !blanksHiddenNow && wordsEntry?.blanksDismissed != true }
     private var visibleBlankChips: [BlankChip] { blanksOffered ? blankChips.filter { value.contains($0.text) } : [] }
@@ -513,6 +524,8 @@ struct TextDetailView: View {
                     SettingsRow(title: "Keywords", desc: Text("Type one of these and this cutling comes first."))
                     WordChips(words: shownWords, compact: true, add: addWord, remove: removeWord)
                         .padding(.horizontal, 14).padding(.bottom, 9)
+                    SuggestedWordChips(words: suggestedWords, pending: wordsPending, compact: true, keep: addWord, dismiss: removeWord)
+                        .padding(.horizontal, 14).padding(.bottom, 9)
                 }
             }
             SettingsRow(title: "Suggest for Input Types", desc: Text("When you focus a text field of a matching type, this cutling will appear at the top of the keyboard.")) {
@@ -715,33 +728,15 @@ struct TextDetailView: View {
                 .font(.caption)
             }
             if CutlingWords.enabled {
-                // A plain list, as Contacts and Settings edit theirs: one row a keyword, swipe to delete, and a field
-                // row that adds what is typed on Return.
+                // Keywords as tokens with one field, as Photos keeps a photo's keywords and Reminders a reminder's tags;
+                // what Apple's model suggests waits under them until kept.
                 Section {
-                    ForEach(shownWords, id: \.self) { word in
-                        Text(verbatim: word)
+                    WordChips(words: shownWords, add: addWord, remove: removeWord)
+                        .listRowInsets(WordChips.rowInsets)
+                    if wordsPending || !suggestedWords.isEmpty {
+                        SuggestedWordChips(words: suggestedWords, pending: wordsPending, keep: addWord, dismiss: removeWord)
+                            .listRowInsets(WordChips.rowInsets)
                     }
-                    .onDelete { offsets in
-                        let words = shownWords
-                        for index in offsets where words.indices.contains(index) { removeWord(words[index]) }
-                    }
-                    TextField("Add Keyword", text: $keywordDraft)
-                        .onSubmit {
-                            CutlingWords.keywords(in: keywordDraft).forEach(addWord)
-                            keywordDraft = ""
-                        }
-                        // A comma ends a keyword as Return does, so a list typed or pasted becomes its keywords.
-                        .onChange(of: keywordDraft) { _, draft in
-                            guard let last = draft.lastIndex(where: { ",;、，；".contains($0) }) else { return }
-                            CutlingWords.keywords(in: String(draft[...last])).forEach(addWord)
-                            keywordDraft = String(draft[draft.index(after: last)...])
-                        }
-                        .accessibilityIdentifier("addKeywordField")
-                        #if os(iOS)
-                        .submitLabel(.done)
-                        .autocorrectionDisabled()
-                        .textInputAutocapitalization(.never)
-                        #endif
                 } header: {
                     Text("Keywords")
                 } footer: {

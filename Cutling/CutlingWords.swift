@@ -33,10 +33,17 @@ nonisolated struct CutlingWordEntry: Codable, Equatable, Sendable {
     /// The person hid the editor's Suggested Blanks for this cutling.
     var blanksDismissed: Bool? = nil
 
-    /// The words the editor lists: learned, written by the model, and added, less the removed, without repeats.
+    /// The words the editor lists as the cutling's: added and learned, less the removed, without repeats.
     var shown: [String] {
         var seen = Set(removed)
-        return (added + learned + model).filter { seen.insert($0).inserted }
+        return (added + learned).filter { seen.insert($0).inserted }
+    }
+
+    /// The words Apple's model wrote that the person has neither kept (added) nor dismissed (removed): offered as
+    /// suggestions, and matched only once kept, as Apple's generative AI guidance keeps people in control of generated content.
+    var suggested: [String] {
+        var seen = Set((removed + added).map(CutlingWords.fold))
+        return model.filter { seen.insert(CutlingWords.fold($0)).inserted }
     }
 
     var isEmpty: Bool { learned.isEmpty && model.isEmpty && added.isEmpty && removed.isEmpty && autoNamed == nil && modelNamed == nil && blanksDismissed == nil }
@@ -184,7 +191,7 @@ nonisolated struct CutlingWordIndex: Sendable {
     static let empty = CutlingWordIndex()
 
     /// Weight of a word by where it came from: one the person added counts most, one learned from their typing next.
-    private enum Source: Float { case own = 1, model = 1.2, learned = 1.6, added = 2 }
+    private enum Source: Float { case own = 1, learned = 1.6, added = 2 }
 
     init() {}
 
@@ -200,7 +207,7 @@ nonisolated struct CutlingWordIndex: Sendable {
             }
             put(CutlingWords.tokens(item.text), .own)
             if let entry {
-                put(entry.model.map(CutlingWords.fold), .model)
+                // The model's words count once the person keeps them, as added words; until then they are only offered.
                 put(entry.learned, .learned)
                 // Split as typed text is, so a keyword of two words ("home address") matches either word.
                 put(entry.added.flatMap(CutlingWords.tokens), .added)

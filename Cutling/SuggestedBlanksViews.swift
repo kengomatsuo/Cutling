@@ -101,8 +101,71 @@ struct SuggestedBlanksStrip: View {
     }
 }
 
-/// The cutling's words as removable chips and an "Add a word" field.
+/// Keywords Apple's model wrote, offered under its mark: a tap keeps one (it becomes the cutling's), × dismisses it.
+/// While the model is still reading the cutling, grey placeholder chips pulse in the system's pending state
+/// (`invalidatableContent` under the `invalidated` redaction).
+struct SuggestedWordChips: View {
+    let words: [String]
+    let pending: Bool
+    var compact = false
+    let keep: (String) -> Void
+    let dismiss: (String) -> Void
+
+    var body: some View {
+        if pending || !words.isEmpty {
+            VStack(alignment: .leading, spacing: 6) {
+                // Says where the words come from, as Apple's guidance asks of generated content.
+                HStack(spacing: 4) {
+                    Image(systemName: "apple.intelligence")
+                    Text("Suggested")
+                }
+                .font(.system(size: compact ? 12 : 13, weight: .semibold))
+                .foregroundStyle(.secondary)
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel(Text("Suggested") + Text(verbatim: ", Apple Intelligence"))
+                WrapLayout {
+                    if pending && words.isEmpty {
+                        // The chips Apple's model is still writing: grey shapes with a band of light sweeping over them.
+                        // What the model is doing, in words, with a band of light crossing them, as Apple Intelligence
+                        // shows while it works.
+                        Text("Finding keywords…")
+                            .font(.system(size: compact ? 12 : 15))
+                            .foregroundStyle(.secondary)
+                            .loadingShine()
+                    } else {
+                        ForEach(words, id: \.self) { word in
+                            HStack(spacing: 4) {
+                                Button { keep(word) } label: {
+                                    HStack(spacing: 3) {
+                                        Image(systemName: "plus").font(.system(size: compact ? 9 : 11, weight: .bold))
+                                        Text(verbatim: word)
+                                    }
+                                }
+                                .buttonStyle(.plain)
+                                Button { dismiss(word) } label: {
+                                    Image(systemName: "xmark").font(.system(size: compact ? 8 : 10, weight: .bold)).foregroundStyle(.secondary)
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel(Text("Remove \(word)"))
+                            }
+                            .font(.system(size: compact ? 12 : 15))
+                            .padding(.horizontal, compact ? 8 : 10).frame(height: compact ? 22 : 30)
+                            .overlay(Capsule().strokeBorder(.tertiary, lineWidth: 1))
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+}
+
+/// The cutling's words as removable chips and an "Add Keyword" field.
 struct WordChips: View {
+    /// In a list, a row of 30 pt chips takes 8 pt above and below and the list's 20 pt sides, so it stands as tall as a
+    /// text field row beside it (46 pt, measured in an inset grouped list on iOS 27.2).
+    static let rowInsets = EdgeInsets(top: 8, leading: 20, bottom: 8, trailing: 20)
+
     let words: [String]
     var compact = false
     let add: (String) -> Void
@@ -123,7 +186,8 @@ struct WordChips: View {
                 .padding(.horizontal, compact ? 8 : 10).frame(height: compact ? 22 : 30)
                 .background(compact ? AnyShapeStyle(Color.accentColor.opacity(0.18)) : AnyShapeStyle(.quaternary), in: Capsule())
             }
-            TextField("Add a word", text: $draft)
+            TextField("Add Keyword", text: $draft)
+                .accessibilityIdentifier("addKeywordField")
                 .textFieldStyle(.plain)
                 .font(.system(size: compact ? 12 : 15))
                 .frame(width: compact ? 90 : 120, height: compact ? 22 : 30)
@@ -147,3 +211,20 @@ struct WordChips: View {
         draft = ""
     }
 }
+
+#if os(iOS) && DEBUG
+#Preview("Suggested keywords") {
+    List {
+        Section {
+            TextField("Add Keyword", text: .constant(""))
+            Text(verbatim: "iban")
+        } header: { Text("Reference rows") }
+        Section {
+            WordChips(words: ["iban", "rekening"], add: { _ in }, remove: { _ in })
+                .listRowInsets(WordChips.rowInsets)
+            SuggestedWordChips(words: ["bank", "transfer", "account number"], pending: false, keep: { _ in }, dismiss: { _ in })
+                .listRowInsets(WordChips.rowInsets)
+        } header: { Text("Keywords") } footer: { Text("Type one of these and this cutling comes first.") }
+    }
+}
+#endif
