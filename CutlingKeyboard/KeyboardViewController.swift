@@ -1008,19 +1008,30 @@ class KeyboardViewController: UIInputViewController {
         let proxy = textDocumentProxy
         // A keyboard is not told the field's width or font. Apple's own wraps the setup guide's field (body text, 17 pt)
         // at the keyboard's width less 104 pt: its first row ends at "lazy " on a 440 pt iPhone, iOS 27.2.
+        let before = proxy.documentContextBeforeInput ?? ""
+        let here = (before as NSString).length
+        // The column up and down keep: kept while the caret is still where the last move left it.
+        var goalX = trackpadGoal?.at == here ? trackpadGoal?.x : nil
         let offset = Self.cursorOffset(characters: characters, lines: lines, width: max(120, view.bounds.width - 104),
                                        font: .preferredFont(forTextStyle: .body),
-                                       before: proxy.documentContextBeforeInput ?? "", after: proxy.documentContextAfterInput ?? "")
+                                       before: before, after: proxy.documentContextAfterInput ?? "", goalX: &goalX)
+        trackpadGoal = goalX.map { (x: $0, at: here + offset) }
         guard offset != 0 else { return }
         proxy.adjustTextPosition(byCharacterOffset: offset)
         refreshWordBeforeCursor()
     }
+    /// The x up and down keep across the rows a trackpad slide passes, and the caret position it belongs to.
+    private var trackpadGoal: (x: CGFloat, at: Int)?
 
     /// The `adjustTextPosition(byCharacterOffset:)` offset (UTF-16) that moves the cursor `lines` rows up or down and
     /// `characters` across in the text the proxy shows around it, laid out with TextKit as the field wraps it (by words,
     /// at `width`, in `font`). Up and down keep the cursor's x, as Apple's does (from the end of "A second line to move
     /// into", two rows up lands after "dog and keeps running pa"); across, it stops at its row's start or end.
-    static func cursorOffset(characters: Int, lines: Int, width: CGFloat, font: UIFont, before: String, after: String) -> Int {
+    /// `goalX` is the column up and down aim for: a row shorter than it stops the caret at its end, and the next row
+    /// still aims for the column, as Apple's does (from the end of "A second line to move into", up past the short row
+    /// "barn" lands after "dog and keeps running pa", not under "barn"); a move across shifts it.
+    static func cursorOffset(characters: Int, lines: Int, width: CGFloat, font: UIFont, before: String, after: String,
+                             goalX: inout CGFloat?) -> Int {
         let text = before + after
         let length = (text as NSString).length
         let start = (before as NSString).length
@@ -1065,7 +1076,8 @@ class KeyboardViewController: UIInputViewController {
         var index = start
         if lines != 0 {
             let here = row(index)
-            let x = caretX(index)
+            let x = goalX ?? caretX(index)
+            goalX = x
             let y = here.rect.midY + CGFloat(lines) * here.rect.height
             let top = unsafe layout.lineFragmentRect(forGlyphAt: 0, effectiveRange: nil).midY
             let bottom = layout.extraLineFragmentRect.isEmpty
@@ -1087,7 +1099,13 @@ class KeyboardViewController: UIInputViewController {
         }
         if characters != 0 {
             let line = row(index)
-            index = min(max(index + characters, line.range.location), NSMaxRange(line.range))
+            let wanted = index + characters
+            index = min(max(wanted, line.range.location), NSMaxRange(line.range))
+            // Across moves the column too, past the row's end when the row is short: sliding up and right from the end
+            // of "A second line to move into" crosses the short row "barn" and still lands to the right, as Apple's.
+            // Stopped at a row's edge, the column the slide was aiming for moves on from where it was, not from the edge.
+            let step = ("n" as NSString).size(withAttributes: [.font: font]).width
+            goalX = wanted == index ? caretX(index) : (goalX ?? caretX(index)) + CGFloat(characters) * step
         }
         index = min(max(index, 0), length)
         // Never split a composed character (emoji, accents): move to the nearest whole one.
@@ -2246,6 +2264,9 @@ struct CutlingKeyView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     /// The Inserted or Copied mark as drawn; follows `isCopied` (see the onChange below).
     @State private var markShown = false
+    /// The key's own words blurred under the mark; they leave before the mark comes and return after it has gone, so
+    /// the two never show over each other.
+    @State private var dimmed = false
     
     private var cardHeight: CGFloat {
         KeyStyle.cardHeight(for: horizontalSizeClass)
@@ -2260,6 +2281,10 @@ struct CutlingKeyView: View {
                 }
             }
             .opacity(isBlank ? 0 : 1)
+            // Under the Inserted mark the key's own words blur and dim: a blur animates smoothly both ways, where a
+            // material laid over the key popped as it faded out (a material does not fade, filmed as a glitch).
+            .blur(radius: dimmed ? 6 : 0)
+            .opacity(dimmed ? 0.3 : 1)
             .frame(maxWidth: .infinity, minHeight: cardHeight, maxHeight: cardHeight, alignment: .topLeading)
             .background(KeyStyle.keyColor, in: RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous))
             .contentShape(RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous))
@@ -2279,9 +2304,6 @@ struct CutlingKeyView: View {
                 // Apple's motion for a tap's confirmation: no overshoot (a tap has no momentum), the label blurs in and
                 // out in place, and the checkmark draws itself (iOS 26 Draw On); the look is unchanged.
                 if markShown {
-                    RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous)
-                        .fill(.ultraThinMaterial)
-                        .transition(.opacity)
                     Label {
                         Text(cutling.kind == .text && !copiedStyled ? "Inserted" : "Copied", bundle: snapshotBundle)
                     } icon: {
@@ -2306,7 +2328,11 @@ struct CutlingKeyView: View {
         // went in one frame); the mark follows on the next turn of the run loop, in its own animation.
         .onChange(of: isCopied) { _, now in
             DispatchQueue.main.async {
-                withAnimation(.smooth(duration: 0.3)) { markShown = now }
+                withAnimation(.smooth(duration: 0.2)) { if now { dimmed = true } else { markShown = false } }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) {
+                    guard isCopied == now else { return }
+                    withAnimation(.smooth(duration: 0.25)) { if now { markShown = true } else { dimmed = false } }
+                }
             }
         }
     }
