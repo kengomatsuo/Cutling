@@ -136,7 +136,8 @@ final class KeyboardPressFeelUITests: XCTestCase {
         press(plainKey, "cutling_key", hold)
         let afterKey = value(field).count
         XCTAssertGreaterThan(afterKey, typed, "A held cutling key should type it on release")
-        press(screenPoint(spaceX, rowY, in: app), "cutling_space", hold)
+        // A tap: held as long as the other presses, the space bar becomes the trackpad and types nothing, as Apple's does.
+        screenPoint(spaceX, rowY, in: app).tap(); sleep(rest); mark("cutling_space")
         XCTAssertEqual(value(field).count, afterKey + 1, "Space should type one character")
         screenPoint(deleteX, rowY, in: app).tap(); sleep(rest); mark("cutling_delete_tap")
         XCTAssertEqual(value(field).count, afterKey, "A delete tap should take one character")
