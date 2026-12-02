@@ -68,7 +68,8 @@ final class TutorialFillInUITests: SetupMockTestCase {
         dump(app, "fill-in-step")
 
         // The walkthrough types in the form's own box (TextDetailView.textBox), with the variables bar above the keyboard.
-        let box = app.textViews.firstMatch
+        // The editor's own box: the cards behind the sheet draw their text in text views too.
+        let box = app.descendants(matching: .any).matching(identifier: "detailView").firstMatch.textViews.firstMatch
         XCTAssertTrue(box.waitForExistence(timeout: 6), "No text box on the fill-in step")
         box.tap()
         sleep(2)

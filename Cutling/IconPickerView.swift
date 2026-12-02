@@ -17,6 +17,11 @@ struct IconPickerView: View {
     var color: Binding<Color>?
     @Environment(\.dismiss) private var dismiss
     @State private var searchText = ""
+    /// The search field has the keyboard.
+    @State private var searchFocused = false
+    /// Searching, as Shortcuts shows it: while the field is focused or holds words, the colours step aside, the symbols'
+    /// card rises under the icon, and a round × beside the field ends the search (filmed on iOS 27.2).
+    private var searching: Bool { searchFocused || !searchText.isEmpty }
     /// The large icon has scrolled under the top bar: Shortcuts then shows the icon small in the bar's middle.
     @State private var iconInBar = false
     /// The sheet's top bar height: none on the iPhone Duo's outer screen, where the close button moves to the side column.
@@ -85,13 +90,17 @@ struct IconPickerView: View {
                     // 65 pt from the icon to the colours under a top bar, 35 pt where the close button sits in the side
                     // column (the iPhone Duo's outer screen), as Shortcuts measures on each.
                     preview.padding(.bottom, topInset > 30 ? 48 : 18)
-                    if let color { colorCard(color) }
+                    if let color, !searching { colorCard(color).transition(.opacity.combined(with: .scale(scale: 0.96, anchor: .top))) }
                     symbolCard
                 }
                 .padding(.horizontal, 16)
                 .padding(.bottom, 24)
+                .animation(.smooth(duration: 0.3), value: searching)
             }
             .scrollDismissesKeyboard(.immediately)
+            // Shortcuts' top edge is iOS 26's soft scroll edge: content fades under the close button with no band, where
+            // the hard style drew a lighter strip with a line under it (filmed while searching, iOS 27.2).
+            .modifier(SoftTopEdge())
             .onChange(of: sheet.size.width, initial: true) { _, width in
                 swatchRowWidth = max(48, width - 32 - 44)
                 symbolRowWidth = max(50, width - 32 - 24)
@@ -179,10 +188,28 @@ struct IconPickerView: View {
         VStack(alignment: .leading, spacing: 0) {
             #if os(iOS)
             // iOS's own search field: its magnifier, placeholder and clear button.
-            SystemSearchField(text: $searchText, placeholder: String(localized: "Search Symbols"))
-                .frame(height: 44)
-                .padding(.horizontal, 3)
-                .padding(.bottom, 21)
+            HStack(spacing: 6) {
+                SystemSearchField(text: $searchText, focused: $searchFocused, placeholder: String(localized: "Search Symbols"))
+                    .frame(height: 44)
+                if searching {
+                    // Shortcuts' end-search button: a 44 pt circle of the field's fill with an x, which clears the words and
+                    // puts the keyboard away.
+                    Button {
+                        searchText = ""
+                        searchFocused = false
+                    } label: {
+                        Image(systemName: "xmark").font(.system(size: 17, weight: .medium)).foregroundStyle(.primary)
+                            .frame(width: 44, height: 44)
+                            .background(Color(uiColor: .tertiarySystemFill), in: Circle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(Text("Cancel"))
+                    .accessibilityIdentifier("iconSearchCancel")
+                    .transition(.opacity.combined(with: .scale(scale: 0.8)))
+                }
+            }
+            .padding(.horizontal, 3)
+            .padding(.bottom, 21)
             #else
             TextField("Search Symbols", text: $searchText)
                 .textFieldStyle(.roundedBorder)
@@ -237,12 +264,20 @@ struct IconPickerView: View {
     }
 }
 
+/// iOS 26's soft scroll edge at the top; earlier systems keep their own bar.
+private struct SoftTopEdge: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(iOS 26, macOS 26, *) { content.scrollEdgeEffectStyle(.soft, for: .top) } else { content }
+    }
+}
+
 #if os(iOS)
 /// UIKit's search field in SwiftUI, sized and filled as Shortcuts' Search Symbols measures (iOS 27.2): a 44 pt grey
 /// capsule of the system's tertiary fill, with the system's magnifier, placeholder, clear button and keyboard behaviour.
 /// UISearchBar would add its own margins and fix the field at 36 pt.
 private struct SystemSearchField: UIViewRepresentable {
     @Binding var text: String
+    @Binding var focused: Bool
     let placeholder: String
 
     func makeUIView(context: Context) -> UISearchTextField {
@@ -261,6 +296,8 @@ private struct SystemSearchField: UIViewRepresentable {
         field.autocapitalizationType = .none
         field.autocorrectionType = .no
         field.returnKeyType = .search
+        // The Search key stays grey until there is something to search for, as on Shortcuts' keyboard.
+        field.enablesReturnKeyAutomatically = true
         field.accessibilityIdentifier = "iconSearch"
         field.delegate = context.coordinator
         field.addTarget(context.coordinator, action: #selector(Coordinator.changed(_:)), for: .editingChanged)
@@ -270,13 +307,17 @@ private struct SystemSearchField: UIViewRepresentable {
 
     func updateUIView(_ field: UISearchTextField, context: Context) {
         if field.text != text { field.text = text }
+        if !focused, field.isFirstResponder { field.resignFirstResponder() }
     }
 
-    func makeCoordinator() -> Coordinator { Coordinator(text: $text) }
+    func makeCoordinator() -> Coordinator { Coordinator(text: $text, focused: $focused) }
 
     final class Coordinator: NSObject, UITextFieldDelegate {
         let text: Binding<String>
-        init(text: Binding<String>) { self.text = text }
+        let focused: Binding<Bool>
+        init(text: Binding<String>, focused: Binding<Bool>) { self.text = text; self.focused = focused }
+        func textFieldDidBeginEditing(_ field: UITextField) { focused.wrappedValue = true }
+        func textFieldDidEndEditing(_ field: UITextField) { focused.wrappedValue = false }
         @objc func changed(_ field: UITextField) { text.wrappedValue = field.text ?? "" }
         /// The keyboard's Search key closes the keyboard and keeps the results, as in Shortcuts.
         func textFieldShouldReturn(_ field: UITextField) -> Bool { field.resignFirstResponder(); return true }
