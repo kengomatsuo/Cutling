@@ -27,6 +27,17 @@ def on_disk(sums, disk, unfinished = 0)
 end
 DISK_GLOB = { "IOS" => "frames/%s/{iphone,ipad,duo}-*.png", "MAC_OS" => "frames/%s/mac-*.png" }
 
+# A custom product page's frames on disk are the ones its spec file sends (custom_product_pages.rb), keyed by page
+# name and locale; an approved version still shows the images it was approved with, so it reads short of disk.
+CPP_DISK = Hash.new { |h, k| h[k] = Set.new }
+Dir.glob(File.join(__dir__, "..", "docs", "aso", "cpp-2.0", "*.json")).each do |f|
+  (JSON.parse(File.read(f, encoding: "UTF-8"))["pages"] || []).each do |p|
+    p["locales"].each do |locale, l|
+      (l["screenshots"] || {}).each_value { |paths| paths.each { |x| CPP_DISK[[p["name"], locale]] << Digest::MD5.file(x).hexdigest } }
+    end
+  end
+end
+
 puts "# App Store Connect read-back, #{Time.now.utc.strftime('%Y-%m-%d %H:%M UTC')}", ""
 
 # Without a version in preparation there is no editable app info; the live one is read then
@@ -67,11 +78,12 @@ c.get("v1/apps/#{app.id}/appCustomProductPages").body["data"].each do |page|
     locs.concat(resp.body["data"])
     locs.sort_by { |l| l.dig("attributes", "locale") }.each do |l|
       kws = c.get("v1/appCustomProductPageLocalizations/#{l['id']}/searchKeywords").body["data"].map { |k| k["id"] }
-      disk = md5s("screenshots_cpp/*/#{l.dig('attributes', 'locale')}/*.png")
+      disk = CPP_DISK[[a["name"], l.dig("attributes", "locale")]]
       sets = c.get("v1/appCustomProductPageLocalizations/#{l['id']}/appScreenshotSets").body["data"].map do |s|
         shots = c.get("v1/appScreenshotSets/#{s['id']}/appScreenshots").body["data"]
         sums = shots.map { |x| x.dig("attributes", "sourceFileChecksum") }
-        "#{s.dig('attributes', 'screenshotDisplayType').sub('APP_', '')}=#{shots.size} #{on_disk(sums, disk)}"
+        busy = shots.count { |x| x.dig("attributes", "assetDeliveryState", "state") != "COMPLETE" }
+        "#{s.dig('attributes', 'screenshotDisplayType').sub('APP_', '')}=#{shots.size} #{on_disk(sums, disk, busy)}"
       end
       puts "| #{l.dig('attributes', 'locale')} | #{(l.dig('attributes', 'promotionalText') || '').size} | #{kws.join(',')} | #{sets.join(' ')} |"
     end
