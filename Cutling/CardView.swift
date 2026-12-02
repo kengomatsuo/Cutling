@@ -323,6 +323,9 @@ struct CardView: View {
 
     // MARK: - Shared
 
+    /// The copy button's colour: the card's own on a light card, white on a picture.
+    private var copyInk: Color { item.kind == .image ? .white : item.tintColor }
+
     private var topRightButton: some View {
         ZStack {
             if isSelecting {
@@ -339,22 +342,31 @@ struct CardView: View {
                     .frame(width: buttonSize, height: buttonSize)
             } else {
                 Button(action: onCopy) {
-                    ZStack {
-                        Circle()
-                            .fill(item.kind == .image ? AnyShapeStyle(.thinMaterial) : AnyShapeStyle(.quinary))
-                        // Copies the card, where Shortcuts' tile has its filled play button.
-                        Image(systemName: "doc.on.doc.fill")
-                            .font(.subheadline)
-                            .foregroundStyle(Color.primary)
-                    }
-                    .frame(width: buttonSize, height: buttonSize)
+                    // Copies the card, where Shortcuts' tile has its play button: Shortcuts draws a white glyph on a white
+                    // circle at a quarter over the tile's colour; a card is light, so its glyph takes the card's colour on a
+                    // circle of that colour at a fifth. Once copied it shows a check, as Shortcuts' does when a run ends.
+                    Image(systemName: isCopied ? "checkmark" : "doc.on.doc.fill")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(copyInk)
+                        .contentTransition(.symbolEffect(.replace))
+                        .frame(width: buttonSize, height: buttonSize)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(CopyPressStyle(circle: copyInk.opacity(item.kind == .image ? 0.3 : 0.18)))
                 .disabled(!cardInteractive)
                 .accessibilityLabel(Text("Copy"))
                 .accessibilityIdentifier("copyButton")
             }
         }
+    }
+}
+
+/// Shortcuts' play button while held: its glyph fades to half, the circle stays (recorded on iOS 27.2).
+private struct CopyPressStyle: ButtonStyle {
+    let circle: Color
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .opacity(configuration.isPressed ? 0.5 : 1)
+            .background(Circle().fill(circle))
     }
 }
 
@@ -552,5 +564,29 @@ class CutlingActivityItemSource: NSObject, UIActivityItemSource {
         }
         return metadata
     }
+}
+#endif
+
+#if os(iOS) && DEBUG
+#Preview("Cards, copy button") {
+    let cards = [
+        Cutling(name: "SIT Student ID", value: "Z126045", icon: "graduationcap.fill", color: "01cba7"),
+        Cutling(name: "BCA Account", value: "7520230411", icon: "building.columns.fill", color: "38c554"),
+        Cutling(name: "Address", value: "Citra 6 Blok H.11", icon: "house.fill", color: "1281ff"),
+        Cutling(name: "Signature", value: "Best regards,", icon: "envelope.fill", color: "b671e2"),
+    ]
+    VStack(spacing: 16) {
+        ForEach([ColorScheme.light, .dark], id: \.self) { scheme in
+            HStack(spacing: 12) {
+                CardView(item: cards[0], isSelecting: false, isSelected: false, isCopied: false, onCopy: {}, onTogglePin: {}, tutorialMode: .normal)
+                CardView(item: cards[1], isSelecting: false, isSelected: false, isCopied: true, onCopy: {}, onTogglePin: {}, tutorialMode: .normal)
+            }
+            .frame(height: 130)
+            .padding(12)
+            .background(Color(uiColor: .systemGroupedBackground))
+            .environment(\.colorScheme, scheme)
+        }
+    }
+    .environmentObject(CutlingStore.shared)
 }
 #endif

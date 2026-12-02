@@ -759,7 +759,8 @@ struct MainContentView: View {
                 canReorder: mode == .browsing && searchText.isEmpty,
                 showsTip: mode == .selecting,
                 copiedID: copiedID,
-                zoomedID: zoomSource?.id,
+                zoomedID: nil,
+                zoomNamespace: zoomNamespace,
                 tutorial: GridTutorial(
                     isActive: tutorial.isActive,
                     targetID: store.lastAddedCutlingID,
@@ -775,7 +776,6 @@ struct MainContentView: View {
             // Under the bars, so the title and the search field follow the cards' scrolling; UIKit insets the cards.
             .ignoresSafeArea()
             // The stand-in measures from the same corner as the cards: the grid ignores the safe area, so the stand-in does too.
-            .overlay(alignment: .topLeading) { zoomSourceView.ignoresSafeArea() }
             .background(HostWindowReader(host: hostWindow))
             #endif
         }

@@ -89,6 +89,8 @@ struct CutlingGridView: UIViewControllerRepresentable {
     /// The card the editor is zoomed out of: hidden while the editor is open and through both zooms, as iOS hides a
     /// SwiftUI zoom source, so the card itself seems to become the editor and to come back (the picture laid over it stands in).
     let zoomedID: UUID?
+    /// The namespace the editor's zoom finds its card in: each card is its own zoom source, as in 1.6's SwiftUI grid.
+    var zoomNamespace: Namespace.ID? = nil
     let tutorial: GridTutorial
     let scrollRequest: GridScrollRequest?
     @Binding var selectedIDs: Set<UUID>
@@ -416,6 +418,7 @@ final class CutlingGridController: UIViewController {
                 )
                 .opacity(carriedID == id ? 0 : 1)
                 .environmentObject(props.store)
+                .modifier(CardZoomSource(id: id, namespace: props.zoomNamespace))
             }
         }
     }
@@ -531,7 +534,28 @@ extension CutlingGridController: UICollectionViewDelegate {
                                           actionProvider: { [weak self] _ in self?.menu(for: cutling) })
     }
 
-    // No highlight or dismissal preview is given: the system lifts the cell itself, at its own scale (x1.06 in Shortcuts).
+    // The system lifts the cell itself (x1.06, as Shortcuts lifts a tile), clipped to the card's own shape: its default clip
+    // is a smaller plain rounded rectangle, which left the grid's grey in the card's corners.
+    func collectionView(_ collectionView: UICollectionView, contextMenuConfiguration configuration: UIContextMenuConfiguration,
+                        highlightPreviewForItemAt indexPath: IndexPath) -> UITargetedPreview? {
+        cardPreview(at: indexPath)
+    }
+
+    func collectionView(_ collectionView: UICollectionView, contextMenuConfiguration configuration: UIContextMenuConfiguration,
+                        dismissalPreviewForItemAt indexPath: IndexPath) -> UITargetedPreview? {
+        cardPreview(at: indexPath)
+    }
+
+    private func cardPreview(at indexPath: IndexPath) -> UITargetedPreview? {
+        guard let cell = collectionView.cellForItem(at: indexPath) else { return nil }
+        let parameters = UIPreviewParameters()
+        // The card's shape: 24 pt continuous corners (cardShape in CardView).
+        let shape = UIBezierPath(roundedRect: cell.contentView.bounds, cornerRadius: 24)
+        parameters.visiblePath = shape
+        parameters.shadowPath = shape
+        parameters.backgroundColor = .clear
+        return UITargetedPreview(view: cell.contentView, parameters: parameters)
+    }
 
     private func menu(for cutling: Cutling) -> UIMenu {
         let actions = props.actions
@@ -696,3 +720,12 @@ private struct GroupHeaderRow: View {
     }
 }
 #endif
+
+/// A card is the source its editor zooms out of and back into, as in 1.6, where the zoom source was the card itself.
+private struct CardZoomSource: ViewModifier {
+    let id: UUID
+    let namespace: Namespace.ID?
+    func body(content: Content) -> some View {
+        if let namespace { content.zoomSource(id: id, in: namespace, cornerRadius: 24) } else { content }
+    }
+}

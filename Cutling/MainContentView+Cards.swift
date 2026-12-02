@@ -38,8 +38,7 @@ extension MainContentView {
             edit: { item, frame, picture in
                 // The source joins the view tree first and the editor opens on the next turn of the run loop: set in
                 // one update, the push started before the source existed and fell back to a plain slide.
-                zoomSource = ZoomSource(id: item.id, frame: frame, picture: picture)
-                DispatchQueue.main.async { selectedItem = item }
+                selectedItem = item
             },
             zoomPicture: { id, frame, picture in
                 if zoomSource?.id == id { zoomSource = ZoomSource(id: id, frame: frame, picture: picture) }
