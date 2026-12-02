@@ -143,13 +143,25 @@ enum FillInSentence {
         return session.chunks.firstIndex { if case .field(let f) = $0 { return f.key == key }; return false }
     }
 
-    private static func pieces(_ chunks: ArraySlice<Placeholders.Chunk>) -> [Piece] {
+    /// The bar is one line, so each side of the blank never shows more than this many characters: a 10,000-character
+    /// cutling is cut to it before the tokenizer runs and before every shortening of it is built for ViewThatFits.
+    private static let sideLimit = 160
+
+    /// The pieces nearest the blank, and whether the side was longer than `sideLimit` and lost its far end.
+    private static func pieces(_ chunks: ArraySlice<Placeholders.Chunk>, keepingEnd: Bool) -> (pieces: [Piece], cut: Bool) {
         var out: [Piece] = []
-        for chunk in chunks {
+        var cut = false
+        var room = sideLimit
+        for chunk in keepingEnd ? Array(chunks.reversed()) : Array(chunks) {
+            guard room > 0 else { cut = true; break }
+            var piecesHere: [Piece] = []
             switch chunk {
-            case .text(let run):
+            case .text(let whole):
                 // Words keep the gap after them (spaces, punctuation), so dropping one never glues its neighbours.
                 // The tokenizer finds the words of scripts without spaces too: Japanese, Chinese, Thai.
+                let run = keepingEnd ? String(whole.suffix(room)) : String(whole.prefix(room))
+                if run.count < whole.count { cut = true }
+                room -= run.count
                 let text = run.replacingOccurrences(of: "\n", with: " ")
                 let tokenizer = NLTokenizer(unit: .word)
                 tokenizer.string = text
@@ -158,36 +170,41 @@ enum FillInSentence {
                 // The first piece also holds what comes before the first word.
                 starts = starts.isEmpty ? [] : [text.startIndex] + starts.dropFirst()
                 for (i, start) in starts.enumerated() {
-                    out.append(.word(String(text[start..<(i + 1 < starts.count ? starts[i + 1] : text.endIndex)])))
+                    piecesHere.append(.word(String(text[start..<(i + 1 < starts.count ? starts[i + 1] : text.endIndex)])))
                 }
-                if starts.isEmpty, !text.isEmpty { out.append(.word(text)) }
-            case .field(let field): out.append(.field(field))
+                if starts.isEmpty, !text.isEmpty { piecesHere.append(.word(text)) }
+            case .field(let field):
+                piecesHere.append(.field(field))
+                room -= field.label.count
             case .cursor: break
             }
+            out = keepingEnd ? piecesHere + out : out + piecesHere
         }
-        return out
+        return (out, cut)
     }
 
     /// Every way to show the sentence, from whole to shortest, dropping one word at a time from the far
     /// end of the longer side; ViewThatFits takes the first that fits the row.
     static func trims(_ session: FillSession) -> [Trim] {
         let index = activeIndex(session)
-        let fullBefore = pieces(index.map { session.chunks[..<$0] } ?? session.chunks[...])
-        let fullAfter = pieces(index.map { session.chunks[($0 + 1)...] } ?? [])
-        var before = fullBefore
-        var after = fullAfter
-        var out = [Trim(before: before, after: after)]
-        while !before.isEmpty || !after.isEmpty {
-            if before.count >= after.count, !before.isEmpty { before.removeFirst() } else if !after.isEmpty { after.removeLast() } else { before.removeFirst() }
-            // An ellipsis marks only a side that lost words, and sits right against the last word kept.
-            let cutBefore = before.count < fullBefore.count
-            let cutAfter = after.count < fullAfter.count
+        let (fullBefore, limitedBefore) = pieces(index.map { session.chunks[..<$0] } ?? session.chunks[...], keepingEnd: true)
+        let (fullAfter, limitedAfter) = pieces(index.map { session.chunks[($0 + 1)...] } ?? [], keepingEnd: false)
+        // An ellipsis marks only a side that lost words, to the limit or to the row, and sits right against the last word kept.
+        func shown(_ before: [Piece], _ after: [Piece]) -> Trim {
+            let cutBefore = limitedBefore || before.count < fullBefore.count
+            let cutAfter = limitedAfter || after.count < fullAfter.count
             var shownAfter = after
             if cutAfter, case .word(let last)? = shownAfter.last {
                 shownAfter[shownAfter.count - 1] = .word(last.trimmingCharacters(in: .whitespaces))
             }
-            out.append(Trim(before: (cutBefore ? [.ellipsis] : []) + before,
-                            after: shownAfter + (cutAfter ? [.ellipsis] : [])))
+            return Trim(before: (cutBefore ? [.ellipsis] : []) + before, after: shownAfter + (cutAfter ? [.ellipsis] : []))
+        }
+        var before = fullBefore
+        var after = fullAfter
+        var out = [shown(before, after)]
+        while !before.isEmpty || !after.isEmpty {
+            if before.count >= after.count, !before.isEmpty { before.removeFirst() } else if !after.isEmpty { after.removeLast() } else { before.removeFirst() }
+            out.append(shown(before, after))
         }
         return out
     }
