@@ -108,6 +108,8 @@ struct FillInKeys: View {
     let bundle: Bundle?
     let keyHeight: CGFloat
     let keySpacing: CGFloat
+    /// The room the keys have between the bar and the bottom row.
+    var height: CGFloat = .infinity
     var look: LookKeyState = .hidden
     var looked: [FillInCandidate] = []
     var shared: [FillInSharedValues.Entry] = []
@@ -118,9 +120,23 @@ struct FillInKeys: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     private let green = Color(hex: 0x00be86)
 
-    /// The grid holds six value keys; with the Look key or a Shortcut result's latest-value key shown it holds three, and Paste is last.
+    /// Full-width keys stacked above the values: Type with Your Keyboard, then Look in Copied Text or a Shortcut's latest value.
+    /// The iPad lays them in one row.
+    private var wideRows: Int {
+        horizontalSizeClass == .regular ? 1 : 1 + (look != .hidden ? 1 : 0) + (isShortcut ? 1 : 0)
+    }
+    /// A lone wide key stands 8 taller than a value key; two stacked take a value key's height, so a row of values still fits.
+    private var wideKeyHeight: CGFloat { wideRows > 1 ? keyHeight : keyHeight + 8 }
+
+    /// As many value keys as whole rows fit under the wide keys, three to a row, with Paste last: a fixed count of three
+    /// with Look in Copied Text shown laid four rows into three rows' room, the bar over the first key and Paste over Delete.
+    /// A row may run 5 pt into the gap above the bottom row, which is 11 tall.
     private var values: [FillInValueChoice] {
-        FillInValues.choices(for: session, room: look != .hidden || isShortcut ? 3 : (canPaste ? 5 : 6), looked: looked, shared: shared)
+        let wide = CGFloat(wideRows) * (wideKeyHeight + keySpacing)
+        let rows = height.isFinite ? max(0, Int((height - wide + keySpacing + 5) / (keyHeight + keySpacing))) : 2
+        let paste = canPaste && (session.field?.options.count ?? 0) <= 1
+        let room = max(0, min(6, rows * 3) - (paste ? 1 : 0))
+        return FillInValues.choices(for: session, room: room, looked: looked, shared: shared)
             .filter { !isShortcut || $0.text != latest?.value }
     }
 
@@ -169,7 +185,7 @@ struct FillInKeys: View {
                     .lineLimit(1)
             }
             .foregroundStyle(look == .nothing ? Color.secondary : green)
-            .frame(maxWidth: .infinity, minHeight: keyHeight + 8)
+            .frame(maxWidth: .infinity, minHeight: wideKeyHeight)
             .background(KeyStyle.keyColor, in: RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous))
             .contentShape(RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous))
         }
@@ -203,7 +219,7 @@ struct FillInKeys: View {
                 .lineLimit(1)
                 if chosen { Image(systemName: "checkmark").font(.system(size: 13, weight: .semibold)).foregroundStyle(green) }
             }
-            .frame(maxWidth: .infinity, minHeight: keyHeight + 8)
+            .frame(maxWidth: .infinity, minHeight: wideKeyHeight)
             .padding(.horizontal, 8)
             .background(KeyStyle.keyColor, in: RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous))
             .contentShape(RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous))
@@ -223,7 +239,7 @@ struct FillInKeys: View {
                     .font(.system(size: KeyStyle.buttonTextSize(for: horizontalSizeClass), weight: .semibold))
             }
             .foregroundStyle(green)
-            .frame(maxWidth: .infinity, minHeight: keyHeight + 8)
+            .frame(maxWidth: .infinity, minHeight: wideKeyHeight)
             .background(KeyStyle.keyColor, in: RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous))
             .contentShape(RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous))
         }

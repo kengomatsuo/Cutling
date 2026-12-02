@@ -1610,7 +1610,7 @@ struct KeyboardView: View {
             Group {
                 // The fill-in screen replaces the grid at once, as Apple's keyboard swaps layouts.
                 if let session = state.fill, session.field != nil {
-                    FillInKeys(session: session, canPaste: state.hasFullAccess, bundle: snapshotBundle, keyHeight: keyHeight, keySpacing: keySpacing,
+                    FillInKeys(session: session, canPaste: state.hasFullAccess, bundle: snapshotBundle, keyHeight: keyHeight, keySpacing: keySpacing, height: shownGridHeight,
                                look: state.look, looked: state.lookedValues, shared: state.sharedValues,
                                onYourKeyboard: onFillTypeOnOwnKeyboard, onPick: onFillPick, onPaste: onFillPaste, onLook: onFillLook)
                 } else {
