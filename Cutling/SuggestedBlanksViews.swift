@@ -162,25 +162,22 @@ struct SuggestionsHeader: View {
 /// Each pill is filled with the card's own colour, so a pill sliding to its new place covers what it passes.
 struct SuggestionPills: View {
     @Environment(\.keywordsAnimation) private var motion
-    @State private var available: CGFloat = 0
     let words: [String]
     var compact = false
     let keep: (String) -> Void
     let dismiss: (String) -> Void
 
     var body: some View {
-        WrapLayout(spacing: Self.spacing) {
-            // Each pill is known by its word and its line: one that stays on its line slides along it, and one whose line
-            // changes fades out there and in on its new line, so no pill crosses another on its way. What leaves fades out
-            // first (`leave`), and only then do the rest move and fade in, so no two pills show in one place at once.
-            ForEach(placed, id: \.self) { place in
-                let word = place.word
+        WrapLayout {
+            // What leaves fades out first (`leave`); only then do the rest slide to their new places, so a pill never
+            // moves into one still fading.
+            ForEach(words, id: \.self) { word in
                 Button { keep(word) } label: {
                     HStack(spacing: 4) {
                         Image(systemName: "plus.circle").foregroundStyle(.tint)
                         Text(verbatim: word)
                     }
-                    .font(.system(size: fontSize))
+                    .font(.system(size: compact ? 12 : 15))
                     .padding(.horizontal, compact ? 8 : 10).frame(height: compact ? 22 : 28)
                     .background(Capsule().fill(Self.cardFill))
                     .overlay(Capsule().strokeBorder(.tertiary, lineWidth: 1))
@@ -193,41 +190,11 @@ struct SuggestionPills: View {
                                         removal: .opacity.animation(.easeOut(duration: Self.leave))))
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { available = $0 }
         .animation(motion.delay(Self.leave), value: words)
     }
 
     /// How long a leaving pill takes to fade out, and so how long the rest wait.
     static let leave: Double = 0.1
-    private struct Place: Hashable { let word: String; let line: Int }
-    private static let spacing: CGFloat = 6
-    private var fontSize: CGFloat { compact ? 12 : 15 }
-
-    /// The line each pill falls on, worked out as `WrapLayout` breaks them, from each pill's width in its fixed font.
-    private var placed: [Place] {
-        var x: CGFloat = 0, line = 0
-        return words.map { word in
-            let width = pillWidth(word)
-            if x > 0, available > 0, x + width > available + 0.5 { x = 0; line += 1 }
-            x += width + Self.spacing
-            return Place(word: word, line: line)
-        }
-    }
-
-    private func pillWidth(_ word: String) -> CGFloat {
-        #if os(iOS)
-        let font = UIFont.systemFont(ofSize: fontSize)
-        let icon = UIImage(systemName: "plus.circle", withConfiguration: UIImage.SymbolConfiguration(font: font))?.size.width ?? fontSize
-        #else
-        let font = NSFont.systemFont(ofSize: fontSize)
-        let icon = NSImage(systemSymbolName: "plus.circle", accessibilityDescription: nil)?
-            .withSymbolConfiguration(.init(pointSize: fontSize, weight: .regular))?.size.width ?? fontSize
-        #endif
-        let text = (word as NSString).size(withAttributes: [.font: font]).width
-        return ceil(text) + ceil(icon) + 4 + (compact ? 16 : 20)
-    }
-
     #if os(iOS)
     private static let cardFill = Color(.secondarySystemGroupedBackground)
     #else
