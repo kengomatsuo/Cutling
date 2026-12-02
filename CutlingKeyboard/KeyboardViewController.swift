@@ -648,10 +648,13 @@ class KeyboardViewController: UIInputViewController {
                     UIPasteboard.general.setData(data, forPasteboardType: uti)
                 },
                 onBackspace: {
-                    guard let proxy = inputVC.proxy, proxy.hasText else { return false }
+                    guard let proxy = inputVC.proxy else { return false }
+                    // Sent to an empty field too, as Apple's keyboard sends it: Mail's To field and Cutling's keyword field
+                    // select and remove a token on Delete with nothing typed. Only a field with text keeps the key repeating.
+                    let hadText = proxy.hasText
                     proxy.deleteBackward()
                     inputVC.refreshWordBeforeCursor()
-                    return true
+                    return hadText
                 },
                 onDeleteWord: { wordCount in
                     guard let proxy = inputVC.proxy, proxy.hasText else { return false }
