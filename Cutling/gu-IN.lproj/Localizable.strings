@@ -162,8 +162,8 @@
 "Set Up Your Keyboard" = "તમારું કીબોર્ડ સેટ કરો";
 "Your Cutling keyboard is ready! While typing anywhere, tap the 🌐 globe icon on your keyboard to switch to Cutling." = "તમારું કટલિંગ કીબોર્ડ તૈયાર છે! ગમે ત્યાં ટાઇપ કરતી વખતે, કટલિંગ પર સ્વિચ કરવા તમારા કીબોર્ડ પર 🌐 ગ્લોબ આઇકન ટૅપ કરો.";
 "Follow the two simple steps below to start using your custom keyboard. This page will automatically update as you complete each step." = "તમારું કસ્ટમ કીબોર્ડ વાપરવાનું શરૂ કરવા નીચેના બે સરળ પગલાં અનુસરો. દરેક પગલું પૂરું કરતાં આ પેજ આપોઆપ અપડેટ થશે.";
-"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**પગલું 1:** નીચે 'કટલિંગ સેટિંગ્સ ખોલો' ટૅપ કરો, **કીબોર્ડ્સ** પર જાઓ અને સૂચિમાંથી **કટલિંગ** પસંદ કરો.";
-"**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**પગલું 2:** ખાતરી કરો કે **સંપૂર્ણ ઍક્સેસની મંજૂરી** ચાલુ છે. આ કીબોર્ડને તમારા ક્લિપબોર્ડ પર છબીઓ કૉપિ કરવા દે છે. તમારો ડેટા ખાનગી રહે છે અને ક્યાંય મોકલાતો નથી.";
+"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**પગલું 1:** નીચે 'કટલિંગ સેટિંગ્સ ખોલો' ટૅપ કરો, **કીબોર્ડ** પર જાઓ અને સૂચિમાંથી **કટલિંગ** પસંદ કરો.";
+"**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**પગલું 2:** ખાતરી કરો કે **સંપૂર્ણ ઍક્સેસની અનુમતિ આપો** ચાલુ છે. આ કીબોર્ડને તમારા ક્લિપબોર્ડ પર છબીઓ કૉપિ કરવા દે છે. તમારો ડેટા ખાનગી રહે છે અને ક્યાંય મોકલાતો નથી.";
 "**Step 3:** Tap on the text input and choose \"Cutling\" using the 🌐 globe icon on your keyboard to update the \"Full Access\" status." = "**પગલું 3:** ટેક્સ્ટ ઇનપુટ પર ટૅપ કરો અને \"સંપૂર્ણ ઍક્સેસ\" સ્થિતિ અપડેટ કરવા તમારા કીબોર્ડ પર 🌐 ગ્લોબ આઇકન વાપરીને \"કટલિંગ\" પસંદ કરો.";
 "**Step 4:** You're good to go! The usage guide is provided below." = "**પગલું 4:** તમે તૈયાર છો! ઉપયોગ માર્ગદર્શિકા નીચે આપેલી છે.";
 "While typing in any app, tap or hold the 🌐 globe key at the bottom-left of your keyboard, then select Cutling" = "કોઈપણ ઍપમાં ટાઇપ કરતી વખતે, તમારા કીબોર્ડના નીચે-ડાબે 🌐 ગ્લોબ કી ટૅપ કરો અથવા દબાવી રાખો, પછી કટલિંગ પસંદ કરો";
@@ -199,12 +199,12 @@
 "What's New in Cutling" = "કટલિંગમાં શું નવું છે";
 "Cutling for Mac" = "Mac માટે કટલિંગ";
 "Cutling now runs on your Mac with a global hotkey and menu bar picker." = "કટલિંગ હવે તમારા Mac પર ગ્લોબલ હૉટકી અને મેનુ બાર પિકર સાથે ચાલે છે.";
-"Siri & Shortcuts" = "Siri અને શૉર્ટકટ્સ";
+"Siri & Shortcuts" = "Siri અને શૉર્ટકટ";
 "Ask Siri to add, copy, or search your cutlings hands-free." = "હાથ વાપર્યા વગર તમારા કટલિંગ ઉમેરવા, કૉપિ કરવા કે શોધવા Siri ને કહો.";
 
 /* MARK: - Setup Guide Instructions */
 "Open Cutling in your device's **Settings** app." = "તમારા ઉપકરણની **સેટિંગ્સ** ઍપમાં Cutling ખોલો.";
-"Tap **Keyboards** and enable **Cutling**." = "**કીબોર્ડ્સ** પર ટૅપ કરો અને **Cutling** ચાલુ કરો.";
+"Tap **Keyboards** and enable **Cutling**." = "**કીબોર્ડ** પર ટૅપ કરો અને **Cutling** ચાલુ કરો.";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "કીબોર્ડ તમારા ક્લિપબોર્ડ પર છબીઓ કૉપી કરી શકે તે માટે **સંપૂર્ણ ઍક્સેસની અનુમતિ આપો** ચાલુ કરો.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "નીચે ટેક્સ્ટ ફીલ્ડ પર ટૅપ કરો, પછી 🌐 ગ્લોબ કી દ્વારા **Cutling** પર સ્વિચ કરો. આ ખાતરી કરે છે કે બધું યોગ્ય રીતે સેટ થયું છે.";
 
@@ -297,7 +297,7 @@
 "Save Text" = "ટેક્સ્ટ સાચવો";
 "Save text as a new cutling." = "ટેક્સ્ટને નવા કટલિંગ તરીકે સાચવો.";
 "Get Cutling Text" = "કટલિંગ ટેક્સ્ટ મેળવો";
-"Get the text contents of a cutling as a value for use in other shortcuts." = "અન્ય શૉર્ટકટ્સમાં ઉપયોગ માટે કટલિંગની ટેક્સ્ટ સામગ્રીને મૂલ્ય તરીકે મેળવો.";
+"Get the text contents of a cutling as a value for use in other shortcuts." = "અન્ય શૉર્ટકટમાં ઉપયોગ માટે કટલિંગની ટેક્સ્ટ સામગ્રીને મૂલ્ય તરીકે મેળવો.";
 "Get Latest Cutling" = "નવીનતમ કટલિંગ મેળવો";
 "Latest Cutling" = "નવીનતમ કટલિંગ";
 "Get the text from your most recently saved cutling." = "તમારા તાજેતરમાં સાચવેલ કટલિંગમાંથી ટેક્સ્ટ મેળવો.";
@@ -833,7 +833,7 @@
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "સ્ક્રીનશૉટ આ જ iPhone પર વંચાય છે અને સાચવાતો નથી. જે મળે તે ૧૦ મિનિટ કીબોર્ડમાં રહે છે.";
 "Add Shortcut" = "શૉર્ટકટ ઉમેરો";
 "Fill from Screenshot" = "સ્ક્રીનશૉટમાંથી ભરો";
-"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "શૉર્ટકટ્સમાં “સ્ક્રીનશૉટ લો” અને પછી “સ્ક્રીનશૉટમાંથી ભરો” ઉમેરો.";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "શૉર્ટકટમાં “સ્ક્રીનશૉટ લો” અને પછી “સ્ક્રીનશૉટમાંથી ભરો” ઉમેરો.";
 "Found %@." = "મળ્યું: %@.";
 "On" = "ચાલુ";
 "Off" = "બંધ";

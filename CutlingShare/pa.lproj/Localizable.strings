@@ -64,13 +64,13 @@
 "Deselect" = "ਚੋਣ ਹਟਾਓ";
 "Fill from the Screen" = "ਸਕਰੀਨ ਤੋਂ ਭਰੋ";
 "One press reads the chat you’re in." = "ਇੱਕ ਵਾਰ ਦਬਾਉਣ ਨਾਲ ਖੁੱਲ੍ਹੀ ਚੈਟ ਪੜ੍ਹੀ ਜਾਂਦੀ ਹੈ।";
-"Add the shortcut." = "ਸ਼ਾਰਟਕਟ ਸ਼ਾਮਲ ਕਰੋ।";
+"Add the shortcut." = "ਸ਼ੌਰਟਕੱਟ ਸ਼ਾਮਲ ਕਰੋ।";
 "In Settings, choose it for the Action button or Back Tap." = "ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਇਸ ਨੂੰ ਕਾਰਵਾਈ ਬਟਨ ਜਾਂ ਪਿੱਛੇ ਟੈਪ ਕਰੋ ਲਈ ਚੁਣੋ।";
 "In a chat, press. Then tap a cutling in the keyboard." = "ਚੈਟ ਵਿੱਚ ਬਟਨ ਦਬਾਓ। ਫਿਰ ਕੀਬੋਰਡ ਵਿੱਚ ਕਿਸੇ ਕਟਲਿੰਗ ’ਤੇ ਟੈਪ ਕਰੋ।";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "ਸਕਰੀਨਸ਼ਾਟ ਇਸੇ iPhone ’ਤੇ ਪੜ੍ਹਿਆ ਜਾਂਦਾ ਹੈ ਅਤੇ ਸੇਵ ਨਹੀਂ ਹੁੰਦਾ। ਜੋ ਮਿਲਦਾ ਹੈ ਉਹ 10 ਮਿੰਟ ਕੀਬੋਰਡ ਵਿੱਚ ਰਹਿੰਦਾ ਹੈ।";
-"Add Shortcut" = "ਸ਼ਾਰਟਕਟ ਸ਼ਾਮਲ ਕਰੋ";
+"Add Shortcut" = "ਸ਼ੌਰਟਕੱਟ ਸ਼ਾਮਲ ਕਰੋ";
 "Fill from Screenshot" = "ਸਕਰੀਨਸ਼ਾਟ ਤੋਂ ਭਰੋ";
-"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "ਸ਼ਾਰਟਕਟਸ ਵਿੱਚ “ਸਕਰੀਨਸ਼ਾਟ ਲਓ” ਅਤੇ ਫਿਰ “ਸਕਰੀਨਸ਼ਾਟ ਤੋਂ ਭਰੋ” ਸ਼ਾਮਲ ਕਰੋ।";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "ਸ਼ੌਰਟਕੱਟ ਵਿੱਚ “ਸਕਰੀਨਸ਼ੌਟ ਲਓ” ਅਤੇ ਫਿਰ “ਸਕਰੀਨਸ਼ਾਟ ਤੋਂ ਭਰੋ” ਸ਼ਾਮਲ ਕਰੋ।";
 "Found %@." = "ਮਿਲਿਆ: %@।";
 "On" = "ਚਾਲੂ";
 "Off" = "ਬੰਦ";
@@ -143,9 +143,9 @@
 "the day is not %@" = "ਅੱਜ %@ ਨਹੀਂ ਹੈ";
 "Weekend" = "ਵੀਕਐਂਡ";
 "Weekdays" = "ਕੰਮ ਵਾਲਾ ਦਿਨ";
-"No shortcut named %@ on this Mac" = "ਇਸ Mac ਉੱਤੇ %@ ਨਾਮ ਦਾ ਸ਼ਾਰਟਕੱਟ ਨਹੀਂ";
-"No shortcut named %@ on this iPhone" = "ਇਸ iPhone ਉੱਤੇ %@ ਨਾਮ ਦਾ ਸ਼ਾਰਟਕੱਟ ਨਹੀਂ";
-"No shortcut named %@ on this iPad" = "ਇਸ iPad ਉੱਤੇ %@ ਨਾਮ ਦਾ ਸ਼ਾਰਟਕੱਟ ਨਹੀਂ";
+"No shortcut named %@ on this Mac" = "ਇਸ Mac ਉੱਤੇ %@ ਨਾਮ ਦਾ ਸ਼ੌਰਟਕੱਟ ਨਹੀਂ";
+"No shortcut named %@ on this iPhone" = "ਇਸ iPhone ਉੱਤੇ %@ ਨਾਮ ਦਾ ਸ਼ੌਰਟਕੱਟ ਨਹੀਂ";
+"No shortcut named %@ on this iPad" = "ਇਸ iPad ਉੱਤੇ %@ ਨਾਮ ਦਾ ਸ਼ੌਰਟਕੱਟ ਨਹੀਂ";
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "In Control Center, add it as a control." = "ਕੰਟਰੋਲ ਸੈਂਟਰ ਵਿੱਚ ਇਸ ਨੂੰ ਕੰਟਰੋਲ ਵਜੋਂ ਸ਼ਾਮਲ ਕਰੋ।";
@@ -155,7 +155,7 @@
 "No answer from Shortcuts" = "ਸ਼ੌਰਟਕੱਟ ਤੋਂ ਕੋਈ ਜਵਾਬ ਨਹੀਂ ਆਇਆ";
 "Stopped in Shortcuts" = "ਸ਼ੌਰਟਕੱਟ ਵਿੱਚ ਰੋਕਿਆ ਗਿਆ";
 "%@ returned nothing" = "%@ ਨੇ ਕੁਝ ਵਾਪਸ ਨਹੀਂ ਦਿੱਤਾ";
-"Needs permission to run shortcuts" = "ਸ਼ਾਰਟਕੱਟ ਚਲਾਉਣ ਲਈ ਇਜਾਜ਼ਤ ਚਾਹੀਦੀ ਹੈ";
+"Needs permission to run shortcuts" = "ਸ਼ੌਰਟਕੱਟ ਚਲਾਉਣ ਲਈ ਇਜਾਜ਼ਤ ਚਾਹੀਦੀ ਹੈ";
 "%@ didn’t finish" = "%@ ਪੂਰਾ ਨਹੀਂ ਹੋਇਆ";
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */

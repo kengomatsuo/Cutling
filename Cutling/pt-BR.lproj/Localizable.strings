@@ -67,7 +67,7 @@
 "Change Icon" = "Alterar Ícone";
 "Paste from Clipboard" = "Colar da Área de Transferência";
 "Delete Cutling" = "Excluir Cutling";
-"Open Settings to Enable" = "Abrir Configurações para Ativar";
+"Open Settings to Enable" = "Abrir Ajustes para Ativar";
 "Photos Library" = "Biblioteca de Fotos";
 "Choose File" = "Escolher Arquivo";
 "Choose from Photos" = "Escolher de Fotos";
@@ -426,7 +426,7 @@
 "Check for updates automatically" = "Verificar atualizações automaticamente";
 "Automatic updates" = "Atualizações automáticas";
 "Let Cutling check for and install new versions on its own." = "Deixe o Cutling verificar e instalar novas versões sozinho.";
-"A few quick settings so Cutling can work the way you'd expect. You can change any of these later in Settings." = "Algumas configurações rápidas para que o Cutling funcione como você espera. Você pode alterar qualquer uma delas depois em Configurações.";
+"A few quick settings so Cutling can work the way you'd expect. You can change any of these later in Settings." = "Algumas configurações rápidas para que o Cutling funcione como você espera. Você pode alterar qualquer uma delas depois em Ajustes.";
 
 /* macOS Settings, picker and welcome (Mac-only) */
 "Record" = "Gravar";
@@ -835,7 +835,7 @@
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "A captura de tela é lida neste iPhone e não é salva. O que for encontrado fica no teclado por 10 minutos.";
 "Add Shortcut" = "Adicionar Atalho";
 "Fill from Screenshot" = "Preencher com Captura de Tela";
-"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "Em Atalhos, adicione “Capturar Tela” e depois “Preencher com Captura de Tela”.";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "Em Atalhos, adicione “Capturar a Tela” e depois “Preencher com Captura de Tela”.";
 "Found %@." = "Encontrado: %@.";
 "On" = "Sim";
 "Off" = "Não";

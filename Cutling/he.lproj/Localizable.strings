@@ -300,7 +300,7 @@
 "Save Text" = "שמור טקסט";
 "Save text as a new cutling." = "שמור טקסט כקאטלינג חדש.";
 "Get Cutling Text" = "קבל טקסט קאטלינג";
-"Get the text contents of a cutling as a value for use in other shortcuts." = "קבל את תוכן הטקסט של קאטלינג כערך לשימוש בקיצורי דרך אחרים.";
+"Get the text contents of a cutling as a value for use in other shortcuts." = "קבל את תוכן הטקסט של קאטלינג כערך לשימוש בקיצורים אחרים.";
 "Get Latest Cutling" = "קבל קאטלינג אחרון";
 "Latest Cutling" = "קאטלינג אחרון";
 "Get the text from your most recently saved cutling." = "קבל את הטקסט מהקאטלינג האחרון שנשמר.";
@@ -836,7 +836,7 @@
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "צילום המסך נקרא ב-iPhone הזה ולא נשמר. מה שנמצא נשאר במקלדת למשך 10 דקות.";
 "Add Shortcut" = "הוסף קיצור";
 "Fill from Screenshot" = "מילוי מצילום מסך";
-"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "ב״קיצורים״, הוסף את ״צלם מסך״ ואחר כך את ״מילוי מצילום מסך״.";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "ב״קיצורים״, הוסף את ״יצירת צילום מסך״ ואחר כך את ״מילוי מצילום מסך״.";
 "Found %@." = "נמצא: %@.";
 "On" = "פועל";
 "Off" = "כבוי";

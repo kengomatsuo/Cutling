@@ -101,7 +101,7 @@
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Знімок екрана читається на цьому iPhone і не зберігається. Знайдене лишається на клавіатурі 10 хвилин.";
 "Add Shortcut" = "Додати швидку команду";
 "Fill from Screenshot" = "Заповнити зі знімка екрана";
-"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "У Швидких командах додай «Зробити знімок екрана», потім «Заповнити зі знімка екрана».";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "У Командах додай «Зробити знімок екрана», потім «Заповнити зі знімка екрана».";
 "Found %@." = "Знайдено: %@.";
 "On" = "Увімк.";
 "Off" = "Вимк.";
@@ -125,8 +125,8 @@
 "time is after %@" = "зараз після %@";
 "Running %@…" = "Виконую «%@»…";
 "Run Again" = "Запустити ще раз";
-"No answer from Shortcuts" = "Швидкі команди не відповіли";
-"Stopped in Shortcuts" = "Зупинено у Швидких командах";
+"No answer from Shortcuts" = "Команди не відповіли";
+"Stopped in Shortcuts" = "Зупинено в Командах";
 "%@ returned nothing" = "«%@» нічого не повернула";
 "No shortcut named %@ on this Mac" = "На цьому Mac немає швидкої команди «%@»";
 "Needs permission to run shortcuts" = "Потрібен дозвіл на запуск швидких команд";

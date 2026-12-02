@@ -1,10 +1,10 @@
 /* Share Extension Specific */
 "Cutling" = "Cutling";
-"No content to save." = "Nenhum conteúdo para salvar.";
-"Shared Image" = "Imagem compartilhada";
-"Shared URL" = "URL compartilhado";
-"Shared Text" = "Texto compartilhado";
-"Failed to save image." = "Falha ao salvar a imagem.";
+"No content to save." = "Nenhum conteúdo para guardar.";
+"Shared Image" = "Imagem partilhada";
+"Shared URL" = "URL partilhado";
+"Shared Text" = "Texto partilhado";
+"Failed to save image." = "Falha ao guardar a imagem.";
 
 /* From Main App */
 "Cancel" = "Cancelar";
@@ -22,10 +22,10 @@
 "Search icons" = "Buscar ícones";
 "Change Icon" = "Alterar Ícone";
 "Auto-Delete" = "Exclusão Automática";
-"Delete At" = "Excluir Em";
+"Delete At" = "Eliminar Em";
 "This cutling will be automatically deleted at the selected date and time." = "Este cutling será excluído automaticamente na data e hora selecionadas.";
 "Suggest for Input Types" = "Sugerir para tipos de entrada";
-"When you focus a text field of a matching type, this cutling will appear at the top of the keyboard." = "Quando você focar em um campo de texto do tipo correspondente, este cutling aparecerá no topo do teclado.";
+"When you focus a text field of a matching type, this cutling will appear at the top of the keyboard." = "Quando focar um campo de texto do tipo correspondente, este cutling aparecerá no topo do teclado.";
 "Email" = "E-mail";
 "URL" = "URL";
 "Phone Number" = "Número de telefone";
@@ -70,7 +70,7 @@
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "A captura de ecrã é lida neste iPhone e não é guardada. O que for encontrado fica no teclado durante 10 minutos.";
 "Add Shortcut" = "Adicionar atalho";
 "Fill from Screenshot" = "Preencher a partir de captura de ecrã";
-"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "Em Atalhos, adicione “Capturar ecrã” e depois “Preencher a partir de captura de ecrã”.";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "Em Atalhos, adicione “Efetuar captura de ecrã” e depois “Preencher a partir de captura de ecrã”.";
 "Found %@." = "Encontrado: %@.";
 "On" = "Sim";
 "Off" = "Não";
@@ -84,7 +84,7 @@
 "Date" = "Data";
 "Cutlings" = "Cutlings";
 "Offer in the Keyboard for 10 Minutes" = "Oferecer no teclado por 10 minutos";
-"Nothing here fits a blank" = "Nada aqui cabe em um espaço";
+"Nothing here fits a blank" = "Nada aqui cabe num espaço";
 "Fill a Cutling" = "Preencher um Cutling";
 "Copy" = "Copiar";
 "Copied" = "Copiado";

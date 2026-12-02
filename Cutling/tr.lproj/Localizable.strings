@@ -199,7 +199,7 @@
 "What's New in Cutling" = "Cutling'de Yenilikler";
 "Cutling for Mac" = "Mac için Cutling";
 "Cutling now runs on your Mac with a global hotkey and menu bar picker." = "Cutling artık Mac'inizde global bir klavye kısayolu ve menü çubuğu seçicisiyle çalışıyor.";
-"Siri & Shortcuts" = "Siri ve Kısayollar";
+"Siri & Shortcuts" = "Siri ve Kestirmeler";
 "Ask Siri to add, copy, or search your cutlings hands-free." = "Siri'den cutling'leri eller serbest şekilde eklemesini, kopyalamasını veya aramasını isteyin.";
 
 /* MARK: - Setup Guide Instructions */
@@ -299,7 +299,7 @@
 "Save Text" = "Metni Kaydet";
 "Save text as a new cutling." = "Metni yeni bir Cutling olarak kaydedin.";
 "Get Cutling Text" = "Cutling Metnini Al";
-"Get the text contents of a cutling as a value for use in other shortcuts." = "Diğer kısayollarda kullanmak için bir Cutling'in metin içeriğini değer olarak alın.";
+"Get the text contents of a cutling as a value for use in other shortcuts." = "Diğer kestirmelerde kullanmak için bir Cutling'in metin içeriğini değer olarak alın.";
 "Get Latest Cutling" = "En Son Cutling'i Al";
 "Latest Cutling" = "En Son Cutling";
 "Get the text from your most recently saved cutling." = "En son kaydettiğiniz Cutling'den metni alın.";
@@ -411,7 +411,7 @@
 "Copy Cutling" = "Cutling’i Kopyala";
 "Copy and Open Cutling" = "Cutling’i Kopyala ve Aç";
 "Copy a cutling's contents to the clipboard." = "Bir cutling’in içeriğini panoya kopyalar.";
-"Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Bu kalıpları Siri ile kullan ya da Kısayollar uygulamasından tüm Cutling kısayollarına göz at.";
+"Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Bu kalıpları Siri ile kullan ya da Kestirmeler uygulamasından tüm Cutling kestirmelerine göz at.";
 "Copied \"%@\"" = "“%@” kopyalandı";
 
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
@@ -734,7 +734,7 @@
 "macOS may ask you to allow this." = "macOS izin vermenizi isteyebilir.";
 "Another app uses that shortcut. Cutling kept %@." = "Başka bir uygulama bu kısayolu kullanıyor. Cutling %@ kısayolunu korudu.";
 "Opens Cutling beside the pointer, from any app." = "Cutling’i herhangi bir uygulamadan işaretçinin yanında açar.";
-"If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision." = "Çalışmazsa Sistem Ayarları → Klavye → Klavye Kısayolları’nda çakışma olup olmadığına bakın.";
+"If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision." = "Çalışmazsa Sistem Ayarları → Klavye → Klavye Kestirmeleri’nde çakışma olup olmadığına bakın.";
 "When off, Cutling keeps running and opens with %@." = "Kapalıyken Cutling çalışmaya devam eder ve %@ ile açılır.";
 "Show Again" = "Yeniden Göster";
 "Show the picker's tips once more." = "Seçicinin ipuçlarını bir kez daha göster.";
@@ -829,13 +829,13 @@
 "Fill from the Screen" = "Ekrandan Doldur";
 "One press reads the chat you’re in." = "Tek basış, içinde olduğun sohbeti okur.";
 "Add the shortcut." = "Kestirmeyi ekle.";
-"In Settings, choose it for the Action button or Back Tap." = "Ayarlar’da onu Eylem düğmesine veya Arkaya Dokunma’ya ata.";
-"In Settings, choose it for Back Tap." = "Ayarlar’da onu Arkaya Dokunma’ya ata.";
+"In Settings, choose it for the Action button or Back Tap." = "Ayarlar’da onu Eylem Düğmesi’ne veya Arkaya Dokun’a ata.";
+"In Settings, choose it for Back Tap." = "Ayarlar’da onu Arkaya Dokun’a ata.";
 "In a chat, press. Then tap a cutling in the keyboard." = "Bir sohbette düğmeye bas. Sonra klavyede bir cutling’e dokun.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Ekran görüntüsü bu iPhone’da okunur ve kaydedilmez. Bulunanlar klavyede 10 dakika kalır.";
 "Add Shortcut" = "Kestirme Ekle";
 "Fill from Screenshot" = "Ekran Görüntüsünden Doldur";
-"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "Kestirmeler’de “Ekran Görüntüsü Al” ve ardından “Ekran Görüntüsünden Doldur” eylemini ekle.";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "Kestirmeler’de “Ekran Resmi Çek” ve ardından “Ekran Görüntüsünden Doldur” eylemini ekle.";
 "Found %@." = "Bulundu: %@.";
 "On" = "Açık";
 "Off" = "Kapalı";

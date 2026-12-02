@@ -163,7 +163,7 @@
 "Your Cutling keyboard is ready! While typing anywhere, tap the 🌐 globe icon on your keyboard to switch to Cutling." = "Vaša Cutling tipkovnica je spremna! Dok tipkate bilo gdje, dodirnite ikonu 🌐 globusa na tipkovnici za prebacivanje na Cutling.";
 "Follow the two simple steps below to start using your custom keyboard. This page will automatically update as you complete each step." = "Slijedite dva jednostavna koraka u nastavku za početak korištenja vaše prilagođene tipkovnice. Ova stranica će se automatski ažurirati kako dovršite svaki korak.";
 "**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**Korak 1:** Dodirnite „Otvori Cutling postavke“ u nastavku, idite na **Tipkovnice** i odaberite **Cutling** s popisa.";
-"**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**Korak 2:** Provjerite je li **Dopusti potpuni pristup** uključen. To omogućuje tipkovnici kopiranje slika u vaš međuspremnik. Vaši podaci ostaju privatni i nikada se ne šalju nigdje.";
+"**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**Korak 2:** Provjerite je li **Dozvoli puni pristup** uključen. To omogućuje tipkovnici kopiranje slika u vaš međuspremnik. Vaši podaci ostaju privatni i nikada se ne šalju nigdje.";
 "**Step 3:** Tap on the text input and choose \"Cutling\" using the 🌐 globe icon on your keyboard to update the \"Full Access\" status." = "**Korak 3:** Dodirnite tekstualni unos i odaberite „Cutling“ pomoću ikone 🌐 globusa na tipkovnici za ažuriranje statusa „Potpuni pristup“.";
 "**Step 4:** You're good to go! The usage guide is provided below." = "**Korak 4:** Sve je spremno! Vodič za korištenje nalazi se u nastavku.";
 "While typing in any app, tap or hold the 🌐 globe key at the bottom-left of your keyboard, then select Cutling" = "Dok tipkate u bilo kojoj aplikaciji, dodirnite ili držite tipku 🌐 globusa u donjem lijevom kutu tipkovnice, zatim odaberite Cutling";
@@ -343,7 +343,7 @@
 /* MARK: - Welcome Window (macOS first launch) */
 "Welcome to Cutling" = "Dobrodošli u Cutling";
 "Your clipboard, organised." = "Vaš međuspremnik, organiziran.";
-"Save the snippets, images, and links you reuse. Capture everything you copy. Paste anywhere with one shortcut." = "Spremajte isječke, slike i poveznice koje ponovno koristite. Bilježite sve što kopirate. Lijepite bilo gdje jednom prečicom.";
+"Save the snippets, images, and links you reuse. Capture everything you copy. Paste anywhere with one shortcut." = "Spremajte isječke, slike i poveznice koje ponovno koristite. Bilježite sve što kopirate. Lijepite bilo gdje jednim prečacem.";
 "The Cutling icon at the top of your screen opens Cutling any time. Click it to see your saved cutlings and recent clipboard history." = "Ikona Cutlinga na vrhu zaslona u svakom trenutku otvara Cutling. Kliknite je za prikaz spremljenih cutlingova i nedavne povijesti međuspremnika.";
 "Almost there" = "Skoro gotovo";
 "You're all set" = "Sve je spremno";
@@ -835,7 +835,7 @@
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Snimka zaslona čita se na ovom iPhoneu i ne sprema se. Ono što se pronađe ostaje na tipkovnici 10 minuta.";
 "Add Shortcut" = "Dodaj prečac";
 "Fill from Screenshot" = "Popuni iz snimke zaslona";
-"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "U Prečacima dodaj „Snimi zaslon”, a zatim „Popuni iz snimke zaslona”.";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "U Prečacima dodaj „Snimi sliku zaslona”, a zatim „Popuni iz snimke zaslona”.";
 "Found %@." = "Pronađeno: %@.";
 "On" = "Uključeno";
 "Off" = "Isključeno";

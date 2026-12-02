@@ -162,8 +162,8 @@
 "Set Up Your Keyboard" = "तुमचा कीबोर्ड सेट करा";
 "Your Cutling keyboard is ready! While typing anywhere, tap the 🌐 globe icon on your keyboard to switch to Cutling." = "तुमचा कटलिंग कीबोर्ड तयार आहे! कुठेही टाइप करताना, कटलिंग वर स्विच करण्यासाठी तुमच्या कीबोर्डवरील 🌐 ग्लोब आयकॉन टॅप करा.";
 "Follow the two simple steps below to start using your custom keyboard. This page will automatically update as you complete each step." = "तुमचा कस्टम कीबोर्ड वापरण्यास सुरुवात करण्यासाठी खालील दोन सोप्या पायऱ्या अनुसरा. प्रत्येक पायरी पूर्ण केल्यावर हे पृष्ठ आपोआप अपडेट होईल.";
-"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**पायरी 1:** खाली 'कटलिंग सेटिंग उघडा' टॅप करा, **कीबोर्ड्स** वर जा आणि सूचीतून **कटलिंग** निवडा.";
-"**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**पायरी 2:** **पूर्ण प्रवेशास अनुमती** चालू असल्याची खात्री करा. हे कीबोर्डला तुमच्या क्लिपबोर्डवर चित्रे कॉपी करू देते. तुमचा डेटा खाजगी राहतो आणि कुठेही पाठवला जात नाही.";
+"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**पायरी 1:** खाली 'कटलिंग सेटिंग उघडा' टॅप करा, **कीबोर्ड** वर जा आणि सूचीतून **कटलिंग** निवडा.";
+"**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**पायरी 2:** **पूर्ण ॲक्सेसची अनुमती द्या** चालू असल्याची खात्री करा. हे कीबोर्डला तुमच्या क्लिपबोर्डवर चित्रे कॉपी करू देते. तुमचा डेटा खाजगी राहतो आणि कुठेही पाठवला जात नाही.";
 "**Step 3:** Tap on the text input and choose \"Cutling\" using the 🌐 globe icon on your keyboard to update the \"Full Access\" status." = "**पायरी 3:** मजकूर इनपुटवर टॅप करा आणि \"पूर्ण प्रवेश\" स्थिती अपडेट करण्यासाठी तुमच्या कीबोर्डवरील 🌐 ग्लोब चिन्ह वापरून \"कटलिंग\" निवडा.";
 "**Step 4:** You're good to go! The usage guide is provided below." = "**पायरी 4:** तुम्ही तयार आहात! वापर मार्गदर्शक खाली दिले आहे.";
 "While typing in any app, tap or hold the 🌐 globe key at the bottom-left of your keyboard, then select Cutling" = "कोणत्याही अ‍ॅपमध्ये टाइप करताना, तुमच्या कीबोर्डच्या खाली-डावीकडील 🌐 ग्लोब की टॅप करा किंवा दाबून ठेवा, नंतर कटलिंग निवडा";
@@ -199,7 +199,7 @@
 "What's New in Cutling" = "कटलिंगमध्ये नवीन काय आहे";
 "Cutling for Mac" = "Mac साठी कटलिंग";
 "Cutling now runs on your Mac with a global hotkey and menu bar picker." = "कटलिंग आता तुमच्या Mac वर ग्लोबल हॉटकी आणि मेनू बार पिकरसह चालते.";
-"Siri & Shortcuts" = "Siri आणि शॉर्टकट्स";
+"Siri & Shortcuts" = "Siri आणि शॉर्टकट";
 "Ask Siri to add, copy, or search your cutlings hands-free." = "हात न वापरता कटलिंग जोडण्यासाठी, कॉपी करण्यासाठी किंवा शोधण्यासाठी Siri ला सांगा.";
 
 /* MARK: - Setup Guide Instructions */
@@ -297,7 +297,7 @@
 "Save Text" = "मजकूर जतन करा";
 "Save text as a new cutling." = "मजकूर नवीन कटलिंग म्हणून जतन करा.";
 "Get Cutling Text" = "कटलिंग मजकूर मिळवा";
-"Get the text contents of a cutling as a value for use in other shortcuts." = "इतर शॉर्टकट्समध्ये वापरण्यासाठी मूल्य म्हणून कटलिंगची मजकूर सामग्री मिळवा.";
+"Get the text contents of a cutling as a value for use in other shortcuts." = "इतर शॉर्टकटमध्ये वापरण्यासाठी मूल्य म्हणून कटलिंगची मजकूर सामग्री मिळवा.";
 "Get Latest Cutling" = "नवीनतम कटलिंग मिळवा";
 "Latest Cutling" = "नवीनतम कटलिंग";
 "Get the text from your most recently saved cutling." = "तुमच्या अलीकडे जतन केलेल्या कटलिंगमधून मजकूर मिळवा.";
@@ -833,7 +833,7 @@
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "स्क्रीनशॉट याच iPhone वर वाचला जातो आणि सेव्ह होत नाही. जे सापडते ते १० मिनिटे कीबोर्डमध्ये राहते.";
 "Add Shortcut" = "शॉर्टकट जोडा";
 "Fill from Screenshot" = "स्क्रीनशॉटवरून भरा";
-"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "शॉर्टकट्समध्ये “स्क्रीनशॉट घ्या” आणि मग “स्क्रीनशॉटवरून भरा” जोडा.";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "शॉर्टकट मध्ये “स्क्रीनशॉट घ्या” आणि मग “स्क्रीनशॉटवरून भरा” जोडा.";
 "Found %@." = "सापडले: %@.";
 "On" = "चालू";
 "Off" = "बंद";

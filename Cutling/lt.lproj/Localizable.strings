@@ -163,7 +163,7 @@
 "Your Cutling keyboard is ready! While typing anywhere, tap the 🌐 globe icon on your keyboard to switch to Cutling." = "Jūsų Cutling klaviatūra paruošta! Rašydami bet kur, bakstelėkite 🌐 gaublio piktogramą klaviatūroje, kad perjungtumėte į Cutling.";
 "Follow the two simple steps below to start using your custom keyboard. This page will automatically update as you complete each step." = "Atlikite du paprastus žingsnius žemiau, kad pradėtumėte naudoti savo tinkintą klaviatūrą. Šis puslapis automatiškai atsinaujins, kai atliksite kiekvieną žingsnį.";
 "**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**1 žingsnis:** Bakstelėkite „Atverti Cutling nustatymus“ žemiau, eikite į **Klaviatūros** ir pasirinkite **Cutling** iš sąrašo.";
-"**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**2 žingsnis:** Įsitikinkite, kad **Leisti pilną prieigą** yra įjungta. Tai leidžia klaviatūrai kopijuoti vaizdus į jūsų iškarpinę. Jūsų duomenys lieka privatūs ir niekada nėra siunčiami niekur.";
+"**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**2 žingsnis:** Įsitikinkite, kad **Leisti visateisę prieigą** yra įjungta. Tai leidžia klaviatūrai kopijuoti vaizdus į jūsų iškarpinę. Jūsų duomenys lieka privatūs ir niekada nėra siunčiami niekur.";
 "**Step 3:** Tap on the text input and choose \"Cutling\" using the 🌐 globe icon on your keyboard to update the \"Full Access\" status." = "**3 žingsnis:** Bakstelėkite teksto įvesties laukelį ir pasirinkite \"Cutling\" naudodami 🌐 gaublio piktogramą klaviatūroje, kad atnaujintumėte \"Pilna prieiga\" būseną.";
 "**Step 4:** You're good to go! The usage guide is provided below." = "**4 žingsnis:** Viskas paruošta! Naudojimo vadovas pateiktas žemiau.";
 "While typing in any app, tap or hold the 🌐 globe key at the bottom-left of your keyboard, then select Cutling" = "Rašydami bet kurioje programėlėje, bakstelėkite arba palaikykite 🌐 gaublio klavišą apatiniame kairiajame klaviatūros kampe, tada pasirinkite Cutling";
@@ -299,7 +299,7 @@
 "Save Text" = "Išsaugoti tekstą";
 "Save text as a new cutling." = "Išsaugoti tekstą kaip naują cutling.";
 "Get Cutling Text" = "Gauti Cutling tekstą";
-"Get the text contents of a cutling as a value for use in other shortcuts." = "Gauti cutling teksto turinį kaip reikšmę kitoms nuorodoms.";
+"Get the text contents of a cutling as a value for use in other shortcuts." = "Gauti cutling teksto turinį kaip reikšmę kitoms sparčiosioms komandoms.";
 "Get Latest Cutling" = "Gauti naujausią Cutling";
 "Latest Cutling" = "Naujausias Cutling";
 "Get the text from your most recently saved cutling." = "Gauti tekstą iš paskutinio išsaugoto cutling.";
@@ -411,7 +411,7 @@
 "Copy Cutling" = "Kopijuoti Cutling";
 "Copy and Open Cutling" = "Kopijuoti ir atverti Cutling";
 "Copy a cutling's contents to the clipboard." = "Nukopijuoja cutlingo turinį į iškarpinę.";
-"Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Naudok šias frazes su Siri arba naršyk visus Cutling sparčiuosius mygtukus programėlėje Spartieji mygtukai.";
+"Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Naudok šias frazes su Siri arba naršyk visas Cutling sparčiąsias komandas programėlėje „Komandos“.";
 "Copied \"%@\"" = "„%@“ nukopijuota";
 
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
@@ -828,14 +828,14 @@
 "Deselect" = "Atšaukti pasirinkimą";
 "Fill from the Screen" = "Užpildyti iš ekrano";
 "One press reads the chat you’re in." = "Vienas paspaudimas nuskaito pokalbį, kuriame esi.";
-"Add the shortcut." = "Pridėk komandą.";
+"Add the shortcut." = "Pridėk sparčiąją komandą.";
 "In Settings, choose it for the Action button or Back Tap." = "Nustatymuose priskirk ją veiksmo mygtukui arba nugarėlės bakstelėjimui.";
 "In Settings, choose it for Back Tap." = "Nustatymuose priskirk ją nugarėlės bakstelėjimui.";
 "In a chat, press. Then tap a cutling in the keyboard." = "Pokalbyje paspausk mygtuką. Tada klaviatūroje bakstelėk cutlingą.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Ekrano kopija nuskaitoma šiame iPhone ir neišsaugoma. Kas rasta, klaviatūroje lieka 10 minučių.";
-"Add Shortcut" = "Pridėti komandą";
+"Add Shortcut" = "Pridėti sparčiąją komandą";
 "Fill from Screenshot" = "Užpildyti iš ekrano kopijos";
-"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "Programoje „Komandos“ pridėk „Daryti ekrano kopiją“, tada „Užpildyti iš ekrano kopijos“.";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "Programoje „Komandos“ pridėk „Kurti ekrano kopiją“, tada „Užpildyti iš ekrano kopijos“.";
 "Found %@." = "Rasta: %@.";
 "On" = "Įjungta";
 "Off" = "Išjungta";
@@ -853,9 +853,9 @@
 "Suggestions" = "Pasiūlymai";
 
 /* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
-"Shortcuts and Logic" = "„Sparčiosios komandos“ ir logika";
-"Shortcut Result" = "„Sparčiosios komandos“ rezultatas";
-"What a shortcut returns" = "Tai, ką grąžina nuoroda";
+"Shortcuts and Logic" = "Sparčiosios komandos ir logika";
+"Shortcut Result" = "Sparčiosios komandos rezultatas";
+"What a shortcut returns" = "Tai, ką grąžina sparčioji komanda";
 "If" = "Jei";
 "Text typed only when…" = "Tekstas, įvedamas tik tada, kai…";
 "Lookup Table" = "Atitikmenų lentelė";
@@ -874,34 +874,34 @@
 "time is after %@" = "laikas po %@";
 "Running %@…" = "Vykdoma: %@…";
 "Run Again" = "Vykdyti dar kartą";
-"No answer from Shortcuts" = "„Sparčiosios komandos“ neatsakė";
-"Stopped in Shortcuts" = "Sustabdyta programoje „Sparčiosios komandos“";
+"No answer from Shortcuts" = "„Komandos“ neatsakė";
+"Stopped in Shortcuts" = "Sustabdyta programoje „Komandos“";
 "%@ returned nothing" = "%@ nieko negrąžino";
-"No shortcut named %@ on this Mac" = "Šiame „Mac“ nėra nuorodos %@";
-"Needs permission to run shortcuts" = "Reikia leidimo vykdyti nuorodas";
-"No shortcut named %@ on this iPhone" = "Šiame „iPhone“ nėra nuorodos %@";
+"No shortcut named %@ on this Mac" = "Šiame „Mac“ nėra sparčiosios komandos %@";
+"Needs permission to run shortcuts" = "Reikia leidimo vykdyti sparčiąsias komandas";
+"No shortcut named %@ on this iPhone" = "Šiame „iPhone“ nėra sparčiosios komandos %@";
 "%@ didn’t finish" = "%@ nebaigta";
 "%@ took too long" = "%@ truko per ilgai";
-"Name in Shortcuts" = "Pavadinimas programoje „Sparčiosios komandos“";
-"Search Shortcuts" = "Ieškoti nuorodų";
-"Loading your shortcuts…" = "Įkeliamos tavo nuorodos…";
-"iOS doesn’t let an app list your shortcuts, so type the name as it is in Shortcuts." = "„iOS“ neleidžia programai matyti tavo nuorodų sąrašo, todėl pavadinimą įvesk tiksliai tokį, koks yra programoje „Sparčiosios komandos“.";
+"Name in Shortcuts" = "Pavadinimas programoje „Komandos“";
+"Search Shortcuts" = "Ieškoti sparčiųjų komandų";
+"Loading your shortcuts…" = "Įkeliamos tavo sparčiosios komandos…";
+"iOS doesn’t let an app list your shortcuts, so type the name as it is in Shortcuts." = "„iOS“ neleidžia programai matyti tavo sparčiųjų komandų sąrašo, todėl pavadinimą įvesk tiksliai tokį, koks yra programoje „Komandos“.";
 "Input" = "Įvestis";
 "Use Latest Value For" = "Naujausią reikšmę naudoti";
 "15 Minutes" = "15 minučių";
 "1 Hour" = "1 valandą";
 "1 Day" = "1 dieną";
 "1 Week" = "1 savaitę";
-"The keyboard and the share sheet can’t run a shortcut. They type its latest value while it is newer than this." = "Klaviatūra ir bendrinimo meniu negali vykdyti nuorodos. Jie įveda naujausią jos reikšmę, kol ji naujesnė už šį laiką.";
+"The keyboard and the share sheet can’t run a shortcut. They type its latest value while it is newer than this." = "Klaviatūra ir bendrinimo meniu negali vykdyti sparčiosios komandos. Jie įveda naujausią jos reikšmę, kol ji naujesnė už šį laiką.";
 "Run Now" = "Vykdyti dabar";
 "Latest Value" = "Naujausia reikšmė";
-"In Shortcuts, open “%@” and add Update Cutling Value as its last action." = "Programoje „Sparčiosios komandos“ atidaryk „%@“ ir kaip paskutinį veiksmą pridėk „Atnaujinti Cutling reikšmę“.";
-"your shortcut" = "savo nuorodą";
-"Give it the shortcut’s result." = "Perduok jam nuorodos rezultatą.";
-"Run the shortcut from an automation: when an app opens, or every morning." = "Nuorodą vykdyk automatizavimu: kai atidaroma programa arba kiekvieną rytą.";
-"Open Shortcuts" = "Atidaryti „Sparčiosios komandos“";
+"In Shortcuts, open “%@” and add Update Cutling Value as its last action." = "Programoje „Komandos“ atidaryk „%@“ ir kaip paskutinį veiksmą pridėk „Atnaujinti Cutling reikšmę“.";
+"your shortcut" = "savo sparčiąją komandą";
+"Give it the shortcut’s result." = "Perduok jam sparčiosios komandos rezultatą.";
+"Run the shortcut from an automation: when an app opens, or every morning." = "Sparčiąją komandą vykdyk automatizavimu: kai atidaroma programa arba kiekvieną rytą.";
+"Open Shortcuts" = "Atidaryti „Komandos“";
 "Keep It Fresh with an Automation" = "Reikšmę atnaujink automatizavimu";
-"A Blank or Shortcut Result" = "Laukas arba „Sparčiosios komandos“ rezultatas";
+"A Blank or Shortcut Result" = "Laukas arba sparčiosios komandos rezultatas";
 "The Day" = "Savaitės diena";
 "The Time" = "Laikas";
 "Test" = "Sąlyga";
@@ -921,18 +921,18 @@
 "%@ offers these as its choices." = "Laukas %@ siūlo šias reikšmes kaip pasirinkimus.";
 "Value" = "Reikšmė";
 "Update Cutling Value" = "Atnaujinti Cutling reikšmę";
-"Keep a shortcut's result in Cutling, so the keyboard types it without running the shortcut." = "Išsaugo nuorodos rezultatą programoje „Cutling“, kad klaviatūra jį įvestų nevykdydama nuorodos.";
-"Shortcut Name" = "Nuorodos pavadinimas";
+"Keep a shortcut's result in Cutling, so the keyboard types it without running the shortcut." = "Išsaugo sparčiosios komandos rezultatą programoje „Cutling“, kad klaviatūra jį įvestų nevykdydama sparčiosios komandos.";
+"Shortcut Name" = "Sparčiosios komandos pavadinimas";
 "For Input" = "Įvesčiai";
 "Update ${name} to ${value}" = "Pakeisti ${name} reikšmę į ${value}";
-"From Shortcuts · %@" = "Šaltinis: „Sparčiosios komandos“ · %@";
+"From Shortcuts · %@" = "Šaltinis: „Komandos“ · %@";
 "Latest value · %@" = "Naujausia reikšmė · %@";
-"macOS will say Cutling wants to control “Shortcuts Events”. That is the part of macOS that runs shortcuts. Cutling uses it only to run the shortcuts your cutlings name, **on this Mac**, and type what they return." = "„macOS“ pasakys, kad „Cutling“ nori valdyti „Shortcuts Events“. Tai „macOS“ dalis, kuri vykdo nuorodas. „Cutling“ ją naudoja tik tam, kad **šiame „Mac“** vykdytų tavo cutlinguose nurodytas nuorodas ir įvestų tai, ką jos grąžina.";
+"macOS will say Cutling wants to control “Shortcuts Events”. That is the part of macOS that runs shortcuts. Cutling uses it only to run the shortcuts your cutlings name, **on this Mac**, and type what they return." = "„macOS“ pasakys, kad „Cutling“ nori valdyti „Shortcuts Events“. Tai „macOS“ dalis, kuri vykdo sparčiąsias komandas. „Cutling“ ją naudoja tik tam, kad **šiame „Mac“** vykdytų tavo cutlinguose nurodytas sparčiąsias komandas ir įvestų tai, ką jos grąžina.";
 
 /* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
 "the day is %@" = "šiandien %@";
 "the day is not %@" = "šiandien ne %@";
-"No shortcut named %@ on this iPad" = "Šiame „iPad“ nėra nuorodos %@";
+"No shortcut named %@ on this iPad" = "Šiame „iPad“ nėra sparčiosios komandos %@";
 "Weekdays" = "Darbo diena";
 "Which Day" = "Kuri diena";
 "Time of Day" = "Paros laikas";

@@ -67,7 +67,7 @@
 "Change Icon" = "تغییر آیکون";
 "Paste from Clipboard" = "چسباندن از کلیپ‌بورد";
 "Delete Cutling" = "حذف کاتلینگ";
-"Open Settings to Enable" = "باز کردن تنظیمات برای فعال‌سازی";
+"Open Settings to Enable" = "باز کردن Settings برای فعال‌سازی";
 "Photos Library" = "کتابخانه عکس‌ها";
 "Choose File" = "انتخاب فایل";
 "Choose from Photos" = "انتخاب از عکس‌ها";
@@ -162,8 +162,8 @@
 "Set Up Your Keyboard" = "صفحه‌کلید خود را راه‌اندازی کنید";
 "Your Cutling keyboard is ready! While typing anywhere, tap the 🌐 globe icon on your keyboard to switch to Cutling." = "صفحه‌کلید کاتلینگ شما آماده است! هنگام تایپ در هر جایی، آیکون 🌐 کره زمین روی صفحه‌کلید را بزنید تا به کاتلینگ تغییر دهید.";
 "Follow the two simple steps below to start using your custom keyboard. This page will automatically update as you complete each step." = "دو مرحله ساده زیر را دنبال کنید تا استفاده از صفحه‌کلید سفارشی خود را شروع کنید. این صفحه با تکمیل هر مرحله به‌طور خودکار به‌روز می‌شود.";
-"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**مرحله ۱:** در پایین 'باز کردن تنظیمات کاتلینگ' را بزنید، به **صفحه‌کلیدها** بروید و **کاتلینگ** را از لیست انتخاب کنید.";
-"**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**مرحله ۲:** مطمئن شوید **اجازه دسترسی کامل** روشن است. این به صفحه‌کلید اجازه می‌دهد تصاویر را در کلیپ‌بورد کپی کند. داده‌های شما خصوصی می‌مانند و هرگز به جایی ارسال نمی‌شوند.";
+"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**مرحله ۱:** در پایین 'باز کردن تنظیمات کاتلینگ' را بزنید، به **Keyboards** بروید و **کاتلینگ** را از لیست انتخاب کنید.";
+"**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**مرحله ۲:** مطمئن شوید **Allow Full Access** روشن است. این به صفحه‌کلید اجازه می‌دهد تصاویر را در کلیپ‌بورد کپی کند. داده‌های شما خصوصی می‌مانند و هرگز به جایی ارسال نمی‌شوند.";
 "**Step 3:** Tap on the text input and choose \"Cutling\" using the 🌐 globe icon on your keyboard to update the \"Full Access\" status." = "**مرحله ۳:** روی ورودی متن بزنید و با استفاده از آیکون 🌐 کره زمین روی صفحه‌کلید \"کاتلینگ\" را انتخاب کنید تا وضعیت \"دسترسی کامل\" به‌روز شود.";
 "**Step 4:** You're good to go! The usage guide is provided below." = "**مرحله ۴:** آماده‌اید! راهنمای استفاده در زیر آمده است.";
 "While typing in any app, tap or hold the 🌐 globe key at the bottom-left of your keyboard, then select Cutling" = "هنگام تایپ در هر برنامه‌ای، کلید 🌐 کره زمین در پایین سمت چپ صفحه‌کلید را بزنید یا نگه دارید، سپس کاتلینگ را انتخاب کنید";
@@ -199,13 +199,13 @@
 "What's New in Cutling" = "تازه‌های کاتلینگ";
 "Cutling for Mac" = "کاتلینگ برای Mac";
 "Cutling now runs on your Mac with a global hotkey and menu bar picker." = "کاتلینگ اکنون روی Mac شما با یک کلید میان‌بر سراسری و انتخابگر در نوار منو اجرا می‌شود.";
-"Siri & Shortcuts" = "Siri و میان‌برها";
+"Siri & Shortcuts" = "Siri و Shortcuts";
 "Ask Siri to add, copy, or search your cutlings hands-free." = "از Siri بخواهید کاتلینگ‌ها را بدون استفاده از دست اضافه کند، کپی کند یا جستجو کند.";
 
 /* MARK: - Setup Guide Instructions */
-"Open Cutling in your device's **Settings** app." = "Cutling را در اپ **تنظیمات** دستگاه خود باز کنید.";
-"Tap **Keyboards** and enable **Cutling**." = "روی **صفحه‌کلیدها** ضربه بزنید و **Cutling** را فعال کنید.";
-"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "**اجازه دسترسی کامل** را روشن کنید تا صفحه‌کلید بتواند تصاویر را به کلیپ‌بورد شما کپی کند.";
+"Open Cutling in your device's **Settings** app." = "Cutling را در اپ **Settings** دستگاه خود باز کنید.";
+"Tap **Keyboards** and enable **Cutling**." = "روی **Keyboards** ضربه بزنید و **Cutling** را فعال کنید.";
+"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "**Allow Full Access** را روشن کنید تا صفحه‌کلید بتواند تصاویر را به کلیپ‌بورد شما کپی کند.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "روی فیلد متنی زیر ضربه بزنید، سپس از کلید 🌐 کره زمین برای تغییر به **Cutling** استفاده کنید. این تأیید می‌کند که همه چیز به‌درستی تنظیم شده است.";
 
 /* MARK: - Recently Deleted */
@@ -299,7 +299,7 @@
 "Save Text" = "ذخیره متن";
 "Save text as a new cutling." = "متن را به‌عنوان کاتلینگ جدید ذخیره کنید.";
 "Get Cutling Text" = "دریافت متن کاتلینگ";
-"Get the text contents of a cutling as a value for use in other shortcuts." = "متن یک کاتلینگ را به‌عنوان مقدار برای استفاده در میانبرهای دیگر دریافت کنید.";
+"Get the text contents of a cutling as a value for use in other shortcuts." = "متن یک کاتلینگ را به‌عنوان مقدار برای استفاده در میان‌برهای دیگر دریافت کنید.";
 "Get Latest Cutling" = "دریافت آخرین کاتلینگ";
 "Latest Cutling" = "آخرین کاتلینگ";
 "Get the text from your most recently saved cutling." = "متن آخرین کاتلینگ ذخیره‌شده را دریافت کنید.";
@@ -411,7 +411,7 @@
 "Copy Cutling" = "کپی کاتلینگ";
 "Copy and Open Cutling" = "کپی و باز کردن کاتلینگ";
 "Copy a cutling's contents to the clipboard." = "محتوای کاتلینگ را در کلیپ‌بورد کپی می‌کند.";
-"Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "این عبارات را با Siri استفاده کن یا همهٔ میانبرهای Cutling را در اپ میانبرها مرور کن.";
+"Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "این عبارات را با Siri استفاده کن یا همهٔ میان‌برهای Cutling را در اپ Shortcuts مرور کن.";
 "Copied \"%@\"" = "«%@» کپی شد";
 
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
@@ -734,7 +734,7 @@
 "macOS may ask you to allow this." = "ممکن است macOS از شما اجازه بخواهد.";
 "Another app uses that shortcut. Cutling kept %@." = "برنامهٔ دیگری از این میان‌بر استفاده می‌کند. کاتلینگ %@ را نگه داشت.";
 "Opens Cutling beside the pointer, from any app." = "کاتلینگ را از هر برنامه کنار نشانگر باز می‌کند.";
-"If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision." = "اگر کار نکرد، در تنظیمات سیستم ← صفحه‌کلید ← میان‌برهای صفحه‌کلید دنبال تداخل بگردید.";
+"If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision." = "اگر کار نکرد، در System Settings ← Keyboard ← Keyboard Shortcuts دنبال تداخل بگردید.";
 "When off, Cutling keeps running and opens with %@." = "وقتی خاموش است، کاتلینگ در پس‌زمینه می‌ماند و با %@ باز می‌شود.";
 "Show Again" = "دوباره نشان بده";
 "Show the picker's tips once more." = "نکته‌های انتخابگر را دوباره نشان بده.";
@@ -829,13 +829,13 @@
 "Fill from the Screen" = "پر کردن از صفحه";
 "One press reads the chat you’re in." = "یک فشار، گفتگویی را که در آن هستید می‌خواند.";
 "Add the shortcut." = "میان‌بر را اضافه کنید.";
-"In Settings, choose it for the Action button or Back Tap." = "در تنظیمات، آن را برای دکمه عملکرد یا ضربه به پشت انتخاب کنید.";
-"In Settings, choose it for Back Tap." = "در تنظیمات، آن را برای ضربه به پشت انتخاب کنید.";
+"In Settings, choose it for the Action button or Back Tap." = "در Settings، آن را برای Action Button یا Back Tap انتخاب کنید.";
+"In Settings, choose it for Back Tap." = "در Settings، آن را برای Back Tap انتخاب کنید.";
 "In a chat, press. Then tap a cutling in the keyboard." = "در گفتگو، دکمه را فشار دهید. سپس در صفحه‌کلید روی یک کاتلینگ ضربه بزنید.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "اسکرین‌شات روی همین iPhone خوانده می‌شود و ذخیره نمی‌شود. آنچه پیدا شود ۱۰ دقیقه در صفحه‌کلید می‌ماند.";
 "Add Shortcut" = "افزودن میان‌بر";
 "Fill from Screenshot" = "پر کردن از اسکرین‌شات";
-"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "در میان‌برها، «گرفتن اسکرین‌شات» و سپس «پر کردن از اسکرین‌شات» را اضافه کنید.";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "در Shortcuts، «Take Screenshot» و سپس «پر کردن از اسکرین‌شات» را اضافه کنید.";
 "Found %@." = "پیدا شد: %@.";
 "On" = "روشن";
 "Off" = "خاموش";
@@ -938,7 +938,7 @@
 "Time of Day" = "ساعت روز";
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
-"In Control Center, add it as a control." = "در مرکز کنترل، آن را به‌عنوان یک کنترل اضافه کنید.";
+"In Control Center, add it as a control." = "در مرکز کنترل (Control Center)، آن را به‌عنوان یک کنترل اضافه کنید.";
 "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "اسکرین‌شات روی همین iPad خوانده می‌شود و ذخیره نمی‌شود. آنچه پیدا شود ۱۰ دقیقه در صفحه‌کلید می‌ماند.";
 
 /* MARK: - Find Names footer on iPhone and iPad (ASG121) */

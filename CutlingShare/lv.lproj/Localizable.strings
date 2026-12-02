@@ -65,12 +65,12 @@
 "Fill from the Screen" = "Aizpildīt no ekrāna";
 "One press reads the chat you’re in." = "Viens spiediens nolasa tērzēšanu, kurā esi.";
 "Add the shortcut." = "Pievieno saīsni.";
-"In Settings, choose it for the Action button or Back Tap." = "Iestatījumos izvēlies to darbību pogai vai pieskārienam aizmugurē.";
+"In Settings, choose it for the Action button or Back Tap." = "Lietotnē Settings izvēlies to pogai Action Button vai funkcijai Back Tap.";
 "In a chat, press. Then tap a cutling in the keyboard." = "Tērzēšanā nospied pogu. Pēc tam tastatūrā pieskaries cutlingam.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Ekrānuzņēmums tiek nolasīts šajā iPhone tālrunī un netiek saglabāts. Atrastais paliek tastatūrā 10 minūtes.";
 "Add Shortcut" = "Pievienot saīsni";
 "Fill from Screenshot" = "Aizpildīt no ekrānuzņēmuma";
-"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "Lietotnē Saīsnes pievieno “Uzņemt ekrānuzņēmumu”, pēc tam “Aizpildīt no ekrānuzņēmuma”.";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "Lietotnē Shortcuts pievieno “Take Screenshot”, pēc tam “Aizpildīt no ekrānuzņēmuma”.";
 "Found %@." = "Atrasts: %@.";
 "On" = "Ieslēgts";
 "Off" = "Izslēgts";
@@ -143,19 +143,19 @@
 "the day is not %@" = "šodien nav %@";
 "Weekend" = "Nedēļas nogale";
 "Weekdays" = "Darbdiena";
-"No shortcut named %@ on this Mac" = "Šajā Mac datorā nav īsceļa %@";
-"No shortcut named %@ on this iPhone" = "Šajā iPhone nav īsceļa %@";
-"No shortcut named %@ on this iPad" = "Šajā iPad nav īsceļa %@";
+"No shortcut named %@ on this Mac" = "Šajā Mac datorā nav saīsnes %@";
+"No shortcut named %@ on this iPhone" = "Šajā iPhone nav saīsnes %@";
+"No shortcut named %@ on this iPad" = "Šajā iPad nav saīsnes %@";
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
-"In Control Center, add it as a control." = "Vadības centrā pievieno to kā vadīklu.";
+"In Control Center, add it as a control." = "Vadības centrā (Control Center) pievieno to kā vadīklu.";
 "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Ekrānuzņēmums tiek nolasīts šajā iPad planšetdatorā un netiek saglabāts. Atrastais paliek tastatūrā 10 minūtes.";
 "Running %@…" = "Izpilda: %@…";
 "Run Again" = "Izpildīt vēlreiz";
-"No answer from Shortcuts" = "Īsceļi neatbildēja";
-"Stopped in Shortcuts" = "Apturēts lietotnē Īsceļi";
+"No answer from Shortcuts" = "Shortcuts neatbildēja";
+"Stopped in Shortcuts" = "Apturēts lietotnē Shortcuts";
 "%@ returned nothing" = "%@ neko neatgrieza";
-"Needs permission to run shortcuts" = "Nepieciešama atļauja izpildīt īsceļus";
+"Needs permission to run shortcuts" = "Nepieciešama atļauja izpildīt saīsnes";
 "%@ didn’t finish" = "%@ netika pabeigts";
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */

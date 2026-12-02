@@ -67,7 +67,7 @@
 "Change Icon" = "Badilisha Ikoni";
 "Paste from Clipboard" = "Bandika kutoka Ubao wa Kunakili";
 "Delete Cutling" = "Futa Cutling";
-"Open Settings to Enable" = "Fungua Mipangilio Kuwezesha";
+"Open Settings to Enable" = "Fungua Settings Kuwezesha";
 "Photos Library" = "Maktaba ya Picha";
 "Choose File" = "Chagua Faili";
 "Choose from Photos" = "Chagua kutoka Picha";
@@ -162,8 +162,8 @@
 "Set Up Your Keyboard" = "Sanidi Kibodi Yako";
 "Your Cutling keyboard is ready! While typing anywhere, tap the 🌐 globe icon on your keyboard to switch to Cutling." = "Kibodi yako ya Cutling iko tayari! Unapoandika popote, gusa ikoni ya 🌐 ulimwengu kwenye kibodi yako ili kubadili hadi Cutling.";
 "Follow the two simple steps below to start using your custom keyboard. This page will automatically update as you complete each step." = "Fuata hatua mbili rahisi hapa chini ili kuanza kutumia kibodi yako maalum. Ukurasa huu utasasishwa kiotomatiki unapokamilisha kila hatua.";
-"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**Hatua ya 1:** Gusa 'Fungua Mipangilio ya Cutling' hapa chini, nenda kwa **Kibodi** na uchague **Cutling** kutoka kwenye orodha.";
-"**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**Hatua ya 2:** Hakikisha **Ruhusu Ufikiaji Kamili** imewashwa. Hii inaruhusu kibodi kunakili picha kwenye ubao wako wa kunakili. Data yako inabaki ya faragha na haitumwi popote.";
+"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**Hatua ya 1:** Gusa 'Fungua Mipangilio ya Cutling' hapa chini, nenda kwa **Keyboards** na uchague **Cutling** kutoka kwenye orodha.";
+"**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**Hatua ya 2:** Hakikisha **Allow Full Access** imewashwa. Hii inaruhusu kibodi kunakili picha kwenye ubao wako wa kunakili. Data yako inabaki ya faragha na haitumwi popote.";
 "**Step 3:** Tap on the text input and choose \"Cutling\" using the 🌐 globe icon on your keyboard to update the \"Full Access\" status." = "**Hatua ya 3:** Gusa ingizo la maandishi na uchague \"Cutling\" kwa kutumia ikoni ya 🌐 ulimwengu kwenye kibodi yako ili kusasisha hali ya \"Ufikiaji Kamili\".";
 "**Step 4:** You're good to go! The usage guide is provided below." = "**Hatua ya 4:** Uko tayari kwenda! Mwongozo wa matumizi umetolewa hapa chini.";
 "While typing in any app, tap or hold the 🌐 globe key at the bottom-left of your keyboard, then select Cutling" = "Unapoandika katika programu yoyote, gusa au shikilia kitufe cha 🌐 ulimwengu chini-kushoto ya kibodi yako, kisha uchague Cutling";
@@ -205,13 +205,13 @@
 "What's New in Cutling" = "Yaliyo Mapya katika Cutling";
 "Cutling for Mac" = "Cutling kwa Mac";
 "Cutling now runs on your Mac with a global hotkey and menu bar picker." = "Cutling sasa inafanya kazi kwenye Mac yako ikiwa na njia ya mkato ya kibodi ya kawaida na kichagua kwenye upau wa menyu.";
-"Siri & Shortcuts" = "Siri na Njia za Mkato";
+"Siri & Shortcuts" = "Siri na Shortcuts";
 "Ask Siri to add, copy, or search your cutlings hands-free." = "Mwombe Siri kuongeza, kunakili au kutafuta cutlings zako bila kutumia mikono.";
 
 /* MARK: - Setup Guide Instructions */
-"Open Cutling in your device's **Settings** app." = "Fungua Cutling katika programu ya **Mipangilio** kwenye kifaa chako.";
-"Tap **Keyboards** and enable **Cutling**." = "Gusa **Kibodi** na uwashe **Cutling**.";
-"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Washa **Ruhusu Ufikiaji Kamili** ili kibodi iweze kunakili picha kwenye ubao wako wa kunakili.";
+"Open Cutling in your device's **Settings** app." = "Fungua Cutling katika programu ya **Settings** kwenye kifaa chako.";
+"Tap **Keyboards** and enable **Cutling**." = "Gusa **Keyboards** na uwashe **Cutling**.";
+"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Washa **Allow Full Access** ili kibodi iweze kunakili picha kwenye ubao wako wa kunakili.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Gusa sehemu ya maandishi hapa chini, kisha tumia kitufe cha 🌐 globu kubadili hadi **Cutling**. Hii inathibitisha kuwa kila kitu kimewekwa sawasawa.";
 
 /* MARK: - Recently Deleted */
@@ -417,7 +417,7 @@
 "Copy Cutling" = "Nakili Cutling";
 "Copy and Open Cutling" = "Nakili na Ufungue Cutling";
 "Copy a cutling's contents to the clipboard." = "Hunakili maudhui ya Cutling kwenye ubao wa kunakili.";
-"Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Tumia misemo hii pamoja na Siri au vinjari njia za mkato za Cutling zote katika programu ya Njia za Mkato.";
+"Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Tumia misemo hii pamoja na Siri au vinjari njia za mkato za Cutling zote katika programu ya Shortcuts.";
 "Copied \"%@\"" = "“%@” imenakiliwa";
 
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
@@ -740,7 +740,7 @@
 "macOS may ask you to allow this." = "macOS inaweza kuomba ruhusa yako.";
 "Another app uses that shortcut. Cutling kept %@." = "Programu nyingine inatumia njia hiyo ya mkato. Cutling imeacha %@.";
 "Opens Cutling beside the pointer, from any app." = "Hufungua Cutling kando ya kielekezi, kutoka programu yoyote.";
-"If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision." = "Isipofanya kazi, angalia mgongano katika Mipangilio ya Mfumo → Kibodi → Njia za Mkato za Kibodi.";
+"If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision." = "Isipofanya kazi, angalia mgongano katika System Settings → Keyboard → Keyboard Shortcuts.";
 "When off, Cutling keeps running and opens with %@." = "Ikizimwa, Cutling inaendelea kufanya kazi na hufunguka kwa %@.";
 "Show Again" = "Onyesha Tena";
 "Show the picker's tips once more." = "Onyesha tena vidokezo vya kichagua.";
@@ -776,7 +776,7 @@
 "Reading %@…" = "Inasoma %@…";
 "Copied text" = "Maandishi yaliyonakiliwa";
 "Filling from other windows is off" = "Kujaza kutoka madirisha mengine kumezimwa";
-"Open System Settings" = "Fungua Mipangilio ya Mfumo";
+"Open System Settings" = "Fungua System Settings";
 "Needs permission to read windows" = "Inahitaji ruhusa ya kusoma madirisha";
 "Needs permission to see the window" = "Inahitaji ruhusa ya kuona dirisha";
 "On after Cutling reopens" = "Itawashwa baada ya Cutling kufunguliwa tena";
@@ -835,13 +835,13 @@
 "Fill from the Screen" = "Jaza kutoka Skrini";
 "One press reads the chat you’re in." = "Bonyeza mara moja kusoma gumzo ulilomo.";
 "Add the shortcut." = "Ongeza njia ya mkato.";
-"In Settings, choose it for the Action button or Back Tap." = "Katika Mipangilio, ichague kwa kitufe cha Kitendo au Gusa Nyuma.";
-"In Settings, choose it for Back Tap." = "Katika Mipangilio, ichague kwa Gusa Nyuma.";
+"In Settings, choose it for the Action button or Back Tap." = "Katika Settings, ichague kwa Action Button au Back Tap.";
+"In Settings, choose it for Back Tap." = "Katika Settings, ichague kwa Back Tap.";
 "In a chat, press. Then tap a cutling in the keyboard." = "Kwenye gumzo, bonyeza kitufe. Kisha gusa cutling kwenye kibodi.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Picha ya skrini inasomwa kwenye iPhone hii na haihifadhiwi. Kilichopatikana kinabaki kwenye kibodi kwa dakika 10.";
 "Add Shortcut" = "Ongeza Njia ya Mkato";
 "Fill from Screenshot" = "Jaza kutoka Picha ya Skrini";
-"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "Katika Njia za Mkato, ongeza “Piga Picha ya Skrini”, kisha “Jaza kutoka Picha ya Skrini”.";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "Katika Shortcuts, ongeza “Take Screenshot”, kisha “Jaza kutoka Picha ya Skrini”.";
 "Found %@." = "Vilivyopatikana: %@.";
 "On" = "Imewashwa";
 "Off" = "Imezimwa";
@@ -880,18 +880,18 @@
 "time is after %@" = "saa ni baada ya %@";
 "Running %@…" = "Inaendesha %@…";
 "Run Again" = "Endesha Tena";
-"No answer from Shortcuts" = "Hakuna jibu kutoka Njia za Mkato";
-"Stopped in Shortcuts" = "Imesimamishwa katika Njia za Mkato";
+"No answer from Shortcuts" = "Hakuna jibu kutoka Shortcuts";
+"Stopped in Shortcuts" = "Imesimamishwa katika Shortcuts";
 "%@ returned nothing" = "%@ haikurudisha chochote";
 "No shortcut named %@ on this Mac" = "Hakuna njia ya mkato %@ kwenye Mac hii";
 "Needs permission to run shortcuts" = "Inahitaji ruhusa ya kuendesha njia za mkato";
 "No shortcut named %@ on this iPhone" = "Hakuna njia ya mkato %@ kwenye iPhone hii";
 "%@ didn’t finish" = "%@ haikumalizika";
 "%@ took too long" = "%@ ilichukua muda mrefu mno";
-"Name in Shortcuts" = "Jina katika Njia za Mkato";
+"Name in Shortcuts" = "Jina katika Shortcuts";
 "Search Shortcuts" = "Tafuta Njia za Mkato";
 "Loading your shortcuts…" = "Inapakia njia zako za mkato…";
-"iOS doesn’t let an app list your shortcuts, so type the name as it is in Shortcuts." = "iOS hairuhusu programu kuorodhesha njia zako za mkato, kwa hivyo andika jina kama lilivyo katika Njia za Mkato.";
+"iOS doesn’t let an app list your shortcuts, so type the name as it is in Shortcuts." = "iOS hairuhusu programu kuorodhesha njia zako za mkato, kwa hivyo andika jina kama lilivyo katika Shortcuts.";
 "Input" = "Ingizo";
 "Use Latest Value For" = "Tumia Thamani ya Hivi Karibuni kwa";
 "15 Minutes" = "Dakika 15";
@@ -901,11 +901,11 @@
 "The keyboard and the share sheet can’t run a shortcut. They type its latest value while it is newer than this." = "Kibodi na Karatasi ya Kushiriki haziwezi kuendesha njia ya mkato. Huandika thamani yake ya hivi karibuni maadamu ni mpya kuliko muda huu.";
 "Run Now" = "Endesha Sasa";
 "Latest Value" = "Thamani ya Hivi Karibuni";
-"In Shortcuts, open “%@” and add Update Cutling Value as its last action." = "Katika Njia za Mkato, fungua “%@” na uongeze Sasisha Thamani ya Cutling kama kitendo chake cha mwisho.";
+"In Shortcuts, open “%@” and add Update Cutling Value as its last action." = "Katika Shortcuts, fungua “%@” na uongeze Sasisha Thamani ya Cutling kama kitendo chake cha mwisho.";
 "your shortcut" = "njia yako ya mkato";
 "Give it the shortcut’s result." = "Kipe matokeo ya njia ya mkato.";
 "Run the shortcut from an automation: when an app opens, or every morning." = "Endesha njia ya mkato kutoka kwa otomatiki: programu inapofunguliwa, au kila asubuhi.";
-"Open Shortcuts" = "Fungua Njia za Mkato";
+"Open Shortcuts" = "Fungua Shortcuts";
 "Keep It Fresh with an Automation" = "Idumishe Mpya kwa Otomatiki";
 "A Blank or Shortcut Result" = "Nafasi au Matokeo ya Njia ya Mkato";
 "The Day" = "Siku";
@@ -931,7 +931,7 @@
 "Shortcut Name" = "Jina la Njia ya Mkato";
 "For Input" = "Kwa Ingizo";
 "Update ${name} to ${value}" = "Sasisha ${name} iwe ${value}";
-"From Shortcuts · %@" = "Kutoka Njia za Mkato · %@";
+"From Shortcuts · %@" = "Kutoka Shortcuts · %@";
 "Latest value · %@" = "Thamani ya hivi karibuni · %@";
 "macOS will say Cutling wants to control “Shortcuts Events”. That is the part of macOS that runs shortcuts. Cutling uses it only to run the shortcuts your cutlings name, **on this Mac**, and type what they return." = "macOS itasema kuwa Cutling inataka kudhibiti “Shortcuts Events”. Hiyo ndiyo sehemu ya macOS inayoendesha njia za mkato. Cutling inaitumia tu kuendesha njia za mkato zinazotajwa na cutling zako, **kwenye Mac hii**, na kuandika kile zinachorudisha.";
 
@@ -944,7 +944,7 @@
 "Time of Day" = "Saa ya Siku";
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
-"In Control Center, add it as a control." = "Katika Kituo cha Udhibiti, iongeze kama kidhibiti.";
+"In Control Center, add it as a control." = "Katika Kituo cha Udhibiti (Control Center), iongeze kama kidhibiti.";
 "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Picha ya skrini inasomwa kwenye iPad hii na haihifadhiwi. Kilichopatikana kinabaki kwenye kibodi kwa dakika 10.";
 
 /* MARK: - Find Names footer on iPhone and iPad (ASG121) */
@@ -970,7 +970,7 @@
 "To delete, tap a cutling to open it." = "Ili kufuta, gusa cutling ili kuifungua.";
 "Double tap to open, long press for options" = "Gonga mara mbili kufungua, bonyeza kwa muda mrefu kwa chaguzi";
 "Tap a Card to Edit It" = "Gusa Kadi ili Kuihariri";
-"Tapping a card now opens it, as in Shortcuts. The button in its corner copies it." = "Kugusa kadi sasa kunaifungua, kama katika Njia za Mkato. Kitufe kilicho kwenye kona yake kinainakili.";
+"Tapping a card now opens it, as in Shortcuts. The button in its corner copies it." = "Kugusa kadi sasa kunaifungua, kama katika Shortcuts. Kitufe kilicho kwenye kona yake kinainakili.";
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "Inatafuta maneno muhimu…";

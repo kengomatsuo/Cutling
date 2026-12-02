@@ -64,13 +64,13 @@
 "Deselect" = "Премахни избора";
 "Fill from the Screen" = "Попълване от екрана";
 "One press reads the chat you’re in." = "Едно натискане прочита чата, в който си.";
-"Add the shortcut." = "Добави прекия път.";
+"Add the shortcut." = "Добави бързата команда.";
 "In Settings, choose it for the Action button or Back Tap." = "В Настройки го задай на бутона Действие или на Докосване на гърба.";
 "In a chat, press. Then tap a cutling in the keyboard." = "В чат натисни бутона. После докосни кътлинг в клавиатурата.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Снимката на екрана се прочита на този iPhone и не се запазва. Намереното остава в клавиатурата 10 минути.";
-"Add Shortcut" = "Добави пряк път";
+"Add Shortcut" = "Добави бърза команда";
 "Fill from Screenshot" = "Попълване от снимка на екрана";
-"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "В Преки пътища добави „Направи снимка на екрана“, а после „Попълване от снимка на екрана“.";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "В Команди добави „Направи снимка на екрана“, а после „Попълване от снимка на екрана“.";
 "Found %@." = "Намерено: %@.";
 "On" = "Вкл.";
 "Off" = "Изкл.";
@@ -152,8 +152,8 @@
 "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Снимката на екрана се прочита на този iPad и не се запазва. Намереното остава в клавиатурата 10 минути.";
 "Running %@…" = "Изпълнявам %@…";
 "Run Again" = "Изпълни отново";
-"No answer from Shortcuts" = "Няма отговор от Бързи команди";
-"Stopped in Shortcuts" = "Спряно в Бързи команди";
+"No answer from Shortcuts" = "Няма отговор от Команди";
+"Stopped in Shortcuts" = "Спряно в Команди";
 "%@ returned nothing" = "%@ не върна нищо";
 "Needs permission to run shortcuts" = "Нужно е разрешение за изпълнение на бързи команди";
 "%@ didn’t finish" = "%@ не завърши";

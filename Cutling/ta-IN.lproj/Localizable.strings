@@ -199,7 +199,7 @@
 "What's New in Cutling" = "கட்லிங்கில் என்ன புதிது";
 "Cutling for Mac" = "Mac-க்கான கட்லிங்கு";
 "Cutling now runs on your Mac with a global hotkey and menu bar picker." = "கட்லிங்கு இப்போது உங்கள் Mac-இல் குளோபல் ஹாட்கீ மற்றும் மெனு பார் பிக்கருடன் இயங்குகிறது.";
-"Siri & Shortcuts" = "Siri மற்றும் ஷார்ட்கட்கள்";
+"Siri & Shortcuts" = "Siri மற்றும் சுருக்கவழிகள்";
 "Ask Siri to add, copy, or search your cutlings hands-free." = "கையை பயன்படுத்தாமல் உங்கள் கட்லிங்குகளை சேர்க்க, நகலெடுக்க அல்லது தேட Siri-யிடம் கேளுங்கள்.";
 
 /* MARK: - Setup Guide Instructions */
@@ -297,7 +297,7 @@
 "Save Text" = "உரையைச் சேமி";
 "Save text as a new cutling." = "உரையைப் புதிய கட்லிங்காகச் சேமி.";
 "Get Cutling Text" = "கட்லிங் உரையைப் பெறு";
-"Get the text contents of a cutling as a value for use in other shortcuts." = "மற்ற ஷார்ட்கட்களில் பயன்படுத்த ஒரு மதிப்பாகக் கட்லிங்கின் உரை உள்ளடக்கத்தைப் பெறு.";
+"Get the text contents of a cutling as a value for use in other shortcuts." = "மற்ற சுருக்கவழிகளில் பயன்படுத்த ஒரு மதிப்பாகக் கட்லிங்கின் உரை உள்ளடக்கத்தைப் பெறு.";
 "Get Latest Cutling" = "சமீபத்திய கட்லிங்கைப் பெறு";
 "Latest Cutling" = "சமீபத்திய கட்லிங்கு";
 "Get the text from your most recently saved cutling." = "உனது மிக சமீபத்தில் சேமித்த கட்லிங்கிலிருந்து உரையைப் பெறு.";
@@ -663,8 +663,8 @@
 "Selected Text" = "தேர்ந்தெடுத்த உரை";
 "Text you selected" = "நீங்கள் தேர்ந்தெடுத்த உரை";
 "Number in Words" = "எழுத்தில் எண்";
-"Value from a Shortcut" = "ஷார்ட்கட் முடிவு";
-"A shortcut’s result" = "ஷார்ட்கட் தரும் முடிவு";
+"Value from a Shortcut" = "சுருக்கவழி முடிவு";
+"A shortcut’s result" = "சுருக்கவழி தரும் முடிவு";
 
 /* MARK: - Setup guide and What's New (docs/onboarding-strings-brief.md) */
 "What You Save Is Private" = "சேமிப்பவை உங்களுக்கே";
@@ -787,7 +787,7 @@
 "Reads the window you were typing in when you open a reply with blanks to fill. Read on this Mac, not saved or sent." = "நிரப்ப வேண்டிய இடங்கள் உள்ள பதிலைத் திறக்கும்போது, நீங்கள் தட்டச்சு செய்துகொண்டிருந்த சாளரத்தைப் படிக்கும். இந்த Mac-இலேயே படிக்கும், சேமிக்காது, அனுப்பாது.";
 "Accessibility lets Cutling paste into the app you were using and, with Fill from Other Windows on, read that window." = "நீங்கள் பயன்படுத்திய ஆப்பில் ஒட்ட கட்லிங்குக்கு “Device Control and Data Access” தேவை. பிற சாளரங்களிலிருந்து நிரப்பு இயக்கத்தில் இருந்தால் அந்தச் சாளரத்தைப் படிக்கவும் தேவை.";
 "Read %@ from a screenshot?" = "%@ ஐ ஸ்கிரீன்ஷாட்டிலிருந்து படிக்கவா?";
-"%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ தன் சொற்களைப் பிற ஆப்கள் படிக்க அனுமதிப்பதில்லை. அதனால் அதன் சாளரத்தின் ஒரு ஸ்கிரீன்ஷாட்டைக் கொண்டு, **இந்த Mac-இலேயே** படித்து, கிடைப்பவற்றை கட்லிங் பட்டியலிடலாம். ஸ்கிரீன்ஷாட் சேமிக்கப்படாது, அனுப்பப்படாது. எப்போது வேண்டுமானாலும் கட்லிங் அமைப்புகளில், சாளரத்தின் ஸ்கிரீன்ஷாட்டிலிருந்து நிரப்பு என்பதன் கீழ் அணைக்கலாம்.";
+"%@ doesn’t let other apps read its words, so Cutling can use one screenshot of its window instead, read **on this Mac**, to list what it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from Other Windows." = "%@ தன் சொற்களைப் பிற ஆப்கள் படிக்க அனுமதிப்பதில்லை. அதனால் அதன் சாளரத்தின் ஒரு ஸ்கிரீன்ஷாட்டைக் கொண்டு, **இந்த Mac-இலேயே** படித்து, கிடைப்பவற்றை கட்லிங் பட்டியலிடலாம். ஸ்கிரீன்ஷாட் சேமிக்கப்படாது, அனுப்பப்படாது. எப்போது வேண்டுமானாலும் கட்லிங் அமைப்புகளில், பிற சாளரங்களிலிருந்து நிரப்பு என்பதன் கீழ் அணைக்கலாம்.";
 "Cutling can’t see password fields in a screenshot. Password managers and other apps on your Never Read list are never captured." = "ஸ்கிரீன்ஷாட்டில் கடவுச்சொல் புலங்கள் கட்லிங்குக்குத் தெரியாது. கடவுச்சொல் நிர்வாகிகளும், ஒருபோதும் படிக்காதே பட்டியலில் உள்ள ஆப்களும் ஒருபோதும் படம்பிடிக்கப்படாது.";
 "When you open a reply with blanks to fill, Cutling takes one screenshot of the window you were typing in, reads the words in it **on this Mac**, and lists the names, dates and numbers it finds. The screenshot isn’t saved or sent. Turn it off any time in Cutling Settings, under Fill from a Screenshot of the Window." = "நிரப்ப வேண்டிய இடங்கள் உள்ள பதிலைத் திறக்கும்போது, நீங்கள் தட்டச்சு செய்துகொண்டிருந்த சாளரத்தை ஒரு ஸ்கிரீன்ஷாட் எடுத்து, அதிலுள்ள சொற்களை **இந்த Mac-இலேயே** படித்து, கிடைக்கும் பெயர்கள், தேதிகள், எண்களைப் பட்டியலிடும். ஸ்கிரீன்ஷாட் சேமிக்கப்படாது, அனுப்பப்படாது. எப்போது வேண்டுமானாலும் கட்லிங் அமைப்புகளில், சாளரத்தின் ஸ்கிரீன்ஷாட்டிலிருந்து நிரப்பு என்பதன் கீழ் அணைக்கலாம்.";
 "macOS warns about your whole screen. Cutling takes one screenshot, of the window you were typing in, and records no sound. Turn Cutling on in Privacy & Security › Screen & System Audio Recording. macOS will ask to reopen Cutling, and may ask again each month. The first read takes about 2 minutes while Apple’s on-device text reader gets ready." = "உங்கள் முழுத் திரையைப் பற்றி macOS எச்சரிக்கும். நீங்கள் தட்டச்சு செய்துகொண்டிருந்த சாளரத்தை மட்டும் கட்லிங் ஒரே ஒரு ஸ்கிரீன்ஷாட் எடுக்கும், ஒலியைப் பதிவு செய்யாது. Privacy & Security › Screen & System Audio Recording இல் கட்லிங்கை இயக்குங்கள். கட்லிங்கை மீண்டும் திறக்க macOS கேட்கும், மாதந்தோறும் மீண்டும் கேட்கலாம். Apple இன் சாதனத்திலேயே இயங்கும் உரை வாசிப்பான் தயாராகும் வரை முதல் வாசிப்புக்கு சுமார் 2 நிமிடம் ஆகும்.";
@@ -826,14 +826,14 @@
 "Deselect" = "தேர்வை நீக்கு";
 "Fill from the Screen" = "திரையிலிருந்து நிரப்பு";
 "One press reads the chat you’re in." = "ஒருமுறை அழுத்தினால் திறந்திருக்கும் அரட்டையைப் படிக்கும்.";
-"Add the shortcut." = "ஷார்ட்கட்டைச் சேர்.";
+"Add the shortcut." = "சுருக்கவழியைச் சேர்.";
 "In Settings, choose it for the Action button or Back Tap." = "அமைப்புகளில் இதை ஆக்‌ஷன் பட்டனுக்கோ பின்பக்க தட்டுதலுக்கோ தேர்வுசெய்.";
 "In Settings, choose it for Back Tap." = "அமைப்புகளில் இதை பின்பக்க தட்டுதலுக்குத் தேர்வுசெய்.";
 "In a chat, press. Then tap a cutling in the keyboard." = "அரட்டையில் பட்டனை அழுத்து. பிறகு விசைப்பலகையில் ஒரு கட்லிங்கைத் தட்டு.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "ஸ்கிரீன்ஷாட் இந்த iPhone-இலேயே படிக்கப்படுகிறது, சேமிக்கப்படுவதில்லை. கிடைத்தவை 10 நிமிடம் விசைப்பலகையில் இருக்கும்.";
-"Add Shortcut" = "ஷார்ட்கட்டைச் சேர்";
+"Add Shortcut" = "சுருக்கவழியைச் சேர்";
 "Fill from Screenshot" = "ஸ்கிரீன்ஷாட்டிலிருந்து நிரப்பு";
-"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "ஷார்ட்கட்களில் “ஸ்கிரீன்ஷாட் எடு”, பிறகு “ஸ்கிரீன்ஷாட்டிலிருந்து நிரப்பு” ஆகியவற்றைச் சேர்.";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "சுருக்கவழிகளில் “ஸ்கிரீன்ஷாட் எடு”, பிறகு “ஸ்கிரீன்ஷாட்டிலிருந்து நிரப்பு” ஆகியவற்றைச் சேர்.";
 "Found %@." = "கிடைத்தவை: %@.";
 "On" = "இயக்கத்தில்";
 "Off" = "முடக்கத்தில்";
@@ -851,9 +851,9 @@
 "Suggestions" = "பரிந்துரைகள்";
 
 /* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
-"Shortcuts and Logic" = "ஷார்ட்கட்களும் லாஜிக்கும்";
-"Shortcut Result" = "ஷார்ட்கட் முடிவு";
-"What a shortcut returns" = "ஷார்ட்கட் திருப்பித் தருவது";
+"Shortcuts and Logic" = "சுருக்கவழிகளும் லாஜிக்கும்";
+"Shortcut Result" = "சுருக்கவழி முடிவு";
+"What a shortcut returns" = "சுருக்கவழி திருப்பித் தருவது";
 "If" = "நிபந்தனை";
 "Text typed only when…" = "நிபந்தனை பொருந்தும்போது மட்டும் தட்டச்சாகும் உரை";
 "Lookup Table" = "பொருத்த அட்டவணை";
@@ -875,31 +875,31 @@
 "No answer from Shortcuts" = "சுருக்கவழிகள் இலிருந்து பதில் இல்லை";
 "Stopped in Shortcuts" = "சுருக்கவழிகள் இல் நிறுத்தப்பட்டது";
 "%@ returned nothing" = "%@ எதையும் திருப்பித் தரவில்லை";
-"No shortcut named %@ on this Mac" = "இந்த Mac-இல் %@ என்ற பெயரில் ஷார்ட்கட் இல்லை";
-"Needs permission to run shortcuts" = "ஷார்ட்கட்களை இயக்க அனுமதி தேவை";
-"No shortcut named %@ on this iPhone" = "இந்த iPhone-இல் %@ என்ற பெயரில் ஷார்ட்கட் இல்லை";
+"No shortcut named %@ on this Mac" = "இந்த Mac-இல் %@ என்ற பெயரில் சுருக்கவழி இல்லை";
+"Needs permission to run shortcuts" = "சுருக்கவழிகளை இயக்க அனுமதி தேவை";
+"No shortcut named %@ on this iPhone" = "இந்த iPhone-இல் %@ என்ற பெயரில் சுருக்கவழி இல்லை";
 "%@ didn’t finish" = "%@ முடிவடையவில்லை";
 "%@ took too long" = "%@ அதிக நேரம் எடுத்தது";
 "Name in Shortcuts" = "சுருக்கவழிகள் இல் உள்ள பெயர்";
-"Search Shortcuts" = "ஷார்ட்கட்களைத் தேடு";
-"Loading your shortcuts…" = "உங்கள் ஷார்ட்கட்கள் ஏற்றப்படுகின்றன…";
-"iOS doesn’t let an app list your shortcuts, so type the name as it is in Shortcuts." = "உங்கள் ஷார்ட்கட்களின் பட்டியலைப் பார்க்க எந்த ஆப்பையும் iOS அனுமதிப்பதில்லை, எனவே பெயரை சுருக்கவழிகள் இல் உள்ளபடியே தட்டச்சு செய்யுங்கள்.";
+"Search Shortcuts" = "சுருக்கவழிகளைத் தேடு";
+"Loading your shortcuts…" = "உங்கள் சுருக்கவழிகள் ஏற்றப்படுகின்றன…";
+"iOS doesn’t let an app list your shortcuts, so type the name as it is in Shortcuts." = "உங்கள் சுருக்கவழிகளின் பட்டியலைப் பார்க்க எந்த ஆப்பையும் iOS அனுமதிப்பதில்லை, எனவே பெயரை சுருக்கவழிகள் இல் உள்ளபடியே தட்டச்சு செய்யுங்கள்.";
 "Input" = "உள்ளீடு";
 "Use Latest Value For" = "சமீபத்திய மதிப்பை இவ்வளவு நேரம் பயன்படுத்து";
 "15 Minutes" = "15 நிமிடங்கள்";
 "1 Hour" = "1 மணிநேரம்";
 "1 Day" = "1 நாள்";
 "1 Week" = "1 வாரம்";
-"The keyboard and the share sheet can’t run a shortcut. They type its latest value while it is newer than this." = "விசைப்பலகையாலும் Share Sheet ஆலும் ஷார்ட்கட்டை இயக்க முடியாது. அதன் சமீபத்திய மதிப்பு இந்த நேரத்தைவிடப் புதியதாக இருக்கும்வரை அவை அதையே தட்டச்சு செய்யும்.";
+"The keyboard and the share sheet can’t run a shortcut. They type its latest value while it is newer than this." = "விசைப்பலகையாலும் Share Sheet ஆலும் சுருக்கவழியை இயக்க முடியாது. அதன் சமீபத்திய மதிப்பு இந்த நேரத்தைவிடப் புதியதாக இருக்கும்வரை அவை அதையே தட்டச்சு செய்யும்.";
 "Run Now" = "இப்போது இயக்கு";
 "Latest Value" = "சமீபத்திய மதிப்பு";
 "In Shortcuts, open “%@” and add Update Cutling Value as its last action." = "சுருக்கவழிகள் இல் “%@” ஐத் திறந்து, அதன் கடைசிச் செயலாக “கட்லிங் மதிப்பைப் புதுப்பி” என்பதைச் சேருங்கள்.";
-"your shortcut" = "உங்கள் ஷார்ட்கட்";
-"Give it the shortcut’s result." = "அதற்கு ஷார்ட்கட்டின் முடிவைக் கொடுங்கள்.";
-"Run the shortcut from an automation: when an app opens, or every morning." = "ஷார்ட்கட்டை ஒரு ஆட்டோமேஷனிலிருந்து இயக்குங்கள்: ஒரு ஆப் திறக்கும்போது, அல்லது தினமும் காலையில்.";
+"your shortcut" = "உங்கள் சுருக்கவழி";
+"Give it the shortcut’s result." = "அதற்கு சுருக்கவழியின் முடிவைக் கொடுங்கள்.";
+"Run the shortcut from an automation: when an app opens, or every morning." = "சுருக்கவழியை ஒரு ஆட்டோமேஷனிலிருந்து இயக்குங்கள்: ஒரு ஆப் திறக்கும்போது, அல்லது தினமும் காலையில்.";
 "Open Shortcuts" = "சுருக்கவழிகள் ஐத் திற";
 "Keep It Fresh with an Automation" = "ஆட்டோமேஷன் மூலம் மதிப்பைப் புதிதாக வைத்திரு";
-"A Blank or Shortcut Result" = "ஒரு காலியிடம் அல்லது ஷார்ட்கட் முடிவு";
+"A Blank or Shortcut Result" = "ஒரு காலியிடம் அல்லது சுருக்கவழி முடிவு";
 "The Day" = "நாள்";
 "The Time" = "நேரம்";
 "Test" = "ஒப்பீடு";
@@ -919,18 +919,18 @@
 "%@ offers these as its choices." = "%@ இவற்றைத் தன் தேர்வுகளாகக் காட்டும்.";
 "Value" = "மதிப்பு";
 "Update Cutling Value" = "கட்லிங் மதிப்பைப் புதுப்பி";
-"Keep a shortcut's result in Cutling, so the keyboard types it without running the shortcut." = "ஷார்ட்கட்டின் முடிவைக் கட்லிங்கில் வைத்திருக்கும்; இதனால் விசைப்பலகை ஷார்ட்கட்டை இயக்காமலேயே அதைத் தட்டச்சு செய்யும்.";
-"Shortcut Name" = "ஷார்ட்கட் பெயர்";
+"Keep a shortcut's result in Cutling, so the keyboard types it without running the shortcut." = "சுருக்கவழியின் முடிவைக் கட்லிங்கில் வைத்திருக்கும்; இதனால் விசைப்பலகை சுருக்கவழியை இயக்காமலேயே அதைத் தட்டச்சு செய்யும்.";
+"Shortcut Name" = "சுருக்கவழியின் பெயர்";
 "For Input" = "இந்த உள்ளீட்டுக்கு";
 "Update ${name} to ${value}" = "${name} இன் மதிப்பை ${value} என மாற்று";
 "From Shortcuts · %@" = "சுருக்கவழிகள் இலிருந்து · %@";
 "Latest value · %@" = "சமீபத்திய மதிப்பு · %@";
-"macOS will say Cutling wants to control “Shortcuts Events”. That is the part of macOS that runs shortcuts. Cutling uses it only to run the shortcuts your cutlings name, **on this Mac**, and type what they return." = "கட்லிங் “Shortcuts Events” ஐக் கட்டுப்படுத்த விரும்புவதாக macOS கூறும். ஷார்ட்கட்களை இயக்கும் macOS இன் பகுதி அது. உங்கள் கட்லிங்குகளில் பெயரிடப்பட்ட ஷார்ட்கட்களை **இந்த Mac-இல்** இயக்கவும், அவை திருப்பித் தருவதைத் தட்டச்சு செய்யவும் மட்டுமே கட்லிங் இதைப் பயன்படுத்தும்.";
+"macOS will say Cutling wants to control “Shortcuts Events”. That is the part of macOS that runs shortcuts. Cutling uses it only to run the shortcuts your cutlings name, **on this Mac**, and type what they return." = "கட்லிங் “Shortcuts Events” ஐக் கட்டுப்படுத்த விரும்புவதாக macOS கூறும். சுருக்கவழிகளை இயக்கும் macOS இன் பகுதி அது. உங்கள் கட்லிங்குகளில் பெயரிடப்பட்ட சுருக்கவழிகளை **இந்த Mac-இல்** இயக்கவும், அவை திருப்பித் தருவதைத் தட்டச்சு செய்யவும் மட்டுமே கட்லிங் இதைப் பயன்படுத்தும்.";
 
 /* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
 "the day is %@" = "இன்று %@";
 "the day is not %@" = "இன்று %@ இல்லை";
-"No shortcut named %@ on this iPad" = "இந்த iPad-இல் %@ என்ற பெயரில் ஷார்ட்கட் இல்லை";
+"No shortcut named %@ on this iPad" = "இந்த iPad-இல் %@ என்ற பெயரில் சுருக்கவழி இல்லை";
 "Weekdays" = "வார நாள்";
 "Which Day" = "எந்த நாள்";
 "Time of Day" = "நாளின் நேரம்";

@@ -80,7 +80,7 @@
 "Order Number" = "Número do pedido";
 "Amount" = "Valor";
 "Found" = "Encontrado";
-"Nothing here fits a blank" = "Nada aqui cabe em um espaço";
+"Nothing here fits a blank" = "Nada aqui cabe num espaço";
 "Offer in the Keyboard for 10 Minutes" = "Oferecer no teclado por 10 minutos";
 "Fill a Cutling" = "Preencher um Cutling";
 
@@ -101,7 +101,7 @@
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "A captura de ecrã é lida neste iPhone e não é guardada. O que for encontrado fica no teclado durante 10 minutos.";
 "Add Shortcut" = "Adicionar atalho";
 "Fill from Screenshot" = "Preencher a partir de captura de ecrã";
-"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "Em Atalhos, adicione “Capturar ecrã” e depois “Preencher a partir de captura de ecrã”.";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "Em Atalhos, adicione “Efetuar captura de ecrã” e depois “Preencher a partir de captura de ecrã”.";
 "Found %@." = "Encontrado: %@.";
 "On" = "Sim";
 "Off" = "Não";

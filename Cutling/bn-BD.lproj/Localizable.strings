@@ -163,7 +163,7 @@
 "Set Up Your Keyboard" = "আপনার কীবোর্ড সেটআপ করুন";
 "Your Cutling keyboard is ready! While typing anywhere, tap the 🌐 globe icon on your keyboard to switch to Cutling." = "আপনার কাটলিং কীবোর্ড প্রস্তুত! যেকোনো জায়গায় টাইপ করার সময়, কাটলিং-এ স্যুইচ করতে আপনার কীবোর্ডে 🌐 গ্লোব আইকন ট্যাপ করুন।";
 "Follow the two simple steps below to start using your custom keyboard. This page will automatically update as you complete each step." = "আপনার কাস্টম কীবোর্ড ব্যবহার শুরু করতে নিচের দুটি সহজ ধাপ অনুসরণ করুন। প্রতিটি ধাপ সম্পন্ন করলে এই পৃষ্ঠা স্বয়ংক্রিয়ভাবে আপডেট হবে।";
-"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**ধাপ ১:** নিচে 'কাটলিং সেটিংস খুলুন' ট্যাপ করুন, **কীবোর্ডস**-এ যান এবং তালিকা থেকে **কাটলিং** নির্বাচন করুন।";
+"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**ধাপ ১:** নিচে 'কাটলিং সেটিংস খুলুন' ট্যাপ করুন, **কীবোর্ড**-এ যান এবং তালিকা থেকে **কাটলিং** নির্বাচন করুন।";
 "**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**ধাপ ২:** নিশ্চিত করুন **সম্পূর্ণ অ্যাক্সেসের অনুমতি দিন** চালু আছে। এটি কীবোর্ডকে আপনার ক্লিপবোর্ডে ছবি কপি করতে দেয়। আপনার ডেটা ব্যক্তিগত থাকে এবং কোথাও পাঠানো হয় না।";
 "**Step 3:** Tap on the text input and choose \"Cutling\" using the 🌐 globe icon on your keyboard to update the \"Full Access\" status." = "**ধাপ ৩:** টেক্সট ইনপুটে ট্যাপ করুন এবং \"সম্পূর্ণ অ্যাক্সেস\" স্ট্যাটাস আপডেট করতে আপনার কীবোর্ডে 🌐 গ্লোব আইকন ব্যবহার করে \"কাটলিং\" নির্বাচন করুন।";
 "**Step 4:** You're good to go! The usage guide is provided below." = "**ধাপ ৪:** আপনি প্রস্তুত! ব্যবহার নির্দেশিকা নিচে দেওয়া হয়েছে।";
@@ -200,7 +200,7 @@
 "What's New in Cutling" = "কাটলিং-এ কী নতুন";
 "Cutling for Mac" = "Mac-এর জন্য কাটলিং";
 "Cutling now runs on your Mac with a global hotkey and menu bar picker." = "কাটলিং এখন আপনার Mac-এ একটি গ্লোবাল হটকি ও মেনু বার পিকার সহ চলে।";
-"Siri & Shortcuts" = "Siri ও শর্টকাটস";
+"Siri & Shortcuts" = "Siri ও শর্টকাট";
 "Ask Siri to add, copy, or search your cutlings hands-free." = "হাত না লাগিয়ে কাটলিং যোগ, কপি বা সার্চ করতে Siri-কে বলুন।";
 
 /* MARK: - Setup Guide Instructions */
@@ -834,7 +834,7 @@
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "স্ক্রিনশটটি এই iPhone-এই পড়া হয় এবং সেভ হয় না। যা পাওয়া যায় তা ১০ মিনিট কীবোর্ডে থাকে।";
 "Add Shortcut" = "শর্টকাট যোগ করুন";
 "Fill from Screenshot" = "স্ক্রিনশট থেকে পূরণ";
-"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "শর্টকাটসে “স্ক্রিনশট নিন” এবং তারপর “স্ক্রিনশট থেকে পূরণ” যোগ করুন।";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "শর্টকাট-এ “স্ক্রিনশট নিন” এবং তারপর “স্ক্রিনশট থেকে পূরণ” যোগ করুন।";
 "Found %@." = "পাওয়া গেছে: %@।";
 "On" = "চালু";
 "Off" = "বন্ধ";

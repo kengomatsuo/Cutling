@@ -64,13 +64,13 @@
 "Deselect" = "தேர்வை நீக்கு";
 "Fill from the Screen" = "திரையிலிருந்து நிரப்பு";
 "One press reads the chat you’re in." = "ஒருமுறை அழுத்தினால் திறந்திருக்கும் அரட்டையைப் படிக்கும்.";
-"Add the shortcut." = "ஷார்ட்கட்டைச் சேர்.";
+"Add the shortcut." = "சுருக்கவழியைச் சேர்.";
 "In Settings, choose it for the Action button or Back Tap." = "அமைப்புகளில் இதை ஆக்‌ஷன் பட்டனுக்கோ பின்பக்க தட்டுதலுக்கோ தேர்வுசெய்.";
 "In a chat, press. Then tap a cutling in the keyboard." = "அரட்டையில் பட்டனை அழுத்து. பிறகு விசைப்பலகையில் ஒரு கட்லிங்கைத் தட்டு.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "ஸ்கிரீன்ஷாட் இந்த iPhone-இலேயே படிக்கப்படுகிறது, சேமிக்கப்படுவதில்லை. கிடைத்தவை 10 நிமிடம் விசைப்பலகையில் இருக்கும்.";
-"Add Shortcut" = "ஷார்ட்கட்டைச் சேர்";
+"Add Shortcut" = "சுருக்கவழியைச் சேர்";
 "Fill from Screenshot" = "ஸ்கிரீன்ஷாட்டிலிருந்து நிரப்பு";
-"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "ஷார்ட்கட்களில் “ஸ்கிரீன்ஷாட் எடு”, பிறகு “ஸ்கிரீன்ஷாட்டிலிருந்து நிரப்பு” ஆகியவற்றைச் சேர்.";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "சுருக்கவழிகளில் “ஸ்கிரீன்ஷாட் எடு”, பிறகு “ஸ்கிரீன்ஷாட்டிலிருந்து நிரப்பு” ஆகியவற்றைச் சேர்.";
 "Found %@." = "கிடைத்தவை: %@.";
 "On" = "இயக்கத்தில்";
 "Off" = "முடக்கத்தில்";
@@ -143,9 +143,9 @@
 "the day is not %@" = "இன்று %@ இல்லை";
 "Weekend" = "வார இறுதி";
 "Weekdays" = "வார நாள்";
-"No shortcut named %@ on this Mac" = "இந்த Mac-இல் %@ என்ற பெயரில் ஷார்ட்கட் இல்லை";
-"No shortcut named %@ on this iPhone" = "இந்த iPhone-இல் %@ என்ற பெயரில் ஷார்ட்கட் இல்லை";
-"No shortcut named %@ on this iPad" = "இந்த iPad-இல் %@ என்ற பெயரில் ஷார்ட்கட் இல்லை";
+"No shortcut named %@ on this Mac" = "இந்த Mac-இல் %@ என்ற பெயரில் சுருக்கவழி இல்லை";
+"No shortcut named %@ on this iPhone" = "இந்த iPhone-இல் %@ என்ற பெயரில் சுருக்கவழி இல்லை";
+"No shortcut named %@ on this iPad" = "இந்த iPad-இல் %@ என்ற பெயரில் சுருக்கவழி இல்லை";
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "In Control Center, add it as a control." = "கட்டுப்பாட்டு மையத்தில் இதை ஒரு கட்டுப்பாடாகச் சேர்.";
@@ -155,7 +155,7 @@
 "No answer from Shortcuts" = "சுருக்கவழிகள் இலிருந்து பதில் இல்லை";
 "Stopped in Shortcuts" = "சுருக்கவழிகள் இல் நிறுத்தப்பட்டது";
 "%@ returned nothing" = "%@ எதையும் திருப்பித் தரவில்லை";
-"Needs permission to run shortcuts" = "ஷார்ட்கட்களை இயக்க அனுமதி தேவை";
+"Needs permission to run shortcuts" = "சுருக்கவழிகளை இயக்க அனுமதி தேவை";
 "%@ didn’t finish" = "%@ முடிவடையவில்லை";
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */

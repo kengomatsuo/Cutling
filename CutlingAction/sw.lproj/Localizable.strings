@@ -96,12 +96,12 @@
 "Fill from the Screen" = "Jaza kutoka Skrini";
 "One press reads the chat you’re in." = "Bonyeza mara moja kusoma gumzo ulilomo.";
 "Add the shortcut." = "Ongeza njia ya mkato.";
-"In Settings, choose it for the Action button or Back Tap." = "Katika Mipangilio, ichague kwa kitufe cha Kitendo au Gusa Nyuma.";
+"In Settings, choose it for the Action button or Back Tap." = "Katika Settings, ichague kwa Action Button au Back Tap.";
 "In a chat, press. Then tap a cutling in the keyboard." = "Kwenye gumzo, bonyeza kitufe. Kisha gusa cutling kwenye kibodi.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Picha ya skrini inasomwa kwenye iPhone hii na haihifadhiwi. Kilichopatikana kinabaki kwenye kibodi kwa dakika 10.";
 "Add Shortcut" = "Ongeza Njia ya Mkato";
 "Fill from Screenshot" = "Jaza kutoka Picha ya Skrini";
-"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "Katika Njia za Mkato, ongeza “Piga Picha ya Skrini”, kisha “Jaza kutoka Picha ya Skrini”.";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "Katika Shortcuts, ongeza “Take Screenshot”, kisha “Jaza kutoka Picha ya Skrini”.";
 "Found %@." = "Vilivyopatikana: %@.";
 "On" = "Imewashwa";
 "Off" = "Imezimwa";
@@ -125,8 +125,8 @@
 "time is after %@" = "saa ni baada ya %@";
 "Running %@…" = "Inaendesha %@…";
 "Run Again" = "Endesha Tena";
-"No answer from Shortcuts" = "Hakuna jibu kutoka Njia za Mkato";
-"Stopped in Shortcuts" = "Imesimamishwa katika Njia za Mkato";
+"No answer from Shortcuts" = "Hakuna jibu kutoka Shortcuts";
+"Stopped in Shortcuts" = "Imesimamishwa katika Shortcuts";
 "%@ returned nothing" = "%@ haikurudisha chochote";
 "No shortcut named %@ on this Mac" = "Hakuna njia ya mkato %@ kwenye Mac hii";
 "Needs permission to run shortcuts" = "Inahitaji ruhusa ya kuendesha njia za mkato";
@@ -141,7 +141,7 @@
 "No shortcut named %@ on this iPad" = "Hakuna njia ya mkato %@ kwenye iPad hii";
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
-"In Control Center, add it as a control." = "Katika Kituo cha Udhibiti, iongeze kama kidhibiti.";
+"In Control Center, add it as a control." = "Katika Kituo cha Udhibiti (Control Center), iongeze kama kidhibiti.";
 "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Picha ya skrini inasomwa kwenye iPad hii na haihifadhiwi. Kilichopatikana kinabaki kwenye kibodi kwa dakika 10.";
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */

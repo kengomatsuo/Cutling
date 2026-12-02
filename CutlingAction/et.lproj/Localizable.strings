@@ -96,7 +96,7 @@
 "Fill from the Screen" = "Täida ekraanilt";
 "One press reads the chat you’re in." = "Üks vajutus loeb vestlust, milles oled.";
 "Add the shortcut." = "Lisa otsetee.";
-"In Settings, choose it for the Action button or Back Tap." = "Vali see Sätetes toimingunupule või tagaküljele koputamisele.";
+"In Settings, choose it for the Action button or Back Tap." = "Vali see rakenduses Settings nupule Action Button või funktsioonile Back Tap.";
 "In a chat, press. Then tap a cutling in the keyboard." = "Vajuta vestluses nuppu. Seejärel puuduta klaviatuuril cutlingit.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Ekraanipilti loetakse selles iPhone’is ja seda ei salvestata. Leitu jääb klaviatuuri 10 minutiks.";
 "Add Shortcut" = "Lisa otsetee";
@@ -125,8 +125,8 @@
 "time is after %@" = "kell on pärast %@";
 "Running %@…" = "Käivitan: %@…";
 "Run Again" = "Käivita uuesti";
-"No answer from Shortcuts" = "Otseteed ei vastanud";
-"Stopped in Shortcuts" = "Peatati rakenduses Otseteed";
+"No answer from Shortcuts" = "Shortcuts ei vastanud";
+"Stopped in Shortcuts" = "Peatati rakenduses Shortcuts";
 "%@ returned nothing" = "%@ ei tagastanud midagi";
 "No shortcut named %@ on this Mac" = "Selles Macis pole otseteed nimega %@";
 "Needs permission to run shortcuts" = "Otseteede käivitamiseks on vaja luba";
@@ -141,7 +141,7 @@
 "No shortcut named %@ on this iPad" = "Selles iPadis pole otseteed nimega %@";
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
-"In Control Center, add it as a control." = "Lisa see juhtimiskeskuses juhtnupuna.";
+"In Control Center, add it as a control." = "Lisa see juhtimiskeskuses (Control Center) juhtnupuna.";
 "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Ekraanipilti loetakse selles iPadis ja seda ei salvestata. Leitu jääb klaviatuuri 10 minutiks.";
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */

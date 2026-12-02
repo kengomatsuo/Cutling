@@ -203,13 +203,13 @@
 "What's New in Cutling" = "Mitä uutta Cutlingissa";
 "Cutling for Mac" = "Cutling Macille";
 "Cutling now runs on your Mac with a global hotkey and menu bar picker." = "Cutling toimii nyt myös Macilla globaalin pikanäppäimen ja valikkorivin valitsimen avulla.";
-"Siri & Shortcuts" = "Siri ja Komennot";
+"Siri & Shortcuts" = "Siri ja Pikakomennot";
 "Ask Siri to add, copy, or search your cutlings hands-free." = "Pyydä Siriä lisäämään, kopioimaan tai hakemaan cutlingejasi käsivapaasti.";
 
 /* MARK: - Setup Guide Instructions */
 "Open Cutling in your device's **Settings** app." = "Avaa Cutling laitteesi **Asetukset**-apissa.";
 "Tap **Keyboards** and enable **Cutling**." = "Napauta **Näppäimistöt** ja ota **Cutling** käyttöön.";
-"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Ota **Salli täydet käyttöoikeudet** käyttöön, jotta näppäimistö voi kopioida kuvia leikepöydällesi.";
+"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Ota **Salli täysi käyttöoikeus** käyttöön, jotta näppäimistö voi kopioida kuvia leikepöydällesi.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Napauta alla olevaa tekstikenttää, ja vaihda sitten **Cutlingiin** maapallonäppäimellä 🌐. Tämä varmistaa, että kaikki on asennettu oikein.";
 
 /* MARK: - Recently Deleted */
@@ -303,7 +303,7 @@
 "Save Text" = "Tallenna teksti";
 "Save text as a new cutling." = "Tallenna teksti uutena cutlingina.";
 "Get Cutling Text" = "Hae Cutlingin teksti";
-"Get the text contents of a cutling as a value for use in other shortcuts." = "Hae cutlingin tekstisisältö arvoksi muita oikoteitä varten.";
+"Get the text contents of a cutling as a value for use in other shortcuts." = "Hae cutlingin tekstisisältö arvoksi muita pikakomentoja varten.";
 "Get Latest Cutling" = "Hae uusin Cutling";
 "Latest Cutling" = "Uusin Cutling";
 "Get the text from your most recently saved cutling." = "Hae teksti viimeksi tallennetusta cutlingistasi.";
@@ -839,7 +839,7 @@
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Kuvakaappaus luetaan tällä iPhonella, eikä sitä tallenneta. Löydetyt tiedot pysyvät näppäimistössä 10 minuuttia.";
 "Add Shortcut" = "Lisää pikakomento";
 "Fill from Screenshot" = "Täytä kuvakaappauksesta";
-"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "Lisää Pikakomennoissa ”Ota kuvakaappaus” ja sitten ”Täytä kuvakaappauksesta”.";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "Lisää Pikakomennoissa ”Ota näyttökuva” ja sitten ”Täytä kuvakaappauksesta”.";
 "Found %@." = "Löydetty: %@.";
 "On" = "Päällä";
 "Off" = "Pois";

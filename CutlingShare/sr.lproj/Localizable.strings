@@ -65,12 +65,12 @@
 "Fill from the Screen" = "Попуни са екрана";
 "One press reads the chat you’re in." = "Један притисак чита ћаскање у којем си.";
 "Add the shortcut." = "Додај пречицу.";
-"In Settings, choose it for the Action button or Back Tap." = "У Подешавањима је додели дугмету за радњу или додиру позади.";
+"In Settings, choose it for the Action button or Back Tap." = "У апликацији Settings је додели дугмету Action Button или опцији Back Tap.";
 "In a chat, press. Then tap a cutling in the keyboard." = "У ћаскању притисни дугме. Затим додирни катлинг на тастатури.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Снимак екрана се чита на овом iPhone уређају и не чува се. Оно што се пронађе остаје на тастатури 10 минута.";
 "Add Shortcut" = "Додај пречицу";
 "Fill from Screenshot" = "Попуни са снимка екрана";
-"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "У Пречицама додај „Сними екран“, па „Попуни са снимка екрана“.";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "У апликацији Shortcuts додај „Take Screenshot“, па „Попуни са снимка екрана“.";
 "Found %@." = "Пронађено: %@.";
 "On" = "Укључено";
 "Off" = "Искључено";
@@ -148,12 +148,12 @@
 "No shortcut named %@ on this iPad" = "На овом iPad-у нема пречице %@";
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
-"In Control Center, add it as a control." = "У Контролном центру је додај као контролу.";
+"In Control Center, add it as a control." = "У Контролном центру (Control Center) је додај као контролу.";
 "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Снимак екрана се чита на овом iPad уређају и не чува се. Оно што се пронађе остаје на тастатури 10 минута.";
 "Running %@…" = "Покрећем %@…";
 "Run Again" = "Покрени поново";
-"No answer from Shortcuts" = "Пречице нису одговориле";
-"Stopped in Shortcuts" = "Заустављено у Пречицама";
+"No answer from Shortcuts" = "Нема одговора од апликације Shortcuts";
+"Stopped in Shortcuts" = "Заустављено у апликацији Shortcuts";
 "%@ returned nothing" = "%@ није ништа вратила";
 "Needs permission to run shortcuts" = "Потребна је дозвола за покретање пречица";
 "%@ didn’t finish" = "%@ није довршена";

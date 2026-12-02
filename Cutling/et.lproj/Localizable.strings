@@ -67,7 +67,7 @@
 "Change Icon" = "Muuda ikooni";
 "Paste from Clipboard" = "Kleebi lõikelaualt";
 "Delete Cutling" = "Kustuta Cutling";
-"Open Settings to Enable" = "Ava seaded lubamiseks";
+"Open Settings to Enable" = "Lubamiseks ava Settings";
 "Photos Library" = "Fototeek";
 "Choose File" = "Vali fail";
 "Choose from Photos" = "Vali fotodest";
@@ -162,8 +162,8 @@
 "Set Up Your Keyboard" = "Seadistage oma klaviatuur";
 "Your Cutling keyboard is ready! While typing anywhere, tap the 🌐 globe icon on your keyboard to switch to Cutling." = "Teie Cutling klaviatuur on valmis! Kõikjal tippides puudutage klaviatuuril 🌐 gloobuse ikooni, et lülituda Cutling-ile.";
 "Follow the two simple steps below to start using your custom keyboard. This page will automatically update as you complete each step." = "Järgige allpool olevaid kahte lihtsat sammu, et hakata kasutama oma kohandatud klaviatuuri. See leht uueneb automaatselt iga sammu lõpetamisel.";
-"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**1. samm:** Puudutage allpool „Ava Cutling seaded”, minge jaotisse **Klaviatuurid** ja valige loendist **Cutling**.";
-"**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**2. samm:** Veenduge, et **Luba täielik juurdepääs** on sisse lülitatud. See võimaldab klaviatuuril pilte lõikelauale kopeerida. Teie andmed jäävad privaatseks ega saadeta kunagi kuhugi.";
+"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**1. samm:** Puudutage allpool „Ava Cutling seaded”, minge jaotisse **Keyboards** ja valige loendist **Cutling**.";
+"**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**2. samm:** Veenduge, et **Allow Full Access** on sisse lülitatud. See võimaldab klaviatuuril pilte lõikelauale kopeerida. Teie andmed jäävad privaatseks ega saadeta kunagi kuhugi.";
 "**Step 3:** Tap on the text input and choose \"Cutling\" using the 🌐 globe icon on your keyboard to update the \"Full Access\" status." = "**3. samm:** Puudutage tekstisisestusvälja ja valige „Cutling” klaviatuuril oleva 🌐 gloobuse ikooni abil, et uuendada „Täielik juurdepääs” olekut.";
 "**Step 4:** You're good to go! The usage guide is provided below." = "**4. samm:** Olete valmis! Kasutusjuhend on toodud allpool.";
 "While typing in any app, tap or hold the 🌐 globe key at the bottom-left of your keyboard, then select Cutling" = "Mis tahes rakenduses tippides puudutage või hoidke all 🌐 gloobuse klahvi klaviatuuri vasakus alumises nurgas, seejärel valige Cutling";
@@ -203,9 +203,9 @@
 "Ask Siri to add, copy, or search your cutlings hands-free." = "Paluge Siril cutlingeid lisada, kopeerida või neist otsida ilma käsi kasutamata.";
 
 /* MARK: - Setup Guide Instructions */
-"Open Cutling in your device's **Settings** app." = "Ava Cutling oma seadme rakenduses **Sätted**.";
-"Tap **Keyboards** and enable **Cutling**." = "Puuduta **Klaviatuurid** ja lülita **Cutling** sisse.";
-"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Lülita sisse **Luba täielik juurdepääs**, et klaviatuur saaks pilte sinu lõikelauale kopeerida.";
+"Open Cutling in your device's **Settings** app." = "Ava Cutling oma seadme rakenduses **Settings**.";
+"Tap **Keyboards** and enable **Cutling**." = "Puuduta **Keyboards** ja lülita **Cutling** sisse.";
+"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Lülita sisse **Allow Full Access**, et klaviatuur saaks pilte sinu lõikelauale kopeerida.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Puuduta allolevat tekstivälja ja kasuta seejärel maakera klahvi 🌐, et lülituda **Cutlingusse**. See kinnitab, et kõik on õigesti seadistatud.";
 
 /* MARK: - Recently Deleted */
@@ -299,7 +299,7 @@
 "Save Text" = "Salvesta tekst";
 "Save text as a new cutling." = "Salvesta tekst uue cutlinguna.";
 "Get Cutling Text" = "Hangi Cutlingu tekst";
-"Get the text contents of a cutling as a value for use in other shortcuts." = "Hangi cutlingu tekstisisu väärtusena teistes käskudes kasutamiseks.";
+"Get the text contents of a cutling as a value for use in other shortcuts." = "Hangi cutlingu tekstisisu väärtusena teistes otseteedes kasutamiseks.";
 "Get Latest Cutling" = "Hangi viimane Cutling";
 "Latest Cutling" = "Viimane Cutling";
 "Get the text from your most recently saved cutling." = "Hangi tekst oma viimasena salvestatud cutlingust.";
@@ -411,7 +411,7 @@
 "Copy Cutling" = "Kopeeri Cutling";
 "Copy and Open Cutling" = "Kopeeri ja ava Cutling";
 "Copy a cutling's contents to the clipboard." = "Kopeerib Cutlingu sisu lõikelauale.";
-"Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Kasuta neid fraase Siriga või sirvi kõiki Cutlingu otseteid rakenduses Otseteed.";
+"Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Kasuta neid fraase Siriga või sirvi kõiki Cutlingu otseteid rakenduses Shortcuts.";
 "Copied \"%@\"" = "„%@“ kopeeritud";
 
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
@@ -734,7 +734,7 @@
 "macOS may ask you to allow this." = "macOS võib sinult luba küsida.";
 "Another app uses that shortcut. Cutling kept %@." = "Mõni teine rakendus kasutab seda kiirklahvi. Cutling jättis alles %@.";
 "Opens Cutling beside the pointer, from any app." = "Avab Cutlingu kursori kõrval mis tahes rakendusest.";
-"If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision." = "Kui see ei tööta, kontrolli konflikti kohast Süsteemisätted → Klaviatuur → Klaviatuuri kiirklahvid.";
+"If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision." = "Kui see ei tööta, kontrolli konflikti kohast System Settings → Keyboard → Keyboard Shortcuts.";
 "When off, Cutling keeps running and opens with %@." = "Väljalülitatuna jääb Cutling tööle ja avaneb klahvidega %@.";
 "Show Again" = "Näita uuesti";
 "Show the picker's tips once more." = "Näita valija nõuandeid veel kord.";
@@ -770,7 +770,7 @@
 "Reading %@…" = "Loen: %@…";
 "Copied text" = "Kopeeritud tekst";
 "Filling from other windows is off" = "Täitmine teistest akendest on välja lülitatud";
-"Open System Settings" = "Ava Süsteemisätted";
+"Open System Settings" = "Ava System Settings";
 "Needs permission to read windows" = "Akende lugemiseks on vaja luba";
 "Needs permission to see the window" = "Akna nägemiseks on vaja luba";
 "On after Cutling reopens" = "Lülitub sisse pärast Cutlingi uuesti avamist";
@@ -829,8 +829,8 @@
 "Fill from the Screen" = "Täida ekraanilt";
 "One press reads the chat you’re in." = "Üks vajutus loeb vestlust, milles oled.";
 "Add the shortcut." = "Lisa otsetee.";
-"In Settings, choose it for the Action button or Back Tap." = "Vali see Sätetes toimingunupule või tagaküljele koputamisele.";
-"In Settings, choose it for Back Tap." = "Vali see Sätetes tagaküljele koputamisele.";
+"In Settings, choose it for the Action button or Back Tap." = "Vali see rakenduses Settings nupule Action Button või funktsioonile Back Tap.";
+"In Settings, choose it for Back Tap." = "Vali see rakenduses Settings funktsioonile Back Tap.";
 "In a chat, press. Then tap a cutling in the keyboard." = "Vajuta vestluses nuppu. Seejärel puuduta klaviatuuril cutlingit.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Ekraanipilti loetakse selles iPhone’is ja seda ei salvestata. Leitu jääb klaviatuuri 10 minutiks.";
 "Add Shortcut" = "Lisa otsetee";
@@ -874,18 +874,18 @@
 "time is after %@" = "kell on pärast %@";
 "Running %@…" = "Käivitan: %@…";
 "Run Again" = "Käivita uuesti";
-"No answer from Shortcuts" = "Otseteed ei vastanud";
-"Stopped in Shortcuts" = "Peatati rakenduses Otseteed";
+"No answer from Shortcuts" = "Shortcuts ei vastanud";
+"Stopped in Shortcuts" = "Peatati rakenduses Shortcuts";
 "%@ returned nothing" = "%@ ei tagastanud midagi";
 "No shortcut named %@ on this Mac" = "Selles Macis pole otseteed nimega %@";
 "Needs permission to run shortcuts" = "Otseteede käivitamiseks on vaja luba";
 "No shortcut named %@ on this iPhone" = "Selles iPhone’is pole otseteed nimega %@";
 "%@ didn’t finish" = "%@ ei jõudnud lõpuni";
 "%@ took too long" = "%@ võttis liiga kaua aega";
-"Name in Shortcuts" = "Nimi rakenduses Otseteed";
+"Name in Shortcuts" = "Nimi rakenduses Shortcuts";
 "Search Shortcuts" = "Otsi otseteid";
 "Loading your shortcuts…" = "Laadin sinu otseteid…";
-"iOS doesn’t let an app list your shortcuts, so type the name as it is in Shortcuts." = "iOS ei lase rakendusel sinu otseteid loetleda, seega kirjuta nimi täpselt nii, nagu see on rakenduses Otseteed.";
+"iOS doesn’t let an app list your shortcuts, so type the name as it is in Shortcuts." = "iOS ei lase rakendusel sinu otseteid loetleda, seega kirjuta nimi täpselt nii, nagu see on rakenduses Shortcuts.";
 "Input" = "Sisend";
 "Use Latest Value For" = "Kasuta viimast väärtust";
 "15 Minutes" = "15 minutit";
@@ -895,11 +895,11 @@
 "The keyboard and the share sheet can’t run a shortcut. They type its latest value while it is newer than this." = "Klaviatuur ja jagamismenüü ei saa otseteed käivitada. Nad trükivad selle viimase väärtuse seni, kuni see on sellest ajast uuem.";
 "Run Now" = "Käivita kohe";
 "Latest Value" = "Viimane väärtus";
-"In Shortcuts, open “%@” and add Update Cutling Value as its last action." = "Ava rakenduses Otseteed „%@“ ja lisa selle viimaseks toiminguks „Uuenda Cutlingu väärtust“.";
+"In Shortcuts, open “%@” and add Update Cutling Value as its last action." = "Ava rakenduses Shortcuts „%@“ ja lisa selle viimaseks toiminguks „Uuenda Cutlingu väärtust“.";
 "your shortcut" = "oma otsetee";
 "Give it the shortcut’s result." = "Anna sellele otsetee tulemus.";
 "Run the shortcut from an automation: when an app opens, or every morning." = "Käivita otsetee automatiseerimisega: kui mõni rakendus avatakse või igal hommikul.";
-"Open Shortcuts" = "Ava Otseteed";
+"Open Shortcuts" = "Ava Shortcuts";
 "Keep It Fresh with an Automation" = "Hoia väärtus värskena automatiseerimisega";
 "A Blank or Shortcut Result" = "Tühi väli või otsetee tulemus";
 "The Day" = "Nädalapäev";
@@ -925,7 +925,7 @@
 "Shortcut Name" = "Otsetee nimi";
 "For Input" = "Sisendi jaoks";
 "Update ${name} to ${value}" = "Määra ${name} väärtuseks ${value}";
-"From Shortcuts · %@" = "Allikas: Otseteed · %@";
+"From Shortcuts · %@" = "Allikas: Shortcuts · %@";
 "Latest value · %@" = "Viimane väärtus · %@";
 "macOS will say Cutling wants to control “Shortcuts Events”. That is the part of macOS that runs shortcuts. Cutling uses it only to run the shortcuts your cutlings name, **on this Mac**, and type what they return." = "macOS ütleb, et Cutling soovib juhtida rakendust „Shortcuts Events“. See on macOS-i osa, mis käivitab otseteid. Cutling kasutab seda ainult selleks, et käivitada sinu cutlingutes nimetatud otseteid **selles Macis** ja trükkida, mida need tagastavad.";
 
@@ -938,7 +938,7 @@
 "Time of Day" = "Kellaaeg";
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
-"In Control Center, add it as a control." = "Lisa see juhtimiskeskuses juhtnupuna.";
+"In Control Center, add it as a control." = "Lisa see juhtimiskeskuses (Control Center) juhtnupuna.";
 "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Ekraanipilti loetakse selles iPadis ja seda ei salvestata. Leitu jääb klaviatuuri 10 minutiks.";
 
 /* MARK: - Find Names footer on iPhone and iPad (ASG121) */
@@ -964,7 +964,7 @@
 "To delete, tap a cutling to open it." = "Kustutamiseks puuduta cutlingit, et see avada.";
 "Double tap to open, long press for options" = "Avamiseks topeltpuudutage, valikute jaoks hoidke all";
 "Tap a Card to Edit It" = "Muutmiseks puudutage kaarti";
-"Tapping a card now opens it, as in Shortcuts. The button in its corner copies it." = "Kaardi puudutamine avab selle nüüd nagu rakenduses Otseteed. Kaardi nurgas olev nupp kopeerib selle.";
+"Tapping a card now opens it, as in Shortcuts. The button in its corner copies it." = "Kaardi puudutamine avab selle nüüd nagu rakenduses Shortcuts. Kaardi nurgas olev nupp kopeerib selle.";
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "Märksõnade otsimine…";

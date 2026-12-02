@@ -162,8 +162,8 @@
 "Set Up Your Keyboard" = "اپنا کی بورڈ سیٹ کریں";
 "Your Cutling keyboard is ready! While typing anywhere, tap the 🌐 globe icon on your keyboard to switch to Cutling." = "آپ کا کٹلنگ کی بورڈ تیار ہے! کہیں بھی ٹائپ کرتے ہوئے، کٹلنگ پر سوئچ کرنے کے لیے اپنے کی بورڈ پر 🌐 گلوب آئیکن ٹیپ کریں۔";
 "Follow the two simple steps below to start using your custom keyboard. This page will automatically update as you complete each step." = "اپنا حسب ضرورت کی بورڈ استعمال شروع کرنے کے لیے نیچے دیے گئے دو آسان اقدامات پر عمل کریں۔ ہر قدم مکمل کرنے پر یہ صفحہ خود بخود اپ ڈیٹ ہوگا۔";
-"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**مرحلہ 1:** نیچے 'کٹلنگ سیٹنگ کھولیں' ٹیپ کریں، **کی بورڈز** پر جائیں اور فہرست سے **کٹلنگ** منتخب کریں۔";
-"**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**مرحلہ 2:** یقینی بنائیں کہ **مکمل رسائی کی اجازت** آن ہے۔ یہ کی بورڈ کو آپ کے کلپ بورڈ پر تصاویر کاپی کرنے دیتا ہے۔ آپ کا ڈیٹا نجی رہتا ہے اور کبھی کہیں نہیں بھیجا جاتا۔";
+"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**مرحلہ 1:** نیچے 'کٹلنگ سیٹنگ کھولیں' ٹیپ کریں، **کی بورڈ** پر جائیں اور فہرست سے **کٹلنگ** منتخب کریں۔";
+"**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**مرحلہ 2:** یقینی بنائیں کہ **مکمل رسائی کی اجازت دیں** آن ہے۔ یہ کی بورڈ کو آپ کے کلپ بورڈ پر تصاویر کاپی کرنے دیتا ہے۔ آپ کا ڈیٹا نجی رہتا ہے اور کبھی کہیں نہیں بھیجا جاتا۔";
 "**Step 3:** Tap on the text input and choose \"Cutling\" using the 🌐 globe icon on your keyboard to update the \"Full Access\" status." = "**مرحلہ 3:** ٹیکسٹ ان پٹ پر ٹیپ کریں اور \"مکمل رسائی\" کی حیثیت کو اپ ڈیٹ کرنے کے لیے اپنے کی بورڈ پر 🌐 گلوب آئیکن استعمال کرکے \"کٹلنگ\" منتخب کریں۔";
 "**Step 4:** You're good to go! The usage guide is provided below." = "**مرحلہ 4:** آپ تیار ہیں! استعمال کی گائیڈ نیچے دی گئی ہے۔";
 "While typing in any app, tap or hold the 🌐 globe key at the bottom-left of your keyboard, then select Cutling" = "کسی بھی ایپ میں ٹائپ کرتے ہوئے، اپنے کی بورڈ کے نیچے بائیں طرف 🌐 گلوب کی کو ٹیپ یا دبائیں، پھر کٹلنگ منتخب کریں";
@@ -199,12 +199,12 @@
 "What's New in Cutling" = "کٹلنگ میں نیا کیا ہے";
 "Cutling for Mac" = "Mac کے لیے کٹلنگ";
 "Cutling now runs on your Mac with a global hotkey and menu bar picker." = "کٹلنگ اب آپ کے Mac پر گلوبل ہاٹ کی اور مینو بار پکر کے ساتھ چلتی ہے۔";
-"Siri & Shortcuts" = "Siri اور شارٹ کٹس";
+"Siri & Shortcuts" = "Siri اور شارٹ کٹ";
 "Ask Siri to add, copy, or search your cutlings hands-free." = "ہاتھ استعمال کیے بغیر اپنے کٹلنگز کو شامل، کاپی، یا تلاش کرنے کے لیے Siri سے کہیں۔";
 
 /* MARK: - Setup Guide Instructions */
 "Open Cutling in your device's **Settings** app." = "اپنے آلے کی **سیٹنگ** ایپ میں Cutling کھولیں۔";
-"Tap **Keyboards** and enable **Cutling**." = "**کیبورڈز** پر ٹیپ کریں اور **Cutling** کو فعال کریں۔";
+"Tap **Keyboards** and enable **Cutling**." = "**کی بورڈ** پر ٹیپ کریں اور **Cutling** کو فعال کریں۔";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "**مکمل رسائی کی اجازت دیں** کو آن کریں تاکہ کیبورڈ تصاویر کو آپ کے کلپ بورڈ میں نقل کر سکے۔";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "نیچے ٹیکسٹ فیلڈ پر ٹیپ کریں، پھر **Cutling** پر تبدیل ہونے کے لیے 🌐 گلوب کی استعمال کریں۔ یہ تصدیق کرتا ہے کہ سب کچھ صحیح طریقے سے سیٹ اپ ہے۔";
 
@@ -835,7 +835,7 @@
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "اسکرین شاٹ اسی iPhone پر پڑھا جاتا ہے اور محفوظ نہیں ہوتا۔ جو ملے وہ ۱۰ منٹ تک کی بورڈ میں رہتا ہے۔";
 "Add Shortcut" = "شارٹ کٹ شامل کریں";
 "Fill from Screenshot" = "اسکرین شاٹ سے بھریں";
-"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "شارٹ کٹس میں “اسکرین شاٹ لیں” اور پھر “اسکرین شاٹ سے بھریں” شامل کریں۔";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "شارٹ کٹ میں “اسکرین شاٹ لیں” اور پھر “اسکرین شاٹ سے بھریں” شامل کریں۔";
 "Found %@." = "ملا: %@۔";
 "On" = "آن";
 "Off" = "آف";

@@ -205,13 +205,13 @@
 "What's New in Cutling" = "Nyheter i Cutling";
 "Cutling for Mac" = "Cutling för Mac";
 "Cutling now runs on your Mac with a global hotkey and menu bar picker." = "Cutling körs nu på din Mac med ett globalt kortkommando och en väljare i menyraden.";
-"Siri & Shortcuts" = "Siri och Kortkommandon";
+"Siri & Shortcuts" = "Siri och Genvägar";
 "Ask Siri to add, copy, or search your cutlings hands-free." = "Be Siri lägga till, kopiera eller söka bland dina cutlings handsfree.";
 
 /* MARK: - Setup Guide Instructions */
 "Open Cutling in your device's **Settings** app." = "Öppna Cutling i appen **Inställningar** på din enhet.";
 "Tap **Keyboards** and enable **Cutling**." = "Tryck på **Tangentbord** och aktivera **Cutling**.";
-"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Slå på **Tillåt fullständig åtkomst** så att tangentbordet kan kopiera bilder till ditt urklipp.";
+"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Slå på **Tillåt full åtkomst** så att tangentbordet kan kopiera bilder till ditt urklipp.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Tryck på textfältet nedan och använd sedan jordglobs-tangenten 🌐 för att växla till **Cutling**. Detta bekräftar att allt är korrekt inställt.";
 
 /* MARK: - Recently Deleted */
@@ -417,7 +417,7 @@
 "Copy Cutling" = "Kopiera Cutling";
 "Copy and Open Cutling" = "Kopiera och öppna Cutling";
 "Copy a cutling's contents to the clipboard." = "Kopierar innehållet i en cutling till urklipp.";
-"Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Använd dessa fraser med Siri eller bläddra bland alla Cutling-kortkommandon i appen Kortkommandon.";
+"Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Använd dessa fraser med Siri eller bläddra bland alla Cutling-genvägar i appen Genvägar.";
 "Copied \"%@\"" = "”%@” kopierades";
 
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
@@ -738,7 +738,7 @@
 "Waiting for you to allow Cutling in Login Items." = "Väntar på att du tillåter Cutling under Inloggningsobjekt.";
 "Login Items…" = "Inloggningsobjekt…";
 "macOS may ask you to allow this." = "macOS kan be dig om tillåtelse.";
-"Another app uses that shortcut. Cutling kept %@." = "En annan app använder den genvägen. Cutling behöll %@.";
+"Another app uses that shortcut. Cutling kept %@." = "En annan app använder det kortkommandot. Cutling behöll %@.";
 "Opens Cutling beside the pointer, from any app." = "Öppnar Cutling bredvid pekaren, från vilken app som helst.";
 "If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision." = "Om den inte fungerar, kolla om det finns en konflikt i Systeminställningar → Tangentbord → Kortkommandon.";
 "When off, Cutling keeps running and opens with %@." = "När det är av fortsätter Cutling att köra och öppnas med %@.";
@@ -835,8 +835,8 @@
 "Fill from the Screen" = "Fyll i från skärmen";
 "One press reads the chat you’re in." = "Ett tryck läser chatten du är i.";
 "Add the shortcut." = "Lägg till genvägen.";
-"In Settings, choose it for the Action button or Back Tap." = "Välj den i Inställningar för snabbknappen eller Baksidestryck.";
-"In Settings, choose it for Back Tap." = "Välj den i Inställningar för Baksidestryck.";
+"In Settings, choose it for the Action button or Back Tap." = "Välj den i Inställningar för snabbknappen eller Tryck på baksidan.";
+"In Settings, choose it for Back Tap." = "Välj den i Inställningar för Tryck på baksidan.";
 "In a chat, press. Then tap a cutling in the keyboard." = "Tryck på knappen i en chatt. Tryck sedan på en cutling i tangentbordet.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Skärmavbilden läses på den här iPhonen och sparas inte. Det som hittas finns kvar i tangentbordet i 10 minuter.";
 "Add Shortcut" = "Lägg till genväg";

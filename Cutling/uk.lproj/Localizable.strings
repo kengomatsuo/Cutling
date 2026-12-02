@@ -199,7 +199,7 @@
 "What's New in Cutling" = "Що нового в Катлінгу";
 "Cutling for Mac" = "Катлінг для Mac";
 "Cutling now runs on your Mac with a global hotkey and menu bar picker." = "Катлінг тепер працює на Mac з глобальною клавіатурною комбінацією та селектором у рядку меню.";
-"Siri & Shortcuts" = "Siri та Швидкі команди";
+"Siri & Shortcuts" = "Siri та Команди";
 "Ask Siri to add, copy, or search your cutlings hands-free." = "Попросіть Siri додати, скопіювати або знайти ваші Катлінги без використання рук.";
 
 /* MARK: - Setup Guide Instructions */
@@ -379,7 +379,7 @@
 "Copy Cutling" = "Скопіювати Катлінг";
 "Copy and Open Cutling" = "Скопіювати й відкрити Катлінг";
 "Copy a cutling's contents to the clipboard." = "Копіює вміст Катлінга в буфер обміну.";
-"Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Використовуй ці фрази з Siri або переглядай усі команди Катлінга в програмі Команди.";
+"Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Використовуй ці фрази з Siri або переглядай усі швидкі команди Катлінга в програмі Команди.";
 "Copied \"%@\"" = "Скопійовано «%@»";
 
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
@@ -835,7 +835,7 @@
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Знімок екрана читається на цьому iPhone і не зберігається. Знайдене лишається на клавіатурі 10 хвилин.";
 "Add Shortcut" = "Додати швидку команду";
 "Fill from Screenshot" = "Заповнити зі знімка екрана";
-"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "У Швидких командах додай «Зробити знімок екрана», потім «Заповнити зі знімка екрана».";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "У Командах додай «Зробити знімок екрана», потім «Заповнити зі знімка екрана».";
 "Found %@." = "Знайдено: %@.";
 "On" = "Увімк.";
 "Off" = "Вимк.";
@@ -874,18 +874,18 @@
 "time is after %@" = "зараз після %@";
 "Running %@…" = "Виконую «%@»…";
 "Run Again" = "Запустити ще раз";
-"No answer from Shortcuts" = "Швидкі команди не відповіли";
-"Stopped in Shortcuts" = "Зупинено у Швидких командах";
+"No answer from Shortcuts" = "Команди не відповіли";
+"Stopped in Shortcuts" = "Зупинено в Командах";
 "%@ returned nothing" = "«%@» нічого не повернула";
 "No shortcut named %@ on this Mac" = "На цьому Mac немає швидкої команди «%@»";
 "Needs permission to run shortcuts" = "Потрібен дозвіл на запуск швидких команд";
 "No shortcut named %@ on this iPhone" = "На цьому iPhone немає швидкої команди «%@»";
 "%@ didn’t finish" = "«%@» не завершилася";
 "%@ took too long" = "«%@» виконувалася надто довго";
-"Name in Shortcuts" = "Назва у Швидких командах";
+"Name in Shortcuts" = "Назва в Командах";
 "Search Shortcuts" = "Шукати у швидких командах";
 "Loading your shortcuts…" = "Завантажую ваші швидкі команди…";
-"iOS doesn’t let an app list your shortcuts, so type the name as it is in Shortcuts." = "iOS не дозволяє програмам отримувати перелік ваших швидких команд, тож введіть назву так, як вона записана у Швидких командах.";
+"iOS doesn’t let an app list your shortcuts, so type the name as it is in Shortcuts." = "iOS не дозволяє програмам отримувати перелік ваших швидких команд, тож введіть назву так, як вона записана в Командах.";
 "Input" = "Ввід";
 "Use Latest Value For" = "Використовувати останнє значення";
 "15 Minutes" = "15 хвилин";
@@ -895,11 +895,11 @@
 "The keyboard and the share sheet can’t run a shortcut. They type its latest value while it is newer than this." = "Клавіатура й меню «Поділитися» не можуть запускати швидкі команди. Вони вводять останнє значення, доки воно новіше за цей термін.";
 "Run Now" = "Запустити зараз";
 "Latest Value" = "Останнє значення";
-"In Shortcuts, open “%@” and add Update Cutling Value as its last action." = "У Швидких командах відкрийте «%@» і додайте дію «Оновити значення Катлінга» останньою.";
-"your shortcut" = "вашу команду";
+"In Shortcuts, open “%@” and add Update Cutling Value as its last action." = "У Командах відкрийте «%@» і додайте дію «Оновити значення Катлінга» останньою.";
+"your shortcut" = "вашу швидку команду";
 "Give it the shortcut’s result." = "Передайте їй результат швидкої команди.";
-"Run the shortcut from an automation: when an app opens, or every morning." = "Запускайте команду автоматизацією: коли відкривається програма або щоранку.";
-"Open Shortcuts" = "Відкрити Швидкі команди";
+"Run the shortcut from an automation: when an app opens, or every morning." = "Запускайте швидку команду автоматизацією: коли відкривається програма або щоранку.";
+"Open Shortcuts" = "Відкрити Команди";
 "Keep It Fresh with an Automation" = "Оновлюйте значення автоматизацією";
 "A Blank or Shortcut Result" = "Поле або результат швидкої команди";
 "The Day" = "День тижня";
@@ -925,7 +925,7 @@
 "Shortcut Name" = "Назва швидкої команди";
 "For Input" = "Для вводу";
 "Update ${name} to ${value}" = "Замінити значення «${name}» на ${value}";
-"From Shortcuts · %@" = "Джерело: Швидкі команди · %@";
+"From Shortcuts · %@" = "Джерело: Команди · %@";
 "Latest value · %@" = "Останнє значення · %@";
 "macOS will say Cutling wants to control “Shortcuts Events”. That is the part of macOS that runs shortcuts. Cutling uses it only to run the shortcuts your cutlings name, **on this Mac**, and type what they return." = "macOS скаже, що Катлінг хоче керувати «Shortcuts Events». Це частина macOS, яка виконує швидкі команди. Катлінг використовує її лише щоб запускати швидкі команди, зазначені у ваших катлінгах, **на цьому Mac**, і вводити те, що вони повертають.";
 
@@ -964,7 +964,7 @@
 "To delete, tap a cutling to open it." = "Для видалення натисни на Катлінг, щоб відкрити його.";
 "Double tap to open, long press for options" = "Двічі торкніться для відкриття, утримуйте для параметрів";
 "Tap a Card to Edit It" = "Натисніть на картку, щоб відредагувати її";
-"Tapping a card now opens it, as in Shortcuts. The button in its corner copies it." = "Натискання на картку тепер відкриває її, як у Швидких командах. Кнопка в кутку картки копіює її.";
+"Tapping a card now opens it, as in Shortcuts. The button in its corner copies it." = "Натискання на картку тепер відкриває її, як у Командах. Кнопка в кутку картки копіює її.";
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "Пошук ключових слів…";

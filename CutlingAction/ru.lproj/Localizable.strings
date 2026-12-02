@@ -101,7 +101,7 @@
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Снимок экрана читается на этом iPhone и не сохраняется. Найденное остается на клавиатуре 10 минут.";
 "Add Shortcut" = "Добавить быструю команду";
 "Fill from Screenshot" = "Заполнить со снимка экрана";
-"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "В Быстрых командах добавь «Сделать снимок экрана», затем «Заполнить со снимка экрана».";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "В «Командах» добавь «Сделать снимок экрана», затем «Заполнить со снимка экрана».";
 "Found %@." = "Найдено: %@.";
 "On" = "Вкл.";
 "Off" = "Выкл.";
@@ -125,8 +125,8 @@
 "time is after %@" = "сейчас позже %@";
 "Running %@…" = "Выполняется «%@»…";
 "Run Again" = "Запустить снова";
-"No answer from Shortcuts" = "Нет ответа от «Быстрых команд»";
-"Stopped in Shortcuts" = "Остановлено в «Быстрых командах»";
+"No answer from Shortcuts" = "Нет ответа от «Команд»";
+"Stopped in Shortcuts" = "Остановлено в «Командах»";
 "%@ returned nothing" = "«%@» ничего не вернула";
 "No shortcut named %@ on this Mac" = "На этом Mac нет быстрой команды «%@»";
 "Needs permission to run shortcuts" = "Нужно разрешение на запуск быстрых команд";

@@ -163,7 +163,7 @@
 "Your Cutling keyboard is ready! While typing anywhere, tap the 🌐 globe icon on your keyboard to switch to Cutling." = "Tastatura ta Cutling este gata! În timp ce scrii oriunde, atinge pictograma 🌐 glob de pe tastatură pentru a comuta pe Cutling.";
 "Follow the two simple steps below to start using your custom keyboard. This page will automatically update as you complete each step." = "Urmează cei doi pași simpli de mai jos pentru a începe să-ți folosești tastatura personalizată. Această pagină se va actualiza automat pe măsură ce parcurgi fiecare pas.";
 "**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**Pasul 1:** Atinge ‘Deschide configurările Cutling’ mai jos, mergi la **Tastaturi** și selectează **Cutling** din listă.";
-"**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**Pasul 2:** Asigură-te că **Permite acces complet** este activat. Asta permite tastaturii să copieze imagini în clipboard-ul tău. Datele tale rămân private și nu sunt trimise niciodată în altă parte.";
+"**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**Pasul 2:** Asigură-te că **Permiteți accesul complet** este activat. Asta permite tastaturii să copieze imagini în clipboard-ul tău. Datele tale rămân private și nu sunt trimise niciodată în altă parte.";
 "**Step 3:** Tap on the text input and choose \"Cutling\" using the 🌐 globe icon on your keyboard to update the \"Full Access\" status." = "**Pasul 3:** Atinge câmpul de text și alege \"Cutling\" cu pictograma 🌐 glob de pe tastatură pentru a actualiza starea \"Acces complet\".";
 "**Step 4:** You're good to go! The usage guide is provided below." = "**Pasul 4:** Gata! Ghidul de utilizare este mai jos.";
 "While typing in any app, tap or hold the 🌐 globe key at the bottom-left of your keyboard, then select Cutling" = "În timp ce scrii într-o aplicație, atinge sau ține apăsată tasta 🌐 glob din stânga jos a tastaturii, apoi selectează Cutling";
@@ -205,7 +205,7 @@
 /* MARK: - Setup Guide Instructions */
 "Open Cutling in your device's **Settings** app." = "Deschide Cutling în aplicația **Configurări** de pe dispozitivul tău.";
 "Tap **Keyboards** and enable **Cutling**." = "Apasă pe **Tastaturi** și activează **Cutling**.";
-"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Activează **Permite acces complet** pentru ca tastatura să poată copia imagini în clipboard-ul tău.";
+"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Activează **Permiteți accesul complet** pentru ca tastatura să poată copia imagini în clipboard-ul tău.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Apasă pe câmpul de text de mai jos, apoi folosește tasta 🌐 glob pentru a comuta la **Cutling**. Acest lucru verifică dacă totul este configurat corect.";
 
 /* MARK: - Recently Deleted */
@@ -829,13 +829,13 @@
 "Fill from the Screen" = "Completează din ecran";
 "One press reads the chat you’re in." = "O apăsare citește conversația în care ești.";
 "Add the shortcut." = "Adaugă scurtătura.";
-"In Settings, choose it for the Action button or Back Tap." = "În Configurări, alege-o pentru butonul de acțiune sau pentru Apăsare spate.";
+"In Settings, choose it for the Action button or Back Tap." = "În Configurări, alege-o pentru butonul Acțiune sau pentru Apăsare spate.";
 "In Settings, choose it for Back Tap." = "În Configurări, alege-o pentru Apăsare spate.";
 "In a chat, press. Then tap a cutling in the keyboard." = "Într-o conversație, apasă butonul. Apoi atinge un cutling în tastatură.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Captura de ecran este citită pe acest iPhone și nu este salvată. Ce se găsește rămâne în tastatură 10 minute.";
 "Add Shortcut" = "Adaugă scurtătura";
 "Fill from Screenshot" = "Completează din captură de ecran";
-"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "În Scurtături, adaugă „Fă o captură de ecran”, apoi „Completează din captură de ecran”.";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "În Scurtături, adaugă „Captură de ecran”, apoi „Completează din captură de ecran”.";
 "Found %@." = "Găsit: %@.";
 "On" = "Activat";
 "Off" = "Dezactivat";

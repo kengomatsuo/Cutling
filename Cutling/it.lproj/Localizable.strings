@@ -199,7 +199,7 @@
 "What's New in Cutling" = "Novità in Cutling";
 "Cutling for Mac" = "Cutling per Mac";
 "Cutling now runs on your Mac with a global hotkey and menu bar picker." = "Cutling ora funziona anche su Mac con una scorciatoia globale e un selettore nella barra dei menu.";
-"Siri & Shortcuts" = "Siri e Comandi rapidi";
+"Siri & Shortcuts" = "Siri e Comandi Rapidi";
 "Ask Siri to add, copy, or search your cutlings hands-free." = "Chiedi a Siri di aggiungere, copiare o cercare i tuoi cutling a mani libere.";
 
 /* MARK: - Setup Guide Instructions */
@@ -379,7 +379,7 @@
 "Copy Cutling" = "Copia Cutling";
 "Copy and Open Cutling" = "Copia e apri Cutling";
 "Copy a cutling's contents to the clipboard." = "Copia il contenuto di un cutling negli appunti.";
-"Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Usa queste frasi con Siri o esplora tutti i comandi rapidi Cutling nell’app Comandi rapidi.";
+"Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Usa queste frasi con Siri o esplora tutti i comandi rapidi Cutling nell’app Comandi Rapidi.";
 "Copied \"%@\"" = "Copiato “%@”";
 
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
@@ -666,7 +666,7 @@
 "Text you selected" = "Testo che hai selezionato";
 "Number in Words" = "Numero in lettere";
 "Value from a Shortcut" = "Risultato comando rapido";
-"A shortcut’s result" = "Il risultato del comando";
+"A shortcut’s result" = "Il risultato del comando rapido";
 
 /* MARK: - Setup guide and What's New (docs/onboarding-strings-brief.md) */
 "What You Save Is Private" = "Ciò che salvi è solo tuo";
@@ -835,7 +835,7 @@
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Lo screenshot viene letto su questo iPhone e non viene salvato. Ciò che viene trovato resta nella tastiera per 10 minuti.";
 "Add Shortcut" = "Aggiungi comando rapido";
 "Fill from Screenshot" = "Compila da screenshot";
-"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "In Comandi Rapidi, aggiungi “Fai uno screenshot” e poi “Compila da screenshot”.";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "In Comandi Rapidi, aggiungi “Scatta screenshot” e poi “Compila da screenshot”.";
 "Found %@." = "Trovato: %@.";
 "On" = "Sì";
 "Off" = "No";
@@ -901,7 +901,7 @@
 "Run the shortcut from an automation: when an app opens, or every morning." = "Esegui il comando rapido da un’automazione: quando si apre un’app o ogni mattina.";
 "Open Shortcuts" = "Apri Comandi Rapidi";
 "Keep It Fresh with an Automation" = "Tienilo aggiornato con un’automazione";
-"A Blank or Shortcut Result" = "Uno spazio o un risultato di comando";
+"A Blank or Shortcut Result" = "Uno spazio o un risultato di comando rapido";
 "The Day" = "Il giorno";
 "The Time" = "L’ora";
 "Test" = "Condizione";

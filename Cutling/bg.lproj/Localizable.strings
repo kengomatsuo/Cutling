@@ -200,7 +200,7 @@
 "What's New in Cutling" = "Какво ново в Кътлинг";
 "Cutling for Mac" = "Кътлинг за Mac";
 "Cutling now runs on your Mac with a global hotkey and menu bar picker." = "Кътлинг вече работи на вашия Mac с глобален пряк път и избор от лентата с менюта.";
-"Siri & Shortcuts" = "Siri и Преки пътища";
+"Siri & Shortcuts" = "Siri и Команди";
 "Ask Siri to add, copy, or search your cutlings hands-free." = "Помолете Siri да добави, копира или търси вашите кътлинги без ръце.";
 
 /* MARK: - Setup Guide Instructions */
@@ -380,7 +380,7 @@
 "Copy Cutling" = "Копирай Кътлинг";
 "Copy and Open Cutling" = "Копирай и отвори Кътлинг";
 "Copy a cutling's contents to the clipboard." = "Копира съдържанието на Кътлинг в клипборда.";
-"Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Използвай тези фрази със Siri или разгледай всички преки пътища на Кътлинг в апликацията Преки пътища.";
+"Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Използвай тези фрази със Siri или разгледай всички бързи команди на Кътлинг в апликацията Команди.";
 "Copied \"%@\"" = "„%@“ копирано";
 
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
@@ -667,7 +667,7 @@
 "Text you selected" = "Текстът, който избрахте";
 "Number in Words" = "Число с думи";
 "Value from a Shortcut" = "Резултат от бърза команда";
-"A shortcut’s result" = "Каквото връща командата";
+"A shortcut’s result" = "Каквото връща бързата команда";
 
 /* MARK: - Setup guide and What's New (docs/onboarding-strings-brief.md) */
 "What You Save Is Private" = "Запазеното е само твое";
@@ -829,14 +829,14 @@
 "Deselect" = "Премахни избора";
 "Fill from the Screen" = "Попълване от екрана";
 "One press reads the chat you’re in." = "Едно натискане прочита чата, в който си.";
-"Add the shortcut." = "Добави прекия път.";
+"Add the shortcut." = "Добави бързата команда.";
 "In Settings, choose it for the Action button or Back Tap." = "В Настройки го задай на бутона Действие или на Докосване на гърба.";
 "In Settings, choose it for Back Tap." = "В Настройки го задай на Докосване на гърба.";
 "In a chat, press. Then tap a cutling in the keyboard." = "В чат натисни бутона. После докосни кътлинг в клавиатурата.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Снимката на екрана се прочита на този iPhone и не се запазва. Намереното остава в клавиатурата 10 минути.";
-"Add Shortcut" = "Добави пряк път";
+"Add Shortcut" = "Добави бърза команда";
 "Fill from Screenshot" = "Попълване от снимка на екрана";
-"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "В Преки пътища добави „Направи снимка на екрана“, а после „Попълване от снимка на екрана“.";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "В Команди добави „Направи снимка на екрана“, а после „Попълване от снимка на екрана“.";
 "Found %@." = "Намерено: %@.";
 "On" = "Вкл.";
 "Off" = "Изкл.";
@@ -875,18 +875,18 @@
 "time is after %@" = "часът е след %@";
 "Running %@…" = "Изпълнявам %@…";
 "Run Again" = "Изпълни отново";
-"No answer from Shortcuts" = "Няма отговор от Бързи команди";
-"Stopped in Shortcuts" = "Спряно в Бързи команди";
+"No answer from Shortcuts" = "Няма отговор от Команди";
+"Stopped in Shortcuts" = "Спряно в Команди";
 "%@ returned nothing" = "%@ не върна нищо";
 "No shortcut named %@ on this Mac" = "На този Mac няма бърза команда %@";
 "Needs permission to run shortcuts" = "Нужно е разрешение за изпълнение на бързи команди";
 "No shortcut named %@ on this iPhone" = "На този iPhone няма бърза команда %@";
 "%@ didn’t finish" = "%@ не завърши";
 "%@ took too long" = "%@ отне твърде много време";
-"Name in Shortcuts" = "Име в Бързи команди";
+"Name in Shortcuts" = "Име в Команди";
 "Search Shortcuts" = "Търсене в бързите команди";
 "Loading your shortcuts…" = "Зареждам бързите ви команди…";
-"iOS doesn’t let an app list your shortcuts, so type the name as it is in Shortcuts." = "iOS не позволява на приложенията да изброяват бързите ви команди, затова въведете името точно както е в Бързи команди.";
+"iOS doesn’t let an app list your shortcuts, so type the name as it is in Shortcuts." = "iOS не позволява на приложенията да изброяват бързите ви команди, затова въведете името точно както е в Команди.";
 "Input" = "Входни данни";
 "Use Latest Value For" = "Използвай последната стойност";
 "15 Minutes" = "15 минути";
@@ -896,11 +896,11 @@
 "The keyboard and the share sheet can’t run a shortcut. They type its latest value while it is newer than this." = "Клавиатурата и менюто Споделяне не могат да изпълнят бърза команда. Те въвеждат последната ѝ стойност, докато е по-нова от това време.";
 "Run Now" = "Изпълни сега";
 "Latest Value" = "Последна стойност";
-"In Shortcuts, open “%@” and add Update Cutling Value as its last action." = "В Бързи команди отворете „%@“ и добавете „Обнови стойност в Кътлинг“ като последно действие.";
-"your shortcut" = "вашата команда";
+"In Shortcuts, open “%@” and add Update Cutling Value as its last action." = "В Команди отворете „%@“ и добавете „Обнови стойност в Кътлинг“ като последно действие.";
+"your shortcut" = "вашата бърза команда";
 "Give it the shortcut’s result." = "Подайте му резултата от бързата команда.";
-"Run the shortcut from an automation: when an app opens, or every morning." = "Изпълнявайте командата с автоматизация: при отваряне на приложение или всяка сутрин.";
-"Open Shortcuts" = "Отвори Бързи команди";
+"Run the shortcut from an automation: when an app opens, or every morning." = "Изпълнявайте бързата команда с автоматизация: при отваряне на приложение или всяка сутрин.";
+"Open Shortcuts" = "Отвори Команди";
 "Keep It Fresh with an Automation" = "Актуална стойност с автоматизация";
 "A Blank or Shortcut Result" = "Поле или резултат от бърза команда";
 "The Day" = "Денят";
@@ -926,7 +926,7 @@
 "Shortcut Name" = "Име на бързата команда";
 "For Input" = "За входни данни";
 "Update ${name} to ${value}" = "Промени стойността на ${name} на ${value}";
-"From Shortcuts · %@" = "Източник: Бързи команди · %@";
+"From Shortcuts · %@" = "Източник: Команди · %@";
 "Latest value · %@" = "Последна стойност · %@";
 "macOS will say Cutling wants to control “Shortcuts Events”. That is the part of macOS that runs shortcuts. Cutling uses it only to run the shortcuts your cutlings name, **on this Mac**, and type what they return." = "macOS ще каже, че Кътлинг иска да управлява „Shortcuts Events“. Това е частта от macOS, която изпълнява бързи команди. Кътлинг я използва само за да изпълнява бързите команди, посочени във вашите кътлинги, **на този Mac**, и да въвежда каквото върнат.";
 

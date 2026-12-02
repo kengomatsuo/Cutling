@@ -163,7 +163,7 @@
 "Your Cutling keyboard is ready! While typing anywhere, tap the 🌐 globe icon on your keyboard to switch to Cutling." = "Deine Cutling-Tastatur ist bereit! Tippe beim Schreiben auf das 🌐 Globus-Symbol, um zu Cutling zu wechseln.";
 "Follow the two simple steps below to start using your custom keyboard. This page will automatically update as you complete each step." = "Folge den zwei einfachen Schritten unten, um deine benutzerdefinierte Tastatur zu verwenden. Diese Seite wird automatisch aktualisiert.";
 "**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**Schritt 1:** Tippe auf „Cutling-Einstellungen öffnen“, gehe zu **Tastaturen** und wähle **Cutling** aus der Liste.";
-"**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**Schritt 2:** Stelle sicher, dass **Vollzugriff erlauben** aktiviert ist. So kann die Tastatur Bilder in die Zwischenablage kopieren. Deine Daten bleiben privat.";
+"**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**Schritt 2:** Stelle sicher, dass **Vollen Zugriff erlauben** aktiviert ist. So kann die Tastatur Bilder in die Zwischenablage kopieren. Deine Daten bleiben privat.";
 "**Step 3:** Tap on the text input and choose \"Cutling\" using the 🌐 globe icon on your keyboard to update the \"Full Access\" status." = "**Schritt 3:** Tippe auf das Texteingabefeld und wähle „Cutling“ über das 🌐 Globus-Symbol, um den „Vollzugriff“-Status zu aktualisieren.";
 "**Step 4:** You're good to go! The usage guide is provided below." = "**Schritt 4:** Du bist startklar! Die Anleitung findest du unten.";
 "While typing in any app, tap or hold the 🌐 globe key at the bottom-left of your keyboard, then select Cutling" = "Tippe oder halte in jeder App die 🌐 Globus-Taste unten links auf der Tastatur, dann wähle Cutling";
@@ -205,7 +205,7 @@
 /* MARK: - Setup Guide Instructions */
 "Open Cutling in your device's **Settings** app." = "Öffne Cutling in der App **Einstellungen** auf deinem Gerät.";
 "Tap **Keyboards** and enable **Cutling**." = "Tippe auf **Tastaturen** und aktiviere **Cutling**.";
-"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Aktiviere **Vollständigen Zugriff erlauben**, damit die Tastatur Bilder in deine Zwischenablage kopieren kann.";
+"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Aktiviere **Vollen Zugriff erlauben**, damit die Tastatur Bilder in deine Zwischenablage kopieren kann.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Tippe auf das Textfeld unten und nutze dann die 🌐 Globus-Taste, um zu **Cutling** zu wechseln. Damit prüfst du, dass alles korrekt eingerichtet ist.";
 
 /* MARK: - Recently Deleted */

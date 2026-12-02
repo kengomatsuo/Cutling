@@ -735,7 +735,7 @@
 "macOS may ask you to allow this." = "macOS peut vous demander de l’autoriser.";
 "Another app uses that shortcut. Cutling kept %@." = "Une autre app utilise ce raccourci. Cutling a conservé %@.";
 "Opens Cutling beside the pointer, from any app." = "Ouvre Cutling à côté du pointeur, depuis n’importe quelle app.";
-"If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision." = "Si rien ne se passe, cherchez un conflit dans Réglages Système → Clavier → Raccourcis clavier.";
+"If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision." = "Si rien ne se passe, cherchez un conflit dans Réglages système → Clavier → Raccourcis clavier.";
 "When off, Cutling keeps running and opens with %@." = "Désactivé, Cutling reste actif et s’ouvre avec %@.";
 "Show Again" = "Afficher de nouveau";
 "Show the picker's tips once more." = "Réafficher les conseils du sélecteur.";
@@ -771,7 +771,7 @@
 "Reading %@…" = "Lecture de %@…";
 "Copied text" = "Texte copié";
 "Filling from other windows is off" = "Le remplissage depuis d’autres fenêtres est désactivé";
-"Open System Settings" = "Ouvrir les Réglages Système";
+"Open System Settings" = "Ouvrir les Réglages système";
 "Needs permission to read windows" = "Autorisation requise pour lire les fenêtres";
 "Needs permission to see the window" = "Autorisation requise pour voir la fenêtre";
 "On after Cutling reopens" = "Actif après la réouverture de Cutling";
@@ -836,7 +836,7 @@
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "La capture d’écran est lue sur cet iPhone et n’est pas enregistrée. Ce qui est trouvé reste dans le clavier pendant 10 minutes.";
 "Add Shortcut" = "Ajouter le raccourci";
 "Fill from Screenshot" = "Remplir depuis une capture d’écran";
-"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "Dans Raccourcis, ajoutez « Prendre une capture d’écran », puis « Remplir depuis une capture d’écran ».";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "Dans Raccourcis, ajoutez « Effectuer une capture d’écran », puis « Remplir depuis une capture d’écran ».";
 "Found %@." = "Trouvé : %@.";
 "On" = "Oui";
 "Off" = "Non";

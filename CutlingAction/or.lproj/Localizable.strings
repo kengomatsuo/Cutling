@@ -95,13 +95,13 @@
 "Deselect" = "ଚୟନ ହଟାନ୍ତୁ";
 "Fill from the Screen" = "ସ୍କ୍ରିନରୁ ପୂରଣ କରନ୍ତୁ";
 "One press reads the chat you’re in." = "ଥରେ ଦବାଇଲେ ଖୋଲା ଚାଟ୍ ପଢ଼ିନିଏ।";
-"Add the shortcut." = "ସର୍ଟକଟ୍ ଯୋଡ଼ନ୍ତୁ।";
+"Add the shortcut." = "ଶର୍ଟ୍‌କଟ୍ ଯୋଡ଼ନ୍ତୁ।";
 "In Settings, choose it for the Action button or Back Tap." = "ସେଟିଂସ୍‌ରେ ଏହାକୁ କାର୍ଯ‍୍ୟ ବଟନ୍ କିମ୍ବା ପଛରେ ଟାପ୍ କରନ୍ତୁ ପାଇଁ ବାଛନ୍ତୁ।";
 "In a chat, press. Then tap a cutling in the keyboard." = "ଚାଟରେ ବଟନ ଦବାନ୍ତୁ। ତା’ପରେ କୀବୋର୍ଡରେ ଏକ କଟ୍‌ଲିଂ ଟ୍ୟାପ କରନ୍ତୁ।";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "ସ୍କ୍ରିନସଟ ଏହି iPhone ରେ ହିଁ ପଢ଼ାଯାଏ ଏବଂ ସେଭ ହୁଏ ନାହିଁ। ଯାହା ମିଳେ ତାହା 10 ମିନିଟ୍ କୀବୋର୍ଡରେ ରହେ।";
-"Add Shortcut" = "ସର୍ଟକଟ୍ ଯୋଡ଼ନ୍ତୁ";
+"Add Shortcut" = "ଶର୍ଟ୍‌କଟ୍ ଯୋଡ଼ନ୍ତୁ";
 "Fill from Screenshot" = "ସ୍କ୍ରିନସଟରୁ ପୂରଣ କରନ୍ତୁ";
-"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "ସର୍ଟକଟ୍‌ରେ “ସ୍କ୍ରିନସଟ ନିଅନ୍ତୁ” ଏବଂ ତା’ପରେ “ସ୍କ୍ରିନସଟରୁ ପୂରଣ କରନ୍ତୁ” ଯୋଡ଼ନ୍ତୁ।";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "ଶର୍ଟ୍‌କଟ୍‌ରେ “ସ୍କ୍ରୀନ୍‌ଶଟ୍ ନିଅନ୍ତୁ” ଏବଂ ତା’ପରେ “ସ୍କ୍ରିନସଟରୁ ପୂରଣ କରନ୍ତୁ” ଯୋଡ଼ନ୍ତୁ।";
 "Found %@." = "ମିଳିଲା: %@।";
 "On" = "ଚାଲୁ";
 "Off" = "ବନ୍ଦ";
@@ -128,9 +128,9 @@
 "No answer from Shortcuts" = "ଶର୍ଟ୍‌କଟ୍ ରୁ କୌଣସି ଉତ୍ତର ଆସିଲା ନାହିଁ";
 "Stopped in Shortcuts" = "ଶର୍ଟ୍‌କଟ୍ ରେ ବନ୍ଦ କରାଗଲା";
 "%@ returned nothing" = "%@ କିଛି ଫେରାଇଲା ନାହିଁ";
-"No shortcut named %@ on this Mac" = "ଏହି Mac ରେ %@ ନାମର କୌଣସି ସର୍ଟକଟ ନାହିଁ";
-"Needs permission to run shortcuts" = "ସର୍ଟକଟ ଚଲାଇବାକୁ ଅନୁମତି ଦରକାର";
-"No shortcut named %@ on this iPhone" = "ଏହି iPhone ରେ %@ ନାମର କୌଣସି ସର୍ଟକଟ ନାହିଁ";
+"No shortcut named %@ on this Mac" = "ଏହି Mac ରେ %@ ନାମର କୌଣସି ଶର୍ଟ୍‌କଟ୍ ନାହିଁ";
+"Needs permission to run shortcuts" = "ଶର୍ଟ୍‌କଟ୍ ଚଲାଇବାକୁ ଅନୁମତି ଦରକାର";
+"No shortcut named %@ on this iPhone" = "ଏହି iPhone ରେ %@ ନାମର କୌଣସି ଶର୍ଟ୍‌କଟ୍ ନାହିଁ";
 "%@ didn’t finish" = "%@ ସମ୍ପୂର୍ଣ୍ଣ ହେଲା ନାହିଁ";
 
 /* MARK: - Programmable cutlings (docs/plans/programmable-cutlings/strings/BRIEF.md) */
@@ -138,7 +138,7 @@
 "the day is not %@" = "ଆଜି %@ ନ ହୋଇଥାଏ";
 "Weekend" = "ସପ୍ତାହାନ୍ତ";
 "Weekdays" = "କାର୍ଯ୍ୟ ଦିବସ";
-"No shortcut named %@ on this iPad" = "ଏହି iPad ରେ %@ ନାମର କୌଣସି ସର୍ଟକଟ ନାହିଁ";
+"No shortcut named %@ on this iPad" = "ଏହି iPad ରେ %@ ନାମର କୌଣସି ଶର୍ଟ୍‌କଟ୍ ନାହିଁ";
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "In Control Center, add it as a control." = "କଣ୍ଟ୍ରୋଲ୍ ସେଣ୍ଟର୍‌ରେ ଏହାକୁ ଏକ କଣ୍ଟ୍ରୋଲ ଭାବେ ଯୋଡ଼ନ୍ତୁ।";

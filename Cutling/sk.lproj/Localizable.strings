@@ -734,7 +734,7 @@
 "macOS may ask you to allow this." = "macOS vás môže požiadať o povolenie.";
 "Another app uses that shortcut. Cutling kept %@." = "Túto skratku používa iná aplikácia. Cutling ponechal %@.";
 "Opens Cutling beside the pointer, from any app." = "Otvorí Cutling vedľa ukazovateľa z ľubovoľnej aplikácie.";
-"If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision." = "Ak nefunguje, skontrolujte kolíziu v Nastaveniach systému → Klávesnica → Klávesové skratky.";
+"If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision." = "Ak nefunguje, skontrolujte kolíziu v Systémových nastaveniach → Klávesnica → Klávesové skratky.";
 "When off, Cutling keeps running and opens with %@." = "Keď je vypnuté, Cutling beží ďalej a otvorí sa skratkou %@.";
 "Show Again" = "Zobraziť znova";
 "Show the picker's tips once more." = "Znova zobraziť tipy výberu.";
@@ -770,7 +770,7 @@
 "Reading %@…" = "Číta sa %@…";
 "Copied text" = "Skopírovaný text";
 "Filling from other windows is off" = "Vypĺňanie z iných okien je vypnuté";
-"Open System Settings" = "Otvoriť Nastavenia systému";
+"Open System Settings" = "Otvoriť Systémové nastavenia";
 "Needs permission to read windows" = "Vyžaduje povolenie čítať okná";
 "Needs permission to see the window" = "Vyžaduje povolenie vidieť okno";
 "On after Cutling reopens" = "Zapne sa po opätovnom otvorení Cutlingu";
@@ -835,7 +835,7 @@
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Snímka obrazovky sa prečíta v tomto iPhone a neukladá sa. Čo sa nájde, zostane na klávesnici 10 minút.";
 "Add Shortcut" = "Pridať skratku";
 "Fill from Screenshot" = "Vyplniť zo snímky obrazovky";
-"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "V apke Skratky pridaj „Vytvoriť snímku obrazovky“ a potom „Vyplniť zo snímky obrazovky“.";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "V apke Skratky pridaj „Odfotiť obrazovku“ a potom „Vyplniť zo snímky obrazovky“.";
 "Found %@." = "Nájdené: %@.";
 "On" = "Zapnuté";
 "Off" = "Vypnuté";

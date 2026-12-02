@@ -67,7 +67,7 @@
 "Change Icon" = "Промени икону";
 "Paste from Clipboard" = "Налепи из привремене меморије";
 "Delete Cutling" = "Обриши Катлинг";
-"Open Settings to Enable" = "Отвори подешавања за омогућавање";
+"Open Settings to Enable" = "Отвори Settings за омогућавање";
 "Photos Library" = "Библиотека фотографија";
 "Choose File" = "Изабери датотеку";
 "Choose from Photos" = "Изабери из фотографија";
@@ -163,8 +163,8 @@
 "Set Up Your Keyboard" = "Подесите своју тастатуру";
 "Your Cutling keyboard is ready! While typing anywhere, tap the 🌐 globe icon on your keyboard to switch to Cutling." = "Ваша Катлинг тастатура је спремна! Док куцате било где, додирните икону 🌐 глобуса на тастатури да бисте прешли на Катлинг.";
 "Follow the two simple steps below to start using your custom keyboard. This page will automatically update as you complete each step." = "Пратите два једноставна корака испод да бисте почели да користите своју прилагођену тастатуру. Ова страница ће се аутоматски ажурирати како завршите сваки корак.";
-"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**Корак 1:** Додирните „Отвори Катлинг подешавања” испод, идите на **Тастатуре** и изаберите **Катлинг** са листе.";
-"**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**Корак 2:** Проверите да ли је **Дозволи потпуни приступ** укључено. Ово омогућава тастатури да копира слике у вашу привремену меморију. Ваши подаци остају приватни и никада се не шаљу нигде.";
+"**Step 1:** Tap 'Open Cutling Settings' below, go to **Keyboards** and select **Cutling** from the list." = "**Корак 1:** Додирните „Отвори Катлинг подешавања” испод, идите на **Keyboards** и изаберите **Катлинг** са листе.";
+"**Step 2:** Make sure **Allow Full Access** is ON. This lets the keyboard copy images to your clipboard. Your data stays private and is never sent anywhere." = "**Корак 2:** Проверите да ли је **Allow Full Access** укључено. Ово омогућава тастатури да копира слике у вашу привремену меморију. Ваши подаци остају приватни и никада се не шаљу нигде.";
 "**Step 3:** Tap on the text input and choose \"Cutling\" using the 🌐 globe icon on your keyboard to update the \"Full Access\" status." = "**Корак 3:** Додирните текстуални унос и изаберите „Катлинг” користећи икону 🌐 глобуса на тастатури да бисте ажурирали статус „Потпуни приступ”.";
 "**Step 4:** You're good to go! The usage guide is provided below." = "**Корак 4:** Све је спремно! Водич за коришћење је дат испод.";
 "While typing in any app, tap or hold the 🌐 globe key at the bottom-left of your keyboard, then select Cutling" = "Док куцате у било којој апликацији, додирните или држите тастер 🌐 глобуса у доњем левом углу тастатуре, затим изаберите Катлинг";
@@ -200,13 +200,13 @@
 "What's New in Cutling" = "Шта је ново у Катлингу";
 "Cutling for Mac" = "Катлинг за Mac";
 "Cutling now runs on your Mac with a global hotkey and menu bar picker." = "Катлинг сада ради и на Mac рачунару са глобалном пречицом на тастатури и бирачем у траци менија.";
-"Siri & Shortcuts" = "Siri и Пречице";
+"Siri & Shortcuts" = "Siri и Shortcuts";
 "Ask Siri to add, copy, or search your cutlings hands-free." = "Замолите Siri да дода, копира или претражи ваше катлинге без употребе руку.";
 
 /* MARK: - Setup Guide Instructions */
-"Open Cutling in your device's **Settings** app." = "Отвори Катлинг у апликацији **Подешавања** на свом уређају.";
-"Tap **Keyboards** and enable **Cutling**." = "Додирни **Тастатуре** и укључи **Катлинг**.";
-"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Укључи **Дозволи пуни приступ** како би тастатура могла да копира слике у твоју привремену меморију.";
+"Open Cutling in your device's **Settings** app." = "Отвори Катлинг у апликацији **Settings** на свом уређају.";
+"Tap **Keyboards** and enable **Cutling**." = "Додирни **Keyboards** и укључи **Катлинг**.";
+"Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Укључи **Allow Full Access** како би тастатура могла да копира слике у твоју привремену меморију.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Додирни текстуално поље испод, а затим тастером глобуса 🌐 пребаци на **Катлинг**. Овим потврђујеш да је све исправно подешено.";
 
 /* MARK: - Recently Deleted */
@@ -380,7 +380,7 @@
 "Copy Cutling" = "Копирај Катлинг";
 "Copy and Open Cutling" = "Копирај и отвори Катлинг";
 "Copy a cutling's contents to the clipboard." = "Копира садржај Катлинга у привремену меморију.";
-"Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Користи ове фразе са Siri или прегледај све пречице Катлинга у апликацији Пречице.";
+"Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Користи ове фразе са Siri или прегледај све пречице Катлинга у апликацији Shortcuts.";
 "Copied \"%@\"" = "„%@” копирано";
 
 /* MARK: - Paste Settings (macOS) - Direct Paste opt-in */
@@ -735,7 +735,7 @@
 "macOS may ask you to allow this." = "macOS може затражити вашу дозволу.";
 "Another app uses that shortcut. Cutling kept %@." = "Друга апликација користи ту пречицу. Катлинг је задржао %@.";
 "Opens Cutling beside the pointer, from any app." = "Отвара Катлинг поред показивача из било које апликације.";
-"If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision." = "Ако не реагује, проверите сукоб у Системским подешавањима → Тастатура → Пречице на тастатури.";
+"If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision." = "Ако не реагује, проверите сукоб у System Settings → Keyboard → Keyboard Shortcuts.";
 "When off, Cutling keeps running and opens with %@." = "Када је искључено, Катлинг наставља да ради и отвара се са %@.";
 "Show Again" = "Прикажи поново";
 "Show the picker's tips once more." = "Поново прикажи савете бирача.";
@@ -771,7 +771,7 @@
 "Reading %@…" = "Читам %@…";
 "Copied text" = "Копирани текст";
 "Filling from other windows is off" = "Попуњавање из других прозора је искључено";
-"Open System Settings" = "Отвори Системска подешавања";
+"Open System Settings" = "Отвори System Settings";
 "Needs permission to read windows" = "Потребна је дозвола за читање прозора";
 "Needs permission to see the window" = "Потребна је дозвола за преглед прозора";
 "On after Cutling reopens" = "Укључује се након поновног отварања Катлинга";
@@ -830,13 +830,13 @@
 "Fill from the Screen" = "Попуни са екрана";
 "One press reads the chat you’re in." = "Један притисак чита ћаскање у којем си.";
 "Add the shortcut." = "Додај пречицу.";
-"In Settings, choose it for the Action button or Back Tap." = "У Подешавањима је додели дугмету за радњу или додиру позади.";
-"In Settings, choose it for Back Tap." = "У Подешавањима је додели додиру позади.";
+"In Settings, choose it for the Action button or Back Tap." = "У апликацији Settings је додели дугмету Action Button или опцији Back Tap.";
+"In Settings, choose it for Back Tap." = "У апликацији Settings је додели опцији Back Tap.";
 "In a chat, press. Then tap a cutling in the keyboard." = "У ћаскању притисни дугме. Затим додирни катлинг на тастатури.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Снимак екрана се чита на овом iPhone уређају и не чува се. Оно што се пронађе остаје на тастатури 10 минута.";
 "Add Shortcut" = "Додај пречицу";
 "Fill from Screenshot" = "Попуни са снимка екрана";
-"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "У Пречицама додај „Сними екран“, па „Попуни са снимка екрана“.";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "У апликацији Shortcuts додај „Take Screenshot“, па „Попуни са снимка екрана“.";
 "Found %@." = "Пронађено: %@.";
 "On" = "Укључено";
 "Off" = "Искључено";
@@ -875,18 +875,18 @@
 "time is after %@" = "је после %@";
 "Running %@…" = "Покрећем %@…";
 "Run Again" = "Покрени поново";
-"No answer from Shortcuts" = "Пречице нису одговориле";
-"Stopped in Shortcuts" = "Заустављено у Пречицама";
+"No answer from Shortcuts" = "Нема одговора од апликације Shortcuts";
+"Stopped in Shortcuts" = "Заустављено у апликацији Shortcuts";
 "%@ returned nothing" = "%@ није ништа вратила";
 "No shortcut named %@ on this Mac" = "На овом Mac-у нема пречице %@";
 "Needs permission to run shortcuts" = "Потребна је дозвола за покретање пречица";
 "No shortcut named %@ on this iPhone" = "На овом iPhone-у нема пречице %@";
 "%@ didn’t finish" = "%@ није довршена";
 "%@ took too long" = "%@ је предуго трајала";
-"Name in Shortcuts" = "Назив у Пречицама";
+"Name in Shortcuts" = "Назив у апликацији Shortcuts";
 "Search Shortcuts" = "Претражи пречице";
 "Loading your shortcuts…" = "Учитавам ваше пречице…";
-"iOS doesn’t let an app list your shortcuts, so type the name as it is in Shortcuts." = "iOS не дозвољава апликацијама да излистају ваше пречице, зато укуцајте назив тачно како стоји у Пречицама.";
+"iOS doesn’t let an app list your shortcuts, so type the name as it is in Shortcuts." = "iOS не дозвољава апликацијама да излистају ваше пречице, зато укуцајте назив тачно како стоји у апликацији Shortcuts.";
 "Input" = "Унос";
 "Use Latest Value For" = "Користи последњу вредност";
 "15 Minutes" = "15 минута";
@@ -896,11 +896,11 @@
 "The keyboard and the share sheet can’t run a shortcut. They type its latest value while it is newer than this." = "Тастатура и мени Подели не могу да покрену пречицу. Куцају њену последњу вредност док је новија од овог времена.";
 "Run Now" = "Покрени сада";
 "Latest Value" = "Последња вредност";
-"In Shortcuts, open “%@” and add Update Cutling Value as its last action." = "У Пречицама отворите „%@” и као последњу радњу додајте „Ажурирај вредност Катлинга”.";
+"In Shortcuts, open “%@” and add Update Cutling Value as its last action." = "У апликацији Shortcuts отворите „%@” и као последњу радњу додајте „Ажурирај вредност Катлинга”.";
 "your shortcut" = "своју пречицу";
 "Give it the shortcut’s result." = "Проследите јој резултат пречице.";
 "Run the shortcut from an automation: when an app opens, or every morning." = "Покрећите пречицу аутоматизацијом: када се отвори апликација или сваког јутра.";
-"Open Shortcuts" = "Отвори Пречице";
+"Open Shortcuts" = "Отвори Shortcuts";
 "Keep It Fresh with an Automation" = "Свежа вредност уз аутоматизацију";
 "A Blank or Shortcut Result" = "Поље или резултат пречице";
 "The Day" = "Дан у недељи";
@@ -926,7 +926,7 @@
 "Shortcut Name" = "Назив пречице";
 "For Input" = "За унос";
 "Update ${name} to ${value}" = "Промени вредност ${name} у ${value}";
-"From Shortcuts · %@" = "Извор: Пречице · %@";
+"From Shortcuts · %@" = "Извор: Shortcuts · %@";
 "Latest value · %@" = "Последња вредност · %@";
 "macOS will say Cutling wants to control “Shortcuts Events”. That is the part of macOS that runs shortcuts. Cutling uses it only to run the shortcuts your cutlings name, **on this Mac**, and type what they return." = "macOS ће рећи да Катлинг жели да контролише „Shortcuts Events”. То је део macOS-а који покреће пречице. Катлинг га користи само за покретање пречица које наводе ваши катлинзи, **на овом Mac-у**, и за куцање онога што врате.";
 
@@ -939,7 +939,7 @@
 "Time of Day" = "Доба дана";
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
-"In Control Center, add it as a control." = "У Контролном центру је додај као контролу.";
+"In Control Center, add it as a control." = "У Контролном центру (Control Center) је додај као контролу.";
 "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "Снимак екрана се чита на овом iPad уређају и не чува се. Оно што се пронађе остаје на тастатури 10 минута.";
 
 /* MARK: - Find Names footer on iPhone and iPad (ASG121) */
@@ -965,7 +965,7 @@
 "To delete, tap a cutling to open it." = "Да обришеш, додирни Катлинг да га отвориш.";
 "Double tap to open, long press for options" = "Двапут додирните за отварање, дуго притисните за опције";
 "Tap a Card to Edit It" = "Додирните картицу да је уредите";
-"Tapping a card now opens it, as in Shortcuts. The button in its corner copies it." = "Додир на картицу је сада отвара, као у Пречицама. Дугме у њеном углу је копира.";
+"Tapping a card now opens it, as in Shortcuts. The button in its corner copies it." = "Додир на картицу је сада отвара, као у апликацији Shortcuts. Дугме у њеном углу је копира.";
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "Тражење кључних речи…";

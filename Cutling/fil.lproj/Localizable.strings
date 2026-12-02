@@ -742,7 +742,7 @@
 "macOS may ask you to allow this." = "Maaaring hingin ng macOS ang pahintulot mo.";
 "Another app uses that shortcut. Cutling kept %@." = "May ibang app na gumagamit ng shortcut na iyon. Pinanatili ng Cutling ang %@.";
 "Opens Cutling beside the pointer, from any app." = "Binubuksan ang Cutling sa tabi ng pointer, mula sa anumang app.";
-"If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision." = "Kung hindi ito gumana, tingnan kung may banggaan sa Mga Setting ng System → Keyboard → Mga Keyboard Shortcut.";
+"If it doesn't fire, check System Settings → Keyboard → Keyboard Shortcuts for a collision." = "Kung hindi ito gumana, tingnan kung may banggaan sa System Settings → Keyboard → Keyboard Shortcuts.";
 "When off, Cutling keeps running and opens with %@." = "Kapag naka-off, patuloy na tumatakbo ang Cutling at nagbubukas gamit ang %@.";
 "Show Again" = "Ipakita Muli";
 "Show the picker's tips once more." = "Ipakita muli ang mga tip ng picker.";

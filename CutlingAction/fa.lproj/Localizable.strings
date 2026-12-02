@@ -96,12 +96,12 @@
 "Fill from the Screen" = "پر کردن از صفحه";
 "One press reads the chat you’re in." = "یک فشار، گفتگویی را که در آن هستید می‌خواند.";
 "Add the shortcut." = "میان‌بر را اضافه کنید.";
-"In Settings, choose it for the Action button or Back Tap." = "در تنظیمات، آن را برای دکمه عملکرد یا ضربه به پشت انتخاب کنید.";
+"In Settings, choose it for the Action button or Back Tap." = "در Settings، آن را برای Action Button یا Back Tap انتخاب کنید.";
 "In a chat, press. Then tap a cutling in the keyboard." = "در گفتگو، دکمه را فشار دهید. سپس در صفحه‌کلید روی یک کاتلینگ ضربه بزنید.";
 "The screenshot is read on this iPhone and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "اسکرین‌شات روی همین iPhone خوانده می‌شود و ذخیره نمی‌شود. آنچه پیدا شود ۱۰ دقیقه در صفحه‌کلید می‌ماند.";
 "Add Shortcut" = "افزودن میان‌بر";
 "Fill from Screenshot" = "پر کردن از اسکرین‌شات";
-"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "در میان‌برها، «گرفتن اسکرین‌شات» و سپس «پر کردن از اسکرین‌شات» را اضافه کنید.";
+"In Shortcuts, add Take Screenshot, then Fill from Screenshot." = "در Shortcuts، «Take Screenshot» و سپس «پر کردن از اسکرین‌شات» را اضافه کنید.";
 "Found %@." = "پیدا شد: %@.";
 "On" = "روشن";
 "Off" = "خاموش";
@@ -141,7 +141,7 @@
 "No shortcut named %@ on this iPad" = "میان‌بری به نام %@ روی این iPad نیست";
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
-"In Control Center, add it as a control." = "در مرکز کنترل، آن را به‌عنوان یک کنترل اضافه کنید.";
+"In Control Center, add it as a control." = "در مرکز کنترل (Control Center)، آن را به‌عنوان یک کنترل اضافه کنید.";
 "The screenshot is read on this iPad and isn’t saved. What’s found stays in the keyboard for 10 minutes." = "اسکرین‌شات روی همین iPad خوانده می‌شود و ذخیره نمی‌شود. آنچه پیدا شود ۱۰ دقیقه در صفحه‌کلید می‌ماند.";
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
