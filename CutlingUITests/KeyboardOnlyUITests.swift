@@ -435,9 +435,7 @@ final class KeyboardOnlyUITests: XCTestCase {
         let card = any(app, "cutlingCard")
         XCTAssertTrue(card.waitForExistence(timeout: 30), "No cards")
         // The fill-in sheet by touch: the card's corner button copies it, as the fill-in tests do.
-        let copy = app.buttons["copyButton"].firstMatch
-        XCTAssertTrue(copy.waitForExistence(timeout: 5), "No copy button on the card")
-        copy.tap()
+        card.tapCardCopyButton()
         let field = any(app, "fillInField")
         XCTAssertTrue(field.waitForExistence(timeout: 10), "No fill-in sheet")
         sleep(1)

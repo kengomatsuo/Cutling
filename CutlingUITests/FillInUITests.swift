@@ -46,9 +46,7 @@ final class FillInUITests: XCTestCase {
         let card = app.descendants(matching: .any).matching(identifier: "cutlingCard").firstMatch
         XCTAssertTrue(card.waitForExistence(timeout: 30), "No cards")
         // The card's corner button copies it (a tap on the card opens its editor, and its menu has no Copy).
-        let copy = app.buttons["copyButton"].firstMatch
-        XCTAssertTrue(copy.waitForExistence(timeout: 5), "No copy button on the card")
-        copy.tap()
+        card.tapCardCopyButton()
         let field = app.textFields["fillInField"].firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 10), "No fill-in sheet")
         field.tap()
