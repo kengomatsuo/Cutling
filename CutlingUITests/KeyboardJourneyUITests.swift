@@ -944,14 +944,19 @@ final class KeyboardJourneyUITests: XCTestCase {
             until("the menu closed") { $0.keyboardElement("Open Cutling") == nil && $0.cutlingUp }
             // An image tap shows the Full Access line; a typed cutling clears it and the top row closes, so the cards move up (the
             // owner's choice over keeping an empty place; Account number's text has no words, so no Suggestions row moves the grid).
-            tap("Chat", then: { $0.keyboardElement("Enable Full Access for Clipboard") != nil })
+            let lined = tap("Chat", then: { $0.keyboardElement("Enable Full Access for Clipboard") != nil }) ?? read()
             shot("28-full-access-line")
+            let gridTopWithLine = (lined.keys ?? []).filter { lined.shows($0.frame, grid: true) }.map(\.frame.minY).min() ?? 0
             guard let account = frameOfKey("Account number") else { return XCTFail("No Account number key") }
             // The key is tapped low in it, above the bottom row, which covers its lower part.
             let typed = tap("Account number", then: { $0.keyboardElement("Enable Full Access for Clipboard") == nil && self.text($0).hasSuffix("8830021765") }) ?? read()
             // The grid shortens under the line and keeps its scroll, so the card moves up by the row's height when it closes (48 pt on
             // an iPhone 18 Pro Max), not back to its place before the Chat tap scrolled the grid.
-            XCTAssertLessThan(typed.keys?.first { Self.matches($0.label, "Account number") }?.frame.minY ?? .infinity, account.minY - 20, "The cards did not move up once the line cleared")
+            // The grid takes the line's place: its first row stands higher. (A grid scrolled to its end keeps its end in view, so
+            // the card tapped may stay where it was while the rows above it come into view.)
+            _ = account
+            let gridTop = (typed.keys ?? []).filter { typed.shows($0.frame, grid: true) }.map(\.frame.minY).min() ?? .infinity
+            XCTAssertLessThan(gridTop, gridTopWithLine - 20, "The cards did not take the line's place once it cleared")
             shot("29-after-typing")
             // Without Full Access Open Cutling still opens the app: the keyboard asks the system, and a refusal would leave the menu open.
             let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
