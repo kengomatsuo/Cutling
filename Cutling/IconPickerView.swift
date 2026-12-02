@@ -77,6 +77,9 @@ struct IconPickerView: View {
 
     var body: some View {
         NavigationStack {
+            // The sheet's width sets each card's columns. A GeometryReader takes the width it is offered, never its content's:
+            // measured on the scroll view or the cards, the columns kept the screen's width the iPad's sheet first laid out at.
+            GeometryReader { sheet in
             ScrollView {
                 VStack(spacing: 16) {
                     // 65 pt from the icon to the colours under a top bar, 35 pt where the close button sits in the side
@@ -89,6 +92,11 @@ struct IconPickerView: View {
                 .padding(.bottom, 24)
             }
             .scrollDismissesKeyboard(.immediately)
+            .onChange(of: sheet.size.width, initial: true) { _, width in
+                swatchRowWidth = max(48, width - 32 - 44)
+                symbolRowWidth = max(50, width - 32 - 24)
+            }
+            }
             .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.top } action: { topInset = $0 }
             #if os(iOS)
             .background(sheetFill)
@@ -162,7 +170,6 @@ struct IconPickerView: View {
         }
         .padding(.vertical, 22)
         .frame(maxWidth: .infinity)
-        .onGeometryChange(for: CGFloat.self) { $0.size.width - 44 } action: { swatchRowWidth = max(48, $0) }
         .background(cardFill, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
     }
 
@@ -200,7 +207,6 @@ struct IconPickerView: View {
         .padding(.top, 13)
         .padding(.bottom, 16)
         .padding(.horizontal, 12)
-        .onGeometryChange(for: CGFloat.self) { $0.size.width - 24 } action: { symbolRowWidth = max(50, $0) }
         .background(cardFill, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
     }
 
