@@ -28,8 +28,10 @@ final class PinnedKeyboardUITests: SetupMockTestCase {
             .sorted { ($0.frame.minY.rounded(), $0.frame.minX) < ($1.frame.minY.rounded(), $1.frame.minX) }[3]
         card.press(forDuration: 1.2)
         let pin = app.buttons["Pin"].firstMatch
-        XCTAssertTrue(pin.waitForExistence(timeout: 5), "No Pin in the card's menu")
-        pin.tap()
+        let unpin = app.buttons["Unpin"].firstMatch
+        // A walk run before this on the simulator may have left the card pinned; its menu then offers Unpin.
+        if pin.waitForExistence(timeout: 5) { pin.tap() }
+        else if unpin.exists { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.04)).tap() } else { XCTFail("No Pin in the card's menu") }
         XCTAssertTrue(app.staticTexts["Pinned"].waitForExistence(timeout: 5), "No Pinned header after Pin")
         _ = openKeyboardTestField(in: app)
         switchToCutlingKeyboard(in: app)
