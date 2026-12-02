@@ -125,17 +125,20 @@ struct FillInKeys: View {
     private var wideRows: Int {
         horizontalSizeClass == .regular ? 1 : 1 + (look != .hidden ? 1 : 0) + (isShortcut ? 1 : 0)
     }
+    /// Value keys to a row: the iPad's keyboard is wide enough for four, where its one row of three held only two names and Paste.
+    private var columns: Int { horizontalSizeClass == .regular ? 4 : 3 }
+
     /// A lone wide key stands 8 taller than a value key; two stacked take a value key's height, so a row of values still fits.
     private var wideKeyHeight: CGFloat { wideRows > 1 ? keyHeight : keyHeight + 8 }
 
-    /// As many value keys as whole rows fit under the wide keys, three to a row, with Paste last: a fixed count of three
+    /// As many value keys as whole rows fit under the wide keys, three or four to a row, with Paste last: a fixed count of three
     /// with Look in Copied Text shown laid four rows into three rows' room, the bar over the first key and Paste over Delete.
     /// A row may run 5 pt into the gap above the bottom row, which is 11 tall.
     private var values: [FillInValueChoice] {
         let wide = CGFloat(wideRows) * (wideKeyHeight + keySpacing)
         let rows = height.isFinite ? max(0, Int((height - wide + keySpacing + 5) / (keyHeight + keySpacing))) : 2
         let paste = canPaste && (session.field?.options.count ?? 0) <= 1
-        let room = max(0, min(6, rows * 3) - (paste ? 1 : 0))
+        let room = max(0, min(6, rows * columns) - (paste ? 1 : 0))
         return FillInValues.choices(for: session, room: room, looked: looked, shared: shared)
             .filter { !isShortcut || $0.text != latest?.value }
     }
@@ -155,7 +158,7 @@ struct FillInKeys: View {
             } else {
                 wideKeys
             }
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: keySpacing), count: 3), spacing: keySpacing) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: keySpacing), count: columns), spacing: keySpacing) {
                 ForEach(values) { value in
                     key(value.text, mark: value.mark, chosen: value.chosen) { onPick(value.text) }
                 }
