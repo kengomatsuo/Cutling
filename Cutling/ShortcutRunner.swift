@@ -175,6 +175,8 @@ final class ShortcutRunner {
     // MARK: iOS
 
     private var waiting: [String: CheckedContinuation<ShortcutRun, Never>] = [:]
+    /// The shortcut each waiting run asked for, to tell its error apart: Shortcuts' "not found" names it.
+    private var asked: [String: String] = [:]
 
     private func platformRun(_ name: String, input: String?) async -> ShortcutRun {
         let id = UUID().uuidString
@@ -187,6 +189,7 @@ final class ShortcutRunner {
               await UIApplication.shared.open(url) else { return .failed(nil) }
         return await withCheckedContinuation { continuation in
             waiting[id] = continuation
+            asked[id] = name
             Task { @MainActor [weak self] in
                 try? await Task.sleep(for: .seconds(Self.timeout))
                 self?.finish(id, .timedOut)
@@ -206,15 +209,24 @@ final class ShortcutRunner {
         case "shortcut-result": finish(id, ShortcutResults.clean(item("result")).map { .value($0) } ?? .nothing)
         case "shortcut-error":
             let message = item("errorMessage")
-            let missing = message?.localizedCaseInsensitiveContains("couldn’t find") == true || message?.localizedCaseInsensitiveContains("couldn't find") == true
-            finish(id, missing ? .missing : .failed(message))
+            finish(id, Self.isMissing(message, name: asked[id]) ? .missing : .failed(message))
         default: finish(id, .cancelled)
         }
         return true
     }
 
     private func finish(_ id: String, _ outcome: ShortcutRun) {
+        asked[id] = nil
         waiting.removeValue(forKey: id)?.resume(returning: outcome)
+    }
+
+    /// Whether Shortcuts' error says the shortcut is not on the device. Its alert reads "The file doesn't exist. Could not
+    /// find the shortcut “<name>”." (iOS 27.2 simulator) in the person's language, so the name it quotes is what tells,
+    /// with the English wordings as well; an error from inside a shortcut that ran names its action, not the shortcut.
+    nonisolated static func isMissing(_ message: String?, name: String?) -> Bool {
+        guard let message, !message.isEmpty else { return false }
+        if let name, !name.isEmpty, message.localizedCaseInsensitiveContains(name) { return true }
+        return ["couldn’t find", "couldn't find", "could not find", "doesn’t exist", "doesn't exist"].contains { message.localizedCaseInsensitiveContains($0) }
     }
 
     /// A query value with everything but unreserved characters escaped, so `&` and `=` inside a callback survive.
