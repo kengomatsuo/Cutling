@@ -324,7 +324,15 @@ nonisolated enum PictureReader {
         // The chat's name: the largest words in the band under the status bar, by position.
         if tall, screenshot >= classifier, looksLikeChat(lines) {
             // A status or handle under the name ("online", "@budi") is never the name, even when the name could not be read.
-            let band = lines.filter { $0.box.minY >= barBottom - 0.005 && $0.box.maxY <= 0.16 && !looksLikeBar($0.text) && !isStatus($0.text) }
+            // iOS 17 reads a name and the status beside it as one line ("Budi Santoso online"): the name is what comes before.
+            let band = lines.compactMap { line -> Line? in
+                guard line.box.minY >= barBottom - 0.005, line.box.maxY <= 0.16, !looksLikeBar(line.text) else { return nil }
+                guard isStatus(line.text) else { return line }
+                guard let name = Self.beforeStatus(line.text) else { return nil }
+                var named = line
+                named.text = name
+                return named
+            }
             if let biggest = band.max(by: { $0.box.height < $1.box.height }) {
                 let text = biggest.text.trimmingCharacters(in: .whitespaces)
                 let digits = text.filter(\.isNumber).count
@@ -588,6 +596,19 @@ nonisolated enum PictureReader {
         "메시지", "消息", "訊息", "messaggio", "bericht", "wiadomo", "сообщение", "mesaj", "tin nhắn", "ข้อความ", "send a message", "reply"]
 
     /// A chat's status or a handle, the line under its name.
+    /// The words before a status that shares their line ("Budi Santoso online" gives "Budi Santoso"); nil when the line is
+    /// all status or handle.
+    static func beforeStatus(_ text: String) -> String? {
+        let lower = text.lowercased()
+        let starts = statusWords.compactMap { word -> String.Index? in
+            guard let r = lower.range(of: " " + word) else { return nil }
+            return r.lowerBound
+        }
+        guard let cut = starts.min() else { return nil }
+        let head = String(text[..<cut]).trimmingCharacters(in: .whitespaces)
+        return head.isEmpty || isStatus(head) ? nil : head
+    }
+
     static func isStatus(_ text: String) -> Bool {
         let t = text.lowercased().trimmingCharacters(in: .whitespaces)
         return statusWords.contains(where: t.contains) || t.hasPrefix("@")

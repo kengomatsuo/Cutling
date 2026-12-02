@@ -80,6 +80,8 @@ check("photo offers no Text", photo.hasText, false)
 
 check("JI. before a street name is read as Jl.", PictureReader.mended("Please send it to JI. Melati 5"), "Please send it to Jl. Melati 5")
 check("JI elsewhere stays", PictureReader.mended("JI. 5 and JIRA"), "JI. 5 and JIRA")
+check("a name read with its status on one line keeps the name", PictureReader.beforeStatus("Budi Santoso online") ?? "-", "Budi Santoso")
+check("a status alone gives no name", PictureReader.beforeStatus("last seen today at 10:02") ?? "-", "-")
 // What a code holds, read without any request.
 func code(_ payload: String) -> [String] { PictureReader.codeContents(payload).values.map { "\($0.kind.rawValue)=\($0.value)\($0.label.map { " [\($0)]" } ?? "")" } }
 check("Wi-Fi code", code("WIFI:T:WPA;S:Sari Bakery;P:roti1234;;"), ["wifi=roti1234 [Wi-Fi · Sari Bakery]"])
