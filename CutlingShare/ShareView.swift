@@ -45,6 +45,8 @@ struct SharedItem: Identifiable {
     }
 }
 
+private let shareLog = Logger(subsystem: "com.matsuokengo.Cutling", category: "share")
+
 struct ShareView: View {
     let extensionContext: NSExtensionContext
     let dismiss: () -> Void
@@ -556,12 +558,17 @@ struct ShareView: View {
                 : nil
 
             for provider in attachments {
+                shareLog.notice("share attachment types: \(provider.registeredTypeIdentifiers.joined(separator: ","), privacy: .public)")
                 let providerName = provider.suggestedName
                 let title = providerName ?? itemTitle
 
                 if provider.hasItemConformingToTypeIdentifier(UTType.cutling.identifier) {
-                    if let data = await Self.data(from: provider, type: .cutling),
-                       let payload = try? JSONDecoder().decode(CutlingPayload.self, from: data) {
+                    let data = await Self.data(from: provider, type: .cutling)
+                    var payload: CutlingPayload?
+                    do { payload = try data.map { try JSONDecoder().decode(CutlingPayload.self, from: $0) } }
+                    catch { shareLog.error("cutling payload did not decode: \(String(describing: error), privacy: .public)") }
+                    shareLog.notice("cutling payload bytes \(data?.count ?? -1) decoded \(payload != nil) image \(payload?.imageData?.count ?? -1)")
+                    if let payload {
                         let original = payload.cutling
                         let resolvedColor = Cutling.color(fromHex: original.color ?? "") ?? Cutling.palette[original.color ?? ""] ?? Cutling.defaultTint
                         let triggers = Set(original.inputTypeTriggers ?? [])
@@ -642,6 +649,35 @@ struct ShareView: View {
                     continue
                 }
 
+                // iOS 17 hands a cutling shared from the app as an unregistered dynamic type and a file URL, not as Cutling's
+                // own type or a PNG: read the payload from whichever arrives, else the bytes as a picture.
+                if let found = await Self.payloadOrPicture(from: provider) {
+                    switch found {
+                    case .payload(let payload):
+                        let original = payload.cutling
+                        let resolvedColor = Cutling.color(fromHex: original.color ?? "") ?? Cutling.palette[original.color ?? ""] ?? Cutling.defaultTint
+                        switch original.kind {
+                        case .text:
+                            extracted.append(SharedItem(
+                                name: original.name, icon: original.icon, color: resolvedColor, content: .text(original.value),
+                                inputTypeTriggers: Set(original.inputTypeTriggers ?? []), userSetInputType: original.userSetInputType,
+                                autoDeleteEnabled: original.expiresAt != nil,
+                                deleteAt: original.expiresAt ?? Calendar.current.date(byAdding: .day, value: 1, to: Date()) ?? Date(),
+                                needsTitleFetch: false, sensitiveContentTypes: SensitiveContentType.detect(in: original.plainValue),
+                                format: original.format))
+                        case .image:
+                            if let imageData = payload.imageData {
+                                extracted.append(SharedItem(name: original.name, icon: "photo", color: resolvedColor, content: .image(imageData),
+                                                            autoDeleteEnabled: original.expiresAt != nil,
+                                                            deleteAt: original.expiresAt ?? Calendar.current.date(byAdding: .day, value: 1, to: Date()) ?? Date()))
+                            }
+                        }
+                    case .picture(let data):
+                        extracted.append(SharedItem(name: title ?? String(localized: "Shared Image"), icon: "photo", content: .image(data)))
+                    }
+                    continue
+                }
+
                 if provider.hasItemConformingToTypeIdentifier(UTType.plainText.identifier) {
                     if let result = try? await provider.loadItem(forTypeIdentifier: UTType.plainText.identifier),
                        let text = result as? String {
@@ -704,6 +740,27 @@ struct ShareView: View {
         return await withCheckedContinuation { continuation in
             _ = provider.loadDataRepresentation(forTypeIdentifier: type.identifier) { data, _ in continuation.resume(returning: data) }
         }
+    }
+
+    private enum Found { case payload(CutlingPayload), picture(Data) }
+
+    /// Whatever a provider holds that the typed branches missed: a cutling payload under any type or in a file it points to,
+    /// else bytes that make a picture. Text is left to the text branches.
+    private static func payloadOrPicture(from provider: NSItemProvider) async -> Found? {
+        var blobs: [Data] = []
+        for id in provider.registeredTypeIdentifiers {
+            if id == UTType.fileURL.identifier || id == UTType.url.identifier {
+                if let item = try? await provider.loadItem(forTypeIdentifier: id), let url = item as? URL, url.isFileURL,
+                   let data = try? Data(contentsOf: url) { blobs.append(data) }
+            } else if let data = await data(from: provider, type: UTType(id) ?? UTType(importedAs: id)) {
+                blobs.append(data)
+            }
+        }
+        for data in blobs {
+            if let payload = try? JSONDecoder().decode(CutlingPayload.self, from: data) { return .payload(payload) }
+        }
+        for data in blobs where UIImage(data: data) != nil { return .picture(data) }
+        return nil
     }
 
     /// A picture's bytes: as `public.image` in whatever form it comes, else from the first image type the provider lists.

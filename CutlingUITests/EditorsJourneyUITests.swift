@@ -329,6 +329,9 @@ final class EditorsJourneyUITests: JourneyCase {
             app = XCUIApplication()
             app.launchArguments += Self.seed
             app.launch()
+            // A first launch shows the More options tip; on iOS 17 its popover hides the grid from the tree until it closes.
+            let tipClose = app.buttons.matching(NSPredicate(format: "label == 'Close' OR identifier == 'Close'")).firstMatch
+            if tipClose.waitForExistence(timeout: 6) { tipClose.tap() }
             let page = until("the seeded cards", timeout: 90) { $0.names.contains("Reply") }
             XCTAssertTrue(page.names.contains("Reply"), "No Reply card")
             shot("01-grid")

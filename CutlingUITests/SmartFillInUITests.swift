@@ -59,10 +59,7 @@ final class SmartFillInUITests: XCTestCase {
         let order = card("Order shipped", in: app)
         XCTAssertTrue(order.waitForExistence(timeout: 30), "No Order shipped card")
         // The card's own corner button copies it (its menu has no Copy).
-        let copy = app.buttons.matching(identifier: "copyButton").allElementsBoundByIndex
-            .first { order.frame.contains(CGPoint(x: $0.frame.midX, y: $0.frame.midY)) }
-        XCTAssertNotNil(copy, "No copy button on the Order shipped card")
-        copy?.tap()
+        order.tapCardCopyButton()
         let fields = app.textFields.matching(identifier: "fillInField")
         XCTAssertTrue(fields.firstMatch.waitForExistence(timeout: 10), "No fill-in sheet")
         shot("app-1-sheet")
@@ -79,7 +76,8 @@ final class SmartFillInUITests: XCTestCase {
         shot("app-3-filled")
     }
 
-    /// SF9: the Settings page holds the four switches; Look in Copied Text Automatically and Offer Shared Values start off.
+    /// SF9: the Settings page holds the four switches; Look in Copied Text Automatically starts off (it reads the clipboard
+    /// unasked) and Offer Shared Values starts on, as 2.0's features do.
     @MainActor
     func testSettingsPage() throws {
         let app = launch()
@@ -97,7 +95,7 @@ final class SmartFillInUITests: XCTestCase {
         XCTAssertTrue(app.switches["Suggest Dates"].firstMatch.waitForExistence(timeout: 5), "No Suggest Dates switch")
         XCTAssertEqual(app.switches["Suggest Dates"].firstMatch.value as? String, "1")
         XCTAssertEqual(app.switches["Look in Copied Text Automatically"].firstMatch.value as? String, "0")
-        XCTAssertEqual(app.switches["Offer Shared Values in the Keyboard"].firstMatch.value as? String, "0")
+        XCTAssertEqual(app.switches["Offer Shared Values in the Keyboard"].firstMatch.value as? String, "1")
         shot("set-2-page")
     }
 

@@ -295,17 +295,24 @@ extension XCTestCase {
 }
 
 extension XCUIElement {
-    /// Taps a card's corner copy button. The card is one accessibility element (VoiceOver offers Copy as its action, as on
-    /// Shortcuts' tiles), so the button is reached at its place: 36 pt wide inside the card's 16 pt padding, top trailing.
+    /// Taps the copy button of the card this element belongs to. The card's identifier reaches each of its parts (icon,
+    /// name, button), so `self` may be any of them: the button is the Copy element in the card's top row, to the right of
+    /// this part and no more than a card's width away.
     func tapCardCopyButton() {
-        // Once the card holds still: a freshly seeded grid springs its cards into place, and a tap during that landed on
-        // the card itself, which opens the editor.
         var last = frame
         for _ in 0..<10 {
             usleep(300_000)
             if frame == last { break }
             last = frame
         }
-        coordinate(withNormalizedOffset: CGVector(dx: 1, dy: 0)).withOffset(CGVector(dx: -34, dy: 34)).tap()
+        let part = frame
+        let copies = XCUIApplication().descendants(matching: .any)
+            .matching(NSPredicate(format: "label == 'Copy' OR label == 'Copied'")).allElementsBoundByIndex
+        let mine = copies.filter {
+            let f = $0.frame
+            return f.minX >= part.minX - 4 && f.minX < part.minX + 260 && f.midY > part.minY - 90 && f.midY < part.maxY + 10
+        }.min { abs($0.frame.midY - part.midY) + abs($0.frame.minX - part.minX) < abs($1.frame.midY - part.midY) + abs($1.frame.minX - part.minX) }
+        XCTAssertNotNil(mine, "No copy button beside \(label) at \(part)")
+        mine?.tap()
     }
 }

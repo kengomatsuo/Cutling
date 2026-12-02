@@ -500,9 +500,15 @@ final class KeyboardJourneyUITests: XCTestCase {
         let menu: (Screen) -> Bool = { $0.button(label: "Select All") != nil || $0.button(label: "Cut") != nil }
         // A long press on a field full of text can leave only the loupe's caret. A double tap selects a word and always
         // brings the edit menu (a tap reaches it only when it lands on the caret itself, which a wrapped field moved).
-        if wait(host, timeout: 4, answeringPastePrompts: false, menu) == nil { field.doubleTap() }
+        if wait(host, timeout: 4, answeringPastePrompts: false, menu) == nil { field.doubleTap(); sleep(1) }
         var screen = until("the field's edit menu", host: host, menu)
-        // Select All first whenever it is offered: the double tap's selection is one word, which Cut alone would take.
+        // Select All first whenever it is offered: the double tap's selection is one word, which Cut alone would take. A
+        // narrow menu keeps it on its next page, behind the › arrow.
+        for _ in 0..<2 where screen.button(label: "Select All") == nil {
+            guard let more = screen.button({ ["Next Page", "Forward", "Show more items"].contains($0.label) || $0.identifier.lowercased().contains("forward") }) else { break }
+            tap(at: more, host: host)
+            screen = until("the edit menu's next page", host: host) { $0.button(label: "Select All") != nil || $0.button(label: "Cut") == nil }
+        }
         if let all = screen.button(label: "Select All") {
             tap(at: all, host: host)
             screen = until("Cut in the edit menu", host: host) { $0.button(label: "Cut") != nil }
