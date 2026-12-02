@@ -1,0 +1,30 @@
+{
+  "screen": {
+    "text": "Mapupunan mo na ang sagot mula mismo sa chat kung nasaan ka: binabasa ng Cutling sa screen ang pangalan ng kausap mo, ang order number, ang numero ng telepono at ang address, at inilalagay ng Cutling keyboard ang mga iyon sa mga blangko ng cutling. Idagdag lang ang shortcut na “Punan mula sa Screen” na iniaalok ng app, piliin ito sa Settings para sa Action button o Back Tap, at gamitin ito habang nakabukas ang chat; sa iPhone o iPad mo mismo binabasa ang screenshot at hindi ito itinatabi. Puwede ka ring magbahagi ng larawan sa Cutling at piliin ang “Punan”.",
+    "back": "You can now fill the reply right from the chat where you are: Cutling reads on the screen the name of the person you are talking to, the order number, the phone number and the address, and the Cutling keyboard puts those into the cutling's blanks. Just add the shortcut \"Fill from the Screen\" that the app offers, choose it in Settings for the Action button or Back Tap, and use it while the chat is open; the screenshot is read on your iPhone or iPad itself and is not kept. You can also share a picture to Cutling and choose \"Fill\"."
+  },
+  "keywords": {
+    "text": "Puwede mo nang lagyan ng mga keyword ang cutling (sa “Mga Keyword”), at kapag nag-type ka ng isa sa mga salitang iyon, ang cutling na iyon ang mauuna sa keyboard. Sa iPhone na may Apple Intelligence, nagmumungkahi ang Cutling ng mga keyword habang nagsusulat ka.",
+    "back": "You can now put keywords on a cutling (under \"Keywords\"), and when you type one of those words, that cutling comes first in the keyboard. On an iPhone with Apple Intelligence, Cutling suggests keywords while you write."
+  },
+  "tap": {
+    "text": "Kapag nag-tap ka ng cutling sa app, bumubukas na ito, gaya ng pagbukas ng shortcut sa Shortcuts app ng Apple, at ang button sa sulok ng cutling ang kumokopya nito. Ang mga icon na mapagpipilian ay kapareho ng nasa Shortcuts, at puwede mong hanapin ang mga ito.",
+    "back": "When you tap a cutling in the app, it now opens, the way a shortcut opens in Apple's Shortcuts app, and the button in the cutling's corner is what copies it. The icons to choose from are the same as those in Shortcuts, and you can search them."
+  },
+  "space": {
+    "text": "Sa Cutling keyboard, pindutin nang matagal ang space bar para mailipat ang cursor, gaya sa sariling keyboard ng Apple.",
+    "back": "On the Cutling keyboard, press and hold the space bar to move the cursor, as on Apple's own keyboard."
+  },
+  "sync": {
+    "text": "Hindi na eksperimento ang iCloud Sync, at naka-on na ito pagka-install mo pa lang ng Cutling.",
+    "back": "iCloud Sync is no longer an experiment, and it is already on the moment you install Cutling."
+  },
+  "mac_screen": {
+    "text": "Kapag hindi ibinabahagi ng isang app ang teksto nito, puwedeng basahin ng Cutling ang isang screenshot ng window kung saan ka nagta-type at ialok ang pangalan at mga numerong nakita nito para sa mga blangko. Sa Mac mo ito binabasa at hindi itinatabi. I-on ito sa setting na “Gumamit ng Screenshot Kapag Walang Ibinabahaging Teksto ang App”.",
+    "back": "When an app does not share its text, Cutling can read one screenshot of the window where you were typing and offer the name and numbers it found for the blanks. It is read on your Mac and is not kept. Turn it on with the setting \"Use a Screenshot When an App Shares No Text\"."
+  },
+  "mac_sync": {
+    "text": "Hindi na eksperimento ang iCloud Sync, at naka-on na ito pagka-install mo pa lang ng Cutling.",
+    "back": "iCloud Sync is no longer an experiment, and it is already on the moment you install Cutling."
+  }
+}

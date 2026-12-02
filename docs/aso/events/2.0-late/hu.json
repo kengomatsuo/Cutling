@@ -1,0 +1,30 @@
+{
+  "screen": {
+    "text": "Mostantól közvetlenül abból a csevegésből töltheted ki a választ, amelyikben éppen vagy: a Cutling leolvassa a képernyőről a másik fél nevét, a rendelésszámot, a telefonszámot és a címet, a Cutling billentyűzet pedig beírja őket a cutling üres helyeire. Ehhez add hozzá az appban felkínált „Kitöltés a képernyőről” parancsot, a Beállításokban rendeld a Művelet gombhoz vagy a Koppintás hátul funkcióhoz, és indítsd el, amikor nyitva van a csevegés; a képernyőképet a Cutling magán az iPhone-on vagy iPaden olvassa be, és nem őrzi meg. Egy képet is megoszthatsz a Cutlinggal, és ott a „Kitöltés” lehetőséget választhatod.",
+    "back": "From now on you can fill the reply directly from the chat you are in at the moment: Cutling reads off the screen the other party's name, the order number, the phone number and the address, and the Cutling keyboard types them into the cutling's blanks. For this, add the shortcut \"Fill from the Screen\" offered in the app, assign it in Settings to the Action button or to the Back Tap feature, and start it when the chat is open; Cutling reads the screenshot on the iPhone or iPad itself and does not keep it. You can also share a picture with Cutling and choose the \"Fill\" option there."
+  },
+  "keywords": {
+    "text": "A cutlingokhoz mostantól kulcsszavakat adhatsz meg a „Kulcsszavak” résznél, és ha beírod valamelyiket, az a cutling kerül az első helyre a billentyűzeten. Ha az iPhone-odon van Apple Intelligence, a Cutling írás közben maga is javasol kulcsszavakat.",
+    "back": "From now on you can give cutlings keywords at the \"Keywords\" section, and if you type any one of them, that cutling moves to first place on the keyboard. If your iPhone has Apple Intelligence, Cutling itself also suggests keywords while you write."
+  },
+  "tap": {
+    "text": "Az appban a cutling mostantól megnyílik, ha rákoppintasz, ugyanúgy, mint egy parancs az Apple Parancsok appjában, másolni pedig a cutling sarkában lévő gombbal tudod. A választható ikonok ugyanazok, mint a Parancsokban, és keresni is lehet köztük.",
+    "back": "In the app a cutling now opens if you tap it, the same way as a shortcut in Apple's Shortcuts app, and you copy it with the button in the cutling's corner. The icons to choose from are the same as in Shortcuts, and you can also search among them."
+  },
+  "space": {
+    "text": "A Cutling billentyűzeten a szóközt nyomva tartva mozgathatod a kurzort, ahogy az Apple saját billentyűzetén.",
+    "back": "On the Cutling keyboard you can move the cursor by holding down the space bar, as on Apple's own keyboard."
+  },
+  "sync": {
+    "text": "Az iCloud-szinkronizálás már nem kísérleti funkció, és a Cutling telepítésétől kezdve be van kapcsolva.",
+    "back": "iCloud Sync is no longer an experimental feature, and it is turned on from the moment Cutling is installed."
+  },
+  "mac_screen": {
+    "text": "Ha egy app nem osztja meg a szövegét, a Cutling be tud olvasni egyetlen képernyőképet arról az ablakról, amelyikbe éppen írtál, és az ott talált nevet és számokat felkínálja az üres helyekhez. A képernyőképet a Maceden olvassa be, és nem őrzi meg. Ezt a „Képernyőkép használata, ha az app nem oszt meg szöveget” beállítással kapcsolhatod be.",
+    "back": "If an app does not share its text, Cutling can read a single screenshot of the window you were just typing in, and offers the name and numbers found there for the blanks. It reads the screenshot on your Mac and does not keep it. You can turn this on with the setting \"Use a Screenshot When an App Shares No Text\"."
+  },
+  "mac_sync": {
+    "text": "Az iCloud-szinkronizálás már nem kísérleti funkció, és a Cutling telepítésétől kezdve be van kapcsolva.",
+    "back": "iCloud Sync is no longer an experimental feature, and it is turned on from the moment Cutling is installed."
+  }
+}

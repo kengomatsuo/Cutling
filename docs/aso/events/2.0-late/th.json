@@ -1,0 +1,30 @@
+{
+ "screen": {
+  "text": "ตอนนี้เติมคำตอบจากแชทที่คุณเปิดอยู่ได้เลย โดย Cutling จะอ่านชื่อของอีกฝ่าย หมายเลขคำสั่งซื้อ หมายเลขโทรศัพท์ และที่อยู่บนหน้าจอ แล้วคีย์บอร์ด Cutling จะใส่ลงในช่องว่างของคัตลิงให้ เพิ่มคำสั่งลัด “เติมจากหน้าจอ” ที่แอปมีให้ เลือกคำสั่งลัดนี้ในแอปการตั้งค่าให้ปุ่มแอ็คชั่นหรือแตะด้านหลัง แล้วกดตอนที่เปิดแชทอยู่ หรือจะแชร์รูปภาพมาที่ Cutling แล้วเลือก “เติม” ก็ได้ Cutling อ่านภาพหน้าจอบน iPhone หรือ iPad ของคุณเอง และไม่เก็บภาพนั้นไว้",
+  "back": "Now you can fill a reply right from the chat you have open: Cutling reads the other party's name, an order number, a phone number and an address on the screen, and the Cutling keyboard puts them into the cutling's blanks for you. Add the shortcut 'Fill from the Screen' that the app provides, choose this shortcut in the Settings app for the Action Button or Back Tap, then press while a chat is open, or share a picture to Cutling and choose 'Fill'. Cutling reads the screenshot on your own iPhone or iPad and does not keep that picture."
+ },
+ "keywords": {
+  "text": "ตอนนี้ใส่ “คำสำคัญ” ให้คัตลิงได้แล้ว เมื่อคุณพิมพ์คำใดคำหนึ่งในนั้น คัตลิงนั้นจะขึ้นมาเป็นอันดับแรกในคีย์บอร์ด ส่วนบน iPhone ที่มี Apple Intelligence แอป Cutling จะแนะนำคำสำคัญให้ระหว่างที่คุณเขียนคัตลิง",
+  "back": "Now you can give a cutling 'Keywords'. When you type any one of those words, that cutling comes up first in the keyboard. And on an iPhone that has Apple Intelligence, the Cutling app suggests keywords for you while you are writing the cutling."
+ },
+ "tap": {
+  "text": "ตอนนี้แตะคัตลิงในแอปแล้วคัตลิงจะเปิดขึ้นมา เหมือนตอนเปิดคำสั่งลัดในแอปคำสั่งลัดของ Apple ส่วนปุ่มที่มุมของคัตลิงใช้คัดลอก ไอคอนที่มีให้เลือกเป็นชุดเดียวกับในแอปคำสั่งลัด และค้นหาได้ด้วย",
+  "back": "Now when you tap a cutling in the app, the cutling opens, like opening a shortcut in Apple's Shortcuts app, and the button in the cutling's corner is for copying. The icons offered to choose from are the same set as in the Shortcuts app, and they can be searched too."
+ },
+ "space": {
+  "text": "บนคีย์บอร์ด Cutling กดปุ่มเว้นวรรคค้างไว้เพื่อเลื่อนเคอร์เซอร์ได้ เหมือนบนคีย์บอร์ดของ Apple เอง",
+  "back": "On the Cutling keyboard, you can press and hold the space bar to move the cursor, the same as on Apple's own keyboard."
+ },
+ "sync": {
+  "text": "“ซิงก์ iCloud” ไม่ใช่ฟีเจอร์ทดลองอีกต่อไป และเปิดอยู่แล้วตั้งแต่ตอนที่คุณติดตั้ง Cutling",
+  "back": "'iCloud Sync' is no longer an experimental feature, and it is already on from the moment you install Cutling."
+ },
+ "mac_screen": {
+  "text": "เมื่อแอปไม่ให้ข้อความ Cutling อ่านภาพหน้าจอหนึ่งภาพของหน้าต่างที่คุณพิมพ์อยู่ แล้วเสนอชื่อและตัวเลขที่พบให้ใส่ในช่องว่างได้ Cutling อ่านภาพนั้นบน Mac ของคุณและไม่เก็บไว้ เปิดใช้ได้ด้วยการตั้งค่า “ใช้ภาพหน้าจอเมื่อแอปไม่ให้ข้อความ”",
+  "back": "When an app does not give its text, Cutling can read one screenshot of the window you were typing in and offer the name and numbers it finds to put in the blanks. Cutling reads that picture on your Mac and does not keep it. You turn it on with the setting 'Use a Screenshot When an App Shares No Text'."
+ },
+ "mac_sync": {
+  "text": "“ซิงก์ iCloud” ไม่ใช่ฟีเจอร์ทดลองอีกต่อไป และเปิดอยู่แล้วตั้งแต่ตอนที่คุณติดตั้ง Cutling",
+  "back": "'iCloud Sync' is no longer an experimental feature, and it is already on from the moment you install Cutling."
+ }
+}

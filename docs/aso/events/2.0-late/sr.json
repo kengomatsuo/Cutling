@@ -1,0 +1,30 @@
+{
+ "screen": {
+  "text": "Одговор сада можете да попуните право из ћаскања у ком сте: додајте пречицу „Попуни са екрана”, коју вам Cutling нуди, у апликацији „Подешавања” доделите је дугмету Action или опцији Back Tap и покрените је док је ћаскање отворено. Cutling са екрана чита име саговорника, број поруџбине, број телефона и адресу, а Cutling тастатура их уноси у празнине у катлингу. Снимак екрана се чита на самом iPhone-у или iPad-у и не чува се, а можете и да поделите слику са Cutling-ом и изаберете „Попуни”.",
+  "back": "You can now fill in a reply straight from the chat you are in: add the shortcut \"Fill from the screen\", which Cutling offers you, in the Settings app assign it to the Action button or to the Back Tap option and run it while the chat is open. Cutling reads from the screen the other person's name, an order number, a phone number and an address, and the Cutling keyboard enters them into the blanks in the cutling. The screenshot is read on the iPhone or iPad itself and is not kept, and you can also share a picture with Cutling and choose \"Fill\"."
+ },
+ "keywords": {
+  "text": "Додајте катлингу „Кључне речи” и, кад откуцате једну од њих, тај катлинг ће на Cutling тастатури бити први. На iPhone-у са Apple Intelligence, Cutling вам предлаже кључне речи док пишете.",
+  "back": "Add \"Keywords\" to a cutling and, when you type one of them, that cutling will be first on the Cutling keyboard. On an iPhone with Apple Intelligence, Cutling suggests keywords to you while you write."
+ },
+ "tap": {
+  "text": "Додир на катлинг у апликацији га сада отвара, онако како се пречица отвара у Apple-овој апликацији Shortcuts (Пречице), а копира га дугме у углу катлинга. Иконице које бирате исте су као у апликацији Shortcuts и можете да их претражујете.",
+  "back": "A tap on a cutling in the app now opens it, the way a shortcut opens in Apple's Shortcuts app, and the button in the cutling's corner copies it. The icons you choose are the same as in the Shortcuts app and you can search them."
+ },
+ "space": {
+  "text": "Курсор на Cutling тастатури померате тако што додирнете и задржите размакницу, исто као на Apple-овој тастатури.",
+  "back": "You move the cursor on the Cutling keyboard by touching and holding the space bar, the same as on Apple's keyboard."
+ },
+ "sync": {
+  "text": "iCloud синхронизација више није експеримент и укључена је од тренутка кад инсталирате Cutling.",
+  "back": "iCloud Sync is no longer an experiment and is on from the moment you install Cutling."
+ },
+ "mac_screen": {
+  "text": "Кад апликација не дели свој текст, Cutling може да прочита један снимак прозора у ком сте куцали и да за празнине понуди име и бројеве које на њему нађе. Снимак се чита на Mac-у и не чува се. Укључујете то подешавањем „Користи снимак када апликација не дели текст”.",
+  "back": "When an app does not share its text, Cutling can read one screenshot of the window you were typing in and offer for the blanks the name and the numbers it finds in it. The screenshot is read on the Mac and is not kept. You turn this on with the setting \"Use a screenshot when an app does not share text\"."
+ },
+ "mac_sync": {
+  "text": "iCloud синхронизација више није експеримент и укључена је од тренутка кад инсталирате Cutling.",
+  "back": "iCloud Sync is no longer an experiment and is on from the moment you install Cutling."
+ }
+}

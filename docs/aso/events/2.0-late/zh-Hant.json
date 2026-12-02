@@ -1,0 +1,30 @@
+{
+ "screen": {
+  "text": "現在可以直接從正在聊的對話填好回覆：Cutling 會讀取螢幕上對方的名字、訂單編號、電話號碼和地址，Cutling 鍵盤再把它們填進剪切片段的填空。先加入 App 提供的捷徑「從螢幕填寫」，到「設定」裡把它指定給動作按鈕或「背面輕點」，然後在聊天開著的時候按一下；也可以把圖片分享給 Cutling，再選「填寫」。螢幕截圖只在你的 iPhone 或 iPad 上讀取，不會儲存。",
+  "back": "You can now fill in a reply straight from the conversation you are chatting in: Cutling reads the other person's name, an order number, a phone number and an address on the screen, and the Cutling keyboard then fills them into the cutling's blanks. First add the shortcut 'Fill from the Screen' that the app provides, go to Settings and assign it to the Action button or Back Tap, then press once while the chat is open; you can also share a picture to Cutling and then choose 'Fill'. The screenshot is read only on your iPhone or iPad and is not saved."
+ },
+ "keywords": {
+  "text": "現在可以替剪切片段加上「關鍵字」：打出其中一個字詞，這則剪切片段就會排在鍵盤的最前面。在有 Apple Intelligence 的 iPhone 上，你寫剪切片段的時候，Cutling 還會建議關鍵字。",
+  "back": "You can now add 'Keywords' to a cutling: type one of those words and that cutling is placed at the very front of the keyboard. On an iPhone that has Apple Intelligence, Cutling also suggests keywords while you are writing the cutling."
+ },
+ "tap": {
+  "text": "在 App 裡點一下剪切片段，現在會直接打開它，就像在 Apple 的「捷徑」裡打開捷徑一樣，它角落的按鈕則用來複製。可以選的圖像和「捷徑」裡的是同一套，也能搜尋。",
+  "back": "Tapping a cutling in the app now opens it directly, just like opening a shortcut in Apple's Shortcuts, and the button in its corner is for copying. The icons you can choose are the same set as in Shortcuts, and they can be searched too."
+ },
+ "space": {
+  "text": "在 Cutling 鍵盤上按住空白鍵就能移動游標，跟 Apple 內建的鍵盤一樣。",
+  "back": "On the Cutling keyboard, holding down the space bar moves the cursor, the same as on Apple's built-in keyboard."
+ },
+ "sync": {
+  "text": "「iCloud 同步」不再是實驗性功能，從你安裝 Cutling 的那一刻起就是開著的。",
+  "back": "'iCloud Sync' is no longer an experimental feature; it is on from the moment you install Cutling."
+ },
+ "mac_screen": {
+  "text": "遇到不分享文字的 App，Cutling 可以讀取你剛才打字的那個視窗的一張螢幕截圖，把從中找到的名字和數字列出來讓你填空。截圖只在你的 Mac 上讀取，不會儲存。到 Cutling 的設定裡打開「當 App 不分享文字時使用螢幕截圖」就可以了。",
+  "back": "When an app does not share its text, Cutling can read one screenshot of the window you were just typing in and list the name and numbers it finds there for you to fill the blanks with. The screenshot is read only on your Mac and is not saved. Just go to Cutling's settings and turn on 'Use a Screenshot When an App Shares No Text'."
+ },
+ "mac_sync": {
+  "text": "「iCloud 同步」不再是實驗性功能，從你安裝 Cutling 的那一刻起就是開著的。",
+  "back": "'iCloud Sync' is no longer an experimental feature; it is on from the moment you install Cutling."
+ }
+}

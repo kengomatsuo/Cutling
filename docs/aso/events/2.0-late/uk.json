@@ -1,0 +1,30 @@
+{
+ "screen": {
+  "text": "Тепер відповідь можна заповнити просто з чату, у якому ви зараз: Cutling читає з екрана ім’я співрозмовника, номер замовлення, номер телефону й адресу, а клавіатура Cutling підставляє їх у пропуски катлінга. Додайте швидку команду «Заповнити з екрана», яку пропонує Cutling, виберіть її в застосунку «Параметри» для кнопки дії або для функції «Тильний дотик» і натисніть, коли відкрито чат, або ж поділіться зображенням із Cutling і виберіть «Заповнити». Знімок екрана читається на самому iPhone чи iPad і не зберігається.",
+  "back": "Now a reply can be filled right from the chat you are in: Cutling reads from the screen the name of the person you are talking to, an order number, a phone number and an address, and the Cutling keyboard puts them into the cutling's blanks. Add the shortcut 'Fill from the Screen' that Cutling offers, choose it in the Settings app for the Action button or for the Back Tap feature and press when a chat is open, or else share a picture with Cutling and choose 'Fill'. The screenshot is read on the iPhone or iPad itself and is not saved."
+ },
+ "keywords": {
+  "text": "Катлінгу тепер можна дати «Ключові слова»: щойно ви вводите одне з них, цей катлінг стає першим на клавіатурі. На iPhone з Apple Intelligence Cutling сам пропонує ключові слова, поки ви пишете катлінг.",
+  "back": "A cutling can now be given 'Keywords': as soon as you type one of them, that cutling becomes the first in the keyboard. On an iPhone with Apple Intelligence, Cutling itself suggests keywords while you write the cutling."
+ },
+ "tap": {
+  "text": "Натискання на катлінг у застосунку тепер відкриває його, так само як відкривається швидка команда в застосунку «Швидкі команди» від Apple, а кнопка в кутку катлінга його копіює. Іконки на вибір ті самі, що й у «Швидких командах», і серед них можна шукати.",
+  "back": "Tapping a cutling in the app now opens it, the same way a shortcut opens in Apple's Shortcuts app, and the button in the cutling's corner copies it. The icons to choose from are the same ones as in Shortcuts, and you can search among them."
+ },
+ "space": {
+  "text": "На клавіатурі Cutling натисніть і утримуйте пробіл, щоб пересувати курсор, як на клавіатурі самої Apple.",
+  "back": "On the Cutling keyboard, press and hold the space bar to move the cursor, as on Apple's own keyboard."
+ },
+ "sync": {
+  "text": "«Синхронізація з iCloud» більше не експеримент, і вона ввімкнена одразу, щойно ви встановили Cutling.",
+  "back": "'iCloud Sync' is no longer an experiment, and it is on straight away, as soon as you have installed Cutling."
+ },
+ "mac_screen": {
+  "text": "Коли застосунок не ділиться своїм текстом, Cutling може прочитати один знімок вікна, у якому ви друкували, і запропонувати для пропусків ім’я та номери, які там знайде. Знімок читається на вашому Mac і не зберігається. Це вмикається параметром «Використовувати знімок, коли програма не ділиться текстом».",
+  "back": "When an app does not share its text, Cutling can read one screenshot of the window you were typing in and offer for the blanks the name and numbers it finds there. The screenshot is read on your Mac and is not saved. This is turned on with the setting 'Use a Screenshot When an App Shares No Text'."
+ },
+ "mac_sync": {
+  "text": "«Синхронізація з iCloud» більше не експеримент, і вона ввімкнена одразу, щойно ви встановили Cutling.",
+  "back": "'iCloud Sync' is no longer an experiment, and it is on straight away, as soon as you have installed Cutling."
+ }
+}

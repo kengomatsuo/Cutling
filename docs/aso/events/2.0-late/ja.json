@@ -1,0 +1,30 @@
+{
+ "screen": {
+  "text": "開いているチャットから、返信の空欄をそのまま埋められるようになりました。Cutling が用意するショートカット「画面から入力」を追加し、「設定」でアクションボタンか「背面タップ」に割り当てて、チャットを開いたまま押すと、画面にある相手の名前、注文番号、電話番号、住所を Cutling が読み取り、Cutling キーボードがカットリングの空欄に入れます。スクリーンショットは iPhone や iPad 本体で読み取られて保存されず、画像を Cutling に共有して「入力」を選ぶ使い方もできます。",
+  "back": "You can now fill a reply's blanks straight from the chat you have open. Add the shortcut “Fill from the Screen” that Cutling provides, assign it in “Settings” to the Action button or “Back Tap”, and when you press it with the chat still open, Cutling reads the other person's name, order number, phone number and address that are on the screen, and the Cutling keyboard puts them into the cutling's blanks. The screenshot is read on the iPhone or iPad itself and not kept, and you can also share a picture to Cutling and choose “Fill”."
+ },
+ "keywords": {
+  "text": "カットリングに「キーワード」を登録しておくと、その言葉のどれかを入力したときに、そのカットリングがキーボードの先頭に出てきます。Apple Intelligence が使える iPhone では、書いている途中で Cutling がキーワードを提案します。",
+  "back": "If you register “Keywords” on a cutling, then when you type any one of those words, that cutling comes up at the front of the keyboard. On an iPhone that can use Apple Intelligence, Cutling suggests keywords while you are writing."
+ },
+ "tap": {
+  "text": "アプリでカットリングをタップすると、Apple の「ショートカット」アプリのショートカットと同じように開くようになり、コピーはカットリングの隅にあるボタンで行います。選べるアイコンも「ショートカット」と同じものになり、検索もできます。",
+  "back": "When you tap a cutling in the app, it now opens the same way a shortcut does in Apple's “Shortcuts” app, and copying is done with the button in the cutling's corner. The icons you can choose are now also the same ones as in “Shortcuts”, and you can search them too."
+ },
+ "space": {
+  "text": "Cutling キーボードでも、Apple のキーボードと同じように、スペースバーを長押しするとカーソルを動かせます。",
+  "back": "On the Cutling keyboard too, just as on Apple's keyboard, you can move the cursor by touching and holding the space bar."
+ },
+ "sync": {
+  "text": "「iCloud 同期」は試験的な機能ではなくなり、Cutling をインストールしたときからオンになっています。",
+  "back": "“iCloud Sync” has stopped being an experimental feature and is on from the time you install Cutling."
+ },
+ "mac_screen": {
+  "text": "テキストを共有しないアプリでは、入力していたウインドウのスクリーンショットを Cutling が1枚だけ読み取り、見つけた名前や番号を空欄の候補として出せるようになりました。スクリーンショットは Mac 上で読み取られ、保存されません。Cutling の設定で「アプリがテキストを共有しないときはスクリーンショットを使う」をオンにすると使えます。",
+  "back": "With an app that does not share its text, Cutling can now read just one screenshot of the window you were typing in and offer the name and numbers it found as candidates for the blanks. The screenshot is read on the Mac and is not kept. You can use it once you turn on “Use a Screenshot When an App Shares No Text” in Cutling's settings."
+ },
+ "mac_sync": {
+  "text": "「iCloud 同期」は試験的な機能ではなくなり、Cutling をインストールしたときからオンになっています。",
+  "back": "“iCloud Sync” has stopped being an experimental feature and is on from the time you install Cutling."
+ }
+}

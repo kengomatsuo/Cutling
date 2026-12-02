@@ -1,0 +1,30 @@
+{
+ "screen": {
+  "text": "Agora dá para preencher uma resposta direto da conversa em que você está: adicione o atalho “Preencher pela Tela”, que o Cutling oferece, escolha esse atalho em Ajustes para o botão de Ação ou para o Tocar Atrás e use com a conversa aberta. O Cutling lê na tela o nome da outra pessoa, um número de pedido, um número de telefone e um endereço, e o teclado Cutling coloca tudo nos campos do cutling. A captura de tela é lida no próprio iPhone ou iPad e não é salva, e você também pode compartilhar uma imagem com o Cutling e escolher “Preencher”.",
+  "back": "Now you can fill in a reply straight from the conversation you are in: add the shortcut \"Fill from the Screen\", which Cutling offers, choose that shortcut in Settings for the Action button or for Back Tap and use it with the conversation open. Cutling reads on the screen the other person's name, an order number, a phone number and an address, and the Cutling keyboard puts everything into the cutling's fields. The screenshot is read on the iPhone or iPad itself and is not saved, and you can also share a picture with Cutling and choose \"Fill\"."
+ },
+ "keywords": {
+  "text": "Dê “Palavras-chave” a um cutling e, quando você digitar uma delas, ele aparece primeiro no teclado Cutling. No iPhone com Apple Intelligence, o Cutling sugere palavras-chave enquanto você escreve.",
+  "back": "Give \"Keywords\" to a cutling and, when you type one of them, it appears first on the Cutling keyboard. On an iPhone with Apple Intelligence, Cutling suggests keywords while you write."
+ },
+ "tap": {
+  "text": "Agora, tocar num cutling no app abre esse cutling, do jeito que um atalho abre no app Atalhos, da Apple, e quem copia é o botão no canto dele. Os ícones para escolher são os mesmos do Atalhos, e dá para buscar entre eles.",
+  "back": "Now, tapping a cutling in the app opens that cutling, the way a shortcut opens in Apple's Shortcuts app, and what copies it is the button in its corner. The icons to choose from are the same ones as in Shortcuts, and you can search among them."
+ },
+ "space": {
+  "text": "Para mover o cursor no teclado Cutling, mantenha a barra de espaço pressionada, como no teclado da Apple.",
+  "back": "To move the cursor on the Cutling keyboard, keep the space bar pressed, as on Apple's keyboard."
+ },
+ "sync": {
+  "text": "A Sincronização do iCloud deixou de ser um experimento e já está ativada desde o momento em que você instala o Cutling.",
+  "back": "iCloud Sync has stopped being an experiment and is already on from the moment you install Cutling."
+ },
+ "mac_screen": {
+  "text": "Quando um app não compartilha o texto dele, o Cutling pode ler uma só captura da janela em que você estava digitando e sugerir, para os campos, o nome e os números que encontrar. A captura é lida no Mac e não é salva. Para ativar, use o ajuste “Usar uma captura quando um app não compartilha texto”.",
+  "back": "When an app does not share its text, Cutling can read a single screenshot of the window you were typing in and suggest, for the fields, the name and the numbers it finds. The screenshot is read on the Mac and is not saved. To turn it on, use the setting \"Use a screenshot when an app does not share text\"."
+ },
+ "mac_sync": {
+  "text": "A Sincronização do iCloud deixou de ser um experimento e já está ativada desde o momento em que você instala o Cutling.",
+  "back": "iCloud Sync has stopped being an experiment and is already on from the moment you install Cutling."
+ }
+}

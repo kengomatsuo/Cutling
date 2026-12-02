@@ -1,0 +1,30 @@
+{
+  "screen": {
+    "text": "حالا می‌توانید پاسخ را مستقیم از همان گفت‌وگویی که در آن هستید پر کنید: Cutling نام طرف مقابل، شمارهٔ سفارش، شمارهٔ تلفن و آدرس را از روی صفحه می‌خواند و صفحه‌کلید Cutling آن‌ها را در جاهای خالی کاتلینگ می‌گذارد. برای این کار میان‌بر «پر کردن از صفحه» را که برنامه پیشنهاد می‌کند اضافه کنید، در تنظیمات آن را برای دکمهٔ عملکرد یا ضربه به پشت انتخاب کنید و وقتی گفت‌وگو باز است اجرایش کنید؛ اسکرین‌شات روی خود iPhone یا iPad خوانده می‌شود و نگه داشته نمی‌شود. می‌توانید عکسی را هم با Cutling به اشتراک بگذارید و «پر کردن» را انتخاب کنید.",
+    "back": "Now you can fill the reply straight from the very conversation you are in: Cutling reads the other party's name, the order number, the phone number and the address off the screen, and the Cutling keyboard puts them in the cutling's blanks. For this, add the shortcut \"Fill from the Screen\" that the app offers, choose it in Settings for the Action button or Back Tap, and run it when the conversation is open; the screenshot is read on the iPhone or iPad itself and is not kept. You can also share a picture with Cutling and choose \"Fill\"."
+  },
+  "keywords": {
+    "text": "برای هر کاتلینگ می‌توانید در بخش «کلیدواژه‌ها» کلیدواژه بگذارید و هر وقت یکی از آن کلمه‌ها را تایپ کنید، همان کاتلینگ در صفحه‌کلید اول می‌آید. در iPhoneهایی که Apple Intelligence دارند، Cutling هنگام نوشتن خودش کلیدواژه پیشنهاد می‌کند.",
+    "back": "For each cutling you can set keywords in the \"Keywords\" section, and whenever you type one of those words, that cutling comes first in the keyboard. On iPhones that have Apple Intelligence, Cutling itself suggests keywords while you write."
+  },
+  "tap": {
+    "text": "حالا وقتی در برنامه روی کاتلینگی می‌زنید باز می‌شود، همان‌طور که میان‌بر در برنامهٔ Shortcuts اپل باز می‌شود، و دکمهٔ گوشهٔ کاتلینگ آن را کپی می‌کند. آیکون‌هایی که می‌توانید انتخاب کنید همان‌هایی‌اند که Shortcuts دارد و می‌توانید میانشان جست‌وجو کنید.",
+    "back": "Now when you tap a cutling in the app it opens, the same way a shortcut opens in Apple's Shortcuts app, and the button in the cutling's corner copies it. The icons you can choose are the same ones Shortcuts has, and you can search among them."
+  },
+  "space": {
+    "text": "در صفحه‌کلید Cutling، کلید فاصله را که نگه دارید می‌توانید مکان‌نما را جابه‌جا کنید، مثل صفحه‌کلید خود اپل.",
+    "back": "On the Cutling keyboard, when you hold the space key you can move the cursor, like on Apple's own keyboard."
+  },
+  "sync": {
+    "text": "«همگام‌سازی iCloud» دیگر آزمایشی نیست و از همان لحظه‌ای که Cutling را نصب می‌کنید روشن است.",
+    "back": "\"iCloud Sync\" is no longer experimental, and it is on from the very moment you install Cutling."
+  },
+  "mac_screen": {
+    "text": "وقتی برنامه‌ای متنش را به اشتراک نمی‌گذارد، Cutling می‌تواند یک اسکرین‌شات از پنجره‌ای که در آن تایپ می‌کردید بخواند و نام و شماره‌هایی را که پیدا می‌کند برای جاهای خالی پیشنهاد بدهد. اسکرین‌شات روی خود Mac خوانده می‌شود و نگه داشته نمی‌شود. برای این کار تنظیم «استفاده از اسکرین‌شات وقتی برنامه‌ای متن به اشتراک نمی‌گذارد» را روشن کنید.",
+    "back": "When an app does not share its text, Cutling can read one screenshot of the window you were typing in and offer the name and numbers it finds for the blanks. The screenshot is read on the Mac itself and is not kept. For this, turn on the setting \"Use a Screenshot When an App Shares No Text\"."
+  },
+  "mac_sync": {
+    "text": "«همگام‌سازی iCloud» دیگر آزمایشی نیست و از همان لحظه‌ای که Cutling را نصب می‌کنید روشن است.",
+    "back": "\"iCloud Sync\" is no longer experimental, and it is on from the very moment you install Cutling."
+  }
+}

@@ -1,0 +1,30 @@
+{
+ "screen": {
+  "text": "Artık bir cevabı, içinde olduğun sohbetten doldurabilirsin: Cutling karşındaki kişinin ismini, sipariş numarasını, telefon numarasını ve adresi ekrandan okur, Cutling klavyesi de bunları cutling'in boşluklarına yerleştirir. Uygulamanın sunduğu “Ekrandan Doldur” kestirmesini ekle, Ayarlar'da onu Eylem Düğmesi ya da Arkaya Dokun için seç ve bir sohbet açıkken bas; istersen bir görseli Cutling ile paylaşıp “Doldur”u da seçebilirsin. Ekran görüntüsü iPhone'unda ya da iPad'inde okunur ve saklanmaz.",
+  "back": "Now you can fill a reply from the chat you are in: Cutling reads the name of the person you are talking to, the order number, the phone number and the address from the screen, and the Cutling keyboard places them into the cutling's blanks. Add the 'Fill from the Screen' shortcut the app offers, choose it in Settings for the Action Button or Back Tap, and press while a chat is open; if you like you can also share a picture with Cutling and choose 'Fill'. The screenshot is read on your iPhone or iPad and is not kept."
+ },
+ "keywords": {
+  "text": "Bir cutling'e artık “Anahtar kelimeler” verebilirsin: o kelimelerden birini yazdığında o cutling klavyede en başa gelir. Apple Intelligence olan bir iPhone'da Cutling, sen cutling'i yazarken anahtar kelime de önerir.",
+  "back": "You can now give a cutling 'Keywords': when you type one of those words, that cutling comes to the very front in the keyboard. On an iPhone that has Apple Intelligence, Cutling also suggests keywords while you are writing the cutling."
+ },
+ "tap": {
+  "text": "Uygulamada bir cutling'e dokunmak artık onu açıyor, tıpkı Apple'ın Kestirmeler uygulamasında bir kestirmenin açılması gibi; cutling'in köşesindeki düğme ise onu kopyalıyor. Seçebileceğin simgeler Kestirmeler'dekilerle aynı ve aralarında arama yapabiliyorsun.",
+  "back": "Tapping a cutling in the app now opens it, just as a shortcut opens in Apple's Shortcuts app; the button in the cutling's corner, for its part, copies it. The icons you can choose are the same as the ones in Shortcuts, and you can search among them."
+ },
+ "space": {
+  "text": "Cutling klavyesinde boşluk tuşunu basılı tutunca imleci hareket ettirebilirsin, Apple'ın kendi klavyesindeki gibi.",
+  "back": "On the Cutling keyboard, when you hold down the space key you can move the cursor, as on Apple's own keyboard."
+ },
+ "sync": {
+  "text": "“iCloud Eşitleme” artık deneysel değil ve Cutling'i yüklediğin andan itibaren açık.",
+  "back": "'iCloud Sync' is no longer experimental, and it is on from the moment you install Cutling."
+ },
+ "mac_screen": {
+  "text": "Bir uygulama metnini paylaşmıyorsa Cutling, yazı yazdığın pencerenin tek bir ekran görüntüsünü okuyup bulduğu isim ve numaraları boşluklar için önerebilir. Ekran görüntüsü Mac'inde okunur ve saklanmaz. Bunu “Uygulama metin paylaşmıyorsa ekran görüntüsü kullan” ayarıyla açarsın.",
+  "back": "If an app does not share its text, Cutling can read a single screenshot of the window you were typing in and suggest the name and numbers it finds for the blanks. The screenshot is read on your Mac and is not kept. You turn this on with the setting 'Use a Screenshot When an App Shares No Text'."
+ },
+ "mac_sync": {
+  "text": "“iCloud Eşitleme” artık deneysel değil ve Cutling'i yüklediğin andan itibaren açık.",
+  "back": "'iCloud Sync' is no longer experimental, and it is on from the moment you install Cutling."
+ }
+}

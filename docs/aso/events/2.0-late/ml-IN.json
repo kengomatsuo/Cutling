@@ -1,0 +1,30 @@
+{
+ "screen": {
+  "text": "നിങ്ങൾ തുറന്നിരിക്കുന്ന ചാറ്റിൽ നിന്നുതന്നെ ഇനി മറുപടി പൂരിപ്പിക്കാം: സ്ക്രീനിൽ കാണുന്ന മറ്റേയാളുടെ പേരും ഓർഡർ നമ്പറും ഫോൺ നമ്പറും വിലാസവും Cutling വായിക്കും, Cutling കീബോർഡ് അവ കട്ട്‌ലിംഗിലെ ഒഴിവുകളിൽ ചേർക്കും. അതിന്, ആപ്പ് നൽകുന്ന “സ്ക്രീനിൽ നിന്ന് പൂരിപ്പിക്കുക” എന്ന ഷോർട്ട്കട്ട് ചേർത്ത്, ക്രമീകരണത്തിൽ അത് ആക്ഷൻ ബട്ടണിനോ ബാക്ക് ടാപ്പിനോ തിരഞ്ഞെടുത്ത്, ചാറ്റ് തുറന്നിരിക്കുമ്പോൾ അമർത്തുക, അല്ലെങ്കിൽ ഒരു ചിത്രം Cutling-ലേക്ക് പങ്കിട്ട് “പൂരിപ്പിക്കുക” തിരഞ്ഞെടുക്കുക. സ്ക്രീൻഷോട്ട് ആ iPhone-ലോ iPad-ലോ തന്നെയാണ് വായിക്കുന്നത്, അത് സേവ് ചെയ്യുന്നില്ല.",
+  "back": "You can now fill a reply right from the chat you have open: Cutling reads the other person's name, order number, phone number and address seen on the screen, and the Cutling keyboard adds them to the blanks in the cutling. For that, add the shortcut called “Fill from the Screen” that the app offers, choose it in Settings for the Action button or Back Tap, and press while the chat is open, or share a picture to Cutling and choose “Fill”. The screenshot is read on that iPhone or iPad itself; it is not saved."
+ },
+ "keywords": {
+  "text": "കട്ട്‌ലിംഗിന് ഇനി “കീവേഡുകൾ” നൽകാം. അവയിലൊരു വാക്ക് ടൈപ്പ് ചെയ്താൽ ആ കട്ട്‌ലിംഗ് കീബോർഡിൽ ആദ്യം വരും. Apple Intelligence ഉള്ള iPhone-ൽ, നിങ്ങൾ എഴുതുമ്പോൾത്തന്നെ Cutling കീവേഡുകൾ നിർദ്ദേശിക്കും.",
+  "back": "You can now give a cutling “Keywords”. If you type one of those words, that cutling comes first in the keyboard. On an iPhone that has Apple Intelligence, Cutling suggests keywords while you are writing."
+ },
+ "tap": {
+  "text": "ആപ്പിൽ ഒരു കട്ട്‌ലിംഗ് ടാപ്പ് ചെയ്താൽ ഇനി അത് തുറക്കും, Apple-ന്റെ ഷോർട്ട്കട്ട്സ് ആപ്പിൽ ഒരു ഷോർട്ട്കട്ട് തുറക്കുന്നതുപോലെ തന്നെ. പകർത്താൻ കട്ട്‌ലിംഗിന്റെ മൂലയിലുള്ള ബട്ടൺ ഉപയോഗിക്കാം. തിരഞ്ഞെടുക്കാനുള്ള ഐക്കണുകൾ ഷോർട്ട്കട്ട്സിലുള്ളവ തന്നെയാണ്, അവയിൽ തിരയാനും കഴിയും.",
+  "back": "If you tap a cutling in the app, it now opens, just as a shortcut opens in Apple's Shortcuts app. To copy, you can use the button in the cutling's corner. The icons to choose from are the very ones in Shortcuts, and you can search in them too."
+ },
+ "space": {
+  "text": "Cutling കീബോർഡിൽ സ്പേസ് ബാർ അമർത്തിപ്പിടിച്ചാൽ ഇനി കഴ്സർ നീക്കാം, Apple-ന്റെ കീബോർഡിലേതുപോലെ തന്നെ.",
+  "back": "On the Cutling keyboard, if you touch and hold the space bar you can now move the cursor, just as on Apple's keyboard."
+ },
+ "sync": {
+  "text": "“iCloud സമന്വയം” ഇനി ഒരു പരീക്ഷണമല്ല, Cutling ഇൻസ്റ്റാൾ ചെയ്യുന്ന നിമിഷം മുതൽ അത് ഓണായിരിക്കും.",
+  "back": "“iCloud Sync” is no longer an experiment; from the moment Cutling is installed it will be on."
+ },
+ "mac_screen": {
+  "text": "ഒരു ആപ്പ് അതിന്റെ ടെക്സ്റ്റ് നൽകുന്നില്ലെങ്കിൽ, നിങ്ങൾ ടൈപ്പ് ചെയ്തുകൊണ്ടിരുന്ന വിൻഡോയുടെ ഒരു സ്ക്രീൻഷോട്ട് വായിച്ച്, അതിൽ കണ്ട പേരും നമ്പറുകളും ഒഴിവുകളിലേക്ക് നിർദ്ദേശിക്കാൻ Cutling-ന് കഴിയും. സ്ക്രീൻഷോട്ട് Mac-ൽ തന്നെയാണ് വായിക്കുന്നത്, അത് സേവ് ചെയ്യുന്നില്ല. ഇതിന് Cutling ക്രമീകരണത്തിൽ “ആപ്പ് വാചകം നൽകുന്നില്ലെങ്കിൽ സ്ക്രീൻഷോട്ട് ഉപയോഗിക്കുക” ഓണാക്കുക.",
+  "back": "If an app does not give out its text, Cutling can read one screenshot of the window you were typing in and suggest the name and numbers seen in it for the blanks. The screenshot is read on the Mac itself; it is not saved. For this, turn on “Use a Screenshot When an App Shares No Text” in Cutling Settings."
+ },
+ "mac_sync": {
+  "text": "“iCloud സമന്വയം” ഇനി ഒരു പരീക്ഷണമല്ല, Cutling ഇൻസ്റ്റാൾ ചെയ്യുന്ന നിമിഷം മുതൽ അത് ഓണായിരിക്കും.",
+  "back": "“iCloud Sync” is no longer an experiment; from the moment Cutling is installed it will be on."
+ }
+}

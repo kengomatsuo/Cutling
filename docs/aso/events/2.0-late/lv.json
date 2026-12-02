@@ -1,0 +1,30 @@
+{
+ "screen": {
+  "text": "Atbildi tagad vari aizpildīt tieši no tērzēšanas, kurā esi: Cutling ekrānā nolasa sarunas biedra vārdu, pasūtījuma numuru, tālruņa numuru un adresi, un Cutling tastatūra ieliek tos cutlinga tukšumos. Pievieno lietotnes piedāvāto saīsni „Aizpildīt no ekrāna“, lietotnē Iestatījumi izvēlies to darbību pogai (Action Button) vai pieskārienam aizmugurē (Back Tap) un nospied, kamēr tērzēšana ir atvērta, vai arī kopīgo attēlu ar Cutling un izvēlies „Aizpildīt“. Ekrānuzņēmums tiek nolasīts pašā iPhone vai iPad ierīcē un netiek saglabāts.",
+  "back": "You can now fill a reply straight from the chat you are in: Cutling reads on the screen the other person's name, an order number, a phone number and an address, and the Cutling keyboard puts them into the cutling's blanks. Add the shortcut “Fill from the Screen” that the app offers, in the Settings app choose it for the Action button (Action Button) or Back Tap (Back Tap) and press while the chat is open, or else share a picture with Cutling and choose “Fill”. The screenshot is read on the iPhone or iPad device itself and is not saved."
+ },
+ "keywords": {
+  "text": "Cutlingam tagad vari pievienot atslēgvārdus („Atslēgvārdi“): kad ieraksti kādu no tiem, šis cutling tastatūrā parādās pirmais. iPhone tālrunī ar Apple Intelligence Cutling piedāvā atslēgvārdus, kamēr tu raksti.",
+  "back": "You can now add keywords to a cutling (“Keywords”): when you type one of them, this cutling appears first in the keyboard. On an iPhone with Apple Intelligence, Cutling suggests keywords while you write."
+ },
+ "tap": {
+  "text": "Kad lietotnē pieskaries cutlingam, tas tagad atveras, tāpat kā saīsne Apple lietotnē Shortcuts, un poga cutlinga stūrī to nokopē. Ikonas, no kurām izvēlēties, ir tās pašas, ko piedāvā Shortcuts, un tajās var meklēt.",
+  "back": "When you tap a cutling in the app, it now opens, just like a shortcut in Apple's Shortcuts app, and the button in the cutling's corner copies it. The icons to choose from are the same ones Shortcuts offers, and you can search in them."
+ },
+ "space": {
+  "text": "Cutling tastatūrā kursoru tagad vari pārvietot, turot nospiestu atstarpes taustiņu, tāpat kā Apple tastatūrā.",
+  "back": "On the Cutling keyboard you can now move the cursor by holding down the space bar, just as on Apple's keyboard."
+ },
+ "sync": {
+  "text": "„iCloud sinhronizācija“ vairs nav eksperiments un ir ieslēgta jau no brīža, kad instalē Cutling.",
+  "back": "“iCloud Sync” is no longer an experiment and is on right from the moment you install Cutling."
+ },
+ "mac_screen": {
+  "text": "Ja lietotne nekopīgo savu tekstu, Cutling var nolasīt vienu ekrānuzņēmumu ar logu, kurā tu rakstīji, un piedāvāt tajā atrasto vārdu un numurus, ar ko aizpildīt tukšumus. Ekrānuzņēmums tiek nolasīts tavā Mac datorā un netiek saglabāts. To ieslēdz iestatījums „Izmantot ekrānuzņēmumu, ja lietotne nekopīgo tekstu“ Cutling iestatījumos.",
+  "back": "If an app does not share its text, Cutling can read one screenshot of the window you were typing in and offer the name and numbers found in it to fill the blanks with. The screenshot is read on your Mac and is not saved. It is turned on by the setting “Use a Screenshot When an App Shares No Text” in Cutling's settings."
+ },
+ "mac_sync": {
+  "text": "„iCloud sinhronizācija“ vairs nav eksperiments un ir ieslēgta jau no brīža, kad instalē Cutling.",
+  "back": "“iCloud Sync” is no longer an experiment and is on right from the moment you install Cutling."
+ }
+}

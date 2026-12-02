@@ -1,0 +1,30 @@
+{
+  "screen": {
+    "text": "Odpověď teď vyplníš přímo z chatu, ve kterém zrovna jsi: Cutling na obrazovce přečte jméno toho, s kým si píšeš, číslo objednávky, telefonní číslo a adresu a klávesnice Cutling je doplní do prázdných polí cutlingu. Přidej zkratku „Vyplnit z obrazovky“, kterou ti aplikace nabídne, v Nastavení ji přiřaď tlačítku Akce nebo Klepnutí na zadní stranu a spusť ji, když máš otevřený chat. Snímek obrazovky se přečte přímo na iPhonu nebo iPadu a neukládá se, a taky můžeš do aplikace Cutling nasdílet obrázek a zvolit „Vyplnit“.",
+    "back": "You now fill a reply straight from the chat you are in right now: Cutling reads on the screen the name of the one you are writing with, an order number, a phone number and an address, and the Cutling keyboard fills them into the cutling's blank fields. Add the shortcut \"Fill from the Screen\", which the app offers you, in Settings assign it to the Action button or to Back Tap, and run it when you have a chat open. The screenshot is read right on the iPhone or iPad and is not saved, and you can also share a picture to the Cutling app and choose \"Fill\"."
+  },
+  "keywords": {
+    "text": "Cutlingu teď můžeš dát „Klíčová slova“: jakmile některé z nich napíšeš, ukáže se ten cutling na klávesnici jako první. Na iPhonu s Apple Intelligence ti je Cutling při psaní sám navrhuje.",
+    "back": "You can now give a cutling \"Keywords\": as soon as you type one of them, that cutling shows up first on the keyboard. On an iPhone with Apple Intelligence, Cutling suggests them to you by itself while you write."
+  },
+  "tap": {
+    "text": "Když v aplikaci klepneš na cutling, teď se otevře, stejně jako se otevírá zkratka v aplikaci Zkratky od Apple, a tlačítko v jeho rohu ho zkopíruje. Ikony na výběr jsou stejné, jaké nabízejí Zkratky, a dá se mezi nimi hledat.",
+    "back": "When you tap a cutling in the app, it now opens, just as a shortcut opens in Apple's Shortcuts app, and the button in its corner copies it. The icons to choose from are the same ones Shortcuts offers, and you can search among them."
+  },
+  "space": {
+    "text": "Když na klávesnici Cutling podržíš mezerník, posouváš kurzor, stejně jako na klávesnici od Apple.",
+    "back": "When you hold the space bar on the Cutling keyboard, you move the cursor, just as on Apple's keyboard."
+  },
+  "sync": {
+    "text": "„Synchronizace s iCloud“ už není experiment a je zapnutá od chvíle, kdy si Cutling nainstaluješ.",
+    "back": "\"iCloud Sync\" is no longer an experiment and is on from the moment you install Cutling."
+  },
+  "mac_screen": {
+    "text": "Když aplikace svůj text nesdílí, umí Cutling přečíst jeden snímek okna, do kterého zrovna píšeš, a nabídnout ti pro prázdná pole jméno a čísla, která na něm najde. Snímek se přečte na Macu a neukládá se. Zapneš to volbou „Použít snímek, když aplikace nesdílí text“.",
+    "back": "When an app does not share its text, Cutling can read one screenshot of the window you are typing in right now and offer you, for the blank fields, the name and the numbers it finds on it. The screenshot is read on the Mac and is not saved. You turn it on with the option \"Use a Screenshot When an App Shares No Text\"."
+  },
+  "mac_sync": {
+    "text": "„Synchronizace s iCloud“ už není experiment a je zapnutá od chvíle, kdy si Cutling nainstaluješ.",
+    "back": "\"iCloud Sync\" is no longer an experiment and is on from the moment you install Cutling."
+  }
+}

@@ -1,0 +1,30 @@
+{
+ "screen": {
+  "text": "Nå kan du fylle ut et svar rett fra chatten du er i: Legg til snarveien «Fyll ut fra skjermen», som Cutling tilbyr, velg den i Innstillinger for handlingsknappen eller Trykk på baksiden, og trykk når chatten er åpen. Cutling leser navnet på den du skriver med, et ordrenummer, et telefonnummer og en adresse på skjermen, og Cutling-tastaturet setter dem inn i feltene i cutlingen. Skjermbildet leses på selve iPhonen eller iPaden og lagres ikke, og du kan også dele et bilde med Cutling og velge «Fyll ut».",
+  "back": "Now you can fill out a reply straight from the chat you are in: Add the shortcut \"Fill from the Screen\", which Cutling offers, choose it in Settings for the Action button or Back Tap, and press when the chat is open. Cutling reads the name of the person you are writing with, an order number, a phone number and an address on the screen, and the Cutling keyboard puts them into the blanks in the cutling. The screenshot is read on the iPhone or iPad itself and is not saved, and you can also share a picture with Cutling and choose \"Fill\"."
+ },
+ "keywords": {
+  "text": "Gi en cutling «Nøkkelord», så kommer den først på Cutling-tastaturet når du skriver et av ordene. På en iPhone med Apple Intelligence foreslår Cutling nøkkelord mens du skriver.",
+  "back": "Give a cutling \"Keywords\", and it comes first on the Cutling keyboard when you type one of the words. On an iPhone with Apple Intelligence, Cutling suggests keywords while you write."
+ },
+ "tap": {
+  "text": "Et trykk på en cutling i appen åpner den nå, slik en snarvei åpnes i Snarveier-appen fra Apple, og knappen i hjørnet av cutlingen kopierer den. Symbolene du kan velge mellom, er de samme som i Snarveier, og du kan søke i dem.",
+  "back": "A tap on a cutling in the app now opens it, the way a shortcut is opened in the Shortcuts app from Apple, and the button in the corner of the cutling copies it. The symbols you can choose between are the same as in Shortcuts, and you can search in them."
+ },
+ "space": {
+  "text": "Du flytter markøren på Cutling-tastaturet ved å holde inne mellomromstasten, akkurat som på Apples eget tastatur.",
+  "back": "You move the cursor on the Cutling keyboard by holding down the space bar, exactly as on Apple's own keyboard."
+ },
+ "sync": {
+  "text": "iCloud-synkronisering er ikke lenger et eksperiment, og den er på fra du installerer Cutling.",
+  "back": "iCloud Sync is no longer an experiment, and it is on from when you install Cutling."
+ },
+ "mac_screen": {
+  "text": "Når en app ikke deler teksten sin, kan Cutling lese ett skjermbilde av vinduet du skrev i, og foreslå navnet og tallene det finner, til feltene. Skjermbildet leses på Macen og lagres ikke. Du slår det på med innstillingen «Bruk skjermbilde når en app ikke deler tekst».",
+  "back": "When an app does not share its text, Cutling can read one screenshot of the window you were typing in, and suggest the name and the numbers it finds for the blanks. The screenshot is read on the Mac and is not saved. You turn it on with the setting \"Use a screenshot when an app does not share text\"."
+ },
+ "mac_sync": {
+  "text": "iCloud-synkronisering er ikke lenger et eksperiment, og den er på fra du installerer Cutling.",
+  "back": "iCloud Sync is no longer an experiment, and it is on from when you install Cutling."
+ }
+}

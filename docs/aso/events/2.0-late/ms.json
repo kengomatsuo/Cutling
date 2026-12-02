@@ -1,0 +1,30 @@
+{
+ "screen": {
+  "text": "Kini anda boleh mengisi balasan terus daripada sembang yang sedang anda buka: Cutling membaca nama orang yang berbual dengan anda, nombor pesanan, nombor telefon dan alamat pada skrin, lalu papan kekunci Cutling memasukkannya ke tempat kosong dalam cutling. Tambah pintasan “Isi daripada Skrin” yang ditawarkan oleh app ini, pilih pintasan itu dalam Seting untuk butang Tindakan atau Ketik Belakang dan tekan semasa sembang terbuka, atau kongsi gambar kepada Cutling dan pilih “Isi”. Tangkapan skrin dibaca pada iPhone atau iPad itu sendiri dan tidak disimpan.",
+  "back": "Now you can fill a reply straight from the chat you have open: Cutling reads the name of the person chatting with you, an order number, a phone number and an address on the screen, then the Cutling keyboard puts them into the blanks in the cutling. Add the shortcut “Fill from the Screen” offered by this app, choose that shortcut in Settings for the Action button or Back Tap and press while the chat is open, or share a picture to Cutling and choose “Fill”. The screenshot is read on the iPhone or iPad itself and is not kept."
+ },
+ "keywords": {
+  "text": "Beri sesebuah cutling kata kunci di bawah “Kata Kunci”, dan apabila anda menaip salah satu perkataan itu, cutling tersebut muncul di atas sekali dalam papan kekunci. Pada iPhone yang ada Apple Intelligence, Cutling mencadangkan kata kunci semasa anda menulis.",
+  "back": "Give a cutling keywords under “Keywords”, and when you type one of those words, that cutling appears at the very top in the keyboard. On an iPhone that has Apple Intelligence, Cutling suggests keywords while you write."
+ },
+ "tap": {
+  "text": "Mengetik cutling dalam app kini membukanya, sama seperti pintasan dalam app Pintasan Apple, dan butang di penjuru cutling itu menyalinnya. Ikon yang boleh dipilih ialah set yang sama seperti dalam Pintasan, dan anda boleh mencarinya.",
+  "back": "Tapping a cutling in the app now opens it, just like a shortcut in Apple's Shortcuts app, and the button in that cutling's corner copies it. The icons that can be chosen are the same set as in Shortcuts, and you can search them."
+ },
+ "space": {
+  "text": "Pada papan kekunci Cutling, anda kini boleh menggerakkan kursor dengan menyentuh dan menahan bar space, sama seperti pada papan kekunci Apple.",
+  "back": "On the Cutling keyboard, you can now move the cursor by touching and holding the space bar, just as on Apple's keyboard."
+ },
+ "sync": {
+  "text": "“Penyegerakan iCloud” bukan lagi ciri percubaan, dan ia aktif sebaik sahaja anda memasang Cutling.",
+  "back": "“iCloud Sync” is no longer a trial feature, and it is on as soon as you install Cutling."
+ },
+ "mac_screen": {
+  "text": "Apabila sesebuah app tidak berkongsi teksnya, Cutling boleh membaca satu tangkapan skrin tetingkap tempat anda menaip tadi dan menawarkan nama serta nombor yang ditemuinya untuk tempat kosong. Tangkapan skrin itu dibaca pada Mac dan tidak disimpan. Hidupkan ciri ini dengan seting “Guna Tangkapan Skrin Apabila Aplikasi Tidak Berkongsi Teks” dalam Seting Cutling.",
+  "back": "When an app does not share its text, Cutling can read one screenshot of the window where you were just typing and offer the name and numbers it finds for the blanks. That screenshot is read on the Mac and is not kept. Turn this feature on with the setting “Use a Screenshot When an App Shares No Text” in Cutling Settings."
+ },
+ "mac_sync": {
+  "text": "“Penyegerakan iCloud” bukan lagi ciri percubaan, dan ia aktif sebaik sahaja anda memasang Cutling.",
+  "back": "“iCloud Sync” is no longer a trial feature, and it is on as soon as you install Cutling."
+ }
+}

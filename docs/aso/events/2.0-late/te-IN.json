@@ -1,0 +1,30 @@
+{
+ "screen": {
+  "text": "మీరు ఉన్న చాట్ నుంచే ఇప్పుడు జవాబును నింపవచ్చు: అవతలి వ్యక్తి పేరు, ఆర్డర్ నంబర్, ఫోన్ నంబర్, చిరునామాలను Cutling స్క్రీన్‌పై నుంచి చదువుతుంది, Cutling కీబోర్డ్ వాటిని కట్లింగ్‌లోని ఖాళీల్లో పెడుతుంది. యాప్ ఇచ్చే “స్క్రీన్ నుండి నింపండి” షార్ట్‌కట్‌ను జోడించి, సెట్టింగ్స్‌లో దాన్ని Action Button లేదా Back Tap కోసం ఎంచుకుని, చాట్ తెరిచి ఉన్నప్పుడు నొక్కండి, లేదా ఒక చిత్రాన్ని Cutlingకు షేర్ చేసి “నింపు” ఎంచుకోండి. స్క్రీన్‌షాట్‌ను మీ iPhone లేదా iPadలోనే చదువుతుంది, దాన్ని సేవ్ చేయదు.",
+  "back": "You can now fill a reply right from the chat you are in: Cutling reads the other person's name, an order number, a phone number and an address from the screen, and the Cutling keyboard puts them into the blanks in the cutling. Add the 'Fill from the Screen' shortcut the app gives, choose it in Settings for the Action Button or Back Tap, and press while a chat is open, or share a picture to Cutling and choose 'Fill'. It reads the screenshot on your iPhone or iPad itself and does not save it."
+ },
+ "keywords": {
+  "text": "కట్లింగ్‌కు ఇప్పుడు “కీవర్డ్‌లు” ఇవ్వవచ్చు: వాటిలో ఒక పదం టైప్ చేయగానే ఆ కట్లింగ్ కీబోర్డ్‌లో ముందుగా వస్తుంది. Apple Intelligence ఉన్న iPhoneలో, మీరు కట్లింగ్ రాస్తున్నప్పుడే Cutling కీవర్డ్‌లను సూచిస్తుంది.",
+  "back": "You can now give a cutling 'Keywords': as soon as you type one of those words, that cutling comes first in the keyboard. On an iPhone that has Apple Intelligence, Cutling suggests keywords while you are writing the cutling."
+ },
+ "tap": {
+  "text": "యాప్‌లో కట్లింగ్‌ను నొక్కితే ఇప్పుడు అది తెరుచుకుంటుంది, Apple Shortcuts యాప్‌లో షార్ట్‌కట్ తెరుచుకున్నట్టే. కట్లింగ్ మూలలో ఉన్న బటన్ దాన్ని కాపీ చేస్తుంది. ఎంచుకోవడానికి ఉండే ఐకాన్‌లు Shortcutsలో ఉన్నవే, వాటిలో వెతకవచ్చు కూడా.",
+  "back": "If you tap a cutling in the app it now opens, just as a shortcut opens in Apple's Shortcuts app. The button in the cutling's corner copies it. The icons there are to choose from are the same ones that are in Shortcuts, and you can also search in them."
+ },
+ "space": {
+  "text": "Cutling కీబోర్డ్‌లో స్పేస్ బార్‌ను నొక్కి పట్టుకుంటే కర్సర్‌ను జరపవచ్చు, Apple సొంత కీబోర్డ్‌లో లాగే.",
+  "back": "On the Cutling keyboard, if you press and hold the space bar you can move the cursor, just as on Apple's own keyboard."
+ },
+ "sync": {
+  "text": "iCloud సింక్ ఇక ప్రయోగం కాదు, Cutlingను ఇన్‌స్టాల్ చేసిన క్షణం నుంచే అది ఆన్‌లో ఉంటుంది.",
+  "back": "iCloud Sync is no longer an experiment, and it is on from the very moment Cutling is installed."
+ },
+ "mac_screen": {
+  "text": "ఒక యాప్ తన టెక్స్ట్‌ను ఇవ్వనప్పుడు, మీరు టైప్ చేస్తున్న విండో స్క్రీన్‌షాట్ ఒకటి Cutling చదివి, అందులో దొరికిన పేరు, నంబర్‌లను ఖాళీల కోసం సూచించగలదు. ఆ స్క్రీన్‌షాట్‌ను మీ Macలోనే చదువుతుంది, సేవ్ చేయదు. దీన్ని “యాప్ వచనం ఇవ్వకపోతే స్క్రీన్‌షాట్ వాడండి” అనే సెట్టింగ్‌తో ఆన్ చేయవచ్చు.",
+  "back": "When an app does not give its text, Cutling can read one screenshot of the window you are typing in and suggest the name and numbers found in it for the blanks. It reads that screenshot on your Mac itself and does not save it. You can turn this on with the setting called 'Use a Screenshot When an App Shares No Text'."
+ },
+ "mac_sync": {
+  "text": "iCloud సింక్ ఇక ప్రయోగం కాదు, Cutlingను ఇన్‌స్టాల్ చేసిన క్షణం నుంచే అది ఆన్‌లో ఉంటుంది.",
+  "back": "iCloud Sync is no longer an experiment, and it is on from the very moment Cutling is installed."
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "screen": {
+  "text": "Acum poți completa un răspuns direct din conversația în care ești: adaugă scurtătura „Completează din ecran”, pe care ți-o oferă Cutling, alege-o în Configurări pentru butonul Acțiune sau pentru Apăsare spate și folosește-o cu conversația deschisă. Cutling citește de pe ecran numele persoanei cu care vorbești, un număr de comandă, un număr de telefon și o adresă, iar tastatura Cutling le pune în spațiile goale din cutling. Captura de ecran e citită chiar pe iPhone sau pe iPad și nu se păstrează, iar dacă vrei, poți și să partajezi o imagine cu Cutling și să alegi „Completează”.",
+  "back": "Now you can fill in a reply straight from the conversation you are in: add the shortcut \"Fill from the screen\", which Cutling offers you, choose it in Settings for the Action button or for Back Tap and use it with the conversation open. Cutling reads from the screen the name of the person you are talking to, an order number, a phone number and an address, and the Cutling keyboard puts them into the blanks in the cutling. The screenshot is read right on the iPhone or iPad and is not kept, and if you want, you can also share a picture with Cutling and choose \"Fill\"."
+ },
+ "keywords": {
+  "text": "Dă-i unui cutling „Cuvinte cheie” și, când tastezi unul dintre ele, cutling-ul acela apare primul pe tastatura Cutling. Pe un iPhone cu Apple Intelligence, Cutling îți sugerează cuvinte cheie în timp ce scrii.",
+  "back": "Give a cutling \"Keywords\" and, when you type one of them, that cutling appears first on the Cutling keyboard. On an iPhone with Apple Intelligence, Cutling suggests keywords to you while you write."
+ },
+ "tap": {
+  "text": "Când atingi un cutling în aplicație, acum se deschide, așa cum se deschide o scurtătură în aplicația Scurtături de la Apple, iar butonul din colțul cutling-ului îl copiază. Pictogramele din care alegi sunt aceleași ca în Scurtături și poți căuta printre ele.",
+  "back": "When you tap a cutling in the app, it now opens, the way a shortcut opens in the Shortcuts app from Apple, and the button in the cutling's corner copies it. The icons you choose from are the same as in Shortcuts and you can search among them."
+ },
+ "space": {
+  "text": "Pe tastatura Cutling muți cursorul ținând apăsată bara de spațiu, la fel ca pe tastatura de la Apple.",
+  "back": "On the Cutling keyboard you move the cursor by holding the space bar pressed, the same as on the keyboard from Apple."
+ },
+ "sync": {
+  "text": "„Sincronizare iCloud” nu mai e un experiment și e pornită din clipa în care instalezi Cutling.",
+  "back": "\"iCloud Sync\" is no longer an experiment and is on from the moment you install Cutling."
+ },
+ "mac_screen": {
+  "text": "Când o aplicație nu își oferă textul, Cutling poate citi o singură captură a ferestrei în care scriai și îți poate propune, pentru spațiile goale, numele și numerele găsite în ea. Captura e citită pe Mac și nu se păstrează. Pornești asta din configurarea „Folosește o captură când o aplicație nu oferă text”.",
+  "back": "When an app does not offer its text, Cutling can read a single screenshot of the window you were typing in and can propose to you, for the blanks, the name and the numbers found in it. The screenshot is read on the Mac and is not kept. You turn this on from the setting \"Use a screenshot when an app offers no text\"."
+ },
+ "mac_sync": {
+  "text": "„Sincronizare iCloud” nu mai e un experiment și e pornită din clipa în care instalezi Cutling.",
+  "back": "\"iCloud Sync\" is no longer an experiment and is on from the moment you install Cutling."
+ }
+}

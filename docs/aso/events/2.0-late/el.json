@@ -1,0 +1,30 @@
+{
+  "screen": {
+    "text": "Τώρα συμπληρώνεις μια απάντηση κατευθείαν από τη συνομιλία όπου βρίσκεσαι: το Cutling διαβάζει στην οθόνη το όνομα του συνομιλητή σου, έναν αριθμό παραγγελίας, έναν αριθμό τηλεφώνου και μια διεύθυνση, και το πληκτρολόγιο Cutling τα βάζει στα κενά του cutling. Πρόσθεσε τη συντόμευση «Συμπλήρωση από την οθόνη» που σου προτείνει η εφαρμογή, όρισέ τη στις Ρυθμίσεις για το κουμπί Ενέργειας ή για το Πίσω άγγιγμα και πάτησέ τη όσο έχεις ανοιχτή μια συνομιλία. Το στιγμιότυπο οθόνης διαβάζεται πάνω στο ίδιο το iPhone ή το iPad και δεν αποθηκεύεται, και μπορείς επίσης να κοινοποιήσεις μια εικόνα στο Cutling και να διαλέξεις «Συμπλήρωση».",
+    "back": "Now you fill a reply straight from the conversation you are in: Cutling reads on the screen the name of the person you are talking with, an order number, a phone number and an address, and the Cutling keyboard puts them into the cutling's blanks. Add the shortcut \"Fill from the Screen\" that the app suggests to you, set it in Settings for the Action button or for Back Tap, and press it while you have a conversation open. The screenshot is read on the iPhone or iPad itself and is not saved, and you can also share a picture to Cutling and choose \"Fill\"."
+  },
+  "keywords": {
+    "text": "Μπορείς πλέον να δώσεις σε ένα cutling «Λέξεις-κλειδιά»: όταν γράφεις μία από αυτές, εκείνο το cutling βγαίνει πρώτο στο πληκτρολόγιο. Σε iPhone με Apple Intelligence, το Cutling σού προτείνει λέξεις-κλειδιά την ώρα που γράφεις.",
+    "back": "You can now give a cutling \"Keywords\": when you type one of them, that cutling comes out first in the keyboard. On an iPhone with Apple Intelligence, Cutling suggests keywords to you at the time you write."
+  },
+  "tap": {
+    "text": "Όταν πατάς ένα cutling μέσα στην εφαρμογή, τώρα ανοίγει, όπως ανοίγει μια συντόμευση στις Συντομεύσεις της Apple, και το κουμπί στη γωνία του το αντιγράφει. Τα εικονίδια για να διαλέξεις είναι τα ίδια που έχουν οι Συντομεύσεις, και μπορείς να ψάξεις ανάμεσά τους.",
+    "back": "When you tap a cutling inside the app, it now opens, the way a shortcut opens in Apple's Shortcuts, and the button in its corner copies it. The icons to choose from are the same ones Shortcuts has, and you can search among them."
+  },
+  "space": {
+    "text": "Στο πληκτρολόγιο Cutling, αν κρατήσεις πατημένο το πλήκτρο διαστήματος, μετακινείς τον δρομέα, όπως στο πληκτρολόγιο της ίδιας της Apple.",
+    "back": "On the Cutling keyboard, if you keep the space key pressed, you move the cursor, as on Apple's own keyboard."
+  },
+  "sync": {
+    "text": "Ο «Συγχρονισμός iCloud» δεν είναι πια πείραμα και είναι ενεργός από τη στιγμή που εγκαθιστάς το Cutling.",
+    "back": "\"iCloud Sync\" is no longer an experiment and is on from the moment you install Cutling."
+  },
+  "mac_screen": {
+    "text": "Όταν μια εφαρμογή δεν μοιράζεται το κείμενό της, το Cutling μπορεί να διαβάσει ένα μόνο στιγμιότυπο του παραθύρου όπου έγραφες και να σου προτείνει για τα κενά το όνομα και τους αριθμούς που βρίσκει εκεί. Το στιγμιότυπο διαβάζεται στο Mac και δεν αποθηκεύεται. Το ενεργοποιείς με τη ρύθμιση «Χρήση στιγμιότυπου όταν μια εφαρμογή δεν μοιράζεται κείμενο».",
+    "back": "When an app does not share its text, Cutling can read just one screenshot of the window where you were typing and suggest to you, for the blanks, the name and the numbers it finds there. The screenshot is read on the Mac and is not saved. You turn it on with the setting \"Use a Screenshot When an App Shares No Text\"."
+  },
+  "mac_sync": {
+    "text": "Ο «Συγχρονισμός iCloud» δεν είναι πια πείραμα και είναι ενεργός από τη στιγμή που εγκαθιστάς το Cutling.",
+    "back": "\"iCloud Sync\" is no longer an experiment and is on from the moment you install Cutling."
+  }
+}

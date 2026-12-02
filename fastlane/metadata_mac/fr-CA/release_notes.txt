@@ -1,5 +1,9 @@
 Tu écris une réponse une seule fois et elle sert pour tout le monde. Un cutling peut maintenant contenir un champ pour ce qui change, comme un nom ou un numéro de commande. Quand tu choisis ce cutling avec ⌘⇧V, un court formulaire te demande le nom avant de coller, et les noms déjà utilisés sont à un clic.
 
+Quand une app ne partage pas son texte, Cutling peut lire une capture d’écran de la fenêtre où tu écrivais et te proposer le nom et les numéros qu’il y trouve pour les champs. La capture est lue sur ton Mac et n’est pas conservée. Pour t’en servir, active le réglage « Utiliser une capture d’écran si une app ne partage pas de texte ».
+
 Pour les dates, tu n’as rien à faire : la date du jour, celle du lendemain, celle d’une semaine plus tard ou l’heure sont toujours les bonnes le jour où tu utilises le cutling. Un cutling peut aussi offrir un choix (le forfait De base ou Pro, par exemple) ou insérer le dernier texte que tu as copié. Tout ça se trouve sous le bouton « Ajouter une variable », juste en dessous du texte quand tu modifies un cutling. Les accolades que tu as tapées toi-même restent du texte ordinaire, alors les cutlings que tu as déjà se collent comme avant.
 
 Il y a aussi bien plus de place : 5 000 cutlings texte et 500 images, au lieu de 100 et 25. Un cutling peut contenir jusqu’à 10 000 caractères, assez pour un courriel entier.
+
+La synchronisation iCloud n’est plus à l’essai, et elle est activée dès que tu installes Cutling.

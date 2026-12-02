@@ -1,0 +1,30 @@
+{
+ "screen": {
+  "text": "이제 보고 있는 채팅에서 바로 답장의 빈칸을 채울 수 있습니다. Cutling이 제공하는 단축어 ‘화면에서 채우기’를 추가하고 설정에서 동작 버튼이나 뒷면 탭에 지정한 다음 채팅을 연 채로 누르면, Cutling이 화면에 있는 상대방 이름, 주문 번호, 전화번호, 주소를 읽고 Cutling 키보드가 컷링의 빈칸에 넣어 줍니다. 이미지를 Cutling으로 공유한 뒤 ‘채우기’를 골라도 되고, 스크린샷은 iPhone이나 iPad 기기 자체에서 읽으며 저장하지 않습니다.",
+  "back": "Now you can fill a reply's blanks right from the chat you are looking at. Add the shortcut ‘Fill from the Screen’ that Cutling provides, assign it in Settings to the Action button or Back Tap, and then press it with the chat open: Cutling reads the other person's name, order number, phone number and address on the screen, and the Cutling keyboard puts them into the cutling's blanks. You can also share a picture to Cutling and then choose ‘Fill’, and the screenshot is read on the iPhone or iPad device itself and is not saved."
+ },
+ "keywords": {
+  "text": "컷링에 ‘키워드’를 넣어 두면, 그중 하나를 입력할 때 그 컷링이 키보드 맨 앞에 나옵니다. Apple Intelligence를 쓸 수 있는 iPhone에서는 글을 쓰는 동안 Cutling이 키워드를 제안합니다.",
+  "back": "If you put ‘Keywords’ on a cutling, then when you type one of them that cutling comes out at the very front of the keyboard. On an iPhone that can use Apple Intelligence, Cutling suggests keywords while you write."
+ },
+ "tap": {
+  "text": "이제 앱에서 컷링을 탭하면 Apple의 단축어 앱에서 단축어가 열리듯 컷링이 열리고, 복사는 컷링 모서리에 있는 버튼으로 합니다. 고를 수 있는 아이콘도 단축어 앱과 같은 것이며 검색할 수 있습니다.",
+  "back": "Now when you tap a cutling in the app, the cutling opens the way a shortcut opens in Apple's Shortcuts app, and copying is done with the button in the cutling's corner. The icons you can choose are also the same ones as the Shortcuts app's, and they can be searched."
+ },
+ "space": {
+  "text": "Cutling 키보드에서도 Apple 키보드처럼 스페이스 바를 길게 누르면 커서를 옮길 수 있습니다.",
+  "back": "On the Cutling keyboard too, as on Apple's keyboard, you can move the cursor by touching and holding the space bar."
+ },
+ "sync": {
+  "text": "‘iCloud 동기화’는 이제 실험 기능이 아니며, Cutling을 설치한 순간부터 켜져 있습니다.",
+  "back": "‘iCloud Sync’ is no longer an experimental feature, and it is on from the moment you install Cutling."
+ },
+ "mac_screen": {
+  "text": "앱이 텍스트를 공유하지 않을 때는, 입력하고 있던 윈도우의 스크린샷 한 장을 Cutling이 읽어 거기서 찾은 이름과 번호를 빈칸에 넣을 값으로 보여 줄 수 있습니다. 스크린샷은 Mac에서 읽으며 저장하지 않습니다. Cutling 설정에서 ‘앱이 텍스트를 공유하지 않을 때 스크린샷 사용’을 켜면 됩니다.",
+  "back": "When an app does not share its text, Cutling can read one screenshot of the window you were typing in and show the name and numbers it finds there as values to put in the blanks. The screenshot is read on the Mac and is not saved. Just turn on ‘Use a Screenshot When an App Shares No Text’ in Cutling Settings."
+ },
+ "mac_sync": {
+  "text": "‘iCloud 동기화’는 이제 실험 기능이 아니며, Cutling을 설치한 순간부터 켜져 있습니다.",
+  "back": "‘iCloud Sync’ is no longer an experimental feature, and it is on from the moment you install Cutling."
+ }
+}

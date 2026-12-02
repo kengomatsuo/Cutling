@@ -1,0 +1,30 @@
+{
+  "screen": {
+    "text": "Voit nyt täyttää vastauksen suoraan keskustelusta, jossa olet: Cutling lukee näytöltä toisen osapuolen nimen, tilausnumeron, puhelinnumeron ja osoitteen, ja Cutling-näppäimistö lisää ne cutlingin täytettäviin kohtiin. Lisää sitä varten sovelluksen tarjoama pikakomento ”Täytä näytöltä”, valitse se Asetuksissa toimintopainikkeelle tai kohtaan Takaosan napautus ja käytä sitä, kun keskustelu on auki; kuvakaappaus luetaan iPhonessa tai iPadissa itsessään, eikä sitä säilytetä. Voit myös jakaa kuvan Cutlingiin ja valita ”Täytä”.",
+    "back": "You can now fill a reply straight from the conversation you are in: Cutling reads from the screen the other party's name, the order number, the phone number and the address, and the Cutling keyboard adds them to the cutling's blanks. For that, add the shortcut \"Fill from the Screen\" offered by the app, choose it in Settings for the Action button or under Back Tap, and use it when the conversation is open; the screenshot is read on the iPhone or iPad itself, and it is not kept. You can also share a picture to Cutling and choose \"Fill\"."
+  },
+  "keywords": {
+    "text": "Cutlingille voi nyt antaa avainsanoja kohdassa ”Avainsanat”, ja kun kirjoitat jonkin niistä, kyseinen cutling näkyy näppäimistössä ensimmäisenä. Jos iPhonessasi on Apple Intelligence, Cutling ehdottaa avainsanoja sitä mukaa kuin kirjoitat.",
+    "back": "A cutling can now be given keywords under \"Keywords\", and when you type one of them, that cutling shows first in the keyboard. If your iPhone has Apple Intelligence, Cutling suggests keywords as you write."
+  },
+  "tap": {
+    "text": "Kun napautat cutlingia sovelluksessa, se avautuu nyt samaan tapaan kuin pikakomento Applen Pikakomennot-sovelluksessa, ja cutlingin kulmassa oleva painike kopioi sen. Valittavat kuvakkeet ovat samat kuin Pikakomennoissa, ja niitä voi hakea.",
+    "back": "When you tap a cutling in the app, it now opens the same way a shortcut does in Apple's Shortcuts app, and the button in the cutling's corner copies it. The icons to choose from are the same as in Shortcuts, and they can be searched."
+  },
+  "space": {
+    "text": "Kun pidät Cutling-näppäimistön välilyöntinäppäintä painettuna, voit siirtää kohdistinta samalla tavalla kuin Applen omalla näppäimistöllä.",
+    "back": "When you hold down the space bar of the Cutling keyboard, you can move the cursor the same way as on Apple's own keyboard."
+  },
+  "sync": {
+    "text": "iCloud-synkronointi ei ole enää kokeellinen, ja se on päällä heti, kun asennat Cutlingin.",
+    "back": "iCloud Sync is no longer experimental, and it is on as soon as you install Cutling."
+  },
+  "mac_screen": {
+    "text": "Kun sovellus ei jaa tekstiään, Cutling voi lukea yhden kuvakaappauksen ikkunasta, johon olit kirjoittamassa, ja ehdottaa löytämäänsä nimeä ja numeroita täytettäviin kohtiin. Kuvakaappaus luetaan Macillasi, eikä sitä säilytetä. Ota tämä käyttöön asetuksella ”Käytä kuvakaappausta, kun sovellus ei jaa tekstiä”.",
+    "back": "When an app does not share its text, Cutling can read one screenshot of the window you were typing in and suggest the name and numbers it finds for the blanks. The screenshot is read on your Mac, and it is not kept. Turn this on with the setting \"Use a Screenshot When an App Shares No Text\"."
+  },
+  "mac_sync": {
+    "text": "iCloud-synkronointi ei ole enää kokeellinen, ja se on päällä heti, kun asennat Cutlingin.",
+    "back": "iCloud Sync is no longer experimental, and it is on as soon as you install Cutling."
+  }
+}

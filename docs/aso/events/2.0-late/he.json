@@ -1,0 +1,30 @@
+{
+  "screen": {
+    "text": "מעכשיו אפשר למלא תשובה ישר מהצ׳אט שנמצאים בו: Cutling קורא מהמסך את השם של מי שמדברים איתו, מספר הזמנה, מספר טלפון וכתובת, ומקלדת Cutling מכניסה אותם לשדות למילוי שבקאטלינג. בשביל זה מוסיפים את הקיצור ״מילוי מהמסך״ שהאפליקציה מציעה, בוחרים בו ב״הגדרות״ עבור כפתור הפעולה או ״הקשה אחורית״, ומפעילים אותו כשהצ׳אט פתוח; צילום המסך נקרא ב-iPhone או ב-iPad עצמו ולא נשמר. אפשר גם לשתף תמונה עם Cutling ולבחור ״מילוי״.",
+    "back": "From now on a reply can be filled straight from the chat one is in: Cutling reads from the screen the name of the person one is talking to, an order number, a phone number and an address, and the Cutling keyboard puts them into the blanks in the cutling. For this, one adds the shortcut \"Fill from the Screen\" that the app offers, chooses it in \"Settings\" for the Action button or \"Back Tap\", and runs it when the chat is open; the screenshot is read on the iPhone or iPad itself and is not kept. One can also share a picture with Cutling and choose \"Fill\"."
+  },
+  "keywords": {
+    "text": "אפשר לתת לקאטלינג מילות מפתח (תחת ״מילות מפתח״), וכשמקלידים אחת מהן, הקאטלינג הזה מופיע ראשון במקלדת. ב-iPhone עם Apple Intelligence, Cutling מציע מילות מפתח תוך כדי הכתיבה.",
+    "back": "A cutling can be given keywords (under \"Keywords\"), and when one of them is typed, that cutling appears first in the keyboard. On an iPhone with Apple Intelligence, Cutling suggests keywords during the writing."
+  },
+  "tap": {
+    "text": "הקשה על קאטלינג באפליקציה פותחת אותו עכשיו, כמו שקיצור נפתח באפליקציית ״קיצורים״ של Apple, והכפתור שבפינת הקאטלינג מעתיק אותו. הסמלים שאפשר לבחור הם אותם סמלים שיש ב״קיצורים״, ואפשר לחפש ביניהם.",
+    "back": "Tapping a cutling in the app now opens it, the way a shortcut opens in Apple's \"Shortcuts\" app, and the button in the cutling's corner copies it. The icons that can be chosen are the same icons that \"Shortcuts\" has, and one can search among them."
+  },
+  "space": {
+    "text": "במקלדת Cutling, לחיצה ארוכה על מקש הרווח מאפשרת להזיז את הסמן, כמו במקלדת של Apple.",
+    "back": "On the Cutling keyboard, a long press on the space key lets one move the cursor, as on Apple's keyboard."
+  },
+  "sync": {
+    "text": "״סנכרון iCloud״ כבר לא ניסיוני, והוא פועל מהרגע שמתקינים את Cutling.",
+    "back": "\"iCloud Sync\" is no longer experimental, and it is on from the moment Cutling is installed."
+  },
+  "mac_screen": {
+    "text": "כשאפליקציה לא משתפת את הטקסט שלה, Cutling יכול לקרוא צילום מסך אחד של החלון שהקלדתם בו ולהציע את השם והמספרים שמצא בו לשדות למילוי. צילום המסך נקרא ב-Mac עצמו ולא נשמר. מפעילים את זה בהגדרה ״צילום מסך כשאפליקציה לא משתפת טקסט״.",
+    "back": "When an app does not share its text, Cutling can read one screenshot of the window you were typing in and offer the name and the numbers it found in it for the blanks. The screenshot is read on the Mac itself and is not kept. One turns this on with the setting \"Use a Screenshot When an App Shares No Text\"."
+  },
+  "mac_sync": {
+    "text": "״סנכרון iCloud״ כבר לא ניסיוני, והוא פועל מהרגע שמתקינים את Cutling.",
+    "back": "\"iCloud Sync\" is no longer experimental, and it is on from the moment Cutling is installed."
+  }
+}

@@ -1,0 +1,30 @@
+{
+ "screen": {
+  "text": "நீங்கள் இருக்கும் அரட்டையிலிருந்தே இப்போது பதிலை நிரப்பலாம்: உங்களுடன் பேசுபவரின் பெயர், ஆர்டர் எண், தொலைபேசி எண், முகவரி ஆகியவற்றைத் திரையிலிருந்து Cutling படிக்கும், Cutling விசைப்பலகை அவற்றைக் கட்லிங்குவின் வெற்றிடங்களில் நிரப்பும். ஆப் தரும் “திரையிலிருந்து நிரப்பு” ஷார்ட்கட்டைச் சேர்த்து, அமைப்புகளில் அதை Action Button அல்லது Back Tap-க்குத் தேர்ந்தெடுத்து, அரட்டை திறந்திருக்கும்போது அழுத்துங்கள், அல்லது ஒரு படத்தை Cutling-க்குப் பகிர்ந்து “நிரப்பு” என்பதைத் தேர்ந்தெடுங்கள். ஸ்கிரீன்ஷாட் உங்கள் iPhone அல்லது iPad-இலேயே படிக்கப்படும், சேமிக்கப்படாது.",
+  "back": "You can now fill a reply right from the chat you are in: Cutling reads from the screen the name of the person talking with you, an order number, a phone number and an address, and the Cutling keyboard fills them into the cutling's blanks. Add the 'Fill from the Screen' shortcut the app gives, choose it in Settings for the Action Button or Back Tap, and press while a chat is open, or share a picture to Cutling and choose 'Fill'. The screenshot is read on your iPhone or iPad itself and is not saved."
+ },
+ "keywords": {
+  "text": "கட்லிங்குவுக்கு இப்போது “முக்கிய சொற்கள்” கொடுக்கலாம்: அவற்றில் ஒரு சொல்லைத் தட்டச்சு செய்தால் அந்தக் கட்லிங்கு விசைப்பலகையில் முதலில் வரும். Apple Intelligence உள்ள iPhone-இல், நீங்கள் கட்லிங்குவை எழுதும்போதே Cutling முக்கிய சொற்களைப் பரிந்துரைக்கும்.",
+  "back": "You can now give a cutling 'Keywords': if you type one of those words, that cutling comes first in the keyboard. On an iPhone that has Apple Intelligence, Cutling suggests keywords while you are writing the cutling."
+ },
+ "tap": {
+  "text": "ஆப்பில் ஒரு கட்லிங்குவைத் தட்டினால் இப்போது அது திறக்கும், Apple-இன் Shortcuts ஆப்பில் ஒரு ஷார்ட்கட் திறப்பது போலவே. கட்லிங்குவின் மூலையில் உள்ள பொத்தான் அதை நகலெடுக்கும். தேர்ந்தெடுக்கக் கிடைக்கும் ஐகான்கள் Shortcuts-இல் உள்ள அதே ஐகான்கள்தான், அவற்றில் தேடவும் முடியும்.",
+  "back": "If you tap a cutling in the app it now opens, just as a shortcut opens in Apple's Shortcuts app. The button in the cutling's corner copies it. The icons available to choose are the very same icons that are in Shortcuts, and you can also search in them."
+ },
+ "space": {
+  "text": "Cutling விசைப்பலகையில் ஸ்பேஸ் பாரை அழுத்திப் பிடித்தால் கர்சரை நகர்த்தலாம், Apple-இன் சொந்த விசைப்பலகையில் செய்வது போலவே.",
+  "back": "On the Cutling keyboard, if you press and hold the space bar you can move the cursor, just as you do on Apple's own keyboard."
+ },
+ "sync": {
+  "text": "iCloud ஒத்திசைவு இனி ஒரு சோதனை முயற்சி அல்ல, Cutling-ஐ நிறுவியதுமே அது இயக்கத்தில் இருக்கும்.",
+  "back": "iCloud Sync is no longer an experiment, and it is on from the moment Cutling is installed."
+ },
+ "mac_screen": {
+  "text": "ஓர் ஆப் தன் உரையைத் தராதபோது, நீங்கள் தட்டச்சு செய்துகொண்டிருந்த சாளரத்தின் ஒரு ஸ்கிரீன்ஷாட்டை Cutling படித்து, அதில் கிடைக்கும் பெயரையும் எண்களையும் வெற்றிடங்களுக்குப் பரிந்துரைக்கும். அந்த ஸ்கிரீன்ஷாட் உங்கள் Mac-இலேயே படிக்கப்படும், சேமிக்கப்படாது. இதற்கு “ஆப் உரையைத் தராதபோது ஸ்கிரீன்ஷாட்டைப் பயன்படுத்து” என்ற அமைப்பை இயக்குங்கள்.",
+  "back": "When an app does not give its text, Cutling reads one screenshot of the window you were typing in and suggests the name and numbers found in it for the blanks. That screenshot is read on your Mac itself and is not saved. For this, turn on the setting called 'Use a Screenshot When an App Shares No Text'."
+ },
+ "mac_sync": {
+  "text": "iCloud ஒத்திசைவு இனி ஒரு சோதனை முயற்சி அல்ல, Cutling-ஐ நிறுவியதுமே அது இயக்கத்தில் இருக்கும்.",
+  "back": "iCloud Sync is no longer an experiment, and it is on from the moment Cutling is installed."
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "screen": {
+  "text": "Sasa unaweza kujaza jibu moja kwa moja kutoka kwenye gumzo ulilomo: Cutling husoma kwenye skrini jina la unayezungumza naye, nambari ya oda, nambari ya simu na anwani, na kibodi ya Cutling huweka maelezo hayo kwenye nafasi tupu za cutling. Ongeza njia ya mkato “Jaza kutoka Skrini” ambayo programu inakupa, ichague katika Mipangilio kwa Action Button au Back Tap, kisha bonyeza gumzo likiwa wazi, au shiriki picha kwa Cutling kisha uchague “Jaza”. Picha ya skrini husomwa kwenye iPhone au iPad yako yenyewe na haihifadhiwi.",
+  "back": "Now you can fill a reply straight from the chat you are in: Cutling reads on the screen the name of the person you are talking with, an order number, a phone number and an address, and the Cutling keyboard puts those details into the cutling's blanks. Add the shortcut 'Fill from the Screen' that the app gives you, choose it in Settings for the Action Button or Back Tap, then press while the chat is open, or share a picture to Cutling and then choose 'Fill'. The screenshot is read on your iPhone or iPad itself and is not saved."
+ },
+ "keywords": {
+  "text": "Sasa unaweza kuipa cutling “Maneno Muhimu”: ukiandika mojawapo ya maneno hayo, cutling hiyo hutokea ya kwanza kwenye kibodi. Kwenye iPhone yenye Apple Intelligence, Cutling hukupendekezea maneno muhimu unapoandika cutling.",
+  "back": "Now you can give a cutling 'Keywords': when you type one of those words, that cutling appears first in the keyboard. On an iPhone that has Apple Intelligence, Cutling suggests keywords to you as you write the cutling."
+ },
+ "tap": {
+  "text": "Ukigusa cutling ndani ya programu sasa inafunguka, kama njia ya mkato inavyofunguka kwenye programu ya Shortcuts ya Apple, na kitufe kilicho kwenye kona ya cutling huinakili. Ikoni za kuchagua ni zilezile zilizo kwenye Shortcuts, na unaweza kuzitafuta.",
+  "back": "When you tap a cutling inside the app it now opens, the way a shortcut opens in Apple's Shortcuts app, and the button in the cutling's corner copies it. The icons to choose from are the very same ones that are in Shortcuts, and you can search them."
+ },
+ "space": {
+  "text": "Kwenye kibodi ya Cutling, ukigusa na kushikilia kitufe cha nafasi unasogeza kishale, kama kwenye kibodi ya Apple yenyewe.",
+  "back": "On the Cutling keyboard, when you touch and hold the space key you move the cursor, as on Apple's own keyboard."
+ },
+ "sync": {
+  "text": "Usawazishaji wa iCloud si jaribio tena, nao huwa umewashwa tangu unaposakinisha Cutling.",
+  "back": "iCloud Sync is no longer an experiment, and it is switched on from the time you install Cutling."
+ },
+ "mac_screen": {
+  "text": "Programu isiposhiriki maandishi yake, Cutling inaweza kusoma picha moja ya skrini ya dirisha ulilokuwa ukiandika ndani yake, kisha ikupendekezee jina na nambari inazozipata kwa ajili ya nafasi tupu. Picha hiyo husomwa kwenye Mac yako na haihifadhiwi. Unawasha huduma hii kwa mpangilio wa “Tumia Picha ya Skrini Programu Isiposhiriki Maandishi”.",
+  "back": "When an app does not share its text, Cutling can read one screenshot of the window you were typing in, then suggest to you the name and numbers it finds for the blanks. That picture is read on your Mac and is not saved. You turn this feature on with the setting 'Use a Screenshot When an App Shares No Text'."
+ },
+ "mac_sync": {
+  "text": "Usawazishaji wa iCloud si jaribio tena, nao huwa umewashwa tangu unaposakinisha Cutling.",
+  "back": "iCloud Sync is no longer an experiment, and it is switched on from the time you install Cutling."
+ }
+}
