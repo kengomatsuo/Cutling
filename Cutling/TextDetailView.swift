@@ -73,6 +73,8 @@ struct TextDetailView: View {
     @State private var fieldDraftChoices = ""
     @State private var placeholderInsertion: String?
     @State private var showTextPage = false
+    /// The native text box has the keyboard.
+    @State private var boxEditing = false
     @State private var showFillInPicker = false
     @State private var pillEdit: PillEditRequest?
     @State private var pillReplacement: PillReplacement?
@@ -823,6 +825,15 @@ struct TextDetailView: View {
         }
         // Only reveal the tip once the zoom transition (and any scroll) settles.
         .onAppear { revealEditorTip(proxy) }
+        // The walkthrough's bar rides above the keyboard; once the box has the keyboard the page lifts the box above the
+        // bar, which otherwise sat over it and hid what was typed (seen on the iPhone).
+        .onChange(of: boxEditing) { _, editing in
+            guard editing, TutorialCoordinator.shared.isActive else { return }
+            Task { @MainActor in
+                try? await Task.sleep(for: .milliseconds(350))   // the keyboard's rise
+                withAnimation(.smooth) { proxy.scrollTo("tutorialTextSection", anchor: .top) }
+            }
+        }
         .onChange(of: TutorialCoordinator.shared.step) { _, newStep in
             focusForTutorialStep()
             // Same-sheet create transition (name → value) has no new appearance,
@@ -1234,7 +1245,8 @@ struct TextDetailView: View {
                                 onEditPill: { token, range in
                                     if let edit = FillInEdit(token: token) { pillEdit = PillEditRequest(edit: edit, range: range) }
                                 },
-                                replacement: $pillReplacement)
+                                replacement: $pillReplacement,
+                                editing: $boxEditing)
         } else {
             TextEditor(text: text)
                 .focused($focusedField, equals: .value)

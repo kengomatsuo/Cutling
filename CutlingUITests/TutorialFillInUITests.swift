@@ -74,9 +74,12 @@ final class TutorialFillInUITests: SetupMockTestCase {
         // The name step's keyboard is still going down when the step changes: a tap then can land on nothing, as a person's
         // too-early tap would, so the box is tapped again until it holds the keyboard.
         let focused = NSPredicate(format: "hasKeyboardFocus == true")
-        for _ in 0..<3 where !focused.evaluate(with: box) {
-            box.tap()
+        for attempt in 0..<3 where !focused.evaluate(with: box) {
+            // At its point on screen, as a finger does: the element's own tap reached the box on iPad but not on the iPhone,
+            // where a tap by hand at the same place gives it the keyboard.
+            box.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
             _ = XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: focused, object: box)], timeout: 2)
+            if !focused.evaluate(with: box) { shot("box_not_focused_\(attempt)"); dump(app, "box-not-focused-\(attempt)") }
         }
         sleep(1)
         app.typeText("Thanks for your order, ")
