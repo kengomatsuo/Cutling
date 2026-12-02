@@ -171,9 +171,6 @@ struct CardView: View {
             .coordinateSpace(.named("cutlingCard"))
             .contentShape(cardShape)
             .clipShape(cardShape)
-            .overlay(alignment: .center) {
-                copiedOverlay
-            }
             .animation(reduceMotion ? .easeOut(duration: 0.15) : .spring(), value: isCopied)
             .accessibilityIdentifier("cutlingCard")
             .accessibilityElement(children: .combine)
@@ -200,32 +197,6 @@ struct CardView: View {
             textCard
         case .image:
             imageCard
-        }
-    }
-
-    @ViewBuilder
-    private var copiedOverlay: some View {
-        let content = Label("Copied", systemImage: "checkmark")
-            .font(.subheadline.weight(.semibold))
-            .padding(.horizontal, 14)
-            .padding(.vertical, 8)
-
-        if #available(iOS 26.0, macOS 26.0, *) {
-            // Per Apple's docs, .glassEffectTransition only animates when the
-            // glass effect is inside a GlassEffectContainer. Without the
-            // container, the transition falls back to a plain fade.
-            GlassEffectContainer(spacing: 0) {
-                if isCopied {
-                    content
-                        .glassEffect(.regular, in: Capsule())
-                        .glassEffectTransition(.materialize)
-                }
-            }
-        } else if isCopied {
-            content
-                .background(.thinMaterial)
-                .clipShape(Capsule())
-                .transition(.scale(scale: 0.85).combined(with: .opacity))
         }
     }
 
@@ -323,6 +294,22 @@ struct CardView: View {
 
     // MARK: - Shared
 
+    /// The copy glyph; once copied, a check that draws itself on (iOS 26), else swaps in.
+    @ViewBuilder
+    private var copyGlyph: some View {
+        if #available(iOS 26, macOS 26, *) {
+            ZStack {
+                if isCopied {
+                    Image(systemName: "checkmark").transition(.symbolEffect(.drawOn))
+                } else {
+                    Image(systemName: "doc.on.doc.fill").transition(.symbolEffect(.disappear.down))
+                }
+            }
+        } else {
+            Image(systemName: isCopied ? "checkmark" : "doc.on.doc.fill").contentTransition(.symbolEffect(.replace))
+        }
+    }
+
     /// The copy button's colour: the card's own on a light card, white on a picture.
     private var copyInk: Color { item.kind == .image ? .white : item.tintColor }
 
@@ -345,15 +332,14 @@ struct CardView: View {
                     // Copies the card, where Shortcuts' tile has its play button: Shortcuts draws a white glyph on a white
                     // circle at a quarter over the tile's colour; a card is light, so its glyph takes the card's colour on a
                     // circle of that colour at a fifth. Once copied it shows a check, as Shortcuts' does when a run ends.
-                    Image(systemName: isCopied ? "checkmark" : "doc.on.doc.fill")
+                    copyGlyph
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(copyInk)
-                        .contentTransition(.symbolEffect(.replace))
                         .frame(width: buttonSize, height: buttonSize)
                 }
                 .buttonStyle(CopyPressStyle(circle: copyInk.opacity(item.kind == .image ? 0.3 : 0.18)))
                 .disabled(!cardInteractive)
-                .accessibilityLabel(Text("Copy"))
+                .accessibilityLabel(isCopied ? Text("Copied") : Text("Copy"))
                 .accessibilityIdentifier("copyButton")
             }
         }
