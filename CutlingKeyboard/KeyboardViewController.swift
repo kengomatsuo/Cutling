@@ -1236,17 +1236,8 @@ enum KeyStyle {
         let key = keyHeight(for: sizeClass, isLandscape: isLandscape)
         let spacing = keySpacing(for: sizeClass)
         let row = rowSpacing(for: sizeClass, isLandscape: isLandscape)
-        return topPadding(for: sizeClass, isLandscape: isLandscape)
-            + spacing + (key + spacing) + row + gridHeight(for: sizeClass, isLandscape: isLandscape) + row + key
+        return spacing + (key + spacing) + row + gridHeight(for: sizeClass, isLandscape: isLandscape) + row + key
             + bottomPadding(for: sizeClass, isLandscape: isLandscape)
-    }
-
-    /// Above everything, so the keyboard asks iOS for the height iOS gives a custom keyboard on its own: an iPhone in
-    /// portrait shows one 289 pt tall (measured on iOS 26.2 and 27, iPhone 15 and 18 Pro Max) until something makes it
-    /// read Cutling's height again. At 272 the cards sat 17 pt lower at rest than after a fill-in, where iOS took the
-    /// 272 and the first row touched the keyboard's top edge.
-    static func topPadding(for sizeClass: UserInterfaceSizeClass?, isLandscape: Bool) -> CGFloat {
-        sizeClass == .regular || isLandscape ? 0 : 17
     }
 
     static func smallKeyWidth(for sizeClass: UserInterfaceSizeClass?, isLandscape: Bool) -> CGFloat {
@@ -1629,7 +1620,6 @@ struct KeyboardView: View {
         .animation(reduceMotion ? .easeInOut(duration: 0.2) : Self.topRowSpring, value: topRowShown)
         .overlay(alignment: .top) { toasts }
         .accessibilityIdentifier("CutlingKeyboardView")
-        .padding(.top, KeyStyle.topPadding(for: horizontalSizeClass, isLandscape: isLandscape))
         .padding(.bottom, KeyStyle.bottomPadding(for: horizontalSizeClass, isLandscape: isLandscape))
         .tint(Color(hex: 0x00be86))
         .background(Color.clear)
