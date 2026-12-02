@@ -17,6 +17,11 @@ build="${UI_TEST_BUILD:-$("$repo/build-dir.sh")/keyboard-memory}"
 # The newest build's run file; an older one for another architecture set can sit beside it.
 xctestrun="$(ls -t "$build"/DerivedData/Build/Products/*.xctestrun | head -1)"
 out="${DEVICE_QUEUE_OUT:?run as a device-queue job}/$name"; mkdir -p "$out/shots"
+# The queue ends a job whose log stays quiet for a minute, and the setup below (SpringBoard restarts, keyboard settings) can
+# take longer than that, so the setup says it is alive until the run loop takes over.
+setup_start=$SECONDS
+( while sleep 20; do echo "$name: setting up $((SECONDS - setup_start)) s"; done ) & heartbeat=$!
+trap 'kill $heartbeat 2>/dev/null' EXIT
 # The Cutling keyboard only shows with the software keyboard up.
 defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
 # Inside iOS too: once another job has attached a hardware keyboard, iOS minimises the software keyboard
@@ -124,6 +129,7 @@ fi
 # The wall clock of the recording's first frame, so a test's MARK lines map to times in run.mp4.
 [ -n "$rec" ] && for _ in $(seq 50); do grep -q "Recording started" "$out/record.log" 2>/dev/null && break; sleep 0.1; done
 python3 -c 'import time; print(time.time())' > "$out/record-start"
+kill $heartbeat 2>/dev/null
 while kill -0 $pid 2>/dev/null; do sleep 20; echo "$name: $((SECONDS - start)) s"; done
 wait $pid; status=$?
 [ -n "$rec" ] && { kill -INT $rec 2>/dev/null; wait $rec 2>/dev/null; }
