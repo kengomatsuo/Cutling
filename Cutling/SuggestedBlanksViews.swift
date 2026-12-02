@@ -162,20 +162,25 @@ struct SuggestionsHeader: View {
 /// Each pill is filled with the card's own colour, so a pill sliding to its new place covers what it passes.
 struct SuggestionPills: View {
     @Environment(\.keywordsAnimation) private var motion
+    @State private var available: CGFloat = 0
     let words: [String]
     var compact = false
     let keep: (String) -> Void
     let dismiss: (String) -> Void
 
     var body: some View {
-        WrapLayout {
-            ForEach(words, id: \.self) { word in
+        WrapLayout(spacing: Self.spacing) {
+            // Each pill is known by its word and its line: one that stays on its line slides along it, and one whose line
+            // changes fades out there and in on its new line, so no pill crosses another on its way. What leaves fades out
+            // first (`leave`), and only then do the rest move and fade in, so no two pills show in one place at once.
+            ForEach(placed, id: \.self) { place in
+                let word = place.word
                 Button { keep(word) } label: {
                     HStack(spacing: 4) {
                         Image(systemName: "plus.circle").foregroundStyle(.tint)
                         Text(verbatim: word)
                     }
-                    .font(.system(size: compact ? 12 : 15))
+                    .font(.system(size: fontSize))
                     .padding(.horizontal, compact ? 8 : 10).frame(height: compact ? 22 : 28)
                     .background(Capsule().fill(Self.cardFill))
                     .overlay(Capsule().strokeBorder(.tertiary, lineWidth: 1))
@@ -184,10 +189,43 @@ struct SuggestionPills: View {
                 .buttonStyle(.plain)
                 .accessibilityAction(named: Text("Remove \(word)")) { dismiss(word) }
                 .contextMenu { Button(role: .destructive) { dismiss(word) } label: { Text("Remove \(word)") } }
-                .transition(.opacity)
+                .transition(.asymmetric(insertion: .opacity.animation(motion.delay(Self.leave)),
+                                        removal: .opacity.animation(.easeOut(duration: Self.leave))))
             }
         }
-        .animation(motion, value: words)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { available = $0 }
+        .animation(motion.delay(Self.leave), value: words)
+    }
+
+    /// How long a leaving pill takes to fade out, and so how long the rest wait.
+    static let leave: Double = 0.1
+    private struct Place: Hashable { let word: String; let line: Int }
+    private static let spacing: CGFloat = 6
+    private var fontSize: CGFloat { compact ? 12 : 15 }
+
+    /// The line each pill falls on, worked out as `WrapLayout` breaks them, from each pill's width in its fixed font.
+    private var placed: [Place] {
+        var x: CGFloat = 0, line = 0
+        return words.map { word in
+            let width = pillWidth(word)
+            if x > 0, available > 0, x + width > available + 0.5 { x = 0; line += 1 }
+            x += width + Self.spacing
+            return Place(word: word, line: line)
+        }
+    }
+
+    private func pillWidth(_ word: String) -> CGFloat {
+        #if os(iOS)
+        let font = UIFont.systemFont(ofSize: fontSize)
+        let icon = UIImage(systemName: "plus.circle", withConfiguration: UIImage.SymbolConfiguration(font: font))?.size.width ?? fontSize
+        #else
+        let font = NSFont.systemFont(ofSize: fontSize)
+        let icon = NSImage(systemSymbolName: "plus.circle", accessibilityDescription: nil)?
+            .withSymbolConfiguration(.init(pointSize: fontSize, weight: .regular))?.size.width ?? fontSize
+        #endif
+        let text = (word as NSString).size(withAttributes: [.font: font]).width
+        return ceil(text) + ceil(icon) + 4 + (compact ? 16 : 20)
     }
 
     #if os(iOS)
@@ -220,8 +258,8 @@ struct SuggestedWordChips: View {
     let words: [String]
     let pending: Bool
     var compact = false
-    /// In a list (`WordChips.suggestionsInsets`): the header keeps to the top of the list's minimum row while it waits,
-    /// where the list would centre it and the mark would then rise as the pills arrive.
+    /// In a list (`WordChips.suggestionsInsets`): the list's 52 pt minimum row is taller than the waiting header, which
+    /// sits centred in it, and rises to the row's top edge as the card grows for the pills.
     var inList = false
     let keep: (String) -> Void
     let dismiss: (String) -> Void
@@ -239,10 +277,12 @@ struct SuggestedWordChips: View {
             .animation(motion, value: words)
             .fixedSize(horizontal: false, vertical: true)
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { new in
-                if height == nil { height = new } else { withAnimation(motion) { height = new } }
+                // Fewer lines: the card closes once the leaving pills have faded, so none is cut off on its way out.
+                if let old = height { withAnimation(new < old ? motion.delay(SuggestionPills.leave) : motion) { height = new } }
+                else { height = new }
             }
             .modifier(SteppedHeight(height: height))
-            .frame(maxWidth: .infinity, minHeight: inList ? rowMinimum - 15.5 : nil, alignment: .topLeading)
+            .frame(maxWidth: .infinity, minHeight: inList ? rowMinimum - 15.5 : nil, alignment: words.isEmpty ? .leading : .topLeading)
             .alignmentGuide(.listRowSeparatorLeading) { d in d[.leading] }
         }
     }
@@ -415,6 +455,31 @@ private struct SuggestionArrival: View {
 }
 
 #Preview("Keywords and suggestions") { SuggestionArrival() }
+
+/// The Keywords card playing its whole motion once: suggestions arrive at 2 s, three are taken at 4 s (three lines to
+/// two), and they come back at 6 s. The app shows it on launch with `-KEYWORDS_DEMO`, to film every frame on a simulator.
+struct KeywordsDemo: View {
+    private static let all = ["bank", "transfer", "account number", "iban code", "swift", "rekening bca", "salary", "payment details"]
+    @State private var pending = true
+    @State private var words: [String] = []
+    var body: some View {
+        List {
+            Section {
+                WordChips(words: ["iban", "rekening"], add: { _ in }, remove: { _ in }).listRowInsets(WordChips.rowInsets)
+                SuggestedWordChips(words: words, pending: pending, inList: true, keep: { _ in }, dismiss: { _ in })
+                    .listRowInsets(WordChips.suggestionsInsets)
+            } header: { Text("Keywords") } footer: { Text("Type one of these and this cutling comes first.") }
+        }
+        .task {
+            try? await Task.sleep(for: .seconds(2))
+            withAnimation(.snappy(duration: 0.3)) { pending = false; words = Self.all }
+            try? await Task.sleep(for: .seconds(2))
+            withAnimation(.snappy(duration: 0.3)) { words.removeAll { ["account number", "iban code", "rekening bca"].contains($0) } }
+            try? await Task.sleep(for: .seconds(2))
+            withAnimation(.snappy(duration: 0.3)) { words = Self.all }
+        }
+    }
+}
 
 private struct SuggestionShrink: View {
     @State private var words = ["bank", "transfer", "account number", "iban code", "swift", "rekening bca", "salary", "payment details"]

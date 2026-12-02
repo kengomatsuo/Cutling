@@ -195,6 +195,12 @@ struct CutlingApp: App {
                 #if DEBUG
                 // Screenshot runs: the dark-mode frame
                 .preferredColorScheme(UserDefaults.standard.bool(forKey: "SNAPSHOT_DARK") ? .dark : nil)
+                #if os(iOS)
+                // `-KEYWORDS_DEMO`: the editor's Keywords card playing its motion once, filmed frame by frame on a simulator.
+                .overlay {
+                    if ProcessInfo.processInfo.arguments.contains("-KEYWORDS_DEMO") { KeywordsDemo() }
+                }
+                #endif
                 #endif
                 #if os(iOS)
                 // Compiles the unlock room's shader in the background a while after launch, so the unlock sheet's slide-in
