@@ -101,7 +101,6 @@
 "Version" = "Верзија";
 "Keyboard Added" = "Тастатура додата";
 "Full Access" = "Пуни приступ";
-"Experimental Feature: iCloud" = "Експериментална функција: iCloud";
 "Contact Support" = "Контактирај подршку";
 "Privacy Policy" = "Политика приватности";
 "Auto-detect Input Types" = "Аутоматски препознај типове уноса";
@@ -209,7 +208,6 @@
 "Tap **Keyboards** and enable **Cutling**." = "Додирни **Тастатуре** и укључи **Катлинг**.";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Укључи **Дозволи пуни приступ** како би тастатура могла да копира слике у твоју привремену меморију.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Додирни текстуално поље испод, а затим тастером глобуса 🌐 пребаци на **Катлинг**. Овим потврђујеш да је све исправно подешено.";
-"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "iCloud синхронизација је **експериментална функција**. У неким ситуацијама можда неће радити исправно, што може довести до губитка података. Ово увек можеш променити касније у Подешавањима.";
 
 /* MARK: - Recently Deleted */
 "Recently Deleted" = "Недавно обрисано";

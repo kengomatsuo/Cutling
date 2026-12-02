@@ -100,7 +100,6 @@
 "Version" = "Versija";
 "Keyboard Added" = "Tastatūra pievienota";
 "Full Access" = "Pilna piekļuve";
-"Experimental Feature: iCloud" = "Eksperimentāla funkcija: iCloud";
 "Contact Support" = "Sazināties ar atbalstu";
 "Privacy Policy" = "Privātuma politika";
 "Auto-detect Input Types" = "Automātiski noteikt ievades veidus";
@@ -208,7 +207,6 @@
 "Tap **Keyboards** and enable **Cutling**." = "Pieskaries **Tastatūras** un ieslēdz **Cutling**.";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Ieslēdz **Atļaut pilnu piekļuvi**, lai tastatūra varētu kopēt attēlus tavā starpliktuvē.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Pieskaries tālāk redzamajam teksta laukam un tad izmanto 🌐 globusa taustiņu, lai pārslēgtos uz **Cutling**. Tas pārbauda, vai viss ir pareizi iestatīts.";
-"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "iCloud sinhronizācija ir **eksperimentāla funkcija**. Tā var nedarboties pareizi visās situācijās, kas var izraisīt datu zudumu. To vienmēr vari mainīt vēlāk iestatījumos.";
 
 /* MARK: - Recently Deleted */
 "Recently Deleted" = "Nesen dzēsti";

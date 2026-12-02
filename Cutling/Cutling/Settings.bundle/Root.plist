@@ -5,40 +5,40 @@
 	<key>PreferenceSpecifiers</key>
 	<array>
 		<dict>
-			<key>Type</key>
-			<string>PSGroupSpecifier</string>
-			<key>Title</key>
-			<string>iCloud</string>
 			<key>FooterText</key>
 			<string>Sync your cutlings across all your devices using iCloud.</string>
-		</dict>
-		<dict>
-			<key>Type</key>
-			<string>PSToggleSwitchSpecifier</string>
 			<key>Title</key>
-			<string>iCloud Sync</string>
-			<key>Key</key>
-			<string>iCloudSyncEnabled</string>
-			<key>DefaultValue</key>
-			<false/>
-		</dict>
-		<dict>
+			<string>iCloud</string>
 			<key>Type</key>
 			<string>PSGroupSpecifier</string>
-			<key>Title</key>
-			<string>Input Types</string>
-			<key>FooterText</key>
-			<string>Automatically detect and suggest input type categories (email, URL, phone, etc.) when editing a new cutling's text.</string>
 		</dict>
 		<dict>
-			<key>Type</key>
-			<string>PSToggleSwitchSpecifier</string>
-			<key>Title</key>
-			<string>Auto-detect Input Types</string>
-			<key>Key</key>
-			<string>autoDetectInputTypes</string>
 			<key>DefaultValue</key>
 			<true/>
+			<key>Key</key>
+			<string>iCloudSyncEnabled</string>
+			<key>Title</key>
+			<string>iCloud Sync</string>
+			<key>Type</key>
+			<string>PSToggleSwitchSpecifier</string>
+		</dict>
+		<dict>
+			<key>FooterText</key>
+			<string>Automatically detect and suggest input type categories (email, URL, phone, etc.) when editing a new cutling's text.</string>
+			<key>Title</key>
+			<string>Input Types</string>
+			<key>Type</key>
+			<string>PSGroupSpecifier</string>
+		</dict>
+		<dict>
+			<key>DefaultValue</key>
+			<true/>
+			<key>Key</key>
+			<string>autoDetectInputTypes</string>
+			<key>Title</key>
+			<string>Auto-detect Input Types</string>
+			<key>Type</key>
+			<string>PSToggleSwitchSpecifier</string>
 		</dict>
 	</array>
 	<key>StringsTable</key>

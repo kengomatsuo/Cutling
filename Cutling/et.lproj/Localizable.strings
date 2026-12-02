@@ -100,7 +100,6 @@
 "Version" = "Versioon";
 "Keyboard Added" = "Klaviatuur lisatud";
 "Full Access" = "Täielik juurdepääs";
-"Experimental Feature: iCloud" = "Eksperimentaalne funktsioon: iCloud";
 "Contact Support" = "Pöördu kasutajatoe poole";
 "Privacy Policy" = "Privaatsuspoliitika";
 "Auto-detect Input Types" = "Tuvasta sisestustüübid automaatselt";
@@ -208,7 +207,6 @@
 "Tap **Keyboards** and enable **Cutling**." = "Puuduta **Klaviatuurid** ja lülita **Cutling** sisse.";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Lülita sisse **Luba täielik juurdepääs**, et klaviatuur saaks pilte sinu lõikelauale kopeerida.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Puuduta allolevat tekstivälja ja kasuta seejärel maakera klahvi 🌐, et lülituda **Cutlingusse**. See kinnitab, et kõik on õigesti seadistatud.";
-"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "iCloud-i sünkroonimine on **eksperimentaalne funktsioon**. See ei pruugi kõigis olukordades õigesti töötada, mis võib kaasa tuua andmete kaotuse. Saad seda alati hiljem sätetes muuta.";
 
 /* MARK: - Recently Deleted */
 "Recently Deleted" = "Hiljuti kustutatud";

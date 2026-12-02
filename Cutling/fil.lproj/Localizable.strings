@@ -100,7 +100,6 @@
 "Version" = "Bersyon";
 "Keyboard Added" = "Naidagdag ang keyboard";
 "Full Access" = "Buong access";
-"Experimental Feature: iCloud" = "Eksperimental na feature: iCloud";
 "Contact Support" = "Makipag-ugnayan sa support";
 "Privacy Policy" = "Patakaran sa privacy";
 "Auto-detect Input Types" = "Awtomatikong tukuyin ang mga uri ng input";
@@ -216,7 +215,6 @@
 "Tap **Keyboards** and enable **Cutling**." = "I-tap ang **Keyboards** at i-on ang **Cutling**.";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "I-on ang **Allow Full Access** para makapag-copy ng mga larawan ang keyboard sa iyong clipboard.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "I-tap ang text field sa ibaba, pagkatapos ay gamitin ang 🌐 globe key para lumipat sa **Cutling**. Ito ay nagpapatunay na tama ang lahat ng setup.";
-"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "Ang iCloud Sync ay **eksperimental na feature**. Maaaring hindi ito gumana nang tama sa lahat ng sitwasyon, na maaaring magdulot ng pagkawala ng data. Maaari mo itong baguhin mamaya sa Settings.";
 
 /* MARK: - Recently Deleted */
 "Recently Deleted" = "Kamakailang tinanggal";

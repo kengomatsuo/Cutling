@@ -100,7 +100,6 @@
 "Version" = "பதிப்பு";
 "Keyboard Added" = "விசைப்பலகை சேர்க்கப்பட்டது";
 "Full Access" = "முழு அணுகல்";
-"Experimental Feature: iCloud" = "சோதனை அம்சம்: iCloud";
 "Contact Support" = "ஆதரவைத் தொடர்புகொள்";
 "Privacy Policy" = "தனியுரிமை கொள்கை";
 "Auto-detect Input Types" = "உள்ளீட்டு வகைகளை தானாக கண்டறி";
@@ -208,7 +207,6 @@
 "Tap **Keyboards** and enable **Cutling**." = "**கீபோர்டுகள்** ஐத் தட்டு மற்றும் **Cutling** ஐ இயக்கு.";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "விசைப்பலகை உனது கிளிப்போர்டுக்குப் படங்களை நகலெடுக்க **முழு அணுகலை அனுமதி** ஐ இயக்கு.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "கீழே உள்ள உரை புலத்தைத் தட்டி, பின்னர் **Cutling** க்கு மாற 🌐 குளோப் விசையைப் பயன்படுத்து. இது அனைத்தும் சரியாக அமைக்கப்பட்டிருப்பதை உறுதிசெய்கிறது.";
-"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "iCloud ஒத்திசைவு என்பது ஒரு **சோதனை அம்சம்**. இது எல்லா சூழ்நிலைகளிலும் சரியாக வேலை செய்யாமல் போகலாம், இது தரவு இழப்புக்கு வழிவகுக்கலாம். அமைப்புகளில் இதை எப்போது வேண்டுமானாலும் மாற்றலாம்.";
 
 /* MARK: - Recently Deleted */
 "Recently Deleted" = "சமீபத்தில் நீக்கப்பட்டவை";

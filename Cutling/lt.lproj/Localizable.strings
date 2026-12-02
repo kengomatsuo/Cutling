@@ -100,7 +100,6 @@
 "Version" = "Versija";
 "Keyboard Added" = "Klaviatūra pridėta";
 "Full Access" = "Visa prieiga";
-"Experimental Feature: iCloud" = "Eksperimentinė funkcija: iCloud";
 "Contact Support" = "Susisiekti su palaikymu";
 "Privacy Policy" = "Privatumo politika";
 "Auto-detect Input Types" = "Automatiškai aptikti įvesties tipus";
@@ -208,7 +207,6 @@
 "Tap **Keyboards** and enable **Cutling**." = "Bakstelėk **Klaviatūros** ir įjunk **Cutling**.";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Įjunk **Leisti visateisę prieigą**, kad klaviatūra galėtų kopijuoti vaizdus į tavo iškarpinę.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Bakstelėk žemiau esantį teksto lauką, tada naudok 🌐 gaublio klavišą, kad perjungtum į **Cutling**. Taip patikrinsi, ar viskas teisingai sukonfigūruota.";
-"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "iCloud sinchronizavimas yra **eksperimentinė funkcija**. Jis gali tinkamai neveikti visose situacijose, dėl ko gali būti prarasti duomenys. Tai bet kada vėliau gali pakeisti Nustatymuose.";
 
 /* MARK: - Recently Deleted */
 "Recently Deleted" = "Neseniai pašalinti";

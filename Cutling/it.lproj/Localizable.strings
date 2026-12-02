@@ -100,7 +100,6 @@
 "Version" = "Versione";
 "Keyboard Added" = "Tastiera aggiunta";
 "Full Access" = "Accesso completo";
-"Experimental Feature: iCloud" = "Funzione sperimentale: iCloud";
 "Contact Support" = "Contatta l’assistenza";
 "Privacy Policy" = "Informativa sulla privacy";
 "Auto-detect Input Types" = "Rileva automaticamente i tipi di input";
@@ -208,7 +207,6 @@
 "Tap **Keyboards** and enable **Cutling**." = "Tocca **Tastiere** e attiva **Cutling**.";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Attiva **Consenti accesso completo** in modo che la tastiera possa copiare immagini negli appunti.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Tocca il campo di testo qui sotto, poi usa il tasto 🌐 globo per passare a **Cutling**. Questo verifica che tutto sia configurato correttamente.";
-"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "La sincronizzazione iCloud è una **funzione sperimentale**. Potrebbe non funzionare correttamente in tutte le situazioni, il che può portare a perdita di dati. Puoi sempre modificare questa impostazione in seguito.";
 
 /* MARK: - Recently Deleted */
 "Recently Deleted" = "Eliminati di recente";

@@ -100,7 +100,6 @@
 "Version" = "Toleo";
 "Keyboard Added" = "Kibodi imeongezwa";
 "Full Access" = "Ufikiaji kamili";
-"Experimental Feature: iCloud" = "Kipengele cha majaribio: iCloud";
 "Contact Support" = "Wasiliana na usaidizi";
 "Privacy Policy" = "Sera ya faragha";
 "Auto-detect Input Types" = "Tambua aina za uingizaji kiotomatiki";
@@ -214,7 +213,6 @@
 "Tap **Keyboards** and enable **Cutling**." = "Gusa **Kibodi** na uwashe **Cutling**.";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Washa **Ruhusu Ufikiaji Kamili** ili kibodi iweze kunakili picha kwenye ubao wako wa kunakili.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Gusa sehemu ya maandishi hapa chini, kisha tumia kitufe cha 🌐 globu kubadili hadi **Cutling**. Hii inathibitisha kuwa kila kitu kimewekwa sawasawa.";
-"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "Usawazishaji wa iCloud ni **kipengele cha majaribio**. Huenda usifanye kazi vyema katika hali zote, jambo ambalo linaweza kusababisha upotevu wa data. Unaweza kubadili hili wakati wowote baadaye katika Mipangilio.";
 
 /* MARK: - Recently Deleted */
 "Recently Deleted" = "Iliyofutwa hivi karibuni";

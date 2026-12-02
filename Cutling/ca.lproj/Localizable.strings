@@ -100,7 +100,6 @@
 "Version" = "Versió";
 "Keyboard Added" = "Teclat afegit";
 "Full Access" = "Accés complet";
-"Experimental Feature: iCloud" = "Funció experimental: iCloud";
 "Contact Support" = "Contacta amb el suport";
 "Privacy Policy" = "Política de privacitat";
 "Auto-detect Input Types" = "Detecta tipus d’entrada automàticament";
@@ -208,7 +207,6 @@
 "Tap **Keyboards** and enable **Cutling**." = "Toca **Teclats** i activa **Cutling**.";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Activa **Permet l’accés complet** perquè el teclat pugui copiar imatges al teu porta-retalls.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Toca el camp de text de sota i fes servir la tecla 🌐 globus per canviar a **Cutling**. Això comprova que tot està configurat correctament.";
-"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "La sincronització amb iCloud és una **funció experimental**. Pot ser que no funcioni correctament en totes les situacions, cosa que podria provocar pèrdua de dades. Sempre pots canviar-ho més tard a Configuració.";
 
 /* MARK: - Recently Deleted */
 "Recently Deleted" = "Eliminats recentment";

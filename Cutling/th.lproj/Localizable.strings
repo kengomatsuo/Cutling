@@ -100,7 +100,6 @@
 "Version" = "เวอร์ชั่น";
 "Keyboard Added" = "เพิ่มคีย์บอร์ดแล้ว";
 "Full Access" = "การเข้าถึงเต็มรูปแบบ";
-"Experimental Feature: iCloud" = "ฟีเจอร์ทดลอง: iCloud";
 "Contact Support" = "ติดต่อฝ่ายสนับสนุน";
 "Privacy Policy" = "นโยบายความเป็นส่วนตัว";
 "Auto-detect Input Types" = "ตรวจจับประเภทอินพุตอัตโนมัติ";
@@ -208,7 +207,6 @@
 "Tap **Keyboards** and enable **Cutling**." = "แตะ **แป้นพิมพ์** แล้วเปิด **Cutling**";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "เปิด **อนุญาตการเข้าถึงเต็มรูปแบบ** เพื่อให้คีย์บอร์ดคัดลอกภาพไปยังคลิปบอร์ดได้";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "แตะช่องข้อความด้านล่าง แล้วใช้ปุ่ม 🌐 ลูกโลกเพื่อสลับไปยัง **Cutling** เพื่อยืนยันว่าทุกอย่างตั้งค่าถูกต้อง";
-"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "การซิงก์ iCloud เป็น **ฟีเจอร์ทดลอง** อาจไม่ทำงานถูกต้องในทุกสถานการณ์ ซึ่งอาจทำให้ข้อมูลสูญหายได้ คุณสามารถเปลี่ยนตัวเลือกนี้ได้ในการตั้งค่าทุกเมื่อ";
 
 /* MARK: - Recently Deleted */
 "Recently Deleted" = "ลบล่าสุด";

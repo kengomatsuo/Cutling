@@ -100,7 +100,6 @@
 "Version" = "Verze";
 "Keyboard Added" = "Klávesnice přidána";
 "Full Access" = "Plný přístup";
-"Experimental Feature: iCloud" = "Experimentální funkce: iCloud";
 "Contact Support" = "Kontaktovat podporu";
 "Privacy Policy" = "Zásady ochrany soukromí";
 "Auto-detect Input Types" = "Automaticky rozpoznávat typy vstupu";
@@ -208,7 +207,6 @@
 "Tap **Keyboards** and enable **Cutling**." = "Klepni na **Klávesnice** a zapni **Cutling**.";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Zapni **Povolit plný přístup**, aby klávesnice mohla kopírovat obrázky do tvé schránky.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Klepni na textové pole níže a poté pomocí klávesy 🌐 přepni na **Cutling**. Tím ověříš, že je vše správně nastaveno.";
-"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "Synchronizace s iCloud je **experimentální funkce**. V některých situacích nemusí fungovat správně, což může vést ke ztrátě dat. Toto můžeš kdykoli později změnit v Nastavení.";
 
 /* MARK: - Recently Deleted */
 "Recently Deleted" = "Nedávno smazané";

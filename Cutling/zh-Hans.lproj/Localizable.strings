@@ -100,7 +100,6 @@
 "Version" = "版本";
 "Keyboard Added" = "已添加键盘";
 "Full Access" = "完全访问权限";
-"Experimental Feature: iCloud" = "实验性功能：iCloud";
 "Contact Support" = "联系支持";
 "Privacy Policy" = "隐私政策";
 "Auto-detect Input Types" = "自动识别输入类型";
@@ -208,7 +207,6 @@
 "Tap **Keyboards** and enable **Cutling**." = "轻点 **键盘** 并启用 **Cutling**。";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "打开 **允许完全访问**，让键盘可以将图片复制到你的剪贴板。";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "轻点下方文本框，然后使用 🌐 地球键切换到 **Cutling**。这可以验证一切是否设置正确。";
-"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "iCloud 同步是一项 **实验性功能**。它在某些情况下可能无法正常工作，从而可能导致数据丢失。你可以随时在设置中更改此项。";
 
 /* MARK: - Recently Deleted */
 "Recently Deleted" = "最近删除";

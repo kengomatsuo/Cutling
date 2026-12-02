@@ -100,7 +100,6 @@
 "Version" = "Έκδοση";
 "Keyboard Added" = "Το πληκτρολόγιο προστέθηκε";
 "Full Access" = "Πλήρης πρόσβαση";
-"Experimental Feature: iCloud" = "Πειραματική λειτουργία: iCloud";
 "Contact Support" = "Επικοινωνία με υποστήριξη";
 "Privacy Policy" = "Πολιτική απορρήτου";
 "Auto-detect Input Types" = "Αυτόματος εντοπισμός τύπων εισαγωγής";
@@ -208,7 +207,6 @@
 "Tap **Keyboards** and enable **Cutling**." = "Πάτησε **Πληκτρολόγια** και ενεργοποίησε το **Cutling**.";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Ενεργοποίησε **Να επιτρέπεται η πλήρης πρόσβαση** ώστε το πληκτρολόγιο να μπορεί να αντιγράφει εικόνες στο πρόχειρό σου.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Πάτησε το παρακάτω πεδίο κειμένου και μετά χρησιμοποίησε το πλήκτρο 🌐 για να μεταβείς στο **Cutling**. Αυτό επιβεβαιώνει ότι όλα είναι σωστά ρυθμισμένα.";
-"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "Ο συγχρονισμός iCloud είναι μια **πειραματική λειτουργία**. Μπορεί να μη λειτουργεί σωστά σε όλες τις περιπτώσεις, κάτι που μπορεί να οδηγήσει σε απώλεια δεδομένων. Μπορείς πάντα να το αλλάξεις αργότερα στις Ρυθμίσεις.";
 
 /* MARK: - Recently Deleted */
 "Recently Deleted" = "Διαγραμμένα πρόσφατα";

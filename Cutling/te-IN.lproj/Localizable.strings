@@ -100,7 +100,6 @@
 "Version" = "వెర్షన్";
 "Keyboard Added" = "కీబోర్డ్ జోడించబడింది";
 "Full Access" = "పూర్తి యాక్సెస్";
-"Experimental Feature: iCloud" = "ప్రయోగాత్మక లక్షణం: iCloud";
 "Contact Support" = "మద్దతును సంప్రదించండి";
 "Privacy Policy" = "గోప్యతా విధానం";
 "Auto-detect Input Types" = "ఇన్‌పుట్ రకాలను ఆటోమేటిక్‌గా గుర్తించు";
@@ -208,7 +207,6 @@
 "Tap **Keyboards** and enable **Cutling**." = "**కీబోర్డ్‌లు** నొక్కి **Cutling** ని ప్రారంభించండి.";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "కీబోర్డ్ చిత్రాలను మీ క్లిప్‌బోర్డ్‌కు కాపీ చేయగలిగేలా **పూర్తి యాక్సెస్‌ను అనుమతించు** ను ఆన్ చేయండి.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "క్రింద ఉన్న వచన ఫీల్డ్‌ను నొక్కి, తర్వాత **Cutling** కి మారడానికి 🌐 గ్లోబ్ కీని ఉపయోగించండి. ఇది అన్నీ సరిగా సెట్ చేయబడ్డాయని ధృవీకరిస్తుంది.";
-"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "iCloud సింక్ ఒక **ప్రయోగాత్మక లక్షణం**. ఇది అన్ని పరిస్థితులలో సరిగా పనిచేయకపోవచ్చు, ఇది డేటా నష్టానికి దారి తీయవచ్చు. మీరు దీన్ని తర్వాత ఎప్పుడైనా సెట్టింగ్స్‌లో మార్చవచ్చు.";
 
 /* MARK: - Recently Deleted */
 "Recently Deleted" = "ఇటీవల తొలగించబడ్డవి";

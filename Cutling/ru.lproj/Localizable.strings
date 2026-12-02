@@ -101,7 +101,6 @@
 "Version" = "Версия";
 "Keyboard Added" = "Клавиатура добавлена";
 "Full Access" = "Полный доступ";
-"Experimental Feature: iCloud" = "Экспериментальная функция: iCloud";
 "Contact Support" = "Связаться с поддержкой";
 "Privacy Policy" = "Политика конфиденциальности";
 "Auto-detect Input Types" = "Автоопределение типов ввода";
@@ -209,7 +208,6 @@
 "Tap **Keyboards** and enable **Cutling**." = "Нажми **Клавиатуры** и включи **Катлинг**.";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Включи **Разрешить полный доступ**, чтобы клавиатура могла копировать изображения в твой буфер обмена.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Нажми на текстовое поле ниже, затем нажми клавишу-глобус 🌐, чтобы переключиться на **Катлинг**. Это подтверждает, что всё настроено правильно.";
-"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "Синхронизация с iCloud — **экспериментальная функция**. Она может работать некорректно в некоторых ситуациях, что может привести к потере данных. Это всегда можно изменить позже в Настройках.";
 
 /* MARK: - Recently Deleted */
 "Recently Deleted" = "Недавно удалённые";

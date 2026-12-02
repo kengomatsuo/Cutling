@@ -100,7 +100,6 @@
 "Version" = "Versjon";
 "Keyboard Added" = "Tastatur lagt til";
 "Full Access" = "Full tilgang";
-"Experimental Feature: iCloud" = "Eksperimentell funksjon: iCloud";
 "Contact Support" = "Kontakt brukerstøtte";
 "Privacy Policy" = "Personvernregler";
 "Auto-detect Input Types" = "Oppdag inntastingstyper automatisk";
@@ -213,7 +212,6 @@
 "Tap **Keyboards** and enable **Cutling**." = "Trykk på **Tastaturer**, og aktiver **Cutling**.";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Slå på **Tillat full tilgang** slik at tastaturet kan kopiere bilder til utklippstavlen.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Trykk på tekstfeltet nedenfor, og bruk så jordklodetasten 🌐 til å bytte til **Cutling**. Dette bekrefter at alt er riktig satt opp.";
-"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "iCloud-synkronisering er en **eksperimentell funksjon**. Den fungerer kanskje ikke riktig i alle situasjoner, noe som kan føre til datatap. Du kan alltid endre dette senere i Innstillinger.";
 
 /* MARK: - Recently Deleted */
 "Recently Deleted" = "Nylig slettet";

@@ -100,7 +100,6 @@
 "Version" = "Versi";
 "Keyboard Added" = "Papan kekunci ditambah";
 "Full Access" = "Akses penuh";
-"Experimental Feature: iCloud" = "Ciri eksperimen: iCloud";
 "Contact Support" = "Hubungi sokongan";
 "Privacy Policy" = "Dasar privasi";
 "Auto-detect Input Types" = "Kesan jenis input secara automatik";
@@ -213,7 +212,6 @@
 "Tap **Keyboards** and enable **Cutling**." = "Ketik **Papan Kekunci** dan dayakan **Cutling**.";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Hidupkan **Benarkan Akses Penuh** supaya papan kekunci boleh menyalin imej ke papan keratan anda.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Ketik medan teks di bawah, kemudian gunakan kekunci 🌐 globe untuk beralih ke **Cutling**. Ini mengesahkan bahawa semuanya disediakan dengan betul.";
-"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "Penyegerakan iCloud ialah **ciri eksperimen**. Ia mungkin tidak berfungsi dengan betul dalam semua situasi, yang boleh menyebabkan kehilangan data. Anda boleh menukar seting ini kemudian dalam Seting.";
 
 /* MARK: - Recently Deleted */
 "Recently Deleted" = "Baru dipadam";

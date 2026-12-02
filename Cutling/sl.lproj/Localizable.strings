@@ -100,7 +100,6 @@
 "Version" = "Različica";
 "Keyboard Added" = "Tipkovnica dodana";
 "Full Access" = "Polni dostop";
-"Experimental Feature: iCloud" = "Eksperimentalna funkcija: iCloud";
 "Contact Support" = "Stik s podporo";
 "Privacy Policy" = "Pravilnik o zasebnosti";
 "Auto-detect Input Types" = "Samodejno zaznaj tipe vnosa";
@@ -208,7 +207,6 @@
 "Tap **Keyboards** and enable **Cutling**." = "Tapni **Tipkovnice** in vklopi **Cutling**.";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Vklopi **Dovoli polni dostop**, da bo tipkovnica lahko kopirala slike v tvoje odložišče.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Tapni besedilno polje spodaj in nato s tipko 🌐 preklopi na **Cutling**. S tem preveriš, ali je vse pravilno nastavljeno.";
-"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "Sinhronizacija z iCloud je **eksperimentalna funkcija**. V nekaterih primerih morda ne deluje pravilno, kar lahko vodi v izgubo podatkov. To lahko kadar koli pozneje spremeniš v Nastavitvah.";
 
 /* MARK: - Recently Deleted */
 "Recently Deleted" = "Nedavno izbrisano";

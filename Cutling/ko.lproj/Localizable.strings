@@ -100,7 +100,6 @@
 "Version" = "버전";
 "Keyboard Added" = "키보드 추가됨";
 "Full Access" = "전체 접근 권한";
-"Experimental Feature: iCloud" = "실험적 기능: iCloud";
 "Contact Support" = "지원팀에 문의";
 "Privacy Policy" = "개인정보 보호정책";
 "Auto-detect Input Types" = "입력 유형 자동 감지";
@@ -208,7 +207,6 @@
 "Tap **Keyboards** and enable **Cutling**." = "**키보드**를 탭하고 **Cutling**을 켭니다.";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "키보드가 클립보드에 이미지를 복사할 수 있도록 **전체 접근 허용**을 켭니다.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "아래 텍스트 필드를 탭한 다음, 🌐 지구본 키로 **Cutling**으로 전환하세요. 모든 것이 올바르게 설정되었는지 확인됩니다.";
-"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "iCloud 동기화는 **실험적 기능**입니다. 모든 상황에서 정상적으로 작동하지 않을 수 있으며, 데이터 손실이 발생할 수 있습니다. 설정에서 언제든지 변경할 수 있습니다.";
 
 /* MARK: - Recently Deleted */
 "Recently Deleted" = "최근 삭제 항목";

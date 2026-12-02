@@ -100,7 +100,6 @@
 "Version" = "Versie";
 "Keyboard Added" = "Toetsenbord toegevoegd";
 "Full Access" = "Volledige toegang";
-"Experimental Feature: iCloud" = "Experimentele functie: iCloud";
 "Contact Support" = "Neem contact op met support";
 "Privacy Policy" = "Privacybeleid";
 "Auto-detect Input Types" = "Invoertypes automatisch detecteren";
@@ -208,7 +207,6 @@
 "Tap **Keyboards** and enable **Cutling**." = "Tik op **Toetsenborden** en schakel **Cutling** in.";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Schakel **Geef volledige toegang** in zodat het toetsenbord afbeeldingen naar je klembord kan kopiëren.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Tik op het tekstveld hieronder en gebruik vervolgens de 🌐 wereldbol-toets om naar **Cutling** te schakelen. Hiermee controleer je of alles juist is ingesteld.";
-"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "iCloud-synchronisatie is een **experimentele functie**. Hij werkt mogelijk niet in alle situaties correct, wat kan leiden tot gegevensverlies. Je kunt dit later altijd wijzigen in Instellingen.";
 
 /* MARK: - Recently Deleted */
 "Recently Deleted" = "Recent verwijderd";

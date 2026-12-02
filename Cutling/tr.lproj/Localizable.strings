@@ -100,7 +100,6 @@
 "Version" = "Sürüm";
 "Keyboard Added" = "Klavye eklendi";
 "Full Access" = "Tam erişim";
-"Experimental Feature: iCloud" = "Deneysel özellik: iCloud";
 "Contact Support" = "Destekle iletişime geç";
 "Privacy Policy" = "Gizlilik politikası";
 "Auto-detect Input Types" = "Giriş türlerini otomatik algıla";
@@ -208,7 +207,6 @@
 "Tap **Keyboards** and enable **Cutling**." = "**Klavyeler**’e dokun ve **Cutling**’i aç.";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Klavyenin görselleri panona kopyalayabilmesi için **Tam Erişime İzin Ver**’i aç.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Aşağıdaki metin alanına dokun, ardından **Cutling**’e geçmek için 🌐 küre tuşunu kullan. Bu, her şeyin doğru kurulduğunu doğrular.";
-"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "iCloud Eşitleme **deneysel bir özelliktir**. Her durumda doğru çalışmayabilir, bu da veri kaybına yol açabilir. Bunu daha sonra Ayarlar’dan istediğin zaman değiştirebilirsin.";
 
 /* MARK: - Recently Deleted */
 "Recently Deleted" = "Son silinenler";

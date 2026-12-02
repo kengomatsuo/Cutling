@@ -100,7 +100,6 @@
 "Version" = "Phiên bản";
 "Keyboard Added" = "Bàn phím đã thêm";
 "Full Access" = "Toàn quyền truy cập";
-"Experimental Feature: iCloud" = "Tính năng thử nghiệm: iCloud";
 "Contact Support" = "Liên hệ hỗ trợ";
 "Privacy Policy" = "Chính sách bảo mật";
 "Auto-detect Input Types" = "Tự động phát hiện loại đầu vào";
@@ -218,7 +217,6 @@
 "Tap **Keyboards** and enable **Cutling**." = "Chạm vào **Bàn phím** và bật **Cutling**.";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Bật **Cho phép truy cập đầy đủ** để bàn phím có thể sao chép hình ảnh vào khay nhớ tạm.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Chạm vào trường văn bản bên dưới, rồi dùng phím 🌐 quả cầu để chuyển sang **Cutling**. Việc này xác nhận mọi thứ đã được cài đặt đúng.";
-"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "Đồng bộ iCloud là một **tính năng thử nghiệm**. Nó có thể không hoạt động đúng trong mọi tình huống, có thể dẫn đến mất dữ liệu. Bạn có thể thay đổi tuỳ chọn này bất kỳ lúc nào trong Cài đặt.";
 
 /* MARK: - Recently Deleted */
 "Recently Deleted" = "Đã xoá gần đây";

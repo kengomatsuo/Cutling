@@ -100,7 +100,6 @@
 "Version" = "Versio";
 "Keyboard Added" = "Näppäimistö lisätty";
 "Full Access" = "Täydet käyttöoikeudet";
-"Experimental Feature: iCloud" = "Kokeellinen ominaisuus: iCloud";
 "Contact Support" = "Ota yhteyttä tukeen";
 "Privacy Policy" = "Tietosuojakäytäntö";
 "Auto-detect Input Types" = "Tunnista syöttötyypit automaattisesti";
@@ -212,7 +211,6 @@
 "Tap **Keyboards** and enable **Cutling**." = "Napauta **Näppäimistöt** ja ota **Cutling** käyttöön.";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Ota **Salli täydet käyttöoikeudet** käyttöön, jotta näppäimistö voi kopioida kuvia leikepöydällesi.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Napauta alla olevaa tekstikenttää, ja vaihda sitten **Cutlingiin** maapallonäppäimellä 🌐. Tämä varmistaa, että kaikki on asennettu oikein.";
-"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "iCloud-synkronointi on **kokeellinen ominaisuus**. Se ei välttämättä toimi oikein kaikissa tilanteissa, mikä voi johtaa tietojen menetykseen. Voit aina muuttaa tämän myöhemmin Asetuksissa.";
 
 /* MARK: - Recently Deleted */
 "Recently Deleted" = "Äskettäin poistetut";

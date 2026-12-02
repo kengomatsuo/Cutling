@@ -100,7 +100,6 @@
 "Version" = "Verzió";
 "Keyboard Added" = "Billentyűzet hozzáadva";
 "Full Access" = "Teljes hozzáférés";
-"Experimental Feature: iCloud" = "Kísérleti funkció: iCloud";
 "Contact Support" = "Kapcsolat a támogatással";
 "Privacy Policy" = "Adatvédelmi irányelvek";
 "Auto-detect Input Types" = "Beviteli típusok automatikus felismerése";
@@ -208,7 +207,6 @@
 "Tap **Keyboards** and enable **Cutling**." = "Koppints a **Billentyűzetek** elemre, és kapcsold be a **Cutlingot**.";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "Kapcsold be a **Teljes hozzáférés engedélyezése** opciót, hogy a billentyűzet képeket másolhasson a vágólapodra.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "Koppints az alábbi szövegmezőre, majd a 🌐 földgömb gombbal válts a **Cutlingra**. Ezzel ellenőrzöd, hogy minden helyesen van beállítva.";
-"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "Az iCloud-szinkronizálás **kísérleti funkció**. Lehet, hogy nem minden helyzetben működik megfelelően, ami adatvesztéshez vezethet. Ezt később bármikor megváltoztathatod a Beállításokban.";
 
 /* MARK: - Recently Deleted */
 "Recently Deleted" = "Nemrég törölt";

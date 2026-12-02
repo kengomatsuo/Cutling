@@ -100,7 +100,6 @@
 "Version" = "ಆವೃತ್ತಿ";
 "Keyboard Added" = "ಕೀಬೋರ್ಡ್ ಸೇರಿಸಲಾಗಿದೆ";
 "Full Access" = "ಪೂರ್ಣ ಪ್ರವೇಶ";
-"Experimental Feature: iCloud" = "ಪ್ರಾಯೋಗಿಕ ವೈಶಿಷ್ಟ್ಯ: iCloud";
 "Contact Support" = "ಬೆಂಬಲವನ್ನು ಸಂಪರ್ಕಿಸಿ";
 "Privacy Policy" = "ಗೌಪ್ಯತಾ ನೀತಿ";
 "Auto-detect Input Types" = "ಇನ್‌ಪುಟ್ ಪ್ರಕಾರಗಳನ್ನು ಸ್ವಯಂ-ಪತ್ತೆಮಾಡಿ";
@@ -208,7 +207,6 @@
 "Tap **Keyboards** and enable **Cutling**." = "**ಕೀಬೋರ್ಡ್‌ಗಳು** ಅನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ ಮತ್ತು **Cutling** ಅನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ.";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "ಕೀಬೋರ್ಡ್ ನಿಮ್ಮ ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ಚಿತ್ರಗಳನ್ನು ನಕಲಿಸಲು **ಸಂಪೂರ್ಣ ಆ್ಯಕ್ಸೆಸ್ ಅನುಮತಿಸಿ** ಅನ್ನು ಆನ್ ಮಾಡಿ.";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "ಕೆಳಗಿನ ಪಠ್ಯ ಕ್ಷೇತ್ರವನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ, ನಂತರ **Cutling** ಗೆ ಬದಲಾಯಿಸಲು 🌐 ಗ್ಲೋಬ್ ಕೀಯನ್ನು ಬಳಸಿ. ಇದು ಎಲ್ಲವೂ ಸರಿಯಾಗಿ ಹೊಂದಿಸಲಾಗಿದೆ ಎಂದು ದೃಢಪಡಿಸುತ್ತದೆ.";
-"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "iCloud ಸಿಂಕ್ ಒಂದು **ಪ್ರಾಯೋಗಿಕ ವೈಶಿಷ್ಟ್ಯ**. ಇದು ಎಲ್ಲಾ ಸಂದರ್ಭಗಳಲ್ಲಿ ಸರಿಯಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸದಿರಬಹುದು, ಇದು ಡೇಟಾ ನಷ್ಟಕ್ಕೆ ಕಾರಣವಾಗಬಹುದು. ನೀವು ಇದನ್ನು ನಂತರ ಯಾವಾಗ ಬೇಕಾದರೂ ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ಬದಲಾಯಿಸಬಹುದು.";
 
 /* MARK: - Recently Deleted */
 "Recently Deleted" = "ಇತ್ತೀಚೆಗೆ ಅಳಿಸಲಾಗಿದೆ";

@@ -101,7 +101,6 @@
 "Version" = "バージョン";
 "Keyboard Added" = "キーボードを追加済み";
 "Full Access" = "フルアクセス";
-"Experimental Feature: iCloud" = "実験的機能: iCloud";
 "Contact Support" = "サポートに連絡";
 "Privacy Policy" = "プライバシーポリシー";
 "Auto-detect Input Types" = "入力タイプを自動検出";
@@ -209,7 +208,6 @@
 "Tap **Keyboards** and enable **Cutling**." = "**キーボード** をタップして **Cutling** を有効にします。";
 "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard." = "キーボードが画像をクリップボードにコピーできるよう、**フルアクセスを許可** をオンにします。";
 "Tap the text field below, then use the 🌐 globe key to switch to **Cutling**. This verifies that everything is set up correctly." = "下のテキストフィールドをタップしてから、🌐 地球儀キーで **Cutling** に切り替えます。これですべてが正しく設定されていることを確認できます。";
-"iCloud Sync is an **experimental feature**. It may not work correctly in all situations, which may lead to data loss. You can always change this later in Settings." = "iCloud 同期は **実験的機能** です。状況によっては正しく動作せず、データ消失につながる可能性があります。設定からいつでも変更できます。";
 
 /* MARK: - Recently Deleted */
 "Recently Deleted" = "最近削除した項目";
