@@ -643,9 +643,11 @@ struct Cutling: Identifiable, Codable, Hashable, Sendable {
     /// The name as a read-only line draws it.
     nonisolated var shownName: String { preview?.name ?? DisplayPreview.name(name) }
 
-    /// A remote copy merged onto the local one. Records saved by older
+    /// A remote copy merged onto the local one: the copy changed last wins, so an older copy from another device never
+    /// reverts a newer change here (one did: a card's icon went back to the one it had in March). Records saved by older
     /// builds lack the newer fields, so the local values survive.
     nonisolated static func merging(remote: Cutling, onto local: Cutling) -> Cutling {
+        guard remote.lastModifiedDate >= local.lastModifiedDate else { return local }
         var merged = remote
         merged.createdDate = min(local.createdDate, remote.createdDate)
         merged.userSetInputType = remote.userSetInputType || local.userSetInputType

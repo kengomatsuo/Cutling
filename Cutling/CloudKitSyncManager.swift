@@ -295,13 +295,15 @@ final actor CloudKitSyncManager {
             // This prevents data loss from partial query results or race conditions.
             let remoteByID = Dictionary(remoteCutlings.map { ($0.id.uuidString, $0) }, uniquingKeysWith: { _, last in last })
             
-            await MainActor.run {
+            let keptLocal: [Cutling] = await MainActor.run {
                 var local = self.store.cutlings
                 let localIDs = Set(local.map { $0.id.uuidString })
-                
-                // Update existing cutlings with remote data
+                var kept: [Cutling] = []
+
+                // Update existing cutlings with remote data; a newer copy here stays and goes up again.
                 for i in local.indices {
                     if let remote = remoteByID[local[i].id.uuidString] {
+                        if remote.lastModifiedDate < local[i].lastModifiedDate { kept.append(local[i]) }
                         local[i] = Cutling.merging(remote: remote, onto: local[i])
                     }
                 }
@@ -313,7 +315,9 @@ final actor CloudKitSyncManager {
                 
                 local.sort { $0.sortOrder < $1.sortOrder }
                 self.store.applyRemoteChanges(local)
+                return kept
             }
+            for cutling in keptLocal { enqueueSave(cutling) }
         } catch {
             Self.log.error("directFetchFromCloudKit failed: \(error)")
         }
@@ -502,12 +506,14 @@ final actor CloudKitSyncManager {
         // Apply all changes atomically on MainActor to prevent races
         let mods = modifiedCutlings
         let dels = deletedIDs
-        await MainActor.run {
+        let keptLocal: [Cutling] = await MainActor.run {
             var current = self.store.cutlings
+            var kept: [Cutling] = []
 
-            // Apply modifications (add or update)
+            // Apply modifications (add or update); a newer copy here stays and goes up again.
             for (id, remoteCutling) in mods {
                 if let idx = current.firstIndex(where: { $0.id.uuidString == id }) {
+                    if remoteCutling.lastModifiedDate < current[idx].lastModifiedDate { kept.append(current[idx]) }
                     current[idx] = Cutling.merging(remote: remoteCutling, onto: current[idx])
                 } else {
                     current.append(remoteCutling)
@@ -526,7 +532,9 @@ final actor CloudKitSyncManager {
             current.sort { $0.sortOrder < $1.sortOrder }
             self.store.applyRemoteChanges(current)
             self.store.saveRecentlyDeletedFromSync()
+            return kept
         }
+        for cutling in keptLocal { enqueueSave(cutling) }
     }
 
     // MARK: - Sync Status
