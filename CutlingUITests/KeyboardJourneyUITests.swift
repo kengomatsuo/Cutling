@@ -502,7 +502,8 @@ final class KeyboardJourneyUITests: XCTestCase {
         // brings the edit menu (a tap reaches it only when it lands on the caret itself, which a wrapped field moved).
         if wait(host, timeout: 4, answeringPastePrompts: false, menu) == nil { field.doubleTap() }
         var screen = until("the field's edit menu", host: host, menu)
-        if screen.button(label: "Cut") == nil, let all = screen.button(label: "Select All") {
+        // Select All first whenever it is offered: the double tap's selection is one word, which Cut alone would take.
+        if let all = screen.button(label: "Select All") {
             tap(at: all, host: host)
             screen = until("Cut in the edit menu", host: host) { $0.button(label: "Cut") != nil }
         }

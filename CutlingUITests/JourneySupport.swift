@@ -293,3 +293,19 @@ extension XCTestCase {
         next.tap()
     }
 }
+
+extension XCUIElement {
+    /// Taps a card's corner copy button. The card is one accessibility element (VoiceOver offers Copy as its action, as on
+    /// Shortcuts' tiles), so the button is reached at its place: 36 pt wide inside the card's 16 pt padding, top trailing.
+    func tapCardCopyButton() {
+        // Once the card holds still: a freshly seeded grid springs its cards into place, and a tap during that landed on
+        // the card itself, which opens the editor.
+        var last = frame
+        for _ in 0..<10 {
+            usleep(300_000)
+            if frame == last { break }
+            last = frame
+        }
+        coordinate(withNormalizedOffset: CGVector(dx: 1, dy: 0)).withOffset(CGVector(dx: -34, dy: 34)).tap()
+    }
+}
