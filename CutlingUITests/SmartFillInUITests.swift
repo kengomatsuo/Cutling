@@ -111,7 +111,10 @@ final class SmartFillInUITests: XCTestCase {
     @MainActor
     func testFillACutlingFromScreenshot() throws {
         let app = launch()
-        XCTAssertTrue(card("Chat", in: app).waitForExistence(timeout: 90))
+        XCTAssertTrue(card("Message", in: app).waitForExistence(timeout: 90))
+        // The grid builds only the cards on screen: on a smaller iPhone the Chat card is below them.
+        for _ in 0..<4 where !card("Chat", in: app).exists { app.swipeUp(); sleep(1) }
+        XCTAssertTrue(card("Chat", in: app).waitForExistence(timeout: 10))
         openFillACutling(from: "Chat", in: app, shotName: "share-screenshot")
     }
 
