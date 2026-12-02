@@ -413,6 +413,7 @@ extension CutlingStore {
         // Each run starts from the shipped defaults: the App Group outlives the app on a shared simulator.
         group?.removeObject(forKey: FillInShared.lookAutoKey)
         group?.removeObject(forKey: FillInShared.enabledKey)
+        group?.removeObject(forKey: CutlingWords.enabledKey)
         // Shortcut results' latest values belong to the run that seeds them (`-PROGRAMMABLE` writes its own).
         if let url = ShortcutResults.url { try? FileManager.default.removeItem(at: url) }
         // `-FILLIN_OFF` leaves the switch off, to check that shipped builds type braces as written.
