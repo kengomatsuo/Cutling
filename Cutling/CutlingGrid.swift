@@ -719,7 +719,6 @@ private struct GroupHeaderRow: View {
             .accessibilityAddTraits(.isHeader)
     }
 }
-#endif
 
 /// A card is the source its editor zooms out of and back into, as in 1.6, where the zoom source was the card itself.
 private struct CardZoomSource: ViewModifier {
@@ -729,3 +728,4 @@ private struct CardZoomSource: ViewModifier {
         if let namespace { content.zoomSource(id: id, in: namespace, cornerRadius: 24) } else { content }
     }
 }
+#endif
