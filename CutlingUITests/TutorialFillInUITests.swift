@@ -71,8 +71,14 @@ final class TutorialFillInUITests: SetupMockTestCase {
         // The editor's own box: the cards behind the sheet draw their text in text views too.
         let box = app.descendants(matching: .any).matching(identifier: "detailView").firstMatch.textViews.firstMatch
         XCTAssertTrue(box.waitForExistence(timeout: 6), "No text box on the fill-in step")
-        box.tap()
-        sleep(2)
+        // The name step's keyboard is still going down when the step changes: a tap then can land on nothing, as a person's
+        // too-early tap would, so the box is tapped again until it holds the keyboard.
+        let focused = NSPredicate(format: "hasKeyboardFocus == true")
+        for _ in 0..<3 where !focused.evaluate(with: box) {
+            box.tap()
+            _ = XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: focused, object: box)], timeout: 2)
+        }
+        sleep(1)
         app.typeText("Thanks for your order, ")
         sleep(1)
         shot("typing")

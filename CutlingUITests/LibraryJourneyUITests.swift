@@ -340,12 +340,14 @@ final class LibraryJourneyUITests: JourneyCase {
 
         step("held at the bottom edge the grid scrolls") {
             let page = read()
-            let firstName = page.cards[0].label, firstY = page.cards[0].frame.minY
+            // The first card wholly on screen: a card cut by the top edge would be held where there is no card.
+            let card = page.cards.first { $0.frame.minY >= 0 } ?? page.cards[0]
+            let firstName = card.label, firstY = card.frame.minY
             // The edge zone is a fixed distance from the bottom: 0.9 of an iPhone is 96 pt away, of an iPad 136 pt, outside it.
             // On a phone the search field sits at the bottom: a drop on it would type the card's text, so the hold stays above it.
             var edge = page.size.height - 60
             if let field = page.searchField, field.minY > page.size.height / 2 { edge = min(edge, field.minY - 6) }
-            drag(from: page.cards[0].frame, to: CGPoint(x: page.size.width / 2, y: edge), hold: 4.0)
+            drag(from: card.frame, to: CGPoint(x: page.size.width / 2, y: edge), hold: 4.0)
             let after = settled()
             XCTAssertNotEqual(after.cards.first { $0.label == firstName }?.frame.minY, firstY, "Held at the bottom edge the grid did not scroll")
             shot("18-edge-scroll")
