@@ -103,7 +103,12 @@ final class TutorialFillInUITests: SetupMockTestCase {
         dump(app, "blank-in")
         // The step is done once a blank is in: the walkthrough moves on to the save step by itself,
         // and with the text already typed it points at Save.
-        XCTAssertTrue(app.staticTexts["Tap here to save your cutling."].firstMatch.waitForExistence(timeout: 6),
-                      "After the blank the walkthrough does not point at Save")
+        // The tip never moves while a field has the keyboard (a popover would take the person's typing): where the text box
+        // holds focus (iOS 17's editor), it points at Save once the keyboard goes down.
+        let saveTip = app.staticTexts["Tap here to save your cutling."].firstMatch
+        if !saveTip.waitForExistence(timeout: 6) {
+            app.navigationBars.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        }
+        XCTAssertTrue(saveTip.waitForExistence(timeout: 6), "After the blank the walkthrough does not point at Save")
     }
 }
