@@ -130,7 +130,7 @@ struct WordChips: View {
                 .onSubmit { commit() }
                 // A comma ends a word as Return does.
                 .onChange(of: draft) { _, now in
-                    guard let last = now.lastIndex(where: { ",;、，；\n".contains($0) }) else { return }
+                    guard let last = now.lastIndex(where: { ",;、，；".contains($0) }) else { return }
                     CutlingWords.keywords(in: String(now[...last])).forEach(add)
                     draft = String(now[now.index(after: last)...])
                 }

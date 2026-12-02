@@ -732,7 +732,7 @@ struct TextDetailView: View {
                         }
                         // A comma ends a keyword as Return does, so a list typed or pasted becomes its keywords.
                         .onChange(of: keywordDraft) { _, draft in
-                            guard let last = draft.lastIndex(where: { ",;、，；\n".contains($0) }) else { return }
+                            guard let last = draft.lastIndex(where: { ",;、，；".contains($0) }) else { return }
                             CutlingWords.keywords(in: String(draft[...last])).forEach(addWord)
                             keywordDraft = String(draft[draft.index(after: last)...])
                         }

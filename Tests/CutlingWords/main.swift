@@ -47,7 +47,7 @@ check("removed word stops", index.rank("late", limit: 2).isEmpty)
 CutlingWords.change(in: dir, notify: false) { $0[ids[3], default: CutlingWordEntry()].added = ["Öffnungszeiten"] }
 index = CutlingWordIndex(texts: texts, entries: CutlingWords.load(from: dir))
 check("added word, folded", index.rank("wie sind die öffnungszeiten", limit: 1).first == ids[3])
-check("a comma list is its keywords", CutlingWords.keywords(in: "home, rumah；alamat、 casa\n") == ["home", "rumah", "alamat", "casa"])
+check("a comma list is its keywords", CutlingWords.keywords(in: "home, rumah；alamat、 casa") == ["home", "rumah", "alamat", "casa"])
 check("a keyword is cut to its longest", CutlingWords.keywords(in: String(repeating: "a", count: 60)).first?.count == CutlingWords.maxWordLength)
 CutlingWords.change(in: dir, notify: false) { $0[ids[3], default: CutlingWordEntry()].added = ["opening hours"] }
 index = CutlingWordIndex(texts: texts, entries: CutlingWords.load(from: dir))

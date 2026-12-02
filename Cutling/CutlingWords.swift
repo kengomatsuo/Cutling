@@ -148,10 +148,10 @@ nonisolated enum CutlingWords {
     static let maxAddedWords = 30
     static let maxWordLength = 40
 
-    /// What a person typed in a keyword field, as the keywords it holds: commas, semicolons, the ideographic comma and
-    /// line breaks part them, so "home, rumah" is two; each is trimmed and cut to `maxWordLength`.
+    /// What a person typed in a keyword field, as the keywords it holds: commas, semicolons and their CJK forms part
+    /// them (the field is one line: Return ends a keyword), so "home, rumah" is two; each is trimmed and cut to `maxWordLength`.
     static func keywords(in draft: String) -> [String] {
-        draft.split(whereSeparator: { ",;、，；\n".contains($0) })
+        draft.split(whereSeparator: { ",;、，；".contains($0) })
             .map { String($0.trimmingCharacters(in: .whitespacesAndNewlines).prefix(maxWordLength)) }
             .filter { !$0.isEmpty }
     }
