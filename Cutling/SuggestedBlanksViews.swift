@@ -107,70 +107,38 @@ struct SuggestedBlanksStrip: View {
 extension EnvironmentValues {
     /// How the keyword rows animate their changes; previews slow it down to show the motion in stills.
     @Entry var keywordsAnimation: Animation = .snappy(duration: 0.25)
-    /// How long the old content takes to leave before the new comes in (out first, then in).
-    @Entry var keywordsHandOff: Duration = .milliseconds(200)
 }
 
-struct SuggestedWordChips: View {
+/// Apple Intelligence's row above its suggestions, as Reminders heads its own: the mark in its colours, which stays, and
+/// beside it "Finding keywords…" with a band of its colours crossing it while the model works (the mark breathes), which
+/// blurs into "Suggested" once the words have come.
+struct SuggestionsHeader: View {
     @Environment(\.keywordsAnimation) private var motion
-    @Environment(\.keywordsHandOff) private var handOff
-    /// The suggestions are drawn only once "Finding keywords…" has gone, so the two never blur through each other.
-    @State private var shown: [String] = []
-    let words: [String]
     let pending: Bool
     var compact = false
-    let keep: (String) -> Void
-    let dismiss: (String) -> Void
 
     var body: some View {
-        if pending || !words.isEmpty {
-            row
-                .onAppear { shown = words }
-                .onChange(of: words) { old, new in
-                    // First arrival: the line leaves, then the suggestions come. Later changes (one kept or dismissed) at once.
-                    guard old.isEmpty, !new.isEmpty else { withAnimation(motion) { shown = new }; return }
-                    Task { try? await Task.sleep(for: handOff); withAnimation(motion) { shown = new } }
-                }
-        }
-    }
-
-    private var row: some View {
-            HStack(alignment: .center, spacing: 10) {
-                Self.mark(size: compact ? 16 : 20)
-                    .modifier(Working(active: pending && shown.isEmpty))
-                    .accessibilityLabel(Text("Suggested") + Text(verbatim: ", Apple Intelligence"))
-                if words.isEmpty && pending {
+        HStack(spacing: 10) {
+            mark(size: compact ? 16 : 20)
+                .modifier(Working(active: pending))
+            ZStack(alignment: .leading) {
+                if pending {
                     Text("Finding keywords…")
-                        .font(.system(size: compact ? 12 : 15))
                         .loadingShine(colors: Color.appleIntelligence)
                         .foregroundStyle(.tertiary)
-                        // SwiftUI's own replace: the line blurs out as the suggestions blur in.
                         .transition(.blurReplace)
-                } else if !shown.isEmpty {
-                    WrapLayout {
-                        ForEach(shown, id: \.self) { word in
-                            Button { keep(word) } label: {
-                                HStack(spacing: 4) {
-                                    Image(systemName: "plus.circle").foregroundStyle(.tint)
-                                    Text(verbatim: word)
-                                }
-                                .font(.system(size: compact ? 12 : 15))
-                                .padding(.horizontal, compact ? 8 : 10).frame(height: compact ? 22 : 28)
-                                .overlay(Capsule().strokeBorder(.tertiary, lineWidth: 1))
-                                .contentShape(Capsule())
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityAction(named: Text("Remove \(word)")) { dismiss(word) }
-                            .contextMenu { Button(role: .destructive) { dismiss(word) } label: { Text("Remove \(word)") } }
-                            .transition(.scale(scale: 0.8).combined(with: .opacity))
-                        }
-                    }
-                    .transition(.blurReplace)
+                } else {
+                    Text("Suggested")
+                        .foregroundStyle(.secondary)
+                        .transition(.blurReplace)
                 }
             }
-            .animation(motion, value: words)
-            .animation(motion, value: pending)
-            .alignmentGuide(.listRowSeparatorLeading) { d in d[.leading] }
+            .font(.system(size: compact ? 12 : 15))
+        }
+        .animation(motion, value: pending)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(Text(pending ? "Finding keywords…" : "Suggested") + Text(verbatim: ", Apple Intelligence"))
+        .alignmentGuide(.listRowSeparatorLeading) { d in d[.leading] }
     }
 
     /// The mark breathes while the model works (SF Symbols' breathe, iOS 18; a pulse on iOS 17).
@@ -183,10 +151,67 @@ struct SuggestedWordChips: View {
     }
 
     /// Apple Intelligence's mark filled with its colours: SF Symbols draws `apple.intelligence` in one colour only.
-    static func mark(size: CGFloat) -> some View {
+    private func mark(size: CGFloat) -> some View {
         Image(systemName: "apple.intelligence")
             .font(.system(size: size, weight: .medium))
             .foregroundStyle(AngularGradient(colors: Color.appleIntelligence + [Color.appleIntelligence[0]], center: .center))
+    }
+}
+
+/// The keywords Apple's model suggests, each added with its ⊕ as Reminders adds a suggestion, removed from its menu.
+/// In a list it is a row of its own under the header, so the list's own row insertion grows the card to fit it.
+struct SuggestionPills: View {
+    @Environment(\.keywordsAnimation) private var motion
+    let words: [String]
+    var compact = false
+    let keep: (String) -> Void
+    let dismiss: (String) -> Void
+
+    var body: some View {
+        WrapLayout {
+            ForEach(words, id: \.self) { word in
+                Button { keep(word) } label: {
+                    HStack(spacing: 4) {
+                        Image(systemName: "plus.circle").foregroundStyle(.tint)
+                        Text(verbatim: word)
+                    }
+                    .font(.system(size: compact ? 12 : 15))
+                    .padding(.horizontal, compact ? 8 : 10).frame(height: compact ? 22 : 28)
+                    .overlay(Capsule().strokeBorder(.tertiary, lineWidth: 1))
+                    .contentShape(Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityAction(named: Text("Remove \(word)")) { dismiss(word) }
+                .contextMenu { Button(role: .destructive) { dismiss(word) } label: { Text("Remove \(word)") } }
+                .transition(.scale(scale: 0.8).combined(with: .opacity))
+            }
+        }
+        .animation(motion, value: words)
+        .alignmentGuide(.listRowSeparatorLeading) { d in d[.leading] }
+    }
+}
+
+/// The header and its suggestions together, for a card outside a list (the Mac and wide editors), where the stack's
+/// own animation grows the card.
+struct SuggestedWordChips: View {
+    @Environment(\.keywordsAnimation) private var motion
+    let words: [String]
+    let pending: Bool
+    var compact = false
+    let keep: (String) -> Void
+    let dismiss: (String) -> Void
+
+    var body: some View {
+        if pending || !words.isEmpty {
+            VStack(alignment: .leading, spacing: 8) {
+                SuggestionsHeader(pending: pending && words.isEmpty, compact: compact)
+                if !words.isEmpty {
+                    SuggestionPills(words: words, compact: compact, keep: keep, dismiss: dismiss)
+                        .transition(.blurReplace)
+                }
+            }
+            .animation(motion, value: words)
+        }
     }
 }
 
@@ -336,21 +361,22 @@ private struct KeywordTextField: UIViewRepresentable {
 #endif
 
 #if os(iOS) && DEBUG
-/// Preview only: "Finding keywords…" turns into the suggestions 1 s in, everything slowed to 6 s so stills catch the motion.
+/// Preview only: the suggestions arrive 1.85 s in, at real speed, so a still at 2 s catches the card mid-growth.
 private struct SuggestionArrival: View {
     @State private var done = false
     var body: some View {
         List {
             Section {
                 WordChips(words: ["iban", "rekening"], add: { _ in }, remove: { _ in }).listRowInsets(WordChips.rowInsets)
-                SuggestedWordChips(words: done ? ["bank", "transfer", "account number"] : [], pending: !done, keep: { _ in }, dismiss: { _ in })
-                    .listRowInsets(WordChips.rowInsets)
+                SuggestionsHeader(pending: !done).listRowInsets(WordChips.rowInsets)
+                if done {
+                    SuggestionPills(words: ["bank", "transfer", "account number"], keep: { _ in }, dismiss: { _ in })
+                        .listRowInsets(WordChips.rowInsets)
+                }
             } header: { Text("Keywords") } footer: { Text("Type one of these and this cutling comes first.") }
         }
-        .animation(.linear(duration: 6), value: done)
-        .environment(\.keywordsAnimation, .linear(duration: 2))
-        .environment(\.keywordsHandOff, .seconds(2))
-        .task { try? await Task.sleep(for: .seconds(1)); done = true }
+        .animation(.snappy(duration: 0.3), value: done)
+        .task { try? await Task.sleep(for: .milliseconds(1850)); done = true }
     }
 }
 
