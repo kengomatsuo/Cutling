@@ -955,7 +955,11 @@ final class KeyboardJourneyUITests: XCTestCase {
             // The grid takes the line's place: its first row stands higher. (A grid scrolled to its end keeps its end in view, so
             // the card tapped may stay where it was while the rows above it come into view.)
             _ = account
-            let gridTop = (typed.keys ?? []).filter { typed.shows($0.frame, grid: true) }.map(\.frame.minY).min() ?? .infinity
+            // Read once the row's spring (0.35 s) has settled: the line leaves first and the grid then rises into its place.
+            _ = typed
+            sleep(1)
+            let settled = read()
+            let gridTop = (settled.keys ?? []).filter { settled.shows($0.frame, grid: true) }.map(\.frame.minY).min() ?? .infinity
             XCTAssertLessThan(gridTop, gridTopWithLine - 20, "The cards did not take the line's place once it cleared")
             shot("29-after-typing")
             // Without Full Access Open Cutling still opens the app: the keyboard asks the system, and a refusal would leave the menu open.
