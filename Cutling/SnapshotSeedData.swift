@@ -240,6 +240,8 @@ extension CutlingStore {
         let group = UserDefaults(suiteName: "group.com.matsuokengo.Cutling")
         group?.set([Placeholders.Field.key(copy.blank): copy.names], forKey: FillInMemory.defaultsKey)
         group?.removeObject(forKey: "keyboardFillSession")
+        // Each run starts from the shipped defaults: the App Group outlives the app on a shared simulator.
+        group?.removeObject(forKey: FillInShared.lookAutoKey)
         // Shortcut results' latest values belong to the run that seeds them (`-PROGRAMMABLE` writes its own).
         if let url = ShortcutResults.url { try? FileManager.default.removeItem(at: url) }
     }
