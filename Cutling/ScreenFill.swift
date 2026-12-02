@@ -61,7 +61,15 @@ nonisolated enum ScreenFill {
         let texts = store.cutlings.filter { $0.kind == .text }
         let own = FillInFinder.own(fromCutlingTexts: texts.map(\.plainValue))
         let reading = await PictureReader.read(data, own: own)
-        let candidates = reading.candidates
+        var candidates = reading.candidates
+        // Where the chat's header gave no name, Apple Intelligence reads the words on screen for who wrote them and who
+        // they are to, on the iPhone and only where it is on (FillInNameModel; an iPhone without it skips this).
+        if !candidates.contains(where: { $0.kind == .name }), !reading.allText.isEmpty,
+           let names = await FillInNameModel.names(in: String(reading.allText.suffix(2_000))) {
+            for name in [names.sender, names.addressed] where !name.isEmpty && !candidates.contains(where: { $0.kind == .name && $0.value == name }) {
+                candidates.append(FillInCandidate(kind: .name, value: name, quote: "", route: .picture))
+            }
+        }
         var result = ScreenFillResult()
         // The chips: a first name beside the full name it begins is left out.
         for candidate in candidates where !(candidate.kind == .name && candidates.contains { $0.kind == .name && $0.value.hasPrefix(candidate.value + " ") }) {
