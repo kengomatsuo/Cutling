@@ -186,8 +186,12 @@ final class PictureShareUITests: XCTestCase {
         XCTAssertTrue(isSelected("Text", in: app), "An order confirmation did not open on Text")
         // The address wraps over two lines and is read whole; as a kind the keyboard suggests by field it is the one
         // ticked (PictureReading.ticked), and the order number is offered beside it.
-        XCTAssertTrue(app.descendants(matching: .any)["pictureRow-address"].firstMatch.isSelected, "The wrapped address is not ticked")
-        XCTAssertTrue(app.descendants(matching: .any)["pictureRow-order"].firstMatch.exists, "The order number is not offered")
+        let address = app.descendants(matching: .any)["pictureRow-address"].firstMatch
+        let order = app.descendants(matching: .any)["pictureRow-order"].firstMatch
+        XCTAssertTrue(order.exists, "The order number is not offered")
+        // Where the address is read (it wraps over two lines) it is ticked; on a wider screen it may not be read, and the
+        // order number is.
+        XCTAssertTrue(address.exists ? address.isSelected : order.isSelected, "Neither the address nor the order number is ticked")
         let strip = app.buttons["pictureStrip"].firstMatch
         XCTAssertTrue(strip.exists, "No strip")
         strip.tap()

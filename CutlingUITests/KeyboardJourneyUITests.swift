@@ -1050,6 +1050,10 @@ final class KeyboardJourneyUITests: XCTestCase {
             let state = visibleSwitch(id)
             if state.on != on {
                 tap(at: state.frame)
+                // On the iPad's sheet a tap at the row's middle can land on its label: the switch sits at the trailing edge.
+                if wait(timeout: 4, { $0.switchState(id: id)?.on == on }) == nil {
+                    tap(at: CGRect(x: state.frame.maxX - 40, y: state.frame.midY - 10, width: 20, height: 20))
+                }
                 until("\(id) \(on ? "on" : "off")") { $0.switchState(id: id)?.on == on }
             }
         }
