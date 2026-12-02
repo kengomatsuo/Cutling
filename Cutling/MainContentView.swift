@@ -126,7 +126,6 @@ struct MainContentView: View {
     #if os(iOS)
     @Namespace private var zoomNamespace
     /// The card the editor zooms out of: its id and its frame in the grid, taken when it was opened.
-    @State var zoomSource: ZoomSource?
     private let addButtonZoomID = "addButton"
     private let keyboardButtonZoomID = "keyboardButton"
 
@@ -487,12 +486,6 @@ struct MainContentView: View {
             if newValue < oldValue { tutorial.advance(from: .deleteConfirm) }
         }
         .onChange(of: selectedItem) { _, item in
-            #if os(iOS)
-            // The card's picture stays only for the closing zoom; after it the live card shows again, as it may have changed.
-            if item == nil, zoomSource != nil {
-                Task { try? await Task.sleep(for: .seconds(0.8)); if selectedItem == nil { zoomSource = nil } }
-            }
-            #endif
             if item != nil {
                 // A tap on the card opens the editor for both the edit and delete steps.
                 tutorial.advance(from: .editOpen)
@@ -759,7 +752,6 @@ struct MainContentView: View {
                 canReorder: mode == .browsing && searchText.isEmpty,
                 showsTip: mode == .selecting,
                 copiedID: copiedID,
-                zoomedID: nil,
                 zoomNamespace: zoomNamespace,
                 tutorial: GridTutorial(
                     isActive: tutorial.isActive,
@@ -782,30 +774,6 @@ struct MainContentView: View {
     }
 
     #if os(iOS)
-    /// The editor zooms out of the card it was opened from. The cards live in the collection view, outside SwiftUI's
-    /// transition namespace, so a picture of the card laid exactly over it stands in as the zoom's source: the zoom
-    /// morphs the card into the editor and back, as it did when the cards were SwiftUI views.
-    @ViewBuilder
-    private var zoomSourceView: some View {
-        if let source = zoomSource {
-            // Laid out (not offset) at the card's window frame: an offset moves only the drawing, so the zoom read the
-            // source's frame at the screen's corner and shrank the editor into the wrong place with the card displaced in it.
-            GeometryReader { proxy in
-                let origin = proxy.frame(in: .global).origin
-                Group {
-                    // A redrawn picture is a new view, so the closing zoom cannot start from a snapshot of the old one.
-                    if let picture = source.picture { Image(uiImage: picture).resizable().id(ObjectIdentifier(picture)) } else { Color.clear }
-                }
-                    .frame(width: source.frame.width, height: source.frame.height)
-                    .zoomSource(id: source.id, in: zoomNamespace, cornerRadius: 24)
-                    .padding(.leading, source.frame.minX - origin.x)
-                    .padding(.top, source.frame.minY - origin.y)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            }
-                .allowsHitTesting(false)
-        }
-    }
-
     /// A group's cards were dropped in a new order: only the cutlings that moved are saved and synced.
     private func applyReorder(_ order: [UUID]) {
         store.setSortOrders(GridReorder.sortOrders(all: store.cutlings.map { ($0.id, $0.sortOrder) }, group: order))

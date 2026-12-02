@@ -31,11 +31,8 @@ struct GridCardActions {
     var share: (Cutling) -> Void
     var togglePin: (Cutling) -> Void
     var copyPlain: (Cutling) -> Void
-    /// The card, its frame in the window and a picture of it, which the editor's zoom grows out of.
-    var edit: (Cutling, CGRect, UIImage?) -> Void
-    /// The zoomed card changed while its editor was open (renamed, a new icon, moved by the sort): its new frame and
-    /// picture, so the closing zoom lands on the card as it now is.
-    var zoomPicture: (UUID, CGRect, UIImage) -> Void = { _, _, _ in }
+    /// Opens the card's editor, which zooms out of the card itself (each card is its own zoom source).
+    var edit: (Cutling) -> Void
     /// Opens the card's editor in a window of its own, as Shortcuts' Edit in New Window; offered where iOS runs more
     /// than one of the app's windows (iPad, the iPhone Duo).
     var editInNewWindow: (Cutling) -> Void = { _ in }
@@ -86,9 +83,6 @@ struct CutlingGridView: UIViewControllerRepresentable {
     let canReorder: Bool
     let showsTip: Bool
     let copiedID: UUID?
-    /// The card the editor is zoomed out of: hidden while the editor is open and through both zooms, as iOS hides a
-    /// SwiftUI zoom source, so the card itself seems to become the editor and to come back (the picture laid over it stands in).
-    let zoomedID: UUID?
     /// The namespace the editor's zoom finds its card in: each card is its own zoom source, as in 1.6's SwiftUI grid.
     var zoomNamespace: Namespace.ID? = nil
     let tutorial: GridTutorial
@@ -180,8 +174,6 @@ final class CutlingGridController: UIViewController {
             cell.configurationUpdateHandler = { [weak self] cell, state in
                 guard let self else { return }
                 cell.contentConfiguration = self.configuration(for: item, selected: state.isSelected)
-                // The zoomed card is hidden on the cell, not in its SwiftUI content, so a fresh picture can be drawn of it.
-                if case .card(let id) = item { cell.contentView.alpha = self.props.zoomedID == id ? 0 : 1 } else { cell.contentView.alpha = 1 }
             }
         }
         dataSource = UICollectionViewDiffableDataSource(collectionView: collectionView) { collectionView, indexPath, item in
@@ -350,7 +342,6 @@ final class CutlingGridController: UIViewController {
             dataSource.apply(snapshot, animatingDifferences: animate) { [weak self] in self?.publishTutorialFrames() }
         }
         for cell in collectionView.visibleCells { cell.setNeedsUpdateConfiguration() }
-        refreshZoomPicture()
 
         syncSelection(new.selectedIDs)
         if let request = new.scrollRequest, request.token != lastScrollToken {
@@ -429,36 +420,8 @@ final class CutlingGridController: UIViewController {
     }
 
     private func edit(_ id: UUID) {
-        guard let cutling = cutlings[id], let path = dataSource.indexPath(for: .card(id)),
-              let cell = collectionView.cellForItem(at: path) else { return }
-        let picture = UIGraphicsImageRenderer(bounds: cell.bounds).image { _ in
-            cell.drawHierarchy(in: cell.bounds, afterScreenUpdates: false)
-        }
-        zoomedCutling = cutling
-        // In window coordinates, which SwiftUI calls global, wherever the grid sits in the window.
-        props.actions.edit(cutling, cell.convert(cell.bounds, to: nil), picture)
-    }
-
-    /// The zoomed card as its picture last showed it.
-    private var zoomedCutling: Cutling?
-
-    /// While the editor is open, a change to its card is drawn again once the cell has taken it, with the cell shown
-    /// for that one drawing (the editor covers the grid), so the closing zoom lands on the card as it now is.
-    private func refreshZoomPicture() {
-        guard let id = props.zoomedID else { zoomedCutling = nil; return }
-        guard let cutling = cutlings[id], cutling != zoomedCutling else { return }
-        zoomedCutling = cutling
-        DispatchQueue.main.async { [weak self] in
-            guard let self, self.props.zoomedID == id, let path = self.dataSource.indexPath(for: .card(id)),
-                  let cell = self.collectionView.cellForItem(at: path) else { return }
-            cell.contentView.alpha = 1
-            cell.layoutIfNeeded()
-            let picture = UIGraphicsImageRenderer(bounds: cell.bounds).image { _ in
-                cell.drawHierarchy(in: cell.bounds, afterScreenUpdates: true)
-            }
-            cell.contentView.alpha = 0
-            self.props.actions.zoomPicture(id, cell.convert(cell.bounds, to: nil), picture)
-        }
+        guard let cutling = cutlings[id] else { return }
+        props.actions.edit(cutling)
     }
 
     // MARK: Walkthrough frames

@@ -462,7 +462,9 @@ class KeyboardViewController: UIInputViewController {
         // The last answer, not a read of the system's: needsInputModeSwitchKey asks UIKit for the field's state, which a keyboard
         // shown again soon after it hid can still hold freed (the crash in `readField`'s note, seen here on a restart after the
         // Full Access switch). It belongs to the device; viewDidAppear reads it and saves it in the keyboard's own defaults (the shared ones take no write without Full Access).
-        keyboardState.needsInputModeSwitchKey = UserDefaults.standard.bool(forKey: "needsInputModeSwitchKey")
+        // Before any answer is saved (the first show after install), the device's usual one: iPad draws no globe of its own.
+        keyboardState.needsInputModeSwitchKey = UserDefaults.standard.object(forKey: "needsInputModeSwitchKey") as? Bool
+            ?? (UIDevice.current.userInterfaceIdiom == .pad)
         cacheTextReplacements()
         // Back from typing a blank on the person's own keyboard: the session is picked up here, its typed value read from
         // the field in viewDidAppear. Only a session that left for that keyboard (it has an anchor) is picked up: a saved one
@@ -532,6 +534,8 @@ class KeyboardViewController: UIInputViewController {
         // The clip stays in Pending/ (the bar's link may have just opened the app); only the bar goes.
         keyboardState.handOff = false
         keyboardState.needsFullAccess = false
+        // A space bar held as the keyboard went away never sees its touch end; the next show starts with its keys drawn.
+        keyboardState.trackpad = false
     }
 
     /// Debug: whether the host app handed the keyboard a conversation context (iOS 18.4, for Smart Reply), as booleans and counts only.

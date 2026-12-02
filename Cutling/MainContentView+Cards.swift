@@ -19,14 +19,6 @@ struct FillRequest: Identifiable {
     var id: UUID { item.id }
 }
 
-/// The card the editor zooms out of, and where it sat in the grid when the editor opened.
-struct ZoomSource {
-    let id: UUID
-    let frame: CGRect
-    /// The card as it looked, so the zoom morphs out of the card itself and back into it.
-    let picture: UIImage?
-}
-
 extension MainContentView {
     var cardActions: GridCardActions {
         GridCardActions(
@@ -35,14 +27,7 @@ extension MainContentView {
             share: shareCard,
             togglePin: { store.setPinned(!$0.isPinned, for: [$0.id]) },
             copyPlain: copyCardAsPlainText,
-            edit: { item, frame, picture in
-                // The source joins the view tree first and the editor opens on the next turn of the run loop: set in
-                // one update, the push started before the source existed and fell back to a plain slide.
-                selectedItem = item
-            },
-            zoomPicture: { id, frame, picture in
-                if zoomSource?.id == id { zoomSource = ZoomSource(id: id, frame: frame, picture: picture) }
-            },
+            edit: { selectedItem = $0 },
             editInNewWindow: { openWindow(id: "editCutling", value: $0.id) },
             duplicate: duplicateCard,
             rename: { item in renameDraft = item.name; renameItem = item },

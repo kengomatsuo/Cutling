@@ -271,6 +271,8 @@ struct WordChips: View {
     @State private var draft = ""
     /// The pill a tap selected: Delete removes it, as in Mail's To field.
     @State private var selected: String?
+    /// Bumped by a pill tap: the field takes the keyboard, so its Delete key is there to remove the pill, as in Mail.
+    @State private var focusRequest = 0
 
     var body: some View {
         WrapLayout {
@@ -297,7 +299,10 @@ struct WordChips: View {
             .frame(height: compact ? 22 : 28)
             .background(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(Self.pillFill), in: Capsule())
             .contentShape(Capsule())
-            .onTapGesture { selected = isSelected ? nil : word }
+            .onTapGesture {
+                selected = isSelected ? nil : word
+                if !isSelected { focusRequest += 1 }
+            }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text(verbatim: word))
             .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
@@ -315,7 +320,7 @@ struct WordChips: View {
     @ViewBuilder private var field: some View {
         #if os(iOS)
         KeywordTextField(text: $draft, placeholder: String(localized: "Add Keyword"), compact: compact,
-                         onSubmit: commit, onDeleteWhenEmpty: deleteBackward)
+                         focusRequest: focusRequest, onSubmit: commit, onDeleteWhenEmpty: deleteBackward)
             .frame(width: compact ? 90 : 120, height: compact ? 22 : 28)
             .onChange(of: draft) { _, now in
                 if !now.isEmpty { selected = nil }
@@ -359,6 +364,7 @@ private struct KeywordTextField: UIViewRepresentable {
     @Binding var text: String
     let placeholder: String
     let compact: Bool
+    let focusRequest: Int
     let onSubmit: () -> Void
     let onDeleteWhenEmpty: () -> Void
 
@@ -388,13 +394,18 @@ private struct KeywordTextField: UIViewRepresentable {
         if field.text != text { field.text = text }
         field.onDeleteWhenEmpty = onDeleteWhenEmpty
         context.coordinator.parent = self
+        if context.coordinator.focusRequest != focusRequest {
+            context.coordinator.focusRequest = focusRequest
+            if !field.isFirstResponder { DispatchQueue.main.async { field.becomeFirstResponder() } }
+        }
     }
 
     func makeCoordinator() -> Coordinator { Coordinator(parent: self) }
 
     final class Coordinator: NSObject, UITextFieldDelegate {
         var parent: KeywordTextField
-        init(parent: KeywordTextField) { self.parent = parent }
+        var focusRequest: Int
+        init(parent: KeywordTextField) { self.parent = parent; focusRequest = parent.focusRequest }
         @objc func changed(_ field: UITextField) { parent.text = field.text ?? "" }
         func textFieldShouldReturn(_ field: UITextField) -> Bool { parent.onSubmit(); return false }
     }
