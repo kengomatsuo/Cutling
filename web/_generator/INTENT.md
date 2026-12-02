@@ -21,8 +21,13 @@ small floating picker opens at your cursor and you choose an item.
 
 It costs money once. There are no ads, no subscription, no in-app purchases, no
 accounts, no analytics, no tracking, no third-party code. There is no server: the
-developer has literally no way to see your data. Your saved items live on your device,
-and only sync — through your own iCloud, optionally — if you turn that on.
+developer has literally no way to see your data. Your saved items live on your device
+and sync through your own iCloud.
+
+Sync is on from the start on a new install and can be switched off in the app's
+settings; someone who used Cutling before keeps the choice they had. Never write that
+the reader has to turn sync on, or that data reaches iCloud only "if you enable it".
+"Optional" stays true, because sync can be switched off.
 
 The developer is one person, Kenneth Johannes Fang.
 
@@ -58,7 +63,7 @@ plural of that borrowed noun. If your language does not mark plurals, do not inv
 Plain, warm, direct, confident, never salesy. Short sentences. Address the reader the
 way a good consumer app addresses them in your language — pick the register (formal
 or informal "you", or an impersonal construction) that a well-made Apple-adjacent app
-would use for your market, and hold it consistently across all 178 strings.
+would use for your market, and hold it consistently across all 219 strings.
 
 Do not write English word order in your language's words. Compose the sentence the way
 your language builds it. Idioms, punctuation conventions, spacing, quotation marks and
@@ -71,7 +76,7 @@ meaning. Do not pad. If your language says something in fewer words, use fewer w
 
 ## Hard mechanical rules
 
-1. **Output valid JSON**, UTF-8, same 181 keys as `translations/en-US.json`, nothing
+1. **Output valid JSON**, UTF-8, same 222 keys as `translations/en-US.json`, nothing
    added, nothing dropped. Preserve `_language_code` and `_language_name` as the correct
    values for your locale (`_language_name` is your language's own name for itself, as
    listed in `locales.json`). Preserve `_rtl` as the right boolean for your script.
@@ -101,8 +106,8 @@ meaning. Do not pad. If your language says something in fewer words, use fewer w
    your locale genuinely uses them in app UI). The snippet caps are written as the tokens
    `{{MAX_TEXT_CUTLINGS}}` and `{{MAX_IMAGE_CUTLINGS}}`, copied exactly; the build fills in
    the live app's caps (round hundreds), so write each sentence to read right with any of them.
-7. Dates: `March 8, 2026` and `July 1, 2026` — write them in your language's normal
-   date form, same dates.
+7. Dates: `March 8, 2026`, `July 1, 2026` and `December 2, 2026` — write them in your
+   language's normal date form, same dates.
 
 ---
 
@@ -240,7 +245,9 @@ screenshot. Headings are sentence case. No exclamation marks.
 ## Retired keys
 
 `how_it_works_title`, `step1_*` to `step4_*` are no longer on any page. Leave them in
-the files; nothing reads them.
+the files; nothing reads them. `step4_text` still has to be true: iCloud keeps cutlings
+in sync across iPhone, iPad and Mac; sync is on from the start and can be switched off
+in settings.
 
 ## Front page — why it costs money
 
@@ -287,9 +294,9 @@ must stay short enough for a card heading.
 
 - `privacy_teaser_title` — short heading meaning privacy comes first.
 - `privacy_teaser_text` — Cutling collects no data at all: no analytics, no crash
-  reports, no third-party SDKs. Your cutlings stay on your device, or in your own iCloud
-  account if you choose to switch sync on. The developer cannot reach your data, full
-  stop.
+  reports, no third-party SDKs. Your cutlings stay on your device and in your own iCloud
+  account. Sync is on from the start and can be switched off in settings. The developer
+  cannot reach your data, full stop.
 - `privacy_teaser_link` — link text: read the full privacy policy.
 
 ## FAQ page
@@ -317,15 +324,16 @@ calm and concrete.
   internet or send anything anywhere. Everything stays on the device.
 - `faq_q4` — is my data safe?
 - `faq_a4` — yes. Zero data collected: no analytics, no tracking, no crash reports, no
-  third-party SDKs. Cutlings are stored locally on the device, or in your own iCloud
-  account if you switch sync on. The developer has no way of reaching your data. On Mac,
+  third-party SDKs. Cutlings are stored on the device and, for as long as sync is on, in
+  your own iCloud account. The developer has no way of reaching your data. On Mac,
   the clipboard history stays on that Mac, is never synced, and skips anything a password
   manager marks as concealed, so copied passwords never land in it.
 - `faq_q5` — how does iCloud sync work?
-- `faq_a5` — when switched on, it uses Apple's private CloudKit database to keep
-  cutlings in sync across your Apple devices. Only you can reach that data, through your
-  Apple ID. The developer has no access to synced data. It is optional and can be
-  switched off in settings at any time.
+- `faq_a5` — iCloud sync uses Apple's private CloudKit database to keep cutlings in
+  sync across your Apple devices. On a new install it is on from the start. Only you can
+  reach that data, through your Apple ID. The developer has no access to synced data. It
+  is optional and can be switched off in settings at any time. Name the sync as the
+  subject of the first sentence.
 - `faq_q6` — are there limits on how many cutlings I can save?
 - `faq_a6` — up to `{{MAX_TEXT_CUTLINGS}}` text cutlings and `{{MAX_IMAGE_CUTLINGS}}` image cutlings; text cutlings hold up to
   1,000 characters each.
@@ -421,7 +429,8 @@ Five problems, each a title naming the symptom and a paragraph fixing it.
 Legal text. Precise, plain, no flourish. Keep every factual claim exactly as stated.
 
 - `privacy_page_title` — heading: privacy policy.
-- `privacy_effective` — effective date: 8 March 2026, in your language's date form.
+- `privacy_effective` — effective date: 2 December 2026, in your language's date form.
+  It is the date of the newest entry in `privacy_changes_log`.
 - `privacy_summary` — a one-paragraph summary in a highlighted box: Cutling does not
   collect, store or transmit any of your data to the developer. Your data stays on your
   device, or syncs privately through your own iCloud account, which is optional.
@@ -439,9 +448,9 @@ Legal text. Precise, plain, no flourish. Keep every factual claim exactly as sta
   on your device, and your data is never sent to the developer or to any third-party
   server.
 - `privacy_icloud_title` — heading: iCloud sync, marked optional in parentheses.
-- `privacy_icloud_intro` — Cutling offers optional iCloud sync to keep cutlings
-  synchronised across your Apple devices. Ends by introducing the list below, so it
-  should end with a colon.
+- `privacy_icloud_intro` — Cutling uses iCloud sync to keep cutlings synchronised
+  across your Apple devices. Sync is optional, and on a new install it is on from the
+  start. Ends by introducing the list below, so it should end with a colon.
 - `privacy_icloud_li1` — list item: cutlings sync through your own iCloud account using
   Apple's private CloudKit database.
 - `privacy_icloud_li2` — list item: only you can reach your synced data, through your
@@ -468,11 +477,15 @@ Legal text. Precise, plain, no flourish. Keep every factual claim exactly as sta
 - `privacy_changes_title` — heading: changes to this policy.
 - `privacy_changes_text` — if the policy is updated, the changes will be posted on this
   page with a new effective date.
-- `privacy_changes_log` — a dated changelog entry. The date 8 March 2026 is wrapped in
-  `<strong>…</strong>` and followed by a colon inside the tags; then: updated to cover
-  the addition of image cutlings and the optional iCloud sync feature, and clarified
-  that iCloud sync is optional, can be switched off, and that synced data sits in your
-  own iCloud account.
+- `privacy_changes_log` — the dated changelog, newest entry first, all in the one
+  string with a space between entries (no space after a full-width full stop). Each date
+  is wrapped in `<strong>…</strong>` and followed by a colon inside the tags.
+  - 2 December 2026: iCloud sync is now on from the start on a new install and can be
+    switched off in the app's settings. Someone who already used Cutling keeps the
+    setting they had.
+  - 8 March 2026: updated to cover the addition of image cutlings and the optional
+    iCloud sync feature, and clarified that iCloud sync is optional, can be switched
+    off, and that synced data sits in your own iCloud account.
 - `privacy_contact_title` — heading: contact.
 - `privacy_contact_text` — if you have questions about this policy you can reach the
   developer at the email address; address is the link text, href
@@ -505,10 +518,11 @@ Six cards, short title plus two sentences.
   automatically so nothing gets lost, and you can save the ones worth keeping with one
   click. Anything a password manager marks as concealed is skipped, so a copied password
   never lands in the history. Two short sentences at most; it sits on a feature card.
-- `mac_sync_title` / `_desc` — iCloud sync. Turn on iCloud to keep saved cutlings in step
-  across iPhone, iPad and Mac; optional and private.
+- `mac_sync_title` / `_desc` — iCloud sync. iCloud keeps saved cutlings in step across
+  iPhone, iPad and Mac; sync is on from the start and can be switched off in settings.
 - `mac_privacy_title` / `_desc` — private by design. No accounts, no analytics, no
-  tracking; your clipboard stays on your Mac, or in your own iCloud if you enable sync.
+  tracking; your clipboard history stays on your Mac, and your saved cutlings sync only
+  through your own iCloud.
 - `mac_cta_title` — closing heading, an invitation to try it.
 - `mac_cta_text` — download Cutling for Mac and keep everything you reuse one shortcut
   away.

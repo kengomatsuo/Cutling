@@ -63,7 +63,7 @@ Cutling is built with privacy at its core:
 - **Local storage** with optional iCloud sync
 - **No subscription** — paid once
 
-Your cutlings stay on your device — or in your personal iCloud account if you choose to enable sync. The developer cannot access your data, period.
+Your cutlings stay on your device and sync through your personal iCloud account. Sync is on from the start on a new install, and you can turn it off in Settings. The developer cannot access your data, period.
 
 ---
 

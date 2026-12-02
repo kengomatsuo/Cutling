@@ -131,7 +131,7 @@ Check that both devices are signed in to the same Apple ID, have Wi-Fi and Bluet
 
 ## 6. Press blurb
 
-Cutling is a clipboard manager for iPhone, iPad and Mac, made by Kenneth Johannes Fang, one developer. You save text and images you reuse, such as an address, a bank account number, an email signature or a QR code. On iPhone and iPad you switch to the Cutling keyboard in any app and tap an item to insert it. On Mac it sits in the menu bar and a keyboard shortcut opens a picker at your cursor. It costs $4.99 once. There are no accounts, ads, subscriptions, analytics or third-party code, and the developer has no server that could see your data. Sync runs through your own iCloud, and only if you switch it on.
+Cutling is a clipboard manager for iPhone, iPad and Mac, made by Kenneth Johannes Fang, one developer. You save text and images you reuse, such as an address, a bank account number, an email signature or a QR code. On iPhone and iPad you switch to the Cutling keyboard in any app and tap an item to insert it. On Mac it sits in the menu bar and a keyboard shortcut opens a picker at your cursor. It costs $4.99 once. There are no accounts, ads, subscriptions, analytics or third-party code, and the developer has no server that could see your data. Sync runs through your own iCloud, and you can switch it off.
 
 ## 7. Fact sheet
 
