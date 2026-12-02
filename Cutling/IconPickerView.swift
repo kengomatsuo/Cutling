@@ -219,9 +219,9 @@ struct IconPickerView: View {
             ForEach(entries) { entry in
                 let chosen = selectedIcon == entry.id
                 Button { selectedIcon = entry.id } label: {
-                    // Filled, in one system grey, as Shortcuts draws its symbols.
+                    // The exact symbol Shortcuts shows, system grey: the names are Shortcuts' own (filled where its are),
+                    // and SF Symbols draws a watch's or laptop's screen lighter by itself. Forcing the fill variant breaks that.
                     Image(systemName: entry.id)
-                        .symbolVariant(.fill)
                         .font(.system(size: 27))
                         .foregroundStyle(chosen ? AnyShapeStyle(.white) : AnyShapeStyle(Self.symbolGrey))
                         .frame(width: 50, height: 50)
