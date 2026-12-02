@@ -108,6 +108,8 @@ struct SuggestedWordChips: View {
     let words: [String]
     let pending: Bool
     var compact = false
+    /// Off where a list section's header already names the suggestions.
+    var showsHeader = true
     let keep: (String) -> Void
     let dismiss: (String) -> Void
 
@@ -121,20 +123,22 @@ struct SuggestedWordChips: View {
         }
     }
 
+    /// Apple Intelligence's mark and "Suggested": a list section's header, or the top of the suggestions where there is none.
+    static var header: some View {
+        HStack(spacing: 4) {
+            Image(systemName: "apple.intelligence")
+            Text("Suggested")
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(Text("Suggested") + Text(verbatim: ", Apple Intelligence"))
+    }
+
     private var suggestions: some View {
             VStack(alignment: .leading, spacing: 6) {
                 // Says where the words come from, as Apple's guidance asks of generated content.
-                HStack(spacing: 4) {
-                    Image(systemName: "apple.intelligence")
-                    Text("Suggested")
-                }
-                .font(.system(size: compact ? 12 : 13, weight: .semibold))
-                .foregroundStyle(.secondary)
-                .accessibilityElement(children: .combine)
-                .accessibilityLabel(Text("Suggested") + Text(verbatim: ", Apple Intelligence"))
+                if showsHeader { Self.header.font(.system(size: compact ? 12 : 13, weight: .semibold)).foregroundStyle(.secondary) }
                 WrapLayout {
                     if pending && words.isEmpty {
-                        // The chips Apple's model is still writing: grey shapes with a band of light sweeping over them.
                         // What the model is doing, in words, with a band of light crossing them, as Apple Intelligence
                         // shows while it works.
                         Text("Finding keywords…")
@@ -229,13 +233,14 @@ struct WordChips: View {
 #Preview("Suggested keywords") {
     List {
         Section {
-            WordChips(words: ["iban", "rekening", "bca", "transfer", "account", "bank account", "norek", "salary", "invoice", "payment", "bill", "kontrak", "gaji", "sewa"], add: { _ in }, remove: { _ in }).listRowInsets(WordChips.rowInsets)
-            SuggestedWordChips(words: [], pending: true, keep: { _ in }, dismiss: { _ in }).listRowInsets(WordChips.rowInsets)
+            WordChips(words: ["iban", "rekening"], add: { _ in }, remove: { _ in }).listRowInsets(WordChips.rowInsets)
         } header: { Text("Keywords") } footer: { Text("Type one of these and this cutling comes first.") }
         Section {
-            WordChips(words: ["iban", "rekening"], add: { _ in }, remove: { _ in }).listRowInsets(WordChips.rowInsets)
-            SuggestedWordChips(words: ["bank", "transfer", "account number"], pending: false, keep: { _ in }, dismiss: { _ in }).listRowInsets(WordChips.rowInsets)
-        } header: { Text("Keywords") } footer: { Text("Type one of these and this cutling comes first.") }
+            SuggestedWordChips(words: [], pending: true, showsHeader: false, keep: { _ in }, dismiss: { _ in }).listRowInsets(WordChips.rowInsets)
+        } header: { SuggestedWordChips.header }
+        Section {
+            SuggestedWordChips(words: ["bank", "transfer", "account number"], pending: false, showsHeader: false, keep: { _ in }, dismiss: { _ in }).listRowInsets(WordChips.rowInsets)
+        } header: { SuggestedWordChips.header }
     }
 }
 #endif

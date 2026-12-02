@@ -3,7 +3,7 @@
 //  Cutling
 //
 //  A band of light that sweeps across grey text while something loads, as Apple Intelligence shows while it works. No
-//  public API draws it (iOS 27.2 SDK), so it is a gradient mask moving across the text, the technique of SwiftUI-Shimmer
+//  public API draws it (iOS 27.2 SDK), so it is a gradient moving across the text and drawn only on its letters, after SwiftUI-Shimmer
 //  (github.com/markiv/SwiftUI-Shimmer, MIT, Shimmer.swift), mirrored for right-to-left. With Reduce Motion on it is the
 //  system's own pending pulse instead (`invalidatableContent` under the `invalidated` redaction).
 //
@@ -21,11 +21,12 @@ private struct LoadingShine: ViewModifier {
         if reduceMotion {
             content.invalidatableContent().redacted(reason: .invalidated)
         } else {
+            // The text keeps its own colour (secondary grey reads 4.3:1 on white); a band of light passes over its letters only.
             content
-                .mask {
-                    // The band: 30% of the run, full ink in its middle, the rest at a third.
-                    LinearGradient(colors: [.black.opacity(0.35), .black, .black.opacity(0.35)],
-                                   startPoint: start, endPoint: end)
+                .overlay {
+                    LinearGradient(colors: [.clear, .white.opacity(0.85), .clear], startPoint: start, endPoint: end)
+                        .mask(content)
+                        .allowsHitTesting(false)
                 }
                 .animation(.linear(duration: 1.5).delay(0.25).repeatForever(autoreverses: false), value: swept)
                 .onAppear { DispatchQueue.main.async { swept = true } }
