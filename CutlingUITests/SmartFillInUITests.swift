@@ -120,7 +120,10 @@ final class SmartFillInUITests: XCTestCase {
 
     @MainActor
     private func openFillACutling(from name: String, in app: XCUIApplication, shotName: String) {
-        card(name, in: app).press(forDuration: 1.2)
+        // The card's own element (card-sized), not its name label, which may sit under the floating search field.
+        let whole = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'cutlingCard' AND label CONTAINS %@", name))
+            .allElementsBoundByIndex.first { $0.frame.height > 100 && $0.isHittable }
+        (whole ?? card(name, in: app)).press(forDuration: 1.2)
         let share = app.buttons["Share"].firstMatch
         XCTAssertTrue(share.waitForExistence(timeout: 5), "No Share in the card's menu")
         share.tap()

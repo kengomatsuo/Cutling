@@ -959,8 +959,10 @@ final class KeyboardJourneyUITests: XCTestCase {
             _ = typed
             sleep(1)
             let settled = read()
-            let gridTop = (settled.keys ?? []).filter { settled.shows($0.frame, grid: true) }.map(\.frame.minY).min() ?? .infinity
-            XCTAssertLessThan(gridTop, gridTopWithLine - 20, "The cards did not take the line's place once it cleared")
+            // A card stands in the band the line held: a whole row, or (a grid scrolled to its end keeps its end in view) a row
+            // that peeks under the top fade.
+            let band = CGRect(x: 0, y: gridTopWithLine - 40, width: settled.size.width, height: 30)
+            XCTAssertTrue((settled.keys ?? []).contains { $0.frame.intersects(band) }, "The cards did not take the line's place once it cleared")
             shot("29-after-typing")
             // Without Full Access Open Cutling still opens the app: the keyboard asks the system, and a refusal would leave the menu open.
             let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
