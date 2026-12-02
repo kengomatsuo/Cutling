@@ -497,7 +497,11 @@ final class KeyboardJourneyUITests: XCTestCase {
     /// Select All and Cut from the field's edit menu: the field is empty after, and the text is on the clipboard.
     private func cutAll(_ host: XCUIApplication? = nil) {
         field.press(forDuration: 1.0)
-        var screen = until("the field's edit menu", host: host) { $0.button(label: "Select All") != nil || $0.button(label: "Cut") != nil }
+        let menu: (Screen) -> Bool = { $0.button(label: "Select All") != nil || $0.button(label: "Cut") != nil }
+        // A long press on a field full of text can leave only the loupe's caret; a tap on that caret is iOS's other way
+        // to the edit menu.
+        if wait(host, timeout: 4, answeringPastePrompts: false, menu) == nil { field.tap() }
+        var screen = until("the field's edit menu", host: host, menu)
         if screen.button(label: "Cut") == nil, let all = screen.button(label: "Select All") {
             tap(at: all, host: host)
             screen = until("Cut in the edit menu", host: host) { $0.button(label: "Cut") != nil }
