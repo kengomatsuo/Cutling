@@ -25,7 +25,8 @@ import AppKit
 #endif
 
 struct OpenCutlingByIDIntent: OpenIntent {
-    static var title: LocalizedStringResource = "Copy Cutling"
+    /// Its own name in Shortcuts: it copies and then opens Cutling, where CopyCutlingIntent copies silently.
+    static var title: LocalizedStringResource = "Copy and Open Cutling"
     static var description = IntentDescription("Copy a cutling's contents to the clipboard.")
 
     @Parameter(title: "Cutling")

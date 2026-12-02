@@ -22,6 +22,9 @@ enum CutlingScreen: String, AppEnum {
 
 struct OpenCutlingIntent: OpenIntent {
     static var title: LocalizedStringResource = "Open Cutling"
+    /// Only Control Center's buttons run it; Shortcuts offers New Text Cutling, New Image Cutling and Add from Clipboard
+    /// for the same screens, where this one listed a second "Open Cutling" beside the app's own.
+    static var isDiscoverable: Bool { false }
 
     @Parameter(title: "Screen")
     var target: CutlingScreen
