@@ -449,6 +449,11 @@ extension Cutling {
     /// A symbol's filled version where SF Symbols has one ("building.columns" → "building.columns.fill"), else the name as
     /// given. Cards, the keyboard and widgets draw a cutling's icon as saved, and Cutling 1.6's picker and the app's own
     /// defaults ("document", "photo", "link") saved outline names; Shortcuts draws its icons filled.
+    /// Whether two names are one symbol, filled or not: icons Cutling gave in outline are saved filled since 2.0.
+    static func sameSymbol(_ a: String, _ b: String) -> Bool {
+        a == b || filledSymbolName(a) == filledSymbolName(b)
+    }
+
     static func filledSymbolName(_ name: String) -> String {
         guard !name.hasSuffix(".fill"), !name.contains(".fill.") else { return name }
         let filled = name + ".fill"
@@ -647,13 +652,21 @@ struct Cutling: Identifiable, Codable, Hashable, Sendable {
     /// reverts a newer change here (one did: a card's icon went back to the one it had in March). Records saved by older
     /// builds lack the newer fields, so the local values survive.
     nonisolated static func merging(remote: Cutling, onto local: Cutling) -> Cutling {
-        guard remote.lastModifiedDate >= local.lastModifiedDate else { return local }
+        guard !isNewer(local.lastModifiedDate, than: remote.lastModifiedDate) else { return local }
         var merged = remote
         merged.createdDate = min(local.createdDate, remote.createdDate)
         merged.userSetInputType = remote.userSetInputType || local.userSetInputType
         merged.format = remote.format ?? local.format
         merged.pinned = remote.pinned ?? local.pinned
         return merged
+    }
+
+    /// Whether a copy changed at `date` is newer than one changed at `other`. A date past this device's clock by more
+    /// than five minutes counts as now: a device whose clock ran ahead would otherwise stamp a card that outranks every
+    /// later edit from the others for as long as its clock stays ahead.
+    nonisolated static func isNewer(_ date: Date, than other: Date) -> Bool {
+        let latest = Date().addingTimeInterval(300)
+        return min(date, latest) > min(other, latest)
     }
 
     /// The one ordering rule for every list (grid, keyboard, Mac picker, Shortcuts):

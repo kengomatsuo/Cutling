@@ -150,8 +150,11 @@ struct CutlingApp: App {
         // A new install syncs through iCloud from the start, as Notes and Reminders do; the setup's Sync page and Settings
         // turn it off. Someone who has used Cutling before keeps the choice they had.
         let defaults = UserDefaults.standard
+        // A reinstall clears both keys, so a choice saved in iCloud's key-value store (written where the switch is) wins.
         if defaults.object(forKey: "hasCompletedSetup") == nil, defaults.object(forKey: "iCloudSyncEnabled") == nil {
-            defaults.set(true, forKey: "iCloudSyncEnabled")
+            NSUbiquitousKeyValueStore.default.synchronize()
+            let saved = NSUbiquitousKeyValueStore.default.object(forKey: "iCloudSyncEnabled") as? Bool
+            defaults.set(saved ?? true, forKey: "iCloudSyncEnabled")
         }
         #if DEBUG
         // FormattingUITests and KeyboardMemoryUITests start on the grid, not the first-run guide.

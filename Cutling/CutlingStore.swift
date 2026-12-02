@@ -1123,14 +1123,11 @@ class CutlingStore: ObservableObject {
         var changed = false
         for i in cutlings.indices {
             let filled = Cutling.filledSymbolName(cutlings[i].icon)
-            if filled != cutlings[i].icon { cutlings[i].icon = filled; cutlings[i].lastModifiedDate = Date(); changed = true }
+            if filled != cutlings[i].icon { cutlings[i].icon = filled; changed = true }
         }
-        if changed {
-            save()
-            #if MAIN_APP
-            if let sm = syncManager { Task { for c in cutlings { await sm.enqueueSave(c) }; await sm.flushPendingChanges() } }
-            #endif
-        }
+        // Here only, with each card's date kept and nothing sent: every 2.0 device fills icons itself (as a fetch does),
+        // and a restamped card would outrank edits other devices made before this one updated.
+        if changed { save() }
     }
 
     /// One-time migration: detect input type categories for existing text cutlings

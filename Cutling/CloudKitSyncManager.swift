@@ -303,7 +303,7 @@ final actor CloudKitSyncManager {
                 // Update existing cutlings with remote data; a newer copy here stays and goes up again.
                 for i in local.indices {
                     if let remote = remoteByID[local[i].id.uuidString] {
-                        if remote.lastModifiedDate < local[i].lastModifiedDate { kept.append(local[i]) }
+                        if Cutling.isNewer(local[i].lastModifiedDate, than: remote.lastModifiedDate) { kept.append(local[i]) }
                         local[i] = Cutling.merging(remote: remote, onto: local[i])
                     }
                 }
@@ -453,7 +453,16 @@ final actor CloudKitSyncManager {
         let pinned = (record["pinned"] as? Int).map { $0 != 0 }
 
         var imageFilename: String? = nil
-        if kind == .image, let asset = record["imageAsset"] as? CKAsset, let fileURL = asset.fileURL {
+        // A newer copy here keeps its own picture: the merge keeps the local cutling, whose file is named by its id, so
+        // copying an older remote asset over that file first would hand the old picture back under the newer date.
+        // Icons are drawn filled as Shortcuts draws them, whatever an older build saved; no device restamps a card to do it.
+        let (localIsNewer, filledIcon) = await MainActor.run {
+            (store.cutlings.first { $0.id == id }.map { Cutling.isNewer($0.lastModifiedDate, than: lastModified) } ?? false,
+             Cutling.filledSymbolName(icon))
+        }
+        if kind == .image, localIsNewer {
+            imageFilename = id.uuidString + ".png"
+        } else if kind == .image, let asset = record["imageAsset"] as? CKAsset, let fileURL = asset.fileURL {
             // Stored like any picture: the file and its thumbnail together.
             imageFilename = await store.storeImage(copying: fileURL, named: id.uuidString + ".png")
             if imageFilename == nil { Self.log.error("Failed to copy image asset") }
@@ -463,7 +472,7 @@ final actor CloudKitSyncManager {
             id: id,
             name: name,
             value: value,
-            icon: icon,
+            icon: filledIcon,
             kind: kind,
             imageFilename: imageFilename,
             sortOrder: sortOrder,
@@ -513,7 +522,7 @@ final actor CloudKitSyncManager {
             // Apply modifications (add or update); a newer copy here stays and goes up again.
             for (id, remoteCutling) in mods {
                 if let idx = current.firstIndex(where: { $0.id.uuidString == id }) {
-                    if remoteCutling.lastModifiedDate < current[idx].lastModifiedDate { kept.append(current[idx]) }
+                    if Cutling.isNewer(current[idx].lastModifiedDate, than: remoteCutling.lastModifiedDate) { kept.append(current[idx]) }
                     current[idx] = Cutling.merging(remote: remoteCutling, onto: current[idx])
                 } else {
                     current.append(remoteCutling)
@@ -692,7 +701,7 @@ extension CloudKitSyncManager: CKSyncEngineDelegate {
                     let cutlings = await MainActor.run { store.cutlings }
                     if let local = cutlings.first(where: { $0.id.uuidString == id }) {
                         // Last-writer-wins: pick the one with newer lastModifiedDate
-                        if local.lastModifiedDate > remoteCutling.lastModifiedDate {
+                        if Cutling.isNewer(local.lastModifiedDate, than: remoteCutling.lastModifiedDate) {
                             // Local is newer — re-upload with server's change tag
                             setLastKnownRecord(serverRecord, for: id)
                             newPendingZoneChanges.append(.saveRecord(failedRecord.recordID))
