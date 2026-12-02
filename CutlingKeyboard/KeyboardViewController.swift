@@ -216,8 +216,9 @@ struct SpaceTrackpad: ViewModifier {
     private static let cancelThreshold: CGFloat = 40
     /// Apple's keyboard, measured (TrackpadParityUITests, iOS 27.2, iPhone): the cursor moves one character for each
     /// whole 5 pt the finger slides across (3 pt: none, 5 and 8 pt: one, 12 pt: two, 40 pt: eight, 80 pt: sixteen) and
-    /// one wrapped row for each whole 12 pt up or down (14 pt: one row, 26 pt: two). An extension can move the caret only
-    /// by characters (`UITextDocumentProxy` has no floating cursor, iOS 27.2 SDK), so it steps by those amounts.
+    /// one wrapped row for each whole 12 pt up or down (14 pt: one row, 26 pt: two), keeping its x. An extension can move
+    /// the caret only by characters (`UITextDocumentProxy` has no floating cursor, iOS 27.2 SDK), so it lays the text out
+    /// as the field does and steps by those amounts.
     static let stepAcross: CGFloat = 5
     static let stepDown: CGFloat = 12
     private static let press = UIImpactFeedbackGenerator(style: .light)
@@ -1005,53 +1006,94 @@ class KeyboardViewController: UIInputViewController {
     /// The space bar's trackpad: moves the cursor `characters` across and `lines` up (negative) or down.
     fileprivate func moveCursor(characters: Int, lines: Int) {
         let proxy = textDocumentProxy
-        // The field's width is not told to a keyboard; it is about the keyboard's less the field's margins, and its 17 pt
-        // text wraps at about one character per 11.5 pt (32 a row on a 440 pt iPhone, measured with Apple's cursor).
-        let wrap = max(10, Int((view.bounds.width - 70) / 11.5))
-        let offset = Self.cursorOffset(characters: characters, lines: lines, wrap: wrap,
+        // A keyboard is not told the field's width or font. Apple's own wraps the setup guide's field (body text, 17 pt)
+        // at the keyboard's width less 104 pt: its first row ends at "lazy " on a 440 pt iPhone, iOS 27.2.
+        let offset = Self.cursorOffset(characters: characters, lines: lines, width: max(120, view.bounds.width - 104),
+                                       font: .preferredFont(forTextStyle: .body),
                                        before: proxy.documentContextBeforeInput ?? "", after: proxy.documentContextAfterInput ?? "")
         guard offset != 0 else { return }
         proxy.adjustTextPosition(byCharacterOffset: offset)
         refreshWordBeforeCursor()
     }
 
-    /// The `adjustTextPosition(byCharacterOffset:)` offset (UTF-16, as `cursorLength`) that moves the cursor
-    /// `characters` across and `lines` up or down in the text the proxy shows around it, keeping the cursor's column
-    /// from line to line. A line is a run of `wrap` characters, as a paragraph wraps in the field, or the paragraph's
-    /// last, shorter run; the cursor stops at either end of that text.
-    static func cursorOffset(characters: Int, lines: Int, wrap: Int = .max, before: String, after: String) -> Int {
-        let head = Array(before), text = head + Array(after)
-        let start = head.count
-        var index = start
-        func lineStart(_ i: Int) -> Int { var j = i; while j > 0, !text[j - 1].isNewline { j -= 1 }; return j }
-        func lineEnd(_ i: Int) -> Int { var j = i; while j < text.count, !text[j].isNewline { j += 1 }; return j }
-        if lines != 0 {
-            let column = (index - lineStart(index)) % wrap
-            for _ in 0..<abs(lines) {
-                let first = lineStart(index), end = lineEnd(index)
-                if lines < 0 {
-                    if index - first >= wrap { index -= wrap; continue }
-                    guard first > 0 else { index = 0; break }
-                    // Into the previous paragraph's last wrapped run.
-                    let previous = lineStart(first - 1), runs = (first - 1 - previous) / wrap
-                    index = min(previous + runs * wrap + column, first - 1)
-                } else {
-                    let row = (index - first) / wrap
-                    if row < (end - first) / wrap { index = min(index + wrap, end); continue }
-                    guard end < text.count else { index = text.count; break }
-                    index = min(end + 1 + column, lineEnd(end + 1))
-                }
+    /// The `adjustTextPosition(byCharacterOffset:)` offset (UTF-16) that moves the cursor `lines` rows up or down and
+    /// `characters` across in the text the proxy shows around it, laid out with TextKit as the field wraps it (by words,
+    /// at `width`, in `font`). Up and down keep the cursor's x, as Apple's does (from the end of "A second line to move
+    /// into", two rows up lands after "dog and keeps running pa"); across, it stops at its row's start or end.
+    static func cursorOffset(characters: Int, lines: Int, width: CGFloat, font: UIFont, before: String, after: String) -> Int {
+        let text = before + after
+        let length = (text as NSString).length
+        let start = (before as NSString).length
+        guard length > 0 else { return 0 }
+        let storage = NSTextStorage(string: text, attributes: [.font: font])
+        let layout = NSLayoutManager()
+        let container = NSTextContainer(size: CGSize(width: width, height: .greatestFiniteMagnitude))
+        container.lineFragmentPadding = 0
+        layout.addTextContainer(container)
+        storage.addLayoutManager(layout)
+        layout.ensureLayout(for: container)
+
+        /// The row a caret at `index` sits on: its rect and the characters on it, without the newline or wrapping space
+        /// that ends it, so the caret stays on the row.
+        func row(_ index: Int) -> (rect: CGRect, range: NSRange) {
+            if index >= length, text.last?.isNewline == true {
+                let r = layout.extraLineFragmentRect
+                return (r, NSRange(location: length, length: 0))
             }
+            let glyph = layout.glyphIndexForCharacter(at: min(index, length - 1))
+            var glyphs = NSRange()
+            let rect = unsafe layout.lineFragmentRect(forGlyphAt: glyph, effectiveRange: &glyphs)
+            var chars = unsafe layout.characterRange(forGlyphRange: glyphs, actualGlyphRange: nil)
+            let ns = text as NSString
+            if chars.length > 0, let last = Unicode.Scalar(ns.character(at: NSMaxRange(chars) - 1)),
+               CharacterSet.whitespacesAndNewlines.contains(last), NSMaxRange(chars) < length || CharacterSet.newlines.contains(last) {
+                chars.length -= 1
+            }
+            return (rect, chars)
         }
-        // Across, the cursor stays on its row, as Apple's stops at the row's start or end.
+        func caretX(_ index: Int) -> CGFloat {
+            let line = row(index)
+            guard index < length, index < NSMaxRange(line.range) || line.range.length == 0 else {
+                // At a row's end: just past its last glyph.
+                guard line.range.length > 0 else { return line.rect.minX }
+                let lastGlyph = layout.glyphIndexForCharacter(at: NSMaxRange(line.range) - 1)
+                return layout.boundingRect(forGlyphRange: NSRange(location: lastGlyph, length: 1), in: container).maxX
+            }
+            return layout.location(forGlyphAt: layout.glyphIndexForCharacter(at: index)).x + line.rect.minX
+        }
+
+        var index = start
+        if lines != 0 {
+            let here = row(index)
+            let x = caretX(index)
+            let y = here.rect.midY + CGFloat(lines) * here.rect.height
+            let top = unsafe layout.lineFragmentRect(forGlyphAt: 0, effectiveRange: nil).midY
+            let bottom = layout.extraLineFragmentRect.isEmpty
+                ? unsafe layout.lineFragmentRect(forGlyphAt: max(0, layout.numberOfGlyphs - 1), effectiveRange: nil).midY
+                : layout.extraLineFragmentRect.midY
+            let target = CGPoint(x: x, y: min(max(y, top), bottom))
+            let targetRow: (rect: CGRect, range: NSRange)
+            if !layout.extraLineFragmentRect.isEmpty, target.y >= layout.extraLineFragmentRect.minY {
+                targetRow = (layout.extraLineFragmentRect, NSRange(location: length, length: 0))
+            } else {
+                var fraction: CGFloat = 0
+                let glyph = unsafe layout.glyphIndex(for: target, in: container, fractionOfDistanceThroughGlyph: &fraction)
+                let char = layout.characterIndexForGlyph(at: glyph)
+                targetRow = row(char)
+                index = fraction > 0.5 ? char + 1 : char
+            }
+            if targetRow.range.length == 0 { index = targetRow.range.location }
+            index = min(max(index, targetRow.range.location), NSMaxRange(targetRow.range))
+        }
         if characters != 0 {
-            let first = lineStart(index), end = lineEnd(index)
-            let rowStart = first + (index - first) / wrap * wrap
-            let rowEnd = min(rowStart + wrap, end)
-            index = min(max(index + characters, rowStart), rowEnd)
+            let line = row(index)
+            index = min(max(index + characters, line.range.location), NSMaxRange(line.range))
         }
-        index = min(max(index, 0), text.count)
-        return index < start ? -String(text[index..<start]).utf16.count : String(text[start..<index]).utf16.count
+        index = min(max(index, 0), length)
+        // Never split a composed character (emoji, accents): move to the nearest whole one.
+        let ns = text as NSString
+        if index > 0, index < length { index = ns.rangeOfComposedCharacterSequence(at: index).location }
+        return index - start
     }
 
     /// Type with Your Keyboard: remembers where the cursor was, then goes to the person's keyboard.
