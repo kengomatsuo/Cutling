@@ -827,7 +827,9 @@ final class KeyboardJourneyUITests: XCTestCase {
             safari.activate()
             var back = until("Safari's box again", host: safari, timeout: 20) { $0.nodes.contains { $0.label == "Long insert box" } }
             if let f = back.nodes.first(where: { $0.label == "Long insert box" })?.frame { tap(at: f, host: safari) }
-            back = until("Cutling's keyboard in Safari again", host: safari) { $0.cutlingUp }
+            // iOS may bring its own keyboard back after Cutling opened from another app's field; the globe goes to Cutling.
+            back = until("a keyboard in Safari again", host: safari) { $0.cutlingUp || $0.systemKeys > 0 }
+            if !back.cutlingUp { toCutling(host: safari); back = until("Cutling's keyboard in Safari again", host: safari) { $0.cutlingUp } }
             screen = back
             // The long text arrives whole in a web page's box.
             let before = text(screen).count

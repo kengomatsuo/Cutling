@@ -136,9 +136,12 @@ final class EditorsJourneyUITests: JourneyCase {
     /// An element by identifier, tapped once its place has held for a read (a sheet or a popover still arriving takes no touch).
     private func tapID(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
         var place = until("\(id) on screen", file: file, line: line) { $0.has(id: id) }.frame(id: id)
-        for _ in 0..<6 {
+        // Held for two reads 0.3 s apart: a sheet that opens as the keyboard's bar leaves rises a moment after it lands.
+        var held = 0
+        for _ in 0..<12 where held < 2 {
+            usleep(300_000)
             let now = read().frame(id: id)
-            if now == place, now != nil { break }
+            held = now == place && now != nil ? held + 1 : 0
             place = now
         }
         if let place { tap(place) }
