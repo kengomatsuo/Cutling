@@ -134,6 +134,7 @@ final class KeyboardOnlyUITests: XCTestCase {
     /// Create, type, Ask Each Time, a date, Save, copy and fill in: each by key first, a touch only where no key did it.
     @MainActor
     func testHardwareKeyboardOnIPad() throws {
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .pad, "An iPad walk: its hardware keyboard and toolbar")
         let app = launch()
         XCTAssertTrue(any(app, "cutlingCard").waitForExistence(timeout: 30), "No cards")
         note("software keyboard shown at start: \(app.keyboards.count > 0)")
@@ -433,10 +434,9 @@ final class KeyboardOnlyUITests: XCTestCase {
         let app = launch()
         let card = any(app, "cutlingCard")
         XCTAssertTrue(card.waitForExistence(timeout: 30), "No cards")
-        // The fill-in sheet by touch (card menu > Copy), as the fill-in tests do.
-        card.press(forDuration: 1.2)
-        let copy = app.buttons["Copy"].firstMatch
-        XCTAssertTrue(copy.waitForExistence(timeout: 5), "No Copy in the card's menu")
+        // The fill-in sheet by touch: the card's corner button copies it, as the fill-in tests do.
+        let copy = app.buttons["copyButton"].firstMatch
+        XCTAssertTrue(copy.waitForExistence(timeout: 5), "No copy button on the card")
         copy.tap()
         let field = any(app, "fillInField")
         XCTAssertTrue(field.waitForExistence(timeout: 10), "No fill-in sheet")

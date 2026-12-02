@@ -58,10 +58,11 @@ final class SmartFillInUITests: XCTestCase {
         let app = launch()
         let order = card("Order shipped", in: app)
         XCTAssertTrue(order.waitForExistence(timeout: 30), "No Order shipped card")
-        order.press(forDuration: 1.2)
-        let copy = app.buttons["Copy"].firstMatch
-        XCTAssertTrue(copy.waitForExistence(timeout: 5), "No Copy in the card's menu")
-        copy.tap()
+        // The card's own corner button copies it (its menu has no Copy).
+        let copy = app.buttons.matching(identifier: "copyButton").allElementsBoundByIndex
+            .first { order.frame.contains(CGPoint(x: $0.frame.midX, y: $0.frame.midY)) }
+        XCTAssertNotNil(copy, "No copy button on the Order shipped card")
+        copy?.tap()
         let fields = app.textFields.matching(identifier: "fillInField")
         XCTAssertTrue(fields.firstMatch.waitForExistence(timeout: 10), "No fill-in sheet")
         shot("app-1-sheet")

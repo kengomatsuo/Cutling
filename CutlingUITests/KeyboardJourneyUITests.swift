@@ -498,9 +498,9 @@ final class KeyboardJourneyUITests: XCTestCase {
     private func cutAll(_ host: XCUIApplication? = nil) {
         field.press(forDuration: 1.0)
         let menu: (Screen) -> Bool = { $0.button(label: "Select All") != nil || $0.button(label: "Cut") != nil }
-        // A long press on a field full of text can leave only the loupe's caret; a tap on that caret is iOS's other way
-        // to the edit menu.
-        if wait(host, timeout: 4, answeringPastePrompts: false, menu) == nil { field.tap() }
+        // A long press on a field full of text can leave only the loupe's caret. A double tap selects a word and always
+        // brings the edit menu (a tap reaches it only when it lands on the caret itself, which a wrapped field moved).
+        if wait(host, timeout: 4, answeringPastePrompts: false, menu) == nil { field.doubleTap() }
         var screen = until("the field's edit menu", host: host, menu)
         if screen.button(label: "Cut") == nil, let all = screen.button(label: "Select All") {
             tap(at: all, host: host)
