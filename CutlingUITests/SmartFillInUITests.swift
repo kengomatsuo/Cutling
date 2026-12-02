@@ -31,7 +31,7 @@ final class SmartFillInUITests: XCTestCase {
 
     private func launch(_ extra: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments += ["-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-FILLIN_TEST", "-SMARTFILL", "-hasCompletedSetup", "YES",
+        app.launchArguments += ["-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-FILLIN_TEST", "-SMARTFILL", "-UnlockAsPastBuyer", "-hasCompletedSetup", "YES",
                                 "-hasSeenInteractiveTutorial", "YES"] + extra
         app.launch()
         return app

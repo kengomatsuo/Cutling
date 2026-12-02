@@ -39,7 +39,7 @@ final class TutorialFillInUITests: SetupMockTestCase {
         let app = XCUIApplication()
         // -RESET_TIPS: the walkthrough's tips are unseen, as for a new person; iOS before 26 cannot make a tip a run closed
         // eligible again, so a simulator that ran this before kept the Save tip closed.
-        app.launchArguments += ["-RESET_TIPS", "-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-hasCompletedSetup", "YES",
+        app.launchArguments += ["-RESET_TIPS", "-UnlockAsPastBuyer", "-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-hasCompletedSetup", "YES",
                                 "-hasSeenInteractiveTutorial", "NO"]
         app.launch()
         sleep(4)
