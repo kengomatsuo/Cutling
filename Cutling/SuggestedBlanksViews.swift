@@ -220,6 +220,10 @@ struct WordChips: View {
     /// In a list, a row of 28 pt pills takes 9 pt above and below and the list's 20 pt sides, so it stands as tall as a
     /// text field row beside it (46 pt, measured in an inset grouped list on iOS 27.2).
     static let rowInsets = EdgeInsets(top: 9, leading: 20, bottom: 9, trailing: 20)
+    /// Apple Intelligence's header and its pills read as one row: no separator between them and 8 pt apart. They are two
+    /// list rows underneath, because a list grows a row it inserts smoothly but snaps a row whose content grows.
+    static let headerInsets = EdgeInsets(top: 9, leading: 20, bottom: 4, trailing: 20)
+    static let joinedInsets = EdgeInsets(top: 4, leading: 20, bottom: 9, trailing: 20)
 
     let words: [String]
     var compact = false
@@ -368,15 +372,18 @@ private struct SuggestionArrival: View {
         List {
             Section {
                 WordChips(words: ["iban", "rekening"], add: { _ in }, remove: { _ in }).listRowInsets(WordChips.rowInsets)
-                SuggestionsHeader(pending: !done).listRowInsets(WordChips.rowInsets)
+                SuggestionsHeader(pending: !done)
+                    .listRowInsets(done ? WordChips.headerInsets : WordChips.rowInsets)
+                    .listRowSeparator(.hidden, edges: .bottom)
                 if done {
                     SuggestionPills(words: ["bank", "transfer", "account number"], keep: { _ in }, dismiss: { _ in })
-                        .listRowInsets(WordChips.rowInsets)
+                        .listRowInsets(WordChips.joinedInsets)
+                        .listRowSeparator(.hidden, edges: .top)
                 }
             } header: { Text("Keywords") } footer: { Text("Type one of these and this cutling comes first.") }
         }
         .animation(.snappy(duration: 0.3), value: done)
-        .task { try? await Task.sleep(for: .milliseconds(1850)); done = true }
+        .task { try? await Task.sleep(for: .milliseconds(1800)); done = true }
     }
 }
 

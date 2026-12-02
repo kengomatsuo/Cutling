@@ -734,15 +734,17 @@ struct TextDetailView: View {
                     WordChips(words: shownWords, add: addWord, remove: removeWord)
                         .listRowInsets(WordChips.rowInsets)
                     // Apple Intelligence's suggestions in a row under the keywords they would join.
-                    // Apple Intelligence's header row (its mark stays; its text blurs from "Finding keywords…" to
-                    // "Suggested"), and the suggestions as a row of their own the list inserts under it, growing the card.
+                    // Apple Intelligence's header (its mark stays; its text blurs from "Finding keywords…" to "Suggested")
+                    // and its pills, joined into one row to the eye (WordChips.headerInsets).
                     if wordsPending || !suggestedWords.isEmpty {
                         SuggestionsHeader(pending: wordsPending && suggestedWords.isEmpty)
-                            .listRowInsets(WordChips.rowInsets)
+                            .listRowInsets(suggestedWords.isEmpty ? WordChips.rowInsets : WordChips.headerInsets)
+                            .listRowSeparator(.hidden, edges: .bottom)
                     }
                     if !suggestedWords.isEmpty {
                         SuggestionPills(words: suggestedWords, keep: addWord, dismiss: removeWord)
-                            .listRowInsets(WordChips.rowInsets)
+                            .listRowInsets(WordChips.joinedInsets)
+                            .listRowSeparator(.hidden, edges: .top)
                     }
                 } header: {
                     Text("Keywords")
