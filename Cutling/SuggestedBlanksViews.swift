@@ -116,9 +116,6 @@ struct SuggestionsHeader: View {
     @Environment(\.keywordsAnimation) private var motion
     let pending: Bool
     var compact = false
-    /// In a list, with its pills in the row beneath: the header sits at the foot of its row, 8 pt over the pills, since
-    /// the list makes every row at least 52 pt (iOS 27) and centring the header there left it 16.5 pt above them.
-    var overPills = false
 
     var body: some View {
         HStack(spacing: 10) {
@@ -139,7 +136,6 @@ struct SuggestionsHeader: View {
             .font(.system(size: compact ? 12 : 15))
         }
         .animation(motion, value: pending)
-        .frame(maxHeight: overPills ? .infinity : nil, alignment: .bottom)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Text(pending ? "Finding keywords…" : "Suggested") + Text(verbatim: ", Apple Intelligence"))
         .alignmentGuide(.listRowSeparatorLeading) { d in d[.leading] }
@@ -163,7 +159,7 @@ struct SuggestionsHeader: View {
 }
 
 /// The keywords Apple's model suggests, each added with its ⊕ as Reminders adds a suggestion, removed from its menu.
-/// In a list it is a row of its own under the header, so the list's own row insertion grows the card to fit it.
+/// Each pill is filled with the card's own colour, so a pill sliding to its new place covers what it passes.
 struct SuggestionPills: View {
     @Environment(\.keywordsAnimation) private var motion
     let words: [String]
@@ -181,27 +177,52 @@ struct SuggestionPills: View {
                     }
                     .font(.system(size: compact ? 12 : 15))
                     .padding(.horizontal, compact ? 8 : 10).frame(height: compact ? 22 : 28)
+                    .background(Capsule().fill(Self.cardFill))
                     .overlay(Capsule().strokeBorder(.tertiary, lineWidth: 1))
                     .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)
                 .accessibilityAction(named: Text("Remove \(word)")) { dismiss(word) }
                 .contextMenu { Button(role: .destructive) { dismiss(word) } label: { Text("Remove \(word)") } }
-                .transition(.scale(scale: 0.8).combined(with: .opacity))
+                .transition(.opacity)
             }
         }
         .animation(motion, value: words)
-        .alignmentGuide(.listRowSeparatorLeading) { d in d[.leading] }
+    }
+
+    #if os(iOS)
+    private static let cardFill = Color(.secondarySystemGroupedBackground)
+    #else
+    private static let cardFill = Color(nsColor: .controlBackgroundColor)
+    #endif
+}
+
+/// A height a list row takes on frame by frame. A list sizes its row once for the new content and snaps to it, so
+/// fewer or more wrapped lines would jump the card; through `animatableData` each frame of the animation lays the row out
+/// again at the height in between, and the card grows or shrinks with the pills.
+private struct SteppedHeight: ViewModifier, Animatable {
+    var height: CGFloat?
+    var animatableData: CGFloat {
+        get { height ?? 0 }
+        set { height = newValue }
+    }
+    func body(content: Content) -> some View {
+        content.frame(height: height, alignment: .top)
     }
 }
 
-/// The header and its suggestions together, for a card outside a list (the Mac and wide editors), where the stack's
-/// own animation grows the card.
+/// Apple Intelligence's header and its suggestions as one row: the header stays where it is while the pills fade in
+/// beneath it, and the row's height follows its content frame by frame (`SteppedHeight`), in a list or a card.
 struct SuggestedWordChips: View {
     @Environment(\.keywordsAnimation) private var motion
+    @Environment(\.defaultMinListRowHeight) private var rowMinimum
+    @State private var height: CGFloat?
     let words: [String]
     let pending: Bool
     var compact = false
+    /// In a list (`WordChips.suggestionsInsets`): the header keeps to the top of the list's minimum row while it waits,
+    /// where the list would centre it and the mark would then rise as the pills arrive.
+    var inList = false
     let keep: (String) -> Void
     let dismiss: (String) -> Void
 
@@ -211,10 +232,18 @@ struct SuggestedWordChips: View {
                 SuggestionsHeader(pending: pending && words.isEmpty, compact: compact)
                 if !words.isEmpty {
                     SuggestionPills(words: words, compact: compact, keep: keep, dismiss: dismiss)
-                        .transition(.blurReplace)
+                        // They fade in once the row has grown most of the way, so no line shows past the card's edge.
+                        .transition(.asymmetric(insertion: .opacity.animation(.easeOut(duration: 0.2).delay(0.15)), removal: .opacity))
                 }
             }
             .animation(motion, value: words)
+            .fixedSize(horizontal: false, vertical: true)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { new in
+                if height == nil { height = new } else { withAnimation(motion) { height = new } }
+            }
+            .modifier(SteppedHeight(height: height))
+            .frame(maxWidth: .infinity, minHeight: inList ? rowMinimum - 15.5 : nil, alignment: .topLeading)
+            .alignmentGuide(.listRowSeparatorLeading) { d in d[.leading] }
         }
     }
 }
@@ -224,11 +253,9 @@ struct WordChips: View {
     /// In a list, a row of 28 pt pills takes 9 pt above and below and the list's 20 pt sides: 46 pt, which the list raises
     /// to its 52 pt row minimum like the text field rows beside it (measured in an inset grouped list on iOS 27.2).
     static let rowInsets = EdgeInsets(top: 9, leading: 20, bottom: 9, trailing: 20)
-    /// Apple Intelligence's header and its pills read as one row: no separator between them, and the header at the foot
-    /// of its row (`overPills`), 8 pt over the pills, as their wrapped lines are 6 pt apart. They are two list rows
-    /// underneath, because a list grows a row it inserts smoothly but snaps a row whose content grows.
-    static let headerInsets = EdgeInsets(top: 9, leading: 20, bottom: 6, trailing: 20)
-    static let joinedInsets = EdgeInsets(top: 0, leading: 20, bottom: 9, trailing: 20)
+    /// Apple Intelligence's row: the mark's box holds about 4.6 pt above its ink, so 6.5 pt here shows the same 9 pt edge
+    /// above the mark as below the last line of pills (measured 9.0 and 8.9 pt).
+    static let suggestionsInsets = EdgeInsets(top: 6.5, leading: 20, bottom: 9, trailing: 20)
 
     let words: [String]
     var compact = false
@@ -377,14 +404,9 @@ private struct SuggestionArrival: View {
         List {
             Section {
                 WordChips(words: ["iban", "rekening"], add: { _ in }, remove: { _ in }).listRowInsets(WordChips.rowInsets)
-                SuggestionsHeader(pending: !done, overPills: done)
-                    .listRowInsets(done ? WordChips.headerInsets : WordChips.rowInsets)
-                    .listRowSeparator(.hidden, edges: .bottom)
-                if done {
-                    SuggestionPills(words: ["bank", "transfer", "account number", "iban code", "swift", "rekening bca", "salary", "payment details"], keep: { _ in }, dismiss: { _ in })
-                        .listRowInsets(WordChips.joinedInsets)
-                        .listRowSeparator(.hidden, edges: .top)
-                }
+                SuggestedWordChips(words: done ? ["bank", "transfer", "account number", "iban code", "swift", "rekening bca", "salary", "payment details"] : [],
+                                   pending: !done, inList: true, keep: { _ in }, dismiss: { _ in })
+                    .listRowInsets(WordChips.suggestionsInsets)
             } header: { Text("Keywords") } footer: { Text("Type one of these and this cutling comes first.") }
         }
         .animation(.snappy(duration: 0.3), value: done)
@@ -393,4 +415,23 @@ private struct SuggestionArrival: View {
 }
 
 #Preview("Keywords and suggestions") { SuggestionArrival() }
+
+private struct SuggestionShrink: View {
+    @State private var words = ["bank", "transfer", "account number", "iban code", "swift", "rekening bca", "salary", "payment details"]
+    var body: some View {
+        List {
+            Section {
+                WordChips(words: ["iban", "rekening"], add: { _ in }, remove: { _ in }).listRowInsets(WordChips.rowInsets)
+                SuggestedWordChips(words: words, pending: false, inList: true, keep: { _ in }, dismiss: { _ in })
+                    .listRowInsets(WordChips.suggestionsInsets)
+            } header: { Text("Keywords") } footer: { Text("Type one of these and this cutling comes first.") }
+        }
+        .task {
+            try? await Task.sleep(for: .milliseconds(1850))
+            withAnimation(.snappy(duration: 0.3)) { words.removeAll { ["account number", "iban code", "rekening bca"].contains($0) } }
+        }
+    }
+}
+
+#Preview("Shrink") { SuggestionShrink() }
 #endif
