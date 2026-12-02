@@ -24,13 +24,28 @@ struct ScreenFillSetup: View {
     @State private var byHand = false
     private var isPad: Bool { UIDevice.current.userInterfaceIdiom == .pad }
 
+    /// The Action button came with iPhone 15 Pro (iPhone16,1) and every iPhone since; an iPhone 15, 14 or SE has only Back
+    /// Tap. iOS offers no way to ask, so the model identifier says (the simulator names the device it stands for).
+    static let hasActionButton: Bool = {
+        var id = ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] ?? ""
+        if id.isEmpty {
+            var info = utsname()
+            uname(&info)
+            id = withUnsafeBytes(of: &info.machine) { String(decoding: $0.prefix { $0 != 0 }, as: UTF8.self) }
+        }
+        guard id.hasPrefix("iPhone"), let major = Int(id.dropFirst(6).prefix { $0.isNumber }) else { return false }
+        return major >= 16
+    }()
+
     var body: some View {
         AppleSheetPage(title: "Fill from the Screen", subtitle: "One press reads the chat you’re in.", topPadding: 8,
                        buttonTitle: "Add Shortcut", buttonID: "addShortcutButton", action: add) {
             VStack(alignment: .leading, spacing: 16) {
                 SetupStepLine(number: 1, text: "Add the shortcut.")
                 // An iPad has no Action button or Back Tap: its one press is a Control Center control.
-                SetupStepLine(number: 2, text: isPad ? "In Control Center, add it as a control." : "In Settings, choose it for the Action button or Back Tap.")
+                SetupStepLine(number: 2, text: isPad ? "In Control Center, add it as a control."
+                              : Self.hasActionButton ? "In Settings, choose it for the Action button or Back Tap."
+                              : "In Settings, choose it for Back Tap.")
                 SetupStepLine(number: 3, text: "In a chat, press. Then tap a cutling in the keyboard.")
                 if byHand {
                     Text("In Shortcuts, add Take Screenshot, then Fill from Screenshot.")
