@@ -190,6 +190,38 @@ extension UTType {
     static let cutling = UTType(exportedAs: "com.matsuokengo.Cutling.cutling")
 }
 
+/// What a shared item holds when iOS 17 hands Cutling's own share over as an unregistered dynamic type and a file URL
+/// (no Cutling type, no PNG): the cutling's payload from whichever arrives, else bytes that make a picture. The share and
+/// Fill a Cutling extensions read through this when their typed reads find nothing.
+enum SharedFallback {
+    case payload(CutlingPayload)
+    case picture(Data)
+
+    static func read(_ provider: NSItemProvider) async -> SharedFallback? {
+        var blobs: [Data] = []
+        for id in provider.registeredTypeIdentifiers {
+            guard let item = try? await provider.loadItem(forTypeIdentifier: id) else { continue }
+            if let url = item as? URL, url.isFileURL, let data = try? Data(contentsOf: url) { blobs.append(data) }
+            else if let data = item as? Data { blobs.append(data) }
+        }
+        for data in blobs {
+            if let payload = try? JSONDecoder().decode(CutlingPayload.self, from: data) { return .payload(payload) }
+        }
+        #if canImport(UIKit)
+        for data in blobs where UIImage(data: data) != nil { return .picture(data) }
+        #endif
+        return nil
+    }
+
+    /// The picture it carries: a picture's bytes, or an image cutling's.
+    var pictureData: Data? {
+        switch self {
+        case .picture(let data): data
+        case .payload(let payload): payload.cutling.kind == .image ? payload.imageData : nil
+        }
+    }
+}
+
 /// Wire format for cutling drag-and-drop. The custom `.cutling` UTType lets us
 /// preserve full metadata (name, icon, color, triggers, etc.) on round-trip,
 /// while String/PNG proxy representations let other apps still receive the

@@ -651,7 +651,7 @@ struct ShareView: View {
 
                 // iOS 17 hands a cutling shared from the app as an unregistered dynamic type and a file URL, not as Cutling's
                 // own type or a PNG: read the payload from whichever arrives, else the bytes as a picture.
-                if let found = await Self.payloadOrPicture(from: provider) {
+                if let found = await SharedFallback.read(provider) {
                     switch found {
                     case .payload(let payload):
                         let original = payload.cutling
@@ -740,27 +740,6 @@ struct ShareView: View {
         return await withCheckedContinuation { continuation in
             _ = provider.loadDataRepresentation(forTypeIdentifier: type.identifier) { data, _ in continuation.resume(returning: data) }
         }
-    }
-
-    private enum Found { case payload(CutlingPayload), picture(Data) }
-
-    /// Whatever a provider holds that the typed branches missed: a cutling payload under any type or in a file it points to,
-    /// else bytes that make a picture. Text is left to the text branches.
-    private static func payloadOrPicture(from provider: NSItemProvider) async -> Found? {
-        var blobs: [Data] = []
-        for id in provider.registeredTypeIdentifiers {
-            if id == UTType.fileURL.identifier || id == UTType.url.identifier {
-                if let item = try? await provider.loadItem(forTypeIdentifier: id), let url = item as? URL, url.isFileURL,
-                   let data = try? Data(contentsOf: url) { blobs.append(data) }
-            } else if let data = await data(from: provider, type: UTType(id) ?? UTType(importedAs: id)) {
-                blobs.append(data)
-            }
-        }
-        for data in blobs {
-            if let payload = try? JSONDecoder().decode(CutlingPayload.self, from: data) { return .payload(payload) }
-        }
-        for data in blobs where UIImage(data: data) != nil { return .picture(data) }
-        return nil
     }
 
     /// A picture's bytes: as `public.image` in whatever form it comes, else from the first image type the provider lists.

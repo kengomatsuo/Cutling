@@ -180,8 +180,9 @@ struct FillACutlingView: View {
             for provider in item.attachments ?? [] {
                 if provider.hasItemConformingToTypeIdentifier(UTType.plainText.identifier),
                    let shared = await Self.string(from: provider) { text += shared + "\n" }
-                else if provider.hasItemConformingToTypeIdentifier(UTType.image.identifier), text.isEmpty, picture == nil,
-                        let data = await Self.imageData(from: provider) {
+                else if text.isEmpty, picture == nil,
+                        let data = provider.hasItemConformingToTypeIdentifier(UTType.image.identifier)
+                            ? await Self.imageData(from: provider) : await SharedFallback.read(provider)?.pictureData {
                     // The picture reader: values, and the chat's name from the band under the status bar (iphone-context IC1).
                     let own = FillInFinder.own(fromCutlingTexts: CutlingStore.shared.cutlings.filter { $0.kind == .text }.map(\.plainValue))
                     let reading = await PictureReader.read(data, own: own)
