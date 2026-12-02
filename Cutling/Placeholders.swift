@@ -857,26 +857,30 @@ nonisolated struct Placeholders: Sendable {
             (" before ", { clockMinutes($0).map { .before($0) } }),
             (" after ", { clockMinutes($0).map { .after($0) } }),
         ]
-        // The leftmost operator wins; at one place the longer (listed first) does.
-        var best: (range: Range<String.Index>, make: (String) -> Condition.Test?)?
-        for (word, make) in operators {
+        // The leftmost operator wins; at one place the longer (listed first) does, unless what follows it does not fit
+        // (`Note is empty please` is an `is` test of "empty please"), when the next one there is tried.
+        var found: [(range: Range<String.Index>, order: Int, make: (String) -> Condition.Test?)] = []
+        for (order, (word, make)) in operators.enumerated() {
             let padded = lower + " "
             guard let range = padded.range(of: word) else { continue }
-            let clipped = range.lowerBound..<min(range.upperBound, lower.endIndex)
-            if best == nil || clipped.lowerBound < best!.range.lowerBound { best = (clipped, make) }
+            found.append((range.lowerBound..<min(range.upperBound, lower.endIndex), order, make))
         }
-        guard let best else { return nil }
-        let subject = String(text[..<best.range.lowerBound]).trimmingCharacters(in: .whitespaces)
-        var value = String(text[best.range.upperBound...]).trimmingCharacters(in: .whitespaces)
-        if value.count >= 2, let first = value.first, let last = value.last, "\"“”'‘’".contains(first), "\"“”'‘’".contains(last) {
-            value = String(value.dropFirst().dropLast())
+        guard let leftmost = found.map(\.range.lowerBound).min() else { return nil }
+        for candidate in found.filter({ $0.range.lowerBound == leftmost }).sorted(by: { $0.order < $1.order }) {
+            let subject = String(text[..<candidate.range.lowerBound]).trimmingCharacters(in: .whitespaces)
+            var value = String(text[candidate.range.upperBound...]).trimmingCharacters(in: .whitespaces)
+            if value.count >= 2, let first = value.first, let last = value.last, "\"“”'‘’".contains(first), "\"“”'‘’".contains(last) {
+                value = String(value.dropFirst().dropLast())
+            }
+            guard !subject.isEmpty, isLabel(subject) else { return nil }
+            guard let test = candidate.make(value) else { continue }
+            let condition = Condition(subject: subject, test: test)
+            switch test {
+            case .before, .after: return subject.lowercased() == "time" ? condition : nil
+            default: return subject.lowercased() == "time" ? nil : condition
+            }
         }
-        guard !subject.isEmpty, isLabel(subject), let test = best.make(value) else { return nil }
-        let condition = Condition(subject: subject, test: test)
-        switch test {
-        case .before, .after: return subject.lowercased() == "time" ? condition : nil
-        default: return subject.lowercased() == "time" ? nil : condition
-        }
+        return nil
     }
 
     /// `12:00`, `9:30`, `17` as minutes after midnight.
