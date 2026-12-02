@@ -101,126 +101,160 @@ struct SuggestedBlanksStrip: View {
     }
 }
 
-/// Keywords Apple's model wrote, offered under its mark: a tap keeps one (it becomes the cutling's), × dismisses it.
-/// While the model is still reading the cutling, grey placeholder chips pulse in the system's pending state
-/// (`invalidatableContent` under the `invalidated` redaction).
+/// Keywords Apple's model wrote, in a row under the cutling's own: Apple Intelligence's mark in its colours at the left,
+/// as Reminders marks its suggestions, then "Finding keywords…" with a band of its colours crossing it while the model
+/// works (the mark breathes meanwhile), then the suggestions, each added with its ⊕ as Reminders adds one.
 struct SuggestedWordChips: View {
     let words: [String]
     let pending: Bool
     var compact = false
-    /// Off where a list section's header already names the suggestions.
-    var showsHeader = true
     let keep: (String) -> Void
     let dismiss: (String) -> Void
 
     var body: some View {
         if pending || !words.isEmpty {
-            suggestions
-                .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }
-                // "Finding keywords…" gives way to the words, and kept or dismissed words leave, in place.
-                .animation(.snappy(duration: 0.25), value: words)
-                .animation(.snappy(duration: 0.25), value: pending)
-        }
-    }
-
-    /// Apple Intelligence's mark and "Suggested": a list section's header, or the top of the suggestions where there is none.
-    static var header: some View {
-        HStack(spacing: 4) {
-            Image(systemName: "apple.intelligence")
-            Text("Suggested")
-        }
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel(Text("Suggested") + Text(verbatim: ", Apple Intelligence"))
-    }
-
-    private var suggestions: some View {
-            VStack(alignment: .leading, spacing: 6) {
-                // Says where the words come from, as Apple's guidance asks of generated content.
-                if showsHeader { Self.header.font(.system(size: compact ? 12 : 13, weight: .semibold)).foregroundStyle(.secondary) }
-                WrapLayout {
-                    if pending && words.isEmpty {
-                        // What the model is doing, in words, with a band of light crossing them, as Apple Intelligence
-                        // shows while it works.
-                        Text("Finding keywords…")
-                            .font(.system(size: compact ? 12 : 15))
-                            .foregroundStyle(.secondary)
-                            .loadingShine()
-                    } else {
+            HStack(alignment: .center, spacing: 10) {
+                Self.mark(size: compact ? 16 : 20)
+                    .modifier(Working(active: pending && words.isEmpty))
+                    .accessibilityLabel(Text("Suggested") + Text(verbatim: ", Apple Intelligence"))
+                if pending && words.isEmpty {
+                    Text("Finding keywords…")
+                        .font(.system(size: compact ? 12 : 15))
+                        .loadingShine(colors: Color.appleIntelligence)
+                        .foregroundStyle(.tertiary)
+                        .transition(.opacity)
+                } else {
+                    WrapLayout {
                         ForEach(words, id: \.self) { word in
-                            HStack(spacing: 4) {
-                                Button { keep(word) } label: {
-                                    HStack(spacing: 3) {
-                                        Image(systemName: "plus").font(.system(size: compact ? 9 : 11, weight: .bold))
-                                        Text(verbatim: word)
-                                    }
+                            Button { keep(word) } label: {
+                                HStack(spacing: 4) {
+                                    Image(systemName: "plus.circle").foregroundStyle(.tint)
+                                    Text(verbatim: word)
                                 }
-                                .buttonStyle(.plain)
-                                Button { dismiss(word) } label: {
-                                    Image(systemName: "xmark").font(.system(size: compact ? 8 : 10, weight: .bold)).foregroundStyle(.secondary)
-                                }
-                                .buttonStyle(.plain)
-                                .accessibilityLabel(Text("Remove \(word)"))
+                                .font(.system(size: compact ? 12 : 15))
+                                .padding(.horizontal, compact ? 8 : 10).frame(height: compact ? 22 : 28)
+                                .overlay(Capsule().strokeBorder(.tertiary, lineWidth: 1))
+                                .contentShape(Capsule())
                             }
-                            .font(.system(size: compact ? 12 : 15))
-                            .padding(.horizontal, compact ? 8 : 10).frame(height: compact ? 22 : 30)
-                            .overlay(Capsule().strokeBorder(.tertiary, lineWidth: 1))
+                            .buttonStyle(.plain)
+                            .accessibilityAction(named: Text("Remove \(word)")) { dismiss(word) }
+                            .contextMenu { Button(role: .destructive) { dismiss(word) } label: { Text("Remove \(word)") } }
+                            .transition(.scale(scale: 0.8).combined(with: .opacity))
                         }
                     }
                 }
             }
+            .animation(.snappy(duration: 0.25), value: words)
+            .animation(.snappy(duration: 0.25), value: pending)
+            .alignmentGuide(.listRowSeparatorLeading) { d in d[.leading] }
         }
     }
 
+    /// The mark breathes while the model works (SF Symbols' breathe, iOS 18; a pulse on iOS 17).
+    private struct Working: ViewModifier {
+        let active: Bool
+        func body(content: Content) -> some View {
+            if #available(iOS 18, macOS 15, *) { content.symbolEffect(.breathe, isActive: active) }
+            else { content.symbolEffect(.pulse, isActive: active) }
+        }
+    }
+
+    /// Apple Intelligence's mark filled with its colours: SF Symbols draws `apple.intelligence` in one colour only.
+    static func mark(size: CGFloat) -> some View {
+        Image(systemName: "apple.intelligence")
+            .font(.system(size: size, weight: .medium))
+            .foregroundStyle(AngularGradient(colors: Color.appleIntelligence + [Color.appleIntelligence[0]], center: .center))
+    }
+}
 
 /// The cutling's words as removable chips and an "Add Keyword" field.
 struct WordChips: View {
-    /// In a list, a row of 30 pt chips takes 8 pt above and below and the list's 20 pt sides, so it stands as tall as a
+    /// In a list, a row of 28 pt pills takes 9 pt above and below and the list's 20 pt sides, so it stands as tall as a
     /// text field row beside it (46 pt, measured in an inset grouped list on iOS 27.2).
-    static let rowInsets = EdgeInsets(top: 8, leading: 20, bottom: 8, trailing: 20)
+    static let rowInsets = EdgeInsets(top: 9, leading: 20, bottom: 9, trailing: 20)
 
     let words: [String]
     var compact = false
     let add: (String) -> Void
     let remove: (String) -> Void
     @State private var draft = ""
+    /// The pill a tap selected: Delete removes it, as in Mail's To field.
+    @State private var selected: String?
 
     var body: some View {
         WrapLayout {
             ForEach(words, id: \.self) { word in
-                HStack(spacing: 4) {
-                    Text(verbatim: word).font(.system(size: compact ? 12 : 15)).lineLimit(1)
-                    Button { remove(word) } label: {
-                        Image(systemName: "xmark").font(.system(size: compact ? 8 : 10, weight: .bold)).foregroundStyle(.secondary)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(Text("Remove \(word)"))
-                }
-                .padding(.horizontal, compact ? 8 : 10).frame(height: compact ? 22 : 30)
-                .background(compact ? AnyShapeStyle(Color.accentColor.opacity(0.18)) : AnyShapeStyle(.quaternary), in: Capsule())
-                .transition(.scale(scale: 0.8).combined(with: .opacity))
+                pill(word)
+                    .transition(.scale(scale: 0.8).combined(with: .opacity))
             }
-            TextField("Add Keyword", text: $draft)
-                .accessibilityIdentifier("addKeywordField")
-                .textFieldStyle(.plain)
-                .font(.system(size: compact ? 12 : 15))
-                .frame(width: compact ? 90 : 120, height: compact ? 22 : 30)
-                .onSubmit { commit() }
-                // A comma ends a word as Return does.
-                .onChange(of: draft) { _, now in
-                    guard let last = now.lastIndex(where: { ",;、，；".contains($0) }) else { return }
-                    CutlingWords.keywords(in: String(now[...last])).forEach(add)
-                    draft = String(now[now.index(after: last)...])
-                }
-                #if os(iOS)
-                .submitLabel(.done)
-                .autocorrectionDisabled()
-                .textInputAutocapitalization(.never)
-                #endif
+            field
         }
-        // A token comes and goes in place, and the row grows or shrinks with it, as Mail's To field does.
+        // A pill comes and goes in place, and the row grows or shrinks with it, as Mail's To field does.
         .animation(.snappy(duration: 0.25), value: words)
-        // The list's separator starts at the row's edge, where the tokens start, not at the first token's word.
+        .animation(.snappy(duration: 0.15), value: selected)
+        // The list's separator starts at the row's edge, where the pills start, not at the first pill's word.
         .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }
+    }
+
+    /// Mail's recipient pill (iOS 27.2, measured): the app's tint on a light neutral fill, about 28 pt tall, no ×; a tap
+    /// selects it (tint fill, white text) and Delete removes it.
+    private func pill(_ word: String) -> some View {
+        let isSelected = selected == word
+        return Text(verbatim: word)
+            .font(.system(size: compact ? 12 : 15))
+            .lineLimit(1)
+            .foregroundStyle(isSelected ? AnyShapeStyle(.white) : AnyShapeStyle(.tint))
+            .padding(.horizontal, compact ? 8 : 10)
+            .frame(height: compact ? 22 : 28)
+            .background(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(Self.pillFill), in: Capsule())
+            .contentShape(Capsule())
+            .onTapGesture { selected = isSelected ? nil : word }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(verbatim: word))
+            .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
+            .accessibilityAction(named: Text("Remove \(word)")) { remove(word) }
+    }
+
+    private static var pillFill: Color {
+        #if os(iOS)
+        Color(uiColor: .systemGray6)
+        #else
+        Color(nsColor: .quaternaryLabelColor)
+        #endif
+    }
+
+    @ViewBuilder private var field: some View {
+        #if os(iOS)
+        KeywordTextField(text: $draft, placeholder: String(localized: "Add Keyword"), compact: compact,
+                         onSubmit: commit, onDeleteWhenEmpty: deleteBackward)
+            .frame(width: compact ? 90 : 120, height: compact ? 22 : 28)
+            .onChange(of: draft) { _, now in
+                if !now.isEmpty { selected = nil }
+                // A comma ends a keyword as Return does.
+                guard let last = now.lastIndex(where: { ",;、，；".contains($0) }) else { return }
+                CutlingWords.keywords(in: String(now[...last])).forEach(add)
+                draft = String(now[now.index(after: last)...])
+            }
+        #else
+        TextField("Add Keyword", text: $draft)
+            .accessibilityIdentifier("addKeywordField")
+            .textFieldStyle(.plain)
+            .font(.system(size: compact ? 12 : 15))
+            .frame(width: compact ? 90 : 120, height: compact ? 22 : 28)
+            .onSubmit { commit() }
+            .onKeyPress(.delete) { draft.isEmpty ? (deleteBackward(), KeyPress.Result.handled).1 : .ignored }
+            .onChange(of: draft) { _, now in
+                guard let last = now.lastIndex(where: { ",;、，；".contains($0) }) else { return }
+                CutlingWords.keywords(in: String(now[...last])).forEach(add)
+                draft = String(now[now.index(after: last)...])
+            }
+        #endif
+    }
+
+    /// Delete in the empty field: removes the selected pill, else selects the last one first, as Mail does.
+    private func deleteBackward() {
+        if let word = selected { remove(word); selected = nil }
+        else { selected = words.last }
     }
 
     private func commit() {
@@ -229,18 +263,66 @@ struct WordChips: View {
     }
 }
 
+#if os(iOS)
+/// The keyword field: UIKit's text field, which tells Delete in an empty field (SwiftUI's does not), so the field can
+/// select and remove pills as Mail's To field does.
+private struct KeywordTextField: UIViewRepresentable {
+    @Binding var text: String
+    let placeholder: String
+    let compact: Bool
+    let onSubmit: () -> Void
+    let onDeleteWhenEmpty: () -> Void
+
+    final class Field: UITextField {
+        var onDeleteWhenEmpty: () -> Void = {}
+        override func deleteBackward() {
+            if text?.isEmpty ?? true { onDeleteWhenEmpty() }
+            super.deleteBackward()
+        }
+    }
+
+    func makeUIView(context: Context) -> Field {
+        let field = Field()
+        field.placeholder = placeholder
+        field.font = .systemFont(ofSize: compact ? 12 : 15)
+        field.autocapitalizationType = .none
+        field.autocorrectionType = .no
+        field.returnKeyType = .done
+        field.accessibilityIdentifier = "addKeywordField"
+        field.delegate = context.coordinator
+        field.addTarget(context.coordinator, action: #selector(Coordinator.changed(_:)), for: .editingChanged)
+        field.setContentHuggingPriority(.defaultLow, for: .horizontal)
+        return field
+    }
+
+    func updateUIView(_ field: Field, context: Context) {
+        if field.text != text { field.text = text }
+        field.onDeleteWhenEmpty = onDeleteWhenEmpty
+        context.coordinator.parent = self
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator(parent: self) }
+
+    final class Coordinator: NSObject, UITextFieldDelegate {
+        var parent: KeywordTextField
+        init(parent: KeywordTextField) { self.parent = parent }
+        @objc func changed(_ field: UITextField) { parent.text = field.text ?? "" }
+        func textFieldShouldReturn(_ field: UITextField) -> Bool { parent.onSubmit(); return false }
+    }
+}
+#endif
+
 #if os(iOS) && DEBUG
-#Preview("Suggested keywords") {
+#Preview("Keywords and suggestions") {
     List {
         Section {
             WordChips(words: ["iban", "rekening"], add: { _ in }, remove: { _ in }).listRowInsets(WordChips.rowInsets)
+            SuggestedWordChips(words: [], pending: true, keep: { _ in }, dismiss: { _ in }).listRowInsets(WordChips.rowInsets)
         } header: { Text("Keywords") } footer: { Text("Type one of these and this cutling comes first.") }
         Section {
-            SuggestedWordChips(words: [], pending: true, showsHeader: false, keep: { _ in }, dismiss: { _ in }).listRowInsets(WordChips.rowInsets)
-        } header: { SuggestedWordChips.header }
-        Section {
-            SuggestedWordChips(words: ["bank", "transfer", "account number"], pending: false, showsHeader: false, keep: { _ in }, dismiss: { _ in }).listRowInsets(WordChips.rowInsets)
-        } header: { SuggestedWordChips.header }
+            WordChips(words: ["iban", "rekening"], add: { _ in }, remove: { _ in }).listRowInsets(WordChips.rowInsets)
+            SuggestedWordChips(words: ["bank", "transfer", "account number"], pending: false, keep: { _ in }, dismiss: { _ in }).listRowInsets(WordChips.rowInsets)
+        } header: { Text("Keywords") } footer: { Text("Type one of these and this cutling comes first.") }
     }
 }
 #endif

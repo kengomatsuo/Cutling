@@ -733,20 +733,15 @@ struct TextDetailView: View {
                 Section {
                     WordChips(words: shownWords, add: addWord, remove: removeWord)
                         .listRowInsets(WordChips.rowInsets)
+                    // Apple Intelligence's suggestions in a row under the keywords they would join.
+                    if wordsPending || !suggestedWords.isEmpty {
+                        SuggestedWordChips(words: suggestedWords, pending: wordsPending, keep: addWord, dismiss: removeWord)
+                            .listRowInsets(WordChips.rowInsets)
+                    }
                 } header: {
                     Text("Keywords")
                 } footer: {
                     Text("Type one of these and this cutling comes first.")
-                }
-                // Suggestions in a section of their own under the keywords, as Reminders lists Apple Intelligence's
-                // suggestions apart from the reminders they would join.
-                if wordsPending || !suggestedWords.isEmpty {
-                    Section {
-                        SuggestedWordChips(words: suggestedWords, pending: wordsPending, showsHeader: false, keep: addWord, dismiss: removeWord)
-                            .listRowInsets(WordChips.rowInsets)
-                    } header: {
-                        SuggestedWordChips.header
-                    }
                 }
             }
             InputTypePickerSection(selectedTriggers: undoHandler.binding($inputTypeTriggers, actionName: String(localized: "Change Input Types")), userSetInputType: $userSetInputType)
