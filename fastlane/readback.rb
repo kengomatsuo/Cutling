@@ -20,9 +20,10 @@ def cell(text) = (text || "").gsub("|", "\\|").gsub("\n", " ")
 # deliver re-sends a frame whose upload already landed, and the second copy still
 # matches disk, so a checksum seen twice in one set is named as a duplicate.
 def md5s(glob) = Dir.glob(File.join(__dir__, glob)).map { |f| Digest::MD5.file(f).hexdigest }.to_set
-def on_disk(sums, disk)
+def on_disk(sums, disk, unfinished = 0)
   dup = sums.size - sums.uniq.size
-  "(on disk #{sums.count { |x| disk.include?(x) }}/#{sums.size}#{dup.positive? ? ", #{dup} DUPLICATE" : ''})"
+  "(on disk #{sums.count { |x| disk.include?(x) }}/#{sums.size}#{dup.positive? ? ", #{dup} DUPLICATE" : ''}" \
+    "#{unfinished.positive? ? ", #{unfinished} not COMPLETE" : ''})"
 end
 DISK_GLOB = { "IOS" => "frames/%s/{iphone,ipad,duo}-*.png", "MAC_OS" => "frames/%s/mac-*.png" }
 
@@ -46,7 +47,7 @@ end
     disk = md5s(format(DISK_GLOB[platform], l.locale))
     sets = l.get_app_screenshot_sets.map do |s|
       shots = s.app_screenshots.to_a
-      "#{s.screenshot_display_type.sub('APP_', '')}=#{shots.size} #{on_disk(shots.map(&:source_file_checksum), disk)}"
+      "#{s.screenshot_display_type.sub('APP_', '')}=#{shots.size} #{on_disk(shots.map(&:source_file_checksum), disk, shots.count { |x| !x.complete? })}"
     end
     kw = l.keywords || ""
     puts "| #{l.locale} | #{cell(kw)} (#{kw.bytesize}) | #{(l.promotional_text || '').size} | #{cell(l.whats_new)} | #{sets.join(' ')} |"
