@@ -31,7 +31,8 @@ enum FillInShared {
     static let lifetime: TimeInterval = 10 * 60
     private static let group = "group.com.matsuokengo.Cutling"
 
-    static var enabled: Bool { UserDefaults(suiteName: group)?.bool(forKey: enabledKey) ?? false }
+    /// On unless switched off: the values stay on this device for 10 minutes, and the switch is in Fill-In Suggestions.
+    static var enabled: Bool { UserDefaults(suiteName: group)?.object(forKey: enabledKey) as? Bool ?? true }
 
     /// The other two Fill-In Suggestions switches of the iPhone page, in the App Group so the keyboard reads them on its next appearance.
     static let suggestDatesKey = "suggestDates"

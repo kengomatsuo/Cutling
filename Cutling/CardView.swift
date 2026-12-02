@@ -139,6 +139,7 @@ struct HostWindowReader: UIViewRepresentable {
 struct CardView: View {
     @EnvironmentObject var store: CutlingStore
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.cardCopyStyle) private var copyStyle
 
     let item: Cutling
     let isSelecting: Bool
@@ -339,8 +340,23 @@ struct CardView: View {
     /// How long the leaving glyph has before the next one comes.
     private static let glyphGap: Duration = .milliseconds(200)
 
-    /// The copy button's colour: the card's own on a light card, white on a picture.
-    private var copyInk: Color { item.kind == .image ? .white : item.tintColor }
+    /// The copy button's colour: the card's own on a light card, white on a picture; in `.grey`, iOS's two greys (the
+    /// secondary label on the tertiary fill), as its neutral round buttons draw.
+    private var copyInk: Color {
+        if item.kind == .image { return .white }
+        return copyStyle == .grey ? Self.greyInk : item.tintColor
+    }
+    private var copyCircle: Color {
+        if item.kind == .image { return .white.opacity(0.3) }
+        return copyStyle == .grey ? Self.greyCircle : item.tintColor.opacity(0.18)
+    }
+    #if os(iOS)
+    private static let greyInk = Color(uiColor: .secondaryLabel)
+    private static let greyCircle = Color(uiColor: .tertiarySystemFill)
+    #else
+    private static let greyInk = Color(nsColor: .secondaryLabelColor)
+    private static let greyCircle = Color(nsColor: .quaternaryLabelColor)
+    #endif
 
     private var topRightButton: some View {
         ZStack {
@@ -366,13 +382,19 @@ struct CardView: View {
                         .foregroundStyle(copyInk)
                         .frame(width: buttonSize, height: buttonSize)
                 }
-                .buttonStyle(CopyPressStyle(circle: copyInk.opacity(item.kind == .image ? 0.3 : 0.18)))
+                .buttonStyle(CopyPressStyle(circle: copyCircle))
                 .disabled(!cardInteractive)
                 .accessibilityLabel(isCopied ? Text("Copied") : Text("Copy"))
                 .accessibilityIdentifier("copyButton")
             }
         }
     }
+}
+
+/// The card's copy button: in the card's colour, or in iOS's two neutral greys.
+enum CardCopyStyle { case tinted, grey }
+extension EnvironmentValues {
+    @Entry var cardCopyStyle: CardCopyStyle = .tinted
 }
 
 /// Shortcuts' play button while held: its glyph fades to half, the circle stays (recorded on iOS 27.2).
@@ -600,6 +622,32 @@ struct CopyDemo: View {
                 copied = false
             }
     }
+}
+
+#Preview("Copy button: colour or two greys") {
+    let cards = [
+        Cutling(name: "Home Address", value: "123 Main Street, Apt 4B", icon: "house.fill", color: "1281ff"),
+        Cutling(name: "Bank Account", value: "IBAN: DE89 3704 0044", icon: "banknote.fill", color: "38c554"),
+    ]
+    VStack(spacing: 14) {
+        ForEach([ColorScheme.light, .dark], id: \.self) { scheme in
+            VStack(alignment: .leading, spacing: 6) {
+                ForEach([CardCopyStyle.tinted, .grey], id: \.self) { style in
+                    HStack(spacing: 12) {
+                        ForEach(cards) { card in
+                            CardView(item: card, isSelecting: false, isSelected: false, isCopied: false, onCopy: {}, onTogglePin: {}, tutorialMode: .normal)
+                                .frame(height: 130)
+                        }
+                    }
+                    .environment(\.cardCopyStyle, style)
+                }
+            }
+            .padding(14)
+            .background(Color(uiColor: .systemGroupedBackground))
+            .environment(\.colorScheme, scheme)
+        }
+    }
+    .environmentObject(CutlingStore.shared)
 }
 
 #Preview("Cards, copy button") {

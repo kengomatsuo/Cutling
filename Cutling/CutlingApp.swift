@@ -147,6 +147,12 @@ struct CutlingApp: App {
         UserDefaults.standard.register(defaults: [
             "autoDetectInputTypes": true,
         ])
+        // A new install syncs through iCloud from the start, as Notes and Reminders do; the setup's Sync page and Settings
+        // turn it off. Someone who has used Cutling before keeps the choice they had.
+        let defaults = UserDefaults.standard
+        if defaults.object(forKey: "hasCompletedSetup") == nil, defaults.object(forKey: "iCloudSyncEnabled") == nil {
+            defaults.set(true, forKey: "iCloudSyncEnabled")
+        }
         #if DEBUG
         // FormattingUITests and KeyboardMemoryUITests start on the grid, not the first-run guide.
         if Self.isKeyboardTestRun {
