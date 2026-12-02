@@ -614,6 +614,12 @@ struct CutlingApp: App {
         if previous < AppVersion("1.2") {
             store.migrateInputTypeTriggers()
         }
+        // 2.0: saved icons draw filled, as Shortcuts draws its icons. A flag of its own, not the version: testers had opened
+        // 2.0 builds before this migration existed.
+        if !UserDefaults.standard.bool(forKey: "iconsFilledMigrated") {
+            store.migrateIconsToFilled()
+            UserDefaults.standard.set(true, forKey: "iconsFilledMigrated")
+        }
     }
 
     // MARK: - What's New

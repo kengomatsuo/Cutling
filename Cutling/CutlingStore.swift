@@ -541,6 +541,8 @@ class CutlingStore: ObservableObject {
         var c = cutling
         c.sortOrder = cutlings.count
         c.lastModifiedDate = Date()
+        // A new cutling's icon is filled, as Shortcuts draws its icons; a pick in Choose Icon later is kept as picked.
+        c.icon = Cutling.filledSymbolName(c.icon)
         applyInputTypeDetection(&c)
         cutlings.append(c)
         lastAddedCutlingID = c.id
@@ -1114,6 +1116,22 @@ class CutlingStore: ObservableObject {
     }
 
     // MARK: - Migrations
+
+    /// One-time migration to 2.0: every saved icon takes its filled version where one exists, since 1.6 saved outline
+    /// names and 2.0 draws icons filled as Shortcuts does.
+    func migrateIconsToFilled() {
+        var changed = false
+        for i in cutlings.indices {
+            let filled = Cutling.filledSymbolName(cutlings[i].icon)
+            if filled != cutlings[i].icon { cutlings[i].icon = filled; cutlings[i].lastModifiedDate = Date(); changed = true }
+        }
+        if changed {
+            save()
+            #if MAIN_APP
+            if let sm = syncManager { Task { for c in cutlings { await sm.enqueueSave(c) }; await sm.flushPendingChanges() } }
+            #endif
+        }
+    }
 
     /// One-time migration: detect input type categories for existing text cutlings
     /// that were created before the auto-detection feature existed.

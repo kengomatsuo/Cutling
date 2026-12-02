@@ -445,6 +445,21 @@ struct CutlingPreview: Codable, Hashable, Sendable {
     var format: TextFormat
 }
 
+extension Cutling {
+    /// A symbol's filled version where SF Symbols has one ("building.columns" → "building.columns.fill"), else the name as
+    /// given. Cards, the keyboard and widgets draw a cutling's icon as saved, and Cutling 1.6's picker and the app's own
+    /// defaults ("document", "photo", "link") saved outline names; Shortcuts draws its icons filled.
+    static func filledSymbolName(_ name: String) -> String {
+        guard !name.hasSuffix(".fill"), !name.contains(".fill.") else { return name }
+        let filled = name + ".fill"
+        #if os(iOS)
+        return UIImage(systemName: filled) != nil ? filled : name
+        #else
+        return NSImage(systemSymbolName: filled, accessibilityDescription: nil) != nil ? filled : name
+        #endif
+    }
+}
+
 struct Cutling: Identifiable, Codable, Hashable, Sendable {
     var id: UUID
     var name: String { didSet { refreshPreview() } }
