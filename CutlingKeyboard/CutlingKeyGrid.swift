@@ -42,6 +42,10 @@ struct CutlingKeyGrid<Key: View>: UIViewRepresentable {
         collection.alwaysBounceVertical = true
         // Keys highlight on touch-down, as they did in the SwiftUI scroll view; a UIKit scroll view delays it.
         collection.delaysContentTouches = false
+        // The grid lays out its own edges: a host that gives the keyboard a top safe area (a third-party app's
+        // window) made UIKit add it to the inset while the grid opened at offset 0, scrolling the first row's
+        // top spacing away so the cards touched the keyboard's edge.
+        collection.contentInsetAdjustmentBehavior = .never
         if #available(iOS 26.0, *) {
             // Both of iOS's edge effects are hidden and KeyGridCollectionView fades the edges itself: in a keyboard on
             // iPhone iOS drew its top band of about 90 pt even at rest, blurring the whole first row (taigikeyboard PR 379
@@ -141,12 +145,14 @@ struct CutlingKeyGrid<Key: View>: UIViewRepresentable {
                     layoutSize: NSCollectionLayoutSize(widthDimension: .fractionalWidth(1), heightDimension: .estimated(200)),
                     subitems: groups)
                 let section = NSCollectionLayoutSection(group: whole)
-                // The old stack: the last section's keys sit `spacing` below the top when nothing comes before
-                // them, and `spacing` above the bottom; a titled section has no padding of its own.
+                // Keys sit `spacing` below the top when nothing comes before them, whichever section they open
+                // (an untitled first section followed by others had none, so its cards touched the keyboard's edge),
+                // and `spacing` above the bottom; a titled section's title row carries its own top padding.
                 let isLast = sectionIndex == grid.sections.count - 1
                 let anythingBefore = self.appliedOrder.prefix(sectionIndex).contains { !$0.isEmpty }
+                let titled = rows.contains { if case .title = $0 { true } else { false } }
                 section.contentInsets = NSDirectionalEdgeInsets(
-                    top: isLast && !anythingBefore ? grid.spacing : 0, leading: grid.horizontalPadding,
+                    top: !anythingBefore && !titled ? grid.spacing : 0, leading: grid.horizontalPadding,
                     bottom: isLast ? grid.spacing : 0, trailing: grid.horizontalPadding)
                 return section
             }
