@@ -834,8 +834,14 @@ struct TextDetailView: View {
                 withAnimation(.smooth) { proxy.scrollTo("tutorialTextSection", anchor: .top) }
             }
         }
-        .onChange(of: TutorialCoordinator.shared.step) { _, newStep in
+        .onChange(of: TutorialCoordinator.shared.step) { oldStep, newStep in
             focusForTutorialStep()
+            // A blank put in with the text box holding the keyboard (before iOS 26 the box is a SwiftUI field): the keyboard
+            // goes down so the Save tip can point at Save, which it never does over a field in use. iOS 26's box is a UIKit
+            // view SwiftUI reports no focus for, and its tip shows with the keyboard up.
+            if oldStep == .createFillIn, newStep == .createSave, !isEditing, !value.isEmpty, focusedField != nil {
+                focusedField = nil
+            }
             // Same-sheet create transition (name → value) has no new appearance,
             // so show the text tip right away — but only if nothing is focused.
             // Presenting a popover while the user is in a field resigns first
