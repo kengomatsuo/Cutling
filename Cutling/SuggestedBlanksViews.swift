@@ -10,33 +10,37 @@
 
 import SwiftUI
 
-/// Chips in lines, wrapping at the width offered.
+/// Chips in lines, wrapping at the width offered. With `stretchLast`, the last subview (a token field's text field, as in
+/// Mail's To line) takes the rest of its line, so the whole line past the tokens is the field.
 struct WrapLayout: Layout {
     var spacing: CGFloat = 6
+    var stretchLast = false
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let placed = place(subviews, in: proposal.width ?? .infinity)
-        return CGSize(width: placed.size.width, height: placed.size.height)
+        place(subviews, in: proposal.width ?? .infinity).size
     }
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        for (index, origin) in place(subviews, in: bounds.width).origins.enumerated() {
-            subviews[index].place(at: CGPoint(x: bounds.minX + origin.x, y: bounds.minY + origin.y), anchor: .topLeading, proposal: .unspecified)
+        let placed = place(subviews, in: bounds.width)
+        for (index, frame) in placed.frames.enumerated() {
+            subviews[index].place(at: CGPoint(x: bounds.minX + frame.minX, y: bounds.minY + frame.minY), anchor: .topLeading,
+                                  proposal: ProposedViewSize(width: frame.width, height: frame.height))
         }
     }
 
-    private func place(_ subviews: Subviews, in width: CGFloat) -> (origins: [CGPoint], size: CGSize) {
-        var origins: [CGPoint] = []
+    private func place(_ subviews: Subviews, in width: CGFloat) -> (frames: [CGRect], size: CGSize) {
+        var frames: [CGRect] = []
         var x: CGFloat = 0, y: CGFloat = 0, lineHeight: CGFloat = 0, widest: CGFloat = 0
-        for subview in subviews {
-            let size = subview.sizeThatFits(.unspecified)
+        for (index, subview) in subviews.enumerated() {
+            var size = subview.sizeThatFits(.unspecified)
             if x > 0, x + size.width > width + 0.5 { x = 0; y += lineHeight + spacing; lineHeight = 0 }
-            origins.append(CGPoint(x: x, y: y))
+            if stretchLast, index == subviews.count - 1, width.isFinite { size.width = max(size.width, width - x) }
+            frames.append(CGRect(origin: CGPoint(x: x, y: y), size: size))
             x += size.width + spacing
             lineHeight = max(lineHeight, size.height)
             widest = max(widest, x - spacing)
         }
-        return (origins, CGSize(width: widest, height: y + lineHeight))
+        return (frames, CGSize(width: widest, height: y + lineHeight))
     }
 }
 
@@ -257,15 +261,19 @@ struct SuggestedWordChips: View {
 
 /// The cutling's words as removable chips and an "Add Keyword" field.
 struct WordChips: View {
-    /// In a list, a row of 28 pt pills takes 9 pt above and below and the list's 20 pt sides: 46 pt, which the list raises
-    /// to its 52 pt row minimum like the text field rows beside it (measured in an inset grouped list on iOS 27.2).
-    static let rowInsets = EdgeInsets(top: 9, leading: 20, bottom: 9, trailing: 20)
+    /// In a list, a row of 28 pt pills takes 9 pt above and below (`listRowPadding`, inside the row's tap area) and the
+    /// list's 20 pt sides: 46 pt, which the list raises to its 52 pt row minimum like the text field rows beside it
+    /// (measured in an inset grouped list on iOS 27.2).
+    static let listRowPadding: CGFloat = 9
+    static let rowInsets = EdgeInsets(top: 0, leading: 20, bottom: 0, trailing: 20)
     /// Apple Intelligence's row: the mark's box holds about 4.6 pt above its ink, so 6.5 pt here shows the same 9 pt edge
     /// above the mark as below the last line of pills (measured 9.0 and 8.9 pt).
     static let suggestionsInsets = EdgeInsets(top: 6.5, leading: 20, bottom: 9, trailing: 20)
 
     let words: [String]
     var compact = false
+    /// The row's own space above and below, inside its tap area: a list row's insets lie outside the view and take no tap.
+    var rowPadding: CGFloat = 0
     let add: (String) -> Void
     let remove: (String) -> Void
     @State private var draft = ""
@@ -275,10 +283,15 @@ struct WordChips: View {
     @State private var focusRequest = 0
 
     var body: some View {
-        WrapLayout {
+        WrapLayout(stretchLast: true) {
             ForEach(words, id: \.self) { word in pill(word) }
             field
         }
+        .padding(.vertical, rowPadding)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        // As in Mail's To line, a tap anywhere in the row that is not a pill puts the cursor in the field.
+        .contentShape(Rectangle())
+        .onTapGesture { selected = nil; focusRequest += 1 }
         // As Mail's To field (filmed on iOS 27.2.1 at 30 fps): a removed pill is gone and the rest have reflowed in the
         // next frame, with no fade or slide, whatever animation the change arrives in.
         .animation(nil, value: words)
@@ -321,7 +334,7 @@ struct WordChips: View {
         #if os(iOS)
         KeywordTextField(text: $draft, placeholder: String(localized: "Add Keyword"), compact: compact,
                          focusRequest: focusRequest, onSubmit: commit, onDeleteWhenEmpty: deleteBackward)
-            .frame(width: compact ? 90 : 120, height: compact ? 22 : 28)
+            .frame(minWidth: compact ? 90 : 120, maxWidth: .infinity, minHeight: compact ? 22 : 28, maxHeight: compact ? 22 : 28)
             .onChange(of: draft) { _, now in
                 if !now.isEmpty { selected = nil }
                 // A comma ends a keyword as Return does.
@@ -334,7 +347,7 @@ struct WordChips: View {
             .accessibilityIdentifier("addKeywordField")
             .textFieldStyle(.plain)
             .font(.system(size: compact ? 12 : 15))
-            .frame(width: compact ? 90 : 120, height: compact ? 22 : 28)
+            .frame(minWidth: compact ? 90 : 120, maxWidth: .infinity, minHeight: compact ? 22 : 28, maxHeight: compact ? 22 : 28)
             .onSubmit { commit() }
             .onKeyPress(.delete) { draft.isEmpty ? (deleteBackward(), KeyPress.Result.handled).1 : .ignored }
             .onChange(of: draft) { _, now in
@@ -419,7 +432,7 @@ private struct SuggestionArrival: View {
     var body: some View {
         List {
             Section {
-                WordChips(words: ["iban", "rekening"], add: { _ in }, remove: { _ in }).listRowInsets(WordChips.rowInsets)
+                WordChips(words: ["iban", "rekening"], rowPadding: WordChips.listRowPadding, add: { _ in }, remove: { _ in }).listRowInsets(WordChips.rowInsets)
                 SuggestedWordChips(words: done ? ["bank", "transfer", "account number", "iban code", "swift", "rekening bca", "salary", "payment details"] : [],
                                    pending: !done, inList: true, keep: { _ in }, dismiss: { _ in })
                     .listRowInsets(WordChips.suggestionsInsets)
@@ -443,7 +456,7 @@ struct KeywordsDemo: View {
     var body: some View {
         List {
             Section {
-                WordChips(words: kept, add: { _ in }, remove: { _ in }).listRowInsets(WordChips.rowInsets)
+                WordChips(words: kept, rowPadding: WordChips.listRowPadding, add: { _ in }, remove: { _ in }).listRowInsets(WordChips.rowInsets)
                 SuggestedWordChips(words: words, pending: pending, inList: true, keep: { _ in }, dismiss: { _ in })
                     .listRowInsets(WordChips.suggestionsInsets)
             } header: { Text("Keywords") } footer: { Text("Type one of these and this cutling comes first.") }
@@ -466,7 +479,7 @@ private struct SuggestionShrink: View {
     var body: some View {
         List {
             Section {
-                WordChips(words: ["iban", "rekening"], add: { _ in }, remove: { _ in }).listRowInsets(WordChips.rowInsets)
+                WordChips(words: ["iban", "rekening"], rowPadding: WordChips.listRowPadding, add: { _ in }, remove: { _ in }).listRowInsets(WordChips.rowInsets)
                 SuggestedWordChips(words: words, pending: false, inList: true, keep: { _ in }, dismiss: { _ in })
                     .listRowInsets(WordChips.suggestionsInsets)
             } header: { Text("Keywords") } footer: { Text("Type one of these and this cutling comes first.") }

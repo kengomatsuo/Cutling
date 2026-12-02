@@ -733,7 +733,7 @@ struct TextDetailView: View {
                 // Keywords as tokens with one field, as Photos keeps a photo's keywords and Reminders a reminder's tags;
                 // what Apple's model suggests waits under them until kept.
                 Section {
-                    WordChips(words: shownWords, add: addWord, remove: removeWord)
+                    WordChips(words: shownWords, rowPadding: WordChips.listRowPadding, add: addWord, remove: removeWord)
                         .listRowInsets(WordChips.rowInsets)
                     // Apple Intelligence's row under the keywords its suggestions would join: its mark stays, its text blurs
                     // from "Finding keywords…" to "Suggested", and the pills fade in beneath as the row grows.
