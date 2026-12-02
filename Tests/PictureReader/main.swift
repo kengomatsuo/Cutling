@@ -18,6 +18,16 @@ func read(_ name: String, _ data: Data, preferred: [String] = en) async -> Pictu
     return r
 }
 
+// A real iPhone 15 screenshot (iOS 27.2.1) where the address and the phone number wrap onto the next line of their bubble.
+let shotURL = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("shots/iphone15-wrapped-chat.png")
+if let shot = try? Data(contentsOf: shotURL) {
+    let r = await read("wrapped", shot)
+    check("wrapped: the name", r.chatName?.full, "Sarah Putri")
+    check("wrapped: the order", r.values.first { $0.kind == .order }?.value, "A-20481")
+    check("wrapped: the phone keeps its country code", r.candidates.first { $0.kind == .phone }?.value.hasPrefix("+62"), true)
+    check("wrapped: the address across two lines", r.candidates.contains { $0.kind == .address && $0.value.contains("Bandung") }, true)
+}
+
 let budi = await read("chat", Corpus.budi)
 check("chat is a screenshot", budi.kind, .screenshot)
 check("chat name", budi.chatName?.full, "Budi Santoso")
