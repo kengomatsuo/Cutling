@@ -36,7 +36,7 @@ final class FillInUITests: XCTestCase {
         }
     }
 
-    /// Tapping a card with blanks in the app asks for them in a sheet, then copies the finished text.
+    /// Copying a card with blanks in the app asks for them in a sheet, then copies the finished text.
     @MainActor
     func testAppSheetFillsBeforeCopying() throws {
         let app = XCUIApplication()
@@ -45,10 +45,9 @@ final class FillInUITests: XCTestCase {
         app.launch()
         let card = app.descendants(matching: .any).matching(identifier: "cutlingCard").firstMatch
         XCTAssertTrue(card.waitForExistence(timeout: 30), "No cards")
-        // Copy from the card's menu: a tap's point on the combined card can land on its ⋯ Edit button.
-        card.press(forDuration: 1.2)
-        let copy = app.buttons["Copy"].firstMatch
-        XCTAssertTrue(copy.waitForExistence(timeout: 5), "No Copy in the card's menu")
+        // The card's corner button copies it (a tap on the card opens its editor, and its menu has no Copy).
+        let copy = app.buttons["copyButton"].firstMatch
+        XCTAssertTrue(copy.waitForExistence(timeout: 5), "No copy button on the card")
         copy.tap()
         let field = app.textFields["fillInField"].firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 10), "No fill-in sheet")
