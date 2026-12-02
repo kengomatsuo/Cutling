@@ -16,6 +16,7 @@ import CoreGraphics
 import Foundation
 import ImageIO
 import Vision
+import os
 
 /// What a value read from a picture is, as a row and as the text cutling it becomes.
 nonisolated enum PictureValueKind: String, Sendable, CaseIterable {
@@ -322,6 +323,10 @@ nonisolated enum PictureReader {
         }
 
         // The chat's name: the largest words in the band under the status bar, by position.
+        #if DEBUG
+        let top = lines.filter { $0.box.maxY <= 0.2 }.map { "\($0.text)@\(String(format: "%.3f-%.3f h%.3f c%.2f", $0.box.minY, $0.box.maxY, $0.box.height, $0.confidence))" }
+        Logger(subsystem: "com.matsuokengo.Cutling", category: "share").notice("reader: tall \(tall) screenshot \(screenshot) chat \(looksLikeChat(lines)) bar \(barBottom) top \(top.joined(separator: " | "), privacy: .public)")
+        #endif
         if tall, screenshot >= classifier, looksLikeChat(lines) {
             // A status or handle under the name ("online", "@budi") is never the name, even when the name could not be read.
             // iOS 17 reads a name and the status beside it as one line ("Budi Santoso online"): the name is what comes before.
@@ -333,12 +338,15 @@ nonisolated enum PictureReader {
                 named.text = name
                 return named
             }
+            // Its place is the evidence, so a name read at exactly half confidence counts (iOS 17's Vision reads a chat's
+            // header name at 0.5 where iOS 27's reads it at 1.0); everywhere else a value needs more than half.
             if let biggest = band.max(by: { $0.box.height < $1.box.height }) {
                 let text = biggest.text.trimmingCharacters(in: .whitespaces)
                 let digits = text.filter(\.isNumber).count
                 if digits >= 7, text.allSatisfy({ $0.isNumber || " +-().".contains($0) }) {
                     add(.phone, text, boxes: [biggest.box], unsure: false)
-                } else if sure(biggest), !text.contains("&"), !text.contains("、"), !text.contains("+"),
+                } else if biggest.confidence >= nameConfidence, script(of: biggest.text).map({ scripts.contains($0) }) ?? true,
+                          !text.contains("&"), !text.contains("、"), !text.contains("+"),
                           let name = FillInFinder.chatName(text) {
                     reading.chatName = name
                     values.insert(PictureValue(kind: .name, value: name.full, boxes: [biggest.box]), at: 0)
