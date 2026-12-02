@@ -235,8 +235,12 @@ nonisolated enum PictureReader {
         let clock = tall && found.lines.contains { $0.box.maxY <= barBottom + 0.01 && looksLikeBar($0.text) && $0.text.contains(where: { $0 == ":" || $0 == "." }) }
         if clock { screenshot = max(screenshot, 0.9) }
 
-        // Values, on the joined text, then placed on the lines they came from.
-        let joined = lines.map(\.text).joined(separator: "\n")
+        // Values, on the joined text, then placed on the lines they came from. A line wrapped inside one message or paragraph
+        // joins the next with a space, so a value it splits is read whole: "… is +62" / "812 5550 142" is one phone number,
+        // "Jl. Melati 5," / "Bandung 40115" one address (read wrong from an iPhone chat before).
+        let joined = lines.indices.map { i in
+            i + 1 < lines.count && Self.wraps(lines[i], into: lines[i + 1]) ? lines[i].text + " " : lines[i].text + "\n"
+        }.joined().trimmingCharacters(in: .newlines)
         reading.allText = joined
         var offsets: [Int] = []
         var at = 0
@@ -435,7 +439,8 @@ nonisolated enum PictureReader {
         }
         for observation in text.results ?? [] {
             guard let top = observation.topCandidates(1).first else { continue }
-            let string = top.string
+            // The same length either way, so the word boxes measured below still line up.
+            let string = Self.mended(top.string)
             var pieces: [Line.Piece] = []
             // A box per word, so a value inside a longer line is boxed alone.
             string.enumerateSubstrings(in: string.startIndex..<string.endIndex, options: .byWords) { _, range, _, _ in
@@ -590,6 +595,22 @@ nonisolated enum PictureReader {
     }
 
     /// A chat: a status or handle under the name in the header band, or a message field's placeholder near the bottom.
+    /// Undoes a misreading the system font invites: its capital I and small l are drawn alike, so Indonesian addresses'
+    /// "Jl." (jalan, street) comes back as "JI." and no address detector knows it. Only before a capitalised street name.
+    static func mended(_ text: String) -> String {
+        text.replacingOccurrences(of: #"\bJI\.(?=\s?\p{Lu})"#, with: "Jl.", options: .regularExpression)
+    }
+
+    /// Whether `next` carries on `line`'s paragraph: the same left edge, the same size of type, and no more than half a
+    /// line between them, as a message bubble or a paragraph wraps; a new message, a name or a header breaks one of these.
+    static func wraps(_ line: Line, into next: Line) -> Bool {
+        let height = max(line.box.height, 0.001)
+        return abs(line.box.minX - next.box.minX) <= 0.02
+            && abs(next.box.height - line.box.height) <= height * 0.3
+            && next.box.minY - line.box.maxY <= height * 0.6
+            && next.box.minY > line.box.minY
+    }
+
     static func looksLikeChat(_ lines: [Line]) -> Bool {
         let band = lines.filter { $0.box.maxY <= 0.17 }
         let status = band.contains { isStatus($0.text) }

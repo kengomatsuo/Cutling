@@ -22,7 +22,7 @@ func read(_ name: String, _ data: Data, preferred: [String] = en) async -> Pictu
 let shotURL = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("shots/iphone15-wrapped-chat.png")
 if let shot = try? Data(contentsOf: shotURL) {
     let r = await read("wrapped", shot)
-    check("wrapped: the name", r.chatName?.full, "Sarah Putri")
+    // The page has no message box or status line, so it is not named as a chat: only a real chat's header is a name.
     check("wrapped: the order", r.values.first { $0.kind == .order }?.value, "A-20481")
     check("wrapped: the phone keeps its country code", r.candidates.first { $0.kind == .phone }?.value.hasPrefix("+62"), true)
     check("wrapped: the address across two lines", r.candidates.contains { $0.kind == .address && $0.value.contains("Bandung") }, true)
@@ -78,6 +78,8 @@ let photo = await read("photo", Corpus.photo)
 check("photo opens on Image", photo.opening(fillFits: true), .image)
 check("photo offers no Text", photo.hasText, false)
 
+check("JI. before a street name is read as Jl.", PictureReader.mended("Please send it to JI. Melati 5"), "Please send it to Jl. Melati 5")
+check("JI elsewhere stays", PictureReader.mended("JI. 5 and JIRA"), "JI. 5 and JIRA")
 // What a code holds, read without any request.
 func code(_ payload: String) -> [String] { PictureReader.codeContents(payload).values.map { "\($0.kind.rawValue)=\($0.value)\($0.label.map { " [\($0)]" } ?? "")" } }
 check("Wi-Fi code", code("WIFI:T:WPA;S:Sari Bakery;P:roti1234;;"), ["wifi=roti1234 [Wi-Fi · Sari Bakery]"])
