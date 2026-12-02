@@ -734,9 +734,16 @@ struct TextDetailView: View {
                     WordChips(words: shownWords, add: addWord, remove: removeWord)
                         .listRowInsets(WordChips.rowInsets)
                     // Apple Intelligence's suggestions in a row under the keywords they would join.
-                    if wordsPending || !suggestedWords.isEmpty {
-                        SuggestedWordChips(words: suggestedWords, pending: wordsPending, keep: addWord, dismiss: removeWord)
+                    // Two rows of their own, not one row that changes: the list replaces one with the other and animates
+                    // the height, where a row whose content grows jumps to its new height.
+                    if !suggestedWords.isEmpty {
+                        SuggestedWordChips(words: suggestedWords, pending: false, keep: addWord, dismiss: removeWord)
                             .listRowInsets(WordChips.rowInsets)
+                            .id("suggestedKeywords")
+                    } else if wordsPending {
+                        SuggestedWordChips(words: [], pending: true, keep: addWord, dismiss: removeWord)
+                            .listRowInsets(WordChips.rowInsets)
+                            .id("findingKeywords")
                     }
                 } header: {
                     Text("Keywords")
@@ -765,6 +772,9 @@ struct TextDetailView: View {
         }
         .scrollDismissesKeyboard(.immediately)
         .formStyle(.grouped)
+        // Apple's model answers outside any animation: the keywords' row grows into its suggestions instead of jumping.
+        .animation(.snappy(duration: 0.3), value: suggestedWords)
+        .animation(.snappy(duration: 0.3), value: wordsPending)
         .navigationTitle(isEditing ? "Edit" : "New")
         .accessibilityIdentifier("detailView")
         #if os(iOS)

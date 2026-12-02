@@ -104,7 +104,13 @@ struct SuggestedBlanksStrip: View {
 /// Keywords Apple's model wrote, in a row under the cutling's own: Apple Intelligence's mark in its colours at the left,
 /// as Reminders marks its suggestions, then "Finding keywords…" with a band of its colours crossing it while the model
 /// works (the mark breathes meanwhile), then the suggestions, each added with its ⊕ as Reminders adds one.
+extension EnvironmentValues {
+    /// How the keyword rows animate their changes; previews slow it down to show the motion in stills.
+    @Entry var keywordsAnimation: Animation = .snappy(duration: 0.25)
+}
+
 struct SuggestedWordChips: View {
+    @Environment(\.keywordsAnimation) private var motion
     let words: [String]
     let pending: Bool
     var compact = false
@@ -144,8 +150,8 @@ struct SuggestedWordChips: View {
                     }
                 }
             }
-            .animation(.snappy(duration: 0.25), value: words)
-            .animation(.snappy(duration: 0.25), value: pending)
+            .animation(motion, value: words)
+            .animation(motion, value: pending)
             .alignmentGuide(.listRowSeparatorLeading) { d in d[.leading] }
         }
     }
@@ -313,16 +319,27 @@ private struct KeywordTextField: UIViewRepresentable {
 #endif
 
 #if os(iOS) && DEBUG
-#Preview("Keywords and suggestions") {
-    List {
-        Section {
-            WordChips(words: ["iban", "rekening"], add: { _ in }, remove: { _ in }).listRowInsets(WordChips.rowInsets)
-            SuggestedWordChips(words: [], pending: true, keep: { _ in }, dismiss: { _ in }).listRowInsets(WordChips.rowInsets)
-        } header: { Text("Keywords") } footer: { Text("Type one of these and this cutling comes first.") }
-        Section {
-            WordChips(words: ["iban", "rekening"], add: { _ in }, remove: { _ in }).listRowInsets(WordChips.rowInsets)
-            SuggestedWordChips(words: ["bank", "transfer", "account number"], pending: false, keep: { _ in }, dismiss: { _ in }).listRowInsets(WordChips.rowInsets)
-        } header: { Text("Keywords") } footer: { Text("Type one of these and this cutling comes first.") }
+/// Preview only: "Finding keywords…" turns into the suggestions 1 s in, everything slowed to 6 s so stills catch the motion.
+private struct SuggestionArrival: View {
+    @State private var done = false
+    var body: some View {
+        List {
+            Section {
+                WordChips(words: ["iban", "rekening"], add: { _ in }, remove: { _ in }).listRowInsets(WordChips.rowInsets)
+                if done {
+                    SuggestedWordChips(words: ["bank", "transfer", "account number"], pending: false, keep: { _ in }, dismiss: { _ in })
+                        .listRowInsets(WordChips.rowInsets).id("suggestedKeywords")
+                } else {
+                    SuggestedWordChips(words: [], pending: true, keep: { _ in }, dismiss: { _ in })
+                        .listRowInsets(WordChips.rowInsets).id("findingKeywords")
+                }
+            } header: { Text("Keywords") } footer: { Text("Type one of these and this cutling comes first.") }
+        }
+        .animation(.linear(duration: 6), value: done)
+        .environment(\.keywordsAnimation, .linear(duration: 6))
+        .task { try? await Task.sleep(for: .seconds(1)); done = true }
     }
 }
+
+#Preview("Keywords and suggestions") { SuggestionArrival() }
 #endif
