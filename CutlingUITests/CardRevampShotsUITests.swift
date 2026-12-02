@@ -39,6 +39,10 @@ final class CardRevampShotsUITests: XCTestCase {
         XCTAssertTrue(card.waitForExistence(timeout: 60), "No cards")
         sleep(2)
 
+        // A tip can pop up over the grid a moment after launch, and a press then only closes it: close it first.
+        let tipClose = app.buttons.matching(NSPredicate(format: "label IN {'Close', 'Dismiss'} OR identifier == 'xmark'")).firstMatch
+        if tipClose.waitForExistence(timeout: 3) { tipClose.tap(); sleep(1) }
+
         // The menu, as Shortcuts lays out a shortcut's.
         card.press(forDuration: 1.2)
         let rename = app.buttons["Rename"].firstMatch
