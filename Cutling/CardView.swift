@@ -145,6 +145,11 @@ struct CardView: View {
     let isSelected: Bool
     /// The card shows its "Copied" confirmation.
     var isCopied = false
+    /// The copy glyph while it changes: the state it shows (`nil` follows `isCopied`) and whether it is between glyphs.
+    @State private var shownCopied: Bool?
+    @State private var glyphHidden = false
+    /// The check waits undrawn (`nil` follows `isCopied`) and draws itself on when it comes.
+    @State private var checkUndrawn: Bool?
     /// The corner button copies the card, as Shortcuts' play button runs a shortcut; a tap on the card opens it.
     let onCopy: () -> Void
     let onTogglePin: () -> Void
@@ -294,21 +299,45 @@ struct CardView: View {
 
     // MARK: - Shared
 
-    /// The copy glyph; once copied, a check that draws itself on (iOS 26), else swaps in.
+    /// The copy glyph; once copied, a check that draws itself on (iOS 26), else swaps in. The glyph going away shrinks
+    /// and fades first, and the next comes only after it (`glyphGap`), so the check and the copy glyph never show at
+    /// once. Both glyphs stay in place and only their scale and opacity change: inserted and removed, the leaving glyph
+    /// swelled to the circle's size for a frame before shrinking (filmed).
     @ViewBuilder
     private var copyGlyph: some View {
         if #available(iOS 26, macOS 26, *) {
+            let copied = shownCopied ?? isCopied
+            let showCheck = !glyphHidden && copied
+            let showCopy = !glyphHidden && !copied
             ZStack {
-                if isCopied {
-                    Image(systemName: "checkmark").transition(.symbolEffect(.drawOn))
-                } else {
-                    Image(systemName: "doc.on.doc.fill").transition(.symbolEffect(.disappear.down))
+                Image(systemName: "checkmark")
+                    .symbolEffect(.drawOn, isActive: checkUndrawn ?? !isCopied)
+                    .scaleEffect(showCheck ? 1 : 0.5)
+                    .opacity(showCheck ? 1 : 0)
+                Image(systemName: "doc.on.doc.fill")
+                    .scaleEffect(showCopy ? 1 : 0.5)
+                    .opacity(showCopy ? 1 : 0)
+            }
+            // The glyph holds the state it shows from the start, so the change itself never redraws it on the card's
+            // spring (the first copy swelled the glyph to the circle's size for a frame, filmed).
+            .onAppear { shownCopied = isCopied; checkUndrawn = !isCopied }
+            .onChange(of: isCopied) { old, new in
+                shownCopied = old
+                checkUndrawn = !old
+                withAnimation(.easeIn(duration: 0.15)) { glyphHidden = true }
+                Task { @MainActor in
+                    try? await Task.sleep(for: Self.glyphGap)
+                    shownCopied = new
+                    checkUndrawn = !new
+                    withAnimation(.easeOut(duration: 0.2)) { glyphHidden = false }
                 }
             }
         } else {
             Image(systemName: isCopied ? "checkmark" : "doc.on.doc.fill").contentTransition(.symbolEffect(.replace))
         }
     }
+    /// How long the leaving glyph has before the next one comes.
+    private static let glyphGap: Duration = .milliseconds(200)
 
     /// The copy button's colour: the card's own on a light card, white on a picture.
     private var copyInk: Color { item.kind == .image ? .white : item.tintColor }
@@ -554,6 +583,25 @@ class CutlingActivityItemSource: NSObject, UIActivityItemSource {
 #endif
 
 #if os(iOS) && DEBUG
+/// One card copied at 1 s and back to its copy glyph 1.5 s later, as the grid shows it; the app shows it on launch with
+/// `-COPY_DEMO`, to film the copy button frame by frame.
+struct CopyDemo: View {
+    @State private var copied = false
+    var body: some View {
+        CardView(item: Cutling(name: "BCA Account", value: "7520230411", icon: "building.columns.fill", color: "38c554"),
+                 isSelecting: false, isSelected: false, isCopied: copied, onCopy: {}, onTogglePin: {}, tutorialMode: .normal)
+            .frame(width: 200, height: 130)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Color(.systemGroupedBackground))
+            .task {
+                try? await Task.sleep(for: .seconds(2))
+                copied = true
+                try? await Task.sleep(for: .seconds(1.5))
+                copied = false
+            }
+    }
+}
+
 #Preview("Cards, copy button") {
     let cards = [
         Cutling(name: "SIT Student ID", value: "Z126045", icon: "graduationcap.fill", color: "01cba7"),

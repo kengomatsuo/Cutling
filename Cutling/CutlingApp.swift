@@ -199,6 +199,7 @@ struct CutlingApp: App {
                 // `-KEYWORDS_DEMO`: the editor's Keywords card playing its motion once, filmed frame by frame on a simulator.
                 .overlay {
                     if ProcessInfo.processInfo.arguments.contains("-KEYWORDS_DEMO") { KeywordsDemo() }
+                    if ProcessInfo.processInfo.arguments.contains("-COPY_DEMO") { CopyDemo() }
                 }
                 #endif
                 #endif
