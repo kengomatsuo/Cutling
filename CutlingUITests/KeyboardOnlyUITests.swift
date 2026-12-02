@@ -245,6 +245,10 @@ final class KeyboardOnlyUITests: XCTestCase {
             if nameField.value as? String == "Name" || (nameField.value as? String)?.isEmpty == false {
                 key(app, XCUIKeyboardKey(rawValue: "a"), .command, wait: 0)
             }
+            if !((nameField.value(forKey: "hasKeyboardFocus") as? Bool) ?? false) {
+                note("w1 ask-each-time name: TOUCH needed to put the cursor in the field")
+                nameField.tap()
+            }
             nameField.typeText("Customer")
             note("w1 ask-each-time name: typed by keys (the field is typeable); value=\(nameField.value as? String ?? "?")")
         }
@@ -268,7 +272,7 @@ final class KeyboardOnlyUITests: XCTestCase {
         shot("w1_07_blank_inserted")
 
         // The date: the Today's Date tool.
-        text.typeText(" on ")
+        typeFocusing(text, " on ", "w1 text before the date")
         let dateButton = app.buttons["Today’s Date"].firstMatch
         if !pressTool("Today", shotName: "") {
             note("w1 Today's Date: TOUCH needed (Tab never reached the tool)")
@@ -317,7 +321,7 @@ final class KeyboardOnlyUITests: XCTestCase {
         XCTAssertTrue(field.waitForExistence(timeout: 10), "No fill-in sheet")
         shot("w1_12_fill_in_sheet")
         note("w1 fill-in: software keyboard shown: \(app.keyboards.count > 0); focus: \(focused(app))")
-        field.typeText("Sarah")
+        typeFocusing(field, "Sarah", "w1 fill-in field")
         sleep(1)
         shot("w1_13_fill_in_typed")
         key(app, .return, wait: 2)
@@ -436,6 +440,16 @@ final class KeyboardOnlyUITests: XCTestCase {
         key(app, .escape, wait: 2)
         note("w2 ask each time: Escape closed it: \(!any(app, "fillInName").exists)")
         shot("w2_22_ask_each_time_escape")
+    }
+
+    /// Types into a field, putting the cursor in it first with a touch when no key gave it there, and notes the touch.
+    @MainActor private func typeFocusing(_ element: XCUIElement, _ text: String, _ what: String) {
+        if !((element.value(forKey: "hasKeyboardFocus") as? Bool) ?? false) {
+            note("\(what): TOUCH needed to put the cursor in it")
+            element.tap()
+            sleep(1)
+        }
+        element.typeText(text)
     }
 
     @MainActor
