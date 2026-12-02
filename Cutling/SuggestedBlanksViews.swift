@@ -216,14 +216,12 @@ struct WordChips: View {
 #Preview("Suggested keywords") {
     List {
         Section {
-            TextField("Add Keyword", text: .constant(""))
-            Text(verbatim: "iban")
-        } header: { Text("Reference rows") }
+            WordChips(words: ["iban", "rekening"], add: { _ in }, remove: { _ in }).listRowInsets(WordChips.rowInsets)
+            SuggestedWordChips(words: [], pending: true, keep: { _ in }, dismiss: { _ in }).listRowInsets(WordChips.rowInsets)
+        } header: { Text("Keywords") } footer: { Text("Type one of these and this cutling comes first.") }
         Section {
-            WordChips(words: ["iban", "rekening"], add: { _ in }, remove: { _ in })
-                .listRowInsets(WordChips.rowInsets)
-            SuggestedWordChips(words: ["bank", "transfer", "account number"], pending: false, keep: { _ in }, dismiss: { _ in })
-                .listRowInsets(WordChips.rowInsets)
+            WordChips(words: ["iban", "rekening"], add: { _ in }, remove: { _ in }).listRowInsets(WordChips.rowInsets)
+            SuggestedWordChips(words: ["bank", "transfer", "account number"], pending: false, keep: { _ in }, dismiss: { _ in }).listRowInsets(WordChips.rowInsets)
         } header: { Text("Keywords") } footer: { Text("Type one of these and this cutling comes first.") }
     }
 }
