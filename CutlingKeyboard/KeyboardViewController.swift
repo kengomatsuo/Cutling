@@ -312,6 +312,9 @@ struct AddKeyStyle: ButtonStyle {
 
 struct KeyboardButtonStyle: ButtonStyle {
     let cornerRadius: CGFloat
+    /// The click and tap on touch down, as Apple's keys give them; off for the cutling cards, which lie in a scroll view:
+    /// a finger that lands on a card to scroll the grid pressed it and clicked, so a card clicks when its tap lands instead.
+    var feedbackOnPress = true
     
     @Environment(\.colorScheme) private var colorScheme
     private let haptic = UIImpactFeedbackGenerator(style: .light)
@@ -322,8 +325,15 @@ struct KeyboardButtonStyle: ButtonStyle {
             : Color.black.opacity(0.12)
     }
     
-    init(cornerRadius: CGFloat = KeyStyle.cornerRadius) {
+    init(cornerRadius: CGFloat = KeyStyle.cornerRadius, feedbackOnPress: Bool = true) {
         self.cornerRadius = cornerRadius
+        self.feedbackOnPress = feedbackOnPress
+    }
+
+    /// A key's click and tap, for a key that gives them when its tap lands.
+    @MainActor static func feedback() {
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        KeyboardSound.standard.play()
     }
     
     func makeBody(configuration: Configuration) -> some View {
@@ -336,7 +346,7 @@ struct KeyboardButtonStyle: ButtonStyle {
                     .transaction { $0.animation = nil }
             )
             .onChange(of: configuration.isPressed) {
-                if configuration.isPressed {
+                if configuration.isPressed, feedbackOnPress {
                     haptic.impactOccurred()
                     KeyboardSound.standard.play()
                 }
@@ -1236,8 +1246,17 @@ enum KeyStyle {
         let key = keyHeight(for: sizeClass, isLandscape: isLandscape)
         let spacing = keySpacing(for: sizeClass)
         let row = rowSpacing(for: sizeClass, isLandscape: isLandscape)
-        return spacing + (key + spacing) + row + gridHeight(for: sizeClass, isLandscape: isLandscape) + row + key
+        return topPadding(for: sizeClass, isLandscape: isLandscape)
+            + spacing + (key + spacing) + row + gridHeight(for: sizeClass, isLandscape: isLandscape) + row + key
             + bottomPadding(for: sizeClass, isLandscape: isLandscape)
+    }
+
+    /// Above everything, so the first row of cards stands a row gap (11) under the keyboard's top edge, as Apple's key rows
+    /// stand apart: the grid's own inset left 5. iOS 26 draws a 17 pt grey strip above a custom keyboard in some apps (Settings,
+    /// Safari) and not in others (Cutling's own fields, most third-party apps), outside the keyboard's window, where the
+    /// keyboard cannot see or draw it; without this the cards touched the edge wherever iOS drew no strip.
+    static func topPadding(for sizeClass: UserInterfaceSizeClass?, isLandscape: Bool) -> CGFloat {
+        sizeClass == .regular || isLandscape ? 0 : rowSpacing(for: sizeClass, isLandscape: isLandscape) - keySpacing(for: sizeClass) + 1
     }
 
     static func smallKeyWidth(for sizeClass: UserInterfaceSizeClass?, isLandscape: Bool) -> CGFloat {
@@ -1620,6 +1639,7 @@ struct KeyboardView: View {
         .animation(reduceMotion ? .easeInOut(duration: 0.2) : Self.topRowSpring, value: topRowShown)
         .overlay(alignment: .top) { toasts }
         .accessibilityIdentifier("CutlingKeyboardView")
+        .padding(.top, KeyStyle.topPadding(for: horizontalSizeClass, isLandscape: isLandscape))
         .padding(.bottom, KeyStyle.bottomPadding(for: horizontalSizeClass, isLandscape: isLandscape))
         .tint(Color(hex: 0x00be86))
         .background(Color.clear)
@@ -2280,7 +2300,7 @@ struct CutlingKeyView: View {
     }
 
     var body: some View {
-        Button(action: onTap) {
+        Button(action: { KeyboardButtonStyle.feedback(); onTap() }) {
             Group {
                 switch cutling.kind {
                 case .text:  textContent
@@ -2323,7 +2343,7 @@ struct CutlingKeyView: View {
             .scaleEffect(isExisted ? 1.025 : 1.0)
             .animation(.spring(duration: 0.4, bounce: 0.5), value: isExisted)
         }
-        .buttonStyle(KeyboardButtonStyle())
+        .buttonStyle(KeyboardButtonStyle(feedbackOnPress: false))
         .contextMenu {
             if let onCopyStyled {
                 Button("Copy", systemImage: "doc.on.doc", action: onCopyStyled)
