@@ -1180,9 +1180,9 @@ struct TextDetailView: View {
 
         // Auto-suggest icon as long as the user hasn't manually picked one.
         if !userDidPickIcon {
-            let currentIconMatchesDetected = suggestion.categories.contains { $0.icon == icon }
+            let currentIconMatchesDetected = suggestion.categories.contains { Cutling.sameSymbol($0.icon, icon) }
             if !currentIconMatchesDetected {
-                icon = suggestion.icon
+                icon = Cutling.filledSymbolName(suggestion.icon)
             }
         }
 

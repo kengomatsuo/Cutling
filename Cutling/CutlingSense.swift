@@ -252,7 +252,7 @@ final class CutlingSenseRunner {
             if wantsName, let reading, let name = reading.name,
                var current = store.cutlings.first(where: { $0.id == cutling.id }), current.name == cutling.name {
                 current.name = name
-                if let icon = reading.icon, Self.defaultIcons.contains(current.icon) { current.icon = icon }
+                if let icon = reading.icon, Self.defaultIcons.contains(where: { Cutling.sameSymbol($0, current.icon) }) { current.icon = icon }
                 store.update(current)
             }
         }
@@ -268,7 +268,7 @@ final class CutlingSenseRunner {
         if entry?.autoNamed == true { return true }
         if entry?.autoNamed == false { return false }
         let clip = String(localized: "Clip: \("")")
-        if !clip.isEmpty, cutling.name.hasPrefix(clip), cutling.icon == "doc.on.clipboard" { return true }
+        if !clip.isEmpty, cutling.name.hasPrefix(clip), Cutling.sameSymbol(cutling.icon, "doc.on.clipboard") { return true }
         let first = cutling.plainValue.trimmingCharacters(in: .whitespacesAndNewlines).prefix(cutling.name.count)
         return cutling.name.count >= 12 && cutling.name == first
     }

@@ -48,7 +48,8 @@ enum FillInNameModel {
     static func names(in text: String) async -> (addressed: String, sender: String)? {
         #if canImport(FoundationModels)
         if #available(macOS 26.0, iOS 26.0, *) {
-            guard available else { return nil }
+            // The person's switch is read here, so no caller can reach the model with it off.
+            guard enabled, available else { return nil }
             return await withTaskGroup(of: (String, String)?.self) { group in
                 group.addTask { await ask(text) }
                 group.addTask { try? await Task.sleep(for: giveUp); return nil }

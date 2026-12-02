@@ -195,7 +195,7 @@ struct FillACutlingView: View {
         loaded = true
         if offer { writeShared() }
         // The model's names arrive late, as more chips.
-        if FillInNameModel.enabled, let names = await FillInNameModel.names(in: text) {
+        if let names = await FillInNameModel.names(in: text) {
             for name in [names.addressed, names.sender] where !name.isEmpty && !found.contains(where: { $0.value == name }) {
                 found.append(FillInCandidate(kind: .name, value: name, quote: "", route: route))
             }
