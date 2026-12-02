@@ -737,7 +737,7 @@ struct TextDetailView: View {
                     // Apple Intelligence's header (its mark stays; its text blurs from "Finding keywords…" to "Suggested")
                     // and its pills, joined into one row to the eye (WordChips.headerInsets).
                     if wordsPending || !suggestedWords.isEmpty {
-                        SuggestionsHeader(pending: wordsPending && suggestedWords.isEmpty)
+                        SuggestionsHeader(pending: wordsPending && suggestedWords.isEmpty, overPills: !suggestedWords.isEmpty)
                             .listRowInsets(suggestedWords.isEmpty ? WordChips.rowInsets : WordChips.headerInsets)
                             .listRowSeparator(.hidden, edges: .bottom)
                     }

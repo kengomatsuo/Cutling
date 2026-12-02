@@ -116,6 +116,9 @@ struct SuggestionsHeader: View {
     @Environment(\.keywordsAnimation) private var motion
     let pending: Bool
     var compact = false
+    /// In a list, with its pills in the row beneath: the header sits at the foot of its row, 8 pt over the pills, since
+    /// the list makes every row at least 52 pt (iOS 27) and centring the header there left it 16.5 pt above them.
+    var overPills = false
 
     var body: some View {
         HStack(spacing: 10) {
@@ -136,6 +139,7 @@ struct SuggestionsHeader: View {
             .font(.system(size: compact ? 12 : 15))
         }
         .animation(motion, value: pending)
+        .frame(maxHeight: overPills ? .infinity : nil, alignment: .bottom)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Text(pending ? "Finding keywords…" : "Suggested") + Text(verbatim: ", Apple Intelligence"))
         .alignmentGuide(.listRowSeparatorLeading) { d in d[.leading] }
@@ -217,13 +221,14 @@ struct SuggestedWordChips: View {
 
 /// The cutling's words as removable chips and an "Add Keyword" field.
 struct WordChips: View {
-    /// In a list, a row of 28 pt pills takes 9 pt above and below and the list's 20 pt sides, so it stands as tall as a
-    /// text field row beside it (46 pt, measured in an inset grouped list on iOS 27.2).
+    /// In a list, a row of 28 pt pills takes 9 pt above and below and the list's 20 pt sides: 46 pt, which the list raises
+    /// to its 52 pt row minimum like the text field rows beside it (measured in an inset grouped list on iOS 27.2).
     static let rowInsets = EdgeInsets(top: 9, leading: 20, bottom: 9, trailing: 20)
-    /// Apple Intelligence's header and its pills read as one row: no separator between them and 8 pt apart. They are two
-    /// list rows underneath, because a list grows a row it inserts smoothly but snaps a row whose content grows.
-    static let headerInsets = EdgeInsets(top: 9, leading: 20, bottom: 4, trailing: 20)
-    static let joinedInsets = EdgeInsets(top: 4, leading: 20, bottom: 9, trailing: 20)
+    /// Apple Intelligence's header and its pills read as one row: no separator between them, and the header at the foot
+    /// of its row (`overPills`), 8 pt over the pills, as their wrapped lines are 6 pt apart. They are two list rows
+    /// underneath, because a list grows a row it inserts smoothly but snaps a row whose content grows.
+    static let headerInsets = EdgeInsets(top: 9, leading: 20, bottom: 6, trailing: 20)
+    static let joinedInsets = EdgeInsets(top: 0, leading: 20, bottom: 9, trailing: 20)
 
     let words: [String]
     var compact = false
@@ -372,11 +377,11 @@ private struct SuggestionArrival: View {
         List {
             Section {
                 WordChips(words: ["iban", "rekening"], add: { _ in }, remove: { _ in }).listRowInsets(WordChips.rowInsets)
-                SuggestionsHeader(pending: !done)
+                SuggestionsHeader(pending: !done, overPills: done)
                     .listRowInsets(done ? WordChips.headerInsets : WordChips.rowInsets)
                     .listRowSeparator(.hidden, edges: .bottom)
                 if done {
-                    SuggestionPills(words: ["bank", "transfer", "account number"], keep: { _ in }, dismiss: { _ in })
+                    SuggestionPills(words: ["bank", "transfer", "account number", "iban code", "swift", "rekening bca", "salary", "payment details"], keep: { _ in }, dismiss: { _ in })
                         .listRowInsets(WordChips.joinedInsets)
                         .listRowSeparator(.hidden, edges: .top)
                 }
