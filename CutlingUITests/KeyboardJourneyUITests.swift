@@ -124,6 +124,8 @@ final class Screen {
     /// identifiers (the Welcome page's Continue sits first), so the last in the tree is the one in front.
     func frame(id: String) -> CGRect? { nodes.last { $0.identifier == id && $0.frame.width > 0 }?.frame }
     func count(id: String) -> Int { nodes.filter { $0.identifier == id }.count }
+    /// Every static text on screen, in tree order: which page of a guide is in front.
+    var pageWords: String { nodes.filter { $0.elementType == .staticText && $0.frame.minY >= 0 && $0.frame.minY < size.height }.map(\.label).joined(separator: "|") }
     /// The topmost Continue takes a tap: a page that must be read to its end keeps it disabled until it has been scrolled to the bottom.
     var continueEnabled: Bool { nodes.last { $0.identifier == "continueButton" }?.isEnabled == true }
     func button(_ matches: (XCUIElementSnapshot) -> Bool) -> CGRect? {
@@ -1000,8 +1002,11 @@ final class KeyboardJourneyUITests: XCTestCase {
                 }
                 guard let next = rest else { break }
                 print("GUIDE continue buttons \(s.nodes.filter { $0.identifier == "continueButton" }.map { "\($0.frame) enabled=\($0.isEnabled)" }) tapped \(next)")
+                // A new page: the stack's Continue buttons change in number, or (when the keyboard goes down with the page, and
+                // the push never shows two at once) the page's words change.
+                let words = s.pageWords
                 tap(at: next)
-                pages = until("the guide's next page or its end") { $0.count(id: "continueButton") != pages }.count(id: "continueButton")
+                pages = until("the guide's next page or its end") { $0.count(id: "continueButton") != pages || $0.pageWords != words }.count(id: "continueButton")
             }
     }
 
