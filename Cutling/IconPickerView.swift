@@ -213,8 +213,9 @@ struct IconPickerView: View {
             ForEach(entries) { entry in
                 let chosen = selectedIcon == entry.id
                 Button { selectedIcon = entry.id } label: {
-                    // The exact symbol Shortcuts shows (filled where it is), system grey.
+                    // Filled, in one system grey, as Shortcuts draws its symbols.
                     Image(systemName: entry.id)
+                        .symbolVariant(.fill)
                         .font(.system(size: 27))
                         .foregroundStyle(chosen ? AnyShapeStyle(.white) : AnyShapeStyle(Self.symbolGrey))
                         .frame(width: 50, height: 50)
