@@ -413,6 +413,7 @@
 "Include in Spotlight Search" = "Sisällytä Spotlight-hakuun";
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "Tee Cutlingeistasi haettavia Spotlightista. Arkaluonteista sisältöä (luottokortit, API-avaimet, JWT-tokenit, seed-fraasit, yksityiset avaimet) ei koskaan indeksoida.";
 "Copy Cutling" = "Kopioi Cutling";
+"Copy and Open Cutling" = "Kopioi ja avaa Cutling";
 "Copy a cutling's contents to the clipboard." = "Kopioi Cutlingin sisällön leikepöydälle.";
 "Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Käytä näitä lauseita Sirin kanssa tai selaa kaikkia Cutlingin pikakomentoja Pikakomennot-apissa.";
 "Copied \"%@\"" = "”%@” kopioitu";

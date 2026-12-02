@@ -377,6 +377,7 @@
 "Include in Spotlight Search" = "Włącz do wyszukiwania Spotlight";
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "Spraw, by twoje Cutlingi można było wyszukiwać w Spotlight. Wrażliwa zawartość (karty kredytowe, klucze API, tokeny JWT, frazy seed, klucze prywatne) nigdy nie jest indeksowana.";
 "Copy Cutling" = "Skopiuj Cutling";
+"Copy and Open Cutling" = "Skopiuj i otwórz Cutling";
 "Copy a cutling's contents to the clipboard." = "Kopiuje zawartość Cutlinga do schowka.";
 "Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Użyj tych fraz z Siri lub przeglądaj wszystkie skróty Cutlinga w aplikacji Skróty.";
 "Copied \"%@\"" = "Skopiowano „%@”";

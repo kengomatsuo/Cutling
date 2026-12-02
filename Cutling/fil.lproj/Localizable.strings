@@ -417,6 +417,7 @@
 "Include in Spotlight Search" = "Isama sa paghahanap sa Spotlight";
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "Gawing mahahanap ang iyong mga cutling sa Spotlight. Ang sensitibong nilalaman (credit cards, API keys, JWT tokens, seed phrases, private keys) ay hindi kailanman ini-index.";
 "Copy Cutling" = "Kopyahin ang Cutling";
+"Copy and Open Cutling" = "Kopyahin at Buksan ang Cutling";
 "Copy a cutling's contents to the clipboard." = "Kinokopya ang nilalaman ng cutling sa clipboard.";
 "Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Gamitin ang mga pariralang ito sa Siri o tingnan ang lahat ng Cutling shortcut sa Shortcuts app.";
 "Copied \"%@\"" = "Na-copy ang “%@”";

@@ -377,6 +377,7 @@
 "Include in Spotlight Search" = "Включити в пошук Spotlight";
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "Зроби свої Катлінги доступними для пошуку через Spotlight. Конфіденційний вміст (кредитні картки, ключі API, JWT-токени, сід-фрази, приватні ключі) ніколи не індексується.";
 "Copy Cutling" = "Скопіювати Катлінг";
+"Copy and Open Cutling" = "Скопіювати й відкрити Катлінг";
 "Copy a cutling's contents to the clipboard." = "Копіює вміст Катлінга в буфер обміну.";
 "Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Використовуй ці фрази з Siri або переглядай усі команди Катлінга в програмі Команди.";
 "Copied \"%@\"" = "Скопійовано «%@»";

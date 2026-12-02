@@ -409,6 +409,7 @@
 "Include in Spotlight Search" = "Įtraukti į Spotlight paiešką";
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "Padaryk savo cutling‘us paieškomus per Spotlight. Slapta informacija (kredito kortelės, API raktai, JWT žetonai, sėklos frazės, privatūs raktai) niekada nėra indeksuojama.";
 "Copy Cutling" = "Kopijuoti Cutling";
+"Copy and Open Cutling" = "Kopijuoti ir atverti Cutling";
 "Copy a cutling's contents to the clipboard." = "Nukopijuoja cutlingo turinį į iškarpinę.";
 "Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Naudok šias frazes su Siri arba naršyk visus Cutling sparčiuosius mygtukus programėlėje Spartieji mygtukai.";
 "Copied \"%@\"" = "„%@“ nukopijuota";

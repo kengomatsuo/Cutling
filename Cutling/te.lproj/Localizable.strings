@@ -377,6 +377,7 @@
 "Include in Spotlight Search" = "Spotlight శోధనలో చేర్చండి";
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "మీ కట్లింగ్‌లను Spotlight నుండి శోధించదగినవిగా చేయండి. సున్నితమైన కంటెంట్ (క్రెడిట్ కార్డ్‌లు, API కీలు, JWT టోకెన్‌లు, సీడ్ పదబంధాలు, ప్రైవేట్ కీలు) ఎప్పటికీ ఇండెక్స్ చేయబడదు.";
 "Copy Cutling" = "కట్లింగ్‌ను కాపీ చేయండి";
+"Copy and Open Cutling" = "కట్లింగ్‌ను కాపీ చేసి తెరవండి";
 "Copy a cutling's contents to the clipboard." = "కట్లింగ్ యొక్క కంటెంట్‌ను క్లిప్‌బోర్డ్‌కు కాపీ చేస్తుంది.";
 "Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "ఈ పదబంధాలను Siri తో ఉపయోగించండి లేదా షార్ట్‌కట్స్ యాప్‌లో అన్ని Cutling షార్ట్‌కట్‌లను బ్రౌజ్ చేయండి.";
 "Copied \"%@\"" = "“%@” కాపీ చేయబడింది";

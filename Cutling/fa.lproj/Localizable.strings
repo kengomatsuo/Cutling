@@ -409,6 +409,7 @@
 "Include in Spotlight Search" = "گنجاندن در جستجوی Spotlight";
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "کاتلینگ‌های خود را از طریق Spotlight قابل جستجو کن. محتوای حساس (کارت‌های اعتباری، کلیدهای API، توکن‌های JWT، عبارت‌های seed، کلیدهای خصوصی) هرگز فهرست‌بندی نمی‌شود.";
 "Copy Cutling" = "کپی کاتلینگ";
+"Copy and Open Cutling" = "کپی و باز کردن کاتلینگ";
 "Copy a cutling's contents to the clipboard." = "محتوای کاتلینگ را در کلیپ‌بورد کپی می‌کند.";
 "Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "این عبارات را با Siri استفاده کن یا همهٔ میانبرهای Cutling را در اپ میانبرها مرور کن.";
 "Copied \"%@\"" = "«%@» کپی شد";

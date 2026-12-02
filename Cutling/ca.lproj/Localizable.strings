@@ -376,7 +376,8 @@
 "Spotlight" = "Spotlight";
 "Include in Spotlight Search" = "Incloure a la cerca d’Spotlight";
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "Fes que els teus cutlings es puguin cercar des de Spotlight. El contingut sensible (targetes de crèdit, claus d’API, tokens JWT, frases llavor, claus privades) mai no s’indexa.";
-"Copy Cutling" = "Copiar Cutling";
+"Copy Cutling" = "Copia Cutling";
+"Copy and Open Cutling" = "Copia i obre Cutling";
 "Copy a cutling's contents to the clipboard." = "Copia el contingut d’un cutling al porta-retalls.";
 "Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Fes servir aquestes frases amb Siri o explora totes les dreceres de Cutling a l’app Dreceres.";
 "Copied \"%@\"" = "Copiat «%@»";

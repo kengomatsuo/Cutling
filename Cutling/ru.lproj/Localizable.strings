@@ -378,6 +378,7 @@
 "Include in Spotlight Search" = "Включить в поиск Spotlight";
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "Сделай свои Катлинги доступными для поиска через Spotlight. Конфиденциальное содержимое (кредитные карты, API-ключи, JWT-токены, сид-фразы, приватные ключи) никогда не индексируется.";
 "Copy Cutling" = "Скопировать Катлинг";
+"Copy and Open Cutling" = "Скопировать и открыть Катлинг";
 "Copy a cutling's contents to the clipboard." = "Копирует содержимое Катлинга в буфер обмена.";
 "Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Используй эти фразы с Siri или просматривай все команды Катлинга в приложении Команды.";
 "Copied \"%@\"" = "Скопировано «%@»";

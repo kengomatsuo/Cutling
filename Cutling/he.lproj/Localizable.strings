@@ -410,6 +410,7 @@
 "Include in Spotlight Search" = "כלול בחיפוש Spotlight";
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "הפוך את הקאטלינגים שלך לניתנים לחיפוש מ-Spotlight. תוכן רגיש (כרטיסי אשראי, מפתחות API, אסימוני JWT, ביטויי seed, מפתחות פרטיים) לעולם לא נכלל באינדקס.";
 "Copy Cutling" = "העתק קאטלינג";
+"Copy and Open Cutling" = "העתק ופתח קאטלינג";
 "Copy a cutling's contents to the clipboard." = "מעתיק את תוכן הקאטלינג ללוח.";
 "Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "השתמש בביטויים אלה עם Siri או עיין בכל הקיצורים של Cutling באפליקציית הקיצורים.";
 "Copied \"%@\"" = "“%@” הועתק";

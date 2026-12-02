@@ -377,6 +377,7 @@
 "Include in Spotlight Search" = "รวมไว้ในการค้นหา Spotlight";
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "ทำให้คัตลิงของคุณค้นหาได้จาก Spotlight เนื้อหาที่ละเอียดอ่อน (บัตรเครดิต คีย์ API โทเค็น JWT วลีเริ่มต้น คีย์ส่วนตัว) จะไม่ถูกจัดทำดัชนีเลย";
 "Copy Cutling" = "คัดลอกคัตลิง";
+"Copy and Open Cutling" = "คัดลอกและเปิดคัตลิง";
 "Copy a cutling's contents to the clipboard." = "คัดลอกเนื้อหาของคัตลิงไปยังคลิปบอร์ด";
 "Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "ใช้วลีเหล่านี้กับ Siri หรือเรียกดูคำสั่งลัด Cutling ทั้งหมดในแอปคำสั่งลัด";
 "Copied \"%@\"" = "คัดลอก “%@” แล้ว";

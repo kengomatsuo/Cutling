@@ -416,6 +416,7 @@
 "Include in Spotlight Search" = "Sertakan dalam pencarian Spotlight";
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "Buat cutling Anda dapat dicari dari Spotlight. Konten sensitif (kartu kredit, kunci API, token JWT, frasa benih, kunci privat) tidak pernah diindeks.";
 "Copy Cutling" = "Salin Cutling";
+"Copy and Open Cutling" = "Salin dan Buka Cutling";
 "Copy a cutling's contents to the clipboard." = "Menyalin konten cutling ke papan klip.";
 "Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Gunakan frasa ini dengan Siri atau jelajahi semua pintasan Cutling di aplikasi Pintasan.";
 "Copied \"%@\"" = "“%@” disalin";

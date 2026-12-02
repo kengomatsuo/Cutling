@@ -409,6 +409,7 @@
 "Include in Spotlight Search" = "Spotlight aramasına dahil et";
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "Cutling’lerini Spotlight’tan aranabilir yap. Hassas içerik (kredi kartları, API anahtarları, JWT belirteçleri, seed ifadeleri, özel anahtarlar) hiçbir zaman dizine eklenmez.";
 "Copy Cutling" = "Cutling’i Kopyala";
+"Copy and Open Cutling" = "Cutling’i Kopyala ve Aç";
 "Copy a cutling's contents to the clipboard." = "Bir cutling’in içeriğini panoya kopyalar.";
 "Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Bu kalıpları Siri ile kullan ya da Kısayollar uygulamasından tüm Cutling kısayollarına göz at.";
 "Copied \"%@\"" = "“%@” kopyalandı";

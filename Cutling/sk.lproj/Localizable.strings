@@ -377,6 +377,7 @@
 "Include in Spotlight Search" = "Zahrnúť do vyhľadávania Spotlight";
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "Umožni vyhľadávanie svojich Cutlingov cez Spotlight. Citlivý obsah (platobné karty, API kľúče, JWT tokeny, seed frázy, súkromné kľúče) sa nikdy neindexuje.";
 "Copy Cutling" = "Skopírovať Cutling";
+"Copy and Open Cutling" = "Skopírovať a otvoriť Cutling";
 "Copy a cutling's contents to the clipboard." = "Skopíruje obsah Cutlingu do schránky.";
 "Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Použi tieto frázy so Siri alebo prechádzaj všetky skratky Cutlingu v aplikácii Skratky.";
 "Copied \"%@\"" = "„%@“ skopírované";

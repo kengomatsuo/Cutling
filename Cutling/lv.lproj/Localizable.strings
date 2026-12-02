@@ -409,6 +409,7 @@
 "Include in Spotlight Search" = "Iekļaut Spotlight meklēšanā";
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "Padari savas cutling vienības meklējamas no Spotlight. Sensitīvs saturs (kredītkartes, API atslēgas, JWT marķieri, sākotnējās frāzes, privātās atslēgas) nekad netiek indeksēts.";
 "Copy Cutling" = "Kopēt Cutling";
+"Copy and Open Cutling" = "Kopēt un atvērt Cutling";
 "Copy a cutling's contents to the clipboard." = "Iekopē cutling vienības saturu starpliktuvē.";
 "Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Lieto šīs frāzes ar Siri vai pārlūko visas Cutling īsceļas lietotnē Īsceļas.";
 "Copied \"%@\"" = "„%@“ nokopēts";

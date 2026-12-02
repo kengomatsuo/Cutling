@@ -377,6 +377,7 @@
 "Include in Spotlight Search" = "包含在 Spotlight 搜索中";
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "让你的剪切片段可以从 Spotlight 搜索到。敏感内容（信用卡、API 密钥、JWT 令牌、助记词、私钥）永不被索引。";
 "Copy Cutling" = "拷贝剪切片段";
+"Copy and Open Cutling" = "拷贝并打开剪切片段";
 "Copy a cutling's contents to the clipboard." = "将剪切片段的内容拷贝到剪贴板。";
 "Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "在 Siri 中使用这些短语，或在“快捷指令” App 中浏览所有 Cutling 快捷指令。";
 "Copied \"%@\"" = "已拷贝“%@”";

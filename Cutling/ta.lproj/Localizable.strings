@@ -377,6 +377,7 @@
 "Include in Spotlight Search" = "Spotlight தேடலில் சேர்";
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "உங்கள் கட்லிங்குகளை Spotlight இலிருந்து தேடக்கூடியவையாக ஆக்குங்கள். உணர்திறன் கொண்ட உள்ளடக்கம் (கிரெடிட் கார்டுகள், API விசைகள், JWT டோக்கன்கள், விதைச் சொற்றொடர்கள், தனிப்பட்ட விசைகள்) ஒருபோதும் சுட்டிடப்படுவதில்லை.";
 "Copy Cutling" = "கட்லிங்கை நகலெடு";
+"Copy and Open Cutling" = "கட்லிங்கை நகலெடுத்துத் திற";
 "Copy a cutling's contents to the clipboard." = "கட்லிங்கின் உள்ளடக்கத்தைக் கிளிப்போர்டில் நகலெடுக்கிறது.";
 "Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "இந்தச் சொற்றொடர்களை Siri உடன் பயன்படுத்தவும் அல்லது சுருக்கவழிகள் ஆப்பில் அனைத்து Cutling குறுக்குவழிகளையும் உலாவவும்.";
 "Copied \"%@\"" = "“%@” நகலெடுக்கப்பட்டது";

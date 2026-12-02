@@ -377,6 +377,7 @@
 "Include in Spotlight Search" = "Spotlight 검색에 포함";
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "컷링을 Spotlight에서 검색할 수 있게 합니다. 민감한 콘텐츠(신용카드, API 키, JWT 토큰, 시드 문구, 개인 키)는 절대 색인되지 않습니다.";
 "Copy Cutling" = "컷링 복사";
+"Copy and Open Cutling" = "컷링 복사 및 열기";
 "Copy a cutling's contents to the clipboard." = "컷링의 내용을 클립보드로 복사합니다.";
 "Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "이 문구를 Siri와 함께 사용하거나 단축어 앱에서 모든 Cutling 단축어를 둘러보세요.";
 "Copied \"%@\"" = "“%@”이(가) 복사됨";

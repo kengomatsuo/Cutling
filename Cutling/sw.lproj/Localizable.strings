@@ -415,6 +415,7 @@
 "Include in Spotlight Search" = "Jumuisha katika utafutaji wa Spotlight";
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "Fanya Cutling zako zitafutwa kupitia Spotlight. Maudhui nyeti (kadi za mkopo, funguo za API, tokeni za JWT, vifungu vya seed, funguo za faragha) hayaorodheshwi kamwe.";
 "Copy Cutling" = "Nakili Cutling";
+"Copy and Open Cutling" = "Nakili na Ufungue Cutling";
 "Copy a cutling's contents to the clipboard." = "Hunakili maudhui ya Cutling kwenye ubao wa kunakili.";
 "Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Tumia misemo hii pamoja na Siri au vinjari njia za mkato za Cutling zote katika programu ya Njia za Mkato.";
 "Copied \"%@\"" = "“%@” imenakiliwa";

@@ -308,6 +308,7 @@
 "Spotlight" = "Spotlight";
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed.";
 "Copy Cutling" = "Copy Cutling";
+"Copy and Open Cutling" = "Copy and Open Cutling";
 "Copy a cutling's contents to the clipboard." = "Copy a cutling's contents to the clipboard.";
 "Copied \"%@\"" = "Copied \"%@\"";
 

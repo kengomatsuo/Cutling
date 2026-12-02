@@ -415,6 +415,7 @@
 "Include in Spotlight Search" = "Inkludera i Spotlight-sökning";
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "Gör dina cutlings sökbara från Spotlight. Känsligt innehåll (kreditkort, API-nycklar, JWT-tokens, seed-fraser, privata nycklar) indexeras aldrig.";
 "Copy Cutling" = "Kopiera Cutling";
+"Copy and Open Cutling" = "Kopiera och öppna Cutling";
 "Copy a cutling's contents to the clipboard." = "Kopierar innehållet i en cutling till urklipp.";
 "Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Använd dessa fraser med Siri eller bläddra bland alla Cutling-kortkommandon i appen Kortkommandon.";
 "Copied \"%@\"" = "”%@” kopierades";

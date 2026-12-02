@@ -377,6 +377,7 @@
 "Include in Spotlight Search" = "Spotlight തിരയലിൽ ഉൾപ്പെടുത്തുക";
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "നിങ്ങളുടെ കട്ട്‌ലിംഗുകൾ Spotlight ൽ നിന്ന് തിരയാൻ കഴിയുന്നതാക്കുക. സെൻസിറ്റീവ് ഉള്ളടക്കം (ക്രെഡിറ്റ് കാർഡുകൾ, API കീകൾ, JWT ടോക്കണുകൾ, വിത്ത് വാക്യങ്ങൾ, സ്വകാര്യ കീകൾ) ഒരിക്കലും സൂചികപ്പെടുത്തുന്നില്ല.";
 "Copy Cutling" = "കട്ട്‌ലിംഗ് പകർത്തുക";
+"Copy and Open Cutling" = "കട്ട്‌ലിംഗ് പകർത്തി തുറക്കുക";
 "Copy a cutling's contents to the clipboard." = "ഒരു കട്ട്‌ലിംഗിന്റെ ഉള്ളടക്കം ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തുന്നു.";
 "Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "ഈ വാക്യങ്ങൾ Siri യുമായി ഉപയോഗിക്കുക അല്ലെങ്കിൽ ഷോർട്ട്കട്ടുകൾ ആപ്പിൽ എല്ലാ Cutling കുറുക്കുവഴികളും ബ്രൗസ് ചെയ്യുക.";
 "Copied \"%@\"" = "“%@” പകർത്തി";

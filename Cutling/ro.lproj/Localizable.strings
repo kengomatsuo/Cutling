@@ -377,6 +377,7 @@
 "Include in Spotlight Search" = "Include în căutarea Spotlight";
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "Fă cutling-urile tale căutabile din Spotlight. Conținutul sensibil (carduri de credit, chei API, token-uri JWT, fraze seed, chei private) nu este niciodată indexat.";
 "Copy Cutling" = "Copiază Cutling-ul";
+"Copy and Open Cutling" = "Copiază și deschide Cutling-ul";
 "Copy a cutling's contents to the clipboard." = "Copiază conținutul unui cutling în clipboard.";
 "Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Folosește aceste fraze cu Siri sau răsfoiește toate scurtăturile Cutling în aplicația Scurtături.";
 "Copied \"%@\"" = "„%@” copiat";

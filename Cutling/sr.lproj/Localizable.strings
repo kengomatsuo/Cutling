@@ -378,6 +378,7 @@
 "Include in Spotlight Search" = "Укључи у Spotlight претрагу";
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "Учини своје Катлинге претраживим из Spotlight-а. Осетљив садржај (кредитне картице, API кључеви, JWT токени, seed фразе, приватни кључеви) се никада не индексира.";
 "Copy Cutling" = "Копирај Катлинг";
+"Copy and Open Cutling" = "Копирај и отвори Катлинг";
 "Copy a cutling's contents to the clipboard." = "Копира садржај Катлинга у привремену меморију.";
 "Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Користи ове фразе са Siri или прегледај све пречице Катлинга у апликацији Пречице.";
 "Copied \"%@\"" = "„%@” копирано";

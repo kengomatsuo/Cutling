@@ -409,6 +409,7 @@
 "Include in Spotlight Search" = "Lisa Spotlighti otsingusse";
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "Tee oma Cutlingid Spotlightist otsitavaks. Tundlikku sisu (krediitkaardid, API-võtmed, JWT-žetoonid, algfraasid, privaatvõtmed) ei indekseerita kunagi.";
 "Copy Cutling" = "Kopeeri Cutling";
+"Copy and Open Cutling" = "Kopeeri ja ava Cutling";
 "Copy a cutling's contents to the clipboard." = "Kopeerib Cutlingu sisu lõikelauale.";
 "Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Kasuta neid fraase Siriga või sirvi kõiki Cutlingu otseteid rakenduses Otseteed.";
 "Copied \"%@\"" = "„%@“ kopeeritud";

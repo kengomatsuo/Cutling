@@ -377,6 +377,7 @@
 "Include in Spotlight Search" = "Συμπερίληψη στην αναζήτηση Spotlight";
 "Make your cutlings searchable from Spotlight. Sensitive content (credit cards, API keys, JWT tokens, seed phrases, private keys) is never indexed." = "Κάνε τα Cutling σου αναζητήσιμα από το Spotlight. Ευαίσθητο περιεχόμενο (πιστωτικές κάρτες, κλειδιά API, διακριτικά JWT, φράσεις seed, ιδιωτικά κλειδιά) δεν ευρετηριάζεται ποτέ.";
 "Copy Cutling" = "Αντιγραφή Cutling";
+"Copy and Open Cutling" = "Αντιγραφή και άνοιγμα Cutling";
 "Copy a cutling's contents to the clipboard." = "Αντιγράφει το περιεχόμενο ενός cutling στο πρόχειρο.";
 "Use these phrases with Siri or browse all Cutling shortcuts in the Shortcuts app." = "Χρησιμοποίησε αυτές τις φράσεις με τη Siri ή περιήγησε σε όλες τις συντομεύσεις του Cutling στην εφαρμογή Συντομεύσεις.";
 "Copied \"%@\"" = "Αντιγράφηκε «%@»";
