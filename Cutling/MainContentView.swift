@@ -567,6 +567,16 @@ struct MainContentView: View {
         .searchable(text: $searchText, isPresented: $searchIsPresented, prompt: "Search cutlings")
         #if os(iOS)
         .toolbar(showBottomBar ? .visible : .hidden, for: .bottomBar)
+        // An iPad keyboard's ⌘N and ⌘F, as Notes and Shortcuts have them (shown in the list a held ⌘ brings up); with a
+        // keyboard attached no key reached the + button or the search field.
+        .background {
+            Group {
+                Button("New Text Cutling") { newTextCutling() }.keyboardShortcut("n", modifiers: .command)
+                Button("Search") { searchIsPresented = true }.keyboardShortcut("f", modifiers: .command)
+            }
+            .opacity(0).frame(width: 0, height: 0).allowsHitTesting(false).accessibilityHidden(true)
+            .disabled(!tutorial.allowsAddButton)
+        }
         #endif
         .toolbar {
             #if os(iOS)
@@ -811,13 +821,7 @@ struct MainContentView: View {
         } else {
             Menu {
                 Button {
-                    let canAddText = store.canAdd(.text)
-                    if canAddText.allowed {
-                        activeSheet = .newCutling(NewCutlingDraft(kind: .text))
-                    } else {
-                        unlockDraft = NewCutlingDraft(kind: .text)
-                        limitAlertMessage = canAddText.reason ?? String(localized: "Cannot add text cutling")
-                    }
+                    newTextCutling()
                 } label: {
                     Label("Text Cutling", systemImage: "doc.text")
                         .accessibilityIdentifier("newTextCutling")
@@ -841,6 +845,17 @@ struct MainContentView: View {
             .accessibilityIdentifier("addCutlingButton")
             .tutorialFrame(.addButton)
             .disabled(!tutorial.allowsAddButton)
+        }
+    }
+
+    /// A new text cutling's editor, or the unlock hand-off at the free limit: the + menu's Text Cutling and ⌘N.
+    private func newTextCutling() {
+        let canAddText = store.canAdd(.text)
+        if canAddText.allowed {
+            activeSheet = .newCutling(NewCutlingDraft(kind: .text))
+        } else {
+            unlockDraft = NewCutlingDraft(kind: .text)
+            limitAlertMessage = canAddText.reason ?? String(localized: "Cannot add text cutling")
         }
     }
     #endif
