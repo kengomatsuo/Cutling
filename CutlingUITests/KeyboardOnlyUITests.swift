@@ -175,7 +175,14 @@ final class KeyboardOnlyUITests: XCTestCase {
         shot("w1_02_new_cutling_editor")
         note("w1 editor: software keyboard shown: \(app.keyboards.count > 0); name field focus: \(focused(app))")
 
-        // 2. A name, typed. The field already has the cursor on a new cutling, or does not.
+        // 2. A name, typed. The field already has the cursor on a new cutling, or does not: then Tab, else a touch, gives it.
+        if !((name.value(forKey: "hasKeyboardFocus") as? Bool) ?? false) {
+            key(app, .tab, wait: 1)
+            if !((name.value(forKey: "hasKeyboardFocus") as? Bool) ?? false) {
+                note("w1 name: TOUCH needed to put the cursor in the name field")
+                name.tap()
+            }
+        }
         name.typeText("Order reply")
         sleep(1)
         shot("w1_03_name_typed")
