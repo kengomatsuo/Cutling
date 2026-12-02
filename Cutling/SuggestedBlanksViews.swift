@@ -274,14 +274,12 @@ struct WordChips: View {
 
     var body: some View {
         WrapLayout {
-            ForEach(words, id: \.self) { word in
-                pill(word)
-                    .transition(.scale(scale: 0.8).combined(with: .opacity))
-            }
+            ForEach(words, id: \.self) { word in pill(word) }
             field
         }
-        // A pill comes and goes in place, and the row grows or shrinks with it, as Mail's To field does.
-        .animation(.snappy(duration: 0.25), value: words)
+        // As Mail's To field (filmed on iOS 27.2.1 at 30 fps): a removed pill is gone and the rest have reflowed in the
+        // next frame, with no fade or slide, whatever animation the change arrives in.
+        .animation(nil, value: words)
         .animation(.snappy(duration: 0.15), value: selected)
         // The list's separator starts at the row's edge, where the pills start, not at the first pill's word.
         .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }
@@ -424,15 +422,17 @@ private struct SuggestionArrival: View {
 #Preview("Keywords and suggestions") { SuggestionArrival() }
 
 /// The Keywords card playing its whole motion once: suggestions arrive at 2 s, three are taken at 4 s (three lines to
-/// two), and they come back at 6 s. The app shows it on launch with `-KEYWORDS_DEMO`, to film every frame on a simulator.
+/// two), they come back at 6 s, and a kept keyword is removed at 8 s. The app shows it on launch with `-KEYWORDS_DEMO`,
+/// to film every frame on a simulator.
 struct KeywordsDemo: View {
+    @State private var kept = ["iban", "rekening", "bank transfer", "account", "salary slip", "payment"]
     private static let all = ["bank", "transfer", "account number", "iban code", "swift", "rekening bca", "salary", "payment details"]
     @State private var pending = true
     @State private var words: [String] = []
     var body: some View {
         List {
             Section {
-                WordChips(words: ["iban", "rekening"], add: { _ in }, remove: { _ in }).listRowInsets(WordChips.rowInsets)
+                WordChips(words: kept, add: { _ in }, remove: { _ in }).listRowInsets(WordChips.rowInsets)
                 SuggestedWordChips(words: words, pending: pending, inList: true, keep: { _ in }, dismiss: { _ in })
                     .listRowInsets(WordChips.suggestionsInsets)
             } header: { Text("Keywords") } footer: { Text("Type one of these and this cutling comes first.") }
@@ -444,6 +444,8 @@ struct KeywordsDemo: View {
             withAnimation(.snappy(duration: 0.3)) { words.removeAll { ["account number", "iban code", "rekening bca"].contains($0) } }
             try? await Task.sleep(for: .seconds(2))
             withAnimation(.snappy(duration: 0.3)) { words = Self.all }
+            try? await Task.sleep(for: .seconds(2))
+            withAnimation(.snappy(duration: 0.3)) { kept.removeAll { $0 == "rekening" } }
         }
     }
 }
