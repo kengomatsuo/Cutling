@@ -56,3 +56,17 @@ recording, the keyboard takes iOS's default height.
 So the keyboard uses both frames the app sees instead: Apple's tallest A (the predictive row on) and Cutling's own C,
 with the view height V Cutling stood at when the app saw C. Cutling stands at V + (A - C): whatever iOS adds around a
 keyboard (the globe row under a custom one, the space above the panel) is in both frames and cancels.
+
+## What held (films against Apple's keyboard, top edges)
+
+- Cutling's own frame cannot be read from the app: a switch to it in an open field sent no keyboard notification, and the
+  window's keyboard layout guide reported the whole screen (874, 667, 956) while a custom keyboard was up.
+- Apple's keyboard frame is read reliably from the app's plain fields (a field's own accessory bar taken off). It is 10 pt
+  shorter while the predictive row has no suggestions, so the tallest is kept.
+- Cutling's view then stands at Apple's tallest frame less one offset per kind of phone, not per model: on iOS 26 and
+  later 92 pt with a home indicator (the globe row iOS draws under a custom keyboard, the space above Apple's panel, the
+  suggestions' extra) and 17 with a home button; before iOS 26, 75 with a home indicator (the row alone: Apple's frame is
+  its panel). Whether the phone has a home indicator is the app window's bottom safe-area inset, recorded with the frame.
+- Matched to the point: iPhone 18 Pro Max 625.67, iPhone 17 562.67, iPhone 16e 532.67 (not used to set the offsets), iPhone
+  SE 422 (iOS 27.2). iPhone 15 on iOS 17.2 with the 75 offset: to film. iPad, landscape and the iPhone Duo's inner screen
+  keep their own layouts until an offset is filmed for them.

@@ -1519,13 +1519,17 @@ enum KeyStyle {
     /// 27.2 simulators, filmed against Apple's keyboard, docs/research/keyboard-height.md): with a home indicator, the globe
     /// row iOS draws under a custom keyboard, the space above Apple's panel and its suggestions' extra (frame 347 for 255 on
     /// a 440 pt Pro Max, 328 for 236 on a 402 pt iPhone 17); with a home button, the last two (260 for 243 on an SE).
-    static let frameOverViewWithHomeIndicator: CGFloat = 92
-    static let frameOverViewWithHomeButton: CGFloat = 17
+    /// Before iOS 26 Apple's frame is its panel alone, so it holds only the row under a custom keyboard: 75 with a home
+    /// indicator (frame 336 for 261 on a 393 pt iPhone 15, iOS 17.2); a home-button phone there draws no row (not filmed).
+    static func frameOverView(homeIndicator: Bool) -> CGFloat {
+        if #available(iOS 26, *) { return homeIndicator ? 92 : 17 }
+        return homeIndicator ? 75 : 0
+    }
 
     /// The height the keyboard's view lays out in: Apple's keyboard less what its frame holds besides, else iOS's default.
     @MainActor static var layoutHeight: CGFloat? {
         if let apple = appleKeyboardFrame, let inset = screenBottomInset {
-            return apple - (inset > 0 ? frameOverViewWithHomeIndicator : frameOverViewWithHomeButton)
+            return apple - frameOverView(homeIndicator: inset > 0)
         }
         return systemDefaultHeight
     }
