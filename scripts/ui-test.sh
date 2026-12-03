@@ -40,6 +40,8 @@ if [ "$lang" != "$want_lang" ]; then
   xcrun simctl spawn "$DEVICE_QUEUE_UDID" defaults write -g AppleLocale -string "$want_region"
   xcrun simctl spawn "$DEVICE_QUEUE_UDID" launchctl stop com.apple.SpringBoard 2>/dev/null; sleep 8
 fi
+# A new simulator shows the slide-to-type introduction over Apple's keyboard the first time it comes up, in the middle of a walk.
+xcrun simctl spawn "$DEVICE_QUEUE_UDID" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true
 # The keyboards too: a promo film job leaves the system keyboard of its language (the iPad stood on Japanese kana, which
 # has no "a" key, so the keyboard tests cycled Cutling and Emoji and never found letters). One US keyboard and Cutling.
 # A setup test meets the keyboard as a new buyer does, not yet added: scripts/without-cutling-keyboard.sh
@@ -53,6 +55,11 @@ extra="${EXTRA_KEYBOARD:-}"
 keyboards="$(xcrun simctl spawn "$DEVICE_QUEUE_UDID" defaults read -g AppleKeyboards 2>/dev/null | tr -d '()", \n')"
 if [ "$keyboards" != "$want_keyboard$extra$kb" ]; then
   xcrun simctl spawn "$DEVICE_QUEUE_UDID" defaults write -g AppleKeyboards -array "$want_keyboard" ${extra:+"$extra"} ${kb:+"$kb"}
+  # Settings keeps the list in com.apple.Preferences too, and a simulator that never had a keyboard added there (a new one)
+  # went on showing its own default list (Japanese kana, from the Mac's region): both are written, and SpringBoard rereads them.
+  xcrun simctl spawn "$DEVICE_QUEUE_UDID" defaults write com.apple.Preferences AppleKeyboards -array "$want_keyboard" ${extra:+"$extra"} ${kb:+"$kb"}
+  xcrun simctl spawn "$DEVICE_QUEUE_UDID" defaults write com.apple.Preferences AppleKeyboardsExpanded -int 1
+  xcrun simctl spawn "$DEVICE_QUEUE_UDID" launchctl stop com.apple.SpringBoard 2>/dev/null; sleep 8
 fi
 # Full Access and paste, granted in the simulator's privacy records as Settings and the paste alert would grant them
 # (kTCCServiceKeyboardNetwork 2 is Allow Full Access, kTCCServicePasteboard 2 is Allow Paste), so no keyboard test walks
