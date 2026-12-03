@@ -46,9 +46,11 @@ enum SystemKeyboardHeight {
         guard !started else { return }
         started = true
         // Frame changes, not only showings: switching keyboards in a field already open sends no did-show.
-        NotificationCenter.default.addObserver(forName: UIResponder.keyboardDidChangeFrameNotification, object: nil, queue: .main) { note in
-            let frame = note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect
-            MainActor.assumeIsolated { self.consider(frame) }
+        for name in [UIResponder.keyboardWillChangeFrameNotification, UIResponder.keyboardDidChangeFrameNotification, UIResponder.keyboardDidShowNotification] {
+            NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { note in
+                let frame = note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect
+                MainActor.assumeIsolated { self.consider(frame) }
+            }
         }
         let center = CFNotificationCenterGetDarwinNotifyCenter()
         for (name, up) in [(SystemKeyboardHeight.cutlingShownNotice, true), (SystemKeyboardHeight.cutlingHiddenNotice, false)] {
@@ -69,14 +71,17 @@ enum SystemKeyboardHeight {
     }
 
     /// The latest frame, decided a moment later: Cutling's appeared and gone notices can arrive after the frame change of
-    /// the switch they belong to. Only a field without a bar of its own over the keyboard (an editor's adds one into the
-    /// frame) and with autocorrection on (so Apple's predictive row shows, the height Cutling matches) counts.
+    /// the switch they belong to. Only a field with autocorrection on (so Apple's predictive row shows, the height Cutling
+    /// matches) counts.
     private var pending: CGRect?
     private func consider(_ frame: CGRect?) {
         let responder = UIResponder.current
-        frameLog.log("keyboard frame \(String(describing: frame), privacy: .public) field \(String(describing: responder.map { type(of: $0) }), privacy: .public) accessory \(responder?.inputAccessoryView != nil) cutling \(self.cutlingUp)")
-        guard let frame, let field = responder as? UITextInput & UIResponder,
-              field.inputAccessoryView == nil, (field as? UITextInputTraits)?.autocorrectionType != .no else { return }
+        frameLog.log("keyboard frame \(String(describing: frame), privacy: .public) field \(String(describing: responder.map { type(of: $0) }), privacy: .public) accessory \(responder?.inputAccessoryView?.bounds.height ?? -1) cutling \(self.cutlingUp)")
+        guard var frame, let field = responder as? UITextInput & UIResponder,
+              (field as? UITextInputTraits)?.autocorrectionType != .no else { return }
+        // A bar the field sets over the keyboard (SwiftUI's multi-line field has one, an editor's toolbar another) is in the
+        // frame: taken off, so the frame is the keyboard's alone.
+        if let bar = field.inputAccessoryView { frame.origin.y += bar.bounds.height; frame.size.height -= bar.bounds.height }
         pending = frame
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [weak self] in
             guard let self, self.pending == frame else { return }
