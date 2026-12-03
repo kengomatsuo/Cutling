@@ -18,7 +18,9 @@ xcrun simctl spawn "${DEVICE_QUEUE_UDID:?}" defaults write com.apple.Preferences
 # language by a film job, so English is put back and SpringBoard restarted to read it.
 # UI_TEST_LANG=ja:ja_JP:ja_JP-Kana@sw=Kana;hw=Automatic (language, region, system keyboard) keeps a film job's own language.
 IFS=: read -r want_lang want_region want_keyboard <<<"${UI_TEST_LANG:-en:en_US:en_US@sw=QWERTY;hw=Automatic}"
-lang=$(xcrun simctl spawn "$DEVICE_QUEUE_UDID" defaults read -g AppleLanguages 2>/dev/null | tr -d '()", \n' | cut -c1-2)
+# The whole list, not its first entry: a new simulator takes the Mac's languages (en-GB, ja-ID, ...), and iOS then offers
+# each one's keyboard (Japanese kana) on the globe however AppleKeyboards reads.
+lang=$(xcrun simctl spawn "$DEVICE_QUEUE_UDID" defaults read -g AppleLanguages 2>/dev/null | tr -d '()", \n')
 if [ "$lang" != "$want_lang" ]; then
   xcrun simctl spawn "$DEVICE_QUEUE_UDID" defaults write -g AppleLanguages -array "$want_lang"
   xcrun simctl spawn "$DEVICE_QUEUE_UDID" defaults write -g AppleLocale -string "$want_region"
