@@ -1409,9 +1409,36 @@ enum KeyStyle {
         if isLandscape {
             return 120
         }
-        // iPhone in portrait (default)
+        // iPhone in portrait: the cards take what is left of Apple's own keyboard height, so switching between Apple's
+        // keyboard and Cutling moves nothing above it (with Apple's predictive row on, as iOS ships it).
+        if let total = applePhoneKeyboardHeight() {
+            let key = keyHeight(for: sizeClass, isLandscape: false), spacing = keySpacing(for: sizeClass)
+            let row = rowSpacing(for: sizeClass, isLandscape: false)
+            let rest = topPadding(for: sizeClass, isLandscape: false) + spacing + (key + spacing) + row + row + key
+                + bottomPadding(for: sizeClass, isLandscape: false)
+            let under: CGFloat = MainActor.assumeIsolated { phoneScreenHeight } < 800 ? 0 : systemRowUnderKeyboard
+            return total - under - rest
+        }
         return 141
     }
+
+    /// Apple's English keyboard with its predictive row, from its top edge to the screen's bottom, on iOS 27.2
+    /// (scripts/keyboard-geometry.py): 327.67 pt on the 956 pt tall phones; 309 on the 844, 852 and 874 pt ones (281.67
+    /// without the row, which is 27.33); 241.5 on the 667 pt iPhone SE, whose keyboard is that height with the row on or
+    /// off. nil on iOS 17 to 25, not measured yet, which keep the old grid.
+    static func applePhoneKeyboardHeight() -> CGFloat? {
+        guard #available(iOS 26, *) else { return nil }
+        let height = MainActor.assumeIsolated { phoneScreenHeight }
+        if height >= 900 { return 327.67 }
+        if height >= 800 { return 309 }
+        return 241.5
+    }
+
+    /// The globe and dictation row iOS draws under a custom keyboard on a phone without a home button, outside it (none on
+    /// the iPhone SE, where a custom keyboard draws its own globe: not yet measured with Cutling there): 72.67
+    /// (Cutling's 278 pt keyboard measured 350.67 from its top to the screen's bottom on an iPhone 18 Pro Max, 351.1 on an
+    /// iPhone 15).
+    static let systemRowUnderKeyboard: CGFloat = 72.67
 
     /// The gap between rows: Apple's iPhone rows stand 11 apart in portrait, its iPad rows 7 apart (the same as the
     /// gap across); landscape keeps the gap across.
@@ -1484,7 +1511,16 @@ enum KeyStyle {
     
     // MARK: - Card Sizing
     
-    static func cardHeight(for sizeClass: UserInterfaceSizeClass?) -> CGFloat {
+    static func cardHeight(for sizeClass: UserInterfaceSizeClass?, isLandscape: Bool = false) -> CGFloat {
+        // An iPhone in portrait, its keyboard as tall as Apple's: two whole rows and a 23 pt peek of the third in the grid
+        // at rest (75 pt cards on the 956 pt tall phones, 70 on the 844 to 874 pt ones), the preview on two lines.
+        if sizeClass != .regular, !isLandscape, applePhoneKeyboardHeight() != nil {
+            let spacing = keySpacing(for: sizeClass)
+            let rest = gridHeight(for: sizeClass, isLandscape: false)
+                + 2 * (rowSpacing(for: sizeClass, isLandscape: false) - spacing)
+                + keyHeight(for: sizeClass, isLandscape: false) + 3 * spacing
+            return ((rest - spacing - 23) / 2 - spacing).rounded(.down)
+        }
         // Three whole rows and part of the next at rest, so the grid shows it goes on: the iPad's 256 pt grid holds
         // 7 + 3 x 70 + 3 x 7 and 18 pt of a fourth row, the iPhone's 215 pt 6 + 3 x 56 + 3 x 6 and 23 pt of one; the
         // bottom fade lays over that peek. Rows that fit exactly (76 and 64) gave no sign that more cards were below.
@@ -2039,7 +2075,7 @@ struct KeyboardView: View {
                         CutlingKeySection(title: Text("Suggestions", bundle: snapshotBundle), cutlings: suggested, dividerAfter: true),
                         CutlingKeySection(cutlings: remaining)
                     ],
-                    cardHeight: KeyStyle.cardHeight(for: horizontalSizeClass),
+                    cardHeight: KeyStyle.cardHeight(for: horizontalSizeClass, isLandscape: isLandscape),
                     cardMinWidth: KeyStyle.cardMinWidth(for: horizontalSizeClass),
                     spacing: keySpacing,
                     horizontalPadding: sidePadding,
@@ -2514,6 +2550,7 @@ struct CutlingKeyView: View {
     var onCopyStyled: (() -> Void)? = nil
     let onTap: () -> Void
     
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     /// The Inserted or Copied mark as drawn; follows `isCopied` (see the onChange below).
     @State private var markShown = false
@@ -2522,7 +2559,7 @@ struct CutlingKeyView: View {
     @State private var dimmed = false
     
     private var cardHeight: CGFloat {
-        KeyStyle.cardHeight(for: horizontalSizeClass)
+        KeyStyle.cardHeight(for: horizontalSizeClass, isLandscape: verticalSizeClass == .compact)
     }
 
     @Environment(\.keyPressed) private var pressed

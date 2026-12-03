@@ -622,8 +622,8 @@ final class KeyboardJourneyUITests: XCTestCase {
             let whole = restKeys.filter { $0.frame.minY >= top - 0.5 && $0.frame.maxY <= bottom + 0.5 }
             let columns = Set(restKeys.map { Int($0.frame.minX.rounded()) }).count
             print("JOURNEY whole=\(whole.count) columns=\(columns) top=\(top) bottom=\(bottom) keys=\(restKeys.count)")
-            XCTAssertEqual(whole.count, isPad ? columns * 3 : 6, "Whole keys at rest (6 on an iPhone, three rows of the iPad's columns: 15 on a 13-inch iPad)")
-            // The next row peeks under the three whole ones, so a person sees the grid goes on.
+            XCTAssertEqual(whole.count, isPad ? columns * 3 : 4, "Whole keys at rest (4 on an iPhone, whose keyboard is Apple's height; three rows of the iPad's columns: 15 on a 13-inch iPad)")
+            // The next row peeks under the whole ones, so a person sees the grid goes on.
             let peeking = restKeys.filter { $0.frame.minY < bottom - 4 && $0.frame.maxY > bottom + 4 }
             XCTAssertFalse(peeking.isEmpty, "No row peeks under the whole ones")
             shot("02-rest")
@@ -658,7 +658,8 @@ final class KeyboardJourneyUITests: XCTestCase {
             tap("Code", then: { self.text($0) == "Bold and linkprint(\"a_b\")" })
             tap("Plain", then: { self.text($0) == "Bold and linkprint(\"a_b\") Hello" })
             shot("05-formats-typed")
-            if let f = frameOfKey("Rich") { screenPoint(f.midX, f.midY, in: app).press(forDuration: 1.2) }
+            // Pressed where its taps land (the part of the key the grid shows), not at its middle, which a shorter grid can hold under its top edge.
+            if let f = frameOfKey("Rich") { screenPoint(f.midX, read().gridTapY(f), in: app).press(forDuration: 1.2) }
             // An iPad's shortcut bar has a Copy of its own, in the app's tree; the key's menu line is the one in the keyboard's process.
             func copyLine(_ s: Screen) -> CGRect? { s.keyboardElement("Copy", inKeyboardProcess: true) }
             var menu = until("Copy on the long press") { copyLine($0) != nil }
