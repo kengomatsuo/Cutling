@@ -440,7 +440,8 @@ final class EditorsJourneyUITests: JourneyCase {
                 until("the panel closed") { !$0.has(id: "formatPanel") }
             }
             @MainActor func panelBold(_ on: Bool, last: Bool) {
-                tap(read().frame(id: "format.bold")!)
+                // Once the card has come to rest: a tap while it still rose landed under Bold (iOS 17).
+                tapID("format.bold")
                 if wide { shot("09-panel-bold-\(on)"); note("panel bold \(on): text \(text(read()).debugDescription)"); closePanel(); note("panel closed: text \(text(read()).debugDescription)") }
                 until("Bold from the panel \(on ? "on" : "off")") { _ in on ? self.difference(self.firstLine(), plain) > 0.002 : self.difference(self.firstLine(), plain) < 0.002 }
                 if wide, !last { openPanel() }

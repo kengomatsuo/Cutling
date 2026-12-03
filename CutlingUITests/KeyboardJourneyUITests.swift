@@ -879,10 +879,16 @@ final class KeyboardJourneyUITests: XCTestCase {
                     screenPoint(menu.size.width / 2, menu.size.height * 0.1, in: app).tap()
                     until("the chip's menu closed") { $0.button(label: "Plain Text") == nil }
                 }
-                let editor = read()
-                if let back = editor.frame(id: "BackButton") { tap(at: back) }
-                else if let first = editor.nodes.first(where: { $0.elementType == .navigationBar })?.children.first(where: { $0.elementType == .button })?.frame { tap(at: first) }
-                until("\(name)'s editor closed") { !$0.has(id: "detailView") }
+                // Back until the grid's cards show: on iOS 17 the editor's id left the tree while its page still stood (a
+                // back tap made as the chip's menu closed), and the walk went on scrolling the editor for the next card.
+                for _ in 0..<3 {
+                    let editor = read()
+                    if editor.has(id: "cutlingCard"), !editor.has(id: "detailView") { break }
+                    if let back = editor.frame(id: "BackButton") { tap(at: back) }
+                    else if let first = editor.nodes.first(where: { $0.elementType == .navigationBar })?.children.first(where: { $0.elementType == .button })?.frame { tap(at: first) }
+                    if wait(timeout: 4, { $0.has(id: "cutlingCard") && !$0.has(id: "detailView") }) != nil { break }
+                }
+                until("\(name)'s editor closed") { !$0.has(id: "detailView") && $0.has(id: "cutlingCard") }
             }
         }
 
