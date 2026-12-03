@@ -1,0 +1,1124 @@
+%s UIDictationController beginUserInteraction: %ld
+%s UIDictationController reset speech recognition, stopping streaming animation
+%s UIDictationController should pause dictation
+%s UIDictationController should stop dictation
+&searchFieldTrailingAccessoryyQrAA06SearchefG0VF
++[AFSearchBarDictationButtonTag supportsSecureCoding]
++[UIDictationController UIDictationInstrumentaionLocalIdentifierWithLocalString:]
++[UIDictationController UIDictationLanguageSourceType:]
++[UIDictationController UIDictationStartStopReasonToInstrumentationDictationEndPointType:]
++[UIDictationController UIDictationStartStopReasonToInstrumentationInvocationSourceType:]
++[UIDictationController UIDictationStartStopReasonTypeDescription:]
++[UIDictationController _applicationIsActive]
++[UIDictationController _checkAndCacheSendKeyboardShortcut]
++[UIDictationController _checkTraitsSupportDictation:]
++[UIDictationController _isDictationAllowedWithUserDefaults:]
++[UIDictationController _isLowStorageForOnDeviceDictationAsset]
++[UIDictationController _shouldPerformPhrasesFinalizationIgnoringRTIChangesWithUserInteraction:]
++[UIDictationController activeConnection]
++[UIDictationController activeInstance]
++[UIDictationController activeSLSDictationLanguages]
++[UIDictationController activeSLSDictationLanguages]_block_invoke
++[UIDictationController applicationDidBecomeActive]
++[UIDictationController applicationDidEnterBackgroundNotification]
++[UIDictationController applicationWillResignActive]
++[UIDictationController arrayWithTextEntriesRemoved:]
++[UIDictationController bestInterpretationForDictationResult:]
++[UIDictationController canHandleCommandIdentifier:]
++[UIDictationController canPerformDictation]
++[UIDictationController canShareDictationData]
++[UIDictationController canUndoOrRedo]
++[UIDictationController checkTraitsSupportDictation:]
++[UIDictationController commandIdentifierWithStringIdentifier:]
++[UIDictationController convertEditValuesToHashByPosition:dictationResultEditType:]
++[UIDictationController dictationInfoIsOnScreen]
++[UIDictationController dictationIsFunctional]
++[UIDictationController dictionaryWithTextEntriesRemoved:]
++[UIDictationController didBeginEditingInTextView:]
++[UIDictationController fetchCurrentInputModeSupportsDictation]
++[UIDictationController firstParameterTextWithParameters:]
++[UIDictationController inputSystemSessionWillEndForReason:]
++[UIDictationController instrumentationDictationAlternativeSelectedWithInstrumentationContext:originalText:replacementText:replacementIndex:alternativesAvailableCount:dictationLanguage:]
++[UIDictationController instrumentationDictationAlternativesViewedWithInstrumentationContext:alternatives:dictationLanguage:]
++[UIDictationController interpretation:forPhraseIndex:isShiftLocked:autocapitalizationType:useServerCapitalization:]
++[UIDictationController isDictationSearchBarButtonVisible]
++[UIDictationController isEventFromMessagesSendButton:inspectResponderChain:]
++[UIDictationController isInputDelegateSafariAddressBar]
++[UIDictationController isListening]
++[UIDictationController isRunningInTypeAndTalkMode]
++[UIDictationController isRunning]
++[UIDictationController isTextViewOnStarkScreen:]
++[UIDictationController keyboardDidShow]
++[UIDictationController keyboardDidUpdateOnScreenStatus]
++[UIDictationController keyboardWillChangeFromDelegate:toDelegate:shouldPause:]
++[UIDictationController logAutoPunctuationEdit:deletionValues:substitutionValues:withContext:]
++[UIDictationController logCorrectionStatisticsForDelegate:reason:]
++[UIDictationController mapDictationCommandIdentifierToUEIcommandIdentifier:]
++[UIDictationController mergePunctuationInsertAndDeleteIntoSubstituteTypeForSameStartEnd:deleteEditValues:]
++[UIDictationController onDidBecomeActive]
++[UIDictationController onWillResignActive]
++[UIDictationController performOperations:keyboardShifted:]
++[UIDictationController poppedLastStreamingOperation]
++[UIDictationController reasonType:]
++[UIDictationController remoteCanDictateCurrentInputMode]
++[UIDictationController remoteMicrophoneCapabilityChanged]
++[UIDictationController removeTextIfNeeded:]
++[UIDictationController removeTextIfNeeded:metadata:]
++[UIDictationController secondParameterTextWithParameters:]
++[UIDictationController serializedDictationPhrases:]
++[UIDictationController serializedInterpretationFromTokens:transform:]
++[UIDictationController serializedInterpretationFromTokens:transform:autocapitalization:capitalization:]
++[UIDictationController serializedInterpretationFromTokens:transform:autocapitalization:capitalization:smartPunctuation:]
++[UIDictationController serializedInterpretationFromTokens:transform:capitalization:]
++[UIDictationController serverManualEndpointingThreshold]
++[UIDictationController sharedInstance]
++[UIDictationController shouldDeleteBackward]
++[UIDictationController shouldForwardEventsToInputSystemUI]
++[UIDictationController shouldForwardInInputSystemUI]
++[UIDictationController shouldHideCursorForTextView:]
++[UIDictationController shouldHideSelectionUIForTextView:]
++[UIDictationController shouldInsertText:]
++[UIDictationController shouldPreferOnDeviceRecognition]
++[UIDictationController shouldPreferOnlineRecognition]
++[UIDictationController shouldRemoveTextEntries:]
++[UIDictationController shouldRemoveTextEntries]
++[UIDictationController siriPreferencesChanged]
++[UIDictationController slsDictationLanguages]
++[UIDictationController specificReasonTypeMicButtonOnKeyboardWithInputSwitcher]
++[UIDictationController specificReasonTypeMicButtonOnKeyboard]
++[UIDictationController starkSceneExists]
++[UIDictationController streamingHypothesisForPhrases:]
++[UIDictationController stringForState:]
++[UIDictationController stringForViewMode:]
++[UIDictationController stripNonPunctuationEditValues:]
++[UIDictationController supportsInlineDelete]
++[UIDictationController supportsSendVoiceCommand]
++[UIDictationController supportsSiriDictationVoiceCommandsAdjacentEdits]
++[UIDictationController supportsSiriDictationVoiceCommandsGazeDisambiguation]
++[UIDictationController supportsSiriDictationVoiceCommandsUIRedesign]
++[UIDictationController supportsSiriDictationVoiceCommands]
++[UIDictationController supportsUndoCommandForCurrentDictationRequest]
++[UIDictationController takesPressesBegan:forTextView:]
++[UIDictationController takesPressesChanged:forTextView:]
++[UIDictationController takesPressesEnded:forTextView:]
++[UIDictationController textRelatedMetadataKeys]
++[UIDictationController thirdParameterTextWithParameters:]
++[UIDictationController updateLandingView]
++[UIDictationController usingServerManualEndpointingThreshold]
++[UIDictationController viewMode]
++[UIDictationController viewServiceDidBecomeActive]
++[UIDictationController viewServiceWillResignActive]
++[UIDictationController whitelistedDictationDictionariesFromMetadataDictionaries:]
++[UIDictationController whitelistedDictationDictionaryFromMetadata:]
++[UIDictationController whitelistedDictationMetadataKeys]
++[UIDictationControllerAccessibility _accessibilityPerformValidations:]
++[UIDictationControllerAccessibility(SafeCategory) safeCategoryBaseClass]
++[UIDictationControllerAccessibility(SafeCategory) safeCategoryTargetClassName]
+-[AFSearchBarDictationButtonTag finalSampleEventForStyle:]
+-[AFSearchBarDictationButtonTag hash]
+-[AFSearchBarDictationButtonTag initWithSize:titleOrigin:titleWidth:secureName:]
+-[AFSearchBarDictationButtonTag initialSampleEventForStyle:]
+-[AFSearchBarDictationButtonTag isEqual:]
+-[AFSearchBarDictationButtonTag isValid]
+-[AFSearchBarDictationButtonTag longPressTimeoutForStyle:]
+-[CKMessageEntryView setShouldShowDictationButton:]
+-[CKMessageEntryView shouldShowDictationButton]
+-[SPUISearchHeader beginDictation]
+-[SPUISearchHeader focusSearchFieldAndBeginDictation:selectAll:withReason:]
+-[SPUISearchHeader focusSearchFieldAndBeginDictation:selectAll:withReason:].cold.1
+-[SPUISearchHeader searchFieldTrailingConstraint]
+-[SPUISearchHeader setSearchFieldTrailingConstraint:]
+-[SPUISearchHeader(SPUISearchInputDelegate) dictationButtonPressed]
+-[SPUISearchHeader(SPUISearchInputDelegate) enableDictationIfRequired]
+-[SPUISearchHeader(SPUISearchInputDelegate) updateDictationButtonEnabledStatus]
+-[SPUISearchViewController dictationButtonPressed]
+-[UIDictationController .cxx_destruct]
+-[UIDictationController _addUndoNotificationObservationWithVoiceCommandUUID:]
+-[UIDictationController _allowsMicsInSearchField]
+-[UIDictationController _assistantCompatibleLanguageCodeForInputMode:]
+-[UIDictationController _beginOfflineMetricsSession]
+-[UIDictationController _beginUndoGroupingIfNecessary]
+-[UIDictationController _canApplyVoiceCommandWithIdentifierString:firstParameterText:targetString:voiceCommandUUID:]
+-[UIDictationController _clearExistingText]
+-[UIDictationController _completeStartDictationWithContinuation:]
+-[UIDictationController _completeStartDictationWithContinuation:]_block_invoke
+-[UIDictationController _containingSearchBarForView:]
+-[UIDictationController _createDictationPresenterWindowIfNecessary]
+-[UIDictationController _currentLanguageForOfflineDictationMetrics]
+-[UIDictationController _deleteBackwardIntoText]
+-[UIDictationController _dictationDidRecieveDidBeginDictationNotification:]
+-[UIDictationController _dictationDidRecieveDidFinishDictationNotification:]
+-[UIDictationController _didRecognizeCommandWithIdentifier:strings:parameters:voiceCommandUUID:]
+-[UIDictationController _didRecognizeCommandWithIdentifier:strings:parameters:voiceCommandUUID:]_block_invoke
+-[UIDictationController _displayLinkFired:]
+-[UIDictationController _displaySecureContentsAsPlainText:afterDelay:]
+-[UIDictationController _documentStateForCommandApplicability]
+-[UIDictationController _effectiveUndoManager]
+-[UIDictationController _endEnableDictationPromptAnimated:]
+-[UIDictationController _endOfflineMetricsSession]
+-[UIDictationController _endUndoGroupingIfNecessary]
+-[UIDictationController _finalDictationStartLanguageCodeWithKeyboardInputMode:]
+-[UIDictationController _finalizePhrasesOnDictationPause]
+-[UIDictationController _getBestHypothesisRangeGivenHintRange:inputDelegateManager:hypothesisRange:documentTextInRange:forHypothesis:]
+-[UIDictationController _getRangeOfString:inDocumentText:]
+-[UIDictationController _handleDataSharingSheetDecision]
+-[UIDictationController _handleMultipleTextTargetsForText:payloadText:voiceCommandUUID:]
+-[UIDictationController _handlePrivacySheetDismissal]
+-[UIDictationController _handleRecognizedCommandWithCommandIdentifier:parameters:strings:voiceCommandUUID:]
+-[UIDictationController _handleWKMultipleTextTargetsForText:payloadText:voiceCommandUUID:completionHandler:]
+-[UIDictationController _handleWKMultipleTextTargetsForText:payloadText:voiceCommandUUID:completionHandler:]_block_invoke
+-[UIDictationController _hypothesisRangeFromSelectionRange:inputDelegateManager:forHypothesis:]
+-[UIDictationController _inputDelegateClassName]
+-[UIDictationController _insertSerializedDictationResult:withCorrectionIdentifier:]
+-[UIDictationController _isNonEmptyDocumentRequiredForCommand:]
+-[UIDictationController _logEnablementPromtMetricsWithStartDate:]
+-[UIDictationController _markOfflineDictationInputMetricEvent]
+-[UIDictationController _obtainDisambiguationUIAssertion]
+-[UIDictationController _performDictationRedo]
+-[UIDictationController _performDictationRedo]_block_invoke
+-[UIDictationController _performDictationUndo]
+-[UIDictationController _performDictationUndo]_block_invoke
+-[UIDictationController _performStandardEditAction:sender:]
+-[UIDictationController _presentAlertForDictationInputModeOfType:completionHandler:]
+-[UIDictationController _presentDataSharingOptInAlertWithCompletion:]
+-[UIDictationController _presentEnablementAndDataSharingPromptIfNeeded:]
+-[UIDictationController _presentEnablementAndDataSharingPromptIfNeeded:]_block_invoke
+-[UIDictationController _presentOptInAlertWithCompletion:]
+-[UIDictationController _presentPrivacySheetForType:completion:]
+-[UIDictationController _rangeByExtendingRange:backward:forward:inputDelegateManager:]
+-[UIDictationController _refreshVisibleRTIDocumentStateWithContinuation:]
+-[UIDictationController _refreshVisibleRTIDocumentStateWithContinuation:]_block_invoke
+-[UIDictationController _removeUndoNotificationObservation]
+-[UIDictationController _requestDocumentContextWithCompletionHandler:]
+-[UIDictationController _requestFullDocumentContextWithCompletionHandler:]
+-[UIDictationController _resolvedIsDictationPossible]
+-[UIDictationController _restoreInsertionPointPositionWithKeyboard:originalPositionRange:targetRange:payloadRange:contextBefore:]
+-[UIDictationController _runFinalizeOperation:]
+-[UIDictationController _runFinalizeOperation]
+-[UIDictationController _setFinalResultHandler:]
+-[UIDictationController _setHaveLeakedPartialResultForCommandUtterance:]
+-[UIDictationController _setupForCommandExecutionWithCommandIdentifier:]
+-[UIDictationController _setupHypothesisAsFinalResults]
+-[UIDictationController _shouldApplyLastHypothesis]
+-[UIDictationController _shouldDeleteBackward]
+-[UIDictationController _shouldInsertText:]
+-[UIDictationController _shouldUpdateHelperMessageDisplay]
+-[UIDictationController _shouldUseDictationSearchFieldBehavior]
+-[UIDictationController _startDictationWithContinuation:]
+-[UIDictationController _startStreamingAnimations]
+-[UIDictationController _stopStreamingAnimation]
+-[UIDictationController _touchPhaseChangedForTouch:]
+-[UIDictationController _updateLastHypothesis:WithNewHypothesis:]
+-[UIDictationController _voiceCommandGrammarParseCandidatesFromPackage:completeCommands:]
+-[UIDictationController activationIdentifier]
+-[UIDictationController activeMultilingualKeyboardDictationMappings]
+-[UIDictationController assertionActivationStateChangedToState:forType:]
+-[UIDictationController assertionActivationStateForType:]
+-[UIDictationController audioLevel]
+-[UIDictationController beginUserInteraction:]
+-[UIDictationController cachedDisplayLowStorageNotification]
+-[UIDictationController cachedPreSelectionRange]
+-[UIDictationController cachedSendKeyboardShortcutInvocation]
+-[UIDictationController canUndoOrRedo]
+-[UIDictationController cancelDictationForResponderIfNeeded:wantsKeyboard:isPencil:]
+-[UIDictationController cancelDictationForTextStoreChangesInResponder:]
+-[UIDictationController cancelDictation]
+-[UIDictationController cancelRecordingLimitTimer]
+-[UIDictationController candidateDictationSerializableResults]
+-[UIDictationController clearKeyboardTrackpadModeIfNeeded]
+-[UIDictationController clearSelectedTextAndLastDictationResult:]
+-[UIDictationController clearTextFieldPlaceholder]
+-[UIDictationController commandMetadataWithDictationCommandIdentifier:parameters:]
+-[UIDictationController commandPayloadStringWithDictationCommandIdentifier:parameters:]
+-[UIDictationController commandTargetRangeMatchingGazeRange]
+-[UIDictationController commandTargetStringWithDictationCommandIdentifier:parameters:]
+-[UIDictationController completeStartConnectionForFileAtURL:forInputModeIdentifier:]
+-[UIDictationController completeStartConnection]
+-[UIDictationController connectionForStatisticsLogging]
+-[UIDictationController consecutiveKeyboardDeleteEventCount]
+-[UIDictationController currentDictationLanguageForDisplay]
+-[UIDictationController currentEuclidLanguage]
+-[UIDictationController currentInputModeForDictation]
+-[UIDictationController currentInstrumentationContext]
+-[UIDictationController currentKeyboardPrimaryLanguage]
+-[UIDictationController currentSessionAuthMessage]
+-[UIDictationController currentSessionProvenance]
+-[UIDictationController currentViewModeSupportsDictationMics]
+-[UIDictationController cursorPositionRestorer]
+-[UIDictationController dataSharingDecided]
+-[UIDictationController dealloc]
+-[UIDictationController detectedLanguage]
+-[UIDictationController dictationBlockForToken:]
+-[UIDictationController dictationConnection:didBeginLocalRecognitionWithModelInfo:]
+-[UIDictationController dictationConnection:didDetectLanguage:]
+-[UIDictationController dictationConnection:didFailRecognitionWithError:]
+-[UIDictationController dictationConnection:didFailRecordingWithError:]
+-[UIDictationController dictationConnection:didFilterTokensWithFilterState:forFinalize:]
+-[UIDictationController dictationConnection:didReceiveCandidateDictationSerializableResults:]
+-[UIDictationController dictationConnection:didReceivePartialPackage:nluResult:languageModel:]
+-[UIDictationController dictationConnection:didReceiveSearchResults:recognizedText:stable:final:]
+-[UIDictationController dictationConnection:didReceiveVoiceCommandCandidatePackage:nluResult:]
+-[UIDictationController dictationConnection:didReceiveVoiceCommandCandidatePackage:nluResult:]_block_invoke
+-[UIDictationController dictationConnection:didReceiveVoiceCommandCandidatePackage:nluResult:]_block_invoke_4
+-[UIDictationController dictationConnection:didStartRecordingWithOptions:]
+-[UIDictationController dictationConnection:filterState:processFilteredToken:forFinalize:]
+-[UIDictationController dictationConnection:filterState:shouldCheckpointAtToken:]
+-[UIDictationController dictationConnection:finalizePhrases:languageModel:correctionIdentifier:secureInput:finalResult:]
+-[UIDictationController dictationConnection:receivedInterpretation:languageModel:secureInput:]
+-[UIDictationController dictationConnection:updateOptions:]
+-[UIDictationController dictationConnection:willFilterTokensWithLanguageModel:forFinalize:]
+-[UIDictationController dictationConnectionDidCancel:]
+-[UIDictationController dictationConnectionDidCancelIncompatibleLocalRecognizer:]
+-[UIDictationController dictationConnectionDidCancelRecording:]
+-[UIDictationController dictationConnectionDidEndRecording:]
+-[UIDictationController dictationConnectionDidFinish:]
+-[UIDictationController dictationConnectionDidStartRecording:]
+-[UIDictationController dictationConnectionWillStartRecording:]
+-[UIDictationController dictationConnection]
+-[UIDictationController dictationConnnectionDidChangeAvailability:]
+-[UIDictationController dictationDisabledDueToTelephonyActivity]
+-[UIDictationController dictationEnabled]
+-[UIDictationController dictationIsModifyingText]
+-[UIDictationController dictationLanguages]
+-[UIDictationController dictationPresenterWindow]
+-[UIDictationController dictationPrivacySheetControllerDidFinish:]
+-[UIDictationController dictationPrivacySheetController]
+-[UIDictationController dictationRequestOrigin]
+-[UIDictationController dictationSearchFieldUIEnabled]
+-[UIDictationController dictationSearchFieldUISupportsTraitCollection:]
+-[UIDictationController dictationShortCutKey:]
+-[UIDictationController dictationSlotViewWithFrame:onRemoteContentLoad:]
+-[UIDictationController dictationSourceType]
+-[UIDictationController dictationTipController]
+-[UIDictationController dictationUIState]
+-[UIDictationController dictationWordwiseBackspaceEnabled]
+-[UIDictationController didRecognizeCommandWithIdentifier:strings:parameters:voiceCommandUUID:allVisibleRangeRects:currentGazePoint:]
+-[UIDictationController didShowAlternatives:correctionIdentifier:interactionIdentifier:instrumentationContext:dictationLanguage:]
+-[UIDictationController didToggleSoftwareKeyboardVisibleForDictation]
+-[UIDictationController discardNextHypothesis]
+-[UIDictationController dismissDictationView:]
+-[UIDictationController dismissSoftwareKeyboardIfNeeded]
+-[UIDictationController enableDictationSecureTouch]
+-[UIDictationController enableEuclidAlternatives]
+-[UIDictationController enablementInstrumentationContext]
+-[UIDictationController enablementLoggingIsDictationEnabled]
+-[UIDictationController enablementLoggingIsLearnMoreButtonClicked]
+-[UIDictationController endSessionIfNecessaryForTransitionFromState:toState:]
+-[UIDictationController endSmartLanguageSelectionOverride]
+-[UIDictationController endUserInteraction]
+-[UIDictationController errorAnimationDidFinish]
+-[UIDictationController euclidPhoneticString:maxResultsCount:completion:]
+-[UIDictationController fallbackDictationLanguage]
+-[UIDictationController fieldIdentifierInputDelegate:]
+-[UIDictationController finalizeDictationRecognitionWithPhrases:languageModel:correctionIdentifier:secureInput:finalResult:]
+-[UIDictationController finishDictationRecognitionWithPhrases:languageModel:correctionIdentifier:secureInput:]
+-[UIDictationController forceDictationReturnToKeyboardInputMode]
+-[UIDictationController forceOOPDocumentStateSync]
+-[UIDictationController getRemoteContentForLayerContextWithId:slotStyle:dictationButtonTag:completionBlock:]
+-[UIDictationController handleDictationShouldPause:withNewDelagate:]
+-[UIDictationController handleHardwareKeyboardGesture]
+-[UIDictationController handleWKActionMoveAfter]
+-[UIDictationController handleWKActionMoveBefore]
+-[UIDictationController hasCheckedForLeadingSpaceOnce]
+-[UIDictationController hasInsertedAtLeastOneSerializedDictationResult]
+-[UIDictationController hasPreheated]
+-[UIDictationController hasSelectedTextRange]
+-[UIDictationController haveLeakedPartialResultForCommandUtterance]
+-[UIDictationController haveReceivedFirstPartialResultForCurrentUtterance]
+-[UIDictationController idleTimerResetTimer]
+-[UIDictationController ignoreFinalizePhrases]
+-[UIDictationController ignoreKeyboardDidHideNotification]
+-[UIDictationController ignoreUserInteraction]
+-[UIDictationController init]
+-[UIDictationController initialCharacterAfterSelectionForAsyncDelegate]
+-[UIDictationController initialDictationLanguage]
+-[UIDictationController initialPreviousCharacterForAsyncDelegate]
+-[UIDictationController inputModeOptions]
+-[UIDictationController insertLastHypothesisAsFinalResultLocally]
+-[UIDictationController insertSerializedDictationResult:withCorrectionIdentifier:]
+-[UIDictationController insertionRange]
+-[UIDictationController instrumentDictationVoiceCommandDisambiguationActionWithVoiceCommandUUID:disambiguationIndex:totalDisambiguationCount:]
+-[UIDictationController instrumentDictationVoiceCommandUndoTapActionWithVoiceCommandUUID:undoTapAlternativeSelection:]
+-[UIDictationController instrumentationDictationContextEmitInstrumentation]
+-[UIDictationController instrumentationDictationTranscriptionMetadataEmitInstrumentationWithDictationResult:]
+-[UIDictationController interactionIdentifier]
+-[UIDictationController invalidateTextInputView]
+-[UIDictationController isAuthMessageOrProvenanceSet]
+-[UIDictationController isDetectingUtterances]
+-[UIDictationController isDictationPaused]
+-[UIDictationController isDictationUndoGroupingOpen]
+-[UIDictationController isFallingBackToMonolingualDictation]
+-[UIDictationController isFinalizingRecognizedUtterance]
+-[UIDictationController isIgnoringDocumentChanges]
+-[UIDictationController isIgnoringRTIChanges]
+-[UIDictationController isProcessingInitialPhrasesForCurrentRequest]
+-[UIDictationController isProcessingPotentialVoiceCommand]
+-[UIDictationController isRecievingResults]
+-[UIDictationController isRemoteDictationEnablementFlowEnabled]
+-[UIDictationController isSelectionBasedCommand:]
+-[UIDictationController isSelectionRequiredForCommand:]
+-[UIDictationController isSendButtonPressedDuringDictation]
+-[UIDictationController keyboardDidHide:]
+-[UIDictationController keyboardInputModeToReturn]
+-[UIDictationController keyboardWillHide:]
+-[UIDictationController languageCodeForAssistantLanguageCode:]
+-[UIDictationController languageSupportsAdaptiveDelete]
+-[UIDictationController language]
+-[UIDictationController lastCorrectionIdentifier]
+-[UIDictationController lastHypothesis]
+-[UIDictationController lastMessageKeyboardLanguage]
+-[UIDictationController lastRecognitionText]
+-[UIDictationController localSpeechRecognitionForced]
+-[UIDictationController localizedDictationHelpMessageStringForKeyboardType:isSpelling:]
+-[UIDictationController logAlternativeSelected:correctionIdentifier:interactionIdentifier:]
+-[UIDictationController logAppEnterBackground]
+-[UIDictationController logDidAcceptDictationResult:reasonType:]
+-[UIDictationController logDidAcceptReplacement:replacementLanguageCode:originalText:correctionIdentifier:interactionIdentifier:]
+-[UIDictationController logEuclidRequested]
+-[UIDictationController logEuclidSelection:suggestedTokens:correctedToken:selectedIndex:]
+-[UIDictationController markDictationTipDeletionEvent:deletedTextRange:]
+-[UIDictationController markDictationTipInputEvent]
+-[UIDictationController markDictationTipKeyboardEventReset]
+-[UIDictationController markDictationUndoEventWithVoiceCommandUUID:viaTapOnRevertBubble:]
+-[UIDictationController markKeyboardDeleteMetricEvent]
+-[UIDictationController markKeyboardDidReset]
+-[UIDictationController markKeyboardInputMetricEvent]
+-[UIDictationController maxRecordingLength]
+-[UIDictationController modelInfo]
+-[UIDictationController modelessUsedAtLeastOnce]
+-[UIDictationController notifyDocumentStateChangedAndResumeDictation:]
+-[UIDictationController overrideSmartLanguageSelection:]
+-[UIDictationController pauseDictationOnUserInteraction:]
+-[UIDictationController pauseDictation]
+-[UIDictationController pauseSpeechRecognition]
+-[UIDictationController pauseUpdatingHelperMessage]
+-[UIDictationController pendingEdits]
+-[UIDictationController performIgnoringDocumentChanges:]
+-[UIDictationController performIgnoringRTIChanges:]
+-[UIDictationController performTextReplacementForWebKitWithDeltaRange:targetText:replacementText:originalSelectedRange:voiceCommandDisambiguationSelectedIndex:voiceCommandDisambiguationTargetCount:voiceCommandUUID:completionHandler:]
+-[UIDictationController performTextReplacementForWebKitWithDeltaRange:targetText:replacementText:originalSelectedRange:voiceCommandDisambiguationSelectedIndex:voiceCommandDisambiguationTargetCount:voiceCommandUUID:completionHandler:]_block_invoke_6
+-[UIDictationController performingStreamingEditingOperation]
+-[UIDictationController playVoiceCommandHapticFeedack]
+-[UIDictationController populateInstrumentationMetadataOnCommandExecuted:toExecuted:]
+-[UIDictationController postNotificationName:userInfo:]
+-[UIDictationController postfixTextForInputDelegate:wordCount:]
+-[UIDictationController preCommandExecutionPositionRange]
+-[UIDictationController preferencesChanged:]
+-[UIDictationController prefixTextForInputDelegate:wordCount:]
+-[UIDictationController preheatEuclidModelWithLanguageCode:clientID:]
+-[UIDictationController preheatIfNecessary]
+-[UIDictationController prepareDoubleTapShortcutGesture:]
+-[UIDictationController prepareSecureTouchWithAuthenticationMessage:]
+-[UIDictationController prepareSecureTouchWithProvenance:]
+-[UIDictationController prepareStartDictationKeyboardGesturesForDelegate:]
+-[UIDictationController prepareStartDictationKeyboardGestures]
+-[UIDictationController prepareSwitchLanguageInSecureDictationSession]
+-[UIDictationController prepareVoiceCommandSingleTapGesture:]
+-[UIDictationController presentAlertOfType:withCompletion:]
+-[UIDictationController presentAlertOfType:withCompletion:]_block_invoke_3
+-[UIDictationController presentEnablementAndDataSharingPromptIfNeeded:]
+-[UIDictationController presentationControllerDidDismiss:]
+-[UIDictationController presentingViewControllerForPrivacySheet]
+-[UIDictationController presentingWindowForPrivacySheet]
+-[UIDictationController previousCharacter]
+-[UIDictationController previousHypothesis]
+-[UIDictationController reasonType]
+-[UIDictationController releaseConnectionAfterDictationRequest]
+-[UIDictationController releaseConnectionAfterStatisticsLogging]
+-[UIDictationController releaseConnection]
+-[UIDictationController remoteHasMicrophone]
+-[UIDictationController removeSelectedText]
+-[UIDictationController removeStartDictationKeyboardGestures]
+-[UIDictationController requestVisibleTextWithCompletionBlock:]
+-[UIDictationController requestVisibleTextWithCompletionBlock:]_block_invoke
+-[UIDictationController requestVisibleTextWithCompletionBlock:]_block_invoke_2
+-[UIDictationController resetAdaptiveDeleteActivationLogic]
+-[UIDictationController resetDictationPendingEdits]
+-[UIDictationController resetDictation]
+-[UIDictationController resetIdleTimer]
+-[UIDictationController resetLastHypothesis]
+-[UIDictationController resetSecureDictationSession]
+-[UIDictationController resetSpeechRecognition]
+-[UIDictationController resignFirstResponderWhenIdleIfNeeded]
+-[UIDictationController resigningFirstResponder]
+-[UIDictationController restoreInputViewsAndTearDownPrivacyDataSharingSheetWindowIfNeeded]
+-[UIDictationController restoreStagedDictationOnIdle]
+-[UIDictationController restoreTextFieldPlaceholder]
+-[UIDictationController resultTransformForLanguageModel:]
+-[UIDictationController resultWithTrailingSpace:]
+-[UIDictationController resumeDictation]
+-[UIDictationController resumeSpeechRecognitionWithPrefixText:postfixText:selectedText:]
+-[UIDictationController rtiInputSessionWillChangeToNewProcess:]
+-[UIDictationController secureOfflineOnlySpeechRecognition]
+-[UIDictationController selectBestReplacementRangeFromContext:withDeltaRange:originalSelectedRange:replacementText:]
+-[UIDictationController selectedTextForInputDelegate:]
+-[UIDictationController selectionEndWasInitiallyAtParagraphBoundaryForAsyncDelegate]
+-[UIDictationController selectionStartIsStartOfParagraph]
+-[UIDictationController selectionStartWasInitiallyAtParagraphBoundaryForAsyncDelegate]
+-[UIDictationController sendButtonPressedInMessages:]
+-[UIDictationController setActivationIdentifier:]
+-[UIDictationController setAppState:]
+-[UIDictationController setCachedDisplayLowStorageNotification:]
+-[UIDictationController setCachedPreSelectionRange:]
+-[UIDictationController setCachedSendKeyboardShortcutInvocation:]
+-[UIDictationController setCanUndoOrRedo:]
+-[UIDictationController setCandidateDictationSerializableResults:]
+-[UIDictationController setCommandTargetRangeMatchingGazeRange:]
+-[UIDictationController setCurrentEuclidLanguage:]
+-[UIDictationController setCurrentInputModeForDictation:]
+-[UIDictationController setCurrentInstrumentationContext:]
+-[UIDictationController setCurrentKeyboardPrimaryLanguage:]
+-[UIDictationController setCurrentSessionAuthMessage:]
+-[UIDictationController setCurrentSessionProvenance:]
+-[UIDictationController setCursorPositionRestorer:]
+-[UIDictationController setDetectedLanguage:]
+-[UIDictationController setDetectingUtterances:]
+-[UIDictationController setDictationInfoOnScreenNotifyKey:]
+-[UIDictationController setDictationInputMode:]
+-[UIDictationController setDictationLanguages:]
+-[UIDictationController setDictationPresenterWindow:]
+-[UIDictationController setDictationPrivacySheetController:]
+-[UIDictationController setDictationSourceType:]
+-[UIDictationController setDictationTipController:]
+-[UIDictationController setDidToggleSoftwareKeyboardVisibleForDictation:]
+-[UIDictationController setDisambiguationActiveEnabled:]
+-[UIDictationController setDiscardNextHypothesis:]
+-[UIDictationController setEnablementInstrumentationContext:]
+-[UIDictationController setEnablementLoggingIsDictationEnabled:]
+-[UIDictationController setEnablementLoggingIsLearnMoreButtonClicked:]
+-[UIDictationController setFallbackDictationLanguage:]
+-[UIDictationController setFinalizingRecognizedUtterance:]
+-[UIDictationController setHasCheckedForLeadingSpaceOnce:]
+-[UIDictationController setHasInsertedAtLeastOneSerializedDictationResult:]
+-[UIDictationController setHasPreheated:]
+-[UIDictationController setHasSelectedTextRange:]
+-[UIDictationController setHaveLeakedPartialResultForCommandUtterance:]
+-[UIDictationController setHaveReceivedFirstPartialResultForCurrentUtterance:]
+-[UIDictationController setIdleTimerDisabled:forReason:]
+-[UIDictationController setIdleTimerResetTimer:]
+-[UIDictationController setIgnoreFinalizePhrases:]
+-[UIDictationController setIgnoreKeyboardDidHideNotification:]
+-[UIDictationController setIgnoreUserInteraction:]
+-[UIDictationController setInitialCharacterAfterSelectionForAsyncDelegate:]
+-[UIDictationController setInitialDictationLanguage:]
+-[UIDictationController setInitialPreviousCharacterForAsyncDelegate:]
+-[UIDictationController setInputModeOptions:]
+-[UIDictationController setInsertionRange:]
+-[UIDictationController setInteractionIdentifier:]
+-[UIDictationController setIsDictationUndoGroupingOpen:]
+-[UIDictationController setIsProcessingInitialPhrasesForCurrentRequest:]
+-[UIDictationController setIsProcessingPotentialVoiceCommand:]
+-[UIDictationController setKeyboardInputModeToReturn:]
+-[UIDictationController setLanguage:]
+-[UIDictationController setLastCorrectionIdentifier:]
+-[UIDictationController setLastHypothesis:]
+-[UIDictationController setLastMessageKeyboardLanguage:]
+-[UIDictationController setLastRecognitionText:]
+-[UIDictationController setLocalSpeechRecognitionForced:]
+-[UIDictationController setLogAppEnterBackground:]
+-[UIDictationController setMaxDisambiguationOptions:]
+-[UIDictationController setModelInfo:]
+-[UIDictationController setModelessUsedAtLeastOnce:]
+-[UIDictationController setPauseUpdatingHelperMessage:]
+-[UIDictationController setPendingEdits:]
+-[UIDictationController setPerformingStreamingEditingOperation:]
+-[UIDictationController setPreCommandExecutionPositionRange:]
+-[UIDictationController setPreviousCharacter:]
+-[UIDictationController setPreviousHypothesis:]
+-[UIDictationController setReasonType:]
+-[UIDictationController setResigningFirstResponder:]
+-[UIDictationController setRestoreStagedDictationOnIdle:]
+-[UIDictationController setSecureOfflineOnlySpeechRecognition:]
+-[UIDictationController setSelectionEndWasInitiallyAtParagraphBoundaryForAsyncDelegate:]
+-[UIDictationController setSelectionStartIsStartOfParagraph:]
+-[UIDictationController setSelectionStartWasInitiallyAtParagraphBoundaryForAsyncDelegate:]
+-[UIDictationController setSendButtonPressedDuringDictation:]
+-[UIDictationController setShadowState:]
+-[UIDictationController setShouldDeleteWordOnBackspaceTap:]
+-[UIDictationController setShouldResumeDictation:]
+-[UIDictationController setShouldStayInDictationInputMode:]
+-[UIDictationController setShouldSuppressSoftwareKeyboard:]
+-[UIDictationController setSkipAutomaticResumeDictation:]
+-[UIDictationController setSmartLanguageSelectionOverrideLanguage:]
+-[UIDictationController setStartRangeOfCurrentHypothesis:]
+-[UIDictationController setState:]
+-[UIDictationController setStateHandler:]
+-[UIDictationController setSuppressDelegateTextInputDidChangeNotifications:]
+-[UIDictationController setTargetHypothesis:]
+-[UIDictationController setUndoManager:]
+-[UIDictationController setVisibleContextBeforeInputAtCommandExecution:]
+-[UIDictationController setVisibleRTIDocumentStateAtCommandRecognition:]
+-[UIDictationController setVisibleRTIDocumentStateAtStart:]
+-[UIDictationController setWantsAvailabilityMonitoringWhenAppActive:]
+-[UIDictationController set_inputDelegateClassName:]
+-[UIDictationController set_shouldUseDictationSearchFieldBehavior:]
+-[UIDictationController setupForAsyncDelegate]
+-[UIDictationController setupForDictationStart]
+-[UIDictationController setupForStreamingDictationStart]
+-[UIDictationController setupToInsertResultForNewHypothesis:]
+-[UIDictationController shouldDeleteWordOnBackspaceTap]
+-[UIDictationController shouldOverrideManualEndpointingWithReturnKeyType:]
+-[UIDictationController shouldPresentOptInAlert]
+-[UIDictationController shouldResumeDictation]
+-[UIDictationController shouldStayInDictationInputMode]
+-[UIDictationController shouldSuppressPartialResults]
+-[UIDictationController shouldSuppressSoftwareKeyboard]
+-[UIDictationController shouldUseDictationSearchFieldBehavior]
+-[UIDictationController showLowStorageUserAlertWithLanguage:]
+-[UIDictationController showSoftwareKeyboardIfNeeded]
+-[UIDictationController skipAutomaticResumeDictation]
+-[UIDictationController smartLanguageSelectionOverridden]
+-[UIDictationController smartLanguageSelectionOverrideLanguage]
+-[UIDictationController specificReasonTypeFromApplicationDuringDictation]
+-[UIDictationController startConnectionWithContinuation:]
+-[UIDictationController startDictationAfterSuccessfulEnablementOnNextRunLoop]
+-[UIDictationController startDictationAfterSuccessfulEnablement]
+-[UIDictationController startDictationAfterTextResponderReloads]
+-[UIDictationController startDictationForFileAtURL:forInputModeIdentifier:]
+-[UIDictationController startDictationWithContinuation:]
+-[UIDictationController startDictation]
+-[UIDictationController startHelperMessageDisplayIfNeeded]
+-[UIDictationController startRangeOfCurrentHypothesis]
+-[UIDictationController startRecordingLimitTimer]
+-[UIDictationController stateHandler]
+-[UIDictationController state]
+-[UIDictationController stopAndCancelDictationIfNeededWithReasonType:]
+-[UIDictationController stopAndCancelDictationWithReasonType:]
+-[UIDictationController stopDictation:]
+-[UIDictationController stopDictationAndResignFirstResponder]
+-[UIDictationController stopDictationByTimer]
+-[UIDictationController stopDictationIgnoreFinalizePhrases:]
+-[UIDictationController stopDictationIgnoreFinalizePhrases]
+-[UIDictationController stopDictation]
+-[UIDictationController stopHelperMessageDisplayIfNeeded]
+-[UIDictationController stopIdleTimerResetTimer]
+-[UIDictationController streamingOperations]
+-[UIDictationController supportsDictationLanguage:error:]
+-[UIDictationController supportsInputMode:error:]
+-[UIDictationController suppressDelegateTextInputDidChangeNotifications]
+-[UIDictationController switchToDictationInputModeWithOptions:]
+-[UIDictationController switchToDictationInputModeWithTouch:]
+-[UIDictationController switchToDictationInputModeWithTouch:options:]
+-[UIDictationController switchToDictationInputModeWithTouch:withKeyboardInputMode:options:]
+-[UIDictationController switchToDictationInputMode]
+-[UIDictationController switchToDictationLanguage:]
+-[UIDictationController switchToDictationLanguage:inputOptions:]
+-[UIDictationController switchToKeyboardInputModeIfNeeded]
+-[UIDictationController targetHypothesis]
+-[UIDictationController tearDownPrivacyAndDataSharingSheetPresenterWindow]
+-[UIDictationController undoManager]
+-[UIDictationController updateDoubleTapShortcutWithPreference:]
+-[UIDictationController updateHelperMessageDisplayIfNeeded]
+-[UIDictationController updateLastHypothesis:WithNewHypothesis:]
+-[UIDictationController updateRecordingLimitTimerIfNeeded]
+-[UIDictationController useAutomaticEndpointing]
+-[UIDictationController userInteractionShouldDismissDictationTip:]
+-[UIDictationController userInteractionShouldResetAdaptiveDeleteActivationLogic:]
+-[UIDictationController visibleContextBeforeInputAtCommandExecution]
+-[UIDictationController visibleRTIDocumentStateAtCommandRecognition]
+-[UIDictationController visibleRTIDocumentStateAtStart]
+-[UIDictationController voiceCommandSingleTapKey:]
+-[UIDictationController wantsAvailabilityMonitoringWhenAppActive]
+-[UIDictationControllerAccessibility _axNotifyDictationStarted]
+-[UIDictationControllerAccessibility _axNotifyDictationStopped]
+-[UIDictationControllerAccessibility _createDictationPresenterWindowIfNecessary]
+-[UIDictationControllerAccessibility insertSerializedDictationResult:withCorrectionIdentifier:]
+-[UIDictationControllerAccessibility setState:]
+-[UIDictationControllerAccessibility updateLastHypothesis:WithNewHypothesis:]
+-[UISearchBar _setDisableDictationButton:]
+-[UISearchBar _showingDictationButton]
+-[UISearchBar(ForTVOSOnly) _setShowDictationDisplayInSearchBar:]
+-[UISearchBar(ForTVOSOnly) _showDictationDisplayInSearchBar]
+-[UISearchTextField _cleanUpDictationButton]
+-[UISearchTextField _createDictationButtonForSearchBarVisualProvider:]
+-[UISearchTextField _dictationButton]
+-[UISearchTextField _resetClearAndDictationButtonsShowsLargeContentViewer]
+-[UISearchTextField _setClearAndDictationButtonsShowsLargeContentViewer]
+-[UISearchTextField _updateDictationButtonActiveState:]
+-[UITextInputTraits setShowDictationButton:]
+-[UITextInputTraits showDictationButton]
+-[_UISearchBarVisualProviderBase setDisableDictationButton:]
+-[_UISearchBarVisualProviderBase updateDictationButton]
+-[_UISearchBarVisualProviderBase wantsDictationButton]
+-[_UISearchBarVisualProviderIOS canShowDictationButton]
+-[_UISearchBarVisualProviderIOS cleanUpDictationMicsWithSearchField:]
+-[_UISearchBarVisualProviderIOS dictationAvailabilityDidChange:]
+-[_UISearchBarVisualProviderIOS dictationButtonPressed:withEvent:]
+-[_UISearchBarVisualProviderIOS dictationControllerDidFinish:]
+-[_UISearchBarVisualProviderIOS setDisableDictationButton:]
+-[_UISearchBarVisualProviderIOS setShowDictationButton:forSearchField:shouldUpdateView:]
+-[_UISearchBarVisualProviderIOS setShowDictationButton:shouldUpdateView:]
+-[_UISearchBarVisualProviderIOS setUpDictationMicWithSearchField:]
+-[_UISearchBarVisualProviderIOS updateDictationButtonActiveState]
+-[_UISearchBarVisualProviderIOS updateDictationButtonForDynamicTypeWithSearchField:]
+-[_UISearchBarVisualProviderIOS updateDictationButton]
+-[_UISearchBarVisualProviderIOS updateForAllowedToShowDictationChange]
+-[_UISearchBarVisualProviderIOS wantsDictationButton]
+-[_UISearchBarVisualProviderLegacy setDisableDictationButton:]
+-[_UISearchBarVisualProviderLegacy updateDictationButton]
+-[_UISearchBarVisualProviderLegacy wantsDictationButton]
+AFSearchBarDictationButtonTag
+Class getAFSearchBarDictationButtonTagClass(void)_block_invoke
+PhotosSearchBarDictationManager
+SearchBarDictationManager
+SearchFieldTrailingAccessory
+ShouldUseDictationSearchFieldBehavior
+T@"NSLayoutConstraint",&,V_searchFieldTrailingConstraint
+TB,?,N,VshowDictationButton
+TB,N,S_setShowDictationDisplayInSearchBar:
+TB,N,V__shouldUseDictationSearchFieldBehavior
+TB,N,V_shouldShowDictationButton
+UIDictationController
+UIDictationController pauseDictationForResponderChange
+UIDictationController resumeDictationForResponderChange
+UIDictationController resumeDictationForResponderChange cancelDictation instead -> new responder does not support dictation
+UIDictationController unhandled command with identifier: %@
+UIDictationController.m
+UIDictationControllerAccessibility
+UIDictationControllerDictationDidFinish
+UIDictationControllerDidPauseNotification
+UIDictationControllerDidResumeNotification
+UIDictationControllerDisableTypeAndTalk
+UIDictationControllerForceDictationUIInSearchField
+UIDictationInputModeInvocationSourceMicButtonMicButtonInFirstResponderSearchBar
+_$s7SwiftUI17EnvironmentValuesV28searchFieldTrailingAccessoryAA06SearchfgH0Vvg
+_$s7SwiftUI17EnvironmentValuesV34__Key_searchFieldTrailingAccessory33_9531581B04EE0424C8EAE287594C1B2CLLVAA0cE0A2aGP12_valuesEqualySb5ValueQz_AKtFZTW
+_$s7SwiftUI17EnvironmentValuesV34__Key_searchFieldTrailingAccessory33_9531581B04EE0424C8EAE287594C1B2CLLVAA0cE0A2aGP12defaultValue0Q0QzvgZTW
+_$s7SwiftUI17EnvironmentValuesV34__Key_searchFieldTrailingAccessory33_9531581B04EE0424C8EAE287594C1B2CLLVAA0cE0AAMA
+_$s7SwiftUI17EnvironmentValuesV34__Key_searchFieldTrailingAccessory33_9531581B04EE0424C8EAE287594C1B2CLLVAA0cE0AAMc
+_$s7SwiftUI17EnvironmentValuesV34__Key_searchFieldTrailingAccessory33_9531581B04EE0424C8EAE287594C1B2CLLVAA0cE0AAWP
+_$s7SwiftUI17EnvironmentValuesV34__Key_searchFieldTrailingAccessory33_9531581B04EE0424C8EAE287594C1B2CLLVMF
+_$s7SwiftUI17EnvironmentValuesV34__Key_searchFieldTrailingAccessory33_9531581B04EE0424C8EAE287594C1B2CLLVMXX
+_$s7SwiftUI17EnvironmentValuesV34__Key_searchFieldTrailingAccessory33_9531581B04EE0424C8EAE287594C1B2CLLVMa
+_$s7SwiftUI17EnvironmentValuesV34__Key_searchFieldTrailingAccessory33_9531581B04EE0424C8EAE287594C1B2CLLVMf
+_$s7SwiftUI17EnvironmentValuesV34__Key_searchFieldTrailingAccessory33_9531581B04EE0424C8EAE287594C1B2CLLVMn
+_$s7SwiftUI17EnvironmentValuesV34__Key_searchFieldTrailingAccessory33_9531581B04EE0424C8EAE287594C1B2CLLVN
+_$s7SwiftUI28SearchFieldTrailingAccessoryV14clearWhenEmptyACvgZ
+_$s7SwiftUI28SearchFieldTrailingAccessoryV14clearWhenEmptyACvpZMV
+_$s7SwiftUI28SearchFieldTrailingAccessoryV18dictationWhenEmptyACvgZ
+_$s7SwiftUI28SearchFieldTrailingAccessoryV18dictationWhenEmptyACvpZMV
+_$s7SwiftUI28SearchFieldTrailingAccessoryV2eeoiySbAC_ACtFZ
+_$s7SwiftUI28SearchFieldTrailingAccessoryV4KindOAESQAAWL
+_$s7SwiftUI28SearchFieldTrailingAccessoryV4KindOAESQAAWl
+_$s7SwiftUI28SearchFieldTrailingAccessoryV4KindOMF
+_$s7SwiftUI28SearchFieldTrailingAccessoryV4KindOMa
+_$s7SwiftUI28SearchFieldTrailingAccessoryV4KindOMf
+_$s7SwiftUI28SearchFieldTrailingAccessoryV4KindOMn
+_$s7SwiftUI28SearchFieldTrailingAccessoryV4KindON
+_$s7SwiftUI28SearchFieldTrailingAccessoryV4KindOSHAAMc
+_$s7SwiftUI28SearchFieldTrailingAccessoryV4KindOSHAAMcMK
+_$s7SwiftUI28SearchFieldTrailingAccessoryV4KindOSHAASH13_rawHashValue4seedS2i_tFTW
+_$s7SwiftUI28SearchFieldTrailingAccessoryV4KindOSHAASH13_rawHashValue4seedS2i_tFTWTm
+_$s7SwiftUI28SearchFieldTrailingAccessoryV4KindOSHAASH4hash4intoys6HasherVz_tFTW
+_$s7SwiftUI28SearchFieldTrailingAccessoryV4KindOSHAASH9hashValueSivgTW
+_$s7SwiftUI28SearchFieldTrailingAccessoryV4KindOSHAASH9hashValueSivgTWTm
+_$s7SwiftUI28SearchFieldTrailingAccessoryV4KindOSHAASQWb
+_$s7SwiftUI28SearchFieldTrailingAccessoryV4KindOSQAAMc
+_$s7SwiftUI28SearchFieldTrailingAccessoryV4KindOSQAAMcMK
+_$s7SwiftUI28SearchFieldTrailingAccessoryV4KindOSQAASQ2eeoiySbx_xtFZTW
+_$s7SwiftUI28SearchFieldTrailingAccessoryV4KindOWV
+_$s7SwiftUI28SearchFieldTrailingAccessoryV4KindOwet
+_$s7SwiftUI28SearchFieldTrailingAccessoryV4KindOwst
+_$s7SwiftUI28SearchFieldTrailingAccessoryV4KindOwug
+_$s7SwiftUI28SearchFieldTrailingAccessoryV4KindOwui
+_$s7SwiftUI28SearchFieldTrailingAccessoryV4KindOwup
+_$s7SwiftUI28SearchFieldTrailingAccessoryV4hash4intoys6HasherVz_tF
+_$s7SwiftUI28SearchFieldTrailingAccessoryV9automaticACvgZ
+_$s7SwiftUI28SearchFieldTrailingAccessoryV9automaticACvpZMV
+_$s7SwiftUI28SearchFieldTrailingAccessoryV9hashValueSivg
+_$s7SwiftUI28SearchFieldTrailingAccessoryV9hashValueSivpMV
+_$s7SwiftUI28SearchFieldTrailingAccessoryVACSQAAWL
+_$s7SwiftUI28SearchFieldTrailingAccessoryVACSQAAWl
+_$s7SwiftUI28SearchFieldTrailingAccessoryVMF
+_$s7SwiftUI28SearchFieldTrailingAccessoryVMa
+_$s7SwiftUI28SearchFieldTrailingAccessoryVMf
+_$s7SwiftUI28SearchFieldTrailingAccessoryVMn
+_$s7SwiftUI28SearchFieldTrailingAccessoryVN
+_$s7SwiftUI28SearchFieldTrailingAccessoryVSHAAMc
+_$s7SwiftUI28SearchFieldTrailingAccessoryVSHAAMcMK
+_$s7SwiftUI28SearchFieldTrailingAccessoryVSHAASH13_rawHashValue4seedS2i_tFTW
+_$s7SwiftUI28SearchFieldTrailingAccessoryVSHAASH4hash4intoys6HasherVz_tFTW
+_$s7SwiftUI28SearchFieldTrailingAccessoryVSHAASH9hashValueSivgTW
+_$s7SwiftUI28SearchFieldTrailingAccessoryVSHAASQWb
+_$s7SwiftUI28SearchFieldTrailingAccessoryVSQAAMc
+_$s7SwiftUI28SearchFieldTrailingAccessoryVSQAAMcMK
+_$s7SwiftUI28SearchFieldTrailingAccessoryVSQAASQ2eeoiySbx_xtFZTW
+_$s7SwiftUI28SearchFieldTrailingAccessoryVWV
+_$s7SwiftUI28SearchFieldTrailingAccessoryVwet
+_$s7SwiftUI28SearchFieldTrailingAccessoryVwetTm
+_$s7SwiftUI28SearchFieldTrailingAccessoryVwst
+_$s7SwiftUI28SearchFieldTrailingAccessoryVwstTm
+_$s7SwiftUI30_EnvironmentKeyWritingModifierVyAA28SearchFieldTrailingAccessoryVGACyxGAA04ViewF0AAWL
+_$s7SwiftUI30_EnvironmentKeyWritingModifierVyAA28SearchFieldTrailingAccessoryVGACyxGAA04ViewF0AAWl
+_$s7SwiftUI30_EnvironmentKeyWritingModifierVyAA28SearchFieldTrailingAccessoryVGML
+_$s7SwiftUI4ViewPAAE28searchFieldTrailingAccessoryyQrAA06SearchefG0VF
+_$s7SwiftUI4ViewPAAE28searchFieldTrailingAccessoryyQrAA06SearchefG0VFMXX
+_$s7SwiftUI4ViewPAAE28searchFieldTrailingAccessoryyQrAA06SearchefG0VFQOMQ
+_OBJC_CLASS_$_AFSearchBarDictationButtonTag
+_OBJC_CLASS_$_UIDictationController
+_OBJC_CLASS_$_UIDictationControllerAccessibility
+_OBJC_CLASS_$___UIDictationControllerAccessibility_super
+_OBJC_IVAR_$_CKMessageEntryView._shouldShowDictationButton
+_OBJC_IVAR_$_SPUISearchHeader._searchFieldTrailingConstraint
+_OBJC_IVAR_$_UIDictationController.__inputDelegateClassName
+_OBJC_IVAR_$_UIDictationController.__shouldUseDictationSearchFieldBehavior
+_OBJC_IVAR_$_UIDictationController._activationIdentifier
+_OBJC_IVAR_$_UIDictationController._assertionController
+_OBJC_IVAR_$_UIDictationController._cachedDisplayLowStorageNotification
+_OBJC_IVAR_$_UIDictationController._cachedPreSelectionRange
+_OBJC_IVAR_$_UIDictationController._cachedSendKeyboardShortcutInvocation
+_OBJC_IVAR_$_UIDictationController._canSendDidFinishNotification
+_OBJC_IVAR_$_UIDictationController._canUndoOrRedo
+_OBJC_IVAR_$_UIDictationController._candidateDictationSerializableResults
+_OBJC_IVAR_$_UIDictationController._commandTargetRangeMatchingGazeRange
+_OBJC_IVAR_$_UIDictationController._connectionWasAlreadyAliveForStatisticsLogging
+_OBJC_IVAR_$_UIDictationController._currentEuclidLanguage
+_OBJC_IVAR_$_UIDictationController._currentInputModeForDictation
+_OBJC_IVAR_$_UIDictationController._currentInstrumentationContext
+_OBJC_IVAR_$_UIDictationController._currentKeyboardPrimaryLanguage
+_OBJC_IVAR_$_UIDictationController._currentSessionAuthMessage
+_OBJC_IVAR_$_UIDictationController._currentSessionProvenance
+_OBJC_IVAR_$_UIDictationController._currentShortcutType
+_OBJC_IVAR_$_UIDictationController._cursorPositionRestorer
+_OBJC_IVAR_$_UIDictationController._deferredCancellationRequested
+_OBJC_IVAR_$_UIDictationController._detectedLanguage
+_OBJC_IVAR_$_UIDictationController._detectingUtterances
+_OBJC_IVAR_$_UIDictationController._dictationConnection
+_OBJC_IVAR_$_UIDictationController._dictationInputModeNotifierToken
+_OBJC_IVAR_$_UIDictationController._dictationInputModeSwitchStarted
+_OBJC_IVAR_$_UIDictationController._dictationLanguages
+_OBJC_IVAR_$_UIDictationController._dictationPresenterWindow
+_OBJC_IVAR_$_UIDictationController._dictationPrivacySheetController
+_OBJC_IVAR_$_UIDictationController._dictationSourceType
+_OBJC_IVAR_$_UIDictationController._dictationTipController
+_OBJC_IVAR_$_UIDictationController._didToggleSoftwareKeyboardVisibleForDictation
+_OBJC_IVAR_$_UIDictationController._didUseOfflineDictation
+_OBJC_IVAR_$_UIDictationController._discardNextHypothesis
+_OBJC_IVAR_$_UIDictationController._enablementInstrumentationContext
+_OBJC_IVAR_$_UIDictationController._enablementLoggingIsDictationEnabled
+_OBJC_IVAR_$_UIDictationController._enablementLoggingIsLearnMoreButtonClicked
+_OBJC_IVAR_$_UIDictationController._fallbackDictationLanguage
+_OBJC_IVAR_$_UIDictationController._feedbackGenerator
+_OBJC_IVAR_$_UIDictationController._finalResultsOperation
+_OBJC_IVAR_$_UIDictationController._finalizingRecognizedUtterance
+_OBJC_IVAR_$_UIDictationController._hardwareShortcutRecognizer
+_OBJC_IVAR_$_UIDictationController._hardwareVoiceCommandKeyRecognizer
+_OBJC_IVAR_$_UIDictationController._hasCheckedForLeadingSpaceOnce
+_OBJC_IVAR_$_UIDictationController._hasDictated
+_OBJC_IVAR_$_UIDictationController._hasInsertedAtLeastOneSerializedDictationResult
+_OBJC_IVAR_$_UIDictationController._hasPreheated
+_OBJC_IVAR_$_UIDictationController._hasSelectedTextRange
+_OBJC_IVAR_$_UIDictationController._haveLeakedPartialResultForCommandUtterance
+_OBJC_IVAR_$_UIDictationController._haveReceivedFirstPartialResultForCurrentUtterance
+_OBJC_IVAR_$_UIDictationController._idleTimerResetTimer
+_OBJC_IVAR_$_UIDictationController._ignoreFinalizePhrases
+_OBJC_IVAR_$_UIDictationController._ignoreKeyboardDidHideNotification
+_OBJC_IVAR_$_UIDictationController._ignoreRTIChanges
+_OBJC_IVAR_$_UIDictationController._ignoreUserInteraction
+_OBJC_IVAR_$_UIDictationController._initialCharacterAfterSelectionForAsyncDelegate
+_OBJC_IVAR_$_UIDictationController._initialDictationLanguage
+_OBJC_IVAR_$_UIDictationController._initialPreviousCharacterForAsyncDelegate
+_OBJC_IVAR_$_UIDictationController._inputModeOptions
+_OBJC_IVAR_$_UIDictationController._insertionRange
+_OBJC_IVAR_$_UIDictationController._interactionIdentifier
+_OBJC_IVAR_$_UIDictationController._isDictationUndoGroupingOpen
+_OBJC_IVAR_$_UIDictationController._isDisambiguationUIActive
+_OBJC_IVAR_$_UIDictationController._isOfflineMetricsSessionActive
+_OBJC_IVAR_$_UIDictationController._isProcessingInitialPhrasesForCurrentRequest
+_OBJC_IVAR_$_UIDictationController._isProcessingPotentialVoiceCommand
+_OBJC_IVAR_$_UIDictationController._keyboardInputModeToReturn
+_OBJC_IVAR_$_UIDictationController._language
+_OBJC_IVAR_$_UIDictationController._lastAnimationUpdateTimeStamp
+_OBJC_IVAR_$_UIDictationController._lastCorrectionIdentifier
+_OBJC_IVAR_$_UIDictationController._lastHypothesis
+_OBJC_IVAR_$_UIDictationController._lastKeyboardMetricEvent
+_OBJC_IVAR_$_UIDictationController._lastMessageKeyboardLanguage
+_OBJC_IVAR_$_UIDictationController._lastOfflineDictationMetricEvent
+_OBJC_IVAR_$_UIDictationController._lastRecognitionText
+_OBJC_IVAR_$_UIDictationController._localSpeechRecognitionForced
+_OBJC_IVAR_$_UIDictationController._logAppEnterBackground
+_OBJC_IVAR_$_UIDictationController._maxDisambiguationOptions
+_OBJC_IVAR_$_UIDictationController._modelInfo
+_OBJC_IVAR_$_UIDictationController._modelessUsedAtLeastOnce
+_OBJC_IVAR_$_UIDictationController._monitor
+_OBJC_IVAR_$_UIDictationController._pauseUpdatingHelperMessage
+_OBJC_IVAR_$_UIDictationController._pendingEdits
+_OBJC_IVAR_$_UIDictationController._performingStreamingEditingOperation
+_OBJC_IVAR_$_UIDictationController._postfixTextForStart
+_OBJC_IVAR_$_UIDictationController._preCommandExecutionPositionRange
+_OBJC_IVAR_$_UIDictationController._preferences
+_OBJC_IVAR_$_UIDictationController._prefixTextForStart
+_OBJC_IVAR_$_UIDictationController._prevForceDisplayOverridePlaceholder
+_OBJC_IVAR_$_UIDictationController._previousCharacter
+_OBJC_IVAR_$_UIDictationController._previousHypothesis
+_OBJC_IVAR_$_UIDictationController._privacySheetDismissalHandler
+_OBJC_IVAR_$_UIDictationController._reasonType
+_OBJC_IVAR_$_UIDictationController._recievingResults
+_OBJC_IVAR_$_UIDictationController._recordingLimitTimer
+_OBJC_IVAR_$_UIDictationController._relativeRangeBefore
+_OBJC_IVAR_$_UIDictationController._resigningFirstResponder
+_OBJC_IVAR_$_UIDictationController._restoreStagedDictationOnIdle
+_OBJC_IVAR_$_UIDictationController._secureOfflineOnlySpeechRecognition
+_OBJC_IVAR_$_UIDictationController._selectedAttributesForDictation
+_OBJC_IVAR_$_UIDictationController._selectedTextAtStart
+_OBJC_IVAR_$_UIDictationController._selectionEndWasInitiallyAtParagraphBoundaryForAsyncDelegate
+_OBJC_IVAR_$_UIDictationController._selectionStartIsStartOfParagraph
+_OBJC_IVAR_$_UIDictationController._selectionStartWasInitiallyAtParagraphBoundaryForAsyncDelegate
+_OBJC_IVAR_$_UIDictationController._selectionTextForStart
+_OBJC_IVAR_$_UIDictationController._sendButtonPressedDuringDictation
+_OBJC_IVAR_$_UIDictationController._shouldAttemptToShowTips
+_OBJC_IVAR_$_UIDictationController._shouldDeleteWordOnBackspaceTap
+_OBJC_IVAR_$_UIDictationController._shouldResumeDictation
+_OBJC_IVAR_$_UIDictationController._shouldStayInDictationInputMode
+_OBJC_IVAR_$_UIDictationController._shouldSuppressSoftwareKeyboard
+_OBJC_IVAR_$_UIDictationController._skipAutomaticResumeDictation
+_OBJC_IVAR_$_UIDictationController._smartLanguageSelectionOverrideLanguage
+_OBJC_IVAR_$_UIDictationController._startRangeOfCurrentHypothesis
+_OBJC_IVAR_$_UIDictationController._stateHandler
+_OBJC_IVAR_$_UIDictationController._streamingAnimationActive
+_OBJC_IVAR_$_UIDictationController._streamingAnimationDisplayLink
+_OBJC_IVAR_$_UIDictationController._streamingOperations
+_OBJC_IVAR_$_UIDictationController._suppressDelegateTextInputDidChangeNotifications
+_OBJC_IVAR_$_UIDictationController._targetHypothesis
+_OBJC_IVAR_$_UIDictationController._undoManager
+_OBJC_IVAR_$_UIDictationController._undoNotificationToken
+_OBJC_IVAR_$_UIDictationController._updatingDocument
+_OBJC_IVAR_$_UIDictationController._visibleContextBeforeInputAtCommandExecution
+_OBJC_IVAR_$_UIDictationController._visibleRTIDocumentStateAtCommandRecognition
+_OBJC_IVAR_$_UIDictationController._visibleRTIDocumentStateAtStart
+_OBJC_IVAR_$_UIDictationController._wantsAvailabilityMonitoringWhenAppActive
+_OBJC_IVAR_$_UIDictationController.cancelledByWaitingForLocalResults
+_OBJC_IVAR_$_UITextInputTraits.showDictationButton
+_OBJC_METACLASS_$_AFSearchBarDictationButtonTag
+_OBJC_METACLASS_$_UIDictationController
+_OBJC_METACLASS_$_UIDictationControllerAccessibility
+_OBJC_METACLASS_$___UIDictationControllerAccessibility_super
+_TtC17PhotosSwiftUICoreP33_C1804BBFE1C0AEF33B5596BB912C852331PhotosSearchBarDictationManager
+_TtC19HealthMedicationsUIP33_10D1C3FB8F32F6C7A6B8CDCF2FF6163825SearchBarDictationManager
+_UIDictationControllerDictationDidFinish
+_UIDictationControllerDidPauseNotification
+_UIDictationControllerDidResumeNotification
+_UIDictationControllerFunction
+__DATA__TtC17PhotosSwiftUICoreP33_C1804BBFE1C0AEF33B5596BB912C852331PhotosSearchBarDictationManager
+__DATA__TtC19HealthMedicationsUIP33_10D1C3FB8F32F6C7A6B8CDCF2FF6163825SearchBarDictationManager
+__IVARS__TtC17PhotosSwiftUICoreP33_C1804BBFE1C0AEF33B5596BB912C852331PhotosSearchBarDictationManager
+__Key_searchFieldTrailingAccessory
+__METACLASS_DATA__TtC17PhotosSwiftUICoreP33_C1804BBFE1C0AEF33B5596BB912C852331PhotosSearchBarDictationManager
+__METACLASS_DATA__TtC19HealthMedicationsUIP33_10D1C3FB8F32F6C7A6B8CDCF2FF6163825SearchBarDictationManager
+__OBJC_$_CLASS_METHODS_AFSearchBarDictationButtonTag
+__OBJC_$_CLASS_METHODS_UIDictationController
+__OBJC_$_CLASS_METHODS_UIDictationControllerAccessibility(SafeCategory)
+__OBJC_$_CLASS_METHODS_UIView(CornerConfiguration|CornerProvider|MenuMorphBackground|MorphableResolution|UIKitCore|AppIntentsAnnotationsDebugDescription|_UIFlexInteraction|SwiftC2|PocketFreezing|UIKitCore1|UIKitCore2|UIKitCore3|_UIViewMaterial|Glass|BackgroundSuppression|MonochromaticTreatment|MonochromaticInternal|_UIViewBackgroundSuppression|ViewMasking|ConcentricLayout|MotionBody|AlphaOverride|UIKitCore4|UIKitCore5|InProcessAlongsideAnimations|LayoutRegions|LayoutRegionsPrivate|BarLayoutRegionConvenience|SwiftUIAnimation|SceneRegions|DynamicLayoutGuides|UIObservationTracking|SceneSafeArea|DisplayLinkVending|_UIUpdateContent|HybridPropertyAnimator|UIHoverStyle|UIShapeInternal|ReservedRegion|UIKitAccessibilityInterfaceBuilderSupport|UIAccessibilityInvertColors|UIAccessibilityInvertColorsInternal|UIInterfaceActionRepresentationView|_UIShapeConvenience|UIRenderingGroupFlags|UIContentSizeCategoryLimit|_UIButtonBarItemLayout|UINavigationBarAdditions|_UIWTCProofreadDecorating|_UIWritingToolsResponderSupport|VisualDescriptionAdditions|UIReferenceLibraryViewController_UIViewExtensions|_UIFlocker|_UIBarCustomizationChiclet|UIDragging|KeyboardSceneDelegate|UIKit_StandardEditActions|UIActivityItemsConfiguration_Private|inputResponderController|MotionBodyTokenBridge|_UIViewBacking|_UIViewBackingMaterialThemesSupport|MaterialThemes|MultiLayer|_UIFallbackEnvironment|UIKB_UIViewExtras|UIAutocorrectInlinePrompt|_UISearchBarCompatibilityClippingViewSupport|_UIConstraintBasedLayoutEmbedding|_UIConstraintBasedLayoutMeasuring|UIHoverStyle_Internal|UITextInputView|UIMorphableInternal|_UIPortalView|_UIPickerReuse|_UITouchForceObservable|_UIHDRAnimations|UISystemStatusUISupport|StatusBarAdditions_Internal|AddStickerAnimation|_UIMorphingView|UITextEffectsOrdering|UITextEffectsWindowAdditions|UITextField|UILargeContentViewer|UILargeContentViewerPrivate|UILargeContentViewerInternal|UICatalystMacIdiomUnsupported_Private|UICatalystMacIdiomUnsupported_Internal|XcodeDebuggerSupport|_UIDragEventSupport|ViewService|FluidTransitions|_UILayoutArrangementInternalAdditions|_UIOrderedLayoutArrangementInternalAdditions|_UILACanvasSupport|_UIOldConstraintBasedLayoutSupport|UIAutolayoutTAMIC_NO_EngineHosting|UIDisableLayoutFlushingCount|UIConstraintBasedLayout|AdditionalLayoutSupport|UIConstraintBasedLayout_EngineDelegate|_UIKitLayoutSpacing|_UIKitLayoutSpacing_Private|Geometry|InProcessAnimations_Internal|Hierarchy|Rendering|Animation|UIViewAnimationWithBlocks|UIViewAnimationWithBlocksPrivate|UIViewKeyframeAnimations|Deprecated|ScrollNotification|Internal|UIViewAnimation_ForSystemShellOnly|UIView_ForSpringBoardOnly|_UIPointerInteractionAssistant|Dragging|UIViewGestures|CALayerDelegate|UIDebugging|UIDebuggingInternal|SyntheticEvents|UIViewStyleAdditions|ClassicAdditions|UIAutoscrollAdditions|UIScrollAdditions|ActivityContinuation|UIViewRTL|UIViewLayoutConstraintCreation|UIViewBoundingPathSupport|UIViewBoundingPathSupportInternal|UserInterfaceStyle|_UIDynamicUserInterfaceStyleSPI|DictationSPI|VisibilityNotification|_UISheetPresentationControllerFrameObserver|_UIKitViewLandmarks|UIKitManual|AutoLayoutManual|ContentEffects|_UIPopoverPresentationControllerSourceItem_Internal|_UIViewLayoutFeedbackDebuggingSupport)
+__OBJC_$_INSTANCE_METHODS_AFSearchBarDictationButtonTag
+__OBJC_$_INSTANCE_METHODS_UIDictationController
+__OBJC_$_INSTANCE_METHODS_UIDictationControllerAccessibility
+__OBJC_$_INSTANCE_METHODS_UIView(CornerConfiguration|CornerProvider|MenuMorphBackground|MorphableResolution|UIKitCore|AppIntentsAnnotationsDebugDescription|_UIFlexInteraction|SwiftC2|PocketFreezing|UIKitCore1|UIKitCore2|UIKitCore3|_UIViewMaterial|Glass|BackgroundSuppression|MonochromaticTreatment|MonochromaticInternal|_UIViewBackgroundSuppression|ViewMasking|ConcentricLayout|MotionBody|AlphaOverride|UIKitCore4|UIKitCore5|InProcessAlongsideAnimations|LayoutRegions|LayoutRegionsPrivate|BarLayoutRegionConvenience|SwiftUIAnimation|SceneRegions|DynamicLayoutGuides|UIObservationTracking|SceneSafeArea|DisplayLinkVending|_UIUpdateContent|HybridPropertyAnimator|UIHoverStyle|UIShapeInternal|ReservedRegion|UIKitAccessibilityInterfaceBuilderSupport|UIAccessibilityInvertColors|UIAccessibilityInvertColorsInternal|UIInterfaceActionRepresentationView|_UIShapeConvenience|UIRenderingGroupFlags|UIContentSizeCategoryLimit|_UIButtonBarItemLayout|UINavigationBarAdditions|_UIWTCProofreadDecorating|_UIWritingToolsResponderSupport|VisualDescriptionAdditions|UIReferenceLibraryViewController_UIViewExtensions|_UIFlocker|_UIBarCustomizationChiclet|UIDragging|KeyboardSceneDelegate|UIKit_StandardEditActions|UIActivityItemsConfiguration_Private|inputResponderController|MotionBodyTokenBridge|_UIViewBacking|_UIViewBackingMaterialThemesSupport|MaterialThemes|MultiLayer|_UIFallbackEnvironment|UIKB_UIViewExtras|UIAutocorrectInlinePrompt|_UISearchBarCompatibilityClippingViewSupport|_UIConstraintBasedLayoutEmbedding|_UIConstraintBasedLayoutMeasuring|UIHoverStyle_Internal|UITextInputView|UIMorphableInternal|_UIPortalView|_UIPickerReuse|_UITouchForceObservable|_UIHDRAnimations|UISystemStatusUISupport|StatusBarAdditions_Internal|AddStickerAnimation|_UIMorphingView|UITextEffectsOrdering|UITextEffectsWindowAdditions|UITextField|UILargeContentViewer|UILargeContentViewerPrivate|UILargeContentViewerInternal|UICatalystMacIdiomUnsupported_Private|UICatalystMacIdiomUnsupported_Internal|XcodeDebuggerSupport|_UIDragEventSupport|ViewService|FluidTransitions|_UILayoutArrangementInternalAdditions|_UIOrderedLayoutArrangementInternalAdditions|_UILACanvasSupport|_UIOldConstraintBasedLayoutSupport|UIAutolayoutTAMIC_NO_EngineHosting|UIDisableLayoutFlushingCount|UIConstraintBasedLayout|AdditionalLayoutSupport|UIConstraintBasedLayout_EngineDelegate|_UIKitLayoutSpacing|_UIKitLayoutSpacing_Private|Geometry|InProcessAnimations_Internal|Hierarchy|Rendering|Animation|UIViewAnimationWithBlocks|UIViewAnimationWithBlocksPrivate|UIViewKeyframeAnimations|Deprecated|ScrollNotification|Internal|UIViewAnimation_ForSystemShellOnly|UIView_ForSpringBoardOnly|_UIPointerInteractionAssistant|Dragging|UIViewGestures|CALayerDelegate|UIDebugging|UIDebuggingInternal|SyntheticEvents|UIViewStyleAdditions|ClassicAdditions|UIAutoscrollAdditions|UIScrollAdditions|ActivityContinuation|UIViewRTL|UIViewLayoutConstraintCreation|UIViewBoundingPathSupport|UIViewBoundingPathSupportInternal|UserInterfaceStyle|_UIDynamicUserInterfaceStyleSPI|DictationSPI|VisibilityNotification|_UISheetPresentationControllerFrameObserver|_UIKitViewLandmarks|UIKitManual|AutoLayoutManual|ContentEffects|_UIPopoverPresentationControllerSourceItem_Internal|_UIViewLayoutFeedbackDebuggingSupport)
+__OBJC_$_INSTANCE_VARIABLES_UIDictationController
+__OBJC_$_PROP_LIST_UIDictationController
+__OBJC_CLASS_PROTOCOLS_$_UIDictationController
+__OBJC_CLASS_PROTOCOLS_$_UIView(CornerConfiguration|CornerProvider|MenuMorphBackground|MorphableResolution|UIKitCore|AppIntentsAnnotationsDebugDescription|_UIFlexInteraction|SwiftC2|PocketFreezing|UIKitCore1|UIKitCore2|UIKitCore3|_UIViewMaterial|Glass|BackgroundSuppression|MonochromaticTreatment|MonochromaticInternal|_UIViewBackgroundSuppression|ViewMasking|ConcentricLayout|MotionBody|AlphaOverride|UIKitCore4|UIKitCore5|InProcessAlongsideAnimations|LayoutRegions|LayoutRegionsPrivate|BarLayoutRegionConvenience|SwiftUIAnimation|SceneRegions|DynamicLayoutGuides|UIObservationTracking|SceneSafeArea|DisplayLinkVending|_UIUpdateContent|HybridPropertyAnimator|UIHoverStyle|UIShapeInternal|ReservedRegion|UIKitAccessibilityInterfaceBuilderSupport|UIAccessibilityInvertColors|UIAccessibilityInvertColorsInternal|UIInterfaceActionRepresentationView|_UIShapeConvenience|UIRenderingGroupFlags|UIContentSizeCategoryLimit|_UIButtonBarItemLayout|UINavigationBarAdditions|_UIWTCProofreadDecorating|_UIWritingToolsResponderSupport|VisualDescriptionAdditions|UIReferenceLibraryViewController_UIViewExtensions|_UIFlocker|_UIBarCustomizationChiclet|UIDragging|KeyboardSceneDelegate|UIKit_StandardEditActions|UIActivityItemsConfiguration_Private|inputResponderController|MotionBodyTokenBridge|_UIViewBacking|_UIViewBackingMaterialThemesSupport|MaterialThemes|MultiLayer|_UIFallbackEnvironment|UIKB_UIViewExtras|UIAutocorrectInlinePrompt|_UISearchBarCompatibilityClippingViewSupport|_UIConstraintBasedLayoutEmbedding|_UIConstraintBasedLayoutMeasuring|UIHoverStyle_Internal|UITextInputView|UIMorphableInternal|_UIPortalView|_UIPickerReuse|_UITouchForceObservable|_UIHDRAnimations|UISystemStatusUISupport|StatusBarAdditions_Internal|AddStickerAnimation|_UIMorphingView|UITextEffectsOrdering|UITextEffectsWindowAdditions|UITextField|UILargeContentViewer|UILargeContentViewerPrivate|UILargeContentViewerInternal|UICatalystMacIdiomUnsupported_Private|UICatalystMacIdiomUnsupported_Internal|XcodeDebuggerSupport|_UIDragEventSupport|ViewService|FluidTransitions|_UILayoutArrangementInternalAdditions|_UIOrderedLayoutArrangementInternalAdditions|_UILACanvasSupport|_UIOldConstraintBasedLayoutSupport|UIAutolayoutTAMIC_NO_EngineHosting|UIDisableLayoutFlushingCount|UIConstraintBasedLayout|AdditionalLayoutSupport|UIConstraintBasedLayout_EngineDelegate|_UIKitLayoutSpacing|_UIKitLayoutSpacing_Private|Geometry|InProcessAnimations_Internal|Hierarchy|Rendering|Animation|UIViewAnimationWithBlocks|UIViewAnimationWithBlocksPrivate|UIViewKeyframeAnimations|Deprecated|ScrollNotification|Internal|UIViewAnimation_ForSystemShellOnly|UIView_ForSpringBoardOnly|_UIPointerInteractionAssistant|Dragging|UIViewGestures|CALayerDelegate|UIDebugging|UIDebuggingInternal|SyntheticEvents|UIViewStyleAdditions|ClassicAdditions|UIAutoscrollAdditions|UIScrollAdditions|ActivityContinuation|UIViewRTL|UIViewLayoutConstraintCreation|UIViewBoundingPathSupport|UIViewBoundingPathSupportInternal|UserInterfaceStyle|_UIDynamicUserInterfaceStyleSPI|DictationSPI|VisibilityNotification|_UISheetPresentationControllerFrameObserver|_UIKitViewLandmarks|UIKitManual|AutoLayoutManual|ContentEffects|_UIPopoverPresentationControllerSourceItem_Internal|_UIViewLayoutFeedbackDebuggingSupport)
+__OBJC_CLASS_RO_$_AFSearchBarDictationButtonTag
+__OBJC_CLASS_RO_$_UIDictationController
+__OBJC_CLASS_RO_$_UIDictationControllerAccessibility
+__OBJC_CLASS_RO_$___UIDictationControllerAccessibility_super
+__OBJC_METACLASS_RO_$_AFSearchBarDictationButtonTag
+__OBJC_METACLASS_RO_$_UIDictationController
+__OBJC_METACLASS_RO_$_UIDictationControllerAccessibility
+__OBJC_METACLASS_RO_$___UIDictationControllerAccessibility_super
+__RTIShouldUseDictationSearchFieldBehavior
+__UIDictationControllerAccessibility_super
+__UIDictationControllerLog
+__UIDictationControllerLog.log
+__UIDictationControllerLog.onceToken
+__UITextInputTraitSetShowDictationButton
+___107-[UIDictationController _handleRecognizedCommandWithCommandIdentifier:parameters:strings:voiceCommandUUID:]_block_invoke
+___107-[UIDictationController _handleRecognizedCommandWithCommandIdentifier:parameters:strings:voiceCommandUUID:]_block_invoke_10
+___107-[UIDictationController _handleRecognizedCommandWithCommandIdentifier:parameters:strings:voiceCommandUUID:]_block_invoke_11
+___107-[UIDictationController _handleRecognizedCommandWithCommandIdentifier:parameters:strings:voiceCommandUUID:]_block_invoke_12
+___107-[UIDictationController _handleRecognizedCommandWithCommandIdentifier:parameters:strings:voiceCommandUUID:]_block_invoke_2
+___107-[UIDictationController _handleRecognizedCommandWithCommandIdentifier:parameters:strings:voiceCommandUUID:]_block_invoke_3
+___107-[UIDictationController _handleRecognizedCommandWithCommandIdentifier:parameters:strings:voiceCommandUUID:]_block_invoke_4
+___107-[UIDictationController _handleRecognizedCommandWithCommandIdentifier:parameters:strings:voiceCommandUUID:]_block_invoke_5
+___107-[UIDictationController _handleRecognizedCommandWithCommandIdentifier:parameters:strings:voiceCommandUUID:]_block_invoke_6
+___107-[UIDictationController _handleRecognizedCommandWithCommandIdentifier:parameters:strings:voiceCommandUUID:]_block_invoke_7
+___107-[UIDictationController _handleRecognizedCommandWithCommandIdentifier:parameters:strings:voiceCommandUUID:]_block_invoke_8
+___107-[UIDictationController _handleRecognizedCommandWithCommandIdentifier:parameters:strings:voiceCommandUUID:]_block_invoke_9
+___108-[UIDictationController _handleWKMultipleTextTargetsForText:payloadText:voiceCommandUUID:completionHandler:]_block_invoke
+___108-[UIDictationController _handleWKMultipleTextTargetsForText:payloadText:voiceCommandUUID:completionHandler:]_block_invoke.1132
+___110-[UIDictationController finishDictationRecognitionWithPhrases:languageModel:correctionIdentifier:secureInput:]_block_invoke
+___116-[UIDictationController _canApplyVoiceCommandWithIdentifierString:firstParameterText:targetString:voiceCommandUUID:]_block_invoke
+___233-[UIDictationController performTextReplacementForWebKitWithDeltaRange:targetText:replacementText:originalSelectedRange:voiceCommandDisambiguationSelectedIndex:voiceCommandDisambiguationTargetCount:voiceCommandUUID:completionHandler:]_block_invoke
+___233-[UIDictationController performTextReplacementForWebKitWithDeltaRange:targetText:replacementText:originalSelectedRange:voiceCommandDisambiguationSelectedIndex:voiceCommandDisambiguationTargetCount:voiceCommandUUID:completionHandler:]_block_invoke.1174
+___233-[UIDictationController performTextReplacementForWebKitWithDeltaRange:targetText:replacementText:originalSelectedRange:voiceCommandDisambiguationSelectedIndex:voiceCommandDisambiguationTargetCount:voiceCommandUUID:completionHandler:]_block_invoke_2
+___233-[UIDictationController performTextReplacementForWebKitWithDeltaRange:targetText:replacementText:originalSelectedRange:voiceCommandDisambiguationSelectedIndex:voiceCommandDisambiguationTargetCount:voiceCommandUUID:completionHandler:]_block_invoke_2.1175
+___233-[UIDictationController performTextReplacementForWebKitWithDeltaRange:targetText:replacementText:originalSelectedRange:voiceCommandDisambiguationSelectedIndex:voiceCommandDisambiguationTargetCount:voiceCommandUUID:completionHandler:]_block_invoke_3
+___233-[UIDictationController performTextReplacementForWebKitWithDeltaRange:targetText:replacementText:originalSelectedRange:voiceCommandDisambiguationSelectedIndex:voiceCommandDisambiguationTargetCount:voiceCommandUUID:completionHandler:]_block_invoke_3.1176
+___233-[UIDictationController performTextReplacementForWebKitWithDeltaRange:targetText:replacementText:originalSelectedRange:voiceCommandDisambiguationSelectedIndex:voiceCommandDisambiguationTargetCount:voiceCommandUUID:completionHandler:]_block_invoke_4
+___233-[UIDictationController performTextReplacementForWebKitWithDeltaRange:targetText:replacementText:originalSelectedRange:voiceCommandDisambiguationSelectedIndex:voiceCommandDisambiguationTargetCount:voiceCommandUUID:completionHandler:]_block_invoke_5
+___233-[UIDictationController performTextReplacementForWebKitWithDeltaRange:targetText:replacementText:originalSelectedRange:voiceCommandDisambiguationSelectedIndex:voiceCommandDisambiguationTargetCount:voiceCommandUUID:completionHandler:]_block_invoke_6
+___29-[UIDictationController init]_block_invoke
+___29-[UIDictationController init]_block_invoke_2
+___34-[SPUISearchHeader beginDictation]_block_invoke
+___34-[SPUISearchHeader beginDictation]_block_invoke.cold.1
+___40-[UIDictationController resumeDictation]_block_invoke
+___43-[UIDictationController removeSelectedText]_block_invoke
+___43-[UIDictationController removeSelectedText]_block_invoke_2
+___43-[UIDictationController removeSelectedText]_block_invoke_3
+___44-[UIDictationController preferencesChanged:]_block_invoke
+___46+[UIDictationController slsDictationLanguages]_block_invoke
+___46-[UIDictationController _performDictationRedo]_block_invoke
+___46-[UIDictationController _performDictationRedo]_block_invoke.1170
+___46-[UIDictationController _performDictationUndo]_block_invoke
+___46-[UIDictationController _performDictationUndo]_block_invoke.1169
+___47-[UIDictationController resetSpeechRecognition]_block_invoke
+___48+[UIDictationController textRelatedMetadataKeys]_block_invoke
+___48-[UIDictationController dictationBlockForToken:]_block_invoke
+___48-[UIDictationController dictationBlockForToken:]_block_invoke_2
+___48-[UIDictationController handleWKActionMoveAfter]_block_invoke
+___48-[UIDictationController handleWKActionMoveAfter]_block_invoke_2
+___49-[UIDictationController handleWKActionMoveBefore]_block_invoke
+___49-[UIDictationController handleWKActionMoveBefore]_block_invoke_2
+___50-[UIDictationController forceOOPDocumentStateSync]_block_invoke
+___52+[UIDictationController activeSLSDictationLanguages]_block_invoke
+___52+[UIDictationController activeSLSDictationLanguages]_block_invoke.955
+___53-[UIDictationController _handlePrivacySheetDismissal]_block_invoke
+___55+[UIDictationController stripNonPunctuationEditValues:]_block_invoke
+___55-[UIDictationController _setupHypothesisAsFinalResults]_block_invoke
+___56-[UIDictationController _handleDataSharingSheetDecision]_block_invoke
+___57+[UIDictationController whitelistedDictationMetadataKeys]_block_invoke
+___57-[UIDictationController pauseDictationOnUserInteraction:]_block_invoke
+___57-[UIDictationController startConnectionWithContinuation:]_block_invoke
+___58+[UIDictationController dictionaryWithTextEntriesRemoved:]_block_invoke
+___58-[UIDictationController _getRangeOfString:inDocumentText:]_block_invoke
+___58-[UIDictationController _getRangeOfString:inDocumentText:]_block_invoke.739
+___58-[UIDictationController _presentOptInAlertWithCompletion:]_block_invoke
+___58-[UIDictationController _presentOptInAlertWithCompletion:]_block_invoke_2
+___58-[UIDictationController _presentOptInAlertWithCompletion:]_block_invoke_3
+___58-[UIDictationController dictationWordwiseBackspaceEnabled]_block_invoke
+___59+[UIDictationController supportsSiriDictationVoiceCommands]_block_invoke
+___59-[UIDictationController _endEnableDictationPromptAnimated:]_block_invoke
+___59-[UIDictationController presentAlertOfType:withCompletion:]_block_invoke
+___59-[UIDictationController presentAlertOfType:withCompletion:]_block_invoke_2
+___59-[UIDictationController presentAlertOfType:withCompletion:]_block_invoke_3
+___61-[UIDictationController showLowStorageUserAlertWithLanguage:]_block_invoke
+___61-[UIDictationController showLowStorageUserAlertWithLanguage:]_block_invoke_2
+___63+[UIDictationController commandIdentifierWithStringIdentifier:]_block_invoke
+___63-[UIDictationController requestVisibleTextWithCompletionBlock:]_block_invoke
+___63-[UIDictationController requestVisibleTextWithCompletionBlock:]_block_invoke_2
+___63-[UIDictationController rtiInputSessionWillChangeToNewProcess:]_block_invoke
+___63-[UIDictationController rtiInputSessionWillChangeToNewProcess:]_block_invoke_2
+___64-[UIDictationController startDictationAfterTextResponderReloads]_block_invoke
+___65-[UIDictationController _completeStartDictationWithContinuation:]_block_invoke
+___65-[UIDictationController _updateLastHypothesis:WithNewHypothesis:]_block_invoke
+___65-[UIDictationController _updateLastHypothesis:WithNewHypothesis:]_block_invoke.821
+___65-[UIDictationController clearSelectedTextAndLastDictationResult:]_block_invoke
+___66-[UIDictationController dictationPrivacySheetControllerDidFinish:]_block_invoke
+___66-[UIDictationController dictationPrivacySheetControllerDidFinish:]_block_invoke_2
+___66-[_UISearchBarVisualProviderIOS dictationButtonPressed:withEvent:]_block_invoke
+___67+[UIDictationController logCorrectionStatisticsForDelegate:reason:]_block_invoke
+___69-[UIDictationController _presentDataSharingOptInAlertWithCompletion:]_block_invoke
+___69-[UIDictationController _presentDataSharingOptInAlertWithCompletion:]_block_invoke_2
+___69-[UIDictationController _presentDataSharingOptInAlertWithCompletion:]_block_invoke_3
+___72-[UIDictationController _presentEnablementAndDataSharingPromptIfNeeded:]_block_invoke
+___72-[UIDictationController _presentEnablementAndDataSharingPromptIfNeeded:]_block_invoke.709
+___72-[UIDictationController _presentEnablementAndDataSharingPromptIfNeeded:]_block_invoke.712
+___72-[UIDictationController _presentEnablementAndDataSharingPromptIfNeeded:]_block_invoke.713
+___72-[UIDictationController _presentEnablementAndDataSharingPromptIfNeeded:]_block_invoke.714
+___72-[UIDictationController _presentEnablementAndDataSharingPromptIfNeeded:]_block_invoke.715
+___72-[UIDictationController dictationSlotViewWithFrame:onRemoteContentLoad:]_block_invoke
+___72-[UIDictationController dictationSlotViewWithFrame:onRemoteContentLoad:]_block_invoke_2
+___72-[UIDictationController dictationSlotViewWithFrame:onRemoteContentLoad:]_block_invoke_3
+___72-[UIDictationController dictationSlotViewWithFrame:onRemoteContentLoad:]_block_invoke_4
+___73-[UIDictationController _refreshVisibleRTIDocumentStateWithContinuation:]_block_invoke
+___73-[UIDictationController dictationConnection:didFailRecognitionWithError:]_block_invoke
+___73-[UIDictationController dictationConnection:didFailRecognitionWithError:]_block_invoke_2
+___73-[UIDictationController dictationConnection:didFailRecognitionWithError:]_block_invoke_3
+___75-[SPUISearchHeader focusSearchFieldAndBeginDictation:selectAll:withReason:]_block_invoke
+___75-[UIDictationController startDictationForFileAtURL:forInputModeIdentifier:]_block_invoke
+___77-[UIDictationController _addUndoNotificationObservationWithVoiceCommandUUID:]_block_invoke
+___77-[UIDictationController startDictationAfterSuccessfulEnablementOnNextRunLoop]_block_invoke
+___79+[UIDictationController keyboardWillChangeFromDelegate:toDelegate:shouldPause:]_block_invoke
+___82-[UIDictationController insertSerializedDictationResult:withCorrectionIdentifier:]_block_invoke
+___84-[UIDictationController _presentAlertForDictationInputModeOfType:completionHandler:]_block_invoke
+___84-[UIDictationController cancelDictationForResponderIfNeeded:wantsKeyboard:isPencil:]_block_invoke
+___84-[UIDictationController cancelDictationForResponderIfNeeded:wantsKeyboard:isPencil:]_block_invoke_2
+___88-[UIDictationController _handleMultipleTextTargetsForText:payloadText:voiceCommandUUID:]_block_invoke
+___91-[UIDictationController switchToDictationInputModeWithTouch:withKeyboardInputMode:options:]_block_invoke
+___94-[UIDictationController dictationConnection:didReceiveVoiceCommandCandidatePackage:nluResult:]_block_invoke
+___94-[UIDictationController dictationConnection:didReceiveVoiceCommandCandidatePackage:nluResult:]_block_invoke.902
+___94-[UIDictationController dictationConnection:didReceiveVoiceCommandCandidatePackage:nluResult:]_block_invoke.907
+___94-[UIDictationController dictationConnection:didReceiveVoiceCommandCandidatePackage:nluResult:]_block_invoke.910
+___94-[UIDictationController dictationConnection:didReceiveVoiceCommandCandidatePackage:nluResult:]_block_invoke_2
+___94-[UIDictationController dictationConnection:didReceiveVoiceCommandCandidatePackage:nluResult:]_block_invoke_3
+___94-[UIDictationController dictationConnection:didReceiveVoiceCommandCandidatePackage:nluResult:]_block_invoke_4
+___94-[UIDictationController dictationConnection:receivedInterpretation:languageModel:secureInput:]_block_invoke
+___95-[UIDictationControllerAccessibility insertSerializedDictationResult:withCorrectionIdentifier:]_block_invoke
+___96-[UIDictationController _didRecognizeCommandWithIdentifier:strings:parameters:voiceCommandUUID:]_block_invoke
+____UIDictationControllerLog_block_invoke
+___getAFSearchBarDictationButtonTagClass_block_invoke
+__shouldUseDictationSearchFieldBehavior
+_associated conformance 7SwiftUI28SearchFieldTrailingAccessoryV4KindOSHAASQ
+_associated conformance 7SwiftUI28SearchFieldTrailingAccessoryVSHAASQ
+_classUIDictationController
+_createDictationButtonForSearchBarVisualProvider:
+_getAFSearchBarDictationButtonTagClass.softClass
+_getUIDictationControllerClass
+_get_witness_table 7SwiftUI4ViewRzlAA15ModifiedContentVyxAA30_EnvironmentKeyWritingModifierVyAA28SearchFieldTrailingAccessoryVGGAaBHPxAaBHD1__AiA0cI0HPyHCHC.6
+_initUIDictationController
+_objc_msgSend$_createDictationButtonForSearchBarVisualProvider:
+_objc_msgSend$_shouldUseDictationSearchFieldBehavior
+_objc_msgSend$canShowDictationButton
+_objc_msgSend$cleanUpDictationMicsWithSearchField:
+_objc_msgSend$dictationSearchFieldUIEnabled
+_objc_msgSend$dictationSearchFieldUISupportsTraitCollection:
+_objc_msgSend$focusSearchFieldAndBeginDictation:selectAll:withReason:
+_objc_msgSend$isDictationSearchBarButtonVisible
+_objc_msgSend$searchFieldTrailingConstraint
+_objc_msgSend$setSearchFieldTrailingConstraint:
+_objc_msgSend$setShouldShowDictationButton:
+_objc_msgSend$setShowDictationButton:
+_objc_msgSend$setShowDictationButton:forSearchField:shouldUpdateView:
+_objc_msgSend$setShowDictationButton:shouldUpdateView:
+_objc_msgSend$setUpDictationMicWithSearchField:
+_objc_msgSend$set_shouldUseDictationSearchFieldBehavior:
+_objc_msgSend$shouldShowDictationButton
+_objc_msgSend$shouldUseDictationSearchFieldBehavior
+_objc_msgSend$showDictationButton
+_objc_msgSend$updateDictationButtonForDynamicTypeWithSearchField:
+_searchFieldTrailingConstraint
+_setShowDictationDisplayInSearchBar:
+_shouldShowDictationButton
+_shouldUseDictationSearchFieldBehavior
+_showDictationDisplayInSearchBar
+_symbolic _____ 17PhotosSwiftUICore0A25SearchBarDictationManager33_C1804BBFE1C0AEF33B5596BB912C8523LLC
+_symbolic _____ 19HealthMedicationsUI25SearchBarDictationManager33_10D1C3FB8F32F6C7A6B8CDCF2FF61638LLC
+_symbolic _____ 7SwiftUI17EnvironmentValuesV34__Key_searchFieldTrailingAccessory33_9531581B04EE0424C8EAE287594C1B2CLLV
+_symbolic _____ 7SwiftUI28SearchFieldTrailingAccessoryV
+_symbolic _____ 7SwiftUI28SearchFieldTrailingAccessoryV4KindO
+_symbolic _____Sg 17PhotosSwiftUICore0A25SearchBarDictationManager33_C1804BBFE1C0AEF33B5596BB912C8523LLC
+_symbolic _____y_____G 7SwiftUI9LazyStateV 017HealthMedicationsB025SearchBarDictationManager33_10D1C3FB8F32F6C7A6B8CDCF2FF61638LLC
+_symbolic _____y_____SgG 7SwiftUI9LazyStateV 06PhotosA6UICore0E25SearchBarDictationManager33_C1804BBFE1C0AEF33B5596BB912C8523LLC
+_symbolic _____y_____Sg_G 7SwiftUI9LazyStateV7StorageO 06PhotosA6UICore0F25SearchBarDictationManager33_C1804BBFE1C0AEF33B5596BB912C8523LLC
+_symbolic _____y_____Sg_G_yXlSgt 7SwiftUI9LazyStateV7StorageO 06PhotosA6UICore0F25SearchBarDictationManager33_C1804BBFE1C0AEF33B5596BB912C8523LLC
+_symbolic _____yx_____y_____GG 7SwiftUI15ModifiedContentV AA30_EnvironmentKeyWritingModifierV AA28SearchFieldTrailingAccessoryV
+_symbolic y_____c 17PhotosSwiftUICore0A25SearchBarDictationManager33_C1804BBFE1C0AEF33B5596BB912C8523LLC
+canShowDictationButton
+cleanUpDictationMicsWithSearchField:
+dictationSearchFieldUIEnabled
+dictationSearchFieldUISupportsTraitCollection:
+focusSearchFieldAndBeginDictation:selectAll:withReason:
+isDictationSearchBarButtonVisible
+searchFieldTrailingConstraint
+setSearchFieldTrailingConstraint:
+setShouldShowDictationButton:
+setShowDictationButton:
+setShowDictationButton:forSearchField:shouldUpdateView:
+setShowDictationButton:shouldUpdateView:
+setUpDictationMicWithSearchField:
+set_shouldUseDictationSearchFieldBehavior:
+shouldShowDictationButton
+shouldUseDictationSearchFieldBehavior
+showDictationButton
+updateDictationButtonForDynamicTypeWithSearchField:
+{?="barStyle"b3"searchBarStyle"b3"barTranslucence"b3"searchFieldLeftViewMode"b2"centerPlaceholder"b1"disabled"b1"reliesOnNavigationBarBackdrop"b1"hideBackground"b1"backgroundLayoutNeedsUpdate"b1"isFrozenForDismissalCrossfade"b1"usesEmbeddedAppearance"b1"showsCancelButton"b1"autoDisableCancelButton"b1"showsDeleteButton"b1"showsSearchResultsButton"b1"searchResultsButtonSelected"b1"showsBookmarkButton"b1"isPlacedInNavigationBar"b1"isPlacedInToolbar"b1"isHostedByNavigationBar"b1"isHostedInlineByNavigationBar"b1"isHostedInlineByToolbar"b1"isFloating"b1"isTextFieldManagedInNSToolbar"b1"providesRestingMeasurementValues"b1"navigationBarWantsFlexibleInlineSearch"b1"navigationBarLimitsFlexibleInlineSearch"b1"showsScopeBar"b1"activeSearchDeferringScopeBar"b1"showDictationButton"b1"allowedToShowDictationButton"b1"dictationButtonSetupComplete"b1"hasSearchFieldContainerLayoutCustomizationDelegate"b1"floatingSearchIconViewHasBeenSetUp"b1"requiresSearchTextField"b1"showsClearButtonWhenEmpty"b1"isPinnedInNavigationBar"b1"isSearchingInNavigationBarOrIsStandalone"b1"isSettingUpSearchField"b1"cancelButtonIsUINavigationButton"b1"suppressFirstResponderOnTransitionToLayoutStateSearching"b1"allowsCombinedScopeBar"b1"combinedScopeBarForceShowingScopeBar"b1"scopeBarHostedInlineByNavigationBar"b1}
+{?="searchBarWantsShouldSendContentChangedNotificationsIfOnlyMarkedTextChanged"b1"delegateImplementsItemProviderForCopyingTokens"I"delegateImplementsUnderscoredItemProviderForCopyingTokens"I"allowsCopyingTokens"b1"allowsDeletingTokens"b1"alwaysHidesMagnifyingGlassForAccessibilityContentSizeCategory"b1"needsDelayedSearchControllerPresentation"b1"suggestionHasBeenSelected"b1"pendingClearSearchSuggestions"b1"supportsStagedDictation"b1"backgroundMaterialShouldBeGlass"b1"backgroundShouldBeTransitionMaterial"b1"hasResolvedInitialBackgroundMaterial"b1"makingTextChangesForCloning"b1"needsUpdateBackdropStyle"b1"needsUpdateBackgroundMaterial"b1"isPresentingEditMenu"b1"clearButtonPreviousShowsLargeContentViewer"b2"dictationButtonPreviousShowsLargeContentViewer"b2"showingKeyboard"b1"isBecomingFirstResponder"b1"replacementCloneBecomesFirstResponderWhenActive"b1}

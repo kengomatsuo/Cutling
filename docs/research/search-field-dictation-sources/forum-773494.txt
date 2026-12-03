@@ -1,0 +1,5 @@
+Fetched 2026-12-03 via Chrome get_page_text from https://developer.apple.com/forums/thread/773494 (curl got the bot-check page).
+Title: SwiftUI: No voice input icon in field when using `searchable` (SwiftUI, created Jan 2025, 2 replies)
+OP: after adding searchable there is no "voice input icon" in the top right of the field; keyboard voice input works; asks how to show the mic "like it shows in settings".
+Accepted answer, DTS Engineer, Jan 2025: "Currently, there's no supported way to customize the searchable view and include the voice input." Asks for an enhancement request via Feedback Assistant.
+OP reply: submitted FB16430866.
