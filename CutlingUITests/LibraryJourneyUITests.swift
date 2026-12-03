@@ -65,9 +65,14 @@ final class LibraryJourneyUITests: JourneyCase {
     }
 
     private func openMenu(onCard index: Int) -> Page {
+        // Pressed only once the last menu's closing has settled: a press while it still fades is not taken by the card.
+        _ = settled()
         let page = until("card \(index) to hold") { $0.cards.count > index }
         press(page.cards[index].frame, 1.2)
         menuSide = page.cards[index].frame.midX
+        if let menu = wait(timeout: 4, { $0.button(label: "Duplicate") != nil }) { return menu }
+        note("card \(index)'s menu did not open on the first press; pressing again")
+        press(page.cards[index].frame, 1.2)
         return until("the card's menu") { $0.button(label: "Duplicate") != nil }
     }
 
