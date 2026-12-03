@@ -203,8 +203,19 @@ extension XCTestCase {
     /// Taps the globe until English is up (a tap goes back to the keyboard used before).
     @MainActor
     func backToEnglish(_ app: XCUIApplication) {
-        for _ in 0..<4 where !englishIsUp(app) {
+        for attempt in 0..<4 where !englishIsUp(app) {
             let globe = keyboardGlobe(in: app)
+            // No globe found: every element in the keyboard's half of the screen, by type and label, for the log.
+            if attempt == 0, !globe.exists, let root = try? app.snapshot() {
+                let half = app.frame.height / 2
+                var lines: [String] = []
+                func visit(_ n: XCUIElementSnapshot) {
+                    if n.frame.midY > half, n.frame.width > 0 { lines.append("\(n.elementType.rawValue)|\(n.identifier)|\(n.label)@\(Int(n.frame.minX)),\(Int(n.frame.minY))") }
+                    n.children.forEach(visit)
+                }
+                visit(root)
+                print("KEYBOARD-TREE: " + lines.prefix(60).joined(separator: " ; "))
+            }
             if globe.waitForExistence(timeout: 5) { globe.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
             sleep(2)
         }
