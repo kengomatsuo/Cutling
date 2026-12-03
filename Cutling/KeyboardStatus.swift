@@ -63,7 +63,7 @@ final class KeyboardStatus {
                     let defaults = UserDefaults(suiteName: "group.com.matsuokengo.Cutling")
                     guard defaults?.bool(forKey: "hasFullAccess") == true else { return }
                     defaults?.set(false, forKey: "hasFullAccess")
-                    NotificationCenter.default.post(name: changed, object: nil)
+                    NotificationCenter.default.post(name: Notification.Name("KeyboardStatusChanged"), object: nil)
                 }
             },
             withoutFullAccessNotice as CFString, nil, .deliverImmediately
