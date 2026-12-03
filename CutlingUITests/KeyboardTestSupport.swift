@@ -325,6 +325,9 @@ extension XCTestCase {
     /// a row of the globe menu before letting go.
     @MainActor
     func switchToCutlingKeyboard(in app: XCUIApplication, showing name: String? = nil, hold: TimeInterval = 0.4) {
+        // A new simulator's slide-to-type introduction covers the keys and the globe until it is closed.
+        let intro = app.keyboards.buttons["Continue"].firstMatch
+        if intro.exists { intro.tap(); sleep(1) }
         // A tap on iOS 27's globe goes back to the keyboard used last, never on down the list, so taps alone reach
         // Cutling only when it was one of the last two keyboards used.
         XCTAssertTrue(cutlingKeyboardIsUp(in: app, showing: name) || keyboardGlobe(in: app).waitForExistence(timeout: 10),

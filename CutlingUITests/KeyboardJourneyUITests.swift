@@ -556,12 +556,17 @@ final class KeyboardJourneyUITests: XCTestCase {
             func barBottom(_ s: Screen) -> CGFloat {
                 s.nodes.filter { $0.elementType == .navigationBar && $0.frame.width > 0 }.map(\.frame.maxY).max() ?? s.size.height * 0.15
             }
-            for attempt in 0..<8 where (screen.frame(id: "keyboardSetupGuide")?.minY ?? 0) < barBottom(screen) {
+            // Toward the top until the list stops moving (the Unlock rows above it can take more than three drags), then down.
+            var upward = true, last = ""
+            for attempt in 0..<12 where (screen.frame(id: "keyboardSetupGuide")?.minY ?? 0) < barBottom(screen) {
                 let guide = screen.frame(id: "keyboardSetupGuide")
                 print("JOURNEY guide row search \(attempt): row \(String(describing: guide)) bar \(barBottom(screen)) texts \(screen.nodes.filter { $0.elementType == .staticText && $0.frame.width > 0 }.prefix(8).map { "\($0.label)@\(Int($0.frame.minY))" })")
                 // Slow drags below the bar, so the sheet itself does not follow the finger; down to bring the top in, up for what is below.
                 let x = guide?.midX ?? screen.size.width / 2, from = barBottom(screen) + 150
-                let toward = guide != nil || attempt < 3 ? CGFloat(150) : CGFloat(-150)
+                let texts = screen.nodes.filter { $0.elementType == .staticText && $0.frame.width > 0 }.prefix(4).map { "\($0.label)@\(Int($0.frame.minY))" }.joined()
+                if texts == last { upward = false }
+                last = texts
+                let toward = guide != nil || upward ? CGFloat(150) : CGFloat(-150)
                 screenPoint(x, from, in: app).press(forDuration: 0.05, thenDragTo: screenPoint(x, from + toward, in: app), withVelocity: .slow, thenHoldForDuration: 0.2)
                 screen = read()
             }

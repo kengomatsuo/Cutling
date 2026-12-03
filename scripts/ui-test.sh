@@ -45,6 +45,7 @@ if [ "$lang" != "$want_lang" ]; then
 fi
 # A new simulator shows the slide-to-type introduction over Apple's keyboard the first time it comes up, in the middle of a walk.
 xcrun simctl spawn "$DEVICE_QUEUE_UDID" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true
+xcrun simctl spawn "$DEVICE_QUEUE_UDID" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
 # The keyboards too: a promo film job leaves the system keyboard of its language (the iPad stood on Japanese kana, which
 # has no "a" key, so the keyboard tests cycled Cutling and Emoji and never found letters). One US keyboard and Cutling.
 # A setup test meets the keyboard as a new buyer does, not yet added: scripts/without-cutling-keyboard.sh
