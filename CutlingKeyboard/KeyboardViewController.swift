@@ -692,6 +692,12 @@ class KeyboardViewController: UIInputViewController {
         keyboardState.needsInputModeSwitchKey = needsSwitchKey
         UserDefaults.standard.set(needsSwitchKey, forKey: "needsInputModeSwitchKey")
         readField()
+        // The first tap of a keyboard process built the blank parser's patterns and the date formatters (82 ms with 5,000
+        // cutlings, later taps 3 ms, scripts/keyboard-speed.sh): built here, off the main thread, before a card is touched.
+        if !warmedUp, let sample = store.cutlings.first(where: { $0.kind == .text }) {
+            warmedUp = true
+            DispatchQueue.global(qos: .userInitiated).async { _ = sample.placeholders; _ = sample.filled(.now()) }
+        }
         deliverTouchesAtOnce()
         logConversationContext("viewDidAppear")
     }
@@ -1143,6 +1149,9 @@ class KeyboardViewController: UIInputViewController {
         if let cutling = store.cutlings.first(where: { $0.id == session.cutlingID }) { FillInCounters.advance(after: cutling) }
         markApplied(session.cutlingID)
     }
+
+    /// Whether this process has built the parser and formatters a first tap needs (viewDidAppear).
+    private var warmedUp = false
 
     /// The cutling whose {clipboard} blank typed nothing for want of Full Access, while its hint shows.
     private var clipboardHintFor: UUID?
