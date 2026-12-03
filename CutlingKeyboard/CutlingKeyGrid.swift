@@ -23,6 +23,10 @@ struct CutlingKeySection {
 }
 
 struct CutlingKeyGrid<Key: View>: UIViewRepresentable {
+    /// The space bar is a trackpad: section titles fade with the keys' labels, as every label on Apple's keyboard does.
+    var isBlank = false
+    /// How the titles fade in and out: the keys' own blank-cap animation, handed in by the keyboard.
+    var blankAnimation: Animation = .default
     var sections: [CutlingKeySection]
     var cardHeight: CGFloat
     var cardMinWidth: CGFloat
@@ -174,6 +178,8 @@ struct CutlingKeyGrid<Key: View>: UIViewRepresentable {
                         .padding(.horizontal, 4)
                         .padding(.top, self?.grid?.spacing ?? 0)
                         .padding(.bottom, 4)
+                        .opacity(self?.grid?.isBlank == true ? 0 : 1)
+                        .animation(self?.grid?.blankAnimation, value: self?.grid?.isBlank == true)
                 }.margins(.all, 0)
             }
             let dividerCell = UICollectionView.CellRegistration<UICollectionViewCell, Int> { cell, _, _ in
@@ -214,6 +220,11 @@ struct CutlingKeyGrid<Key: View>: UIViewRepresentable {
                     snapshot.appendItems(rows, toSection: index)
                 }
                 collection.collectionViewLayout.invalidateLayout()
+                // Keys on screen before the change are redrawn too: a card that moved in the same update (a pin, a rename
+                // from iCloud, the Suggestions row taking the card just tapped) kept its old face and missed its Inserted mark.
+                let shown = Set(collection.indexPathsForVisibleItems.compactMap { dataSource.itemIdentifier(for: $0) })
+                let redraw = snapshot.itemIdentifiers.filter { shown.contains($0) }
+                if !redraw.isEmpty { snapshot.reconfigureItems(redraw) }
                 if hasApplied, collection.window != nil {
                     UIView.animate(springDuration: 0.4, bounce: 0.2) {
                         dataSource.apply(snapshot, animatingDifferences: true)

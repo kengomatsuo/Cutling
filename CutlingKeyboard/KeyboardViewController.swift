@@ -143,14 +143,22 @@ struct InstantPress: ViewModifier {
         max(abs(offset.width), abs(offset.height)) < Self.cancelThreshold
     }
 
-    private func track(_ offset: CGSize) {
+    /// One touch, one click: a key gives its haptic and sound on touch-down only, and a touch that turned into a scroll
+    /// stays cancelled, where drifting back over the key pressed it again with a second click and fired on lift.
+    @State private var clicked = false
+    @State private var scrolled = false
+
+    private func track(_ offset: CGSize, down: Bool = false) {
+        if down { clicked = false; scrolled = false }
         // Cancel immediately if user is trying to scroll
-        if shouldCancelForScroll(offset) {
+        if scrolled || shouldCancelForScroll(offset) {
+            scrolled = true
             isPressed = false
             return
         }
         let inside = isInsideBounds(offset)
-        if inside && !isPressed {
+        if inside && !isPressed && !clicked {
+            clicked = true
             Self.haptic.impactOccurred()
             sound.play()
         }
@@ -168,10 +176,10 @@ struct InstantPress: ViewModifier {
             )
             .overlay(
                 KeyTouchSurface(
-                    onDown: { track(.zero) },
+                    onDown: { track(.zero, down: true) },
                     onMove: { track($0) },
                     onUp: { offset in
-                        let shouldFire = isPressed && isInsideBounds(offset) && !shouldCancelForScroll(offset)
+                        let shouldFire = isPressed && !scrolled && isInsideBounds(offset) && !shouldCancelForScroll(offset)
                         isPressed = false
                         if shouldFire { onPress() }
                     },
@@ -281,6 +289,88 @@ struct SpaceTrackpad: ViewModifier {
                     onCancel: { end(typesSpace: false) }
                 )
             )
+    }
+}
+
+/// A key's cap: its label over its fill, both turning to Apple's blank cap while the space bar is a trackpad. The
+/// animation sits on the key itself, so it also plays in the grid's cells, which a `withAnimation` around the state
+/// change never reached (UIHostingConfiguration takes the new value without the transaction).
+struct KeyCap: ViewModifier {
+    let blank: Bool
+    var fill: AnyShapeStyle = AnyShapeStyle(KeyStyle.keyColor)
+
+    func body(content: Content) -> some View {
+        content
+            .opacity(blank ? 0 : 1)
+            .background {
+                RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous)
+                    .fill(fill)
+                    .opacity(blank ? KeyStyle.blankCapOpacity : 1)
+            }
+            .animation(KeyStyle.blankAnimation(blank), value: blank)
+    }
+}
+
+extension View {
+    func keyCap(blank: Bool, fill: AnyShapeStyle = AnyShapeStyle(KeyStyle.keyColor)) -> some View {
+        modifier(KeyCap(blank: blank, fill: fill))
+    }
+}
+
+/// The globe key as Apple's guide builds it: a UIKit control whose every touch goes to `handleInputModeList(from:with:)`,
+/// so a tap moves to the next keyboard and a hold shows the keyboard list. It lights and clicks on touch-down like the
+/// other modifier keys, and turns blank with them while the space bar is a trackpad.
+struct GlobeKey: View {
+    let width: CGFloat
+    let height: CGFloat
+    let blank: Bool
+    let onTouch: (UIView, UIEvent) -> Void
+
+    @Environment(\.colorScheme) private var colorScheme
+    @State private var isPressed = false
+    private static let haptic = UIImpactFeedbackGenerator(style: .light)
+
+    var body: some View {
+        Image(systemName: "globe")
+            .font(.system(size: 20, weight: .light))
+            .frame(width: width, height: height)
+            .keyCap(blank: blank)
+            .overlay(isPressed ? RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous)
+                .fill(colorScheme == .dark ? Color.white.opacity(0.3) : Color.black.opacity(0.25)) : nil)
+            .overlay(GlobeTouches(onTouch: onTouch, onPress: { down in
+                if down, !isPressed { Self.haptic.impactOccurred(); KeyboardSound.modifier.play() }
+                isPressed = down
+            }))
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text("Next keyboard", bundle: snapshotBundle))
+            .accessibilityAddTraits(.isButton)
+    }
+}
+
+/// A clear UIControl over the globe key that hands each touch event to the input view controller.
+private struct GlobeTouches: UIViewRepresentable {
+    let onTouch: (UIView, UIEvent) -> Void
+    let onPress: (Bool) -> Void
+
+    func makeUIView(context: Context) -> UIControl {
+        let control = UIControl()
+        control.backgroundColor = .clear
+        control.addTarget(context.coordinator, action: #selector(Coordinator.touch(_:event:)), for: .allTouchEvents)
+        return control
+    }
+
+    func updateUIView(_ control: UIControl, context: Context) { context.coordinator.parent = self }
+    func makeCoordinator() -> Coordinator { Coordinator(parent: self) }
+
+    final class Coordinator: NSObject {
+        var parent: GlobeTouches
+        init(parent: GlobeTouches) { self.parent = parent }
+        @objc func touch(_ sender: UIControl, event: UIEvent) {
+            parent.onTouch(sender, event)
+            if let phase = event.allTouches?.first?.phase {
+                parent.onPress(phase == .began || phase == .moved || phase == .stationary)
+            }
+        }
     }
 }
 
@@ -419,6 +509,8 @@ private enum LaunchMarks {
     func fillTypeOnOwnKeyboard() { controller?.fillTypeOnOwnKeyboard() }
     func fillCancel() { controller?.fillCancel() }
     func advanceToNextInputMode() { controller?.advanceToNextInputMode() }
+    /// Apple's globe-key handler: a tap moves to the next keyboard, a hold shows the list of keyboards.
+    func inputModeList(from view: UIView, with event: UIEvent) { controller?.handleInputModeList(from: view, with: event) }
 }
 
 class KeyboardViewController: UIInputViewController {
@@ -463,6 +555,10 @@ class KeyboardViewController: UIInputViewController {
         // test saved meanwhile is read here, only when the file changed.
         store.reloadIfChangedOnDisk()
         CutlingWordsLive.shared.rebuildIfChangedOnDisk()
+        // Suggest by Keywords may have been switched off (or on) in the app while the keyboard slept: the row is ranked
+        // again, since the text alone did not change.
+        refreshWordSuggestions(textDocumentProxy.documentContextBeforeInput ?? "", force: true)
+        followFieldAppearance()
 
         // Sync full-access state to shared UserDefaults AND observable state
         let fullAccess = hasFullAccess
@@ -481,6 +577,11 @@ class KeyboardViewController: UIInputViewController {
         // that never did showed its old panel in another field after the keyboard restarted (KeyboardJourneyUITests, iPad).
         if keyboardState.fill == nil, let session = FillSession.load(), session.anchor != nil {
             keyboardState.fill = session
+        }
+        // The same keyboard process shown in another field or app: a session left open there goes, with its saved copy.
+        if let session = keyboardState.fill, !session.survivesHide(into: textDocumentProxy.documentIdentifier) {
+            keyboardState.fill = nil
+            FillSession.save(nil)
         }
         installKeyboardView()
         updateHeight()
@@ -660,8 +761,10 @@ class KeyboardViewController: UIInputViewController {
                 onBackspace: {
                     guard let proxy = inputVC.proxy else { return false }
                     // Sent to an empty field too, as Apple's keyboard sends it: Mail's To field and Cutling's keyword field
-                    // select and remove a token on Delete with nothing typed. Only a field with text keeps the key repeating.
-                    let hadText = proxy.hasText
+                    // select and remove a token on Delete with nothing typed. Only text before the cursor keeps the key
+                    // repeating: at the field's start, with text after the cursor, a hold clicked and buzzed for 2 s on
+                    // nothing. A field that hides its context (nil) is judged by whether it has any text.
+                    let hadText = proxy.documentContextBeforeInput.map { !$0.isEmpty } ?? proxy.hasText
                     proxy.deleteBackward()
                     inputVC.refreshWordBeforeCursor()
                     return hadText
@@ -700,7 +803,7 @@ class KeyboardViewController: UIInputViewController {
                     inputVC.refreshWordBeforeCursor()
                     return didDelete
                 },
-                onSwitchKeyboard: { inputVC.advanceToNextInputMode() }
+                onSwitchKeyboard: { view, event in inputVC.inputModeList(from: view, with: event) }
             )
 
             let hc = UIHostingController(rootView: keyboardView)
@@ -760,6 +863,7 @@ class KeyboardViewController: UIInputViewController {
     override func textDidChange(_ textInput: UITextInput?) {
         logConversationContext("textDidChange")
         super.textDidChange(textInput)
+        followFieldAppearance()
         let newReturnType = textDocumentProxy.returnKeyType ?? .default
         if keyboardState.returnKeyType != newReturnType {
             keyboardState.returnKeyType = newReturnType
@@ -818,9 +922,11 @@ class KeyboardViewController: UIInputViewController {
     /// Stamps and the clipboard are filled in; a cutling with blanks asks for them first (FillInPanel.swift).
     fileprivate func use(_ cutling: Cutling, replacingCount: Int, smartSpacing: Bool) {
         let proxy = textDocumentProxy
-        // The words typed before it, less a name being completed, are what this cutling answers next time.
+        // The words typed before it, less a name being completed, are what this cutling answers next time. Learned after
+        // the text goes in and off the main thread: the coordinated write of words.json held the tap's text back.
         if cutling.kind == .text, let before = proxy.documentContextBeforeInput {
-            CutlingWords.learn(String(before.dropLast(replacingCount)), for: cutling.id, in: store.listsDirectory)
+            let context = String(before.dropLast(replacingCount)), id = cutling.id, lists = store.listsDirectory
+            DispatchQueue.global(qos: .utility).async { CutlingWords.learn(context, for: id, in: lists) }
         }
         for _ in 0..<replacingCount { proxy.deleteBackward() }
         guard let template = cutling.placeholders else {
@@ -835,6 +941,7 @@ class KeyboardViewController: UIInputViewController {
         // latest value while it is fresh, and is asked for like any blank once it is old or missing.
         var session = FillSession(cutlingID: cutling.id, chunks: [], fields: [], smartSpacing: smartSpacing,
                                   source: cutling.plainValue, clipboard: clipboard ?? "", auto: [])
+        session.document = textDocumentProxy.documentIdentifier
         session.refresh()
         guard !session.fields.isEmpty else {
             let rendered = Self.render(session.chunks, values: template.effectiveValues(session.values))
@@ -972,7 +1079,9 @@ class KeyboardViewController: UIInputViewController {
 
     fileprivate func fillPaste() {
         guard let text = UIPasteboard.general.string, !text.isEmpty else { return }
-        fillPick(String(text.prefix(FillInMemory.maxValueLength)))
+        // The whole value goes in, up to a cutling's own text limit; only remembering it as a recent value stops at
+        // FillInMemory.maxValueLength. A pasted address block was cut at 200 characters mid-word.
+        fillPick(String(text.prefix(CutlingStore.maxTextLength)))
     }
 
     /// The return key: the next blank, or on the last one the finished text.
@@ -1014,11 +1123,16 @@ class KeyboardViewController: UIInputViewController {
         keyboardState.applied = id
         keyboardState.handOff = false
         keyboardState.needsFullAccess = false
-        Task { @MainActor [keyboardState] in
+        // Each tap gets its full 1.2 s: a second tap on the same card restarts the mark rather than losing it to the
+        // first tap's timer.
+        appliedClear?.cancel()
+        appliedClear = Task { @MainActor [keyboardState] in
             try? await Task.sleep(for: .seconds(1.2))
+            guard !Task.isCancelled else { return }
             if keyboardState.applied == id { keyboardState.applied = nil }
         }
     }
+    private var appliedClear: Task<Void, Never>?
 
     /// The space bar's trackpad: moves the cursor `characters` across and `lines` up (negative) or down.
     fileprivate func moveCursor(characters: Int, lines: Int) {
@@ -1116,7 +1230,9 @@ class KeyboardViewController: UIInputViewController {
         }
         if characters != 0 {
             let line = row(index)
-            let wanted = index + characters
+            // The finger moves on screen: in a right-to-left paragraph (Arabic, Hebrew, Persian, Urdu) a slide right is a
+            // step back through the text, as Apple's caret follows the finger.
+            let wanted = index + (Self.isRightToLeft(paragraphOf: index, in: text) ? -characters : characters)
             index = min(max(wanted, line.range.location), NSMaxRange(line.range))
             // Across moves the column too, past the row's end when the row is short: sliding up and right from the end
             // of "A second line to move into" crosses the short row "barn" and still lands to the right, as Apple's.
@@ -1129,6 +1245,32 @@ class KeyboardViewController: UIInputViewController {
         let ns = text as NSString
         if index > 0, index < length { index = ns.rangeOfComposedCharacterSequence(at: index).location }
         return index - start
+    }
+
+    /// A field that asks for a dark keyboard (`keyboardAppearance = .dark`, as a dark sheet's search field does) gets one
+    /// in light mode, and a light one gets light, as Apple's keyboard follows the field; the default follows the system.
+    func followFieldAppearance() {
+        let style: UIUserInterfaceStyle
+        switch textDocumentProxy.keyboardAppearance ?? .default {
+        case .dark: style = .dark
+        case .light: style = .light
+        default: style = .unspecified
+        }
+        if inputView?.overrideUserInterfaceStyle != style { inputView?.overrideUserInterfaceStyle = style }
+    }
+
+    /// Whether the paragraph holding `index` reads right to left: its first strong letter is Hebrew, Arabic, Syriac,
+    /// Thaana or N'Ko, as the Unicode bidi algorithm picks a paragraph's direction (rule P2).
+    static func isRightToLeft(paragraphOf index: Int, in text: String) -> Bool {
+        let ns = text as NSString
+        let paragraph = ns.paragraphRange(for: NSRange(location: min(max(index, 0), max(ns.length - 1, 0)), length: 0))
+        for scalar in ns.substring(with: paragraph).unicodeScalars where scalar.properties.isAlphabetic {
+            switch scalar.value {
+            case 0x0590...0x08FF, 0xFB1D...0xFDFF, 0xFE70...0xFEFF, 0x10800...0x10FFF, 0x1E800...0x1EFFF: return true
+            default: return false
+            }
+        }
+        return false
     }
 
     /// Type with Your Keyboard: remembers where the cursor was, then goes to the person's keyboard.
@@ -1148,7 +1290,7 @@ class KeyboardViewController: UIInputViewController {
         if let typed = FillSession.typed(after: anchor, in: context), !typed.isEmpty {
             let value = typed.trimmingCharacters(in: .whitespacesAndNewlines)
             if !value.isEmpty {
-                session.values[field.key] = String(value.prefix(FillInMemory.maxValueLength))
+                session.values[field.key] = String(value.prefix(CutlingStore.maxTextLength))
                 session.typed += typed
             }
         }
@@ -1198,6 +1340,12 @@ enum KeyStyle {
         sizeClass == .regular ? 3.5 : 6.5
     }
     static let keyColor = Color(UIColor.keyBackground)
+
+    /// Apple's blank caps while the space bar is a trackpad, filmed on iOS 27.2 at 60 fps: a key's fill falls to about
+    /// 55 % over the keyboard (white 255 to 239,240,245 on 221,222,229) as its label goes, in 9 frames easing out on the
+    /// way in and 8 frames easing in and out on the way back.
+    static let blankCapOpacity: Double = 0.55
+    static func blankAnimation(_ blank: Bool) -> Animation { blank ? .easeOut(duration: 0.15) : .easeInOut(duration: 0.135) }
     
     static func keyHeight(for sizeClass: UserInterfaceSizeClass?, isLandscape: Bool) -> CGFloat {
         // iPad uses regular size class in both orientations
@@ -1360,18 +1508,20 @@ enum KeyStyle {
 struct ReturnKeyInfo {
     let icon: String
     let isAction: Bool
+    /// What VoiceOver says for the key, as Apple's keyboard says it ("return", "Send", "Search").
+    var label: String = "return"
 
     static func from(_ type: UIReturnKeyType) -> ReturnKeyInfo {
         switch type {
-        case .search:       return .init(icon: "magnifyingglass",   isAction: true)
-        case .send:         return .init(icon: "arrow.up",          isAction: true)
-        case .go:           return .init(icon: "arrow.right",       isAction: true)
-        case .done:         return .init(icon: "checkmark",         isAction: true)
-        case .next:         return .init(icon: "arrow.right",       isAction: true)
-        case .join:         return .init(icon: "arrow.right",       isAction: true)
-        case .route:        return .init(icon: "location",          isAction: true)
-        case .continue:     return .init(icon: "arrow.right",       isAction: true)
-        case .emergencyCall:return .init(icon: "phone",             isAction: true)
+        case .search:       return .init(icon: "magnifyingglass",   isAction: true, label: "Search")
+        case .send:         return .init(icon: "arrow.up",          isAction: true, label: "Send")
+        case .go:           return .init(icon: "arrow.right",       isAction: true, label: "Go")
+        case .done:         return .init(icon: "checkmark",         isAction: true, label: "Done")
+        case .next:         return .init(icon: "arrow.right",       isAction: true, label: "Next")
+        case .join:         return .init(icon: "arrow.right",       isAction: true, label: "Join")
+        case .route:        return .init(icon: "location",          isAction: true, label: "Route")
+        case .continue:     return .init(icon: "arrow.right",       isAction: true, label: "Continue")
+        case .emergencyCall: return .init(icon: "phone",             isAction: true, label: "Emergency Call")
         default:            return .init(icon: "return.left",       isAction: false)
         }
     }
@@ -1526,12 +1676,16 @@ struct KeyboardView: View {
     let onCopyImage: (Data) -> Void
     let onBackspace: () -> Bool
     let onDeleteWord: (Int) -> Bool
-    let onSwitchKeyboard: () -> Void
+    /// The globe key's touches, handed to `handleInputModeList(from:with:)`.
+    let onSwitchKeyboard: (UIView, UIEvent) -> Void
 
     @State private var copiedID: UUID? = nil
     @State private var existedID: UUID? = nil
+    @State private var existedShows = 0
     @State private var newlyAddedID: UUID? = nil
     @State private var showAddedToast = false
+    /// How many times each toast was shown, so only the newest showing hides it.
+    @State private var toastShows: [String: Int] = [:]
     /// "Added!", or how many free saves are left once the free limit is near.
     @State private var addedText = ""
     @State private var copiedStyledID: UUID? = nil
@@ -1831,6 +1985,8 @@ struct KeyboardView: View {
                 .accessibilityIdentifier("keyboardEmptyOpen")
             } else {
                 CutlingKeyGrid(
+                    isBlank: state.trackpad,
+                    blankAnimation: KeyStyle.blankAnimation(state.trackpad),
                     sections: [
                         CutlingKeySection(title: Text("Suggestions", bundle: snapshotBundle), cutlings: suggested, dividerAfter: true),
                         CutlingKeySection(cutlings: remaining)
@@ -1892,26 +2048,18 @@ struct KeyboardView: View {
         HStack(spacing: keySpacing) {
             // Next Keyboard (Globe) - only shown when needed
             if state.needsInputModeSwitchKey {
-                Image(systemName: "globe")
-                    .font(.system(size: 20, weight: .light))
-                    .opacity(state.trackpad ? 0 : 1)
-                    .frame(width: smallKey, height: keyHeight)
-                    .background(KeyStyle.keyColor, in: RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous))
-                    .accessibilityLabel("Next keyboard")
-                    .accessibilityAddTraits(.isButton)
-                    .onTapGesture {
-                        // Tap: switch to next keyboard
-                        onSwitchKeyboard()
-                    }
+                GlobeKey(width: smallKey, height: keyHeight, blank: state.trackpad, onTouch: onSwitchKeyboard)
             }
             
             // Backspace
             Image(systemName: "delete.left")
                 .font(.system(size: 20, weight: .light))
-                .opacity(state.trackpad ? 0 : 1)
                 .frame(width: smallKey, height: keyHeight)
-                .background(KeyStyle.keyColor, in: RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous))
+                .keyCap(blank: state.trackpad)
                 .backspaceRepeat(onDelete: onBackspace, onDeleteWord: onDeleteWord)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text("Delete", bundle: snapshotBundle))
+                .accessibilityAddTraits(.isButton)
 
             addKey(width: smallKey)
 
@@ -1919,11 +2067,11 @@ struct KeyboardView: View {
             Text("")
                 .font(.system(size: 17))
                 .frame(maxWidth: .infinity, minHeight: keyHeight)
-                .background(KeyStyle.keyColor, in: RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous))
+                .keyCap(blank: state.trackpad)
                 .modifier(SpaceTrackpad(enabled: state.fill?.field == nil,
                                         onSpace: { onInsertText(" ") },
                                         onMove: onMoveCursor,
-                                        onTrackpad: { on in withAnimation(.easeOut(duration: 0.15)) { state.trackpad = on } }))
+                                        onTrackpad: { on in state.trackpad = on }))
                 // An empty Text is no accessibility element: VoiceOver reads the key as Apple's does.
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(Text("Space", bundle: snapshotBundle))
@@ -1934,17 +2082,13 @@ struct KeyboardView: View {
             Image(systemName: info.icon)
                 .font(.system(size: 18, weight: info.isAction ? .semibold : .light))
                 .foregroundStyle(info.isAction ? .white : .primary)
-                .opacity(state.trackpad ? 0 : 1)
                 .frame(width: returnWidth, height: keyHeight)
-                .background(
-                    info.isAction && !state.trackpad
-                        ? AnyShapeStyle(Color(hex: 0x01be86))
-                        : AnyShapeStyle(KeyStyle.keyColor),
-                    in: RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous)
-                )
+                .keyCap(blank: state.trackpad,
+                        fill: info.isAction && !state.trackpad ? AnyShapeStyle(Color(hex: 0x01be86)) : AnyShapeStyle(KeyStyle.keyColor))
                 // VoiceOver reads the return key as a button, and during a fill-in as Next or Insert.
                 .accessibilityAddTraits(.isButton)
-                .accessibilityLabel(ifPresent: state.fill.flatMap { $0.field == nil ? nil : Text($0.isLast ? "Insert" : "Next", bundle: snapshotBundle) })
+                .accessibilityLabel(state.fill.flatMap { $0.field == nil ? nil : Text($0.isLast ? "Insert" : "Next", bundle: snapshotBundle) }
+                                    ?? Text(LocalizedStringKey(info.label), bundle: snapshotBundle))
                 .instantPress(sound: .modifier) {
                     if state.fill?.field != nil { onFillNext() } else { onInsertText("\n") }
                 }
@@ -1974,9 +2118,8 @@ struct KeyboardView: View {
             Image("cutling.badge.plus")
                 .font(.system(size: 20, weight: .light))
                 .foregroundStyle(.primary)
-                .opacity(state.trackpad ? 0 : 1)
                 .frame(width: width, height: keyHeight)
-                .background(KeyStyle.keyColor, in: RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous))
+                .keyCap(blank: state.trackpad)
         }
         .menuStyle(.button)
         .buttonStyle(AddKeyStyle())
@@ -2065,7 +2208,7 @@ struct KeyboardView: View {
 
         // Otherwise check for text
         guard let rawText = UIPasteboard.general.string, !rawText.isEmpty else {
-            flashToast($showEmptyClipboardToast, warning: true)
+            flashToast($showEmptyClipboardToast, "emptyClipboard", warning: true)
             return
         }
 
@@ -2132,10 +2275,21 @@ struct KeyboardView: View {
     }
 
     private func addTextFromClipboard(_ rawText: String) {
-        // Truncate to character limit
-        let text = rawText.count > store.textLimit(excluding: nil)
-            ? String(rawText.prefix(store.textLimit(excluding: nil)))
-            : rawText
+        // Cut to what a cutling and the library's text room allow, and say so: a clip that lost its tail said "Added!",
+        // and with the room used up it saved an empty cutling.
+        let room = store.textLimit(excluding: nil)
+        guard room > 0 else {
+            limitToastMessage = String(localized: "Text storage full", bundle: snapshotBundle)
+            UINotificationFeedbackGenerator().notificationOccurred(.error)
+            withAnimation(.spring(duration: 0.35, bounce: 0.2)) { showLimitToast = true }
+            Task {
+                try? await Task.sleep(for: .seconds(2.0))
+                withAnimation(.easeOut(duration: 0.25)) { showLimitToast = false }
+            }
+            return
+        }
+        let shortened = rawText.count > room
+        let text = shortened ? String(rawText.prefix(room)) : rawText
 
         if let existing = store.findDuplicateText(value: text) {
             logClipboardBranch("existed")
@@ -2177,7 +2331,7 @@ struct KeyboardView: View {
         }
         newlyAddedID = cutling.id
 
-        flashAdded()
+        flashAdded(shortened: shortened)
     }
 
     private func timestampString() -> String {
@@ -2188,15 +2342,19 @@ struct KeyboardView: View {
     }
 
     /// Show a transient toast: animate in, hold, animate out.
-    private func flashToast(_ binding: Binding<Bool>, hold: Duration = .seconds(1.5), warning: Bool = false) {
+    private func flashToast(_ binding: Binding<Bool>, _ key: String, hold: Duration = .seconds(1.5), warning: Bool = false) {
         if warning {
             UINotificationFeedbackGenerator().notificationOccurred(.warning)
         }
         withAnimation(.spring(duration: 0.35, bounce: 0.2)) {
             binding.wrappedValue = true
         }
+        // Shown again before it went: the newest showing decides when it goes, not the first one's timer.
+        let show = (toastShows[key] ?? 0) + 1
+        toastShows[key] = show
         Task {
             try? await Task.sleep(for: hold)
+            guard toastShows[key] == show else { return }
             withAnimation(.easeOut(duration: 0.25)) {
                 binding.wrappedValue = false
             }
@@ -2204,13 +2362,14 @@ struct KeyboardView: View {
     }
 
     /// The toast after a save: how many free saves are left for a free copy, plain "Added!" otherwise.
-    private func flashAdded() {
+    private func flashAdded(shortened: Bool = false) {
         switch FreeLimit.saveNote(countedAfterSave: store.countedCount, limit: Unlock.freeLimit, unlocked: Unlock.isUnlocked) {
+        case .plain where shortened: addedText = String(localized: "Added · shortened to fit", bundle: snapshotBundle)
         case .plain: addedText = String(localized: "Added!", bundle: snapshotBundle)
         case .oneLeft: addedText = String(localized: "Added · 1 free left", bundle: snapshotBundle)
         case .last: addedText = String(localized: "Added · \(Unlock.freeLimit) of \(Unlock.freeLimit) free", bundle: snapshotBundle)
         }
-        flashToast($showAddedToast)
+        flashToast($showAddedToast, "added")
     }
 
     private func showLimitReached(for kind: CutlingKind, waiting: Cutling, imageData: Data?) {
@@ -2245,10 +2404,12 @@ struct KeyboardView: View {
             existedID = id
         }
         
-        // Auto-reset the highlight after a delay
+        // Auto-reset the highlight after a delay, counted from the latest showing.
+        existedShows += 1
+        let show = existedShows
         Task {
             try? await Task.sleep(for: .seconds(1.0))
-            if existedID == id {
+            if existedID == id, existedShows == show {
                 withAnimation(.easeOut(duration: 0.5)) {
                     existedID = nil
                 }
@@ -2307,13 +2468,12 @@ struct CutlingKeyView: View {
                 case .image: imageContent
                 }
             }
-            .opacity(isBlank ? 0 : 1)
             // Under the Inserted mark the key's own words blur and dim: a blur animates smoothly both ways, where a
             // material laid over the key popped as it faded out (a material does not fade, filmed as a glitch).
             .blur(radius: dimmed ? 6 : 0)
             .opacity(dimmed ? 0.3 : 1)
             .frame(maxWidth: .infinity, minHeight: cardHeight, maxHeight: cardHeight, alignment: .topLeading)
-            .background(KeyStyle.keyColor, in: RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous))
+            .keyCap(blank: isBlank)
             .contentShape(RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous))
             .clipShape(RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous))
             .overlay {
