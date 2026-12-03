@@ -163,13 +163,17 @@ nonisolated enum CutlingWords {
             .filter { !$0.isEmpty }
     }
 
+    /// What a word is trimmed of, built once: building the union for every word held the keyboard's word index at a full CPU
+    /// core for over 20 s with 5,000 cutlings (sampled on the iOS 27.2 simulator, CharacterSet.union under fold).
+    private static let trimmed: CharacterSet = .punctuationCharacters.union(.symbols).union(.whitespacesAndNewlines)
+
     static func fold(_ word: String) -> String {
         if word.utf8.allSatisfy({ ($0 >= 0x61 && $0 <= 0x7A) || $0 == 0x2D }) { return word }
         if word.allSatisfy(\.isASCII) {
-            return word.lowercased().trimmingCharacters(in: .punctuationCharacters.union(.symbols).union(.whitespacesAndNewlines))
+            return word.lowercased().trimmingCharacters(in: trimmed)
         }
         return word.folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil)
-            .trimmingCharacters(in: .punctuationCharacters.union(.symbols).union(.whitespacesAndNewlines))
+            .trimmingCharacters(in: trimmed)
     }
 
     /// Scripts written without spaces between words: Thai, Lao, Myanmar, Khmer, and Chinese, Japanese and Korean.
