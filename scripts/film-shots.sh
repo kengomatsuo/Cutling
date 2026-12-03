@@ -5,7 +5,8 @@
 # APPEARANCE=dark films dark mode; PREDICTIVE=off turns Apple's predictive row off. Usage: film-shots.sh <Class[/test]> ...
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 seq="${DEVICE_QUEUE_OUT:?}/seq"; mkdir -p "$seq"
-( i=0; while :; do i=$((i+1)); xcrun simctl io "$DEVICE_QUEUE_UDID" screenshot "$seq/$(date +%s.%N | cut -c1-14)-$i.png" >/dev/null 2>&1; done ) &
+# FILM_DISPLAY names the screen on a simulator with two (the iPhone Duo: "primary"), where simctl takes no screenshot without one.
+( i=0; while :; do i=$((i+1)); xcrun simctl io "$DEVICE_QUEUE_UDID" screenshot ${FILM_DISPLAY:+--display "$FILM_DISPLAY"} "$seq/$(date +%s.%N | cut -c1-14)-$i.png" >/dev/null 2>&1; done ) &
 shooter=$!
 [ "${APPEARANCE:-light}" = dark ] && xcrun simctl ui "$DEVICE_QUEUE_UDID" appearance dark
 if [ "${PREDICTIVE:-on}" = off ]; then
