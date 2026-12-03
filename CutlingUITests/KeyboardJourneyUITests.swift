@@ -859,8 +859,10 @@ final class KeyboardJourneyUITests: XCTestCase {
                 // A card in the grid: the grid is scrolled until it shows (25 cards, the first rows only fit the page).
                 func cardFrame(_ s: Screen) -> CGRect? { s.nodes.first { $0.identifier == "cutlingCard" && ($0.label == name || $0.label.hasPrefix(name + ",")) && $0.frame.width > 0 }?.frame }
                 grid = read()
-                for _ in 0..<10 where cardFrame(grid) == nil || cardFrame(grid)!.maxY > grid.size.height * 0.9 || cardFrame(grid)!.minY < grid.size.height * 0.12 {
-                    if cardFrame(grid) == nil || cardFrame(grid)!.maxY > grid.size.height * 0.9 { app.swipeUp() } else { app.swipeDown() }
+                // A card not on screen may sit above where the last editor left the grid: down through it first, then back up.
+                for attempt in 0..<14 where cardFrame(grid) == nil || cardFrame(grid)!.maxY > grid.size.height * 0.9 || cardFrame(grid)!.minY < grid.size.height * 0.12 {
+                    if let f = cardFrame(grid) { f.maxY > grid.size.height * 0.9 ? app.swipeUp() : app.swipeDown() }
+                    else { attempt < 7 ? app.swipeUp() : app.swipeDown() }
                     grid = read()
                 }
                 guard let card = cardFrame(grid) else { XCTFail("No \(name) card"); return }
