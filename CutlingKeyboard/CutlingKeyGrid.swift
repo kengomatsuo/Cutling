@@ -34,6 +34,10 @@ struct CutlingKeyGrid<Key: View>: UIViewRepresentable {
     var horizontalPadding: CGFloat
     /// Scrolls to this key when it changes, centred.
     var scrollTarget: UUID?
+    /// A key's tap, from UIKit's own selection: `collectionView(_:didSelectItemAt:)` fires only for a tap that lands, and a
+    /// scroll that starts on a key cancels it, where a SwiftUI button in the cell could still fire (and click) as a real
+    /// finger's scroll ended.
+    var onSelect: (Cutling) -> Void = { _ in }
     @ViewBuilder var key: (Cutling) -> Key
 
     func makeCoordinator() -> Coordinator { Coordinator() }
@@ -85,7 +89,7 @@ struct CutlingKeyGrid<Key: View>: UIViewRepresentable {
     }
 
     @MainActor
-    final class Coordinator {
+    final class Coordinator: NSObject, UICollectionViewDelegate {
         var grid: CutlingKeyGrid?
         var dataSource: UICollectionViewDiffableDataSource<Int, Item>?
         var lastScrollTarget: UUID?
@@ -163,10 +167,17 @@ struct CutlingKeyGrid<Key: View>: UIViewRepresentable {
         }
 
         func attach(to collection: UICollectionView) {
+            collection.delegate = self
             let keyCell = UICollectionView.CellRegistration<UICollectionViewCell, UUID> { [weak self] cell, _, id in
-                guard let self, let grid = self.grid, let cutling = self.cutlingsByID[id] else { return }
-                // Keyed by the cutling, so a reused cell starts its key's own state (the Inserted mark) afresh.
-                cell.contentConfiguration = UIHostingConfiguration { grid.key(cutling).id(cutling.id) }.margins(.all, 0)
+                // Keyed by the cutling, so a reused cell starts its key's own state (the Inserted mark) afresh. The cell's
+                // highlight (touch-down, dropped by UIKit when a scroll starts) lights the key.
+                cell.configurationUpdateHandler = { [weak self] cell, state in
+                    guard let grid = self?.grid, let cutling = self?.cutlingsByID[id] else { return }
+                    cell.contentConfiguration = UIHostingConfiguration {
+                        grid.key(cutling).id(cutling.id).environment(\.keyPressed, state.isHighlighted)
+                    }.margins(.all, 0)
+                }
+                cell.setNeedsUpdateConfiguration()
             }
             let titleCell = UICollectionView.CellRegistration<UICollectionViewCell, Int> { [weak self] cell, _, section in
                 guard let title = self?.grid?.sections[safe: section]?.title else { return }
@@ -194,6 +205,17 @@ struct CutlingKeyGrid<Key: View>: UIViewRepresentable {
                 case .divider(let section): collection.dequeueConfiguredReusableCell(using: dividerCell, for: path, item: section)
                 }
             }
+        }
+
+        func collectionView(_ collectionView: UICollectionView, shouldHighlightItemAt indexPath: IndexPath) -> Bool {
+            if case .key = dataSource?.itemIdentifier(for: indexPath) { return true }
+            return false
+        }
+
+        func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+            collectionView.deselectItem(at: indexPath, animated: false)
+            guard case .key(let id) = dataSource?.itemIdentifier(for: indexPath), let cutling = cutlingsByID[id] else { return }
+            grid?.onSelect(cutling)
         }
 
         /// Applies new sections; keys already on screen are reconfigured so a copied or highlighted key redraws.
@@ -317,4 +339,10 @@ final class KeyGridCollectionView: UICollectionView {
         fade.colors = Self.colors(top: top, bottom: bottom)
         fade.add(animation, forKey: "fade")
     }
+}
+
+
+extension EnvironmentValues {
+    /// The grid's cell is highlighted: a finger is down on this key and no scroll has taken the touch.
+    @Entry var keyPressed = false
 }

@@ -1995,7 +1995,12 @@ struct KeyboardView: View {
                     cardMinWidth: KeyStyle.cardMinWidth(for: horizontalSizeClass),
                     spacing: keySpacing,
                     horizontalPadding: sidePadding,
-                    scrollTarget: existedID ?? newlyAddedID
+                    scrollTarget: existedID ?? newlyAddedID,
+                    onSelect: { cutling in
+                        guard !isBlockedByASCIIField(cutling) else { return }
+                        KeyboardButtonStyle.feedback()
+                        handleTap(cutling, replacesWord: matchIDs.contains(cutling.id))
+                    }
                 ) { cutling in
                     CutlingKeyView(
                         cutling: cutling,
@@ -2460,8 +2465,13 @@ struct CutlingKeyView: View {
         KeyStyle.cardHeight(for: horizontalSizeClass)
     }
 
+    @Environment(\.keyPressed) private var pressed
+    @Environment(\.colorScheme) private var colorScheme
+
     var body: some View {
-        Button(action: { KeyboardButtonStyle.feedback(); onTap() }) {
+        // The tap, its click and its haptic come from the grid's own selection (CutlingKeyGrid.onSelect), which a scroll
+        // cancels; VoiceOver activates the key through its action below.
+        Group {
             Group {
                 switch cutling.kind {
                 case .text:  textContent
@@ -2502,8 +2512,17 @@ struct CutlingKeyView: View {
             }
             .scaleEffect(isExisted ? 1.025 : 1.0)
             .animation(.spring(duration: 0.4, bounce: 0.5), value: isExisted)
+            // On and off at once, as Apple's keys, the colour KeyboardButtonStyle gave the card.
+            .overlay(
+                RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous)
+                    .fill(colorScheme == .dark ? Color.white.opacity(0.18) : Color.black.opacity(0.12))
+                    .opacity(pressed && !isBlocked ? 1 : 0)
+                    .transaction { $0.animation = nil }
+            )
         }
-        .buttonStyle(KeyboardButtonStyle(feedbackOnPress: false))
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityAction { guard !isBlocked else { return }; KeyboardButtonStyle.feedback(); onTap() }
         .contextMenu {
             if let onCopyStyled {
                 Button("Copy", systemImage: "doc.on.doc", action: onCopyStyled)
