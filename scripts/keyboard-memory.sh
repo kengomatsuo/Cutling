@@ -37,6 +37,11 @@ fi
 [ "$udid" = queue ] && udid="${DEVICE_QUEUE_UDID:?not inside a device-queue job}"
 # A new simulator has neither Cutling's keyboard in its list nor Full Access: the walks' own setup (sim-prep.sh) gives both.
 if [ "$udid" = "${DEVICE_QUEUE_UDID:-}" ]; then set +eo pipefail; source "$repo/scripts/sim-prep.sh"; set -eo pipefail; fi
+# Fields open on Cutling, as for a person who used it last: with thousands of cards each accessibility query of the app
+# takes tens of seconds, and switching keyboards by the globe outran the checks and switched past Cutling.
+prefs=com.apple.keyboard.preferences; kbid=com.matsuokengo.Cutling.CutlingKeyboard
+xcrun simctl spawn "$udid" defaults write $prefs KeyboardLastUsed -string "$kbid" || true
+xcrun simctl spawn "$udid" defaults write $prefs KeyboardLastUsedForLanguage -dict-add en_US "$kbid" ASCIICapable "$kbid" || true
 [ $# -gt 0 ] || { echo "give at least one <text>x<images> size" >&2; exit 2; }
 # The Cutling keyboard only shows with the software keyboard up.
 defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
