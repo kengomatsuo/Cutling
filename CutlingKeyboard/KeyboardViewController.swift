@@ -219,8 +219,10 @@ struct SpaceTrackpad: ViewModifier {
     @State private var origin = CGSize.zero
     @State private var sent = (across: 0, lines: 0)
 
-    /// Apple's keyboard (iOS 27.2, filmed): the space key darkens on touch and the keys go blank about half a second later.
-    private static let holdTime: Duration = .milliseconds(500)
+    /// Apple's keyboard, filmed on an iPhone at 60 fps (iOS 27): the space key darkens on touch-down and lets go of its
+    /// grey 23 frames later, as the keys start going blank. At 500 ms Cutling's key stayed pressed-grey while Apple's had
+    /// already blanked.
+    private static let holdTime: Duration = .milliseconds(383)
     private static let cancelThreshold: CGFloat = 40
     /// Apple's keyboard, measured (TrackpadParityUITests, iOS 27.2, iPhone): the cursor moves one character for each
     /// whole 5 pt the finger slides across (3 pt: none, 5 and 8 pt: one, 12 pt: two, 40 pt: eight, 80 pt: sixteen) and
@@ -555,6 +557,9 @@ class KeyboardViewController: UIInputViewController {
         // test saved meanwhile is read here, only when the file changed.
         store.reloadIfChangedOnDisk()
         CutlingWordsLive.shared.rebuildIfChangedOnDisk()
+        // Apple's key heights follow the phone's size (KeyStyle.phoneScreenHeight).
+        let screen = view.window?.windowScene?.screen.bounds ?? UIScreen.main.bounds
+        KeyStyle.phoneScreenHeight = max(screen.width, screen.height)
         // Suggest by Keywords may have been switched off (or on) in the app while the keyboard slept: the row is ranked
         // again, since the text alone did not change.
         refreshWordSuggestions(textDocumentProxy.documentContextBeforeInput ?? "", force: true)
@@ -1344,7 +1349,10 @@ enum KeyStyle {
 
     /// Key edge to panel side: Apple's letter rows end 3.5 from the iPad's sides and 6.5 from the iPhone's.
     static func horizontalPadding(for sizeClass: UserInterfaceSizeClass?) -> CGFloat {
-        sizeClass == .regular ? 3.5 : 6.5
+        if sizeClass == .regular { return 3.5 }
+        // iOS 27's keys stand 6.5 pt in, on the pixel grid (6.67 at 3x); iOS 17's 3.
+        if #available(iOS 26, *) { return 6.5 }
+        return 3
     }
     static let keyColor = Color(UIColor.keyBackground)
 
@@ -1354,6 +1362,11 @@ enum KeyStyle {
     static let blankCapOpacity: Double = 0.55
     static func blankAnimation(_ blank: Bool) -> Animation { blank ? .easeOut(duration: 0.15) : .easeInOut(duration: 0.135) }
     
+    /// The phone's screen height in portrait, set by the keyboard when it shows: Apple's key heights and the room under
+    /// the bottom row follow it (scripts/keyboard-geometry.py, iOS 27.2: 45 pt keys on the 956 pt tall phones, 43 on the
+    /// 844 to 874 pt ones, 42 on the 667 pt iPhone SE; 43 on iOS 17 at 852).
+    @MainActor static var phoneScreenHeight: CGFloat = 956
+
     static func keyHeight(for sizeClass: UserInterfaceSizeClass?, isLandscape: Bool) -> CGFloat {
         // iPad uses regular size class in both orientations
         if sizeClass == .regular {
@@ -1363,8 +1376,28 @@ enum KeyStyle {
         if isLandscape {
             return 32
         }
-        // iPhone in portrait (default)
-        return 45
+        return MainActor.assumeIsolated { phoneScreenHeight } >= 900 ? 45 : MainActor.assumeIsolated { phoneScreenHeight } >= 800 ? 43 : 42
+    }
+
+    /// Apple's bottom row on an iPhone in portrait, on the letter rows' pitch p = (row width + gap) / 10, measured on
+    /// iOS 27.2 at 375, 390, 393, 402 and 440 pt wide to within a third of a point: the small keys take 1.25 p each (the
+    /// iPhone SE's third, beside its globe, 1 p), the space bar runs to 7.5 p and return takes the rest. iOS 17 to 25
+    /// draw the older keyboard, measured at 393 pt: its edges are kept as shares of the row. `width` is the row inside the
+    /// side padding; the widths come back rounded to the screen's pixels.
+    static func phoneBottomRow(width: CGFloat, smallKeys: Int, gap: CGFloat, scale: CGFloat) -> (small: [CGFloat], return: CGFloat) {
+        func px(_ v: CGFloat) -> CGFloat { (v * scale).rounded() / scale }
+        let modern: Bool
+        if #available(iOS 26, *) { modern = true } else { modern = false }
+        if modern {
+            let p = (width + gap) / 10
+            let shares: [CGFloat] = smallKeys >= 3 ? [1.25, 1.25, 1] : Array(repeating: 1.25, count: smallKeys)
+            let small = shares.map { px($0 * p - gap) }
+            return (small, px(width - 7.5 * p))
+        }
+        // iOS 17, iPhone 15 (393 pt): small keys 3 to 95.67 together, space 100.33 to 292, return 298 to 390.
+        let left = width * (92.67 / 387), returnWidth = width * (92 / 387)
+        let each = (left - gap * CGFloat(max(0, smallKeys - 1))) / CGFloat(max(1, smallKeys))
+        return (Array(repeating: px(each), count: smallKeys), px(returnWidth))
     }
     
     static func gridHeight(for sizeClass: UserInterfaceSizeClass?, isLandscape: Bool) -> CGFloat {
@@ -1391,7 +1424,14 @@ enum KeyStyle {
     /// above the panel's bottom) and the globe row on the iPhone.
     static func bottomPadding(for sizeClass: UserInterfaceSizeClass?, isLandscape: Bool) -> CGFloat {
         if sizeClass == .regular { return 4 }
-        return isLandscape ? 2 : 7
+        if isLandscape { return 2 }
+        // Apple's bottom row ends 82 pt above the screen's bottom on the 956 pt tall phones, where iOS keeps 75 under a custom
+        // keyboard: 7. On the 844 to 874 pt ones it ends 71 above, lower than iOS lets a custom keyboard reach (76): none, the
+        // nearest. iOS 17 at 852 ends it 78 above: 3. The iPhone SE draws no row under a custom keyboard: Apple's 4.
+        let height = MainActor.assumeIsolated { phoneScreenHeight }
+        if height < 800 { return 4 }
+        if #available(iOS 26, *) { return height >= 900 ? 7 : 0 }
+        return 3
     }
     
     /// The whole keyboard's height, as KeyboardView stacks it: top pad, the top row's place (the grid's own while the
@@ -1683,6 +1723,7 @@ struct KeyboardView: View {
     let onCopyImage: (Data) -> Void
     let onBackspace: () -> Bool
     let onDeleteWord: (Int) -> Bool
+    @Environment(\.displayScale) private var displayScale
     /// The globe key's touches, handed to `handleInputModeList(from:with:)`.
     let onSwitchKeyboard: (UIView, UIEvent) -> Void
 
@@ -2043,37 +2084,49 @@ struct KeyboardView: View {
 
         return GeometryReader { geo in
             let widths = bottomRowWidths(for: geo.size.width)
-            bottomRowKeys(info: info, smallKey: widths.small, returnWidth: widths.return)
+            bottomRowKeys(info: info, small: widths.small, returnWidth: widths.return)
                 .frame(width: geo.size.width, height: geo.size.height)
         }
     }
 
     /// The small keys' and the return key's widths. They are today's unless the space bar would fall under 76 pt
     /// (a 320 pt wide iPhone with Cutling's own globe), where the small keys go to 44 and return to 76.
-    private func bottomRowWidths(for width: CGFloat) -> (small: CGFloat, return: CGFloat) {
-        let smallKeys: CGFloat = state.needsInputModeSwitchKey ? 3 : 2
-        let space = width - smallKeys * smallKeyWidth - returnKeyWidth - keySpacing * smallKeys
-        return space < 76 ? (44, 76) : (smallKeyWidth, returnKeyWidth)
+    private func bottomRowWidths(for width: CGFloat) -> (small: [CGFloat], return: CGFloat) {
+        let smallKeys = state.needsInputModeSwitchKey ? 3 : 2
+        if horizontalSizeClass != .regular, !isLandscape {
+            return KeyStyle.phoneBottomRow(width: width, smallKeys: smallKeys, gap: keySpacing, scale: displayScale)
+        }
+        let space = width - CGFloat(smallKeys) * smallKeyWidth - returnKeyWidth - keySpacing * CGFloat(smallKeys)
+        return space < 76 ? (Array(repeating: 44, count: smallKeys), 76) : (Array(repeating: smallKeyWidth, count: smallKeys), returnKeyWidth)
     }
 
-    private func bottomRowKeys(info: ReturnKeyInfo, smallKey: CGFloat, returnWidth: CGFloat) -> some View {
-        HStack(spacing: keySpacing) {
-            // Next Keyboard (Globe) - only shown when needed
-            if state.needsInputModeSwitchKey {
-                GlobeKey(width: smallKey, height: keyHeight, blank: state.trackpad, onTouch: onSwitchKeyboard)
+    /// The small keys in Apple's slots: delete in the first (Apple's 123), the globe where Apple's globe stands, then add.
+    private func bottomRowKeys(info: ReturnKeyInfo, small: [CGFloat], returnWidth: CGFloat) -> some View {
+        let globe = state.needsInputModeSwitchKey
+        let deleteWidth = small.first ?? 44
+        let globeWidth = globe && small.count > 1 ? small[1] : deleteWidth
+        let addWidth = small.last ?? 44
+        // iPad: the globe leads the row, as on Apple's iPad keyboard; iPhone SE: second, where Apple's stands.
+        let globeFirst = horizontalSizeClass == .regular
+        return HStack(spacing: keySpacing) {
+            if globe, globeFirst {
+                GlobeKey(width: globeWidth, height: keyHeight, blank: state.trackpad, onTouch: onSwitchKeyboard)
             }
-            
             // Backspace
             Image(systemName: "delete.left")
                 .font(.system(size: 20, weight: .light))
-                .frame(width: smallKey, height: keyHeight)
+                .frame(width: deleteWidth, height: keyHeight)
                 .keyCap(blank: state.trackpad)
                 .backspaceRepeat(onDelete: onBackspace, onDeleteWord: onDeleteWord)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(Text("Delete", bundle: snapshotBundle))
                 .accessibilityAddTraits(.isButton)
 
-            addKey(width: smallKey)
+            if globe, !globeFirst {
+                GlobeKey(width: globeWidth, height: keyHeight, blank: state.trackpad, onTouch: onSwitchKeyboard)
+            }
+
+            addKey(width: addWidth)
 
             // Space
             Text("")

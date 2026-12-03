@@ -30,6 +30,9 @@ final class TrackpadFadeFilmUITests: XCTestCase {
         backToEnglish(app)
         app.typeText("The quick brown fox jumps over the lazy dog")
         sleep(1)
+        // A simulator's first keyboard shows iOS's slide-to-type introduction over the keys: it is closed first.
+        let intro = app.keyboards.buttons["Continue"].firstMatch
+        if intro.waitForExistence(timeout: 2) { intro.tap(); sleep(1) }
         let apple = app.keys["space"].firstMatch
         XCTAssertTrue(apple.waitForExistence(timeout: 5), "No space key on Apple's keyboard")
         for round in 1...2 { mark("apple hold \(round)"); hold(apple) }
