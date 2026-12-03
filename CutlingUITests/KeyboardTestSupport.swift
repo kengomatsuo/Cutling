@@ -32,10 +32,18 @@ extension XCTestCase {
         else if ProcessInfo.processInfo.environment["CUTLING_KEYBOARD_READY"] == "1" { KeyboardSetup.addedWithFullAccess = true }
         if KeyboardSetup.addedWithFullAccess { return }
         let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
+        settings.terminate()
         settings.launch()
+        // Settings reopens on the page it was left on: back out to the list.
+        let general = settings.cells.staticTexts["General"].firstMatch
+        for _ in 0..<6 where !general.waitForExistence(timeout: 3) {
+            let back = settings.navigationBars.buttons.firstMatch
+            guard back.exists else { break }
+            back.tap()
+        }
         for label in ["General", "Keyboard", "Keyboards"] {
             let cell = settings.cells.staticTexts[label].firstMatch
-            XCTAssertTrue(cell.waitForExistence(timeout: 5), "Settings: '\(label)' not found")
+            XCTAssertTrue(cell.waitForExistence(timeout: 10), "Settings: '\(label)' not found")
             cell.tap()
             sleep(1)
         }
