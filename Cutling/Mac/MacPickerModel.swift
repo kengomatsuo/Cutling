@@ -477,7 +477,21 @@ final class MacPickerModel {
     }
 
     func saveFromHistory(_ cutling: Cutling) {
-        unlockFirst(icon: cutling.icon) { [store] in _ = store.promoteHistoryToSaved(cutling.id) }
+        unlockFirst(icon: cutling.icon) { [store] in
+            switch store.promoteHistoryToSaved(cutling.id) {
+            case .saved: break
+            case .shortened:
+                // A copy longer than a cutling holds was saved cut to fit: the panel has no toast, so an alert says so.
+                let alert = NSAlert()
+                alert.messageText = String(localized: "Added · shortened to fit")
+                alert.runModal()
+            case .refused:
+                let alert = NSAlert()
+                alert.messageText = String(localized: "Limit Reached")
+                alert.informativeText = store.canAdd(cutling).reason ?? ""
+                alert.runModal()
+            }
+        }
     }
 
     func togglePin(_ cutling: Cutling) {

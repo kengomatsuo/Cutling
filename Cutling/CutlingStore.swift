@@ -1495,21 +1495,25 @@ class CutlingStore: ObservableObject {
         }
     }
 
-    /// Move a history item into the user-curated cutlings list (subject to limits).
+    /// What saving a history item as a cutling came to.
+    enum PromoteOutcome: Equatable { case saved, shortened, refused }
+
+    /// Saves a history item as a cutling. History keeps full text; a saved cutling holds `maxTextLength`, so a longer
+    /// item is cut to it and the caller hears `.shortened`, to tell the person (the store has no screen of its own).
     @discardableResult
-    func promoteHistoryToSaved(_ id: UUID) -> Bool {
-        guard let index = historyCutlings.firstIndex(where: { $0.id == id }) else { return false }
+    func promoteHistoryToSaved(_ id: UUID) -> PromoteOutcome {
+        guard let index = historyCutlings.firstIndex(where: { $0.id == id }) else { return .refused }
         var item = historyCutlings[index]
-        // History keeps full text; saved cutlings obey the limit.
+        var shortened = false
         if item.kind == .text, isTextTooLong(item.value) {
             item.value = String(item.value.prefix(Self.maxTextLength))
+            shortened = true
         }
-        let canAddCheck = canAdd(item.kind)
-        guard canAddCheck.allowed else { return false }
+        guard canAdd(item).allowed else { return .refused }
         historyCutlings.remove(at: index)
         saveHistory()
         add(item)
-        return true
+        return shortened ? .shortened : .saved
     }
 
     func deleteHistory(_ id: UUID) {
