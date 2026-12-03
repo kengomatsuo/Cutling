@@ -19,6 +19,7 @@ final class SearchFieldFilmUITests: XCTestCase {
 
     private func film(_ app: XCUIApplication, _ who: String, field: XCUIElement) {
         sleep(2)
+        print("FILM \(who) rest field \(field.frame)")
         mark("\(who) press"); field.tap(); sleep(2)
         // The end-search x: the button level with the field, right of it (found by place, whatever each app names it).
         let f = field.frame
