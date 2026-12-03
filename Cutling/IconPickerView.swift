@@ -200,8 +200,12 @@ struct IconPickerView: View {
                     // Shortcuts' end-search button: a 44 pt circle of the field's fill with an x, which clears the words and
                     // puts the keyboard away.
                     Button {
-                        searchText = ""
-                        searchFocused = false
+                        // In the same motion as the way in: Shortcuts slides its field back down over 0.4 s, where this
+                        // jumped there between two frames (filmed, iOS 27.2).
+                        withAnimation(.smooth(duration: 0.36)) {
+                            searchText = ""
+                            searchFocused = false
+                        }
                     } label: {
                         Image(systemName: "xmark").font(.system(size: 17, weight: .medium)).foregroundStyle(.primary)
                             .frame(width: 44, height: 44)
@@ -329,8 +333,8 @@ private struct SystemSearchField: UIViewRepresentable {
         let text: Binding<String>
         let focused: Binding<Bool>
         init(text: Binding<String>, focused: Binding<Bool>) { self.text = text; self.focused = focused }
-        func textFieldDidBeginEditing(_ field: UITextField) { focused.wrappedValue = true }
-        func textFieldDidEndEditing(_ field: UITextField) { focused.wrappedValue = false }
+        func textFieldDidBeginEditing(_ field: UITextField) { withAnimation(.smooth(duration: 0.36)) { focused.wrappedValue = true } }
+        func textFieldDidEndEditing(_ field: UITextField) { withAnimation(.smooth(duration: 0.36)) { focused.wrappedValue = false } }
         @objc func changed(_ field: UITextField) { text.wrappedValue = field.text ?? "" }
         /// The keyboard's Search key closes the keyboard and keeps the results, as in Shortcuts.
         func textFieldShouldReturn(_ field: UITextField) -> Bool { field.resignFirstResponder(); return true }
