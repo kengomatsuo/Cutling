@@ -756,9 +756,11 @@ final class KeyboardJourneyUITests: XCTestCase {
             tap("Next", then: { $0.keys != nil && $0.keyLabels != nameStep })
             // Date blanks start with the clock's dates.
             let orderStep = read().keyLabels
-            let dates = tap("Next", then: { s in s.keyLabels.filter { $0.contains("2026") }.count >= 3 })
+            // On an iPhone, whose keyboard is Apple's height, two wide keys leave one row: two dates beside Paste (three or more on an iPad).
+            let wantDates = isPad ? 3 : 2
+            let dates = tap("Next", then: { s in s.keyLabels.filter { $0.contains("2026") }.count >= wantDates })
             shot("15-dates")
-            XCTAssertGreaterThanOrEqual(dates?.keyLabels.filter { $0.contains("2026") }.count ?? 0, 3, "Fewer than three date keys")
+            XCTAssertGreaterThanOrEqual(dates?.keyLabels.filter { $0.contains("2026") }.count ?? 0, wantDates, "Fewer date keys than the room holds")
             tap("Cancel", then: { !self.hasKey($0, "Cancel") })
         }
 
