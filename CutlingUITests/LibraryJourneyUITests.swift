@@ -24,7 +24,10 @@ final class LibraryJourneyUITests: JourneyCase {
     /// The cards the grid shows at rest, in reading order.
     private var restNames: [String] = []
 
-    private static let common = ["-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-UnlockAsPastBuyer", "-hasCompletedSetup", "YES"]
+    /// `-debugFreeLimit NO`: the keyboard journey's debug switch lives in the app's own defaults, and a journey that stops
+    /// before switching it off left the next walk a free copy at its limit, where the walkthrough rightly never starts.
+    private static let common = ["-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-UnlockAsPastBuyer", "-hasCompletedSetup", "YES",
+                                 "-debugFreeLimit", "NO"]
     private static let seed = ["-SNAPSHOT_MODE", "-PROMO_MODE", "-PROMO_LANG", "en", "-LIBRARY_JOURNEY", "-SHOW_ALL_TIPS",
                                "-hasSeenInteractiveTutorial", "YES"] + common
 
