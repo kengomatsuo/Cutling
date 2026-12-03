@@ -21,7 +21,10 @@ struct IconPickerView: View {
     @State private var searchFocused = false
     /// Searching, as Shortcuts shows it: while the field is focused or holds words, the colours step aside, the symbols'
     /// card rises under the icon, and a round × beside the field ends the search (filmed on iOS 27.2).
-    private var searching: Bool { searchFocused || !searchText.isEmpty }
+    private var searching: Bool { searchShown }
+    /// Set in its own animated transaction, apart from the keyboard: ended in the same pass as the keyboard hid, the layout
+    /// snapped back between two frames while only the x faded (filmed, iOS 27.2).
+    @State private var searchShown = false
     /// The large icon has scrolled under the top bar: Shortcuts then shows the icon small in the bar's middle.
     @State private var iconInBar = false
     /// The sheet's top bar height: none on the iPhone Duo's outer screen, where the close button moves to the side column.
@@ -100,6 +103,12 @@ struct IconPickerView: View {
                 // and settled by 0.42 s (iPhone 18 Pro Max, iOS 27.2, frame by frame); a 0.42 s spring here reached halfway
                 // 15 ms later and settled 0.1 s later.
                 .animation(.smooth(duration: 0.36), value: searching)
+                .onChange(of: searchFocused) { _, focused in
+                    if focused || !searchText.isEmpty { withAnimation(.smooth(duration: 0.36)) { searchShown = focused || !searchText.isEmpty } }
+                }
+                .onChange(of: searchText) { _, text in
+                    if !text.isEmpty, !searchShown { withAnimation(.smooth(duration: 0.36)) { searchShown = true } }
+                }
             }
             .scrollDismissesKeyboard(.immediately)
             // Shortcuts' top edge is iOS 26's soft scroll edge: content fades under the close button with no band, where
@@ -204,8 +213,10 @@ struct IconPickerView: View {
                         // jumped there between two frames (filmed, iOS 27.2).
                         withAnimation(.smooth(duration: 0.36)) {
                             searchText = ""
-                            searchFocused = false
+                            searchShown = false
                         }
+                        // The keyboard goes on the next turn, once the layout's motion has begun.
+                        DispatchQueue.main.async { searchFocused = false }
                     } label: {
                         Image(systemName: "xmark").font(.system(size: 17, weight: .medium)).foregroundStyle(.primary)
                             .frame(width: 44, height: 44)

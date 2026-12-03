@@ -217,7 +217,10 @@ extension XCTestCase {
     func keyboardGlobe(in app: XCUIApplication) -> XCUIElement {
         let label = NSPredicate(format: "label ==[c] 'Next keyboard' OR label ==[c] 'Papan Ketik Berikutnya' OR label ==[c] '次のキーボード'")
         // Buttons and keys only: an any-type match found a non-key element whose press closed the keyboard.
+        // Cutling's own globe (an iPhone SE or iPad, where the keyboard draws it) reaches the tree as another element type,
+        // as Cutling's other keys do: looked for among all elements, still only in the screen's lower half.
         return onKeyboard(app.buttons.matching(label), in: app) ?? onKeyboard(app.keys.matching(label), in: app)
+            ?? onKeyboard(app.descendants(matching: .any).matching(label), in: app)
             ?? globeByPlace(in: app) ?? app.buttons["no globe key"]
     }
 
