@@ -688,6 +688,13 @@ class KeyboardViewController: UIInputViewController {
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         launchLog.log("viewDidAppear at \(msSinceProcessStart()) ms, height \(self.view.bounds.height)")
+        // iOS's own height constraint on the keyboard (the default it sizes every custom keyboard to: docs/research/keyboard-height.md),
+        // beside Cutling's, with the screen it is on, so a run shows what iOS gives each device.
+        let heights = (view.constraints + (view.superview?.constraints ?? []))
+            .filter { ($0.firstItem as? UIView) === view && $0.firstAttribute == .height }
+            .map { "\($0 === heightConstraint ? "cutling" : "system") \($0.constant)@\(Int($0.priority.rawValue))" }
+        let screen = (view.window?.windowScene?.screen ?? UIScreen.main).bounds.size
+        launchLog.log("height constraints \(heights.joined(separator: ", "), privacy: .public) on \(Int(screen.width))x\(Int(screen.height))")
         let needsSwitchKey = needsInputModeSwitchKey
         keyboardState.needsInputModeSwitchKey = needsSwitchKey
         UserDefaults.standard.set(needsSwitchKey, forKey: "needsInputModeSwitchKey")
