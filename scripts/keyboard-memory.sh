@@ -35,6 +35,8 @@ if [ "$udid" = build ]; then
   exit 0
 fi
 [ "$udid" = queue ] && udid="${DEVICE_QUEUE_UDID:?not inside a device-queue job}"
+# A new simulator has neither Cutling's keyboard in its list nor Full Access: the walks' own setup (sim-prep.sh) gives both.
+if [ "$udid" = "${DEVICE_QUEUE_UDID:-}" ]; then set +eo pipefail; source "$repo/scripts/sim-prep.sh"; set -eo pipefail; fi
 [ $# -gt 0 ] || { echo "give at least one <text>x<images> size" >&2; exit 2; }
 # The Cutling keyboard only shows with the software keyboard up.
 defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false

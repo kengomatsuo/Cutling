@@ -371,7 +371,8 @@ final class EditorsJourneyUITests: JourneyCase {
         }
 
         step("Aa opens the Format panel and closes again") {
-            tapBar("Format")
+            // Tapped again if it lands while the keyboard is still rising (iOS 17's bar stood 48 pt lower at the first tap).
+            tapBar("Format") { $0.has(id: "formatPanel") }
             // The bar leaves with the keyboard as the panel takes its place.
             var page = until("the Format panel and the bar gone from above it", timeout: 10) { $0.has(id: "formatPanel") && (self.wide || !$0.has(id: "fillInKeyboardBar")) }
             shot("06-format-panel")

@@ -1535,8 +1535,9 @@ enum KeyStyle {
     
     static func cardHeight(for sizeClass: UserInterfaceSizeClass?, isLandscape: Bool = false) -> CGFloat {
         // An iPhone in portrait, its keyboard as tall as Apple's: two whole rows and a 23 pt peek of the third in the grid
-        // at rest (75 pt cards on the 956 pt tall phones, 70 on the 844 to 874 pt ones), the preview on two lines.
-        if sizeClass != .regular, !isLandscape, applePhoneKeyboardHeight() != nil {
+        // at rest (75 pt cards on the 956 pt tall phones, 70 on the 844 to 874 pt ones), the preview on two lines; iOS 17
+        // by the same rule, from its own grid.
+        if sizeClass != .regular, !isLandscape {
             let spacing = keySpacing(for: sizeClass)
             let rest = gridHeight(for: sizeClass, isLandscape: false)
                 + 2 * (rowSpacing(for: sizeClass, isLandscape: false) - spacing)
@@ -1544,8 +1545,7 @@ enum KeyStyle {
             return ((rest - spacing - 23) / 2 - spacing).rounded(.down)
         }
         // Three whole rows and part of the next at rest, so the grid shows it goes on: the iPad's 256 pt grid holds
-        // 7 + 3 x 70 + 3 x 7 and 18 pt of a fourth row, the iPhone's 215 pt 6 + 3 x 56 + 3 x 6 and 23 pt of one; the
-        // bottom fade lays over that peek. Rows that fit exactly (76 and 64) gave no sign that more cards were below.
+        // 7 + 3 x 70 + 3 x 7 and 18 pt of a fourth row; the bottom fade lays over that peek. An iPhone in landscape keeps 56.
         if sizeClass == .regular {
             return 70
         }
