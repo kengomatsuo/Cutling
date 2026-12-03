@@ -588,7 +588,12 @@ class KeyboardViewController: UIInputViewController {
         // Back from typing a blank on the person's own keyboard: the session is picked up here, its typed value read from
         // the field in viewDidAppear. Only a session that left for that keyboard (it has an anchor) is picked up: a saved one
         // that never did showed its old panel in another field after the keyboard restarted (KeyboardJourneyUITests, iPad).
-        if keyboardState.fill == nil, let session = FillSession.load(), session.anchor != nil {
+        // A session iOS cut short by restarting the keyboard (on iOS 17, around Look in Copied Text's read of the pasteboard)
+        // is picked up by the same rule as a hide: back in its field, or an empty field within moments.
+        if keyboardState.fill == nil, let session = FillSession.load(),
+           session.anchor != nil
+            || session.survivesHide(into: textDocumentProxy.documentIdentifier, before: textDocumentProxy.documentContextBeforeInput,
+                                    hiddenFor: session.savedAt.map { Date().timeIntervalSince($0) } ?? .infinity) {
             keyboardState.fill = session
         }
         // The same keyboard process shown in another field or app: a session left open there goes, with its saved copy.
@@ -1408,7 +1413,11 @@ enum KeyStyle {
             let p = (width + gap) / 10
             let shares: [CGFloat] = smallKeys >= 3 ? [1.25, 1.25, 1] : Array(repeating: 1.25, count: smallKeys)
             let small = shares.map { px($0 * p - gap) }
-            return (small, px(width - 7.5 * p))
+            // The space bar ends at margin + 7.5p - gap, rounded down to the pixel on the screen (measured: 325.33 on the
+            // 440 pt phones, 296.67 on the 402 pt, 287.67 on the 390 pt), and return takes the rest.
+            let margin = px(6.5)
+            let spaceEnd = ((margin + 7.5 * p - gap) * scale).rounded(.down) / scale
+            return (small, width - (spaceEnd - margin + gap))
         }
         // iOS 17, iPhone 15 (393 pt): small keys 3 to 95.67 together, space 100.33 to 292, return 298 to 390. Cutling's keys
         // stand a gap apart, so its small keys end a gap before Apple's space bar starts (94.33), where it starts too.
@@ -1445,14 +1454,16 @@ enum KeyStyle {
     }
 
     /// Apple's English keyboard with its predictive row, from its top edge to the screen's bottom, on iOS 27.2
-    /// (scripts/keyboard-geometry.py): 327.67 pt on the 956 pt tall phones; 309 on the 844, 852 and 874 pt ones (281.67
+    /// (scripts/keyboard-geometry.py): 327.67 pt on the 956 pt tall phones; 308.67 on the 844 and 874 pt ones (281.67
     /// without the row, which is 27.33); 241.5 on the 667 pt iPhone SE, whose keyboard is that height with the row on or
     /// off. nil before iOS 26, whose grid gridHeight sets from its own measurement.
     static func applePhoneKeyboardHeight() -> CGFloat? {
         guard #available(iOS 26, *) else { return nil }
         let height = MainActor.assumeIsolated { phoneScreenHeight }
         if height >= 900 { return 327.67 }
-        if height >= 800 { return 309 }
+        // Apple's keyboard stands 308.67 pt on the 844 and 874 pt phones (top edge 535.33 and 565.33, iOS 27.2); iOS's row
+        // under a custom keyboard is 0.67 pt taller on the 844 pt one (the iPhone 16e's Cutling stood 1 pt high at 309).
+        if height >= 800 { return height < 850 ? 308 : 308.67 }
         return 241.5
     }
 

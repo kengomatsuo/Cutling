@@ -44,6 +44,9 @@ struct FillSession: Codable, Equatable {
     /// The last 40 characters before the cursor when the session started: iOS 17 gives the same field a new
     /// `documentIdentifier` when the keyboard comes back (after a paste prompt, for one), so the text tells the field too.
     var contextTail: String? = nil
+    /// When the session was last saved: a keyboard process that iOS restarted (on iOS 17, around a read of the pasteboard)
+    /// times the gap from here, as a running one times it from when it hid.
+    var savedAt: Date? = nil
 
     /// Whether a keyboard shown again carries on with this session: it left for the person's own keyboard, or it is back
     /// in the same field (the same identifier, or the same text before the cursor), and is under `lifetime` old. Any
@@ -110,7 +113,9 @@ struct FillSession: Codable, Equatable {
     }
 
     static func save(_ session: FillSession?) {
-        if let session, let data = try? JSONEncoder().encode(session) {
+        if var session {
+            session.savedAt = Date()
+            guard let data = try? JSONEncoder().encode(session) else { return }
             defaults?.set(data, forKey: storeKey)
         } else {
             defaults?.removeObject(forKey: storeKey)

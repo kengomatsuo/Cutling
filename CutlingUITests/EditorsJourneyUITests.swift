@@ -165,7 +165,10 @@ final class EditorsJourneyUITests: JourneyCase {
             let bar = wide ? any("textPageTools") : any("fillInKeyboardBar")
             guard bar.exists else { return nil }
             if attempt == 3 { toward.toggle() }
-            toward ? bar.swipeLeft() : bar.swipeRight()
+            // Dragged along its top quarter: with no keyboard under it (iOS 17 hides it after hardware keys) the bar sits on the
+            // home indicator, and a swipe through its middle went to the system's bottom-edge gesture instead of the bar.
+            let from = bar.coordinate(withNormalizedOffset: CGVector(dx: toward ? 0.8 : 0.2, dy: 0.25))
+            from.press(forDuration: 0.05, thenDragTo: bar.coordinate(withNormalizedOffset: CGVector(dx: toward ? 0.2 : 0.8, dy: 0.25)), withVelocity: .fast, thenHoldForDuration: 0.1)
         }
         return nil
     }
