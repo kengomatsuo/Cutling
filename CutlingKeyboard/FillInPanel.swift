@@ -137,7 +137,9 @@ struct FillInKeys: View {
     /// A row may run 5 pt into the gap above the bottom row, which is 11 tall.
     private var values: [FillInValueChoice] {
         let wide = CGFloat(wideRows) * (wideKeyHeight + keySpacing)
-        let rows = height.isFinite ? max(0, Int((height - wide + keySpacing + 5) / (keyHeight + keySpacing))) : 2
+        // At least the one row Paste stands in, which is drawn whatever the count: with the keyboard at Apple's height the
+        // count came to none, and the remembered names vanished from beside Paste.
+        let rows = height.isFinite ? max(1, Int((height - wide + keySpacing + 5) / (keyHeight + keySpacing))) : 2
         let paste = canPaste && (session.field?.options.count ?? 0) <= 1
         let room = max(0, min(6, rows * columns) - (paste ? 1 : 0))
         return FillInValues.choices(for: session, room: room, looked: looked, shared: shared)
