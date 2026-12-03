@@ -460,6 +460,16 @@ private func msSinceProcessStart() -> Int {
     return Int((now.tv_sec - start.tv_sec) * 1000 + Int(now.tv_usec - start.tv_usec) / 1000)
 }
 private let launchLog = Logger(subsystem: "com.matsuokengo.Cutling", category: "launch")
+/// How long the keyboard's own work takes for a card tap, a trackpad step and a suggestion refresh, at debug level (kept
+/// only while something streams it, as scripts/keyboard-speed.sh does), so its speed with a full store can be read.
+private let speedLog = Logger(subsystem: "com.matsuokengo.Cutling", category: "speed")
+@MainActor private func timed<T>(_ what: StaticString, _ work: () -> T) -> T {
+    let start = DispatchTime.now().uptimeNanoseconds
+    let result = work()
+    let micros = (DispatchTime.now().uptimeNanoseconds - start) / 1000
+    speedLog.debug("\(what, privacy: .public) \(micros, privacy: .public) us")
+    return result
+}
 
 /// Logs each step of the keyboard's start once, so a cold switch can be timed step by step from the launch log.
 @MainActor
@@ -493,8 +503,10 @@ private enum LaunchMarks {
         controller?.refreshWordBeforeCursor()
     }
     func refreshWordBeforeCursor() { controller?.refreshWordBeforeCursor() }
-    func moveCursor(characters: Int, lines: Int) { controller?.moveCursor(characters: characters, lines: lines) }
-    func use(_ cutling: Cutling, replacingCount: Int, smartSpacing: Bool) { controller?.use(cutling, replacingCount: replacingCount, smartSpacing: smartSpacing) }
+    func moveCursor(characters: Int, lines: Int) { timed("step") { controller?.moveCursor(characters: characters, lines: lines) } }
+    func use(_ cutling: Cutling, replacingCount: Int, smartSpacing: Bool) {
+        timed("tap") { controller?.use(cutling, replacingCount: replacingCount, smartSpacing: smartSpacing) }
+    }
     func fillPick(_ value: String) { controller?.fillPick(value) }
     func fillPaste() { controller?.fillPaste() }
     func fillLook() { controller?.fillLook() }
@@ -905,7 +917,7 @@ class KeyboardViewController: UIInputViewController {
         let context = CutlingWords.lastWords(of: finished ? before : String(before.dropLast(Self.trailingWord(in: before).count)))
         guard force || context != rankedContext else { return }
         rankedContext = context
-        let ranked = CutlingWordsLive.shared.rank(context, limit: Self.wordSuggestionLimit)
+        let ranked = timed("suggest") { CutlingWordsLive.shared.rank(context, limit: Self.wordSuggestionLimit) }
         if keyboardState.wordSuggested != ranked { keyboardState.wordSuggested = ranked }
     }
 

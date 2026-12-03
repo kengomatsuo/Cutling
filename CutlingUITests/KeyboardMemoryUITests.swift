@@ -114,6 +114,25 @@ final class KeyboardMemoryUITests: XCTestCase {
         }
         sleep(2)
 
+        // MEMTEST_SPEED: the moves whose time the keyboard logs (category speed, scripts/keyboard-speed.sh reads them): card
+        // taps, space-bar trackpad drags and words typed for the Suggestions row, with the whole store loaded.
+        if environment["MEMTEST_SPEED"] == "1" {
+            mark("speed_taps")
+            for _ in 0..<10 { screenPoint(first.midX, first.midY, in: app).tap(); usleep(600_000) }
+            mark("speed_trackpad")
+            let space = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Space'")).firstMatch
+            if space.waitForExistence(timeout: 5) {
+                for _ in 0..<3 {
+                    let start = space.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                    start.press(forDuration: 0.8, thenDragTo: start.withOffset(CGVector(dx: -120, dy: 0)), withVelocity: .slow, thenHoldForDuration: 0.3)
+                    sleep(1)
+                }
+            }
+            mark("speed_suggest")
+            testField.typeText("thanks for the order and the warehouse address ")
+            sleep(2)
+        }
+
         // Back at the top, the first key copies a full-size image.
         if imageCount != "0" || stress {
             mark("copy_image")

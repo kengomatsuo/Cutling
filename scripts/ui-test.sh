@@ -30,6 +30,9 @@ defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
 # hardware key events, which set HardwareKeyboardLastSeen, and with minimisation on every later field shows no keyboard.
 xcrun simctl spawn "${DEVICE_QUEUE_UDID:?}" defaults write com.apple.keyboard.preferences AutomaticMinimizationEnabled -bool NO
 xcrun simctl spawn "${DEVICE_QUEUE_UDID:?}" defaults write com.apple.keyboard.preferences HardwareKeyboardLastSeen -bool NO
+# Written in com.apple.Preferences too, the domain iOS 17 keeps its keyboard settings in: its editor walk lost the software keyboard after its arrow keys.
+xcrun simctl spawn "${DEVICE_QUEUE_UDID:?}" defaults write com.apple.Preferences AutomaticMinimizationEnabled -bool NO
+xcrun simctl spawn "${DEVICE_QUEUE_UDID:?}" defaults write com.apple.Preferences HardwareKeyboardLastSeen -bool NO
 # The tests read English labels (Settings > General, the edit menu); a shared simulator can be left in another
 # language by a film job, so English is put back and SpringBoard restarted to read it.
 # UI_TEST_LANG=ja:ja_JP:ja_JP-Kana@sw=Kana;hw=Automatic (language, region, system keyboard) keeps a film job's own language.

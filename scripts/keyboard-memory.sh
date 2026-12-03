@@ -72,7 +72,7 @@ for size in "$@"; do
   # No comment may sit inside this continued command: bash ends the command at it and runs xcodebuild without the variables.
   TEST_RUNNER_MEMTEST_TEXT="$text" TEST_RUNNER_MEMTEST_IMAGES="$images" \
   TEST_RUNNER_MEMTEST_LOG="$run/phases.txt" TEST_RUNNER_MEMTEST_SHOTS="$run/shots" \
-  TEST_RUNNER_MEMTEST_FLINGS="${MEMTEST_FLINGS:-40}" \
+  TEST_RUNNER_MEMTEST_FLINGS="${MEMTEST_FLINGS:-40}" TEST_RUNNER_MEMTEST_SPEED="${MEMTEST_SPEED:-}" \
     xcodebuild test-without-building -xctestrun "$xctestrun" -destination "id=$udid" -parallel-testing-enabled NO \
       -only-testing:CutlingUITests/KeyboardMemoryUITests/testKeyboardMemory \
       -resultBundlePath "$run/result.xcresult" >"$run/test.log" 2>&1 &
