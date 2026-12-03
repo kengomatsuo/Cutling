@@ -64,6 +64,9 @@ final class SearchFieldFilmUITests: XCTestCase {
         let card = app.descendants(matching: .any).matching(identifier: "cutlingCard").firstMatch
         XCTAssertTrue(card.waitForExistence(timeout: 60), "No cards")
         sleep(2)
+        // The launch's More options tip takes the first touch as its dismissal: closed first.
+        let tipClose = app.buttons.matching(NSPredicate(format: "label == 'Close'")).firstMatch
+        if tipClose.waitForExistence(timeout: 3) { tipClose.tap(); sleep(1) }
         card.press(forDuration: 1.2)
         // Choose Icon from the card's menu, or from the editor's Choose Icon row when the menu shows it under Edit only.
         let choose = app.buttons["Choose Icon"].firstMatch

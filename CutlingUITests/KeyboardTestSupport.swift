@@ -43,6 +43,8 @@ extension XCTestCase {
         }
         for label in ["General", "Keyboard", "Keyboards"] {
             let cell = settings.cells.staticTexts[label].firstMatch
+            // A small screen (the iPhone SE) keeps the row below the fold.
+            for _ in 0..<3 where !cell.waitForExistence(timeout: 3) { settings.swipeUp() }
             XCTAssertTrue(cell.waitForExistence(timeout: 10), "Settings: '\(label)' not found")
             cell.tap()
             sleep(1)
