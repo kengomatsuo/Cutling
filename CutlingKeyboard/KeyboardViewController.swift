@@ -1394,8 +1394,9 @@ enum KeyStyle {
             let small = shares.map { px($0 * p - gap) }
             return (small, px(width - 7.5 * p))
         }
-        // iOS 17, iPhone 15 (393 pt): small keys 3 to 95.67 together, space 100.33 to 292, return 298 to 390.
-        let left = width * (92.67 / 387), returnWidth = width * (92 / 387)
+        // iOS 17, iPhone 15 (393 pt): small keys 3 to 95.67 together, space 100.33 to 292, return 298 to 390. Cutling's keys
+        // stand a gap apart, so its small keys end a gap before Apple's space bar starts (94.33), where it starts too.
+        let left = width * (91.33 / 387), returnWidth = width * (92 / 387)
         let each = (left - gap * CGFloat(max(0, smallKeys - 1))) / CGFloat(max(1, smallKeys))
         return (Array(repeating: px(each), count: smallKeys), px(returnWidth))
     }
