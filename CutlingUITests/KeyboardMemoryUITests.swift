@@ -74,7 +74,22 @@ final class KeyboardMemoryUITests: XCTestCase {
 
         // Images are seeded first, so the first key is Photo 1, or Snippet 1 without images; an empty store has none.
         let firstName: String? = stress ? "Ten thousand characters" : imageCount != "0" ? "Photo 1" : textCount != "0" ? "Snippet 1" : nil
-        let testField = openKeyboardTestField(in: app, seeded: firstName != nil)
+        // MEMTEST_SPEED: the field is Safari's address field, not Cutling's own: with 5,000 cards in Cutling's grid each test query
+        // of the app took about 50 s, and the keyboard, drawn in the host's window, was never shown while the host answered them.
+        let speedRun = environment["MEMTEST_SPEED"] == "1"
+        let host = speedRun ? XCUIApplication(bundleIdentifier: "com.apple.mobilesafari") : app
+        let testField: XCUIElement
+        if speedRun {
+            app.terminate()
+            host.launch()
+            let address = host.descendants(matching: .any).matching(NSPredicate(format: "identifier == 'TabBarItemTitle' OR label IN {'Address', 'Search or enter website name'}")).firstMatch
+            XCTAssertTrue(address.waitForExistence(timeout: 20), "No address field in Safari")
+            address.tap()
+            sleep(2)
+            testField = host.textFields.firstMatch
+        } else {
+            testField = openKeyboardTestField(in: app, seeded: firstName != nil)
+        }
         // MEMTEST_TYPE: words typed before Cutling comes up, so the keyboard ranks the whole word index on its first read and on each change.
         if environment["MEMTEST_TYPE"] != nil { testField.typeText("snippet text about the order and the warehouse "); mark("typed") }
         mark("switch_start")
@@ -82,10 +97,10 @@ final class KeyboardMemoryUITests: XCTestCase {
         // found though the keyboard was up (its footprint stood at 45 MB, the grid built), and the helper then kept switching
         // away from Cutling and back, which also grew the footprint. The keyboard is up when its root shows and no system key does.
         let upName = stress ? nil : firstName
-        switchToCutlingKeyboard(in: app, showing: upName)
-        XCTAssertTrue(cutlingKeyboardIsUp(in: app, showing: upName), "Cutling keyboard did not come up (keys: \(app.keys.count))")
+        switchToCutlingKeyboard(in: host, showing: upName)
+        XCTAssertTrue(cutlingKeyboardIsUp(in: host, showing: upName), "Cutling keyboard did not come up (keys: \(host.keys.count))")
         // What the keyboard shows, for a run that cannot find the first key.
-        print("CUTLING-KEYS: " + (cutlingKeys(in: app) ?? []).prefix(14).map { "\($0.label)@\(Int($0.frame.minX)),\(Int($0.frame.minY))" }.joined(separator: " | "))
+        print("CUTLING-KEYS: " + (cutlingKeys(in: host) ?? []).prefix(14).map { "\($0.label)@\(Int($0.frame.minX)),\(Int($0.frame.minY))" }.joined(separator: " | "))
         mark("keyboard_up")
         sleep(3)
         guard let firstName else {
@@ -97,20 +112,20 @@ final class KeyboardMemoryUITests: XCTestCase {
         // Fling through the whole grid and back, so every card and thumbnail is built once. The first key's row
         // tops a grid at least 180 points tall on every screen shape.
         // The named key, else the first Cutling key in the lower half (a key's label is its name, a comma and its text).
-        let half = app.frame.height / 2
-        let first = cutlingKeyFrame(firstName, in: app)
-            ?? cutlingKeys(in: app)?.first { $0.frame.midY > half && $0.label.contains(",") }?.frame ?? .zero
+        let half = host.frame.height / 2
+        let first = cutlingKeyFrame(firstName, in: host)
+            ?? cutlingKeys(in: host)?.first { $0.frame.midY > half && $0.label.contains(",") }?.frame ?? .zero
         // Each drag starts inside the grid and may end past it.
-        let low = screenPoint(first.midX, first.minY + 140, in: app)
-        let high = screenPoint(first.midX, first.minY + 10, in: app)
+        let low = screenPoint(first.midX, first.minY + 140, in: host)
+        let high = screenPoint(first.midX, first.minY + 10, in: host)
         mark("scroll_down")
         for _ in 0..<flings {
-            low.press(forDuration: 0.05, thenDragTo: screenPoint(first.midX, first.minY - 40, in: app), withVelocity: .fast, thenHoldForDuration: 0)
+            low.press(forDuration: 0.05, thenDragTo: screenPoint(first.midX, first.minY - 40, in: host), withVelocity: .fast, thenHoldForDuration: 0)
         }
         sleep(2)
         mark("scroll_up")
         for _ in 0..<flings {
-            high.press(forDuration: 0.05, thenDragTo: screenPoint(first.midX, first.minY + 190, in: app), withVelocity: .fast, thenHoldForDuration: 0)
+            high.press(forDuration: 0.05, thenDragTo: screenPoint(first.midX, first.minY + 190, in: host), withVelocity: .fast, thenHoldForDuration: 0)
         }
         sleep(2)
 
@@ -118,9 +133,9 @@ final class KeyboardMemoryUITests: XCTestCase {
         // taps, space-bar trackpad drags and words typed for the Suggestions row, with the whole store loaded.
         if environment["MEMTEST_SPEED"] == "1" {
             mark("speed_taps")
-            for _ in 0..<10 { screenPoint(first.midX, first.midY, in: app).tap(); usleep(600_000) }
+            for _ in 0..<10 { screenPoint(first.midX, first.midY, in: host).tap(); usleep(600_000) }
             mark("speed_trackpad")
-            let space = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Space'")).firstMatch
+            let space = host.descendants(matching: .any).matching(NSPredicate(format: "label == 'Space'")).firstMatch
             if space.waitForExistence(timeout: 5) {
                 for _ in 0..<3 {
                     let start = space.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
@@ -136,7 +151,7 @@ final class KeyboardMemoryUITests: XCTestCase {
         // Back at the top, the first key copies a full-size image.
         if imageCount != "0" || stress {
             mark("copy_image")
-            screenPoint(first.midX, first.midY, in: app).tap()
+            screenPoint(first.midX, first.midY, in: host).tap()
             sleep(3)
         }
         mark("end")
