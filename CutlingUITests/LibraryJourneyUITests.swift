@@ -166,6 +166,9 @@ final class LibraryJourneyUITests: JourneyCase {
             app = XCUIApplication()
             app.launchArguments += Self.seed
             app.launch()
+            // iOS 17 hides the grid from the accessibility tree while a tip's popover shows: the launch tip is closed first.
+            let tipClose = app.buttons.matching(NSPredicate(format: "label == 'Close'")).firstMatch
+            if tipClose.waitForExistence(timeout: 8), app.otherElements["TipView"].exists || app.descendants(matching: .any)["TipView"].exists { tipClose.tap() }
             let page = until("the seeded cards", timeout: 90) { $0.cards.count >= 6 && $0.searchField != nil }
             restNames = page.names
             XCTAssertFalse(page.hasText("Pinned"), "A Pinned header shows with nothing pinned")

@@ -41,13 +41,22 @@ struct FillSession: Codable, Equatable {
     /// The field it was started in (`documentIdentifier`), so a keyboard hidden and shown again keeps the session only in
     /// that field, or after leaving for the person's own keyboard; nil in a session saved by an earlier keyboard.
     var document: UUID? = nil
+    /// The last 40 characters before the cursor when the session started: iOS 17 gives the same field a new
+    /// `documentIdentifier` when the keyboard comes back (after a paste prompt, for one), so the text tells the field too.
+    var contextTail: String? = nil
 
-    /// Whether a keyboard shown again, in the field `document`, carries on with this session: it left for the person's
-    /// own keyboard or is back in the same field, and is under `lifetime` old. Any other field starts clean, since Return
-    /// there would type this cutling where the person never asked for it.
-    func survivesHide(into document: UUID?, now: Date = Date()) -> Bool {
+    /// Whether a keyboard shown again carries on with this session: it left for the person's own keyboard, or it is back
+    /// in the same field (the same identifier, or the same text before the cursor), and is under `lifetime` old. Any
+    /// other field starts clean, since Return there would type this cutling where the person never asked for it.
+    func survivesHide(into document: UUID?, before: String?, hiddenFor: TimeInterval, now: Date = Date()) -> Bool {
         guard now.timeIntervalSince(startedAt) < Self.lifetime else { return false }
-        return anchor != nil || (self.document != nil && self.document == document)
+        if anchor != nil { return true }
+        if let mine = self.document, mine == document { return true }
+        let tail = contextTail ?? ""
+        // Started in an empty field and back to an empty one moments later: the keyboard went away and came back (a paste
+        // prompt on iOS 17 does this), not a move to another field, which takes longer.
+        if tail.isEmpty { return (before ?? "").isEmpty && hiddenFor < 30 }
+        return before?.hasSuffix(tail) == true
     }
 
     var field: Placeholders.Field? { fields.indices.contains(index) ? fields[index] : nil }

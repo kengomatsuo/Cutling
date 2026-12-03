@@ -579,7 +579,9 @@ class KeyboardViewController: UIInputViewController {
             keyboardState.fill = session
         }
         // The same keyboard process shown in another field or app: a session left open there goes, with its saved copy.
-        if let session = keyboardState.fill, !session.survivesHide(into: textDocumentProxy.documentIdentifier) {
+        if let session = keyboardState.fill,
+           !session.survivesHide(into: textDocumentProxy.documentIdentifier, before: textDocumentProxy.documentContextBeforeInput,
+                                 hiddenFor: hiddenAt.map { Date().timeIntervalSince($0) } ?? 0) {
             keyboardState.fill = nil
             FillSession.save(nil)
         }
@@ -647,6 +649,7 @@ class KeyboardViewController: UIInputViewController {
         keyboardState.needsFullAccess = false
         // A space bar held as the keyboard went away never sees its touch end; the next show starts with its keys drawn.
         keyboardState.trackpad = false
+        hiddenAt = Date()
     }
 
     /// Debug: whether the host app handed the keyboard a conversation context (iOS 18.4, for Smart Reply), as booleans and counts only.
@@ -942,6 +945,7 @@ class KeyboardViewController: UIInputViewController {
         var session = FillSession(cutlingID: cutling.id, chunks: [], fields: [], smartSpacing: smartSpacing,
                                   source: cutling.plainValue, clipboard: clipboard ?? "", auto: [])
         session.document = textDocumentProxy.documentIdentifier
+        session.contextTail = (textDocumentProxy.documentContextBeforeInput ?? "").suffix(40).description
         session.refresh()
         guard !session.fields.isEmpty else {
             let rendered = Self.render(session.chunks, values: template.effectiveValues(session.values))
@@ -1151,6 +1155,9 @@ class KeyboardViewController: UIInputViewController {
         proxy.adjustTextPosition(byCharacterOffset: offset)
         refreshWordBeforeCursor()
     }
+    /// When the keyboard last went away, so a fill-in can tell a quick hide and show in one field from a move elsewhere.
+    private var hiddenAt: Date?
+
     /// The x up and down keep across the rows a trackpad slide passes, and the caret position it belongs to.
     private var trackpadGoal: (x: CGFloat, at: Int)?
 
