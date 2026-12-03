@@ -80,6 +80,8 @@ final class KeyboardState: ObservableObject {
     /// An image cutling was tapped with Full Access off: the top row shows "Enable Full Access for Clipboard" until the
     /// keyboard hides, a cutling is typed or Full Access is turned on. Held in memory only.
     @Published var needsFullAccess = false
+    /// Moves when the keyboard's measured heights change (KeyStyle.layoutHeight), so the view lays out again.
+    @Published var layoutTick = 0
 }
 
 // MARK: - Keyboard Sound
@@ -563,6 +565,7 @@ class KeyboardViewController: UIInputViewController {
         // Apple's key heights follow the phone's size (KeyStyle.phoneScreenHeight).
         let screen = view.window?.windowScene?.screen.bounds ?? UIScreen.main.bounds
         KeyStyle.phoneScreenHeight = max(screen.width, screen.height)
+        loadMeasuredHeights(for: screen.size)
         // Suggest by Keywords may have been switched off (or on) in the app while the keyboard slept: the row is ranked
         // again, since the text alone did not change.
         refreshWordSuggestions(textDocumentProxy.documentContextBeforeInput ?? "", force: true)
@@ -660,6 +663,8 @@ class KeyboardViewController: UIInputViewController {
 
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
+        CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(),
+            CFNotificationName(SystemKeyboardHeight.cutlingHiddenNotice as CFString), nil, nil, true)
         frameLink?.invalidate()
         frameLink = nil
         // The clip stays in Pending/ (the bar's link may have just opened the app); only the bar goes.
@@ -695,6 +700,9 @@ class KeyboardViewController: UIInputViewController {
             .map { "\($0 === heightConstraint ? "cutling" : "system") \($0.constant)@\(Int($0.priority.rawValue))" }
         let screen = (view.window?.windowScene?.screen ?? UIScreen.main).bounds.size
         launchLog.log("height constraints \(heights.joined(separator: ", "), privacy: .public) on \(Int(screen.width))x\(Int(screen.height))")
+        measureHeights(on: view.window?.windowScene?.screen ?? UIScreen.main)
+        CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(),
+            CFNotificationName(SystemKeyboardHeight.cutlingShownNotice as CFString), nil, nil, true)
         let needsSwitchKey = needsInputModeSwitchKey
         keyboardState.needsInputModeSwitchKey = needsSwitchKey
         UserDefaults.standard.set(needsSwitchKey, forKey: "needsInputModeSwitchKey")
@@ -755,6 +763,44 @@ class KeyboardViewController: UIInputViewController {
         let height = currentHeight
         if let constraint = heightConstraint, constraint.constant != height { constraint.constant = height }
         if let constraint = hostHeightConstraint, constraint.constant != height { constraint.constant = height }
+    }
+
+    /// This screen's measurements, kept between launches in the keyboard's own defaults (they take a write without Full
+    /// Access): the row iOS draws under the keyboard and iOS's default height. Apple's keyboard height comes from the app.
+    private func loadMeasuredHeights(for size: CGSize) {
+        let key = SystemKeyboardHeight.key(for: size), own = UserDefaults.standard
+        KeyStyle.appleKeyboardTotal = SystemKeyboardHeight.recorded(for: size)
+        KeyStyle.rowUnderKeyboard = own.object(forKey: "rowUnder-\(key)") as? CGFloat ?? 0
+        KeyStyle.systemDefaultHeight = own.object(forKey: "systemDefault-\(key)") as? CGFloat
+        keyboardState.layoutTick &+= 1
+        updateHeight()
+    }
+
+    /// Once the keyboard is on the screen: the row under it (the screen's bottom less where the view ends) and, the first
+    /// time, iOS's own height constraint before it takes Cutling's. Saved, and the height corrected if either moved.
+    private func measureHeights(on screen: UIScreen) {
+        let key = SystemKeyboardHeight.key(for: screen.bounds.size), own = UserDefaults.standard
+        var changed = false
+        let bottom = view.convert(view.bounds, to: screen.coordinateSpace).maxY
+        let under = max(0, ((screen.bounds.maxY - bottom) * screen.scale).rounded() / screen.scale)
+        if under != KeyStyle.rowUnderKeyboard, under < screen.bounds.height / 4 {
+            KeyStyle.rowUnderKeyboard = under
+            own.set(under, forKey: "rowUnder-\(key)")
+            changed = true
+        }
+        if KeyStyle.systemDefaultHeight == nil,
+           let system = (view.constraints + (view.superview?.constraints ?? []))
+            .first(where: { ($0.firstItem as? UIView) === view && $0.firstAttribute == .height && $0 !== heightConstraint }),
+           system.constant > 100, system.constant != heightConstraint?.constant {
+            KeyStyle.systemDefaultHeight = system.constant
+            own.set(system.constant, forKey: "systemDefault-\(key)")
+            changed = true
+        }
+        launchLog.log("measured: row under \(under), Apple's keyboard \(KeyStyle.appleKeyboardTotal ?? -1), iOS default \(KeyStyle.systemDefaultHeight ?? -1)")
+        if changed {
+            keyboardState.layoutTick &+= 1
+            updateHeight()
+        }
     }
 
     private func installKeyboardView() {
@@ -1453,53 +1499,32 @@ enum KeyStyle {
     }
     
     static func gridHeight(for sizeClass: UserInterfaceSizeClass?, isLandscape: Bool) -> CGFloat {
-        // iPad uses regular size class in both orientations
-        if sizeClass == .regular {
-            return 174
-        }
-        // iPhone in landscape
-        if isLandscape {
-            return 120
-        }
-        // iPhone in portrait: the cards take what is left of Apple's own keyboard height, so switching between Apple's
-        // keyboard and Cutling moves nothing above it (with Apple's predictive row on, as iOS ships it).
-        if let total = applePhoneKeyboardHeight() {
-            let key = keyHeight(for: sizeClass, isLandscape: false), spacing = keySpacing(for: sizeClass)
-            let row = rowSpacing(for: sizeClass, isLandscape: false)
-            let rest = topPadding(for: sizeClass, isLandscape: false) + spacing + (key + spacing) + row + row + key
-                + bottomPadding(for: sizeClass, isLandscape: false)
-            let under: CGFloat = MainActor.assumeIsolated { phoneScreenHeight } < 800 ? 0 : systemRowUnderKeyboard
-            return total - under - rest
-        }
-        // iOS 17 on the 852 pt iPhone 15: Apple's keyboard with its predictive row stands 336 pt from its top to the screen's
-        // bottom (291 without the row), Cutling's stood 345 with a 141 grid (scripts/keyboard-geometry.py): 9 less. Other
-        // iOS 17 phone sizes are not measured and keep 141.
-        let height = MainActor.assumeIsolated { phoneScreenHeight }
-        if height >= 800, height < 900 { return 132 }
-        return 141
+        let key = keyHeight(for: sizeClass, isLandscape: isLandscape), spacing = keySpacing(for: sizeClass)
+        let row = rowSpacing(for: sizeClass, isLandscape: isLandscape)
+        let rest = topPadding(for: sizeClass, isLandscape: isLandscape) + spacing + (key + spacing) + row + row + key
+            + bottomPadding(for: sizeClass, isLandscape: isLandscape)
+        // The cards take what is left of the height the keyboard stands in (layoutHeight), so switching between Apple's
+        // keyboard and Cutling moves nothing above it.
+        if let height = MainActor.assumeIsolated({ layoutHeight }) { return max(key, height - rest) }
+        // Before the keyboard has been in a window once on this device: iOS's classic default height until it says.
+        return max(key, 216 - rest)
     }
 
-    /// Apple's English keyboard with its predictive row, from its top edge to the screen's bottom, on iOS 27.2
-    /// (scripts/keyboard-geometry.py): 327.67 pt on the 956 pt tall phones; 308.67 on the 844 and 874 pt ones (281.67
-    /// without the row, which is 27.33); 241.5 on the 667 pt iPhone SE, whose keyboard is that height with the row on or
-    /// off. nil before iOS 26, whose grid gridHeight sets from its own measurement.
-    static func applePhoneKeyboardHeight() -> CGFloat? {
-        guard #available(iOS 26, *) else { return nil }
-        let height = MainActor.assumeIsolated { phoneScreenHeight }
-        if height >= 900 { return 327.67 }
-        // Apple's keyboard stands 308.67 pt on the 844 and 874 pt phones (top edge 535.33 and 565.33, iOS 27.2); iOS's row
-        // under a custom keyboard is 0.67 pt taller on the 844 pt one (the iPhone 16e's Cutling stood 1 pt high at 309).
-        if height >= 800 { return height < 850 ? 308 : 308.67 }
-        // The iPhone SE: Apple's keyboard's top edge stands at 422.5 pt on its 667 pt screen, and Cutling's stands 1.5 pt above
-        // what it asks for (asking 260 stood at 405.5, trackpad film, iOS 27.2): 243.
-        return 243
-    }
+    /// Apple's keyboard on this screen and orientation, from its top edge to the screen's bottom, as the app recorded it
+    /// from its own fields (SystemKeyboardHeight.swift; docs/research/keyboard-height.md); nil until it has.
+    @MainActor static var appleKeyboardTotal: CGFloat?
+    /// What iOS draws under a custom keyboard (the globe and dictation row on a phone without a home button), measured from
+    /// where the keyboard's view ends on the screen; 0 until measured.
+    @MainActor static var rowUnderKeyboard: CGFloat = 0
+    /// The height iOS first gives the keyboard on this screen (its default for every custom keyboard), for a screen the app
+    /// has not seen Apple's keyboard on.
+    @MainActor static var systemDefaultHeight: CGFloat?
 
-    /// The globe and dictation row iOS draws under a custom keyboard on a phone without a home button, outside it (none on
-    /// the iPhone SE, where a custom keyboard draws its own globe: not yet measured with Cutling there): 72.67
-    /// (Cutling's 278 pt keyboard measured 350.67 from its top to the screen's bottom on an iPhone 18 Pro Max, 351.1 on an
-    /// iPhone 15).
-    static let systemRowUnderKeyboard: CGFloat = 72.67
+    /// The height the keyboard's view lays out in: Apple's keyboard less the row under it, else iOS's default.
+    @MainActor static var layoutHeight: CGFloat? {
+        if let total = appleKeyboardTotal { return total - rowUnderKeyboard }
+        return systemDefaultHeight
+    }
 
     /// The gap between rows: Apple's iPhone rows stand 11 apart in portrait, its iPad rows 7 apart (the same as the
     /// gap across); landscape keeps the gap across.
@@ -1851,7 +1876,9 @@ struct KeyboardView: View {
     }
     
     private var gridHeight: CGFloat {
-        KeyStyle.gridHeight(for: horizontalSizeClass, isLandscape: isLandscape)
+        // Read so the grid lays out again when the measured heights change.
+        _ = state.layoutTick
+        return KeyStyle.gridHeight(for: horizontalSizeClass, isLandscape: isLandscape)
     }
     
     private var smallKeyWidth: CGFloat {

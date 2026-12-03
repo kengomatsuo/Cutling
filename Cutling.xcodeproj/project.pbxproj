@@ -163,6 +163,7 @@
 				Placeholders.swift,
 				RichText.swift,
 				ShortcutResults.swift,
+				SystemKeyboardHeight.swift,
 			);
 			target = CFA06CA32F45AD10005CD274 /* CutlingKeyboard */;
 		};
