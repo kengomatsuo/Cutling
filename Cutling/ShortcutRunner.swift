@@ -182,9 +182,18 @@ final class ShortcutRunner {
         let id = UUID().uuidString
         var query: [(String, String)] = [("name", name)]
         if let input { query += [("input", "text"), ("text", input)] }
-        query += [("x-success", "cutling://shortcut-result?id=\(id)"),
-                  ("x-error", "cutling://shortcut-error?id=\(id)"),
-                  ("x-cancel", "cutling://shortcut-cancel?id=\(id)")]
+        // The callbacks name the shortcut and its input, so a result that comes back after iOS ended Cutling, or after the
+        // wait timed out, is still kept as the latest value the keyboard types.
+        Self.started(id, name: name, input: input)
+        func callback(_ host: String) -> String {
+            var parts = URLComponents()
+            parts.scheme = "cutling"
+            parts.host = host
+            parts.queryItems = [URLQueryItem(name: "id", value: id)]
+            return parts.string ?? "cutling://\(host)?id=\(id)"
+        }
+        query += [("x-success", callback("shortcut-result")), ("x-error", callback("shortcut-error")),
+                  ("x-cancel", callback("shortcut-cancel"))]
         guard let url = URL(string: "shortcuts://x-callback-url/run-shortcut?" + query.map { "\($0)=\(Self.encode($1))" }.joined(separator: "&")),
               await UIApplication.shared.open(url) else { return .failed(nil) }
         return await withCheckedContinuation { continuation in
@@ -206,13 +215,41 @@ final class ShortcutRunner {
         func item(_ name: String) -> String? { items.first { $0.name == name }?.value }
         guard let id = item("id") else { return true }
         switch host {
-        case "shortcut-result": finish(id, ShortcutResults.clean(item("result")).map { .value($0) } ?? .nothing)
+        case "shortcut-result":
+            let value = ShortcutResults.clean(item("result"))
+            // Kept here, not only by the run that waits: that run is gone if iOS ended the app or the wait timed out. Only
+            // for a run Cutling started (its id was recorded), so another app's link cannot set what the keyboard types.
+            if let value, let run = Self.takeStarted(id) { ShortcutResults.save(value, name: run.name, input: run.input) }
+            finish(id, value.map { .value($0) } ?? .nothing)
         case "shortcut-error":
             let message = item("errorMessage")
-            finish(id, Self.isMissing(message, name: asked[id]) ? .missing : .failed(message))
+            finish(id, Self.isMissing(message, name: asked[id] ?? Self.takeStarted(id)?.name) ? .missing : .failed(message))
         default: finish(id, .cancelled)
         }
         return true
+    }
+
+    /// The runs Cutling started and has not heard back from, by callback id, kept in the app's own defaults so they
+    /// outlive the process; the newest 20, each for a day.
+    private struct StartedRun: Codable { var name: String; var input: String?; var at: Date }
+    private static let startedKey = "shortcutRunsStarted"
+
+    private static func started(_ id: String, name: String, input: String?) {
+        var all = startedRuns().filter { Date().timeIntervalSince($0.value.at) < 86_400 }
+        all[id] = StartedRun(name: name, input: input, at: Date())
+        if all.count > 20 { for old in all.sorted(by: { $0.value.at > $1.value.at }).dropFirst(20) { all[old.key] = nil } }
+        UserDefaults.standard.set(try? JSONEncoder().encode(all), forKey: startedKey)
+    }
+
+    private static func takeStarted(_ id: String) -> StartedRun? {
+        var all = startedRuns()
+        guard let run = all.removeValue(forKey: id), Date().timeIntervalSince(run.at) < 86_400 else { return nil }
+        UserDefaults.standard.set(try? JSONEncoder().encode(all), forKey: startedKey)
+        return run
+    }
+
+    private static func startedRuns() -> [String: StartedRun] {
+        UserDefaults.standard.data(forKey: startedKey).flatMap { try? JSONDecoder().decode([String: StartedRun].self, from: $0) } ?? [:]
     }
 
     private func finish(_ id: String, _ outcome: ShortcutRun) {
@@ -221,12 +258,17 @@ final class ShortcutRunner {
     }
 
     /// Whether Shortcuts' error says the shortcut is not on the device. Its alert reads "The file doesn't exist. Could not
-    /// find the shortcut “<name>”." (iOS 27.2 simulator) in the person's language, so the name it quotes is what tells,
-    /// with the English wordings as well; an error from inside a shortcut that ran names its action, not the shortcut.
+    /// find the shortcut “<name>”." (iOS 27.2 simulator), in the person's language with that language's quotes, so the
+    /// name inside quotes is what tells; an error from inside a shortcut that ran names its action, and a bare word such
+    /// as a shortcut called "Text" inside other words does not count.
     nonisolated static func isMissing(_ message: String?, name: String?) -> Bool {
         guard let message, !message.isEmpty else { return false }
-        if let name, !name.isEmpty, message.localizedCaseInsensitiveContains(name) { return true }
-        return ["couldn’t find", "couldn't find", "could not find", "doesn’t exist", "doesn't exist"].contains { message.localizedCaseInsensitiveContains($0) }
+        if let name, !name.isEmpty {
+            let quotes: [(String, String)] = [("“", "”"), ("\"", "\""), ("„", "“"), ("«", "»"), ("« ", " »"), ("「", "」"), ("『", "』"), ("‘", "’"), ("'", "'"), ("‹", "›"), ("”", "”")]
+            if quotes.contains(where: { message.localizedCaseInsensitiveContains($0.0 + name + $0.1) }) { return true }
+        }
+        return ["could not find the shortcut", "couldn’t find the shortcut", "couldn't find the shortcut"]
+            .contains { message.localizedCaseInsensitiveContains($0) }
     }
 
     /// A query value with everything but unreserved characters escaped, so `&` and `=` inside a callback survive.
