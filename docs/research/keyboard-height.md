@@ -18,3 +18,29 @@ screens, iPad, landscape, phones not yet released) without a table of measured h
 - Cutling's launch log on the iPhone SE read the keyboard view at 260 pt in viewDidAppear, where Apple's keyboard
   stands 245: whether that 260 is iOS's default for a custom keyboard is not yet known (next: log the system's own height
   constraint on every simulator).
+
+## Measured: iOS's default height for a custom keyboard (iOS 27.2 simulators, scripts/keyboard-height-probe.sh)
+
+iOS's own height constraint on the keyboard's view as it first appears, against Apple's keyboard above the system row
+(its top edge to the screen's bottom, less the 72.67 pt globe row on Face ID phones, filmed):
+
+| Device (points) | iOS default | Apple's keyboard |
+|---|---|---|
+| iPhone 18 Pro Max 440x956 | 224 | 255 |
+| iPhone 17 402x874 | 226 | 236 |
+| iPhone 16e 390x844 | 216 | 236 |
+| iPhone SE 375x667 | 216 | 244.5 |
+| iPhone Duo outer 466x678 | 245 | not filmed |
+| iPad Air 13" 1024x1366 | 325 | not filmed |
+
+Once the keyboard sets its own height, iOS's constraint takes that value. The default is not Apple's keyboard, and the
+gap is not one number (31, 10, 20, 28.5), so it cannot be turned into Apple's height by a constant.
+
+## Decision
+
+The containing app sees Apple's keyboard's real frame whenever one of its own fields shows it
+(UIResponder.keyboardWillChangeFrameNotification / keyboardFrameEndUserInfoKey). The app records that height per screen size
+and orientation in the App Group, and the keyboard stands that tall: measured on the person's own device, in their own
+setting (predictive row on or off), for every model, the iPhone Duo's two screens, iPad and landscape, with no table.
+Cutling's own keyboard posts Darwin notices as it appears and goes, so the app records only Apple's. Until a size has a
+recording, the keyboard takes iOS's default height.
