@@ -220,17 +220,22 @@ struct CutlingKeyGrid<Key: View>: UIViewRepresentable {
                     snapshot.appendItems(rows, toSection: index)
                 }
                 collection.collectionViewLayout.invalidateLayout()
-                // Keys on screen before the change are redrawn too: a card that moved in the same update (a pin, a rename
-                // from iCloud, the Suggestions row taking the card just tapped) kept its old face and missed its Inserted mark.
-                let shown = Set(collection.indexPathsForVisibleItems.compactMap { dataSource.itemIdentifier(for: $0) })
-                let redraw = snapshot.itemIdentifiers.filter { shown.contains($0) }
-                if !redraw.isEmpty { snapshot.reconfigureItems(redraw) }
+                // Keys on screen are redrawn once the move has landed: a card that moved in the same update (a pin, a
+                // rename from iCloud, the Suggestions row taking the card just tapped) kept its old face and missed its
+                // Inserted mark. A separate apply, since iOS 17 aborts on a snapshot that moves and reconfigures an item at once.
+                let redrawShown = { [weak collection] in
+                    guard let collection, var now = Optional(dataSource.snapshot()) else { return }
+                    let shown = collection.indexPathsForVisibleItems.compactMap { dataSource.itemIdentifier(for: $0) }
+                    guard !shown.isEmpty else { return }
+                    now.reconfigureItems(shown)
+                    dataSource.apply(now, animatingDifferences: false)
+                }
                 if hasApplied, collection.window != nil {
                     UIView.animate(springDuration: 0.4, bounce: 0.2) {
-                        dataSource.apply(snapshot, animatingDifferences: true)
+                        dataSource.apply(snapshot, animatingDifferences: true, completion: redrawShown)
                     }
                 } else {
-                    dataSource.apply(snapshot, animatingDifferences: false)
+                    dataSource.apply(snapshot, animatingDifferences: false, completion: redrawShown)
                 }
                 hasApplied = true
             } else {
