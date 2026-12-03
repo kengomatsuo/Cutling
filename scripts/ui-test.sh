@@ -31,7 +31,7 @@ case " $* " in *KeyboardJourneyUITests*)
   xcrun simctl spawn "$DEVICE_QUEUE_UDID" defaults write $prefs KeyboardLastUsedForLanguage -dict-add en_US "$kb_id" ASCIICapable "$kb_id" ;;
 esac
 # The editors journey types on Apple's keyboard, which the system keyboard's keys and the arrow keys need: the field opens on it.
-case " $* " in *EditorsJourneyUITests*)
+case " $* " in *EditorsJourneyUITests*|*TrackpadFadeFilmUITests*)
   prefs=com.apple.keyboard.preferences
   us="en_US@sw=QWERTY;hw=Automatic"
   xcrun simctl spawn "$DEVICE_QUEUE_UDID" defaults write $prefs KeyboardLastUsed -string "$us"
