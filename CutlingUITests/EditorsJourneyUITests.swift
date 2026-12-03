@@ -166,9 +166,10 @@ final class EditorsJourneyUITests: JourneyCase {
             guard bar.exists else { return nil }
             if attempt == 3 { toward.toggle() }
             // Dragged along its top quarter: with no keyboard under it (iOS 17 hides it after hardware keys) the bar sits on the
-            // home indicator, and a swipe through its middle went to the system's bottom-edge gesture instead of the bar.
+            // home indicator, and a swipe through its middle went to the system's bottom-edge gesture instead of the bar. Slow and
+            // held at its end, so the bar stops where the finger does rather than coasting past the button.
             let from = bar.coordinate(withNormalizedOffset: CGVector(dx: toward ? 0.8 : 0.2, dy: 0.25))
-            from.press(forDuration: 0.05, thenDragTo: bar.coordinate(withNormalizedOffset: CGVector(dx: toward ? 0.2 : 0.8, dy: 0.25)), withVelocity: .fast, thenHoldForDuration: 0.1)
+            from.press(forDuration: 0.05, thenDragTo: bar.coordinate(withNormalizedOffset: CGVector(dx: toward ? 0.2 : 0.8, dy: 0.25)), withVelocity: .slow, thenHoldForDuration: 0.4)
         }
         return nil
     }
