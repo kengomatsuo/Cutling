@@ -147,6 +147,9 @@ struct CutlingApp: App {
         UserDefaults.standard.register(defaults: [
             "autoDetectInputTypes": true,
         ])
+        #if os(iOS)
+        KeyboardStatus.listenForLostFullAccess()
+        #endif
         // A new install syncs through iCloud from the start, as Notes and Reminders do; the setup's Sync page and Settings
         // turn it off. Someone who has used Cutling before keeps the choice they had.
         let defaults = UserDefaults.standard

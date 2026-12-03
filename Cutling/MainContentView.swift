@@ -294,6 +294,7 @@ struct MainContentView: View {
                     DragToSelectTip.isSelecting = newMode == .selecting
                 }
                 .onAppear { refreshKeyboardStatus() }
+                .onReceive(NotificationCenter.default.publisher(for: KeyboardStatus.changed)) { _ in refreshKeyboardStatus() }
                 .onChange(of: scenePhase) { _, newPhase in
                     if newPhase == .active { refreshKeyboardStatus() }
                 }

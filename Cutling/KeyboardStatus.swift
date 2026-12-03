@@ -46,5 +46,28 @@ final class KeyboardStatus {
         timer?.invalidate()
         timer = nil
     }
+
+    /// The Darwin notice the keyboard posts each time it shows without Full Access. The keyboard cannot record that itself:
+    /// without Full Access the App Group takes no write from it, so the `true` it wrote while it had access would stand for
+    /// good. The app, in front while its own field shows the keyboard (Try It, search, an editor), records the `false`.
+    nonisolated static let withoutFullAccessNotice = "com.matsuokengo.Cutling.keyboardWithoutFullAccess"
+    /// Posted in the app after it records the keyboard's lost Full Access, for screens that read the flag on their own.
+    static let changed = Notification.Name("KeyboardStatusChanged")
+
+    /// Called once at launch.
+    static func listenForLostFullAccess() {
+        unsafe CFNotificationCenterAddObserver(
+            CFNotificationCenterGetDarwinNotifyCenter(), nil,
+            { _, _, _, _, _ in
+                DispatchQueue.main.async {
+                    let defaults = UserDefaults(suiteName: "group.com.matsuokengo.Cutling")
+                    guard defaults?.bool(forKey: "hasFullAccess") == true else { return }
+                    defaults?.set(false, forKey: "hasFullAccess")
+                    NotificationCenter.default.post(name: changed, object: nil)
+                }
+            },
+            withoutFullAccessNotice as CFString, nil, .deliverImmediately
+        )
+    }
 }
 #endif
