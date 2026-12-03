@@ -21,8 +21,14 @@ def facts(site, t, store_name, promo, price, store_ios, store_mac, email, langua
     s = {k: plain(v) for k, v in t.items() if isinstance(v, str)}
     ios = re.search(r"iOS (\d+)", s["download_ios_meta"]).group(1)
     macos = re.search(r"macOS (\d+)", s["download_mac_meta"]).group(1)
-    price_line = (f"{price[1]} {price[0]} in the US App Store when this file was built ({built}), paid once"
-                  if price[0] else "Paid once on the App Store")
+    price_line = (f"{price[1]} {price[0]} in the US App Store when this file was built ({built}), paid once, with no in-app purchases"
+                  if price[0] else "Paid once on the App Store, with no in-app purchases")
+    # From the day the app turns free (Unlock.freeSince, read by generate.py), the facts say so.
+    import datetime, pathlib
+    since = int(re.search(r"freeSince = Date\(timeIntervalSince1970: ([\d_]+)\)",
+                          (pathlib.Path(__file__).resolve().parents[2] / "Cutling" / "CutlingStore.swift").read_text()).group(1).replace("_", ""))
+    if datetime.datetime.now(datetime.timezone.utc).timestamp() >= since:
+        price_line = "Free to download with 5 cutlings; a one-time in-app unlock, US $4.99, makes room for the rest"
     # Fill-ins and date stamps: said as done only once the version that has them is live (live.py).
     fill_ins = live.is_live("fill-ins")
     fill_fact = f"\n- Fill-in fields and date stamps: {s['faq_a15']}" if fill_ins else ""
@@ -42,7 +48,7 @@ Key facts:
 - Saving: from the app, the share sheet, Control Center, and Siri and Shortcuts. Spotlight finds a cutling from the Home Screen.
 - Organizing: 590+ icons and any color, an expiry date that clears a temporary cutling by itself, and Recently Deleted, which keeps a deleted cutling for 30 days.
 - Sync: optional, through your own iCloud (Apple's private CloudKit database). The developer has no access to it.
-- Price: {price_line}. No subscription, no in-app purchases, no ads. The purchase includes Cutling for Mac, and the Mac app is also a free direct download from {site}/en-us/download/, signed with a Developer ID and notarized by Apple.
+- Price: {price_line}. No subscription, no ads. The purchase includes Cutling for Mac, and the Mac app is also a free direct download from {site}/en-us/download/, signed with a Developer ID and notarized by Apple.
 - Requirements: iOS {ios} or later on iPhone and iPad; macOS {macos} or later on a Mac, Apple silicon or Intel.
 - Privacy: the App Store privacy label says Data Not Collected. No account, analytics, crash reports or third-party code. {s['faq_a3']}
 - The site comes in {languages} languages; pages other than English live under /<language code>/, for example {site}/ja/ and {site}/de-de/.

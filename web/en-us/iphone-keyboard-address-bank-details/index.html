@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paste your address and bank details from the iPhone keyboard</title>
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <style>:root {
+color-scheme: light dark;
+--bg: #fbfbfa;
+--bg-alt: #f3f3f1;
+--surface: #ffffff;
+--line: #e6e6e3;
+--ink: #1d1d1f;
+--ink-2: #55555b;
+--ink-3: #6e6e73;
+--accent: #007a56;
+--accent-hover: #00684a;
+--on-accent: #ffffff;
+--brand: #00be86;
+--tint: #e8f6f0;
+--shadow: 0 10px 34px rgba(0, 0, 0, 0.10);
+--shadow-pop: 0 6px 24px rgba(0, 0, 0, 0.12);
+--radius: 14px;
+--radius-lg: 24px;
+--ease: cubic-bezier(0.2, 0, 0, 1);
+--dur: 220ms;
+--band-from: #0b3b2e;
+--band-to: #0d5c45;
+--on-band: #ffffff;
+--on-band-2: rgba(255, 255, 255, 0.82);
+--keycap: rgba(255, 255, 255, 0.14);
+}
+@media (prefers-color-scheme: dark) {
+:root {
+--bg: #161618;
+--bg-alt: #1e1e21;
+--surface: #232326;
+--line: #34343a;
+--ink: #f5f5f7;
+--ink-2: #a1a1a6;
+--ink-3: #8e8e93;
+--accent: #3ad6a6;
+--accent-hover: #5ce3b9;
+--on-accent: #0b1f17;
+--tint: #12302a;
+--shadow: 0 10px 34px rgba(0, 0, 0, 0.45);
+--shadow-pop: 0 6px 24px rgba(0, 0, 0, 0.5);
+}
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+background: var(--bg);
+color: var(--ink);
+line-height: 1.7;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; font-weight: 600; }
+a:hover { text-decoration: underline; }
+.site-nav {
+display: flex;
+align-items: center;
+justify-content: space-between;
+max-width: 960px;
+margin: 0 auto;
+padding: 20px 24px;
+}
+.site-nav .nav-brand {
+display: flex;
+align-items: center;
+gap: 10px;
+text-decoration: none;
+color: var(--ink);
+font-size: 20px;
+font-weight: 700;
+letter-spacing: -0.3px;
+}
+.site-nav .nav-brand:hover { text-decoration: none; }
+.site-nav .nav-brand img {
+width: 28px;
+height: 28px;
+border-radius: 6px;
+}
+.nav-toggle { display: none; }
+.nav-toggle-label { display: none; }
+.nav-links {
+display: flex;
+gap: 28px;
+list-style: none;
+}
+.nav-links a {
+color: var(--ink-2);
+font-size: 14px;
+font-weight: 500;
+text-decoration: none;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-links a.active { color: var(--ink); font-weight: 600; }
+.container {
+max-width: 640px;
+margin: 0 auto;
+padding: 40px 24px 80px;
+}
+.container.container-compare { max-width: 1000px; }
+.table-wrap { position: relative; overflow-x: auto; margin: 24px 0 8px; border: 1px solid var(--line); border-radius: var(--radius); }
+.compare { border-collapse: collapse; width: 100%; min-width: 880px; font-size: 14px; line-height: 1.45; }
+.compare th, .compare td { padding: 12px 14px; text-align: start; vertical-align: top; border-bottom: 1px solid var(--line); }
+.compare tbody tr:last-child > * { border-bottom: 0; }
+.compare thead th { background: var(--bg-alt); font-weight: 600; color: var(--ink); }
+.compare tbody th { font-weight: 600; color: var(--ink); width: 13%; }
+.compare td { color: var(--ink-2); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.container-compare .section, .container-compare .page-header, .container-compare .summary-box { max-width: 640px; margin-inline: auto; }
+.container-compare .summary-box { margin-block: 24px 36px; }
+.container-wide {
+max-width: 960px;
+margin: 0 auto;
+padding: 0 24px;
+}
+.hero {
+text-align: center;
+padding: 80px 24px 60px;
+}
+.hero h1 {
+font-size: 48px;
+font-weight: 700;
+letter-spacing: -1.5px;
+line-height: 1.1;
+color: var(--ink);
+margin-bottom: 16px;
+}
+.hero .hero-subtitle {
+font-size: 18px;
+color: var(--ink-2);
+max-width: 560px;
+margin: 0 auto 32px;
+line-height: 1.6;
+}
+.cta-button {
+display: inline-block;
+background: var(--accent);
+color: var(--on-accent);
+font-size: 16px;
+font-weight: 600;
+padding: 14px 32px;
+border-radius: 980px;
+text-decoration: none;
+transition: background 0.2s;
+}
+.cta-button:hover {
+background: var(--accent-hover);
+text-decoration: none;
+}
+.content-section {
+padding: 64px 24px;
+}
+.content-section .section-inner {
+max-width: 960px;
+margin: 0 auto;
+}
+.content-section.alt-bg {
+background: var(--bg-alt);
+}
+.content-section h2 {
+font-size: 32px;
+font-weight: 700;
+letter-spacing: -0.5px;
+color: var(--ink);
+margin-bottom: 16px;
+}
+.content-section p {
+font-size: 16px;
+color: var(--ink-2);
+margin-bottom: 16px;
+line-height: 1.7;
+}
+.content-section .section-inner > p:last-child {
+margin-bottom: 0;
+}
+.steps {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 32px;
+margin-top: 32px;
+}
+.step {
+padding: 24px;
+background: var(--surface);
+border-radius: 12px;
+border: 1px solid var(--line);
+}
+.step-number {
+display: inline-block;
+width: 28px;
+height: 28px;
+line-height: 28px;
+text-align: center;
+border-radius: 50%;
+background: var(--accent);
+color: var(--on-accent);
+font-size: 14px;
+font-weight: 700;
+margin-bottom: 12px;
+}
+.step h3 {
+font-size: 17px;
+font-weight: 600;
+color: var(--ink);
+margin-bottom: 8px;
+}
+.step p {
+font-size: 15px;
+color: var(--ink-2);
+margin: 0;
+}
+.step-row {
+display: flex;
+align-items: center;
+gap: 48px;
+max-width: 960px;
+margin: 0 auto;
+padding: 32px 24px;
+}
+.step-row.reverse {
+flex-direction: row-reverse;
+}
+.step-text {
+flex: 1;
+}
+.step-text h3 {
+font-size: 22px;
+font-weight: 600;
+color: var(--ink);
+margin-bottom: 8px;
+}
+.step-text p {
+font-size: 16px;
+color: var(--ink-2);
+margin: 0;
+line-height: 1.7;
+}
+.step-image {
+flex: 1;
+display: flex;
+justify-content: center;
+height: 606px;
+}
+.step-image img {
+width: 280px;
+height: 606px;
+object-fit: cover;
+border-radius: 20px;
+box-shadow: var(--shadow);
+}
+.pains-list { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 40px; list-style: none; padding: 0; margin: 28px 0 0; }
+.pains-list li { border-left: 3px solid var(--brand); padding-left: 16px; }
+.pains-list h3 { font-size: 17px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.pains-list p { font-size: 15px; color: var(--ink-2); margin: 0; }
+@media (max-width: 768px) { .pains-list { grid-template-columns: 1fr; } }
+.features-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 24px;
+margin-top: 32px;
+}
+.feature-card {
+padding: 24px;
+background: var(--surface);
+border-radius: 12px;
+border: 1px solid var(--line);
+}
+.feature-card .feature-icon {
+width: 36px;
+height: 36px;
+margin-bottom: 12px;
+display: block;
+}
+.feature-icon-pair {
+display: flex;
+flex-direction: row;
+gap: 8px;
+width: auto;
+height: auto;
+}
+.feature-icon-pair svg {
+width: 36px;
+height: 36px;
+}
+.feature-card h3 {
+font-size: 17px;
+font-weight: 600;
+color: var(--ink);
+margin-bottom: 6px;
+}
+.feature-card p {
+font-size: 15px;
+color: var(--ink-2);
+margin: 0;
+}
+.screenshots {
+display: flex;
+justify-content: center;
+gap: 20px;
+padding: 60px 40px;
+overflow-x: auto;
+scroll-snap-type: x mandatory;
+-webkit-overflow-scrolling: touch;
+scrollbar-width: none;
+}
+.screenshots::-webkit-scrollbar { display: none; }
+.screenshots img {
+flex: 0 0 auto;
+width: 200px;
+height: auto;
+border-radius: 20px;
+box-shadow: var(--shadow);
+scroll-snap-align: center;
+}
+.page-header {
+text-align: center;
+margin-bottom: 48px;
+padding-bottom: 32px;
+border-bottom: 1px solid var(--line);
+}
+.page-header h1 {
+font-size: 28px;
+font-weight: 700;
+letter-spacing: -0.5px;
+color: var(--ink);
+}
+.page-header .page-subtitle {
+font-size: 15px;
+font-weight: 500;
+color: var(--ink-3);
+margin-top: 6px;
+}
+.summary-box {
+background: var(--tint);
+border-radius: 12px;
+padding: 20px 24px;
+margin: 24px 0 36px;
+}
+.summary-box p {
+color: var(--ink);
+font-weight: 500;
+margin: 0;
+font-size: 15px;
+}
+.section {
+margin-bottom: 8px;
+}
+.section h2 {
+font-size: 19px;
+font-weight: 600;
+letter-spacing: -0.2px;
+color: var(--ink);
+margin: 36px 0 12px;
+}
+.section p {
+font-size: 15px;
+color: var(--ink-2);
+margin-bottom: 16px;
+}
+.section ul {
+list-style: none;
+padding: 0;
+margin-bottom: 16px;
+}
+.section ul li {
+font-size: 15px;
+color: var(--ink-2);
+padding-left: 20px;
+margin-bottom: 8px;
+position: relative;
+}
+.section ul li::before {
+content: "\2022";
+position: absolute;
+left: 0;
+}
+.changelog {
+margin-top: 12px;
+font-size: 14px;
+color: var(--ink-3);
+}
+.faq-item {
+border-bottom: 1px solid var(--line);
+}
+.faq-item summary {
+font-size: 17px;
+font-weight: 600;
+color: var(--ink);
+padding: 20px 0;
+cursor: pointer;
+list-style: none;
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+content: "+";
+font-size: 22px;
+font-weight: 400;
+color: var(--ink-3);
+transition: transform 0.2s;
+}
+.faq-item[open] summary::after {
+content: "\2212";
+}
+.faq-item .faq-answer {
+padding: 0 0 20px;
+}
+.faq-item .faq-answer p {
+font-size: 15px;
+color: var(--ink-2);
+margin: 0;
+}
+.support-section {
+margin-bottom: 40px;
+}
+.support-section h2 {
+font-size: 19px;
+font-weight: 600;
+letter-spacing: -0.2px;
+color: var(--ink);
+margin-bottom: 12px;
+}
+.support-section h3 {
+font-size: 16px;
+font-weight: 600;
+color: var(--ink);
+margin: 24px 0 8px;
+}
+.support-section p {
+font-size: 15px;
+color: var(--ink-2);
+margin-bottom: 12px;
+}
+.site-footer {
+margin-top: 48px;
+padding: 24px;
+border-top: 1px solid var(--line);
+text-align: center;
+}
+.site-footer .footer-links {
+display: flex;
+justify-content: center;
+flex-wrap: wrap;
+gap: 8px 24px;
+list-style: none;
+margin-bottom: 16px;
+}
+.site-footer .footer-links a {
+color: var(--ink-3);
+font-size: 13px;
+font-weight: 500;
+text-decoration: none;
+}
+.site-footer .footer-links a:hover { color: var(--ink); }
+.site-footer .copyright {
+font-size: 13px;
+color: var(--ink-3);
+}
+.emphasis-block {
+font-size: 20px;
+font-weight: 600;
+color: var(--ink);
+line-height: 1.5;
+margin-bottom: 20px;
+}
+@media (max-width: 768px) {
+.nav-toggle-label {
+display: flex;
+flex-direction: column;
+gap: 5px;
+cursor: pointer;
+padding: 4px;
+}
+.nav-toggle-label span {
+display: block;
+width: 22px;
+height: 2px;
+background: var(--ink);
+border-radius: 1px;
+transition: transform 0.2s, opacity 0.2s;
+}
+.nav-links {
+display: none;
+position: absolute;
+top: 64px;
+left: 0;
+right: 0;
+background: var(--bg);
+flex-direction: column;
+padding: 16px 24px 24px;
+gap: 16px;
+border-bottom: 1px solid var(--line);
+z-index: 10;
+}
+.nav-toggle:checked ~ .nav-links {
+display: flex;
+}
+.nav-toggle:checked ~ .nav-toggle-label span:nth-child(1) {
+transform: rotate(45deg) translate(5px, 5px);
+}
+.nav-toggle:checked ~ .nav-toggle-label span:nth-child(2) {
+opacity: 0;
+}
+.nav-toggle:checked ~ .nav-toggle-label span:nth-child(3) {
+transform: rotate(-45deg) translate(5px, -5px);
+}
+.site-nav {
+position: relative;
+}
+.hero { padding: 48px 24px 40px; }
+.hero h1 { font-size: 34px; }
+.hero .hero-subtitle { font-size: 16px; }
+.content-section { padding: 48px 24px; }
+.content-section h2 { font-size: 26px; }
+.step-row { flex-direction: column; gap: 24px; padding: 24px; }
+.step-row.reverse { flex-direction: column; }
+.step-image { height: 520px; }
+.step-image img { width: 240px; height: 520px; }
+.steps { grid-template-columns: 1fr; gap: 20px; }
+.features-grid { grid-template-columns: 1fr; gap: 16px; }
+.screenshots { gap: 14px; }
+.screenshots img { width: 160px; border-radius: 16px; }
+}
+.lang-picker {
+position: relative;
+}
+.lang-dropdown-wrapper {
+position: relative;
+}
+.lang-dropdown-wrapper summary {
+cursor: pointer;
+list-style: none;
+font-size: 14px;
+font-weight: 500;
+color: var(--ink-2);
+display: flex;
+align-items: center;
+gap: 4px;
+}
+.lang-dropdown-wrapper summary::-webkit-details-marker { display: none; }
+.lang-dropdown-wrapper summary:hover { color: var(--ink); }
+.lang-dropdown-wrapper summary::after {
+content: "";
+display: inline-block;
+width: 0;
+height: 0;
+border-left: 4px solid transparent;
+border-right: 4px solid transparent;
+border-top: 4px solid currentColor;
+margin-left: 4px;
+}
+.lang-dropdown {
+position: absolute;
+top: 100%;
+right: 0;
+margin-top: 8px;
+background: var(--surface);
+border: 1px solid var(--line);
+border-radius: 10px;
+padding: 6px 0;
+min-width: 180px;
+max-height: 320px;
+overflow-y: auto;
+z-index: 100;
+box-shadow: var(--shadow-pop);
+list-style: none;
+}
+.lang-dropdown li {
+margin: 0;
+padding: 0;
+}
+.lang-dropdown a {
+display: block;
+padding: 6px 16px;
+font-size: 14px;
+font-weight: 400;
+color: var(--ink-2);
+text-decoration: none;
+}
+.lang-dropdown a:hover {
+background: var(--bg-alt);
+text-decoration: none;
+}
+.lang-dropdown a.active {
+font-weight: 600;
+color: var(--ink);
+}
+@media (max-width: 768px) {
+.lang-dropdown {
+position: static;
+box-shadow: none;
+border: none;
+border-top: 1px solid var(--line);
+border-radius: 0;
+margin-top: 4px;
+max-height: 200px;
+}
+}
+@keyframes reveal-up {
+from {
+opacity: 0;
+transform: translateY(32px);
+}
+}
+@supports (animation-timeline: view()) {
+@media (prefers-reduced-motion: no-preference) {
+.hero,
+.section-inner,
+.step-row,
+.feature-card,
+.faq-item,
+.support-section,
+.section,
+.summary-box,
+.page-header {
+animation: reveal-up linear both;
+animation-timeline: view();
+animation-range: entry 0% entry 30%;
+}
+.features-grid .feature-card:nth-child(2) { animation-range: entry 4%  entry 34%; }
+.features-grid .feature-card:nth-child(3) { animation-range: entry 8%  entry 38%; }
+.features-grid .feature-card:nth-child(4) { animation-range: entry 12% entry 42%; }
+.features-grid .feature-card:nth-child(5) { animation-range: entry 16% entry 46%; }
+.features-grid .feature-card:nth-child(6) { animation-range: entry 20% entry 50%; }
+.features-grid .feature-card:nth-child(7) { animation-range: entry 24% entry 54%; }
+.features-grid .feature-card:nth-child(8) { animation-range: entry 28% entry 58%; }
+}
+}
+[dir="rtl"] {
+direction: rtl;
+text-align: right;
+}
+[dir="rtl"] .site-nav { flex-direction: row-reverse; }
+[dir="rtl"] .nav-links { flex-direction: row-reverse; }
+[dir="rtl"] .step-row { flex-direction: row-reverse; }
+[dir="rtl"] .step-row.reverse { flex-direction: row; }
+[dir="rtl"] .section ul li { padding-left: 0; padding-right: 20px; }
+[dir="rtl"] .section ul li::before { left: auto; right: 0; }
+[dir="rtl"] .hero { text-align: center; }
+[dir="rtl"] .page-header { text-align: center; }
+[dir="rtl"] .site-footer { text-align: center; }
+[dir="rtl"] .lang-dropdown { right: auto; left: 0; }
+@media (max-width: 768px) {
+[dir="rtl"] .step-row { flex-direction: column; }
+[dir="rtl"] .step-row.reverse { flex-direction: column; }
+[dir="rtl"] .nav-links { flex-direction: column; }
+}
+.cta-row {
+display: flex;
+gap: 12px;
+justify-content: center;
+flex-wrap: wrap;
+margin-top: 8px;
+}
+.cta-secondary {
+background: transparent;
+color: var(--accent);
+box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.cta-secondary:hover {
+background: var(--tint);
+color: var(--accent-hover);
+}
+.cta-note {
+font-size: 13px;
+color: var(--ink-3);
+margin-top: 14px;
+}
+.download-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 24px;
+margin: 32px 0 48px;
+}
+.download-card {
+padding: 32px 24px;
+background: var(--surface);
+border-radius: 12px;
+border: 1px solid var(--line);
+text-align: center;
+}
+.download-card h2 {
+font-size: 20px;
+font-weight: 600;
+margin-bottom: 8px;
+}
+.download-card p {
+color: var(--ink-3);
+margin-bottom: 20px;
+}
+.download-card .cta-button {
+margin-bottom: 8px;
+}
+.legal-content h2 {
+font-size: 19px;
+font-weight: 600;
+letter-spacing: -0.2px;
+margin: 32px 0 8px;
+}
+.legal-content p {
+color: var(--ink-2);
+line-height: 1.6;
+}
+@media (max-width: 768px) {
+.download-grid { grid-template-columns: 1fr; gap: 16px; }
+}
+.hero-home { padding-bottom: 0; }
+.hero-icon {
+display: block;
+margin: 0 auto 20px;
+border-radius: 22%;
+box-shadow: var(--shadow-pop);
+}
+.platform-line {
+margin-top: 18px;
+font-size: 14px;
+color: var(--ink-3);
+}
+.shot {
+display: block;
+height: auto;
+border-radius: 28px;
+box-shadow: var(--shadow);
+background: var(--surface);
+}
+.shot-phone { width: min(320px, 72vw); }
+.shot-panel { width: min(320px, 72vw); border-radius: 16px; }
+.hero-media {
+position: relative;
+display: flex;
+justify-content: center;
+align-items: flex-end;
+gap: 28px;
+max-width: 960px;
+margin: 48px auto 0;
+padding: 48px 24px 0;
+border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+background: linear-gradient(180deg, var(--tint), var(--bg));
+overflow: hidden;
+}
+.hero-media .shot-phone { width: min(360px, 70vw); margin-bottom: -96px; }
+.hero-media .shot-panel { margin-bottom: 32px; }
+.film { max-width: 960px; margin: 96px auto 0; padding: 0 24px; }
+.film-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); background: #000; }
+.panel {
+display: grid;
+grid-template-columns: 1fr auto;
+align-items: center;
+gap: 56px;
+max-width: 960px;
+margin: 0 auto;
+padding: 96px 24px;
+}
+.panel.reverse { grid-template-columns: auto 1fr; }
+.panel.reverse .panel-text { order: 2; }
+.panel-text h2, .mac-band-text h2 {
+font-size: 32px;
+line-height: 1.2;
+letter-spacing: -0.5px;
+color: var(--ink);
+margin-bottom: 14px;
+}
+.panel-text p, .mac-band-text p {
+font-size: 18px;
+color: var(--ink-2);
+max-width: 30em;
+}
+.section-wide { max-width: 960px; }
+.tile-grid {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 16px;
+margin-top: 32px;
+}
+.tile {
+padding: 22px;
+border-radius: var(--radius);
+background: var(--surface);
+border: 1px solid var(--line);
+}
+.tile-icon { width: 28px; height: 28px; color: var(--accent); margin-bottom: 12px; }
+.tile h3 { font-size: 17px; color: var(--ink); margin-bottom: 4px; }
+.tile p { font-size: 15px; color: var(--ink-2); }
+.mac-band {
+display: grid;
+grid-template-columns: 1fr auto;
+align-items: center;
+gap: 56px;
+max-width: 960px;
+margin: 48px auto;
+padding: 56px;
+border-radius: var(--radius-lg);
+background: linear-gradient(135deg, var(--band-from), var(--band-to));
+}
+.mac-band .mac-band-text h2 { color: var(--on-band); }
+.mac-band .mac-band-text p { color: var(--on-band-2); }
+.mac-band a { color: var(--on-band); text-decoration: underline; }
+.keycaps { display: flex; gap: 8px; margin-bottom: 18px; direction: ltr; }
+.keycaps kbd {
+display: inline-grid;
+place-items: center;
+min-width: 44px;
+height: 44px;
+padding: 0 10px;
+border-radius: 10px;
+font: 600 20px/1 -apple-system, BlinkMacSystemFont, sans-serif;
+color: var(--on-band);
+background: var(--keycap);
+box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.25);
+}
+a, .cta-button, .tile { transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+@media (max-width: 768px) {
+.hero-media { gap: 12px; padding-top: 32px; }
+.hero-media .shot-panel { display: none; }
+.panel, .panel.reverse, .mac-band { grid-template-columns: 1fr; gap: 32px; padding: 56px 24px; justify-items: center; text-align: center; }
+.panel.reverse .panel-text { order: 0; }
+.panel-text p, .mac-band-text p { margin: 0 auto; }
+.keycaps { justify-content: center; }
+.mac-band { margin: 24px 16px; padding: 40px 24px; }
+.tile-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+.tile-grid { grid-template-columns: 1fr; }
+}
+.hero-media-mac { flex-direction: column; align-items: center; gap: 20px; padding-bottom: 48px; background: linear-gradient(180deg, var(--band-from), var(--band-to)); border-radius: var(--radius-lg); }
+.hero-media-mac .shot-panel { display: block; margin: 0; width: min(360px, 80vw); }
+.lang-suggest {
+position: fixed;
+inset-inline-end: 16px;
+bottom: calc(16px + env(safe-area-inset-bottom));
+z-index: 50;
+display: flex;
+align-items: center;
+gap: 4px;
+padding: 4px 4px 4px 16px;
+background: var(--surface);
+color: var(--ink);
+border: 1px solid var(--line);
+border-radius: 999px;
+box-shadow: var(--shadow-pop);
+}
+.lang-suggest a { color: var(--accent); font-weight: 600; text-decoration: none; padding: 10px 0; }
+.lang-suggest a:hover { color: var(--accent-hover); }
+.lang-suggest button {
+width: 44px;
+height: 44px;
+border: 0;
+border-radius: 50%;
+background: transparent;
+color: var(--ink-3);
+font-size: 22px;
+line-height: 1;
+cursor: pointer;
+}
+.lang-suggest button:hover { background: var(--bg-alt); }
+.lang-suggest a:focus-visible, .lang-suggest button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.listed-on{max-width:760px;margin:28px auto 4px;text-align:center}
+.listed-on-label{margin:0 0 10px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;opacity:.55}
+.directory-badges{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:center;align-items:center}
+.directory-badges img{height:22px!important;width:auto!important;max-width:none!important;display:block;filter:grayscale(1);opacity:.45;transition:opacity .2s,filter .2s}
+.directory-badges a:hover img,.directory-badges a:focus-visible img{filter:none;opacity:1}</style>
+    <link rel="canonical" href="https://cutling.matsuokengo.com/en-us/iphone-keyboard-address-bank-details/">
+    <link rel="alternate" hreflang="en" href="https://cutling.matsuokengo.com/en-us/iphone-keyboard-address-bank-details/">
+    <link rel="alternate" hreflang="x-default" href="https://cutling.matsuokengo.com/en-us/iphone-keyboard-address-bank-details/">
+    <meta name="description" content="How to put your address, bank details and email signature one tap away in any iPhone app: what Safari AutoFill and text replacement cover, and a keyboard set up in four steps.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Paste your address and bank details from the iPhone keyboard">
+    <meta property="og:description" content="How to put your address, bank details and email signature one tap away in any iPhone app: what Safari AutoFill and text replacement cover, and a keyboard set up in four steps.">
+    <meta property="og:url" content="https://cutling.matsuokengo.com/en-us/iphone-keyboard-address-bank-details/">
+    <meta property="og:image" content="https://cutling.matsuokengo.com/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://cutling.matsuokengo.com/en-us/iphone-keyboard-address-bank-details/", "inLanguage": "en", "datePublished": "2026-11-20", "dateModified": "2026-12-02", "headline": "Paste your address and bank details from the iPhone keyboard", "description": "How to put your address, bank details and email signature one tap away in any iPhone app: what Safari AutoFill and text replacement cover, and a keyboard set up in four steps.", "image": "https://cutling.matsuokengo.com/og.png", "mainEntityOfPage": "https://cutling.matsuokengo.com/en-us/iphone-keyboard-address-bank-details/", "author": {"@type": "Person", "name": "Kenneth Johannes Fang", "url": "https://cutling.matsuokengo.com/en-us/"}, "about": {"@type": "SoftwareApplication", "name": "Cutling", "url": "https://cutling.matsuokengo.com/en-us/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "iOS, iPadOS, macOS"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Cutling", "item": "https://cutling.matsuokengo.com/en-us/"}, {"@type": "ListItem", "position": 2, "name": "Address and bank details keyboard", "item": "https://cutling.matsuokengo.com/en-us/iphone-keyboard-address-bank-details/"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I paste my address from the iPhone keyboard?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Save it as a cutling, add the Cutling keyboard under Settings, General, Keyboard, Keyboards, and tap the address in any app. For web forms in Safari, AutoFill can also fill it in from your contact card."}}, {"@type": "Question", "name": "Is it safe to keep bank details in a keyboard app?", "acceptedAnswer": {"@type": "Answer", "text": "Check the app's privacy label and whether it has a server. Cutling's label says Data Not Collected, it has no server, and your cutlings stay on the device or in your own iCloud. Full Access lets its keyboard read what you saved in the app."}}, {"@type": "Question", "name": "Why doesn't my snippet keyboard show up in some fields?", "acceptedAnswer": {"@type": "Answer", "text": "iOS replaces every custom keyboard with its own in password fields and phone-number pads, and some apps, often banking apps, refuse custom keyboards altogether."}}, {"@type": "Question", "name": "Does it work on iPad and Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. One purchase covers iPhone, iPad and Mac. With iCloud sync on, your cutlings are on each, and on a Mac you open them with ⌘⇧V."}}]}</script>
+    <style>
+        .section ol { padding-inline-start: 22px; margin-bottom: 16px; }
+        .section ol li { font-size: 15px; color: var(--ink-2); margin-bottom: 8px; padding-inline-start: 4px; }
+        .section h3 { font-size: 16px; font-weight: 600; color: var(--ink); margin: 24px 0 8px; }
+        .compare.compare-narrow { min-width: 620px; }
+        .container-compare .faq-item { max-width: 640px; margin-inline: auto; }
+        [hidden] { display: none !important; }
+        .phrase-list { display: grid; gap: 12px; margin: 12px 0 20px; }
+        .phrase { display: flex; align-items: flex-start; gap: 12px; padding: 14px 14px 14px 16px;
+                  border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+        .phrase-text { flex: 1; margin: 0; white-space: pre-wrap; font-size: 15px; line-height: 1.6; color: var(--ink); }
+        .phrase-copy { flex: none; min-width: 72px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px;
+                       font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+                       background: var(--accent); color: var(--on-accent); }
+        .phrase-copy:hover { background: var(--accent-hover); }
+        .phrase-copy.is-copied { background: var(--tint); color: var(--accent); }
+        @media (max-width: 480px) { .phrase { flex-direction: column; } .phrase-copy { align-self: stretch; } }
+    </style>
+    <script src="../../store-source.js" defer></script>
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ca9784aea0cc4bf699f79f2ac42e5e31"}'></script>
+</head>
+<body>
+    <nav class="site-nav">
+        <a href="../" class="nav-brand">
+            <img src="../../icon-192.webp" alt="Cutling" width="28" height="28">
+            Cutling
+        </a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle">
+        <label for="nav-toggle" class="nav-toggle-label">
+            <span></span><span></span><span></span>
+        </label>
+        <ul class="nav-links">
+            <li><a href="../">Home</a></li>
+            <li><a href="../mac/">Mac</a></li>
+            <li><a href="../download/">Download</a></li>
+            <li><a href="../faq/">FAQ</a></li>
+            <li><a href="../support/">Support</a></li>
+            <li><a href="../privacy/">Privacy</a></li>
+            <li class="lang-picker">
+                <details class="lang-dropdown-wrapper">
+                    <summary>English (US)</summary>
+                    <ul class="lang-dropdown">
+                        <li><a href="../../en-us/" class="active">English (US)</a></li>
+                        <li><a href="../../ar-sa/">العربية</a></li>
+                        <li><a href="../../bn-bd/">বাংলা</a></li>
+                        <li><a href="../../ca/">Català</a></li>
+                        <li><a href="../../zh-hans/">简体中文</a></li>
+                        <li><a href="../../zh-hant/">繁體中文</a></li>
+                        <li><a href="../../hr/">Hrvatski</a></li>
+                        <li><a href="../../cs/">Čeština</a></li>
+                        <li><a href="../../da/">Dansk</a></li>
+                        <li><a href="../../nl-nl/">Nederlands</a></li>
+                        <li><a href="../../en-au/">English (Australia)</a></li>
+                        <li><a href="../../en-ca/">English (Canada)</a></li>
+                        <li><a href="../../en-gb/">English (UK)</a></li>
+                        <li><a href="../../fi/">Suomi</a></li>
+                        <li><a href="../../fr-fr/">Français</a></li>
+                        <li><a href="../../fr-ca/">Français (Canada)</a></li>
+                        <li><a href="../../de-de/">Deutsch</a></li>
+                        <li><a href="../../el/">Ελληνικά</a></li>
+                        <li><a href="../../gu-in/">ગુજરાતી</a></li>
+                        <li><a href="../../he/">עברית</a></li>
+                        <li><a href="../../hi/">हिन्दी</a></li>
+                        <li><a href="../../hu/">Magyar</a></li>
+                        <li><a href="../../id/">Indonesia</a></li>
+                        <li><a href="../../it/">Italiano</a></li>
+                        <li><a href="../../ja/">日本語</a></li>
+                        <li><a href="../../kn-in/">ಕನ್ನಡ</a></li>
+                        <li><a href="../../ko/">한국어</a></li>
+                        <li><a href="../../ms/">Melayu</a></li>
+                        <li><a href="../../ml-in/">മലയാളം</a></li>
+                        <li><a href="../../mr-in/">मराठी</a></li>
+                        <li><a href="../../no/">Norsk bokmål</a></li>
+                        <li><a href="../../or-in/">ଓଡ଼ିଆ</a></li>
+                        <li><a href="../../pl/">Polski</a></li>
+                        <li><a href="../../pt-br/">Português (Brasil)</a></li>
+                        <li><a href="../../pt-pt/">Português (Portugal)</a></li>
+                        <li><a href="../../pa-in/">ਪੰਜਾਬੀ</a></li>
+                        <li><a href="../../ro/">Română</a></li>
+                        <li><a href="../../ru/">Русский</a></li>
+                        <li><a href="../../sk/">Slovenčina</a></li>
+                        <li><a href="../../sl-si/">Slovenščina</a></li>
+                        <li><a href="../../es-mx/">Español (México)</a></li>
+                        <li><a href="../../es-es/">Español</a></li>
+                        <li><a href="../../sv/">Svenska</a></li>
+                        <li><a href="../../ta-in/">தமிழ்</a></li>
+                        <li><a href="../../te-in/">తెలుగు</a></li>
+                        <li><a href="../../th/">ไทย</a></li>
+                        <li><a href="../../tr/">Türkçe</a></li>
+                        <li><a href="../../uk/">Українська</a></li>
+                        <li><a href="../../ur-pk/">اردو</a></li>
+                        <li><a href="../../vi/">Tiếng Việt</a></li>
+                        <li><a href="../../bg/">Български</a></li>
+                        <li><a href="../../bn-in/">বাংলা (ভারত)</a></li>
+                        <li><a href="../../en-in/">English (India)</a></li>
+                        <li><a href="../../et/">Eesti</a></li>
+                        <li><a href="../../fa/">فارسی</a></li>
+                        <li><a href="../../fil/">Filipino</a></li>
+                        <li><a href="../../lt/">Lietuvių</a></li>
+                        <li><a href="../../lv/">Latviešu</a></li>
+                        <li><a href="../../sr/">Српски</a></li>
+                        <li><a href="../../sw/">Kiswahili</a></li>
+                    </ul>
+                </details>
+            </li>
+        </ul>
+    </nav>
+
+<!--
+  English only. Facts read on 2026-11-20 from:
+  Safari AutoFill:   https://support.apple.com/guide/iphone/fill-in-forms-iphccfb450b7/ios
+  Text replacement:  https://support.apple.com/guide/iphone/use-text-replacements-iph6d01d862/ios
+  Custom keyboard limits (secure fields, phone pads, apps that refuse custom keyboards, no network or shared
+  container by default): https://developer.apple.com/library/archive/documentation/General/Conceptual/ExtensibilityPG/CustomKeyboard.html
+  TextDrop:   https://apps.apple.com/us/app/id6826123830 (no Full Access)
+  SnippetKeys: https://apps.apple.com/us/app/id1212930162 (no Full Access)
+  Cutling:    the English site strings (translations/en-US.json) and the App Store privacy label; price filled in at build time.
+-->
+    <main class="container container-compare">
+        <div class="page-header">
+            <h1>Put your address, bank details and signature in your iPhone keyboard</h1>
+            <p class="page-subtitle">Steps checked against Apple's guides on 20 November 2026.</p>
+        </div>
+
+        <div class="summary-box">
+            <p>An iPhone can type your details for you in three ways. Safari AutoFill fills web forms from your contact card. Text replacement turns a short code into a longer phrase as you type. A snippet keyboard holds anything you save, bank details and images included, and types it in any app with one tap. Here is when the first two are enough, and how to set up the third.</p>
+        </div>
+
+        <div class="section">
+            <h2>What your iPhone already does</h2>
+            <h3>Safari AutoFill</h3>
+            <p>Go to Settings, Apps, Safari, AutoFill, turn on Use Contact Info, and choose your own card under My Info. Then, in a form on a website, tap a blank field and tap AutoFill Contact above the keyboard. It fills in what your contact card holds, and Apple's guide describes it for forms on webpages in Safari. It won't type your account number into a chat or put your signature at the end of an email.</p>
+            <h3>Text replacement</h3>
+            <p>Touch and hold the globe or emoji key, tap Keyboard Settings, then Text Replacement, and pair a phrase with a shortcut. Apple's own example types "On my way!" when you type "omw". It costs nothing, works as you type in Apple's keyboard, and iCloud can carry it to your other devices. You do have to remember every shortcut, and a phrase is only text.</p>
+            <p>For one or two short phrases, text replacement may be all you need.</p>
+        </div>
+
+        <div class="section">
+            <h2>Set up a keyboard that holds all of it</h2>
+            <ol>
+                <li>Get Cutling from the App Store. It is $4.99, paid once, with no subscription and nothing to unlock later.</li>
+                <li>Open it and save each thing once as a cutling: your home address, your bank's name with the account number, your email signature. Copy the signature from Mail and paste it in, and its bold, italics and links stay. A payment QR code or a photo of your handwritten signature goes in as an image cutling.</li>
+                <li>Add the keyboard. Go to Settings, General, Keyboard, Keyboards, Add New Keyboard, and choose Cutling. Then tap Cutling in that list and turn on Allow Full Access.</li>
+                <li>In any app, switch to Cutling with the globe key and tap a cutling. It is typed where your cursor is, and the globe key takes you back to your usual keyboard.</li>
+            </ol>
+            <h3>Once it is set up</h3>
+            <ul>
+                <li>In an email field, your email cutlings come first.</li>
+                <li>Start typing a cutling's name and it shows up, ready to tap. The text replacements on your iPhone can come in too.</li>
+                <li>A booking reference you only need this week can get a date, and it deletes itself then. A cutling you delete by mistake waits in Recently Deleted for 30 days.</li>
+                <li>iCloud sync is on from the start, so the same cutlings are on your iPad, and on your Mac behind ⌘⇧V.</li>
+            </ul>
+            <p>You can keep up to 100 text cutlings of 1,000 characters each and 25 images.</p>
+        </div>
+
+        <div class="section">
+            <h2>Why the keyboard asks for Full Access</h2>
+            <p>Apple seals off every custom keyboard: by default it has no network access and can't share storage with its own app. Full Access opens that storage, so the keyboard can read the cutlings you saved in the app. Cutling's App Store privacy label says Data Not Collected. There is no account, no analytics, no third-party code and no Cutling server, so your bank details stay on your iPhone and in your own iCloud, unless you turn sync off.</p>
+        </div>
+
+        <div class="section">
+            <h2>Where no custom keyboard works</h2>
+            <p>iOS swaps in its own keyboard in password fields and in phone-number pads, then brings yours back in the next field. An app can also refuse every custom keyboard, and Apple names banking apps as an example. In those places, search for the cutling with Spotlight from the Home Screen, copy it, and paste.</p>
+            <p>Since no custom keyboard can type into a password field anyway, keep passwords in a password manager, which fills them for you.</p>
+        </div>
+
+        <div class="section">
+            <h2>Questions</h2>
+            <details class="faq-item">
+                <summary>Can I paste my address from the iPhone keyboard?</summary>
+                <div class="faq-answer"><p>Yes. Save it as a cutling, add the Cutling keyboard under Settings, General, Keyboard, Keyboards, and tap the address in any app. For web forms in Safari, AutoFill can also fill it in from your contact card.</p></div>
+            </details>
+            <details class="faq-item">
+                <summary>Is it safe to keep bank details in a keyboard app?</summary>
+                <div class="faq-answer"><p>Check the app's privacy label and whether it has a server. Cutling's label says Data Not Collected, it has no server, and your cutlings stay on the device or in your own iCloud. Full Access lets its keyboard read what you saved in the app.</p></div>
+            </details>
+            <details class="faq-item">
+                <summary>Why doesn't my snippet keyboard show up in some fields?</summary>
+                <div class="faq-answer"><p>iOS replaces every custom keyboard with its own in password fields and phone-number pads, and some apps, often banking apps, refuse custom keyboards altogether.</p></div>
+            </details>
+            <details class="faq-item">
+                <summary>Does it work on iPad and Mac?</summary>
+                <div class="faq-answer"><p>Yes. One purchase covers iPhone, iPad and Mac. With iCloud sync on, your cutlings are on each, and on a Mac you open them with ⌘⇧V.</p></div>
+            </details>
+            <div class="cta-row">
+                <a href="https://apps.apple.com/app/apple-store/id6759476314?pt=127609326&amp;ct=web-keyboard-howto&amp;mt=8" class="cta-button">Download on the App Store</a>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>More from this site</h2>
+            <ul>
+                <li><a href="../best-snippet-keyboards-iphone/">Snippet keyboards for iPhone without a subscription</a></li>
+                <li><a href="../paste-alternative/">A Paste alternative you pay for once</a></li>
+                <li><a href="../best-clipboard-managers-mac-iphone/">Clipboard managers for Mac that work with an iPhone</a></li>
+                <li><a href="../faq/">Cutling's FAQ</a></li>
+            </ul>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <ul class="footer-links">
+            <li><a href="../">Home</a></li>
+            <li><a href="../mac/">Mac</a></li>
+            <li><a href="../download/">Download</a></li>
+            <li><a href="../faq/">FAQ</a></li>
+            <li><a href="../support/">Support</a></li>
+            <li><a href="../privacy/">Privacy</a></li>
+            <li><a href="../terms/">Terms</a></li>
+            <li><a href="/en-us/compare/">Compare</a></li>
+            <li><a href="/en-us/paste-alternative/">Paste alternative</a></li>
+            <li><a href="/en-us/iphone-keyboard-address-bank-details/">Address and bank details keyboard</a></li>
+            <li><a href="/en-us/best-snippet-keyboards-iphone/">Snippet keyboards compared</a></li>
+            <li><a href="/en-us/best-clipboard-managers-mac-iphone/">Mac clipboard managers</a></li>
+            <li><a href="/en-us/back-up-iphone-text-replacements/">Back up text replacements</a></li>
+            <li><a href="/en-us/android-to-iphone-clipboard/">Clipboard after Android</a></li>
+        </ul>
+        <p class="copyright">&copy; 2026 Kenneth Johannes Fang. All rights reserved.</p>
+    
+    </footer>
+    <script>document.addEventListener('click',function(e){var b=e.target.closest('.phrase-copy');if(!b)return;
+var t=b.parentNode.querySelector('.phrase-text').textContent.split('\n').map(function(l){return l.trim()}).join('\n').trim(),
+label=b.dataset.label||(b.dataset.label=b.textContent),done=document.documentElement.lang.indexOf('ja')===0?'コピーしました':'Copied';
+function ok(){b.textContent=done;b.classList.add('is-copied');setTimeout(function(){b.textContent=label;b.classList.remove('is-copied')},1600)}
+function old(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';
+document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(_){}a.remove()}
+navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).then(ok,old):old()})</script>
+</body>
+</html>

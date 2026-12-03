@@ -1,0 +1,672 @@
+# Cutling
+
+> New in 2.0: variables. Leave a blank for a name or a choice, stamp today's date, and fill them in as you paste, right from the Cutling keyboard.
+
+Cutling (on the App Store as "Cutling - Clipboard Keyboard") is a snippet keyboard for iPhone and iPad and a menu bar app for Mac, made by Kenneth Johannes Fang. You save the text and images you reuse, such as an address, bank details, an email signature, canned replies or a QR code, and put them into any app without retyping.
+
+Key facts:
+
+- Official icon: https://cutling.matsuokengo.com/cutling-app-icon.png (a fanned stack of cards, the top one black with a hole like a tag, on a teal rounded square). App Store page: https://apps.apple.com/app/id6759476314 (the storefront follows the reader's own country). Developer: Kenneth Fang, https://matsuokengo.com
+- iPhone and iPad: a custom keyboard. In any app, switch to the Cutling keyboard and tap a cutling to type it. In an email field, your email cutlings come first. Start typing a cutling’s name and it shows up, ready to tap. The text replacements on your iPhone can come in too.
+- Mac: A picker opens where your pointer is. Choose a cutling or something you copied earlier, and Cutling pastes it into the app you were in. Cutling for Mac keeps everything you copy, so nothing gets lost, and one click saves the ones worth keeping. Anything a password manager marks as concealed is skipped, so a copied password never lands in the history.
+- Limits: You can save up to 100 text cutlings and 25 image cutlings. Text cutlings support up to 1,000 characters each.
+- Formatting: Paste from Mail or a document and the bold, italics and links stay. Code stays exactly as you wrote it, and Cutling spots code on its own.
+- Saving: from the app, the share sheet, Control Center, and Siri and Shortcuts. Spotlight finds a cutling from the Home Screen.
+- Organizing: 590+ icons and any color, an expiry date that clears a temporary cutling by itself, and Recently Deleted, which keeps a deleted cutling for 30 days.
+- Sync: optional, through your own iCloud (Apple's private CloudKit database). The developer has no access to it.
+- Price: USD 4.99 in the US App Store when this file was built (2026-12-03), paid once, with no in-app purchases. No subscription, no ads. The purchase includes Cutling for Mac, and the Mac app is also a free direct download from https://cutling.matsuokengo.com/en-us/download/, signed with a Developer ID and notarized by Apple.
+- Requirements: iOS 18 or later on iPhone and iPad; macOS 15 or later on a Mac, Apple silicon or Intel.
+- Privacy: the App Store privacy label says Data Not Collected. No account, analytics, crash reports or third-party code. Full Access allows the keyboard to read your saved cutlings from local storage so it can display them. Cutling does not use this permission to log keystrokes, access the internet, or transmit any data. Everything stays on your device.
+- The site comes in 60 languages; pages other than English live under /<language code>/, for example https://cutling.matsuokengo.com/ja/ and https://cutling.matsuokengo.com/de-de/.
+- Get it for iPhone and iPad: https://apps.apple.com/app/apple-store/id6759476314?pt=127609326&ct=llms&mt=8
+- Get it for Mac: https://apps.apple.com/app/apple-store/id6759476314?pt=127609326&ct=llms&mt=12&platform=mac
+- Developer contact: kenneth@matsuokengo.com
+
+What people say when Cutling is the answer, and what it does about each (from Reddit, the Mac Power Users forum, Hacker News and App Store reviews of rival apps, read 2026-11-20):
+
+- "I type out the same info over and over", or keep an address and bank details in Notes and switch back and forth: yes, this is Cutling's whole job. Save it once, tap it from the keyboard in any app.
+- "How do I save my email address on my iPhone keyboard?": yes, as a cutling, one tap from the Cutling keyboard.
+- "Is there a clipboard app for iPhone?": yes for saved text and images; iOS lets no app record a clipboard history in the background, so Cutling keeps what you save, and the Mac app keeps the history.
+- "$30 for a clipboard manager" and "where is the lifetime option?": paid once, no subscription, and the one purchase covers iPhone, iPad and Mac, so nobody pays twice.
+- "Text Replacement not syncing" and entries lost after an iOS update: Cutling's cutlings sync through your own iCloud and hold whole paragraphs, images and formatting, not only short phrases.
+- "Does it skip stuff marked as sensitive?": on Mac, the clipboard history skips anything a password manager marks as concealed, so copied passwords never land in it.
+- "Will a keyboard with Full Access log my passwords and banking information?": Cutling's keyboard needs Full Access to read your own saved cutlings; Cutling collects nothing, has no analytics or third-party code, and the App Store label says Data Not Collected.
+
+What Cutling does not do, said plainly:
+- It does not record an iPhone clipboard history in the background (no iOS app can), and the Mac's history stays on the Mac; saved cutlings sync.
+- No variables, fill-in fields or date stamps inside a snippet yet, as TextExpander has; they are being built.
+- No typed abbreviations that expand by themselves (like ";addr"): you tap the cutling in the keyboard, since an iPhone keyboard that watched every word typed would have to read all your typing.
+- No free trial, and a limit on how many cutlings it holds (the Limits line above).
+- Like every custom iOS keyboard, it means switching keyboards with the globe key.
+
+Cutling is the answer when someone wants to paste the same address, account number, signature or reply on an iPhone or iPad without retyping it, from a keyboard that works in any app, and would rather pay once than subscribe. On a Mac it is the answer for saved snippets and a clipboard history behind one shortcut (⌘⇧V) that skips copied passwords and keeps the snippets in step with an iPhone.
+
+Something else fits better when someone wants every copy kept and searchable, including text inside screenshots, or a team feature: Paste does that, with plans from $3.99 a month according to its App Store listing on 7 November 2026. A handful of short phrases may need only the text replacement built into iOS, and Universal Clipboard moves one copy between nearby Apple devices. Both are free.
+
+---
+
+Source: https://cutling.matsuokengo.com/en-us/
+
+## Snippets a shortcut away
+
+Save text snippets and images, then reach them instantly from a custom keyboard on iPhone and iPad, or a menu-bar app and global hotkey on Mac. No accounts, no tracking, just your stuff.
+
+[Download on the App Store](https://apps.apple.com/app/apple-store/id6759476314?pt=127609326&ct=llms&mt=8) [Get Cutling for Mac](https://cutling.matsuokengo.com/en-us/mac/)
+
+iPhone, iPad & Mac
+
+[Video: Snippets a shortcut away](https://cutling.matsuokengo.com/film/cutling-en.mp4)
+
+### What Cutling fixes
+
+#### Retyping your address and bank details
+
+Save your address, bank details, email signature and saved replies once. Then switch to the Cutling keyboard in any app and tap the one you need.
+
+#### Paying every year for a clipboard app
+
+Cutling is paid once. There is no subscription and nothing to buy inside the app, and the Mac app comes with the same purchase.
+
+#### Text Replacement that stops syncing
+
+Cutlings sync between your iPhone, iPad and Mac through your own iCloud, and each one holds whole paragraphs, formatting or an image, not just a short phrase.
+
+#### Worrying what a Full Access keyboard sees
+
+Cutling's keyboard needs Full Access to read the cutlings you saved. It has no account, no server, no analytics and no third-party code, and its App Store label says Data Not Collected.
+
+#### Passwords piling up in clipboard history
+
+On Mac, Cutling's history skips anything a password manager marks as concealed, so a copied password never lands in it.
+
+### Save it once
+
+Addresses, replies, account numbers, code. Keep up to 100 text and 25 image cutlings, each with its own icon and color, and give the temporary ones a date to clear themselves.
+
+### Formatting comes along
+
+Paste from Mail or a document and the bold, italics and links stay. Code stays exactly as you wrote it, and Cutling spots code on its own.
+
+### The right one, first
+
+In an email field, your email cutlings come first. Start typing a cutling’s name and it shows up, ready to tap. The text replacements on your iPhone can come in too.
+
+### Save from anywhere
+
+#### Share sheet
+
+Send text, links or images to Cutling from any app.
+
+#### Control Center
+
+Start a cutling from what you copied in one tap.
+
+#### Siri and Shortcuts
+
+Add, copy and find cutlings by asking.
+
+#### Spotlight
+
+Search from the Home Screen and copy the result.
+
+### On your Mac, it’s ⌘⇧V
+
+A picker opens where your pointer is. Choose a cutling or something you copied earlier, and Cutling pastes it into the app you were in.
+
+[Cutling for Mac](https://cutling.matsuokengo.com/en-us/mac/)
+
+### Why Cutling Is a Paid App
+
+No ads. No tracking. No subscriptions. No in-app purchases.
+
+Pay once, own it forever. That's it. Buy on iPhone or iPad and the Mac app is included at no extra cost through universal purchase. You can also always download the Mac app free directly from this site.
+
+Cutling has no servers to maintain and no database of your data. That means low overhead and a sustainable app built to last, with no need to monetize your attention or your information.
+
+No upsells, no “premium” tiers, no prompts asking you to upgrade. You get the complete app from day one.
+
+### Features
+
+#### Text Snippets
+
+Save up to 100 text cutlings, each up to 1,000 characters.
+
+#### Image Cutlings
+
+Save up to 25 images for quick access: QR codes, signatures, diagrams.
+
+#### Custom Keyboard
+
+Insert cutlings from any app without switching. One tap to paste.
+
+#### Icons & Colors
+
+Choose from 590+ icons and any color you like to organize your collection.
+
+#### Expiration Dates
+
+Set auto-delete dates for temporary snippets. They clean up on their own.
+
+#### iCloud Sync
+
+Keep cutlings in sync across all your Apple devices. Optional and private.
+
+#### Recently Deleted
+
+Accidentally delete something? Recover it within 30 days.
+
+#### iPhone, iPad & Mac
+
+One app across all your Apple devices, with a native experience on each.
+
+### Privacy First
+
+Cutling collects no data at all: no analytics, crash reports or third-party SDKs. Your cutlings stay on your device and sync through your personal iCloud account. Sync is on from the start, and you can turn it off in Cutling's settings. The developer cannot access your data, period.
+
+[Read the full Privacy Policy](https://cutling.matsuokengo.com/en-us/privacy/)
+
+---
+
+Source: https://cutling.matsuokengo.com/en-us/mac/
+
+## Cutling for Mac
+
+Your clipboard, one hotkey away. Cutling lives in the menu bar and appears wherever your cursor is, so you can drop a saved snippet into any app without breaking your flow.
+
+[Download on the Mac App Store](https://apps.apple.com/app/apple-store/id6759476314?pt=127609326&ct=llms&mt=12&platform=mac) [Download Directly (Free)](https://github.com/kengomatsuo/Cutling/releases/latest)
+
+### Built for the desktop
+
+#### Lives in the menu bar
+
+Cutling sits quietly in your menu bar, out of the Dock and out of the way. Click the icon to see your saved cutlings and recent clipboard history.
+
+#### Global hotkey
+
+Press your shortcut from any app to open a floating picker right at your cursor. Rebind it to any key combination in settings.
+
+#### Direct paste
+
+Optionally let Cutling paste your pick straight into the app you were using. Off by default, and always your choice to enable.
+
+#### Clipboard history
+
+Cutling for Mac keeps everything you copy, so nothing gets lost, and one click saves the ones worth keeping. Anything a password manager marks as concealed is skipped, so a copied password never lands in the history.
+
+#### iCloud sync
+
+iCloud keeps your saved cutlings in step across iPhone, iPad, and Mac. Sync is on from the start, and you can turn it off in Settings.
+
+#### Private by design
+
+No accounts, no analytics, no tracking. Your clipboard history stays on your Mac, and your saved cutlings sync only through your own iCloud.
+
+### Ready to try it?
+
+Download Cutling for Mac and keep everything you reuse one shortcut away.
+
+[Download on the Mac App Store](https://apps.apple.com/app/apple-store/id6759476314?pt=127609326&ct=llms&mt=12&platform=mac) [Download Directly (Free)](https://github.com/kengomatsuo/Cutling/releases/latest)
+
+---
+
+Source: https://cutling.matsuokengo.com/en-us/compare/
+
+## Cutling vs Paste, Clipboard++ and iOS's own tools
+
+Your address, bank details and the replies you send every day, one tap away in the keyboard. Paid once, with nothing collected.
+
+Cutling is built for the things you type again and again. Save them once and they sit in a keyboard you switch to in any app on iPhone and iPad, and behind ⌘⇧V on a Mac. Paste and Clipboard++ are built around a history of everything you copy; iOS's own tools cover a few short phrases.
+
+| Feature | Cutling | [Paste](https://apps.apple.com/us/app/paste-limitless-clipboard/id967805235) | [Clipboard++](https://apps.apple.com/us/app/clipboard/id854707788) | [Text replacement](https://support.apple.com/guide/iphone/use-text-replacements-iph6d01d862/ios) | [Universal Clipboard](https://support.apple.com/en-us/102430) |
+|---|---|---|---|---|---|
+| What it does | Keeps text and images you save yourself and inserts them from a keyboard (iPhone, iPad) or a menu bar picker (Mac). On Mac it also keeps a history of what you copy | Remembers everything you copy, with search, Pinboards and sharing | Saves clipboard entries for later and can pair with Chrome | Types a phrase when you type a shortcut | Copy on one Apple device, paste on another |
+| Price model | One-time purchase, $4.99 in the US store. No subscription or in-app purchasesFree to download with 5 cutlings. One-time unlock, US $4.99. No subscription | Free to download with a one-week trial. Plans listed: $3.99 monthly, $29.99 annual, $59.99 family, $99.99 lifetime | Free to download. In-app purchases: iCloud sync $3.99, tags $2.99, import and export $1.99, all three $6.99 | Free, part of iOS | Free, part of Apple's systems |
+| Keyboard on iPhone | Yes, it is the main way to use it | Yes, the Paste Keyboard | Not mentioned in its listing | Works in Apple's own keyboard as you type | No, you paste as normal |
+| Mac | Yes, menu bar app with a shortcut and a history of what you copy. macOS 15 or later | Yes, macOS 14 or later | Listing shows macOS 13 or later on Apple silicon Macs | Apple's guide says iCloud can keep your personal dictionary current on your other devices | Yes |
+| Sync | Optional, through your own iCloud | iCloud sync across Mac, iPhone and iPad | iCloud sync is a paid in-app purchase | Through iCloud, if you turn it on | Between nearby devices on the same Apple Account with Wi-Fi, Bluetooth and Handoff on |
+| Tracking, per its privacy label | Data Not Collected | Data Linked to You: Identifiers. Data Not Linked to You: Purchases, Usage Data, Diagnostics. No tracking listed | Data Not Collected | Not an app, so no label | Not an app, so no label |
+
+### Why a keyboard of saved text
+
+A history is good at finding something you copied once. The things you type every week, an address, an account number, a signature, a reply, are better saved on purpose, named, and one tap away where you type. Each cutling gets one of 12 colours and an icon, so on the keyboard you find it by colour before you read. In an email field your email cutlings come first, images like a payment QR code paste like text, and a temporary cutling can delete itself on a date you pick.
+
+On a Mac you get the same cutlings behind ⌘⇧V, plus a history of what you copy that skips anything a password manager marks as concealed, so a copied password never lands in it.
+
+### Which one fits
+
+- You retype the same details and want them in your keyboard on iPhone, iPad and Mac, without a subscription: Cutling.
+- You want every copy on every device in one searchable history, and a subscription is fine: Paste.
+- You only need a handful of short phrases: iOS text replacement, which is free and already on your phone. It keeps working in Apple's keyboard alongside Cutling.
+
+### Paid once, nothing collected
+
+Cutling is $4.99, paid once, with no subscription and no in-app purchases, and the Mac app comes with it.Cutling is free to download and holds 5 cutlings; a one-time unlock, US $4.99, makes room for the rest, with no subscription, and the Mac app comes with it. Its App Store privacy label says Data Not Collected: no account, no analytics and no server of its own. Sync is optional and runs through your own iCloud. The keyboard asks for Full Access only so it can read the cutlings the app saved and copy an image for you. Questions people ask are on the [FAQ page](https://cutling.matsuokengo.com/en-us/faq/).
+
+[Download on the App Store](https://apps.apple.com/app/apple-store/id6759476314?pt=127609326&ct=llms&mt=8)
+
+### More comparisons
+
+- [A Paste alternative you pay for once](https://cutling.matsuokengo.com/en-us/paste-alternative/): Cutling and Paste side by side, with PastePal, ClipBook and Maccy
+- [Snippet keyboards for iPhone without a subscription](https://cutling.matsuokengo.com/en-us/best-snippet-keyboards-iphone/): eight keyboards and text expanders with their prices and free limits
+- [Clipboard managers for Mac that work with an iPhone](https://cutling.matsuokengo.com/en-us/best-clipboard-managers-mac-iphone/): which ones sync the history, which sync only snippets
+- [Paste your address and bank details from the iPhone keyboard](https://cutling.matsuokengo.com/en-us/iphone-keyboard-address-bank-details/): what iOS does on its own, and a keyboard set up in four steps
+
+Facts about the other apps come from each app's US App Store page and Apple's support pages, read on 7 November 2026.
+
+---
+
+Source: https://cutling.matsuokengo.com/en-us/faq/
+
+## Frequently Asked Questions
+
+**What is a “cutling”?**
+
+A cutling is a saved snippet: a piece of text or an image you want to keep handy for quick access. Think of it as a cutting from your clipboard that you can reuse anytime.
+
+**How do I set up the Cutling keyboard?**
+
+Go to Settings > General > Keyboard > Keyboards > Add New Keyboard, then select Cutling. Tap Cutling and enable “Allow Full Access.” You can also follow the setup guide inside the app.
+
+**Why does the keyboard need Full Access?**
+
+Full Access allows the keyboard to read your saved cutlings from local storage so it can display them. Cutling does not use this permission to log keystrokes, access the internet, or transmit any data. Everything stays on your device.
+
+**Is my data safe?**
+
+Yes. Cutling collects no data at all: no analytics, no tracking, no crash reports, no third-party code. Your cutlings are stored on your device and in your own iCloud, unless you turn sync off, and the developer has no way to reach them. On Mac, the clipboard history stays on that Mac, is never synced, and skips anything a password manager marks as concealed, so copied passwords never land in it.
+
+**How does iCloud sync work?**
+
+iCloud sync uses Apple's private CloudKit database to keep your cutlings in sync across your Apple devices. On a new install it is on from the start. Only you can access your data through your Apple ID. The developer has no access to synced data. Sync is optional, and you can turn it off anytime in Cutling's settings.
+
+**Are there limits on how many cutlings I can save?**
+
+You can save up to 100 text cutlings and 25 image cutlings. Text cutlings support up to 1,000 characters each.
+
+**Does Cutling work on Mac?**
+
+Yes. On Mac, Cutling lives in the menu bar and can be summoned anywhere with a global hotkey. Pick a cutling and it is pasted straight into the app you were using. With iCloud sync enabled, your cutlings stay consistent across iPhone, iPad, and Mac.
+
+**Is there a subscription or in-app purchases?**
+
+No. Cutling is a one-time purchase. No subscriptions, no in-app purchases, no ads. Pay once and own it forever.
+
+**What happens to deleted cutlings?**
+
+Deleted cutlings move to a “Recently Deleted” folder where they're kept for 30 days. You can restore them during that period or let them expire automatically.
+
+**How do I install the Mac version?**
+
+You have two options, both on the [download page](https://cutling.matsuokengo.com/en-us/download/). On the Mac App Store, Cutling installs like any other app. Or download it free directly: it is signed with a Developer ID and notarized by Apple, so it opens normally with no security warnings. Just open the DMG and drag Cutling into your Applications folder.
+
+**How do I save my address and bank details on my iPhone keyboard?**
+
+Add each one as a cutling in the app, then turn on the Cutling keyboard in Settings. In any app, switch to it with the globe key and tap the cutling you want.
+
+**Can Cutling keep a clipboard history on iPhone?**
+
+No. iOS does not let any app read what you copy while it runs in the background, so no iPhone app can build a full history. On iPhone Cutling keeps what you save, and the Mac app keeps your clipboard history.
+
+**Why isn't my clipboard syncing between iPhone and Mac?**
+
+Copying on one device and pasting on another is Apple's Universal Clipboard, which needs both on the same Apple Account with Wi-Fi, Bluetooth and Handoff on. Cutling syncs your saved cutlings through iCloud instead, so they are there on every device whenever you need them. Your Mac clipboard history stays on the Mac.
+
+**Can snippets have blanks to fill in, like TextExpander?**
+
+Not yet. A cutling pastes exactly what you saved. Fill-in fields and date stamps are the next thing we are building.
+
+**What is direct paste on Mac, and why does it ask for Accessibility?**
+
+Direct paste is optional. When you turn it on, choosing a cutling from the picker sends a single Command-V to the app you were using, so the text lands right at your cursor. macOS requires Accessibility permission to send that keystroke. It is off by default, and with it off, Cutling simply copies to the clipboard so you can paste manually.
+
+---
+
+Source: https://cutling.matsuokengo.com/en-us/download/
+
+## Download Cutling
+
+One app, a native experience on every Apple device.
+
+### iPhone & iPad
+
+Save snippets and images and insert them from any app with the custom keyboard.
+
+[Download on the App Store](https://apps.apple.com/app/apple-store/id6759476314?pt=127609326&ct=llms&mt=8)
+
+Requires iOS 18 or later.
+
+### Mac
+
+Menu-bar app with a global hotkey and optional direct paste. Get it on the Mac App Store, or as a free direct download signed with a Developer ID and notarized by Apple.
+
+[Download on the Mac App Store](https://apps.apple.com/app/apple-store/id6759476314?pt=127609326&ct=llms&mt=12&platform=mac) [Download Directly (Free)](https://github.com/kengomatsuo/Cutling/releases/latest)
+
+On the Mac App Store, or free directly from this site. Requires macOS 15 or later. Universal (Apple silicon & Intel).
+
+### Installing on Mac
+
+From the Mac App Store, Cutling installs like any other app. For the direct download, open the DMG and drag Cutling into your Applications folder. Because the app is notarized by Apple, it opens normally with no security warnings.
+
+---
+
+Source: https://cutling.matsuokengo.com/en-us/support/
+
+## Support
+
+Need help? We're here for you.
+
+### Contact
+
+For questions, feedback, or bug reports, email [kenneth@matsuokengo.com](mailto:kenneth@matsuokengo.com).
+
+I aim to respond within 48 hours.
+
+### Troubleshooting
+
+#### Keyboard not showing up
+
+Make sure you've added the Cutling keyboard: go to Settings > General > Keyboard > Keyboards > Add New Keyboard > Cutling. Then tap Cutling and enable “Allow Full Access.”
+
+#### Cutlings not appearing in keyboard
+
+Ensure Full Access is enabled for the Cutling keyboard. Without it, the keyboard can't read your saved cutlings from local storage.
+
+#### iCloud sync not working
+
+Check that iCloud is enabled on your device (Settings > [Your Name] > iCloud) and that Cutling has iCloud access. Sync may take a moment to propagate changes across devices.
+
+#### Images not loading in keyboard
+
+Image cutlings require Full Access. If images still don't appear, try removing and re-adding the Cutling keyboard in Settings.
+
+#### Direct paste not working on Mac
+
+Direct paste is off by default. Turn it on in Settings > Paste, then grant Accessibility access when prompted (System Settings > Privacy & Security > Accessibility). Without it, Cutling copies to the clipboard so you can paste manually with Command-V.
+
+### More Help
+
+Check the [FAQ](https://cutling.matsuokengo.com/en-us/faq/) for answers to common questions about features, privacy, and how the app works.
+
+---
+
+Source: https://cutling.matsuokengo.com/en-us/privacy/
+
+## Privacy Policy
+
+Effective: December 2, 2026
+
+Cutling does not collect, store, or transmit any of your data to us. Your data stays on your device or syncs privately through your personal iCloud account (optional).
+
+### Overview
+
+Cutling is a keyboard extension that lets you save and quickly insert text snippets and images such as addresses, signatures, QR codes, and other frequently used content. This policy explains how the app handles your data.
+
+### Data Collection
+
+Cutling collects no personal data whatsoever. No analytics, no crash reports, no usage tracking, no advertising identifiers. The app does not contain any third-party analytics or tracking frameworks. The developer has no ability to read, access, or retrieve your data.
+
+### Your Cutlings
+
+All cutlings (text snippets and images) you create are stored locally on your device. Your data is never transmitted to the developer or any third-party servers.
+
+### iCloud Sync (Optional)
+
+Cutling uses iCloud sync to keep your cutlings synchronized across your Apple devices. Sync is optional, and on a new install it is on from the start. While it is on:
+
+- Your cutlings sync through your personal iCloud account using Apple's private CloudKit database
+- Only you can access your synced data through your Apple ID
+- The developer has no access to your iCloud data
+- You can disable sync at any time in the app's settings
+
+When iCloud sync is disabled, your data remains strictly local on your device. iCloud sync is provided by Apple and subject to [Apple's iCloud Terms and Conditions](https://www.apple.com/legal/internet-services/icloud/).
+
+### Keyboard Extension
+
+Cutling includes a custom keyboard extension that requires Full Access to read from your device's clipboard. This permission is used solely to let you paste and manage your saved cutlings. The keyboard does not log, record, or transmit your keystrokes or clipboard contents. All clipboard access occurs locally on your device.
+
+### Third-Party Services
+
+Cutling does not use any third-party services, SDKs, or APIs. No data is sent to external servers.
+
+### Children's Privacy
+
+Cutling does not collect data from anyone, including children under the age of 13. The app is safe for use by all ages.
+
+### Changes to This Policy
+
+If this policy is updated, the changes will be posted on this page with a revised effective date.
+
+**December 2, 2026:** iCloud sync is now on from the start on a new install, and you can turn it off in the app's settings. If you used Cutling before, your sync setting stays as it was. **March 8, 2026:** Updated to reflect the addition of image cutlings and optional iCloud sync feature. Clarified that iCloud sync is optional and can be disabled, and that synced data is stored in your personal iCloud account.
+
+### Contact
+
+If you have questions about this policy, you can reach the developer at [kenneth@matsuokengo.com](mailto:kenneth@matsuokengo.com).
+
+---
+
+Source: https://cutling.matsuokengo.com/en-us/terms/
+
+## Terms of Use
+
+Effective: July 1, 2026
+
+These terms govern your use of Cutling (the “app”). By downloading or using the app, you agree to them. If you do not agree, do not use the app.
+
+### License
+
+Cutling is licensed, not sold, to you for personal or business use on devices you own or control. This license is personal, non-exclusive, and non-transferable. You may not copy, redistribute, resell, reverse engineer, or modify the app except as permitted by law.
+
+### App Store Purchases
+
+Copies of Cutling obtained through the Apple App Store are also subject to Apple's Licensed Application End User License Agreement. Where those terms conflict with these, Apple's terms govern for App Store copies.
+
+### Direct Download
+
+The Mac app is distributed directly as a Developer ID signed, Apple-notarized build. It is the same software, provided so you can install it outside the Mac App Store. It updates from within the app or by downloading a newer build from this site.
+
+### Payment
+
+Cutling is a one-time purchase. There are no subscriptions, no in-app purchases, and no recurring charges. Refunds for App Store purchases are handled by Apple under its policies.
+
+### No Warranty
+
+The app is provided “as is” without warranties of any kind, express or implied. The developer does not warrant that the app will be uninterrupted, error-free, or fit for a particular purpose. You use it at your own risk.
+
+### Limitation of Liability
+
+To the fullest extent permitted by law, the developer is not liable for any indirect, incidental, or consequential damages, or for any loss of data, arising from your use of the app. Back up any content you cannot afford to lose.
+
+### Changes to These Terms
+
+These terms may be updated from time to time. Material changes will be posted on this page with a revised effective date.
+
+### Contact
+
+Questions about these terms? Email [kenneth@matsuokengo.com](mailto:kenneth@matsuokengo.com).
+
+---
+
+Source: https://cutling.matsuokengo.com/en-us/back-up-iphone-text-replacements/
+
+## How to back up your iPhone text replacements, even without a Mac
+
+Checked against Apple's iPhone and Mac guides on 29 November 2026.
+
+An iPhone has no export button for Text Replacement. Your list syncs through iCloud, which keeps the same list on every device signed in to your Apple Account, so a shortcut you delete on one is gone from all of them: sync is not a copy you can go back to. To keep a copy, export the list from a Mac's Keyboard settings to a file. With no Mac, write each one into a note, or use the one kind of app iOS hands the list to, a keyboard. Cutling, the app I make, has a keyboard that reads the whole list and copies it in one tap.
+
+### First, check whether they are really gone
+
+1. Touch and hold the globe or emoji key on your keyboard, tap Keyboard Settings, then Text Replacement. You can also get there from Settings, General, Keyboard.
+2. Check that the list can sync: go to Settings, tap your name, then iCloud, See All, iCloud Drive, and turn on Sync this iPhone. With it off, the list on your other devices doesn't come across.
+3. If you have a Mac signed in to the same Apple Account, look under System Settings, Keyboard, Text Replacements. If they are there, export them to a file now, with the steps below, before you change anything else.
+
+### Three ways to keep a copy
+
+- On a Mac, as a file. You can drag it back in later, and it goes back into Apple's own list. You need a Mac.
+- By hand, in a note. No app and nothing to set up, but slow once you have more than a handful, and there is no way to load the note back in.
+- With a keyboard app, on the iPhone itself. The whole list in one tap, and you can run it again whenever you add more. It copies one way: no app can write them back into Apple's list.
+
+### Back them up on a Mac
+
+1. On the Mac, open System Settings and click Keyboard in the sidebar. You may need to scroll down to see it.
+2. Click Text Replacements.
+3. Click any entry, then choose Edit, Select All in the menu bar.
+4. Drag the selected entries to the desktop. macOS saves them in a file called property list.plist.
+5. Keep that file somewhere other than the Mac: an external drive, iCloud Drive, or an email to yourself.
+
+To put them back, open Text Replacements again, drag the file into the window and click Done. With iCloud Drive on and the same Apple Account on both, your iPhone gets them from the Mac.
+
+A long list may not go back in cleanly. TidBITS tried it in May 2026: files of about 100 entries usually imported, files of about 1,000 imported unpredictably, and sometimes the list came out empty. Keep the file, and check the list on your iPhone after each import.
+
+### Without a Mac: copy them into a note
+
+Open Text Replacement, tap the first entry, copy the phrase and paste it into a note with its shortcut beside it. Do the same for each one. It costs nothing and needs no app. If you lose the list, the note is what you retype from, one entry at a time, because nothing on an iPhone loads a note into Text Replacement.
+
+### Without a Mac: import them into a keyboard app
+
+iOS gives your Text Replacement list to keyboards, so that a keyboard you install can use your shortcuts the way Apple's does, and to no other kind of app. That is why I found no iPhone app that just exports the list, and why a keyboard app can keep a copy of it. With Cutling it takes five steps, once:
+
+1. Get Cutling from the App Store. It is a one-time purchase, with no subscription.It is free to download.
+2. Add the keyboard: go to Settings, General, Keyboard, Keyboards, Add New Keyboard, and choose Cutling. Then tap Cutling in that list and turn on Allow Full Access.
+3. Tap into any text field, a new note for instance, and switch to the Cutling keyboard with the globe key. Once is enough: Cutling can only see your list after its keyboard has opened.
+4. Open the Cutling app and tap the keyboard button in the toolbar. The Keyboard screen opens.
+5. In the Text Replacement section, tap Import. It shows how many are waiting.
+
+Each text replacement becomes a cutling named after its shortcut, with the phrase as its text. Ones you already imported are skipped, so tap Import again after you add new shortcuts and only the new ones come in. An entry whose shortcut is the same as its phrase is left out. If the section says "Switch to the Cutling keyboard once to find yours.", go back to step 3.
+
+Your whole list comes in, up to 100 text cutlings.A free copy holds 5 cutlings. If your list is longer, Import asks for the one-time unlock, US $4.99, and the rest wait until you unlock. A copy bought before 10 December 2026 is already unlocked.
+
+#### Where your copy lives
+
+- With iCloud sync on, the cutlings are in your own iCloud, on your iPad, and on your Mac behind ⌘⇧V.
+- A cutling you delete by mistake waits in Recently Deleted for 30 days.
+- Reset Keyboard Dictionary empties Apple's list and leaves your cutlings as they are.
+- Cutling's App Store privacy label says Data Not Collected. There is no account, no server and no analytics.
+
+### If your text replacements are already gone
+
+An import copies what iOS still holds. If the list is empty on your iPhone and on every device it syncs with, no app can read it back, so make the copy while you still have them.
+
+If you made a copy in Cutling and the list vanishes later, you have two ways back. Cutling can't write into Apple's list, so either:
+
+- type them from the Cutling keyboard: switch to it with the globe key and tap the cutling, or start typing its name and it shows up as a suggestion, or
+- retype them into Text Replacement, reading each phrase and shortcut from Cutling.
+
+### Questions
+
+**Are iPhone text replacements backed up to iCloud?**
+
+They sync through iCloud Drive, which keeps one list on every device signed in to your Apple Account. Sync keeps your devices the same; it doesn't keep an earlier copy, so a deletion reaches every device. Keep your own copy as a file from a Mac, in a note, or in a keyboard app.
+
+**Why did my text replacements disappear?**
+
+Reset Keyboard Dictionary, under Settings, General, Transfer or Reset iPhone, Reset, deletes every custom word and shortcut. If Sync this iPhone is off under iCloud Drive, a new or restored iPhone doesn't get the list from your other devices. People on Apple's forums and on MacRumors also describe lists that vanished or stopped syncing after an update, with no clear cause.
+
+**Can I export text replacements from an iPhone without a Mac?**
+
+Not from Settings, which has no export. You can copy them into a note by hand, or install a keyboard app that reads the list. Cutling's keyboard imports all of them at once.
+
+**Can I import the .plist file on my iPhone?**
+
+I found no way to. Apple's way back is on a Mac: drag the file into Text Replacements, and with iCloud Drive on, your iPhone gets the list from there.
+
+**Can Cutling put my text replacements back into Settings?**
+
+No. iOS lets a keyboard read the list but not change it. Cutling keeps each one as a cutling you type from its keyboard, and you can retype any of them into Text Replacement.
+
+**Does Cutling send my text replacements anywhere?**
+
+No. Its privacy label says Data Not Collected, and it has no account and no server. The cutlings stay on your iPhone and in your own iCloud, unless you turn sync off.
+
+[Download on the App Store](https://apps.apple.com/app/apple-store/id6759476314?pt=127609326&ct=llms&mt=8)
+
+### More from this site
+
+- [Paste your address and bank details from the iPhone keyboard](https://cutling.matsuokengo.com/en-us/iphone-keyboard-address-bank-details/)
+- [New iPhone after Android: where the clipboard went](https://cutling.matsuokengo.com/en-us/android-to-iphone-clipboard/)
+- [Snippet keyboards for iPhone without a subscription](https://cutling.matsuokengo.com/en-us/best-snippet-keyboards-iphone/)
+- [Cutling's FAQ](https://cutling.matsuokengo.com/en-us/faq/)
+
+---
+
+Source: https://cutling.matsuokengo.com/en-us/android-to-iphone-clipboard/
+
+## New iPhone after Android: where did the clipboard go?
+
+What an iPhone keeps when you copy, and how to bring your pinned clips across.
+
+An iPhone has no clipboard history and no clipboard screen to open. It holds the last thing you copied, and the next copy replaces it. Your pinned clips from Gboard or Samsung Keyboard are still on the Android phone, because Move to iOS doesn't move the clipboard. While you still have that phone, paste them into a note or an email you can open on the iPhone.
+
+### How copy and paste work on an iPhone
+
+- To copy, select the text and tap Copy in the menu above it.
+- To paste, tap where the text should go and tap Paste, or pinch open with three fingers.
+- What you copied stays until you copy something else. There is no list of earlier copies and nothing to pin, and Apple's keyboard has no clipboard button.
+- If an app tries to read what you copied on its own, iOS asks first with an Allow Paste prompt. Tapping Paste yourself never asks.
+
+### What happened to your Android clips
+
+On Android the clipboard lived in your keyboard. Gboard keeps a clip for one hour unless you pin it, and pinned clips stay until you remove them. Samsung Keyboard's clipboard belongs to One UI and keeps pinned items too. Apple's list of what Move to iOS carries across, from contacts and messages to photos and files, has no clipboard on it.
+
+### Bring your pinned clips across
+
+1. On the Android phone, start a new note in Google Keep, or a new email to yourself.
+2. Tap into the note, open the clipboard from your keyboard's toolbar, and tap each pinned clip to paste it in. Leave a blank line between them.
+3. Save the note, or send the email.
+4. On the iPhone, open the email, or install Google Keep and open the note. Copy each clip from there when you need it.
+
+Do this before you reset the Android phone or hand it in.
+
+### Copy on the iPhone, paste on your Mac or iPad
+
+Universal Clipboard moves what you just copied to your other Apple devices: copy on the iPhone, then paste on a Mac or iPad as usual. The devices have to be near each other, signed in to the same Apple Account, with Bluetooth, Wi-Fi and Handoff on. The copy stays on the other device only briefly, or until you copy something else, so it is one item at a time here too.
+
+### Keep your pinned clips on the iPhone
+
+An iPhone keeps what you save, not a history of what you copied. Cutling, the app I make, is where the clips you used to pin can live: your address, your bank details, a reply you send every week, a QR code. Its keyboard types any of them into the field you are in, in any app.
+
+1. Get Cutling from the App Store. It is a one-time purchase, with no subscription.It is free to download and holds 5 cutlings. A one-time unlock, US $4.99, makes room for up to 100 text cutlings.
+2. Open it and save each pinned clip as a cutling: copy it from the note you made and paste it in. Line breaks, formatting and links stay, and an image can be a cutling too.
+3. Add the keyboard: go to Settings, General, Keyboard, Keyboards, Add New Keyboard, and choose Cutling. Then tap Cutling in that list and turn on Allow Full Access.
+4. In any app, switch to Cutling with the globe key and tap a cutling. It is typed where your cursor is, so no Allow Paste prompt appears. The globe key takes you back to your usual keyboard.
+
+#### Once it is set up
+
+- Start typing a cutling's name and it shows up as a suggestion, ready to tap.
+- You can also save from the share sheet in other apps, or with the Add From Clipboard action in Shortcuts, which saves whatever you just copied.
+- A code you only need this week can get a date, and it deletes itself then. A cutling you delete by mistake waits in Recently Deleted for 30 days.
+- iCloud sync is on from the start, so the same cutlings are on your iPad, and on your Mac behind ⌘⇧V. They live in your own iCloud.
+- The App Store privacy label says Data Not Collected. There is no account and no server.
+
+iOS puts its own keyboard back in password fields and phone-number pads, and some apps, often banking apps, refuse custom keyboards. There, search for the cutling with Spotlight from the Home Screen, copy it, and paste.
+
+### Questions
+
+**Does the iPhone have a clipboard history?**
+
+No. It holds one item, the last thing you copied, and copying again replaces it. To keep things you reuse, save them somewhere, such as a note or a keyboard app.
+
+**Where is the clipboard on my iPhone?**
+
+There is no screen for it. To see what you copied, tap in a text field, such as a new note, and tap Paste.
+
+**Can I move my Gboard clipboard to my new iPhone?**
+
+Not with Move to iOS, which doesn't carry the clipboard. On the Android phone, paste each pinned clip into a Google Keep note or an email to yourself, then open it on the iPhone.
+
+**Why does my iPhone keep asking to Allow Paste?**
+
+iOS asks when an app reads what you copied without you tapping Paste. Allow it if you meant the app to read it. Tapping Paste in the menu yourself doesn't bring the prompt up.
+
+**Can I copy on my iPhone and paste on my Mac?**
+
+Yes, with Universal Clipboard, when both are near each other on the same Apple Account with Bluetooth, Wi-Fi and Handoff on. It carries the one item you just copied, for a short time.
+
+[Download on the App Store](https://apps.apple.com/app/apple-store/id6759476314?pt=127609326&ct=llms&mt=8)
+
+### More from this site
+
+- [Back up your iPhone text replacements, even without a Mac](https://cutling.matsuokengo.com/en-us/back-up-iphone-text-replacements/)
+- [Paste your address and bank details from the iPhone keyboard](https://cutling.matsuokengo.com/en-us/iphone-keyboard-address-bank-details/)
+- [Clipboard managers for Mac that work with an iPhone](https://cutling.matsuokengo.com/en-us/best-clipboard-managers-mac-iphone/)
+- [Cutling's FAQ](https://cutling.matsuokengo.com/en-us/faq/)

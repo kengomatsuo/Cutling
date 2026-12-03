@@ -349,7 +349,8 @@ def clean_generated(locales):
         if name in protected_names or name.startswith("."):
             continue
         current_web_codes = {web_code(loc["code"]) for loc in locales}
-        if name not in current_web_codes:
+        # Only a folder named like a language code is an old locale's: hand-made folders (film/, the explainer films) stay.
+        if name not in current_web_codes and re.fullmatch(r"[a-z]{2,3}(-[a-z]{2,4})?", name) and name not in ("img", "mac"):
             shutil.rmtree(entry)
             print(f"  Cleaned (legacy): {name}/")
 
@@ -753,6 +754,9 @@ def write_guide_page(page, en_translation, locales, available_codes, price):
     usd = price[0] and price[1] == "USD"
     price_cell = (f"One-time purchase, ${price[0]} in the US store. No subscription or in-app purchases"
                   if usd else "One-time purchase. No subscription or in-app purchases")
+    # From Unlock.freeSince the app is free with 5 cutlings and a one-time unlock: both sides go in, free_switch() shows the true one.
+    price_cell = (f"<span data-until-free>{price_cell}</span>"
+                  "<span data-from-free>Free to download with 5 cutlings. One-time unlock, US $4.99. No subscription</span>")
     price_once = f"${price[0]}, paid once" if usd else "paid once"
     template = fill_caps({"faq_a6": translation.get("faq_a6", ""), "page": template})["page"].replace("{{SITE}}", SITE)
     ld = guide_ld(page, url, template)
