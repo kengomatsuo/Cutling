@@ -40,6 +40,12 @@ kb_id=$kb
 # of Apple's own keyboards as the reference for switching to Cutling's.
 extra="${EXTRA_KEYBOARD:-}"
 keyboards="$(xcrun simctl spawn "$DEVICE_QUEUE_UDID" defaults read -g AppleKeyboards 2>/dev/null | tr -d '()", \n')"
+# iOS drops a keyboard from the list it reads when that keyboard's app is not installed yet (a new simulator, whose app the
+# test run installs later): the app goes in first from the build ($build, set by the caller), and the list is written again.
+app="$(ls -d "${build:-/nonexistent}"/DerivedData/Build/Products/Debug-iphonesimulator/Cutling.app 2>/dev/null | head -1)"
+if [ -n "$kb" ] && [ -n "$app" ] && ! xcrun simctl get_app_container "$DEVICE_QUEUE_UDID" com.matsuokengo.Cutling >/dev/null 2>&1; then
+  xcrun simctl install "$DEVICE_QUEUE_UDID" "$app" && keyboards=""
+fi
 if [ "$keyboards" != "$want_keyboard$extra$kb" ]; then
   xcrun simctl spawn "$DEVICE_QUEUE_UDID" defaults write -g AppleKeyboards -array "$want_keyboard" ${extra:+"$extra"} ${kb:+"$kb"}
   # Settings keeps the list in com.apple.Preferences too, and a simulator that never had a keyboard added there (a new one)
