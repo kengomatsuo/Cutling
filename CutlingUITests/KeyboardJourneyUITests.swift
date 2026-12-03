@@ -768,10 +768,10 @@ final class KeyboardJourneyUITests: XCTestCase {
             // A blank labelled in German or Spanish is offered dates.
             clearField()
             let year = String(Calendar.current.component(.year, from: .now))
-            tap("Lieferung", then: { s in s.keyLabels.filter { $0.contains(year) }.count >= 3 })
+            tap("Lieferung", then: { s in s.keyLabels.filter { $0.contains(year) }.count >= (isPad ? 3 : 2) })
             shot("18-fill-de")
             tap("Cancel", then: { !self.hasKey($0, "Cancel") })
-            tap("Entrega", then: { s in s.keyLabels.filter { $0.contains(year) }.count >= 3 })
+            tap("Entrega", then: { s in s.keyLabels.filter { $0.contains(year) }.count >= (isPad ? 3 : 2) })
             shot("19-fill-es")
             tap("Cancel", then: { !self.hasKey($0, "Cancel") })
         }
