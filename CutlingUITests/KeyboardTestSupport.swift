@@ -23,10 +23,11 @@ extension XCTestCase {
 
     /// Adds the Cutling keyboard with Full Access through Settings when it isn't there yet.
     @MainActor
-    func addCutlingKeyboardInSettings() {
+    func addCutlingKeyboardInSettings(walkSettings: Bool = false) {
         // scripts/ui-test.sh adds the keyboard and grants Full Access and paste in the simulator's own records before the
-        // run (TEST_RUNNER_CUTLING_KEYBOARD_READY), so no test needs to walk Settings for it.
-        if ProcessInfo.processInfo.environment["CUTLING_KEYBOARD_READY"] == "1" { KeyboardSetup.addedWithFullAccess = true }
+        // run (TEST_RUNNER_CUTLING_KEYBOARD_READY), so no test needs to walk Settings for it, unless iOS did not take them up.
+        if walkSettings { KeyboardSetup.addedWithFullAccess = false }
+        else if ProcessInfo.processInfo.environment["CUTLING_KEYBOARD_READY"] == "1" { KeyboardSetup.addedWithFullAccess = true }
         if KeyboardSetup.addedWithFullAccess { return }
         let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
         settings.launch()
@@ -330,6 +331,13 @@ extension XCTestCase {
         if intro.exists { intro.tap(); sleep(1) }
         // A tap on iOS 27's globe goes back to the keyboard used last, never on down the list, so taps alone reach
         // Cutling only when it was one of the last two keyboards used.
+        // No globe: iOS did not take up the keyboard the run wrote into its records (seen on a new iPhone SE simulator, which
+        // showed the emoji key in the globe's place): it is added in Settings as a person adds it, and the field shown again.
+        if !cutlingKeyboardIsUp(in: app, showing: name), !keyboardGlobe(in: app).waitForExistence(timeout: 10) {
+            addCutlingKeyboardInSettings(walkSettings: true)
+            app.activate()
+            sleep(2)
+        }
         XCTAssertTrue(cutlingKeyboardIsUp(in: app, showing: name) || keyboardGlobe(in: app).waitForExistence(timeout: 10),
                       "No globe key (keys: \(app.keys.count))")
         // The keyboard's own buttons, named in the log, so a run that never reaches Cutling shows what it tapped.
