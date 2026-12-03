@@ -59,7 +59,7 @@ enum SystemKeyboardHeight {
                 ? { _, observer, _, _, _ in
                     guard let observer else { return }
                     let me = Unmanaged<SystemKeyboardRecorder>.fromOpaque(observer).takeUnretainedValue()
-                    DispatchQueue.main.async { me.cutlingUp = true }
+                    DispatchQueue.main.async { me.cutlingUp = true; me.readCutlingFrame() }
                 }
                 : { _, observer, _, _, _ in
                     guard let observer else { return }
@@ -67,6 +67,24 @@ enum SystemKeyboardHeight {
                     DispatchQueue.main.async { me.cutlingUp = false }
                 }
             CFNotificationCenterAddObserver(center, observer, callback, name as CFString, nil, .deliverImmediately)
+        }
+    }
+
+    /// Cutling's frame, from the window's keyboard layout guide a moment after the keyboard says it has appeared: a switch
+    /// from Apple's keyboard to Cutling's in an open field sent the app no keyboard notification on the iPhone 17 and SE
+    /// simulators (iOS 27.2), so the notifications alone never gave Cutling's frame.
+    private func readCutlingFrame() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
+            guard let self, self.cutlingUp,
+                  let window = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).flatMap(\.windows).first(where: \.isKeyWindow),
+                  let screen = window.windowScene?.screen,
+                  let field = UIResponder.current, (field as? UITextInputTraits)?.autocorrectionType != .no else { return }
+            let guide = window.keyboardLayoutGuide.layoutFrame
+            let bar = field.inputAccessoryView?.bounds.height ?? 0
+            let height = window.bounds.maxY - guide.minY - bar
+            frameLog.log("keyboard frame from guide \(height) cutling \(self.cutlingUp)")
+            guard height > 120 else { return }
+            self.record(CGRect(x: 0, y: screen.bounds.maxY - height, width: screen.bounds.width, height: height), asCutling: true)
         }
     }
 
@@ -84,19 +102,20 @@ enum SystemKeyboardHeight {
         if let bar = field.inputAccessoryView { frame.origin.y += bar.bounds.height; frame.size.height -= bar.bounds.height }
         pending = frame
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [weak self] in
-            guard let self, self.pending == frame else { return }
-            self.record(frame)
+            // Apple's only: a notification during a switch can belong to either keyboard, so Cutling's comes from the guide.
+            guard let self, self.pending == frame, !self.cutlingUp else { return }
+            self.record(frame, asCutling: false)
         }
     }
 
     /// Saves the frame of the keyboard the app's field shows, docked across the whole width of the screen (not a floating
     /// or split iPad keyboard, not the strip a hardware keyboard leaves): Apple's or Cutling's.
-    private func record(_ frame: CGRect?) {
+    private func record(_ frame: CGRect?, asCutling: Bool) {
         guard let frame,
               let screen = UIApplication.shared.connectedScenes.compactMap({ ($0 as? UIWindowScene)?.screen }).first else { return }
         let bounds = screen.bounds
         guard abs(frame.width - bounds.width) < 1, abs(frame.maxY - bounds.maxY) < 1, frame.height > 120 else { return }
-        let store = cutlingUp ? SystemKeyboardHeight.cutlingKey : SystemKeyboardHeight.appleKey
+        let store = asCutling ? SystemKeyboardHeight.cutlingKey : SystemKeyboardHeight.appleKey
         let defaults = UserDefaults(suiteName: "group.com.matsuokengo.Cutling")
         var all = defaults?.dictionary(forKey: store) as? [String: Double] ?? [:]
         let key = SystemKeyboardHeight.key(for: bounds.size)
