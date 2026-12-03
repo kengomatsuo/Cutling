@@ -46,12 +46,20 @@ struct UpdateCutlingValueIntent: AppIntent {
         self.input = input
     }
 
-    func perform() async throws -> some IntentResult & ReturnsValue<String> {
+    /// An empty run returns "" as it always has, so a shortcut that ends here goes on; the dialog says nothing was kept.
+    func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
         let trimmedName = name.trimmingCharacters(in: .whitespaces)
-        guard !trimmedName.isEmpty, let clean = ShortcutResults.clean(value) else {
-            return .result(value: "")
+        guard !trimmedName.isEmpty else {
+            return .result(value: "", dialog: IntentDialog(stringLiteral: String(localized: "Nothing to save.")))
         }
-        ShortcutResults.save(clean, name: trimmedName, input: input)
-        return .result(value: clean)
+        // A shortcut that handed back nothing keeps the last value.
+        guard let clean = ShortcutResults.clean(value) else {
+            return .result(value: "", dialog: IntentDialog(CutlingIntentError.emptyValue.localizedStringResource))
+        }
+        guard ShortcutResults.save(clean, name: trimmedName, input: input) else {
+            // The App Group could not be written: the action itself failed.
+            throw CutlingIntentError.notKept
+        }
+        return .result(value: clean, dialog: IntentDialog(stringLiteral: String(localized: "Saved!")))
     }
 }

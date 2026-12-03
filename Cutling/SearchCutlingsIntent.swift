@@ -31,6 +31,7 @@ struct SearchCutlingsIntent: AppIntent {
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<[CutlingAppEntity]> & ProvidesDialog & ShowsSnippetView {
         let store = CutlingStore.shared
+        store.reloadIfChangedOnDisk()
         let needle = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
 
         guard !needle.isEmpty else {

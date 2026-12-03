@@ -146,3 +146,6 @@
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "Wi-Fi Password" = "Συνθηματικό Wi-Fi";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Έφτασες το ανώτατο όριο των %lld χαρακτήρων σε όλα τα cutling κειμένου μαζί. Διέγραψε λίγο κείμενο για να προσθέσεις κι άλλο.";

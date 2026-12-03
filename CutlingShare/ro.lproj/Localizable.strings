@@ -160,3 +160,6 @@
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "Wi-Fi Password" = "Parolă Wi-Fi";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Ai atins maximul de %lld caractere în toate cutling-urile text la un loc. Șterge o parte din text pentru a adăuga mai mult.";

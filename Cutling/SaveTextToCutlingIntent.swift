@@ -37,6 +37,7 @@ struct SaveTextToCutlingIntent: AppIntent {
         }
 
         let store = CutlingStore.shared
+        store.reloadIfChangedOnDisk()
 
         if store.findDuplicateText(value: trimmed) != nil {
             return .result(dialog: IntentDialog(stringLiteral: String(localized: "Already saved.")))
@@ -46,9 +47,11 @@ struct SaveTextToCutlingIntent: AppIntent {
         // Code keeps its indentation; only blank edge lines go.
         let isCode = TextFormat.looksLikeCode(text)
         let value = isCode ? text.trimmingCharacters(in: .newlines) : trimmed
+        // What is left of the per-cutling and total character caps; past it the text is cut, and the answer says so.
+        let limit = store.textLimit(excluding: nil)
         let cutling = Cutling(
             name: String(trimmed.prefix(50)),
-            value: String(value.prefix(store.textLimit(excluding: nil))),
+            value: String(value.prefix(limit)),
             icon: suggestion.icon,
             kind: .text,
             inputTypeTriggers: suggestion.triggers.isEmpty ? nil : Array(suggestion.triggers),
@@ -62,6 +65,9 @@ struct SaveTextToCutlingIntent: AppIntent {
         }
         store.add(cutling)
 
+        if value.count > limit {
+            return .result(dialog: IntentDialog(stringLiteral: String(localized: "Saved the first \(limit) characters.")))
+        }
         return .result(dialog: IntentDialog(stringLiteral: String(localized: "Saved!")))
     }
 }

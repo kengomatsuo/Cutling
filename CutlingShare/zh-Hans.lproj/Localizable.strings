@@ -160,3 +160,6 @@
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "Wi-Fi Password" = "无线局域网密码";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "你的所有文本剪切片段合计已达到 %lld 个字符的上限。请删除一些文本以添加更多。";

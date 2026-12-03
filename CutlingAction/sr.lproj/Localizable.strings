@@ -146,3 +146,6 @@
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "Wi-Fi Password" = "Лозинка за Wi-Fi";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Достигао си максимум — %lld знакова у свим текстуалним катлинзима заједно. Обриши део текста да би додао још.";

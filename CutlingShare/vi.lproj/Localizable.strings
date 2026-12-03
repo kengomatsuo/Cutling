@@ -160,3 +160,6 @@
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "Wi-Fi Password" = "Mật khẩu Wi-Fi";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Bạn đã đạt tối đa %lld ký tự trên tất cả cutling văn bản. Hãy xoá bớt văn bản để thêm.";

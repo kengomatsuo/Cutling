@@ -461,7 +461,19 @@ final class MacPickerModel {
     }
 
     func duplicate(_ cutling: Cutling) {
-        unlockFirst(icon: cutling.icon) { [store] in store.duplicate(cutling) }
+        unlockFirst(icon: cutling.icon) { [store] in
+            guard !store.duplicate(cutling) else { return }
+            // Refused: a count or character cap, or a picture whose file is gone. The panel has no alert of its own.
+            let alert = NSAlert()
+            if let reason = store.canAdd(cutling).reason {
+                alert.messageText = String(localized: "Limit Reached")
+                alert.informativeText = reason
+            } else {
+                alert.messageText = String(localized: "Couldn't Read Image")
+                alert.informativeText = String(localized: "The picture for this cutling is missing, so nothing was copied.")
+            }
+            alert.runModal()
+        }
     }
 
     func saveFromHistory(_ cutling: Cutling) {

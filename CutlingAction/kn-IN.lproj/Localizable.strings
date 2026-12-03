@@ -146,3 +146,6 @@
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "Wi-Fi Password" = "Wi-Fi ಪಾಸ್‌ವರ್ಡ್";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "ನಿಮ್ಮ ಎಲ್ಲಾ ಪಠ್ಯ ಕಟ್ಲಿಂಗ್‌ಗಳಲ್ಲಿ ಒಟ್ಟು %lld ಅಕ್ಷರಗಳ ಗರಿಷ್ಠ ಮಿತಿಯನ್ನು ತಲುಪಿದ್ದೀರಿ. ಹೆಚ್ಚು ಸೇರಿಸಲು ಸ್ವಲ್ಪ ಪಠ್ಯವನ್ನು ಅಳಿಸಿ.";

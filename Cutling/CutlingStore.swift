@@ -13,6 +13,7 @@ import Foundation
 import Combine
 import CryptoKit
 import UniformTypeIdentifiers
+import os.log
 
 #if os(iOS)
 import UIKit
@@ -139,6 +140,56 @@ enum PendingCutlings {
 
     nonisolated static func clear() {
         try? FileManager.default.removeItem(at: directory)
+    }
+}
+
+// MARK: - Deletions from other processes
+
+/// Cutlings a process without Recently Deleted removed (the keyboard: a delete, or an Auto-Delete expiry it noticed first).
+/// They wait in the App Group's `Lists/deleted-elsewhere.json`, pictures kept, until the app moves them to Recently Deleted
+/// and deletes them from iCloud, so a deletion is recoverable and reaches the other devices whichever process made it.
+/// A queue rather than the Recently Deleted file itself: that file holds 30 days of whole cutlings, too much to decode in
+/// the keyboard's 77 MB.
+enum DeletedElsewhere {
+    static func url(in listsDirectory: URL) -> URL { listsDirectory.appendingPathComponent("deleted-elsewhere.jsonl") }
+
+    /// Adds each cutling as one JSON line at the end of the file, without reading what is queued: the keyboard's cost stays the
+    /// same however many deletions wait for an app that has not opened in weeks.
+    static func append(_ items: [DeletedCutling], in listsDirectory: URL) {
+        guard !items.isEmpty else { return }
+        let encoder = JSONEncoder()
+        var lines = Data()
+        for item in items {
+            guard let line = try? encoder.encode(item) else { continue }
+            lines.append(line)
+            lines.append(0x0A)
+        }
+        let target = url(in: listsDirectory)
+        var error: NSError?
+        unsafe NSFileCoordinator().coordinate(writingItemAt: target, options: .forMerging, error: &error) { url in
+            if let handle = try? FileHandle(forWritingTo: url) {
+                defer { try? handle.close() }
+                _ = try? handle.seekToEnd()
+                try? handle.write(contentsOf: lines)
+            } else {
+                try? lines.write(to: url, options: .atomic)
+            }
+        }
+    }
+
+    /// Everything queued, emptying the queue. Only the app reads it.
+    static func drain(in listsDirectory: URL) -> [DeletedCutling] {
+        let target = url(in: listsDirectory)
+        guard FileManager.default.fileExists(atPath: target.path) else { return [] }
+        var taken: [DeletedCutling] = []
+        var error: NSError?
+        unsafe NSFileCoordinator().coordinate(writingItemAt: target, options: .forDeleting, error: &error) { url in
+            guard let data = try? Data(contentsOf: url) else { return }
+            let decoder = JSONDecoder()
+            taken = data.split(separator: 0x0A).compactMap { try? decoder.decode(DeletedCutling.self, from: Data($0)) }
+            try? FileManager.default.removeItem(at: url)
+        }
+        return taken
     }
 }
 
@@ -393,9 +444,10 @@ class CutlingStore: ObservableObject {
     private var listFileDate: Date?
 
     /// Reads the list again only when its file changed on disk since this process last looked.
+    /// Every change the store makes starts here, in any process: a Shortcut or the app woken in the background may have
+    /// slept through the notice of the keyboard's save, and a change made on that stale list and saved whole would drop it.
     func reloadIfChangedOnDisk() {
-        let url = listsDirectory.appendingPathComponent(StoredList.cutlings.rawValue)
-        let date = (try? url.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate
+        let date = Self.modificationDate(of: listsDirectory.appendingPathComponent(StoredList.cutlings.rawValue))
         guard date != listFileDate else { return }
         listFileDate = date
         loadIfChanged()
@@ -412,7 +464,8 @@ class CutlingStore: ObservableObject {
         let digest = SHA256.hash(data: data)
         if digest != lastLoadedDigest {
             lastLoadedDigest = digest
-            if let decoded = try? JSONDecoder().decode([Cutling].self, from: data) {
+            do {
+                let decoded = try JSONDecoder().decode([Cutling].self, from: data)
                 let deduped = Self.deduplicatedByID(decoded)
                 self.cutlings = deduped
                 self.purgeExpired()
@@ -423,9 +476,17 @@ class CutlingStore: ObservableObject {
                 #if MAIN_APP
                 SpotlightIndexer.shared.reindexAll(from: self)
                 #endif
+            } catch {
+                // The list in memory stays (never wiped for a file it cannot read); the file is read again once it changes.
+                Self.log.fault("The cutlings file could not be read, keeping the list in memory: \(error)")
             }
         }
+        #if MAIN_APP
+        adoptDeletionsFromElsewhere()
+        #endif
     }
+
+    private static let log = Logger(subsystem: "com.matsuokengo.Cutling", category: "CutlingStore")
 
     /// Drops entries that share an `id` with an earlier entry, keeping the
     /// first occurrence. Persisted duplicates can sneak in via races between
@@ -444,6 +505,8 @@ class CutlingStore: ObservableObject {
     // MARK: - CRUD
 
     func load() {
+        // The date before the read: a write landing after it leaves a newer date than this, so the next look sees it.
+        let fileDate = Self.modificationDate(of: listsDirectory.appendingPathComponent(StoredList.cutlings.rawValue))
         guard let data = read(.cutlings),
               let decoded = try? JSONDecoder().decode([Cutling].self, from: data)
         else { 
@@ -451,12 +514,20 @@ class CutlingStore: ObservableObject {
             return 
         }
         lastLoadedDigest = SHA256.hash(data: data)
+        listFileDate = fileDate
         let deduped = Self.deduplicatedByID(decoded)
         cutlings = deduped
         purgeExpired()
         if deduped.count != decoded.count {
             save()
         }
+        #if MAIN_APP
+        adoptDeletionsFromElsewhere()
+        #endif
+    }
+
+    nonisolated private static func modificationDate(of url: URL) -> Date? {
+        (try? url.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate
     }
 
     /// Removes expired cutlings, moving them to recently deleted in the main app.
@@ -465,33 +536,9 @@ class CutlingStore: ObservableObject {
         guard !expired.isEmpty else { return }
         
         cutlings.removeAll { $0.isExpired }
+        // Recorded as deleted before the list is saved: the save's notice wakes the app, which must find it in the queue.
+        softDelete(expired)
         save()
-        
-        #if MAIN_APP
-        for item in expired {
-            SpotlightIndexer.shared.remove(id: item.id)
-        }
-        // Soft-delete: move to recently deleted and enqueue CloudKit deletes
-        for item in expired {
-            let deleted = DeletedCutling(cutling: item, deletedAt: Date())
-            recentlyDeleted.insert(deleted, at: 0)
-        }
-        saveRecentlyDeleted()
-        if let sm = syncManager {
-            Task {
-                for item in expired {
-                    await sm.enqueueDelete(item.id)
-                }
-            }
-        }
-        #else
-        // Keyboard extension: hard-delete image files (no recently-deleted UI)
-        for item in expired {
-            if let filename = item.imageFilename {
-                deleteImageFile(named: filename)
-            }
-        }
-        #endif
         
         // Schedule next purge
         schedulePurgeTimer()
@@ -526,6 +573,9 @@ class CutlingStore: ObservableObject {
         guard let encoded = try? JSONEncoder().encode(cutlings) else { return }
         lastLoadedDigest = SHA256.hash(data: encoded)
         write(encoded, to: .cutlings)
+        // The file's date is not taken here: another process can write between this write and a look at the date, and its
+        // change would then pass for this one. The next look reads the file once and compares digests instead.
+        listFileDate = nil
         
         // Notify other processes (keyboard extension or main app)
         CFNotificationCenterPostNotification(
@@ -538,6 +588,7 @@ class CutlingStore: ObservableObject {
     }
 
     func add(_ cutling: Cutling) {
+        reloadIfChangedOnDisk()
         var c = cutling
         c.sortOrder = cutlings.count
         c.lastModifiedDate = Date()
@@ -554,30 +605,34 @@ class CutlingStore: ObservableObject {
         #endif
     }
     
-    func duplicate(_ cutling: Cutling) {
-        let canAdd = canAdd(cutling.kind)
-        guard canAdd.allowed else { return }
+    /// A copy that keeps everything the original has (text, format, icon, colour, input types as the person set them, pin,
+    /// Auto-Delete, keywords and the words learned for it) under a new id and a "copy" name. False when it does not fit the
+    /// limits or a picture's file is gone (an image cutling with no picture is never made).
+    @discardableResult
+    func duplicate(_ cutling: Cutling) -> Bool {
+        reloadIfChangedOnDisk()
+        let original = cutlings.first { $0.id == cutling.id } ?? cutling
+        guard canAdd(original).allowed else { return false }
 
         let newID = UUID()
-        var copy = Cutling(
-            id: newID,
-            name: uniqueDuplicateName(for: cutling.name),
-            value: cutling.value,
-            icon: cutling.icon,
-            kind: cutling.kind,
-            imageFilename: nil,
-            expiresAt: cutling.expiresAt
-        )
-        copy.color = cutling.color
-        copy.inputTypeTriggers = cutling.inputTypeTriggers
-        copy.format = cutling.format
-
-        if let filename = cutling.imageFilename,
-           let data = loadImageData(named: filename) {
-            copy.imageFilename = saveImageData(data, for: newID)
+        var copy = original
+        copy.id = newID
+        copy.name = uniqueDuplicateName(for: original.name)
+        copy.imageFilename = nil
+        copy.createdDate = Date()
+        if original.kind == .image {
+            guard let filename = original.imageFilename, let data = loadImageData(named: filename),
+                  let stored = saveImageData(data, for: newID) else { return false }
+            copy.imageFilename = stored
         }
-
+        #if MAIN_APP
+        // Keywords and learned words are kept per id on this device (CutlingWords), apart from the cutling.
+        if let entry = CutlingWords.load(from: listsDirectory)[original.id] {
+            CutlingWords.change(in: listsDirectory) { $0[newID] = entry }
+        }
+        #endif
         add(copy)
+        return true
     }
 
     private func uniqueDuplicateName(for name: String) -> String {
@@ -650,9 +705,29 @@ class CutlingStore: ObservableObject {
             if textCount >= Self.maxTextCutlings {
                 return (false, String(localized: "You've reached the maximum of \(Self.maxTextCutlings) text cutlings. Delete some to add more."))
             }
+            if textLimit(excluding: nil) == 0 { return (false, Self.totalTextReason) }
         }
         
         return (true, nil)
+    }
+
+    /// `canAdd(kind)` for this very cutling: its text must also fit what is left of the per-cutling and total character caps.
+    /// Every path that adds a whole cutling it did not cut to fit (restore, duplicate, items waiting for unlock) asks this.
+    func canAdd(_ cutling: Cutling) -> (allowed: Bool, reason: String?) {
+        let check = canAdd(cutling.kind)
+        guard check.allowed, cutling.kind == .text else { return check }
+        let limit = textLimit(excluding: nil)
+        let fits = cutling.textFormat == .rich
+            ? cutling.plainValue.count <= limit && cutling.value.count <= RichText.maxStoredLength
+            : cutling.value.count <= limit
+        guard !fits else { return check }
+        return (false, limit < Self.maxTextLength
+            ? Self.totalTextReason
+            : String(localized: "Each text cutling can hold up to \(Self.maxTextLength) characters."))
+    }
+
+    private static var totalTextReason: String {
+        String(localized: "You've reached the maximum of \(maxTotalTextCharacters) characters across your text cutlings. Delete some text to add more.")
     }
     
     /// True when the free limit, not a memory cap, is what stops the next cutling.
@@ -693,7 +768,7 @@ class CutlingStore: ObservableObject {
         PendingCutlings.clear()
         var saved = 0
         for (item, data) in waiting {
-            guard canAdd(item.kind).allowed else { continue }
+            guard canAdd(item).allowed else { continue }
             var cutling = item
             if item.kind == .image {
                 guard let data, let filename = saveImageData(data, for: item.id) else { continue }
@@ -745,6 +820,7 @@ class CutlingStore: ObservableObject {
     }
 
     func update(_ cutling: Cutling) {
+        reloadIfChangedOnDisk()
         if let i = cutlings.firstIndex(where: { $0.id == cutling.id }) {
             var c = cutling
             c.lastModifiedDate = Date()
@@ -762,6 +838,7 @@ class CutlingStore: ObservableObject {
     /// Pins or unpins cutlings. Saves once and syncs only the records whose flag changed;
     /// the content's `lastModifiedDate` and every `sortOrder` stay as they are.
     func setPinned(_ pinned: Bool, for ids: Set<UUID>) {
+        reloadIfChangedOnDisk()
         var changed: [Cutling] = []
         for i in cutlings.indices where ids.contains(cutlings[i].id) && cutlings[i].isPinned != pinned {
             cutlings[i].pinned = pinned
@@ -785,6 +862,7 @@ class CutlingStore: ObservableObject {
     /// Writes the sortOrder of the cutlings a drag moved, keeps the list in that order, saves once and syncs only
     /// those cutlings (`GridReorder.sortOrders` returns just the changed ones).
     func setSortOrders(_ orders: [UUID: Int]) {
+        reloadIfChangedOnDisk()
         var changed: [Cutling] = []
         for i in cutlings.indices {
             guard let order = orders[cutlings[i].id] else { continue }
@@ -802,40 +880,105 @@ class CutlingStore: ObservableObject {
     }
 
     func delete(_ cutling: Cutling) {
+        reloadIfChangedOnDisk()
         cutlings.removeAll { $0.id == cutling.id }
+        // Recorded as deleted before the list is saved: the save's notice wakes the app, which must find it in the queue.
+        softDelete([cutling])
         save()
         #if MAIN_APP
-        SpotlightIndexer.shared.remove(id: cutling.id)
-        // Soft-delete: move to recently deleted instead of permanent removal
-        let deleted = DeletedCutling(cutling: cutling, deletedAt: Date())
-        recentlyDeleted.insert(deleted, at: 0)
-        saveRecentlyDeleted()
-        // Enqueue CloudKit delete so other devices remove it from their active list
-        if let sm = syncManager { Task { await sm.enqueueDelete(cutling.id); await sm.flushPendingChanges() } }
+        if let sm = syncManager { Task { await sm.flushPendingChanges() } }
+        #endif
+    }
+
+    /// The one rule for a cutling leaving the list, deleted or expired, in every process: it goes to Recently Deleted with its
+    /// picture kept, and iCloud deletes it on the other devices. The app does both here; another process (the keyboard) queues
+    /// it for the app (`DeletedElsewhere`), which does them the next time it reads the list.
+    private func softDelete(_ removed: [Cutling]) {
+        guard !removed.isEmpty else { return }
+        let deleted = removed.map { DeletedCutling(cutling: $0, deletedAt: Date()) }
+        #if MAIN_APP
+        moveToRecentlyDeleted(deleted)
         #else
-        // Keyboard extension: permanently delete (no recently deleted UI there)
-        if let filename = cutling.imageFilename {
-            deleteImageFile(named: filename)
-        }
+        DeletedElsewhere.append(deleted, in: listsDirectory)
         #endif
     }
 
     #if MAIN_APP
+    private func moveToRecentlyDeleted(_ deleted: [DeletedCutling]) {
+        guard !deleted.isEmpty else { return }
+        let ids = Set(deleted.map(\.id))
+        recentlyDeleted.removeAll { ids.contains($0.id) }
+        recentlyDeleted.insert(contentsOf: deleted.sorted { $0.deletedAt > $1.deletedAt }, at: 0)
+        saveRecentlyDeleted()
+        for id in ids { SpotlightIndexer.shared.remove(id: id) }
+        if let sm = syncManager { Task { for id in ids { await sm.enqueueDelete(id) } } }
+    }
+
+    /// Takes in what the keyboard deleted or let expire since the app last looked. A queued cutling that is back in the list
+    /// (synced in again by a newer edit elsewhere) stays there.
+    ///
+    /// A queued cutling that is live here again goes by the same rule as a remote record for a deleted card: it stays live
+    /// only when it was changed after the keyboard deleted it (another device recovered or edited it); otherwise the
+    /// deletion wins and it leaves the list.
+    private func adoptDeletionsFromElsewhere() {
+        let queued = DeletedElsewhere.drain(in: listsDirectory)
+        guard !queued.isEmpty else { return }
+        var adopted: [DeletedCutling] = []
+        var removedLive = false
+        for item in queued {
+            if let live = cutlings.first(where: { $0.id == item.id }) {
+                guard !Self.changedAfterDelete(live.lastModifiedDate, deletedAt: item.deletedAt) else { continue }
+                cutlings.removeAll { $0.id == item.id }
+                removedLive = true
+            }
+            adopted.append(item)
+        }
+        if removedLive { save() }
+        moveToRecentlyDeleted(adopted)
+    }
+
+    /// Whether a copy changed at `modified` was changed after a delete at `deletedAt` on another device: with five minutes of
+    /// allowance, since the two clocks differ, a recovery on a device whose clock runs behind still counts. Within that
+    /// window the card is kept: losing a recovery is worse than keeping a card someone deleted.
+    nonisolated static func changedAfterDelete(_ modified: Date, deletedAt: Date) -> Bool {
+        Cutling.isNewer(modified, than: deletedAt.addingTimeInterval(-300))
+    }
+    #endif
+
+    #if MAIN_APP
     /// Restore a soft-deleted cutling back to the active list.
+    /// A recovered cutling stays: an Auto-Delete date already past is cleared (it would expire again at the next load), a
+    /// future one is kept. It takes a slot like any other, so it must fit every limit (`restoreBlockReason`); false when not.
     @discardableResult
     func restore(_ deleted: DeletedCutling) -> Bool {
-        // A restored cutling takes a slot like any other: delete, add, restore must not pass the free limit.
-        guard !needsUnlock else { return false }
+        reloadIfChangedOnDisk()
+        if cutlings.contains(where: { $0.id == deleted.id }) {
+            // Already back (a newer edit from another device brought it): only the Recently Deleted entry goes.
+            recentlyDeleted.removeAll { $0.id == deleted.id }
+            saveRecentlyDeleted()
+            return true
+        }
+        guard restoreBlockReason(deleted) == nil else { return false }
         var cutling = deleted.cutling
+        if cutling.isExpired { cutling.expiresAt = nil }
         cutling.sortOrder = cutlings.count
         cutling.lastModifiedDate = Date()
         cutlings.append(cutling)
         save()
         recentlyDeleted.removeAll { $0.id == deleted.id }
         saveRecentlyDeleted()
+        schedulePurgeTimer()
         SpotlightIndexer.shared.index(cutling)
-        if let sm = syncManager { Task { await sm.enqueueSave(cutling) } }
+        if let sm = syncManager { Task { await sm.enqueueSave(cutling); await sm.flushPendingChanges() } }
         return true
+    }
+
+    /// Why this cutling cannot be recovered now (the free limit, a count cap, the character caps), or nil when it can.
+    func restoreBlockReason(_ deleted: DeletedCutling) -> String? {
+        guard !cutlings.contains(where: { $0.id == deleted.id }) else { return nil }
+        let check = canAdd(deleted.cutling)
+        // canAdd names a reason whenever it refuses; the fallback is never reached.
+        return check.allowed ? nil : (check.reason ?? String(localized: "Cannot add text cutling"))
     }
 
     /// Permanently delete a soft-deleted cutling (no recovery).
@@ -902,12 +1045,14 @@ class CutlingStore: ObservableObject {
     /// The one way a picture reaches the Images folder (the editors, the keyboard, the Share sheet, the intents, history): the file
     /// is written and its square thumbnail is made beside it at the same moment, off the main thread, so nothing that shows a
     /// picture ever decodes the original. A replaced picture keeps its filename, so its old thumbnail goes first.
-    /// The keyboard (77 MB) writes the file only; the app makes its thumbnail the next time it launches (`makeMissingThumbnails`).
+    /// The keyboard (77 MB) makes the thumbnail of a picture up to 6 megapixels; a larger one gets its thumbnail the next time the
+    /// app launches (`makeMissingThumbnails`).
     @discardableResult
     func storeImage(_ data: Data, named filename: String) -> String? {
         let fileURL = imagesDirectory.appendingPathComponent(filename)
         do {
-            try data.write(to: fileURL)
+            // Atomic: a process killed mid-write (the keyboard at its memory limit) leaves the old picture, not half of one.
+            try data.write(to: fileURL, options: .atomic)
             print("✅ Saved image: \(fileURL.path) (\(data.count) bytes)")
         } catch {
             print("❌ Failed to save image: \(error)")
@@ -977,15 +1122,24 @@ class CutlingStore: ObservableObject {
         let thumbnailURL = thumbnailFileURL(for: filename)
         try? FileManager.default.removeItem(at: thumbnailURL)
         thumbnailCache.removeObject(forKey: filename as NSString)
-        #if !KEYBOARD_EXTENSION
+        #if KEYBOARD_EXTENSION
+        // The keyboard has 77 MB: it makes the thumbnail only of a picture small enough that decoding it whole cannot reach that
+        // (a PNG is decoded whole before it is scaled); a larger one waits for the app (`makeMissingThumbnails`).
+        let sourcePixelLimit: CGFloat? = Self.keyboardThumbnailPixelLimit
+        #else
+        let sourcePixelLimit: CGFloat? = nil
+        #endif
         let fileURL = imagesDirectory.appendingPathComponent(filename), side = maxThumbnailSize
         Self.thumbnailQueue.async { [weak self] in
-            let made = Self.writeThumbnail(from: fileURL, to: thumbnailURL, side: side)
+            let made = Self.writeThumbnail(from: fileURL, to: thumbnailURL, side: side, sourcePixelLimit: sourcePixelLimit)
             guard made else { return }
             Task { @MainActor [weak self] in self?.objectWillChange.send() }
         }
-        #endif
     }
+
+    /// 6 megapixels: 24 MB decoded at 4 bytes a pixel, a third of the keyboard's 77 MB. A screenshot or a picture copied from a
+    /// chat is under it; a camera original is over it and waits for the app.
+    nonisolated private static let keyboardThumbnailPixelLimit: CGFloat = 6_000_000
 
     /// A list saved before previews were stored has made them in memory as it decoded; writes them once, so the keyboard reads them.
     /// Bump `version` when `DisplayPreview`'s limits change.
@@ -1020,12 +1174,13 @@ class CutlingStore: ObservableObject {
 
     /// Writes the square thumbnail of a picture: the short side `side` points, the centre square cut, lossless. False when the
     /// file is no picture.
-    nonisolated private static func writeThumbnail(from fileURL: URL, to thumbnailURL: URL, side targetSide: CGFloat) -> Bool {
+    nonisolated private static func writeThumbnail(from fileURL: URL, to thumbnailURL: URL, side targetSide: CGFloat,
+                                                   sourcePixelLimit: CGFloat? = nil) -> Bool {
         guard let imageSource = CGImageSourceCreateWithURL(fileURL as CFURL, nil),
               let properties = CGImageSourceCopyPropertiesAtIndex(imageSource, 0, nil) as? [CFString: Any],
               let width = properties[kCGImagePropertyPixelWidth] as? CGFloat,
               let height = properties[kCGImagePropertyPixelHeight] as? CGFloat,
-              min(width, height) > 0 else {
+              min(width, height) > 0, width * height <= (sourcePixelLimit ?? .infinity) else {
             return false
         }
         // Downsample so the short side is the thumbnail's, then crop the centre square.
@@ -1091,14 +1246,74 @@ class CutlingStore: ObservableObject {
     // MARK: - Sync Helpers
 
     #if MAIN_APP
-    /// Called by CloudKitSyncManager when remote changes arrive.
-    @MainActor
-    func applyRemoteChanges(_ updated: [Cutling]) {
-        cutlings = updated
+    /// What a remote merge leaves for the sync engine: copies here that must go up again, and cutlings a newer remote edit
+    /// brought back after this device deleted them, whose waiting iCloud delete must be dropped.
+    struct RemoteMerge {
+        var reupload: [Cutling] = []
+        var revived: [UUID] = []
+    }
+
+    /// The one way records from iCloud reach the list (the engine's fetch, the quick query after another device's poke, a
+    /// save conflict). It reads and writes the list in one main-actor step, starting from the file on disk, so nothing the
+    /// keyboard or another change saved in between is replaced by an older snapshot.
+    ///
+    /// - A record for a cutling here merges by `Cutling.merging`; `pendingSaves` are the cards with a change not uploaded yet.
+    /// - A record for a cutling this device deleted (Recently Deleted, or a delete still waiting to upload) does not bring it
+    ///   back, unless the record was changed after the delete: another device recovered or edited it since.
+    /// - `deletedIDs` (deletions from iCloud) move their cutlings to Recently Deleted.
+    func mergeRemote(_ remote: [Cutling], deletedIDs: Set<UUID> = [], pendingSaves: Set<UUID> = [], pendingDeletes: Set<UUID> = []) -> RemoteMerge {
+        reloadIfChangedOnDisk()
+        // The keyboard's deletions count before any record is merged, whether or not the list file changed since.
+        adoptDeletionsFromElsewhere()
+        var current = cutlings
+        var result = RemoteMerge()
+        var deletedHere: [UUID: Date] = [:]
+        for item in recentlyDeleted { deletedHere[item.id] = max(deletedHere[item.id] ?? item.deletedAt, item.deletedAt) }
+        var revivedDeleted = Set<UUID>()
+
+        for incoming in remote {
+            if let index = current.firstIndex(where: { $0.id == incoming.id }) {
+                let merged = Cutling.merging(remote: incoming, onto: current[index], localPending: pendingSaves.contains(incoming.id))
+                if merged.needsUpload(over: incoming) { result.reupload.append(merged) }
+                current[index] = merged
+            } else if deletedHere[incoming.id] != nil || pendingDeletes.contains(incoming.id) {
+                guard let deletedAt = deletedHere[incoming.id],
+                      Self.changedAfterDelete(incoming.lastModifiedDate, deletedAt: deletedAt) else { continue }
+                revivedDeleted.insert(incoming.id)
+                result.revived.append(incoming.id)
+                current.append(incoming)
+            } else {
+                current.append(incoming)
+            }
+        }
+
+        var deletedNow: [DeletedCutling] = []
+        current.removeAll { cutling in
+            guard deletedIDs.contains(cutling.id) else { return false }
+            deletedNow.append(DeletedCutling(cutling: cutling, deletedAt: Date()))
+            return true
+        }
+
+        // Ties keep their order, so cards saved without a sortOrder stay where they are.
+        cutlings = current.enumerated()
+            .sorted { ($0.element.sortOrder, $0.offset) < ($1.element.sortOrder, $1.offset) }
+            .map(\.element)
         save()
+        if !revivedDeleted.isEmpty || !deletedNow.isEmpty {
+            recentlyDeleted.removeAll { revivedDeleted.contains($0.id) }
+            recentlyDeleted.insert(contentsOf: deletedNow, at: 0)
+            saveRecentlyDeleted()
+        }
+        // A record that arrives already past its Auto-Delete date takes the same path as one that expires here.
+        purgeExpired()
         schedulePurgeTimer()
         SpotlightIndexer.shared.reindexAll(from: self)
+        return result
     }
+
+    /// Set by the sync engine when iCloud refuses to keep this device's changes (the account's storage is full); cleared when
+    /// a save succeeds again. The changes wait on this device meanwhile.
+    @Published var syncProblem: SyncProblem?
 
     /// Enqueue all cutlings for sync (used after reorder).
     private func enqueueAllForSync() {

@@ -146,3 +146,6 @@
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "Wi-Fi Password" = "Heslo k Wi-Fi";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Dosáhl jsi maxima — %lld znaků ve všech textových cutlinzích dohromady. Smaž část textu, abys mohl přidat další.";

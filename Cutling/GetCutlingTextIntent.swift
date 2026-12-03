@@ -29,13 +29,13 @@ struct GetCutlingTextIntent: AppIntent {
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
         let store = CutlingStore.shared
-        guard let cutling = store.cutlings.first(where: { $0.id == target.id }),
-              !cutling.isExpired,
-              cutling.kind == .text else {
-            return .result(
-                value: "",
-                dialog: IntentDialog(stringLiteral: String(localized: "No Cutlings Yet"))
-            )
+        store.reloadIfChangedOnDisk()
+        // No text to give returns "" as it always has, so a shortcut testing the result goes on; the dialog says why.
+        guard let cutling = store.cutlings.first(where: { $0.id == target.id }), !cutling.isExpired else {
+            return .result(value: "", dialog: IntentDialog(CutlingIntentError.notFound.localizedStringResource))
+        }
+        guard cutling.kind == .text else {
+            return .result(value: "", dialog: IntentDialog(CutlingIntentError.notText.localizedStringResource))
         }
         // Stamps are dated; blanks stay as written for a shortcut to replace.
         let text = cutling.filled(.withLatestShortcutResults(for: cutling)).cutling.plainValue

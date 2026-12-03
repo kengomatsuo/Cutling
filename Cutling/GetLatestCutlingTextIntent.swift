@@ -2,7 +2,7 @@
 //  GetLatestCutlingTextIntent.swift
 //  Cutling
 //
-//  Returns the value of the most recently modified text cutling. Pairs the
+//  Returns the value of the most recently saved text cutling. Pairs the
 //  string return value with a snippet view that surfaces the icon, name,
 //  preview, and Copy / View actions so the result is actually usable when
 //  the intent is run standalone instead of being chained into another
@@ -23,16 +23,13 @@ struct GetLatestCutlingTextIntent: AppIntent {
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog & ShowsSnippetView {
         let store = CutlingStore.shared
-        let latest = store.cutlings
-            .filter { $0.kind == .text && !$0.isExpired }
-            .max(by: { $0.lastModifiedDate < $1.lastModifiedDate })
-
-        guard let latest else {
-            return .result(
-                value: "",
-                dialog: IntentDialog(stringLiteral: String(localized: "No Cutlings Yet")),
-                view: LatestCutlingSnippetView(item: nil)
-            )
+        store.reloadIfChangedOnDisk()
+        let live = store.cutlings.filter { !$0.isExpired }
+        // Saved, not edited: an edit, a sync from another device or a recovery restamps an old card's modified date.
+        // No text cutling returns "" as it always has, so a shortcut testing the result goes on; the dialog says why.
+        guard let latest = live.filter({ $0.kind == .text }).max(by: { $0.createdDate < $1.createdDate }) else {
+            let reason = live.isEmpty ? CutlingIntentError.empty : CutlingIntentError.noText
+            return .result(value: "", dialog: IntentDialog(reason.localizedStringResource), view: LatestCutlingSnippetView(item: nil))
         }
 
         let item = CutlingSnippetItem(

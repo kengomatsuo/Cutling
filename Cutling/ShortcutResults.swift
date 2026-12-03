@@ -60,13 +60,20 @@ nonisolated enum ShortcutResults {
     @discardableResult
     static func save(_ value: String, name: String, input: String?, now: Date = Date(), to url: URL? = ShortcutResults.url) -> Bool {
         guard let url, let value = clean(value) else { return false }
-        var entries = all(from: url)
-        entries[key(name: name, input: input)] = Entry(value: value, date: now)
-        // The file stays small: the 200 most recent results.
-        if entries.count > 200 {
-            for old in entries.sorted(by: { $0.value.date > $1.value.date }).dropFirst(200) { entries[old.key] = nil }
+        // Read, changed and written in one coordinated step: the app, a Shortcut's intent and the Mac picker can save at
+        // the same moment, and two plain read-then-write saves would keep only one of the results.
+        var written = false
+        var error: NSError?
+        unsafe NSFileCoordinator().coordinate(writingItemAt: url, options: .forMerging, error: &error) { url in
+            var entries = all(from: url)
+            entries[key(name: name, input: input)] = Entry(value: value, date: now)
+            // The file stays small: the 200 most recent results.
+            if entries.count > 200 {
+                for old in entries.sorted(by: { $0.value.date > $1.value.date }).dropFirst(200) { entries[old.key] = nil }
+            }
+            written = (try? JSONEncoder().encode(entries)).flatMap { try? $0.write(to: url, options: .atomic) } != nil
         }
-        guard let data = try? JSONEncoder().encode(entries), (try? data.write(to: url, options: .atomic)) != nil else { return false }
+        guard written else { return false }
         var resource = URLResourceValues()
         resource.isExcludedFromBackup = true
         var marked = url

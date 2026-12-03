@@ -13,6 +13,12 @@ import CloudKit
 import Foundation
 import os.log
 
+/// Why iCloud is not keeping this device's changes, for the app to tell the person.
+enum SyncProblem: Equatable, Sendable {
+    /// The iCloud account's storage is full: changes wait on this device until there is room.
+    case iCloudFull
+}
+
 /// Manages CloudKit synchronization using CKSyncEngine.
 /// Designed as an actor to isolate all CloudKit work from the main thread,
 /// avoiding the "Publishing changes from background threads" issue.
@@ -45,6 +51,35 @@ final actor CloudKitSyncManager {
     private var lastKnownRecordMetadata: [String: Data] = [:]
     private let metadataURL: URL
 
+    /// Cards that belong to an iCloud account no longer signed in here, by that account's user record name. They stay on the
+    /// device and never upload to another account; they go up again only when their own account signs back in. Apple's
+    /// CKSyncEngine guidance: data of the previous account must not reach the next one (CKSyncEngineEvent.h, sign out and
+    /// switch accounts).
+    private var heldByAccount: [String: HeldAccount] = [:]
+    private let heldURL: URL
+
+    /// What this device knew of an account when it left: its cards, its record metadata and picture dates (so that when it
+    /// returns, cards it already holds are not taken for new ones and sent again, which would bring back cards another device
+    /// deleted meanwhile), and when it left (the engine forgets its waiting changes on an account change, CKSyncEngine.h
+    /// "resets its internal state", so cards edited since are sent again on return).
+    private struct HeldAccount: Codable {
+        var ids: Set<UUID> = []
+        var metadata: [String: Data] = [:]
+        var imageDates: [String: Date] = [:]
+        var leftAt = Date()
+    }
+
+    /// Each picture's file date when it last reached iCloud, so a save that changes only a name, a pin or the order sends the
+    /// record without its picture (an unset field stays as the server has it); `attaching` holds the dates of saves in flight.
+    private var uploadedImageDates: [String: Date] = [:]
+    private var attachingImageDates: [String: Date] = [:]
+    private let imageDatesURL: URL
+
+    /// Saves iCloud refused for room (storage full, a request too large): kept here rather than lost, and offered again when
+    /// the app next starts or comes to the front, not in a loop while the account is still full.
+    private var heldSaves: Set<String> = []
+    private let heldSavesURL: URL
+
     // MARK: - Init
 
     init(store: CutlingStore) {
@@ -68,13 +103,73 @@ final actor CloudKitSyncManager {
         }
         self.stateURL = syncDir.appendingPathComponent("SyncEngineState.json")
         self.metadataURL = syncDir.appendingPathComponent("RecordMetadata.json")
+        self.heldURL = syncDir.appendingPathComponent("HeldByAccount.json")
+        self.imageDatesURL = syncDir.appendingPathComponent("UploadedImageDates.json")
+        self.heldSavesURL = syncDir.appendingPathComponent("HeldSaves.json")
     }
+
+    private var sideStateLoaded = false
 
     /// Must be called after init to load persisted metadata.
     private func ensureMetadataLoaded() {
         if lastKnownRecordMetadata.isEmpty {
             loadRecordMetadata()
         }
+        guard !sideStateLoaded else { return }
+        sideStateLoaded = true
+        heldByAccount = Self.read([String: HeldAccount].self, from: heldURL) ?? [:]
+        uploadedImageDates = Self.read([String: Date].self, from: imageDatesURL) ?? [:]
+        heldSaves = Self.read(Set<String>.self, from: heldSavesURL) ?? []
+    }
+
+    private static func read<T: Decodable>(_ type: T.Type, from url: URL) -> T? {
+        (try? Data(contentsOf: url)).flatMap { try? JSONDecoder().decode(type, from: $0) }
+    }
+
+    private static func write<T: Encodable>(_ value: T, to url: URL) {
+        guard let data = try? JSONEncoder().encode(value) else { return }
+        try? data.write(to: url, options: .atomic)
+    }
+
+    private var heldIDs: Set<UUID> { heldByAccount.values.reduce(into: Set<UUID>()) { $0.formUnion($1.ids) } }
+
+    /// The cards with a change waiting to upload, and those waiting to be deleted from iCloud.
+    private func pendingIDs() -> (saves: Set<UUID>, deletes: Set<UUID>) {
+        guard let engine = _syncEngine else { return ([], []) }
+        var saves = Set<UUID>(), deletes = Set<UUID>()
+        for change in engine.state.pendingRecordZoneChanges {
+            switch change {
+            case .saveRecord(let id): if let uuid = UUID(uuidString: id.recordName) { saves.insert(uuid) }
+            case .deleteRecord(let id): if let uuid = UUID(uuidString: id.recordName) { deletes.insert(uuid) }
+            @unknown default: break
+            }
+        }
+        return (saves, deletes)
+    }
+
+    /// Merges records from iCloud through the store's one merge, then queues what it says must go up again and drops the
+    /// waiting delete of a card a newer remote edit brought back.
+    private func merge(_ remote: [Cutling], deletedIDs: Set<UUID> = []) async {
+        let pending = pendingIDs()
+        let outcome = await MainActor.run {
+            store.mergeRemote(remote, deletedIDs: deletedIDs, pendingSaves: pending.saves, pendingDeletes: pending.deletes)
+        }
+        let zoneID = CKRecordZone.ID(zoneName: Self.zoneName)
+        if !outcome.revived.isEmpty {
+            syncEngine.state.remove(pendingRecordZoneChanges: outcome.revived.map {
+                .deleteRecord(CKRecord.ID(recordName: $0.uuidString, zoneID: zoneID))
+            })
+        }
+        for cutling in outcome.reupload { enqueueSave(cutling) }
+    }
+
+    /// Offers again the saves iCloud refused for room.
+    private func retryHeldSaves() {
+        guard !heldSaves.isEmpty else { return }
+        let zoneID = CKRecordZone.ID(zoneName: Self.zoneName)
+        syncEngine.state.add(pendingRecordZoneChanges: heldSaves.map { .saveRecord(CKRecord.ID(recordName: $0, zoneID: zoneID)) })
+        heldSaves.removeAll()
+        Self.write(heldSaves, to: heldSavesURL)
     }
 
     // MARK: - KVS Poke (fast cross-device notification)
@@ -147,7 +242,23 @@ final actor CloudKitSyncManager {
         Self.log.log("CloudKitSyncManager started")
 
         // Upload any local cutlings the keyboard extension added while we weren't running
-        Task { await uploadUnsyncedCutlings() }
+        Task {
+            await uploadUnsyncedCutlings()
+            await enqueueOutstandingDeletes()
+        }
+        retryHeldSaves()
+    }
+
+    /// Queues the iCloud delete of every card in Recently Deleted that iCloud may still hold (its record is known here and
+    /// no delete has succeeded since: a successful delete forgets the record). Read from what is on disk rather than kept in
+    /// memory, so a deletion made before the engine existed (the keyboard's, taken in by the app's launch, or an expiry
+    /// purged by a background task first) still reaches the other devices.
+    private func enqueueOutstandingDeletes() async {
+        let deleted = await MainActor.run { store.recentlyDeleted.map(\.id) }
+        let held = heldIDs
+        for id in deleted where lastKnownRecordMetadata[id.uuidString] != nil && !held.contains(id) {
+            enqueueDelete(id)
+        }
     }
 
     func stop() {
@@ -159,6 +270,7 @@ final actor CloudKitSyncManager {
     /// Manually trigger a fetch — call on app foreground for faster sync.
     func fetchChanges() async {
         guard _syncEngine != nil else { return }
+        retryHeldSaves()
         try? await syncEngine.fetchChanges()
     }
 
@@ -184,7 +296,8 @@ final actor CloudKitSyncManager {
         ensureMetadataLoaded()
         let localCutlings = await MainActor.run { store.cutlings }
         let syncedIDs = Set(lastKnownRecordMetadata.keys)
-        let unsynced = localCutlings.filter { !syncedIDs.contains($0.id.uuidString) }
+        let held = heldIDs
+        let unsynced = localCutlings.filter { !syncedIDs.contains($0.id.uuidString) && !held.contains($0.id) }
 
         guard !unsynced.isEmpty else { return }
         Self.log.log("Found \(unsynced.count) unsynced cutlings — enqueuing upload")
@@ -204,8 +317,9 @@ final actor CloudKitSyncManager {
         // 1. Reload store to pick up keyboard-written changes
         await MainActor.run { store.load() }
 
-        // 2. Upload cutlings that have never been synced to CloudKit
+        // 2. Upload cutlings that have never been synced to CloudKit, and deletions not yet sent
         await uploadUnsyncedCutlings()
+        await enqueueOutstandingDeletes()
 
         // 3. Send pending changes (uploads + any explicitly-enqueued deletes)
         try? await syncEngine.sendChanges()
@@ -241,6 +355,8 @@ final actor CloudKitSyncManager {
         syncEngine.state.add(pendingDatabaseChanges: [
             .saveZone(CKRecordZone(zoneName: Self.zoneName))
         ])
+        // The latest intent wins: a recovered card's waiting delete goes, and the other way round below.
+        syncEngine.state.remove(pendingRecordZoneChanges: [.deleteRecord(recordID)])
         syncEngine.state.add(pendingRecordZoneChanges: [.saveRecord(recordID)])
     }
 
@@ -249,6 +365,7 @@ final actor CloudKitSyncManager {
             recordName: cutlingID.uuidString,
             zoneID: CKRecordZone.ID(zoneName: Self.zoneName)
         )
+        syncEngine.state.remove(pendingRecordZoneChanges: [.saveRecord(recordID)])
         syncEngine.state.add(pendingRecordZoneChanges: [.deleteRecord(recordID)])
     }
 
@@ -291,33 +408,9 @@ final actor CloudKitSyncManager {
             }
             print("📡 directFetchFromCloudKit: got \(remoteCutlings.count) cutlings")
             
-            // Merge remote into local: add missing, update existing, never delete.
-            // This prevents data loss from partial query results or race conditions.
-            let remoteByID = Dictionary(remoteCutlings.map { ($0.id.uuidString, $0) }, uniquingKeysWith: { _, last in last })
-            
-            let keptLocal: [Cutling] = await MainActor.run {
-                var local = self.store.cutlings
-                let localIDs = Set(local.map { $0.id.uuidString })
-                var kept: [Cutling] = []
-
-                // Update existing cutlings with remote data; a newer copy here stays and goes up again.
-                for i in local.indices {
-                    if let remote = remoteByID[local[i].id.uuidString] {
-                        if Cutling.isNewer(local[i].lastModifiedDate, than: remote.lastModifiedDate) { kept.append(local[i]) }
-                        local[i] = Cutling.merging(remote: remote, onto: local[i])
-                    }
-                }
-                
-                // Add cutlings that exist remotely but not locally
-                for (id, remote) in remoteByID where !localIDs.contains(id) {
-                    local.append(remote)
-                }
-                
-                local.sort { $0.sortOrder < $1.sortOrder }
-                self.store.applyRemoteChanges(local)
-                return kept
-            }
-            for cutling in keptLocal { enqueueSave(cutling) }
+            // Merge remote into local: add missing, update existing, never delete (a query can return part of the zone),
+            // and never bring back what this device deleted.
+            await merge(remoteCutlings)
         } catch {
             Self.log.error("directFetchFromCloudKit failed: \(error)")
         }
@@ -332,7 +425,7 @@ final actor CloudKitSyncManager {
     private func saveStateSerialization(_ state: CKSyncEngine.State.Serialization) {
         do {
             let data = try JSONEncoder().encode(state)
-            try data.write(to: stateURL)
+            try data.write(to: stateURL, options: .atomic)
         } catch {
             Self.log.error("Failed to save engine state: \(error)")
         }
@@ -350,7 +443,7 @@ final actor CloudKitSyncManager {
 
     private func saveRecordMetadata() {
         guard let data = try? JSONEncoder().encode(lastKnownRecordMetadata) else { return }
-        try? data.write(to: metadataURL)
+        try? data.write(to: metadataURL, options: .atomic)
     }
 
     private func setLastKnownRecord(_ record: CKRecord, for id: String) {
@@ -380,8 +473,8 @@ final actor CloudKitSyncManager {
         let recordID = CKRecord.ID(recordName: cutling.id.uuidString, zoneID: zoneID)
 
         // Reuse last known server record to include server change tag
-        let record = lastKnownRecord(for: cutling.id.uuidString)
-            ?? CKRecord(recordType: Self.cutlingRecordType, recordID: recordID)
+        let known = lastKnownRecord(for: cutling.id.uuidString)
+        let record = known ?? CKRecord(recordType: Self.cutlingRecordType, recordID: recordID)
 
         record["name"] = cutling.name as CKRecordValue
         record["value"] = cutling.value as CKRecordValue
@@ -413,11 +506,15 @@ final actor CloudKitSyncManager {
             record["pinned"] = (cutling.isPinned ? 1 : 0) as CKRecordValue
         }
 
-        // Image asset
+        // Image asset: sent with a new record or a changed picture only; otherwise the field is left unset and the server
+        // keeps the picture it has, so sorting 500 photos does not upload 500 photos.
         if cutling.kind == .image, let filename = cutling.imageFilename {
             let imageURL = imagesDirectory.appendingPathComponent(filename)
-            if FileManager.default.fileExists(atPath: imageURL.path) {
+            let id = cutling.id.uuidString
+            if let fileDate = (try? imageURL.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate,
+               known == nil || uploadedImageDates[id] != fileDate {
                 record["imageAsset"] = CKAsset(fileURL: imageURL)
+                attachingImageDates[id] = fileDate
             }
         } else {
             record["imageAsset"] = nil
@@ -512,41 +609,14 @@ final actor CloudKitSyncManager {
             removeLastKnownRecord(for: id)
         }
 
-        // Apply all changes atomically on MainActor to prevent races
-        let mods = modifiedCutlings
-        let dels = deletedIDs
-        let keptLocal: [Cutling] = await MainActor.run {
-            var current = self.store.cutlings
-            var kept: [Cutling] = []
-
-            // Apply modifications (add or update); a newer copy here stays and goes up again.
-            for (id, remoteCutling) in mods {
-                if let idx = current.firstIndex(where: { $0.id.uuidString == id }) {
-                    if Cutling.isNewer(current[idx].lastModifiedDate, than: remoteCutling.lastModifiedDate) { kept.append(current[idx]) }
-                    current[idx] = Cutling.merging(remote: remoteCutling, onto: current[idx])
-                } else {
-                    current.append(remoteCutling)
-                }
-            }
-
-            // Apply deletions — move to recently deleted instead of permanent removal
-            for id in dels {
-                if let idx = current.firstIndex(where: { $0.id.uuidString == id }) {
-                    let deleted = DeletedCutling(cutling: current[idx], deletedAt: Date())
-                    self.store.recentlyDeleted.insert(deleted, at: 0)
-                    current.remove(at: idx)
-                }
-            }
-
-            current.sort { $0.sortOrder < $1.sortOrder }
-            self.store.applyRemoteChanges(current)
-            self.store.saveRecentlyDeletedFromSync()
-            return kept
-        }
-        for cutling in keptLocal { enqueueSave(cutling) }
+        await merge(modifiedCutlings.map(\.1), deletedIDs: Set(deletedIDs.compactMap(UUID.init(uuidString:))))
     }
 
     // MARK: - Sync Status
+
+    private func setProblem(_ problem: SyncProblem?) async {
+        await MainActor.run { if store.syncProblem != problem { store.syncProblem = problem } }
+    }
 
     private func setSyncing(_ value: Bool) {
         Task { @MainActor in
@@ -618,7 +688,8 @@ extension CloudKitSyncManager: CKSyncEngineDelegate {
     private func recordForPendingChange(_ recordID: CKRecord.ID) async -> CKRecord? {
         let id = recordID.recordName
         let cutlings = await MainActor.run { store.cutlings }
-        if let cutling = cutlings.first(where: { $0.id.uuidString == id }) {
+        // The one gate every upload passes: a card held for another iCloud account never goes up to this one.
+        if let cutling = cutlings.first(where: { $0.id.uuidString == id }), !heldIDs.contains(cutling.id) {
             return record(for: cutling)
         } else {
             syncEngine.state.remove(pendingRecordZoneChanges: [.saveRecord(recordID)])
@@ -627,24 +698,70 @@ extension CloudKitSyncManager: CKSyncEngineDelegate {
     }
 
     private func handleAccountChange(_ event: CKSyncEngine.Event.AccountChange) async {
+        ensureMetadataLoaded()
         switch event.changeType {
-        case .signIn:
-            // Re-upload everything
-            let cutlings = await MainActor.run { store.cutlings }
-            enqueueAllCutlings(cutlings)
+        case .signIn(let current):
+            // Its own account back: what it knew of it returns. Another account: the last account's records mean nothing to it.
+            // Then only cards never uploaded to it go up; re-sending every card would bring back cards another device deleted.
+            if !(await resume(account: current.recordName)), !heldByAccount.isEmpty { forgetAccountRecords() }
+            saveHeld()
+            await uploadUnsyncedCutlings()
+            await enqueueOutstandingDeletes()
 
-        case .switchAccounts:
-            // Clear cloud metadata, keep local data
-            lastKnownRecordMetadata.removeAll()
-            saveRecordMetadata()
+        case .switchAccounts(let previous, let current):
+            await holdCards(for: previous.recordName)
+            if !(await resume(account: current.recordName)) { forgetAccountRecords() }
+            saveHeld()
+            await uploadUnsyncedCutlings()
+            await enqueueOutstandingDeletes()
 
-        case .signOut:
-            lastKnownRecordMetadata.removeAll()
-            saveRecordMetadata()
+        case .signOut(let previous):
+            // The records stay known in case the same account signs back in; another account clears them then.
+            await holdCards(for: previous.recordName)
+            saveHeld()
 
         @unknown default:
             Self.log.info("Unknown account change: \(event)")
         }
+    }
+
+    /// Every card here not already held for an account is held for `account`, the one that just left this device, with
+    /// what this device knew of that account's records.
+    private func holdCards(for account: String) async {
+        let local = await MainActor.run { store.cutlings.map(\.id) }
+        let heldElsewhere = heldByAccount.filter { $0.key != account }.values.reduce(into: Set<UUID>()) { $0.formUnion($1.ids) }
+        var entry = heldByAccount[account] ?? HeldAccount()
+        entry.ids.formUnion(local.filter { !heldElsewhere.contains($0) })
+        entry.metadata.merge(lastKnownRecordMetadata) { _, current in current }
+        entry.imageDates.merge(uploadedImageDates) { _, current in current }
+        entry.leftAt = min(entry.leftAt, Date())
+        heldByAccount[account] = entry
+    }
+
+    /// When `account` held cards here, makes what this device knew of it current again, releases its cards and sends the ones
+    /// edited while it was away. False when it held nothing here.
+    private func resume(account: String) async -> Bool {
+        guard let entry = heldByAccount.removeValue(forKey: account) else { return false }
+        lastKnownRecordMetadata = entry.metadata
+        saveRecordMetadata()
+        uploadedImageDates = entry.imageDates
+        Self.write(uploadedImageDates, to: imageDatesURL)
+        let editedSince = await MainActor.run {
+            store.cutlings.filter { entry.ids.contains($0.id) && Cutling.isNewer($0.lastModifiedDate, than: entry.leftAt) }
+        }
+        for cutling in editedSince { enqueueSave(cutling) }
+        return true
+    }
+
+    private func saveHeld() { Self.write(heldByAccount, to: heldURL) }
+
+    private func forgetAccountRecords() {
+        lastKnownRecordMetadata.removeAll()
+        saveRecordMetadata()
+        uploadedImageDates.removeAll()
+        Self.write(uploadedImageDates, to: imageDatesURL)
+        heldSaves.removeAll()
+        Self.write(heldSaves, to: heldSavesURL)
     }
 
     private func handleFetchedDatabaseChanges(_ event: CKSyncEngine.Event.FetchedDatabaseChanges) {
@@ -678,6 +795,19 @@ extension CloudKitSyncManager: CKSyncEngineDelegate {
         for savedRecord in event.savedRecords {
             let id = savedRecord.recordID.recordName
             setLastKnownRecord(savedRecord, for: id)
+            if let date = attachingImageDates.removeValue(forKey: id) { uploadedImageDates[id] = date }
+        }
+        for deletedID in event.deletedRecordIDs {
+            removeLastKnownRecord(for: deletedID.recordName)
+            uploadedImageDates[deletedID.recordName] = nil
+        }
+        if !event.savedRecords.isEmpty || !event.deletedRecordIDs.isEmpty {
+            Self.write(uploadedImageDates, to: imageDatesURL)
+        }
+        var heldChanged = false
+        // A delete of a record iCloud no longer has is done: the record is forgotten, so it is not sent again at every start.
+        for (recordID, error) in event.failedRecordDeletes where error.code == .unknownItem {
+            removeLastKnownRecord(for: recordID.recordName)
         }
 
         // Poke other devices now that records are on the server
@@ -692,35 +822,22 @@ extension CloudKitSyncManager: CKSyncEngineDelegate {
 
             switch failure.error.code {
             case .serverRecordChanged:
-                // Conflict: merge using last-writer-wins
+                // Conflict: the server copy merges through the store's one merge, with this card's save counted as waiting;
+                // when the result still differs from the server, it goes up again on the server's change tag.
                 guard let serverRecord = failure.error.serverRecord else {
                     Self.log.error("No server record for conflict on \(id)")
                     continue
                 }
-                if let remoteCutling = await cutling(from: serverRecord) {
-                    let cutlings = await MainActor.run { store.cutlings }
-                    if let local = cutlings.first(where: { $0.id.uuidString == id }) {
-                        // Last-writer-wins: pick the one with newer lastModifiedDate
-                        if Cutling.isNewer(local.lastModifiedDate, than: remoteCutling.lastModifiedDate) {
-                            // Local is newer — re-upload with server's change tag
-                            setLastKnownRecord(serverRecord, for: id)
-                            newPendingZoneChanges.append(.saveRecord(failedRecord.recordID))
-                        } else {
-                            // Server is newer — accept remote
-                            setLastKnownRecord(serverRecord, for: id)
-                            let updated = remoteCutling
-                            var current = cutlings
-                            if let idx = current.firstIndex(where: { $0.id.uuidString == id }) {
-                                current[idx] = Cutling.merging(remote: updated, onto: current[idx])
-                            }
-                            let final_ = current
-                            Task { @MainActor in
-                                self.store.applyRemoteChanges(final_)
-                            }
-                        }
-                    } else {
-                        setLastKnownRecord(serverRecord, for: id)
-                    }
+                setLastKnownRecord(serverRecord, for: id)
+                attachingImageDates[id] = nil
+                guard let remoteCutling = await cutling(from: serverRecord), let uuid = UUID(uuidString: id) else { continue }
+                let outcome = await MainActor.run {
+                    store.mergeRemote([remoteCutling], pendingSaves: [uuid])
+                }
+                if outcome.reupload.contains(where: { $0.id == uuid }) {
+                    // Sent whole, picture included, as before a conflict: the server's picture may be another device's.
+                    uploadedImageDates[id] = nil
+                    newPendingZoneChanges.append(.saveRecord(failedRecord.recordID))
                 }
 
             case .zoneNotFound:
@@ -734,14 +851,39 @@ extension CloudKitSyncManager: CKSyncEngineDelegate {
                 removeLastKnownRecord(for: id)
 
             case .networkFailure, .networkUnavailable, .zoneBusy, .serviceUnavailable,
-                 .notAuthenticated, .operationCancelled:
-                // Transient — CKSyncEngine auto-retries these
+                 .notAuthenticated, .operationCancelled, .requestRateLimited, .accountTemporarilyUnavailable:
+                // Transient: CKSyncEngine retries these itself (CKSyncEngine.h, Error Handling), after retryAfterSeconds for a rate limit.
                 Self.log.debug("Retryable error for \(id): \(failure.error)")
 
+            case .batchRequestFailed, .assetFileNotFound:
+                // Another record failed the batch, or the picture changed while it uploaded: sent again (a picture whose file
+                // is gone goes without it).
+                attachingImageDates[id] = nil
+                newPendingZoneChanges.append(.saveRecord(failedRecord.recordID))
+
+            case .quotaExceeded:
+                attachingImageDates[id] = nil
+                heldSaves.insert(id)
+                heldChanged = true
+                await setProblem(.iCloudFull)
+
             default:
+                // Not lost: kept and offered again at the next start or foreground.
                 Self.log.fault("Unhandled error saving \(id): \(failure.error)")
+                attachingImageDates[id] = nil
+                heldSaves.insert(id)
+                heldChanged = true
             }
         }
+        if heldChanged {
+            Self.write(heldSaves, to: heldSavesURL)
+            // Out of the engine's waiting list, or every edit's send would carry the held pictures up again and fail again;
+            // `retryHeldSaves` puts them back. A card edited meanwhile is queued by its edit as usual.
+            let zoneID = CKRecordZone.ID(zoneName: Self.zoneName)
+            syncEngine.state.remove(pendingRecordZoneChanges: heldSaves.map { .saveRecord(CKRecord.ID(recordName: $0, zoneID: zoneID)) })
+        }
+        // iCloud took a save and none waits for room: the full state is over.
+        if !event.savedRecords.isEmpty, heldSaves.isEmpty { await setProblem(nil) }
 
         if !newPendingDBChanges.isEmpty {
             syncEngine.state.add(pendingDatabaseChanges: newPendingDBChanges)

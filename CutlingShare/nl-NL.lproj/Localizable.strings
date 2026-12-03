@@ -160,3 +160,6 @@
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "Wi-Fi Password" = "Wifiwachtwoord";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Je hebt het maximum van %lld tekens over al je tekst-cutlings samen bereikt. Verwijder wat tekst om meer toe te voegen.";

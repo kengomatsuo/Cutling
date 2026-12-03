@@ -13,16 +13,7 @@
 //
 
 import AppIntents
-import CoreGraphics
 import Foundation
-import ImageIO
-import UniformTypeIdentifiers
-#if os(iOS)
-import UIKit
-#endif
-#if os(macOS)
-import AppKit
-#endif
 
 struct OpenCutlingByIDIntent: OpenIntent {
     /// Its own name in Shortcuts: it copies and then opens Cutling, where CopyCutlingIntent copies silently.
@@ -40,60 +31,12 @@ struct OpenCutlingByIDIntent: OpenIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult {
-        let store = CutlingStore.shared
-        guard let cutling = store.cutlings.first(where: { $0.id == target.id }),
-              !cutling.isExpired else {
-            return .result()
-        }
+        try CutlingIntentCopy.copy(id: target.id)
 
-        switch cutling.kind {
-        case .text:
-            CutlingPasteboard.copyFilled(cutling)
-        case .image:
-            if let filename = cutling.imageFilename,
-               let data = store.loadImageData(named: filename) {
-                copyImage(data)
-            }
-        }
-
-        // Flag for the main app to render a "Copied" banner on scene-active.
+        // Flag for the main app to render a "Copied" banner on scene-active: only once something was copied.
         UserDefaults(suiteName: "group.com.matsuokengo.Cutling")?
             .set(target.id.uuidString, forKey: "pendingCopiedCutlingID")
 
         return .result()
-    }
-
-    // MARK: - Pasteboard helpers
-
-    private func copyText(_ value: String) {
-        #if os(iOS)
-        UIPasteboard.general.string = value
-        #endif
-        #if os(macOS)
-        let pb = NSPasteboard.general
-        pb.clearContents()
-        pb.setString(value, forType: .string)
-        #endif
-    }
-
-    private func copyImage(_ data: Data) {
-        // Detect UTI from the file header without decoding the bitmap —
-        // avoids the same memory blowup that bit the keyboard extension.
-        let uti: String
-        if let source = CGImageSourceCreateWithData(data as CFData, nil),
-           let type = CGImageSourceGetType(source) {
-            uti = type as String
-        } else {
-            uti = UTType.png.identifier
-        }
-
-        #if os(iOS)
-        UIPasteboard.general.setData(data, forPasteboardType: uti)
-        #endif
-        #if os(macOS)
-        let pb = NSPasteboard.general
-        pb.clearContents()
-        pb.setData(data, forType: NSPasteboard.PasteboardType(uti))
-        #endif
     }
 }

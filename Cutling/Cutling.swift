@@ -683,14 +683,31 @@ struct Cutling: Identifiable, Codable, Hashable, Sendable {
     /// A remote copy merged onto the local one: the copy changed last wins, so an older copy from another device never
     /// reverts a newer change here (one did: a card's icon went back to the one it had in March). Records saved by older
     /// builds lack the newer fields, so the local values survive.
-    nonisolated static func merging(remote: Cutling, onto local: Cutling) -> Cutling {
+    ///
+    /// `localPending` says this device holds a change to the card it has not uploaded yet. Pinning and dragging keep the
+    /// content's date, so a pin or an order made offline would lose to a copy of the record from before it (same date,
+    /// remote wins); while such a change waits, the local copy wins an equal date, and its pin and place are kept even
+    /// when another device's newer edit brings the content.
+    nonisolated static func merging(remote: Cutling, onto local: Cutling, localPending: Bool = false) -> Cutling {
         guard !isNewer(local.lastModifiedDate, than: remote.lastModifiedDate) else { return local }
+        if localPending, !isNewer(remote.lastModifiedDate, than: local.lastModifiedDate) { return local }
         var merged = remote
         merged.createdDate = min(local.createdDate, remote.createdDate)
         merged.userSetInputType = remote.userSetInputType || local.userSetInputType
         merged.format = remote.format ?? local.format
         merged.pinned = remote.pinned ?? local.pinned
+        if localPending {
+            merged.pinned = local.pinned
+            merged.sortOrder = local.sortOrder
+        }
         return merged
+    }
+
+    /// Whether this copy carries something the remote record lacks, so it must go up again: a newer edit, another
+    /// place in the list, or another pin (a record from a build or schema without the pin field says nothing about it).
+    nonisolated func needsUpload(over remote: Cutling) -> Bool {
+        lastModifiedDate != remote.lastModifiedDate || sortOrder != remote.sortOrder
+            || (remote.pinned != nil && isPinned != remote.isPinned)
     }
 
     /// Whether a copy changed at `date` is newer than one changed at `other`. A date past this device's clock by more
@@ -759,7 +776,7 @@ enum CloudKitSchema {
     nonisolated static let productionHasMetadataFields = true
 
     /// Flip once the `pinned` field (Int64) is deployed in the CloudKit Console's production schema.
-    nonisolated static let productionHasPinnedField = false
+    nonisolated static let productionHasPinnedField = true
 
     nonisolated static var writesPinnedField: Bool {
         #if DEBUG

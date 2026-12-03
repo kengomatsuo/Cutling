@@ -35,6 +35,7 @@ struct SaveImageToCutlingIntent: AppIntent {
     @MainActor
     func perform() async throws -> some IntentResult {
         let store = CutlingStore.shared
+        store.reloadIfChangedOnDisk()
         let data = image.data
 
         guard CGImageSourceCreateWithData(data as CFData, nil) != nil else {

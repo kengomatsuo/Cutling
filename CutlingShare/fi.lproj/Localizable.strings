@@ -160,3 +160,6 @@
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "Wi-Fi Password" = "Wi-Fi-salasana";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Olet saavuttanut enimmäismäärän: %lld merkkiä kaikissa teksti-cutlingeissa yhteensä. Poista tekstiä lisätäksesi uutta.";

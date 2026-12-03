@@ -146,3 +146,6 @@
 
 /* iphone-context: a shared picture opens on Image, Text or Fill; Fill from the Screen */
 "Wi-Fi Password" = "Wi-Fi-jelszó";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Elérted a maximumot: az összes szöveges cutlingod együtt legfeljebb %lld karaktert tartalmazhat. Törölj valamennyi szöveget, hogy újat adhass hozzá.";
