@@ -90,12 +90,15 @@ struct IconPickerView: View {
                     // 65 pt from the icon to the colours under a top bar, 35 pt where the close button sits in the side
                     // column (the iPhone Duo's outer screen), as Shortcuts measures on each.
                     preview.padding(.bottom, topInset > 30 ? 48 : 18)
-                    if let color, !searching { colorCard(color).transition(.opacity.combined(with: .scale(scale: 0.96, anchor: .top))) }
+                    // Shortcuts blurs its colours away as the symbols rise into their place, with no scaling (filmed, iOS 27.2).
+                    if let color, !searching { colorCard(color).transition(.modifier(active: BlurFade(amount: 1), identity: BlurFade(amount: 0))) }
                     symbolCard
                 }
                 .padding(.horizontal, 16)
                 .padding(.bottom, 24)
-                .animation(.smooth(duration: 0.3), value: searching)
+                // Shortcuts' field rises 231 pt to just under the icon in 0.42 s, fast at first and slowing with no overshoot
+                // (iPhone 18 Pro Max, iOS 27.2, frame by frame): a critically damped spring of that length.
+                .animation(.smooth(duration: 0.42), value: searching)
             }
             .scrollDismissesKeyboard(.immediately)
             // Shortcuts' top edge is iOS 26's soft scroll edge: content fades under the close button with no band, where
@@ -205,7 +208,8 @@ struct IconPickerView: View {
                     .buttonStyle(.plain)
                     .accessibilityLabel(Text("Cancel"))
                     .accessibilityIdentifier("iconSearchCancel")
-                    .transition(.opacity.combined(with: .scale(scale: 0.8)))
+                    // Fades in at full size as the field narrows, as Shortcuts' does.
+                    .transition(.opacity)
                 }
             }
             .padding(.horizontal, 3)
@@ -269,6 +273,12 @@ private struct SoftTopEdge: ViewModifier {
     func body(content: Content) -> some View {
         if #available(iOS 26, macOS 26, *) { content.scrollEdgeEffectStyle(.soft, for: .top) } else { content }
     }
+}
+
+/// The colours' way out while searching: blurred and faded together, as Shortcuts lets its colour card go.
+private struct BlurFade: ViewModifier {
+    let amount: CGFloat
+    func body(content: Content) -> some View { content.blur(radius: 12 * amount).opacity(1 - amount) }
 }
 
 #if os(iOS)

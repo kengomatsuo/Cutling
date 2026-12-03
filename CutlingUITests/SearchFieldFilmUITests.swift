@@ -65,9 +65,16 @@ final class SearchFieldFilmUITests: XCTestCase {
         XCTAssertTrue(card.waitForExistence(timeout: 60), "No cards")
         sleep(2)
         card.press(forDuration: 1.2)
+        // Choose Icon from the card's menu, or from the editor's Choose Icon row when the menu shows it under Edit only.
         let choose = app.buttons["Choose Icon"].firstMatch
-        XCTAssertTrue(choose.waitForExistence(timeout: 5), "No Choose Icon in the card's menu")
-        choose.tap()
+        if choose.waitForExistence(timeout: 5) { choose.tap() } else {
+            let edit = app.buttons.matching(NSPredicate(format: "identifier == 'editButton' OR label == 'Edit'")).firstMatch
+            XCTAssertTrue(edit.waitForExistence(timeout: 5), "No Choose Icon or Edit in the card's menu")
+            edit.tap()
+            let row = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Choose Icon'")).firstMatch
+            XCTAssertTrue(row.waitForExistence(timeout: 5), "No Choose Icon row in the editor")
+            row.tap()
+        }
         let field = app.descendants(matching: .any)["iconSearch"].firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 5), "No Search Symbols field")
         film(app, "cutling", field: field)
