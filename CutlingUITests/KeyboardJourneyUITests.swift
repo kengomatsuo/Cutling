@@ -1044,6 +1044,8 @@ final class KeyboardJourneyUITests: XCTestCase {
             if s.has(id: "fillInSuggestionsSettings") || wanted.keys.contains(where: { s.switchState(id: $0) != nil }) { break }
             print("SETTINGS-NAV keys \(s.keys != nil) system \(s.systemKeys) continue \(s.count(id: "continueButton")) link \(String(describing: s.frame(id: "fillInSuggestionsLink"))) keyboardView \(s.has(id: "keyboardView")) toolbar \(String(describing: s.frame(id: "keyboardToolbarButton"))) size \(s.size)")
             if s.count(id: "continueButton") > 0 { closeGuide(); continue }
+            // A slide that ends on the sheet's Unlock Cutling row opens the unlock sheet: it is closed and the way goes on.
+            if s.has(id: "unlockButton"), let close = s.nodes.last(where: { $0.elementType == .button && $0.label == "Close" && $0.frame.width > 0 })?.frame { tap(at: close); continue }
             if s.keys != nil || s.systemKeys > 0 { tap(at: CGRect(x: s.size.width / 2, y: s.size.height * 0.15, width: 0, height: 0)); continue }
             if let link = s.frame(id: "fillInSuggestionsLink") {
                 // The row is tapped once it is clear of the sheet's top bar; while the list has it scrolled under the bar, the list is

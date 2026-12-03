@@ -1391,7 +1391,8 @@ private struct SubtitleModifier: ViewModifier {
 
     /// "4 of 5 free" on a free copy, so the unlock ask is never a surprise; "12 Cutlings" once unlocked.
     private var label: String {
-        purchases.isUnlocked
+        // Past the free five (cutlings saved before the limit existed) a ratio such as "55 of 5" means nothing: the count.
+        purchases.isUnlocked || counted > Unlock.freeLimit
             ? String(localized: "\(count) Cutlings")
             : String(localized: "\(counted) of \(Unlock.freeLimit) free")
     }
