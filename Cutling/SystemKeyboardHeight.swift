@@ -13,8 +13,8 @@
 import UIKit
 
 enum SystemKeyboardHeight {
-    /// App Group defaults keys, each [screen key: keyboard frame height in points] as the app saw them: Apple's keyboard,
-    /// its tallest (the predictive row on), and Cutling's, its latest.
+    /// App Group defaults keys, each [screen key: keyboard frame height in points] as the app last saw them in a plain field
+    /// with autocorrection on: Apple's keyboard (its predictive row showing) and Cutling's.
     nonisolated static let appleKey = "systemKeyboardHeights"
     nonisolated static let cutlingKey = "cutlingKeyboardFrameHeights"
     /// Darwin notices the Cutling keyboard posts as it appears and goes, so the app knows which keyboard each frame is.
@@ -41,9 +41,10 @@ enum SystemKeyboardHeight {
     func start() {
         guard !started else { return }
         started = true
-        NotificationCenter.default.addObserver(forName: UIResponder.keyboardDidShowNotification, object: nil, queue: .main) { note in
+        // Frame changes, not only showings: switching keyboards in a field already open sends no did-show.
+        NotificationCenter.default.addObserver(forName: UIResponder.keyboardDidChangeFrameNotification, object: nil, queue: .main) { note in
             let frame = note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect
-            MainActor.assumeIsolated { self.record(frame) }
+            MainActor.assumeIsolated { self.consider(frame) }
         }
         let center = CFNotificationCenterGetDarwinNotifyCenter()
         for (name, up) in [(SystemKeyboardHeight.cutlingShownNotice, true), (SystemKeyboardHeight.cutlingHiddenNotice, false)] {
@@ -63,8 +64,22 @@ enum SystemKeyboardHeight {
         }
     }
 
+    /// The latest frame, decided a moment later: Cutling's appeared and gone notices can arrive after the frame change of
+    /// the switch they belong to. Only a field without a bar of its own over the keyboard (an editor's adds one into the
+    /// frame) and with autocorrection on (so Apple's predictive row shows, the height Cutling matches) counts.
+    private var pending: CGRect?
+    private func consider(_ frame: CGRect?) {
+        guard let frame, let field = UIResponder.current as? UITextInput & UIResponder,
+              field.inputAccessoryView == nil, (field as? UITextInputTraits)?.autocorrectionType != .no else { return }
+        pending = frame
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [weak self] in
+            guard let self, self.pending == frame else { return }
+            self.record(frame)
+        }
+    }
+
     /// Saves the frame of the keyboard the app's field shows, docked across the whole width of the screen (not a floating
-    /// or split iPad keyboard, not the strip a hardware keyboard leaves): Apple's, keeping its tallest, or Cutling's.
+    /// or split iPad keyboard, not the strip a hardware keyboard leaves): Apple's or Cutling's.
     private func record(_ frame: CGRect?) {
         guard let frame,
               let screen = UIApplication.shared.connectedScenes.compactMap({ ($0 as? UIWindowScene)?.screen }).first else { return }
@@ -75,11 +90,21 @@ enum SystemKeyboardHeight {
         var all = defaults?.dictionary(forKey: store) as? [String: Double] ?? [:]
         let key = SystemKeyboardHeight.key(for: bounds.size)
         let height = Double(frame.height)
-        if !cutlingUp, let kept = all[key], kept >= height { return }
         guard all[key] != height else { return }
         all[key] = height
         defaults?.set(all, forKey: store)
     }
+}
+
+extension UIResponder {
+    /// The first responder, found by sending an action to nil: UIKit delivers it to the first responder.
+    private static weak var found: UIResponder?
+    static var current: UIResponder? {
+        found = nil
+        UIApplication.shared.sendAction(#selector(UIResponder.cutlingFindFirstResponder), to: nil, from: nil, for: nil)
+        return found
+    }
+    @objc private func cutlingFindFirstResponder() { UIResponder.found = self }
 }
 #endif
 #endif
