@@ -14,7 +14,6 @@ import SwiftUI
 import Combine
 import ImageIO
 import UniformTypeIdentifiers
-import AudioToolbox
 import os
 
 #if DEBUG
@@ -85,26 +84,18 @@ final class KeyboardState: ObservableObject {
 
 // MARK: - Keyboard Sound
 
-/// Plays the iPhone keyboard's own click for each key type: key_press_click, _delete and _modifier, the three
-/// files UIKitCore.framework carries for its keyboard (the same bytes sit in /System/Library/Audio/UISounds as
-/// system sounds 1123, 1155 and 1156). Not the keyboard_press_normal, _delete and _clear files beside them in
-/// UISounds, which UIKit's keyboard does not carry: they are 140 to 314 ms long against Apple's 4 to 19 ms, about
-/// a fifth as loud, and _clear only sounds 131 ms after the press, so space and return clicked late (ASG159).
+/// The key click, through `UIDevice.current.playInputClick()` on the input view that adopts UIInputViewAudioFeedback
+/// (AudioFeedbackInputView): the one route iOS gives a custom keyboard that obeys Settings > Sounds & Haptics > Keyboard
+/// Feedback > Sound and the Ring/Silent switch, which no API lets a keyboard read. It has one sound, key_press_click, so
+/// delete and space no longer play Apple's own lower clicks (system sounds 1155 and 1156, which AudioServicesPlaySystemSound
+/// played whatever the switch said): silence when the person turned clicks off outweighs the two sounds.
 enum KeyboardSound {
-    case standard   // character and cutling keys: key_press_click (1123)
-    case delete     // backspace: key_press_delete (1155)
-    case modifier   // space, return, globe: key_press_modifier (1156)
-
-    var soundID: SystemSoundID {
-        switch self {
-        case .standard: 1123
-        case .delete:   1155
-        case .modifier: 1156
-        }
-    }
+    case standard   // character and cutling keys
+    case delete     // backspace
+    case modifier   // space, return, globe
 
     func play() {
-        AudioServicesPlaySystemSound(soundID)
+        UIDevice.current.playInputClick()
     }
 }
 
@@ -568,6 +559,11 @@ class KeyboardViewController: UIInputViewController {
         // Sync full-access state to shared UserDefaults AND observable state
         let fullAccess = hasFullAccess
         UserDefaults(suiteName: "group.com.matsuokengo.Cutling")?.set(fullAccess, forKey: "hasFullAccess")
+        // Without Full Access the write above is dropped, so the app is told instead (KeyboardStatus.listenForLostFullAccess).
+        if !fullAccess {
+            CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(),
+                CFNotificationName("com.matsuokengo.Cutling.keyboardWithoutFullAccess" as CFString), nil, nil, true)
+        }
         keyboardState.hasFullAccess = fullAccess
         if fullAccess { keyboardState.needsFullAccess = false }
         // The last answer, not a read of the system's: needsInputModeSwitchKey asks UIKit for the field's state, which a keyboard
@@ -945,6 +941,10 @@ class KeyboardViewController: UIInputViewController {
         }
         fillCancel()
         let clipboard = template.usesClipboard && hasFullAccess ? UIPasteboard.general.string : nil
+        // Without Full Access the {clipboard} blank types nothing: the top row says why, as it does for a picture card,
+        // from now until the next cutling or the keyboard hides (markApplied keeps it for this cutling).
+        clipboardHintFor = template.usesClipboard && !hasFullAccess ? cutling.id : nil
+        if clipboardHintFor != nil { keyboardState.needsFullAccess = true }
         // The keyboard can't run a shortcut (App Review 4.4.1, and iOS has no API for it): a Shortcut result types its
         // latest value while it is fresh, and is asked for like any blank once it is old or missing.
         var session = FillSession(cutlingID: cutling.id, chunks: [], fields: [], smartSpacing: smartSpacing,
@@ -1127,11 +1127,15 @@ class KeyboardViewController: UIInputViewController {
         markApplied(session.cutlingID)
     }
 
+    /// The cutling whose {clipboard} blank typed nothing for want of Full Access, while its hint shows.
+    private var clipboardHintFor: UUID?
+
     /// Shows the Inserted mark on the key whose text was just typed, for a moment.
     private func markApplied(_ id: UUID) {
         keyboardState.applied = id
         keyboardState.handOff = false
-        keyboardState.needsFullAccess = false
+        keyboardState.needsFullAccess = clipboardHintFor == id
+        clipboardHintFor = nil
         // Each tap gets its full 1.2 s: a second tap on the same card restarts the mark rather than losing it to the
         // first tap's timer.
         appliedClear?.cancel()
@@ -1420,13 +1424,18 @@ enum KeyStyle {
             let under: CGFloat = MainActor.assumeIsolated { phoneScreenHeight } < 800 ? 0 : systemRowUnderKeyboard
             return total - under - rest
         }
+        // iOS 17 on the 852 pt iPhone 15: Apple's keyboard with its predictive row stands 336 pt from its top to the screen's
+        // bottom (291 without the row), Cutling's stood 345 with a 141 grid (scripts/keyboard-geometry.py): 9 less. Other
+        // iOS 17 phone sizes are not measured and keep 141.
+        let height = MainActor.assumeIsolated { phoneScreenHeight }
+        if height >= 800, height < 900 { return 132 }
         return 141
     }
 
     /// Apple's English keyboard with its predictive row, from its top edge to the screen's bottom, on iOS 27.2
     /// (scripts/keyboard-geometry.py): 327.67 pt on the 956 pt tall phones; 309 on the 844, 852 and 874 pt ones (281.67
     /// without the row, which is 27.33); 241.5 on the 667 pt iPhone SE, whose keyboard is that height with the row on or
-    /// off. nil on iOS 17 to 25, not measured yet, which keep the old grid.
+    /// off. nil before iOS 26, whose grid gridHeight sets from its own measurement.
     static func applePhoneKeyboardHeight() -> CGFloat? {
         guard #available(iOS 26, *) else { return nil }
         let height = MainActor.assumeIsolated { phoneScreenHeight }
@@ -2325,6 +2334,12 @@ struct KeyboardView: View {
             return data
         }
         if let data = UIPasteboard.general.data(forPasteboardType: UTType.jpeg.identifier) {
+            return data
+        }
+        // A photo copied from Photos can be offered as HEIC alone: its bytes are kept as they are (ImageIO and UIImage read
+        // HEIC), since decoding it to a UIImage and re-encoding PNG costs a full-size bitmap in a 77 MB process.
+        if let data = UIPasteboard.general.data(forPasteboardType: UTType.heic.identifier)
+            ?? UIPasteboard.general.data(forPasteboardType: UTType.heif.identifier) {
             return data
         }
         // Fallback: convert UIImage to PNG or JPEG
