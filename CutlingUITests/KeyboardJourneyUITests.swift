@@ -1038,7 +1038,8 @@ final class KeyboardJourneyUITests: XCTestCase {
     /// The Keyboard page's debug switches (Fill-In Suggestions), set in the running app: the setup guide and the keyboard close,
     /// the page opens from the Keyboard sheet, and the guide's Try It field comes back.
     private func setDebugSwitches(_ wanted: [String: Bool]) {
-        for _ in 0..<12 {
+        // The sheet is longer since the unlock rows joined it, so the way to the link takes more slides.
+        for _ in 0..<24 {
             let s = read()
             if s.has(id: "fillInSuggestionsSettings") || wanted.keys.contains(where: { s.switchState(id: $0) != nil }) { break }
             print("SETTINGS-NAV keys \(s.keys != nil) system \(s.systemKeys) continue \(s.count(id: "continueButton")) link \(String(describing: s.frame(id: "fillInSuggestionsLink"))) keyboardView \(s.has(id: "keyboardView")) toolbar \(String(describing: s.frame(id: "keyboardToolbarButton"))) size \(s.size)")

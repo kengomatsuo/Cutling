@@ -220,7 +220,7 @@ final class UnlockUITests: XCTestCase {
         page.tap()
         page.typeText("sunflower-garden-42")
         sleep(1)
-        app.navigationBars.buttons.firstMatch.tap()
+        app.navigationBars.buttons.matching(NSPredicate(format: "identifier == 'BackButton' OR label == 'New' OR label == 'Back'")).firstMatch.tap() // the Text page's Back, not the library's bar behind the sheet
         sleep(1)
         shot("04_sixth_cutling")
         let save = app.buttons.matching(NSPredicate(format: "label == 'Save' OR label == 'Done' OR identifier == 'saveButton'")).firstMatch
@@ -304,7 +304,7 @@ final class UnlockUITests: XCTestCase {
         unlock.tap() // Done
         XCTAssertTrue(unlock.waitForNonExistence(timeout: 10), "The unlock screen stayed after Done")
         sleep(1)
-        app.navigationBars.buttons.firstMatch.tap() // back to the grid
+        app.navigationBars.buttons.matching(NSPredicate(format: "identifier == 'BackButton' OR label == 'New' OR label == 'Back'")).firstMatch.tap() // the Text page's Back, not the library's bar behind the sheet // back to the grid
         XCTAssertTrue(app.descendants(matching: .any)["cutlingCard"].firstMatch.waitForExistence(timeout: 10), "No grid")
         XCTAssertGreaterThanOrEqual(cards.count, 6, "The recovered cutling is not in the grid")
     }
