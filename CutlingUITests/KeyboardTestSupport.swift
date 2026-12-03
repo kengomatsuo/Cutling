@@ -17,6 +17,8 @@ import XCTest
 @MainActor
 enum KeyboardSetup {
     static var addedWithFullAccess = false
+    /// Whether this run already added the keyboard in Settings after the globe failed to reach it.
+    static var walkedSettings = false
 }
 
 extension XCTestCase {
@@ -331,13 +333,6 @@ extension XCTestCase {
         if intro.exists { intro.tap(); sleep(1) }
         // A tap on iOS 27's globe goes back to the keyboard used last, never on down the list, so taps alone reach
         // Cutling only when it was one of the last two keyboards used.
-        // No globe: iOS did not take up the keyboard the run wrote into its records (seen on a new iPhone SE simulator, which
-        // showed the emoji key in the globe's place): it is added in Settings as a person adds it, and the field shown again.
-        if !cutlingKeyboardIsUp(in: app, showing: name), !keyboardGlobe(in: app).waitForExistence(timeout: 10) {
-            addCutlingKeyboardInSettings(walkSettings: true)
-            app.activate()
-            sleep(2)
-        }
         XCTAssertTrue(cutlingKeyboardIsUp(in: app, showing: name) || keyboardGlobe(in: app).waitForExistence(timeout: 10),
                       "No globe key (keys: \(app.keys.count))")
         // The keyboard's own buttons, named in the log, so a run that never reaches Cutling shows what it tapped.
@@ -371,6 +366,15 @@ extension XCTestCase {
             guard globe.waitForExistence(timeout: 5) else { break }
             globe.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
             if settled() { break }
+        }
+        // Four taps and no Cutling, on a simulator where iOS left out the keyboard the run wrote into its records (a new
+        // iPhone SE, whose emoji key stood in the globe's place): it is added in Settings as a person adds it, once.
+        if !cutlingKeyboardIsUp(in: app), !KeyboardSetup.walkedSettings {
+            KeyboardSetup.walkedSettings = true
+            addCutlingKeyboardInSettings(walkSettings: true)
+            app.activate()
+            sleep(2)
+            return switchToCutlingKeyboard(in: app, showing: name, hold: hold)
         }
         for row in 1...10 where !cutlingKeyboardIsUp(in: app) {
             let globe = keyboardGlobe(in: app)
