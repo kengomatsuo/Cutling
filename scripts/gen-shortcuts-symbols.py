@@ -21,6 +21,20 @@ for sec, label, name, score, _, _, how in rows:
     sections[-1][2].add(name)
     words = sorted(set(re.findall(r'[a-z0-9]+', label.lower())) | set(old.get(name, [])))
     sections[-1][1].append((name, label, words))
+# Every symbol Cutling offered before it took Shortcuts' list (its git history), not in that list: each under the section
+# Apple's SF Symbols categories file it in, or by what it shows; Documents and Layout are sections of Cutling's own.
+RESTORED = 'docs/research/shortcuts-icons/restored-symbols.tsv'
+NEW_AFTER = {'Documents': 'Objects', 'Layout': 'Shapes'}
+spoken = lambda n: ' '.join(w for w in n.replace('.', ' ').split() if w != 'fill').capitalize()
+for sec, name in (l.rstrip('\n').split('\t') for l in open(RESTORED) if l.strip()):
+    if any(name in seen for _, _, seen in sections): continue
+    target = next((t for t in sections if t[0] == sec), None)
+    if target is None:
+        after = next(i for i, t in enumerate(sections) if t[0] == NEW_AFTER[sec])
+        target = (sec, [], set()); sections.insert(after + 1, target)
+    target[2].add(name)
+    words = sorted(set(re.findall(r'[a-z0-9]+', name)) - {'fill'} | set(old.get(name, [])))
+    target[1].append((name, spoken(name), words))
 q = lambda x: json.dumps(x, ensure_ascii=False)
 print('''//
 //  ShortcutsSymbolCatalog.swift
