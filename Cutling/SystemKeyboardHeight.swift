@@ -11,6 +11,10 @@
 
 #if os(iOS)
 import UIKit
+import os
+
+/// What the recorder saw and kept, at debug level (scripts/keyboard-height-probe.sh reads it).
+private let frameLog = Logger(subsystem: "com.matsuokengo.Cutling", category: "launch")
 
 enum SystemKeyboardHeight {
     /// App Group defaults keys, each [screen key: keyboard frame height in points] as the app last saw them in a plain field
@@ -69,7 +73,9 @@ enum SystemKeyboardHeight {
     /// frame) and with autocorrection on (so Apple's predictive row shows, the height Cutling matches) counts.
     private var pending: CGRect?
     private func consider(_ frame: CGRect?) {
-        guard let frame, let field = UIResponder.current as? UITextInput & UIResponder,
+        let responder = UIResponder.current
+        frameLog.log("keyboard frame \(String(describing: frame), privacy: .public) field \(String(describing: responder.map { type(of: $0) }), privacy: .public) accessory \(responder?.inputAccessoryView != nil) cutling \(self.cutlingUp)")
+        guard let frame, let field = responder as? UITextInput & UIResponder,
               field.inputAccessoryView == nil, (field as? UITextInputTraits)?.autocorrectionType != .no else { return }
         pending = frame
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [weak self] in
@@ -93,6 +99,7 @@ enum SystemKeyboardHeight {
         guard all[key] != height else { return }
         all[key] = height
         defaults?.set(all, forKey: store)
+        frameLog.log("keyboard frame kept \(height) as \(store, privacy: .public) for \(key, privacy: .public)")
     }
 }
 
