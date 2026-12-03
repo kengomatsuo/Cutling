@@ -765,42 +765,33 @@ class KeyboardViewController: UIInputViewController {
         if let constraint = hostHeightConstraint, constraint.constant != height { constraint.constant = height }
     }
 
-    /// This screen's frames from the app, and the keyboard's own records (its own defaults take a write without Full Access):
-    /// the view height it stood at when it last showed, and iOS's default height.
+    /// This screen's records from the app (Apple's keyboard frame and the screen's bottom inset), and iOS's default height
+    /// from the keyboard's own defaults (they take a write without Full Access).
     private func loadMeasuredHeights(for size: CGSize) {
-        let key = SystemKeyboardHeight.key(for: size), own = UserDefaults.standard
+        let key = SystemKeyboardHeight.key(for: size)
         KeyStyle.appleKeyboardFrame = SystemKeyboardHeight.recorded(SystemKeyboardHeight.appleKey, for: size)
-        KeyStyle.cutlingKeyboardFrame = SystemKeyboardHeight.recorded(SystemKeyboardHeight.cutlingKey, for: size)
-        KeyStyle.cutlingViewWhenSeen = own.object(forKey: "shownView-\(key)") as? CGFloat
-        KeyStyle.systemDefaultHeight = own.object(forKey: "systemDefault-\(key)") as? CGFloat
+        KeyStyle.screenBottomInset = SystemKeyboardHeight.recorded(SystemKeyboardHeight.insetKey, for: size)
+        KeyStyle.systemDefaultHeight = UserDefaults.standard.object(forKey: "systemDefault-\(key)") as? CGFloat
         keyboardState.layoutTick &+= 1
         updateHeight()
     }
 
-    /// Once the keyboard is on the screen: the view height it shows at (what the app's frame of it will match), and, the
-    /// first time, iOS's own height constraint before it takes Cutling's. A frame the app records a moment later is read again.
+    /// Once the keyboard is on the screen: iOS's own height constraint the first time, before it takes Cutling's; and the
+    /// app's records read again a moment later, in case the app has just recorded Apple's keyboard.
     private func measureHeights(on screen: UIScreen) {
-        let key = SystemKeyboardHeight.key(for: screen.bounds.size), own = UserDefaults.standard
-        // The view height pairs with the app's frame of Cutling only once the app has recorded that frame: until then the
-        // stored frame is of the height Cutling stood at before, which stays stored beside it.
-        let shown = view.bounds.height, frameBefore = KeyStyle.cutlingKeyboardFrame
-        let viewBefore = own.object(forKey: "shownView-\(key)") as? CGFloat
-        if viewBefore == nil || viewBefore == shown { own.set(shown, forKey: "shownView-\(key)") }
+        let key = SystemKeyboardHeight.key(for: screen.bounds.size)
         if KeyStyle.systemDefaultHeight == nil,
            let system = (view.constraints + (view.superview?.constraints ?? []))
             .first(where: { ($0.firstItem as? UIView) === view && $0.firstAttribute == .height && $0 !== heightConstraint }),
            system.constant > 100, system.constant != heightConstraint?.constant {
             KeyStyle.systemDefaultHeight = system.constant
-            own.set(system.constant, forKey: "systemDefault-\(key)")
+            UserDefaults.standard.set(system.constant, forKey: "systemDefault-\(key)")
         }
-        launchLog.log("measured: view \(self.view.bounds.height), Apple's frame \(KeyStyle.appleKeyboardFrame ?? -1), Cutling's frame \(KeyStyle.cutlingKeyboardFrame ?? -1), iOS default \(KeyStyle.systemDefaultHeight ?? -1)")
+        launchLog.log("measured: view \(self.view.bounds.height), Apple's frame \(KeyStyle.appleKeyboardFrame ?? -1), inset \(KeyStyle.screenBottomInset ?? -1), iOS default \(KeyStyle.systemDefaultHeight ?? -1)")
         let size = screen.bounds.size
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { [weak self] in
             guard let self, self.view.window != nil else { return }
             let before = KeyStyle.layoutHeight
-            if SystemKeyboardHeight.recorded(SystemKeyboardHeight.cutlingKey, for: size) != frameBefore {
-                own.set(shown, forKey: "shownView-\(key)")
-            }
             self.loadMeasuredHeights(for: size)
             if KeyStyle.layoutHeight != before { launchLog.log("height now \(KeyStyle.layoutHeight ?? -1)") }
         }
@@ -1502,32 +1493,39 @@ enum KeyStyle {
     }
     
     static func gridHeight(for sizeClass: UserInterfaceSizeClass?, isLandscape: Bool) -> CGFloat {
-        let key = keyHeight(for: sizeClass, isLandscape: isLandscape), spacing = keySpacing(for: sizeClass)
-        let row = rowSpacing(for: sizeClass, isLandscape: isLandscape)
-        let rest = topPadding(for: sizeClass, isLandscape: isLandscape) + spacing + (key + spacing) + row + row + key
-            + bottomPadding(for: sizeClass, isLandscape: isLandscape)
-        // The cards take what is left of the height the keyboard stands in (layoutHeight), so switching between Apple's
-        // keyboard and Cutling moves nothing above it.
+        // iPad, and iPhone in landscape: their own grids (no class offset measured for them yet).
+        if sizeClass == .regular { return 174 }
+        if isLandscape { return 120 }
+        let key = keyHeight(for: sizeClass, isLandscape: false), spacing = keySpacing(for: sizeClass)
+        let row = rowSpacing(for: sizeClass, isLandscape: false)
+        let rest = topPadding(for: sizeClass, isLandscape: false) + spacing + (key + spacing) + row + row + key
+            + bottomPadding(for: sizeClass, isLandscape: false)
+        // An iPhone in portrait: the cards take what is left of the height Apple's keyboard stands at on this phone, so
+        // switching between Apple's keyboard and Cutling moves nothing above it.
         if let height = MainActor.assumeIsolated({ layoutHeight }) { return max(key, height - rest) }
-        // Before the keyboard has been in a window once on this device: iOS's classic default height until it says.
         return max(key, 216 - rest)
     }
 
-    /// The keyboard frames the app saw on this screen and orientation (SystemKeyboardHeight.swift;
-    /// docs/research/keyboard-height.md): Apple's tallest and Cutling's latest, with the view height Cutling stood at then.
+    /// Apple's keyboard frame on this screen and orientation, its tallest (its predictive row showing suggestions), and the
+    /// bottom safe-area inset of the app's window there, as the app recorded them (SystemKeyboardHeight.swift;
+    /// docs/research/keyboard-height.md); nil until it has.
     @MainActor static var appleKeyboardFrame: CGFloat?
-    @MainActor static var cutlingKeyboardFrame: CGFloat?
-    @MainActor static var cutlingViewWhenSeen: CGFloat?
+    @MainActor static var screenBottomInset: CGFloat?
     /// The height iOS first gives the keyboard on this screen (its default for every custom keyboard), for a screen the app
-    /// has not seen both keyboards on.
+    /// has not recorded Apple's keyboard on.
     @MainActor static var systemDefaultHeight: CGFloat?
 
-    /// The height the keyboard's view lays out in. Both frames include whatever iOS adds around a keyboard (the globe row
-    /// under a custom one, the space above), so Cutling stands as tall as Apple's at the view it had, plus the difference
-    /// between the two frames: no constant per device. Else iOS's default.
+    /// What Apple's tallest keyboard frame holds besides the height Cutling's view should stand at, per kind of phone (iOS
+    /// 27.2 simulators, filmed against Apple's keyboard, docs/research/keyboard-height.md): with a home indicator, the globe
+    /// row iOS draws under a custom keyboard, the space above Apple's panel and its suggestions' extra (frame 347 for 255 on
+    /// a 440 pt Pro Max, 328 for 236 on a 402 pt iPhone 17); with a home button, the last two (260 for 243 on an SE).
+    static let frameOverViewWithHomeIndicator: CGFloat = 92
+    static let frameOverViewWithHomeButton: CGFloat = 17
+
+    /// The height the keyboard's view lays out in: Apple's keyboard less what its frame holds besides, else iOS's default.
     @MainActor static var layoutHeight: CGFloat? {
-        if let apple = appleKeyboardFrame, let cutling = cutlingKeyboardFrame, let view = cutlingViewWhenSeen {
-            return view + (apple - cutling)
+        if let apple = appleKeyboardFrame, let inset = screenBottomInset {
+            return apple - (inset > 0 ? frameOverViewWithHomeIndicator : frameOverViewWithHomeButton)
         }
         return systemDefaultHeight
     }
