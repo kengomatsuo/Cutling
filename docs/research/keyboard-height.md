@@ -44,3 +44,15 @@ and orientation in the App Group, and the keyboard stands that tall: measured on
 setting (predictive row on or off), for every model, the iPhone Duo's two screens, iPad and landscape, with no table.
 Cutling's own keyboard posts Darwin notices as it appears and goes, so the app records only Apple's. Until a size has a
 recording, the keyboard takes iOS's default height.
+
+## First build of the decision, and what it showed (iOS 27.2 simulators)
+
+- A keyboard extension cannot place its view on the screen: converting its view to the screen's coordinate space gave
+  the window's own coordinates (the view's bottom at 245 read as 711 pt above the screen's bottom on a Pro Max), so the
+  row iOS draws under it cannot be measured from inside.
+- Apple's keyboard frame depends on the field: Cutling's search field turns autocorrection off, so Apple's keyboard there
+  has no predictive row, and its frame starts above the visible panel (337 pt on a Pro Max against a panel 327.67 tall).
+
+So the keyboard uses both frames the app sees instead: Apple's tallest A (the predictive row on) and Cutling's own C,
+with the view height V Cutling stood at when the app saw C. Cutling stands at V + (A - C): whatever iOS adds around a
+keyboard (the globe row under a custom one, the space above the panel) is in both frames and cancels.

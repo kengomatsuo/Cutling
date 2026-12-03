@@ -13,17 +13,19 @@
 import UIKit
 
 enum SystemKeyboardHeight {
-    /// App Group defaults key: [screen key: Apple's keyboard height, from its top edge to the screen's bottom, in points].
-    nonisolated static let storeKey = "systemKeyboardHeights"
-    /// Darwin notices the Cutling keyboard posts as it appears and goes, so the app records only Apple's keyboard.
+    /// App Group defaults keys, each [screen key: keyboard frame height in points] as the app saw them: Apple's keyboard,
+    /// its tallest (the predictive row on), and Cutling's, its latest.
+    nonisolated static let appleKey = "systemKeyboardHeights"
+    nonisolated static let cutlingKey = "cutlingKeyboardFrameHeights"
+    /// Darwin notices the Cutling keyboard posts as it appears and goes, so the app knows which keyboard each frame is.
     nonisolated static let cutlingShownNotice = "com.matsuokengo.Cutling.keyboardShown"
     nonisolated static let cutlingHiddenNotice = "com.matsuokengo.Cutling.keyboardHidden"
 
     /// One key per screen size and orientation: width by height in points, as the screen stands now.
     nonisolated static func key(for size: CGSize) -> String { "\(Int(size.width.rounded()))x\(Int(size.height.rounded()))" }
 
-    nonisolated static func recorded(for size: CGSize) -> CGFloat? {
-        let all = UserDefaults(suiteName: "group.com.matsuokengo.Cutling")?.dictionary(forKey: storeKey) as? [String: Double]
+    nonisolated static func recorded(_ store: String, for size: CGSize) -> CGFloat? {
+        let all = UserDefaults(suiteName: "group.com.matsuokengo.Cutling")?.dictionary(forKey: store) as? [String: Double]
         return all?[key(for: size)].map { CGFloat($0) }
     }
 }
@@ -61,20 +63,22 @@ enum SystemKeyboardHeight {
         }
     }
 
-    /// Saves the keyboard's height when it is Apple's, docked across the whole width of the screen it is on (not a
-    /// floating or split iPad keyboard, not the strip a hardware keyboard leaves).
+    /// Saves the frame of the keyboard the app's field shows, docked across the whole width of the screen (not a floating
+    /// or split iPad keyboard, not the strip a hardware keyboard leaves): Apple's, keeping its tallest, or Cutling's.
     private func record(_ frame: CGRect?) {
-        guard !cutlingUp, let frame,
+        guard let frame,
               let screen = UIApplication.shared.connectedScenes.compactMap({ ($0 as? UIWindowScene)?.screen }).first else { return }
         let bounds = screen.bounds
         guard abs(frame.width - bounds.width) < 1, abs(frame.maxY - bounds.maxY) < 1, frame.height > 120 else { return }
-        let height = bounds.maxY - frame.minY
+        let store = cutlingUp ? SystemKeyboardHeight.cutlingKey : SystemKeyboardHeight.appleKey
         let defaults = UserDefaults(suiteName: "group.com.matsuokengo.Cutling")
-        var all = defaults?.dictionary(forKey: SystemKeyboardHeight.storeKey) as? [String: Double] ?? [:]
+        var all = defaults?.dictionary(forKey: store) as? [String: Double] ?? [:]
         let key = SystemKeyboardHeight.key(for: bounds.size)
-        guard all[key] != Double(height) else { return }
-        all[key] = Double(height)
-        defaults?.set(all, forKey: SystemKeyboardHeight.storeKey)
+        let height = Double(frame.height)
+        if !cutlingUp, let kept = all[key], kept >= height { return }
+        guard all[key] != height else { return }
+        all[key] = height
+        defaults?.set(all, forKey: store)
     }
 }
 #endif
