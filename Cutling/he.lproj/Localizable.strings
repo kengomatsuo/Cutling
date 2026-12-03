@@ -969,3 +969,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "מחפש מילות מפתח…";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "הגעת למקסימום של %lld תווים בכל קאטלינג הטקסט יחד. מחק קצת טקסט כדי להוסיף עוד.";
+"Saved the first %lld characters." = "נשמרו %lld התווים הראשונים.";
+"The picture for this cutling is missing, so nothing was copied." = "התמונה של הקאטלינג הזה חסרה, ולכן לא הועתק דבר.";
+"That cutling is a picture, not text." = "הקאטלינג הזה הוא תמונה, לא טקסט.";
+"No text cutlings yet." = "אין עדיין קאטלינג טקסט.";
+"The value is empty, so nothing was kept." = "הערך ריק, ולכן לא נשמר דבר.";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "ביטול השינויים";
+"Keep Editing" = "המשך עריכה";
+"Set Up Later" = "הגדרה מאוחר יותר";
+"Waiting for Approval" = "ממתין לאישור";
+"Cutling unlocks as soon as the purchase is approved." = "הגרסה המלאה תיפתח ברגע שהרכישה תאושר.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "האחסון ב‑iCloud מלא";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "השינויים נשמרים במכשיר זה ויסונכרנו כשיתפנה מקום ב‑iCloud.";
+"The value couldn't be kept. Try again." = "לא ניתן היה לשמור את הערך. נסה שוב.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "מוכן לשמירה";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "אפשר כבר עכשיו לשמור את מה שמקלידים שוב ושוב. כדי להקליד אותו בכל אפליקציה, יש להקיש על %@ בקאטלינג ואז על ”מדריך הגדרת המקלדת“.";

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Counts on screen, by each language's plural rules. Written by scripts/apply-app-sweep-strings.py. -->
+<plist version="1.0">
+<dict>
+	<key>%lld Cutlings</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld катлинг</string>
+			<key>few</key>
+			<string>%lld катлинга</string>
+			<key>other</key>
+			<string>%lld катлинга</string>
+		</dict>
+	</dict>
+	<key>Delete %lld Cutlings?</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Обрисати %lld катлинг?</string>
+			<key>few</key>
+			<string>Обрисати %lld катлинга?</string>
+			<key>other</key>
+			<string>Обрисати %lld катлинга?</string>
+		</dict>
+	</dict>
+	<key>This will permanently delete all %lld items. This action cannot be undone.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Ово ће трајно обрисати %lld ставку. Ову радњу није могуће опозвати.</string>
+			<key>few</key>
+			<string>Ово ће трајно обрисати %lld ставке. Ову радњу није могуће опозвати.</string>
+			<key>other</key>
+			<string>Ово ће трајно обрисати %lld ставки. Ову радњу није могуће опозвати.</string>
+		</dict>
+	</dict>
+	<key>%lld days left</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Преостао је %lld дан</string>
+			<key>few</key>
+			<string>Преостала су %lld дана</string>
+			<key>other</key>
+			<string>Преостало је %lld дана</string>
+		</dict>
+	</dict>
+	<key>%lld cutlings saved. Room for %@.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Сачуван је %1$lld катлинг. Места има за %2$@.</string>
+			<key>few</key>
+			<string>Сачувана су %1$lld катлинга. Места има за %2$@.</string>
+			<key>other</key>
+			<string>Сачувано је %1$lld катлинга. Места има за %2$@.</string>
+		</dict>
+	</dict>
+	<key>Trimmed to fit %lld characters</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Скраћено на %lld знак</string>
+			<key>few</key>
+			<string>Скраћено на %lld знака</string>
+			<key>other</key>
+			<string>Скраћено на %lld знакова</string>
+		</dict>
+	</dict>
+	<key>Each text cutling can hold up to %lld characters.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Сваки текстуални катлинг може да садржи до %lld знака.</string>
+			<key>few</key>
+			<string>Сваки текстуални катлинг може да садржи до %lld знака.</string>
+			<key>other</key>
+			<string>Сваки текстуални катлинг може да садржи до %lld знакова.</string>
+		</dict>
+	</dict>
+	<key>A cutling holds up to %lld keywords. Remove one to add another.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Катлинг може да има до %lld кључне речи. Уклоните једну да бисте додали другу.</string>
+			<key>few</key>
+			<string>Катлинг може да има до %lld кључне речи. Уклоните једну да бисте додали другу.</string>
+			<key>other</key>
+			<string>Катлинг може да има до %lld кључних речи. Уклоните једну да бисте додали другу.</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

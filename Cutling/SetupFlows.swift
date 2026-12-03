@@ -196,7 +196,7 @@ struct SetupGuide: View {
                     case .tryIt: tryPage
                     case .whatYouCanDo: SetupWhatYouCanDoPage { path.append(.icloud) }
                     case .icloud: SetupICloudPage { path.append(.done) }
-                    case .done: SetupDonePage { finish() }
+                    case .done: SetupDonePage(keyboardAdded: status.keyboardAdded) { finish() }
                     }
                 }
                 .navigationBarTitleDisplayMode(.inline)
@@ -246,6 +246,14 @@ struct SetupGuide: View {
             Button("About Full Access") { showFullAccess = true }
                 .font(.subheadline)
                 .accessibilityIdentifier("aboutFullAccess")
+        }
+        // The keyboard can wait, as Setup Assistant lets a step wait: the guide goes on to its closing pages, whose last
+        // one finishes setup, so the library opens and the guide stops coming back. Settings keeps the guide.
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("Set Up Later") { path.append(.whatYouCanDo) }
+                    .accessibilityIdentifier("setupLater")
+            }
         }
     }
 

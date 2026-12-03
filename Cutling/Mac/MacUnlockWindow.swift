@@ -127,14 +127,7 @@ struct MacUnlockView: View {
         .task(id: purchases.isUnlocked) {
             if purchases.isUnlocked, !wasUnlocked { try? await celebrate() }
         }
-        .alert("Purchase Didn't Go Through", isPresented: Binding(
-            get: { purchases.lastError != nil },
-            set: { if !$0 { purchases.lastError = nil } }
-        )) {
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text(purchases.lastError ?? "")
-        }
+        .purchaseNoticeAlert(purchases)
     }
 
     // MARK: Moment
@@ -467,14 +460,7 @@ struct MacUnlockSettingsSection: View {
                 }
             }
         }
-        .alert("Purchase Didn't Go Through", isPresented: Binding(
-            get: { purchases.lastError != nil },
-            set: { if !$0 { purchases.lastError = nil } }
-        )) {
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text(purchases.lastError ?? "")
-        }
+        .purchaseNoticeAlert(purchases)
     }
 
     private var unlockedSentence: LocalizedStringKey {

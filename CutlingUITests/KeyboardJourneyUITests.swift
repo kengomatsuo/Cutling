@@ -1072,7 +1072,14 @@ final class KeyboardJourneyUITests: XCTestCase {
         if let back = page.frame(id: "BackButton") ?? page.nodes.first(where: { $0.elementType == .navigationBar })?.children.first(where: { $0.elementType == .button })?.frame {
             tap(at: back)
         }
-        until("the Keyboard sheet again") { $0.has(id: "fillInSuggestionsLink") && !$0.has(id: "fillInSuggestionsSettings") }
+        // The sheet's list builds its rows as they scroll into view, and the unlock rows above put the link below the
+        // screen's edge: the list is slid up until it shows.
+        var again = wait(timeout: 6, { $0.has(id: "fillInSuggestionsLink") && !$0.has(id: "fillInSuggestionsSettings") })
+        for _ in 0..<5 where again == nil {
+            app.swipeUp()
+            again = wait(timeout: 3, { $0.has(id: "fillInSuggestionsLink") && !$0.has(id: "fillInSuggestionsSettings") })
+        }
+        XCTAssertNotNil(again, "Not back on the Keyboard sheet")
         openField()
     }
 

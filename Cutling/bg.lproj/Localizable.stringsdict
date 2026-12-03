@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Counts on screen, by each language's plural rules. Written by scripts/apply-app-sweep-strings.py. -->
+<plist version="1.0">
+<dict>
+	<key>%lld Cutlings</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld кътлинг</string>
+			<key>other</key>
+			<string>%lld кътлинга</string>
+		</dict>
+	</dict>
+	<key>Delete %lld Cutlings?</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Изтриване на %lld кътлинг?</string>
+			<key>other</key>
+			<string>Изтриване на %lld кътлинга?</string>
+		</dict>
+	</dict>
+	<key>This will permanently delete all %lld items. This action cannot be undone.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Това ще изтрие завинаги %lld елемент. Това действие не може да бъде отменено.</string>
+			<key>other</key>
+			<string>Това ще изтрие завинаги %lld елемента. Това действие не може да бъде отменено.</string>
+		</dict>
+	</dict>
+	<key>%lld days left</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Остава %lld ден</string>
+			<key>other</key>
+			<string>Остават %lld дни</string>
+		</dict>
+	</dict>
+	<key>%lld cutlings saved. Room for %@.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>Кътлинги: %1$lld. Вече има място за %2$@.</string>
+		</dict>
+	</dict>
+	<key>Trimmed to fit %lld characters</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Съкратено до %lld знак</string>
+			<key>other</key>
+			<string>Съкратено до %lld знака</string>
+		</dict>
+	</dict>
+	<key>Each text cutling can hold up to %lld characters.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Всеки текстов кътлинг може да съдържа до %lld знак.</string>
+			<key>other</key>
+			<string>Всеки текстов кътлинг може да съдържа до %lld знака.</string>
+		</dict>
+	</dict>
+	<key>A cutling holds up to %lld keywords. Remove one to add another.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Един кътлинг може да има до %lld ключова дума. Премахнете една, за да добавите друга.</string>
+			<key>other</key>
+			<string>Един кътлинг може да има до %lld ключови думи. Премахнете една, за да добавите друга.</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

@@ -968,3 +968,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "Wyszukiwanie słów kluczowych…";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Osiągnięto maksimum — %lld znaków we wszystkich cutlingach tekstowych łącznie. Usuń trochę tekstu, aby dodać więcej.";
+"Saved the first %lld characters." = "Zapisano pierwsze %lld znaków.";
+"The picture for this cutling is missing, so nothing was copied." = "Brakuje obrazu tego cutlingu, więc nic nie zostało skopiowane.";
+"That cutling is a picture, not text." = "Ten cutling to obraz, a nie tekst.";
+"No text cutlings yet." = "Nie ma jeszcze cutlingów tekstowych.";
+"The value is empty, so nothing was kept." = "Wartość jest pusta, więc nic nie zostało zachowane.";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "Odrzuć zmiany";
+"Keep Editing" = "Kontynuuj edycję";
+"Set Up Later" = "Skonfiguruj później";
+"Waiting for Approval" = "Czeka na zatwierdzenie";
+"Cutling unlocks as soon as the purchase is approved." = "Cutling zostanie odblokowany, gdy tylko zakup zostanie zatwierdzony.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "Brak miejsca w iCloud";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "Zmiany zostają na tym urządzeniu i zsynchronizują się, gdy w iCloud zwolni się miejsce.";
+"The value couldn't be kept. Try again." = "Nie udało się zachować wartości. Spróbuj ponownie.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "Gotowe do zapisywania";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Zapisuj już teraz to, co wpisujesz wciąż od nowa. Aby wpisywać to w każdej aplikacji, stuknij %@ w Cutlingu, a potem „Przewodnik konfiguracji klawiatury”.";

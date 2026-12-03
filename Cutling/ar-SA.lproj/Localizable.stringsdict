@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Counts on screen, by each language's plural rules. Written by scripts/apply-app-sweep-strings.py. -->
+<plist version="1.0">
+<dict>
+	<key>%lld Cutlings</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%lld كاتلينج</string>
+			<key>one</key>
+			<string>%lld كاتلينج</string>
+			<key>two</key>
+			<string>%lld كاتلينج</string>
+			<key>few</key>
+			<string>%lld كاتلينجات</string>
+			<key>many</key>
+			<string>%lld كاتلينج</string>
+			<key>other</key>
+			<string>%lld كاتلينج</string>
+		</dict>
+	</dict>
+	<key>Delete %lld Cutlings?</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>حذف %lld كاتلينج؟</string>
+			<key>one</key>
+			<string>حذف كاتلينج واحد؟</string>
+			<key>two</key>
+			<string>حذف كاتلينجين؟</string>
+			<key>few</key>
+			<string>حذف %lld كاتلينجات؟</string>
+			<key>many</key>
+			<string>حذف %lld كاتلينج؟</string>
+			<key>other</key>
+			<string>حذف %lld كاتلينج؟</string>
+		</dict>
+	</dict>
+	<key>This will permanently delete all %lld items. This action cannot be undone.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>سيؤدي هذا إلى حذف %lld عنصر نهائيًا. لا يمكن التراجع عن هذا الإجراء.</string>
+			<key>one</key>
+			<string>سيؤدي هذا إلى حذف عنصر واحد نهائيًا. لا يمكن التراجع عن هذا الإجراء.</string>
+			<key>two</key>
+			<string>سيؤدي هذا إلى حذف عنصرين نهائيًا. لا يمكن التراجع عن هذا الإجراء.</string>
+			<key>few</key>
+			<string>سيؤدي هذا إلى حذف %lld عناصر نهائيًا. لا يمكن التراجع عن هذا الإجراء.</string>
+			<key>many</key>
+			<string>سيؤدي هذا إلى حذف %lld عنصرًا نهائيًا. لا يمكن التراجع عن هذا الإجراء.</string>
+			<key>other</key>
+			<string>سيؤدي هذا إلى حذف %lld عنصر نهائيًا. لا يمكن التراجع عن هذا الإجراء.</string>
+		</dict>
+	</dict>
+	<key>%lld days left</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>تبقى %lld يوم</string>
+			<key>one</key>
+			<string>تبقى يوم واحد</string>
+			<key>two</key>
+			<string>تبقى يومان</string>
+			<key>few</key>
+			<string>تبقى %lld أيام</string>
+			<key>many</key>
+			<string>تبقى %lld يومًا</string>
+			<key>other</key>
+			<string>تبقى %lld يوم</string>
+		</dict>
+	</dict>
+	<key>%lld cutlings saved. Room for %@.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>لديك %1$lld كاتلينج، ومساحة تتسع لـ%2$@</string>
+			<key>one</key>
+			<string>لديك كاتلينج واحد، ومساحة تتسع لـ%2$@</string>
+			<key>two</key>
+			<string>لديك كاتلينجان، ومساحة تتسع لـ%2$@</string>
+			<key>few</key>
+			<string>لديك %1$lld كاتلينجات، ومساحة تتسع لـ%2$@</string>
+			<key>many</key>
+			<string>لديك %1$lld كاتلينج، ومساحة تتسع لـ%2$@</string>
+			<key>other</key>
+			<string>لديك %1$lld كاتلينج، ومساحة تتسع لـ%2$@</string>
+		</dict>
+	</dict>
+	<key>Trimmed to fit %lld characters</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>تم اقتصاصه إلى %lld حرف</string>
+			<key>one</key>
+			<string>تم اقتصاصه إلى حرف واحد</string>
+			<key>two</key>
+			<string>تم اقتصاصه إلى حرفين</string>
+			<key>few</key>
+			<string>تم اقتصاصه إلى %lld أحرف</string>
+			<key>many</key>
+			<string>تم اقتصاصه إلى %lld حرفًا</string>
+			<key>other</key>
+			<string>تم اقتصاصه إلى %lld حرف</string>
+		</dict>
+	</dict>
+	<key>Each text cutling can hold up to %lld characters.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>يمكن أن يحتوي كل كاتلينج نصي على ما يصل إلى %lld حرف.</string>
+			<key>one</key>
+			<string>يمكن أن يحتوي كل كاتلينج نصي على ما يصل إلى حرف واحد.</string>
+			<key>two</key>
+			<string>يمكن أن يحتوي كل كاتلينج نصي على ما يصل إلى حرفين.</string>
+			<key>few</key>
+			<string>يمكن أن يحتوي كل كاتلينج نصي على ما يصل إلى %lld أحرف.</string>
+			<key>many</key>
+			<string>يمكن أن يحتوي كل كاتلينج نصي على ما يصل إلى %lld حرفًا.</string>
+			<key>other</key>
+			<string>يمكن أن يحتوي كل كاتلينج نصي على ما يصل إلى %lld حرف.</string>
+		</dict>
+	</dict>
+	<key>A cutling holds up to %lld keywords. Remove one to add another.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>يمكن أن يحتوي الكاتلينج على ما يصل إلى %lld كلمة مفتاحية. أزل واحدة لإضافة أخرى.</string>
+			<key>one</key>
+			<string>يمكن أن يحتوي الكاتلينج على ما يصل إلى كلمة مفتاحية واحدة. أزل واحدة لإضافة أخرى.</string>
+			<key>two</key>
+			<string>يمكن أن يحتوي الكاتلينج على ما يصل إلى كلمتين مفتاحيتين. أزل واحدة لإضافة أخرى.</string>
+			<key>few</key>
+			<string>يمكن أن يحتوي الكاتلينج على ما يصل إلى %lld كلمات مفتاحية. أزل واحدة لإضافة أخرى.</string>
+			<key>many</key>
+			<string>يمكن أن يحتوي الكاتلينج على ما يصل إلى %lld كلمة مفتاحية. أزل واحدة لإضافة أخرى.</string>
+			<key>other</key>
+			<string>يمكن أن يحتوي الكاتلينج على ما يصل إلى %lld كلمة مفتاحية. أزل واحدة لإضافة أخرى.</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

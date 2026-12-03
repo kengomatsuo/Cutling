@@ -35,6 +35,9 @@ struct KeyboardView: View {
     @AppStorage(CutlingPasteboard.alwaysPlainKey, store: UserDefaults(suiteName: "group.com.matsuokengo.Cutling"))
     private var alwaysPastePlainText = false
     @State private var hasCachedReplacements = false
+    @ObservedObject private var purchases = PurchaseManager.shared
+    /// The unlock sheet, opened from Settings with nothing waiting.
+    @State private var showUnlock = false
 
     private func refreshTextReplacements() {
         pendingReplacementCount = store.pendingTextReplacements.count
@@ -64,6 +67,58 @@ struct KeyboardView: View {
             $0.inputTypeTriggers?.isEmpty == false
         }
         InputTypeMatchTip.hasTaggedCutling = anyTagged
+    }
+    #endif
+
+    #if os(iOS)
+    /// The purchase, as the Mac's General settings carry it (MacUnlockSettingsSection): how many free cutlings are used,
+    /// Unlock and Restore Purchases for anyone at any count, or the thanks once unlocked.
+    @ViewBuilder private var unlockSection: some View {
+        Section {
+            if purchases.isUnlocked {
+                Label {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Cutling Unlocked")
+                        Text(purchases.boughtEarly
+                             ? "You bought Cutling before it went free, so it stays unlocked. Thank you."
+                             : "Unlocked on iPhone, iPad and Mac with this Apple Account.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                } icon: {
+                    Image(systemName: "checkmark.seal.fill").foregroundStyle(Color.brandGreen)
+                }
+            } else {
+                LabeledContent {
+                    Text("\(min(store.countedCount, Unlock.freeLimit)) of \(Unlock.freeLimit)").monospacedDigit()
+                } label: {
+                    Label("Free Cutlings", systemImage: "square.stack.3d.up")
+                }
+                Button {
+                    showUnlock = true
+                } label: {
+                    Label("Unlock Cutling", systemImage: "lock.open")
+                }
+                .accessibilityIdentifier("settingsUnlock")
+                Button {
+                    Task { await purchases.restore() }
+                } label: {
+                    HStack {
+                        Label(purchases.isRestoring ? "Restoring…" : "Restore Purchases", systemImage: "arrow.clockwise")
+                        if purchases.isRestoring {
+                            Spacer()
+                            ProgressView()
+                        }
+                    }
+                }
+                .disabled(purchases.isRestoring || purchases.isPurchasing)
+                .accessibilityIdentifier("settingsRestore")
+            }
+        } footer: {
+            if !purchases.isUnlocked {
+                Text("One purchase unlocks Cutling on iPhone, iPad and Mac.")
+            }
+        }
     }
     #endif
 
@@ -146,6 +201,8 @@ struct KeyboardView: View {
                 #endif
 
                 #if os(iOS)
+                unlockSection
+
                 TipView(inputTypeMatchTip)
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets())
@@ -268,6 +325,11 @@ struct KeyboardView: View {
                                     .controlSize(.small)
                                 Text("Syncing…")
                                     .foregroundStyle(.secondary)
+                            } else if store.syncProblem == .iCloudFull {
+                                Image(systemName: "exclamationmark.icloud.fill")
+                                    .foregroundStyle(.orange)
+                                Text("iCloud Storage Full")
+                                    .foregroundStyle(.secondary)
                             } else {
                                 Image(systemName: "checkmark.circle.fill")
                                     .foregroundStyle(.green)
@@ -295,7 +357,12 @@ struct KeyboardView: View {
                 } header: {
                     Text("iCloud")
                 } footer: {
-                    Text("Sync your cutlings across all your devices using iCloud.")
+                    if iCloudSyncEnabled, store.syncProblem == .iCloudFull {
+                        // The sync engine holds the changes iCloud refused (HeldSaves.json) and offers them again.
+                        Text("Your changes are kept on this device and sync once there’s room in iCloud.")
+                    } else {
+                        Text("Sync your cutlings across all your devices using iCloud.")
+                    }
                 }
                 #endif
                 #endif
@@ -330,6 +397,9 @@ struct KeyboardView: View {
             .accessibilityIdentifier("keyboardView")
             #if os(iOS)
             .unlockSheet($unlockWaiting)
+            .sheet(isPresented: $showUnlock) { UnlockView() }
+            // The unlock sheet speaks for itself while it is up.
+            .purchaseNoticeAlert(purchases, enabled: !showUnlock && unlockWaiting == nil)
             .navigationBarTitleDisplayMode(.inline)
             #endif
             #if os(iOS)
@@ -428,6 +498,7 @@ struct StorageUsageRow: View {
 
 #Preview {
     KeyboardView()
+        .environmentObject(CutlingStore.shared)
     #if os(macOS)
     .frame(width: 400, height: 500)
     #endif

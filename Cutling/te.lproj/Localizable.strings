@@ -968,3 +968,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "కీవర్డ్‌ల కోసం వెతుకుతోంది…";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "మీ అన్ని వచనం కట్లింగ్‌లలో కలిపి %lld అక్షరాల గరిష్ఠ పరిమితిని చేరుకున్నారు. మరిన్ని జోడించడానికి కొంత వచనాన్ని తొలగించండి.";
+"Saved the first %lld characters." = "మొదటి %lld అక్షరాలు సేవ్ చేయబడ్డాయి.";
+"The picture for this cutling is missing, so nothing was copied." = "ఈ కట్లింగ్ చిత్రం కనిపించడం లేదు, కాబట్టి ఏదీ కాపీ కాలేదు.";
+"That cutling is a picture, not text." = "ఈ కట్లింగ్ ఒక చిత్రం, వచనం కాదు.";
+"No text cutlings yet." = "ఇంకా వచనం కట్లింగ్‌లు లేవు.";
+"The value is empty, so nothing was kept." = "విలువ ఖాళీగా ఉంది, కాబట్టి ఏదీ ఉంచబడలేదు.";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "మార్పులను విస్మరించు";
+"Keep Editing" = "సవరణ కొనసాగించు";
+"Set Up Later" = "తర్వాత సెటప్ చేయి";
+"Waiting for Approval" = "ఆమోదం కోసం వేచి ఉంది";
+"Cutling unlocks as soon as the purchase is approved." = "కొనుగోలు ఆమోదం పొందగానే కట్లింగ్ అన్‌లాక్ అవుతుంది.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "iCloud నిల్వ నిండింది";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "మీ మార్పులు ఈ పరికరంలోనే ఉన్నాయి, iCloud లో చోటు దొరకగానే సింక్ అవుతాయి.";
+"The value couldn't be kept. Try again." = "విలువను ఉంచలేకపోయాము. మళ్లీ ప్రయత్నించండి.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "సేవ్ చేయడానికి సిద్ధం";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "మీరు మళ్లీ మళ్లీ టైప్ చేసేదాన్ని ఇప్పుడే సేవ్ చేయండి. ఏ యాప్‌లోనైనా టైప్ చేయడానికి కట్లింగ్‌లో %@ నొక్కి, ఆపై \"కీబోర్డ్ సెటప్ గైడ్\" నొక్కండి.";

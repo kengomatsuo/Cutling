@@ -968,3 +968,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "കീവേഡുകൾ കണ്ടെത്തുന്നു…";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "നിങ്ങളുടെ എല്ലാ വാചക കട്ട്‌ലിംഗുകളിലുമായി %lld അക്ഷരങ്ങളുടെ പരമാവധിയിലെത്തി. കൂടുതൽ ചേർക്കാൻ കുറച്ച് വാചകം നീക്കം ചെയ്യുക.";
+"Saved the first %lld characters." = "ആദ്യത്തെ %lld അക്ഷരങ്ങൾ സേവ് ചെയ്തു.";
+"The picture for this cutling is missing, so nothing was copied." = "ഈ കട്ട്‌ലിംഗിന്റെ ചിത്രം കാണാനില്ല, അതിനാൽ ഒന്നും പകർത്തിയില്ല.";
+"That cutling is a picture, not text." = "ഈ കട്ട്‌ലിംഗ് ഒരു ചിത്രമാണ്, വാചകമല്ല.";
+"No text cutlings yet." = "ഇതുവരെ വാചക കട്ട്‌ലിംഗുകൾ ഇല്ല.";
+"The value is empty, so nothing was kept." = "മൂല്യം ശൂന്യമാണ്, അതിനാൽ ഒന്നും സൂക്ഷിച്ചില്ല.";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "മാറ്റങ്ങൾ ഉപേക്ഷിക്കുക";
+"Keep Editing" = "എഡിറ്റ് ചെയ്യുന്നത് തുടരുക";
+"Set Up Later" = "പിന്നീട് സജ്ജീകരിക്കുക";
+"Waiting for Approval" = "അംഗീകാരത്തിനായി കാത്തിരിക്കുന്നു";
+"Cutling unlocks as soon as the purchase is approved." = "വാങ്ങൽ അംഗീകരിച്ചാലുടൻ കട്ട്‌ലിംഗ് അൺലോക്ക് ആകും.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "iCloud സ്റ്റോറേജ് നിറഞ്ഞു";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "നിങ്ങളുടെ മാറ്റങ്ങൾ ഈ ഉപകരണത്തിൽ സൂക്ഷിച്ചിട്ടുണ്ട്, iCloud-ൽ ഇടമായാൽ ഉടൻ സമന്വയിപ്പിക്കും.";
+"The value couldn't be kept. Try again." = "മൂല്യം സൂക്ഷിക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "സൂക്ഷിക്കാൻ തയ്യാർ";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "വീണ്ടും വീണ്ടും ടൈപ്പ് ചെയ്യുന്നത് ഇപ്പോൾ തന്നെ സൂക്ഷിക്കൂ. ഏത് ആപ്പിലും ടൈപ്പ് ചെയ്യാൻ കട്ട്‌ലിംഗിൽ %@ ടാപ്പ് ചെയ്യുക, തുടർന്ന് \"കീബോർഡ് സജ്ജീകരണ വഴികാട്ടി\".";

@@ -968,3 +968,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "Trefwoorden zoeken…";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Je hebt het maximum van %lld tekens over al je tekst-cutlings samen bereikt. Verwijder wat tekst om meer toe te voegen.";
+"Saved the first %lld characters." = "De eerste %lld tekens zijn opgeslagen.";
+"The picture for this cutling is missing, so nothing was copied." = "De afbeelding van deze cutling ontbreekt, dus er is niets gekopieerd.";
+"That cutling is a picture, not text." = "Deze cutling is een afbeelding, geen tekst.";
+"No text cutlings yet." = "Nog geen tekst-cutlings.";
+"The value is empty, so nothing was kept." = "De waarde is leeg, dus er is niets bewaard.";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "Wijzigingen negeren";
+"Keep Editing" = "Doorgaan met wijzigen";
+"Set Up Later" = "Later instellen";
+"Waiting for Approval" = "Wacht op goedkeuring";
+"Cutling unlocks as soon as the purchase is approved." = "Cutling wordt ontgrendeld zodra de aankoop is goedgekeurd.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "iCloud-opslag vol";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "Je wijzigingen blijven op dit apparaat en worden gesynchroniseerd zodra er weer ruimte is in iCloud.";
+"The value couldn't be kept. Try again." = "De waarde kon niet worden bewaard. Probeer het opnieuw.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "Klaar om te bewaren";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Bewaar nu wat je steeds opnieuw typt. Om het in elke app te typen, tik je in Cutling op %@ en daarna op ‘Handleiding toetsenbord instellen’.";

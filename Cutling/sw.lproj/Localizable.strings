@@ -974,3 +974,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "Inatafuta maneno muhimu…";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Umefikia upeo wa herufi %lld katika Cutling zako zote za maandishi kwa pamoja. Futa baadhi ya maandishi ili kuongeza zaidi.";
+"Saved the first %lld characters." = "Herufi %lld za kwanza zimehifadhiwa.";
+"The picture for this cutling is missing, so nothing was copied." = "Picha ya Cutling hii haipo, kwa hiyo hakuna kilichonakiliwa.";
+"That cutling is a picture, not text." = "Cutling hii ni picha, si maandishi.";
+"No text cutlings yet." = "Bado hakuna Cutling za maandishi.";
+"The value is empty, so nothing was kept." = "Thamani ni tupu, kwa hiyo hakuna kilichohifadhiwa.";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "Tupa Mabadiliko";
+"Keep Editing" = "Endelea Kuhariri";
+"Set Up Later" = "Weka Baadaye";
+"Waiting for Approval" = "Inasubiri Idhini";
+"Cutling unlocks as soon as the purchase is approved." = "Cutling kamili itafunguka mara tu ununuzi utakapoidhinishwa.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "Hifadhi ya iCloud Imejaa";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "Mabadiliko yako yamehifadhiwa kwenye kifaa hiki na yatasawazishwa nafasi ikipatikana kwenye iCloud.";
+"The value couldn't be kept. Try again." = "Thamani haikuweza kuhifadhiwa. Jaribu tena.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "Tayari Kuhifadhi";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Hifadhi sasa unachoandika tena na tena. Ili ukiandike kwenye programu yoyote, gusa %@ ndani ya Cutling, kisha “Mwongozo wa kuweka kibodi”.";

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Counts on screen, by each language's plural rules. Written by scripts/apply-app-sweep-strings.py. -->
+<plist version="1.0">
+<dict>
+	<key>%lld Cutlings</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld ಕಟ್ಲಿಂಗ್</string>
+			<key>other</key>
+			<string>%lld ಕಟ್ಲಿಂಗ್‌ಗಳು</string>
+		</dict>
+	</dict>
+	<key>Delete %lld Cutlings?</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld ಕಟ್ಲಿಂಗ್ ಅಳಿಸಬೇಕೆ?</string>
+			<key>other</key>
+			<string>%lld ಕಟ್ಲಿಂಗ್‌ಗಳನ್ನು ಅಳಿಸಬೇಕೆ?</string>
+		</dict>
+	</dict>
+	<key>This will permanently delete all %lld items. This action cannot be undone.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>ಇದು %lld ಐಟಂ ಅನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸುತ್ತದೆ. ಈ ಕ್ರಿಯೆಯನ್ನು ರದ್ದುಗೊಳಿಸಲಾಗದು.</string>
+			<key>other</key>
+			<string>ಇದು %lld ಐಟಂಗಳನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸುತ್ತದೆ. ಈ ಕ್ರಿಯೆಯನ್ನು ರದ್ದುಗೊಳಿಸಲಾಗದು.</string>
+		</dict>
+	</dict>
+	<key>%lld days left</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld ದಿನ ಬಾಕಿ</string>
+			<key>other</key>
+			<string>%lld ದಿನಗಳು ಬಾಕಿ</string>
+		</dict>
+	</dict>
+	<key>%lld cutlings saved. Room for %@.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%1$lld ಕಟ್ಲಿಂಗ್ ಉಳಿಸಿದ್ದೀರಿ. ಈಗ %2$@ ವರೆಗೆ ಜಾಗವಿದೆ.</string>
+		</dict>
+	</dict>
+	<key>Trimmed to fit %lld characters</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld ಅಕ್ಷರಕ್ಕೆ ಮೊಟಕುಗೊಳಿಸಲಾಗಿದೆ</string>
+			<key>other</key>
+			<string>%lld ಅಕ್ಷರಗಳಿಗೆ ಮೊಟಕುಗೊಳಿಸಲಾಗಿದೆ</string>
+		</dict>
+	</dict>
+	<key>Each text cutling can hold up to %lld characters.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>ಪ್ರತಿ ಪಠ್ಯ ಕಟ್ಲಿಂಗ್ ಗರಿಷ್ಠ %lld ಅಕ್ಷರವನ್ನು ಹೊಂದಬಲ್ಲದು.</string>
+			<key>other</key>
+			<string>ಪ್ರತಿ ಪಠ್ಯ ಕಟ್ಲಿಂಗ್ ಗರಿಷ್ಠ %lld ಅಕ್ಷರಗಳನ್ನು ಹೊಂದಬಲ್ಲದು.</string>
+		</dict>
+	</dict>
+	<key>A cutling holds up to %lld keywords. Remove one to add another.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>ಒಂದು ಕಟ್ಲಿಂಗ್ ಗರಿಷ್ಠ %lld ಕೀವರ್ಡ್ ಹೊಂದಬಹುದು. ಇನ್ನೊಂದು ಸೇರಿಸಲು ಒಂದನ್ನು ತೆಗೆದುಹಾಕಿ.</string>
+			<key>other</key>
+			<string>ಒಂದು ಕಟ್ಲಿಂಗ್ ಗರಿಷ್ಠ %lld ಕೀವರ್ಡ್‌ಗಳನ್ನು ಹೊಂದಬಹುದು. ಇನ್ನೊಂದು ಸೇರಿಸಲು ಒಂದನ್ನು ತೆಗೆದುಹಾಕಿ.</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

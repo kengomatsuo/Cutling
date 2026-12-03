@@ -968,3 +968,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "Se caută cuvinte cheie…";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Ai atins maximul de %lld caractere în toate cutling-urile text la un loc. Șterge o parte din text pentru a adăuga mai mult.";
+"Saved the first %lld characters." = "Au fost salvate primele %lld caractere.";
+"The picture for this cutling is missing, so nothing was copied." = "Imaginea acestui cutling lipsește, așa că nu s-a copiat nimic.";
+"That cutling is a picture, not text." = "Acest cutling este o imagine, nu text.";
+"No text cutlings yet." = "Niciun cutling text încă.";
+"The value is empty, so nothing was kept." = "Valoarea este goală, așa că nu s-a păstrat nimic.";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "Renunță la modificări";
+"Keep Editing" = "Continuă editarea";
+"Set Up Later" = "Configurează mai târziu";
+"Waiting for Approval" = "Se așteaptă aprobarea";
+"Cutling unlocks as soon as the purchase is approved." = "Cutling se deblochează imediat ce achiziția este aprobată.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "Spațiul iCloud este plin";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "Modificările rămân pe acest dispozitiv și se sincronizează imediat ce există spațiu în iCloud.";
+"The value couldn't be kept. Try again." = "Valoarea nu a putut fi păstrată. Încearcă din nou.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "Gata de salvat";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Salvează de acum ce scrii iar și iar. Ca să le scrii în orice aplicație, atinge %@ în Cutling, apoi „Ghid de configurare a tastaturii”.";

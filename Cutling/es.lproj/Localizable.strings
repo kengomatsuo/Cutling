@@ -968,3 +968,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "Buscando palabras clave…";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Has alcanzado el máximo de %lld caracteres entre todos tus cutlings de texto. Elimina algo de texto para añadir más.";
+"Saved the first %lld characters." = "Se guardaron los primeros %lld caracteres.";
+"The picture for this cutling is missing, so nothing was copied." = "Falta la imagen de este cutling, así que no se copió nada.";
+"That cutling is a picture, not text." = "Este cutling es una imagen, no texto.";
+"No text cutlings yet." = "Aún no hay cutlings de texto.";
+"The value is empty, so nothing was kept." = "El valor está vacío, así que no se guardó nada.";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "Descartar cambios";
+"Keep Editing" = "Seguir editando";
+"Set Up Later" = "Configurar más tarde";
+"Waiting for Approval" = "Pendiente de aprobación";
+"Cutling unlocks as soon as the purchase is approved." = "Cutling se desbloqueará en cuanto se apruebe la compra.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "Almacenamiento de iCloud lleno";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "Tus cambios se guardan en este dispositivo y se sincronizarán cuando haya espacio en iCloud.";
+"The value couldn't be kept. Try again." = "No se pudo guardar el valor. Inténtalo de nuevo.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "Listo para guardar";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Guarda ya lo que escribes una y otra vez. Para escribirlo en cualquier app, toca %@ en Cutling y luego «Guía de configuración del teclado».";

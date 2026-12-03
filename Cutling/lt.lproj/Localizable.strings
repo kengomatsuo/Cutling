@@ -968,3 +968,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "Ieškoma raktažodžių…";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Pasiekei didžiausią ribą — %lld simbolių visuose teksto cutlinguose kartu. Pašalink dalį teksto, kad galėtum pridėti daugiau.";
+"Saved the first %lld characters." = "Išsaugoti pirmieji %lld simboliai.";
+"The picture for this cutling is missing, so nothing was copied." = "Šio cutlingo vaizdo nėra, todėl niekas nenukopijuota.";
+"That cutling is a picture, not text." = "Šis cutlingas yra vaizdas, o ne tekstas.";
+"No text cutlings yet." = "Teksto cutlingų dar nėra.";
+"The value is empty, so nothing was kept." = "Reikšmė tuščia, todėl niekas neišsaugota.";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "Atmesti pakeitimus";
+"Keep Editing" = "Tęsti redagavimą";
+"Set Up Later" = "Nustatyti vėliau";
+"Waiting for Approval" = "Laukiama patvirtinimo";
+"Cutling unlocks as soon as the purchase is approved." = "Cutling bus atrakintas, kai tik pirkinys bus patvirtintas.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "„iCloud“ saugykla pilna";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "Pakeitimai lieka šiame įrenginyje ir bus sinchronizuoti, kai „iCloud“ atsiras vietos.";
+"The value couldn't be kept. Try again." = "Reikšmės išsaugoti nepavyko. Bandyk dar kartą.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "Galite išsaugoti";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Jau dabar išsaugokite tai, ką rašote vis iš naujo. Kad galėtumėte tai rašyti bet kurioje programėlėje, „Cutling“ bakstelėkite %@, tada „Klaviatūros sąrankos vadovas“.";

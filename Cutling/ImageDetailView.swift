@@ -122,6 +122,9 @@ struct ImageDetailView: View {
 
     let existingItem: Cutling?
     let presentedAsSheet: Bool
+    /// What the sheet opened with, so the Discard prompt asks only about what the person changed.
+    private let openedName: String
+    private let openedImageData: Data?
 
     @State private var name: String
     @State private var imageData: Data?
@@ -151,12 +154,22 @@ struct ImageDetailView: View {
         self.presentedAsSheet = presentedAsSheet
         _name = State(initialValue: item?.name ?? initialName)
         _imageData = State(initialValue: initialImageData)
+        openedName = item?.name ?? initialName
+        openedImageData = initialImageData
         let resolvedExpiresAt = item?.expiresAt ?? initialExpiresAt
         _autoDeleteEnabled = State(initialValue: resolvedExpiresAt != nil)
         _deleteAt = State(initialValue: resolvedExpiresAt ?? Date().addingTimeInterval(86400))
     }
 
     var isEditing: Bool { existingItem != nil }
+    private var canSave: Bool { !name.isEmpty && (imageData != nil || existingItem?.imageFilename != nil) }
+    /// The new-cutling sheet holds something the person changed from what it opened with (a dropped or pasted picture,
+    /// Continue after unlocking), so closing would throw their work away.
+    private var holdsInput: Bool { name != openedName || imageData != openedImageData }
+    /// What the sheet holds, kept if iOS ends Cutling while it is in the background.
+    private func unsentDraft() -> NewCutlingDraft {
+        NewCutlingDraft(kind: .image, name: name, imageData: imageData, expiresAt: autoDeleteEnabled ? deleteAt : nil)
+    }
 
     /// A picture is attached but its bytes are no image (a corrupt or empty file, or a file gone missing).
     private var imageIsUnreadable: Bool { imageData != nil || existingItem?.imageFilename != nil }
@@ -187,17 +200,10 @@ struct ImageDetailView: View {
         if presentedAsSheet {
             NavigationStack {
                 formContent
+                    .newCutlingSheetGuard(holdsInput: holdsInput, canSave: canSave, save: saveCutling, draft: unsentDraft)
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
-                            Button {
-                                dismiss()
-                            } label: {
-                                if #available(iOS 26, *) {
-                                    Image(systemName: "xmark")
-                                } else {
-                                    Text("Cancel")
-                                }
-                            }
+                            NewCutlingCloseButton(holdsInput: holdsInput, close: { dismiss() })
                         }
                         compactUndoToolbarContent
                         ToolbarItem(placement: .confirmationAction) {
@@ -209,12 +215,12 @@ struct ImageDetailView: View {
                                 }
                                 .buttonStyle(.borderedProminent).tint(.brandGreen)
                                 .accessibilityLabel("Save")
-                                .disabled(name.isEmpty || (imageData == nil && existingItem?.imageFilename == nil))
+                                .disabled(!canSave)
                             } else {
                                 Button("Done") {
                                     saveCutling()
                                 }
-                                .disabled(name.isEmpty || (imageData == nil && existingItem?.imageFilename == nil))
+                                .disabled(!canSave)
                             }
                         }
                     }
@@ -297,8 +303,6 @@ struct ImageDetailView: View {
     // MARK: - Mac layout
 
     #if os(macOS)
-    private var canSave: Bool { !name.isEmpty && (imageData != nil || existingItem?.imageFilename != nil) }
-
     /// The Mac's image editor: the tile (the picture) and name on top, the picture's well in the middle, Auto-Delete, the foot.
     private var macContent: some View {
         VStack(spacing: 12) {

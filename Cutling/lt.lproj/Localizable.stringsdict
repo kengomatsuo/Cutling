@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Counts on screen, by each language's plural rules. Written by scripts/apply-app-sweep-strings.py. -->
+<plist version="1.0">
+<dict>
+	<key>%lld Cutlings</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld cutlingas</string>
+			<key>few</key>
+			<string>%lld cutlingai</string>
+			<key>many</key>
+			<string>%lld cutlingo</string>
+			<key>other</key>
+			<string>%lld cutlingų</string>
+		</dict>
+	</dict>
+	<key>Delete %lld Cutlings?</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Ištrinti %lld cutlingą?</string>
+			<key>few</key>
+			<string>Ištrinti %lld cutlingus?</string>
+			<key>many</key>
+			<string>Ištrinti %lld cutlingo?</string>
+			<key>other</key>
+			<string>Ištrinti %lld cutlingų?</string>
+		</dict>
+	</dict>
+	<key>This will permanently delete all %lld items. This action cannot be undone.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Tai visam laikui pašalins %lld elementą. Šio veiksmo atšaukti negalima.</string>
+			<key>few</key>
+			<string>Tai visam laikui pašalins %lld elementus. Šio veiksmo atšaukti negalima.</string>
+			<key>many</key>
+			<string>Tai visam laikui pašalins %lld elemento. Šio veiksmo atšaukti negalima.</string>
+			<key>other</key>
+			<string>Tai visam laikui pašalins %lld elementų. Šio veiksmo atšaukti negalima.</string>
+		</dict>
+	</dict>
+	<key>%lld days left</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Liko %lld diena</string>
+			<key>few</key>
+			<string>Liko %lld dienos</string>
+			<key>many</key>
+			<string>Liko %lld dienos</string>
+			<key>other</key>
+			<string>Liko %lld dienų</string>
+		</dict>
+	</dict>
+	<key>%lld cutlings saved. Room for %@.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Išsaugotas %1$lld cutlingas. Dabar telpa iki %2$@.</string>
+			<key>few</key>
+			<string>Išsaugoti %1$lld cutlingai. Dabar telpa iki %2$@.</string>
+			<key>many</key>
+			<string>Išsaugota %1$lld cutlingo. Dabar telpa iki %2$@.</string>
+			<key>other</key>
+			<string>Išsaugota %1$lld cutlingų. Dabar telpa iki %2$@.</string>
+		</dict>
+	</dict>
+	<key>Trimmed to fit %lld characters</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Sutrumpinta iki %lld simbolio</string>
+			<key>few</key>
+			<string>Sutrumpinta iki %lld simbolių</string>
+			<key>many</key>
+			<string>Sutrumpinta iki %lld simbolio</string>
+			<key>other</key>
+			<string>Sutrumpinta iki %lld simbolių</string>
+		</dict>
+	</dict>
+	<key>Each text cutling can hold up to %lld characters.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Kiekvienas teksto cutlingas gali talpinti iki %lld simbolio.</string>
+			<key>few</key>
+			<string>Kiekvienas teksto cutlingas gali talpinti iki %lld simbolių.</string>
+			<key>many</key>
+			<string>Kiekvienas teksto cutlingas gali talpinti iki %lld simbolio.</string>
+			<key>other</key>
+			<string>Kiekvienas teksto cutlingas gali talpinti iki %lld simbolių.</string>
+		</dict>
+	</dict>
+	<key>A cutling holds up to %lld keywords. Remove one to add another.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Cutlingas gali turėti iki %lld raktažodžio. Pašalinkite vieną, kad pridėtumėte kitą.</string>
+			<key>few</key>
+			<string>Cutlingas gali turėti iki %lld raktažodžių. Pašalinkite vieną, kad pridėtumėte kitą.</string>
+			<key>many</key>
+			<string>Cutlingas gali turėti iki %lld raktažodžio. Pašalinkite vieną, kad pridėtumėte kitą.</string>
+			<key>other</key>
+			<string>Cutlingas gali turėti iki %lld raktažodžių. Pašalinkite vieną, kad pridėtumėte kitą.</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

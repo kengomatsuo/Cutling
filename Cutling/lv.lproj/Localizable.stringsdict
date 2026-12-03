@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Counts on screen, by each language's plural rules. Written by scripts/apply-app-sweep-strings.py. -->
+<plist version="1.0">
+<dict>
+	<key>%lld Cutlings</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%lld cutlingu</string>
+			<key>one</key>
+			<string>%lld cutlings</string>
+			<key>other</key>
+			<string>%lld cutlingi</string>
+		</dict>
+	</dict>
+	<key>Delete %lld Cutlings?</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>Dzēst %lld cutlingu?</string>
+			<key>one</key>
+			<string>Dzēst %lld cutlingu?</string>
+			<key>other</key>
+			<string>Dzēst %lld cutlingus?</string>
+		</dict>
+	</dict>
+	<key>This will permanently delete all %lld items. This action cannot be undone.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>Tas pavisam izdzēsīs %lld vienumu. Šo darbību nevar atsaukt.</string>
+			<key>one</key>
+			<string>Tas pavisam izdzēsīs %lld vienumu. Šo darbību nevar atsaukt.</string>
+			<key>other</key>
+			<string>Tas pavisam izdzēsīs %lld vienumus. Šo darbību nevar atsaukt.</string>
+		</dict>
+	</dict>
+	<key>%lld days left</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>Atlikušas %lld dienas</string>
+			<key>one</key>
+			<string>Atlikusi %lld diena</string>
+			<key>other</key>
+			<string>Atlikušas %lld dienas</string>
+		</dict>
+	</dict>
+	<key>%lld cutlings saved. Room for %@.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>Saglabāti %1$lld cutlingu. Tagad varat saglabāt līdz %2$@.</string>
+			<key>one</key>
+			<string>Saglabāts %1$lld cutlings. Tagad varat saglabāt līdz %2$@.</string>
+			<key>other</key>
+			<string>Saglabāti %1$lld cutlingi. Tagad varat saglabāt līdz %2$@.</string>
+		</dict>
+	</dict>
+	<key>Trimmed to fit %lld characters</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>Saīsināts līdz %lld rakstzīmēm</string>
+			<key>one</key>
+			<string>Saīsināts līdz %lld rakstzīmei</string>
+			<key>other</key>
+			<string>Saīsināts līdz %lld rakstzīmēm</string>
+		</dict>
+	</dict>
+	<key>Each text cutling can hold up to %lld characters.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>Katrā teksta cutlingā var būt līdz %lld rakstzīmēm.</string>
+			<key>one</key>
+			<string>Katrā teksta cutlingā var būt līdz %lld rakstzīmei.</string>
+			<key>other</key>
+			<string>Katrā teksta cutlingā var būt līdz %lld rakstzīmēm.</string>
+		</dict>
+	</dict>
+	<key>A cutling holds up to %lld keywords. Remove one to add another.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>Cutlingam var būt līdz %lld atslēgvārdiem. Noņemiet vienu, lai pievienotu citu.</string>
+			<key>one</key>
+			<string>Cutlingam var būt līdz %lld atslēgvārdam. Noņemiet vienu, lai pievienotu citu.</string>
+			<key>other</key>
+			<string>Cutlingam var būt līdz %lld atslēgvārdiem. Noņemiet vienu, lai pievienotu citu.</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

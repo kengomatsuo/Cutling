@@ -318,6 +318,7 @@ struct CutlingApp: App {
                         showOnboarding = true
                     }
                     evaluateWhatsNew(previousVersion: previousVersion, willShowOnboarding: willShowOnboarding)
+                    if !willShowOnboarding { reopenUnsentNewCutling() }
                     syncTipSetupParameters()
                     #endif
                 }
@@ -419,10 +420,10 @@ struct CutlingApp: App {
                 .onChange(of: showWhatsNew) { _, _ in
                     syncTipSetupParameters()
                 }
-                .sheet(isPresented: $showOnboarding) {
+                .sheet(isPresented: $showOnboarding, onDismiss: reopenUnsentNewCutling) {
                     KeyboardSetupView().environmentObject(store)
                 }
-                .sheet(isPresented: $showWhatsNew) {
+                .sheet(isPresented: $showWhatsNew, onDismiss: reopenUnsentNewCutling) {
                     WhatsNewSheet(kind: whatsNewKind)
                 }
                 #endif
@@ -566,6 +567,15 @@ struct CutlingApp: App {
             limitAlertMessage = canAdd.reason ?? String(localized: "Cannot add more cutlings.")
         }
     }
+
+    #if os(iOS)
+    /// A new cutling iOS ended Cutling over while it was in the background opens again as it was, once no other sheet
+    /// (the setup guide, What's New) is up: at launch, and again when either of those closes.
+    private func reopenUnsentNewCutling() {
+        guard !showOnboarding, !showWhatsNew, activeSheet == nil, let draft = UnsentNewCutling.take() else { return }
+        requestNewCutling(draft)
+    }
+    #endif
 
     // MARK: - Preferences Sync
 

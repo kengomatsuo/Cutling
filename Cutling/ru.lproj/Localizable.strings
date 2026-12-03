@@ -969,3 +969,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "Поиск ключевых слов…";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Достигнут максимум — %lld символов во всех текстовых катлингах вместе. Удали часть текста, чтобы добавить ещё.";
+"Saved the first %lld characters." = "Сохранены первые %lld символов.";
+"The picture for this cutling is missing, so nothing was copied." = "Изображение этого катлинга отсутствует, поэтому ничего не скопировано.";
+"That cutling is a picture, not text." = "Этот катлинг — изображение, а не текст.";
+"No text cutlings yet." = "Текстовых катлингов пока нет.";
+"The value is empty, so nothing was kept." = "Значение пустое, поэтому ничего не сохранено.";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "Отменить изменения";
+"Keep Editing" = "Продолжить редактирование";
+"Set Up Later" = "Настроить позже";
+"Waiting for Approval" = "Ожидает одобрения";
+"Cutling unlocks as soon as the purchase is approved." = "Катлинг разблокируется, как только покупка будет одобрена.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "Хранилище iCloud заполнено";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "Изменения сохраняются на этом устройстве и синхронизируются, как только в iCloud появится место.";
+"The value couldn't be kept. Try again." = "Не удалось сохранить значение. Попробуй ещё раз.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "Можно сохранять";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Сохраните то, что печатаете снова и снова, уже сейчас. Чтобы вводить это в любом приложении, нажмите %@ в Катлинге, затем «Руководство по настройке клавиатуры».";

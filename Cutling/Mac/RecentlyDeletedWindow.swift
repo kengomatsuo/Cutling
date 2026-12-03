@@ -27,6 +27,8 @@ struct RecentlyDeletedView: View {
     @State private var hovered: UUID?
     @State private var confirmDeleteAll = false
     @State private var itemToHardDelete: DeletedCutling?
+    /// Why a recover was refused, shown as Limit Reached.
+    @State private var blockedReason: String?
 
     private typealias Style = MacPickerStyle
 
@@ -40,11 +42,15 @@ struct RecentlyDeletedView: View {
     /// recovery runs when it unlocks (the cutling stays here until then).
     private func recover(_ deleted: DeletedCutling) {
         guard store.needsUnlock else {
+            // A count or character cap keeps the row here and says which.
+            if let reason = store.restoreBlockReason(deleted) { blockedReason = reason; return }
             advance(from: deleted.id)
             store.restore(deleted)
             return
         }
-        MacUnlockWindow.shared.show(MacUnlockWaiting(icon: deleted.cutling.icon, onUnlocked: { store.restore(deleted) }))
+        MacUnlockWindow.shared.show(MacUnlockWaiting(icon: deleted.cutling.icon, onUnlocked: {
+            if let reason = store.restoreBlockReason(deleted) { blockedReason = reason } else { store.restore(deleted) }
+        }))
     }
 
     /// After a row leaves, the selection moves to the next one, or the one before it.
@@ -117,6 +123,7 @@ struct RecentlyDeletedView: View {
             .keyboardShortcut(.delete, modifiers: .command)
             .opacity(0).frame(width: 0, height: 0)
         }
+        .limitAlert($blockedReason)
         .confirmationDialog("Permanently delete all recently deleted cutlings?", isPresented: $confirmDeleteAll, titleVisibility: .visible) {
             Button(role: .destructive) { store.emptyRecentlyDeleted() } label: { Text("Empty All") }
             Button("Cancel", role: .cancel) {}
@@ -217,7 +224,7 @@ private struct DeletedRow: View {
     let onDelete: () -> Void
 
     private typealias Style = MacPickerStyle
-    private var soon: Bool { deleted.daysRemaining <= RecentlyDeletedWindow.soonDays }
+    private var soon: Bool { deleted.daysLeft <= RecentlyDeletedWindow.soonDays }
 
     var body: some View {
         HStack(spacing: Style.HoverCircle.gap) {
@@ -270,7 +277,7 @@ private struct DeletedRow: View {
     }
 
     private var daysText: Text {
-        deleted.daysRemaining == 1 ? Text("1 day left") : Text("\(deleted.daysRemaining) days left")
+        Text("\(deleted.daysLeft) days left")
     }
 
     private var days: some View {

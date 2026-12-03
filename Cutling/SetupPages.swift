@@ -104,20 +104,28 @@ struct SetupICloudPage: View {
 
 struct SetupDonePage: View {
     var canFinish = true
+    /// Whether the keyboard is on now: the page says it is ready only when it is (Set Up Later reaches this page too).
+    var keyboardAdded = true
     let onFinish: () -> Void
 
     var body: some View {
-        AppleSheetPage(title: "You're All Set!", topPadding: setupPageTopPadding, buttonTitle: "Get Started",
-                       buttonEnabled: canFinish, buttonID: "continueButton", action: onFinish) {
+        AppleSheetPage(title: keyboardAdded ? "You're All Set!" : "Ready to Save", topPadding: setupPageTopPadding,
+                       buttonTitle: "Get Started", buttonEnabled: canFinish, buttonID: "continueButton", action: onFinish) {
             HStack(alignment: .top, spacing: 16) {
-                Image(systemName: "checkmark.seal.fill")
+                Image(systemName: keyboardAdded ? "checkmark.seal.fill" : "keyboard")
                     .font(.system(size: 30))
-                    .foregroundStyle(.green)
+                    .foregroundStyle(keyboardAdded ? Color.green : Color.secondary)
                     .frame(width: 40)
                     .accessibilityHidden(true)
-                Text("Your Cutling keyboard is ready! While typing anywhere, tap the 🌐 globe icon on your keyboard to switch to Cutling.")
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
+                Group {
+                    if keyboardAdded {
+                        Text("Your Cutling keyboard is ready! While typing anywhere, tap the 🌐 globe icon on your keyboard to switch to Cutling.")
+                    } else {
+                        Text("Save what you type over and over now. To type it in any app, tap \(Image(systemName: "keyboard")) in Cutling, then Keyboard Setup Guide.")
+                    }
+                }
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
             }
         }
     }

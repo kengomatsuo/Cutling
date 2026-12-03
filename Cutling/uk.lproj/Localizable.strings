@@ -968,3 +968,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "Пошук ключових слів…";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Досягнуто максимум — %lld символів у всіх текстових катлінгах разом. Видали частину тексту, щоб додати ще.";
+"Saved the first %lld characters." = "Збережено перші %lld символів.";
+"The picture for this cutling is missing, so nothing was copied." = "Зображення цього катлінга немає, тому нічого не скопійовано.";
+"That cutling is a picture, not text." = "Цей катлінг — зображення, а не текст.";
+"No text cutlings yet." = "Текстових катлінгів ще немає.";
+"The value is empty, so nothing was kept." = "Значення порожнє, тому нічого не збережено.";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "Скасувати зміни";
+"Keep Editing" = "Продовжити редагування";
+"Set Up Later" = "Налаштувати пізніше";
+"Waiting for Approval" = "Очікує схвалення";
+"Cutling unlocks as soon as the purchase is approved." = "Катлінг розблокується, щойно покупку буде схвалено.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "Сховище iCloud заповнене";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "Зміни зберігаються на цьому пристрої й синхронізуються, щойно в iCloud з’явиться місце.";
+"The value couldn't be kept. Try again." = "Не вдалося зберегти значення. Спробуй ще раз.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "Можна зберігати";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Збережіть уже зараз те, що вводите знову й знову. Щоб вводити це в будь-якій програмі, торкніться %@ у Катлінгу, а тоді «Посібник із налаштування клавіатури».";

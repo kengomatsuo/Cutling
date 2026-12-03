@@ -968,3 +968,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "키워드를 찾는 중…";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "모든 텍스트 컷링을 합친 글자 수가 한도인 %lld자에 도달했습니다. 더 추가하려면 텍스트를 일부 삭제하세요.";
+"Saved the first %lld characters." = "처음 %lld자를 저장했습니다.";
+"The picture for this cutling is missing, so nothing was copied." = "이 컷링의 이미지가 없어서 아무것도 복사되지 않았습니다.";
+"That cutling is a picture, not text." = "이 컷링은 텍스트가 아니라 이미지입니다.";
+"No text cutlings yet." = "아직 텍스트 컷링이 없습니다.";
+"The value is empty, so nothing was kept." = "값이 비어 있어서 아무것도 저장되지 않았습니다.";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "변경 사항 폐기";
+"Keep Editing" = "계속 편집";
+"Set Up Later" = "나중에 설정";
+"Waiting for Approval" = "승인 대기 중";
+"Cutling unlocks as soon as the purchase is approved." = "구입이 승인되는 즉시 컷링 잠금이 해제됩니다.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "iCloud 저장 공간 부족";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "변경 사항은 이 기기에 보관되며 iCloud에 공간이 생기면 동기화됩니다.";
+"The value couldn't be kept. Try again." = "값을 저장하지 못했습니다. 다시 시도하세요.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "저장할 준비 완료";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "반복해서 입력하는 내용을 지금 저장하세요. 모든 앱에서 입력하려면 컷링에서 %@을(를) 탭한 다음 '키보드 설정 가이드'를 탭하십시오.";

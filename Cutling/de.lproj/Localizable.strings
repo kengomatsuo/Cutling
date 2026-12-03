@@ -968,3 +968,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "Stichwörter werden gesucht …";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Du hast das Maximum von %lld Zeichen über alle Text-Cutlings erreicht. Lösche etwas Text, um mehr hinzuzufügen.";
+"Saved the first %lld characters." = "Die ersten %lld Zeichen wurden gespeichert.";
+"The picture for this cutling is missing, so nothing was copied." = "Das Bild dieses Cutlings fehlt, daher wurde nichts kopiert.";
+"That cutling is a picture, not text." = "Dieser Cutling ist ein Bild, kein Text.";
+"No text cutlings yet." = "Noch keine Text-Cutlings.";
+"The value is empty, so nothing was kept." = "Der Wert ist leer, daher wurde nichts gespeichert.";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "Änderungen verwerfen";
+"Keep Editing" = "Weiter bearbeiten";
+"Set Up Later" = "Später einrichten";
+"Waiting for Approval" = "Wartet auf Genehmigung";
+"Cutling unlocks as soon as the purchase is approved." = "Cutling wird freigeschaltet, sobald der Kauf genehmigt ist.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "iCloud-Speicher voll";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "Deine Änderungen bleiben auf diesem Gerät und werden synchronisiert, sobald in iCloud wieder Platz ist.";
+"The value couldn't be kept. Try again." = "Der Wert konnte nicht gespeichert werden. Versuche es erneut.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "Bereit zum Sichern";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Sichere jetzt, was du immer wieder tippst. Um es in jeder App zu tippen, tippe in Cutling auf %@ und dann auf „Anleitung zur Tastatureinrichtung“.";

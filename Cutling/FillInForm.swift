@@ -119,6 +119,9 @@ struct FillInForm: View {
         #endif
     }
 
+    /// Above and below a choice's capsule, inside its tap: (44 - 28) / 2 on iPhone and iPad.
+    private static let choiceTapPadding: CGFloat = 8
+
     @ViewBuilder
     private func fieldEditor(_ field: Placeholders.Field) -> some View {
         let binding = Binding(get: { values[field.key] ?? "" }, set: { values[field.key] = $0; suggested.remove(field.key) })
@@ -134,7 +137,7 @@ struct FillInForm: View {
         let choices = Array(marks.keys.sorted { marks[$0]!.order < marks[$1]!.order }) + FillInMemory.choices(for: field).filter { marks[$0] == nil }
         if !choices.isEmpty {
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 6) {
+                HStack(spacing: 0) {
                     ForEach(choices, id: \.self) { choice in
                         Button {
                             values[field.key] = choice
@@ -151,12 +154,24 @@ struct FillInForm: View {
                                 // Black on Cutling's green reads at about 8:1; white on it fell short of 4.5:1 in Apple's audit.
                                 .foregroundStyle(chosen ? AnyShapeStyle(Color.black) : AnyShapeStyle(.primary))
                                 .background(chosen ? AnyShapeStyle(.brandGreen) : AnyShapeStyle(.quaternary), in: Capsule())
+                                // The capsule is drawn about 28 pt tall; the tap takes the row's full 44 pt and the gaps
+                                // between capsules, so a thumb that lands just off one still picks it.
+                                .padding(.vertical, Self.choiceTapPadding)
+                                .padding(.horizontal, 3)
+                                .contentShape(Rectangle())
                                 .accessibilityAddTraits(chosen ? .isSelected : [])
                         }
                         .buttonStyle(.plain)
                     }
                 }
             }
+            #if os(iOS)
+            // The row's own insets now sit inside the taps, so the row keeps its height and the first capsule its place.
+            .listRowInsets(EdgeInsets(top: 0, leading: 17, bottom: 0, trailing: 17))
+            #else
+            .padding(.vertical, -Self.choiceTapPadding)
+            .padding(.horizontal, -3)
+            #endif
         }
     }
 

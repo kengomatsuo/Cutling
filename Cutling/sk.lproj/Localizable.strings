@@ -968,3 +968,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "Hľadajú sa kľúčové slová…";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Dosiahol si maximum — %lld znakov vo všetkých textových cutlingoch spolu. Vymaž časť textu, aby si mohol pridať ďalší.";
+"Saved the first %lld characters." = "Uložených bolo prvých %lld znakov.";
+"The picture for this cutling is missing, so nothing was copied." = "Obrázok tohto cutlingu chýba, preto sa nič neskopírovalo.";
+"That cutling is a picture, not text." = "Tento cutling je obrázok, nie text.";
+"No text cutlings yet." = "Zatiaľ žiadne textové cutlingy.";
+"The value is empty, so nothing was kept." = "Hodnota je prázdna, preto sa nič neuložilo.";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "Zahodiť zmeny";
+"Keep Editing" = "Pokračovať v úpravách";
+"Set Up Later" = "Nastaviť neskôr";
+"Waiting for Approval" = "Čaká na schválenie";
+"Cutling unlocks as soon as the purchase is approved." = "Cutling sa odomkne hneď, ako bude nákup schválený.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "Úložisko iCloud je plné";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "Zmeny zostanú v tomto zariadení a zosynchronizujú sa, keď bude na iCloude miesto.";
+"The value couldn't be kept. Try again." = "Hodnotu sa nepodarilo uložiť. Skús to znova.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "Pripravené na ukladanie";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Uložte si už teraz, čo píšete stále dookola. Ak to chcete písať v každej aplikácii, klepnite v Cutlingu na %@ a potom na „Sprievodca nastavením klávesnice“.";

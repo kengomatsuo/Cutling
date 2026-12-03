@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Counts on screen, by each language's plural rules. Written by scripts/apply-app-sweep-strings.py. -->
+<plist version="1.0">
+<dict>
+	<key>%lld Cutlings</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld קאטלינג</string>
+			<key>two</key>
+			<string>%lld קאטלינגים</string>
+			<key>many</key>
+			<string>%lld קאטלינגים</string>
+			<key>other</key>
+			<string>%lld קאטלינגים</string>
+		</dict>
+	</dict>
+	<key>Delete %lld Cutlings?</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>למחוק קאטלינג אחד?</string>
+			<key>two</key>
+			<string>למחוק %lld קאטלינגים?</string>
+			<key>many</key>
+			<string>למחוק %lld קאטלינגים?</string>
+			<key>other</key>
+			<string>למחוק %lld קאטלינגים?</string>
+		</dict>
+	</dict>
+	<key>This will permanently delete all %lld items. This action cannot be undone.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>פעולה זו תמחק לצמיתות פריט אחד. לא ניתן לבטל פעולה זו.</string>
+			<key>two</key>
+			<string>פעולה זו תמחק לצמיתות %lld פריטים. לא ניתן לבטל פעולה זו.</string>
+			<key>many</key>
+			<string>פעולה זו תמחק לצמיתות %lld פריטים. לא ניתן לבטל פעולה זו.</string>
+			<key>other</key>
+			<string>פעולה זו תמחק לצמיתות %lld פריטים. לא ניתן לבטל פעולה זו.</string>
+		</dict>
+	</dict>
+	<key>%lld days left</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>נותר יום אחד</string>
+			<key>two</key>
+			<string>נותרו יומיים</string>
+			<key>many</key>
+			<string>נותרו %lld ימים</string>
+			<key>other</key>
+			<string>נותרו %lld ימים</string>
+		</dict>
+	</dict>
+	<key>%lld cutlings saved. Room for %@.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>יש עכשיו מקום ל־%2$@ קאטלינגים, ומתוכם %1$lld בשימוש</string>
+		</dict>
+	</dict>
+	<key>Trimmed to fit %lld characters</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>קוצר לתו אחד</string>
+			<key>two</key>
+			<string>קוצר ל־%lld תווים</string>
+			<key>many</key>
+			<string>קוצר ל־%lld תווים</string>
+			<key>other</key>
+			<string>קוצר ל־%lld תווים</string>
+		</dict>
+	</dict>
+	<key>Each text cutling can hold up to %lld characters.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>כל קאטלינג טקסט יכול להכיל עד תו אחד.</string>
+			<key>two</key>
+			<string>כל קאטלינג טקסט יכול להכיל עד %lld תווים.</string>
+			<key>many</key>
+			<string>כל קאטלינג טקסט יכול להכיל עד %lld תווים.</string>
+			<key>other</key>
+			<string>כל קאטלינג טקסט יכול להכיל עד %lld תווים.</string>
+		</dict>
+	</dict>
+	<key>A cutling holds up to %lld keywords. Remove one to add another.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>קאטלינג יכול לכלול עד מילת מפתח אחת. יש להסיר אחת כדי להוסיף אחרת.</string>
+			<key>two</key>
+			<string>קאטלינג יכול לכלול עד %lld מילות מפתח. יש להסיר אחת כדי להוסיף אחרת.</string>
+			<key>many</key>
+			<string>קאטלינג יכול לכלול עד %lld מילות מפתח. יש להסיר אחת כדי להוסיף אחרת.</string>
+			<key>other</key>
+			<string>קאטלינג יכול לכלול עד %lld מילות מפתח. יש להסיר אחת כדי להוסיף אחרת.</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

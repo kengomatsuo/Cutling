@@ -8,6 +8,15 @@
 import Foundation
 import StoreKit
 import Combine
+import SwiftUI
+
+/// What the App Store said that the person must hear: a purchase waiting for approval, an App Store that cannot be
+/// reached, a restore that found nothing. A cancel says nothing.
+struct PurchaseNotice: Identifiable, Equatable {
+    let id = UUID()
+    let title: String
+    let message: String
+}
 
 /// Works out whether this copy is unlocked (Unlock in CutlingStore.swift) and sells the one-time unlock.
 /// Unlocked means the unlock was bought on any device signed in to the same Apple Account, or the app itself was
@@ -24,7 +33,7 @@ final class PurchaseManager: ObservableObject {
     @Published private(set) var isRestoring = false
     /// Unlocked because the app was acquired before it went free, not by buying the unlock: Settings thanks these people.
     @Published private(set) var boughtEarly = false
-    @Published var lastError: String?
+    @Published var notice: PurchaseNotice?
 
     private var updates: Task<Void, Never>?
 
@@ -119,7 +128,7 @@ final class PurchaseManager: ObservableObject {
         #endif
         await loadProduct()
         guard let product else {
-            lastError = String(localized: "The App Store can't be reached right now. Try again in a moment.")
+            notice = PurchaseNotice(title: Self.purchaseTitle, message: Self.unreachable)
             return false
         }
         isPurchasing = true
@@ -128,31 +137,78 @@ final class PurchaseManager: ObservableObject {
             switch try await product.purchase() {
             case .success(let verification):
                 guard case .verified(let transaction) = verification else {
-                    lastError = String(localized: "The App Store couldn't confirm this purchase.")
+                    notice = PurchaseNotice(title: Self.purchaseTitle,
+                                            message: String(localized: "The App Store couldn't confirm this purchase."))
                     return false
                 }
                 await transaction.finish()
                 apply(true)
                 return true
-            case .pending, .userCancelled:
+            case .pending:
+                // Ask to Buy, or a payment the bank must confirm: the approval arrives through `Transaction.updates`.
+                notice = PurchaseNotice(title: String(localized: "Waiting for Approval"),
+                                        message: String(localized: "Cutling unlocks as soon as the purchase is approved."))
+                return false
+            case .userCancelled:
                 return false
             @unknown default:
                 return false
             }
         } catch {
-            lastError = error.localizedDescription
+            if let message = Self.message(for: error) { notice = PurchaseNotice(title: Self.purchaseTitle, message: message) }
             return false
         }
     }
 
-    /// Restore Purchases: asks the App Store for this Apple Account's purchases again.
+    /// Restore Purchases: asks the App Store for this Apple Account's purchases again. Only an answer from the App Store
+    /// may say nothing was found; when it cannot be reached, that is what the person hears.
     func restore() async {
         isRestoring = true
         defer { isRestoring = false }
-        try? await AppStore.sync()
+        do {
+            try await AppStore.sync()
+        } catch {
+            await refresh()
+            if !isUnlocked, let message = Self.message(for: error) {
+                notice = PurchaseNotice(title: Self.restoreTitle, message: message)
+            }
+            return
+        }
         await refresh()
         if !isUnlocked {
-            lastError = String(localized: "No Cutling purchase was found for this Apple Account.")
+            notice = PurchaseNotice(title: Self.restoreTitle,
+                                    message: String(localized: "No Cutling purchase was found for this Apple Account."))
+        }
+    }
+
+    private static var purchaseTitle: String { String(localized: "Purchase Didn't Go Through") }
+    private static var restoreTitle: String { String(localized: "Restore Purchases") }
+    private static var unreachable: String { String(localized: "The App Store can't be reached right now. Try again in a moment.") }
+
+    /// What a StoreKit error tells the person; nil when they cancelled (the sign-in or the sheet) and nothing needs saying.
+    private static func message(for error: Error) -> String? {
+        if let storeError = error as? StoreKitError {
+            switch storeError {
+            case .userCancelled: return nil
+            case .networkError: return unreachable
+            default: break
+            }
+        }
+        if error is URLError { return unreachable }
+        return error.localizedDescription
+    }
+}
+
+extension View {
+    /// Shows what PurchaseManager has to say, in the screen that asked; `enabled` false while a sheet over it shows it.
+    func purchaseNoticeAlert(_ purchases: PurchaseManager, enabled: Bool = true) -> some View {
+        alert(purchases.notice?.title ?? "", isPresented: Binding(
+            get: { enabled && purchases.notice != nil },
+            set: { if !$0 { purchases.notice = nil } }
+        ), presenting: purchases.notice) { _ in
+            Button("OK", role: .cancel) {}
+        } message: { notice in
+            Text(verbatim: notice.message)
         }
     }
 }

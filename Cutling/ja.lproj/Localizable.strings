@@ -969,3 +969,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "キーワードを検索中…";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "テキストカットリング全体の文字数が上限の %lld 文字に達しました。追加するにはテキストをいくつか削除してください。";
+"Saved the first %lld characters." = "最初の %lld 文字を保存しました。";
+"The picture for this cutling is missing, so nothing was copied." = "このカットリングの画像が見つからないため、何もコピーされませんでした。";
+"That cutling is a picture, not text." = "このカットリングは画像で、テキストではありません。";
+"No text cutlings yet." = "まだテキストカットリングがありません。";
+"The value is empty, so nothing was kept." = "値が空のため、何も保存されませんでした。";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "変更内容を破棄";
+"Keep Editing" = "編集を続ける";
+"Set Up Later" = "あとで設定";
+"Waiting for Approval" = "承認待ち";
+"Cutling unlocks as soon as the purchase is approved." = "購入が承認されると、すぐにカットリングがアンロックされます。";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "iCloudストレージがいっぱいです";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "変更はこのデバイスに保存され、iCloudに空きができしだい同期されます。";
+"The value couldn't be kept. Try again." = "値を保存できませんでした。もう一度お試しください。";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "保存の準備ができました";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "何度も入力する言葉を今すぐ保存できます。どのアプリでも入力するには、カットリングで %@ をタップし、「キーボード設定ガイド」をタップしてください。";

@@ -976,3 +976,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "Naghahanap ng mga keyword…";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Naabot mo na ang maximum na %lld karakter sa lahat ng tekstong cutling mo. Magtanggal ng ilang teksto para makapagdagdag pa.";
+"Saved the first %lld characters." = "Na-save ang unang %lld karakter.";
+"The picture for this cutling is missing, so nothing was copied." = "Nawawala ang larawan ng cutling na ito, kaya walang nakopya.";
+"That cutling is a picture, not text." = "Larawan ang cutling na ito, hindi teksto.";
+"No text cutlings yet." = "Wala pang tekstong cutling.";
+"The value is empty, so nothing was kept." = "Walang laman ang value, kaya walang naitago.";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "Itapon ang Mga Pagbabago";
+"Keep Editing" = "Ituloy ang Pag-edit";
+"Set Up Later" = "I-set Up Mamaya";
+"Waiting for Approval" = "Naghihintay ng Pag-apruba";
+"Cutling unlocks as soon as the purchase is approved." = "Mabubuksan ang Cutling sa sandaling maaprubahan ang pagbili.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "Puno na ang iCloud Storage";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "Nasa device na ito ang mga pagbabago mo at magsi-sync kapag may puwang na sa iCloud.";
+"The value couldn't be kept. Try again." = "Hindi naitago ang value. Subukan ulit.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "Handa Nang Mag-save";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "I-save na ngayon ang paulit-ulit mong tina-type. Para ma-type ito sa kahit anong app, i-tap ang %@ sa Cutling, tapos ang “Gabay sa pag-setup ng keyboard”.";

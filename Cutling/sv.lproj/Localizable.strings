@@ -974,3 +974,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "Söker efter nyckelord …";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Du har nått maxgränsen på %lld tecken i alla dina text-cutlings tillsammans. Radera lite text för att lägga till mer.";
+"Saved the first %lld characters." = "De första %lld tecknen sparades.";
+"The picture for this cutling is missing, so nothing was copied." = "Bilden till den här cutlingen saknas, så inget kopierades.";
+"That cutling is a picture, not text." = "Den här cutlingen är en bild, inte text.";
+"No text cutlings yet." = "Inga text-cutlings ännu.";
+"The value is empty, so nothing was kept." = "Värdet är tomt, så inget sparades.";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "Ignorera ändringar";
+"Keep Editing" = "Fortsätt redigera";
+"Set Up Later" = "Konfigurera senare";
+"Waiting for Approval" = "Väntar på godkännande";
+"Cutling unlocks as soon as the purchase is approved." = "Cutling låses upp så snart köpet har godkänts.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "iCloud-lagringen är full";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "Dina ändringar sparas på den här enheten och synkas när det finns plats i iCloud.";
+"The value couldn't be kept. Try again." = "Värdet kunde inte sparas. Försök igen.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "Redo att spara";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Spara det du skriver om och om igen redan nu. För att skriva det i valfri app trycker du på %@ i Cutling och sedan på ”Guide för tangentbordsinställning”.";

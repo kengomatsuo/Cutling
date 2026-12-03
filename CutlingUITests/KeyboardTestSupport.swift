@@ -64,6 +64,16 @@ extension XCTestCase {
         app.navigationBars.buttons.matching(NSPredicate(format: "identifier == 'xmark' OR label IN {'Close', 'Done'}")).firstMatch
     }
 
+    /// Closes a new cutling's sheet with its X and throws away what it holds: a sheet the person typed into asks Discard
+    /// Changes or Keep Editing first (NewCutlingSheet.swift), an untouched one closes at once.
+    @MainActor
+    func discardNewCutlingSheet(in app: XCUIApplication) {
+        sheetCloseButton(in: app).tap()
+        let discard = app.buttons.matching(NSPredicate(
+            format: "identifier == 'discardChanges' OR label IN {'Discard Changes', 'Buang Perubahan', '変更内容を破棄'}")).firstMatch
+        if discard.waitForExistence(timeout: 3) { discard.tap() }
+    }
+
     /// The setup guide's Try It field: a text field on iOS 27, a text view on iOS 17, where a vertical TextField is one.
     @MainActor
     func keyboardTestField(in app: XCUIApplication) -> XCUIElement {

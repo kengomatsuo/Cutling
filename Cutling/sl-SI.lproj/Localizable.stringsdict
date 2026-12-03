@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Counts on screen, by each language's plural rules. Written by scripts/apply-app-sweep-strings.py. -->
+<plist version="1.0">
+<dict>
+	<key>%lld Cutlings</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld cutling</string>
+			<key>two</key>
+			<string>%lld cutlinga</string>
+			<key>few</key>
+			<string>%lld cutlingi</string>
+			<key>other</key>
+			<string>%lld cutlingov</string>
+		</dict>
+	</dict>
+	<key>Delete %lld Cutlings?</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Izbrisati %lld cutling?</string>
+			<key>two</key>
+			<string>Izbrisati %lld cutlinga?</string>
+			<key>few</key>
+			<string>Izbrisati %lld cutlinge?</string>
+			<key>other</key>
+			<string>Izbrisati %lld cutlingov?</string>
+		</dict>
+	</dict>
+	<key>This will permanently delete all %lld items. This action cannot be undone.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>S tem boš trajno izbrisal %lld predmet. Tega dejanja ni mogoče razveljaviti.</string>
+			<key>two</key>
+			<string>S tem boš trajno izbrisal %lld predmeta. Tega dejanja ni mogoče razveljaviti.</string>
+			<key>few</key>
+			<string>S tem boš trajno izbrisal %lld predmete. Tega dejanja ni mogoče razveljaviti.</string>
+			<key>other</key>
+			<string>S tem boš trajno izbrisal %lld predmetov. Tega dejanja ni mogoče razveljaviti.</string>
+		</dict>
+	</dict>
+	<key>%lld days left</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Še %lld dan</string>
+			<key>two</key>
+			<string>Še %lld dneva</string>
+			<key>few</key>
+			<string>Še %lld dnevi</string>
+			<key>other</key>
+			<string>Še %lld dni</string>
+		</dict>
+	</dict>
+	<key>%lld cutlings saved. Room for %@.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Shranjen %1$lld cutling. Prostora je za %2$@.</string>
+			<key>two</key>
+			<string>Shranjena %1$lld cutlinga. Prostora je za %2$@.</string>
+			<key>few</key>
+			<string>Shranjeni %1$lld cutlingi. Prostora je za %2$@.</string>
+			<key>other</key>
+			<string>Shranjenih %1$lld cutlingov. Prostora je za %2$@.</string>
+		</dict>
+	</dict>
+	<key>Trimmed to fit %lld characters</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Skrajšano na %lld znak</string>
+			<key>two</key>
+			<string>Skrajšano na %lld znaka</string>
+			<key>few</key>
+			<string>Skrajšano na %lld znake</string>
+			<key>other</key>
+			<string>Skrajšano na %lld znakov</string>
+		</dict>
+	</dict>
+	<key>Each text cutling can hold up to %lld characters.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Vsak besedilni cutling lahko vsebuje do %lld znaka.</string>
+			<key>two</key>
+			<string>Vsak besedilni cutling lahko vsebuje do %lld znakov.</string>
+			<key>few</key>
+			<string>Vsak besedilni cutling lahko vsebuje do %lld znakov.</string>
+			<key>other</key>
+			<string>Vsak besedilni cutling lahko vsebuje do %lld znakov.</string>
+		</dict>
+	</dict>
+	<key>A cutling holds up to %lld keywords. Remove one to add another.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Cutling ima lahko do %lld ključne besede. Odstranite eno, če želite dodati drugo.</string>
+			<key>two</key>
+			<string>Cutling ima lahko do %lld ključnih besed. Odstranite eno, če želite dodati drugo.</string>
+			<key>few</key>
+			<string>Cutling ima lahko do %lld ključnih besed. Odstranite eno, če želite dodati drugo.</string>
+			<key>other</key>
+			<string>Cutling ima lahko do %lld ključnih besed. Odstranite eno, če želite dodati drugo.</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

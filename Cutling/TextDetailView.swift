@@ -27,6 +27,9 @@ struct TextDetailView: View {
 
     let existingItem: Cutling?
     let presentedAsSheet: Bool
+    /// What the sheet opened with, so the Discard prompt asks only about what the person changed.
+    private let openedName: String
+    private let openedValue: String
 
     @State private var name: String
     @State private var value: String
@@ -58,6 +61,10 @@ struct TextDetailView: View {
     @State private var userDidPickIcon = false
     @State private var sensitiveContentTypes: Set<SensitiveContentType> = []
     @State private var wasTruncated: Bool
+    /// A rich edit was refused for passing the limit; told under the text until the person shortens it.
+    @State private var limitRefused = false
+    /// The limit just wrote `value` back, so the change that write causes is not judged again.
+    @State private var enforcingLimit = false
     @State private var format: TextFormat
     /// Set once the user picks a format, so detection stops changing it.
     @State private var userPickedFormat: Bool
@@ -125,6 +132,8 @@ struct TextDetailView: View {
         self.presentedAsSheet = presentedAsSheet
         _name = State(initialValue: item?.name ?? initialName)
         _value = State(initialValue: item?.value ?? initialValue)
+        openedName = item?.name ?? initialName
+        openedValue = item?.value ?? initialValue
         _icon = State(initialValue: item?.icon ?? initialIcon ?? "document")
         let resolvedExpiresAt = item?.expiresAt ?? initialExpiresAt
         _autoDeleteEnabled = State(initialValue: resolvedExpiresAt != nil)
@@ -168,8 +177,22 @@ struct TextDetailView: View {
     /// What Save keeps as the name: the person's, or the one Apple's model suggested.
     private var savedName: String { name.isEmpty ? (suggestedName ?? "") : name }
     private var canSave: Bool { !savedName.isEmpty && !value.isEmpty }
+    /// The new-cutling sheet holds something the person changed from what it opened with (a paste, a drop, Continue after
+    /// unlocking), so closing would throw their work away. A name auto-detect wrote is not theirs.
+    private var holdsInput: Bool {
+        value != openedValue || (name != openedName && name != lastAutoName)
+    }
+    /// What the sheet holds, kept if iOS ends Cutling while it is in the background.
+    private func unsentDraft() -> NewCutlingDraft {
+        NewCutlingDraft(kind: .text, name: name, text: value, icon: userDidPickIcon ? icon : nil,
+                        color: Cutling.hexString(from: pickedColor),
+                        inputTypeTriggers: inputTypeTriggers.isEmpty ? nil : Array(inputTypeTriggers),
+                        expiresAt: autoDeleteEnabled ? deleteAt : nil, format: userPickedFormat ? format : nil)
+    }
     private var namePrompt: Text { suggestedName.map { Text(verbatim: $0) } ?? Text("e.g. Email") }
 
+    /// The cutling has every keyword it may keep (`CutlingWords.maxAddedWords`).
+    private var keywordsFull: Bool { shownWords.count >= CutlingWords.maxAddedWords }
     private var wordsEntry: CutlingWordEntry? { existingItem.flatMap { wordsLive.entries[$0.id] } }
     private var shownWords: [String] {
         (wordsEntry?.shown ?? []).filter { !wordsRemoved.contains(CutlingWords.fold($0)) } + wordsAdded
@@ -204,7 +227,7 @@ struct TextDetailView: View {
                 }
                 .onDisappear {
                     undoHandler.closeAllGroups()
-                    if !discarding { autoSave() }
+                    if !discarding { autoSave(); deleteIfEmptied() }
                 }
                 .onChange(of: scenePhase) { _, newPhase in
                     if newPhase != .active {
@@ -217,22 +240,15 @@ struct TextDetailView: View {
         if presentedAsSheet {
             NavigationStack {
                 formContent
-                    .interactiveDismissDisabled(tutorialGuardsDismiss || showTextPage)
+                    .newCutlingSheetGuard(holdsInput: holdsInput, holdsStill: tutorialGuardsDismiss || showTextPage,
+                                          canSave: canSave, save: saveAndDismiss, draft: unsentDraft)
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
-                            Button {
-                                if tutorialGuardsDismiss {
-                                    showLeaveTutorialAlert = true
-                                } else {
-                                    dismiss()
-                                }
-                            } label: {
-                                if #available(iOS 26, *) {
-                                    Image(systemName: "xmark")
-                                } else {
-                                    Text("Cancel")
-                                }
-                            }
+                            NewCutlingCloseButton(holdsInput: holdsInput, intercept: {
+                                guard tutorialGuardsDismiss else { return false }
+                                showLeaveTutorialAlert = true
+                                return true
+                            }, close: { dismiss() })
                         }
                         compactUndoToolbarContent
                         ToolbarItem(placement: .confirmationAction) {
@@ -269,6 +285,8 @@ struct TextDetailView: View {
                     undoHandler.closeAllGroups()
                     autoSave()
                 }
+                // Only once the editor has really left, never when the Text page is pushed or a swipe back is let go.
+                .onPopped(deleteIfEmptied)
                 .onChange(of: scenePhase) { _, newPhase in
                     if newPhase != .active {
                         autoSave()
@@ -337,16 +355,26 @@ struct TextDetailView: View {
 
     /// The limit rules, the auto-detection schedule and the paste bookkeeping that follow every change of the text.
     private func valueChanged(from oldValue: String, to newValue: String) {
+        // The limit's own write back: already judged.
+        if enforcingLimit { enforcingLimit = false; return }
         if format == .rich {
-            // Cutting Markdown mid-marker would garble it, so refuse the edit.
+            // Cutting Markdown mid-marker would garble it, so refuse the edit, and say so.
             if RichText.plainText(newValue).count > textLimit
                 || newValue.count > RichText.maxStoredLength {
+                enforcingLimit = true
+                limitRefused = true
                 value = oldValue
                 return
             }
         } else if newValue.count > textLimit {
+            enforcingLimit = true
             value = String(newValue.prefix(textLimit))
+            wasTruncated = true
+            limitRefused = false
+            runAutoDetectNow()
+            return
         }
+        if newValue.count < oldValue.count { limitRefused = false }
         if wasTruncated && newValue != oldValue {
             wasTruncated = false
         }
@@ -383,6 +411,9 @@ struct TextDetailView: View {
                 SensitiveContentWarning(types: sensitiveContentTypes)
                 if wasTruncated {
                     Label("Trimmed to fit \(textLimit) characters", systemImage: "scissors")
+                        .font(.system(size: 11.5)).foregroundStyle(.secondary)
+                } else if limitRefused {
+                    Label("Each text cutling can hold up to \(textLimit) characters.", systemImage: "exclamationmark.circle")
                         .font(.system(size: 11.5)).foregroundStyle(.secondary)
                 }
             }
@@ -523,8 +554,10 @@ struct TextDetailView: View {
         SettingsCard {
             if CutlingWords.enabled {
                 VStack(alignment: .leading, spacing: 0) {
-                    SettingsRow(title: "Keywords", desc: Text("Type one of these and this cutling comes first."))
-                    WordChips(words: shownWords, compact: true, add: addWord, remove: removeWord)
+                    SettingsRow(title: "Keywords", desc: keywordsFull
+                                ? Text("A cutling holds up to \(CutlingWords.maxAddedWords) keywords. Remove one to add another.")
+                                : Text("Type one of these and this cutling comes first."))
+                    WordChips(words: shownWords, compact: true, isFull: keywordsFull, add: addWord, remove: removeWord)
                         .padding(.horizontal, 14).padding(.bottom, 9)
                     SuggestedWordChips(words: suggestedWords, pending: wordsPending, compact: true, keep: addWord, dismiss: removeWord)
                         .padding(.horizontal, 14).padding(.bottom, 9)
@@ -719,6 +752,12 @@ struct TextDetailView: View {
                             Text("Trimmed to fit \(textLimit) characters")
                         }
                         .foregroundStyle(.orange)
+                    } else if limitRefused {
+                        HStack(spacing: 4) {
+                            Image(systemName: "exclamationmark.circle")
+                            Text("Each text cutling can hold up to \(textLimit) characters.")
+                        }
+                        .foregroundStyle(.orange)
                     }
                     HStack {
                         Text("\(visibleText.count) / \(textLimit)")
@@ -733,7 +772,7 @@ struct TextDetailView: View {
                 // Keywords as tokens with one field, as Photos keeps a photo's keywords and Reminders a reminder's tags;
                 // what Apple's model suggests waits under them until kept.
                 Section {
-                    WordChips(words: shownWords, rowPadding: WordChips.listRowPadding, add: addWord, remove: removeWord)
+                    WordChips(words: shownWords, rowPadding: WordChips.listRowPadding, isFull: keywordsFull, add: addWord, remove: removeWord)
                         .listRowInsets(WordChips.rowInsets)
                     // Apple Intelligence's row under the keywords its suggestions would join: its mark stays, its text blurs
                     // from "Finding keywords…" to "Suggested", and the pills fade in beneath as the row grows.
@@ -744,7 +783,11 @@ struct TextDetailView: View {
                 } header: {
                     Text("Keywords")
                 } footer: {
-                    Text("Type one of these and this cutling comes first.")
+                    if keywordsFull {
+                        Text("A cutling holds up to \(CutlingWords.maxAddedWords) keywords. Remove one to add another.")
+                    } else {
+                        Text("Type one of these and this cutling comes first.")
+                    }
                 }
             }
             InputTypePickerSection(selectedTriggers: undoHandler.binding($inputTypeTriggers, actionName: String(localized: "Change Input Types")), userSetInputType: $userSetInputType)
@@ -1019,6 +1062,15 @@ struct TextDetailView: View {
         #if os(macOS)
         NotificationCenter.default.post(name: .cutlingDidSaveFromMacWindow, object: nil)
         #endif
+    }
+
+    /// Left with all its text cleared: as Notes drops a note left empty, the cutling goes to Recently Deleted, holding its
+    /// last saved text for 30 days, instead of silently keeping the text the person cleared. Called only once the editor
+    /// has left for good (`onPopped`, the Mac's window closing); `autoSave` keeps the old text while it is still open.
+    private func deleteIfEmptied() {
+        guard let existing = existingItem, value.isEmpty,
+              let saved = store.cutlings.first(where: { $0.id == existing.id }), !saved.value.isEmpty else { return }
+        store.delete(saved)
     }
 
     private func autoSave() {

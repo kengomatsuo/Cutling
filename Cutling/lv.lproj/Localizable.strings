@@ -968,3 +968,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "Meklē atslēgvārdus…";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Esi sasniedzis maksimumu — %lld rakstzīmes visos teksta cutlings kopā. Izdzēs daļu teksta, lai pievienotu vairāk.";
+"Saved the first %lld characters." = "Saglabātas pirmās %lld rakstzīmes.";
+"The picture for this cutling is missing, so nothing was copied." = "Šī cutling attēla nav, tāpēc nekas netika nokopēts.";
+"That cutling is a picture, not text." = "Šis cutling ir attēls, nevis teksts.";
+"No text cutlings yet." = "Vēl nav neviena teksta cutling.";
+"The value is empty, so nothing was kept." = "Vērtība ir tukša, tāpēc nekas netika saglabāts.";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "Atmest izmaiņas";
+"Keep Editing" = "Turpināt rediģēt";
+"Set Up Later" = "Iestatīt vēlāk";
+"Waiting for Approval" = "Gaida apstiprinājumu";
+"Cutling unlocks as soon as the purchase is approved." = "Cutling tiks atbloķēts, tiklīdz pirkums būs apstiprināts.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "iCloud krātuve ir pilna";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "Izmaiņas paliek šajā ierīcē un tiks sinhronizētas, tiklīdz iCloud būs vieta.";
+"The value couldn't be kept. Try again." = "Vērtību neizdevās saglabāt. Mēģini vēlreiz.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "Gatavs saglabāt";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Saglabājiet jau tagad to, ko rakstāt atkal un atkal. Lai to rakstītu jebkurā lietotnē, lietotnē Cutling pieskarieties %@ un pēc tam “Tastatūras iestatīšanas ceļvedis”.";

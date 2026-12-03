@@ -969,3 +969,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "Recherche de mots-clés…";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Vous avez atteint le maximum de %lld caractères pour l’ensemble de vos cutlings texte. Supprimez un peu de texte pour en ajouter.";
+"Saved the first %lld characters." = "Les %lld premiers caractères ont été enregistrés.";
+"The picture for this cutling is missing, so nothing was copied." = "L’image de ce cutling est introuvable, rien n’a donc été copié.";
+"That cutling is a picture, not text." = "Ce cutling est une image, pas du texte.";
+"No text cutlings yet." = "Aucun cutling texte pour l’instant.";
+"The value is empty, so nothing was kept." = "La valeur est vide, rien n’a donc été conservé.";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "Ignorer les modifications";
+"Keep Editing" = "Continuer à modifier";
+"Set Up Later" = "Configurer plus tard";
+"Waiting for Approval" = "En attente d’approbation";
+"Cutling unlocks as soon as the purchase is approved." = "Cutling se débloque dès que l’achat est approuvé.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "Stockage iCloud saturé";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "Tes modifications restent sur cet appareil et se synchroniseront dès qu’il y aura de la place dans iCloud.";
+"The value couldn't be kept. Try again." = "La valeur n’a pas pu être conservée. Réessayez.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "Prêt à enregistrer";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Enregistre dès maintenant ce que tu tapes sans cesse. Pour le taper dans n’importe quelle app, touche %@ dans Cutling, puis « Guide de configuration du clavier ».";

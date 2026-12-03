@@ -968,3 +968,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "Kulcsszavak keresése…";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Elérted a maximumot: az összes szöveges cutlingod együtt legfeljebb %lld karaktert tartalmazhat. Törölj valamennyi szöveget, hogy újat adhass hozzá.";
+"Saved the first %lld characters." = "Az első %lld karakter mentve.";
+"The picture for this cutling is missing, so nothing was copied." = "A cutling képe hiányzik, ezért semmi sem lett kimásolva.";
+"That cutling is a picture, not text." = "Ez a cutling kép, nem szöveg.";
+"No text cutlings yet." = "Még nincs szöveges cutling.";
+"The value is empty, so nothing was kept." = "Az érték üres, ezért semmi sem lett megtartva.";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "Módosítások elvetése";
+"Keep Editing" = "Szerkesztés folytatása";
+"Set Up Later" = "Beállítás később";
+"Waiting for Approval" = "Jóváhagyásra vár";
+"Cutling unlocks as soon as the purchase is approved." = "A Cutling a vásárlás jóváhagyása után azonnal feloldódik.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "Megtelt az iCloud-tárhely";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "A módosításaid ezen az eszközön maradnak, és szinkronizálódnak, amint lesz hely az iCloudban.";
+"The value couldn't be kept. Try again." = "Az értéket nem sikerült megtartani. Próbáld újra.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "Mentésre kész";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Mentsd el most, amit újra és újra beírsz. Hogy bármelyik appban beírhasd, koppints a Cutlingban a %@ gombra, majd az „Útmutató a billentyűzet beállításához” sorra.";

@@ -968,3 +968,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "Märksõnade otsimine…";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Oled saavutanud ülempiiri: %lld märki kõigis teksti-cutlingites kokku. Kustuta veidi teksti, et juurde lisada.";
+"Saved the first %lld characters." = "Salvestati esimesed %lld märki.";
+"The picture for this cutling is missing, so nothing was copied." = "Selle cutlingi pilt puudub, seega midagi ei kopeeritud.";
+"That cutling is a picture, not text." = "See cutling on pilt, mitte tekst.";
+"No text cutlings yet." = "Teksti-cutlinge veel ei ole.";
+"The value is empty, so nothing was kept." = "Väärtus on tühi, seega midagi ei salvestatud.";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "Loobu muudatustest";
+"Keep Editing" = "Jätka muutmist";
+"Set Up Later" = "Seadista hiljem";
+"Waiting for Approval" = "Ootab heakskiitu";
+"Cutling unlocks as soon as the purchase is approved." = "Täisversioon avatakse kohe, kui ost on heaks kiidetud.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "iCloudi salvestusruum on täis";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "Muudatused jäävad sellesse seadmesse ja sünkroonitakse, kui iCloudis on jälle ruumi.";
+"The value couldn't be kept. Try again." = "Väärtust ei õnnestunud salvestada. Proovi uuesti.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "Valmis salvestama";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Salvestage kohe see, mida ikka ja jälle kirjutate. Et seda igas rakenduses kirjutada, puudutage Cutlingis %@ ja siis „Klaviatuuri seadistamise juhend”.";

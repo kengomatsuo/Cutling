@@ -978,3 +978,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "Đang tìm từ khóa…";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Bạn đã đạt tối đa %lld ký tự trên tất cả cutling văn bản. Hãy xoá bớt văn bản để thêm.";
+"Saved the first %lld characters." = "Đã lưu %lld ký tự đầu tiên.";
+"The picture for this cutling is missing, so nothing was copied." = "Thiếu hình ảnh của cutling này nên không có gì được sao chép.";
+"That cutling is a picture, not text." = "Cutling này là hình ảnh, không phải văn bản.";
+"No text cutlings yet." = "Chưa có cutling văn bản nào.";
+"The value is empty, so nothing was kept." = "Giá trị trống nên không có gì được giữ lại.";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "Hủy thay đổi";
+"Keep Editing" = "Tiếp tục sửa";
+"Set Up Later" = "Thiết lập sau";
+"Waiting for Approval" = "Đang chờ phê duyệt";
+"Cutling unlocks as soon as the purchase is approved." = "Cutling sẽ được mở khóa ngay khi giao dịch mua được phê duyệt.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "Dung lượng iCloud đã đầy";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "Thay đổi của bạn được giữ trên thiết bị này và sẽ đồng bộ khi iCloud còn chỗ.";
+"The value couldn't be kept. Try again." = "Không thể giữ giá trị. Hãy thử lại.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "Sẵn sàng lưu";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Lưu ngay những gì bạn gõ đi gõ lại. Để gõ chúng trong mọi ứng dụng, chạm vào %@ trong Cutling, rồi chạm “Hướng dẫn cài đặt bàn phím”.";

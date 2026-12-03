@@ -968,3 +968,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "Traženje ključnih riječi…";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Dosegnuo si maksimum — %lld znakova u svim tekstualnim cutlinzima zajedno. Izbriši dio teksta kako bi dodao još.";
+"Saved the first %lld characters." = "Spremljeno je prvih %lld znakova.";
+"The picture for this cutling is missing, so nothing was copied." = "Slika ovog cutlinga nedostaje, pa ništa nije kopirano.";
+"That cutling is a picture, not text." = "Ovaj cutling je slika, a ne tekst.";
+"No text cutlings yet." = "Još nema tekstualnih cutlinga.";
+"The value is empty, so nothing was kept." = "Vrijednost je prazna, pa ništa nije spremljeno.";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "Odbaci promjene";
+"Keep Editing" = "Nastavi uređivati";
+"Set Up Later" = "Postavi kasnije";
+"Waiting for Approval" = "Čeka odobrenje";
+"Cutling unlocks as soon as the purchase is approved." = "Cutling se otključava čim kupnja bude odobrena.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "iCloud spremište je puno";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "Promjene ostaju na ovom uređaju i sinkronizirat će se čim u iCloudu bude mjesta.";
+"The value couldn't be kept. Try again." = "Vrijednost nije spremljena. Pokušaj ponovno.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "Spremno za spremanje";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Spremite već sada ono što stalno upisujete. Da biste to upisivali u svakoj aplikaciji, dodirnite %@ u Cutlingu, a zatim „Vodič za postavljanje tipkovnice”.";

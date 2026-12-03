@@ -969,3 +969,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "Търсят се ключови думи…";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Достигна максимума — %lld знака общо в текстовите ти кътлинги. Изтрий малко текст, за да добавиш още.";
+"Saved the first %lld characters." = "Запазени са първите %lld знака.";
+"The picture for this cutling is missing, so nothing was copied." = "Изображението на този кътлинг липсва, затова нищо не е копирано.";
+"That cutling is a picture, not text." = "Този кътлинг е изображение, не текст.";
+"No text cutlings yet." = "Все още няма текстови кътлинги.";
+"The value is empty, so nothing was kept." = "Стойността е празна, затова нищо не е запазено.";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "Отхвърли промените";
+"Keep Editing" = "Продължи редактирането";
+"Set Up Later" = "Настройте по-късно";
+"Waiting for Approval" = "Чака одобрение";
+"Cutling unlocks as soon as the purchase is approved." = "Кътлинг се отключва веднага щом покупката бъде одобрена.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "Хранилището в iCloud е пълно";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "Промените ви остават на това устройство и ще се синхронизират, щом в iCloud има място.";
+"The value couldn't be kept. Try again." = "Стойността не можа да бъде запазена. Опитай отново.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "Готово за запазване";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Запазете сега това, което пишете отново и отново. За да го пишете във всяко приложение, докоснете %@ в Кътлинг, после „Ръководство за настройка на клавиатурата“.";

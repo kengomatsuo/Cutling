@@ -565,7 +565,8 @@ final class PromoFilmUITests: XCTestCase {
         sheetCloseButton(in: cutling).tap()
         Thread.sleep(forTimeInterval: 1.5)
         runSaveFlow(filming: false)
-        sheetCloseButton(in: cutling).tap()
+        // The warm run typed a name and pasted a number: closing asks, and this run throws it away.
+        discardNewCutlingSheet(in: cutling)
         Thread.sleep(forTimeInterval: 2.0)
         beginTake("save")
         runSaveFlow(filming: true)

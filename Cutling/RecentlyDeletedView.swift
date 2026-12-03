@@ -11,6 +11,14 @@
 
 import SwiftUI
 
+extension DeletedCutling {
+    /// Whole days before permanent removal, counted up as Photos and Notes count them: 30 right after a delete, 1 on the
+    /// last day, never 0 while the cutling is still here. Recently Deleted on iPhone, iPad and Mac all read this.
+    var daysLeft: Int {
+        max(1, Int((permanentDeletionDate.timeIntervalSinceNow / 86_400).rounded(.up)))
+    }
+}
+
 #if !os(macOS)
 
 struct RecentlyDeletedView: View {
@@ -25,6 +33,8 @@ struct RecentlyDeletedView: View {
     @State private var disappearingIDs: Set<UUID> = []
     /// A recover waiting for the unlock sheet: the cutling stays here until the person unlocks.
     @State private var unlockWaiting: UnlockWaiting?
+    /// Why a recover was refused, shown as Limit Reached.
+    @State private var blockedReason: String?
 
     private let cardShape = RoundedRectangle(cornerRadius: 24, style: .continuous)
 
@@ -104,6 +114,7 @@ struct RecentlyDeletedView: View {
         #endif
         .navigationTitle("Recently Deleted")
         .unlockSheet($unlockWaiting)
+        .limitAlert($blockedReason)
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(tutorialLocksBack)
@@ -260,17 +271,24 @@ struct RecentlyDeletedView: View {
         }
         #endif
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(cutling.name), \(item.daysRemaining == 1 ? String(localized: "1 day left") : String(localized: "\(item.daysRemaining) days left"))")
+        .accessibilityLabel("\(cutling.name), \(String(localized: "\(item.daysLeft) days left"))")
     }
 
     /// A recovered cutling takes a slot like any other, so at the free limit the unlock sheet opens first and the
     /// recover runs when it unlocks; closing the sheet leaves the cutling here.
     private func recover(_ item: DeletedCutling) {
-        guard store.needsUnlock else {
+        guard store.needsUnlock else { recoverOrSayWhy(item); return }
+        unlockWaiting = UnlockWaiting(icon: item.cutling.icon, onUnlocked: { recoverOrSayWhy(item) })
+    }
+
+    /// The card leaves only when the store will take it back; a count or character cap says which instead, and the
+    /// cutling stays here.
+    private func recoverOrSayWhy(_ item: DeletedCutling) {
+        if let reason = store.restoreBlockReason(item) {
+            blockedReason = reason
+        } else {
             beginDisappear(item) { store.restore($0) }
-            return
         }
-        unlockWaiting = UnlockWaiting(icon: item.cutling.icon, onUnlocked: { beginDisappear(item) { store.restore($0) } })
     }
 
     // MARK: - State-driven disappearance
@@ -406,8 +424,7 @@ struct RecentlyDeletedView: View {
 
     @ViewBuilder
     private func daysLabel(_ item: DeletedCutling) -> some View {
-        let days = item.daysRemaining
-        Text(days == 1 ? "1 day left" : "\(days) days left")
+        Text("\(item.daysLeft) days left")
             .font(.caption2)
             .foregroundStyle(.secondary)
     }

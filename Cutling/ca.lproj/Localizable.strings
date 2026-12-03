@@ -968,3 +968,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "S’estan cercant paraules clau…";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Has arribat al màxim de %lld caràcters entre tots els teus cutlings de text. Elimina una mica de text per afegir-ne més.";
+"Saved the first %lld characters." = "S’han desat els primers %lld caràcters.";
+"The picture for this cutling is missing, so nothing was copied." = "Falta la imatge d’aquest cutling, així que no s’ha copiat res.";
+"That cutling is a picture, not text." = "Aquest cutling és una imatge, no text.";
+"No text cutlings yet." = "Encara no hi ha cap cutling de text.";
+"The value is empty, so nothing was kept." = "El valor és buit, així que no s’ha desat res.";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "Descarta els canvis";
+"Keep Editing" = "Continua editant";
+"Set Up Later" = "Configura-ho més tard";
+"Waiting for Approval" = "Pendent d’aprovació";
+"Cutling unlocks as soon as the purchase is approved." = "Cutling es desbloquejarà tan bon punt s’aprovi la compra.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "Emmagatzematge d’iCloud ple";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "Els canvis es conserven en aquest dispositiu i se sincronitzaran quan hi hagi espai a iCloud.";
+"The value couldn't be kept. Try again." = "No s’ha pogut desar el valor. Torna-ho a provar.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "A punt per desar";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Desa ara el que escrius una vegada i una altra. Per escriure-ho a qualsevol app, toca %@ a Cutling i després «Guia de configuració del teclat».";

@@ -968,3 +968,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "Ricerca di parole chiave…";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Hai raggiunto il massimo di %lld caratteri in tutti i tuoi cutling di testo. Elimina un po’ di testo per aggiungerne altro.";
+"Saved the first %lld characters." = "Sono stati salvati i primi %lld caratteri.";
+"The picture for this cutling is missing, so nothing was copied." = "L’immagine di questo cutling manca, quindi non è stato copiato nulla.";
+"That cutling is a picture, not text." = "Questo cutling è un’immagine, non testo.";
+"No text cutlings yet." = "Nessun cutling di testo ancora.";
+"The value is empty, so nothing was kept." = "Il valore è vuoto, quindi non è stato conservato nulla.";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "Annulla modifiche";
+"Keep Editing" = "Continua a modificare";
+"Set Up Later" = "Configura più tardi";
+"Waiting for Approval" = "In attesa di approvazione";
+"Cutling unlocks as soon as the purchase is approved." = "Cutling si sblocca appena l’acquisto viene approvato.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "Spazio iCloud esaurito";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "Le modifiche restano su questo dispositivo e verranno sincronizzate appena ci sarà spazio su iCloud.";
+"The value couldn't be kept. Try again." = "Non è stato possibile conservare il valore. Riprova.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "Pronto per salvare";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Salva ora ciò che scrivi di continuo. Per scriverlo in qualsiasi app, tocca %@ in Cutling e poi «Guida alla configurazione della tastiera».";

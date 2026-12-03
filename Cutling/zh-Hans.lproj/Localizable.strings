@@ -968,3 +968,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "正在查找关键词…";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "你的所有文本剪切片段合计已达到 %lld 个字符的上限。请删除一些文本以添加更多。";
+"Saved the first %lld characters." = "已保存前 %lld 个字符。";
+"The picture for this cutling is missing, so nothing was copied." = "此剪切片段的图片已丢失，因此未拷贝任何内容。";
+"That cutling is a picture, not text." = "此剪切片段是图片，不是文本。";
+"No text cutlings yet." = "暂无文本剪切片段。";
+"The value is empty, so nothing was kept." = "值为空，因此未保留任何内容。";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "放弃更改";
+"Keep Editing" = "继续编辑";
+"Set Up Later" = "稍后设置";
+"Waiting for Approval" = "等待批准";
+"Cutling unlocks as soon as the purchase is approved." = "购买获批后，“剪切片段”会立即解锁。";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "iCloud 储存空间已满";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "你的更改保留在此设备上，iCloud 有空间后就会同步。";
+"The value couldn't be kept. Try again." = "无法保留该值。请再试一次。";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "可以开始存了";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "现在就把常打的内容存起来。要在任何 App 中输入，请在“剪切片段”中轻点 %@，然后轻点“键盘设置指南”。";

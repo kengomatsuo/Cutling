@@ -274,6 +274,9 @@ struct WordChips: View {
     var compact = false
     /// The row's own space above and below, inside its tap area: a list row's insets lie outside the view and take no tap.
     var rowPadding: CGFloat = 0
+    /// The cutling holds as many keywords as it may: what is typed stays in the field instead of vanishing, and the
+    /// screen says why.
+    var isFull = false
     let add: (String) -> Void
     let remove: (String) -> Void
     @State private var draft = ""
@@ -338,7 +341,7 @@ struct WordChips: View {
             .onChange(of: draft) { _, now in
                 if !now.isEmpty { selected = nil }
                 // A comma ends a keyword as Return does.
-                guard let last = now.lastIndex(where: { ",;、，；".contains($0) }) else { return }
+                guard !isFull, let last = now.lastIndex(where: { ",;、，；".contains($0) }) else { return }
                 CutlingWords.keywords(in: String(now[...last])).forEach(add)
                 draft = String(now[now.index(after: last)...])
             }
@@ -351,7 +354,7 @@ struct WordChips: View {
             .onSubmit { commit() }
             .onKeyPress(.delete) { draft.isEmpty ? (deleteBackward(), KeyPress.Result.handled).1 : .ignored }
             .onChange(of: draft) { _, now in
-                guard let last = now.lastIndex(where: { ",;、，；".contains($0) }) else { return }
+                guard !isFull, let last = now.lastIndex(where: { ",;、，；".contains($0) }) else { return }
                 CutlingWords.keywords(in: String(now[...last])).forEach(add)
                 draft = String(now[now.index(after: last)...])
             }
@@ -365,6 +368,7 @@ struct WordChips: View {
     }
 
     private func commit() {
+        guard !isFull else { return }
         CutlingWords.keywords(in: draft).forEach(add)
         draft = ""
     }

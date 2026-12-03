@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Counts on screen, by each language's plural rules. Written by scripts/apply-app-sweep-strings.py. -->
+<plist version="1.0">
+<dict>
+	<key>%lld Cutlings</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld cutling</string>
+			<key>few</key>
+			<string>%lld cutlingy</string>
+			<key>many</key>
+			<string>%lld cutlingu</string>
+			<key>other</key>
+			<string>%lld cutlingov</string>
+		</dict>
+	</dict>
+	<key>Delete %lld Cutlings?</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Vymazať %lld cutling?</string>
+			<key>few</key>
+			<string>Vymazať %lld cutlingy?</string>
+			<key>many</key>
+			<string>Vymazať %lld cutlingu?</string>
+			<key>other</key>
+			<string>Vymazať %lld cutlingov?</string>
+		</dict>
+	</dict>
+	<key>This will permanently delete all %lld items. This action cannot be undone.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Týmto natrvalo vymažeš %lld položku. Túto akciu nemožno vrátiť späť.</string>
+			<key>few</key>
+			<string>Týmto natrvalo vymažeš %lld položky. Túto akciu nemožno vrátiť späť.</string>
+			<key>many</key>
+			<string>Týmto natrvalo vymažeš %lld položky. Túto akciu nemožno vrátiť späť.</string>
+			<key>other</key>
+			<string>Týmto natrvalo vymažeš %lld položiek. Túto akciu nemožno vrátiť späť.</string>
+		</dict>
+	</dict>
+	<key>%lld days left</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Zostáva %lld deň</string>
+			<key>few</key>
+			<string>Zostávajú %lld dni</string>
+			<key>many</key>
+			<string>Zostáva %lld dňa</string>
+			<key>other</key>
+			<string>Zostáva %lld dní</string>
+		</dict>
+	</dict>
+	<key>%lld cutlings saved. Room for %@.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Uložený %1$lld cutling. Teraz máte miesto na %2$@.</string>
+			<key>few</key>
+			<string>Uložené %1$lld cutlingy. Teraz máte miesto na %2$@.</string>
+			<key>many</key>
+			<string>Uloženého %1$lld cutlingu. Teraz máte miesto na %2$@.</string>
+			<key>other</key>
+			<string>Uložených %1$lld cutlingov. Teraz máte miesto na %2$@.</string>
+		</dict>
+	</dict>
+	<key>Trimmed to fit %lld characters</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Skrátené na %lld znak</string>
+			<key>few</key>
+			<string>Skrátené na %lld znaky</string>
+			<key>many</key>
+			<string>Skrátené na %lld znaku</string>
+			<key>other</key>
+			<string>Skrátené na %lld znakov</string>
+		</dict>
+	</dict>
+	<key>Each text cutling can hold up to %lld characters.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Každý textový cutling môže obsahovať až %lld znak.</string>
+			<key>few</key>
+			<string>Každý textový cutling môže obsahovať až %lld znaky.</string>
+			<key>many</key>
+			<string>Každý textový cutling môže obsahovať až %lld znaku.</string>
+			<key>other</key>
+			<string>Každý textový cutling môže obsahovať až %lld znakov.</string>
+		</dict>
+	</dict>
+	<key>A cutling holds up to %lld keywords. Remove one to add another.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Cutling môže mať až %lld kľúčové slovo. Ak chcete pridať ďalšie, jedno odstráňte.</string>
+			<key>few</key>
+			<string>Cutling môže mať až %lld kľúčové slová. Ak chcete pridať ďalšie, jedno odstráňte.</string>
+			<key>many</key>
+			<string>Cutling môže mať až %lld kľúčového slova. Ak chcete pridať ďalšie, jedno odstráňte.</string>
+			<key>other</key>
+			<string>Cutling môže mať až %lld kľúčových slov. Ak chcete pridať ďalšie, jedno odstráňte.</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

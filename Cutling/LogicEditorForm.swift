@@ -41,7 +41,8 @@ struct LogicEditorForm: View {
     @State private var input = ""
     @State private var fresh: TimeInterval = Placeholders.ShortcutRef.defaultFresh
     @State private var running = false
-    @State private var lastRun: ShortcutRun?
+    /// Run Now's last outcome, with the name and input it ran with: it speaks only while those are still in the fields.
+    @State private var lastRun: (outcome: ShortcutRun, name: String, input: String)?
     #if os(macOS)
     @State private var names: [String]?
     @State private var search = ""
@@ -54,6 +55,10 @@ struct LogicEditorForm: View {
     @State private var subjectLabel = ""
     @State private var test: Test = .equals
     @State private var value = ""
+    /// What each subject had in `value` while another was picked.
+    @State private var blankValue = ""
+    @State private var dayValue = ""
+    private static let dayValues = ["weekend", "weekday", "sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"]
     @State private var clock = Calendar.current.date(bySettingHour: 12, minute: 0, second: 0, of: Date()) ?? Date()
 
     // Lookup table
@@ -209,7 +214,8 @@ struct LogicEditorForm: View {
                 running = true
                 Task { @MainActor in
                     let trimmed = input.trimmingCharacters(in: .whitespaces)
-                    lastRun = await ShortcutRunner.shared.run(name.trimmingCharacters(in: .whitespaces), input: trimmed.isEmpty ? nil : trimmed)
+                    let ran = name.trimmingCharacters(in: .whitespaces)
+                    lastRun = (await ShortcutRunner.shared.run(ran, input: trimmed.isEmpty ? nil : trimmed), ran, trimmed)
                     running = false
                 }
             } label: {
@@ -221,6 +227,10 @@ struct LogicEditorForm: View {
             }
             .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty || running)
             .accessibilityIdentifier("shortcutRunNow")
+            // A failed run says so even when an older value is kept; the kept value still shows under it.
+            if let failure = runFailure {
+                Text(verbatim: failure).foregroundStyle(.secondary)
+            }
             if let latest = ShortcutResults.latest(name: name, input: input.isEmpty ? nil : input) {
                 LabeledContent("Latest Value") {
                     VStack(alignment: .trailing) {
@@ -228,8 +238,6 @@ struct LogicEditorForm: View {
                         Text(verbatim: ShortcutResults.age(of: latest)).font(.footnote).foregroundStyle(.secondary)
                     }
                 }
-            } else if let lastRun, lastRun != .value("") {
-                Text(verbatim: Self.problem(lastRun, name)).foregroundStyle(.secondary)
             }
         }
         #if os(iOS)
@@ -244,6 +252,14 @@ struct LogicEditorForm: View {
             Text("Keep It Fresh with an Automation")
         }
         #endif
+    }
+
+    /// What went wrong on the last Run Now, named as it ran; nil after a value, or once the name or input was edited.
+    private var runFailure: String? {
+        guard let lastRun, lastRun.name == name.trimmingCharacters(in: .whitespaces),
+              lastRun.input == input.trimmingCharacters(in: .whitespaces) else { return nil }
+        if case .value = lastRun.outcome { return nil }
+        return Self.problem(lastRun.outcome, lastRun.name)
     }
 
     private static func problem(_ outcome: ShortcutRun, _ name: String) -> String {
@@ -302,10 +318,19 @@ struct LogicEditorForm: View {
         } footer: {
             Text("The text between If and Otherwise is typed only when this is true.")
         }
-        .onChange(of: subject) { _, new in
+        .onChange(of: subject) { old, new in
+            // The blank's Value and The Day's choice share one field: each keeps its own, so neither leaks into the other.
+            if old == .blank { blankValue = value }
+            if old == .day { dayValue = value }
             if new == .time, test != .before, test != .after { test = .before }
-            if new == .day { if test != .notEquals { test = .equals }; if !["weekend", "weekday", "sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"].contains(value) { value = "weekend" } }
-            if new == .blank, test == .before || test == .after { test = .equals }
+            if new == .day {
+                if test != .notEquals { test = .equals }
+                value = Self.dayValues.contains(dayValue) ? dayValue : "weekend"
+            }
+            if new == .blank {
+                if test == .before || test == .after { test = .equals }
+                value = blankValue
+            }
         }
     }
 

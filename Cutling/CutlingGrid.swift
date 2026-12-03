@@ -667,6 +667,12 @@ private struct PinnedHeaderRow: View {
         }
         .padding(.leading, 4)
         .frame(maxWidth: .infinity)
+        // The whole row folds the group, as a collapsible section header does in Mail's and Files' sidebars, across the
+        // chevron's 44 pt height; VoiceOver keeps the title as a heading and the chevron as the fold button.
+        .padding(.vertical, 9.5)
+        .contentShape(Rectangle())
+        .onTapGesture(perform: toggle)
+        .padding(.vertical, -9.5)
     }
 }
 

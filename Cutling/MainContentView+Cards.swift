@@ -114,9 +114,19 @@ extension MainContentView {
 
     /// Duplicate at the free limit asks to unlock with the copy waiting; the original stays as it is until then.
     private func duplicateCard(_ item: Cutling) {
-        guard store.needsUnlock else { store.duplicate(item); return }
-        let cutlings = store
-        unlockWaiting = UnlockWaiting(icon: item.icon, onUnlocked: { cutlings.duplicate(item) })
+        guard store.needsUnlock else { duplicateOrSayWhy(item); return }
+        unlockWaiting = UnlockWaiting(icon: item.icon, onUnlocked: { duplicateOrSayWhy(item) })
+    }
+
+    /// A copy the store refuses says why: a count or character cap ("Limit Reached"), or a picture whose file is gone.
+    private func duplicateOrSayWhy(_ item: Cutling) {
+        guard !store.duplicate(item) else { return }
+        if let reason = store.canAdd(item).reason {
+            limitAlertMessage = reason
+        } else {
+            dropNotice = DropNotice(title: "Couldn't Read Image",
+                                    message: String(localized: "The picture for this cutling is missing, so nothing was copied."))
+        }
     }
 
     private func shareCard(_ item: Cutling) {

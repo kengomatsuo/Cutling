@@ -968,3 +968,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "Εύρεση λέξεων-κλειδιών…";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Έφτασες το ανώτατο όριο των %lld χαρακτήρων σε όλα τα cutling κειμένου μαζί. Διέγραψε λίγο κείμενο για να προσθέσεις κι άλλο.";
+"Saved the first %lld characters." = "Αποθηκεύτηκαν οι πρώτοι %lld χαρακτήρες.";
+"The picture for this cutling is missing, so nothing was copied." = "Η εικόνα αυτού του cutling λείπει, οπότε δεν αντιγράφηκε τίποτα.";
+"That cutling is a picture, not text." = "Αυτό το cutling είναι εικόνα, όχι κείμενο.";
+"No text cutlings yet." = "Δεν υπάρχουν cutling κειμένου ακόμα.";
+"The value is empty, so nothing was kept." = "Η τιμή είναι κενή, οπότε δεν κρατήθηκε τίποτα.";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "Απόρριψη αλλαγών";
+"Keep Editing" = "Συνέχιση επεξεργασίας";
+"Set Up Later" = "Ρύθμιση αργότερα";
+"Waiting for Approval" = "Αναμονή για έγκριση";
+"Cutling unlocks as soon as the purchase is approved." = "Το Cutling ξεκλειδώνεται μόλις εγκριθεί η αγορά.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "Ο αποθηκευτικός χώρος iCloud είναι πλήρης";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "Οι αλλαγές σας μένουν σε αυτή τη συσκευή και θα συγχρονιστούν μόλις υπάρξει χώρος στο iCloud.";
+"The value couldn't be kept. Try again." = "Δεν ήταν δυνατή η διατήρηση της τιμής. Δοκίμασε ξανά.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "Έτοιμο για αποθήκευση";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Αποθηκεύστε τώρα ό,τι πληκτρολογείτε ξανά και ξανά. Για να το πληκτρολογείτε σε κάθε εφαρμογή, πατήστε %@ στο Cutling και μετά «Οδηγός διαμόρφωσης πληκτρολογίου».";

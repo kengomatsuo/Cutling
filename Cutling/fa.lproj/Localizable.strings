@@ -968,3 +968,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "در حال یافتن کلیدواژه‌ها…";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "به حداکثر %lld کاراکتر در مجموع کاتلینگ‌های متنی‌تان رسیده‌اید. برای افزودن بیشتر، مقداری متن را حذف کنید.";
+"Saved the first %lld characters." = "%lld کاراکتر اول ذخیره شد.";
+"The picture for this cutling is missing, so nothing was copied." = "تصویر این کاتلینگ موجود نیست، پس چیزی کپی نشد.";
+"That cutling is a picture, not text." = "این کاتلینگ تصویر است، نه متن.";
+"No text cutlings yet." = "هنوز کاتلینگ متنی وجود ندارد.";
+"The value is empty, so nothing was kept." = "مقدار خالی است، پس چیزی نگه داشته نشد.";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "نادیده گرفتن تغییرات";
+"Keep Editing" = "ادامهٔ ویرایش";
+"Set Up Later" = "بعداً راه‌اندازی شود";
+"Waiting for Approval" = "در انتظار تأیید";
+"Cutling unlocks as soon as the purchase is approved." = "نسخه‌ی کامل به‌محض تأیید خرید باز می‌شود.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "فضای iCloud پر است";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "تغییرات شما روی این دستگاه می‌ماند و وقتی در iCloud جا باشد همگام می‌شود.";
+"The value couldn't be kept. Try again." = "مقدار نگه داشته نشد. دوباره امتحان کنید.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "آماده‌ی ذخیره";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "همین حالا چیزهایی را که بارها تایپ می‌کنید ذخیره کنید. برای تایپ آن‌ها در هر برنامه، در کاتلینگ روی %@ و سپس «راهنمای راه‌اندازی صفحه‌کلید» بزنید.";

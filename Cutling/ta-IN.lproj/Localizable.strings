@@ -966,3 +966,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "முக்கிய சொற்களைத் தேடுகிறது…";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "உன் எல்லா உரை கட்லிங்குகளிலும் சேர்த்து %lld எழுத்துகள் என்ற அதிகபட்ச வரம்பை எட்டிவிட்டாய். மேலும் சேர்க்க சிறிது உரையை நீக்கு.";
+"Saved the first %lld characters." = "முதல் %lld எழுத்துகள் சேமிக்கப்பட்டன.";
+"The picture for this cutling is missing, so nothing was copied." = "இந்தக் கட்லிங்கின் படம் காணவில்லை, அதனால் எதுவும் நகலெடுக்கப்படவில்லை.";
+"That cutling is a picture, not text." = "இந்தக் கட்லிங் ஒரு படம், உரை அல்ல.";
+"No text cutlings yet." = "இன்னும் உரை கட்லிங்குகள் இல்லை.";
+"The value is empty, so nothing was kept." = "மதிப்பு காலியாக உள்ளது, அதனால் எதுவும் வைக்கப்படவில்லை.";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "மாற்றங்களை நிராகரி";
+"Keep Editing" = "தொடர்ந்து திருத்து";
+"Set Up Later" = "பிறகு அமை";
+"Waiting for Approval" = "ஒப்புதலுக்காகக் காத்திருக்கிறது";
+"Cutling unlocks as soon as the purchase is approved." = "வாங்குதல் ஒப்புதல் பெற்றதும் கட்லிங் அன்லாக் ஆகும்.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "iCloud சேமிப்பகம் நிரம்பியது";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "உங்கள் மாற்றங்கள் இந்தச் சாதனத்தில் உள்ளன, iCloud இல் இடம் கிடைத்ததும் ஒத்திசைக்கப்படும்.";
+"The value couldn't be kept. Try again." = "மதிப்பை வைக்க முடியவில்லை. மீண்டும் முயல்.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "சேமிக்கத் தயார்";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "நீங்கள் மீண்டும் மீண்டும் தட்டச்சு செய்வதை இப்போதே சேமியுங்கள். எந்த ஆப்பிலும் தட்டச்சு செய்ய, கட்லிங்கில் %@ ஐத் தட்டி, பிறகு \"விசைப்பலகை அமைப்பு வழிகாட்டி\" ஐத் தட்டவும்.";

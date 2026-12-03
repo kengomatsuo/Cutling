@@ -968,3 +968,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "Anahtar kelimeler bulunuyor…";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Tüm metin cutling’lerinde toplam %lld karakter üst sınırına ulaştın. Daha fazla eklemek için biraz metin sil.";
+"Saved the first %lld characters." = "İlk %lld karakter kaydedildi.";
+"The picture for this cutling is missing, so nothing was copied." = "Bu cutling’in görseli eksik, bu yüzden hiçbir şey kopyalanmadı.";
+"That cutling is a picture, not text." = "Bu cutling bir görsel, metin değil.";
+"No text cutlings yet." = "Henüz metin cutling’i yok.";
+"The value is empty, so nothing was kept." = "Değer boş, bu yüzden hiçbir şey saklanmadı.";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "Değişikliklerden Vazgeç";
+"Keep Editing" = "Düzenlemeye Devam Et";
+"Set Up Later" = "Daha Sonra Ayarla";
+"Waiting for Approval" = "Onay Bekleniyor";
+"Cutling unlocks as soon as the purchase is approved." = "Satın alma onaylanır onaylanmaz Cutling’in kilidi açılır.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "iCloud Saklama Alanı Dolu";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "Değişiklikleriniz bu aygıtta tutulur ve iCloud’da yer açıldığında eşzamanlanır.";
+"The value couldn't be kept. Try again." = "Değer saklanamadı. Yeniden dene.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "Kaydetmeye Hazır";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Tekrar tekrar yazdıklarınızı şimdi kaydedin. Herhangi bir uygulamada yazmak için Cutling’de %@ simgesine, ardından “Klavye kurulum kılavuzu”na dokunun.";

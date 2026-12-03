@@ -386,6 +386,11 @@ private struct CopyPressStyle: ButtonStyle {
         configuration.label
             .opacity(configuration.isPressed ? 0.5 : 1)
             .background(Circle().fill(circle))
+            // The circle stays as drawn; the button takes a tap 4 pt past it on every side (44 pt at the default 36),
+            // into the card's margin, without moving anything.
+            .padding(4)
+            .contentShape(Rectangle())
+            .padding(-4)
     }
 }
 

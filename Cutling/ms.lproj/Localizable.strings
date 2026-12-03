@@ -973,3 +973,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "Mencari kata kunci…";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Anda telah mencapai maksimum %lld aksara merentas semua cutling teks anda. Padam sebahagian teks untuk menambah lagi.";
+"Saved the first %lld characters." = "%lld aksara pertama disimpan.";
+"The picture for this cutling is missing, so nothing was copied." = "Imej cutling ini hilang, jadi tiada apa-apa yang disalin.";
+"That cutling is a picture, not text." = "Cutling ini ialah imej, bukan teks.";
+"No text cutlings yet." = "Belum ada cutling teks.";
+"The value is empty, so nothing was kept." = "Nilainya kosong, jadi tiada apa-apa yang disimpan.";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "Buang Perubahan";
+"Keep Editing" = "Terus Mengedit";
+"Set Up Later" = "Sediakan Kemudian";
+"Waiting for Approval" = "Menunggu Kelulusan";
+"Cutling unlocks as soon as the purchase is approved." = "Cutling akan dibuka kuncinya sebaik sahaja pembelian diluluskan.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "Storan iCloud Penuh";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "Perubahan anda disimpan pada peranti ini dan akan disegerakkan sebaik sahaja ada ruang dalam iCloud.";
+"The value couldn't be kept. Try again." = "Nilai tidak dapat disimpan. Cuba lagi.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "Sedia Menyimpan";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Simpan sekarang apa yang anda taip berulang kali. Untuk menaipnya dalam mana-mana apl, ketik %@ dalam Cutling, kemudian “Panduan persediaan papan kekunci”.";

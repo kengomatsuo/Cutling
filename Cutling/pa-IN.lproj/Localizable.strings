@@ -966,3 +966,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "ਕੀਵਰਡ ਲੱਭੇ ਜਾ ਰਹੇ ਹਨ…";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "ਤੁਸੀਂ ਆਪਣੇ ਸਾਰੇ ਟੈਕਸਟ ਕਟਲਿੰਗ ਵਿੱਚ ਮਿਲਾ ਕੇ %lld ਅੱਖਰਾਂ ਦੀ ਵੱਧ ਤੋਂ ਵੱਧ ਸੀਮਾ 'ਤੇ ਪਹੁੰਚ ਗਏ ਹੋ। ਹੋਰ ਜੋੜਨ ਲਈ ਕੁਝ ਟੈਕਸਟ ਮਿਟਾਓ।";
+"Saved the first %lld characters." = "ਪਹਿਲੇ %lld ਅੱਖਰ ਸੁਰੱਖਿਅਤ ਕੀਤੇ।";
+"The picture for this cutling is missing, so nothing was copied." = "ਇਸ ਕਟਲਿੰਗ ਦੀ ਤਸਵੀਰ ਗੁੰਮ ਹੈ, ਇਸ ਲਈ ਕੁਝ ਵੀ ਕਾਪੀ ਨਹੀਂ ਹੋਇਆ।";
+"That cutling is a picture, not text." = "ਇਹ ਕਟਲਿੰਗ ਇੱਕ ਤਸਵੀਰ ਹੈ, ਟੈਕਸਟ ਨਹੀਂ।";
+"No text cutlings yet." = "ਅਜੇ ਕੋਈ ਟੈਕਸਟ ਕਟਲਿੰਗ ਨਹੀਂ।";
+"The value is empty, so nothing was kept." = "ਮੁੱਲ ਖਾਲੀ ਹੈ, ਇਸ ਲਈ ਕੁਝ ਵੀ ਨਹੀਂ ਰੱਖਿਆ ਗਿਆ।";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "ਤਬਦੀਲੀਆਂ ਰੱਦ ਕਰੋ";
+"Keep Editing" = "ਸੋਧ ਜਾਰੀ ਰੱਖੋ";
+"Set Up Later" = "ਬਾਅਦ ਵਿੱਚ ਸੈੱਟ ਕਰੋ";
+"Waiting for Approval" = "ਮਨਜ਼ੂਰੀ ਦੀ ਉਡੀਕ";
+"Cutling unlocks as soon as the purchase is approved." = "ਖਰੀਦ ਮਨਜ਼ੂਰ ਹੁੰਦੇ ਹੀ ਕਟਲਿੰਗ ਅਣਲਾਕ ਹੋ ਜਾਵੇਗਾ।";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "iCloud ਸਟੋਰੇਜ ਭਰ ਗਈ";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "ਤੁਹਾਡੀਆਂ ਤਬਦੀਲੀਆਂ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਰੱਖੀਆਂ ਗਈਆਂ ਹਨ ਅਤੇ iCloud ਵਿੱਚ ਥਾਂ ਹੁੰਦੇ ਹੀ ਸਿੰਕ ਹੋ ਜਾਣਗੀਆਂ।";
+"The value couldn't be kept. Try again." = "ਮੁੱਲ ਰੱਖਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "ਸਾਂਭਣ ਲਈ ਤਿਆਰ";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "ਜੋ ਤੁਸੀਂ ਵਾਰ-ਵਾਰ ਟਾਈਪ ਕਰਦੇ ਹੋ, ਉਸਨੂੰ ਹੁਣੇ ਸਾਂਭੋ। ਕਿਸੇ ਵੀ ਐਪ ਵਿੱਚ ਟਾਈਪ ਕਰਨ ਲਈ ਕਟਲਿੰਗ ਵਿੱਚ %@ 'ਤੇ ਟੈਪ ਕਰੋ, ਫਿਰ \"ਕੀਬੋਰਡ ਸੈਟਅੱਪ ਗਾਈਡ\" 'ਤੇ।";

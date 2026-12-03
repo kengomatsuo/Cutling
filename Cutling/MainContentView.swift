@@ -78,12 +78,12 @@ struct MainContentView: View {
     // MARK: Navigation
     @State var selectedItem: Cutling? = nil
     @State private var showRecentlyDeleted = false
-    @State private var limitAlertMessage: String?
+    @State var limitAlertMessage: String?
     /// The cutling the + menu was starting when the free limit stopped it; the unlock sheet's Continue opens it.
     @State private var unlockDraft: NewCutlingDraft?
     /// A duplicate or a restore waiting for the unlock sheet (iPhone and iPad).
     @State var unlockWaiting: UnlockWaiting?
-    @State private var dropNotice: DropNotice?
+    @State var dropNotice: DropNotice?
 
     // MARK: Search
     @State private var searchText = ""
@@ -571,7 +571,9 @@ struct MainContentView: View {
         // keyboard attached no key reached the + button or the search field.
         .background {
             Group {
+                // Select mode hides +, so ⌘N rests with it.
                 Button("New Text Cutling") { newTextCutling() }.keyboardShortcut("n", modifiers: .command)
+                    .disabled(mode != .browsing)
                 Button("Search") { searchIsPresented = true }.keyboardShortcut("f", modifiers: .command)
             }
             .opacity(0).frame(width: 0, height: 0).allowsHitTesting(false).accessibilityHidden(true)
@@ -697,7 +699,7 @@ struct MainContentView: View {
             .keyboardShortcut(.delete, modifiers: [])
             .disabled(selectedIDs.isEmpty)
             .confirmationDialog(
-                "Delete \(selectedIDs.count) item\(selectedIDs.count == 1 ? "" : "s")?",
+                "Delete \(selectedIDs.count) Cutlings?",
                 isPresented: $showDeleteConfirmation,
                 titleVisibility: .visible
             ) {
@@ -772,7 +774,11 @@ struct MainContentView: View {
                 scrollRequest: scrollRequest,
                 selectedIDs: $selectedCutlingIDs,
                 actions: cardActions,
-                toggleFold: { pinnedFolded.toggle() },
+                toggleFold: {
+                    pinnedFolded.toggle()
+                    // A folded card can't be seen or tapped, so it leaves the selection, as Delete and Share act on what shows.
+                    if pinnedFolded { selectedCutlingIDs.subtract(groups.pinned.map(\.id)) }
+                },
                 move: applyReorder
             )
             // Under the bars, so the title and the search field follow the cards' scrolling; UIKit insets the cards.
@@ -997,7 +1003,7 @@ struct MainContentView: View {
         }
         .disabled(selectedIDs.isEmpty)
         .confirmationDialog(
-            "Delete \(selectedIDs.count) item\(selectedIDs.count == 1 ? "" : "s")?",
+            "Delete \(selectedIDs.count) Cutlings?",
             isPresented: $showDeleteConfirmation,
             titleVisibility: .visible
         ) {
@@ -1182,26 +1188,18 @@ struct MainContentView: View {
         }
     }
 
+    /// A whole cutling dropped from another window or device is copied as it is, as Duplicate copies one: its text and
+    /// format, icon, colour, input types as the person set them, pin and Auto-Delete, under a new id, with the picture
+    /// that came with it. At the free limit the unlock sheet asks first, with the copy waiting; another limit says which.
     @MainActor
     private func handleDroppedCutling(_ cutling: Cutling, imageData: Data?) {
         // Same cutling dropped back on itself: no-op
         if store.cutlings.contains(where: { $0.id == cutling.id }) { return }
-
-        switch cutling.kind {
-        case .text:
-            if store.findDuplicateText(value: cutling.plainValue) != nil {
-                showDuplicateNotice()
-                return
-            }
-            var draft = textDraft(plain: cutling.plainValue, markdown: cutling.textFormat == .rich ? cutling.value : nil)
-            if draft.format == nil, cutling.textFormat == .code { draft.format = .code }
-            draft.name = cutling.name
-            draft.icon = cutling.icon
-            draft.color = cutling.color
-            draft.inputTypeTriggers = cutling.inputTypeTriggers
-            draft.expiresAt = cutling.expiresAt
-            present(draft)
-        case .image:
+        if cutling.kind == .text, store.findDuplicateText(value: cutling.plainValue) != nil {
+            showDuplicateNotice()
+            return
+        }
+        if cutling.kind == .image {
             guard let data = imageData else {
                 dropNotice = DropNotice(
                     title: "Couldn't Read Image",
@@ -1213,13 +1211,35 @@ struct MainContentView: View {
                 showDuplicateNotice()
                 return
             }
-            present(NewCutlingDraft(
-                kind: .image,
-                name: cutling.name,
-                imageData: data,
-                expiresAt: cutling.expiresAt
-            ))
         }
+        var copy = cutling
+        copy.id = UUID()
+        copy.imageFilename = nil
+        copy.createdDate = Date()
+        let check = store.canAdd(copy)
+        guard check.allowed else {
+            if store.needsUnlock {
+                unlockWaiting = UnlockWaiting(icon: copy.icon, onUnlocked: { addDropped(copy, imageData: imageData) })
+            } else {
+                limitAlertMessage = check.reason ?? String(localized: "Cannot add more cutlings.")
+            }
+            return
+        }
+        addDropped(copy, imageData: imageData)
+    }
+
+    @MainActor
+    private func addDropped(_ copy: Cutling, imageData: Data?) {
+        var copy = copy
+        if copy.kind == .image {
+            guard let data = imageData, let stored = store.saveImageData(data, for: copy.id) else {
+                dropNotice = DropNotice(title: "Couldn't Read Image",
+                                        message: String(localized: "The dropped image couldn't be loaded."))
+                return
+            }
+            copy.imageFilename = stored
+        }
+        store.add(copy)
     }
 
     @MainActor

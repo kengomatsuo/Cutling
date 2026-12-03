@@ -113,14 +113,7 @@ struct UnlockView: View {
         .onChange(of: scenePhase) { _, phase in if phase != .active { UnlockHaptics.shared.stop(hit: false) } }
         .onDisappear { UnlockHaptics.shared.stop(hit: false) }
         #endif
-        .alert("Purchase Didn't Go Through", isPresented: Binding(
-            get: { purchases.lastError != nil },
-            set: { if !$0 { purchases.lastError = nil } }
-        )) {
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text(purchases.lastError ?? "")
-        }
+        .purchaseNoticeAlert(purchases)
     }
 
     /// Saves the waiting item the first time the unlock arrives; the purchase result, the update stream and a restore may

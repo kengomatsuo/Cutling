@@ -968,3 +968,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "กำลังค้นหาคำสำคัญ…";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "คัตลิงข้อความทั้งหมดของคุณรวมกันถึงขีดสูงสุด %lld อักขระแล้ว ลบข้อความบางส่วนเพื่อเพิ่มได้อีก";
+"Saved the first %lld characters." = "บันทึก %lld อักขระแรกแล้ว";
+"The picture for this cutling is missing, so nothing was copied." = "ไม่พบภาพของคัตลิงนี้ จึงไม่ได้คัดลอกอะไรเลย";
+"That cutling is a picture, not text." = "คัตลิงนี้เป็นภาพ ไม่ใช่ข้อความ";
+"No text cutlings yet." = "ยังไม่มีคัตลิงข้อความ";
+"The value is empty, so nothing was kept." = "ค่าว่างเปล่า จึงไม่ได้เก็บอะไรไว้";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "ละทิ้งการเปลี่ยนแปลง";
+"Keep Editing" = "แก้ไขต่อ";
+"Set Up Later" = "ตั้งค่าภายหลัง";
+"Waiting for Approval" = "กำลังรอการอนุมัติ";
+"Cutling unlocks as soon as the purchase is approved." = "คัตลิงจะปลดล็อกทันทีที่การซื้อได้รับการอนุมัติ";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "พื้นที่จัดเก็บ iCloud เต็ม";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "การเปลี่ยนแปลงของคุณเก็บไว้ในอุปกรณ์นี้ และจะซิงค์เมื่อ iCloud มีพื้นที่ว่าง";
+"The value couldn't be kept. Try again." = "เก็บค่าไว้ไม่ได้ ลองอีกครั้ง";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "พร้อมบันทึก";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "บันทึกสิ่งที่คุณพิมพ์ซ้ำๆ ได้เลย หากต้องการพิมพ์ในทุกแอป ให้แตะ %@ ในคัตลิง แล้วแตะ “คู่มือการตั้งค่าคีย์บอร์ด”";

@@ -968,3 +968,27 @@
 
 /* MARK: - Apple Intelligence keywords (REL-20) */
 "Finding keywords…" = "Buscando palavras-chave…";
+
+/* Data layer: Shortcuts and limits */
+"You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Você atingiu o máximo de %lld caracteres somando todos os seus cutlings de texto. Exclua um pouco de texto para adicionar mais.";
+"Saved the first %lld characters." = "Os primeiros %lld caracteres foram salvos.";
+"The picture for this cutling is missing, so nothing was copied." = "A imagem deste cutling está faltando, então nada foi copiado.";
+"That cutling is a picture, not text." = "Este cutling é uma imagem, não texto.";
+"No text cutlings yet." = "Nenhum cutling de texto ainda.";
+"The value is empty, so nothing was kept." = "O valor está vazio, então nada foi guardado.";
+
+/* New cutling sheet's Discard prompt, the setup guide's Set Up Later, a purchase waiting for approval. */
+"Discard Changes" = "Descartar Alterações";
+"Keep Editing" = "Continuar Editando";
+"Set Up Later" = "Configurar Depois";
+"Waiting for Approval" = "Aguardando Aprovação";
+"Cutling unlocks as soon as the purchase is approved." = "O Cutling será desbloqueado assim que a compra for aprovada.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"iCloud Storage Full" = "Armazenamento do iCloud cheio";
+"Your changes are kept on this device and sync once there’s room in iCloud." = "Suas alterações ficam neste dispositivo e serão sincronizadas quando houver espaço no iCloud.";
+"The value couldn't be kept. Try again." = "Não foi possível guardar o valor. Tente novamente.";
+
+/* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
+"Ready to Save" = "Pronto para Salvar";
+"Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Salve agora o que você digita sempre. Para digitar em qualquer app, toque em %@ no Cutling e depois em “Guia de configuração do teclado”.";
