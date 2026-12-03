@@ -103,3 +103,11 @@ Recommendation if the UISearchController test fails: do not build B or C just fo
 ## 9. Text for a Feedback Assistant request
 
 "On iOS 27.2 (Xcode 27 SDK), Apple's Shortcuts app shows an inline dictation microphone at the trailing end of its search field. Third-party apps cannot get it. The public SDK has `View.searchDictationBehavior(_:)`, `TextInputDictationBehavior` (`automatic`, `inline(activation:)`, `preventDictation` marked visionOS-only) and `TextInputDictationActivation` (all iOS 17.0+), and `UISearchBar.lookToDictateEnabled` (iOS 17.0+, visionOS look-to-dictate). The documentation says `inline` 'keeps the dictation microphone in the search field', but no public API adds the microphone to a `.searchable` field, a `UISearchBar` or a `UISearchTextField`, or states when the system draws it. UIKit has a private implementation (`UISearchTextField._dictationButton`, `UITextInputTraits.showDictationButton`) and SwiftUI exports private `SearchFieldTrailingAccessory.dictationWhenEmpty` and `View.textInputDictation(_:)` that are not in the public interface. An Apple DTS engineer replied on the Developer Forums (thread 773494, Jan 2025; FB16430866) that there is no supported way, and a 2021 thread (672598) asked the same for UIKit. Request: a public way for apps to show the system dictation microphone in a search field (for example a `UISearchTextField`/`UISearchBar` property and a SwiftUI `searchable` option), with documented conditions for when it appears."
+
+## 10. Probe result (iOS 27.2 simulator, iPhone 18 Pro Max)
+
+The probe app (search-field-dictation-sources/probe-main.swift, scene lifecycle) showed each variant at rest: a navigation
+item's `UISearchController` (default, stacked, integrated, integrated button), a bare `UISearchBar`, a bare
+`UISearchTextField`, SwiftUI `.searchable` (automatic, drawer always, with `searchDictationBehavior(.inline(.onSelect))`)
+and a `UISearchTab`. None drew a microphone in its field; the default, integrated and tab variants kept their bar out of
+view at rest. No public route found; the request in section 9 stands.
