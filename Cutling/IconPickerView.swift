@@ -96,9 +96,10 @@ struct IconPickerView: View {
                 }
                 .padding(.horizontal, 16)
                 .padding(.bottom, 24)
-                // Shortcuts' field rises 231 pt to just under the icon in 0.42 s, fast at first and slowing with no overshoot
-                // (iPhone 18 Pro Max, iOS 27.2, frame by frame): a critically damped spring of that length.
-                .animation(.smooth(duration: 0.42), value: searching)
+                // Shortcuts' field rises to just under the icon fast at first and slowing with no overshoot, halfway in 85 ms
+                // and settled by 0.42 s (iPhone 18 Pro Max, iOS 27.2, frame by frame); a 0.42 s spring here reached halfway
+                // 15 ms later and settled 0.1 s later.
+                .animation(.smooth(duration: 0.36), value: searching)
             }
             .scrollDismissesKeyboard(.immediately)
             // Shortcuts' top edge is iOS 26's soft scroll edge: content fades under the close button with no band, where
@@ -191,7 +192,8 @@ struct IconPickerView: View {
         VStack(alignment: .leading, spacing: 0) {
             #if os(iOS)
             // iOS's own search field: its magnifier, placeholder and clear button.
-            HStack(spacing: 6) {
+            // Shortcuts' field (iPhone 18 Pro Max, iOS 27.2): 32 to 408 at rest; searching, 32 to 350 with its x at 360 to 404.
+            HStack(spacing: 10) {
                 SystemSearchField(text: $searchText, focused: $searchFocused, placeholder: String(localized: "Search Symbols"))
                     .frame(height: 44)
                 if searching {
@@ -212,7 +214,8 @@ struct IconPickerView: View {
                     .transition(.opacity)
                 }
             }
-            .padding(.horizontal, 3)
+            .padding(.leading, 4)
+            .padding(.trailing, searching ? 8 : 4)
             .padding(.bottom, 21)
             #else
             TextField("Search Symbols", text: $searchText)
