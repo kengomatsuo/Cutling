@@ -1421,11 +1421,19 @@ enum KeyStyle {
         if modern {
             let p = (width + gap) / 10
             let shares: [CGFloat] = smallKeys >= 3 ? [1.25, 1.25, 1] : Array(repeating: 1.25, count: smallKeys)
-            let small = shares.map { px($0 * p - gap) }
-            // The space bar ends at margin + 7.5p - gap, rounded down to the pixel on the screen (measured: 325.33 on the
-            // 440 pt phones, 296.67 on the 402 pt, 287.67 on the 390 pt), and return takes the rest.
+            // Every key ends at margin + (its share so far) x p - gap, rounded down to the pixel on the screen, and the next
+            // starts a gap later (measured: the small keys end at 99.33 and the space bar at 296.67 on the 402 pt phones, the
+            // space bar at 325.33 on the 440 pt and 287.67 on the 390 pt); return takes the rest. Widths rounded on their
+            // own left the row 0.33 pt narrow, shifted left.
             let margin = px(6.5)
-            let spaceEnd = ((margin + 7.5 * p - gap) * scale).rounded(.down) / scale
+            func edge(_ share: CGFloat) -> CGFloat { ((margin + share * p - gap) * scale).rounded(.down) / scale }
+            var small: [CGFloat] = [], start = margin, share: CGFloat = 0
+            for s in shares {
+                share += s
+                small.append(edge(share) - start)
+                start = edge(share) + gap
+            }
+            let spaceEnd = edge(7.5)
             return (small, width - (spaceEnd - margin + gap))
         }
         // iOS 17, iPhone 15 (393 pt): small keys 3 to 95.67 together, space 100.33 to 292, return 298 to 390. Cutling's keys
