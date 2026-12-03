@@ -12,6 +12,11 @@ docs/*
 !docs/aso/
 # Sourced research a decision rests on (docs/research/keyboard-memory-limits.md)
 !docs/research/
+# Boards, plans and review findings (docs/plans/*/BOARD.md): their prose only; the shots and films beside them rebuild.
+!docs/plans/
+docs/plans/**
+!docs/plans/**/
+!docs/plans/**/*.md
 dist/
 build/
 web/_generator/__pycache__/
