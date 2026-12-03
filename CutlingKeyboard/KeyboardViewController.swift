@@ -1483,9 +1483,9 @@ enum KeyStyle {
         // Apple's keyboard stands 308.67 pt on the 844 and 874 pt phones (top edge 535.33 and 565.33, iOS 27.2); iOS's row
         // under a custom keyboard is 0.67 pt taller on the 844 pt one (the iPhone 16e's Cutling stood 1 pt high at 309).
         if height >= 800 { return height < 850 ? 308 : 308.67 }
-        // The iPhone SE: Apple's keyboard's top edge stands at 422 pt on its 667 pt screen; Cutling asking for 241.5 stood at
-        // 440.5, 18.5 pt lower, with its bottom row where Apple's is (trackpad film, iOS 27.2): the 18.5 is asked for too.
-        return 260
+        // The iPhone SE: Apple's keyboard's top edge stands at 422.5 pt on its 667 pt screen, and Cutling's stands 1.5 pt above
+        // what it asks for (asking 260 stood at 405.5, trackpad film, iOS 27.2): 243.
+        return 243
     }
 
     /// The globe and dictation row iOS draws under a custom keyboard on a phone without a home button, outside it (none on
