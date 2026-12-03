@@ -201,6 +201,7 @@ struct CutlingApp: App {
                 copiedCutlingName: $copiedCutlingName
             )
                 .environmentObject(store)
+                .modifier(PreviousAccountQuestion(store: store))
                 #if DEBUG
                 // Screenshot runs: the dark-mode frame
                 .preferredColorScheme(UserDefaults.standard.bool(forKey: "SNAPSHOT_DARK") ? .dark : nil)
@@ -778,3 +779,28 @@ struct CutlingApp: App {
     #endif
 }
 #endif
+
+
+/// When an iCloud account signs out or is switched away from, its cutlings stay on this device unsynced until the person
+/// answers once, as iOS asks about Contacts and Calendars when an account leaves: keep them here (they go up to the account
+/// in use now) or delete them from this device (the account they came from keeps them).
+private struct PreviousAccountQuestion: ViewModifier {
+    @ObservedObject var store: CutlingStore
+    @State private var answered = false
+
+    func body(content: Content) -> some View {
+        content.alert("Keep Cutlings from Your Previous iCloud Account?",
+                      isPresented: Binding(get: { store.previousAccountCount > 0 && !answered }, set: { if !$0 { answered = true } })) {
+            Button("Keep on This Device") { resolve(keep: true) }
+            Button("Delete from This Device", role: .destructive) { resolve(keep: false) }
+        } message: {
+            Text("Some cutlings on this device came from an iCloud account that is no longer signed in. Kept, they are saved to the iCloud account you use now. Deleted, they leave this device but stay in that account.")
+        }
+    }
+
+    private func resolve(keep: Bool) {
+        answered = true
+        guard let sync = store.syncManager else { return }
+        Task { await sync.resolvePreviousAccount(keep: keep); answered = false }
+    }
+}

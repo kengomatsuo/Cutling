@@ -1000,3 +1000,8 @@
 /* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
 "Ready to Save" = "Handa Nang Mag-save";
 "Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "I-save na ngayon ang paulit-ulit mong tina-type. Para ma-type ito sa kahit anong app, i-tap ang %@ sa Cutling, tapos ang “Gabay sa pag-setup ng keyboard”.";
+/* MARK: - Question after the iCloud account signs out or changes */
+"Keep Cutlings from Your Previous iCloud Account?" = "Itago ang mga cutling mula sa dati mong iCloud account?";
+"Some cutlings on this device came from an iCloud account that is no longer signed in. Kept, they are saved to the iCloud account you use now. Deleted, they leave this device but stay in that account." = "Galing ang ilang cutling sa device na ito sa isang iCloud account na hindi na naka-sign in. Kapag itinago mo, mase-save ang mga ito sa iCloud account na gamit mo ngayon. Kapag binura mo, mawawala ang mga ito sa device na ito pero mananatili sa account na iyon.";
+"Keep on This Device" = "Itago sa Device na Ito";
+"Delete from This Device" = "Burahin sa Device na Ito";

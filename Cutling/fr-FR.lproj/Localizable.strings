@@ -993,3 +993,8 @@
 /* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
 "Ready to Save" = "Prêt à enregistrer";
 "Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Enregistre dès maintenant ce que tu tapes sans cesse. Pour le taper dans n’importe quelle app, touche %@ dans Cutling, puis « Guide de configuration du clavier ».";
+/* MARK: - Question after the iCloud account signs out or changes */
+"Keep Cutlings from Your Previous iCloud Account?" = "Garder les cutlings de votre ancien compte iCloud ?";
+"Some cutlings on this device came from an iCloud account that is no longer signed in. Kept, they are saved to the iCloud account you use now. Deleted, they leave this device but stay in that account." = "Certains cutlings de cet appareil viennent d’un compte iCloud qui n’est plus connecté. Si vous les gardez, ils seront enregistrés dans le compte iCloud que vous utilisez maintenant. Si vous les supprimez, ils quitteront cet appareil mais resteront dans l’autre compte.";
+"Keep on This Device" = "Garder sur cet appareil";
+"Delete from This Device" = "Supprimer de cet appareil";

@@ -992,3 +992,8 @@
 /* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
 "Ready to Save" = "Έτοιμο για αποθήκευση";
 "Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Αποθηκεύστε τώρα ό,τι πληκτρολογείτε ξανά και ξανά. Για να το πληκτρολογείτε σε κάθε εφαρμογή, πατήστε %@ στο Cutling και μετά «Οδηγός διαμόρφωσης πληκτρολογίου».";
+/* MARK: - Question after the iCloud account signs out or changes */
+"Keep Cutlings from Your Previous iCloud Account?" = "Διατήρηση των cutling από τον προηγούμενο λογαριασμό iCloud;";
+"Some cutlings on this device came from an iCloud account that is no longer signed in. Kept, they are saved to the iCloud account you use now. Deleted, they leave this device but stay in that account." = "Κάποια cutling σε αυτή τη συσκευή προέρχονται από λογαριασμό iCloud που δεν είναι πια συνδεδεμένος. Αν τα κρατήσεις, αποθηκεύονται στον λογαριασμό iCloud που χρησιμοποιείς τώρα. Αν τα διαγράψεις, φεύγουν από αυτή τη συσκευή αλλά μένουν σε εκείνον τον λογαριασμό.";
+"Keep on This Device" = "Διατήρηση σε αυτή τη συσκευή";
+"Delete from This Device" = "Διαγραφή από αυτή τη συσκευή";

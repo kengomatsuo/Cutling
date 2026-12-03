@@ -992,3 +992,8 @@
 /* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
 "Ready to Save" = "可以开始存了";
 "Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "现在就把常打的内容存起来。要在任何 App 中输入，请在“剪切片段”中轻点 %@，然后轻点“键盘设置指南”。";
+/* MARK: - Question after the iCloud account signs out or changes */
+"Keep Cutlings from Your Previous iCloud Account?" = "保留来自之前 iCloud 账户的剪切片段？";
+"Some cutlings on this device came from an iCloud account that is no longer signed in. Kept, they are saved to the iCloud account you use now. Deleted, they leave this device but stay in that account." = "此设备上的部分剪切片段来自一个已不再登录的 iCloud 账户。如果保留，它们会存储到你现在使用的 iCloud 账户中。如果删除，它们会从此设备上移除，但仍保留在原来的账户中。";
+"Keep on This Device" = "保留在此设备上";
+"Delete from This Device" = "从此设备上删除";

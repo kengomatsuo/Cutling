@@ -998,3 +998,8 @@
 /* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
 "Ready to Save" = "Tayari Kuhifadhi";
 "Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Hifadhi sasa unachoandika tena na tena. Ili ukiandike kwenye programu yoyote, gusa %@ ndani ya Cutling, kisha “Mwongozo wa kuweka kibodi”.";
+/* MARK: - Question after the iCloud account signs out or changes */
+"Keep Cutlings from Your Previous iCloud Account?" = "Uhifadhi Cutling kutoka akaunti yako ya awali ya iCloud?";
+"Some cutlings on this device came from an iCloud account that is no longer signed in. Kept, they are saved to the iCloud account you use now. Deleted, they leave this device but stay in that account." = "Baadhi ya Cutling kwenye kifaa hiki zimetoka kwenye akaunti ya iCloud ambayo haijaingiwa tena. Ukizihifadhi, zitawekwa kwenye akaunti ya iCloud unayotumia sasa. Ukizifuta, zitaondoka kwenye kifaa hiki lakini zitabaki kwenye akaunti hiyo.";
+"Keep on This Device" = "Hifadhi kwenye Kifaa Hiki";
+"Delete from This Device" = "Futa kwenye Kifaa Hiki";

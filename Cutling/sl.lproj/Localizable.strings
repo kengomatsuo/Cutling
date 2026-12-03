@@ -992,3 +992,8 @@
 /* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
 "Ready to Save" = "Pripravljeno za shranjevanje";
 "Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Že zdaj shranite, kar vedno znova tipkate. Če želite to tipkati v vsaki aplikaciji, v Cutlingu tapnite %@ in nato »Vodnik za nastavitev tipkovnice«.";
+/* MARK: - Question after the iCloud account signs out or changes */
+"Keep Cutlings from Your Previous iCloud Account?" = "Obdržim cutlinge iz prejšnjega računa iCloud?";
+"Some cutlings on this device came from an iCloud account that is no longer signed in. Kept, they are saved to the iCloud account you use now. Deleted, they leave this device but stay in that account." = "Nekateri cutlingi v tej napravi so iz računa iCloud, ki ni več prijavljen. Če jih obdržiš, se shranijo v račun iCloud, ki ga uporabljaš zdaj. Če jih izbrišeš, izginejo iz te naprave, a ostanejo v tistem računu.";
+"Keep on This Device" = "Obdrži v tej napravi";
+"Delete from This Device" = "Izbriši iz te naprave";

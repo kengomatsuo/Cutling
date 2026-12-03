@@ -992,3 +992,8 @@
 /* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
 "Ready to Save" = "Valmis salvestama";
 "Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Salvestage kohe see, mida ikka ja jälle kirjutate. Et seda igas rakenduses kirjutada, puudutage Cutlingis %@ ja siis „Klaviatuuri seadistamise juhend”.";
+/* MARK: - Question after the iCloud account signs out or changes */
+"Keep Cutlings from Your Previous iCloud Account?" = "Kas jätta alles Cutlingid eelmisest iCloudi kontost?";
+"Some cutlings on this device came from an iCloud account that is no longer signed in. Kept, they are saved to the iCloud account you use now. Deleted, they leave this device but stay in that account." = "Osa selle seadme Cutlingitest pärineb iCloudi kontolt, mis pole enam sisse logitud. Kui jätad need alles, salvestatakse need iCloudi kontole, mida praegu kasutad. Kui kustutad need, kaovad need sellest seadmest, kuid jäävad sinna kontole alles.";
+"Keep on This Device" = "Jäta sellesse seadmesse";
+"Delete from This Device" = "Kustuta sellest seadmest";

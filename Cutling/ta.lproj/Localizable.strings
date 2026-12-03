@@ -992,3 +992,8 @@
 /* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
 "Ready to Save" = "சேமிக்கத் தயார்";
 "Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "நீங்கள் மீண்டும் மீண்டும் தட்டச்சு செய்வதை இப்போதே சேமியுங்கள். எந்த ஆப்பிலும் தட்டச்சு செய்ய, கட்லிங்கில் %@ ஐத் தட்டி, பிறகு \"விசைப்பலகை அமைப்பு வழிகாட்டி\" ஐத் தட்டவும்.";
+/* MARK: - Question after the iCloud account signs out or changes */
+"Keep Cutlings from Your Previous iCloud Account?" = "உனது முந்தைய iCloud கணக்கின் கட்லிங்குகளை வைத்துக்கொள்ளவா?";
+"Some cutlings on this device came from an iCloud account that is no longer signed in. Kept, they are saved to the iCloud account you use now. Deleted, they leave this device but stay in that account." = "இந்தச் சாதனத்தில் உள்ள சில கட்லிங்குகள் இப்போது உள்நுழைந்திருக்காத ஒரு iCloud கணக்கிலிருந்து வந்தவை. வைத்துக்கொண்டால், நீ இப்போது பயன்படுத்தும் iCloud கணக்கில் அவை சேமிக்கப்படும். நீக்கினால், அவை இந்தச் சாதனத்திலிருந்து போய்விடும், ஆனால் அந்தக் கணக்கில் இருக்கும்.";
+"Keep on This Device" = "இந்தச் சாதனத்தில் வை";
+"Delete from This Device" = "இந்தச் சாதனத்திலிருந்து நீக்கு";

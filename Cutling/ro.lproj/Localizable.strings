@@ -992,3 +992,8 @@
 /* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
 "Ready to Save" = "Gata de salvat";
 "Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Salvează de acum ce scrii iar și iar. Ca să le scrii în orice aplicație, atinge %@ în Cutling, apoi „Ghid de configurare a tastaturii”.";
+/* MARK: - Question after the iCloud account signs out or changes */
+"Keep Cutlings from Your Previous iCloud Account?" = "Păstrezi cutling-urile din contul iCloud anterior?";
+"Some cutlings on this device came from an iCloud account that is no longer signed in. Kept, they are saved to the iCloud account you use now. Deleted, they leave this device but stay in that account." = "Unele cutling-uri de pe acest dispozitiv provin dintr-un cont iCloud din care nu mai ești conectat. Dacă le păstrezi, sunt salvate în contul iCloud pe care îl folosești acum. Dacă le ștergi, dispar de pe acest dispozitiv, dar rămân în acel cont.";
+"Keep on This Device" = "Păstrează pe acest dispozitiv";
+"Delete from This Device" = "Șterge de pe acest dispozitiv";

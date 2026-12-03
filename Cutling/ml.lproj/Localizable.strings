@@ -992,3 +992,8 @@
 /* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
 "Ready to Save" = "സൂക്ഷിക്കാൻ തയ്യാർ";
 "Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "വീണ്ടും വീണ്ടും ടൈപ്പ് ചെയ്യുന്നത് ഇപ്പോൾ തന്നെ സൂക്ഷിക്കൂ. ഏത് ആപ്പിലും ടൈപ്പ് ചെയ്യാൻ കട്ട്‌ലിംഗിൽ %@ ടാപ്പ് ചെയ്യുക, തുടർന്ന് \"കീബോർഡ് സജ്ജീകരണ വഴികാട്ടി\".";
+/* MARK: - Question after the iCloud account signs out or changes */
+"Keep Cutlings from Your Previous iCloud Account?" = "മുൻ iCloud അക്കൗണ്ടിലെ കട്ട്‌ലിംഗുകൾ സൂക്ഷിക്കണോ?";
+"Some cutlings on this device came from an iCloud account that is no longer signed in. Kept, they are saved to the iCloud account you use now. Deleted, they leave this device but stay in that account." = "ഈ ഉപകരണത്തിലെ ചില കട്ട്‌ലിംഗുകൾ ഇപ്പോൾ സൈൻ ഇൻ ചെയ്തിട്ടില്ലാത്ത ഒരു iCloud അക്കൗണ്ടിൽ നിന്ന് വന്നതാണ്. സൂക്ഷിച്ചാൽ, നിങ്ങൾ ഇപ്പോൾ ഉപയോഗിക്കുന്ന iCloud അക്കൗണ്ടിൽ അവ സംരക്ഷിക്കപ്പെടും. നീക്കം ചെയ്താൽ, അവ ഈ ഉപകരണത്തിൽ നിന്ന് പോകും, പക്ഷേ ആ അക്കൗണ്ടിൽ തുടരും.";
+"Keep on This Device" = "ഈ ഉപകരണത്തിൽ സൂക്ഷിക്കുക";
+"Delete from This Device" = "ഈ ഉപകരണത്തിൽ നിന്ന് നീക്കം ചെയ്യുക";

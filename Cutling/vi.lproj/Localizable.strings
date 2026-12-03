@@ -1002,3 +1002,8 @@
 /* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
 "Ready to Save" = "Sẵn sàng lưu";
 "Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Lưu ngay những gì bạn gõ đi gõ lại. Để gõ chúng trong mọi ứng dụng, chạm vào %@ trong Cutling, rồi chạm “Hướng dẫn cài đặt bàn phím”.";
+/* MARK: - Question after the iCloud account signs out or changes */
+"Keep Cutlings from Your Previous iCloud Account?" = "Giữ các cutling từ tài khoản iCloud trước của bạn?";
+"Some cutlings on this device came from an iCloud account that is no longer signed in. Kept, they are saved to the iCloud account you use now. Deleted, they leave this device but stay in that account." = "Một số cutling trên thiết bị này đến từ một tài khoản iCloud không còn đăng nhập. Nếu giữ, chúng sẽ được lưu vào tài khoản iCloud bạn đang dùng. Nếu xoá, chúng sẽ rời khỏi thiết bị này nhưng vẫn còn trong tài khoản kia.";
+"Keep on This Device" = "Giữ trên thiết bị này";
+"Delete from This Device" = "Xoá khỏi thiết bị này";

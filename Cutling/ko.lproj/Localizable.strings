@@ -992,3 +992,8 @@
 /* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
 "Ready to Save" = "저장할 준비 완료";
 "Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "반복해서 입력하는 내용을 지금 저장하세요. 모든 앱에서 입력하려면 컷링에서 %@을(를) 탭한 다음 '키보드 설정 가이드'를 탭하십시오.";
+/* MARK: - Question after the iCloud account signs out or changes */
+"Keep Cutlings from Your Previous iCloud Account?" = "이전 iCloud 계정의 컷링을 유지할까요?";
+"Some cutlings on this device came from an iCloud account that is no longer signed in. Kept, they are saved to the iCloud account you use now. Deleted, they leave this device but stay in that account." = "이 기기의 일부 컷링은 더 이상 로그인되어 있지 않은 iCloud 계정에서 왔습니다. 유지하면 지금 사용하는 iCloud 계정에 저장됩니다. 삭제하면 이 기기에서는 사라지지만 해당 계정에는 남아 있습니다.";
+"Keep on This Device" = "이 기기에 유지";
+"Delete from This Device" = "이 기기에서 삭제";

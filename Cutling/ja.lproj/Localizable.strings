@@ -993,3 +993,8 @@
 /* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
 "Ready to Save" = "保存の準備ができました";
 "Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "何度も入力する言葉を今すぐ保存できます。どのアプリでも入力するには、カットリングで %@ をタップし、「キーボード設定ガイド」をタップしてください。";
+/* MARK: - Question after the iCloud account signs out or changes */
+"Keep Cutlings from Your Previous iCloud Account?" = "以前の iCloud アカウントのカットリングを残しますか？";
+"Some cutlings on this device came from an iCloud account that is no longer signed in. Kept, they are saved to the iCloud account you use now. Deleted, they leave this device but stay in that account." = "このデバイスの一部のカットリングは、サインインしていない iCloud アカウントから来たものです。残すと、現在使用している iCloud アカウントに保存されます。削除すると、このデバイスからは消えますが、そのアカウントには残ります。";
+"Keep on This Device" = "このデバイスに残す";
+"Delete from This Device" = "このデバイスから削除";

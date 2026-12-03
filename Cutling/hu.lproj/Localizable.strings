@@ -992,3 +992,8 @@
 /* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
 "Ready to Save" = "Mentésre kész";
 "Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Mentsd el most, amit újra és újra beírsz. Hogy bármelyik appban beírhasd, koppints a Cutlingban a %@ gombra, majd az „Útmutató a billentyűzet beállításához” sorra.";
+/* MARK: - Question after the iCloud account signs out or changes */
+"Keep Cutlings from Your Previous iCloud Account?" = "Megtartod az előző iCloud-fiókod cutlingjait?";
+"Some cutlings on this device came from an iCloud account that is no longer signed in. Kept, they are saved to the iCloud account you use now. Deleted, they leave this device but stay in that account." = "Az eszközön lévő cutlingok egy része olyan iCloud-fiókból származik, amely már nincs bejelentkezve. Ha megtartod őket, a most használt iCloud-fiókodba kerülnek. Ha törlöd őket, eltűnnek erről az eszközről, de abban a fiókban megmaradnak.";
+"Keep on This Device" = "Megtartás ezen az eszközön";
+"Delete from This Device" = "Törlés erről az eszközről";

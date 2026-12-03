@@ -992,3 +992,8 @@
 /* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
 "Ready to Save" = "Galite išsaugoti";
 "Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Jau dabar išsaugokite tai, ką rašote vis iš naujo. Kad galėtumėte tai rašyti bet kurioje programėlėje, „Cutling“ bakstelėkite %@, tada „Klaviatūros sąrankos vadovas“.";
+/* MARK: - Question after the iCloud account signs out or changes */
+"Keep Cutlings from Your Previous iCloud Account?" = "Pasilikti cutlingus iš ankstesnės iCloud paskyros?";
+"Some cutlings on this device came from an iCloud account that is no longer signed in. Kept, they are saved to the iCloud account you use now. Deleted, they leave this device but stay in that account." = "Kai kurie cutlingai šiame įrenginyje atkeliavo iš iCloud paskyros, kuri nebėra prijungta. Jei juos pasiliksi, jie bus išsaugoti iCloud paskyroje, kurią naudoji dabar. Jei juos ištrinsi, jie dings iš šio įrenginio, bet liks toje paskyroje.";
+"Keep on This Device" = "Pasilikti šiame įrenginyje";
+"Delete from This Device" = "Ištrinti iš šio įrenginio";

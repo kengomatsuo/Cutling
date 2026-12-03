@@ -992,3 +992,8 @@
 /* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
 "Ready to Save" = "సేవ్ చేయడానికి సిద్ధం";
 "Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "మీరు మళ్లీ మళ్లీ టైప్ చేసేదాన్ని ఇప్పుడే సేవ్ చేయండి. ఏ యాప్‌లోనైనా టైప్ చేయడానికి కట్లింగ్‌లో %@ నొక్కి, ఆపై \"కీబోర్డ్ సెటప్ గైడ్\" నొక్కండి.";
+/* MARK: - Question after the iCloud account signs out or changes */
+"Keep Cutlings from Your Previous iCloud Account?" = "మీ మునుపటి iCloud ఖాతాలోని కట్లింగ్‌లను ఉంచాలా?";
+"Some cutlings on this device came from an iCloud account that is no longer signed in. Kept, they are saved to the iCloud account you use now. Deleted, they leave this device but stay in that account." = "ఈ పరికరంలోని కొన్ని కట్లింగ్‌లు ఇప్పుడు సైన్ ఇన్ అయి లేని iCloud ఖాతా నుండి వచ్చాయి. ఉంచితే, అవి మీరు ఇప్పుడు వాడుతున్న iCloud ఖాతాలో సేవ్ అవుతాయి. తొలగిస్తే, అవి ఈ పరికరం నుండి వెళ్ళిపోతాయి, కానీ ఆ ఖాతాలో ఉంటాయి.";
+"Keep on This Device" = "ఈ పరికరంలో ఉంచండి";
+"Delete from This Device" = "ఈ పరికరం నుండి తొలగించండి";

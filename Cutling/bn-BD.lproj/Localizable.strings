@@ -991,3 +991,8 @@
 /* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
 "Ready to Save" = "সেভ করার জন্য প্রস্তুত";
 "Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "যা বারবার টাইপ করেন, এখনই সেভ করুন। যেকোনো অ্যাপে টাইপ করতে কাটলিংয়ে %@ ট্যাপ করুন, তারপর \"কীবোর্ড সেটআপ গাইড\"।";
+/* MARK: - Question after the iCloud account signs out or changes */
+"Keep Cutlings from Your Previous iCloud Account?" = "আগের iCloud অ্যাকাউন্টের কাটলিং রাখবেন?";
+"Some cutlings on this device came from an iCloud account that is no longer signed in. Kept, they are saved to the iCloud account you use now. Deleted, they leave this device but stay in that account." = "এই ডিভাইসের কিছু কাটলিং এমন একটি iCloud অ্যাকাউন্ট থেকে এসেছে যেটিতে এখন আর সাইন ইন করা নেই। রাখলে সেগুলি আপনার এখনকার iCloud অ্যাকাউন্টে সংরক্ষিত হবে। মুছলে সেগুলি এই ডিভাইস থেকে চলে যাবে, তবে সেই অ্যাকাউন্টে থেকে যাবে।";
+"Keep on This Device" = "এই ডিভাইসে রাখুন";
+"Delete from This Device" = "এই ডিভাইস থেকে মুছুন";

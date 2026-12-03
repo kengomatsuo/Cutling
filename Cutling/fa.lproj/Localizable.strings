@@ -992,3 +992,8 @@
 /* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
 "Ready to Save" = "آماده‌ی ذخیره";
 "Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "همین حالا چیزهایی را که بارها تایپ می‌کنید ذخیره کنید. برای تایپ آن‌ها در هر برنامه، در کاتلینگ روی %@ و سپس «راهنمای راه‌اندازی صفحه‌کلید» بزنید.";
+/* MARK: - Question after the iCloud account signs out or changes */
+"Keep Cutlings from Your Previous iCloud Account?" = "کاتلینگ‌های حساب iCloud قبلی‌تان نگه داشته شوند؟";
+"Some cutlings on this device came from an iCloud account that is no longer signed in. Kept, they are saved to the iCloud account you use now. Deleted, they leave this device but stay in that account." = "برخی از کاتلینگ‌های این دستگاه از حساب iCloud ای آمده‌اند که دیگر وارد آن نیستید. اگر نگهشان دارید، در حساب iCloud که اکنون استفاده می‌کنید ذخیره می‌شوند. اگر حذفشان کنید، از این دستگاه پاک می‌شوند اما در آن حساب می‌مانند.";
+"Keep on This Device" = "نگه داشتن در این دستگاه";
+"Delete from This Device" = "حذف از این دستگاه";

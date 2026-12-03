@@ -118,6 +118,8 @@ final actor CloudKitSyncManager {
         guard !sideStateLoaded else { return }
         sideStateLoaded = true
         heldByAccount = Self.read([String: HeldAccount].self, from: heldURL) ?? [:]
+        let heldCount = heldByAccount.values.reduce(into: Set<UUID>()) { $0.formUnion($1.ids) }.count
+        Task { @MainActor [store] in store.previousAccountCount = heldCount }
         uploadedImageDates = Self.read([String: Date].self, from: imageDatesURL) ?? [:]
         heldSaves = Self.read(Set<String>.self, from: heldSavesURL) ?? []
     }
@@ -753,7 +755,28 @@ extension CloudKitSyncManager: CKSyncEngineDelegate {
         return true
     }
 
-    private func saveHeld() { Self.write(heldByAccount, to: heldURL) }
+    private func saveHeld() {
+        Self.write(heldByAccount, to: heldURL)
+        let count = heldIDs.count
+        Task { @MainActor [store] in if store.previousAccountCount != count { store.previousAccountCount = count } }
+    }
+
+    /// The person's answer to "keep the previous account's cutlings?". Keep: they become this device's own and go up to the
+    /// account signed in now, or the next one (their old records are forgotten, so they are sent as new). Delete: they leave
+    /// this device only; the account they came from keeps them.
+    func resolvePreviousAccount(keep: Bool) async {
+        ensureMetadataLoaded()
+        let ids = heldIDs
+        heldByAccount.removeAll()
+        if keep {
+            forgetAccountRecords()
+            saveHeld()
+            await uploadUnsyncedCutlings()
+        } else {
+            saveHeld()
+            await MainActor.run { store.removeFromThisDevice(ids) }
+        }
+    }
 
     private func forgetAccountRecords() {
         lastKnownRecordMetadata.removeAll()

@@ -1315,6 +1315,22 @@ class CutlingStore: ObservableObject {
     /// a save succeeds again. The changes wait on this device meanwhile.
     @Published var syncProblem: SyncProblem?
 
+    /// How many cutlings on this device came from an iCloud account that signed out or was switched away from: the person is
+    /// asked once whether to keep them here or delete them, as iOS asks for Contacts and Calendars when an account leaves.
+    @Published var previousAccountCount = 0
+
+    /// Removes these cutlings from this device only: no Recently Deleted entry and no iCloud delete, since their records
+    /// belong to the account that left.
+    func removeFromThisDevice(_ ids: Set<UUID>) {
+        guard !ids.isEmpty else { return }
+        for cutling in cutlings where ids.contains(cutling.id) {
+            if let filename = cutling.imageFilename { deleteImageFile(named: filename) }
+        }
+        cutlings.removeAll { ids.contains($0.id) }
+        save()
+        SpotlightIndexer.shared.reindexAll(from: self)
+    }
+
     /// Enqueue all cutlings for sync (used after reorder).
     private func enqueueAllForSync() {
         if let sm = syncManager { Task { await sm.enqueueAllCutlings(cutlings) } }

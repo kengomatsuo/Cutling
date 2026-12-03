@@ -992,3 +992,8 @@
 /* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
 "Ready to Save" = "พร้อมบันทึก";
 "Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "บันทึกสิ่งที่คุณพิมพ์ซ้ำๆ ได้เลย หากต้องการพิมพ์ในทุกแอป ให้แตะ %@ ในคัตลิง แล้วแตะ “คู่มือการตั้งค่าคีย์บอร์ด”";
+/* MARK: - Question after the iCloud account signs out or changes */
+"Keep Cutlings from Your Previous iCloud Account?" = "เก็บคัตลิงจากบัญชี iCloud เดิมของคุณไว้ไหม";
+"Some cutlings on this device came from an iCloud account that is no longer signed in. Kept, they are saved to the iCloud account you use now. Deleted, they leave this device but stay in that account." = "คัตลิงบางรายการในอุปกรณ์นี้มาจากบัญชี iCloud ที่ไม่ได้ลงชื่อเข้าอยู่แล้ว ถ้าเก็บไว้ คัตลิงจะถูกบันทึกลงบัญชี iCloud ที่คุณใช้อยู่ตอนนี้ ถ้าลบ คัตลิงจะหายไปจากอุปกรณ์นี้ แต่ยังอยู่ในบัญชีนั้น";
+"Keep on This Device" = "เก็บไว้ในอุปกรณ์นี้";
+"Delete from This Device" = "ลบออกจากอุปกรณ์นี้";

@@ -993,3 +993,8 @@
 /* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
 "Ready to Save" = "Готово за запазване";
 "Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Запазете сега това, което пишете отново и отново. За да го пишете във всяко приложение, докоснете %@ в Кътлинг, после „Ръководство за настройка на клавиатурата“.";
+/* MARK: - Question after the iCloud account signs out or changes */
+"Keep Cutlings from Your Previous iCloud Account?" = "Да запазиш ли Кътлингите от предишния си акаунт в iCloud?";
+"Some cutlings on this device came from an iCloud account that is no longer signed in. Kept, they are saved to the iCloud account you use now. Deleted, they leave this device but stay in that account." = "Някои Кътлинги на това устройство идват от акаунт в iCloud, от който вече си излязъл. Ако ги запазиш, ще бъдат записани в акаунта в iCloud, който ползваш сега. Ако ги изтриеш, ще изчезнат от това устройство, но ще останат в онзи акаунт.";
+"Keep on This Device" = "Запази на това устройство";
+"Delete from This Device" = "Изтрий от това устройство";

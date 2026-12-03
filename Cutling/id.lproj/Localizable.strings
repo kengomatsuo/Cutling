@@ -999,3 +999,8 @@
 /* App sweep (release 2.0): the new cutling sheet, setup, purchases, a full iCloud. */
 "Ready to Save" = "Siap Menyimpan";
 "Save what you type over and over now. To type it in any app, tap %@ in Cutling, then Keyboard Setup Guide." = "Simpan sekarang apa yang Anda ketik berulang kali. Untuk mengetiknya di app mana pun, ketuk %@ di Cutling, lalu “Panduan penyiapan keyboard”.";
+/* MARK: - Question after the iCloud account signs out or changes */
+"Keep Cutlings from Your Previous iCloud Account?" = "Simpan cutling dari akun iCloud Anda sebelumnya?";
+"Some cutlings on this device came from an iCloud account that is no longer signed in. Kept, they are saved to the iCloud account you use now. Deleted, they leave this device but stay in that account." = "Beberapa cutling di perangkat ini berasal dari akun iCloud yang sudah tidak masuk lagi. Jika disimpan, cutling itu akan tersimpan ke akun iCloud yang Anda pakai sekarang. Jika dihapus, cutling itu hilang dari perangkat ini tetapi tetap ada di akun tersebut.";
+"Keep on This Device" = "Simpan di Perangkat Ini";
+"Delete from This Device" = "Hapus dari Perangkat Ini";
