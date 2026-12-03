@@ -69,3 +69,18 @@
 "No shortcut named %@ on this Mac" = "На този Mac няма бърза команда %@";
 "No shortcut named %@ on this iPhone" = "На този iPhone няма бърза команда %@";
 "No shortcut named %@ on this iPad" = "На този iPad няма бърза команда %@";
+/* MARK: - VoiceOver key labels: globe, delete and the return key as each field names it */
+"Next keyboard" = "Следваща клавиатура";
+"Delete" = "Изтрий";
+"return" = "Нов ред";
+"Search" = "Търсене";
+"Send" = "Изпрати";
+"Go" = "Отиди";
+"Done" = "Готово";
+"Join" = "Свържи";
+"Route" = "Маршрут";
+"Continue" = "Продължи";
+"Emergency Call" = "Спешно обаждане";
+/* MARK: - Adding from the clipboard at the text limit */
+"Text storage full" = "Мястото за текст е запълнено";
+"Added · shortened to fit" = "Добавено. Съкратено, за да се побере";

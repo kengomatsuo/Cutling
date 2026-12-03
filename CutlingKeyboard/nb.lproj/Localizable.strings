@@ -69,3 +69,18 @@
 "No shortcut named %@ on this Mac" = "Ingen snarvei med navnet %@ på denne Macen";
 "No shortcut named %@ on this iPhone" = "Ingen snarvei med navnet %@ på denne iPhonen";
 "No shortcut named %@ on this iPad" = "Ingen snarvei med navnet %@ på denne iPaden";
+/* MARK: - VoiceOver key labels: globe, delete and the return key as each field names it */
+"Next keyboard" = "Neste tastatur";
+"Delete" = "Slett";
+"return" = "retur";
+"Search" = "Søk";
+"Send" = "Send";
+"Go" = "Gå";
+"Done" = "Ferdig";
+"Join" = "Koble til";
+"Route" = "Rute";
+"Continue" = "Fortsett";
+"Emergency Call" = "Nødanrop";
+/* MARK: - Adding from the clipboard at the text limit */
+"Text storage full" = "Tekstplassen er full";
+"Added · shortened to fit" = "Lagt til. Forkortet så den får plass";

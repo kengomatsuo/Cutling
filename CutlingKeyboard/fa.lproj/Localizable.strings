@@ -68,3 +68,18 @@
 "No shortcut named %@ on this Mac" = "میان‌بری به نام %@ روی این Mac نیست";
 "No shortcut named %@ on this iPhone" = "میان‌بری به نام %@ روی این iPhone نیست";
 "No shortcut named %@ on this iPad" = "میان‌بری به نام %@ روی این iPad نیست";
+/* MARK: - VoiceOver key labels: globe, delete and the return key as each field names it */
+"Next keyboard" = "صفحه‌کلید بعدی";
+"Delete" = "حذف";
+"return" = "خط جدید";
+"Search" = "جستجو";
+"Send" = "ارسال";
+"Go" = "برو";
+"Done" = "تمام";
+"Join" = "پیوستن";
+"Route" = "مسیر";
+"Continue" = "ادامه";
+"Emergency Call" = "تماس اضطراری";
+/* MARK: - Adding from the clipboard at the text limit */
+"Text storage full" = "فضای متن پر است";
+"Added · shortened to fit" = "اضافه شد؛ برای جا شدن کوتاه شد";

@@ -69,3 +69,18 @@
 "No shortcut named %@ on this Mac" = "Ingen genvej med navnet %@ på denne Mac";
 "No shortcut named %@ on this iPhone" = "Ingen genvej med navnet %@ på denne iPhone";
 "No shortcut named %@ on this iPad" = "Ingen genvej med navnet %@ på denne iPad";
+/* MARK: - VoiceOver key labels: globe, delete and the return key as each field names it */
+"Next keyboard" = "Næste tastatur";
+"Delete" = "Slet";
+"return" = "retur";
+"Search" = "Søg";
+"Send" = "Send";
+"Go" = "Gå";
+"Done" = "OK";
+"Join" = "Tilslut";
+"Route" = "Rute";
+"Continue" = "Fortsæt";
+"Emergency Call" = "Nødopkald";
+/* MARK: - Adding from the clipboard at the text limit */
+"Text storage full" = "Tekstpladsen er fuld";
+"Added · shortened to fit" = "Tilføjet. Forkortet, så den passer";

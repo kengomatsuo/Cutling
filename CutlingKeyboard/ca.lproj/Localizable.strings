@@ -69,3 +69,18 @@
 "No shortcut named %@ on this Mac" = "Cap drecera anomenada %@ en aquest Mac";
 "No shortcut named %@ on this iPhone" = "Cap drecera anomenada %@ en aquest iPhone";
 "No shortcut named %@ on this iPad" = "Cap drecera anomenada %@ en aquest iPad";
+/* MARK: - VoiceOver key labels: globe, delete and the return key as each field names it */
+"Next keyboard" = "Teclat següent";
+"Delete" = "Esborrar";
+"return" = "retorn";
+"Search" = "Cercar";
+"Send" = "Enviar";
+"Go" = "Anar";
+"Done" = "Fet";
+"Join" = "Connectar";
+"Route" = "Ruta";
+"Continue" = "Continuar";
+"Emergency Call" = "Trucada d’emergència";
+/* MARK: - Adding from the clipboard at the text limit */
+"Text storage full" = "L’espai de text és ple";
+"Added · shortened to fit" = "Afegit. Escurçat perquè hi càpiga";

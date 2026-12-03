@@ -38,6 +38,17 @@ struct FillSession: Codable, Equatable {
     var clipboard: String? = nil
     /// Shortcut results filled from their fresh latest value: never asked for, never remembered.
     var auto: Set<String>? = nil
+    /// The field it was started in (`documentIdentifier`), so a keyboard hidden and shown again keeps the session only in
+    /// that field, or after leaving for the person's own keyboard; nil in a session saved by an earlier keyboard.
+    var document: UUID? = nil
+
+    /// Whether a keyboard shown again, in the field `document`, carries on with this session: it left for the person's
+    /// own keyboard or is back in the same field, and is under `lifetime` old. Any other field starts clean, since Return
+    /// there would type this cutling where the person never asked for it.
+    func survivesHide(into document: UUID?, now: Date = Date()) -> Bool {
+        guard now.timeIntervalSince(startedAt) < Self.lifetime else { return false }
+        return anchor != nil || (self.document != nil && self.document == document)
+    }
 
     var field: Placeholders.Field? { fields.indices.contains(index) ? fields[index] : nil }
     var isLast: Bool { index >= fields.count - 1 }

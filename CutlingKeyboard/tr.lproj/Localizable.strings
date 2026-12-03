@@ -69,3 +69,18 @@
 "No shortcut named %@ on this Mac" = "Bu Mac’te %@ adlı bir kestirme yok";
 "No shortcut named %@ on this iPhone" = "Bu iPhone’da %@ adlı bir kestirme yok";
 "No shortcut named %@ on this iPad" = "Bu iPad’de %@ adlı bir kestirme yok";
+/* MARK: - VoiceOver key labels: globe, delete and the return key as each field names it */
+"Next keyboard" = "Sonraki klavye";
+"Delete" = "Sil";
+"return" = "satır başı";
+"Search" = "Ara";
+"Send" = "Gönder";
+"Go" = "Git";
+"Done" = "Bitti";
+"Join" = "Katıl";
+"Route" = "Rota";
+"Continue" = "Devam";
+"Emergency Call" = "Acil durum araması";
+/* MARK: - Adding from the clipboard at the text limit */
+"Text storage full" = "Metin alanı dolu";
+"Added · shortened to fit" = "Eklendi, sığması için kısaltıldı";

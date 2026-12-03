@@ -69,3 +69,18 @@
 "No shortcut named %@ on this Mac" = "Šiame „Mac“ nėra sparčiosios komandos %@";
 "No shortcut named %@ on this iPhone" = "Šiame „iPhone“ nėra sparčiosios komandos %@";
 "No shortcut named %@ on this iPad" = "Šiame „iPad“ nėra sparčiosios komandos %@";
+/* MARK: - VoiceOver key labels: globe, delete and the return key as each field names it */
+"Next keyboard" = "Kita klaviatūra";
+"Delete" = "Ištrinti";
+"return" = "Nauja eilutė";
+"Search" = "Ieškoti";
+"Send" = "Siųsti";
+"Go" = "Eiti";
+"Done" = "Atlikta";
+"Join" = "Prisijungti";
+"Route" = "Maršrutas";
+"Continue" = "Tęsti";
+"Emergency Call" = "Pagalbos skambutis";
+/* MARK: - Adding from the clipboard at the text limit */
+"Text storage full" = "Vieta tekstui užpildyta";
+"Added · shortened to fit" = "Pridėta. Sutrumpinta, kad tilptų";

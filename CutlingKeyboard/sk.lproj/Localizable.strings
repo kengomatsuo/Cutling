@@ -69,3 +69,18 @@
 "No shortcut named %@ on this Mac" = "Na tomto Macu nie je skratka %@";
 "No shortcut named %@ on this iPhone" = "Na tomto iPhone nie je skratka %@";
 "No shortcut named %@ on this iPad" = "Na tomto iPade nie je skratka %@";
+/* MARK: - VoiceOver key labels: globe, delete and the return key as each field names it */
+"Next keyboard" = "Ďalšia klávesnica";
+"Delete" = "Vymazať";
+"return" = "Enter";
+"Search" = "Hľadať";
+"Send" = "Odoslať";
+"Go" = "Prejsť";
+"Done" = "Hotovo";
+"Join" = "Pripojiť";
+"Route" = "Trasa";
+"Continue" = "Pokračovať";
+"Emergency Call" = "Tiesňové volanie";
+/* MARK: - Adding from the clipboard at the text limit */
+"Text storage full" = "Úložisko textu je plné";
+"Added · shortened to fit" = "Pridané. Skrátené, aby sa zmestilo";

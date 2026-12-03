@@ -69,3 +69,18 @@
 "No shortcut named %@ on this Mac" = "V tem Macu ni bližnjice %@";
 "No shortcut named %@ on this iPhone" = "V tem iPhonu ni bližnjice %@";
 "No shortcut named %@ on this iPad" = "V tem iPadu ni bližnjice %@";
+/* MARK: - VoiceOver key labels: globe, delete and the return key as each field names it */
+"Next keyboard" = "Naslednja tipkovnica";
+"Delete" = "Izbriši";
+"return" = "Nova vrstica";
+"Search" = "Išči";
+"Send" = "Pošlji";
+"Go" = "Pojdi";
+"Done" = "Končano";
+"Join" = "Pridruži se";
+"Route" = "Pot";
+"Continue" = "Nadaljuj";
+"Emergency Call" = "Klic v sili";
+/* MARK: - Adding from the clipboard at the text limit */
+"Text storage full" = "Prostor za besedilo je poln";
+"Added · shortened to fit" = "Dodano. Skrajšano, da gre zraven.";

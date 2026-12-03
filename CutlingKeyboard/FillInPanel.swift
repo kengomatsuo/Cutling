@@ -51,15 +51,16 @@ struct FillInBar: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text(spokenSentence))
 
-            Button(action: onCancel) {
-                Image(systemName: "xmark")
-                    .font(.system(size: KeyStyle.buttonIconSize(for: horizontalSizeClass), weight: .medium))
-                    .foregroundStyle(.primary)
-                    .frame(width: keyHeight, height: keyHeight)
-                    .contentShape(Circle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(Text("Cancel", bundle: bundle))
+            // Lights, clicks and buzzes on touch-down like every other key, where a plain button gave nothing.
+            Image(systemName: "xmark")
+                .font(.system(size: KeyStyle.buttonIconSize(for: horizontalSizeClass), weight: .medium))
+                .foregroundStyle(.primary)
+                .frame(width: keyHeight, height: keyHeight)
+                .contentShape(Circle())
+                .instantPress(cornerRadius: keyHeight / 2, sound: .modifier, action: onCancel)
+                .accessibilityElement(children: .ignore)
+                .accessibilityAddTraits(.isButton)
+                .accessibilityLabel(Text("Cancel", bundle: bundle))
         }
     }
 

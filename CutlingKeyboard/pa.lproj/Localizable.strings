@@ -69,3 +69,18 @@
 "No shortcut named %@ on this Mac" = "ਇਸ Mac ਉੱਤੇ %@ ਨਾਮ ਦਾ ਸ਼ੌਰਟਕੱਟ ਨਹੀਂ";
 "No shortcut named %@ on this iPhone" = "ਇਸ iPhone ਉੱਤੇ %@ ਨਾਮ ਦਾ ਸ਼ੌਰਟਕੱਟ ਨਹੀਂ";
 "No shortcut named %@ on this iPad" = "ਇਸ iPad ਉੱਤੇ %@ ਨਾਮ ਦਾ ਸ਼ੌਰਟਕੱਟ ਨਹੀਂ";
+/* MARK: - VoiceOver key labels: globe, delete and the return key as each field names it */
+"Next keyboard" = "ਅਗਲਾ ਕੀਬੋਰਡ";
+"Delete" = "ਮਿਟਾਓ";
+"return" = "ਰਿਟਰਨ";
+"Search" = "ਖੋਜੋ";
+"Send" = "ਭੇਜੋ";
+"Go" = "ਜਾਓ";
+"Done" = "ਹੋ ਗਿਆ";
+"Join" = "ਸ਼ਾਮਲ ਹੋਵੋ";
+"Route" = "ਰੂਟ";
+"Continue" = "ਜਾਰੀ ਰੱਖੋ";
+"Emergency Call" = "ਐਮਰਜੈਂਸੀ ਕਾਲ";
+/* MARK: - Adding from the clipboard at the text limit */
+"Text storage full" = "ਟੈਕਸਟ ਦੀ ਥਾਂ ਭਰ ਗਈ";
+"Added · shortened to fit" = "ਜੋੜਿਆ ਗਿਆ, ਸਮਾਉਣ ਲਈ ਛੋਟਾ ਕੀਤਾ";

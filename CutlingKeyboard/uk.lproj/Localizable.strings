@@ -69,3 +69,18 @@
 "No shortcut named %@ on this Mac" = "На цьому Mac немає швидкої команди «%@»";
 "No shortcut named %@ on this iPhone" = "На цьому iPhone немає швидкої команди «%@»";
 "No shortcut named %@ on this iPad" = "На цьому iPad немає швидкої команди «%@»";
+/* MARK: - VoiceOver key labels: globe, delete and the return key as each field names it */
+"Next keyboard" = "Наступна клавіатура";
+"Delete" = "Видалити";
+"return" = "Ввід";
+"Search" = "Пошук";
+"Send" = "Надіслати";
+"Go" = "Перейти";
+"Done" = "Готово";
+"Join" = "Під’єднатися";
+"Route" = "Маршрут";
+"Continue" = "Продовжити";
+"Emergency Call" = "Екстрений виклик";
+/* MARK: - Adding from the clipboard at the text limit */
+"Text storage full" = "Місце для тексту вичерпано";
+"Added · shortened to fit" = "Додано. Кінець обрізано за лімітом";

@@ -69,3 +69,18 @@
 "No shortcut named %@ on this Mac" = "ഈ Mac-ൽ %@ എന്ന പേരിൽ ഷോർട്ട്കട്ടില്ല";
 "No shortcut named %@ on this iPhone" = "ഈ iPhone-ൽ %@ എന്ന പേരിൽ ഷോർട്ട്കട്ടില്ല";
 "No shortcut named %@ on this iPad" = "ഈ iPad-ൽ %@ എന്ന പേരിൽ ഷോർട്ട്കട്ടില്ല";
+/* MARK: - VoiceOver key labels: globe, delete and the return key as each field names it */
+"Next keyboard" = "അടുത്ത കീബോർഡ്";
+"Delete" = "ഇല്ലാതാക്കുക";
+"return" = "റിട്ടേൺ";
+"Search" = "തിരയുക";
+"Send" = "അയയ്ക്കുക";
+"Go" = "പോകുക";
+"Done" = "പൂർത്തിയായി";
+"Join" = "ചേരുക";
+"Route" = "റൂട്ട്";
+"Continue" = "തുടരുക";
+"Emergency Call" = "എമർജൻസി കോൾ";
+/* MARK: - Adding from the clipboard at the text limit */
+"Text storage full" = "ടെക്സ്റ്റിനുള്ള ഇടം നിറഞ്ഞു";
+"Added · shortened to fit" = "ചേർത്തു. ഒതുങ്ങാൻ ചുരുക്കി";

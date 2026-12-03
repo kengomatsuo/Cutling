@@ -69,3 +69,18 @@
 "No shortcut named %@ on this Mac" = "Ezen a Macen nincs %@ nevű parancs";
 "No shortcut named %@ on this iPhone" = "Ezen az iPhone-on nincs %@ nevű parancs";
 "No shortcut named %@ on this iPad" = "Ezen az iPaden nincs %@ nevű parancs";
+/* MARK: - VoiceOver key labels: globe, delete and the return key as each field names it */
+"Next keyboard" = "Következő billentyűzet";
+"Delete" = "Törlés";
+"return" = "Enter";
+"Search" = "Keresés";
+"Send" = "Küldés";
+"Go" = "Ugrás";
+"Done" = "Kész";
+"Join" = "Csatlakozás";
+"Route" = "Útvonal";
+"Continue" = "Folytatás";
+"Emergency Call" = "Segélyhívás";
+/* MARK: - Adding from the clipboard at the text limit */
+"Text storage full" = "Megtelt a szöveges tárhely";
+"Added · shortened to fit" = "Hozzáadva. Rövidítve, hogy elférjen.";

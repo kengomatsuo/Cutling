@@ -69,3 +69,18 @@
 "No shortcut named %@ on this Mac" = "Máy Mac này không có phím tắt %@";
 "No shortcut named %@ on this iPhone" = "iPhone này không có phím tắt %@";
 "No shortcut named %@ on this iPad" = "iPad này không có phím tắt %@";
+/* MARK: - VoiceOver key labels: globe, delete and the return key as each field names it */
+"Next keyboard" = "Bàn phím tiếp theo";
+"Delete" = "Xóa";
+"return" = "Xuống dòng";
+"Search" = "Tìm kiếm";
+"Send" = "Gửi";
+"Go" = "Đi";
+"Done" = "Xong";
+"Join" = "Kết nối";
+"Route" = "Lộ trình";
+"Continue" = "Tiếp tục";
+"Emergency Call" = "Cuộc gọi khẩn cấp";
+/* MARK: - Adding from the clipboard at the text limit */
+"Text storage full" = "Hết chỗ cho văn bản";
+"Added · shortened to fit" = "Đã thêm, cắt bớt cho vừa";

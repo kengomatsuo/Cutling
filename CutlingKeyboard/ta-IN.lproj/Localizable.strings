@@ -69,3 +69,18 @@
 "No shortcut named %@ on this Mac" = "இந்த Mac-இல் %@ என்ற பெயரில் சுருக்கவழி இல்லை";
 "No shortcut named %@ on this iPhone" = "இந்த iPhone-இல் %@ என்ற பெயரில் சுருக்கவழி இல்லை";
 "No shortcut named %@ on this iPad" = "இந்த iPad-இல் %@ என்ற பெயரில் சுருக்கவழி இல்லை";
+/* MARK: - VoiceOver key labels: globe, delete and the return key as each field names it */
+"Next keyboard" = "அடுத்த விசைப்பலகை";
+"Delete" = "நீக்கு";
+"return" = "ரிட்டர்ன்";
+"Search" = "தேடு";
+"Send" = "அனுப்பு";
+"Go" = "செல்";
+"Done" = "முடிந்தது";
+"Join" = "இணை";
+"Route" = "வழி";
+"Continue" = "தொடர்";
+"Emergency Call" = "அவசர அழைப்பு";
+/* MARK: - Adding from the clipboard at the text limit */
+"Text storage full" = "உரைக்கான இடம் நிரம்பியது";
+"Added · shortened to fit" = "சேர்க்கப்பட்டது. பொருந்தச் சுருக்கப்பட்டது";
