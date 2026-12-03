@@ -1426,7 +1426,9 @@ enum KeyStyle {
             // space bar at 325.33 on the 440 pt and 287.67 on the 390 pt); return takes the rest. Widths rounded on their
             // own left the row 0.33 pt narrow, shifted left.
             let margin = px(6.5)
-            func edge(_ share: CGFloat) -> CGFloat { ((margin + share * p - gap) * scale).rounded(.down) / scale }
+            // Down on 3x screens, to the nearest pixel on the 2x iPhone SE (its third small key ends at 129.5 where the
+            // edge falls at 129.3).
+            func edge(_ share: CGFloat) -> CGFloat { ((margin + share * p - gap) * scale).rounded(scale >= 3 ? .down : .toNearestOrAwayFromZero) / scale }
             var small: [CGFloat] = [], start = margin, share: CGFloat = 0
             for s in shares {
                 share += s
@@ -1481,7 +1483,9 @@ enum KeyStyle {
         // Apple's keyboard stands 308.67 pt on the 844 and 874 pt phones (top edge 535.33 and 565.33, iOS 27.2); iOS's row
         // under a custom keyboard is 0.67 pt taller on the 844 pt one (the iPhone 16e's Cutling stood 1 pt high at 309).
         if height >= 800 { return height < 850 ? 308 : 308.67 }
-        return 241.5
+        // The iPhone SE: Apple's keyboard's top edge stands at 422 pt on its 667 pt screen; Cutling asking for 241.5 stood at
+        // 440.5, 18.5 pt lower, with its bottom row where Apple's is (trackpad film, iOS 27.2): the 18.5 is asked for too.
+        return 260
     }
 
     /// The globe and dictation row iOS draws under a custom keyboard on a phone without a home button, outside it (none on
