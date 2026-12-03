@@ -30,6 +30,9 @@ final class UnlockUITests: XCTestCase {
     private func openNewTextCutling(_ app: XCUIApplication) {
         let add = app.buttons["Add cutling"].firstMatch
         XCTAssertTrue(add.waitForExistence(timeout: 30), "No + button")
+        // The More options tip can sit over the toolbar a moment after launch, and a tap on + then only closes it.
+        let tipClose = app.buttons.matching(NSPredicate(format: "label IN {'Close', 'Dismiss'} OR identifier == 'xmark'")).firstMatch
+        if tipClose.waitForExistence(timeout: 3) { tipClose.tap(); sleep(1) }
         add.tap()
         let text = app.descendants(matching: .any)["Text Cutling"].firstMatch
         if text.waitForExistence(timeout: 5) { text.tap() }
