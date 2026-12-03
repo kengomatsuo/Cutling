@@ -67,6 +67,9 @@ final actor CloudKitSyncManager {
         var metadata: [String: Data] = [:]
         var imageDates: [String: Date] = [:]
         var leftAt = Date()
+        /// Cards held for this account that were saved while it was away, whatever their content date says: a pin or a
+        /// drag keeps the content's date, so `leftAt` alone missed them. Optional so a file written before it still reads.
+        var touched: Set<UUID>?
     }
 
     /// Each picture's file date when it last reached iCloud, so a save that changes only a name, a pin or the order sends the
@@ -360,6 +363,15 @@ final actor CloudKitSyncManager {
         // The latest intent wins: a recovered card's waiting delete goes, and the other way round below.
         syncEngine.state.remove(pendingRecordZoneChanges: [.deleteRecord(recordID)])
         syncEngine.state.add(pendingRecordZoneChanges: [.saveRecord(recordID)])
+        // A card held for an account that is away: the engine drops this waiting change on an account change, so the card is
+        // also noted for that account and sent when it signs back in (`resume`).
+        ensureMetadataLoaded()
+        var noted = false
+        for (account, entry) in heldByAccount where entry.ids.contains(cutling.id) && entry.touched?.contains(cutling.id) != true {
+            heldByAccount[account]?.touched = (entry.touched ?? []).union([cutling.id])
+            noted = true
+        }
+        if noted { saveHeld() }
     }
 
     func enqueueDelete(_ cutlingID: UUID) {
@@ -749,7 +761,8 @@ extension CloudKitSyncManager: CKSyncEngineDelegate {
         uploadedImageDates = entry.imageDates
         Self.write(uploadedImageDates, to: imageDatesURL)
         let editedSince = await MainActor.run {
-            store.cutlings.filter { entry.ids.contains($0.id) && Cutling.isNewer($0.lastModifiedDate, than: entry.leftAt) }
+            store.cutlings.filter { entry.ids.contains($0.id)
+                && (Cutling.isNewer($0.lastModifiedDate, than: entry.leftAt) || entry.touched?.contains($0.id) == true) }
         }
         for cutling in editedSince { enqueueSave(cutling) }
         return true
