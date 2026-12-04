@@ -631,6 +631,7 @@ class KeyboardViewController: UIInputViewController {
         launchLog.log("viewDidLoad at \(msSinceProcessStart()) ms")
         installKeyboardView()
         watchWords()
+        watchHeights()
         heightConstraint = view.heightAnchor.constraint(equalToConstant: currentHeight)
         // Below required, so the system's own height constraint wins for a moment when it must.
         heightConstraint?.priority = UILayoutPriority(999)
@@ -649,6 +650,8 @@ class KeyboardViewController: UIInputViewController {
 
     deinit {
         if let memoryWarningObserver { NotificationCenter.default.removeObserver(memoryWarningObserver) }
+        // The heights observer holds the controller unretained: removed before it goes.
+        CFNotificationCenterRemoveEveryObserver(CFNotificationCenterGetDarwinNotifyCenter(), Unmanaged.passUnretained(self).toOpaque())
     }
     private var framesInWindow = 0
     fileprivate func frameTick() {
@@ -771,9 +774,25 @@ class KeyboardViewController: UIInputViewController {
         let key = SystemKeyboardHeight.key(for: size)
         KeyStyle.appleKeyboardFrame = SystemKeyboardHeight.recorded(SystemKeyboardHeight.appleKey, for: size)
         KeyStyle.screenBottomInset = SystemKeyboardHeight.recorded(SystemKeyboardHeight.insetKey, for: size)
+        KeyStyle.frameAroundView = SystemKeyboardHeight.recorded(SystemKeyboardHeight.aroundKey, for: size)
         KeyStyle.systemDefaultHeight = UserDefaults.standard.object(forKey: "systemDefault-\(key)") as? CGFloat
         keyboardState.layoutTick &+= 1
         updateHeight()
+    }
+
+    /// The app posts when it records a new height (SystemKeyboardHeight.changedNotice): a keyboard on the screen stands at
+    /// it at once instead of on its next showing.
+    private func watchHeights() {
+        let observer = Unmanaged.passUnretained(self).toOpaque()
+        CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(), observer, { _, observer, _, _, _ in
+            guard let observer else { return }
+            let me = Unmanaged<KeyboardViewController>.fromOpaque(observer).takeUnretainedValue()
+            DispatchQueue.main.async {
+                guard let screen = me.view.window?.windowScene?.screen else { return }
+                me.loadMeasuredHeights(for: screen.bounds.size)
+                launchLog.log("heights changed: now \(KeyStyle.layoutHeight ?? -1)")
+            }
+        }, SystemKeyboardHeight.changedNotice as CFString, nil, .deliverImmediately)
     }
 
     /// Once the keyboard is on the screen: iOS's own height constraint the first time, before it takes Cutling's; and the
@@ -787,14 +806,10 @@ class KeyboardViewController: UIInputViewController {
             KeyStyle.systemDefaultHeight = system.constant
             UserDefaults.standard.set(system.constant, forKey: "systemDefault-\(key)")
         }
-        launchLog.log("measured: view \(self.view.bounds.height), Apple's frame \(KeyStyle.appleKeyboardFrame ?? -1), inset \(KeyStyle.screenBottomInset ?? -1), iOS default \(KeyStyle.systemDefaultHeight ?? -1)")
+        launchLog.log("measured: view \(self.view.bounds.height), Apple's frame \(KeyStyle.appleKeyboardFrame ?? -1), inset \(KeyStyle.screenBottomInset ?? -1), around \(KeyStyle.frameAroundView ?? -1), iOS default \(KeyStyle.systemDefaultHeight ?? -1)")
         let size = screen.bounds.size
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { [weak self] in
-            guard let self, let window = self.view.window else { return }
-            // Where iOS puts the keyboard's view on the screen: the space under it is the row iOS draws below a custom keyboard.
-            let inScreen = self.view.convert(self.view.bounds, to: screen.coordinateSpace)
-            let chain = sequence(first: self.view as UIView, next: { $0.superview }).map { "\(type(of: $0)) \($0.frame)" }.joined(separator: " < ")
-            launchLog.log("placement: screen \(String(describing: screen.bounds), privacy: .public) view-in-screen \(String(describing: inScreen), privacy: .public) window \(String(describing: window.frame), privacy: .public) window-safe \(String(describing: window.safeAreaInsets), privacy: .public) view-safe \(String(describing: self.view.safeAreaInsets), privacy: .public) chain \(chain, privacy: .public)")
+            guard let self, self.view.window != nil else { return }
             let before = KeyStyle.layoutHeight
             self.loadMeasuredHeights(for: size)
             if KeyStyle.layoutHeight != before { launchLog.log("height now \(KeyStyle.layoutHeight ?? -1)") }
@@ -1519,21 +1534,13 @@ enum KeyStyle {
     /// has not recorded Apple's keyboard on.
     @MainActor static var systemDefaultHeight: CGFloat?
 
-    /// What Apple's tallest keyboard frame holds besides the height Cutling's view should stand at, per kind of phone (iOS
-    /// 27.2 simulators, filmed against Apple's keyboard, docs/research/keyboard-height.md): with a home indicator, the globe
-    /// row iOS draws under a custom keyboard, the space above Apple's panel and its suggestions' extra (frame 347 for 255 on
-    /// a 440 pt Pro Max, 328 for 236 on a 402 pt iPhone 17); with a home button, the last two (260 for 243 on an SE).
-    /// Before iOS 26 Apple's frame is its panel alone, so it holds only the row under a custom keyboard: 75 with a home
-    /// indicator (frame 336 for 261 on a 393 pt iPhone 15, iOS 17.2); a home-button phone there draws no row (not filmed).
-    static func frameOverView(homeIndicator: Bool) -> CGFloat {
-        if #available(iOS 26, *) { return homeIndicator ? 92 : 17 }
-        return homeIndicator ? 75 : 0
-    }
+    /// What the app read iOS putting around Cutling's view on this screen (SystemKeyboardHeight.aroundKey); nil until it has.
+    @MainActor static var frameAroundView: CGFloat?
 
-    /// The height the keyboard's view lays out in: Apple's keyboard less what its frame holds besides, else iOS's default.
+    /// The height the keyboard's view lays out in: its whole frame as tall as Apple's keyboard frame, else iOS's default.
     @MainActor static var layoutHeight: CGFloat? {
         if let apple = appleKeyboardFrame, let inset = screenBottomInset {
-            return apple - frameOverView(homeIndicator: inset > 0)
+            return SystemKeyboardHeight.viewHeight(appleFrame: apple, inset: inset, around: frameAroundView)
         }
         return systemDefaultHeight
     }
