@@ -140,13 +140,36 @@ struct GlobeDemo: View {
         self.globeInRow = globeInRow
         self.heldAt = heldAt
         self.menu = menu ?? GlobeMenuContent.current()
-        cards = Array(CutlingStore.shared.cutlings.filter { $0.kind == .text }.prefix(4))
+        cards = Self.cards(from: CutlingStore.shared.cutlings)
         let reduced = unsafe UIAccessibility.isReduceMotionEnabled
         if let start = heldAt ?? (reduced ? GlobeDemoScript.stillAt : nil) {
             _state = State(initialValue: GlobeDemoScript.state(at: start))
         } else {
             _state = State(initialValue: GlobeDemoState())
         }
+    }
+
+    /// Cutling's keyboard as it looks once someone has saved a few: the person's own text cutlings first, then the app's
+    /// examples (the screenshots' words, translated), so the switch always lands on a full keyboard. Four cards fill
+    /// its two visible rows.
+    private static func cards(from library: [Cutling]) -> [Cutling] {
+        let own = library.filter { $0.kind == .text && !$0.value.isEmpty }
+        let examples = [
+            Cutling(name: String(localized: "Home Address", comment: "Snapshot seed data"),
+                    value: String(localized: "123 Main Street, Apt 4B\nNew York, NY 10001", comment: "Snapshot seed data"),
+                    icon: "house.fill", color: "blue"),
+            Cutling(name: String(localized: "Email Signature", comment: "Snapshot seed data"),
+                    value: String(localized: "Best regards,\nAlex Chen\nalex@example.com", comment: "Snapshot seed data"),
+                    icon: "envelope.fill", color: "purple"),
+            Cutling(name: String(localized: "Bank Account", comment: "Snapshot seed data"),
+                    value: String(localized: "IBAN: DE89 3704 0044 0532 0130 00", comment: "Snapshot seed data"),
+                    icon: "banknote.fill", color: "green"),
+            Cutling(name: String(localized: "Phone Number", comment: "Snapshot seed data"), value: "+1 (555) 234-5678",
+                    icon: "phone.fill", color: "teal"),
+        ]
+        // Each card reads its one line as the keyboard does, from the preview the store makes on a save.
+        let shown = examples.map { example -> Cutling in var card = example; card.refreshPreview(); return card }
+        return Array((own + shown.filter { example in !own.contains { $0.name == example.name } }).prefix(4))
     }
 
     private var menuHeight: CGFloat { 2 * Self.menuPadding + CGFloat(menu.rows.count + 1) * Self.menuRow }
@@ -273,16 +296,18 @@ struct GlobeDemo: View {
         }
     }
 
+    /// A card at the keyboard's own phone measures (KeyStyle): a 13 pt icon and 14 pt semibold name 4 pt apart, the
+    /// value in 12 pt drawn as the keyboard draws it, inside 10 pt.
     private func card(_ cutling: Cutling) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            HStack(spacing: 5) {
-                Image(systemName: cutling.icon).font(.system(size: 15)).foregroundStyle(cutling.tintColor)
-                Text(cutling.shownName).font(.system(size: 16, weight: .semibold)).lineLimit(1)
+            HStack(spacing: 4) {
+                Image(systemName: cutling.icon).font(.system(size: 13)).foregroundStyle(cutling.tintColor)
+                Text(cutling.shownName).font(.system(size: 14, weight: .semibold)).lineLimit(1)
             }
-            Text(cutling.preview?.value ?? cutling.value).font(.system(size: 13)).foregroundStyle(.secondary).lineLimit(1)
+            cutling.displayText(pillSize: 12).font(.system(size: 12)).foregroundStyle(.secondary)
+                .lineLimit(2).multilineTextAlignment(.leading)
         }
-        .padding(.horizontal, 12)
-        .padding(.top, 10)
+        .padding(10)
     }
 
     // MARK: The list
