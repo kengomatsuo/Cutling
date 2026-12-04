@@ -1,0 +1,527 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Cutling walkthrough mocks</title>
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+</style>
+<body>
+<script type="module">
+// Every size, colour, time and word below is read from spec.json. check.mjs fails this file on any other number or sentence.
+//   mock.html?sheet=03&theme=dark       a comparison sheet (flow and motion are sheets too)
+//   mock.html?screen=F2&theme=light     one screen alone; U1 takes &play=1 to watch GlobeDemo, or &t=2.3 for one moment of it
+//   mock.html?motion=strip&play=1       one change of state playing (strip or tick)
+const S = await (await fetch('spec.json')).json();
+const q = new URLSearchParams(location.search);
+const THEME = q.get('theme') || 'light', SCREEN = q.get('screen'), MOTION = q.get('motion'), SHEET = SCREEN || MOTION ? null : (q.get('sheet') || 'flow');
+const PLAY = q.has('play'), AT = q.has('t') ? Number(q.get('t')) : null;
+const TY = S.type, K = S.component, CH = S.chrome, A = CH.artboard, M = S.motion, W = S.sample, KB = CH.keyboard, LIB = CH.library, L = S.lessons;
+const HALF = S.meta.allowed.half / S.meta.allowed.whole;
+const copy = k => { if (!(k in S.copy)) throw new Error(`copy key missing: ${k}`); return S.copy[k]; };
+const old = k => { if (!(k in S.existingCopy)) throw new Error(`existing key missing: ${k}`); return S.existingCopy[k]; };
+const col = t => ({ ...S.color[t], brand: S.color.brandGreen.srgb, white: S.color.white });
+const fill = (str, values) => Object.entries(values).reduce((s, [k, v]) => s.replace(`{${k}}`, () => v), str);
+// A sentence named in spec.json by where it lives: this design's copy, the app's strings today, another card's, or mock-only.
+const said = (r, values = {}) => fill(r.copy ? copy(r.copy) : r.existing ? old(r.existing) : r.other ? S.fromOtherCards[r.other] : W[r.sample], values);
+const WORDS = { app: W.appName };
+// The fill sample, read from the one string a translator writes: the words before the blank, its label, its answers, the words after.
+const FILL = (() => { const v = copy('sample.fill.value'), m = /\{([^:}]+):([^}]+)\}/.exec(v); return { before: v.slice(0, m.index), after: v.slice(m.index + m[0].length), label: m[1].trim(), options: m[2].split('|').map(s => s.trim()) }; })();
+const filledText = i => FILL.before + FILL.options[i] + FILL.after;
+function cut(id, changed) {
+  const s = S.samples[id];
+  const value = id === 'fill' ? FILL.before + FILL.label + FILL.after : id === 'starter' && changed ? W['starter.changed'] : said(s.value);
+  return { id, name: said(s.name), value, symbol: s.symbol, tint: s.tint };
+}
+
+const UNITLESS = new Set(['fontWeight', 'opacity', 'flex', 'zIndex', 'flexGrow', 'flexShrink']);
+function h(tag, style, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(style || {})) {
+    // A value spec.json lacks arrives here as undefined or NaN: stop the render and name the property.
+    if (v === undefined || Number.isNaN(v) || /undefined|NaN/.test(String(v))) throw new Error(`no value in spec.json for the ${k} of a <${tag}>`);
+    e.style[k] = typeof v === 'number' && !UNITLESS.has(k) ? v + 'px' : v;
+  }
+  for (const kid of kids.flat(Infinity)) if (kid != null && kid !== false) e.append(kid);
+  return e;
+}
+const col_ = (style, ...kids) => h('div', { display: 'flex', flexDirection: 'column', ...style }, ...kids);
+const row_ = (style, ...kids) => h('div', { display: 'flex', flexDirection: 'row', ...style }, ...kids);
+const center = (w, hh, ...kids) => h('div', { width: w, height: hh, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }, ...kids);
+const abs = (style, ...kids) => h('div', { position: 'absolute', ...style }, ...kids);
+
+// SF Symbols: each PNG in sym/ was drawn at symbols.pointSize, so its own size gives the glyph's true width and height.
+const pending = [], dims = {};
+const symSize = name => dims[name] ||= new Promise(done => { const i = new Image(); i.onload = () => done([i.naturalWidth, i.naturalHeight]); i.onerror = () => done(null); i.src = `sym/${name}.png`; });
+function sym(name, size, color, extra) {
+  const url = `url("sym/${name}.png")`;
+  const e = h('div', { flexShrink: 0, backgroundColor: color, webkitMaskImage: url, maskImage: url, webkitMaskSize: 'contain', maskSize: 'contain',
+    webkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', webkitMaskPosition: 'center', maskPosition: 'center', ...extra });
+  pending.push(symSize(name).then(d => {
+    if (!d) throw new Error(`no symbol file sym/${name}.png`);
+    e.style.width = d[0] / S.symbols.pointSize * size + 'px'; e.style.height = d[1] / S.symbols.pointSize * size + 'px';
+  }));
+  return e;
+}
+// **bold** marks a name iOS shows; {back}, {globe} and {keyboard} are symbols set inside the sentence.
+function rich(e, str, size, color) {
+  String(str).split('**').forEach((part, i) => {
+    const into = i % 2 ? h('span', { fontWeight: TY.weight.semibold }) : e;
+    part.split(/(\{[a-z]+\})/).forEach(tok => {
+      const m = /^\{([a-z]+)\}$/.exec(tok), g = m && S.inline[m[1]];
+      if (!g) { into.append(tok); return; }
+      into.append(sym(g.symbol, size * g.scale, color, { display: 'inline-block', verticalAlign: 'middle', margin: `0 ${S.inline.gap}px` }));
+    });
+    if (into !== e) e.append(into);
+  });
+  return e;
+}
+// A text block stands box + (n - 1) * line tall, as SwiftUI lays it out: the leading is trimmed by half the difference top and bottom.
+function text(str, type, color, extra) {
+  const t = TY[type], trim = (t.line - t.box) / 2;
+  const e = h('div', { fontSize: t.size, lineHeight: t.line + 'px', fontWeight: t.weight || TY.weight.regular, color, marginTop: -trim, marginBottom: -trim, ...extra });
+  return rich(e, str, t.size, color);
+}
+function tx(key, str, c, extra) {
+  const t = S.text[key];
+  if (!t) throw new Error(`no text entry in spec.json for ${key}`);
+  return text(str, t.style, c[t.color], { ...(t.weight ? { fontWeight: TY.weight[t.weight] } : {}), ...extra });
+}
+
+// ---- time ----
+const clamp = u => Math.max(0, Math.min(1, u));
+const lerp = (a, b, u) => a + (b - a) * u;
+const bez = (a, b, u) => lerp(lerp(lerp(0, a, u), lerp(a, b, u), u), lerp(lerp(a, b, u), lerp(b, 1, u), u), u);
+function ease(x) {
+  const [x1, y1, x2, y2] = M.ease.curve; let lo = 0, hi = 1;
+  while (hi - lo > M.plot.dt * M.plot.dt) { const mid = (lo + hi) / 2; if (bez(x1, x2, mid) < x) lo = mid; else hi = mid; }
+  return bez(y1, y2, lo);
+}
+const ramp = (t, start, length) => ease(clamp((t - start) / length));
+const slide = u => M.slide.poly.reduce((sum, k, i) => sum + k * Math.pow(u, M.slide.powers[i]), 0);
+// The touch mark: in before the tap, pressed at it, out after.
+function markAt(t, tin, tap, tout) {
+  const on = ramp(t, tin, M.markIn) * (1 - ramp(t, tout, M.markOut));
+  const press = ramp(t, tap - M.press, M.press) - ramp(t, tout, M.press);
+  const T = K.settingsDemo.touch;
+  return { opacity: on, scale: lerp(T.enterScale, T.restScale, ramp(t, tin, M.markIn)) * lerp(T.restScale, T.pressedScale, clamp(press)), press: clamp(press) };
+}
+function markDot(c, m, x, y) {
+  const T = K.settingsDemo.touch;
+  return abs({ left: x - T.size / 2, top: y - T.size / 2, width: T.size, height: T.size, borderRadius: T.size, background: c.touch, border: `${T.ring}px solid ${c.touchRing}`,
+    opacity: m.opacity, transform: `scale(${m.scale})` });
+}
+// A picture that can play: drawn once at its still, or at ?t=, or every frame with ?play=1.
+const live = [];
+let moment = null;
+function demo(draw, loop) {
+  const host = h('div', { flexShrink: 0 });
+  const at = t => { host.replaceChildren(draw(t)); };
+  at(AT ?? moment ?? loop.still);
+  live.push({ at, length: loop.length });
+  return host;
+}
+
+// Where the touch mark is on the globe picture, in the picture's own points.
+function globePath(layout) {
+  const G = K.globeDemo, inRow = layout === 'inRow';
+  const rowB = inRow ? G.height - G.key.h - G.key.rowA : G.key.rowB, rowA = inRow ? rowB - G.key.h - (G.key.rowB - G.key.rowA - G.key.h) : G.key.rowA;
+  const globe = inRow ? [G.inRowGlobeX, rowB + G.key.h / 2] : [G.globe.x + G.globe.glyph / 2, G.globe.y + G.globe.glyph / 2];
+  const menuBottom = inRow ? G.height - rowB + G.key.gap : G.menu.bottom;
+  const menuH = G.menu.pad * 2 + G.menu.skeletonWidths.length * G.menu.row + G.menu.pickRow;
+  const pick = [G.menu.x + G.menu.pickX, G.height - menuBottom - G.menu.pad - G.menu.pickRow / 2];
+  return { rowA, rowB, globe, pick, menuBottom, menuH, inRow };
+}
+function globeMark(t, P) {
+  const ev = M.globe.events, u = slide(clamp((t - ev.slide) / M.globe.slideLength)) - slide(clamp((t - ev.back) / M.globe.slideLength));
+  return [lerp(P.globe[0], P.pick[0], u), lerp(P.globe[1], P.pick[1], u)];
+}
+// The keyboard's corner, as the app draws it: hold the globe, the list opens, slide to Cutling.
+function globeDemo(c, t, width, height, layout = 'below') {
+  const G = K.globeDemo, ev = M.globe.events, P = globePath(layout), k = Math.min(width / G.designWidth, height / G.height, 1);
+  const frame = time => {
+    const menu = ramp(time, ev.menu, M.globe.menuLength) * (1 - ramp(time, ev.release, M.markOut)), swap = ramp(time, ev.release, M.globe.swapLength);
+    const picked = ramp(time, M.globe.pickAt, M.press), [mx, my] = globeMark(time, P);
+    const on = ramp(time, ev.markGlobe, M.markIn) * (1 - ramp(time, ev.release, M.markOut)), down = ramp(time, ev.press - M.press, M.press);
+    const T = K.settingsDemo.touch, caps = (y, first) => Array.from({ length: G.key.count }, (_, i) => {
+      const lead = P.inRow && first, isGlobe = lead && i === 1, wide = lead && i === 0;
+      return abs({ left: G.key.left + i * (G.key.w + G.key.gap) + (lead && i ? G.key.wide - G.key.w : 0), top: y, width: wide ? G.key.wide : G.key.w, height: G.key.h, borderRadius: G.key.radius, background: c.key,
+        display: 'flex', alignItems: 'center', justifyContent: 'center' }, isGlobe ? sym(S.symbols['globe.key'], G.globe.micGlyph, c.keyInk) : null);
+    });
+    const C = G.cutlingKey;
+    return [
+      abs({ inset: 0, opacity: 1 - swap }, caps(P.rowA, false), caps(P.rowB, true)),
+      abs({ left: C.x, top: C.y, width: C.w, height: C.h, borderRadius: C.radius, background: c.key, opacity: swap, padding: C.pad, display: 'flex', flexDirection: 'column', gap: C.barGap, justifyContent: 'center' },
+        row_({ gap: C.gap, alignItems: 'center' }, sym(S.symbols.starter, C.glyph, c.brand), h('div', { width: C.barWidths[0], height: C.bar, borderRadius: C.barRadius, background: c.keyInk, opacity: HALF })),
+        h('div', { width: C.barWidths[1], height: C.bar, borderRadius: C.barRadius, background: c.skeleton })),
+      P.inRow ? null : abs({ left: G.globe.x, top: G.globe.y }, sym(S.symbols['globe.key'], G.globe.glyph, c.keyInk)),
+      P.inRow ? null : abs({ right: G.globe.micRight, top: G.globe.y }, sym(S.symbols['globe.mic'], G.globe.micGlyph, c.keyInk)),
+      abs({ left: G.menu.x, bottom: P.menuBottom, width: G.menu.w, borderRadius: G.menu.radius, background: c.menu, padding: G.menu.pad, boxShadow: `0 ${T.ring}px ${G.menu.radius}px ${c.shadow}`,
+        opacity: menu, transform: `scale(${lerp(G.menu.enterScale, 1, menu)})`, transformOrigin: 'bottom left', display: 'flex', flexDirection: 'column' },
+        G.menu.skeletonWidths.map(w => row_({ height: G.menu.row, alignItems: 'center', paddingLeft: G.menu.labelInset }, h('div', { width: w, height: K.settingsDemo.skeleton.h, borderRadius: K.settingsDemo.skeleton.radius, background: c.skeleton }))),
+        row_({ height: G.menu.pickRow, alignItems: 'center', paddingLeft: G.menu.labelInset, borderRadius: G.menu.pickRadius, position: 'relative' },
+          abs({ inset: 0, borderRadius: G.menu.pickRadius, background: c.menuPick, opacity: picked }), tx('demo.row', WORDS.app, c, { position: 'relative' }))),
+      abs({ left: mx - T.size / 2, top: my - T.size / 2, width: T.size, height: T.size, borderRadius: T.size, background: c.touch, border: `${T.ring}px solid ${c.touchRing}`,
+        opacity: on, transform: `scale(${lerp(T.enterScale, T.restScale, ramp(time, ev.markGlobe, M.markIn)) * lerp(T.restScale, T.pressedScale, down)})` })];
+  };
+  const inner = h('div', { width: G.designWidth, height: G.height, position: 'relative', transform: `scale(${k})`, transformOrigin: 'top left' },
+    frame(t), abs({ inset: 0, background: c[G.surface], opacity: ramp(t, ev.dissolve, M.dissolve) }, frame(0)));
+  return h('div', { width: G.designWidth * k, height: G.height * k, borderRadius: G.radius * k, border: `${G.stroke}px solid ${c.separator}`, background: c[G.surface], position: 'relative', overflow: 'hidden', flexShrink: 0 }, inner);
+}
+
+// ---- AppleSheetPage and its parts ----
+const insetOf = kind => S.breakpoints[kind].sideInset, widthOf = kind => S.breakpoints[kind].contentWidth;
+function page(c, kind, { title, subtitle, content, button, kbUp }) {
+  const inset = insetOf(kind), B = K.page.button;
+  const body = col_({ padding: `${K.page.topPadding}px ${inset}px ${K.page.contentBottom}px`, flexShrink: 0 },
+    col_({ gap: K.page.headerGap, paddingBottom: K.page.headerBottom }, tx('page.title', title, c), subtitle ? tx('page.subtitle', subtitle, c) : null), content);
+  const bottom = button ? col_({ padding: `0 ${inset}px ${kbUp ? B.bottomKeyboardUp : B.bottom}px`, background: c.sheet, flexShrink: 0 },
+    h('div', { height: B.height, borderRadius: B.height, background: c.brand, display: 'flex', alignItems: 'center', justifyContent: 'center' }, tx('page.button', button, c))) : null;
+  return { body, bottom };
+}
+function sheetRow(c, symbol, title, detail, opts = {}) {
+  const inner = row_({ gap: K.rows.gap, alignItems: 'flex-start', flex: 1 },
+    h('div', { width: K.rows.symbolFrame, display: 'flex', justifyContent: 'center', flexShrink: 0 }, sym(symbol, K.rows.symbol, opts.tint || c.brand)),
+    col_({ gap: K.rows.titleDetailGap, flex: 1 }, tx('row.title', title, c), tx('row.detail', detail, c)));
+  return opts.mark ? row_({ gap: K.lessonRow.markGap, alignItems: 'center' }, inner, center(K.lessonRow.markFrame, K.lessonRow.markFrame, opts.mark)) : inner;
+}
+const rows = (c, ...list) => col_({ gap: K.rows.spacing }, list);
+function field(c, value) {
+  const F = K.field;
+  return row_({ minHeight: F.height, borderRadius: F.radius, background: c[F.surface], padding: `0 ${F.padH}px`, alignItems: 'center', flexShrink: 0 },
+    value ? [tx('field.text', value, c, { flex: 1, padding: `${F.padV}px ${F.clearGap}px ${F.padV}px 0` }), sym(S.symbols['field.clear'], F.clearGlyph, c.tertiary)]
+          : [h('div', { width: F.caret, height: TY.body.line, background: c.brand }), tx('field.placeholder', old('try.placeholder'), c)]);
+}
+const coachLine = (c, symbol, str) => row_({ gap: K.coach.gap, alignItems: 'flex-start', paddingTop: K.coach.top }, center(K.coach.frame, TY.body.box, sym(symbol, K.coach.glyph, c.brand)), tx('coach.line', str, c, { flex: 1 }));
+const successLine = (c, str) => row_({ gap: K.success.gap, alignItems: 'center' }, sym(S.symbols['status.done'], K.success.glyph, c.green), tx('success.label', str, c));
+const barStatus = (c, str) => row_({ gap: K.barStatus.gap, alignItems: 'center' }, sym(S.symbols['status.done'], K.barStatus.glyph, c.green), tx('bar.status', str, c));
+const roundButton = (c, size, glyph, symbol) => h('div', { width: size, height: size, borderRadius: size, background: c.fill, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }, sym(symbol, glyph, c.secondary));
+
+// ---- device furniture and stand-ins for screens that exist (chrome: drawn, never built) ----
+function statusBar(c, p) {
+  return row_({ height: p.statusBar, alignItems: 'center', justifyContent: 'space-between', padding: `${p.statusTop}px ${p.statusInset}px 0`, position: 'absolute', left: 0, right: 0, top: 0 },
+    text(W.time, 'subheadline', c.label, { fontWeight: TY.weight.semibold }),
+    row_({ gap: p.statusGap, alignItems: 'center' }, sym('cellularbars', p.statusGlyph, c.label), sym('wifi', p.statusGlyph, c.label), sym('battery.100percent', p.statusGlyph, c.label)));
+}
+const glassButton = (c, p, glyph, ink) => h('div', { width: p.navButton, height: p.navButton, borderRadius: p.navButton, background: ink ? c.brand : c.glass, border: `1px solid ${c.glassEdge}`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }, sym(glyph, p.navGlyph, ink || c.label));
+function navBar(c, p, { lead, mid, trail }) {
+  return row_({ height: p.navButton, margin: `${p.navTop}px 0 ${p.navBottom}px`, padding: `0 ${p.navInset}px`, alignItems: 'center', flexShrink: 0, position: 'relative' },
+    lead ? glassButton(c, p, S.symbols['nav.' + lead]) : center(p.navButton, p.navButton),
+    h('div', { flex: 1 }), mid ? abs({ left: 0, right: 0, top: 0, bottom: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }, mid) : null, trail);
+}
+function keyCap(c, kid, extra) { return h('div', { flex: 1, height: KB.key, borderRadius: KB.keyRadius, background: c.key, display: 'flex', alignItems: 'center', justifyContent: 'center', ...extra }, kid); }
+const keyGlyph = (c, name) => sym(S.symbols[name], KB.glyph, c.keyInk);
+const specialKey = (c, kid) => keyCap(c, kid, { flex: 'none', width: KB.special });
+const keyboardShell = (c, height, ...kids) => h('div', { height, background: c.keyboard, borderTopLeftRadius: KB.topRadius, borderTopRightRadius: KB.topRadius, flexShrink: 0, position: 'relative' }, kids);
+const bottomRow = (c, p, kids) => abs({ left: KB.side, right: KB.side, bottom: p.bottomInset ? KB.barRowBottom : KB.side, display: 'flex', gap: KB.keyGap }, p.bottomInset ? null : specialKey(c, keyGlyph(c, 'globe.key')), kids);
+const globeRow = (c, p) => p.bottomInset ? [abs({ left: KB.globeLeft, bottom: KB.globeBottom }, sym(S.symbols['globe.key'], KB.globe, c.keyInk)), abs({ right: KB.globeLeft, bottom: KB.globeBottom }, sym(S.symbols['globe.mic'], KB.globe, c.keyInk))] : null;
+function appleKeyboard(c, p, height) {
+  const ink = ch => text(ch, 'title2', c.keyInk, { fontSize: KB.letter });
+  const [top, mid, low] = W.keyRows;
+  return col_({ height, background: c.keyboard, borderTopLeftRadius: KB.topRadius, borderTopRightRadius: KB.topRadius, padding: `${p.bottomInset ? KB.top : KB.rowGap}px ${KB.side}px 0`, gap: KB.rowGap, flexShrink: 0, position: 'relative' },
+    row_({ gap: KB.keyGap }, top.map(ch => keyCap(c, ink(ch)))),
+    row_({ gap: KB.keyGap, padding: `0 ${KB.special * HALF}px` }, mid.map(ch => keyCap(c, ink(ch)))),
+    row_({ gap: KB.keyGap }, specialKey(c, keyGlyph(c, 'chrome.shift')), h('div', { width: KB.keyGap }), low.map(ch => keyCap(c, ink(ch))), h('div', { width: KB.keyGap }), specialKey(c, keyGlyph(c, 'chrome.delete'))),
+    row_({ gap: KB.keyGap }, specialKey(c, text(W.numbersKey, 'subheadline', c.keyInk)), p.bottomInset ? null : specialKey(c, keyGlyph(c, 'globe.key')), keyCap(c, null), specialKey(c, keyGlyph(c, 'chrome.return'))),
+    globeRow(c, p));
+}
+// Cutling's own keyboard with the cutlings a lesson needs on it.
+function cutlingKeyboard(c, p, keys) {
+  const key = k => col_({ height: KB.cutKeyH, borderRadius: KB.keyRadius, background: c.key, padding: `${KB.cutPadV}px ${KB.cutPadH}px`, justifyContent: 'center', gap: K.rows.titleDetailGap, minWidth: 0 },
+    row_({ gap: K.success.gap, alignItems: 'center' }, sym(k.symbol, KB.cutGlyph, c[k.tint]), tx('chrome.keyName', k.name, c, { whiteSpace: 'nowrap' })),
+    tx('chrome.keyValue', k.value, c, { whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }));
+  return keyboardShell(c, p.bottomInset ? KB.cutling : KB.small,
+    abs({ left: KB.side, right: KB.side, top: p.bottomInset ? KB.cutKeyTop : KB.side, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: KB.keyGap }, keys.map(key)),
+    bottomRow(c, p, [specialKey(c, keyGlyph(c, 'chrome.delete')), specialKey(c, keyGlyph(c, 'chrome.tag')), keyCap(c, null), specialKey(c, keyGlyph(c, 'chrome.return'))]),
+    globeRow(c, p));
+}
+// The keyboard's own fill-in screen (FillInPanel) asking for the sample's blank: the sentence, the answers with the first picked, Insert.
+function fillPanel(c, p) {
+  const P = CH.panel;
+  const pill = h('span', { background: c.brand, color: c.white, borderRadius: P.pillRadius, padding: `${P.pillPadV}px ${P.pillPadH}px`, fontWeight: TY.weight.semibold }, FILL.label);
+  const sentence = tx('chrome.panelLine', '', c, { flex: 1, whiteSpace: 'nowrap', textAlign: 'center' });
+  sentence.append(FILL.before, pill, FILL.after);
+  const key = (kids, extra) => row_({ height: P.keyH, borderRadius: KB.keyRadius, background: c.key, alignItems: 'center', justifyContent: 'center', gap: P.gap, minWidth: 0, padding: `0 ${P.gap}px`, overflow: 'hidden', ...extra }, kids);
+  const label = (str, ink) => tx('chrome.panelKey', str, c, { whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0, ...(ink ? { color: ink } : {}) });
+  return keyboardShell(c, p.bottomInset ? P.height : P.heightSmall,
+    abs({ left: P.barSide, right: KB.side, top: P.barTop, height: P.barH, display: 'flex', alignItems: 'center', gap: P.gap }, sentence, center(P.close, P.close, sym(S.symbols['nav.close'], P.closeGlyph, c.keyInk))),
+    abs({ left: KB.side, right: KB.side, top: P.keysTop, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: KB.keyGap },
+      key([sym(S.symbols['chrome.type'], P.glyph, c.brand), label(S.keyboardCopy.type)]),
+      FILL.options.map((o, i) => key([label(o), i ? null : sym(S.symbols['chrome.ok'], P.tick, c.brand)])),
+      key([sym(S.symbols['chrome.paste'], P.glyph, c.keyInk), label(S.keyboardCopy.paste)], { height: P.pasteH })),
+    bottomRow(c, p, [specialKey(c, keyGlyph(c, 'chrome.delete')), keyCap(c, null),
+      row_({ height: KB.key, borderRadius: KB.keyRadius, background: c.brand, padding: `0 ${P.barSide}px`, alignItems: 'center', gap: P.gap, flexShrink: 0 }, label(S.keyboardCopy.insert, c.white), sym(S.symbols['chrome.ok'], P.tick, c.white))]),
+    globeRow(c, p));
+}
+const homeBar = (c, p) => p.homeW ? abs({ left: `calc(50% - ${p.homeW / 2}px)`, bottom: p.homeBottom, width: p.homeW, height: p.homeH, borderRadius: p.homeH, background: c.label }) : null;
+function phone(theme, kind, { nav = {}, body, bottom, keyboard, surface }) {
+  const c = col(theme), p = CH[kind];
+  const sheet = col_({ position: 'absolute', left: 0, right: 0, top: p.sheetTop, bottom: 0, background: surface || c.sheet, borderTopLeftRadius: p.sheetRadius, borderTopRightRadius: p.sheetRadius, overflow: 'hidden' },
+    navBar(c, p, nav), col_({ flex: 1, overflow: 'hidden', minHeight: 0 }, body), bottom, keyboard, homeBar(c, p));
+  return h('div', { width: p.w, height: p.h, borderRadius: p.radius, overflow: 'hidden', position: 'relative', background: c.backdrop, flexShrink: 0 }, statusBar(c, p), sheet);
+}
+function tablet(theme, { nav = {}, body, bottom }) {
+  const c = col(theme), d = CH.pad, p = CH.phone;
+  const sheet = col_({ position: 'absolute', left: (d.w - d.sheetW) / 2, top: (d.h - d.sheetH) / 2, width: d.sheetW, height: d.sheetH, borderRadius: d.sheetRadius, background: c.sheet, overflow: 'hidden' },
+    navBar(c, p, nav), col_({ flex: 1, overflow: 'hidden', minHeight: 0 }, body), bottom);
+  return h('div', { width: d.w, height: d.h, borderRadius: d.radius, background: c.backdrop, position: 'relative', overflow: 'hidden', flexShrink: 0 }, sheet);
+}
+const device = (theme, kind, parts) => kind === 'pad' ? tablet(theme, parts) : phone(theme, kind, parts);
+const kbHeight = kind => kind === 'small' ? KB.small : KB.apple;
+// A whole screen that is not a sheet: the library and what it pushes.
+function screen(theme, kind, ...kids) {
+  const c = col(theme), p = CH[kind];
+  return h('div', { width: p.w, height: p.h, borderRadius: p.radius, overflow: 'hidden', position: 'relative', background: c.grouped, flexShrink: 0 }, statusBar(c, p), kids, homeBar(c, p));
+}
+
+// ---- new parts ----
+// LessonStrip: the one line that names the task in hand.
+function stripShell(c, style, ...kids) {
+  const T = K.strip;
+  return row_({ minHeight: T.minHeight, borderRadius: T.radius, background: c.stripGlass, border: `${T.stroke}px solid ${c.stripEdge}`, boxShadow: `0 ${T.shadowY}px ${T.shadowBlur}px ${c.stripShadow}`,
+    padding: `${T.padV}px ${T.padH}px`, gap: T.gap, alignItems: 'center', ...style }, kids);
+}
+const stripLine = key => { const l = S.strip.lines[key]; return { ...l, line: said(l, { name: cut('starter').name }) }; };
+function strip(c, key) {
+  const T = K.strip, l = stripLine(key);
+  return stripShell(c, {}, center(T.symbolFrame, T.symbolFrame, sym(S.symbols[l.symbol], T.symbol, l.done ? c.green : c.brand)), tx('strip.line', l.line, c, { flex: 1 }),
+    roundButton(c, T.close, T.closeGlyph, S.symbols['strip.close']));
+}
+// The strip at one moment: arriving, its task done, the next line taking its place while the strip grows.
+function stripAt(c, t, width) {
+  const T = K.strip, E = M.strip, ev = E.events, a = stripLine(E.from), b = stripLine(E.to);
+  const enter = ramp(t, ev.enter, E.enter), done = ramp(t, ev.done, E.check), out = ramp(t, ev.swap, E.swapOut), into = ramp(t, ev.swap + E.swapOut, E.swapIn), swap = ramp(t, ev.swap, E.swapOut + E.swapIn);
+  const layer = (opacity, kid) => abs({ inset: 0, display: 'flex', alignItems: 'center', opacity }, kid);
+  const glyph = (name, tint, opacity, scale) => abs({ inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity, transform: `scale(${scale})` }, sym(S.symbols[name], T.symbol, tint));
+  return h('div', { width, height: T.heightTwoLines + E.enterOffset, flexShrink: 0 },
+    stripShell(c, { height: lerp(T.minHeight, T.heightTwoLines, into), opacity: enter, transform: `translateY(${-(1 - enter) * E.enterOffset}px)` },
+      h('div', { width: T.symbolFrame, height: T.symbolFrame, position: 'relative', flexShrink: 0 },
+        glyph(a.symbol, c.brand, 1 - done, lerp(1, M.tick.fromScale, done)), glyph('status.done', c.green, done * (1 - swap), lerp(M.tick.fromScale, 1, done)), glyph(b.symbol, c.brand, swap, lerp(M.tick.fromScale, 1, swap))),
+      h('div', { flex: 1, alignSelf: 'stretch', position: 'relative' }, layer(1 - out, tx('strip.line', a.line, c)), layer(into, tx('strip.line', b.line, c))),
+      roundButton(c, T.close, T.closeGlyph, S.symbols['strip.close'])));
+}
+// LessonsCard: the library grid's first item.
+function ring(c, n, total) {
+  const R = K.lessonCard, ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), r = (R.ring - R.ringStroke) * HALF, mid = R.ring * HALF;
+  const rad = d => d * Math.PI / R.halfTurnDegrees, step = R.fullDegrees / total;
+  svg.setAttribute('width', R.ring); svg.setAttribute('height', R.ring); svg.style.flexShrink = 0;
+  for (let i = 0; i < total; i++) {
+    const a = rad(R.startDegrees + i * step + R.ringGapDegrees * HALF), b = rad(R.startDegrees + (i + 1) * step - R.ringGapDegrees * HALF), e = document.createElementNS(ns, 'path');
+    e.setAttribute('d', `M${mid + r * Math.cos(a)} ${mid + r * Math.sin(a)} A${r} ${r} 0 0 1 ${mid + r * Math.cos(b)} ${mid + r * Math.sin(b)}`);
+    e.setAttribute('fill', 'none'); e.setAttribute('stroke', i < n ? c.brand : c.skeleton); e.setAttribute('stroke-width', R.ringStroke); e.setAttribute('stroke-linecap', 'round');
+    svg.append(e);
+  }
+  return svg;
+}
+function lessonCard(c, state) {
+  const R = K.lessonCard, next = L.find(l => l.id === state.next);
+  return row_({ height: R.height, borderRadius: R.radius, background: c[R.surface], padding: `0 ${R.pad}px`, gap: R.gap, alignItems: 'center' },
+    ring(c, state.done.length, L.length),
+    col_({ flex: 1, gap: R.textGap }, tx('card.title', old('title'), c), tx('card.next', fill(copy('card.next'), { lesson: copy(next.title) }), c)),
+    roundButton(c, R.close, R.closeGlyph, S.symbols['card.close']));
+}
+const lessonMark = (c, done) => done ? sym(S.symbols['row.done'], K.lessonRow.mark, c.green) : sym(S.symbols['row.open'], K.lessonRow.chevron, c.tertiary);
+// A lesson row's mark at one moment of its change.
+function tickAt(c, t, width) {
+  const T = M.tick, l = L[1], F = K.lessonRow.markFrame, out = ramp(t, T.wait, T.out), into = ramp(t, T.wait + T.out, T.in), n = into > HALF ? S.meta.allowed.two : 1;
+  const layer = (opacity, scale, kid) => abs({ inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity, transform: `scale(${scale})` }, kid);
+  const mark = h('div', { width: F, height: F, position: 'relative' }, layer(1 - out, lerp(1, T.fromScale, out), lessonMark(c, false)), layer(into, lerp(T.fromScale, 1, into), lessonMark(c, true)));
+  return col_({ width, background: c.sheet, borderRadius: K.lessonCard.radius, padding: K.lessonCard.pad, gap: K.rows.spacing, flexShrink: 0 },
+    tx('page.subtitle', fill(copy('lessons.count'), { n, total: L.length }), c), sheetRow(c, S.symbols['lesson.' + l.id], copy(l.title), said(l.detail), { mark }));
+}
+
+// ---- the lessons sheet ----
+function lessons(theme, kind, state) {
+  const c = col(theme), all = state.done.length === L.length;
+  return { nav: { lead: 'close' }, ...page(c, kind, { title: old('title'), subtitle: fill(copy('lessons.count'), { n: state.done.length, total: L.length }), button: all ? old('done') : old('continue'),
+    content: rows(c, L.map(l => sheetRow(c, S.symbols['lesson.' + l.id], copy(l.title), said(l.detail), { mark: lessonMark(c, state.done.includes(l.id)) }))) }) };
+}
+function practice(theme, kind, { lesson, state }) {
+  const c = col(theme), p = CH[kind] || CH.phone, Q = K.coach, P = S.practice[lesson], room = S.breakpoints[kind].globeDemo, off = state === 'needsKeyboard';
+  const typed = P.typed === 'fill' ? filledText(W['fill.pick']) : cut(P.typed).value;
+  const nameOf = r => r.name ? { name: cut(r.name).name } : {};
+  const content = [off ? h('div', { marginTop: -Q.top }, coachLine(c, S.symbols['coach.needsKeyboard'], copy('practice.needsKeyboard'))) : field(c, state === 'worked' ? typed : null),
+    state === 'hold' ? [coachLine(c, S.symbols['coach.hold'], old('try.hold')), room ? h('div', { paddingTop: Q.pictureTop }, demo(t => globeDemo(c, t, room[0], room[1], p.bottomInset ? 'below' : 'inRow'), M.globe)) : null] : null,
+    state === 'tap' ? coachLine(c, S.symbols['coach.tap'], said(P.tap, nameOf(P.tap))) : null,
+    state === 'ask' ? coachLine(c, S.symbols['coach.ask'], said(P.ask)) : null,
+    state === 'worked' ? [h('div', { paddingTop: Q.top }, successLine(c, said(P.worked))), tx('success.next', said(P.next), c, { paddingTop: K.success.nextTop })] : null];
+  const keyboard = off ? null : state === 'hold' ? appleKeyboard(c, p, kbHeight(kind)) : state === 'ask' ? fillPanel(c, p) : cutlingKeyboard(c, p, P.keys.map(id => cut(id)));
+  return { nav: { lead: 'back', mid: P.status && !off ? barStatus(c, said(P.status)) : null }, keyboard,
+    ...page(c, kind, { title: said(P.title), content, button: state === 'worked' ? old('continue') : off ? old('kbd.setup') : null, kbUp: !off }) };
+}
+function ideas(theme, kind) {
+  const c = col(theme), I = K.ideaRow;
+  const row = it => row_({ minHeight: I.row, alignItems: 'center', gap: K.rows.gap }, center(K.rows.symbolFrame, I.glyph, sym(S.symbols[it.symbol], I.glyph, c.brand)), tx('idea.label', said(it.label), c, { flex: 1 }), sym(S.symbols['idea.chevron'], I.chevron, c.tertiary));
+  return { nav: { lead: 'back' }, ...page(c, kind, { title: copy('lesson.make.title'), button: old('make.button'), content: [
+    tx('idea.lead', copy('make.lead'), c, { paddingBottom: I.leadBottom }),
+    S.ideas.map((it, i) => [i ? h('div', { height: I.separator, background: c.separator, marginLeft: K.rows.symbolFrame + K.rows.gap }) : null, row(it)])] }) };
+}
+function editPage(theme, kind, state) {
+  const c = col(theme);
+  const row = task => { const l = stripLine(task + '.grid'); return sheetRow(c, S.symbols[l.symbol], said(S.strip.rowTitles[task]), l.line, state.done.includes(task) ? { mark: lessonMark(c, true) } : {}); };
+  return { nav: { lead: 'back' }, ...page(c, kind, { title: copy('lesson.edit.title'), button: copy('edit.button'), content: rows(c, S.strip.tasks.map(row)) }) };
+}
+
+// ---- stand-ins: the editor, the library, Recently Deleted, a tip, today's overlay ----
+function editorBody(c, { name, value, caret, remove }) {
+  const E = CH.editor;
+  const label = str => tx('chrome.section', str, c, { padding: `${E.sectionTop}px ${E.labelInset}px ${E.sectionBottom}px` });
+  const stick = () => h('div', { width: E.caretW, height: TY.body.line, background: c.brand, flexShrink: 0 });
+  return col_({ padding: `0 ${E.side}px` },
+    label(old('chrome.name')), row_({ height: E.fieldH, borderRadius: E.fieldRadius, background: c.cell, padding: `0 ${E.fieldPad}px`, alignItems: 'center' }, tx('chrome.value', name, c)),
+    h('div', { height: E.sectionTop }),
+    row_({ height: E.iconRow, borderRadius: E.cardRadius, background: c.cell, padding: `0 ${E.fieldPad}px`, alignItems: 'center', gap: E.iconGap },
+      sym(S.symbols['chrome.doc'], E.iconGlyph, c.brand), h('div', { width: E.barWidths[0], height: K.settingsDemo.skeleton.h, borderRadius: K.settingsDemo.skeleton.radius, background: c.skeleton }), h('div', { flex: 1 }), sym(S.symbols['idea.chevron'], K.ideaRow.chevron, c.tertiary)),
+    label(old('chrome.text')), row_({ height: E.textH, borderRadius: E.cardRadius, background: c.cell, padding: E.textPad, alignItems: 'flex-start' }, value ? tx('chrome.value', value, c) : null, caret ? stick() : null),
+    remove ? row_({ height: E.iconRow, borderRadius: E.cardRadius, background: c.cell, marginTop: E.deleteTop, alignItems: 'center', justifyContent: 'center' }, tx('chrome.destructive', old('chrome.deleteCutling'), c)) : null);
+}
+function editorNew(theme, kind) {
+  const c = col(theme), p = CH[kind];
+  return { surface: c.grouped, keyboard: appleKeyboard(c, p, kbHeight(kind)), body: editorBody(c, { name: cut('own').name, caret: true }),
+    nav: { lead: 'close', mid: tx('nav.title', old('chrome.new'), c), trail: row_({ gap: CH.editor.navGap }, glassButton(c, p, S.symbols['chrome.undo']), glassButton(c, p, S.symbols['chrome.ok'], c.white)) } };
+}
+function cutCard(c, k, days) {
+  return col_({ height: LIB.cardH, borderRadius: LIB.cardRadius, background: c.cell, padding: LIB.cardPad, opacity: days ? CH.deleted.fade : 1, minWidth: 0 },
+    row_({ justifyContent: 'space-between', alignItems: 'center', height: LIB.more }, sym(k.symbol, LIB.cardGlyph, c[k.tint]),
+      days ? tx('chrome.note', days, c) : roundButton(c, LIB.more, LIB.moreGlyph, S.symbols['chrome.more'])),
+    tx('chrome.cutName', k.name, c, { paddingTop: LIB.nameTop, whiteSpace: 'nowrap' }),
+    tx('chrome.cutValue', k.value, c, { paddingTop: LIB.valueTop, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }));
+}
+const twoColumns = (...kids) => h('div', { display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: LIB.gap, rowGap: LIB.rowGap }, kids);
+function tip(c) {
+  const T = CH.tip;
+  return abs({ right: T.right, top: T.top, width: T.w },
+    abs({ right: T.arrowRight, top: -T.arrow * HALF, width: T.arrow, height: T.arrow, background: c.cell, transform: 'rotate(45deg)' }),
+    row_({ borderRadius: T.radius, background: c.cell, boxShadow: `0 ${K.strip.shadowY}px ${K.strip.shadowBlur}px ${c.stripShadow}`, padding: `${T.padV}px ${T.padH}px`, gap: T.gap, alignItems: 'flex-start', position: 'relative' },
+      tx('chrome.tip', copy('card.where'), c, { flex: 1 }), roundButton(c, T.close, T.closeGlyph, S.symbols['nav.close'])));
+}
+// Today's walkthrough over a screen: the dim with its cut-out, the caption card, the bar with its count.
+function oldOverlay(c, p, o) {
+  const O = CH.oldOverlay, pillW = LIB.pillPad * S.meta.allowed.two + LIB.pillGlyph * S.strip.tasks.length + LIB.pillGap * S.meta.allowed.two;
+  const cardW = (p.w - LIB.side * S.meta.allowed.two - LIB.gap) * HALF, top = o.cardTop ?? LIB.gridTop;
+  const hole = o.target === 'add' ? { left: p.w - LIB.pillRight - pillW + LIB.pillPad + LIB.pillGlyph * HALF - O.ring * HALF, top: LIB.pillTop + LIB.pillH * HALF - O.ring * HALF, width: O.ring, height: O.ring, borderRadius: O.ring }
+    : { left: LIB.side - O.cardRingInset, top: top - O.cardRingInset, width: cardW + O.cardRingInset * S.meta.allowed.two, height: LIB.cardH + O.cardRingInset * S.meta.allowed.two, borderRadius: LIB.cardRadius + O.cardRingInset };
+  return [abs({ ...hole, border: `${O.ringStroke}px solid ${c.brand}`, boxShadow: `0 0 0 ${O.spread}px ${c.dim}` }),
+    abs({ left: O.captionSide, right: O.captionSide, top: O.captionTop, borderRadius: O.captionRadius, background: c.stripGlass, padding: `${O.captionPadV}px ${O.captionPadH}px` }, tx('chrome.oldCaption', o.text, c)),
+    abs({ left: O.hudLeft, right: O.hudRight, bottom: O.hudBottom, borderRadius: O.hudRadius, background: c.stripGlass, padding: O.hudPad, display: 'flex', flexDirection: 'column', gap: O.rowGap },
+      row_({ alignItems: 'center', gap: O.rowGap }, h('div', { flex: 1, height: O.barH, borderRadius: O.barH, background: c.skeleton, position: 'relative', overflow: 'hidden' }, abs({ left: 0, top: 0, bottom: 0, width: `${o.n / O.total * S.meta.allowed.whole}%`, background: c.brand })),
+        tx('chrome.oldCount', fill(W['old.count'], { n: o.n }), c)),
+      tx('chrome.oldHud', old('skip.old'), c))];
+}
+function library(theme, kind, o) {
+  const c = col(theme), p = CH[kind], cards = (o.cards || []).map(id => cut(id, o.changed));
+  const title = abs({ left: LIB.titleLeft, top: LIB.titleTop }, col_({ gap: K.rows.titleDetailGap }, tx('chrome.libTitle', old('chrome.lib'), c), tx('chrome.libCount', W['lib.count'][cards.length], c)));
+  const pill = row_({ position: 'absolute', right: LIB.pillRight, top: LIB.pillTop, height: LIB.pillH, borderRadius: LIB.pillH, background: c.glass, border: `1px solid ${c.glassEdge}`, padding: `0 ${LIB.pillPad}px`, gap: LIB.pillGap, alignItems: 'center' },
+    ['chrome.add', 'chrome.keyboard', 'chrome.more'].map(k => sym(S.symbols[k], LIB.pillGlyph, c.label)));
+  const grid = col_({ position: 'absolute', left: LIB.side, right: LIB.side, top: LIB.gridTop },
+    o.strip ? h('div', { margin: `${K.strip.top}px ${K.strip.side - LIB.side}px ${K.strip.bottom}px` }, strip(c, o.strip)) : null,
+    o.card ? h('div', { paddingBottom: K.lessonCard.bottomGap }, lessonCard(c, o.card)) : null,
+    cards.length ? twoColumns(cards.map(k => cutCard(c, k))) : null);
+  const empty = cards.length ? null : abs({ left: 0, right: 0, top: LIB.emptyTop, display: 'flex', justifyContent: 'center' }, sym(S.symbols['chrome.tray'], LIB.emptyGlyph, c.secondary));
+  const search = row_({ position: 'absolute', left: LIB.searchSide, right: LIB.searchSide, bottom: LIB.searchBottom, height: LIB.searchH, borderRadius: LIB.searchH, background: c.glass, border: `1px solid ${c.glassEdge}`, padding: `0 ${LIB.searchPad}px`, gap: LIB.searchGap, alignItems: 'center' },
+    sym(S.symbols['chrome.search'], LIB.searchGlyph, c.label), tx('chrome.search', old('chrome.search'), c));
+  return screen(theme, kind, title, pill, grid, empty, o.overlay ? null : search, o.tip ? tip(c) : null, o.overlay ? oldOverlay(c, p, o.overlay) : null);
+}
+// A screen the library pushes: a back button, a title in the bar, the strip under it.
+function pushed(theme, kind, o) {
+  const c = col(theme), p = CH[kind];
+  const bar = row_({ position: 'absolute', left: p.navInset, right: p.navInset, top: LIB.navTop, height: p.navButton, alignItems: 'center', justifyContent: 'space-between' },
+    glassButton(c, p, S.symbols['nav.back']), abs({ left: 0, right: 0, top: 0, bottom: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }, tx('nav.title', o.title, c)), o.trail || center(p.navButton, p.navButton));
+  const body = col_({ position: 'absolute', left: 0, right: 0, top: LIB.navTop + p.navButton },
+    o.strip ? h('div', { margin: `${K.strip.top}px ${K.strip.side}px ${K.strip.bottom}px` }, strip(c, o.strip)) : h('div', { height: K.strip.bottom }), o.body);
+  return screen(theme, kind, bar, body, o.overlay ? oldOverlay(c, p, o.overlay) : null);
+}
+function editorPushed(theme, kind, o) {
+  const c = col(theme), k = cut('starter', true);
+  return pushed(theme, kind, { ...o, title: old('edit.row.edit'), body: editorBody(c, { name: k.name, value: k.value, caret: true, remove: true }) });
+}
+function deleted(theme, kind, o) {
+  const c = col(theme), p = CH[kind], D = CH.deleted;
+  const body = col_({ padding: `0 ${LIB.side}px` }, tx('chrome.note', old('chrome.deletedNote'), c, { padding: `${D.noteTop}px ${D.noteSide - LIB.side}px ${D.gridTop}px` }), twoColumns(cutCard(c, cut('starter', true), W['deleted.days'])));
+  const trail = h('div', { height: p.navButton, borderRadius: p.navButton, background: c.glass, border: `1px solid ${c.glassEdge}`, display: 'flex', alignItems: 'center', padding: `0 ${p.navTextPad}px` }, tx('chrome.destructive', old('chrome.deleteAll'), c));
+  return pushed(theme, kind, { ...o, title: old('chrome.deleted'), trail, body });
+}
+
+const BUILD = {
+  libraryCard: (t, k, s) => library(t, k, s), libraryTip: (t, k, s) => library(t, k, { ...s, tip: true }), libraryStrip: (t, k, s) => library(t, k, s),
+  lessons: (t, k, s) => device(t, k, lessons(t, k, s)), practice: (t, k, s) => device(t, k, practice(t, k, s)), ideas: (t, k) => device(t, k, ideas(t, k)),
+  editorNew: (t, k) => device(t, k, editorNew(t, k)), editPage: (t, k, s) => device(t, k, editPage(t, k, s)),
+  editorStrip: (t, k, s) => editorPushed(t, k, s), deletedStrip: (t, k, s) => deleted(t, k, s),
+  oldEditOpen: (t, k) => library(t, k, { cards: ['own'], overlay: { target: 'card', text: old('editOpen.old'), n: CH.oldOverlay.steps.editOpen } }),
+  oldRecover: (t, k) => deleted(t, k, { overlay: { target: 'card', cardTop: CH.oldOverlay.deletedCardTop, text: old('strip.inDeleted'), n: CH.oldOverlay.steps.recoverTap } }),
+};
+const screenOf = id => S.screens.find(s => s.id === id);
+const drawScreen = id => { const sc = screenOf(id); moment = sc.t ?? null; const e = BUILD[sc.build](THEME, sc.device, sc.state || {}); moment = null; return e; };
+const widthOfDevice = kind => kind === 'pad' ? CH.pad.w : CH[kind].w;
+
+// ---- artboards ----
+const ink = A.ink[THEME], soft = A.inkSoft[THEME];
+const tag = str => h('span', { fontSize: TY.caption.size, lineHeight: TY.caption.line + 'px', fontWeight: TY.weight.semibold, color: ink, border: `1px solid ${soft}`, borderRadius: A.tagRadius, padding: `${A.tagPadV}px ${A.tagPadH}px`, whiteSpace: 'nowrap' }, str);
+const heading = (title, lead) => [text(title, 'title2', ink, { fontSize: A.title, lineHeight: A.titleLine + 'px', fontWeight: TY.weight.bold, paddingBottom: A.titleBottom }),
+  text(lead, 'body', soft, { paddingBottom: A.leadBottom, maxWidth: CH.phone.w * 2 + A.colGap })];
+function column(label, name, picture, note, width) {
+  return col_({ width, flexShrink: 0 },
+    row_({ gap: A.tagGap, alignItems: 'center', paddingBottom: A.labelBottom, minHeight: TY.headline.line + A.labelBottom }, tag(label), name ? text(name, 'subheadline', ink, { fontWeight: TY.weight.semibold, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }) : null),
+    picture, text(note, 'subheadline', ink, { paddingTop: A.noteTop }));
+}
+function shot(src, width, whole) {
+  const e = h('img', { width, borderRadius: A.refRadius, display: 'block', flexShrink: 0, ...(whole ? {} : { height: A.refH, objectFit: 'contain', objectPosition: 'top' }) });
+  e.src = src; pending.push(e.decode().catch(() => { throw new Error(`no image ${src}`); }));
+  return e;
+}
+function placard(c, words) {
+  const P = CH.placard, p = CH.phone;
+  return col_({ width: p.w, height: p.h, borderRadius: P.radius, border: `${P.stroke}px dashed ${soft}`, alignItems: 'center', justifyContent: 'center', gap: P.gap, padding: P.pad, flexShrink: 0 },
+    sym(S.symbols['chrome.keyboard'], P.glyph, soft), tx('chrome.placard', words, c, { textAlign: 'center' }));
+}
+
+document.body.style.background = A.bg[THEME];
+document.body.style.fontFamily = A.fontStack;
+let board;
+const c0 = col(THEME);
+if (SCREEN) {
+  const sc = screenOf(SCREEN);
+  board = col_({ padding: A.pad, width: 'max-content' },
+    col_({ gap: A.noteGap, paddingBottom: A.leadBottom, width: widthOfDevice(sc.device) }, row_({ gap: A.tagGap, alignItems: 'center' }, tag(sc.id), text(sc.title, 'headline', ink)),
+      text([S.breakpoints[sc.device].device, ...sc.controls].join(A.joiner), 'caption', soft)),
+    drawScreen(SCREEN));
+} else if (MOTION) {
+  const width = CH.phone.w - K.strip.side * S.meta.allowed.two;
+  board = h('div', { padding: A.pad, width: 'max-content' }, MOTION === 'tick' ? demo(t => tickAt(c0, t, width), { ...M.tick, still: M.tick.length }) : demo(t => stripAt(c0, t, width), { ...M.strip, still: M.strip.events.settled }));
+} else if (SHEET === 'flow') {
+  const F = S.flow, p = CH.phone, w = p.w * A.flowScale, hh = p.h * A.flowScale;
+  board = col_({ padding: A.pad, width: 'max-content' }, heading(F.title, F.lead),
+    h('div', { display: 'grid', gridTemplateColumns: `repeat(${Math.min(A.flowCols, F.order.length)}, ${w}px)`, columnGap: A.flowGap, rowGap: A.flowRowGap },
+      F.order.map(id => col_({ gap: A.noteTop },
+        h('div', { width: w, height: hh }, h('div', { transform: `scale(${A.flowScale})`, transformOrigin: 'top left', width: p.w, height: p.h }, drawScreen(id))),
+        col_({ gap: A.noteGap }, text(F.captions[id], 'subheadline', ink, { fontWeight: TY.weight.semibold }), row_({ gap: A.tagGap, alignItems: 'center' }, tag(id), text(screenOf(id).title, 'footnote', soft)))))));
+} else if (SHEET === 'motion') {
+  const F = S.motionSheet, width = CH.phone.w - K.strip.side * S.meta.allowed.two;
+  const frames = (name, draw) => col_({ gap: A.noteTop, paddingBottom: A.leadBottom },
+    text(F.names[name], 'headline', ink),
+    h('div', { display: 'grid', gridTemplateColumns: `repeat(${A.motionCols}, ${width}px)`, gap: A.frameGap }, M[name].frames.map(t => col_({ gap: A.noteGap }, draw(t), text(`${t} s`, 'footnote', soft)))),
+    text(`${W['plot.loop']} ${M[name].length} s`, 'footnote', soft));
+  board = col_({ padding: A.pad, width: 'max-content' }, heading(F.title, F.lead),
+    frames('tick', t => tickAt(c0, t, width)), frames('strip', t => stripAt(c0, t, width)),
+    text(F.names.card, 'headline', ink, { paddingBottom: A.leadBottom }),
+    text(W['motion.none'], 'subheadline', ink, { maxWidth: CH.phone.w * 2 + A.colGap }));
+} else {
+  const sh = S.sheets.find(s => s.id === SHEET);
+  board = col_({ padding: A.pad, width: 'max-content' }, heading(sh.title, sh.lead),
+    row_({ gap: A.colGap, alignItems: 'flex-start' }, sh.columns.map(cl => {
+      if (cl.kind === 'ref') return column(W['ref.best'], cl.app, shot(`refs/${cl.src}.jpg`, CH.phone.w), cl.note, CH.phone.w);
+      if (cl.kind === 'missing') return column(W['label.missing'], null, placard(c0, cl.text), cl.note, CH.phone.w);
+      if (cl.kind === 'now') return cl.shot ? column(W[THEME === 'light' ? 'label.shot' : 'label.shotDark'], null, shot(`shots/${cl.shot}.jpg`, CH.phone.w, true), cl.note, CH.phone.w)
+        : column(W['label.redrawn'], null, BUILD[cl.old](THEME, 'phone'), cl.note, CH.phone.w);
+      const sc = screenOf(cl.screen);
+      return column(W[sc.unchanged ? 'label.real' : 'label.new'], `${sc.id} ${sc.title}`, drawScreen(cl.screen), cl.note, widthOfDevice(sc.device));
+    })));
+}
+document.body.append(board);
+await Promise.all(pending);
+await document.fonts.ready;
+const r = board.getBoundingClientRect();
+document.documentElement.dataset.size = Math.ceil(r.width) + 'x' + Math.ceil(r.height);
+if (PLAY) { const t0 = performance.now(); const tick = now => { for (const d of live) d.at(((now - t0) / S.meta.msPerSecond) % d.length); requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+</script>
+</body>

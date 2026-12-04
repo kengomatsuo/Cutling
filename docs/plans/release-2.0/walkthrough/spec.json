@@ -1,0 +1,2240 @@
+{
+  "meta": {
+    "name": "Cutling 2.0 walkthrough: How to Use Cutling, four lessons done by hand (use a cutling, fill a blank, make your own, edit, delete and recover)",
+    "cards": [
+      "REL-69"
+    ],
+    "written": "2026-12-04",
+    "units": "points on an iPhone 17 (402 by 874) unless a breakpoint says otherwise; seconds for time; colours are sRGB hex or rgba",
+    "mock": "mock.html draws every artboard from this file; check.mjs prints any number or sentence the mock holds that this file lacks",
+    "allowed": {
+      "note": "Bare numbers the mock's code may hold because they are not design values: none, one, a pair, a half and a whole in percent.",
+      "zero": 0,
+      "one": 1,
+      "two": 2,
+      "half": 50,
+      "whole": 100
+    },
+    "msPerSecond": 1000,
+    "replaces": "Cutling/TutorialOverlay.swift (TutorialCoordinator, TutorialHUD, TutorialCoachmark), the five Editor*Tip tips and RecoverWhereTip in Cutling/IOSTips.swift, docs/tutorial.md",
+    "beside": "The setup guide (keyboard-setup/spec.json) ends where this begins: its Switch to Cutling page is lesson 1 done once. The Shortcuts teaching (shortcuts-teaching/spec.json) keeps its tips in the editor; none of them shows while a lesson has the editor open."
+  },
+  "type": {
+    "note": "iOS text styles at the default size. size and line are the style's point size and leading; box is one line's height as SwiftUI lays it out (UIFont.lineHeight), so a block of n lines stands box + (n - 1) * line tall. Every built text uses a style, never a fixed size, so Dynamic Type scales it; the two drawn pictures are the exception (component.settingsDemo.dynamicType).",
+    "title2": {
+      "size": 22,
+      "line": 28,
+      "box": 26.25
+    },
+    "headline": {
+      "size": 17,
+      "line": 22,
+      "box": 20.29,
+      "weight": 600
+    },
+    "body": {
+      "size": 17,
+      "line": 22,
+      "box": 20.29
+    },
+    "subheadline": {
+      "size": 15,
+      "line": 20,
+      "box": 17.9
+    },
+    "footnote": {
+      "size": 13,
+      "line": 18,
+      "box": 15.51
+    },
+    "caption": {
+      "size": 12,
+      "line": 16,
+      "box": 14.32
+    },
+    "weight": {
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700
+    }
+  },
+  "color": {
+    "brandGreen": {
+      "p3": [
+        0.091,
+        0.732,
+        0.54
+      ],
+      "srgb": "#00BC8A",
+      "asset": "BrandGreen"
+    },
+    "white": "#FFFFFF",
+    "light": {
+      "sheet": "#FFFFFF",
+      "sheetToken": "systemBackground",
+      "grouped": "#F2F2F7",
+      "groupedToken": "systemGroupedBackground",
+      "cell": "#FFFFFF",
+      "cellToken": "secondarySystemGroupedBackground",
+      "label": "#000000",
+      "secondary": "rgba(60,60,67,0.6)",
+      "secondaryToken": "secondaryLabel",
+      "tertiary": "rgba(60,60,67,0.3)",
+      "tertiaryToken": "tertiaryLabel",
+      "separator": "rgba(60,60,67,0.29)",
+      "separatorToken": "separator",
+      "fill": "rgba(118,118,128,0.12)",
+      "fillToken": "tertiarySystemFill",
+      "skeleton": "rgba(120,120,128,0.2)",
+      "skeletonToken": "systemFill",
+      "green": "#34C759",
+      "greenToken": "systemGreen",
+      "orange": "#FF9500",
+      "orangeToken": "systemOrange",
+      "iconGray": "#8E8E93",
+      "iconGrayToken": "systemGray",
+      "toggleOff": "rgba(120,120,128,0.16)",
+      "backdrop": "#C2C2C6",
+      "glass": "rgba(255,255,255,0.72)",
+      "glassEdge": "rgba(0,0,0,0.08)",
+      "touch": "rgba(120,120,128,0.3)",
+      "touchRing": "rgba(60,60,67,0.45)",
+      "keyboard": "#E2E3E8",
+      "key": "#FFFFFF",
+      "keyInk": "#000000",
+      "menu": "#F6F6F8",
+      "menuPick": "rgba(120,120,128,0.2)",
+      "shadow": "rgba(0,0,0,0.16)",
+      "red": "#FF3B30",
+      "redToken": "systemRed",
+      "blue": "#007AFF",
+      "blueToken": "systemBlue",
+      "dim": "rgba(0,0,0,0.5)",
+      "stripGlass": "rgba(250,250,252,0.9)",
+      "stripGlassToken": "glassEffect(.regular) on iOS 26 and later, regularMaterial before",
+      "stripEdge": "rgba(0,0,0,0.08)",
+      "stripShadow": "rgba(0,0,0,0.14)"
+    },
+    "dark": {
+      "sheet": "#1C1C1E",
+      "sheetToken": "systemBackground (elevated)",
+      "grouped": "#000000",
+      "groupedToken": "systemGroupedBackground",
+      "cell": "#1C1C1E",
+      "cellToken": "secondarySystemGroupedBackground",
+      "label": "#FFFFFF",
+      "secondary": "rgba(235,235,245,0.6)",
+      "secondaryToken": "secondaryLabel",
+      "tertiary": "rgba(235,235,245,0.3)",
+      "tertiaryToken": "tertiaryLabel",
+      "separator": "rgba(84,84,88,0.6)",
+      "separatorToken": "separator",
+      "fill": "rgba(118,118,128,0.24)",
+      "fillToken": "tertiarySystemFill",
+      "skeleton": "rgba(120,120,128,0.36)",
+      "skeletonToken": "systemFill",
+      "green": "#30D158",
+      "greenToken": "systemGreen",
+      "orange": "#FF9F0A",
+      "orangeToken": "systemOrange",
+      "iconGray": "#8E8E93",
+      "iconGrayToken": "systemGray",
+      "toggleOff": "rgba(120,120,128,0.32)",
+      "backdrop": "#050506",
+      "glass": "rgba(72,72,76,0.72)",
+      "glassEdge": "rgba(255,255,255,0.12)",
+      "touch": "rgba(200,200,208,0.3)",
+      "touchRing": "rgba(255,255,255,0.75)",
+      "keyboard": "#2A2A2D",
+      "key": "#6C6C70",
+      "keyInk": "#FFFFFF",
+      "menu": "#2C2C2E",
+      "menuPick": "rgba(120,120,128,0.4)",
+      "shadow": "rgba(0,0,0,0.5)",
+      "red": "#FF453A",
+      "redToken": "systemRed",
+      "blue": "#0A84FF",
+      "blueToken": "systemBlue",
+      "dim": "rgba(0,0,0,0.6)",
+      "stripGlass": "rgba(50,50,54,0.92)",
+      "stripGlassToken": "glassEffect(.regular) on iOS 26 and later, regularMaterial before",
+      "stripEdge": "rgba(255,255,255,0.14)",
+      "stripShadow": "rgba(0,0,0,0.5)"
+    }
+  },
+  "chrome": {
+    "note": "Device furniture and stand-ins for screens that already exist (the library, the editor, Recently Deleted, both keyboards, the fill-in panel, a TipKit popover, today's overlay). Drawn only so each artboard reads as a whole screen. None of it is built from these numbers: the builder measures the real screens.",
+    "phone": {
+      "w": 402,
+      "h": 874,
+      "radius": 55,
+      "statusBar": 54,
+      "statusInset": 34,
+      "statusGlyph": 15,
+      "statusGap": 6,
+      "sheetTop": 62,
+      "sheetRadius": 38,
+      "navTop": 16,
+      "navButton": 44,
+      "navBottom": 10.2,
+      "navInset": 16,
+      "navGlyph": 17,
+      "navTextPad": 17,
+      "homeW": 139,
+      "homeH": 5,
+      "homeBottom": 8,
+      "bottomInset": 34,
+      "statusTop": 10
+    },
+    "small": {
+      "w": 375,
+      "h": 667,
+      "radius": 8,
+      "statusBar": 20,
+      "statusInset": 16,
+      "statusGlyph": 12,
+      "statusGap": 5,
+      "sheetTop": 30,
+      "sheetRadius": 14,
+      "navTop": 10,
+      "navButton": 44,
+      "navBottom": 6,
+      "navInset": 16,
+      "navGlyph": 17,
+      "navTextPad": 17,
+      "homeW": 0,
+      "homeH": 0,
+      "homeBottom": 0,
+      "bottomInset": 0,
+      "statusTop": 0
+    },
+    "pad": {
+      "w": 820,
+      "h": 1040,
+      "radius": 26,
+      "sheetW": 580,
+      "sheetH": 760,
+      "sheetRadius": 38,
+      "sheetLift": 110
+    },
+    "keyboard": {
+      "note": "Stand-ins for Apple's keyboard and Cutling's.",
+      "apple": 327,
+      "cutling": 307,
+      "small": 260,
+      "pad": 300,
+      "key": 43,
+      "keyRadius": 9,
+      "keyGap": 5.5,
+      "rowGap": 11,
+      "side": 6,
+      "top": 51,
+      "predict": 44,
+      "special": 43,
+      "globe": 27,
+      "globeLeft": 17,
+      "globeBottom": 27,
+      "starterW": 136,
+      "starterH": 44,
+      "starterTop": 22,
+      "starterLeft": 6,
+      "barRowBottom": 71,
+      "barKey": 30,
+      "letter": 22,
+      "topRadius": 26,
+      "glyph": 17,
+      "cutKeyH": 55,
+      "cutKeyTop": 22,
+      "cutGlyph": 13,
+      "cutPadH": 11,
+      "cutPadV": 5.5
+    },
+    "panel": {
+      "note": "Stand-in for FillInPanel, the keyboard's own fill-in screen.",
+      "height": 331,
+      "heightSmall": 268,
+      "barTop": 8,
+      "barH": 44,
+      "barSide": 12,
+      "close": 34,
+      "closeGlyph": 13,
+      "pillPadH": 7,
+      "pillPadV": 2,
+      "pillRadius": 7,
+      "keysTop": 60,
+      "keyH": 44,
+      "pasteH": 34,
+      "glyph": 16,
+      "gap": 6,
+      "tick": 13
+    },
+    "library": {
+      "note": "Stand-in for MainContentView and CutlingGrid.",
+      "titleLeft": 19,
+      "titleTop": 62,
+      "pillRight": 18,
+      "pillTop": 57,
+      "pillH": 44,
+      "pillPad": 16,
+      "pillGap": 22,
+      "pillGlyph": 18,
+      "gridTop": 112,
+      "side": 15,
+      "gap": 11,
+      "rowGap": 12,
+      "cardH": 122,
+      "cardRadius": 24,
+      "cardPad": 15,
+      "cardGlyph": 22,
+      "more": 33,
+      "moreGlyph": 14,
+      "nameTop": 14,
+      "valueTop": 4,
+      "searchSide": 26,
+      "searchBottom": 26,
+      "searchH": 44,
+      "searchPad": 16,
+      "searchGlyph": 17,
+      "searchGap": 9,
+      "navTop": 57,
+      "emptyTop": 190,
+      "emptyGlyph": 44,
+      "emptyGap": 12
+    },
+    "editor": {
+      "note": "Stand-in for TextDetailView.",
+      "side": 20,
+      "sectionTop": 18,
+      "sectionBottom": 8,
+      "labelInset": 20,
+      "fieldH": 46,
+      "fieldRadius": 23,
+      "fieldPad": 20,
+      "cardRadius": 24,
+      "textH": 118,
+      "textPad": 16,
+      "caretW": 2,
+      "deleteTop": 22,
+      "okGlyph": 17,
+      "navGap": 8,
+      "iconRow": 52,
+      "iconGlyph": 20,
+      "iconGap": 14,
+      "barWidths": [
+        104,
+        64
+      ]
+    },
+    "deleted": {
+      "note": "Stand-in for RecentlyDeletedView.",
+      "noteTop": 8,
+      "noteSide": 16,
+      "gridTop": 14,
+      "fade": 0.75
+    },
+    "tip": {
+      "note": "Stand-in for the TipKit popover iOS draws.",
+      "w": 286,
+      "radius": 22,
+      "padH": 16,
+      "padV": 14,
+      "arrow": 12,
+      "top": 110,
+      "right": 18,
+      "arrowRight": 76,
+      "close": 24,
+      "closeGlyph": 10,
+      "gap": 10
+    },
+    "oldOverlay": {
+      "note": "Today's walkthrough, redrawn from Cutling/TutorialOverlay.swift where no shot exists.",
+      "ring": 52,
+      "ringStroke": 4,
+      "spread": 2000,
+      "captionSide": 46,
+      "captionTop": 300,
+      "captionRadius": 24,
+      "captionPadV": 16,
+      "captionPadH": 20,
+      "hudLeft": 14,
+      "hudRight": 88,
+      "hudBottom": 38,
+      "hudRadius": 24,
+      "hudPad": 14,
+      "barH": 3,
+      "rowGap": 12,
+      "searchD": 44,
+      "total": 12,
+      "cardRingInset": 4,
+      "steps": {
+        "editOpen": 7,
+        "recoverTap": 12
+      },
+      "deletedCardTop": 147
+    },
+    "placard": {
+      "radius": 38,
+      "stroke": 2,
+      "pad": 40,
+      "glyph": 40,
+      "gap": 16
+    },
+    "artboard": {
+      "fontStack": "-apple-system, \"SF Pro Text\", \"Helvetica Neue\", sans-serif",
+      "joiner": " · ",
+      "pad": 44,
+      "gap": 40,
+      "colGap": 36,
+      "labelBottom": 14,
+      "noteTop": 14,
+      "noteGap": 6,
+      "scale": 2,
+      "title": 34,
+      "titleLine": 41,
+      "titleBottom": 8,
+      "leadBottom": 34,
+      "refH": 874,
+      "noteWidth": 402,
+      "flowScale": 0.5,
+      "flowGap": 28,
+      "flowRowGap": 40,
+      "flowCols": 6,
+      "frameScale": 0.62,
+      "frameGap": 16,
+      "bg": {
+        "light": "#E9E9EE",
+        "dark": "#101012"
+      },
+      "ink": {
+        "light": "#111114",
+        "dark": "#F4F4F6"
+      },
+      "inkSoft": {
+        "light": "rgba(17,17,20,0.62)",
+        "dark": "rgba(244,244,246,0.64)"
+      },
+      "tagRadius": 6,
+      "tagPadH": 7,
+      "tagPadV": 2,
+      "tagGap": 8,
+      "refRadius": 28,
+      "plotLine": 2,
+      "motionCols": 4
+    }
+  },
+  "breakpoints": {
+    "note": "Geometry per width. contentWidth is the page width less two side insets. globeDemo is the room GlobeDemo is given; null leaves it out.",
+    "phone": {
+      "device": "iPhone 17",
+      "w": 402,
+      "h": 874,
+      "sideInset": 38,
+      "contentWidth": 326,
+      "globeDemo": [
+        326,
+        180
+      ]
+    },
+    "small": {
+      "device": "iPhone SE (3rd generation)",
+      "w": 375,
+      "h": 667,
+      "sideInset": 38,
+      "contentWidth": 299,
+      "globeDemo": null,
+      "note": "Under component.coach.minHeight of room is left above the keyboard, so the line teaches alone, as on Switch to Cutling."
+    },
+    "pad": {
+      "device": "iPad Air 11-inch, form sheet",
+      "w": 580,
+      "h": 760,
+      "sideInset": 88,
+      "contentWidth": 404,
+      "globeDemo": [
+        326,
+        180
+      ]
+    }
+  },
+  "text": {
+    "note": "Text style, weight and colour token of every element. style and weight name entries of type; color names an entry of color.light and color.dark, or brand or white. Entries from chrome.* down are stand-ins.",
+    "page.title": {
+      "style": "title2",
+      "weight": "bold",
+      "color": "label"
+    },
+    "page.subtitle": {
+      "style": "title2",
+      "color": "secondary"
+    },
+    "page.button": {
+      "style": "headline",
+      "color": "white"
+    },
+    "nav.title": {
+      "style": "headline",
+      "color": "label"
+    },
+    "row.title": {
+      "style": "headline",
+      "color": "label"
+    },
+    "row.detail": {
+      "style": "body",
+      "color": "secondary"
+    },
+    "coach.line": {
+      "style": "body",
+      "color": "label"
+    },
+    "field.placeholder": {
+      "style": "body",
+      "color": "tertiary"
+    },
+    "field.text": {
+      "style": "body",
+      "color": "label"
+    },
+    "success.label": {
+      "style": "subheadline",
+      "weight": "semibold",
+      "color": "green"
+    },
+    "success.next": {
+      "style": "subheadline",
+      "color": "secondary"
+    },
+    "bar.status": {
+      "style": "subheadline",
+      "weight": "semibold",
+      "color": "green"
+    },
+    "idea.lead": {
+      "style": "body",
+      "color": "secondary"
+    },
+    "idea.label": {
+      "style": "body",
+      "color": "label"
+    },
+    "card.title": {
+      "style": "headline",
+      "color": "label"
+    },
+    "card.next": {
+      "style": "subheadline",
+      "color": "secondary"
+    },
+    "strip.line": {
+      "style": "subheadline",
+      "color": "label"
+    },
+    "demo.row": {
+      "style": "body",
+      "color": "label"
+    },
+    "chrome.libTitle": {
+      "style": "headline",
+      "weight": "bold",
+      "color": "label"
+    },
+    "chrome.libCount": {
+      "style": "footnote",
+      "color": "secondary"
+    },
+    "chrome.cutName": {
+      "style": "headline",
+      "color": "label"
+    },
+    "chrome.cutValue": {
+      "style": "subheadline",
+      "color": "secondary"
+    },
+    "chrome.keyName": {
+      "style": "footnote",
+      "weight": "semibold",
+      "color": "keyInk"
+    },
+    "chrome.keyValue": {
+      "style": "caption",
+      "color": "secondary"
+    },
+    "chrome.panelLine": {
+      "style": "subheadline",
+      "color": "keyInk"
+    },
+    "chrome.panelKey": {
+      "style": "footnote",
+      "weight": "semibold",
+      "color": "keyInk"
+    },
+    "chrome.section": {
+      "style": "subheadline",
+      "weight": "semibold",
+      "color": "secondary"
+    },
+    "chrome.value": {
+      "style": "body",
+      "color": "label"
+    },
+    "chrome.search": {
+      "style": "body",
+      "color": "secondary"
+    },
+    "chrome.note": {
+      "style": "footnote",
+      "color": "secondary"
+    },
+    "chrome.destructive": {
+      "style": "body",
+      "color": "red"
+    },
+    "chrome.tip": {
+      "style": "subheadline",
+      "weight": "semibold",
+      "color": "label"
+    },
+    "chrome.oldCaption": {
+      "style": "body",
+      "color": "label"
+    },
+    "chrome.oldHud": {
+      "style": "subheadline",
+      "color": "secondary"
+    },
+    "chrome.oldCount": {
+      "style": "caption",
+      "color": "secondary"
+    },
+    "chrome.placard": {
+      "style": "body",
+      "color": "secondary"
+    }
+  },
+  "inline": {
+    "note": "Symbols set inside a sentence, sized as a share of the text's point size. In Swift each is Image(systemName:) interpolated into the Text.",
+    "ellipsis": {
+      "symbol": "ellipsis",
+      "scale": 0.95
+    },
+    "plus": {
+      "symbol": "plus",
+      "scale": 0.8
+    },
+    "globe": {
+      "symbol": "globe",
+      "scale": 0.95
+    },
+    "gap": 2
+  },
+  "symbols": {
+    "note": "SF Symbols by role. sym/ holds each as a PNG drawn at pointSize, which the mock scales. chrome.* are the stand-ins' own.",
+    "pointSize": 400,
+    "lesson.use": "hand.tap",
+    "lesson.fill": "character.textbox",
+    "lesson.make": "plus",
+    "lesson.edit": "arrow.uturn.backward",
+    "row.done": "checkmark.circle.fill",
+    "row.open": "chevron.right",
+    "coach.hold": "globe",
+    "coach.tap": "hand.tap",
+    "coach.ask": "character.textbox",
+    "coach.needsKeyboard": "keyboard",
+    "status.done": "checkmark.circle.fill",
+    "field.clear": "xmark.circle.fill",
+    "idea.email": "envelope",
+    "idea.phone": "phone",
+    "idea.address": "house",
+    "idea.chevron": "chevron.right",
+    "edit.edit": "pencil",
+    "edit.delete": "trash",
+    "edit.recover": "arrow.uturn.backward",
+    "strip.close": "xmark",
+    "card.close": "xmark",
+    "starter": "hand.wave.fill",
+    "sample.fill": "figure.walk",
+    "own": "envelope",
+    "nav.back": "chevron.left",
+    "nav.close": "xmark",
+    "globe.key": "globe",
+    "globe.mic": "mic",
+    "chrome.add": "plus",
+    "chrome.keyboard": "keyboard",
+    "chrome.more": "ellipsis",
+    "chrome.search": "magnifyingglass",
+    "chrome.ok": "checkmark",
+    "chrome.undo": "arrow.uturn.backward",
+    "chrome.type": "keyboard",
+    "chrome.paste": "doc.on.clipboard",
+    "chrome.delete": "delete.left",
+    "chrome.return": "return",
+    "chrome.tag": "tag",
+    "chrome.tray": "tray",
+    "chrome.doc": "doc",
+    "chrome.shift": "shift"
+  },
+  "sample": {
+    "note": "Mock-only content. None of it ships.",
+    "time": "9:41",
+    "appName": "Cutling",
+    "own.value": "maya@example.com",
+    "starter.changed": "Cutling typed this for me. Every time.",
+    "fill.pick": 1,
+    "lib.count": {
+      "0": "0 Cutlings",
+      "1": "1 Cutling",
+      "2": "2 Cutlings",
+      "3": "3 Cutlings"
+    },
+    "deleted.days": "30 days",
+    "old.count": "{n} / 12",
+    "keyRows": [
+      [
+        "q",
+        "w",
+        "e",
+        "r",
+        "t",
+        "y",
+        "u",
+        "i",
+        "o",
+        "p"
+      ],
+      [
+        "a",
+        "s",
+        "d",
+        "f",
+        "g",
+        "h",
+        "j",
+        "k",
+        "l"
+      ],
+      [
+        "z",
+        "x",
+        "c",
+        "v",
+        "b",
+        "n",
+        "m"
+      ]
+    ],
+    "numbersKey": "123",
+    "label.shot": "Now, shot 2026-11-21",
+    "label.shotDark": "Now, shot 2026-11-21 (no dark shot exists)",
+    "label.redrawn": "Now, drawn from the source",
+    "label.missing": "Now",
+    "label.new": "New",
+    "label.real": "Stays as it is",
+    "ref.best": "Best elsewhere",
+    "plot.loop": "Length",
+    "motion.none": "No loop is added. The one loop on these pages is GlobeDemo, built for the setup guide; its seam is plotted on that guide's motion sheet (speed 0, acceleration 0, jump 0)."
+  },
+  "component": {
+    "page": {
+      "source": "AppleSheetPage, Cutling/AppleSheet.swift, unchanged. Lesson pages pass topPadding 8 inside the sheet's NavigationStack, as the setup guide does, and buttonHidden until a lesson is confirmed.",
+      "sideInset": 38,
+      "sideInsetWide": 88,
+      "wideFrom": 500,
+      "topPadding": 8,
+      "headerGap": 2,
+      "headerBottom": 25,
+      "contentBottom": 24,
+      "button": {
+        "height": 52,
+        "bottom": 37.5,
+        "bottomKeyboardUp": 4,
+        "footerGap": 12,
+        "style": "ProminentCapsuleButton, tint brandGreen"
+      }
+    },
+    "rows": {
+      "source": "AppleSheetRows and AppleSheetRowView, unchanged",
+      "spacing": 22,
+      "symbol": 34,
+      "symbolFrame": 48,
+      "gap": 11,
+      "titleDetailGap": 2
+    },
+    "field": {
+      "source": "TryField (Cutling/SetupFlows.swift), reused. New: a clear button at its trailing edge while it holds text.",
+      "height": 44,
+      "radius": 22,
+      "padH": 16,
+      "surface": "fill",
+      "clearGlyph": 17,
+      "clearGap": 8,
+      "padV": 11,
+      "caret": 2
+    },
+    "success": {
+      "glyph": 15,
+      "gap": 6,
+      "nextTop": 6
+    },
+    "coach": {
+      "source": "The one line that follows the keyboard, built for Switch to Cutling (REL-65c). Reused on every practice page with the lesson's own sentences.",
+      "top": 12,
+      "frame": 24,
+      "glyph": 20,
+      "gap": 12,
+      "pictureTop": 12,
+      "keyboardGap": 16,
+      "minHeight": 120
+    },
+    "barStatus": {
+      "source": "ToolbarItem(placement: .principal) on Switch to Cutling",
+      "glyph": 15,
+      "gap": 5
+    },
+    "status": {
+      "source": "New SetupStatusList on You're All Set: what the person has just set up, read live from KeyboardStatus and iCloudSyncEnabled.",
+      "row": 44,
+      "glyph": 22,
+      "check": 20,
+      "separator": 0.5,
+      "bottom": 26,
+      "noteGap": 6
+    },
+    "globeDemo": {
+      "source": "GlobeDemo (Cutling/GlobeDemo.swift), built for REL-65c and reused unchanged.",
+      "height": 180,
+      "designWidth": 326,
+      "radius": 24,
+      "stroke": 1,
+      "surface": "keyboard",
+      "key": {
+        "w": 32,
+        "h": 38,
+        "radius": 6,
+        "gap": 6,
+        "left": 14,
+        "rowA": 12,
+        "rowB": 60,
+        "wide": 44,
+        "count": 8
+      },
+      "globe": {
+        "x": 18,
+        "y": 138,
+        "glyph": 26,
+        "micRight": 20,
+        "micGlyph": 22
+      },
+      "menu": {
+        "x": 8,
+        "bottom": 52,
+        "w": 196,
+        "radius": 22,
+        "pad": 8,
+        "row": 32,
+        "pickRow": 44,
+        "pickRadius": 14,
+        "labelInset": 14,
+        "skeletonWidths": [
+          118,
+          84
+        ],
+        "enterScale": 0.9,
+        "pickX": 150
+      },
+      "cutlingKey": {
+        "x": 14,
+        "y": 14,
+        "w": 150,
+        "h": 56,
+        "radius": 10,
+        "pad": 10,
+        "glyph": 15,
+        "gap": 6,
+        "bar": 8,
+        "barRadius": 4,
+        "barWidths": [
+          64,
+          110
+        ],
+        "barGap": 8
+      },
+      "layouts": {
+        "below": "iPhones with a home indicator (window bottom safe area above 0): the globe sits under the keys, as drawn.",
+        "inRow": "iPhones with a home button, and iPads: the globe is the second key of the bottom row and the menu rises from there. inRowGlobeX is its centre."
+      },
+      "inRowGlobeX": 80
+    },
+    "settingsDemo": {
+      "note": "Only the touch mark and bars GlobeDemo draws with.",
+      "touch": {
+        "size": 44,
+        "ring": 2,
+        "pressedScale": 0.86,
+        "restScale": 1,
+        "enterScale": 0.7
+      },
+      "skeleton": {
+        "h": 10,
+        "radius": 5,
+        "widths": [
+          132,
+          96
+        ]
+      }
+    },
+    "lessonRow": {
+      "source": "New LessonRow: AppleSheetRowView inside a Button, with a mark at its trailing edge. The whole row is the control.",
+      "mark": 22,
+      "chevron": 14,
+      "markGap": 10,
+      "markFrame": 22
+    },
+    "lessonCard": {
+      "source": "New LessonsCard: the library grid's first item, the width of both columns, in the cards' own surface and corner.",
+      "height": 76,
+      "radius": 24,
+      "pad": 16,
+      "ring": 36,
+      "ringStroke": 4,
+      "ringGapDegrees": 28,
+      "halfTurnDegrees": 180,
+      "gap": 12,
+      "textGap": 2,
+      "close": 30,
+      "closeGlyph": 11,
+      "bottomGap": 12,
+      "surface": "cell",
+      "startDegrees": -90,
+      "fullDegrees": 360
+    },
+    "ideaRow": {
+      "source": "New IdeaRow: the status list's row shape (SetupStatusList) as a Button with a chevron.",
+      "row": 44,
+      "glyph": 22,
+      "chevron": 13,
+      "separator": 0.5,
+      "leadBottom": 12
+    },
+    "strip": {
+      "source": "New LessonStrip: one line that names the task in hand, pinned under the bar with safeAreaInset(edge: .top) on the library, the editor it pushes and Recently Deleted.",
+      "side": 16,
+      "top": 4,
+      "bottom": 8,
+      "minHeight": 52,
+      "heightTwoLines": 58,
+      "radius": 26,
+      "padH": 14,
+      "padV": 10,
+      "symbolFrame": 28,
+      "symbol": 20,
+      "gap": 10,
+      "close": 30,
+      "closeGlyph": 11,
+      "stroke": 1,
+      "shadowY": 4,
+      "shadowBlur": 16,
+      "maxWidth": 560
+    }
+  },
+  "lessons": [
+    {
+      "id": "use",
+      "title": "lesson.use.title",
+      "detail": {
+        "existing": "use.detail"
+      },
+      "needsKeyboard": true,
+      "storage": "lessonDone.use",
+      "confirm": "The practice field holds the value of any text cutling in the store (typedACutling, as Switch to Cutling confirms).",
+      "alreadyDone": "setupTypedOnce is true: the setup guide's Switch to Cutling page is this lesson."
+    },
+    {
+      "id": "fill",
+      "title": "lesson.fill.title",
+      "detail": {
+        "copy": "lesson.fill.detail"
+      },
+      "needsKeyboard": true,
+      "storage": "lessonDone.fill",
+      "confirm": "The practice field holds the text of any cutling that has a blank, with every blank filled: its fixed parts in order with something between them.",
+      "absent": "While FillIns.isOn is false the lesson is absent and the count is of 3."
+    },
+    {
+      "id": "make",
+      "title": "lesson.make.title",
+      "detail": {
+        "copy": "lesson.make.detail"
+      },
+      "needsKeyboard": false,
+      "storage": "lessonDone.make",
+      "confirm": "The editor this lesson opened saved a cutling. Typing it afterwards is the reward, never the gate.",
+      "alreadyDone": "The store holds a cutling that is not one of the app's samples."
+    },
+    {
+      "id": "edit",
+      "title": "lesson.edit.title",
+      "detail": {
+        "copy": "lesson.edit.detail"
+      },
+      "needsKeyboard": false,
+      "storage": "lessonDone.edit",
+      "confirm": "Three tasks on the sample Try Me, each read from the store: its text differs from what it was when the task began; its id is in recentlyDeleted; its id is back in cutlings."
+    }
+  ],
+  "samples": {
+    "note": "Cutlings the app adds for practice. They are the app's, not the person's: neither counts toward the free five, and neither needs the unlock to be recovered.",
+    "starter": {
+      "name": {
+        "existing": "starter.name"
+      },
+      "value": {
+        "existing": "starter.value"
+      },
+      "symbol": "hand.wave.fill",
+      "tint": "brand",
+      "addedBy": "The setup guide, as today (StarterCutling.addIfEmpty). The edit lesson adds it again if it is in neither the library nor Recently Deleted.",
+      "idKey": "starterCutlingID"
+    },
+    "fill": {
+      "name": {
+        "copy": "sample.fill.name"
+      },
+      "value": {
+        "copy": "sample.fill.value"
+      },
+      "symbol": "figure.walk",
+      "tint": "blue",
+      "addedBy": "The fill lesson, whenever its page opens and no cutling in the store has a blank. If the sample is in Recently Deleted it is recovered instead of added.",
+      "id": "A fixed UUID in code (Cutling.fillSampleID), so every device knows the sample without a stored key and two devices adding it make one record.",
+      "place": "First in the list, so it is on the keyboard's first row.",
+      "stored": "The blank is stored as Cutling stores every blank (Placeholders.marked), a choice of three with the first picked."
+    },
+    "own": {
+      "name": {
+        "existing": "idea.email"
+      },
+      "value": {
+        "sample": "own.value"
+      },
+      "symbol": "envelope",
+      "tint": "blue",
+      "mockOnly": true
+    }
+  },
+  "practice": {
+    "note": "One page, PracticePage, serves three lessons. state is read, never stepped: which keyboard is up, whether the keyboard is asking for a blank, what the field holds.",
+    "states": {
+      "needsKeyboard": "KeyboardStatus says Cutling's keyboard is not added. The line says so and the bottom button opens the setup guide.",
+      "hold": "Another keyboard is up (SystemKeyboardRecorder.cutlingUp is false) and the field is empty: the touch-and-hold line and GlobeDemo, exactly as on Switch to Cutling.",
+      "tap": "Cutling's keyboard is up and the lesson is not confirmed.",
+      "ask": "Fill a Blank only: the keyboard has posted fillInShown and not yet fillInHidden.",
+      "worked": "The lesson's confirm rule holds. The green line, the next line, Continue."
+    },
+    "use": {
+      "title": {
+        "copy": "lesson.use.title"
+      },
+      "keys": [
+        "starter"
+      ],
+      "tap": {
+        "existing": "use.detail"
+      },
+      "typed": "starter",
+      "worked": {
+        "existing": "try.worked"
+      },
+      "next": {
+        "other": "try.next"
+      }
+    },
+    "fill": {
+      "title": {
+        "copy": "lesson.fill.title"
+      },
+      "keys": [
+        "starter",
+        "fill"
+      ],
+      "tap": {
+        "copy": "practice.tapNamed",
+        "name": "fill"
+      },
+      "ask": {
+        "copy": "fill.choose"
+      },
+      "typed": "fill",
+      "worked": {
+        "copy": "fill.worked"
+      },
+      "next": {
+        "copy": "fill.next"
+      }
+    },
+    "make": {
+      "title": {
+        "copy": "lesson.make.title"
+      },
+      "keys": [
+        "starter",
+        "fill",
+        "own"
+      ],
+      "tap": {
+        "copy": "practice.tapNamed",
+        "name": "own"
+      },
+      "typed": "own",
+      "worked": {
+        "copy": "make.worked"
+      },
+      "next": {
+        "copy": "make.next"
+      },
+      "status": {
+        "existing": "saved"
+      },
+      "keyboardOff": {
+        "existing": "make.savedOnly"
+      }
+    }
+  },
+  "ideas": [
+    {
+      "id": "email",
+      "label": {
+        "existing": "idea.email"
+      },
+      "symbol": "idea.email",
+      "opens": "New Text Cutling with Name holding this label and the cursor in Text"
+    },
+    {
+      "id": "phone",
+      "label": {
+        "existing": "idea.phone"
+      },
+      "symbol": "idea.phone",
+      "opens": "the same"
+    },
+    {
+      "id": "address",
+      "label": {
+        "existing": "idea.address"
+      },
+      "symbol": "idea.address",
+      "opens": "the same"
+    }
+  ],
+  "strip": {
+    "note": "What the strip says, by task and by the screen it is on. The name is the sample's current name, read by id.",
+    "tasks": [
+      "edit",
+      "delete",
+      "recover"
+    ],
+    "rowTitles": {
+      "edit": {
+        "existing": "edit.row.edit"
+      },
+      "delete": {
+        "existing": "edit.row.delete"
+      },
+      "recover": {
+        "existing": "edit.row.recover"
+      }
+    },
+    "lines": {
+      "edit.grid": {
+        "copy": "strip.edit",
+        "symbol": "edit.edit"
+      },
+      "edit.editor": {
+        "existing": "strip.inEditor",
+        "symbol": "edit.edit"
+      },
+      "delete.grid": {
+        "copy": "strip.delete",
+        "symbol": "edit.delete"
+      },
+      "delete.editor": {
+        "copy": "strip.delete",
+        "symbol": "edit.delete",
+        "note": "The person opened the sample again: the same line; Delete Cutling at the foot of the editor also counts."
+      },
+      "recover.grid": {
+        "copy": "strip.recover",
+        "symbol": "edit.recover"
+      },
+      "recover.deleted": {
+        "existing": "strip.inDeleted",
+        "symbol": "edit.recover"
+      },
+      "done.grid": {
+        "existing": "strip.done",
+        "symbol": "status.done",
+        "done": true
+      },
+      "done.deleted": {
+        "existing": "strip.done",
+        "symbol": "status.done",
+        "done": true
+      }
+    }
+  },
+  "copy": {
+    "lessons.count": "{n} of {total} done",
+    "card.next": "Next: {lesson}",
+    "card.where": "Find the lessons here, under How to Use Cutling.",
+    "lesson.use.title": "Use a Cutling",
+    "lesson.fill.title": "Fill a Blank",
+    "lesson.fill.detail": "One cutling, a different answer each time.",
+    "lesson.make.title": "Make Your Own",
+    "lesson.make.detail": "Save something you type again and again.",
+    "lesson.edit.title": "Edit, Delete and Recover",
+    "lesson.edit.detail": "Change a cutling, remove it and bring it back.",
+    "practice.tapNamed": "Tap **{name}** on the keyboard.",
+    "practice.needsKeyboard": "This lesson needs Cutling’s keyboard.",
+    "fill.choose": "Choose an answer for the blank, then tap **Insert**.",
+    "fill.worked": "Filled in and typed.",
+    "fill.next": "A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor.",
+    "sample.fill.name": "On My Way",
+    "sample.fill.value": "On my way! See you {When: soon | in 10 minutes | in an hour}.",
+    "make.lead": "Start with one of these, or anything you like.",
+    "make.worked": "Typed. It’s on your keyboard in every app.",
+    "make.next": "To make another, tap {plus} in your library.",
+    "edit.button": "Practice in Your Library",
+    "strip.edit": "Tap **{name}** and change its text.",
+    "strip.delete": "Tap {ellipsis} on **{name}**, then **Delete**.",
+    "strip.recover": "It’s not gone. Tap {ellipsis} at the top, then **Recently Deleted**.",
+    "field.clear": "Clear"
+  },
+  "copyNotes": {
+    "swiftKeys": {
+      "lessons.count": "%lld of %lld done",
+      "card.next": "Next: %@",
+      "practice.tapNamed": "Tap **%@** on the keyboard.",
+      "strip.edit": "Tap **%@** and change its text.",
+      "strip.delete": "Tap %@ on **%@**, then **Delete**.",
+      "strip.recover": "It’s not gone. Tap %@ at the top, then **Recently Deleted**.",
+      "make.next": "To make another, tap %@ in your library."
+    },
+    "fill.choose": "Insert is the keyboard's own key: each language writes it as CutlingKeyboard's Localizable.strings does.",
+    "fill.next": "Ask Each Time is the editor bar's own button: each language writes it as the app's strings do.",
+    "strip.delete": "Delete is the card menu's own word, and the first %@ is Image(systemName: \"ellipsis\").",
+    "strip.recover": "Recently Deleted is the More menu's own row.",
+    "sample.fill.value": "A translator writes the whole sentence, the blank's label and its three answers; the braces, colon and bars stay. The answers are whole phrases so no language has to bend a number.",
+    "card.where": "A TipKit title: plain text, no bold.",
+    "field.clear": "VoiceOver label of the field's clear button; never drawn."
+  },
+  "existingCopy": {
+    "note": "Strings the app has today in every locale, shown as they are. Keys ending .old are today's walkthrough, drawn only in the Now columns.",
+    "title": "How to Use Cutling",
+    "continue": "Continue",
+    "done": "Done",
+    "use.detail": "Tap a cutling and it's typed where you're writing.",
+    "try.hold": "Touch and hold the globe key on your keyboard, then choose Cutling.",
+    "try.placeholder": "Tap here",
+    "try.worked": "Cutling typed it. You're set.",
+    "starter.name": "Try Me",
+    "starter.value": "Cutling typed this for me.",
+    "saved": "Saved",
+    "idea.email": "Email",
+    "idea.phone": "Phone Number",
+    "idea.address": "Address",
+    "make.button": "New Text Cutling",
+    "make.savedOnly": "Nice! Your cutling is saved.",
+    "kbd.setup": "Keyboard Setup",
+    "edit.row.edit": "Edit",
+    "edit.row.delete": "Delete",
+    "edit.row.recover": "Recover",
+    "strip.inEditor": "Edit the text, then tap Back. Your changes save automatically.",
+    "strip.inDeleted": "Touch and hold a deleted cutling, then tap Recover.",
+    "strip.done": "Recovered! Your cutling is back.",
+    "chrome.lib": "Cutlings",
+    "chrome.search": "Search cutlings",
+    "chrome.deleted": "Recently Deleted",
+    "chrome.deletedNote": "Items will be permanently deleted after 30 days.",
+    "chrome.new": "New",
+    "chrome.name": "Name",
+    "chrome.text": "Text",
+    "chrome.deleteCutling": "Delete Cutling",
+    "chrome.deleteAll": "Delete All",
+    "editOpen.old": "Tap a card to open and edit it.",
+    "skip.old": "Skip Tutorial"
+  },
+  "voiceOver": {
+    "note": "Labels never drawn.",
+    "card close and strip close": "Close (the app has it in every locale)",
+    "field clear": "copy field.clear",
+    "card ring": "copy lessons.count, with its numbers",
+    "lesson row": "its title, then Done (the app has it) when done"
+  },
+  "keyboardCopy": {
+    "note": "Strings of the keyboard target (CutlingKeyboard/*.lproj), drawn on the fill-in stand-in.",
+    "type": "Type with Your Keyboard",
+    "paste": "Paste",
+    "insert": "Insert"
+  },
+  "fromOtherCards": {
+    "note": "Words another card owns.",
+    "try.next": "Cutling works this way in every app. To go back to your usual keyboard, touch and hold the globe key again.",
+    "source": "keyboard-setup/spec.json copy.try.next (REL-65c)"
+  },
+  "untranslated": {
+    "note": "Existing strings some locale lacks, found by check.mjs."
+  },
+  "retired": {
+    "note": "No longer shown once every card is built. They stay in the strings files until the unused-key check says no other screen uses them.",
+    "strings": [
+      "Welcome to Cutling! Let's create your first cutling together.",
+      "Tap + to start a new text cutling.",
+      "Give your cutling a name.",
+      "As you type, tap Ask Each Time above the keyboard to leave a blank you fill in each time. Or tap Next to skip.",
+      "Now type the text you want to save.",
+      "Tap a card to open and edit it.",
+      "To delete, tap a cutling to open it.",
+      "Scroll down and tap Delete Cutling to remove it.",
+      "Deleted cutlings will appear here for 30 days. (as a walkthrough step; Recently Deleted's empty state keeps it)",
+      "Tap here to save your cutling.",
+      "Skip Tutorial",
+      "Leave Tutorial?",
+      "Leave",
+      "Continue Tutorial",
+      "You can restart it anytime from How to Use Cutling in the keyboard settings.",
+      "Open the More menu, then Recently Deleted, to restore anything you removed."
+    ],
+    "code": [
+      "Cutling/TutorialOverlay.swift",
+      "EditorNameTip, EditorTextTip, EditorSaveTip, EditorBackTip, EditorDeleteTip, RecoverWhereTip and EditorTipAnchor in Cutling/IOSTips.swift",
+      "tutorialOverlay, tutorialHUD, tutorialFirstRecoverCard, tutorialGuardsDismiss, tutorialInterceptsBack and every TutorialCoordinator read in MainContentView, CutlingGrid, CardView, TextDetailView, RecentlyDeletedView, KeyboardView, CutlingApp",
+      "CutlingUITests/TutorialFillInUITests, TutorialLeftoverTipUITests",
+      "docs/tutorial.md"
+    ]
+  },
+  "rules": {
+    "offer": "The library card shows when lessonsOffered is true, lessonsCardClosed is false and at least one lesson is not done. lessonsOffered is set by SetupGuide.finish() on an install that began on 2.0 or later; someone updating from 1.x never sees the card and finds the lessons under How to Use Cutling.",
+    "alreadyDone": "Read each time the list or the card is drawn: use is done when setupTypedOnce is true; make is done when the store holds a cutling that is not a sample. Once true a lesson is stored as done and nothing un-does it.",
+    "next": "The next lesson is the first in order that is not done and can run here. A lesson that needs the keyboard cannot run while the keyboard is not added; it stays in the list and its page says why.",
+    "continueButton": "On the list, Continue opens the next lesson; with none left it reads Done and closes the sheet. On a lesson page, Continue goes back to the list, where the row's mark changes.",
+    "editLesson": "Practice in Your Library closes the sheet and shows the strip. The task is read from the store when it starts: the sample in Recently Deleted starts at recover; the sample in neither list is added again and starts at edit; otherwise edit. The strip's close ends it with the lesson not done; nothing is undone.",
+    "editGone": "If the sample is deleted for good during the recover task, the strip leaves and the lesson stays not done. Starting it again adds the sample again.",
+    "stripScope": "While the strip is up nothing is disabled, dimmed or intercepted. Search, Select, the More menu, Back and every card work as always.",
+    "quiet": "While a lesson page or the strip is up, no TipKit tip and no Siri tip shows (FillInTip, MoreMenuTip, the Shortcuts teaching's A1 and A2): the flag today's walkthrough sets for this, tutorialActive, is kept under the name lessonActive.",
+    "freeLimit": "A sample (the id stored under starterCutlingID, and Cutling.fillSampleID) never counts toward the free limit, and recovering a sample never opens the unlock sheet. Make Your Own saves through the same path as the library's + and meets the same limit and the same unlock sheet.",
+    "fillOff": "While FillIns.isOn is false there are three lessons, the fill sample is not added, and the count reads of 3.",
+    "wrongKey": "A different cutling tapped on a practice page is typed like any other and nothing is said; the line stays. The confirm rules read \"holds\", so the right text typed after it still counts.",
+    "triangle": "The More menu's Keyboard Setup row shows its warning triangle only while the keyboard is not added. Full Access off alone never shows it (parked here by the setup guide's spec)."
+  },
+  "storage": {
+    "note": "All in UserDefaults.standard unless it says otherwise. Each is written once and cleared by nothing.",
+    "lessonDone.use": "Bool",
+    "lessonDone.fill": "Bool",
+    "lessonDone.make": "Bool",
+    "lessonDone.edit": "Bool",
+    "lessonsOffered": "Bool. Set by SetupGuide.finish() on an install that began on 2.0.",
+    "lessonsCardClosed": "Bool. Set by the card's close button, and when the last lesson is done.",
+    "kept": "hasSeenInteractiveTutorial stays as the flag that lets the contextual tips show; SetupGuide.finish() still sets it. Nothing else reads it."
+  },
+  "notices": {
+    "note": "Darwin notifications, posted by the keyboard as keyboardShown and keyboardHidden are today. Posting needs no Full Access.",
+    "fillInShown": "com.matsuokengo.Cutling.fillInShown, when FillInPanel opens",
+    "fillInHidden": "com.matsuokengo.Cutling.fillInHidden, when it closes by Insert, by its close button or with the keyboard",
+    "absent": "A notice that never arrives leaves the page on its tap line, which still reads true."
+  },
+  "motion": {
+    "note": "Nothing here loops. Each change of state uses a system transition; the times are what the mock draws.",
+    "ease": {
+      "note": "easeInOut for every change of state",
+      "curve": [
+        0.42,
+        0,
+        0.58,
+        1
+      ]
+    },
+    "slide": {
+      "note": "The touch mark's one move, from the globe to the Cutling row: s(u) = 6u^5 - 15u^4 + 10u^3, which starts and ends with no speed and no acceleration.",
+      "poly": [
+        6,
+        -15,
+        10
+      ],
+      "powers": [
+        5,
+        4,
+        3
+      ]
+    },
+    "plot": {
+      "dt": 0.01,
+      "w": 560,
+      "h": 120,
+      "pad": 28,
+      "gap": 18,
+      "window": 1.4,
+      "seamWindow": 0.8,
+      "seamWindowNote": "Seconds each side of a loop's seam in which check.mjs requires the touch mark's speed, acceleration and jump to be zero."
+    },
+    "markIn": 0.2,
+    "markOut": 0.25,
+    "press": 0.1,
+    "dissolve": 0.4,
+    "globe": {
+      "length": 5,
+      "events": {
+        "markGlobe": 0.8,
+        "press": 1,
+        "menu": 1.5,
+        "slide": 2,
+        "arrive": 2.6,
+        "release": 3,
+        "back": 3.4,
+        "dissolve": 4.6
+      },
+      "menuLength": 0.25,
+      "slideLength": 0.6,
+      "pickAt": 2.45,
+      "swapLength": 0.3,
+      "still": 2.8,
+      "frames": [
+        0.4,
+        1.2,
+        1.9,
+        2.3,
+        2.8,
+        3.8
+      ]
+    },
+    "tick": {
+      "note": "A lesson row's mark when its lesson has just been done and the list comes back: Image(systemName:) with contentTransition(.symbolEffect(.replace)), a success haptic, and the count in the subtitle with contentTransition(.numericText()).",
+      "wait": 0.35,
+      "out": 0.15,
+      "in": 0.2,
+      "fromScale": 0.8,
+      "length": 1,
+      "frames": [
+        0.2,
+        0.42,
+        0.5,
+        0.6,
+        0.9
+      ],
+      "reduceMotion": "The system cross-fades the symbol; the count changes without rolling."
+    },
+    "strip": {
+      "note": "The strip arriving, a task being done, and the next line. Animation .smooth throughout. The old line is gone before the new one appears: a plain cross-fade put two sentences on top of each other (seen on the first render of the motion sheet).",
+      "enter": 0.3,
+      "enterOffset": 8,
+      "check": 0.2,
+      "dwell": 0.9,
+      "swapOut": 0.12,
+      "swapIn": 0.13,
+      "leave": 0.25,
+      "doneHold": 3,
+      "from": "delete.grid",
+      "to": "recover.grid",
+      "events": {
+        "enter": 0,
+        "done": 1.2,
+        "swap": 2.1,
+        "settled": 2.35
+      },
+      "length": 3,
+      "frames": [
+        0.1,
+        0.3,
+        1.4,
+        2.1,
+        2.16,
+        2.22,
+        2.29,
+        2.35
+      ],
+      "reduceMotion": "No slide: the strip and each line fade."
+    },
+    "card": {
+      "note": "The library card when the last lesson is done or its close button is pressed: the grid's own item-removal animation (spring 0.35, bounce 0.2, as every card leaves).",
+      "spring": 0.35,
+      "bounce": 0.2
+    }
+  },
+  "keyboardBehaviour": {
+    "note": "Text fields the mocks draw.",
+    "practiceField": {
+      "iPhone": "Takes focus as the page appears, so a keyboard is up from the first frame. It sits component.page.headerBottom under the title and never moves. The page is a ScrollView whose bottom inset is the keyboard; nothing under the field needs scrolling on an iPhone 17. When the fill-in panel opens the keyboard grows and the scroll view's inset follows it; the field and the line stay where they are. When the lesson is confirmed, Continue appears component.page.button.bottomKeyboardUp above the keyboard and the keyboard stays up.",
+      "iPad": "The form sheet moves up with the keyboard, as iOS moves every form sheet. With a hardware keyboard no keyboard is on screen: the hold line shows and Back is the way out.",
+      "Android": "n/a: Cutling ships on iOS and macOS only."
+    },
+    "editorFields": {
+      "iPhone": "Name and Text in New Text Cutling are the editor's own and behave as they do today: opened from an idea, the cursor starts in Text and Apple's keyboard rises over the lower half of the form, which scrolls.",
+      "iPad": "As today.",
+      "Android": "n/a"
+    },
+    "strip": "The strip is pinned at the top, so no keyboard covers it or moves it."
+  },
+  "screens": [
+    {
+      "id": "C0",
+      "title": "Library, the lessons card",
+      "device": "phone",
+      "build": "libraryCard",
+      "state": {
+        "cards": [
+          "starter"
+        ],
+        "card": {
+          "done": [
+            "use"
+          ],
+          "next": "fill"
+        }
+      },
+      "copy": [
+        "card.next"
+      ],
+      "controls": [
+        "LessonsCard (new), first item of CutlingGrid",
+        "Button"
+      ]
+    },
+    {
+      "id": "C1",
+      "title": "Library, card closed",
+      "device": "phone",
+      "build": "libraryTip",
+      "state": {
+        "cards": [
+          "starter"
+        ]
+      },
+      "copy": [
+        "card.where"
+      ],
+      "controls": [
+        "TipKit popoverTip on the Keyboard toolbar button"
+      ]
+    },
+    {
+      "id": "L0",
+      "title": "How to Use Cutling",
+      "device": "phone",
+      "build": "lessons",
+      "state": {
+        "done": [
+          "use"
+        ]
+      },
+      "copy": [
+        "lessons.count",
+        "lesson.use.title",
+        "lesson.fill.title",
+        "lesson.fill.detail",
+        "lesson.make.title",
+        "lesson.make.detail",
+        "lesson.edit.title",
+        "lesson.edit.detail"
+      ],
+      "controls": [
+        "sheet",
+        "NavigationStack",
+        "AppleSheetPage",
+        "LessonRow (new)"
+      ]
+    },
+    {
+      "id": "L0d",
+      "title": "How to Use Cutling, all done",
+      "device": "phone",
+      "build": "lessons",
+      "state": {
+        "done": [
+          "use",
+          "fill",
+          "make",
+          "edit"
+        ]
+      },
+      "copy": [],
+      "controls": [
+        "AppleSheetPage"
+      ]
+    },
+    {
+      "id": "U0",
+      "title": "A lesson that needs the keyboard, keyboard not added",
+      "device": "phone",
+      "build": "practice",
+      "state": {
+        "lesson": "use",
+        "state": "needsKeyboard"
+      },
+      "copy": [
+        "practice.needsKeyboard"
+      ],
+      "controls": [
+        "AppleSheetPage",
+        "KeyboardStatus",
+        "SetupGuide"
+      ]
+    },
+    {
+      "id": "U1",
+      "title": "Use a Cutling, another keyboard up",
+      "device": "phone",
+      "build": "practice",
+      "state": {
+        "lesson": "use",
+        "state": "hold"
+      },
+      "copy": [],
+      "controls": [
+        "PracticePage (new)",
+        "TryField",
+        "GlobeDemo",
+        "SystemKeyboardRecorder"
+      ],
+      "t": 2.8
+    },
+    {
+      "id": "U2",
+      "title": "Use a Cutling, Cutling up",
+      "device": "phone",
+      "build": "practice",
+      "state": {
+        "lesson": "use",
+        "state": "tap"
+      },
+      "copy": [],
+      "controls": [
+        "PracticePage (new)",
+        "TryField",
+        "the real keyboard"
+      ]
+    },
+    {
+      "id": "U3",
+      "title": "Use a Cutling, it typed",
+      "device": "phone",
+      "build": "practice",
+      "state": {
+        "lesson": "use",
+        "state": "worked"
+      },
+      "copy": [],
+      "controls": [
+        "PracticePage (new)"
+      ]
+    },
+    {
+      "id": "F1",
+      "title": "Fill a Blank, Cutling up",
+      "device": "phone",
+      "build": "practice",
+      "state": {
+        "lesson": "fill",
+        "state": "tap"
+      },
+      "copy": [
+        "practice.tapNamed",
+        "sample.fill.name"
+      ],
+      "controls": [
+        "PracticePage (new)",
+        "TryField",
+        "the real keyboard"
+      ]
+    },
+    {
+      "id": "F2",
+      "title": "Fill a Blank, the keyboard asks",
+      "device": "phone",
+      "build": "practice",
+      "state": {
+        "lesson": "fill",
+        "state": "ask"
+      },
+      "copy": [
+        "fill.choose",
+        "sample.fill.value"
+      ],
+      "controls": [
+        "PracticePage (new)",
+        "the keyboard's own FillInPanel",
+        "Darwin notice fillInShown"
+      ]
+    },
+    {
+      "id": "F3",
+      "title": "Fill a Blank, filled and typed",
+      "device": "phone",
+      "build": "practice",
+      "state": {
+        "lesson": "fill",
+        "state": "worked"
+      },
+      "copy": [
+        "fill.worked",
+        "fill.next",
+        "field.clear"
+      ],
+      "controls": [
+        "PracticePage (new)"
+      ]
+    },
+    {
+      "id": "M1",
+      "title": "Make Your Own",
+      "device": "phone",
+      "build": "ideas",
+      "state": {},
+      "copy": [
+        "make.lead"
+      ],
+      "controls": [
+        "AppleSheetPage",
+        "IdeaRow (new)"
+      ]
+    },
+    {
+      "id": "M2",
+      "title": "New Text Cutling, opened from an idea",
+      "device": "phone",
+      "build": "editorNew",
+      "unchanged": true,
+      "state": {},
+      "copy": [],
+      "controls": [
+        "the real editor (TextDetailView in NewCutlingSheet), unchanged"
+      ]
+    },
+    {
+      "id": "M3",
+      "title": "Make Your Own, saved: now type it",
+      "device": "phone",
+      "build": "practice",
+      "state": {
+        "lesson": "make",
+        "state": "tap"
+      },
+      "copy": [],
+      "controls": [
+        "PracticePage (new)",
+        "ToolbarItem(placement: .principal)"
+      ]
+    },
+    {
+      "id": "M4",
+      "title": "Make Your Own, it typed",
+      "device": "phone",
+      "build": "practice",
+      "state": {
+        "lesson": "make",
+        "state": "worked"
+      },
+      "copy": [
+        "make.worked",
+        "make.next"
+      ],
+      "controls": [
+        "PracticePage (new)"
+      ]
+    },
+    {
+      "id": "E1",
+      "title": "Edit, Delete and Recover",
+      "device": "phone",
+      "build": "editPage",
+      "state": {
+        "done": []
+      },
+      "copy": [
+        "edit.button",
+        "strip.edit",
+        "strip.delete",
+        "strip.recover"
+      ],
+      "controls": [
+        "AppleSheetPage",
+        "AppleSheetRowView"
+      ]
+    },
+    {
+      "id": "S1",
+      "title": "Strip: edit, in the library",
+      "device": "phone",
+      "build": "libraryStrip",
+      "state": {
+        "cards": [
+          "starter",
+          "fill",
+          "own"
+        ],
+        "strip": "edit.grid"
+      },
+      "copy": [],
+      "controls": [
+        "LessonStrip (new)",
+        "safeAreaInset(edge: .top)"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Strip: edit, in the editor",
+      "device": "phone",
+      "build": "editorStrip",
+      "state": {
+        "strip": "edit.editor"
+      },
+      "copy": [],
+      "controls": [
+        "LessonStrip (new)",
+        "the real editor, unchanged"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Strip: delete",
+      "device": "phone",
+      "build": "libraryStrip",
+      "state": {
+        "cards": [
+          "starter",
+          "fill",
+          "own"
+        ],
+        "changed": true,
+        "strip": "delete.grid"
+      },
+      "copy": [],
+      "controls": [
+        "LessonStrip (new)",
+        "the card's own menu"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Strip: recover, in the library",
+      "device": "phone",
+      "build": "libraryStrip",
+      "state": {
+        "cards": [
+          "fill",
+          "own"
+        ],
+        "strip": "recover.grid"
+      },
+      "copy": [],
+      "controls": [
+        "LessonStrip (new)",
+        "the More menu"
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "Strip: recover, in Recently Deleted",
+      "device": "phone",
+      "build": "deletedStrip",
+      "state": {
+        "strip": "recover.deleted"
+      },
+      "copy": [],
+      "controls": [
+        "LessonStrip (new)",
+        "RecentlyDeletedView, unchanged"
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "Strip: done",
+      "device": "phone",
+      "build": "libraryStrip",
+      "state": {
+        "cards": [
+          "starter",
+          "fill",
+          "own"
+        ],
+        "changed": true,
+        "strip": "done.grid"
+      },
+      "copy": [],
+      "controls": [
+        "LessonStrip (new)"
+      ]
+    },
+    {
+      "id": "F2s",
+      "title": "Fill a Blank on a small iPhone",
+      "device": "small",
+      "build": "practice",
+      "state": {
+        "lesson": "fill",
+        "state": "ask"
+      },
+      "copy": [],
+      "controls": [
+        "PracticePage (new)"
+      ]
+    },
+    {
+      "id": "U1s",
+      "title": "Use a Cutling on a small iPhone, another keyboard up",
+      "device": "small",
+      "build": "practice",
+      "state": {
+        "lesson": "use",
+        "state": "hold"
+      },
+      "copy": [],
+      "controls": [
+        "PracticePage (new)"
+      ]
+    },
+    {
+      "id": "L0p",
+      "title": "How to Use Cutling on an iPad",
+      "device": "pad",
+      "build": "lessons",
+      "state": {
+        "done": [
+          "use",
+          "fill"
+        ]
+      },
+      "copy": [],
+      "controls": [
+        "form sheet",
+        "AppleSheetPage"
+      ]
+    }
+  ],
+  "flow": {
+    "file": "00-the-walkthrough",
+    "title": "Cutling's walkthrough, rebuilt: four lessons, each done by hand",
+    "lead": "In order, as a new person meets it after setup. Nothing is dimmed and nothing is locked. Each lesson's own sheet shows it beside today's walkthrough and the best app's.",
+    "order": [
+      "C0",
+      "L0",
+      "U2",
+      "U3",
+      "F1",
+      "F2",
+      "F3",
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "E1",
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6"
+    ],
+    "captions": {
+      "C0": "A card in the library offers it",
+      "L0": "Four lessons; setup already did the first",
+      "U2": "Lesson 1 again, for anyone who skipped it",
+      "U3": "It typed",
+      "F1": "Lesson 2: a sample with a blank",
+      "F2": "The keyboard asks; the line follows",
+      "F3": "Filled in and typed",
+      "M1": "Lesson 3: three things worth saving",
+      "M2": "The real editor, name filled in",
+      "M3": "Saved. Now type it",
+      "M4": "Their own cutling, typed",
+      "E1": "Lesson 4: three tasks on Try Me",
+      "S1": "In the real library, one line",
+      "S2": "The line follows into the editor",
+      "S3": "Edited: now delete it",
+      "S4": "Deleted: it is not gone",
+      "S5": "Recently Deleted",
+      "S6": "Recovered. Done"
+    }
+  },
+  "sheets": [
+    {
+      "id": "01",
+      "file": "01-where-it-starts",
+      "title": "Where a person meets it",
+      "lead": "Today the walkthrough is one row in Keyboard settings that starts a locked overlay. Now a card waits in the library after setup, and the same list opens from How to Use Cutling.",
+      "columns": [
+        {
+          "kind": "now",
+          "shot": "t13",
+          "note": "Today, from How to Use Cutling only: the library dims, every control but one is disabled, and a bar counts twelve steps. Leaving ends it; coming back starts at step one."
+        },
+        {
+          "kind": "ref",
+          "src": "things-offer",
+          "app": "Things",
+          "note": "Asks once whether to keep its tutorial project, and says where it lives."
+        },
+        {
+          "kind": "ref",
+          "src": "discord-card",
+          "app": "Discord",
+          "note": "A small card with a count that waits where the person already is."
+        },
+        {
+          "kind": "new",
+          "screen": "C0",
+          "note": "After setup the library's first item is a card: a ring with one of four parts already green, the name How to Use Cutling, and the next lesson. A tap opens the list; the close button puts it away for good."
+        },
+        {
+          "kind": "new",
+          "screen": "L0",
+          "note": "The list, in the setup guide's layout. Setup's Switch to Cutling page was lesson 1, so it arrives ticked. Any row opens its lesson; Continue opens the next one."
+        },
+        {
+          "kind": "new",
+          "screen": "C1",
+          "note": "Closing the card shows one tip on the Keyboard button saying where the lessons live. It shows once."
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "file": "02-use-a-cutling",
+      "title": "Lesson 1. Use a Cutling",
+      "lead": "The setup guide's Switch to Cutling page already is this lesson, so most people arrive with it done. The same page stands here for anyone who skipped it, and for a replay.",
+      "columns": [
+        {
+          "kind": "missing",
+          "text": "Using a cutling is not in today’s walkthrough",
+          "note": "Today's walkthrough never reaches the keyboard. It makes, edits, deletes and recovers a cutling in the library and stops."
+        },
+        {
+          "kind": "ref",
+          "src": "wispr-try",
+          "app": "Wispr Flow",
+          "note": "A page that is a field and the keyboard, with the task as its title."
+        },
+        {
+          "kind": "new",
+          "screen": "U1",
+          "note": "Another keyboard is up: the same line and the same picture as Switch to Cutling."
+        },
+        {
+          "kind": "new",
+          "screen": "U2",
+          "note": "Cutling is up: the line says tap."
+        },
+        {
+          "kind": "new",
+          "screen": "U3",
+          "note": "The field holds a cutling: the green line, how to switch back, and Continue, which returns to the list."
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "file": "03-fill-a-blank",
+      "title": "Lesson 2. Fill a Blank",
+      "lead": "Today the walkthrough asks a person to put a blank into a cutling they are still inventing. What they need is to fill one, on the keyboard, once.",
+      "columns": [
+        {
+          "kind": "missing",
+          "text": "Filling a blank is not in today’s walkthrough",
+          "note": "Today: one line in the bar over the editor's keyboard says to tap Ask Each Time while typing. Filling a blank is never shown."
+        },
+        {
+          "kind": "ref",
+          "src": "wispr-worked",
+          "app": "Wispr Flow",
+          "note": "The way on appears only when the try has worked."
+        },
+        {
+          "kind": "new",
+          "screen": "F1",
+          "note": "The lesson adds one sample, On My Way, whose last words are a blank. The line names it."
+        },
+        {
+          "kind": "new",
+          "screen": "F2",
+          "note": "Tapped: the keyboard shows its own fill-in screen, three answers with the first picked. The line changes to say choose, then Insert."
+        },
+        {
+          "kind": "new",
+          "screen": "F3",
+          "note": "The field holds the finished sentence: the green line, then where blanks come from. The field has a clear button for another go."
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "file": "04-make-your-own",
+      "title": "Lesson 3. Make Your Own",
+      "lead": "Today the person is told to invent a cutling under a dimmed screen. Now they pick something worth saving, type it in the real editor, and then type it from the keyboard.",
+      "columns": [
+        {
+          "kind": "now",
+          "shot": "t14",
+          "note": "Today, step 2: a ring on +, the rest disabled."
+        },
+        {
+          "kind": "now",
+          "shot": "t15",
+          "note": "Today, step 3: a tip over the name field and the bar over the form."
+        },
+        {
+          "kind": "new",
+          "screen": "M1",
+          "note": "Three things most people type again and again, or New Text Cutling for anything else."
+        },
+        {
+          "kind": "new",
+          "screen": "M2",
+          "note": "The real editor, as + opens it, with the name filled in and the cursor in Text. Nothing is laid over it."
+        },
+        {
+          "kind": "new",
+          "screen": "M3",
+          "note": "Saved: the lesson is done. The page becomes a field, and the new cutling is on the keyboard."
+        },
+        {
+          "kind": "new",
+          "screen": "M4",
+          "note": "Their own words, typed by Cutling. Then where + is."
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "file": "05-edit-delete-recover",
+      "title": "Lesson 4. Edit, Delete and Recover: the page and the first task",
+      "lead": "These three happen in the real library, so the lesson goes there. One line under the bar names the task; everything else on the screen works as always.",
+      "columns": [
+        {
+          "kind": "now",
+          "old": "oldEditOpen",
+          "note": "Today, step 7: the person's own new cutling is ringed and every other control is disabled."
+        },
+        {
+          "kind": "ref",
+          "src": "discord-strip",
+          "app": "Discord",
+          "note": "The real screen, live, with one slim strip naming the task."
+        },
+        {
+          "kind": "new",
+          "screen": "E1",
+          "note": "The three tasks, on the sample Try Me. The button closes the sheet and starts them."
+        },
+        {
+          "kind": "new",
+          "screen": "S1",
+          "note": "The library, undimmed. The strip names the first task."
+        },
+        {
+          "kind": "new",
+          "screen": "S2",
+          "note": "In the editor the strip says what to do there. Going back saves."
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "file": "06-delete-and-recover",
+      "title": "Lesson 4, continued: delete it, then bring it back",
+      "lead": "The strip ticks when the store shows the task done, waits a moment, and names the next.",
+      "columns": [
+        {
+          "kind": "now",
+          "old": "oldRecover",
+          "note": "Today, step 12: Recently Deleted dimmed, the first card ringed, Back hidden."
+        },
+        {
+          "kind": "ref",
+          "src": "discord-next",
+          "app": "Discord",
+          "note": "A done task turns into the next one."
+        },
+        {
+          "kind": "new",
+          "screen": "S3",
+          "note": "The text changed: now delete it from the card's own menu."
+        },
+        {
+          "kind": "new",
+          "screen": "S4",
+          "note": "Try Me has left the library. The strip says it is not gone, and where to look."
+        },
+        {
+          "kind": "new",
+          "screen": "S5",
+          "note": "In Recently Deleted the strip gives the gesture."
+        },
+        {
+          "kind": "new",
+          "screen": "S6",
+          "note": "Recovered: a green check, a success haptic, and the strip leaves after three seconds. The card leaves the library."
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "file": "07-leaving-and-coming-back",
+      "title": "Leaving, coming back, and a keyboard that is not there",
+      "lead": "Each lesson is done or not done, and that is all that is stored. Nothing has to be resumed.",
+      "columns": [
+        {
+          "kind": "ref",
+          "src": "atoms-menu",
+          "app": "Atoms",
+          "note": "Lessons as short named things in a list, each with its own mark."
+        },
+        {
+          "kind": "new",
+          "screen": "C1",
+          "note": "Card closed: one tip says where the lessons are."
+        },
+        {
+          "kind": "new",
+          "screen": "U0",
+          "note": "The keyboard was never added (Set Up Later): a lesson that needs it says so and offers Keyboard Setup. Lessons 3 and 4 run without it."
+        },
+        {
+          "kind": "new",
+          "screen": "L0d",
+          "note": "All four done. Every row still opens its lesson, so any of them can be done again."
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "file": "08-small-iphone-and-ipad",
+      "title": "A small iPhone and an iPad",
+      "lead": "The same pages on a 375 by 667 screen and in an iPad's form sheet.",
+      "columns": [
+        {
+          "kind": "new",
+          "screen": "U1s",
+          "note": "iPhone SE, another keyboard up: no room for the picture, so the line teaches alone, as on Switch to Cutling."
+        },
+        {
+          "kind": "new",
+          "screen": "F2s",
+          "note": "iPhone SE, the keyboard asking: the field and the line stay clear of the taller keyboard."
+        },
+        {
+          "kind": "new",
+          "screen": "L0p",
+          "note": "iPad: the list in the form sheet, 88 pt insets."
+        }
+      ]
+    }
+  ],
+  "motionSheet": {
+    "file": "09-motion",
+    "title": "What moves",
+    "lead": "Three changes of state, frame by frame at the times in motion.*.frames. Open mock.html?motion=strip&play=1 (or tick) to watch one.",
+    "names": {
+      "tick": "A lesson is done: the row's mark and the count",
+      "strip": "The strip: it arrives, a task is done, the next line takes its place (the strip grows from one line to two)",
+      "card": "The library card leaves with the grid's own removal, as any card does"
+    }
+  }
+}
