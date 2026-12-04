@@ -5,6 +5,7 @@
 //  Films Choose Icon's search field in Shortcuts and then in Cutling doing the same things, for scripts/film-shots.sh's
 //  screenshot burst: the field pressed (the end-search x appears beside it), a letter typed (the clear button appears in
 //  the field), the clear button tapped, then the x. Each move prints "MARK <epoch> <who> <move>" so the frames line up.
+//  Two more tests hold the icon's shrinking into the bar still at eight scroll positions in each app.
 //
 //  Copyright (c) 2026 Kenneth Johannes Fang. All rights reserved.
 //
@@ -40,6 +41,71 @@ final class SearchFieldFilmUITests: XCTestCase {
             app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: e.midX, dy: e.midY)).tap(); sleep(2)
         }
         mark("\(who) done")
+    }
+
+    private var count = 0
+
+    private func shot(_ name: String) {
+        count += 1
+        let data = XCUIScreen.main.screenshot().pngRepresentation
+        if let dir = ProcessInfo.processInfo.environment["FORMAT_TEST_SHOTS"] {
+            try? data.write(to: URL(fileURLWithPath: dir).appendingPathComponent("\(name)_\(count < 10 ? "0" : "")\(count).png"))
+        }
+        mark(name)
+    }
+
+    /// The icon shrinking into the bar as the content scrolls: the content dragged up a little at a time and held, a
+    /// screenshot at each stop, where the icon has come to rest. (How it follows a moving scroll is in the recording of
+    /// ChooseIconWalkUITests' first page swipe.)
+    private func collapse(_ app: XCUIApplication, _ who: String, field: XCUIElement) {
+        sleep(2)
+        shot("\(who)_collapse_rest")
+        let f = field.frame
+        let window = app.coordinate(withNormalizedOffset: .zero)
+        // A point in the card's margin left of the symbols, under the field: a drag that starts on a symbol scrolls nothing
+        // in Shortcuts (filmed on iPad). The content moves under the point, the point stays.
+        let x = f.minX - 8, y = min(f.maxY + 90, app.frame.maxY - 80)
+        let from = window.withOffset(CGVector(dx: x, dy: y))
+        for step in 1...8 {
+            let to = window.withOffset(CGVector(dx: x, dy: y - 34))
+            from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 0.6)
+            sleep(1)
+            shot("\(who)_collapse_step\(step)")
+        }
+    }
+
+    func testCShortcutsIconCollapse() throws {
+        let app = XCUIApplication(bundleIdentifier: "com.apple.shortcuts")
+        app.launch()
+        sleep(3)
+        let tile = app.collectionViews.firstMatch.cells.allElementsBoundByIndex.first { $0.frame.width > 150 && !$0.frame.isEmpty }
+        guard let tile else { throw XCTSkip("No tile in the Shortcuts library") }
+        tile.press(forDuration: 1.2)
+        let choose = app.buttons["Choose Icon"].firstMatch
+        XCTAssertTrue(choose.waitForExistence(timeout: 5), "No Choose Icon in Shortcuts' tile menu")
+        choose.tap()
+        let field = app.descendants(matching: .any).matching(NSPredicate(format: "placeholderValue == 'Search Symbols'")).firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 5), "No Search Symbols field")
+        collapse(app, "shortcuts", field: field)
+    }
+
+    func testDCutlingIconCollapse() throws {
+        let app = XCUIApplication()
+        app.launchArguments += ["-SNAPSHOT_MODE", "-PROMO_MODE", "-PROMO_LANG", "en", "-hasSeenInteractiveTutorial", "YES",
+                                "-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-UnlockAsPastBuyer", "-hasCompletedSetup", "YES"]
+        app.launch()
+        let card = app.descendants(matching: .any).matching(identifier: "cutlingCard").firstMatch
+        XCTAssertTrue(card.waitForExistence(timeout: 60), "No cards")
+        sleep(2)
+        let tipClose = app.buttons.matching(NSPredicate(format: "label == 'Close'")).firstMatch
+        if tipClose.waitForExistence(timeout: 3) { tipClose.tap(); sleep(1) }
+        card.press(forDuration: 1.2)
+        let choose = app.buttons["Choose Icon"].firstMatch
+        XCTAssertTrue(choose.waitForExistence(timeout: 5), "No Choose Icon in the card's menu")
+        choose.tap()
+        let field = app.descendants(matching: .any)["iconSearch"].firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 5), "No Search Symbols field")
+        collapse(app, "cutling", field: field)
     }
 
     func testAShortcuts() throws {

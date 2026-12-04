@@ -7,81 +7,153 @@
 //  one scroll. Picking a colour or a symbol changes the preview at once and the sheet stays open. Without a colour
 //  binding (the Share extension's cards have no colour) only the symbols show.
 //
+//  Every number here is measured on Shortcuts' own sheet (iPad Air 13-inch, iOS 27.2, light and dark; the films and
+//  sheets are named in docs/plans/release-2.0/proof/shortcuts-cards.md).
+//
 //  Copyright (c) 2026 Kenneth Johannes Fang. All rights reserved.
 //
 
 import SwiftUI
+import os
+
+/// Where the scrolling content stands. Kept out of the view's own state so that a scroll re-evaluates the icon alone,
+/// never the 1,300 symbols under it.
+@MainActor @Observable
+final class IconPickerScroll {
+    /// The top of the icon's place in the content, measured from the top of the area under the bar; nil before layout.
+    var slotTop: CGFloat?
+}
 
 struct IconPickerView: View {
     @Binding var selectedIcon: String
     var color: Binding<Color>?
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var colorScheme
     @State private var searchText = ""
     /// The search field has the keyboard.
     @State private var searchFocused = false
-    /// Searching, as Shortcuts shows it: while the field is focused or holds words, the colours step aside, the symbols'
-    /// card rises under the icon, and a round × beside the field ends the search (filmed on iOS 27.2).
-    private var searching: Bool { searchShown }
-    /// Set in its own animated transaction, apart from the keyboard: ended in the same pass as the keyboard hid, the layout
-    /// snapped back between two frames while only the x faded (filmed, iOS 27.2).
+    /// Searching, as Shortcuts shows it: from the moment the field is pressed until the round × ends it, the colours step
+    /// aside, the symbols' card rises under the icon and the × stands beside the field (filmed on iOS 27.2).
     @State private var searchShown = false
-    /// The large icon has scrolled under the top bar: Shortcuts then shows the icon small in the bar's middle.
-    @State private var iconInBar = false
     /// The sheet's top bar height: none on the iPhone Duo's outer screen, where the close button moves to the side column.
     @State private var topInset: CGFloat = 56
     /// The colour card's inner width, which sets how many wells a row holds.
     @State private var swatchRowWidth: CGFloat = 364
+    /// The symbol card's inner width, which sets how many symbols a row holds.
+    @State private var symbolRowWidth: CGFloat = 384
+    @State private var scroll = IconPickerScroll()
+    /// While the keyboard is up on a sheet the system lifts (the iPad's), how far the content was scrolled for it: the
+    /// content is held that much taller than the sheet, so the scroll stays when a search leaves one row of results,
+    /// as Shortcuts' does. Back to 0 as the keyboard goes, when a short page falls back to the top.
+    @State private var keyboardLift: CGFloat = 0
+    #if os(macOS)
+    /// The large icon has scrolled under the top bar: the Mac then shows it small in the bar's middle.
+    @State private var iconInBar = false
+    #endif
 
     init(selectedIcon: Binding<String>, color: Binding<Color>? = nil) {
         _selectedIcon = selectedIcon
         self.color = color
     }
 
-    /// Shortcuts' fifteen colours, in its order, each read at its well's base from its Choose Icon (iOS 27.2); it offers
-    /// no colour wheel, and a card keeps a colour it already has.
-    private static let swatches: [Color] = [
-        "fa5665", "ff7d5d", "f7a246", "fab801", "38c554",
-        "01cba7", "01aff6", "1281ff", "3c5dbe", "804cbe",
-        "b671e2", "f583d2", "7f8994", "89a38e", "a78a6a",
-    ].compactMap { Cutling.color(fromHex: $0) }
+    // MARK: Shortcuts' measures
 
-    /// Shortcuts' fill for a colour: the colour mixed with 11.5 % white at the top, the colour itself at the bottom, a
-    /// straight line between (measured on its wells and its icon; SwiftUI's `.gradient` shifts it about twice as far).
+    /// The colour card's corners: 32 pt, the symbol card's 36 pt, both continuous (fitted on Shortcuts' iPad sheet, the
+    /// edge of every pixel row of each corner against continuous corners of 26 to 40 pt).
+    static let colourCardCorner: CGFloat = 32
+    static let symbolCardCorner: CGFloat = 36
+    /// The icon: 89.5 pt with a 22.5 pt corner, its glyph 44 pt.
+    static let iconSide: CGFloat = 89.5
+    /// The icon in the bar once the content has scrolled: 26.7 pt, a third of its place lower than the bar's top.
+    static let barIconSide: CGFloat = 26.7
+    /// How far the content scrolls while the icon shrinks into the bar (42 pt of scroll took it from 89.5 to 71 pt).
+    static let collapseDistance: CGFloat = 146
+    /// The bar icon's middle above the bar's lower edge (24.5 pt under the sheet's top, under a 56 pt bar).
+    static let barIconLift: CGFloat = 31.5
+    /// The field rises and falls in one move, fast at first and slowing with no overshoot.
+    static let searchMotion = Animation.smooth(duration: 0.36)
+
+    /// Shortcuts' fifteen colours in its order, each as its well's lowest row shows it in light and in dark (a line fitted
+    /// through every pixel row of each well; it offers no colour wheel, and a card keeps a colour it already has).
+    private static let palette: [(light: String, dark: String)] = [
+        ("fa5564", "ed5157"), ("ff7c5c", "fc7351"), ("f7a145", "f39936"), ("fab800", "e5ba00"), ("37c553", "1cbb44"),
+        ("00cba7", "00c2a0"), ("00aff6", "5cc0ea"), ("1181ff", "0b84ff"), ("3b5cbe", "3b5cbe"), ("7f4bbe", "7341ae"),
+        ("b671e2", "a864d5"), ("f583d2", "e873c4"), ("7e8994", "77828d"), ("88a38d", "88a38d"), ("a78a6a", "b39878"),
+    ]
+    /// One of the fifteen: its place, the colour a card stores when it is picked (the light one), and its darker twin.
+    private struct Well: Identifiable {
+        let id: Int
+        let light: Color
+        let dark: Color
+    }
+    private static let wells: [Well] = palette.enumerated().map { place, hex in
+        Well(id: place, light: Cutling.color(fromHex: hex.light) ?? .gray, dark: Cutling.color(fromHex: hex.dark) ?? .gray)
+    }
+
+    /// The well a colour belongs to: the nearest of the fifteen, so a card opens with its colour ringed as a shortcut
+    /// does, also when it carries one of the older colour names. `exact` is true when it is that well's own colour.
+    static func well(of color: Color) -> (index: Int, exact: Bool) {
+        let c = color.resolve(in: EnvironmentValues())
+        var best = (index: 0, distance: Float.infinity)
+        for well in wells {
+            let s = well.light.resolve(in: EnvironmentValues())
+            let distance = (c.red - s.red) * (c.red - s.red) + (c.green - s.green) * (c.green - s.green) + (c.blue - s.blue) * (c.blue - s.blue)
+            if distance < best.distance { best = (well.id, distance) }
+        }
+        // Within three levels a channel: the wells' colours before they were measured to the last level sat one level away.
+        return (best.index, best.distance < 3 * (3.0 / 255) * (3.0 / 255))
+    }
+
+    /// A colour as Shortcuts draws it in this appearance: one of the fifteen takes its darker twin in dark mode, any other
+    /// colour stays as it is.
+    static func shown(_ color: Color, in scheme: ColorScheme) -> Color {
+        guard scheme == .dark else { return color }
+        let well = well(of: color)
+        return well.exact ? wells[well.index].dark : color
+    }
+
+    /// Shortcuts' fill for a colour: the colour mixed with 13 % white at the top, the colour itself at the bottom, a
+    /// straight line between (every well, light and dark: 13.0 %, within 0.03; SwiftUI's `.gradient` shifts it twice as far).
     static func fill(_ color: Color) -> LinearGradient {
         let c = color.resolve(in: EnvironmentValues())
-        let lift: Float = 0.115
+        let lift: Float = 0.13
         let top = Color(red: Double(c.red + (1 - c.red) * lift), green: Double(c.green + (1 - c.green) * lift),
                         blue: Double(c.blue + (1 - c.blue) * lift))
         return LinearGradient(colors: [top, color], startPoint: .top, endPoint: .bottom)
     }
 
-    /// Shortcuts draws its symbols in iOS's system grey (142, 142, 147 in light), lighter than SwiftUI's `gray`.
-    #if os(iOS)
-    private static let symbolGrey = Color(uiColor: .systemGray)
-    #else
-    private static let symbolGrey = Color(nsColor: .systemGray)
-    #endif
-    /// The symbol card's inner width, which sets how many symbols a row holds.
-    @State private var symbolRowWidth: CGFloat = 384
-    private var tint: Color { color?.wrappedValue ?? Cutling.defaultTint }
+    private var tint: Color { Self.shown(color?.wrappedValue ?? Cutling.defaultTint, in: colorScheme) }
 
-    /// The sheet behind the cards: Shortcuts' is a neutral grey (244, 244, 244) in light, not the grouped background's blue-grey.
+    #if os(iOS)
+    /// Shortcuts draws its symbols in iOS's system grey in light (142, 142, 147) and a lighter grey in dark (174, 174, 178).
+    static let symbolGrey = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 174 / 255, green: 174 / 255, blue: 178 / 255, alpha: 1) : .systemGray })
+    /// The search field and the round × beside it: the label colour at 7 % (237 on the white card, 68 on the dark one).
+    static let fieldFill = UIColor.label.withAlphaComponent(0.07)
+    #else
+    static let symbolGrey = Color(nsColor: .systemGray)
+    #endif
+
+    /// The sheet behind the cards: neutral greys, 244 in light and 35 in dark, not the grouped background's blue-greys
+    /// (Shortcuts' own is a material that reads 243 to 245 and 34 to 36 from place to place).
     private var sheetFill: Color {
         #if os(iOS)
-        Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? .systemGroupedBackground : UIColor(white: 244 / 255, alpha: 1) })
+        Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 35 / 255, green: 35 / 255, blue: 34 / 255, alpha: 1) : UIColor(white: 244 / 255, alpha: 1) })
         #else
         Color(nsColor: .windowBackgroundColor)
         #endif
     }
 
-    /// The cards stand on the sheet as grouped sections do: white on grey in light, raised grey on black in dark.
+    /// The cards: white in light, (54, 54, 56) in dark.
     private var cardFill: Color {
         #if os(iOS)
-        Color(uiColor: .secondarySystemGroupedBackground)
+        Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 54 / 255, green: 54 / 255, blue: 56 / 255, alpha: 1) : .white })
         #else
         Color(nsColor: .controlBackgroundColor)
         #endif
     }
+
+    /// The icon's top under the bar: 8 pt, or 53 pt under the sheet's top where no bar holds the close button (the Duo).
+    private var iconTop: CGFloat { max(8, 53 - topInset) }
 
     var body: some View {
         NavigationStack {
@@ -90,25 +162,16 @@ struct IconPickerView: View {
             GeometryReader { sheet in
             ScrollView {
                 VStack(spacing: 16) {
-                    // 65 pt from the icon to the colours under a top bar, 35 pt where the close button sits in the side
+                    // 64 pt from the icon to the colours under a top bar, 34 pt where the close button sits in the side
                     // column (the iPhone Duo's outer screen), as Shortcuts measures on each.
-                    preview.padding(.bottom, topInset > 30 ? 48 : 18)
+                    preview.padding(.top, iconTop).padding(.bottom, topInset > 30 ? 48 : 18)
                     // Shortcuts blurs its colours away as the symbols rise into their place, with no scaling (filmed, iOS 27.2).
-                    if let color, !searching { colorCard(color).transition(.modifier(active: BlurFade(amount: 1), identity: BlurFade(amount: 0))) }
+                    if let color, !searchShown { colorCard(color).transition(.modifier(active: BlurFade(amount: 1), identity: BlurFade(amount: 0))) }
                     symbolCard
                 }
                 .padding(.horizontal, 16)
-                .padding(.bottom, 24)
-                // Shortcuts' field rises to just under the icon fast at first and slowing with no overshoot, halfway in 85 ms
-                // and settled by 0.42 s (iPhone 18 Pro Max, iOS 27.2, frame by frame); a 0.42 s spring here reached halfway
-                // 15 ms later and settled 0.1 s later.
-                .animation(.smooth(duration: 0.36), value: searching)
-                .onChange(of: searchFocused) { _, focused in
-                    if focused || !searchText.isEmpty { withAnimation(.smooth(duration: 0.36)) { searchShown = focused || !searchText.isEmpty } }
-                }
-                .onChange(of: searchText) { _, text in
-                    if !text.isEmpty, !searchShown { withAnimation(.smooth(duration: 0.36)) { searchShown = true } }
-                }
+                .padding(.bottom, 8)
+                .frame(minHeight: keyboardLift > 0 ? sheet.size.height + keyboardLift : nil, alignment: .top)
             }
             .scrollDismissesKeyboard(.immediately)
             // Shortcuts' top edge is iOS 26's soft scroll edge: content fades under the close button with no band, where
@@ -119,20 +182,28 @@ struct IconPickerView: View {
                 symbolRowWidth = max(50, width - 32 - 24)
             }
             }
+            .coordinateSpace(.named(Self.area))
+            #if os(iOS)
+            // The icon itself, over the content and over the bar's blur: it stays sharp as it shrinks into the bar.
+            .overlay(alignment: .top) {
+                CollapsingIcon(scroll: scroll, symbol: selectedIcon, tint: tint, restTop: iconTop, barCentre: topInset > 30 ? -Self.barIconLift : nil)
+            }
+            #endif
             .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.top } action: { topInset = $0 }
             #if os(iOS)
             .background(sheetFill)
             .navigationBarTitleDisplayMode(.inline)
             #endif
             .toolbar {
-                // Once the large icon has scrolled away, the icon sits small in the middle of the bar, as in Shortcuts
-                // (26.7 pt, level with the close button).
+                #if os(macOS)
+                // Once the large icon has scrolled away, the icon sits small in the middle of the bar.
                 ToolbarItem(placement: .principal) {
-                    iconTile(side: 26.7, corner: 7, glyph: 13)
+                    IconTile(symbol: selectedIcon, tint: tint, side: Self.barIconSide, corner: 7, glyph: 13)
                         .opacity(iconInBar ? 1 : 0)
                         .animation(.easeOut(duration: 0.2), value: iconInBar)
                         .accessibilityHidden(!iconInBar)
                 }
+                #endif
                 // Shortcuts' sheet has only a close button, on iPhone and iPad alike; a pick shows at once.
                 ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: { Image(systemName: "xmark") }
@@ -149,28 +220,31 @@ struct IconPickerView: View {
         #endif
     }
 
-    /// The icon as it will look: its symbol, white, on its colour, glowing in its colour, as Shortcuts shows it (90 pt,
-    /// 65 pt above the colours).
-    /// The icon as a tile: its symbol, white, on Shortcuts' fill of its colour.
-    private func iconTile(side: CGFloat, corner: CGFloat, glyph: CGFloat) -> some View {
-        RoundedRectangle(cornerRadius: corner, style: .continuous)
-            .fill(Self.fill(tint))
-            .frame(width: side, height: side)
-            .overlay(Image(systemName: selectedIcon).symbolVariant(.fill).font(.system(size: glyph, weight: .medium)).foregroundStyle(.white))
+    fileprivate static let area = "iconPickerArea"
+
+    /// The search ends in the same motion as the way in: Shortcuts slides its field back down over 0.4 s.
+    private func endSearch() {
+        withAnimation(Self.searchMotion) {
+            searchText = ""
+            searchShown = false
+        }
     }
 
+    /// The icon's place at the top of the content. On iOS the place is empty and tells the scroll where it stands, and the
+    /// icon is drawn over it (`CollapsingIcon`); the Mac draws the icon here.
     private var preview: some View {
-        // 89 pt with Shortcuts' corner (22.5 pt), measured on iPhone against its icon.
-        iconTile(side: 89, corner: 22.5, glyph: 44)
-            // A wide soft glow of the icon's colour, as Shortcuts lights its icon.
-            // Shortcuts' reaches 32 pt past the icon on iPhone (measured with the same grey on both).
-            .shadow(color: tint.opacity(0.32), radius: 25, y: 4)
+        #if os(iOS)
+        Color.clear
+            .frame(width: Self.iconSide, height: Self.iconSide)
+            .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Self.area)).minY } action: { scroll.slotTop = $0 }
+        #else
+        IconTile(symbol: selectedIcon, tint: tint, side: Self.iconSide, corner: 22.5, glyph: 44)
+            .shadow(color: tint.opacity(0.32), radius: 30, y: 11)
             .onGeometryChange(for: Bool.self) { $0.frame(in: .scrollView).maxY < 0 } action: { iconInBar = $0 }
-            // 53 pt under the sheet's top when no top bar holds the close button (measured on the Duo), 8 pt under the bar.
-            .padding(.top, max(8, 53 - topInset))
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text("Icon"))
             .accessibilityIdentifier("iconPreview")
+        #endif
     }
 
     private func colorCard(_ color: Binding<Color>) -> some View {
@@ -178,13 +252,16 @@ struct IconPickerView: View {
         // 8 in the iPad's sheet), spread to fill the row.
         let perRow = max(1, Int((swatchRowWidth + 14) / 62))
         let gap = perRow > 1 ? (swatchRowWidth - CGFloat(perRow) * 48) / CGFloat(perRow - 1) : 0
+        let current = Self.well(of: color.wrappedValue).index
+        let dark = colorScheme == .dark
         return LazyVGrid(columns: Array(repeating: GridItem(.fixed(48), spacing: gap), count: perRow), spacing: 28) {
-            ForEach(Array(Self.swatches.enumerated()), id: \.offset) { _, swatch in
-                let chosen = Cutling.hexString(from: swatch) == Cutling.hexString(from: color.wrappedValue)
-                Button { color.wrappedValue = swatch } label: {
-                    Circle().fill(Self.fill(swatch))
+            ForEach(Self.wells) { well in
+                let chosen = well.id == current
+                Button { color.wrappedValue = well.light } label: {
+                    Circle().fill(Self.fill(dark ? well.dark : well.light))
                         .frame(width: 48, height: 48)
-                        .overlay(Circle().strokeBorder(chosen ? Color.accentColor : .clear, lineWidth: 3).padding(-5))
+                        // Shortcuts' ring: system blue, 3 pt wide, 60 pt across, on the card's colour from the moment the sheet opens.
+                        .overlay(Circle().strokeBorder(chosen ? Color.blue : .clear, lineWidth: 3).padding(-6))
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(chosen ? .isSelected : [])
@@ -192,35 +269,38 @@ struct IconPickerView: View {
         }
         .padding(.vertical, 22)
         .frame(maxWidth: .infinity)
-        .background(cardFill, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+        .background(cardFill, in: RoundedRectangle(cornerRadius: Self.colourCardCorner, style: .continuous))
     }
 
-    /// Gaps measured on Shortcuts (iPhone, iOS 27.2): a section title's ink 26 pt under the field, its symbols' row
-    /// 7 pt under the title, and the next title after a section's last row.
+    /// Gaps measured on Shortcuts: a section title's ink 26 pt under the field, its symbols' row 7 pt under the title;
+    /// a search's results 9 pt under the field; 12 pt from the last row to the card's edge.
     private var symbolCard: some View {
         VStack(alignment: .leading, spacing: 0) {
             #if os(iOS)
             // iOS's own search field: its magnifier, placeholder and clear button.
             // Shortcuts' field (iPhone 18 Pro Max, iOS 27.2): 32 to 408 at rest; searching, 32 to 350 with its x at 360 to 404.
             HStack(spacing: 10) {
-                SystemSearchField(text: $searchText, focused: $searchFocused, placeholder: String(localized: "Search Symbols"))
-                    .frame(height: 44)
-                if searching {
+                SystemSearchField(text: $searchText, focused: $searchFocused, lift: $keyboardLift, placeholder: String(localized: "Search Symbols")) {
+                    // From the press itself, before the keyboard comes: the colours go and the card rises as the sheet does.
+                    withAnimation(Self.searchMotion) { searchShown = true }
+                } cleared: {
+                    // On a floating sheet the field's own clear button ends the search, as Shortcuts' does. The keyboard has
+                    // gone already and a page of one row has begun falling back to the top; the words and the search end in
+                    // the same motion.
+                    DispatchQueue.main.async { endSearch() }
+                }
+                .frame(height: 44)
+                if searchShown {
                     // Shortcuts' end-search button: a 44 pt circle of the field's fill with an x, which clears the words and
                     // puts the keyboard away.
                     Button {
-                        // In the same motion as the way in: Shortcuts slides its field back down over 0.4 s, where this
-                        // jumped there between two frames (filmed, iOS 27.2).
-                        withAnimation(.smooth(duration: 0.36)) {
-                            searchText = ""
-                            searchShown = false
-                        }
+                        endSearch()
                         // The keyboard goes on the next turn, once the layout's motion has begun.
                         DispatchQueue.main.async { searchFocused = false }
                     } label: {
-                        Image(systemName: "xmark").font(.system(size: 17, weight: .medium)).foregroundStyle(.primary)
+                        Image(systemName: "xmark").font(.system(size: 20, weight: .medium)).foregroundStyle(.primary)
                             .frame(width: 44, height: 44)
-                            .background(Color(uiColor: .tertiarySystemFill), in: Circle())
+                            .background(Color(uiColor: Self.fieldFill), in: Circle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(Text("Cancel"))
@@ -230,56 +310,153 @@ struct IconPickerView: View {
                 }
             }
             .padding(.leading, 4)
-            .padding(.trailing, searching ? 8 : 4)
-            .padding(.bottom, 21)
+            .padding(.trailing, searchShown ? 8 : 4)
+            .padding(.bottom, searchText.isEmpty ? 21 : 9)
             #else
             TextField("Search Symbols", text: $searchText)
                 .textFieldStyle(.roundedBorder)
                 .accessibilityIdentifier("iconSearch")
+                .padding(.bottom, 21)
             #endif
 
-            if searchText.isEmpty {
+            IconPickerSymbols(selected: selectedIcon, query: searchText, rowWidth: symbolRowWidth) { selectedIcon = $0 }
+                .equatable()
+        }
+        .padding(.top, 13)
+        .padding(.bottom, 12)
+        .padding(.horizontal, 12)
+        .background(cardFill, in: RoundedRectangle(cornerRadius: Self.symbolCardCorner, style: .continuous))
+    }
+}
+
+/// The icon as a tile: its symbol, white, on Shortcuts' fill of its colour.
+private struct IconTile: View {
+    let symbol: String
+    let tint: Color
+    let side: CGFloat
+    let corner: CGFloat
+    let glyph: CGFloat
+
+    var body: some View {
+        RoundedRectangle(cornerRadius: corner, style: .continuous)
+            .fill(IconPickerView.fill(tint))
+            .frame(width: side, height: side)
+            .overlay(Image(systemName: symbol).symbolVariant(.fill).font(.system(size: glyph, weight: .medium)).foregroundStyle(.white))
+    }
+}
+
+#if os(iOS)
+/// The icon as Shortcuts moves it: one tile with its glow, large over the top of the content, shrinking into the middle
+/// of the bar as the content scrolls up 146 pt, and following the scroll as a spring does (it trails a fast swipe by
+/// about 90 ms: filmed frame by frame, a critically damped spring of 0.35 s fits every frame). Pulled down, it goes with
+/// the content. Where no bar holds the close button it scrolls away with the content.
+private struct CollapsingIcon: View {
+    let scroll: IconPickerScroll
+    let symbol: String
+    let tint: Color
+    /// The icon's top at rest, from the top of the area under the bar.
+    let restTop: CGFloat
+    /// The bar icon's middle from the same line (above it, so negative); nil where there is no bar.
+    let barCentre: CGFloat?
+
+    /// Where this overlay's own top stands in the area the icon's place is measured in. 0 on the iPad; on the iPhone the
+    /// overlay was laid out 45 pt lower than that area's top, and the icon stood 45 pt under its place (filmed on
+    /// iPhone 18 Pro Max: icon at 189 pt, Shortcuts' and the colours' place for it at 144).
+    @State private var origin: CGFloat = 0
+
+    var body: some View {
+        let side = IconPickerView.iconSide
+        let scrolled = restTop - (scroll.slotTop ?? restTop)
+        let progress = barCentre == nil ? 0 : min(1, max(0, scrolled / IconPickerView.collapseDistance))
+        let restCentre = restTop + side / 2
+        // Scrolled up under a bar, it travels to the bar's middle; pulled down, or with no bar, it goes with the content.
+        let centre = barCentre.flatMap { scrolled > 0 ? restCentre + ($0 - restCentre) * progress : nil } ?? restCentre - scrolled
+        ZStack(alignment: .top) {
+            Color.clear.frame(height: 0)
+                .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(IconPickerView.area)).minY } action: { origin = $0 }
+            tile(centre: centre, progress: progress)
+        }
+    }
+
+    private func tile(centre: CGFloat, progress: CGFloat) -> some View {
+        let side = IconPickerView.iconSide
+        return IconTile(symbol: symbol, tint: tint, side: side, corner: 22.5, glyph: 44)
+            // A wide soft glow of the icon's colour, lower than the icon: 19 % of the colour 4 pt under it, 10 % 4 pt
+            // above, gone by 45 pt (a 30 pt blur set 11 pt down fits Shortcuts' on every side).
+            .shadow(color: tint.opacity(0.32), radius: 30, y: 11)
+            .scaleEffect(1 + (IconPickerView.barIconSide / side - 1) * progress)
+            .offset(y: centre - side / 2 - origin)
+            .animation(.spring(response: 0.35, dampingFraction: 1), value: progress)
+            .allowsHitTesting(false)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text("Icon"))
+            .accessibilityIdentifier("iconPreview")
+    }
+}
+#endif
+
+/// Every section of symbols, or a search's results. Its own view, equal while what it shows is equal, so that the
+/// search field's rise and fall re-evaluate none of it.
+private struct IconPickerSymbols: View, Equatable {
+    let selected: String
+    let query: String
+    /// The symbol card's inner width, which sets how many symbols a row holds.
+    let rowWidth: CGFloat
+    let pick: (String) -> Void
+
+    nonisolated static func == (a: Self, b: Self) -> Bool {
+        a.selected == b.selected && a.query == b.query && a.rowWidth == b.rowWidth
+    }
+
+    var body: some View {
+        if query.isEmpty {
+            // Not a lazy stack: each grid is lazy by itself and knows its height, so the content's height is exact from the start.
+            VStack(alignment: .leading, spacing: 0) {
                 ForEach(ShortcutsSymbolCatalog.sections) { section in
                     // In line with the first symbol's glyph, 18 pt inside the card, as Shortcuts sets its section titles.
                     Text(section.title).font(.title3.weight(.semibold)).padding(.leading, 6).padding(.bottom, 8)
-                    symbols(section.symbols).padding(.bottom, 20)
-                }
-            } else {
-                let found = ShortcutsSymbolCatalog.search(searchText)
-                if found.isEmpty {
-                    ContentUnavailableView.search(text: searchText).frame(maxWidth: .infinity)
-                } else {
-                    symbols(found)
+                        .padding(.top, section.id == ShortcutsSymbolCatalog.sections.first?.id ? 0 : 20)
+                    grid(section.symbols)
                 }
             }
+        } else {
+            let found = ShortcutsSymbolCatalog.search(query)
+            if found.isEmpty {
+                ContentUnavailableView.search(text: query).frame(maxWidth: .infinity)
+            } else {
+                grid(found)
+            }
         }
-        .padding(.top, 13)
-        .padding(.bottom, 16)
-        .padding(.horizontal, 12)
-        .background(cardFill, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
     }
 
     /// Shortcuts' symbol grid: 50 pt cells, as many a row as leave 2 pt between them (seven on an iPhone, ten in the
     /// iPad's sheet), spread to fill the row, rows 58 pt apart.
-    private func symbols(_ entries: [ShortcutsSymbol]) -> some View {
-        let perRow = max(1, Int((symbolRowWidth + 2) / 52))
-        let gap = perRow > 1 ? (symbolRowWidth - CGFloat(perRow) * 50) / CGFloat(perRow - 1) : 0
+    private func grid(_ entries: [ShortcutsSymbol]) -> some View {
+        let perRow = max(1, Int((rowWidth + 2) / 52))
+        let gap = perRow > 1 ? (rowWidth - CGFloat(perRow) * 50) / CGFloat(perRow - 1) : 0
+        let current = ShortcutsSymbolCatalog.drawing(of: selected)
         return LazyVGrid(columns: Array(repeating: GridItem(.fixed(50), spacing: gap), count: perRow), spacing: 8) {
             ForEach(entries) { entry in
-                let chosen = selectedIcon == entry.id
-                Button { selectedIcon = entry.id } label: {
-                    // The exact symbol Shortcuts shows, system grey: the names are Shortcuts' own (filled where its are),
-                    // and SF Symbols draws a watch's or laptop's screen lighter by itself. Forcing the fill variant breaks that.
-                    Image(systemName: entry.id)
-                        .font(.system(size: 27))
-                        .foregroundStyle(chosen ? AnyShapeStyle(.white) : AnyShapeStyle(Self.symbolGrey))
+                let chosen = current == entry.symbol
+                Button { pick(entry.symbol) } label: {
+                    // The exact symbol Shortcuts shows, at its size and weight: 26 pt medium (the ink of every symbol on its
+                    // first page matches 26 pt medium within 1.5 %; 26.5 pt regular left the strokes 10 to 16 % lighter),
+                    // and a symbol too wide or tall for the cell's middle drawn smaller by the measure Shortcuts draws it
+                    // (`scale`). The names are Shortcuts' own (filled where its are), and SF Symbols draws a watch's or
+                    // laptop's screen lighter by itself.
+                    Image(systemName: entry.symbol)
+                        .font(.system(size: 26, weight: .medium))
+                        .scaleEffect(entry.scale)
+                        // The chosen one as Shortcuts marks it: system blue on a tenth of that blue, the whole cell, its
+                        // corners eased over 15 pt.
+                        .foregroundStyle(chosen ? Color.blue : IconPickerView.symbolGrey)
                         .frame(width: 50, height: 50)
-                        .background(chosen ? tint : .clear, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        .background(chosen ? Color.blue.opacity(0.1) : .clear, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 // VoiceOver reads iOS's own name for the symbol, in the reader's language; tests find it by its name.
-                .accessibilityIdentifier(entry.id)
+                .accessibilityIdentifier(entry.symbol)
                 .accessibilityAddTraits(chosen ? .isSelected : [])
             }
         }
@@ -300,28 +477,70 @@ private struct BlurFade: ViewModifier {
 }
 
 #if os(iOS)
-/// UIKit's search field in SwiftUI, sized and filled as Shortcuts' Search Symbols measures (iOS 27.2): a 44 pt grey
-/// capsule of the system's tertiary fill, with the system's magnifier, placeholder, clear button and keyboard behaviour.
-/// UISearchBar would add its own margins and fix the field at 36 pt.
+/// UIKit's search field in SwiftUI, sized and filled as Shortcuts' Search Symbols measures (iOS 27.2): a 44 pt capsule of
+/// the label colour at 7 %, 17 pt medium words, the system's magnifier, placeholder and keyboard behaviour, and a clear
+/// button in the label colour that stays while the field holds words. UISearchBar would add its own margins and fix the
+/// field at 36 pt.
 private struct SystemSearchField: UIViewRepresentable {
     @Binding var text: String
     @Binding var focused: Bool
+    /// How far the content was scrolled for the keyboard (see `IconPickerView.keyboardLift`).
+    @Binding var lift: CGFloat
     let placeholder: String
+    /// The field was pressed and takes the keyboard.
+    let began: () -> Void
+    /// The clear button was pressed on a sheet that floats, where it ends the search.
+    let cleared: () -> Void
 
-    func makeUIView(context: Context) -> UISearchTextField {
-        let field = UISearchTextField()
-        // Shortcuts' placeholder is the secondary label grey, and its magnifier full black at medium weight.
-        field.attributedPlaceholder = NSAttributedString(string: placeholder, attributes: [.foregroundColor: UIColor.secondaryLabel])
+    /// The field with its clear button where Shortcuts' sits: 20 pt square, 15 pt inside the field's right end.
+    final class Field: UISearchTextField {
+        /// Called as the field is about to take the keyboard, before the keyboard's own work.
+        var willBegin: (() -> Void)?
+
+        override func rightViewRect(forBounds bounds: CGRect) -> CGRect {
+            CGRect(x: bounds.maxX - 35, y: bounds.midY - 10, width: 20, height: 20)
+        }
+
+        // Not textFieldShouldBeginEditing: UIKit asks it whenever it checks canBecomeFirstResponder, and the iPad asked it
+        // as the sheet opened, so Choose Icon opened searching with no keyboard (filmed on iPad Air 13-inch).
+        override func becomeFirstResponder() -> Bool {
+            if !isFirstResponder, canBecomeFirstResponder { willBegin?() }
+            return super.becomeFirstResponder()
+        }
+    }
+
+    func makeUIView(context: Context) -> Field {
+        let field = Field()
+        // Shortcuts' words are 17 pt medium (its placeholder runs 124.5 pt where regular runs 121), growing with the text size.
+        let font = UIFontMetrics(forTextStyle: .body).scaledFont(for: .systemFont(ofSize: 17, weight: .medium))
+        field.font = font
+        field.adjustsFontForContentSizeCategory = true
+        // Its caret is the system's blue, not the app's green.
+        field.tintColor = .systemBlue
+        // Its placeholder is the secondary label grey, and its magnifier full black at medium weight.
+        field.attributedPlaceholder = NSAttributedString(string: placeholder, attributes: [.foregroundColor: UIColor.secondaryLabel, .font: font])
         if let glass = field.leftView as? UIImageView {
             glass.tintColor = .label
             glass.preferredSymbolConfiguration = UIImage.SymbolConfiguration(weight: .medium)
         }
+        // Its clear button: the filled x in the label colour at the words' size and weight (17.5 pt across), there
+        // whenever the field holds words, also after the Search key has put the keyboard away.
+        let clear = UIButton(type: .system)
+        clear.setImage(UIImage(systemName: "xmark.circle.fill", withConfiguration: UIImage.SymbolConfiguration(font: font)), for: .normal)
+        clear.tintColor = .label
+        clear.accessibilityLabel = String(localized: "Clear text")
+        clear.addTarget(context.coordinator, action: #selector(Coordinator.clear), for: .touchUpInside)
+        clear.isHidden = true
+        field.clearButtonMode = .never
+        field.rightView = clear
+        field.rightViewMode = .always
         field.borderStyle = .none
-        field.backgroundColor = .tertiarySystemFill
+        field.backgroundColor = IconPickerView.fieldFill
         field.layer.cornerRadius = 22
         field.layer.cornerCurve = .continuous
         field.clipsToBounds = true
-        field.autocapitalizationType = .none
+        // The keyboard comes up with Shift on, as in Shortcuts (the search itself ignores case).
+        field.autocapitalizationType = .sentences
         field.autocorrectionType = .no
         field.returnKeyType = .search
         // The Search key stays grey until there is something to search for, as on Shortcuts' keyboard.
@@ -330,25 +549,119 @@ private struct SystemSearchField: UIViewRepresentable {
         field.delegate = context.coordinator
         field.addTarget(context.coordinator, action: #selector(Coordinator.changed(_:)), for: .editingChanged)
         field.setContentHuggingPriority(.defaultLow, for: .horizontal)
+        context.coordinator.field = field
+        field.willBegin = { [weak coordinator = context.coordinator] in coordinator?.fieldWillBegin() }
+        NotificationCenter.default.addObserver(context.coordinator, selector: #selector(Coordinator.keyboardWillShow(_:)),
+                                               name: UIResponder.keyboardWillShowNotification, object: nil)
+        NotificationCenter.default.addObserver(context.coordinator, selector: #selector(Coordinator.keyboardWillHide(_:)),
+                                               name: UIResponder.keyboardWillHideNotification, object: nil)
         return field
     }
 
-    func updateUIView(_ field: UISearchTextField, context: Context) {
+    func updateUIView(_ field: Field, context: Context) {
+        context.coordinator.parent = self
         if field.text != text { field.text = text }
+        field.rightView?.isHidden = text.isEmpty
         if !focused, field.isFirstResponder { field.resignFirstResponder() }
     }
 
-    func makeCoordinator() -> Coordinator { Coordinator(text: $text, focused: $focused) }
+    func makeCoordinator() -> Coordinator { Coordinator(self) }
 
     final class Coordinator: NSObject, UITextFieldDelegate {
-        let text: Binding<String>
-        let focused: Binding<Bool>
-        init(text: Binding<String>, focused: Binding<Bool>) { self.text = text; self.focused = focused }
-        func textFieldDidBeginEditing(_ field: UITextField) { withAnimation(.smooth(duration: 0.36)) { focused.wrappedValue = true } }
-        func textFieldDidEndEditing(_ field: UITextField) { withAnimation(.smooth(duration: 0.36)) { focused.wrappedValue = false } }
-        @objc func changed(_ field: UITextField) { text.wrappedValue = field.text ?? "" }
+        var parent: SystemSearchField
+        weak var field: UITextField?
+        /// The keyboard has not yet come up for this press.
+        private var awaitsKeyboard = false
+        init(_ parent: SystemSearchField) { self.parent = parent }
+
+        /// The motion starts here, before the field takes the keyboard: begun once the field had it, the field stood
+        /// still for the 170 ms the keyboard took to come up, where Shortcuts' moves from the first frame (filmed on iPad).
+        func fieldWillBegin() {
+            awaitsKeyboard = true
+            // Focused from here on: the layout pass the keyboard sets off runs updateUIView before
+            // textFieldDidBeginEditing, and found the field first responder while `focused` was still false, so it put
+            // the keyboard away again (filmed on iPhone 18 Pro Max: no field took a letter).
+            parent.focused = true
+            parent.began()
+        }
+        func textFieldDidBeginEditing(_ field: UITextField) {
+            parent.focused = true
+        }
+        func textFieldDidEndEditing(_ field: UITextField) {
+            awaitsKeyboard = false
+            parent.focused = false
+        }
+        @objc func changed(_ field: UITextField) {
+            field.rightView?.isHidden = (field.text ?? "").isEmpty
+            parent.text = field.text ?? ""
+        }
+        /// The clear button as Shortcuts' acts. On a sheet that floats (the iPad's) it ends the search: the keyboard goes,
+        /// a page of one row of results falls back to the top, the words go and the colours come back (filmed four times
+        /// of five). On the iPhone it empties the field and leaves the keyboard and the search where they are.
+        @objc func clear() {
+            guard let field else { return }
+            field.rightView?.isHidden = true
+            guard let scrollView = scrollView(of: field), floats(scrollView) else {
+                field.text = ""
+                parent.text = ""
+                return
+            }
+            let visible = scrollView.bounds.height - scrollView.adjustedContentInset.top - scrollView.adjustedContentInset.bottom
+            let short = scrollView.contentSize.height <= visible + parent.lift + 1
+            field.resignFirstResponder()
+            if short {
+                UIView.animate(springDuration: 0.36, bounce: 0) { scrollView.contentOffset.y = -scrollView.adjustedContentInset.top }
+            }
+            parent.cleared()
+        }
+
+        private func scrollView(of field: UIView) -> UIScrollView? {
+            var ancestor = field.superview
+            while let view = ancestor, !(view is UIScrollView) { ancestor = view.superview }
+            return ancestor as? UIScrollView
+        }
+
+        /// The sheet stops short of the screen's lower edge: the system moves it clear of the keyboard.
+        private func floats(_ scrollView: UIScrollView) -> Bool {
+            guard let screen = scrollView.window?.screen else { return false }
+            return scrollView.convert(scrollView.bounds, to: screen.coordinateSpace).maxY < screen.bounds.maxY - 1
+        }
         /// The keyboard's Search key closes the keyboard and keeps the results, as in Shortcuts.
         func textFieldShouldReturn(_ field: UITextField) -> Bool { field.resignFirstResponder(); return true }
+
+        /// A sheet that floats (the iPad's) is moved up clear of the keyboard by the system, and in Shortcuts its content
+        /// ends 42 pt further up as well: the height by which the keyboard would have covered the sheet where it stood
+        /// (sheet's lower edge 1004.5, keyboard's top 963, iPad Air 13-inch). The content stays there after the search,
+        /// as Shortcuts' does. A sheet that reaches the screen's lower edge (the iPhone's) is covered, not moved, and its
+        /// content stays where it is.
+        @objc func keyboardWillShow(_ note: Notification) {
+            guard awaitsKeyboard, let field, field.isFirstResponder, let window = field.window,
+                  let keyboard = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? NSValue)?.cgRectValue else { return }
+            awaitsKeyboard = false
+            guard let scrollView = scrollView(of: field) else { return }
+            let screen = window.screen
+            let frame = scrollView.convert(scrollView.bounds, to: screen.coordinateSpace)
+            // The floating sheet's view runs 9 pt below its visible lower edge (1013 against 1004 on the iPad Air
+            // 13-inch, keyboard top 963): measured from the view, the content went up 50 pt where Shortcuts' goes 42.
+            // The sheet's own bottom safe area is that strip.
+            let sheetView = window.rootViewController?.presentedViewController?.view
+            let strip = sheetView?.safeAreaInsets.bottom ?? scrollView.safeAreaInsets.bottom
+            let covered = frame.maxY - strip - keyboard.minY
+            Self.log.notice("keyboard top \(keyboard.minY, privacy: .public); scroll view bottom \(frame.maxY, privacy: .public); sheet safe area bottom \(strip, privacy: .public), scroll view's \(scrollView.safeAreaInsets.bottom, privacy: .public); covered \(covered, privacy: .public)")
+            guard floats(scrollView), covered > 0 else { return }
+            // The content is made tall enough to hold the scroll first, in the same pass.
+            parent.lift = covered
+            UIView.animate(springDuration: 0.36, bounce: 0) { scrollView.contentOffset.y += covered }
+        }
+
+        /// As the keyboard goes the content takes its own height again: a page shorter than the sheet falls back to the top
+        /// in the field's motion, a longer one keeps its scroll (Shortcuts' field ends 42 pt higher than it began).
+        @objc func keyboardWillHide(_ note: Notification) {
+            guard parent.lift > 0 else { return }
+            withAnimation(IconPickerView.searchMotion) { parent.lift = 0 }
+        }
+
+        private static let log = Logger(subsystem: "com.matsuokengo.Cutling", category: "ChooseIcon")
     }
 }
 #endif
@@ -360,7 +673,7 @@ private struct SystemSearchField: UIViewRepresentable {
         .ignoresSafeArea()
         .sheet(isPresented: .constant(true)) {
             // Shortcuts' reference state: its grey, a stack of squares, the grey well chosen.
-            IconPickerView(selectedIcon: .constant("square.stack.3d.up.fill"), color: .constant(Cutling.color(fromHex: "7f8994") ?? .gray))
+            IconPickerView(selectedIcon: .constant("square.stack.3d.up.fill"), color: .constant(Cutling.color(fromHex: "7e8994") ?? .gray))
         }
 }
 #endif

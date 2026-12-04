@@ -87,10 +87,21 @@ final class ChooseIconWalkUITests: XCTestCase {
         searchField.typeText("heart\n")
         sleep(1)
         shot("\(who)_search_submitted")
-        // Leave the field empty and the keyboard down before the pages.
-        if clear.exists { clear.tap() }
-        if app.keyboards.firstMatch.exists { app.typeText("\n") }
+        // More words, to hold the two apps' answers side by side: a word's beginning, two words, a word neither names.
+        for word in ["wal", "arrow up", "bike", "st"] {
+            // The clear button ends the search in both apps; the keyboard is gone once it has settled.
+            if clear.exists { clear.tap(); sleep(1) }
+            if !app.keyboards.firstMatch.exists { searchField.tap(); sleep(1) }
+            searchField.typeText(word)
+            sleep(1)
+            shot("\(who)_search_\(word.replacingOccurrences(of: " ", with: "-"))")
+            listPage(app, "\(who)-search-\(word.replacingOccurrences(of: " ", with: "-"))", page: 0)
+        }
+        // Leave the field empty and the keyboard down before the pages: the round x beside the field ends a search in
+        // both apps; the field's own clear button is the way only where no x shows.
+        if cancel.exists { cancel.tap() } else if clear.exists { clear.tap() }
         sleep(1)
+        if app.keyboards.firstMatch.exists { app.typeText("\n"); sleep(1) }
         var last = ""
         for page in 0..<60 {
             var now = listQuiet(app)

@@ -15,12 +15,12 @@ apps of a pair were always filmed in the same run.
 |---|---|---|
 | REL-3 zoom opens and closes from and into the card | **not proved**: the fix (the grid redraws a changed card in `viewWillAppear`, before the zoom back) is in main since 302a26d; no film of the zoom back after an icon change has worked since (the XCUITest film tapped the copy button, the AXe film found no search field). Shortcuts' zoom is now filmed on iPhone 18 Pro Max and Duo | `REL-3.png` (interim) |
 | REL-17 zoom as smooth as Shortcuts' | **differs, not on one device yet**: Cutling's open on iPad drops frames at its start (gaps of 43, 45, 55 ms; Shortcuts' open on iPhone and Duo at most 20 to 32 ms); Cutling's close is smooth (at most 17 ms). Cutling on iPhone and Duo not filmed | `REL-17.png` (interim) |
-| REL-4 menu and Choose Icon on three devices | **differs** on iPad (ten differences below); iPhone 17 and Duo queued | `REL-4.png` |
+| REL-4 menu and Choose Icon on three devices | **differs**, second pass below: on iPad 25 of 28 measures of the sheet at rest match in light and dark; the rest are fixed in source and not filmed. iPhone 18 Pro Max (no iPhone 17 on this Mac) filmed on the second build: the icon stands 45 pt low there, fixed in source, not filmed. Duo still running | `REL-4.png` (iPad, first pass's build) |
 | REL-16 lifted preview's corners | **match** on iPad (measured in light; dark read by eye from REL-4's dark frames); iPhone 17 and Duo queued | `REL-16.png` |
-| REL-5 Shortcuts' symbols and sections | **differs**: 53 of Shortcuts' 972 symbols are not offered; wide symbols are drawn larger | `REL-5.png` |
-| REL-6 search behaviour | **differs** on iPad in six ways | `REL-6.png` |
-| REL-58 every symbol Cutling ever offered | Documents and Layout are in the running app; **one duplicate drawing** in Math; the git-history claim is not something a screen proves | `REL-58.png` |
-| REL-59 search field's motion | **differs** on iPad: Cutling's rise takes 745 ms in three stages, Shortcuts' 408 ms in one; the fall 598 ms against 426 ms | `REL-59.png` |
+| REL-5 Shortcuts' symbols and sections | **differs, by what cannot be shown**: 882 of Shortcuts' 972 are shown in its places and order; 90 are Shortcuts' own drawings with no SF Symbol (named below). Sizes now match: every measured symbol on iPhone 18 Pro Max, Maps' second row on iPad | `REL-5.png` not rebuilt (the walk's Cutling half failed on both builds) |
+| REL-6 search behaviour | **differs** on iPad (first pass's build); four of the differences fixed in source, not filmed; results differ by REL-58's symbols and Shortcuts' own drawings | `REL-6.png` (iPad, first pass's build) |
+| REL-58 every symbol Cutling ever offered | the square root of x is shown once (Tests/ChooseIconSearch, 1200 cells, 318 of Cutling's own); Cutling's own symbols stand at the end of Shortcuts' sections, so Maps holds 22 where Shortcuts holds 20: a choice for the owner | none new |
+| REL-59 search field's motion | **differs** on iPad (first pass's build): one move now, on Shortcuts' curve, but it began 177 ms late and ended 7.5 pt high; both fixed in source, not filmed | `REL-59.png` (iPad, first pass's build) |
 | REL-10 tap opens the editor, the button copies | **match** on iPad for what was filmed (tap opens with the zoom, the button copies and shows a check); the walkthrough was not run | `REL-10.png` |
 | REL-18 copy button's colour, pressed look, feedback | **match** at rest and pressed on iPad, light and dark (circle 29.0 pt, white glyph, light +18 levels, pressed glyph 0.80 to 0.84 and light 0.73 to 0.83 of rest); release within the noise (50 % at 88 to 125 ms, Shortcuts 103 to 145). iPhone and Duo pressed not filmed with the new build | `REL-18.png` (interim) |
 | REL-21 copy glyph and check never together | **match** to its done-when (one glyph or none in every frame); timing **differed** in the build filmed: the check stayed 862 to 1,030 ms from its first stroke to its fade against Shortcuts' 843 to 846. Fixed in code (the card times its own check), not yet filmed. Draw-on and fade match (fade 181 to 194 ms against 189) | `REL-21.png` (interim) |
@@ -31,6 +31,79 @@ landscape and never sets portrait back); the first Duo run's test runner crashed
 average was 850; the second iPhone 17 run was ended by the queue as idle because the job's own script held back its
 output. Both are queued again: iPhone 17 as t1796361564122-5045, Duo as t1796362388421-1204. Their shots, log and
 recording land in the scratch folders `proof64/runs/iphone17-portrait` and `proof64/runs/duo-portrait`.
+
+## Choose Icon, second pass (REL-4, REL-5, REL-6, REL-58, REL-59)
+
+Two builds of the working tree were filmed, each with Shortcuts in the same run (iOS 27.2 simulators, `ci/runs/` in
+the session's scratch folder, every number read by `ci/proof.py` and `ci/measure.py`):
+- first pass, `chooseicon-1796368396` (the previous engineer's last source): iPad Air 13-inch light and dark. The
+  sheets `REL-4.png`, `REL-6.png` and `REL-59.png` are built from these runs.
+- second pass, `chooseicon2-1796375622`: iPad light, iPhone 18 Pro Max light (this Mac keeps no iPhone 17; a ticket
+  asking for one runs on the 18 Pro Max), iPhone Duo light (still running when this was written). Cutling's search
+  could not be filmed on it: the field lost the keyboard as it took it (see below). The dark runs of this build were
+  withdrawn.
+Agents may no longer build; the source below is checked (`xcode-mcp check`: 0 issues) but not filmed.
+
+Matched, measured in the same run:
+- At rest on iPad, light and dark (first pass): icon 89.5 pt at (467.5, 425.0); 15 wells 48 pt at a 65.14 pt pitch,
+  rows at 600.5 and 676.5; colour card 578.5, 168 pt; search field 516 x 44 at (254, 775.5), fill #EDEDED (dark
+  #444446); magnifier 16.5 pt, #000000; placeholder 124.5 x 15.5 pt, #838387; first title "Maps" 48 x 18 at
+  (257.5, 845); symbol ink #8E8E93 (dark #AEAEB2); the ring 3.0 pt, 60 pt across, #0088FF (dark #0091FF) on the card's
+  own colour from the first frame (Shortcuts' tile is purple, Cutling's card green: each rings its own).
+- At rest on iPhone 18 Pro Max (second pass): wells 6, 6, 3 at a 63.2 pt pitch, rows 319.5, 395.5, 471.5; colour card
+  244 pt; field 376 x 44 at (32, 570.5); placeholder, magnifier and title as Shortcuts'; all 14 symbols of Maps' first
+  two rows the same width (30.5, 29, 27.5, 22.5, 33.5, 27.5, 33; 26.5, 18.5, 27.5, 24.5, 25.5, 30, 29.5) and centres
+  within 0.5 pt.
+- On iPad (second pass) Maps' second row is now the same width in every symbol: 25, 26, 30, 29.5, 24, 24, 14, 23, 23.
+- After the Search key: "heart" 39.0 pt wide in both, the clear button stays, 17 pt at x 679 | 678.5.
+
+Differed, and what was done (fixed in source unless it says otherwise):
+- Card corners: Shortcuts' colour card is a 32 pt continuous corner, its symbol card 36 pt (each corner fitted row by
+  row against continuous corners of 26 to 40 pt); Cutling's were 26. Now 32 and 36.
+- Symbols: Shortcuts draws them at 26 pt medium (ink area of Maps' second row within 1.5 % of 26 pt medium; Cutling's
+  26.5 pt regular was 10 to 16 % lighter in the strokes, which put the widths up to 1.5 pt off). Now 26 pt medium,
+  every scale carried over (filmed on the second build: the widths above).
+- The clear button in the field: on iPad it ends Shortcuts' search (5 of 6 taps over three runs: keyboard down, colours
+  back), on iPhone it only empties the field. Cutling's only emptied it. Now as Shortcuts on each.
+- Typed with one row of results, Shortcuts' field stays at 347.5 pt; Cutling's fell back to 390 because its content
+  became shorter than the sheet. Now held while the keyboard is up; a short page falls back as the keyboard goes
+  (Shortcuts' 591 after the Search key, Cutling's 591.5, the same).
+- The rise: one move in both now, but Cutling's began 177 ms after the press (half way at 274 ms against 93; from its
+  own start 97 ms, 90 % at 235, at rest 472 against 218 and 417). The motion now starts as the field takes the
+  keyboard. The first try (from textFieldShouldBeginEditing, the second build) opened the sheet searching on iPad and
+  lost the keyboard on every press; both causes are fixed in source.
+- The keyboard's scroll on iPad: Shortcuts' content goes up 42 pt, Cutling's 50 (field 340 against 347.5 while
+  searching, 725.5 against 733 after). The app's log shows why: the sheet's view ends at 1013 pt, 9 pt under its
+  visible edge (1004), keyboard top 963. Now measured from the sheet's bottom safe area; whether that strip is the
+  safe area is not proved until filmed.
+- The icon on iPhone stood 45 pt under its place (189 against 144); the overlay was laid out lower than the area the
+  place is measured in. The icon is now placed by the overlay's own measured top.
+- Shortcuts' icon shrinking into the bar: Shortcuts' content did not move under the collapse test's drag (it started on
+  a symbol), so the eight stops compare nothing; the drag now starts in the card's margin. Not filmed.
+
+Not fixable here, named:
+- 90 of Shortcuts' 972 symbols are its own drawings with no SF Symbol and are not shown, so the sections that hold them
+  (Objects, Symbols, and all of People, which is left out) are shorter than Shortcuts': People's 21 (faces, Memoji,
+  hand signs, Person Giving Speech, Person Run Motion, Noise Cancellation, Transparency), Objects' 26 (Calculator,
+  Music Beamed Eighth Notes, the animals, Cartoon Hearts, Fruit, Alien, Ghost, Robot, Skull, Pile Of Poop, Rocket) and
+  Symbols' 43 (Podcasts, AirDrop, True Tone, Appearance, Quicknote, Bluetooth, Wallet, Macintosh Classic, Satellite,
+  the USB, HDMI, Thunderbolt, Ethernet, VGA and FireWire ports, File Vault, Vaccination Card, App Store, CarPlay,
+  Apple Cash and the Apple app marks). The full list is `docs/research/shortcuts-icons/choose-icon-iphone-27.2.tsv`,
+  rows marked `none`.
+- The microphone in the field (REL-56/57: private).
+- REL-58's own symbols: at the end of each section (Maps 22 against 20, so the first screen's third row starts where
+  Shortcuts' Devices title stands) and after Shortcuts' in a search ("star": Shortcuts 6, of which Face With Starry
+  Eyes is its own drawing; Cutling Shortcuts' 5 and its own Wand And Stars and Moon Stars). Moving them into
+  sections of their own after Shortcuts' would make every section's start match; that needs new section titles in 76
+  languages and is the owner's call.
+- The menu's third row (Move in Shortcuts, Pin in Cutling) and the lifted preview's size are the grid's, not Choose
+  Icon's.
+
+To film once the integration build exists (`ci/job.sh <label> <light|dark> <build> CardRevampShotsUITests
+ShortcutsDragComparisonUITests/testShortcutsMenuAndChooseIcon ChooseIconWalkUITests SearchFieldFilmUITests` per seat:
+iPad, iPhone 18 Pro Max and iPhone Duo, light and dark), then `ci/proof.py REL-4`, `REL-6`, `REL-59` and `REL-5`
+rebuild the sheets. The app logs the keyboard and sheet frames under the category ChooseIcon; the job keeps them as
+`choose-icon.log`.
 
 ## REL-3 and REL-17: the zoom
 
