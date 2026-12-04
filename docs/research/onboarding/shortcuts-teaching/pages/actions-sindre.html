@@ -1,0 +1,2721 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Actions: Additional actions for the Shortcuts app</title><script type="importmap">{"imports":{"/scripts/dom.js":"/scripts/dom.js?v=61f4a69ae60a1980","/scripts/edit-distance.js":"/scripts/edit-distance.js?v=219aff77e813e85","/scripts/words.js":"/scripts/words.js?v=641ce14e563b1d5f"}}</script><link rel="modulepreload" href="/scripts/dom.js?v=61f4a69ae60a1980"><style>:root {
+	--accent: #5c3ad6;
+}
+</style><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="Sindre Sorhus"><meta name="generator" content="SiteKit, in Swift (https://github.com/sindresorhus/sindresorhus.github.com)"><meta name="twitter:site" content="@sindresorhus"><meta name="twitter:creator" content="@sindresorhus"><meta name="fediverse:creator" content="@sindresorhus@mastodon.social"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#07090e" media="(prefers-color-scheme: dark)"><meta name="color-scheme" content="light dark"><meta name="description" content="Adds 200+ free actions to the Shortcuts app on macOS, iOS, and visionOS. They do what the built-in actions cannot, and turn long shortcuts into a few steps."><meta name="robots" content="max-image-preview:large"><meta name="apple-itunes-app" content="app-id=1586435171"><link rel="canonical" href="https://sindresorhus.com/actions"><link rel="stylesheet" href="/assets/site.css?v=1ea91c5e210cd48b"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" href="/actions/icon.png"><link rel="alternate" type="application/rss+xml" title="Sindre Sorhus — Blog" href="/rss.xml"><link rel="alternate" type="application/rss+xml" title="Sindre Sorhus — New Apps" href="/rss-apps.xml"><link rel="alternate" type="application/rss+xml" title="Sindre Sorhus — New Guides" href="/rss-guides.xml"><link rel="alternate" type="application/rss+xml" title="Sindre Sorhus — New Repos" href="/rss-repos.xml"><link rel="alternate" type="text/markdown" href="/actions.md"><script type="application/vnd.discord.component-embed+json" id="discord:component-embed">{"component":{"components":[{"accessory":{"media":{"url":"https://sindresorhus.com/actions/icon.png"},"type":11},"components":[{"content":"## [Actions](https://sindresorhus.com/actions)\nAdds 200+ free actions to the Shortcuts app on macOS, iOS, and visionOS. They do what the built-in actions cannot, and turn long shortcuts into a few steps.","type":10}],"type":9},{"items":[{"media":{"url":"https://sindresorhus.com/actions/screenshot1.jpg"}}],"type":12},{"type":14},{"components":[{"label":"App Store","style":5,"type":2,"url":"https://apps.apple.com/app/id1586435171"}],"type":1}],"type":17}}</script><link rel="describedby" href="/llms.txt"><link rel="search" type="application/opensearchdescription+xml" title="Sindre Sorhus" href="/opensearch.xml"><script type="speculationrules">{"prefetch":[{"eagerness":"moderate","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/*.*","/1999"]}},{"not":{"selector_matches":"a[href*=\":~:\"]"}}]}}],"prerender":[{"eagerness":"conservative","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/*.*","/1999","/apps/random","/guides/random","/feedback"]}},{"not":{"selector_matches":"a[href*=\":~:\"]"}}]}}]}</script><meta property="og:title" content="Actions: Additional actions for the Shortcuts app"><meta property="og:type" content="website"><meta property="og:url" content="https://sindresorhus.com/actions"><meta property="og:image" content="https://sindresorhus.com/og/actions.jpg?v=bd612d00b6e42a8c"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Actions: Additional actions for the Shortcuts app"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Sindre Sorhus"><meta property="og:description" content="Adds 200+ free actions to the Shortcuts app on macOS, iOS, and visionOS. They do what the built-in actions cannot, and turn long shortcuts into a few steps."><style>@layer components, elements;
+@layer components {
+	.app-page {
+		padding-top: 2rem;
+		padding-bottom: 4rem;
+		@media (width >= 40rem) {
+			padding-top: 4rem;
+			padding-bottom: 6rem;
+		}
+		@media (width >= 64rem) {
+			padding-top: 5rem;
+			padding-bottom: 7rem;
+			margin-top: -2.5rem;
+		}
+	}
+	.app-page-article {
+		scroll-margin-top: 100vh;
+		& > * + * {
+			margin-top: 5rem;
+		}
+	}
+	.site-search {
+		display: contents;
+	}
+	.site-search-button {
+		display: inline-flex;
+		flex-direction: row;
+		align-items: center;
+		padding: .375rem;
+		border-radius: 9999px;
+		color: var(--secondary-text);
+		transition: background-color .15s, color .15s;
+		flex-shrink: 0;
+		@media (pointer: coarse) {
+			padding: .75rem;
+			margin: -.375rem;
+		}
+		@media (hover: hover) {
+			&:hover {
+				background-color: var(--card);
+			}
+		}
+		&:focus-visible {
+			background-color: var(--card);
+		}
+		&:active {
+			background-color: var(--card);
+		}
+		@media (hover: hover) {
+			&:hover {
+				color: var(--primary-text);
+			}
+		}
+		&:focus-visible {
+			color: var(--primary-text);
+		}
+		&:active {
+			color: var(--primary-text);
+		}
+		&[aria-current] {
+			background-color: var(--card-hover);
+			color: var(--primary-text);
+			&:focus-visible {
+				box-shadow: inset 0 0 0 1px var(--secondary-text);
+			}
+		}
+		@media (scripting: none) {
+			display: none;
+		}
+		@media (width < 48rem) {
+			margin-inline-start: auto;
+			transition: filter .15s ease-in-out, visibility .15s ease-in-out;
+			filter: none;
+			visibility: visible;
+			transition-delay: .15s;
+			[data-app-hero-scrolled-away] & {
+				filter: opacity(0);
+				visibility: hidden;
+				transition-delay: 0s;
+			}
+		}
+		@media (width >= 48rem) {
+			order: 1;
+			margin-inline-start: .25rem;
+		}
+	}
+	.site-search-dialog {
+		margin: auto;
+		padding: 1.5rem;
+		border-radius: .75rem;
+		box-shadow: 0 16px 40px -16px light-dark(oklch(25% .05 264 / 30%), rgb(0 0 0 / 70%)), 0 0 0 1px light-dark(rgb(0 0 0 / 8%), rgb(255 255 255 / 10%));
+		background-color: light-dark(#fff, oklch(23.2% .012 264));
+		border-radius: 1.5rem;
+		padding: 0;
+		margin: 1rem auto auto;
+		width: min(40rem, 100vw - (min(1.5rem, 24px) * 2));
+		max-height: 80dvh;
+		overflow: hidden;
+		color: var(--body-text);
+		visibility: visible;
+		&::backdrop {
+			background-color: light-dark(rgb(0 0 0 / 30%), rgb(0 0 0 / 60%));
+			backdrop-filter: blur(6px);
+		}
+		@media (prefers-reduced-transparency: reduce) {
+			&::backdrop {
+				backdrop-filter: none;
+			}
+		}
+		&:popover-open {
+			:root:has(&) {
+				overflow: hidden;
+			}
+		}
+		@media (width >= 48rem) {
+			margin: 12vh auto auto;
+		}
+		&:popover-open {
+			display: flex;
+			flex-direction: column;
+		}
+	}
+	.site-search-field-row {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		gap: .75rem;
+		flex-shrink: 0;
+		padding: 1rem 1.25rem;
+		border-bottom: 1px solid var(--separator);
+		color: var(--secondary-text);
+		& > svg {
+			padding-right: .375rem;
+			padding-left: .375rem;
+			box-sizing: content-box;
+		}
+	}
+	.site-search-field {
+		flex: 1;
+		min-width: 0;
+		padding: 0;
+		border: 0 solid currentColor;
+		background-color: transparent;
+		appearance: none;
+		font-size: 1.125rem;
+		line-height: 1.55;
+		color: var(--primary-text);
+		&::placeholder {
+			color: var(--secondary-text);
+			opacity: 1;
+		}
+		&::-webkit-search-cancel-button {
+			display: none;
+		}
+	}
+	.site-search-results {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		overflow: auto;
+		overscroll-behavior: contain;
+		padding: .5rem;
+		&:empty {
+			display: none;
+		}
+	}
+	.site-search-message {
+		display: flex;
+		flex-direction: column;
+		gap: .25rem;
+		margin: 0;
+		padding: 1rem 1.25rem;
+		color: var(--secondary-text);
+		a {
+			color: var(--primary-text);
+			font-weight: 500;
+			text-decoration: underline;
+			text-decoration-thickness: 2px;
+			text-decoration-color: light-dark(color-mix(in oklab, oklch(from var(--accent, var(--primary-500)) min(l, 0.65) c h) 50%, transparent), color-mix(in oklab, oklch(from var(--accent, var(--primary-400)) max(l, 0.6) c h) 55%, transparent));
+			text-underline-offset: .22em;
+			transition: text-decoration-color .15s;
+			@media (hover: hover) {
+				&:hover {
+					text-decoration-color: light-dark(oklch(from var(--accent, var(--primary-600)) min(l, 0.6) c h), oklch(from var(--accent, var(--primary-400)) max(l, 0.6) c h));
+				}
+			}
+			&:focus-visible {
+				text-decoration-color: light-dark(oklch(from var(--accent, var(--primary-600)) min(l, 0.6) c h), oklch(from var(--accent, var(--primary-400)) max(l, 0.6) c h));
+			}
+		}
+	}
+	.site-search-hint {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		gap: 1.25rem;
+		flex-wrap: wrap;
+		flex-shrink: 0;
+		margin: 0;
+		padding: .625rem 1.25rem;
+		border-top: 1px solid var(--separator);
+		font-size: .875rem;
+		line-height: 1.5;
+		color: var(--secondary-text);
+		kbd:not(:has(kbd)) {
+			font-family: inherit;
+			font-size: .8em;
+			background-color: light-dark(var(--gray-50), rgb(255 255 255 / 6%));
+			color: var(--body-text);
+			border: 1px solid light-dark(var(--gray-300), rgb(255 255 255 / 15%));
+			box-shadow: inset 0 -1px 0 0 light-dark(var(--gray-300), rgb(255 255 255 / 15%));
+			border-radius: .375rem;
+			padding: .1em .45em;
+			text-wrap: nowrap;
+		}
+		@media (pointer: coarse) {
+			display: none;
+		}
+		:is(.site-search-results):empty ~ & {
+			display: none;
+		}
+	}
+	.site-search-group-title {
+		position: sticky;
+		top: -.5rem;
+		z-index: 1;
+		margin: 0;
+		padding: .75rem .75rem .375rem;
+		background-color: light-dark(#fff, oklch(23.2% .012 264));
+		font-size: .875rem;
+		line-height: 1.5;
+		font-weight: 600;
+		color: var(--secondary-text);
+	}
+	.site-search-group-list {
+		display: flex;
+		flex-direction: column;
+	}
+	.site-search-row {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		gap: .75rem;
+		padding: .5rem .75rem;
+		border-radius: .75rem;
+		@media (hover: hover) {
+			&:hover {
+				& :where(.site-search-title) {
+					text-decoration: underline;
+				}
+			}
+		}
+		&:focus-visible {
+			background-color: var(--card-hover);
+		}
+		&:active {
+			background-color: var(--card);
+		}
+	}
+	.site-search-more-button {
+		width: 100%;
+		text-align: start;
+		color: var(--secondary-text);
+		@media (hover: hover) {
+			&:hover {
+				& > span:last-child {
+					text-decoration: underline;
+				}
+			}
+		}
+	}
+	.site-search-icon {
+		width: 2rem;
+		height: 2rem;
+		flex-shrink: 0;
+		border-radius: 22.5%;
+	}
+	.site-search-symbol {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		width: 2rem;
+		height: 2rem;
+		flex-shrink: 0;
+		border-radius: 22.5%;
+		background-color: var(--card);
+		color: var(--secondary-text);
+	}
+	.site-search-title {
+		display: block;
+		font-weight: 500;
+		color: var(--primary-text);
+		& > strong {
+			font-weight: 700;
+		}
+	}
+	.site-search-detail {
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		overflow: hidden;
+		font-size: .875rem;
+		line-height: 1.5;
+		color: var(--secondary-text);
+		& > strong {
+			font-weight: 600;
+			color: var(--primary-text);
+		}
+	}
+	.app-hero {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		padding-right: 1rem;
+		padding-left: 1rem;
+		text-align: center;
+		@media (width >= 40rem) {
+			padding-right: 1.5rem;
+			padding-left: 1.5rem;
+		}
+	}
+	.app-hero-icon {
+		width: 8rem;
+		height: 8rem;
+		margin-bottom: 1.25rem;
+		@media (width >= 40rem) {
+			width: 11rem;
+			height: 11rem;
+		}
+	}
+	.app-hero-title {
+		margin-bottom: .75rem;
+		font-size: clamp(2.5rem, 6vw, 3.75rem);
+		line-height: 1.04;
+		font-weight: 700;
+		letter-spacing: -.032em;
+		word-spacing: .08em;
+		color: var(--primary-text);
+		max-width: 100%;
+		hyphens: auto;
+		overflow-wrap: break-word;
+	}
+	.app-hero-subtitle {
+		max-width: 26em;
+		font-size: clamp(1.25rem, 3vw, 1.5rem);
+		line-height: 1.3;
+		font-weight: 500;
+		letter-spacing: -.01em;
+		color: var(--primary-text);
+		text-wrap: balance;
+		hanging-punctuation: first last;
+		@media (width >= 64rem) {
+			max-width: 32em;
+		}
+		@media (width >= 80rem) {
+			font-size: 1.625rem;
+			line-height: 1.3;
+		}
+	}
+	.app-hero-introduction {
+		max-width: 35.5em;
+		margin: 1rem 0 0;
+		font-size: 1.125rem;
+		line-height: 1.55;
+		color: var(--secondary-text);
+		text-wrap: balance;
+		@media (width >= 80rem) {
+			font-size: 1.3125rem;
+		}
+		a {
+			color: var(--primary-text);
+			font-weight: 500;
+			text-decoration: underline;
+			text-decoration-thickness: 2px;
+			text-decoration-color: light-dark(color-mix(in oklab, oklch(from var(--accent, var(--primary-500)) min(l, 0.65) c h) 50%, transparent), color-mix(in oklab, oklch(from var(--accent, var(--primary-400)) max(l, 0.6) c h) 55%, transparent));
+			text-underline-offset: .22em;
+			transition: text-decoration-color .15s;
+			@media (hover: hover) {
+				&:hover {
+					text-decoration-color: light-dark(oklch(from var(--accent, var(--primary-600)) min(l, 0.6) c h), oklch(from var(--accent, var(--primary-400)) max(l, 0.6) c h));
+				}
+			}
+			&:focus-visible {
+				text-decoration-color: light-dark(oklch(from var(--accent, var(--primary-600)) min(l, 0.6) c h), oklch(from var(--accent, var(--primary-400)) max(l, 0.6) c h));
+			}
+		}
+		kbd:not(:has(kbd)) {
+			font-family: inherit;
+			font-size: .8em;
+			background-color: light-dark(var(--gray-50), rgb(255 255 255 / 6%));
+			color: var(--body-text);
+			border: 1px solid light-dark(var(--gray-300), rgb(255 255 255 / 15%));
+			box-shadow: inset 0 -1px 0 0 light-dark(var(--gray-300), rgb(255 255 255 / 15%));
+			border-radius: .375rem;
+			padding: .1em .45em;
+			text-wrap: nowrap;
+		}
+		& :where(code) {
+			font-size: .8889em;
+			padding: .125em .2em;
+			border-radius: .375rem;
+			background-color: light-dark(rgb(0 0 0 / 5%), rgb(255 255 255 / 9%));
+			color: var(--primary-text);
+			hyphens: none;
+		}
+		& :where(a code) {
+			color: inherit;
+		}
+	}
+	.app-hero-another-random-app {
+		display: none;
+		justify-content: center;
+		#another-random-app:target & {
+			display: flex;
+		}
+	}
+	.app-hero-another-random-app-button {
+		margin-top: 1.5rem;
+	}
+	.app-hero-dialog {
+		margin: auto;
+		padding: 1.5rem;
+		border-radius: .75rem;
+		box-shadow: 0 16px 40px -16px light-dark(oklch(25% .05 264 / 30%), rgb(0 0 0 / 70%)), 0 0 0 1px light-dark(rgb(0 0 0 / 8%), rgb(255 255 255 / 10%));
+		background-color: light-dark(#fff, oklch(23.2% .012 264));
+		border-radius: 1.5rem;
+		max-width: 18rem;
+		font-size: .875rem;
+		line-height: 1.5;
+		color: var(--secondary-text);
+		text-align: center;
+		&::backdrop {
+			background-color: light-dark(rgb(0 0 0 / 30%), rgb(0 0 0 / 60%));
+			backdrop-filter: blur(6px);
+		}
+		@media (prefers-reduced-transparency: reduce) {
+			&::backdrop {
+				backdrop-filter: none;
+			}
+		}
+		&:popover-open {
+			:root:has(&) {
+				overflow: hidden;
+			}
+		}
+		&:popover-open {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 1rem;
+		}
+	}
+	.app-hero-close-button {
+		position: absolute;
+		top: 1.375rem;
+		inset-inline-end: 1.375rem;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		padding: .375rem;
+		border-radius: 9999px;
+		color: var(--secondary-text);
+		background-color: var(--card);
+		transition: background-color .15s, color .15s;
+		@media (hover: hover) {
+			&:hover {
+				background-color: var(--card-hover);
+			}
+		}
+		&:focus-visible {
+			background-color: var(--card-hover);
+		}
+		&:active {
+			background-color: var(--card-hover);
+		}
+		@media (hover: hover) {
+			&:hover {
+				color: var(--primary-text);
+			}
+		}
+		&:focus-visible {
+			color: var(--primary-text);
+		}
+		&:active {
+			color: var(--primary-text);
+		}
+	}
+	.app-hero-share-title {
+		padding-right: 1.75rem;
+		padding-left: 1.75rem;
+		font-weight: 600;
+		color: var(--primary-text);
+	}
+	.app-hero-qr-code-image {
+		width: 176px;
+		height: 176px;
+		padding: 8px;
+		border-radius: .5rem;
+		color: var(--gray-900);
+		background-color: #fff;
+	}
+	.app-hero-share-card {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: .75rem;
+		border: 1px solid var(--separator);
+	}
+	.app-hero-details {
+		margin-top: 1rem;
+		font-size: .875rem;
+		line-height: 1.5;
+		color: var(--secondary-text);
+		font-variant-numeric: tabular-nums;
+	}
+	.app-hero-facts {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		@media (width >= 40rem) {
+			flex-direction: row;
+			flex-wrap: wrap;
+			justify-content: center;
+		}
+	}
+	.app-hero-fact {
+		@media (width >= 40rem) {
+			&:not(:last-child) {
+				&::after {
+					content: " · " / "";
+					position: relative;
+					top: -.075em;
+				}
+			}
+		}
+	}
+	.app-hero-fact-link {
+		text-decoration: none;
+		transition: color .15s;
+		@media (hover: hover) {
+			&:hover {
+				color: var(--primary-text);
+			}
+		}
+		&:focus-visible {
+			color: var(--primary-text);
+		}
+		@media (pointer: coarse) {
+			position: relative;
+			&::before {
+				content: "";
+				position: absolute;
+				top: 50%;
+				inset-inline-start: 50%;
+				width: max(100%, 2.75rem);
+				height: max(100%, 2.75rem);
+				translate: -50% -50%;
+			}
+		}
+	}
+	.overflow-menu {
+		display: contents;
+	}
+	.overflow-menu-container {
+		position: relative;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		padding-top: 2px;
+		border-radius: 9999px;
+		.icon {
+			pointer-events: none;
+			color: var(--overflow-menu-color, var(--link));
+		}
+		&:has(:focus-visible) {
+			background-color: var(--card-hover);
+		}
+		@media (pointer: coarse) {
+			padding: .75rem;
+			margin: -.75rem;
+		}
+	}
+	.overflow-menu-chip {
+		padding: .375rem .75rem;
+		border-radius: 9999px;
+		font-size: .875rem;
+		line-height: 1.5;
+		font-weight: 500;
+		text-wrap: nowrap;
+		color: var(--body-text);
+		background-color: var(--card);
+		display: inline-flex;
+		flex-direction: row;
+		align-items: center;
+		gap: .375rem;
+		min-height: calc(1lh + .75rem);
+		text-decoration: none;
+		transition: background-color .15s, color .15s;
+		margin: 0;
+		--overflow-menu-color: currentColor;
+		@media (hover: hover) {
+			&:hover {
+				background-color: var(--card-hover);
+			}
+		}
+		&:focus-visible {
+			background-color: var(--card-hover);
+		}
+		&:active {
+			background-color: var(--card-hover);
+		}
+		@media (hover: hover) {
+			&:hover {
+				color: var(--primary-text);
+			}
+		}
+		&:focus-visible {
+			color: var(--primary-text);
+		}
+		&:active {
+			color: var(--primary-text);
+		}
+	}
+	.overflow-menu-round-chip {
+		padding-right: 0;
+		padding-left: 0;
+		width: calc(1lh + .75rem);
+		height: calc(1lh + .75rem);
+		justify-content: center;
+	}
+	.overflow-menu-dots {
+		transition: background-color .15s, color .15s, box-shadow .15s;
+		box-shadow: 0 0 0 .375rem transparent;
+		@media (hover: hover) {
+			&:hover {
+				background-color: var(--card);
+			}
+		}
+		&:focus-visible {
+			background-color: var(--card);
+		}
+		&:active {
+			background-color: var(--card);
+		}
+		@media (hover: hover) {
+			&:hover {
+				color: var(--primary-text);
+			}
+		}
+		&:focus-visible {
+			color: var(--primary-text);
+		}
+		&:active {
+			color: var(--primary-text);
+		}
+		@media (hover: hover) {
+			&:hover {
+				box-shadow: 0 0 0 .375rem var(--card);
+			}
+		}
+	}
+	.overflow-menu-select {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		padding: 0;
+		opacity: 0;
+		cursor: pointer;
+		font-family: system-ui;
+		font-weight: 400;
+		color: FieldText;
+		background-color: Field;
+		@media (pointer: coarse) {
+			font-size: max(1rem, 100%);
+		}
+	}
+	.app-secondary-navigation {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		transition: filter .15s ease-in-out, visibility .15s ease-in-out;
+		filter: opacity(0);
+		visibility: hidden;
+		transition-delay: 0s;
+		max-width: 72rem;
+		margin-right: auto;
+		margin-left: auto;
+		margin-top: 0;
+		margin-bottom: 0;
+		padding: .75rem;
+		color: light-dark(var(--gray-600), var(--gray-200));
+		[data-app-hero-scrolled-away] & {
+			filter: none;
+			visibility: visible;
+			transition-delay: .15s;
+		}
+		@media (width < 48rem) {
+			padding-inline-start: min(1.5rem, 24px);
+			padding-inline-end: 4.25rem;
+			pointer-events: none;
+		}
+		@media (width >= 48rem) {
+			padding: .75rem min(1.5rem, 24px);
+		}
+	}
+	.app-secondary-navigation-identity {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		gap: .75rem;
+		flex-shrink: 0;
+		padding: .25rem .5rem;
+		margin: -.25rem -.5rem;
+		border-radius: 9999px;
+		&:focus-visible {
+			background-color: var(--card);
+		}
+		@media (width < 64rem) {
+			flex-shrink: 1;
+			min-width: 0;
+			max-height: 2.5rem;
+			flex-wrap: wrap;
+			row-gap: 2.5rem;
+			overflow: hidden;
+		}
+		@media (width < 48rem) {
+			pointer-events: auto;
+		}
+	}
+	.app-secondary-navigation-name {
+		display: inline;
+		font-size: 1.125rem;
+		line-height: 1.55;
+		font-weight: 700;
+		text-wrap: nowrap;
+		color: var(--primary-text);
+		@media (width < 64rem) {
+			flex-shrink: 0;
+		}
+		@media (width >= 48rem) and (width < 64rem) {
+			margin-inline-end: 1rem;
+		}
+	}
+	.app-secondary-navigation-link {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		text-wrap: nowrap;
+		padding: .375rem .75rem;
+		border-radius: 9999px;
+		font-size: .875rem;
+		line-height: 1.5;
+		font-weight: 500;
+		transition: background-color .15s, color .15s;
+		@media (hover: hover) {
+			&:hover {
+				background-color: var(--card);
+			}
+		}
+		&:focus-visible {
+			background-color: var(--card);
+		}
+		&:active {
+			background-color: var(--card);
+		}
+		@media (hover: hover) {
+			&:hover {
+				color: var(--primary-text);
+			}
+		}
+		&:focus-visible {
+			color: var(--primary-text);
+		}
+		&:active {
+			color: var(--primary-text);
+		}
+		&[aria-current] {
+			background-color: light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 16%, transparent), color-mix(in oklab, oklch(from var(--accent, var(--primary-400)) max(l, 0.6) c h) 16%, transparent));
+			color: var(--primary-text);
+			&:focus-visible {
+				box-shadow: inset 0 0 0 1px var(--secondary-text);
+			}
+		}
+		@media (width < 48rem) {
+			display: none;
+		}
+	}
+	.app-secondary-navigation-overflow {
+		display: flex;
+		padding-right: 1rem;
+		padding-left: 1rem;
+		--overflow-menu-color: currentColor;
+		@media (width < 48rem) {
+			display: none;
+		}
+	}
+	.app-secondary-navigation-get-button {
+		position: relative;
+		z-index: 10;
+		margin-inline-start: 1rem;
+		pointer-events: auto;
+	}
+	.app-icon {
+		display: inline-block;
+		flex-shrink: 0;
+		vertical-align: top;
+	}
+	.app-icon-image {
+		display: block;
+		height: auto;
+		max-width: 100%;
+		margin: 0;
+		clip-path: inset(1.2% round 22.5%);
+		background-color: light-dark(rgb(0 0 0 / 6%), rgb(255 255 255 / 10%));
+	}
+	.app-icon-small-shadow {
+		filter: drop-shadow(0 0 .5px light-dark(transparent, rgb(255 255 255 / 30%))) drop-shadow(0 2px 2px rgb(0 0 0 / 10%));
+	}
+	.app-icon-medium-shadow {
+		filter: drop-shadow(0 0 .5px light-dark(transparent, rgb(255 255 255 / 30%))) drop-shadow(0 4px 10px rgb(0 0 0 / 12%));
+	}
+	.app-icon-large-shadow {
+		filter: drop-shadow(0 0 .5px light-dark(transparent, rgb(255 255 255 / 30%))) drop-shadow(0 1px 2px rgb(0 0 0 / 15%)) drop-shadow(0 4px 10px rgb(0 0 0 / 10%)) drop-shadow(0 12px 28px rgb(0 0 0 / 7%)) drop-shadow(0 10px 24px light-dark(color-mix(in oklab, var(--accent, transparent) 50%, transparent), color-mix(in oklab, oklch(from var(--accent, transparent) max(l, 0.6) c h) 40%, transparent)));
+	}
+	.shortcut-card {
+		background-color: var(--card);
+		border-radius: 1.5rem;
+		box-shadow: inset 0 0 0 1px light-dark(rgb(0 0 0 / 4%), rgb(255 255 255 / 6%)), inset 0 1px 0 0 light-dark(transparent, rgb(255 255 255 / 8%));
+		text-decoration: none;
+		--card-light: 0;
+		background-image: light-dark(radial-gradient(circle at 15% 40%, color-mix(in oklab, var(--accent, var(--primary-500)) calc(var(--card-light) * 10%), transparent), transparent 70%), radial-gradient(circle at 15% 40%, color-mix(in oklab, var(--accent, var(--primary-500)) calc(var(--card-light) * 17%), transparent), transparent 70%));
+		transition: background-color .15s, box-shadow .15s, --card-light .3s;
+		border-radius: 1.25rem;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		gap: .875rem;
+		width: 100%;
+		max-width: 36rem;
+		margin: .5rem 0;
+		padding: .625rem .75rem;
+		font-weight: 400;
+		@media (prefers-contrast: more) {
+			box-shadow: inset 0 0 0 1px var(--separator);
+		}
+		@media (hover: hover) {
+			&:hover {
+				--card-light: 1;
+				background-color: var(--card-hover);
+				box-shadow: 0 20px 25px -5px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 7%, transparent), color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent)), 0 8px 10px -6px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 7%, transparent), color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent)), inset 0 0 0 1px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent), color-mix(in oklab, oklch(from var(--accent, var(--primary-400)) max(l, 0.6) c h) 30%, transparent));
+			}
+		}
+		&:focus-visible {
+			--card-light: 1;
+			background-color: var(--card-hover);
+			box-shadow: 0 20px 25px -5px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 7%, transparent), color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent)), 0 8px 10px -6px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 7%, transparent), color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent)), inset 0 0 0 1px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent), color-mix(in oklab, oklch(from var(--accent, var(--primary-400)) max(l, 0.6) c h) 30%, transparent));
+		}
+		&:has(:focus-visible) {
+			--card-light: 1;
+			background-color: var(--card-hover);
+			box-shadow: 0 20px 25px -5px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 7%, transparent), color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent)), 0 8px 10px -6px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 7%, transparent), color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent)), inset 0 0 0 1px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent), color-mix(in oklab, oklch(from var(--accent, var(--primary-400)) max(l, 0.6) c h) 30%, transparent));
+		}
+		:where(.prose-collapsible-section) & {
+			background-color: light-dark(var(--page-background), var(--card));
+		}
+		:is(ul, ol):has(> li > &):not(:has(> li > .shortcut-card-in-mixed-list)) {
+			padding-inline-start: 0;
+			& > li {
+				padding-inline-start: 0;
+				list-style: none;
+			}
+		}
+		& + :is(span, p) {
+			display: block;
+			margin: .5rem 0 1rem;
+			padding: 0 .75rem;
+			font-size: .875rem;
+			line-height: 1.5;
+			color: var(--secondary-text);
+		}
+	}
+	@property --card-light {
+		syntax: "<number>";
+		inherits: false;
+		initial-value: 0;
+	}
+	.shortcut-card-icon {
+		margin: 0;
+		border-radius: 0;
+		box-shadow: none;
+		width: 2.5rem;
+		height: 2.5rem;
+		flex-shrink: 0;
+		border-radius: .5625rem;
+	}
+	.shortcut-card-text {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		min-width: 0;
+	}
+	.shortcut-card-name {
+		font-size: 1.125rem;
+		line-height: 1.4;
+		font-weight: 600;
+		color: var(--primary-text);
+	}
+	.shortcut-card-kind {
+		font-size: .875rem;
+		line-height: 1.5;
+		color: var(--secondary-text);
+	}
+	.shortcut-card-action {
+		margin-inline-start: auto;
+		flex-shrink: 0;
+		font-size: .875rem;
+		line-height: 1.4;
+		color: light-dark(oklch(from var(--accent, var(--primary-700)) min(l, 0.5) c h), oklch(from var(--accent, var(--primary-200)) max(l, 0.86) min(c, 0.09) h));
+		@media (width < 40rem) {
+			display: none;
+		}
+	}
+	.app-download-card {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 1.25rem;
+		margin: 1.75em 0;
+		padding: 1.75rem min(1.5rem, 24px);
+		background-color: var(--card);
+		border-radius: 1.5rem;
+		box-shadow: inset 0 0 0 1px light-dark(rgb(0 0 0 / 4%), rgb(255 255 255 / 6%)), inset 0 1px 0 0 light-dark(transparent, rgb(255 255 255 / 8%));
+		background-image: light-dark(radial-gradient(circle at 0% 0%, color-mix(in oklab, var(--accent, var(--primary-500)) 10%, transparent) 0%, transparent 60%), radial-gradient(circle at 0% 0%, color-mix(in oklab, oklch(from var(--accent, var(--primary-400)) max(l, 0.6) c h) 16%, transparent) 0%, transparent 60%));
+		:is(h2, h3, h4, h5, h6, .prose-bold-label, .prose-lead-in) + & {
+			margin-top: 0;
+		}
+		li > .prose-lead-in + & {
+			margin-top: 1em;
+		}
+		@media (width >= 51rem) {
+			margin-right: calc(min(1.5rem, 24px) * -1);
+			margin-left: calc(min(1.5rem, 24px) * -1);
+		}
+		@media (prefers-contrast: more) {
+			box-shadow: inset 0 0 0 1px var(--separator);
+		}
+		& > :first-child {
+			margin-top: 0;
+		}
+		& > :last-child {
+			margin-bottom: 0;
+		}
+		&:last-child {
+			margin-bottom: 0;
+		}
+		.prose > & {
+			@media (width < 48rem) {
+				margin-right: calc(min(1.5rem, 24px) * -1);
+				margin-left: calc(min(1.5rem, 24px) * -1);
+				border-radius: 0;
+				box-shadow: inset 0 1px 0 0 light-dark(rgb(0 0 0 / 4%), rgb(255 255 255 / 6%)), inset 0 -1px 0 0 light-dark(rgb(0 0 0 / 4%), rgb(255 255 255 / 6%)), inset 0 1px 0 0 light-dark(transparent, rgb(255 255 255 / 8%));
+				@media (prefers-contrast: more) {
+					box-shadow: inset 0 1px 0 0 var(--separator), inset 0 -1px 0 0 var(--separator);
+				}
+			}
+		}
+		:target + & {
+			animation: prose-target-highlight 2s ease-out;
+		}
+		& > p {
+			margin: 0;
+		}
+	}
+	@keyframes prose-target-highlight {
+		from {
+			background-color: light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 22%, transparent), color-mix(in oklab, oklch(from var(--accent, var(--primary-400)) max(l, 0.6) c h) 35%, transparent));
+		}
+	}
+	.app-download-card-actions {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		flex-wrap: wrap;
+		row-gap: .75rem;
+		column-gap: 1.25rem;
+	}
+	.app-download-card-requirement {
+		font-size: .875rem;
+		line-height: 1.5;
+		color: var(--secondary-text);
+	}
+	.app-download-card-footer {
+		display: flex;
+		flex-direction: column;
+		gap: .5rem;
+		width: 100%;
+		padding-top: 1rem;
+		border-top: 1px solid var(--separator);
+		font-size: .875rem;
+		line-height: 1.5;
+		color: var(--secondary-text);
+		& > p {
+			margin: 0;
+		}
+	}
+	.badge {
+		display: inline-block;
+		padding-right: .375rem;
+		padding-left: .375rem;
+		border-radius: 9999px;
+		font-size: var(--badge-font-size, .6875rem);
+		font-weight: 700;
+		text-box: trim-both cap alphabetic;
+		padding-block: calc(.5lh - .5cap);
+	}
+	.badge-standard {
+		background-color: light-dark(rgb(0 0 0 / 7%), color-mix(in oklab, var(--gray-200) 13%, transparent));
+		color: light-dark(rgb(0 0 0 / 70%), var(--gray-100));
+	}
+	.badge-platform {
+		background-color: light-dark(color-mix(in oklab, var(--sky-100) 90%, transparent), color-mix(in oklab, var(--sky-200) 20%, transparent));
+		color: light-dark(rgb(0 0 0 / 70%), var(--sky-100));
+	}
+	.download-options {
+		display: flex;
+		flex-direction: row;
+		align-items: flex-start;
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: 1rem;
+		@media (width < 40rem) {
+			zoom: .9;
+		}
+	}
+	.download-options-badge {
+		display: block;
+		-webkit-user-select: none;
+		user-select: none;
+		filter: drop-shadow(0 5px 8px rgb(0 0 0 / 30%));
+		transition: scale .2s, filter .2s;
+		@media (hover: hover) {
+			&:hover {
+				filter: drop-shadow(0 5px 8px rgb(0 0 0 / 30%)) brightness(1.08);
+			}
+		}
+		&:focus-visible {
+			filter: drop-shadow(0 5px 8px rgb(0 0 0 / 30%)) brightness(1.08);
+		}
+		&:active {
+			filter: drop-shadow(0 5px 8px rgb(0 0 0 / 30%)) brightness(.95);
+			scale: .985;
+		}
+	}
+	.download-options-badge-image {
+		display: block;
+		height: 60px;
+	}
+	.share-button {
+		display: contents;
+	}
+	.copy-button {
+		display: contents;
+	}
+	.copy-button-labels {
+		display: grid;
+	}
+	.copy-button-label {
+		grid-area: 1 / 1;
+		transition: opacity .15s;
+		[data-state="copied"] & {
+			opacity: 0;
+		}
+	}
+	.copy-button-checkmark {
+		grid-area: 1 / 1;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		opacity: 0;
+		scale: .5;
+		transition: opacity .25s cubic-bezier(.34, 1.56, .64, 1), scale .25s cubic-bezier(.34, 1.56, .64, 1);
+		[data-state="copied"] & {
+			opacity: 1;
+			scale: 1;
+		}
+	}
+	.chip-navigation {
+		text-align: center;
+		text-wrap: balance;
+		margin-bottom: -.5rem;
+		margin-inline-end: -.5rem;
+		& > a, & .overflow-menu-chip {
+			display: inline-flex;
+			vertical-align: middle;
+			margin-bottom: .5rem;
+			margin-inline-end: .5rem;
+		}
+	}
+	.chip-navigation-link {
+		padding: .375rem .875rem;
+		border-radius: 9999px;
+		font-size: .875rem;
+		line-height: 1.5;
+		font-weight: 500;
+		text-wrap: nowrap;
+		color: var(--body-text);
+		background-color: var(--card);
+		text-decoration: none;
+		transition: background-color .15s, color .15s;
+		@media (hover: hover) {
+			&:hover {
+				background-color: var(--card-hover);
+			}
+		}
+		&:focus-visible {
+			background-color: var(--card-hover);
+		}
+		&:active {
+			background-color: var(--card-hover);
+		}
+		@media (hover: hover) {
+			&:hover {
+				color: var(--primary-text);
+			}
+		}
+		&:focus-visible {
+			color: var(--primary-text);
+		}
+		&:active {
+			color: var(--primary-text);
+		}
+	}
+	.app-media {
+		display: block;
+		position: relative;
+		max-width: 64rem;
+		margin-right: auto;
+		margin-left: auto;
+		@media (hover: hover) {
+			&:hover {
+				.app-media-control:not(:disabled) {
+					opacity: 1;
+				}
+			}
+		}
+		&:focus-within {
+			.app-media-control:not(:disabled) {
+				opacity: 1;
+			}
+		}
+		@media (width >= 80rem) {
+			.app-media-control:not(:disabled) {
+				opacity: 1;
+			}
+		}
+	}
+	.app-media-scroller {
+		display: flex;
+		flex-direction: row;
+		align-items: flex-start;
+		gap: 1rem;
+		padding: 1.5rem 1.5rem 4rem;
+		margin: -1.5rem 0 -4rem;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+		overscroll-behavior-x: contain;
+		@media (width >= 48rem) {
+			gap: 3rem;
+			align-items: center;
+		}
+	}
+	.app-media-item {
+		position: relative;
+		flex-shrink: 0;
+		width: var(--phone-width);
+		scroll-snap-align: center;
+		&[data-state="paused"] {
+			&::after {
+				content: "";
+				position: absolute;
+				top: 50%;
+				inset-inline-start: 50%;
+				width: 4rem;
+				height: 4rem;
+				translate: -50% -50%;
+				background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http%3A//www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ccircle%20cx='32'%20cy='32'%20r='32'%20fill='rgb(0%200%200%20/%2050%25)'/%3E%3Cpath%20d='M26%2020v24l19-12z'%20fill='white'/%3E%3C/svg%3E");
+				pointer-events: none;
+			}
+		}
+		& > video {
+			cursor: pointer;
+		}
+		@media (hover: hover) {
+			&:not([data-state="paused"]):has(video:hover) {
+				&::after {
+					content: "";
+					position: absolute;
+					top: 50%;
+					inset-inline-start: 50%;
+					width: 4rem;
+					height: 4rem;
+					translate: -50% -50%;
+					background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http%3A//www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ccircle%20cx='32'%20cy='32'%20r='32'%20fill='rgb(0%200%200%20/%2050%25)'/%3E%3Crect%20x='22'%20y='20'%20width='7'%20height='24'%20rx='1.5'%20fill='white'/%3E%3Crect%20x='35'%20y='20'%20width='7'%20height='24'%20rx='1.5'%20fill='white'/%3E%3C/svg%3E");
+					pointer-events: none;
+				}
+			}
+		}
+		@media (width >= 48rem) {
+			display: flex;
+			flex-direction: row;
+			align-items: center;
+			justify-content: center;
+			width: 100%;
+		}
+	}
+	.app-media-media {
+		margin: 0 auto;
+		border-radius: .75rem;
+		box-shadow: 0 16px 40px -16px light-dark(oklch(25% .05 264 / 30%), rgb(0 0 0 / 70%)), 0 0 0 1px light-dark(rgb(0 0 0 / 8%), rgb(255 255 255 / 10%));
+		background-color: var(--card);
+		@media (width >= 48rem) {
+			max-width: var(--max-width);
+		}
+	}
+	.press-quotes {
+		max-width: 48rem;
+		margin-right: auto;
+		margin-left: auto;
+		padding-right: min(1.5rem, 24px);
+		padding-left: min(1.5rem, 24px);
+		display: grid;
+		row-gap: 3rem;
+		column-gap: 2.5rem;
+	}
+	.press-quotes-row {
+		&:focus-visible {
+			box-shadow: inset 0 0 0 1px var(--secondary-text);
+		}
+		@media (width < 40rem) {
+			display: flex;
+			flex-direction: row;
+			align-items: flex-start;
+			gap: 1.5rem;
+			overflow-x: auto;
+			scroll-snap-type: x mandatory;
+			scroll-padding-inline: min(1.5rem, 24px);
+			overscroll-behavior-x: contain;
+			padding-top: 1rem;
+			padding-bottom: 1rem;
+			margin-top: -1rem;
+			margin-bottom: -1rem;
+			& > * {
+				flex-shrink: 0;
+				width: 84%;
+				scroll-snap-align: start;
+			}
+		}
+		@media (width < 40rem) {
+			align-items: stretch;
+			& > .quote-figure {
+				padding: 1.5rem;
+				background-color: var(--card);
+				border-radius: 1.5rem;
+				box-shadow: inset 0 0 0 1px light-dark(rgb(0 0 0 / 4%), rgb(255 255 255 / 6%)), inset 0 1px 0 0 light-dark(transparent, rgb(255 255 255 / 8%));
+				@media (prefers-contrast: more) {
+					box-shadow: inset 0 0 0 1px var(--separator);
+				}
+				& > .quote-figure-source {
+					margin-top: auto;
+				}
+			}
+		}
+	}
+	.quote-layout-two-columns {
+		@media (width >= 40rem) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			& > * {
+				grid-column: span 2 / span 2;
+			}
+			& > :where(:nth-last-child(1):nth-child(2n + 1)) {
+				grid-column: 2 / span 2;
+			}
+		}
+	}
+	.quote-layout-wide-two-columns {
+		@media (width >= 40rem) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			& > * {
+				grid-column: span 2 / span 2;
+			}
+			& > :where(:nth-last-child(1):nth-child(2n + 1)) {
+				grid-column: 2 / span 2;
+			}
+		}
+	}
+	.quote-figure {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: .75rem;
+		margin: 0;
+		overflow-wrap: anywhere;
+		p, img, figcaption {
+			margin: 0;
+		}
+	}
+	.quote-figure-card {
+		padding: 1.5rem;
+		background-color: var(--card);
+		border-radius: 1.5rem;
+		box-shadow: inset 0 0 0 1px light-dark(rgb(0 0 0 / 4%), rgb(255 255 255 / 6%)), inset 0 1px 0 0 light-dark(transparent, rgb(255 255 255 / 8%));
+		@media (prefers-contrast: more) {
+			box-shadow: inset 0 0 0 1px var(--separator);
+		}
+		& > .quote-figure-source {
+			margin-top: auto;
+		}
+	}
+	.quote-figure-text {
+		display: flex;
+		flex-direction: column;
+		gap: .25rem;
+		margin: 0;
+		padding: 0;
+		border: none;
+		font-style: normal;
+		quotes: none;
+		font-size: 1rem;
+		line-height: 1.55;
+		font-weight: 400;
+		color: var(--primary-text);
+	}
+	.quote-figure-review-title {
+		font-weight: 600;
+	}
+	.quote-figure-review-text {
+		white-space: pre-line;
+		& + & {
+			margin-top: .375rem;
+		}
+	}
+	.quote-figure-quotation-mark {
+		&::before {
+			content: "“" / "";
+			display: block;
+			height: 1.75rem;
+			font-family: ui-serif, "New York", "Georgia", serif;
+			font-size: 4rem;
+			line-height: 1;
+			font-weight: 700;
+			color: light-dark(oklch(from var(--accent, var(--primary-600)) min(l, 0.6) c h), var(--accent, var(--primary-400)));
+		}
+	}
+	.quote-figure-source {
+		font-size: .8125rem;
+		line-height: 1.5;
+		font-weight: 500;
+		color: var(--secondary-text);
+	}
+	.quote-figure-source-link {
+		text-decoration: none;
+		transition: color .15s;
+		@media (hover: hover) {
+			&:hover {
+				color: var(--primary-text);
+			}
+		}
+		&:focus-visible {
+			color: var(--primary-text);
+		}
+		&::after {
+			content: " ↗" / "";
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+			font-weight: 400;
+			color: var(--secondary-text);
+			transition: color .15s;
+		}
+		@media (hover: hover) {
+			&:hover {
+				&::after {
+					color: light-dark(oklch(from var(--accent, var(--primary-600)) min(l, 0.6) c h), var(--accent, var(--primary-400)));
+				}
+			}
+		}
+		&:focus-visible {
+			&::after {
+				color: light-dark(oklch(from var(--accent, var(--primary-600)) min(l, 0.6) c h), var(--accent, var(--primary-400)));
+			}
+		}
+	}
+	.quote-figure-source-details {
+		display: block;
+	}
+	.quote-figure-attribution {
+		padding-top: .25rem;
+	}
+	.quote-figure-attribution-name {
+		font-family: ui-serif, "New York", "Georgia", serif;
+		font-size: 1.1875rem;
+		line-height: 1.3;
+		font-weight: 600;
+		color: var(--primary-text);
+	}
+	.fact-line {
+		& > * {
+			display: inline-block;
+		}
+		& > :not(:last-child) {
+			&::after {
+				content: " · " / "";
+				position: relative;
+				top: -.075em;
+			}
+		}
+	}
+	.section-label {
+		margin-bottom: 1.5rem;
+		font-size: 1.125rem;
+		line-height: 1.55;
+		color: var(--secondary-text);
+		font-weight: 600;
+		text-align: center;
+	}
+	.app-reviews-band {
+		padding-top: 4rem;
+		padding-bottom: 4rem;
+		background-color: light-dark(color-mix(in oklch, var(--page-background), var(--accent, var(--primary-500)) 6%), color-mix(in oklab, oklch(from #07090e l 0 h), var(--accent, var(--primary-500)) 9%));
+		border-top: 1px solid light-dark(color-mix(in oklch, var(--page-background), var(--accent, var(--primary-500)) 18%), color-mix(in oklab, oklch(from #07090e l 0 h), var(--accent, var(--primary-500)) 18%));
+		border-bottom: 1px solid light-dark(color-mix(in oklch, var(--page-background), var(--accent, var(--primary-500)) 18%), color-mix(in oklab, oklch(from #07090e l 0 h), var(--accent, var(--primary-500)) 18%));
+	}
+	.app-reviews-content {
+		max-width: 48rem;
+		margin-right: auto;
+		margin-left: auto;
+		padding-right: min(1.5rem, 24px);
+		padding-left: min(1.5rem, 24px);
+	}
+	.app-reviews-wide-content {
+		@media (width >= 51rem) {
+			max-width: calc(min(72rem, 100vw) - (min(1.5rem, 24px) * 2));
+			margin-right: auto;
+			margin-left: auto;
+			padding-right: 0;
+			padding-left: 0;
+		}
+	}
+	.app-reviews-more-link {
+		margin-top: 1.5rem;
+		text-align: center;
+		text-wrap: balance;
+	}
+	.quote-grid {
+		display: grid;
+		gap: 1.25rem;
+	}
+	.quote-grid-row {
+		&:focus-visible {
+			box-shadow: inset 0 0 0 1px var(--secondary-text);
+		}
+		@media (width < 40rem) {
+			display: flex;
+			flex-direction: row;
+			align-items: flex-start;
+			gap: 1.25rem;
+			overflow-x: auto;
+			scroll-snap-type: x mandatory;
+			scroll-padding-inline: min(1.5rem, 24px);
+			overscroll-behavior-x: contain;
+			padding-top: 1rem;
+			padding-bottom: 1rem;
+			margin-top: -1rem;
+			margin-bottom: -1rem;
+			& > * {
+				flex-shrink: 0;
+				width: 84%;
+				scroll-snap-align: start;
+			}
+		}
+		@media (width < 40rem) {
+			padding-right: min(1.5rem, 24px);
+			padding-left: min(1.5rem, 24px);
+			margin-right: calc(min(1.5rem, 24px) * -1);
+			margin-left: calc(min(1.5rem, 24px) * -1);
+			align-items: stretch;
+		}
+	}
+	.app-call-to-action {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		padding: 3rem 1.5rem;
+		background-image: radial-gradient(ellipse 120% 90% at 50% 0%, light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 16%, transparent), color-mix(in oklab, oklch(from var(--accent, var(--primary-400)) max(l, 0.6) c h) 12%, transparent)), light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 4%, transparent), color-mix(in oklab, oklch(from var(--accent, var(--primary-400)) max(l, 0.6) c h) 3%, transparent)));
+		border: 1px solid light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 25%, transparent), color-mix(in oklab, oklch(from var(--accent, var(--primary-400)) max(l, 0.6) c h) 20%, transparent));
+		--secondary-text: light-dark(var(--gray-600), var(--gray-400));
+		border-radius: 1.75rem;
+		text-align: center;
+		@media (width >= 51rem) {
+			max-width: calc(min(72rem, 100vw) - (min(1.5rem, 24px) * 2));
+			margin-right: auto;
+			margin-left: auto;
+		}
+		@media (prefers-contrast: more) {
+			--secondary-text: light-dark(var(--gray-700), var(--gray-300));
+		}
+		@media (width >= 40rem) {
+			padding: 4rem 2rem;
+		}
+		@media (width < 48rem) {
+			border-radius: 0;
+			border-right: 0 solid currentColor;
+			border-left: 0 solid currentColor;
+		}
+	}
+	.app-call-to-action-icon {
+		width: 5.25rem;
+		height: 5.25rem;
+	}
+	.app-call-to-action-title {
+		margin-top: 1rem;
+		font-size: clamp(1.875rem, 4vw, 2.5rem);
+		line-height: 1.08;
+		font-weight: 700;
+		letter-spacing: -.026em;
+		word-spacing: .08em;
+		color: var(--primary-text);
+	}
+	.app-call-to-action-subtitle {
+		margin: .5rem 0 1.5rem;
+		font-size: 1.125rem;
+		line-height: 1.55;
+		color: var(--secondary-text);
+		text-wrap: balance;
+	}
+	.app-call-to-action-price {
+		margin-top: 1rem;
+		font-size: .875rem;
+		line-height: 1.5;
+		color: var(--secondary-text);
+	}
+	.app-facts {
+		max-width: 48rem;
+		margin-right: auto;
+		margin-left: auto;
+		width: 100%;
+		margin-bottom: 0;
+		@media (width < 40rem) {
+			& > :not(:first-child) {
+				border-top: 1px solid var(--separator);
+			}
+		}
+		@media (width >= 40rem) {
+			max-width: 40rem;
+			display: grid;
+			text-align: center;
+			row-gap: 1.5rem;
+			column-gap: 0;
+		}
+	}
+	.app-facts-four-columns {
+		@media (width >= 40rem) and (width < 64rem) {
+			grid-template-columns: repeat(6, minmax(0, 1fr));
+			& > * {
+				grid-column: span 2 / span 2;
+			}
+			& > :where(:nth-last-child(1):nth-child(3n + 1)) {
+				grid-column: 3 / span 2;
+			}
+			& > :where(:nth-last-child(2):nth-child(3n + 1)) {
+				grid-column: 2 / span 2;
+			}
+			& > :not(:nth-child(3n + 1)) {
+				border-inline-start: 1px solid var(--separator);
+			}
+		}
+		@media (width >= 64rem) {
+			max-width: 54rem;
+			grid-template-columns: repeat(8, minmax(0, 1fr));
+			& > * {
+				grid-column: span 2 / span 2;
+			}
+			& > :where(:nth-last-child(1):nth-child(4n + 1)) {
+				grid-column: 4 / span 2;
+			}
+			& > :where(:nth-last-child(2):nth-child(4n + 1)) {
+				grid-column: 3 / span 2;
+			}
+			& > :where(:nth-last-child(3):nth-child(4n + 1)) {
+				grid-column: 2 / span 2;
+			}
+			& > :not(:nth-child(4n + 1)) {
+				border-inline-start: 1px solid var(--separator);
+			}
+		}
+	}
+	.app-facts-fact {
+		display: flex;
+		flex-direction: row;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1rem;
+		padding-top: .75rem;
+		padding-bottom: .75rem;
+		@media (width >= 40rem) {
+			display: block;
+			padding: 0 .75rem;
+		}
+	}
+	.app-facts-label {
+		flex-shrink: 0;
+		font-size: .875rem;
+		line-height: 1.5;
+		color: var(--secondary-text);
+	}
+	.app-facts-value {
+		margin: 0;
+		text-align: end;
+		font-size: .875rem;
+		line-height: 1.5;
+		text-wrap: balance;
+		color: var(--body-text);
+		@media (width >= 40rem) {
+			margin-top: .25rem;
+			text-align: center;
+		}
+	}
+	.app-facts-link {
+		text-decoration: none;
+		transition: color .15s;
+		text-decoration: underline;
+		text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 3px;
+		@media (hover: hover) {
+			&:hover {
+				color: var(--primary-text);
+			}
+		}
+		&:focus-visible {
+			color: var(--primary-text);
+		}
+		@media (hover: hover) {
+			&:hover {
+				text-decoration-color: currentColor;
+			}
+		}
+		&:focus-visible {
+			text-decoration-color: currentColor;
+		}
+		@media (pointer: coarse) {
+			position: relative;
+			&::before {
+				content: "";
+				position: absolute;
+				top: 50%;
+				inset-inline-start: 50%;
+				width: max(100%, 2.75rem);
+				height: max(100%, 2.75rem);
+				translate: -50% -50%;
+			}
+		}
+	}
+	.app-footer-links {
+		padding-right: min(1.5rem, 24px);
+		padding-left: min(1.5rem, 24px);
+		font-size: .875rem;
+		line-height: 1.5;
+		color: var(--secondary-text);
+		@media (width < 40rem) {
+			font-size: 1rem;
+			line-height: 1.55;
+		}
+	}
+	.app-footer-links-page-links {
+		max-width: calc(48rem - (min(1.5rem, 24px) * 2));
+		margin: 0 auto 3.5rem;
+		@media (width < 40rem) {
+			text-align: center;
+			text-wrap: balance;
+		}
+		@media (width >= 40rem) {
+			display: flex;
+			flex-direction: row;
+			justify-content: center;
+			flex-wrap: wrap;
+			row-gap: .5rem;
+			column-gap: 1.5rem;
+		}
+	}
+	.app-footer-links-page-link {
+		text-decoration: none;
+		transition: color .15s;
+		@media (hover: hover) {
+			&:hover {
+				color: var(--primary-text);
+			}
+		}
+		&:focus-visible {
+			color: var(--primary-text);
+		}
+		@media (width < 40rem) {
+			display: inline-block;
+			margin: .375rem .75rem;
+			text-wrap: nowrap;
+		}
+	}
+	.app-footer-links-other-site-page-link {
+		&::after {
+			content: " ↗" / "";
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+			opacity: .6;
+		}
+	}
+	.app-footer-links-guides {
+		max-width: 32rem;
+		margin: 0 auto;
+		@media (width >= 64rem) {
+			@media (width >= 51rem) {
+				max-width: calc(min(72rem, 100vw) - (min(1.5rem, 24px) * 2));
+				margin-right: auto;
+				margin-left: auto;
+			}
+			.app-footer-links-guide-list {
+				display: grid;
+				grid-template-columns: repeat(4, minmax(0, 1fr));
+				column-gap: 1.25rem;
+				& > * {
+					grid-column: span 2 / span 2;
+				}
+				& > :where(:nth-last-child(1):nth-child(2n + 1)) {
+					grid-column: 2 / span 2;
+				}
+				& > li {
+					display: grid;
+				}
+			}
+		}
+	}
+	.app-footer-links-guide-list {
+		display: flex;
+		flex-direction: column;
+		gap: .625rem;
+	}
+	.app-footer-links-guide-link {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		gap: 1.25rem;
+		padding: 1.5rem;
+		background-color: var(--card);
+		border-radius: 1.5rem;
+		box-shadow: inset 0 0 0 1px light-dark(rgb(0 0 0 / 4%), rgb(255 255 255 / 6%)), inset 0 1px 0 0 light-dark(transparent, rgb(255 255 255 / 8%));
+		text-decoration: none;
+		--card-light: 0;
+		background-image: light-dark(radial-gradient(circle at 15% 40%, color-mix(in oklab, var(--accent, var(--primary-500)) calc(var(--card-light) * 10%), transparent), transparent 70%), radial-gradient(circle at 15% 40%, color-mix(in oklab, var(--accent, var(--primary-500)) calc(var(--card-light) * 17%), transparent), transparent 70%));
+		transition: background-color .15s, box-shadow .15s, --card-light .3s;
+		font-weight: 400;
+		color: var(--primary-text);
+		border-radius: 1.25rem;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 1rem min(1.5rem, 24px);
+		font-size: 1rem;
+		line-height: 1.55;
+		text-wrap: balance;
+		@media (prefers-contrast: more) {
+			box-shadow: inset 0 0 0 1px var(--separator);
+		}
+		@media (hover: hover) {
+			&:hover {
+				--card-light: 1;
+				background-color: var(--card-hover);
+				box-shadow: 0 20px 25px -5px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 7%, transparent), color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent)), 0 8px 10px -6px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 7%, transparent), color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent)), inset 0 0 0 1px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent), color-mix(in oklab, oklch(from var(--accent, var(--primary-400)) max(l, 0.6) c h) 30%, transparent));
+			}
+		}
+		&:focus-visible {
+			--card-light: 1;
+			background-color: var(--card-hover);
+			box-shadow: 0 20px 25px -5px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 7%, transparent), color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent)), 0 8px 10px -6px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 7%, transparent), color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent)), inset 0 0 0 1px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent), color-mix(in oklab, oklch(from var(--accent, var(--primary-400)) max(l, 0.6) c h) 30%, transparent));
+		}
+		&:has(:focus-visible) {
+			--card-light: 1;
+			background-color: var(--card-hover);
+			box-shadow: 0 20px 25px -5px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 7%, transparent), color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent)), 0 8px 10px -6px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 7%, transparent), color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent)), inset 0 0 0 1px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent), color-mix(in oklab, oklch(from var(--accent, var(--primary-400)) max(l, 0.6) c h) 30%, transparent));
+		}
+		& > .icon {
+			flex-shrink: 0;
+			color: var(--secondary-text);
+			margin-inline-end: -.4167rem;
+		}
+		&::after {
+			content: "→" / "";
+			color: var(--secondary-text);
+			font-weight: 600;
+		}
+	}
+	.app-grid {
+		display: grid;
+		grid-template-columns: repeat(1, minmax(0, 1fr));
+		gap: 1.25rem;
+		@media (width < 40rem) {
+			gap: 0;
+			margin-right: calc((min(1.5rem, 24px) * .5) * -1);
+			margin-left: calc((min(1.5rem, 24px) * .5) * -1);
+		}
+		@media (width >= 40rem) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	.app-card {
+		position: relative;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		gap: 1rem;
+		padding: 1.25rem;
+		background-color: var(--card);
+		border-radius: 1.5rem;
+		box-shadow: inset 0 0 0 1px light-dark(rgb(0 0 0 / 4%), rgb(255 255 255 / 6%)), inset 0 1px 0 0 light-dark(transparent, rgb(255 255 255 / 8%));
+		text-decoration: none;
+		--card-light: 0;
+		background-image: light-dark(radial-gradient(circle at 15% 40%, color-mix(in oklab, var(--accent, var(--primary-500)) calc(var(--card-light) * 10%), transparent), transparent 70%), radial-gradient(circle at 15% 40%, color-mix(in oklab, var(--accent, var(--primary-500)) calc(var(--card-light) * 17%), transparent), transparent 70%));
+		transition: background-color .15s, box-shadow .15s, --card-light .3s;
+		--card-hover: light-dark(color-mix(in oklch, rgb(0 0 0 / 4.5%), oklch(from var(--accent, var(--primary-500)) min(l, 0.65) c h) 6%), color-mix(in oklch, rgb(255 255 255 / 9.5%), oklch(from var(--accent, var(--primary-400)) max(l, 0.6) c h) 10%));
+		@media (prefers-contrast: more) {
+			box-shadow: inset 0 0 0 1px var(--separator);
+		}
+		@media (hover: hover) {
+			&:hover {
+				--card-light: 1;
+				background-color: var(--card-hover);
+				box-shadow: 0 20px 25px -5px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 7%, transparent), color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent)), 0 8px 10px -6px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 7%, transparent), color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent)), inset 0 0 0 1px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent), color-mix(in oklab, oklch(from var(--accent, var(--primary-400)) max(l, 0.6) c h) 30%, transparent));
+			}
+		}
+		&:focus-visible {
+			--card-light: 1;
+			background-color: var(--card-hover);
+			box-shadow: 0 20px 25px -5px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 7%, transparent), color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent)), 0 8px 10px -6px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 7%, transparent), color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent)), inset 0 0 0 1px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent), color-mix(in oklab, oklch(from var(--accent, var(--primary-400)) max(l, 0.6) c h) 30%, transparent));
+		}
+		&:has(:focus-visible) {
+			--card-light: 1;
+			background-color: var(--card-hover);
+			box-shadow: 0 20px 25px -5px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 7%, transparent), color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent)), 0 8px 10px -6px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 7%, transparent), color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent)), inset 0 0 0 1px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent), color-mix(in oklab, oklch(from var(--accent, var(--primary-400)) max(l, 0.6) c h) 30%, transparent));
+		}
+		@media (prefers-contrast: more) {
+			--card-hover: light-dark(color-mix(in oklch, rgb(0 0 0 / 9%), oklch(from var(--accent, var(--primary-500)) min(l, 0.65) c h) 12%), color-mix(in oklch, rgb(255 255 255 / 17%), oklch(from var(--accent, var(--primary-400)) max(l, 0.6) c h) 10%));
+		}
+		@media (width < 40rem) {
+			padding: 1.5rem calc(min(1.5rem, 24px) * .5);
+			background-color: transparent;
+			box-shadow: none;
+			&::before {
+				content: "";
+				position: absolute;
+				top: 0;
+				inset-inline-start: calc(min(1.5rem, 24px) * .5);
+				inset-inline-end: calc(min(1.5rem, 24px) * .5);
+				border-top: 1px solid var(--separator);
+			}
+			&:first-child {
+				&::before {
+					display: none;
+				}
+			}
+		}
+		@media (width >= 40rem) and (width < 48rem) {
+			gap: .75rem;
+			padding: 1rem;
+		}
+		@media (width >= 80rem) {
+			gap: 1.5rem;
+			padding: 1.75rem;
+		}
+	}
+	.app-card-icon {
+		width: 80px;
+		height: 80px;
+		margin: -4px;
+		@media (width < 40rem) {
+			margin-inline-start: 0;
+		}
+		@media (width >= 40rem) and (width < 48rem) {
+			width: 64px;
+			height: 64px;
+		}
+		@media (width >= 80rem) {
+			width: 104px;
+			height: 104px;
+		}
+	}
+	.app-card-text {
+		display: flex;
+		flex-direction: column;
+		gap: .25rem;
+		min-width: 0;
+		overflow-wrap: break-word;
+	}
+	.app-card-title {
+		font-size: 1.1875rem;
+		line-height: 1.3;
+		font-weight: 600;
+		letter-spacing: -.01em;
+		color: var(--primary-text);
+		hyphens: auto;
+		overflow-wrap: break-word;
+		@media (width >= 64rem) {
+			font-size: 1.375rem;
+			line-height: 1.25;
+		}
+	}
+	.app-card-link {
+		color: inherit;
+		text-decoration: none;
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			border-radius: 1.5rem;
+		}
+	}
+	.app-card-subtitle {
+		font-size: 1rem;
+		line-height: 1.35;
+		color: var(--body-text);
+		text-wrap: balance;
+		@media (width >= 64rem) {
+			font-size: 1.0625rem;
+			line-height: 1.4;
+		}
+	}
+	.app-card-details {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		gap: .375rem;
+		flex-wrap: wrap;
+		margin-top: .625rem;
+	}
+	.app-card-platforms {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		gap: .25rem;
+		flex-wrap: wrap;
+		margin-inline-start: .125rem;
+		color: var(--secondary-text);
+	}
+}
+@layer elements {
+	.site-layout-9odsxd2 {
+		position: fixed;
+		top: .75rem;
+		inset-inline-start: .75rem;
+		z-index: 100;
+		translate: 0 -200%;
+		&:focus {
+			translate: 0;
+		}
+	}
+	.app-page-6r9cf68 {
+		margin-top: clamp(5.6rem, 17.5vw, 7rem);
+		margin-bottom: clamp(4.8rem, 15vw, 6rem);
+	}
+	.app-page-odhqj6t {
+		margin-top: clamp(4.8rem, 15vw, 6rem);
+		margin-bottom: clamp(4.8rem, 15vw, 6rem);
+	}
+	.app-page-pt60znf {
+		margin-top: clamp(7.2rem, 22.5vw, 9rem);
+		.announcement-banner + & {
+			margin-top: 1.5rem;
+		}
+		@media (width < 51rem) {
+			border-radius: 0;
+			border-right: 0 solid currentColor;
+			border-left: 0 solid currentColor;
+		}
+	}
+	.app-page-x8xmzm9 {
+		margin-top: clamp(4rem, 12.5vw, 5rem);
+	}
+	.app-page-ewfvgwu {
+		margin-top: clamp(6.4rem, 20vw, 8rem);
+	}
+	.site-search-dyss5pu {
+		position: static;
+		flex-shrink: 0;
+		margin-inline-end: -.375rem;
+		@media (pointer: fine) {
+			display: none;
+		}
+	}
+	.site-search-o6veojc {
+		padding-bottom: 0;
+	}
+	.site-search-kntlyis {
+		min-width: 0;
+	}
+	.app-secondary-navigation-eg1u3kv {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		gap: .25rem;
+	}
+	.jpegxl-picture-qm9a3xh {
+		display: contents;
+		& > source {
+			display: none;
+		}
+	}
+	.app-hero-1wf12i5 {
+		margin-top: 2rem;
+	}
+	.app-hero-tt9m69d {
+		text-wrap: balance;
+	}
+	.app-hero-qm9a3xh {
+		display: contents;
+		& > source {
+			display: none;
+		}
+	}
+	.app-hero-bab9hwy {
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: 1fr;
+		gap: .5rem;
+	}
+	.app-page-5o7ejbp {
+		font-size: .875rem;
+		line-height: 1.5;
+		color: var(--secondary-text);
+	}
+	.markdown-options-yx02492 {
+		width: 1.1em;
+		height: 1.1em;
+		vertical-align: -.18em;
+		margin-inline-start: .2em;
+		margin-inline-end: .3em;
+	}
+	.markdown-options-hggsfft {
+		margin: 0;
+		border-radius: 0;
+		box-shadow: none;
+		display: inline-block;
+		width: 1.1em;
+		height: 1.1em;
+		vertical-align: -.18em;
+		margin-inline-start: .2em;
+		margin-inline-end: .3em;
+		border-radius: 22.5%;
+	}
+	.faq-page-5o7ejbp {
+		font-size: .875rem;
+		line-height: 1.5;
+		color: var(--secondary-text);
+	}
+	.qr-code-0yodhl6 {
+		grid-area: 1 / 1;
+		align-self: center;
+		justify-self: center;
+		width: 31%;
+		padding: 3%;
+		border-radius: 28%;
+		background-color: #fff;
+	}
+	.qr-code-dy1eqc9 {
+		display: grid;
+		& > svg {
+			grid-area: 1 / 1;
+		}
+	}
+	.app-media-b9bmod7 {
+		--max-width: min(100%, 1024px);
+		--phone-width: min(100%, 106.25vw, 112svh, 1024px);
+	}
+	.app-reviews-b3qzcyj {
+		font-weight: 600;
+		color: var(--link);
+		text-decoration: none;
+		color: light-dark(oklch(from var(--accent, var(--primary-700)) min(l, 0.5) c h), oklch(from var(--accent, var(--primary-200)) max(l, 0.86) min(c, 0.09) h));
+		@media (hover: hover) {
+			&:hover {
+				text-decoration: underline;
+			}
+		}
+		&:focus-visible {
+			text-decoration: underline;
+		}
+		&::after {
+			content: " →" / "";
+		}
+	}
+	.press-quotes-q2n4xdj {
+		background-color: light-dark(var(--page-background), var(--card));
+	}
+	.press-quotes-3o38sbg {
+		text-wrap: nowrap;
+	}
+	.app-hero-e6byjvu {
+		margin-top: .5rem;
+	}
+	.app-hero-js93sws {
+		margin-top: 3rem;
+	}
+	.app-footer-links-15lre38 {
+		display: inline-flex;
+		flex-direction: row;
+		align-items: center;
+		flex-shrink: 0;
+		margin-inline-start: .5rem;
+		margin-inline-end: -.4167rem;
+		&::after {
+			content: "";
+			width: 1.25rem;
+			height: 1.25rem;
+			background-color: var(--secondary-text);
+			mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http%3A//www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22m9%206%206%206-6%206%22/%3E%3C/svg%3E");
+			transition: rotate .25s;
+			@media (forced-colors: active) {
+				forced-color-adjust: none;
+				background-color: CanvasText;
+			}
+		}
+		details:open > * > &::after {
+			rotate: 90deg;
+		}
+	}
+	.app-footer-links-825pbbg {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		gap: 1.25rem;
+		padding: 1.5rem;
+		background-color: var(--card);
+		border-radius: 1.5rem;
+		box-shadow: inset 0 0 0 1px light-dark(rgb(0 0 0 / 4%), rgb(255 255 255 / 6%)), inset 0 1px 0 0 light-dark(transparent, rgb(255 255 255 / 8%));
+		text-decoration: none;
+		--card-light: 0;
+		background-image: light-dark(radial-gradient(circle at 15% 40%, color-mix(in oklab, var(--accent, var(--primary-500)) calc(var(--card-light) * 10%), transparent), transparent 70%), radial-gradient(circle at 15% 40%, color-mix(in oklab, var(--accent, var(--primary-500)) calc(var(--card-light) * 17%), transparent), transparent 70%));
+		transition: background-color .15s, box-shadow .15s, --card-light .3s;
+		font-weight: 400;
+		color: var(--primary-text);
+		border-radius: 1.25rem;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 1rem min(1.5rem, 24px);
+		font-size: 1rem;
+		line-height: 1.55;
+		text-wrap: balance;
+		cursor: pointer;
+		-webkit-user-select: none;
+		user-select: none;
+		@media (prefers-contrast: more) {
+			box-shadow: inset 0 0 0 1px var(--separator);
+		}
+		@media (hover: hover) {
+			&:hover {
+				--card-light: 1;
+				background-color: var(--card-hover);
+				box-shadow: 0 20px 25px -5px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 7%, transparent), color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent)), 0 8px 10px -6px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 7%, transparent), color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent)), inset 0 0 0 1px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent), color-mix(in oklab, oklch(from var(--accent, var(--primary-400)) max(l, 0.6) c h) 30%, transparent));
+			}
+		}
+		&:focus-visible {
+			--card-light: 1;
+			background-color: var(--card-hover);
+			box-shadow: 0 20px 25px -5px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 7%, transparent), color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent)), 0 8px 10px -6px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 7%, transparent), color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent)), inset 0 0 0 1px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent), color-mix(in oklab, oklch(from var(--accent, var(--primary-400)) max(l, 0.6) c h) 30%, transparent));
+		}
+		&:has(:focus-visible) {
+			--card-light: 1;
+			background-color: var(--card-hover);
+			box-shadow: 0 20px 25px -5px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 7%, transparent), color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent)), 0 8px 10px -6px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 7%, transparent), color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent)), inset 0 0 0 1px light-dark(color-mix(in oklab, var(--accent, var(--primary-500)) 12%, transparent), color-mix(in oklab, oklch(from var(--accent, var(--primary-400)) max(l, 0.6) c h) 30%, transparent));
+		}
+		& > .icon {
+			flex-shrink: 0;
+			color: var(--secondary-text);
+			margin-inline-end: -.4167rem;
+		}
+		@media (width >= 64rem) {
+			max-width: calc(50% - .625rem);
+			margin-right: auto;
+			margin-left: auto;
+		}
+	}
+	.app-footer-links-bofjlfz {
+		margin: 2rem 0 0;
+		font-size: .875rem;
+		line-height: 1.5;
+		color: var(--secondary-text);
+		font-weight: 600;
+		@media (width < 40rem) {
+			font-size: 1rem;
+			line-height: 1.55;
+		}
+	}
+	.app-footer-links-u7k3o70 {
+		@media (width >= 64rem) {
+			& > li {
+				grid-column: span 2 / span 2;
+			}
+		}
+	}
+	.app-footer-links-fk1kviz {
+		margin-top: .625rem;
+		& > .app-footer-links-guide-list {
+			margin-top: .625rem;
+		}
+	}
+	.related-apps-opanfqz {
+		max-width: 72rem;
+		margin-right: auto;
+		margin-left: auto;
+		padding-right: min(1.5rem, 24px);
+		padding-left: min(1.5rem, 24px);
+	}
+	.app-card-i4h4hmc {
+		--accent: #4076e0;
+	}
+	.app-card-03aah2j {
+		--accent: #3d2990;
+	}
+	.app-card-tck3ud8 {
+		--accent: #756afa;
+	}
+	.app-card-ler1wsb {
+		--accent: #16a4e8;
+	}
+	.site-footer-qi74dfc {
+		border-radius: 9999px;
+		&:focus-visible {
+			background-color: var(--card);
+		}
+	}
+	.site-search-21ajjkg {
+		@media (scripting: none) {
+			display: none;
+		}
+	}
+}
+</style><script src="https://gc.zgo.at/count.js" async data-goatcounter="https://sindresorhus.goatcounter.com/count"></script></head><body><a href="#content" class="button button-primary button-small site-layout-9odsxd2">Skip to Content</a><site-header class="site-header" data-config="{&quot;tabletQuery&quot;:&quot;(width >= 48rem)&quot;}"><header data-nosnippet="" class="site-header-header"><div class="site-header-navigation site-header-navigation-replaced-by-app"><div class="site-header-top"><a href="/" aria-label="Sindre Sorhus" class="site-header-brand">Sindre Sorhus</a><site-search class="site-search" data-config="{&quot;indexPath&quot;:&quot;/search.json&quot;}"><button data-part="button" type="button" popovertarget="site-search" aria-keyshortcuts="Meta+K Control+K /" aria-label="Search" class="site-search-button"><svg class="icon" width="1.25rem" height="1.25rem" stroke-width="2" aria-hidden="true"><use href="/assets/icons.svg?v=214c42027b8d869#search" /></svg></button><div data-part="dialog" id="site-search" popover role="dialog" aria-labelledby="site-search-title" tabindex="-1" class="site-search-dialog"><p id="site-search-title" class="visually-hidden">Search</p><div class="site-search-field-row"><svg class="icon" width="1.25rem" height="1.25rem" stroke-width="2" aria-hidden="true"><use href="/assets/icons.svg?v=214c42027b8d869#search" /></svg><input data-part="field" type="search" placeholder="Search apps and guides" autocomplete="off" enterkeyhint="search" autofocus autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Search" class="site-search-field"><button type="button" popovertarget="site-search" aria-label="Close" class="app-hero-close-button site-search-dyss5pu"><svg class="icon" width="1rem" height="1rem" stroke-width="1.5" aria-hidden="true"><use href="/assets/icons.svg?v=214c42027b8d869#close" /></svg></button></div><p data-part="status" role="status" class="visually-hidden"></p><div data-part="correctionNote" hidden class="site-search-message site-search-o6veojc"><p>Showing results for “<span data-part="correctedQuery"></span>”.</p></div><p data-part="partialNote" hidden class="site-search-message site-search-o6veojc">No exact match. Results with some of the words:</p><div data-part="results" class="site-search-results"></div><p data-part="loadError" hidden class="site-search-message">The search did not load. Check your connection, and open the search again.</p><div data-part="empty" hidden class="site-search-message"><p>No results for “<span data-part="emptyQuery"></span>”.</p><p>A question about an app? <a href="/feedback">Ask me</a>.</p></div><p aria-hidden="true" class="site-search-hint"><span><kbd>↑</kbd> <kbd>↓</kbd> to choose</span><span><kbd>Return</kbd> to open</span><span><kbd>Esc</kbd> to close</span></p><template data-part="groupTemplate"><div><p data-part="groupTitle" aria-hidden="true" class="site-search-group-title"></p><ul data-part="groupList" role="list" class="site-search-group-list"></ul></div></template><template data-part="resultTemplate"><li><a data-part="link" class="site-search-row"><img data-part="icon" alt="" width="32" height="32" class="site-search-icon"><span data-part="questionSymbol" hidden class="site-search-symbol"><svg class="icon" width="1.125rem" height="1.125rem" stroke-width="2" aria-hidden="true"><use href="/assets/icons.svg?v=214c42027b8d869#question-mark" /></svg></span><span data-part="pageSymbol" hidden class="site-search-symbol"><svg class="icon" width="1.125rem" height="1.125rem" stroke-width="2" aria-hidden="true"><use href="/assets/icons.svg?v=214c42027b8d869#file" /></svg></span><span data-part="githubSymbol" hidden class="site-search-symbol"><svg class="icon" width="1.125rem" height="1.125rem" stroke-width="2" aria-hidden="true"><use href="/assets/icons.svg?v=214c42027b8d869#github" /></svg></span><span class="site-search-kntlyis"><span data-part="title" class="site-search-title"></span><span data-part="detail" class="site-search-detail"></span></span></a></li></template><template data-part="moreTemplate"><li><button data-part="moreButton" type="button" class="site-search-row site-search-more-button"><span class="site-search-symbol"><svg class="icon" width="1.125rem" height="1.125rem" stroke-width="2" aria-hidden="true"><use href="/assets/icons.svg?v=214c42027b8d869#ellipsis" /></svg></span><span data-part="moreLabel"></span></button></li></template></div></site-search><button type="button" popovertarget="site-menu" aria-label="Menu" class="site-header-menu-toggle"><span class="site-header-menu-icon"><svg class="icon" width="1.5rem" height="1.5rem" stroke-width="2" aria-hidden="true"><use href="/assets/icons.svg?v=214c42027b8d869#menu" /></svg></span><span class="site-header-close-icon"><svg class="icon" width="1.5rem" height="1.5rem" stroke-width="2" aria-hidden="true"><use href="/assets/icons.svg?v=214c42027b8d869#close" /></svg></span></button></div><nav id="site-menu" popover data-part="menu" aria-label="Primary" class="site-header-menu"><ul class="site-header-links"><li><a href="/apps" aria-current="true" class="site-header-link"><span>Apps</span></a></li><li><a href="/blog" class="site-header-link"><span>Blog</span></a></li><li><a href="/now" class="site-header-link"><span>Now</span></a></li><li><a href="/about" class="site-header-link"><span>About</span></a></li><li class="site-header-mobile-only"><a href="/contact" class="site-header-link"><span>Contact</span></a></li></ul><div class="site-header-app-sections"><p translate="no" aria-hidden="true" class="site-header-app-sections-title">Actions</p><ul role="list" aria-label="Actions sections" class="site-header-app-section-links"><li><a href="#faq" aria-label="FAQ of Actions" data-part="appSectionLink" class="site-header-app-section-link">FAQ</a></li><li><a href="#scripting" data-part="appSectionLink" class="site-header-app-section-link">Scripting</a></li><li><a href="#older-versions" aria-label="Older Versions of Actions" data-part="appSectionLink" class="site-header-app-section-link">Older Versions</a></li><li><a href="https://testflight.apple.com/join/fJGUrsZx" data-part="appSectionLink" class="site-header-app-section-link">TestFlight</a></li><li><a href="/feedback?product=Actions" data-part="appSectionLink" class="site-header-app-section-link">Support</a></li><li><overflow-menu class="overflow-menu" share-title="Actions" share-url="https://apps.apple.com/app/id1586435171"><div class="overflow-menu-container overflow-menu-chip overflow-menu-round-chip"><select aria-label="More about Actions" class="overflow-menu-select"><option value="" label="More" disabled selected></option><option value="#non-app-store-version">Non-App Store Version</option><option value="https://apps.apple.com/app/id1586435171">What’s New</option><option value="https://apps.apple.com/app/id1586435171?action=write-review">Rate or Review</option><option value="/actions/privacy-policy">Privacy Policy</option><option value="/apps/terms">Terms of Use</option><option value="#guides">Guides</option><hr><option value="/apps/random">Show Random App</option><hr><option value="#qr-code" data-menu-popover="">Show QR Code</option><option value="#share-popover" hidden disabled data-part="share" data-menu-popover="">Share…</option></select><svg class="icon" width="1.125rem" height="1.125rem" stroke-width="2" aria-hidden="true"><use href="/assets/icons.svg?v=214c42027b8d869#ellipsis" /></svg></div></overflow-menu></li></ul></div><div class="site-header-icon-links"><a href="/contact" aria-label="Contact" class="icon-link"><svg class="icon" width="1.25rem" height="1.25rem" stroke-width="2" aria-hidden="true"><use href="/assets/icons.svg?v=214c42027b8d869#mail" /></svg></a></div></nav></div><app-secondary-navigation class="app-secondary-navigation"><a href="#app-hero" aria-label="Actions" class="app-secondary-navigation-identity"><span class="app-icon app-icon-small-shadow"><picture class="jpegxl-picture-qm9a3xh"><source srcset="/actions/icon.jxl" type="image/jxl"><img src="/actions/icon.png" width="32" height="32" alt="" loading="lazy" class="app-icon-image"></picture></span><span translate="no" class="app-secondary-navigation-name">Actions</span></a><nav aria-label="Actions sections" class="app-secondary-navigation-eg1u3kv"><a href="#faq" aria-label="FAQ of Actions" data-part="sectionLink" class="app-secondary-navigation-link">FAQ</a><a href="#scripting" data-part="sectionLink" class="app-secondary-navigation-link">Scripting</a><a href="#older-versions" aria-label="Older Versions of Actions" data-part="sectionLink" class="app-secondary-navigation-link">Older Versions</a><a href="https://testflight.apple.com/join/fJGUrsZx" class="app-secondary-navigation-link">TestFlight</a><a href="/feedback?product=Actions" class="app-secondary-navigation-link">Support</a><div class="app-secondary-navigation-overflow"><overflow-menu class="overflow-menu" share-title="Actions" share-url="https://apps.apple.com/app/id1586435171"><div class="overflow-menu-container overflow-menu-dots"><select aria-label="More about Actions" class="overflow-menu-select"><option value="" label="More" disabled selected></option><option value="#non-app-store-version">Non-App Store Version</option><option value="https://apps.apple.com/app/id1586435171">What’s New</option><option value="https://apps.apple.com/app/id1586435171?action=write-review">Rate or Review</option><option value="/actions/privacy-policy">Privacy Policy</option><option value="/apps/terms">Terms of Use</option><option value="#guides">Guides</option><hr><option value="/apps/random">Show Random App</option><hr><option value="#qr-code" data-menu-popover="">Show QR Code</option><option value="#share-popover" hidden disabled data-part="share" data-menu-popover="">Share…</option></select><svg class="icon" width="1.25rem" height="1.25rem" stroke-width="2" aria-hidden="true"><use href="/assets/icons.svg?v=214c42027b8d869#dots" /></svg></div></overflow-menu></div><a href="https://apps.apple.com/app/id1586435171" class="button button-primary button-small app-secondary-navigation-get-button">Get<span class="visually-hidden"> Actions</span></a></nav></app-secondary-navigation></header></site-header><main id="content"><section class="app-page"><article id="another-random-app" class="app-page-article"><header id="app-hero" class="app-hero"><span class="app-icon app-icon-large-shadow app-hero-icon"><picture class="jpegxl-picture-qm9a3xh"><source srcset="/actions/icon.jxl" type="image/jxl"><img src="/actions/icon.png" width="256" height="256" alt="Actions app icon" fetchpriority="high" id="app-icon" class="app-icon-image"></picture></span><h1 translate="no" class="app-hero-title">Actions</h1><p class="app-hero-subtitle">Additional actions for the Shortcuts app</p><p class="app-hero-introduction">Adds 200+ free actions to the Shortcuts app on macOS, iOS, and visionOS. They do what the built-in actions cannot, and turn long shortcuts into a few steps.</p><div class="app-hero-another-random-app"><a href="/apps/random" class="button button-secondary button-small app-hero-another-random-app-button"><svg class="icon" width="1.25rem" height="1.25rem" stroke-width="2" aria-hidden="true"><use href="/assets/icons.svg?v=214c42027b8d869#shuffle" /></svg>Another Random App</a></div><div class="download-options app-hero-1wf12i5"><a href="https://apps.apple.com/app/id1586435171" class="download-options-badge"><img src="/assets/download-on-app-store-badge.svg" width="180" height="60" alt="Download on the App Store" fetchpriority="high" class="download-options-badge-image"></a></div><div class="app-hero-details"><p>Free</p><ul role="list" class="app-hero-facts"><li class="app-hero-fact"><a href="https://apps.apple.com/story/id1583073719" class="app-hero-fact-link">Featured by Apple</a></li><li class="app-hero-fact">Requires macOS, iOS, or visionOS 26 or later</li><li class="app-hero-fact"><a href="/actions/privacy-policy" class="app-hero-fact-link">No personal data collected</a></li></ul></div><div id="qr-code" popover role="dialog" aria-labelledby="qr-code-caption" tabindex="-1" class="app-hero-dialog"><div class="qr-code-dy1eqc9 app-hero-qr-code-image"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39 39" shape-rendering="crispEdges" role="img" aria-label="QR code that opens Actions on the App Store"><path fill="currentColor" d="M1 1h7v1h-7zM9 1h1v1h-1zM11 1h1v1h-1zM13 1h1v1h-1zM16 1h1v1h-1zM20 1h1v1h-1zM23 1h2v1h-2zM27 1h3v1h-3zM31 1h7v1h-7zM1 2h1v1h-1zM7 2h1v1h-1zM10 2h5v1h-5zM16 2h1v1h-1zM18 2h2v1h-2zM21 2h2v1h-2zM25 2h5v1h-5zM31 2h1v1h-1zM37 2h1v1h-1zM1 3h1v1h-1zM3 3h3v1h-3zM7 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM15 3h2v1h-2zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM27 3h1v1h-1zM31 3h1v1h-1zM33 3h3v1h-3zM37 3h1v1h-1zM1 4h1v1h-1zM3 4h3v1h-3zM7 4h1v1h-1zM9 4h2v1h-2zM16 4h2v1h-2zM24 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM31 4h1v1h-1zM33 4h3v1h-3zM37 4h1v1h-1zM1 5h1v1h-1zM3 5h3v1h-3zM7 5h1v1h-1zM10 5h1v1h-1zM12 5h2v1h-2zM19 5h1v1h-1zM21 5h1v1h-1zM23 5h1v1h-1zM28 5h2v1h-2zM31 5h1v1h-1zM33 5h3v1h-3zM37 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM10 6h6v1h-6zM22 6h5v1h-5zM28 6h2v1h-2zM31 6h1v1h-1zM37 6h1v1h-1zM1 7h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM27 7h1v1h-1zM29 7h1v1h-1zM31 7h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM16 8h4v1h-4zM21 8h1v1h-1zM24 8h4v1h-4zM29 8h1v1h-1zM3 9h1v1h-1zM5 9h3v1h-3zM9 9h1v1h-1zM18 9h1v1h-1zM20 9h6v1h-6zM27 9h4v1h-4zM34 9h1v1h-1zM37 9h1v1h-1zM1 10h2v1h-2zM5 10h2v1h-2zM10 10h7v1h-7zM19 10h1v1h-1zM23 10h1v1h-1zM27 10h3v1h-3zM32 10h1v1h-1zM34 10h1v1h-1zM36 10h2v1h-2zM1 11h5v1h-5zM7 11h1v1h-1zM11 11h1v1h-1zM15 11h1v1h-1zM17 11h2v1h-2zM21 11h1v1h-1zM23 11h1v1h-1zM25 11h2v1h-2zM28 11h2v1h-2zM31 11h3v1h-3zM35 11h1v1h-1zM37 11h1v1h-1zM3 12h3v1h-3zM9 12h4v1h-4zM14 12h2v1h-2zM18 12h1v1h-1zM20 12h2v1h-2zM26 12h2v1h-2zM29 12h2v1h-2zM32 12h1v1h-1zM1 13h2v1h-2zM4 13h1v1h-1zM6 13h2v1h-2zM9 13h1v1h-1zM11 13h2v1h-2zM17 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM23 13h1v1h-1zM26 13h1v1h-1zM28 13h5v1h-5zM34 13h3v1h-3zM2 14h3v1h-3zM6 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM16 14h1v1h-1zM19 14h1v1h-1zM21 14h2v1h-2zM29 14h1v1h-1zM31 14h1v1h-1zM34 14h2v1h-2zM37 14h1v1h-1zM2 15h1v1h-1zM6 15h2v1h-2zM9 15h1v1h-1zM11 15h1v1h-1zM13 15h2v1h-2zM16 15h1v1h-1zM19 15h1v1h-1zM21 15h3v1h-3zM25 15h2v1h-2zM31 15h1v1h-1zM33 15h1v1h-1zM35 15h3v1h-3zM1 16h1v1h-1zM4 16h1v1h-1zM9 16h1v1h-1zM11 16h1v1h-1zM16 16h1v1h-1zM21 16h1v1h-1zM25 16h2v1h-2zM28 16h1v1h-1zM30 16h1v1h-1zM32 16h1v1h-1zM36 16h1v1h-1zM3 17h1v1h-1zM7 17h1v1h-1zM10 17h2v1h-2zM13 17h3v1h-3zM18 17h2v1h-2zM21 17h1v1h-1zM23 17h1v1h-1zM26 17h1v1h-1zM28 17h5v1h-5zM34 17h1v1h-1zM37 17h1v1h-1zM1 18h2v1h-2zM5 18h2v1h-2zM8 18h1v1h-1zM10 18h1v1h-1zM13 18h3v1h-3zM20 18h2v1h-2zM23 18h1v1h-1zM25 18h2v1h-2zM29 18h1v1h-1zM31 18h1v1h-1zM34 18h1v1h-1zM36 18h2v1h-2zM2 19h2v1h-2zM7 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM13 19h4v1h-4zM18 19h2v1h-2zM22 19h3v1h-3zM27 19h1v1h-1zM29 19h1v1h-1zM31 19h4v1h-4zM36 19h2v1h-2zM6 20h1v1h-1zM8 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM15 20h2v1h-2zM19 20h2v1h-2zM23 20h1v1h-1zM26 20h1v1h-1zM28 20h3v1h-3zM32 20h1v1h-1zM34 20h1v1h-1zM1 21h2v1h-2zM7 21h1v1h-1zM11 21h2v1h-2zM15 21h2v1h-2zM18 21h2v1h-2zM22 21h1v1h-1zM25 21h5v1h-5zM31 21h2v1h-2zM36 21h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM21 22h1v1h-1zM23 22h3v1h-3zM30 22h2v1h-2zM35 22h3v1h-3zM1 23h2v1h-2zM4 23h1v1h-1zM6 23h3v1h-3zM10 23h2v1h-2zM18 23h1v1h-1zM20 23h1v1h-1zM22 23h5v1h-5zM29 23h2v1h-2zM33 23h2v1h-2zM36 23h1v1h-1zM3 24h1v1h-1zM8 24h1v1h-1zM10 24h2v1h-2zM14 24h3v1h-3zM18 24h3v1h-3zM23 24h2v1h-2zM30 24h2v1h-2zM36 24h1v1h-1zM1 25h3v1h-3zM5 25h3v1h-3zM9 25h2v1h-2zM12 25h4v1h-4zM21 25h2v1h-2zM24 25h2v1h-2zM28 25h1v1h-1zM30 25h1v1h-1zM33 25h1v1h-1zM37 25h1v1h-1zM5 26h1v1h-1zM9 26h1v1h-1zM11 26h1v1h-1zM15 26h1v1h-1zM19 26h1v1h-1zM22 26h1v1h-1zM24 26h3v1h-3zM28 26h1v1h-1zM30 26h1v1h-1zM33 26h2v1h-2zM36 26h2v1h-2zM1 27h1v1h-1zM7 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM16 27h2v1h-2zM22 27h4v1h-4zM27 27h1v1h-1zM31 27h1v1h-1zM34 27h4v1h-4zM2 28h1v1h-1zM4 28h3v1h-3zM9 28h2v1h-2zM14 28h4v1h-4zM22 28h1v1h-1zM25 28h4v1h-4zM31 28h1v1h-1zM33 28h2v1h-2zM37 28h1v1h-1zM1 29h1v1h-1zM4 29h2v1h-2zM7 29h1v1h-1zM9 29h1v1h-1zM11 29h1v1h-1zM14 29h1v1h-1zM19 29h1v1h-1zM21 29h1v1h-1zM24 29h3v1h-3zM29 29h5v1h-5zM35 29h2v1h-2zM9 30h4v1h-4zM15 30h1v1h-1zM18 30h1v1h-1zM21 30h1v1h-1zM23 30h1v1h-1zM26 30h4v1h-4zM33 30h1v1h-1zM37 30h1v1h-1zM1 31h7v1h-7zM10 31h1v1h-1zM17 31h1v1h-1zM19 31h2v1h-2zM24 31h6v1h-6zM31 31h1v1h-1zM33 31h1v1h-1zM35 31h3v1h-3zM1 32h1v1h-1zM7 32h1v1h-1zM9 32h2v1h-2zM12 32h2v1h-2zM18 32h1v1h-1zM22 32h1v1h-1zM25 32h3v1h-3zM29 32h1v1h-1zM33 32h1v1h-1zM36 32h1v1h-1zM1 33h1v1h-1zM3 33h3v1h-3zM7 33h1v1h-1zM9 33h2v1h-2zM24 33h1v1h-1zM26 33h1v1h-1zM29 33h6v1h-6zM37 33h1v1h-1zM1 34h1v1h-1zM3 34h3v1h-3zM7 34h1v1h-1zM10 34h1v1h-1zM16 34h1v1h-1zM18 34h2v1h-2zM21 34h1v1h-1zM24 34h1v1h-1zM29 34h2v1h-2zM33 34h1v1h-1zM35 34h1v1h-1zM1 35h1v1h-1zM3 35h3v1h-3zM7 35h1v1h-1zM9 35h1v1h-1zM12 35h3v1h-3zM16 35h2v1h-2zM20 35h2v1h-2zM23 35h1v1h-1zM27 35h2v1h-2zM30 35h1v1h-1zM32 35h2v1h-2zM37 35h1v1h-1zM1 36h1v1h-1zM7 36h1v1h-1zM10 36h2v1h-2zM13 36h5v1h-5zM21 36h1v1h-1zM24 36h1v1h-1zM28 36h3v1h-3zM36 36h1v1h-1zM1 37h7v1h-7zM12 37h5v1h-5zM21 37h1v1h-1zM23 37h1v1h-1zM27 37h3v1h-3zM31 37h1v1h-1zM33 37h1v1h-1zM36 37h2v1h-2z" /></svg><span class="app-icon app-icon-small-shadow qr-code-0yodhl6"><picture class="jpegxl-picture-qm9a3xh"><source srcset="/actions/icon.jxl" type="image/jxl"><img src="/actions/icon.png" width="40" height="40" alt="" loading="lazy" class="app-icon-image"></picture></span></div><p id="qr-code-caption" class="app-hero-tt9m69d">Scan with your iPhone to open Actions on the App Store</p><button type="button" popovertarget="qr-code" aria-label="Close" class="app-hero-close-button"><svg class="icon" width="1rem" height="1rem" stroke-width="1.5" aria-hidden="true"><use href="/assets/icons.svg?v=214c42027b8d869#close" /></svg></button></div><div id="share-popover" popover role="dialog" aria-labelledby="share-title" tabindex="-1" class="app-hero-dialog"><p id="share-title" class="app-hero-share-title">Share Actions</p><picture class="app-hero-qm9a3xh"><source media="(prefers-color-scheme: dark)" srcset="/og/actions-dark.jpg"><img src="/og/actions.jpg" width="1200" height="630" alt="" loading="lazy" class="app-hero-share-card"></picture><div class="app-hero-bab9hwy"><share-button class="share-button" share-title="Actions" share-url="https://apps.apple.com/app/id1586435171"><button type="button" class="button button-primary button-small">Share…</button></share-button><copy-button class="copy-button" hidden text="https://apps.apple.com/app/id1586435171"><button type="button" class="button button-secondary button-small"><span class="copy-button-labels"><span class="copy-button-label">Copy Link</span><span class="copy-button-checkmark"><svg class="icon" width="1.125rem" height="1.125rem" stroke-width="2.75" aria-hidden="true"><use href="/assets/icons.svg?v=214c42027b8d869#check" /></svg></span></span></button></copy-button></div><button type="button" popovertarget="share-popover" aria-label="Close" class="app-hero-close-button"><svg class="icon" width="1rem" height="1rem" stroke-width="1.5" aria-hidden="true"><use href="/assets/icons.svg?v=214c42027b8d869#close" /></svg></button></div><nav aria-label="App links" class="chip-navigation app-hero-1wf12i5"><a href="#faq" aria-label="FAQ of Actions" class="chip-navigation-link">FAQ</a><a href="#scripting" class="chip-navigation-link">Scripting</a><a href="#older-versions" aria-label="Older Versions of Actions" class="chip-navigation-link">Older Versions</a><a href="https://testflight.apple.com/join/fJGUrsZx" class="chip-navigation-link">TestFlight</a><a href="/feedback?product=Actions" class="chip-navigation-link">Support</a><overflow-menu class="overflow-menu" share-title="Actions" share-url="https://apps.apple.com/app/id1586435171"><div class="overflow-menu-container overflow-menu-chip overflow-menu-round-chip"><select aria-label="More about Actions" class="overflow-menu-select"><option value="" label="More" disabled selected></option><option value="#non-app-store-version">Non-App Store Version</option><option value="https://apps.apple.com/app/id1586435171">What’s New</option><option value="https://apps.apple.com/app/id1586435171?action=write-review">Rate or Review</option><option value="/actions/privacy-policy">Privacy Policy</option><option value="/apps/terms">Terms of Use</option><option value="#guides">Guides</option><hr><option value="/apps/random">Show Random App</option><hr><option value="#qr-code" data-menu-popover="">Show QR Code</option><option value="#share-popover" hidden disabled data-part="share" data-menu-popover="">Share…</option></select><svg class="icon" width="1.125rem" height="1.125rem" stroke-width="2" aria-hidden="true"><use href="/assets/icons.svg?v=214c42027b8d869#ellipsis" /></svg></div></overflow-menu></nav></header><app-media class="app-media"><section data-part="scroller" tabindex="-1" aria-roledescription="carousel" aria-label="App media" class="app-media-scroller"><div aria-roledescription="slide" role="group" aria-label="1 of 1" class="app-media-item app-media-b9bmod7"><picture class="jpegxl-picture-qm9a3xh"><source srcset="/actions/screenshot1.jxl" type="image/jxl"><img src="/actions/screenshot1.jpg" alt="Actions screenshot 1" decoding="async" width="2560" height="1600" class="app-media-media"></picture></div></section></app-media><section tabindex="0" aria-label="Press quotes" class="press-quotes press-quotes-row quote-layout-two-columns app-page-6r9cf68"><figure class="quote-figure"><blockquote cite="https://daringfireball.net/2023/09/the_iphones_15_pro" class="quote-figure-text quote-figure-quotation-mark"><p>[…] my shortcut uses an action from the excellent free (and aptly-named) Actions utility by Sindre Sorhus.</p></blockquote><figcaption class="quote-figure-source quote-figure-attribution"><span class="quote-figure-attribution-name"><a href="https://daringfireball.net/2023/09/the_iphones_15_pro" class="quote-figure-source-link">Daring Fireball</a></span><span class="fact-line quote-figure-source-details"><span>2023</span></span></figcaption></figure><figure class="quote-figure"><blockquote cite="https://lifehacker.com/tech/actions-app-adds-new-features-to-apple-shortcuts" class="quote-figure-text quote-figure-quotation-mark"><p>Apple Shortcuts is a powerful tool for automation, but the number of built-in actions is a little lacking. It’s easy while building something to feel stuck when you realize something isn’t possible. The free application Actions now helps by adding 141 actions, many of which Apple really should have included in the first place.</p></blockquote><figcaption class="quote-figure-source quote-figure-attribution"><span class="quote-figure-attribution-name"><a href="https://lifehacker.com/tech/actions-app-adds-new-features-to-apple-shortcuts" class="quote-figure-source-link">Lifehacker</a></span><span class="fact-line quote-figure-source-details"><span>2024</span></span></figcaption></figure></section><div data-link-previews="" class="prose"><div class="prose-alert prose-alert-important" dir="auto"><p class="prose-alert-title" dir="auto"><svg class="prose-alert-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Important</p><p>Restart your device if the actions do not show up in the Shortcuts app. <a href="#actions-not-showing-up">What to do when the actions do not show up ›</a></p>
+</div>
+<p>If you have any questions about how to use the different actions or for what, try asking the <a href="https://chatgpt.com/g/g-6746353a017881918cceb0761aea3bfe-actions-app-companion">Actions GPT bot</a>. And if you want to feed your own AI, <a href="https://gist.githubusercontent.com/sindresorhus/fbba65a774fb9da915e624807a02a6d2/raw/actions.md">here is the source data</a>.</p>
+<p>On macOS, also check out <a href="/shortcutie"><span class="prose-link-icon"><span class="app-icon app-icon-small-shadow markdown-options-yx02492"><picture class="jpegxl-picture-qm9a3xh"><source srcset="/shortcutie/icon.jxl" type="image/jxl"><img src="/shortcutie/icon.png" width="32" height="32" alt="" loading="lazy" class="app-icon-image"></picture></span>Shortcutie</span></a> for advanced actions and <a href="/short-run"><span class="prose-link-icon"><span class="app-icon app-icon-small-shadow markdown-options-yx02492"><picture class="jpegxl-picture-qm9a3xh"><source srcset="/short-run/icon.jxl" type="image/jxl"><img src="/short-run/icon.png" width="32" height="32" alt="" loading="lazy" class="app-icon-image"></picture></span>Short</span> Run</a> for running shortcuts from the menu bar.</p>
+<h4 id="included-actions" class="prose-anchored-heading" aria-label="Included actions">Included actions<a href="#included-actions" class="prose-heading-anchor" data-copy-link="" aria-label="Copy link to section: Included actions"></a></h4>
+<ul>
+<li>Add to List</li>
+<li>Apply Capture Date</li>
+<li>Ask for Duration</li>
+<li>Ask for Input with Dialog
+<span class="prose-list-description">Show a dialog with a text field and multiple buttons. Returns both the entered text and which button was tapped, with support for timeout, custom icon (macOS), image, and destructive button styling. You can disable the text field to just have a confirmation dialog.</span></li>
+<li>Ask for Text with Timeout</li>
+<li>Authenticate</li>
+<li>Blur Images <a href="/guides/blur-photo-iphone" class="prose-link-tag" aria-label="Guide: Blur a Photo on iPhone">Guide</a></li>
+<li>Boolean</li>
+<li>Calculate Bearing
+<span class="prose-list-description">Get the compass direction between two coordinates.</span></li>
+<li>Calculate Distance</li>
+<li>Calculate String Distance
+<span class="prose-list-description"><a href="https://en.wikipedia.org/wiki/Damerau–Levenshtein_distance">Damerau-Levenshtein distance</a> for fuzzy search, typo detection, deduping, and matching names or identifiers.</span></li>
+<li>Calculate with Soulver</li>
+<li>Choose from List (Extended)</li>
+<li>Clamp Number</li>
+<li>Clean Zip
+<span class="prose-list-description">Removes .DS_Store files and __MACOSX directories from a ZIP archive. Useful when sharing ZIP files with non-Mac users.</span></li>
+<li>Color</li>
+<li>Combine Audio Files</li>
+<li>Combine Lists</li>
+<li>Combine Videos</li>
+<li>Convert Coordinates to Location</li>
+<li>Convert Date to Reference Timestamp</li>
+<li>Convert Date to Unix Timestamp</li>
+<li>Convert Location to Geo URI</li>
+<li>Convert Number Base
+<span class="prose-list-description">Convert between binary, octal, decimal, and hexadecimal.</span></li>
+<li>Convert Reference Timestamp to Date</li>
+<li>Convert Text File Encoding
+<span class="prose-list-description">Convert text files between character encodings (UTF-8, Shift-JIS, Windows-1252, etc.) with automatic source detection.</span></li>
+<li>Convert Unix Timestamp to Date</li>
+<li>Counter
+<span class="prose-list-description">Atomic counter. Use cases: avoid races in concurrent automations, rate-limit runs, store progress (“step-3”), track daily counts.</span></li>
+<li>Create Color Image</li>
+<li>Create Duration</li>
+<li>Create Gradient Color Image</li>
+<li>Create Menu Item</li>
+<li>Create Temporary Folder
+<span class="prose-list-description">Creates a unique temporary folder.</span></li>
+<li>Create URL</li>
+<li>Create URL Shortcut File
+<span class="prose-list-description">Create <a href="https://en.wikipedia.org/wiki/Shortcut_(computing)"><code class="prose-short-code" translate="no">.url</code> or <code class="prose-short-code" translate="no">.webloc</code></a> files that open websites when <span class="prose-hyphenated-word">double-clicked</span>. Primarily for macOS.</span></li>
+<li>Delete Empty Contacts
+<span class="prose-list-description">Deletes contacts that have no name, phone number, email, or any other data.</span></li>
+<li>Download File</li>
+<li>Edit URL</li>
+<li>Encode Property List
+<span class="prose-list-description">Convert a Shortcuts dictionary or JSON file into an XML or binary property list file.</span></li>
+<li>Encrypt File</li>
+<li>Encrypt Text</li>
+<li>Filter List</li>
+<li>Filter List of Dictionaries</li>
+<li>Find Music Playlist <span class="badge badge-platform" data-platform="iOS">iOS only</span></li>
+<li>Find Wi-Fi Network <span class="badge badge-platform" data-platform="macOS">macOS only</span></li>
+<li>Find Workout <span class="badge badge-platform" data-platform="iOS">iOS only</span>
+<span class="prose-list-description">Returns workouts from the Health app, including workout type, duration, source details, and metrics like active calories, heart rate, etc.</span></li>
+<li>Find Points of Interest
+<span class="prose-list-description">Find nearby places matching a query around a location.</span></li>
+<li>Flash Screen <span class="badge badge-platform" data-platform="macOS">macOS only</span></li>
+<li>Format Currency</li>
+<li>Format Date Difference</li>
+<li>Format Duration</li>
+<li>Format Number as Ordinal</li>
+<li>Format Number — Compact</li>
+<li>Format Person Name</li>
+<li>Format Text List
+<span class="prose-list-description"><code class="prose-short-code" translate="no">[&quot;A&quot;, &quot;B&quot;, &quot;C&quot;]</code> → <code class="prose-short-code" translate="no">A, B, and C</code></span></li>
+<li>Format URL
+<span class="prose-list-description">Formats a URL into text with customizations of what to show.</span></li>
+<li>Generate CSV</li>
+<li>Generate Emojis</li>
+<li>Generate Haptic Feedback <span class="badge badge-platform" data-platform="iOS">iOS only</span></li>
+<li>Generate Random Data</li>
+<li>Generate Random Text</li>
+<li>Generate UUID</li>
+<li>Get All System Colors</li>
+<li>Get Audio Playback Destination <span class="badge badge-platform" data-platform="iOS">iOS only</span></li>
+<li>Get Average Color</li>
+<li>Get Average Color of Image</li>
+<li>Get Battery State</li>
+<li>Get Bluetooth Device</li>
+<li>Get Bluetooth Devices</li>
+<li>Get Boolean from Input</li>
+<li>Get Compass Heading <span class="badge badge-platform" data-platform="iOS">iOS only</span></li>
+<li>Get Contents of URL (Extended)
+<span class="prose-list-description">Enhanced HTTP requests with complete response details (status codes, headers, all methods) instead of just the response body like the built-in action, and also timeout.</span></li>
+<li>Get Date Added of File
+<span class="prose-list-description">Returns the date when a file was added to its parent folder.</span></li>
+<li>Get Dates in Range
+<span class="prose-list-description">Returns all dates between two dates filtered by type. For example, get all Mondays between two dates, or list every weekend in a month.</span></li>
+<li>Get Default Browser <span class="badge badge-platform" data-platform="macOS">macOS only</span></li>
+<li>Get Default Gateway IP Address <a href="/guides/router-ip-address-iphone" class="prose-link-tag" aria-label="Guide: Find Your Router IP Address on iPhone">Guide</a>
+<span class="prose-list-description">Returns the default gateway IP address for the current network, usually the router address on Wi-Fi or Ethernet.</span></li>
+<li>Get Device Details (Extended)
+<ul>
+<li>Uptime (not including sleep)</li>
+<li>Uptime (including sleep)</li>
+<li>Active processor count</li>
+<li>Physical memory <a href="/guides/check-iphone-ram" class="prose-link-tag" aria-label="Guide: See How Much RAM Your iPhone Has">Guide</a></li>
+<li>Time zone</li>
+<li>Hostname</li>
+<li>Thermal state <a href="/guides/check-iphone-temperature" class="prose-link-tag" aria-label="Guide: Check the Temperature of Your iPhone">Guide</a></li>
+<li>Total storage capacity</li>
+<li>Available storage capacity</li>
+<li>Battery condition <span class="badge badge-platform" data-platform="macOS">macOS only</span></li>
+<li>Battery health <span class="badge badge-platform" data-platform="macOS">macOS only</span></li>
+<li>Serial number <span class="badge badge-platform" data-platform="macOS">macOS only</span></li>
+</ul>
+</li>
+<li>Get Device Motion Activity
+<span class="prose-list-description">(stationary, walking, running, cycling, automotive, etc.)</span></li>
+<li>Get Device Motion Data <span class="badge badge-platform" data-platform="iOS">iOS only</span></li>
+<li>Get Dominant Colors of Image</li>
+<li>Get Barometric Pressure <span class="badge badge-platform" data-platform="iOS">iOS only</span>
+<span class="prose-list-description">Returns the current barometric pressure from the device’s built-in barometer.</span></li>
+<li>Get Elevation <span class="badge badge-platform" data-platform="iOS">iOS only</span> <a href="/guides/elevation-iphone" class="prose-link-tag" aria-label="Guide: See Your Elevation on iPhone">Guide</a></li>
+<li>Get Emojis</li>
+<li>Get/Set Extended Attribute
+<span class="prose-list-description">Returns or sets an <a href="https://en.wikipedia.org/wiki/Extended_file_attributes">extended attribute</a> for a file.</span></li>
+<li>Get Extended Attribute Names
+<span class="prose-list-description">Returns the names of the extended attributes on a file or folder.</span></li>
+<li>Get File Path</li>
+<li>Get Folder Size
+<span class="prose-list-description">Returns the size of a folder, including files in subfolders. Use “Format File Size” to format the result.</span></li>
+<li>Get High-Resolution Timestamp</li>
+<li>Get Image URLs from Web Page
+<span class="prose-list-description">Extracts image URLs from a web page and returns them without downloading.</span></li>
+<li>Get Images from Web Page <a href="/guides/save-images-from-website-iphone" class="prose-link-tag" aria-label="Guide: Save All Images from a Website on iPhone">Guide</a>
+<span class="prose-list-description">Extracts images from a web page and returns them as files.</span></li>
+<li>Get Index of List Item</li>
+<li>Get Map Image of Location</li>
+<li>Get Media Metadata</li>
+<li>Get Meta Tags of URL
+<span class="prose-list-description">Extract meta tags (title, description, Open Graph, etc.) from a webpage.</span></li>
+<li>Get Modifier Key State <span class="badge badge-platform" data-platform="macOS">macOS only</span></li>
+<li>Get Paragraphs from Text</li>
+<li>Get Printers <span class="badge badge-platform" data-platform="macOS">macOS only</span></li>
+<li>Get Query Item Value from URL</li>
+<li>Get Query Items from URL</li>
+<li>Get Query Items from URL as Dictionary</li>
+<li>Get Random Boolean</li>
+<li>Get Random Color</li>
+<li>Get Random Date and Time</li>
+<li>Get Random Emoticon</li>
+<li>Get Random Floating-Point Number</li>
+<li>Get Random Number from Seed</li>
+<li>Get Raw Media Metadata</li>
+<li>Get Related Words</li>
+<li>Get Running Apps <span class="badge badge-platform" data-platform="macOS">macOS only</span></li>
+<li>Get Sentences from Text</li>
+<li>Get SF Symbol Image</li>
+<li>Get System Color</li>
+<li>Get Title of URL</li>
+<li>Get User Details
+<ul>
+<li>Username <span class="badge badge-platform" data-platform="macOS">macOS only</span></li>
+<li>Full Name</li>
+<li>Given Name</li>
+<li>Family Name</li>
+<li>Initials</li>
+<li>Shell</li>
+<li>Language Code</li>
+<li>Idle Time <span class="badge badge-platform" data-platform="macOS">macOS only</span></li>
+<li>Administrator Status <span class="badge badge-platform" data-platform="macOS">macOS only</span></li>
+</ul>
+</li>
+<li>Get Values Using <a href="https://en.wikipedia.org/wiki/JSONPath">JSONPath</a></li>
+<li>Get/Set Default Printer <span class="badge badge-platform" data-platform="macOS">macOS only</span></li>
+<li>Get/Set File Extension Visibility <span class="badge badge-platform" data-platform="macOS">macOS only</span>
+<span class="prose-list-description">Check and control whether file extensions are shown in Finder for specific files. Only works if the “Show all filename extensions” Finder setting is disabled.</span></li>
+<li>Get/Set File Icon <span class="badge badge-platform" data-platform="macOS">macOS only</span>
+<span class="prose-list-description">Get the icon of files and folders or set custom icons for them.</span></li>
+<li>Get/Set File Tags</li>
+<li>Get/Set Image/Video Capture Date</li>
+<li>Get/Set Image/Video Location <a href="/guides/photo-gps-coordinates-iphone" class="prose-link-tag" aria-label="Guide: Get the GPS Coordinates of a Photo on iPhone">Guide</a></li>
+<li>Get/Set Uniform Type Identifier</li>
+<li>Global Variable</li>
+<li>Hex Encode</li>
+<li>Hide Shortcuts App</li>
+<li>Invert Dictionary
+<span class="prose-list-description"><code translate="no">{&quot;en&quot;: &quot;Hello&quot;, &quot;es&quot;: &quot;Hola&quot;}</code> → <code translate="no">{&quot;Hello&quot;: &quot;en&quot;, &quot;Hola&quot;: &quot;es&quot;}</code></span></li>
+<li>Invert Images</li>
+<li>Is 24-Hour Time Format</li>
+<li>Is Accessibility Feature On</li>
+<li>Is Audio Playing <span class="badge badge-platform" data-platform="iOS">iOS only</span> <a href="/guides/check-audio-playing-shortcuts-iphone" class="prose-link-tag" aria-label="Guide: Check if Audio Is Playing in Shortcuts on iPhone">Guide</a></li>
+<li>Is Bluetooth Device Connected</li>
+<li>Is Bluetooth On <a href="/guides/shortcuts-check-bluetooth-on" class="prose-link-tag" aria-label="Guide: Check if Bluetooth Is On in Shortcuts on iPhone and Mac">Guide</a></li>
+<li>Is Call Active <span class="badge badge-platform" data-platform="iOS">iOS only</span></li>
+<li>Is Camera On <span class="badge badge-platform" data-platform="macOS">macOS only</span></li>
+<li>Is Cellular Data On</li>
+<li>Is Cellular Low Data Mode On</li>
+<li>Is Conforming to Uniform Type Identifier</li>
+<li>Is Connected to VPN <span class="badge badge-platform" data-platform="iOS">iOS only</span></li>
+<li>Is Dark Mode On</li>
+<li>Is Day</li>
+<li>Is Device Locked</li>
+<li>Is Device Moving</li>
+<li>Is Device Orientation</li>
+<li>Is Host Reachable</li>
+<li>Is Location Services Enabled</li>
+<li>Is Low Power Mode On</li>
+<li>Is Microphone On <span class="badge badge-platform" data-platform="macOS">macOS only</span></li>
+<li>Is Online <a href="/guides/shortcuts-check-internet-connection-iphone" class="prose-link-tag" aria-label="Guide: Check if iPhone Is Online in Shortcuts">Guide</a></li>
+<li>Is Screen Locked <span class="badge badge-platform" data-platform="macOS">macOS only</span> <a href="/guides/shortcuts-check-screen-locked-mac" class="prose-link-tag" aria-label="Guide: Check if the Screen Is Locked in Shortcuts on Mac">Guide</a></li>
+<li>Is Screen Saver Active</li>
+<li>Is Shaking Device</li>
+<li>Is Silent Mode On <span class="badge badge-platform" data-platform="iOS">iOS only</span> <a href="/guides/check-silent-mode-shortcuts-iphone" class="prose-link-tag" aria-label="Guide: Check if Silent Mode Is On in Shortcuts on iPhone">Guide</a></li>
+<li>Is Time</li>
+<li>Is Time In Range <a href="/guides/shortcuts-check-time-range" class="prose-link-tag" aria-label="Guide: Check if the Time Is Between Two Times in Shortcuts on iPhone and Mac">Guide</a></li>
+<li>Is True
+<span class="prose-list-description">Check if boolean values satisfy a logical condition: all true (AND), all false (NOR), any true (OR), any false (NAND), or exactly one true (XOR). Supports up to 10 values.</span></li>
+<li>Is Web Server Reachable</li>
+<li>Is Wi-Fi On <span class="badge badge-platform" data-platform="macOS">macOS only</span></li>
+<li>Join Wi-Fi <span class="badge badge-platform" data-platform="iOS">iOS only</span> <a href="/guides/join-wi-fi-network-shortcuts" class="prose-link-tag" aria-label="Guide: Join a Wi-Fi Network with Shortcuts on iPhone and Mac">Guide</a></li>
+<li>Keychain
+<span class="prose-list-description">Securely stores a value in the device <a href="https://developer.apple.com/documentation/security/keychain-services">keychain</a>. Useful for sensitive data like API keys, tokens, and passwords. Can be synced.</span></li>
+<li>Make Live Photo from Video</li>
+<li>Make Markdown Table</li>
+<li>Manage Shortcut Lock
+<span class="prose-list-description">Prevents multiple instances of a shortcut from running simultaneously</span></li>
+<li>Merge Dictionaries</li>
+<li>Named Clipboard <span class="badge badge-platform" data-platform="macOS">macOS only</span></li>
+<li>Normalize URL
+<span class="prose-list-description">Clean up URLs by lowercasing scheme and host, removing default ports, optional query/fragment removal, text-fragment cleanup, etc.</span></li>
+<li>Open URLs in Safari</li>
+<li>Open URLs with App <span class="badge badge-platform" data-platform="macOS">macOS only</span>
+<span class="prose-list-description">For example, open URLs in a specific browser.</span></li>
+<li>Overwrite File</li>
+<li>Overlay Image (Extended)
+<span class="prose-list-description">Overlay an image on top of another one with blend modes, opacity, rotation, flipping, and precise positioning.</span></li>
+<li>Parse CSV</li>
+<li>Parse JSON5</li>
+<li>Parse Markdown Table</li>
+<li>Pick Color
+<span class="prose-list-description">Pick a color using the system color picker, optionally from a reference image.</span></li>
+<li>Ping
+<span class="prose-list-description">Ping a host using ICMP, similar to the <code class="prose-short-code" translate="no">ping</code> command-line tool, and get statistics including average/min/max round-trip time and packet loss.</span></li>
+<li>Play Alert Sound <span class="badge badge-platform" data-platform="macOS">macOS only</span></li>
+<li>Play Media with Controls
+<span class="prose-list-description">Play media from a URL or file with in-app playback controls, and optionally wait until playback ends.</span></li>
+<li>Pretty Print Dictionaries</li>
+<li>Read/Write NFC Tag <span class="badge badge-platform" data-platform="iOS">iOS only</span>
+<span class="prose-list-description">Read the identifier and content of an NFC tag, or write text or a URL to it.</span></li>
+<li>Remove Dictionary Values</li>
+<li>Remove Duplicate Lines</li>
+<li>Remove Duplicates from List</li>
+<li>Remove Emojis</li>
+<li>Remove Empty Lines</li>
+<li>Remove from List</li>
+<li>Remove Non-Printable Characters</li>
+<li>Reverse Lines</li>
+<li>Reverse List</li>
+<li>Round Number to Decimal Places
+<span class="prose-list-description"><code class="prose-short-code" translate="no">3.14159</code> → <code class="prose-short-code" translate="no">3.14</code></span></li>
+<li>Round Number to Multiple</li>
+<li>Run cURL Command <a href="/guides/run-curl-iphone" class="prose-link-tag" aria-label="Guide: Run a cURL Command on iPhone">Guide</a>
+<span class="prose-list-description">Execute an HTTP request from a cURL command string. Simply paste a cURL command from Postman, Swagger, or browser dev tools. Supports common options like headers, body data, authentication, redirects, and more.</span></li>
+<li>Sample Color from Screen <span class="badge badge-platform" data-platform="macOS">macOS only</span></li>
+<li>Scan Barcodes in Image</li>
+<li>Scan Documents <span class="badge badge-platform" data-platform="iOS">iOS only</span></li>
+<li>Scan QR Codes in Image <a href="/guides/scan-qr-code-from-photo-iphone" class="prose-link-tag" aria-label="Guide: Scan a QR Code in a Photo or Screenshot on iPhone">Guide</a></li>
+<li>Send Distributed Notification <span class="badge badge-platform" data-platform="macOS">macOS only</span>
+<ul>
+<li><a href="/apps/faq#distributed-notifications">What are distributed notifications?</a></li>
+</ul>
+</li>
+<li>Set Creation and Modification Date of File</li>
+<li>Set Dictionary Value Using <a href="https://en.wikipedia.org/wiki/JSONPath">JSONPath</a></li>
+<li>Show Black Screen <span class="badge badge-platform" data-platform="iOS">iOS only</span></li>
+<li>Show Notification</li>
+<li>Show Overlay
+<span class="prose-list-description">Display large centered text on a fullscreen overlay. Supports plain text with custom colors and HTML mode for custom styling. The overlay stays until tapped or an optional duration expires.</span></li>
+<li>Shuffle List <a href="/guides/shortcuts-shuffle-list" class="prose-link-tag" aria-label="Guide: Shuffle a List in Shortcuts on iPhone and Mac">Guide</a></li>
+<li>Sign JSON Web Token
+<span class="prose-list-description">Signs a JSON payload as a JWT using HS256.</span></li>
+<li>Sort List</li>
+<li>Sort List of Dictionaries</li>
+<li>Sort Months</li>
+<li>Spell Out Number</li>
+<li>Toggle Boolean</li>
+<li>Transform Lists</li>
+<li>Transform Text
+<ul>
+<li>Camel case</li>
+<li>Pascal case</li>
+<li>Snake case</li>
+<li>Constant case</li>
+<li>Dash case</li>
+<li>Slugify</li>
+<li>Strip punctuation</li>
+<li>Strip quotation marks</li>
+<li>Strip HTML</li>
+<li>Strip diacritics</li>
+<li>JSON Escape</li>
+<li>Transliterate to Latin</li>
+<li>Transliterate Latin to Arabic</li>
+<li>Transliterate Latin to Cyrillic</li>
+<li>Transliterate Latin to Greek</li>
+<li>Transliterate Latin to Hebrew</li>
+<li>Transliterate Latin to Hangul</li>
+<li>Transliterate Latin to Hiragana</li>
+<li>Transliterate Latin to Thai</li>
+<li>Transliterate Hiragana to Katakana</li>
+<li>Transliterate Mandarin to Latin</li>
+</ul>
+</li>
+<li>Transform Text with JavaScript</li>
+<li>Trim Text
+<span class="prose-list-description">Keep or drop a number of lines or characters from the start or end of text.</span></li>
+<li>Trim Whitespace</li>
+<li>Truncate List</li>
+<li>Truncate Number</li>
+<li>Truncate Text</li>
+<li>Use System Font in Rich Text
+<ul>
+<li><a href="https://www.icloud.com/shortcuts/03aecdb46eca496aaf996ebc625a0c54" data-no-link-preview="" class="shortcut-card"><picture class="jpegxl-picture-qm9a3xh"><source srcset="/shortcut-icons/03aecdb46eca496aaf996ebc625a0c54.jxl" type="image/jxl"><img src="/shortcut-icons/03aecdb46eca496aaf996ebc625a0c54.png" alt="" width="40" height="40" loading="lazy" decoding="async" class="shortcut-card-icon"></picture><span class="shortcut-card-text"><span class="shortcut-card-name">Example shortcut</span><span class="shortcut-card-kind">Shortcut: Markdown to Rich Text with System Font</span></span><span class="shortcut-card-action">Add Shortcut</span></a></li>
+</ul>
+</li>
+<li>Wake on LAN <span class="badge badge-platform" data-platform="macOS">macOS only</span>
+<span class="prose-list-description">Wake a sleeping computer or network device by sending a <a href="https://en.wikipedia.org/wiki/Wake-on-LAN">Wake on LAN</a> magic packet.</span></li>
+<li>Wait for Distributed Notification <span class="badge badge-platform" data-platform="macOS">macOS only</span>
+<ul>
+<li><a href="/apps/faq#distributed-notifications">What are distributed notifications?</a></li>
+</ul>
+</li>
+<li>Wait Milliseconds</li>
+<li>Write or Edit Text</li>
+</ul>
+<h4 id="more-actions" class="prose-anchored-heading" aria-label="Want more shortcut actions?">Want more shortcut actions?<a href="#more-actions" class="prose-heading-anchor" data-copy-link="" aria-label="Copy link to section: Want more shortcut actions?"></a></h4>
+<ul>
+<li><a href="/short-run"><span class="prose-link-icon"><span class="app-icon app-icon-small-shadow markdown-options-yx02492"><picture class="jpegxl-picture-qm9a3xh"><source srcset="/short-run/icon.jxl" type="image/jxl"><img src="/short-run/icon.png" width="32" height="32" alt="" loading="lazy" class="app-icon-image"></picture></span>Short</span> Run</a>
+<span class="prose-list-description">Run shortcuts from the menu bar or silently in the background via URL scheme</span></li>
+<li><a href="/aiko"><span class="prose-link-icon"><span class="app-icon app-icon-small-shadow markdown-options-yx02492"><picture class="jpegxl-picture-qm9a3xh"><source srcset="/aiko/icon.jxl" type="image/jxl"><img src="/aiko/icon.png" width="32" height="32" alt="" loading="lazy" class="app-icon-image"></picture></span>Aiko</span></a>
+<span class="prose-list-description">High-quality transcription (speech to text) in 100 languages</span></li>
+<li><a href="/hyperduck#shortcuts"><span class="prose-link-icon"><span class="app-icon app-icon-small-shadow markdown-options-yx02492"><picture class="jpegxl-picture-qm9a3xh"><source srcset="/hyperduck/icon.jxl" type="image/jxl"><img src="/hyperduck/icon.png" width="32" height="32" alt="" loading="lazy" class="app-icon-image"></picture></span>Hyperduck</span></a>
+<span class="prose-list-description">Trigger shortcuts on your Mac from your iOS device</span></li>
+<li><a href="/supercharge"><span class="prose-link-icon"><span class="app-icon app-icon-small-shadow markdown-options-yx02492"><picture class="jpegxl-picture-qm9a3xh"><source srcset="/supercharge/icon.jxl" type="image/jxl"><img src="/supercharge/icon.png" width="32" height="32" alt="" loading="lazy" class="app-icon-image"></picture></span>Supercharge</span></a> and <a href="/default-browser"><span class="prose-link-icon"><span class="app-icon app-icon-small-shadow markdown-options-yx02492"><picture class="jpegxl-picture-qm9a3xh"><source srcset="/default-browser/icon.jxl" type="image/jxl"><img src="/default-browser/icon.png" width="32" height="32" alt="" loading="lazy" class="app-icon-image"></picture></span>Default</span> Browser</a>
+<span class="prose-list-description">Set default browser</span></li>
+<li><a href="/ai-actions"><span class="prose-link-icon"><span class="app-icon app-icon-small-shadow markdown-options-yx02492"><picture class="jpegxl-picture-qm9a3xh"><source srcset="/ai-actions/icon.jxl" type="image/jxl"><img src="/ai-actions/icon.png" width="32" height="32" alt="" loading="lazy" class="app-icon-image"></picture></span>AI</span> Actions</a>
+<span class="prose-list-description">Use the ChatGPT API, Ollama, Groq</span></li>
+<li><a href="/one-thing"><span class="prose-link-icon"><span class="app-icon app-icon-small-shadow markdown-options-yx02492"><picture class="jpegxl-picture-qm9a3xh"><source srcset="/one-thing/icon.jxl" type="image/jxl"><img src="/one-thing/icon.png" width="32" height="32" alt="" loading="lazy" class="app-icon-image"></picture></span>One</span> Thing</a>
+<span class="prose-list-description">Show text in menu bar</span></li>
+<li><a href="/velja"><span class="prose-link-icon"><span class="app-icon app-icon-small-shadow markdown-options-yx02492"><picture class="jpegxl-picture-qm9a3xh"><source srcset="/velja/icon.jxl" type="image/jxl"><img src="/velja/icon.png" width="32" height="32" alt="" loading="lazy" class="app-icon-image"></picture></span>Velja</span></a>
+<span class="prose-list-description">Open URLs in a specific browser</span></li>
+<li><a href="/velja"><span class="prose-link-icon"><span class="app-icon app-icon-small-shadow markdown-options-yx02492"><picture class="jpegxl-picture-qm9a3xh"><source srcset="/velja/icon.jxl" type="image/jxl"><img src="/velja/icon.png" width="32" height="32" alt="" loading="lazy" class="app-icon-image"></picture></span>Velja</span></a> and <a href="/pure-paste"><span class="prose-link-icon"><span class="app-icon app-icon-small-shadow markdown-options-yx02492"><picture class="jpegxl-picture-qm9a3xh"><source srcset="/pure-paste/icon.jxl" type="image/jxl"><img src="/pure-paste/icon.png" width="32" height="32" alt="" loading="lazy" class="app-icon-image"></picture></span>Pure</span> Paste</a>
+<span class="prose-list-description">Remove tracking parameters from URLs</span></li>
+<li><a href="/online-check"><span class="prose-link-icon"><span class="app-icon app-icon-small-shadow markdown-options-yx02492"><picture class="jpegxl-picture-qm9a3xh"><source srcset="/online-check/icon.jxl" type="image/jxl"><img src="/online-check/icon.png" width="32" height="32" alt="" loading="lazy" class="app-icon-image"></picture></span>Online</span> Check</a>
+<span class="prose-list-description">Check if online</span></li>
+<li><a href="/imago"><span class="prose-link-icon"><span class="app-icon app-icon-small-shadow markdown-options-yx02492"><picture class="jpegxl-picture-qm9a3xh"><source srcset="/imago/icon.jxl" type="image/jxl"><img src="/imago/icon.png" width="32" height="32" alt="" loading="lazy" class="app-icon-image"></picture></span>Imago</span></a>
+<span class="prose-list-description">Generate images from text with AI locally</span></li>
+<li><a href="/pure-paste"><span class="prose-link-icon"><span class="app-icon app-icon-small-shadow markdown-options-yx02492"><picture class="jpegxl-picture-qm9a3xh"><source srcset="/pure-paste/icon.jxl" type="image/jxl"><img src="/pure-paste/icon.png" width="32" height="32" alt="" loading="lazy" class="app-icon-image"></picture></span>Pure</span> Paste</a>
+<span class="prose-list-description">Clear clipboard formatting</span></li>
+<li><a href="/speediness"><span class="prose-link-icon"><span class="app-icon app-icon-small-shadow markdown-options-yx02492"><picture class="jpegxl-picture-qm9a3xh"><source srcset="/speediness/icon.jxl" type="image/jxl"><img src="/speediness/icon.png" width="32" height="32" alt="" loading="lazy" class="app-icon-image"></picture></span>Speediness</span></a>
+<span class="prose-list-description">Get internet speed</span></li>
+<li><a href="/dato"><span class="prose-link-icon"><span class="app-icon app-icon-small-shadow markdown-options-yx02492"><picture class="jpegxl-picture-qm9a3xh"><source srcset="/dato/icon.jxl" type="image/jxl"><img src="/dato/icon.png" width="32" height="32" alt="" loading="lazy" class="app-icon-image"></picture></span>Dato</span></a>
+<span class="prose-list-description">Join video calls</span></li>
+<li><a href="/any-text"><span class="prose-link-icon"><span class="app-icon app-icon-small-shadow markdown-options-yx02492"><picture class="jpegxl-picture-qm9a3xh"><source srcset="/any-text/icon.jxl" type="image/jxl"><img src="/any-text/icon.png" width="32" height="32" alt="" loading="lazy" class="app-icon-image"></picture></span>Any</span> Text</a>
+<span class="prose-list-description">Put text on the iOS Lock Screen</span></li>
+<li><a href="/icon-preview"><span class="prose-link-icon"><span class="app-icon app-icon-small-shadow markdown-options-yx02492"><picture class="jpegxl-picture-qm9a3xh"><source srcset="/icon-preview/icon.jxl" type="image/jxl"><img src="/icon-preview/icon.png" width="32" height="32" alt="" loading="lazy" class="app-icon-image"></picture></span>Icon</span> Preview</a>
+<span class="prose-list-description">Preview app icons</span></li>
+<li><a href="/pasteboard-viewer"><span class="prose-link-icon"><span class="app-icon app-icon-small-shadow markdown-options-yx02492"><picture class="jpegxl-picture-qm9a3xh"><source srcset="/pasteboard-viewer/icon.jxl" type="image/jxl"><img src="/pasteboard-viewer/icon.png" width="32" height="32" alt="" loading="lazy" class="app-icon-image"></picture></span>Pasteboard</span> Viewer</a>
+<span class="prose-list-description">Get clipboard items</span></li>
+</ul>
+<h4 id="impossible-actions" class="prose-anchored-heading" aria-label="Impossible actions">Impossible actions<a href="#impossible-actions" class="prose-heading-anchor" data-copy-link="" aria-label="Copy link to section: Impossible actions"></a></h4>
+<p class="prose-lead-in">Some common action requests that are not possible:</p>
+<ul>
+<li>Reading what’s on the screen</li>
+<li>Current text selection</li>
+<li>Orientation lock status</li>
+<li>Flashlight status</li>
+<li>Ambient sensor info</li>
+<li>Flight mode status</li>
+<li>Hotspot status</li>
+<li>Hotspot connect/disconnect</li>
+<li>All audio playback destinations</li>
+<li>CarPlay connection status</li>
+<li>Notifications in CarPlay</li>
+<li>Media volume</li>
+<li>More accessibility checks (like reduce white point)</li>
+<li>If charging wirelessly</li>
+<li>Get multiple representation from an item</li>
+</ul>
+<p>Anything related to changing system features/settings or interacting with other apps is generally not possible.</p>
+<p>For these, I recommend sending a <a href="https://feedbackassistant.apple.com">feature request to Apple</a>.</p>
+<h4 id="exists" class="prose-anchored-heading" aria-label="Already exists">Already exists<a href="#exists" class="prose-heading-anchor" data-copy-link="" aria-label="Copy link to section: Already exists"></a></h4>
+<ul>
+<li>Is Wi-Fi On (iOS): Already possible with the built-in “Get Network Details” action.</li>
+<li>Wi-Fi Strength: Already possible with the built-in “Get Network Details” action.</li>
+</ul>
+<h4 id="declined-actions" class="prose-anchored-heading" aria-label="Declined actions">Declined actions<a href="#declined-actions" class="prose-heading-anchor" data-copy-link="" aria-label="Copy link to section: Declined actions"></a></h4>
+<ul>
+<li>Imgur: I generally don’t want to integrate with services. They cause a huge support burden, either by being unreliable, breaking the API, shutting down, and other things.</li>
+</ul>
+</div><section class="app-reviews-band app-page-odhqj6t"><div class="app-reviews-content app-reviews-wide-content"><h2 class="section-label">What Users Say</h2><section tabindex="0" aria-label="Reviews" class="quote-grid quote-grid-row quote-layout-wide-two-columns"><figure class="quote-figure quote-figure-card press-quotes-q2n4xdj"><blockquote class="quote-figure-text"><p class="quote-figure-review-title">Goated app and even better dev</p><p class="quote-figure-review-text">The iOS ecosystem feels incomplete w/o this app</p></blockquote><figcaption class="quote-figure-source">Not your Developer, <span class="press-quotes-3o38sbg">App Store, <time datetime="2026-10-22">October 2026</time></span></figcaption></figure><figure class="quote-figure quote-figure-card press-quotes-q2n4xdj"><blockquote class="quote-figure-text"><p class="quote-figure-review-title">A power user’s dream</p><p class="quote-figure-review-text">The app adds so many useful functions for the Shortcuts app that aren’t present natively in iOS! A must-have app for any Shortcut that involves network actions</p></blockquote><figcaption class="quote-figure-source">nickttsn, <span class="press-quotes-3o38sbg">App Store, <time datetime="2026-10-18">October 2026</time></span></figcaption></figure><figure class="quote-figure quote-figure-card press-quotes-q2n4xdj"><blockquote class="quote-figure-text"><p class="quote-figure-review-title">#1 app</p><p class="quote-figure-review-text">This essential super useful tool is a must have for any iOS user. I love making my own custom shortcuts and learning how to utilize my phone efficiently.</p></blockquote><figcaption class="quote-figure-source">statikatlas772, <span class="press-quotes-3o38sbg">App Store, <time datetime="2026-09-02">September 2026</time></span></figcaption></figure><figure class="quote-figure quote-figure-card press-quotes-q2n4xdj"><blockquote class="quote-figure-text"><p class="quote-figure-review-title">Should Be OS Included</p><p class="quote-figure-review-text">Absolute necessity for anyone interested in utilizing shortcuts. Apple should include these features by default. Unbelievably great and seamless. Developer deserves 5 stars.</p></blockquote><figcaption class="quote-figure-source">onenickplz, <span class="press-quotes-3o38sbg">App Store, <time datetime="2026-07-25">July 2026</time></span></figcaption></figure></section><p class="app-reviews-more-link"><a href="/apps/reviews?app=actions" class="app-reviews-b3qzcyj">More about Actions on the Wall of Love</a></p></div></section><div data-link-previews="" class="prose"><h2 id="faq" class="prose-anchored-heading" aria-label="Frequently Asked Questions">Frequently Asked Questions<a href="#faq" class="prose-heading-anchor" data-copy-link="" aria-label="Copy link to section: Frequently Asked Questions"></a></h2>
+<p class="app-page-5o7ejbp">You can also ask <a href="https://chatgpt.com/?q=Read%20https://sindresorhus.com/actions.md,%20the%20page%20of%20the%20Actions%20app.%20Answer%20my%20questions%20about%20the%20app%20only%20from%20this%20page,%20and%20say%20when%20the%20page%20does%20not%20have%20the%20answer.%20Then%20ask%20me%20what%20I%20want%20to%20know.&amp;hints=search">ChatGPT</a> or <a href="https://claude.ai/new?q=Read%20https://sindresorhus.com/actions.md,%20the%20page%20of%20the%20Actions%20app.%20Answer%20my%20questions%20about%20the%20app%20only%20from%20this%20page,%20and%20say%20when%20the%20page%20does%20not%20have%20the%20answer.%20Then%20ask%20me%20what%20I%20want%20to%20know.">Claude</a> about Actions. They get this page as text.</p><div class="prose-collapsible-sections">
+<div class="prose-anchored-section"><a href="#feedback" class="prose-heading-anchor" data-copy-link="" aria-label="Copy link to section: I have a feature request, bug report, or some feedback"></a><details id="feedback" class="prose-collapsible-section"><summary class="prose-collapsible-summary"><h3 class="prose-collapsible-title">I have a feature request, bug report, or some feedback</h3><span class="prose-collapsible-chevron" aria-hidden="true"></span></summary><div class="prose-collapsible-content">
+<p>Click the feedback button in the app or <a href="/feedback?product=Actions&amp;referrer=Website-FAQ">send it here</a>.</p>
+</div></details></div>
+<div class="prose-anchored-section"><a href="#actions-not-showing-up" class="prose-heading-anchor" data-copy-link="" aria-label="Copy link to section: The actions don’t show up in the Shortcuts app"></a><details id="actions-not-showing-up" class="prose-collapsible-section"><summary class="prose-collapsible-summary"><h3 class="prose-collapsible-title">The actions don’t show up in the Shortcuts app</h3><span class="prose-collapsible-chevron" aria-hidden="true"></span></summary><div class="prose-collapsible-content">
+<p>This is caused by an iOS/macOS bug.</p>
+<p class="prose-lead-in">Some things you could try:</p>
+<ol>
+<li>Restart your device.</li>
+<li>Change the device language to something else and back.</li>
+<li>Add <a href="https://www.icloud.com/shortcuts/14315b9af3774a0c8cb439718a67fb2f"><span class="prose-link-icon"><picture class="jpegxl-picture-qm9a3xh"><source srcset="/shortcut-icons/14315b9af3774a0c8cb439718a67fb2f.jxl" type="image/jxl"><img src="/shortcut-icons/14315b9af3774a0c8cb439718a67fb2f.png" alt="" width="32" height="32" loading="lazy" decoding="async" class="markdown-options-hggsfft"></picture>a</span> shortcut that opens the app</a>, run it once, relaunch Shortcuts, and see if the actions show up in the Shortcuts app after that.</li>
+<li>Add <a href="https://www.icloud.com/shortcuts/e3b39e37d8d6439db9119ebbff626958"><span class="prose-link-icon"><picture class="jpegxl-picture-qm9a3xh"><source srcset="/shortcut-icons/e3b39e37d8d6439db9119ebbff626958.jxl" type="image/jxl"><img src="/shortcut-icons/e3b39e37d8d6439db9119ebbff626958.png" alt="" width="32" height="32" loading="lazy" decoding="async" class="markdown-options-hggsfft"></picture>a</span> shortcut with an action of the app</a>, copy the action, paste it into a new shortcut, and relaunch Shortcuts.</li>
+<li>Remove the app, install it again, and restart your device.</li>
+</ol>
+<p class="prose-side-note"><em>Please don’t contact me about this issue. This is a problem with iOS/macOS and out of my control.</em></p>
+</div></details></div>
+<div class="prose-anchored-section"><a href="#i-get-a-errordomain-error-2-error-when-running-an-action" class="prose-heading-anchor" data-copy-link="" aria-label="Copy link to section: I get a “errorDomain error 2” error when running an action"></a><details id="i-get-a-errordomain-error-2-error-when-running-an-action" class="prose-collapsible-section"><summary class="prose-collapsible-summary"><h3 class="prose-collapsible-title">I get a “errorDomain error 2” error when running an action</h3><span class="prose-collapsible-chevron" aria-hidden="true"></span></summary><div class="prose-collapsible-content">
+<p>Try the <a href="#actions-not-showing-up">steps for actions that do not show up</a>.</p>
+</div></details></div>
+<div class="prose-anchored-section"><a href="#unknown-error" class="prose-heading-anchor" data-copy-link="" aria-label="Copy link to section: I get “The action could not run because an unknown error occurred”"></a><details id="unknown-error" class="prose-collapsible-section"><summary class="prose-collapsible-summary"><h3 class="prose-collapsible-title">I get “The action could not run because an unknown error occurred”</h3><span class="prose-collapsible-chevron" aria-hidden="true"></span></summary><div class="prose-collapsible-content">
+<p>Shortcuts shows this message when iOS stopped the action before it could finish. The usual cause is a large file, like a video. iOS limits how much memory and time an action gets when it runs in the background, and some actions must load the whole file into memory. The same file can work on a Mac or in another app, because those do not have these limits.</p>
+<p class="prose-lead-in">Things to try:</p>
+<ol>
+<li>Run the shortcut from the Shortcuts app, not from an automation, a widget, or the share sheet.</li>
+<li>Restart your device.</li>
+<li>Run the shortcut on a Mac.</li>
+</ol>
+</div></details></div>
+<div class="prose-anchored-section"><a href="#app-opens" class="prose-heading-anchor" data-copy-link="" aria-label="Copy link to section: Why does the Actions app open when my shortcut runs?"></a><details id="app-opens" class="prose-collapsible-section"><summary class="prose-collapsible-summary"><h3 class="prose-collapsible-title">Why does the Actions app open when my shortcut runs?</h3><span class="prose-collapsible-chevron" aria-hidden="true"></span></summary><div class="prose-collapsible-content">
+<p>Some actions show something on the screen or need the app in front, like “Show Overlay”, “Scan Documents”, “Pick Color”, and “Ask for Text with Timeout”. iOS opens the Actions app while they run. All other actions run in the background. An app cannot return you to the previous app by itself.</p>
+</div></details></div>
+<div class="prose-anchored-section"><a href="#how-can-i-prevent-the-app-from-being-offloaded-when-i-have-app-offloading-enabled-on-ios" class="prose-heading-anchor" data-copy-link="" aria-label="Copy link to section: How can I prevent the app from being offloaded when I have “app offloading” enabled on iOS?"></a><details id="how-can-i-prevent-the-app-from-being-offloaded-when-i-have-app-offloading-enabled-on-ios" class="prose-collapsible-section"><summary class="prose-collapsible-summary"><h3 class="prose-collapsible-title">How can I prevent the app from being offloaded when I have “app offloading” enabled on iOS?</h3><span class="prose-collapsible-chevron" aria-hidden="true"></span></summary><div class="prose-collapsible-content">
+<p>iOS does not have a way to prevent individual apps from being offloaded (even though it should!) and there is no way for apps to tell iOS not to offload them. I recommend <a href="https://feedbackassistant.apple.com">sending feedback to Apple</a> about this. You could try <a href="https://www.reddit.com/r/ios/comments/85k8b5/disable_offloading_for_specific_apps/">this workaround</a>.</p>
+</div></details></div>
+<div class="prose-anchored-section"><a href="#action-button" class="prose-heading-anchor" data-copy-link="" aria-label="Copy link to section: How can the Action button do different things depending on how I hold the iPhone?"></a><details id="action-button" class="prose-collapsible-section"><summary class="prose-collapsible-summary"><h3 class="prose-collapsible-title">How can the Action button do different things depending on how I hold the iPhone?</h3><span class="prose-collapsible-chevron" aria-hidden="true"></span></summary><div class="prose-collapsible-content">
+<p>Make a shortcut with an “If” block that checks the result of the “Is Device Orientation” action, and choose the shortcut for the Action button in the Settings app. For example, the button can open the camera when you hold the iPhone sideways, and record a voice memo when you hold it upright.</p>
+</div></details></div>
+<div class="prose-anchored-section"><a href="#can-the-show-notification-action-send-critical-alerts" class="prose-heading-anchor" data-copy-link="" aria-label="Copy link to section: Can the “Show Notification” action send critical alerts?"></a><details id="can-the-show-notification-action-send-critical-alerts" class="prose-collapsible-section"><summary class="prose-collapsible-summary"><h3 class="prose-collapsible-title">Can the “Show Notification” action send critical alerts?</h3><span class="prose-collapsible-chevron" aria-hidden="true"></span></summary><div class="prose-collapsible-content">
+<p>No. I applied for Apple’s <a href="https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.usernotifications.critical-alerts">Critical Alerts entitlement</a>, but it was declined.</p>
+<p>Critical Alerts are reserved for very limited use cases such as medical, health, home security, and public safety notifications. General-purpose automation apps like Actions are not eligible.</p>
+</div></details></div>
+<div class="prose-anchored-section"><a href="#why-is-this-free-without-ads" class="prose-heading-anchor" data-copy-link="" aria-label="Copy link to section: Why is this free without ads?"></a><details id="why-is-this-free-without-ads" class="prose-collapsible-section"><summary class="prose-collapsible-summary"><h3 class="prose-collapsible-title">Why is this free without ads?</h3><span class="prose-collapsible-chevron" aria-hidden="true"></span></summary><div class="prose-collapsible-content">
+<p>I just enjoy making apps. Consider leaving a nice review on the App Store.</p>
+</div></details></div>
+<div class="prose-anchored-section"><a href="#can-you-localize-the-app-into-my-language" class="prose-heading-anchor" data-copy-link="" aria-label="Copy link to section: Can you localize the app into my language?"></a><details id="can-you-localize-the-app-into-my-language" class="prose-collapsible-section"><summary class="prose-collapsible-summary"><h3 class="prose-collapsible-title">Can you localize the app into my language?</h3><span class="prose-collapsible-chevron" aria-hidden="true"></span></summary><div class="prose-collapsible-content">
+<p>I don’t plan to localize the app.</p>
+</div></details></div>
+<a href="/apps/faq" class="prose-collapsible-more-link">More FAQs</a>
+</div>
+<p class="faq-page-5o7ejbp">Did not find the answer? <a href="/feedback?product=Actions&amp;referrer=Website-FAQ">Send me a message</a>. I read and reply to all messages.</p>
+<h2 id="scripting" class="prose-anchored-heading" aria-label="Scripting">Scripting<a href="#scripting" class="prose-heading-anchor" data-copy-link="" aria-label="Copy link to section: Scripting"></a></h2>
+<h3 id="url-scheme" class="prose-anchored-heading" aria-label="URL scheme">URL scheme<a href="#url-scheme" class="prose-heading-anchor" data-copy-link="" aria-label="Copy link to section: URL scheme"></a></h3>
+<p>The app supports the <code class="prose-short-code" translate="no">actions://</code> URL scheme that can be used to open the app.</p>
+<h2 id="non-app-store-version" class="prose-anchored-heading" aria-label="Non-App Store Version"><span class="prose-hyphenated-word">Non-App</span> Store Version<a href="#non-app-store-version" class="prose-heading-anchor" data-copy-link="" aria-label="Copy link to section: Non-App Store Version"></a></h2>
+<div class="app-download-card"><p>A special macOS version for people who cannot use the App Store. It does not update automatically. I will update it here once a year.</p>
+<div class="app-download-card-actions"><a href="https://www.dropbox.com/scl/fi/7mt9uvbmn589y4qobdpe9/Actions-4.0.1-1774194992.zip?rlkey=7tg0zlun69c19t6m5lmn2ph0q&amp;raw=1" class="button button-primary button-regular">Download 4.0.1</a><span class="app-download-card-requirement">Requires macOS 26 or later</span></div><div class="app-download-card-footer"><p>Download the zip file to the Downloads folder, <span class="prose-hyphenated-word">double-click</span> it to unzip, and then move the app to the “Applications” folder.</p></div></div><h2 id="older-versions" class="prose-anchored-heading" aria-label="Older Versions">Older Versions<a href="#older-versions" class="prose-heading-anchor" data-copy-link="" aria-label="Copy link to section: Older Versions"></a></h2>
+<ul>
+<li><a href="https://www.dropbox.com/scl/fi/fhfw330g14eh35bwofuyy/Actions-3.8.0-macOS-15-1773919013.zip?rlkey=9l9f3noc5l64j9r0cai9lc5rm&amp;raw=1">3.8.0</a> for macOS 15 or later</li>
+<li><a href="https://github.com/user-attachments/files/18963268/Actions.3.5.1.-.macOS.14.zip">3.5.1</a> for macOS 14 or later</li>
+<li><a href="https://www.dropbox.com/scl/fi/lzy4po8qfggroxcv9pzdo/Actions-2.10.0-1731826197.zip?rlkey=f37xihlhq45syauygdn5268un&amp;raw=1">2.10.0</a> for macOS 13 or later</li>
+<li><a href="https://www.dropbox.com/scl/fi/9iqfn8airygpk0la4gv1u/Actions-1.13.1-1731826428.zip?rlkey=y4u5ni2pn28rp3lse08lv96k6&amp;raw=1">1.13.1</a> for macOS 12 or later</li>
+</ul>
+<p class="prose-side-note"><em>Download the zip file to the Downloads folder, <span class="prose-hyphenated-word">double-click</span> it to unzip, and then move the app to the “Applications” folder.</em></p>
+</div><section id="get-app" data-no-link-preview="" class="app-call-to-action app-page-pt60znf"><span class="app-icon app-icon-medium-shadow app-call-to-action-icon"><picture class="jpegxl-picture-qm9a3xh"><source srcset="/actions/icon.jxl" type="image/jxl"><img src="/actions/icon.png" width="128" height="128" alt="" loading="lazy" class="app-icon-image"></picture></span><h2 class="app-call-to-action-title">Get <span translate="no">Actions</span></h2><p class="app-call-to-action-subtitle">Additional actions for the Shortcuts app</p><div class="download-options app-hero-e6byjvu"><a href="https://apps.apple.com/app/id1586435171" class="download-options-badge"><img src="/assets/download-on-app-store-badge.svg" width="180" height="60" alt="Download on the App Store" class="download-options-badge-image"></a></div><p class="app-call-to-action-price">Free</p><dl class="app-facts app-facts-four-columns app-hero-js93sws"><div class="app-facts-fact"><dt class="app-facts-label">Requires</dt><dd class="app-facts-value">macOS, iOS, or visionOS 26 or later</dd></div><div class="app-facts-fact"><dt class="app-facts-label">Category</dt><dd class="app-facts-value">Utilities</dd></div><div class="app-facts-fact"><dt class="app-facts-label">Released</dt><dd class="app-facts-value">October 2021</dd></div><div class="app-facts-fact"><dt class="app-facts-label">Privacy</dt><dd class="app-facts-value"><a href="/actions/privacy-policy" class="app-facts-link">No personal data collected</a></dd></div><div class="app-facts-fact"><dt class="app-facts-label">Updated</dt><dd class="app-facts-value">June 2026</dd></div><div class="app-facts-fact"><dt class="app-facts-label">Version</dt><dd class="app-facts-value">4.2.1</dd></div><div class="app-facts-fact"><dt class="app-facts-label">Size</dt><dd class="app-facts-value">13 MB on Mac<br>29 MB on iPhone and iPad</dd></div><div class="app-facts-fact"><dt class="app-facts-label">US App Store rating</dt><dd class="app-facts-value"><a href="https://apps.apple.com/us/app/id1586435171" class="app-facts-link">4.8/5 (709 ratings)</a></dd></div></dl></section><nav aria-label="More about Actions" class="app-footer-links app-page-x8xmzm9"><div class="app-footer-links-page-links"><a href="#non-app-store-version" class="app-footer-links-page-link">Non-App Store Version</a><a href="https://apps.apple.com/app/id1586435171" class="app-footer-links-page-link app-footer-links-other-site-page-link">What’s New</a><a href="https://apps.apple.com/app/id1586435171?action=write-review" class="app-footer-links-page-link app-footer-links-other-site-page-link">Rate or Review</a><a href="/actions/privacy-policy" aria-label="Privacy Policy of Actions" class="app-footer-links-page-link">Privacy Policy</a><a href="/apps/terms" class="app-footer-links-page-link">Terms of Use</a></div><div id="guides" class="app-footer-links-guides"><h2 class="section-label">Guides</h2><ul role="list" class="app-footer-links-guide-list"><li><a href="/guides/video-to-live-photo-iphone" class="app-footer-links-guide-link">Turn a Video into a Live Photo on iPhone</a></li><li><a href="/guides/blur-photo-iphone" class="app-footer-links-guide-link">Blur a Photo on iPhone</a></li><li><a href="/guides/change-file-date-mac" class="app-footer-links-guide-link">Change the Creation and Modification Date of a File on Mac</a></li><li><a href="/guides/shortcuts-check-airpods-connected-iphone" class="app-footer-links-guide-link">Check if AirPods Are Connected in Shortcuts on iPhone</a></li><li><a href="/guides/check-audio-playing-shortcuts-iphone" class="app-footer-links-guide-link">Check if Audio Is Playing in Shortcuts on iPhone</a></li><li><a href="/guides/shortcuts-check-bluetooth-on" class="app-footer-links-guide-link">Check if Bluetooth Is On in Shortcuts on iPhone and Mac</a></li><li><a href="/guides/shortcuts-check-internet-connection-iphone" class="app-footer-links-guide-link">Check if iPhone Is Online in Shortcuts</a></li><li><a href="/guides/check-silent-mode-shortcuts-iphone" class="app-footer-links-guide-link">Check if Silent Mode Is On in Shortcuts on iPhone</a></li></ul><details id="more-guides" class="app-footer-links-fk1kviz"><summary class="app-footer-links-825pbbg">35 More Guides<span class="app-footer-links-15lre38"></span></summary><h3 class="app-footer-links-bofjlfz">Finder and Desktop</h3><ul role="list" class="app-footer-links-guide-list app-footer-links-u7k3o70"><li><a href="/guides/remove-ds-store-from-zip-mac" class="app-footer-links-guide-link">Remove .DS_Store and __MACOSX from a Zip File on Mac</a></li></ul><h3 class="app-footer-links-bofjlfz">Internet and Network</h3><ul role="list" class="app-footer-links-guide-list app-footer-links-u7k3o70"><li><a href="/guides/router-ip-address-iphone" class="app-footer-links-guide-link">Find Your Router IP Address on iPhone</a></li><li><a href="/guides/ping-from-iphone" class="app-footer-links-guide-link">Ping an IP Address or Server from iPhone</a></li><li><a href="/guides/run-curl-iphone" class="app-footer-links-guide-link">Run a cURL Command on iPhone</a></li><li><a href="/guides/wake-on-lan-mac" class="app-footer-links-guide-link">Wake a Computer with Wake on LAN from Mac</a></li></ul><h3 class="app-footer-links-bofjlfz">Shortcuts</h3><ul role="list" class="app-footer-links-guide-list app-footer-links-u7k3o70"><li><a href="/guides/shortcuts-check-screen-locked-mac" class="app-footer-links-guide-link">Check if the Screen Is Locked in Shortcuts on Mac</a></li><li><a href="/guides/shortcuts-check-time-range" class="app-footer-links-guide-link">Check if the Time Is Between Two Times in Shortcuts on iPhone and Mac</a></li><li><a href="/guides/encrypt-text-shortcuts" class="app-footer-links-guide-link">Encrypt Text in Shortcuts on iPhone and Mac</a></li><li><a href="/guides/shortcuts-filter-list" class="app-footer-links-guide-link">Filter a List in Shortcuts on iPhone and Mac</a></li><li><a href="/guides/shortcuts-generate-uuid" class="app-footer-links-guide-link">Generate a UUID in Shortcuts on iPhone and Mac</a></li><li><a href="/guides/shortcuts-unix-timestamp" class="app-footer-links-guide-link">Get a Unix Timestamp in Shortcuts on iPhone and Mac</a></li><li><a href="/guides/join-wi-fi-network-shortcuts" class="app-footer-links-guide-link">Join a Wi-Fi Network with Shortcuts on iPhone and Mac</a></li><li><a href="/guides/shortcuts-parse-csv" class="app-footer-links-guide-link">Read a CSV File in Shortcuts on iPhone and Mac</a></li><li><a href="/guides/shortcuts-remove-duplicates-from-list" class="app-footer-links-guide-link">Remove Duplicates from a List in Shortcuts on iPhone and Mac</a></li><li><a href="/guides/require-face-id-for-shortcut-iphone" class="app-footer-links-guide-link">Require Face ID to Run a Shortcut on iPhone</a></li><li><a href="/guides/shortcuts-run-javascript" class="app-footer-links-guide-link">Run JavaScript in Shortcuts on iPhone and Mac</a></li><li><a href="/guides/shortcuts-scan-document-iphone" class="app-footer-links-guide-link">Scan a Document in a Shortcut on iPhone</a></li><li><a href="/guides/uptime-iphone-mac" class="app-footer-links-guide-link">See How Long Your iPhone or Mac Has Been On</a></li><li><a href="/guides/shortcuts-shuffle-list" class="app-footer-links-guide-link">Shuffle a List in Shortcuts on iPhone and Mac</a></li><li><a href="/guides/shortcuts-sort-list" class="app-footer-links-guide-link">Sort a List in Shortcuts on iPhone and Mac</a></li><li><a href="/guides/shortcuts-store-api-key" class="app-footer-links-guide-link">Store an API Key Safely in Shortcuts on iPhone and Mac</a></li><li><a href="/guides/shortcuts-global-variables" class="app-footer-links-guide-link">Use Global Variables in Shortcuts on iPhone and Mac</a></li><li><a href="/guides/spell-out-number-iphone-mac" class="app-footer-links-guide-link">Write a Number in Words on iPhone and Mac</a></li></ul><h3 class="app-footer-links-bofjlfz">iPhone and Apple Watch</h3><ul role="list" class="app-footer-links-guide-list app-footer-links-u7k3o70"><li><a href="/guides/check-iphone-temperature" class="app-footer-links-guide-link">Check the Temperature of Your iPhone</a></li><li><a href="/guides/combine-videos-iphone" class="app-footer-links-guide-link">Combine Videos on iPhone</a></li><li><a href="/guides/combine-audio-files-iphone" class="app-footer-links-guide-link">Combine Voice Memos and Audio Files on iPhone</a></li><li><a href="/guides/delete-empty-contacts-iphone" class="app-footer-links-guide-link">Delete Empty Contacts on iPhone</a></li><li><a href="/guides/photo-gps-coordinates-iphone" class="app-footer-links-guide-link">Get the GPS Coordinates of a Photo on iPhone</a></li><li><a href="/guides/invert-photo-colors-iphone" class="app-footer-links-guide-link">Invert the Colors of a Photo on iPhone</a></li><li><a href="/guides/tally-counter-iphone" class="app-footer-links-guide-link">Make a Tally Counter on iPhone</a></li><li><a href="/guides/save-images-from-website-iphone" class="app-footer-links-guide-link">Save All Images from a Website on iPhone</a></li><li><a href="/guides/scan-qr-code-from-photo-iphone" class="app-footer-links-guide-link">Scan a QR Code in a Photo or Screenshot on iPhone</a></li><li><a href="/guides/check-iphone-ram" class="app-footer-links-guide-link">See How Much RAM Your iPhone Has</a></li><li><a href="/guides/elevation-iphone" class="app-footer-links-guide-link">See Your Elevation on iPhone</a></li><li><a href="/guides/iphone-barometer" class="app-footer-links-guide-link">Use the Barometer of Your iPhone</a></li></ul></details></div></nav><aside aria-labelledby="related-apps" class="related-apps-opanfqz app-page-ewfvgwu"><h2 id="related-apps" class="section-label">You Might Also Like</h2><div class="app-grid"><div data-slug="shortcutie" class="app-card-i4h4hmc app-card"><span class="app-icon app-icon-small-shadow app-card-icon"><picture class="jpegxl-picture-qm9a3xh"><source srcset="/shortcutie/icon.jxl" type="image/jxl"><img src="/shortcutie/icon.png" width="128" height="128" alt="" loading="lazy" class="app-icon-image"></picture></span><div class="app-card-text"><h3 translate="no" class="app-card-title"><a href="/shortcutie" class="app-card-link">Shortcutie</a></h3><div class="app-card-subtitle">Power up the Shortcuts app on Mac</div><div class="app-card-details"><span class="badge badge-standard">Paid</span><span class="app-card-platforms"><svg class="icon" width=".9375rem" height=".9375rem" stroke-width="2" aria-hidden="true"><use href="/assets/icons.svg?v=214c42027b8d869#device-laptop" /></svg><span class="visually-hidden">macOS</span></span></div></div></div><div data-slug="short-run" class="app-card-03aah2j app-card"><span class="app-icon app-icon-small-shadow app-card-icon"><picture class="jpegxl-picture-qm9a3xh"><source srcset="/short-run/icon.jxl" type="image/jxl"><img src="/short-run/icon.png" width="128" height="128" alt="" loading="lazy" class="app-icon-image"></picture></span><div class="app-card-text"><h3 translate="no" class="app-card-title"><a href="/short-run" class="app-card-link">Short Run</a></h3><div class="app-card-subtitle">Run shortcuts from your menu bar</div><div class="app-card-details"><span class="badge badge-standard">Paid</span><span class="app-card-platforms"><svg class="icon" width=".9375rem" height=".9375rem" stroke-width="2" aria-hidden="true"><use href="/assets/icons.svg?v=214c42027b8d869#device-laptop" /></svg><span class="visually-hidden">macOS</span></span></div></div></div><div data-slug="ai-actions" class="app-card-tck3ud8 app-card"><span class="app-icon app-icon-small-shadow app-card-icon"><picture class="jpegxl-picture-qm9a3xh"><source srcset="/ai-actions/icon.jxl" type="image/jxl"><img src="/ai-actions/icon.png" width="128" height="128" alt="" loading="lazy" class="app-icon-image"></picture></span><div class="app-card-text"><h3 translate="no" class="app-card-title"><a href="/ai-actions" class="app-card-link">AI Actions</a></h3><div class="app-card-subtitle">AI actions for the Shortcuts app</div><div class="app-card-details"><span class="badge badge-standard">Free</span><span class="app-card-platforms"><svg class="icon" width=".9375rem" height=".9375rem" stroke-width="2" aria-hidden="true"><use href="/assets/icons.svg?v=214c42027b8d869#device-laptop" /></svg><svg class="icon" width=".9375rem" height=".9375rem" stroke-width="2" aria-hidden="true"><use href="/assets/icons.svg?v=214c42027b8d869#device-mobile" /></svg><svg class="icon" width=".9375rem" height=".9375rem" stroke-width="2" aria-hidden="true"><use href="/assets/icons.svg?v=214c42027b8d869#device-vision-pro" /></svg><span class="visually-hidden">macOS, iOS, visionOS</span></span></div></div></div><div data-slug="pasteboard-viewer" class="app-card-ler1wsb app-card"><span class="app-icon app-icon-small-shadow app-card-icon"><picture class="jpegxl-picture-qm9a3xh"><source srcset="/pasteboard-viewer/icon.jxl" type="image/jxl"><img src="/pasteboard-viewer/icon.png" width="128" height="128" alt="" loading="lazy" class="app-icon-image"></picture></span><div class="app-card-text"><h3 translate="no" class="app-card-title"><a href="/pasteboard-viewer" class="app-card-link">Pasteboard Viewer</a></h3><div class="app-card-subtitle">Inspect the system pasteboards</div><div class="app-card-details"><span class="badge badge-standard">Free</span><span class="badge badge-standard">Open Source</span><span class="app-card-platforms"><svg class="icon" width=".9375rem" height=".9375rem" stroke-width="2" aria-hidden="true"><use href="/assets/icons.svg?v=214c42027b8d869#device-laptop" /></svg><svg class="icon" width=".9375rem" height=".9375rem" stroke-width="2" aria-hidden="true"><use href="/assets/icons.svg?v=214c42027b8d869#device-mobile" /></svg><svg class="icon" width=".9375rem" height=".9375rem" stroke-width="2" aria-hidden="true"><use href="/assets/icons.svg?v=214c42027b8d869#device-vision-pro" /></svg><span class="visually-hidden">macOS, iOS, visionOS</span></span></div></div></div></div></aside></article></section><script type="application/ld+json">{"@context":"https://schema.org","@id":"https://sindresorhus.com/actions#app","@type":"SoftwareApplication","aggregateRating":{"@type":"AggregateRating","ratingCount":709,"ratingValue":4.8},"applicationCategory":"UtilitiesApplication","author":{"@id":"https://sindresorhus.com/#person","@type":"Person","alternateName":"sindresorhus","familyName":"Sorhus","givenName":"Sindre","name":"Sindre Sorhus","sameAs":["https://github.com/sindresorhus","https://x.com/sindresorhus","https://mastodon.social/@sindresorhus","https://bsky.app/profile/sindresorhus.com","https://www.wikidata.org/wiki/Q103411228"],"url":"https://sindresorhus.com"},"dateModified":"2026-06-13","datePublished":"2021-10-28","description":"Adds 200+ free actions to the Shortcuts app on macOS, iOS, and visionOS. They do what the built-in actions cannot, and turn long shortcuts into a few steps.","downloadUrl":"https://apps.apple.com/app/id1586435171","fileSize":"13 MB on Mac, 29 MB on iPhone and iPad","image":"https://sindresorhus.com/actions/icon.png","name":"Actions","offers":{"@type":"Offer","availability":"https://schema.org/InStock","price":0,"priceCurrency":"USD","seller":{"@id":"https://sindresorhus.com/#person","@type":"Person","name":"Sindre Sorhus"},"url":"https://apps.apple.com/app/id1586435171"},"operatingSystem":"macOS, iOS, visionOS","review":[{"@type":"Review","author":{"@type":"Person","name":"Not your Developer"},"datePublished":"2026-10-22","name":"Goated app and even better dev","reviewBody":"The iOS ecosystem feels incomplete w/o this app","reviewRating":{"@type":"Rating","bestRating":5,"ratingValue":5}},{"@type":"Review","author":{"@type":"Person","name":"nickttsn"},"datePublished":"2026-10-18","name":"A power user’s dream","reviewBody":"The app adds so many useful functions for the Shortcuts app that aren’t present natively in iOS! A must-have app for any Shortcut that involves network actions","reviewRating":{"@type":"Rating","bestRating":5,"ratingValue":5}},{"@type":"Review","author":{"@type":"Person","name":"statikatlas772"},"datePublished":"2026-09-02","name":"#1 app","reviewBody":"This essential super useful tool is a must have for any iOS user. I love making my own custom shortcuts and learning how to utilize my phone efficiently.","reviewRating":{"@type":"Rating","bestRating":5,"ratingValue":5}},{"@type":"Review","author":{"@type":"Person","name":"onenickplz"},"datePublished":"2026-07-25","name":"Should Be OS Included","reviewBody":"Absolute necessity for anyone interested in utilizing shortcuts. Apple should include these features by default. Unbelievably great and seamless. Developer deserves 5 stars.","reviewRating":{"@type":"Rating","bestRating":5,"ratingValue":5}}],"sameAs":["https://apps.apple.com/app/id1586435171"],"screenshot":["https://sindresorhus.com/actions/screenshot1.jpg"],"softwareRequirements":"macOS 26 or later, iOS 26 or later, visionOS 26 or later","softwareVersion":"4.2.1","url":"https://sindresorhus.com/actions"}</script></main><footer id="site-footer" data-nosnippet="" class="site-footer"><div class="site-footer-content"><nav aria-label="Breadcrumb" class="site-footer-breadcrumb"><ol class="site-footer-breadcrumb-items"><li class="site-footer-breadcrumb-item"><a href="/" aria-label="Home" class="site-footer-link site-footer-qi74dfc">🦄</a></li><li class="site-footer-breadcrumb-item"><a href="/apps" class="site-footer-link">Apps</a></li><li aria-current="page" class="site-footer-breadcrumb-item">Actions</li></ol><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://sindresorhus.com/apps","name":"Apps","position":1},{"@type":"ListItem","name":"Actions","position":2}]}</script></nav><nav aria-label="Site" class="site-footer-groups"><div><h2 class="site-footer-group-title">Apps</h2><ul class="site-footer-links"><li><a href="/apps" class="site-footer-link">All Apps</a></li><li><a href="/apps/free" class="site-footer-link">Free Apps</a></li><li><a href="/apps/paid" class="site-footer-link">Paid Apps</a></li><li><a href="/apps/macos" class="site-footer-link">Mac Apps</a></li><li><a href="/apps/ios" class="site-footer-link">iPhone &amp; iPad Apps</a></li><li><a href="/apps/menu-bar" class="site-footer-link">Menu Bar Apps</a></li><li><a href="/apps/reviews" class="site-footer-link">Wall of Love</a></li><li><a href="/apps/timeline" class="site-footer-link">Timeline</a></li><li><a href="/tiny-apps" class="site-footer-link">Tiny Apps</a></li></ul></div><div><h2 class="site-footer-group-title">Help</h2><ul class="site-footer-links"><li><button type="button" popovertarget="site-search" data-search-query="" class="site-search-21ajjkg site-footer-link">Search</button></li><li><a href="/apps/faq" class="site-footer-link">FAQ</a></li><li><a href="/guides" class="site-footer-link">Guides</a></li><li><a href="/feedback?product=Actions" class="site-footer-link">Feedback &amp; Support</a></li><li><a href="/contact" class="site-footer-link">Contact</a></li><li><a href="/apps/older-versions" class="site-footer-link">Older Versions</a></li><li><a href="/apps/discounts" class="site-footer-link">Discounts</a></li><li><a href="/apps/faq#refund" class="site-footer-link">Refunds</a></li><li><a href="/apps/terms" class="site-footer-link">Terms of Use</a></li><li><a href="/privacy" class="site-footer-link">Privacy Policy</a></li></ul></div><div><h2 class="site-footer-group-title">About</h2><ul class="site-footer-links"><li><a href="/about" class="site-footer-link">About Me</a></li><li><a href="/blog" class="site-footer-link">Blog</a></li><li><a href="/now" class="site-footer-link">Now</a></li><li><a href="/open-source" class="site-footer-link">Open Source</a></li><li><a href="/1999" class="site-footer-link">Visit 1999</a></li><li><a href="/donate" class="site-footer-link">Donate</a></li><li><a href="/supporters" class="site-footer-link">Supporters</a></li><li><a href="/feeds" class="site-footer-link">RSS Feeds</a></li><li><a href="https://github.com/sindresorhus/sindresorhus.github.com" data-source-link="" class="site-footer-link">Source Code</a></li></ul></div></nav><div><h2 class="site-footer-group-title">Follow</h2><ul class="site-footer-links"><li><a href="https://x.com/sindresorhus" rel="me" class="site-footer-link site-footer-social-link"><svg class="icon" width="1rem" height="1rem" stroke-width="2" aria-hidden="true"><use href="/assets/icons.svg?v=214c42027b8d869#x" /></svg>X (Twitter)</a></li><li><a href="https://mastodon.social/@sindresorhus" rel="me" class="site-footer-link site-footer-social-link"><svg class="icon" width="1rem" height="1rem" stroke-width="2" aria-hidden="true"><use href="/assets/icons.svg?v=214c42027b8d869#mastodon" /></svg>Mastodon</a></li><li><a href="https://bsky.app/profile/sindresorhus.com" rel="me" class="site-footer-link site-footer-social-link"><svg class="icon" width="1rem" height="1rem" stroke-width="2" aria-hidden="true"><use href="/assets/icons.svg?v=214c42027b8d869#bluesky" /></svg>Bluesky</a></li><li><a href="https://instagram.com/sindresorhus" rel="me" class="site-footer-link site-footer-social-link"><svg class="icon" width="1rem" height="1rem" stroke-width="2" aria-hidden="true"><use href="/assets/icons.svg?v=214c42027b8d869#instagram" /></svg>Instagram</a></li><li><a href="https://unsplash.com/@sindresorhus" rel="me" class="site-footer-link site-footer-social-link"><svg class="icon" width="1rem" height="1rem" stroke-width="2" aria-hidden="true"><use href="/assets/icons.svg?v=214c42027b8d869#unsplash" /></svg>Unsplash</a></li><li><a href="https://github.com/sindresorhus" rel="me" class="site-footer-link site-footer-social-link"><svg class="icon" width="1rem" height="1rem" stroke-width="2" aria-hidden="true"><use href="/assets/icons.svg?v=214c42027b8d869#github" /></svg>GitHub</a></li></ul></div><div class="site-footer-bottom"><q title="Apple, “Think Different” (1997)" class="site-footer-quote">The people who are crazy enough to think they can change the world are the ones who do</q></div></div></footer><template id="unicorn-template"><span aria-hidden="true" class="unicorn-easter-egg-unicorn"><span class="unicorn-easter-egg-hop">🦄</span></span></template><template id="link-preview-template" data-link-preview-data="/link-previews.json"><div popover="manual" aria-hidden="true" class="link-preview-card"><img data-part="icon" alt="" width="48" height="48" class="link-preview-icon"><span><span data-part="name" class="link-preview-name"></span><span data-part="subtitle" class="link-preview-subtitle"></span><span data-part="facts" class="link-preview-facts"></span></span></div></template><script src="/scripts/site.js?v=6eee9107b9449ef4" type="module"></script><script src="/scripts/elements/SiteHeader.js?v=9b6d2a49cf00ad73" type="module"></script><script src="/scripts/elements/SiteSearch.js?v=23e0f9d1afa51cd0" type="module"></script><script src="/scripts/elements/OverflowMenu.js?v=84473009e5e6ed3d" type="module"></script><script src="/scripts/elements/AppSecondaryNavigation.js?v=df7162351edae785" type="module"></script><script src="/scripts/elements/ShareButton.js?v=7548dbb2435e87b1" type="module"></script><script src="/scripts/elements/CopyButton.js?v=5caf54175985ca7c" type="module"></script><script src="/scripts/elements/AppMedia.js?v=cf6c86415b76ef4b" type="module"></script></body></html>

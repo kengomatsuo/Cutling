@@ -1,0 +1,528 @@
+Actions: Additional actions for the Shortcuts app
+[IMAGE alt=Actions app icon src=/actions/icon.png]
+# Actions
+Additional actions for the Shortcuts app
+Adds 200+ free actions to the Shortcuts app on macOS, iOS, and visionOS. They do what the built-in actions cannot, and turn long shortcuts into a few steps.
+Another Random App
+[IMAGE alt=Download on the App Store src=/assets/download-on-app-store-badge.svg]
+Free
+- Featured by Apple
+- Requires macOS, iOS, or visionOS 26 or later
+- No personal data collected
+[IMAGE alt= src=/actions/icon.png]
+Scan with your iPhone to open Actions on the App Store
+Share Actions
+[IMAGE alt= src=/og/actions.jpg]
+Share…Copy Link
+[IMAGE alt=Actions screenshot 1 src=/actions/screenshot1.jpg]
+[…] my shortcut uses an action from the excellent free (and aptly-named) Actions utility by Sindre Sorhus.
+Daring Fireball2023Apple Shortcuts is a powerful tool for automation, but the number of built-in actions is a little lacking. It’s easy while building something to feel stuck when you realize something isn’t possible. The free application Actions now helps by adding 141 actions, many of which Apple really should have included in the first place.
+Lifehacker2024Important
+Restart your device if the actions do not show up in the Shortcuts app. What to do when the actions do not show up ›
+If you have any questions about how to use the different actions or for what, try asking the Actions GPT bot. And if you want to feed your own AI, here is the source data.
+On macOS, also check out 
+[IMAGE alt= src=/shortcutie/icon.png]
+Shortcutie for advanced actions and 
+[IMAGE alt= src=/short-run/icon.png]
+Short Run for running shortcuts from the menu bar.
+#### Included actions
+- Add to List
+- Apply Capture Date
+- Ask for Duration
+- Ask for Input with Dialog
+Show a dialog with a text field and multiple buttons. Returns both the entered text and which button was tapped, with support for timeout, custom icon (macOS), image, and destructive button styling. You can disable the text field to just have a confirmation dialog.
+- Ask for Text with Timeout
+- Authenticate
+- Blur Images Guide
+- Boolean
+- Calculate Bearing
+Get the compass direction between two coordinates.
+- Calculate Distance
+- Calculate String Distance
+Damerau-Levenshtein distance for fuzzy search, typo detection, deduping, and matching names or identifiers.
+- Calculate with Soulver
+- Choose from List (Extended)
+- Clamp Number
+- Clean Zip
+Removes .DS_Store files and __MACOSX directories from a ZIP archive. Useful when sharing ZIP files with non-Mac users.
+- Color
+- Combine Audio Files
+- Combine Lists
+- Combine Videos
+- Convert Coordinates to Location
+- Convert Date to Reference Timestamp
+- Convert Date to Unix Timestamp
+- Convert Location to Geo URI
+- Convert Number Base
+Convert between binary, octal, decimal, and hexadecimal.
+- Convert Reference Timestamp to Date
+- Convert Text File Encoding
+Convert text files between character encodings (UTF-8, Shift-JIS, Windows-1252, etc.) with automatic source detection.
+- Convert Unix Timestamp to Date
+- Counter
+Atomic counter. Use cases: avoid races in concurrent automations, rate-limit runs, store progress (“step-3”), track daily counts.
+- Create Color Image
+- Create Duration
+- Create Gradient Color Image
+- Create Menu Item
+- Create Temporary Folder
+Creates a unique temporary folder.
+- Create URL
+- Create URL Shortcut File
+Create .url or .webloc files that open websites when double-clicked. Primarily for macOS.
+- Delete Empty Contacts
+Deletes contacts that have no name, phone number, email, or any other data.
+- Download File
+- Edit URL
+- Encode Property List
+Convert a Shortcuts dictionary or JSON file into an XML or binary property list file.
+- Encrypt File
+- Encrypt Text
+- Filter List
+- Filter List of Dictionaries
+- Find Music Playlist iOS only
+- Find Wi-Fi Network macOS only
+- Find Workout iOS only
+Returns workouts from the Health app, including workout type, duration, source details, and metrics like active calories, heart rate, etc.
+- Find Points of Interest
+Find nearby places matching a query around a location.
+- Flash Screen macOS only
+- Format Currency
+- Format Date Difference
+- Format Duration
+- Format Number as Ordinal
+- Format Number — Compact
+- Format Person Name
+- Format Text List
+["A", "B", "C"] → A, B, and C
+- Format URL
+Formats a URL into text with customizations of what to show.
+- Generate CSV
+- Generate Emojis
+- Generate Haptic Feedback iOS only
+- Generate Random Data
+- Generate Random Text
+- Generate UUID
+- Get All System Colors
+- Get Audio Playback Destination iOS only
+- Get Average Color
+- Get Average Color of Image
+- Get Battery State
+- Get Bluetooth Device
+- Get Bluetooth Devices
+- Get Boolean from Input
+- Get Compass Heading iOS only
+- Get Contents of URL (Extended)
+Enhanced HTTP requests with complete response details (status codes, headers, all methods) instead of just the response body like the built-in action, and also timeout.
+- Get Date Added of File
+Returns the date when a file was added to its parent folder.
+- Get Dates in Range
+Returns all dates between two dates filtered by type. For example, get all Mondays between two dates, or list every weekend in a month.
+- Get Default Browser macOS only
+- Get Default Gateway IP Address Guide
+Returns the default gateway IP address for the current network, usually the router address on Wi-Fi or Ethernet.
+- Get Device Details (Extended)
+- Uptime (not including sleep)
+- Uptime (including sleep)
+- Active processor count
+- Physical memory Guide
+- Time zone
+- Hostname
+- Thermal state Guide
+- Total storage capacity
+- Available storage capacity
+- Battery condition macOS only
+- Battery health macOS only
+- Serial number macOS only
+- Get Device Motion Activity
+(stationary, walking, running, cycling, automotive, etc.)
+- Get Device Motion Data iOS only
+- Get Dominant Colors of Image
+- Get Barometric Pressure iOS only
+Returns the current barometric pressure from the device’s built-in barometer.
+- Get Elevation iOS only Guide
+- Get Emojis
+- Get/Set Extended Attribute
+Returns or sets an extended attribute for a file.
+- Get Extended Attribute Names
+Returns the names of the extended attributes on a file or folder.
+- Get File Path
+- Get Folder Size
+Returns the size of a folder, including files in subfolders. Use “Format File Size” to format the result.
+- Get High-Resolution Timestamp
+- Get Image URLs from Web Page
+Extracts image URLs from a web page and returns them without downloading.
+- Get Images from Web Page Guide
+Extracts images from a web page and returns them as files.
+- Get Index of List Item
+- Get Map Image of Location
+- Get Media Metadata
+- Get Meta Tags of URL
+Extract meta tags (title, description, Open Graph, etc.) from a webpage.
+- Get Modifier Key State macOS only
+- Get Paragraphs from Text
+- Get Printers macOS only
+- Get Query Item Value from URL
+- Get Query Items from URL
+- Get Query Items from URL as Dictionary
+- Get Random Boolean
+- Get Random Color
+- Get Random Date and Time
+- Get Random Emoticon
+- Get Random Floating-Point Number
+- Get Random Number from Seed
+- Get Raw Media Metadata
+- Get Related Words
+- Get Running Apps macOS only
+- Get Sentences from Text
+- Get SF Symbol Image
+- Get System Color
+- Get Title of URL
+- Get User Details
+- Username macOS only
+- Full Name
+- Given Name
+- Family Name
+- Initials
+- Shell
+- Language Code
+- Idle Time macOS only
+- Administrator Status macOS only
+- Get Values Using JSONPath
+- Get/Set Default Printer macOS only
+- Get/Set File Extension Visibility macOS only
+Check and control whether file extensions are shown in Finder for specific files. Only works if the “Show all filename extensions” Finder setting is disabled.
+- Get/Set File Icon macOS only
+Get the icon of files and folders or set custom icons for them.
+- Get/Set File Tags
+- Get/Set Image/Video Capture Date
+- Get/Set Image/Video Location Guide
+- Get/Set Uniform Type Identifier
+- Global Variable
+- Hex Encode
+- Hide Shortcuts App
+- Invert Dictionary
+{"en": "Hello", "es": "Hola"} → {"Hello": "en", "Hola": "es"}
+- Invert Images
+- Is 24-Hour Time Format
+- Is Accessibility Feature On
+- Is Audio Playing iOS only Guide
+- Is Bluetooth Device Connected
+- Is Bluetooth On Guide
+- Is Call Active iOS only
+- Is Camera On macOS only
+- Is Cellular Data On
+- Is Cellular Low Data Mode On
+- Is Conforming to Uniform Type Identifier
+- Is Connected to VPN iOS only
+- Is Dark Mode On
+- Is Day
+- Is Device Locked
+- Is Device Moving
+- Is Device Orientation
+- Is Host Reachable
+- Is Location Services Enabled
+- Is Low Power Mode On
+- Is Microphone On macOS only
+- Is Online Guide
+- Is Screen Locked macOS only Guide
+- Is Screen Saver Active
+- Is Shaking Device
+- Is Silent Mode On iOS only Guide
+- Is Time
+- Is Time In Range Guide
+- Is True
+Check if boolean values satisfy a logical condition: all true (AND), all false (NOR), any true (OR), any false (NAND), or exactly one true (XOR). Supports up to 10 values.
+- Is Web Server Reachable
+- Is Wi-Fi On macOS only
+- Join Wi-Fi iOS only Guide
+- Keychain
+Securely stores a value in the device keychain. Useful for sensitive data like API keys, tokens, and passwords. Can be synced.
+- Make Live Photo from Video
+- Make Markdown Table
+- Manage Shortcut Lock
+Prevents multiple instances of a shortcut from running simultaneously
+- Merge Dictionaries
+- Named Clipboard macOS only
+- Normalize URL
+Clean up URLs by lowercasing scheme and host, removing default ports, optional query/fragment removal, text-fragment cleanup, etc.
+- Open URLs in Safari
+- Open URLs with App macOS only
+For example, open URLs in a specific browser.
+- Overwrite File
+- Overlay Image (Extended)
+Overlay an image on top of another one with blend modes, opacity, rotation, flipping, and precise positioning.
+- Parse CSV
+- Parse JSON5
+- Parse Markdown Table
+- Pick Color
+Pick a color using the system color picker, optionally from a reference image.
+- Ping
+Ping a host using ICMP, similar to the ping command-line tool, and get statistics including average/min/max round-trip time and packet loss.
+- Play Alert Sound macOS only
+- Play Media with Controls
+Play media from a URL or file with in-app playback controls, and optionally wait until playback ends.
+- Pretty Print Dictionaries
+- Read/Write NFC Tag iOS only
+Read the identifier and content of an NFC tag, or write text or a URL to it.
+- Remove Dictionary Values
+- Remove Duplicate Lines
+- Remove Duplicates from List
+- Remove Emojis
+- Remove Empty Lines
+- Remove from List
+- Remove Non-Printable Characters
+- Reverse Lines
+- Reverse List
+- Round Number to Decimal Places
+3.14159 → 3.14
+- Round Number to Multiple
+- Run cURL Command Guide
+Execute an HTTP request from a cURL command string. Simply paste a cURL command from Postman, Swagger, or browser dev tools. Supports common options like headers, body data, authentication, redirects, and more.
+- Sample Color from Screen macOS only
+- Scan Barcodes in Image
+- Scan Documents iOS only
+- Scan QR Codes in Image Guide
+- Send Distributed Notification macOS only
+- What are distributed notifications?
+- Set Creation and Modification Date of File
+- Set Dictionary Value Using JSONPath
+- Show Black Screen iOS only
+- Show Notification
+- Show Overlay
+Display large centered text on a fullscreen overlay. Supports plain text with custom colors and HTML mode for custom styling. The overlay stays until tapped or an optional duration expires.
+- Shuffle List Guide
+- Sign JSON Web Token
+Signs a JSON payload as a JWT using HS256.
+- Sort List
+- Sort List of Dictionaries
+- Sort Months
+- Spell Out Number
+- Toggle Boolean
+- Transform Lists
+- Transform Text
+- Camel case
+- Pascal case
+- Snake case
+- Constant case
+- Dash case
+- Slugify
+- Strip punctuation
+- Strip quotation marks
+- Strip HTML
+- Strip diacritics
+- JSON Escape
+- Transliterate to Latin
+- Transliterate Latin to Arabic
+- Transliterate Latin to Cyrillic
+- Transliterate Latin to Greek
+- Transliterate Latin to Hebrew
+- Transliterate Latin to Hangul
+- Transliterate Latin to Hiragana
+- Transliterate Latin to Thai
+- Transliterate Hiragana to Katakana
+- Transliterate Mandarin to Latin
+- Transform Text with JavaScript
+- Trim Text
+Keep or drop a number of lines or characters from the start or end of text.
+- Trim Whitespace
+- Truncate List
+- Truncate Number
+- Truncate Text
+- Use System Font in Rich Text
+- 
+[IMAGE alt= src=/shortcut-icons/03aecdb46eca496aaf996ebc625a0c54.png]
+Example shortcutShortcut: Markdown to Rich Text with System FontAdd Shortcut
+- Wake on LAN macOS only
+Wake a sleeping computer or network device by sending a Wake on LAN magic packet.
+- Wait for Distributed Notification macOS only
+- What are distributed notifications?
+- Wait Milliseconds
+- Write or Edit Text
+#### Want more shortcut actions?
+- 
+[IMAGE alt= src=/short-run/icon.png]
+Short Run
+Run shortcuts from the menu bar or silently in the background via URL scheme
+- 
+[IMAGE alt= src=/aiko/icon.png]
+Aiko
+High-quality transcription (speech to text) in 100 languages
+- 
+[IMAGE alt= src=/hyperduck/icon.png]
+Hyperduck
+Trigger shortcuts on your Mac from your iOS device
+- 
+[IMAGE alt= src=/supercharge/icon.png]
+Supercharge and 
+[IMAGE alt= src=/default-browser/icon.png]
+Default Browser
+Set default browser
+- 
+[IMAGE alt= src=/ai-actions/icon.png]
+AI Actions
+Use the ChatGPT API, Ollama, Groq
+- 
+[IMAGE alt= src=/one-thing/icon.png]
+One Thing
+Show text in menu bar
+- 
+[IMAGE alt= src=/velja/icon.png]
+Velja
+Open URLs in a specific browser
+- 
+[IMAGE alt= src=/velja/icon.png]
+Velja and 
+[IMAGE alt= src=/pure-paste/icon.png]
+Pure Paste
+Remove tracking parameters from URLs
+- 
+[IMAGE alt= src=/online-check/icon.png]
+Online Check
+Check if online
+- 
+[IMAGE alt= src=/imago/icon.png]
+Imago
+Generate images from text with AI locally
+- 
+[IMAGE alt= src=/pure-paste/icon.png]
+Pure Paste
+Clear clipboard formatting
+- 
+[IMAGE alt= src=/speediness/icon.png]
+Speediness
+Get internet speed
+- 
+[IMAGE alt= src=/dato/icon.png]
+Dato
+Join video calls
+- 
+[IMAGE alt= src=/any-text/icon.png]
+Any Text
+Put text on the iOS Lock Screen
+- 
+[IMAGE alt= src=/icon-preview/icon.png]
+Icon Preview
+Preview app icons
+- 
+[IMAGE alt= src=/pasteboard-viewer/icon.png]
+Pasteboard Viewer
+Get clipboard items
+#### Impossible actions
+Some common action requests that are not possible:
+- Reading what’s on the screen
+- Current text selection
+- Orientation lock status
+- Flashlight status
+- Ambient sensor info
+- Flight mode status
+- Hotspot status
+- Hotspot connect/disconnect
+- All audio playback destinations
+- CarPlay connection status
+- Notifications in CarPlay
+- Media volume
+- More accessibility checks (like reduce white point)
+- If charging wirelessly
+- Get multiple representation from an item
+Anything related to changing system features/settings or interacting with other apps is generally not possible.
+For these, I recommend sending a feature request to Apple.
+#### Already exists
+- Is Wi-Fi On (iOS): Already possible with the built-in “Get Network Details” action.
+- Wi-Fi Strength: Already possible with the built-in “Get Network Details” action.
+#### Declined actions
+- Imgur: I generally don’t want to integrate with services. They cause a huge support burden, either by being unreliable, breaking the API, shutting down, and other things.
+## What Users Say
+Goated app and even better dev
+The iOS ecosystem feels incomplete w/o this app
+Not your Developer, App Store, October 2026A power user’s dream
+The app adds so many useful functions for the Shortcuts app that aren’t present natively in iOS! A must-have app for any Shortcut that involves network actions
+nickttsn, App Store, October 2026#1 app
+This essential super useful tool is a must have for any iOS user. I love making my own custom shortcuts and learning how to utilize my phone efficiently.
+statikatlas772, App Store, September 2026Should Be OS Included
+Absolute necessity for anyone interested in utilizing shortcuts. Apple should include these features by default. Unbelievably great and seamless. Developer deserves 5 stars.
+onenickplz, App Store, July 2026More about Actions on the Wall of Love
+## Frequently Asked Questions
+You can also ask ChatGPT or Claude about Actions. They get this page as text.
+### I have a feature request, bug report, or some feedback
+Click the feedback button in the app or send it here.
+### The actions don’t show up in the Shortcuts app
+This is caused by an iOS/macOS bug.
+Some things you could try:
+- Restart your device.
+- Change the device language to something else and back.
+- Add 
+[IMAGE alt= src=/shortcut-icons/14315b9af3774a0c8cb439718a67fb2f.png]
+a shortcut that opens the app, run it once, relaunch Shortcuts, and see if the actions show up in the Shortcuts app after that.
+- Add 
+[IMAGE alt= src=/shortcut-icons/e3b39e37d8d6439db9119ebbff626958.png]
+a shortcut with an action of the app, copy the action, paste it into a new shortcut, and relaunch Shortcuts.
+- Remove the app, install it again, and restart your device.
+Please don’t contact me about this issue. This is a problem with iOS/macOS and out of my control.
+### I get a “errorDomain error 2” error when running an action
+Try the steps for actions that do not show up.
+### I get “The action could not run because an unknown error occurred”
+Shortcuts shows this message when iOS stopped the action before it could finish. The usual cause is a large file, like a video. iOS limits how much memory and time an action gets when it runs in the background, and some actions must load the whole file into memory. The same file can work on a Mac or in another app, because those do not have these limits.
+Things to try:
+- Run the shortcut from the Shortcuts app, not from an automation, a widget, or the share sheet.
+- Restart your device.
+- Run the shortcut on a Mac.
+### Why does the Actions app open when my shortcut runs?
+Some actions show something on the screen or need the app in front, like “Show Overlay”, “Scan Documents”, “Pick Color”, and “Ask for Text with Timeout”. iOS opens the Actions app while they run. All other actions run in the background. An app cannot return you to the previous app by itself.
+### How can I prevent the app from being offloaded when I have “app offloading” enabled on iOS?
+iOS does not have a way to prevent individual apps from being offloaded (even though it should!) and there is no way for apps to tell iOS not to offload them. I recommend sending feedback to Apple about this. You could try this workaround.
+### How can the Action button do different things depending on how I hold the iPhone?
+Make a shortcut with an “If” block that checks the result of the “Is Device Orientation” action, and choose the shortcut for the Action button in the Settings app. For example, the button can open the camera when you hold the iPhone sideways, and record a voice memo when you hold it upright.
+### Can the “Show Notification” action send critical alerts?
+No. I applied for Apple’s Critical Alerts entitlement, but it was declined.
+Critical Alerts are reserved for very limited use cases such as medical, health, home security, and public safety notifications. General-purpose automation apps like Actions are not eligible.
+### Why is this free without ads?
+I just enjoy making apps. Consider leaving a nice review on the App Store.
+### Can you localize the app into my language?
+I don’t plan to localize the app.
+More FAQs
+Did not find the answer? Send me a message. I read and reply to all messages.
+## Scripting
+### URL scheme
+The app supports the actions:// URL scheme that can be used to open the app.
+## Non-App Store Version
+A special macOS version for people who cannot use the App Store. It does not update automatically. I will update it here once a year.
+Download 4.0.1Requires macOS 26 or later
+Download the zip file to the Downloads folder, double-click it to unzip, and then move the app to the “Applications” folder.
+## Older Versions
+- 3.8.0 for macOS 15 or later
+- 3.5.1 for macOS 14 or later
+- 2.10.0 for macOS 13 or later
+- 1.13.1 for macOS 12 or later
+Download the zip file to the Downloads folder, double-click it to unzip, and then move the app to the “Applications” folder.
+[IMAGE alt= src=/actions/icon.png]
+## Get Actions
+Additional actions for the Shortcuts app
+[IMAGE alt=Download on the App Store src=/assets/download-on-app-store-badge.svg]
+Free
+RequiresmacOS, iOS, or visionOS 26 or later
+CategoryUtilities
+ReleasedOctober 2021
+PrivacyNo personal data collected
+UpdatedJune 2026
+Version4.2.1
+Size13 MB on Mac
+29 MB on iPhone and iPad
+US App Store rating4.8/5 (709 ratings)
+## You Might Also Like
+[IMAGE alt= src=/shortcutie/icon.png]
+### Shortcutie
+Power up the Shortcuts app on Mac
+PaidmacOS
+[IMAGE alt= src=/short-run/icon.png]
+### Short Run
+Run shortcuts from your menu bar
+PaidmacOS
+[IMAGE alt= src=/ai-actions/icon.png]
+### AI Actions
+AI actions for the Shortcuts app
+FreemacOS, iOS, visionOS
+[IMAGE alt= src=/pasteboard-viewer/icon.png]
+### Pasteboard Viewer
+Inspect the system pasteboards
+FreeOpen SourcemacOS, iOS, visionOS

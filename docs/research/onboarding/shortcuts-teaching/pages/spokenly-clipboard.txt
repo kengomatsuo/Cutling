@@ -1,0 +1,61 @@
+Background Dictation: Speech-to-Text on iPhone | Spokenly
+# Background Dictation
+Start iPhone dictation from the Action Button, Back Tap or AssistiveTouch, then insert the text with the Spokenly keyboard or paste it from the clipboard.
+Copy PageOpen
+- iPhone
+- Not available on Mac
+- Not available on Windows
+- Not available on Linux
+- Not available on Android
+Background Dictation records your voice while you stay in the app where you type. A shortcut starts it from the Action Button, Back Tap or AssistiveTouch. Spokenly then inserts the text with the Spokenly keyboard or copies it to the clipboard.
+It needs iOS 17 or later.
+## Set upCopy Anchor Link
+### Check the Shortcuts appCopy Anchor Link
+Shortcuts comes with iOS. If you deleted it, download it again from the App Store.
+### Add the Spokenly shortcutCopy Anchor Link
+On your iPhone, open Add Spokenly Background Dictation Shortcut. On the page, tap Get Shortcut. Then tap Add Shortcut in Shortcuts.
+### Choose a triggerCopy Anchor Link
+Run the shortcut with the Action Button, Back Tap or AssistiveTouch.
+The shortcut uses the Toggle Dictation in Background action. To use a mode for this dictation, enter the name of the mode in the Mode field of the action.
+## Trigger: Action ButtonCopy Anchor Link
+For an iPhone with an Action Button, such as iPhone 15 Pro and newer.
+### Open the Action Button settingsCopy Anchor Link
+Open Settings > Action Button.
+### Select ShortcutCopy Anchor Link
+Swipe to Shortcut. Tap Choose a Shortcut.
+[IMAGE alt=Selecting Shortcut as the Action Button action src=/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Faction_button_setup.2t15ulasio45b.avif&w=3840&q=75]
+### Pick the Spokenly shortcutCopy Anchor Link
+Select the Spokenly shortcut that you added.
+[IMAGE alt=Picking the Spokenly shortcut src=/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Faction_button_pick.2w9wup0dqs7bh.avif&w=3840&q=75]
+To start or stop dictation, press and hold the Action Button.
+## Trigger: Back TapCopy Anchor Link
+Tap the back of your iPhone two or three times to run the shortcut.
+### Open Back TapCopy Anchor Link
+Open Settings > Accessibility > Touch > Back Tap.
+### Choose the gestureCopy Anchor Link
+Tap Double Tap or Triple Tap.
+### Assign the shortcutCopy Anchor Link
+In the Shortcuts section, select the Spokenly shortcut that you added.
+[IMAGE alt=Assigning the shortcut to Back Tap src=/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fback_tap_setup.03xtv_c1rkjp-.avif&w=3840&q=75]
+## Trigger: AssistiveTouchCopy Anchor Link
+AssistiveTouch adds a floating button that runs the shortcut with one tap. Use it on an iPhone without an Action Button.
+### Turn on AssistiveTouchCopy Anchor Link
+Open Settings > Accessibility > Touch > AssistiveTouch. Turn on AssistiveTouch.
+### Choose Single-TapCopy Anchor Link
+In Custom Actions, tap Single-Tap.
+### Assign the shortcutCopy Anchor Link
+In the Shortcuts section, select the Spokenly shortcut that you added.
+## Use Background DictationCopy Anchor Link
+- Run the shortcut. Spokenly starts to record without opening, and you stay in your app.
+- Speak.
+- Finish in one of two ways:
+- With the Spokenly keyboard: tap the checkmark in the top-right corner of the Voice layout, or the stop button in the Full layout. Spokenly inserts the text at the cursor.
+- With any keyboard: run the shortcut again. When your iPhone vibrates, the text is on the clipboard, and you can paste it. If the Spokenly keyboard is open, Spokenly also inserts the text at the cursor.
+To use the Spokenly keyboard, follow the keyboard setup steps to add it and turn on Allow Full Access.
+## TroubleshootingCopy Anchor Link
+- The shortcut does not start: Background Dictation needs Live Activities. Open Settings > Spokenly > Live Activities. Turn on Live Activities.
+- Processing ends, and no text appears: the transcription failed. Open Spokenly and go to History. The failed dictation shows the error and keeps the audio. Fix the cause, then tap Retry Transcription.
+Use the Dictation Key as Shortcut
+Make the microphone key on a MacBook keyboard start Spokenly instead of Apple Dictation, with the built-in hidutil tool.
+Spokenly Keyboard
+Dictate at the cursor in other iPhone apps with the Spokenly keyboard. Turn on Full Access, choose typing languages and layouts, and apply a mode to typed text.

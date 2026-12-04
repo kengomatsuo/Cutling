@@ -1,0 +1,18 @@
+# ShortcutsUIButton
+A button that opens the current app’s page in the Shortcuts app.
+decl: @MainActor @objc @preconcurrency final class ShortcutsUIButton
+
+## Overview
+You can add additional targets to observe when the button is tapped.
+
+## Creating the button
+- init(style:): Creates a button with the specified style.
+
+## Getting the button style
+- style: The style to use for the button.
+
+## Configuring additional actions
+- addTarget(_:action:for:): 
+
+## Resizing the button
+- sizeThatFits(_:): 

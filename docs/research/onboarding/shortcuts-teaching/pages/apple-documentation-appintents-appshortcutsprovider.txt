@@ -1,0 +1,29 @@
+# AppShortcutsProvider
+A type alias for the type that provides an app’s preconfigured shortcuts.
+decl: protocol AppShortcutsProvider : Sendable
+
+## Overview
+[note]
+   Session 10170: Implement App Shortcuts with App Intents, and session 10169: Design App Shortcuts.
+[note]
+  Apple may extract anonymized App Shortcuts data such as localized phrases, display representation values, and the title and description of related intents. Machine learning models use this data when training to help improve the App Shortcuts experience.
+
+## Providing App Shortcuts
+- appShortcuts: 
+- AppShortcutsBuilder: A result builder that allows you to declaratively describe the App Shortcuts that your app provides.
+
+## Configuring shortcut tiles
+- shortcutTileColor: The background color of the tile that Shortcuts displays for each of the app’s App Shortcuts.
+- ShortcutTileColor: Describes the colors a shortcut tile in the Shortcuts app.
+
+## Updating stored parameters
+- updateAppShortcutParameters(): 
+
+## Type Aliases
+- AppShortcutsProvider.OptionsCollection: 
+- AppShortcutsProvider.ParameterPresentation: 
+- AppShortcutsProvider.Summary: 
+- AppShortcutsProvider.Title: 
+
+## Type Properties
+- negativePhrases: 
