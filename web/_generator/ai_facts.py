@@ -48,7 +48,7 @@ Key facts:
 - Saving: from the app, the share sheet, Control Center, and Siri and Shortcuts. Spotlight finds a cutling from the Home Screen.
 - Organizing: 590+ icons and any color, an expiry date that clears a temporary cutling by itself, and Recently Deleted, which keeps a deleted cutling for 30 days.
 - Sync: optional, through your own iCloud (Apple's private CloudKit database). The developer has no access to it.
-- Price: {price_line}. No subscription, no ads. The purchase includes Cutling for Mac, and the Mac app is also a free direct download from {site}/en-us/download/, signed with a Developer ID and notarized by Apple.
+- Price: {price_line}. No subscription, no ads. The purchase includes Cutling for Mac.
 - Requirements: iOS {ios} or later on iPhone and iPad; macOS {macos} or later on a Mac, Apple silicon or Intel.
 - Privacy: the App Store privacy label says Data Not Collected. No account, analytics, crash reports or third-party code. {s['faq_a3']}
 - The site comes in {languages} languages; pages other than English live under /<language code>/, for example {site}/ja/ and {site}/de-de/.
@@ -103,10 +103,10 @@ When something does not work:
             ("Cutling for Mac", "the menu bar app, the ⌘⇧V picker, direct paste and the clipboard history", "en-us/mac/"),
             ("Compared", "Cutling beside Paste, Clipboard++, iOS text replacement and Universal Clipboard, with where the others are better", "en-us/compare/"),
             ("FAQ", "setup, Full Access, privacy, sync, limits, the Mac version and price", "en-us/faq/"),
-            ("Download", "the App Store, the Mac App Store and the free direct Mac download, with requirements", "en-us/download/"),
+            ("Download", "the App Store and the Mac App Store, with requirements", "en-us/download/"),
             ("Support", "fixes for the keyboard, sync, images and direct paste, and how to reach the developer", "en-us/support/"),
             ("Privacy", "what Cutling stores, where, and what it never collects", "en-us/privacy/"),
-            ("Terms", "the licence, purchases and the direct download", "en-us/terms/"),
+            ("Terms", "the licence and purchases", "en-us/terms/"),
             ("Back up text replacements", "how to keep a copy of iPhone text replacements without a Mac", "en-us/back-up-iphone-text-replacements/"),
             ("Android to iPhone clipboard", "where the Android clipboard history went on iPhone and how to keep pinned clips", "en-us/android-to-iphone-clipboard/"),
         ],

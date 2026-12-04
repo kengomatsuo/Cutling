@@ -256,8 +256,7 @@ in settings.
   tracking, no subscriptions, no in-app purchases. Keep it clipped in your language's
   own idiom for such a list; it does not have to be four sentences.
 - `why_paid_p1` — you pay once and own it forever, full stop. Buying on iPhone or iPad
-  includes the Mac app at no extra cost through Apple's universal purchase, and the Mac
-  app can also always be downloaded free directly from this website.
+  includes the Mac app at no extra cost through Apple's universal purchase.
 - `why_paid_p2` — there are no servers to run and no database holding your data, which
   keeps costs low and makes the app sustainable and long-lived, with no need to make
   money from your attention or your information.
@@ -343,11 +342,9 @@ calm and concrete.
   app you were using. With iCloud sync on, your cutlings stay consistent across iPhone,
   iPad and Mac.
 - `faq_q10` — how do I install the Mac version?
-- `faq_a10` — there are two ways, both on the download page (this phrase is the link,
-  href `../download/`). From the Mac App Store it installs like any other app.
-  Alternatively download it free directly: it is signed with a Developer ID and notarised
-  by Apple, so it opens normally with no security warnings — you open the DMG and drag
-  Cutling into your Applications folder.
+- `faq_a10` — get it from the Mac App Store, linked on the download page (this phrase is
+  the link, href `../download/`); it installs like any other app. If you already bought
+  Cutling on iPhone or iPad, the Mac app is included at no extra cost.
 - `faq_q11` — what is direct paste on Mac, and why does it ask for Accessibility
   permission?
 - `faq_a11` — direct paste is optional. With it on, choosing a cutling from the picker
@@ -499,8 +496,6 @@ Legal text. Precise, plain, no flourish. Keep every factual claim exactly as sta
   any app without breaking your flow.
 - `mac_appstore_button` — button: download on the Mac App Store. Apple's own localized
   wording where it exists.
-- `mac_download_button` — button: download directly, free. Mark the free part in
-  parentheses.
 - `mac_features_title` — section heading: built for the desktop.
 
 Six cards, short title plus two sentences.
@@ -538,17 +533,10 @@ Six cards, short title plus two sentences.
 - `download_ios_meta` — small print: needs iOS 18 or later.
 - `download_mac_title` — Mac.
 - `download_mac_desc` — a menu-bar app with a global keyboard shortcut and optional
-  direct paste. Available on the Mac App Store, or as a free direct download signed with
-  a Developer ID and notarised by Apple.
+  direct paste.
 - `download_mac_appstore_button` — button: download on the Mac App Store.
-- `download_mac_button` — button: download directly, free in parentheses.
-- `download_mac_meta` — small print: on the Mac App Store, or free directly from this
-  site; needs macOS 15 or later; universal, meaning Apple silicon and Intel.
-- `download_mac_install_title` — heading: installing on Mac.
-- `download_mac_install_text` — from the Mac App Store it installs like any other app.
-  For the direct download you open the DMG and drag Cutling into your Applications
-  folder. Because the app is notarised by Apple it opens normally, with no security
-  warnings.
+- `download_mac_meta` — small print: needs macOS 15 or later; universal, meaning Apple silicon and Intel.
+
 
 ## Terms of use
 
@@ -569,11 +557,6 @@ Legal text again. Precise and plain.
   to Apple's Licensed Application End User Licence Agreement, and where those terms
   conflict with these, Apple's terms govern for App Store copies. Use Apple's official
   name for that agreement in your language if one exists.
-- `terms_direct_title` — heading: direct download.
-- `terms_direct_text` — the Mac app is also distributed directly as a Developer ID
-  signed, Apple-notarised build. It is the same software, offered so you can install it
-  outside the Mac App Store. It updates from inside the app, or by downloading a newer
-  build from this site.
 - `terms_payment_title` — heading: payment.
 - `terms_payment_text` — Cutling is a one-time purchase, with no subscriptions, no
   in-app purchases and no recurring charges. Refunds for App Store purchases are handled
