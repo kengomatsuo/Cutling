@@ -134,8 +134,10 @@ extension XCTestCase {
     /// for an empty store, which has no card to wait for.
     @MainActor
     func openKeyboardTestField(in app: XCUIApplication, seeded: Bool = true, onGrid: () -> Void = {}) -> XCUIElement {
-        // A first launch opens the setup guide itself; otherwise open it from the toolbar.
-        if !app.buttons["continueButton"].firstMatch.waitForExistence(timeout: 5) {
+        // A first launch opens the setup guide itself; otherwise open it from the toolbar. The guide is up when a page's
+        // Continue shows, or the Switch to Cutling page, whose Continue waits for a typed cutling (its Skip shows instead).
+        let guidePage = app.descendants(matching: .any).matching(NSPredicate(format: "identifier IN {'continueButton', 'skipButton', 'keyboardTestField'}")).firstMatch
+        if !guidePage.waitForExistence(timeout: 5) {
             if seeded {
                 let card = app.descendants(matching: .any).matching(identifier: "cutlingCard").firstMatch
                 XCTAssertTrue(card.waitForExistence(timeout: 180), "Seeded cards did not appear")  // a stress store (huge pictures) takes long to draw its first card
@@ -157,7 +159,7 @@ extension XCTestCase {
             // again if it did not open. (Waiting before the first tap cost every keyboard test the full 45 s.)
             for _ in 0..<3 {
                 guide.tap()
-                if app.buttons["continueButton"].firstMatch.waitForExistence(timeout: patience) { break }
+                if guidePage.waitForExistence(timeout: patience) { break }
             }
         }
         // The guide reopens on its last page: step back to the first, then forward to the test page.
