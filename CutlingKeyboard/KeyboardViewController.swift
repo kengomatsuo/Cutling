@@ -790,7 +790,11 @@ class KeyboardViewController: UIInputViewController {
         launchLog.log("measured: view \(self.view.bounds.height), Apple's frame \(KeyStyle.appleKeyboardFrame ?? -1), inset \(KeyStyle.screenBottomInset ?? -1), iOS default \(KeyStyle.systemDefaultHeight ?? -1)")
         let size = screen.bounds.size
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { [weak self] in
-            guard let self, self.view.window != nil else { return }
+            guard let self, let window = self.view.window else { return }
+            // Where iOS puts the keyboard's view on the screen: the space under it is the row iOS draws below a custom keyboard.
+            let inScreen = self.view.convert(self.view.bounds, to: screen.coordinateSpace)
+            let chain = sequence(first: self.view as UIView, next: { $0.superview }).map { "\(type(of: $0)) \($0.frame)" }.joined(separator: " < ")
+            launchLog.log("placement: screen \(String(describing: screen.bounds), privacy: .public) view-in-screen \(String(describing: inScreen), privacy: .public) window \(String(describing: window.frame), privacy: .public) window-safe \(String(describing: window.safeAreaInsets), privacy: .public) view-safe \(String(describing: self.view.safeAreaInsets), privacy: .public) chain \(chain, privacy: .public)")
             let before = KeyStyle.layoutHeight
             self.loadMeasuredHeights(for: size)
             if KeyStyle.layoutHeight != before { launchLog.log("height now \(KeyStyle.layoutHeight ?? -1)") }
