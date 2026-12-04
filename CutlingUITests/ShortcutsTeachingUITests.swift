@@ -57,8 +57,9 @@ final class ShortcutsTeachingUITests: SetupMockTestCase {
         app.swipeUp(); app.swipeUp(); shot("\(tag)_page_end")
         if mock == "missing" { XCTAssertTrue(app.staticTexts["Get Shortcuts"].exists || app.links["Get Shortcuts"].exists) }
         if mock == "idle", actionButton {
-            for _ in 0..<4 { app.swipeDown() }
+            // Back up only until the row is in reach: a swipe down at the top of a sheet closes the sheet.
             let setUp = element("actionButtonSetUp", in: app)
+            for _ in 0..<4 where !setUp.isHittable { app.swipeDown(velocity: .slow) }
             XCTAssertTrue(setUp.waitForExistence(timeout: 5))
             scrollTo(setUp, in: app)
             setUp.tap()

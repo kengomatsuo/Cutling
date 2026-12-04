@@ -47,8 +47,14 @@ final class LessonsWalkUITests: SetupMockTestCase {
             if frame == nil { usleep(500_000) }
         }
         guard let frame else { return XCTFail("No '\(name)' key on Cutling's keyboard") }
-        screenPoint(frame.midX, frame.midY, in: app).tap()
-        sleep(1)
+        // A first tap can only close iOS's AutoFill menu, which a tap on the focused field opens: tapped again if nothing came.
+        let field = any(app, "keyboardTestField")
+        let before = field.value as? String ?? ""
+        for _ in 0..<2 {
+            screenPoint(frame.midX, frame.midY, in: app).tap()
+            sleep(1)
+            if (field.value as? String ?? "") != before { break }
+        }
     }
 
     @MainActor private func cont(_ app: XCUIApplication) {
