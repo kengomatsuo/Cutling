@@ -1029,3 +1029,14 @@
 "Nothing to save from the clipboard" = "கிளிப்போர்டில் சேமிக்க எதுவும் இல்லை";
 "Already saved" = "ஏற்கெனவே சேமிக்கப்பட்டது";
 "Or swipe down on the Home Screen and type its name." = "அல்லது முகப்புத் திரையில் கீழே ஸ்வைப் செய்து அதன் பெயரை டைப் செய்யுங்கள்.";
+"Set up in two steps." = "இரண்டு படிகளில் அமைக்கவும்.";
+"No account, nothing collected. Cutlings sync only through your own iCloud." = "கணக்கு இல்லை, எதுவும் சேகரிக்கப்படாது. கட்லிங்குகள் உங்கள் சொந்த iCloud வழியாக மட்டுமே ஒத்திசைகின்றன.";
+"Step %lld of %lld" = "படி %lld / %lld";
+"Tap %@ **Cutling** at the top of the screen to come back." = "திரும்ப, திரையின் மேலே உள்ள %@ **கட்லிங்** ஐத் தட்டவும்.";
+"If you don’t see **Keyboards**, scroll to the bottom of Settings and find **Cutling** among your apps." = "**கீபோர்டுகள்** தெரியவில்லை என்றால், அமைப்புகளின் கீழே உருட்டி உங்கள் ஆப்ஸில் **கட்லிங்** ஐக் கண்டறியவும்.";
+"Skip" = "தவிர்";
+"Cutling works this way in every app. To go back to your usual keyboard, touch and hold the globe key again." = "கட்லிங் ஒவ்வொரு ஆப்ஸிலும் இப்படியே செயல்படும். வழக்கமான விசைப்பலகைக்குத் திரும்ப குளோப் விசையை மீண்டும் அழுத்திப் பிடிக்கவும்.";
+"iCloud keeps your cutlings up to date on every device signed in to your Apple Account." = "iCloud உங்கள் Apple Account-இல் உள்நுழைந்த ஒவ்வொரு சாதனத்திலும் கட்லிங்குகளைப் புதுப்பித்த நிலையில் வைக்கிறது.";
+"Off: cutlings stay on this device." = "முடக்கத்தில்: கட்லிங்குகள் இந்தச் சாதனத்திலேயே இருக்கும்.";
+"Sign in to iCloud in Settings to sync." = "ஒத்திசைக்க, அமைப்புகளில் iCloud இல் உள்நுழையவும்.";
+"Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "முழு அணுகல் சேமித்த படத்தை நகலெடுக்கவும், நீங்கள் நகலெடுத்ததைச் சேர்க்கவும், நகலெடுத்த உரையில் தேடு ஐத் தட்டும்போது அதில் பெயர் அல்லது எண்ணைக் கண்டறியவும் விசைப்பலகையை அனுமதிக்கிறது.";

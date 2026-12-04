@@ -1041,3 +1041,14 @@
 "Nothing to save from the clipboard" = "Không có gì trong bộ nhớ tạm để lưu";
 "Already saved" = "Đã lưu rồi";
 "Or swipe down on the Home Screen and type its name." = "Hoặc vuốt xuống trên Màn hình chính và nhập tên của nó.";
+"Set up in two steps." = "Thiết lập trong hai bước.";
+"No account, nothing collected. Cutlings sync only through your own iCloud." = "Không cần tài khoản, không thu thập gì. Cutling chỉ đồng bộ qua iCloud của riêng bạn.";
+"Step %lld of %lld" = "Bước %lld/%lld";
+"Tap %@ **Cutling** at the top of the screen to come back." = "Chạm vào %@ **Cutling** ở đầu màn hình để quay lại.";
+"If you don’t see **Keyboards**, scroll to the bottom of Settings and find **Cutling** among your apps." = "Nếu bạn không thấy **Bàn phím**, hãy cuộn xuống cuối Cài đặt và tìm **Cutling** trong số các ứng dụng của bạn.";
+"Skip" = "Bỏ qua";
+"Cutling works this way in every app. To go back to your usual keyboard, touch and hold the globe key again." = "Cutling hoạt động theo cách này trong mọi ứng dụng. Để quay lại bàn phím quen thuộc, hãy chạm giữ lại phím quả địa cầu.";
+"iCloud keeps your cutlings up to date on every device signed in to your Apple Account." = "iCloud giữ cho các cutling của bạn luôn được cập nhật trên mọi thiết bị đã đăng nhập Apple Account của bạn.";
+"Off: cutlings stay on this device." = "Tắt: cutling chỉ nằm trên thiết bị này.";
+"Sign in to iCloud in Settings to sync." = "Đăng nhập iCloud trong Cài đặt để đồng bộ.";
+"Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Toàn quyền truy cập cho phép bàn phím sao chép ảnh đã lưu, thêm nội dung bạn đã sao chép và tìm tên hoặc số trong đó khi bạn chạm vào Tìm trong văn bản đã sao chép.";

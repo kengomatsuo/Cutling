@@ -1032,3 +1032,14 @@
 "Nothing to save from the clipboard" = "保存できるコピー内容がありません";
 "Already saved" = "保存済みです";
 "Or swipe down on the Home Screen and type its name." = "またはホーム画面で下にスワイプし、名前を入力します。";
+"Set up in two steps." = "2ステップで設定します。";
+"No account, nothing collected. Cutlings sync only through your own iCloud." = "アカウントは不要で、何も収集しません。カットリングは、あなた自身のiCloudを通じてのみ同期されます。";
+"Step %lld of %lld" = "ステップ%lld/%lld";
+"Tap %@ **Cutling** at the top of the screen to come back." = "画面の上部にある%@ **カットリング** をタップして戻ります。";
+"If you don’t see **Keyboards**, scroll to the bottom of Settings and find **Cutling** among your apps." = "**キーボード** が見つからない場合は、設定の一番下までスクロールして、App の中から **カットリング** を探してください。";
+"Skip" = "スキップ";
+"Cutling works this way in every app. To go back to your usual keyboard, touch and hold the globe key again." = "カットリングはどのAppでもこのように使えます。いつものキーボードに戻るには、もう一度地球儀キーを長押ししてください。";
+"iCloud keeps your cutlings up to date on every device signed in to your Apple Account." = "iCloudにより、Appleアカウントでサインインしているすべてのデバイスでカットリングが最新の状態に保たれます。";
+"Off: cutlings stay on this device." = "オフ：カットリングはこのデバイスにとどまります。";
+"Sign in to iCloud in Settings to sync." = "同期するには、設定でiCloudにサインインしてください。";
+"Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "フルアクセスを許可すると、キーボードは保存した画像をコピーしたり、コピーした内容を追加したり、「コピーしたテキストを調べる」をタップしたときにその中から名前や番号を見つけたりできます。";

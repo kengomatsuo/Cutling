@@ -1035,3 +1035,14 @@
 "Nothing to save from the clipboard" = "Leikepöydällä ei ole tallennettavaa";
 "Already saved" = "Jo tallennettu";
 "Or swipe down on the Home Screen and type its name." = "Tai pyyhkäise Koti-valikossa alas ja kirjoita sen nimi.";
+"Set up in two steps." = "Käyttöönotto kahdessa vaiheessa.";
+"No account, nothing collected. Cutlings sync only through your own iCloud." = "Ei tiliä, mitään ei kerätä. Cutlingit synkronoidaan vain oman iCloudisi kautta.";
+"Step %lld of %lld" = "Vaihe %lld/%lld";
+"Tap %@ **Cutling** at the top of the screen to come back." = "Palaa napauttamalla näytön yläreunassa olevaa %@ **Cutling**.";
+"If you don’t see **Keyboards**, scroll to the bottom of Settings and find **Cutling** among your apps." = "Jos et näe kohtaa **Näppäimistöt**, vieritä Asetusten alareunaan ja etsi **Cutling** sovellustesi joukosta.";
+"Skip" = "Ohita";
+"Cutling works this way in every app. To go back to your usual keyboard, touch and hold the globe key again." = "Cutling toimii näin kaikissa sovelluksissa. Voit palata tavalliseen näppäimistöösi painamalla maapallonäppäintä uudelleen pitkään.";
+"iCloud keeps your cutlings up to date on every device signed in to your Apple Account." = "iCloud pitää cutlingisi ajan tasalla kaikilla Apple-tiliisi kirjautuneilla laitteilla.";
+"Off: cutlings stay on this device." = "Pois: cutlingit pysyvät tällä laitteella.";
+"Sign in to iCloud in Settings to sync." = "Kirjaudu iCloudiin Asetuksissa, niin voit synkronoida.";
+"Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Täydet käyttöoikeudet antaa näppäimistön kopioida tallennetun kuvan ja lisätä kopioimasi sekä löytää siitä nimen tai numeron, kun napautat kohtaa Katso kopioidusta tekstistä.";

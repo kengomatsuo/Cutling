@@ -1031,3 +1031,14 @@
 "Nothing to save from the clipboard" = "V schránke nie je nič na uloženie";
 "Already saved" = "Už je uložené";
 "Or swipe down on the Home Screen and type its name." = "Alebo na ploche potiahni prstom nadol a napíš jeho názov.";
+"Set up in two steps." = "Nastavenie v dvoch krokoch.";
+"No account, nothing collected. Cutlings sync only through your own iCloud." = "Žiadny účet, nič sa nezbiera. Cutlingy sa synchronizujú iba cez tvoj iCloud.";
+"Step %lld of %lld" = "Krok %lld z %lld";
+"Tap %@ **Cutling** at the top of the screen to come back." = "Klepni na %@ **Cutling** hore na obrazovke a vrátiš sa.";
+"If you don’t see **Keyboards**, scroll to the bottom of Settings and find **Cutling** among your apps." = "Ak nevidíš **Klávesnice**, prejdi na koniec Nastavení a nájdi **Cutling** medzi svojimi aplikáciami.";
+"Skip" = "Preskočiť";
+"Cutling works this way in every app. To go back to your usual keyboard, touch and hold the globe key again." = "Cutling takto funguje v každej aplikácii. Ak sa chceš vrátiť k obvyklej klávesnici, znova podrž kláves s glóbusom.";
+"iCloud keeps your cutlings up to date on every device signed in to your Apple Account." = "iCloud udržiava tvoje cutlingy aktuálne na všetkých zariadeniach prihlásených do tvojho účtu Apple.";
+"Off: cutlings stay on this device." = "Vypnuté: cutlingy zostanú v tomto zariadení.";
+"Sign in to iCloud in Settings to sync." = "Na synchronizáciu sa prihlás do iCloudu v Nastaveniach.";
+"Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Plný prístup umožňuje klávesnici skopírovať uložený obrázok, pridať skopírované a nájsť v ňom meno alebo číslo, keď klepneš na Hľadať v skopírovanom texte.";

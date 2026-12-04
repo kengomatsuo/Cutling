@@ -1031,3 +1031,14 @@
 "Nothing to save from the clipboard" = "Niente da salvare negli Appunti";
 "Already saved" = "Già salvato";
 "Or swipe down on the Home Screen and type its name." = "Oppure scorri verso il basso nella schermata Home e scrivi il suo nome.";
+"Set up in two steps." = "Configurazione in due passaggi.";
+"No account, nothing collected. Cutlings sync only through your own iCloud." = "Nessun account, nulla viene raccolto. I cutling si sincronizzano solo tramite il tuo iCloud.";
+"Step %lld of %lld" = "Passaggio %lld di %lld";
+"Tap %@ **Cutling** at the top of the screen to come back." = "Tocca %@ **Cutling** in alto sullo schermo per tornare indietro.";
+"If you don’t see **Keyboards**, scroll to the bottom of Settings and find **Cutling** among your apps." = "Se non vedi **Tastiere**, scorri fino in fondo a Impostazioni e trova **Cutling** tra le tue app.";
+"Skip" = "Salta";
+"Cutling works this way in every app. To go back to your usual keyboard, touch and hold the globe key again." = "Cutling funziona così in ogni app. Per tornare alla tua tastiera abituale, tieni di nuovo premuto il tasto globo.";
+"iCloud keeps your cutlings up to date on every device signed in to your Apple Account." = "iCloud mantiene i tuoi cutling aggiornati su ogni dispositivo collegato al tuo account Apple.";
+"Off: cutlings stay on this device." = "Disattivata: i cutling restano su questo dispositivo.";
+"Sign in to iCloud in Settings to sync." = "Accedi a iCloud in Impostazioni per sincronizzare.";
+"Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Accesso completo permette alla tastiera di copiare un’immagine salvata, aggiungere ciò che hai copiato e trovarvi un nome o un numero quando tocchi Cerca nel testo copiato.";

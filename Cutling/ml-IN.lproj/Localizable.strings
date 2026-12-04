@@ -1029,3 +1029,14 @@
 "Nothing to save from the clipboard" = "ക്ലിപ്ബോർഡിൽ സേവ് ചെയ്യാൻ ഒന്നുമില്ല";
 "Already saved" = "ഇതിനകം സേവ് ചെയ്തു";
 "Or swipe down on the Home Screen and type its name." = "അല്ലെങ്കിൽ ഹോം സ്ക്രീനിൽ താഴേക്ക് സ്വൈപ്പ് ചെയ്ത് അതിന്റെ പേര് ടൈപ്പ് ചെയ്യുക.";
+"Set up in two steps." = "രണ്ട് ഘട്ടങ്ങളിലായി സജ്ജമാക്കുക.";
+"No account, nothing collected. Cutlings sync only through your own iCloud." = "അക്കൗണ്ട് വേണ്ട, ഒന്നും ശേഖരിക്കില്ല. കട്ട്‌ലിംഗുകൾ നിങ്ങളുടെ സ്വന്തം iCloud വഴി മാത്രമേ സിങ്ക് ആകൂ.";
+"Step %lld of %lld" = "ഘട്ടം %lld / %lld";
+"Tap %@ **Cutling** at the top of the screen to come back." = "തിരികെ വരാൻ സ്ക്രീനിന്റെ മുകളിലുള്ള %@ **കട്ട്‌ലിംഗ്** ടാപ്പ് ചെയ്യുക.";
+"If you don’t see **Keyboards**, scroll to the bottom of Settings and find **Cutling** among your apps." = "**കീബോർഡുകൾ** കാണുന്നില്ലെങ്കിൽ, ക്രമീകരണത്തിന്റെ ഏറ്റവും താഴേക്ക് സ്ക്രോൾ ചെയ്ത് നിങ്ങളുടെ ആപ്പുകളിൽ **കട്ട്‌ലിംഗ്** കണ്ടെത്തുക.";
+"Skip" = "ഒഴിവാക്കുക";
+"Cutling works this way in every app. To go back to your usual keyboard, touch and hold the globe key again." = "കട്ട്‌ലിംഗ് എല്ലാ ആപ്പിലും ഇങ്ങനെയാണ് പ്രവർത്തിക്കുന്നത്. പതിവ് കീബോർഡിലേക്ക് മടങ്ങാൻ ഗ്ലോബ് കീ വീണ്ടും അമർത്തിപ്പിടിക്കുക.";
+"iCloud keeps your cutlings up to date on every device signed in to your Apple Account." = "iCloud നിങ്ങളുടെ Apple Account-ലേക്ക് സൈൻ ഇൻ ചെയ്ത എല്ലാ ഉപകരണങ്ങളിലും കട്ട്‌ലിംഗുകൾ കാലികമാക്കി നിലനിർത്തുന്നു.";
+"Off: cutlings stay on this device." = "ഓഫ്: കട്ട്‌ലിംഗുകൾ ഈ ഉപകരണത്തിൽ തന്നെ നിൽക്കും.";
+"Sign in to iCloud in Settings to sync." = "സിൻക് ചെയ്യാൻ ക്രമീകരണത്തിൽ iCloud-ലേക്ക് സൈൻ ഇൻ ചെയ്യുക.";
+"Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "പൂർണ്ണ ആക്സസ് കീബോർഡിനെ സേവ് ചെയ്ത ചിത്രം പകർത്താനും നിങ്ങൾ പകർത്തിയത് ചേർക്കാനും, പകർത്തിയ വാചകത്തിൽ തിരയുക ടാപ്പ് ചെയ്യുമ്പോൾ അതിൽ പേരോ നമ്പറോ കണ്ടെത്താനും അനുവദിക്കുന്നു.";

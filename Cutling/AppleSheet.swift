@@ -33,15 +33,14 @@ struct AppleSheetPage<Content: View, Footer: View>: View {
     let buttonTitle: LocalizedStringKey
     var buttonEnabled = true
     var buttonID = "sheetPrimaryButton"
-    /// Keeps the button off until the page has been scrolled to its end.
-    var requiresReadingToEnd = false
+    /// Leaves the bottom button out, for a page whose way on appears only once something is done (Switch to Cutling).
+    var buttonHidden = false
     /// Accessibility identifier of the scrolling area, for UI tests (not the whole page, which
     /// would override the button's own).
     var scrollID: String? = nil
     let action: () -> Void
     let content: Content
     let footer: Footer
-    @State private var readToEnd = false
     @State private var bottomSafeArea: CGFloat = 0
     @State private var width: CGFloat = 0
 
@@ -51,7 +50,7 @@ struct AppleSheetPage<Content: View, Footer: View>: View {
 
     init(title: LocalizedStringKey, subtitle: LocalizedStringKey? = nil, topPadding: CGFloat = 56,
          buttonTitle: LocalizedStringKey, buttonEnabled: Bool = true, buttonID: String = "sheetPrimaryButton",
-         requiresReadingToEnd: Bool = false, scrollID: String? = nil, action: @escaping () -> Void,
+         buttonHidden: Bool = false, scrollID: String? = nil, action: @escaping () -> Void,
          @ViewBuilder content: () -> Content, @ViewBuilder footer: () -> Footer) {
         self.scrollID = scrollID
         self.title = title
@@ -60,13 +59,11 @@ struct AppleSheetPage<Content: View, Footer: View>: View {
         self.buttonTitle = buttonTitle
         self.buttonEnabled = buttonEnabled
         self.buttonID = buttonID
-        self.requiresReadingToEnd = requiresReadingToEnd
+        self.buttonHidden = buttonHidden
         self.action = action
         self.content = content()
         self.footer = footer()
     }
-
-    private var snapshotMode: Bool { ProcessInfo.processInfo.arguments.contains("-SNAPSHOT_MODE") }
 
     private var scroll: some View {
         ScrollView {
@@ -90,17 +87,18 @@ struct AppleSheetPage<Content: View, Footer: View>: View {
 
     var body: some View {
         namedScroll
-        .modifier(ReadToEndTracker(required: requiresReadingToEnd, readToEnd: $readToEnd))
         .safeAreaInset(edge: .bottom) {
-            VStack(spacing: 12) {
-                footer
-                AppleSheetButton(title: buttonTitle, id: buttonID, action: action)
-                    .disabled(!buttonEnabled || (requiresReadingToEnd && !readToEnd && !snapshotMode))
+            if !buttonHidden {
+                VStack(spacing: 12) {
+                    footer
+                    AppleSheetButton(title: buttonTitle, id: buttonID, action: action)
+                        .disabled(!buttonEnabled)
+                }
+                .padding(.horizontal, sideInset)
+                // Apple's button stands 37.5 above the sheet's bottom edge: the home-indicator area counts toward it.
+                .padding(.bottom, max(4, 37.5 - bottomSafeArea))
+                .background(Color(.systemBackground))
             }
-            .padding(.horizontal, sideInset)
-            // Apple's button stands 37.5 above the sheet's bottom edge: the home-indicator area counts toward it.
-            .padding(.bottom, max(4, 37.5 - bottomSafeArea))
-            .background(Color(.systemBackground))
         }
         .background(GeometryReader { geo in
             Color.clear
@@ -115,30 +113,11 @@ struct AppleSheetPage<Content: View, Footer: View>: View {
 extension AppleSheetPage where Footer == EmptyView {
     init(title: LocalizedStringKey, subtitle: LocalizedStringKey? = nil, topPadding: CGFloat = 56,
          buttonTitle: LocalizedStringKey, buttonEnabled: Bool = true, buttonID: String = "sheetPrimaryButton",
-         requiresReadingToEnd: Bool = false, scrollID: String? = nil, action: @escaping () -> Void,
+         buttonHidden: Bool = false, scrollID: String? = nil, action: @escaping () -> Void,
          @ViewBuilder content: () -> Content) {
         self.init(title: title, subtitle: subtitle, topPadding: topPadding, buttonTitle: buttonTitle,
-                  buttonEnabled: buttonEnabled, buttonID: buttonID, requiresReadingToEnd: requiresReadingToEnd,
+                  buttonEnabled: buttonEnabled, buttonID: buttonID, buttonHidden: buttonHidden,
                   scrollID: scrollID, action: action, content: content, footer: { EmptyView() })
-    }
-}
-
-/// Marks a page read once its scroll reaches the end. iOS 17 has no scroll geometry to watch, so there a page that asks
-/// for reading to the end counts as read from the start and its button never waits.
-private struct ReadToEndTracker: ViewModifier {
-    let required: Bool
-    @Binding var readToEnd: Bool
-
-    func body(content: Content) -> some View {
-        if #available(iOS 18, *) {
-            content.onScrollGeometryChange(for: Bool.self) { geo in
-                geo.contentOffset.y + geo.containerSize.height >= geo.contentSize.height - 1
-            } action: { _, atEnd in
-                if atEnd, required, !readToEnd { readToEnd = true }
-            }
-        } else {
-            content.onAppear { if required { readToEnd = true } }
-        }
     }
 }
 

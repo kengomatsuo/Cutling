@@ -1031,3 +1031,14 @@
 "Nothing to save from the clipboard" = "剪貼板中沒有可儲存的內容";
 "Already saved" = "已經儲存過";
 "Or swipe down on the Home Screen and type its name." = "或在主畫面上向下滑動，輸入它的名稱。";
+"Set up in two steps." = "兩步完成設定。";
+"No account, nothing collected. Cutlings sync only through your own iCloud." = "不需要帳號，也不收集任何資料。剪切片段只會透過你自己的 iCloud 同步。";
+"Step %lld of %lld" = "第 %lld 步，共 %lld 步";
+"Tap %@ **Cutling** at the top of the screen to come back." = "點一下螢幕頂部的 %@ **Cutling** 即可返回。";
+"If you don’t see **Keyboards**, scroll to the bottom of Settings and find **Cutling** among your apps." = "如果沒有看到 **鍵盤**，請捲動到「設定」底部，在你的 App 中找到 **Cutling**。";
+"Skip" = "略過";
+"Cutling works this way in every app. To go back to your usual keyboard, touch and hold the globe key again." = "Cutling 在每個 App 中都是這樣使用的。要回到平常的鍵盤，請再次按住地球鍵。";
+"iCloud keeps your cutlings up to date on every device signed in to your Apple Account." = "iCloud 會讓你的剪切片段在所有登入 Apple 帳號的裝置上保持最新。";
+"Off: cutlings stay on this device." = "關閉：剪切片段只會留在這部裝置上。";
+"Sign in to iCloud in Settings to sync." = "請在「設定」中登入 iCloud 以進行同步。";
+"Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "完整取用權限後，鍵盤可以拷貝已儲存的圖片、加入你拷貝的內容，並在你點一下「查看已拷貝的文字」時從中找出姓名或號碼。";

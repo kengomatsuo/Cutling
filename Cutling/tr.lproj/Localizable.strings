@@ -1031,3 +1031,14 @@
 "Nothing to save from the clipboard" = "Panoda kaydedilecek bir şey yok";
 "Already saved" = "Zaten kaydedildi";
 "Or swipe down on the Home Screen and type its name." = "Ya da Ana Ekran’da aşağı kaydır ve adını yaz.";
+"Set up in two steps." = "İki adımda kur.";
+"No account, nothing collected. Cutlings sync only through your own iCloud." = "Hesap yok, hiçbir şey toplanmaz. Cutling’ler yalnızca kendi iCloud’unuz üzerinden senkronize olur.";
+"Step %lld of %lld" = "Adım %lld / %lld";
+"Tap %@ **Cutling** at the top of the screen to come back." = "Geri dönmek için ekranın üstündeki %@ **Cutling** öğesine dokun.";
+"If you don’t see **Keyboards**, scroll to the bottom of Settings and find **Cutling** among your apps." = "**Klavyeler** öğesini görmüyorsan Ayarlar’ın en altına kaydır ve uygulamaların arasında **Cutling** öğesini bul.";
+"Skip" = "Atla";
+"Cutling works this way in every app. To go back to your usual keyboard, touch and hold the globe key again." = "Cutling her uygulamada böyle çalışır. Her zamanki klavyene dönmek için küre tuşuna yeniden basılı tut.";
+"iCloud keeps your cutlings up to date on every device signed in to your Apple Account." = "iCloud, Apple Hesabınızla giriş yapılmış tüm cihazlarda cutling’lerinizi güncel tutar.";
+"Off: cutlings stay on this device." = "Kapalı: cutling’ler bu cihazda kalır.";
+"Sign in to iCloud in Settings to sync." = "Senkronize etmek için Ayarlar’da iCloud’da oturum aç.";
+"Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Tam erişim, klavyenin kayıtlı bir görseli kopyalamasına, kopyaladığın şeyi eklemesine ve Kopyalanan Metne Bak öğesine dokunduğunda içinde ad veya numara bulmasına olanak tanır.";

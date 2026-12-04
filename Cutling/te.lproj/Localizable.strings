@@ -1031,3 +1031,14 @@
 "Nothing to save from the clipboard" = "క్లిప్‌బోర్డ్‌లో సేవ్ చేయడానికి ఏమీ లేదు";
 "Already saved" = "ఇప్పటికే సేవ్ అయింది";
 "Or swipe down on the Home Screen and type its name." = "లేదా హోమ్ స్క్రీన్‌పై కిందికి స్వైప్ చేసి దాని పేరు టైప్ చేయండి.";
+"Set up in two steps." = "రెండు దశల్లో సెటప్ చేయండి.";
+"No account, nothing collected. Cutlings sync only through your own iCloud." = "ఖాతా లేదు, ఏదీ సేకరించబడదు. కట్లింగ్‌లు మీ సొంత iCloud ద్వారా మాత్రమే సింక్ అవుతాయి.";
+"Step %lld of %lld" = "దశ %lld / %lld";
+"Tap %@ **Cutling** at the top of the screen to come back." = "తిరిగి రావడానికి స్క్రీన్ పైభాగంలోని %@ **కట్లింగ్** ను నొక్కండి.";
+"If you don’t see **Keyboards**, scroll to the bottom of Settings and find **Cutling** among your apps." = "మీకు **కీబోర్డ్‌లు** కనిపించకపోతే, సెట్టింగ్‌ల చివరకు స్క్రోల్ చేసి మీ యాప్‌లలో **కట్లింగ్** ను కనుగొనండి.";
+"Skip" = "దాటవేయండి";
+"Cutling works this way in every app. To go back to your usual keyboard, touch and hold the globe key again." = "కట్లింగ్ ప్రతి యాప్‌లో ఇలాగే పనిచేస్తుంది. మీ సాధారణ కీబోర్డ్‌కు తిరిగి వెళ్లడానికి గ్లోబ్ కీని మళ్లీ నొక్కి పట్టుకోండి.";
+"iCloud keeps your cutlings up to date on every device signed in to your Apple Account." = "iCloud మీ Apple Account లో సైన్ ఇన్ చేసిన ప్రతి పరికరంలో మీ కట్లింగ్‌లను తాజాగా ఉంచుతుంది.";
+"Off: cutlings stay on this device." = "ఆఫ్: కట్లింగ్‌లు ఈ పరికరంలోనే ఉంటాయి.";
+"Sign in to iCloud in Settings to sync." = "సింక్ చేయడానికి సెట్టింగ్‌లలో iCloud కి సైన్ ఇన్ చేయండి.";
+"Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "పూర్తి యాక్సెస్ కీబోర్డ్‌కు సేవ్ చేసిన చిత్రాన్ని కాపీ చేయడానికి, మీరు కాపీ చేసినదాన్ని జోడించడానికి, మీరు కాపీ చేసిన వచనంలో వెతకండి ను నొక్కినప్పుడు అందులో పేరు లేదా నంబర్‌ను కనుగొనడానికి అనుమతిస్తుంది.";

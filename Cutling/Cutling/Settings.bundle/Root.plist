@@ -6,6 +6,14 @@
 	<array>
 		<dict>
 			<key>FooterText</key>
+			<string>Tap Keyboards and enable Cutling. Tap ◀ Cutling at the top of the screen to come back.</string>
+			<key>Title</key>
+			<string>Keyboard</string>
+			<key>Type</key>
+			<string>PSGroupSpecifier</string>
+		</dict>
+		<dict>
+			<key>FooterText</key>
 			<string>Sync your cutlings across all your devices using iCloud.</string>
 			<key>Title</key>
 			<string>iCloud</string>

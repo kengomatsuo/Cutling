@@ -1032,3 +1032,14 @@
 "Nothing to save from the clipboard" = "אין מה לשמור מלוח הגזירים";
 "Already saved" = "כבר נשמר";
 "Or swipe down on the Home Screen and type its name." = "או החלק כלפי מטה במסך הבית והקלד את השם שלו.";
+"Set up in two steps." = "הגדרה בשני שלבים.";
+"No account, nothing collected. Cutlings sync only through your own iCloud." = "בלי חשבון, בלי איסוף מידע. הקאטלינגים מסונכרנים רק דרך ה-iCloud שלך.";
+"Step %lld of %lld" = "שלב %lld מתוך %lld";
+"Tap %@ **Cutling** at the top of the screen to come back." = "הקש על %@ **קאטלינג** בראש המסך כדי לחזור.";
+"If you don’t see **Keyboards**, scroll to the bottom of Settings and find **Cutling** among your apps." = "אם אינך רואה את **מקלדות**, גלול לתחתית ההגדרות ומצא את **קאטלינג** בין האפליקציות שלך.";
+"Skip" = "דלג";
+"Cutling works this way in every app. To go back to your usual keyboard, touch and hold the globe key again." = "קאטלינג עובד כך בכל אפליקציה. כדי לחזור למקלדת הרגילה שלך, החזק שוב את מקש הגלובוס.";
+"iCloud keeps your cutlings up to date on every device signed in to your Apple Account." = "iCloud שומר על הקאטלינגים שלך מעודכנים בכל מכשיר שמחובר לחשבון Apple שלך.";
+"Off: cutlings stay on this device." = "כבוי: הקאטלינגים נשארים במכשיר הזה.";
+"Sign in to iCloud in Settings to sync." = "היכנס ל-iCloud בהגדרות כדי לסנכרן.";
+"Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "גישה מלאה מאפשר למקלדת להעתיק תמונה שמורה, להוסיף את מה שהעתקת ולמצוא בו שם או מספר כשמקישים על חיפוש בטקסט שהועתק.";

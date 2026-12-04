@@ -1037,3 +1037,14 @@
 "Nothing to save from the clipboard" = "Hakuna kilichonakiliwa cha kuhifadhi";
 "Already saved" = "Tayari imehifadhiwa";
 "Or swipe down on the Home Screen and type its name." = "Au telezesha chini kwenye skrini ya mwanzo na uandike jina lake.";
+"Set up in two steps." = "Sanidi kwa hatua mbili.";
+"No account, nothing collected. Cutlings sync only through your own iCloud." = "Hakuna akaunti, hakuna kinachokusanywa. Cutlings husawazishwa kupitia iCloud yako mwenyewe tu.";
+"Step %lld of %lld" = "Hatua %lld kati ya %lld";
+"Tap %@ **Cutling** at the top of the screen to come back." = "Gusa %@ **Cutling** juu ya skrini ili urudi.";
+"If you don’t see **Keyboards**, scroll to the bottom of Settings and find **Cutling** among your apps." = "Usipoona **Keyboards**, tembeza hadi chini ya Mipangilio na utafute **Cutling** miongoni mwa programu zako.";
+"Skip" = "Ruka";
+"Cutling works this way in every app. To go back to your usual keyboard, touch and hold the globe key again." = "Cutling hufanya kazi hivi katika kila programu. Ili kurudi kwenye kibodi yako ya kawaida, shikilia tena kitufe cha globu.";
+"iCloud keeps your cutlings up to date on every device signed in to your Apple Account." = "iCloud huweka cutlings zako za hivi punde kwenye kila kifaa kilichoingia kwa Apple Account yako.";
+"Off: cutlings stay on this device." = "Imezimwa: cutlings hubaki kwenye kifaa hiki.";
+"Sign in to iCloud in Settings to sync." = "Ingia kwenye iCloud katika Mipangilio ili kusawazisha.";
+"Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Ufikiaji kamili huruhusu kibodi kunakili picha iliyohifadhiwa na kuongeza ulichonakili, na kupata jina au nambari ndani yake unapogusa Tafuta kwenye Maandishi Yaliyonakiliwa.";

@@ -1031,3 +1031,14 @@
 "Nothing to save from the clipboard" = "V odložišču ni ničesar za shranjevanje";
 "Already saved" = "Že shranjeno";
 "Or swipe down on the Home Screen and type its name." = "Ali na domačem zaslonu podrsaj navzdol in vpiši njegovo ime.";
+"Set up in two steps." = "Nastavitev v dveh korakih.";
+"No account, nothing collected. Cutlings sync only through your own iCloud." = "Brez računa, nič se ne zbira. Cutlingi se sinhronizirajo samo prek tvojega iCloud.";
+"Step %lld of %lld" = "Korak %lld od %lld";
+"Tap %@ **Cutling** at the top of the screen to come back." = "Tapni %@ **Cutling** na vrhu zaslona, da se vrneš.";
+"If you don’t see **Keyboards**, scroll to the bottom of Settings and find **Cutling** among your apps." = "Če ne vidiš **Tipkovnice**, se pomakni na dno Nastavitev in poišči **Cutling** med svojimi aplikacijami.";
+"Skip" = "Preskoči";
+"Cutling works this way in every app. To go back to your usual keyboard, touch and hold the globe key again." = "Cutling tako deluje v vsaki aplikaciji. Da se vrneš na običajno tipkovnico, znova pridrži tipko z globusom.";
+"iCloud keeps your cutlings up to date on every device signed in to your Apple Account." = "iCloud ohranja tvoje cutlinge posodobljene na vsaki napravi, prijavljeni v tvoj Apple račun.";
+"Off: cutlings stay on this device." = "Izklopljeno: cutlingi ostanejo v tej napravi.";
+"Sign in to iCloud in Settings to sync." = "Za sinhronizacijo se v Nastavitvah prijavi v iCloud.";
+"Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Polni dostop omogoča tipkovnici, da kopira shranjeno sliko, doda kopirano ter v tem najde ime ali številko, ko tapneš Poišči v kopiranem besedilu.";

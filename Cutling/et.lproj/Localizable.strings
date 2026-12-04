@@ -1031,3 +1031,14 @@
 "Nothing to save from the clipboard" = "Lõikelaual pole midagi salvestada";
 "Already saved" = "Juba salvestatud";
 "Or swipe down on the Home Screen and type its name." = "Või libista avakuval alla ja kirjuta selle nimi.";
+"Set up in two steps." = "Seadistus kahe sammuga.";
+"No account, nothing collected. Cutlings sync only through your own iCloud." = "Kontot pole ja midagi ei koguta. Cutlingid sünkroonitakse ainult sinu enda iCloudi kaudu.";
+"Step %lld of %lld" = "Samm %lld/%lld";
+"Tap %@ **Cutling** at the top of the screen to come back." = "Tagasi tulekuks puuduta ekraani ülaosas %@ **Cutling**.";
+"If you don’t see **Keyboards**, scroll to the bottom of Settings and find **Cutling** among your apps." = "Kui sa ei näe valikut **Keyboards**, keri Seadete lõppu ja leia **Cutling** oma rakenduste hulgast.";
+"Skip" = "Jäta vahele";
+"Cutling works this way in every app. To go back to your usual keyboard, touch and hold the globe key again." = "Cutling töötab nii igas rakenduses. Tavalisele klaviatuurile naasmiseks hoia gloobuseklahvi uuesti all.";
+"iCloud keeps your cutlings up to date on every device signed in to your Apple Account." = "iCloud hoiab sinu cutlingid ajakohased igas seadmes, kuhu oled oma Apple'i kontoga sisse loginud.";
+"Off: cutlings stay on this device." = "Väljas: cutlingid jäävad sellesse seadmesse.";
+"Sign in to iCloud in Settings to sync." = "Sünkroonimiseks logi Seadetes iCloudi sisse.";
+"Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Täielik juurdepääs lubab klaviatuuril kopeerida salvestatud pildi ja lisada kopeeritu ning leida sellest nime või numbri, kui puudutad valikut Otsi kopeeritud tekstist.";

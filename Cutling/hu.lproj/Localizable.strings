@@ -1031,3 +1031,14 @@
 "Nothing to save from the clipboard" = "Nincs mit menteni a vágólapról";
 "Already saved" = "Már elmentve";
 "Or swipe down on the Home Screen and type its name." = "Vagy a Főképernyőn húzz lefelé, és írd be a nevét.";
+"Set up in two steps." = "Beállítás két lépésben.";
+"No account, nothing collected. Cutlings sync only through your own iCloud." = "Fiók nélkül, semmit sem gyűjtünk. A cutlingok csak a saját iCloudodon keresztül szinkronizálódnak.";
+"Step %lld of %lld" = "%lld. lépés / %lld";
+"Tap %@ **Cutling** at the top of the screen to come back." = "A visszatéréshez koppints a képernyő tetején lévő %@ **Cutling** gombra.";
+"If you don’t see **Keyboards**, scroll to the bottom of Settings and find **Cutling** among your apps." = "Ha nem látod a(z) **Billentyűzetek** lehetőséget, görgess a Beállítások aljára, és keresd meg a(z) **Cutling** alkalmazást az appjaid között.";
+"Skip" = "Kihagyás";
+"Cutling works this way in every app. To go back to your usual keyboard, touch and hold the globe key again." = "A Cutling minden alkalmazásban így működik. A megszokott billentyűzetedre való visszatéréshez tartsd újra lenyomva a földgömb gombot.";
+"iCloud keeps your cutlings up to date on every device signed in to your Apple Account." = "Az iCloud naprakészen tartja a cutlingjaidat minden olyan eszközön, amely az Apple-fiókodba van bejelentkezve.";
+"Off: cutlings stay on this device." = "Ki: a cutlingok ezen az eszközön maradnak.";
+"Sign in to iCloud in Settings to sync." = "A szinkronizáláshoz jelentkezz be az iCloudba a Beállításokban.";
+"Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "A(z) Teljes hozzáférés lehetővé teszi, hogy a billentyűzet kimásoljon egy mentett képet, hozzáadja a másoltakat, és megtaláljon bennük egy nevet vagy számot, ha rákoppintasz a(z) Keresés a másolt szövegben elemre.";

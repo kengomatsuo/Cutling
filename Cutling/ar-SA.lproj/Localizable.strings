@@ -1031,3 +1031,14 @@
 "Nothing to save from the clipboard" = "لا شيء في الحافظة لحفظه";
 "Already saved" = "محفوظ من قبل";
 "Or swipe down on the Home Screen and type its name." = "أو اسحب لأسفل على الشاشة الرئيسية واكتب اسمه.";
+"Set up in two steps." = "الإعداد في خطوتين.";
+"No account, nothing collected. Cutlings sync only through your own iCloud." = "لا حساب ولا بيانات تُجمع. تتم مزامنة الكاتلينج عبر iCloud الخاص بك فقط.";
+"Step %lld of %lld" = "الخطوة %lld من %lld";
+"Tap %@ **Cutling** at the top of the screen to come back." = "اضغط على %@ **كاتلينج** أعلى الشاشة للعودة.";
+"If you don’t see **Keyboards**, scroll to the bottom of Settings and find **Cutling** among your apps." = "إذا لم تجد **لوحات المفاتيح**، فمرّر إلى أسفل الإعدادات وابحث عن **كاتلينج** بين تطبيقاتك.";
+"Skip" = "تخطي";
+"Cutling works this way in every app. To go back to your usual keyboard, touch and hold the globe key again." = "يعمل كاتلينج بهذه الطريقة في كل تطبيق. للعودة إلى لوحة المفاتيح المعتادة، اضغط مطولاً على مفتاح الكرة الأرضية مرة أخرى.";
+"iCloud keeps your cutlings up to date on every device signed in to your Apple Account." = "يحافظ iCloud على تحديث الكاتلينج في كل جهاز تم تسجيل الدخول فيه بحساب Apple الخاص بك.";
+"Off: cutlings stay on this device." = "إيقاف: يبقى الكاتلينج على هذا الجهاز.";
+"Sign in to iCloud in Settings to sync." = "سجّل الدخول إلى iCloud في الإعدادات للمزامنة.";
+"Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "يتيح الوصول الكامل للوحة المفاتيح نسخ صورة محفوظة وإضافة ما نسخته، والعثور على اسم أو رقم فيه عند الضغط على البحث في النص المنسوخ.";

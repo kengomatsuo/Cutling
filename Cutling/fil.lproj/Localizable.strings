@@ -1039,3 +1039,14 @@
 "Nothing to save from the clipboard" = "Walang mase-save mula sa clipboard";
 "Already saved" = "Naka-save na";
 "Or swipe down on the Home Screen and type its name." = "O mag-swipe pababa sa Home Screen at i-type ang pangalan nito.";
+"Set up in two steps." = "I-set up sa dalawang hakbang.";
+"No account, nothing collected. Cutlings sync only through your own iCloud." = "Walang account, walang kinokolekta. Nagsi-sync lang ang mga cutling sa sarili mong iCloud.";
+"Step %lld of %lld" = "Hakbang %lld sa %lld";
+"Tap %@ **Cutling** at the top of the screen to come back." = "I-tap ang %@ **Cutling** sa itaas ng screen para bumalik.";
+"If you don’t see **Keyboards**, scroll to the bottom of Settings and find **Cutling** among your apps." = "Kung hindi mo makita ang **Keyboards**, mag-scroll sa ibaba ng Settings at hanapin ang **Cutling** sa mga app mo.";
+"Skip" = "Laktawan";
+"Cutling works this way in every app. To go back to your usual keyboard, touch and hold the globe key again." = "Ganito gumagana ang Cutling sa bawat app. Para bumalik sa karaniwan mong keyboard, pindutin muli nang matagal ang globe key.";
+"iCloud keeps your cutlings up to date on every device signed in to your Apple Account." = "Pinapanatili ng iCloud na updated ang iyong mga cutling sa bawat device na naka-sign in sa iyong Apple Account.";
+"Off: cutlings stay on this device." = "Naka-off: mananatili sa device na ito ang mga cutling.";
+"Sign in to iCloud in Settings to sync." = "Mag-sign in sa iCloud sa Settings para mag-sync.";
+"Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Pinapayagan ng Buong access ang keyboard na kumopya ng naka-save na larawan at magdagdag ng kinopya mo, at maghanap ng pangalan o numero rito kapag tinapik mo ang Hanapin sa Kinopyang Teksto.";

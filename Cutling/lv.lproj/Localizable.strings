@@ -1031,3 +1031,14 @@
 "Nothing to save from the clipboard" = "Starpliktuvē nav ko saglabāt";
 "Already saved" = "Jau saglabāts";
 "Or swipe down on the Home Screen and type its name." = "Vai arī sākuma ekrānā pavelc uz leju un ieraksti tā nosaukumu.";
+"Set up in two steps." = "Iestatīšana divos soļos.";
+"No account, nothing collected. Cutlings sync only through your own iCloud." = "Bez konta, nekas netiek vākts. Cutlings tiek sinhronizēti tikai caur tavu iCloud.";
+"Step %lld of %lld" = "%lld. solis no %lld";
+"Tap %@ **Cutling** at the top of the screen to come back." = "Lai atgrieztos, ekrāna augšdaļā pieskaries %@ **Cutling**.";
+"If you don’t see **Keyboards**, scroll to the bottom of Settings and find **Cutling** among your apps." = "Ja neredzi **Keyboards**, ritini līdz Iestatījumu apakšai un atrodi **Cutling** starp savām lietotnēm.";
+"Skip" = "Izlaist";
+"Cutling works this way in every app. To go back to your usual keyboard, touch and hold the globe key again." = "Cutling visās lietotnēs darbojas šādi. Lai atgrieztos pie ierastās tastatūras, vēlreiz turi nospiestu globusa taustiņu.";
+"iCloud keeps your cutlings up to date on every device signed in to your Apple Account." = "iCloud uztur tavus cutlings atjauninātus katrā ierīcē, kurā esi pierakstījies ar savu Apple kontu.";
+"Off: cutlings stay on this device." = "Izslēgts: cutlings paliek šajā ierīcē.";
+"Sign in to iCloud in Settings to sync." = "Lai sinhronizētu, Iestatījumos pierakstieties iCloud.";
+"Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Pilna piekļuve ļauj tastatūrai nokopēt saglabātu attēlu un pievienot nokopēto, kā arī tajā atrast vārdu vai numuru, kad pieskaries Meklēt nokopētajā tekstā.";

@@ -1038,3 +1038,14 @@
 "Nothing to save from the clipboard" = "Tidak ada isi papan klip untuk disimpan";
 "Already saved" = "Sudah tersimpan";
 "Or swipe down on the Home Screen and type its name." = "Atau gesek ke bawah di Layar Utama dan ketik namanya.";
+"Set up in two steps." = "Siapkan dalam dua langkah.";
+"No account, nothing collected. Cutlings sync only through your own iCloud." = "Tanpa akun, tidak ada yang dikumpulkan. Cutling hanya disinkronkan lewat iCloud Anda sendiri.";
+"Step %lld of %lld" = "Langkah %lld dari %lld";
+"Tap %@ **Cutling** at the top of the screen to come back." = "Ketuk %@ **Cutling** di bagian atas layar untuk kembali.";
+"If you don’t see **Keyboards**, scroll to the bottom of Settings and find **Cutling** among your apps." = "Jika Anda tidak melihat **Papan Ketik**, gulir ke bagian bawah Pengaturan dan temukan **Cutling** di antara app Anda.";
+"Skip" = "Lewati";
+"Cutling works this way in every app. To go back to your usual keyboard, touch and hold the globe key again." = "Cutling bekerja seperti ini di setiap app. Untuk kembali ke keyboard biasa, tahan lagi tombol bola dunia.";
+"iCloud keeps your cutlings up to date on every device signed in to your Apple Account." = "iCloud menjaga cutling Anda tetap terbaru di setiap perangkat yang masuk ke Apple Account Anda.";
+"Off: cutlings stay on this device." = "Mati: cutling tetap di perangkat ini.";
+"Sign in to iCloud in Settings to sync." = "Masuk ke iCloud di Pengaturan untuk menyinkronkan.";
+"Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Akses penuh memungkinkan keyboard menyalin gambar yang tersimpan dan menambahkan apa yang Anda salin, serta menemukan nama atau nomor di dalamnya saat Anda mengetuk Cari di Teks yang Disalin.";

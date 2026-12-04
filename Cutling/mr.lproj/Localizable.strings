@@ -1031,3 +1031,14 @@
 "Nothing to save from the clipboard" = "क्लिपबोर्डमध्ये जतन करण्यासारखे काही नाही";
 "Already saved" = "आधीच जतन केले आहे";
 "Or swipe down on the Home Screen and type its name." = "किंवा होम स्क्रीनवर खाली स्वाइप करा आणि त्याचे नाव टाइप करा.";
+"Set up in two steps." = "दोन टप्प्यांत सेट अप करा.";
+"No account, nothing collected. Cutlings sync only through your own iCloud." = "खाते नाही, काहीही गोळा केले जात नाही. कटलिंग फक्त तुमच्या स्वतःच्या iCloud द्वारे सिंक होतात.";
+"Step %lld of %lld" = "टप्पा %lld / %lld";
+"Tap %@ **Cutling** at the top of the screen to come back." = "परत येण्यासाठी स्क्रीनच्या वरच्या भागातील %@ **कटलिंग** वर टॅप करा.";
+"If you don’t see **Keyboards**, scroll to the bottom of Settings and find **Cutling** among your apps." = "तुम्हाला **कीबोर्ड** दिसत नसल्यास, सेटिंग्जमध्ये सर्वात खाली स्क्रोल करा आणि तुमच्या ॲप्समध्ये **कटलिंग** शोधा.";
+"Skip" = "वगळा";
+"Cutling works this way in every app. To go back to your usual keyboard, touch and hold the globe key again." = "कटलिंग प्रत्येक ॲपमध्ये अशाच प्रकारे काम करते. तुमच्या नेहमीच्या कीबोर्डवर परत जाण्यासाठी ग्लोब की पुन्हा दाबून ठेवा.";
+"iCloud keeps your cutlings up to date on every device signed in to your Apple Account." = "iCloud तुमच्या Apple Account मध्ये साइन इन केलेल्या प्रत्येक उपकरणावर तुमचे कटलिंग अद्ययावत ठेवते.";
+"Off: cutlings stay on this device." = "बंद: कटलिंग याच उपकरणावर राहतात.";
+"Sign in to iCloud in Settings to sync." = "सिंक करण्यासाठी सेटिंग्जमध्ये iCloud मध्ये साइन इन करा.";
+"Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "पूर्ण प्रवेश मुळे कीबोर्ड जतन केलेली प्रतिमा कॉपी करू शकतो, तुम्ही कॉपी केलेले जोडू शकतो आणि तुम्ही कॉपी केलेल्या मजकुरात पहा वर टॅप केल्यावर त्यात नाव किंवा क्रमांक शोधू शकतो.";

@@ -1032,3 +1032,14 @@
 "Nothing to save from the clipboard" = "В буфере обмена нечего сохранить";
 "Already saved" = "Уже сохранено";
 "Or swipe down on the Home Screen and type its name." = "Или смахни вниз на экране «Домой» и введи его название.";
+"Set up in two steps." = "Настройка в два шага.";
+"No account, nothing collected. Cutlings sync only through your own iCloud." = "Без аккаунта, ничего не собирается. Катлинги синхронизируются только через твой iCloud.";
+"Step %lld of %lld" = "Шаг %lld из %lld";
+"Tap %@ **Cutling** at the top of the screen to come back." = "Нажми %@ **Катлинг** вверху экрана, чтобы вернуться.";
+"If you don’t see **Keyboards**, scroll to the bottom of Settings and find **Cutling** among your apps." = "Если ты не видишь **Клавиатуры**, прокрути Настройки до конца и найди **Катлинг** среди своих приложений.";
+"Skip" = "Пропустить";
+"Cutling works this way in every app. To go back to your usual keyboard, touch and hold the globe key again." = "Катлинг работает так в любом приложении. Чтобы вернуться к обычной клавиатуре, снова удерживай клавишу с глобусом.";
+"iCloud keeps your cutlings up to date on every device signed in to your Apple Account." = "iCloud поддерживает Катлинги в актуальном состоянии на всех устройствах, где выполнен вход в учётную запись Apple.";
+"Off: cutlings stay on this device." = "Выкл.: катлинги остаются на этом устройстве.";
+"Sign in to iCloud in Settings to sync." = "Чтобы синхронизировать, войди в iCloud в Настройках.";
+"Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Полный доступ позволяет клавиатуре копировать сохранённое изображение, добавлять скопированное и находить в нём имя или номер, когда ты нажимаешь «Посмотреть в скопированном тексте».";

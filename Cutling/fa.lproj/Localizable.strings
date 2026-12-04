@@ -1031,3 +1031,14 @@
 "Nothing to save from the clipboard" = "چیزی در کلیپ‌بورد برای ذخیره نیست";
 "Already saved" = "قبلاً ذخیره شده";
 "Or swipe down on the Home Screen and type its name." = "یا در صفحهٔ اصلی به پایین بکشید و نامش را تایپ کنید.";
+"Set up in two steps." = "راه‌اندازی در دو مرحله.";
+"No account, nothing collected. Cutlings sync only through your own iCloud." = "بدون حساب و بدون جمع‌آوری هیچ داده‌ای. کاتلینگ‌ها فقط از طریق iCloud خودتان همگام می‌شوند.";
+"Step %lld of %lld" = "مرحله %lld از %lld";
+"Tap %@ **Cutling** at the top of the screen to come back." = "برای برگشتن، بالای صفحه روی %@ **کاتلینگ** ضربه بزنید.";
+"If you don’t see **Keyboards**, scroll to the bottom of Settings and find **Cutling** among your apps." = "اگر **Keyboards** را نمی‌بینید، تا پایین تنظیمات پیمایش کنید و **کاتلینگ** را بین برنامه‌هایتان پیدا کنید.";
+"Skip" = "رد شدن";
+"Cutling works this way in every app. To go back to your usual keyboard, touch and hold the globe key again." = "کاتلینگ در همه برنامه‌ها این‌طور کار می‌کند. برای برگشتن به صفحه‌کلید همیشگی‌تان، دوباره کلید کره زمین را نگه دارید.";
+"iCloud keeps your cutlings up to date on every device signed in to your Apple Account." = "iCloud کاتلینگ‌هایتان را روی هر دستگاهی که با حساب Apple شما وارد شده، به‌روز نگه می‌دارد.";
+"Off: cutlings stay on this device." = "خاموش: کاتلینگ‌ها روی همین دستگاه می‌مانند.";
+"Sign in to iCloud in Settings to sync." = "برای همگام‌سازی، در تنظیمات وارد iCloud شوید.";
+"Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "دسترسی کامل به صفحه‌کلید اجازه می‌دهد تصویر ذخیره‌شده را کپی کند، چیزی را که کپی کرده‌اید اضافه کند و وقتی روی جستجو در متن کپی‌شده ضربه می‌زنید، در آن نام یا شماره پیدا کند.";

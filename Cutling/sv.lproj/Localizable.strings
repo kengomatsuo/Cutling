@@ -1037,3 +1037,14 @@
 "Nothing to save from the clipboard" = "Inget att spara i urklipp";
 "Already saved" = "Redan sparad";
 "Or swipe down on the Home Screen and type its name." = "Eller svep nedåt på hemskärmen och skriv dess namn.";
+"Set up in two steps." = "Ställ in i två steg.";
+"No account, nothing collected. Cutlings sync only through your own iCloud." = "Inget konto, inget samlas in. Cutlings synkroniseras bara via ditt eget iCloud.";
+"Step %lld of %lld" = "Steg %lld av %lld";
+"Tap %@ **Cutling** at the top of the screen to come back." = "Tryck på %@ **Cutling** högst upp på skärmen för att komma tillbaka.";
+"If you don’t see **Keyboards**, scroll to the bottom of Settings and find **Cutling** among your apps." = "Om du inte ser **Tangentbord** rullar du längst ned i Inställningar och hittar **Cutling** bland dina appar.";
+"Skip" = "Hoppa över";
+"Cutling works this way in every app. To go back to your usual keyboard, touch and hold the globe key again." = "Cutling fungerar så i alla appar. Håll in globknappen igen för att gå tillbaka till ditt vanliga tangentbord.";
+"iCloud keeps your cutlings up to date on every device signed in to your Apple Account." = "iCloud håller dina cutlings uppdaterade på alla enheter som är inloggade på ditt Apple-konto.";
+"Off: cutlings stay on this device." = "Av: cutlings stannar på den här enheten.";
+"Sign in to iCloud in Settings to sync." = "Logga in på iCloud i Inställningar för att synkronisera.";
+"Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Full åtkomst låter tangentbordet kopiera en sparad bild och lägga till det du har kopierat, och hitta ett namn eller nummer i det när du trycker på Titta i kopierad text.";

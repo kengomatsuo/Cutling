@@ -1031,3 +1031,14 @@
 "Nothing to save from the clipboard" = "ไม่มีอะไรในคลิปบอร์ดให้บันทึก";
 "Already saved" = "บันทึกไว้แล้ว";
 "Or swipe down on the Home Screen and type its name." = "หรือปัดลงบนหน้าจอโฮม แล้วพิมพ์ชื่อของมัน";
+"Set up in two steps." = "ตั้งค่าใน 2 ขั้นตอน";
+"No account, nothing collected. Cutlings sync only through your own iCloud." = "ไม่มีบัญชี ไม่เก็บข้อมูลใด ๆ คัตลิงซิงค์ผ่าน iCloud ของคุณเองเท่านั้น";
+"Step %lld of %lld" = "ขั้นตอนที่ %lld จาก %lld";
+"Tap %@ **Cutling** at the top of the screen to come back." = "แตะ %@ **คัตลิง** ที่ด้านบนของหน้าจอเพื่อกลับมา";
+"If you don’t see **Keyboards**, scroll to the bottom of Settings and find **Cutling** among your apps." = "หากไม่เห็น **แป้นพิมพ์** ให้เลื่อนลงไปด้านล่างสุดของการตั้งค่า แล้วหา **คัตลิง** ในรายการแอปของคุณ";
+"Skip" = "ข้าม";
+"Cutling works this way in every app. To go back to your usual keyboard, touch and hold the globe key again." = "คัตลิงทำงานแบบนี้ในทุกแอป หากต้องการกลับไปใช้คีย์บอร์ดเดิม ให้กดปุ่มลูกโลกค้างไว้อีกครั้ง";
+"iCloud keeps your cutlings up to date on every device signed in to your Apple Account." = "iCloud ช่วยให้คัตลิงของคุณอัปเดตอยู่เสมอบนทุกอุปกรณ์ที่ลงชื่อเข้าใช้บัญชี Apple ของคุณ";
+"Off: cutlings stay on this device." = "ปิด: คัตลิงจะอยู่บนอุปกรณ์เครื่องนี้เท่านั้น";
+"Sign in to iCloud in Settings to sync." = "ลงชื่อเข้าใช้ iCloud ในการตั้งค่าเพื่อซิงค์";
+"Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "การเข้าถึงเต็มรูปแบบช่วยให้คีย์บอร์ดคัดลอกรูปภาพที่บันทึกไว้ เพิ่มสิ่งที่คุณคัดลอก และค้นหาชื่อหรือหมายเลขในนั้นเมื่อคุณแตะ ค้นหาในข้อความที่คัดลอก";

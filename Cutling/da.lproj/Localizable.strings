@@ -1036,3 +1036,14 @@
 "Nothing to save from the clipboard" = "Intet at gemme i udklipsholderen";
 "Already saved" = "Allerede gemt";
 "Or swipe down on the Home Screen and type its name." = "Eller skub nedad på hjemmeskærmen, og skriv dens navn.";
+"Set up in two steps." = "Sæt op i to trin.";
+"No account, nothing collected. Cutlings sync only through your own iCloud." = "Ingen konto, intet indsamles. Cutlings synkroniseres kun via din egen iCloud.";
+"Step %lld of %lld" = "Trin %lld af %lld";
+"Tap %@ **Cutling** at the top of the screen to come back." = "Tryk på %@ **Cutling** øverst på skærmen for at komme tilbage.";
+"If you don’t see **Keyboards**, scroll to the bottom of Settings and find **Cutling** among your apps." = "Hvis du ikke kan se **Tastaturer**, så rul ned nederst i Indstillinger og find **Cutling** blandt dine apps.";
+"Skip" = "Spring over";
+"Cutling works this way in every app. To go back to your usual keyboard, touch and hold the globe key again." = "Cutling virker sådan i alle apps. Hold globustasten nede igen for at gå tilbage til dit sædvanlige tastatur.";
+"iCloud keeps your cutlings up to date on every device signed in to your Apple Account." = "iCloud holder dine cutlings opdaterede på alle enheder, der er logget ind på din Apple-konto.";
+"Off: cutlings stay on this device." = "Fra: cutlings bliver på denne enhed.";
+"Sign in to iCloud in Settings to sync." = "Log ind på iCloud i Indstillinger for at synkronisere.";
+"Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Fuld adgang lader tastaturet kopiere et gemt billede og tilføje det, du har kopieret, og finde et navn eller et nummer i det, når du trykker på Kig i kopieret tekst.";

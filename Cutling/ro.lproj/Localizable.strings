@@ -1031,3 +1031,14 @@
 "Nothing to save from the clipboard" = "Nimic de salvat din clipboard";
 "Already saved" = "Deja salvat";
 "Or swipe down on the Home Screen and type its name." = "Sau glisează în jos pe ecranul principal și scrie-i numele.";
+"Set up in two steps." = "Configurare în doi pași.";
+"No account, nothing collected. Cutlings sync only through your own iCloud." = "Fără cont, nu se colectează nimic. Cutling-urile se sincronizează doar prin propriul tău iCloud.";
+"Step %lld of %lld" = "Pasul %lld din %lld";
+"Tap %@ **Cutling** at the top of the screen to come back." = "Atinge %@ **Cutling** din partea de sus a ecranului ca să revii.";
+"If you don’t see **Keyboards**, scroll to the bottom of Settings and find **Cutling** among your apps." = "Dacă nu vezi **Tastaturi**, derulează până jos în Setări și caută **Cutling** printre aplicațiile tale.";
+"Skip" = "Omite";
+"Cutling works this way in every app. To go back to your usual keyboard, touch and hold the globe key again." = "Cutling funcționează așa în orice aplicație. Ca să revii la tastatura obișnuită, ține apăsată din nou tasta glob.";
+"iCloud keeps your cutlings up to date on every device signed in to your Apple Account." = "iCloud ține cutling-urile tale actualizate pe fiecare dispozitiv conectat la contul tău Apple.";
+"Off: cutlings stay on this device." = "Dezactivat: cutling-urile rămân pe acest dispozitiv.";
+"Sign in to iCloud in Settings to sync." = "Conectează-te la iCloud în Setări pentru a sincroniza.";
+"Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Acces complet permite tastaturii să copieze o imagine salvată, să adauge ce ai copiat și să găsească în ea un nume sau un număr când atingi Caută în textul copiat.";

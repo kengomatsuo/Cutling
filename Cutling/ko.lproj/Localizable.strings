@@ -1031,3 +1031,14 @@
 "Nothing to save from the clipboard" = "클립보드에 저장할 내용 없음";
 "Already saved" = "이미 저장됨";
 "Or swipe down on the Home Screen and type its name." = "또는 홈 화면에서 아래로 쓸어내리고 이름을 입력하세요.";
+"Set up in two steps." = "두 단계로 설정합니다.";
+"No account, nothing collected. Cutlings sync only through your own iCloud." = "계정이 없고 수집하는 정보도 없습니다. 컷링은 나만의 iCloud를 통해서만 동기화됩니다.";
+"Step %lld of %lld" = "%lld/%lld단계";
+"Tap %@ **Cutling** at the top of the screen to come back." = "화면 상단의 %@ **컷링**을(를) 탭하면 돌아옵니다.";
+"If you don’t see **Keyboards**, scroll to the bottom of Settings and find **Cutling** among your apps." = "**키보드**이(가) 보이지 않으면 설정 맨 아래로 스크롤하여 앱 목록에서 **컷링**을(를) 찾으세요.";
+"Skip" = "건너뛰기";
+"Cutling works this way in every app. To go back to your usual keyboard, touch and hold the globe key again." = "컷링은 모든 앱에서 이렇게 작동합니다. 평소 쓰던 키보드로 돌아가려면 지구본 키를 다시 길게 누르세요.";
+"iCloud keeps your cutlings up to date on every device signed in to your Apple Account." = "iCloud는 Apple 계정으로 로그인된 모든 기기에서 컷링을 최신 상태로 유지합니다.";
+"Off: cutlings stay on this device." = "끔: 컷링은 이 기기에만 보관됩니다.";
+"Sign in to iCloud in Settings to sync." = "동기화하려면 설정에서 iCloud에 로그인하세요.";
+"Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "전체 접근 권한을(를) 허용하면 키보드가 저장된 이미지를 복사하고, 복사한 내용을 추가하고, 「복사한 텍스트 살펴보기」를 탭할 때 그 안에서 이름이나 번호를 찾을 수 있습니다.";

@@ -11,6 +11,7 @@
 
 #if os(iOS)
 import UIKit
+import Observation
 import os
 
 /// What the recorder saw and kept, at debug level (scripts/keyboard-height-probe.sh reads it).
@@ -58,11 +59,11 @@ enum SystemKeyboardHeight {
 
 #if MAIN_APP
 /// Watches the keyboard the app's own fields show and saves Apple's height for this screen and orientation.
-@MainActor final class SystemKeyboardRecorder {
+@MainActor @Observable final class SystemKeyboardRecorder {
     static let shared = SystemKeyboardRecorder()
-    /// Whether Cutling's own keyboard is the one up (its Darwin notices).
-    private var cutlingUp = false
-    private var started = false
+    /// Whether Cutling's own keyboard is the one up (its Darwin notices). Switch to Cutling's line follows it.
+    private(set) var cutlingUp = false
+    @ObservationIgnored private var started = false
 
     func start() {
         guard !started else { return }
@@ -95,7 +96,7 @@ enum SystemKeyboardHeight {
     /// The latest frame, decided a moment later: Cutling's appeared and gone notices can arrive after the frame change of
     /// the switch they belong to. Only a field with autocorrection on (so Apple's predictive row shows, the height Cutling
     /// matches) counts.
-    private var pending: CGRect?
+    @ObservationIgnored private var pending: CGRect?
     private func consider(_ frame: CGRect?) {
         let responder = UIResponder.current
         frameLog.log("keyboard frame \(String(describing: frame), privacy: .public) field \(String(describing: responder.map { type(of: $0) }), privacy: .public) accessory \(responder?.inputAccessoryView?.bounds.height ?? -1) cutling \(self.cutlingUp)")
