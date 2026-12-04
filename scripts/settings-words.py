@@ -7,7 +7,8 @@ of Settings in the setup guide (Cutling/SettingsDemo.swift) shows Settings' word
   scripts/settings-words.py --check    also compares the bold names in each locale's two guide sentences with iOS's words
 
 Keys of the plist: "old" (iOS 17 to 25) and "new" (iOS 26 and later), each a dictionary by iOS's language name (en, en_GB,
-pt_BR, zh_CN ...), each holding the words named in WORDS below.
+pt_BR, zh_CN ...), each holding the words named in WORDS below ("new" also the globe list's, GLOBE_WORDS); and
+"keyboardNames" > "all", each iOS keyboard's own name by its identifier (en_GB: English (UK)).
 """
 import json, plistlib, re, subprocess, sys
 from pathlib import Path
@@ -23,6 +24,15 @@ WORDS = {
     "cellularData": ("System/Library/PrivateFrameworks/Preferences.framework/{l}.lproj/PSSystemPolicy.strings", "CELLULAR_DATA"),
     "footer": ("System/Library/PreferenceBundles/KeyboardSettings.bundle/{l}.lproj/Keyboard~iphone.strings", "APP_KEYBOARDS_INFO"),
     "footerLink": ("System/Library/PreferenceBundles/KeyboardSettings.bundle/{l}.lproj/Keyboard~iphone.strings", "APP_KEYBOARDS_INFO_LINK"),
+}
+# The keyboard list iOS shows when the globe key is held (GlobeDemo.swift), read from the newest runtime only: words a
+# language may lack, so a language without them still keeps its Settings words.
+GLOBE_WORDS = {
+    "keyboardSettings": ("System/Library/PrivateFrameworks/UIKitCore.framework/{l}.lproj/Localizable.strings", "Keyboard Settings\u2026"),
+    "emoji": ("System/Library/PrivateFrameworks/UIKitCore.framework/{l}.lproj/Localizable.strings", "emoji"),
+    "layoutQWERTY": ("System/Library/PreferenceBundles/KeyboardSettings.bundle/{l}.lproj/KeyboardLayouts.strings", "QWERTY"),
+    "layoutAZERTY": ("System/Library/PreferenceBundles/KeyboardSettings.bundle/{l}.lproj/KeyboardLayouts.strings", "AZERTY"),
+    "layoutQWERTZ": ("System/Library/PreferenceBundles/KeyboardSettings.bundle/{l}.lproj/KeyboardLayouts.strings", "QWERTZ"),
 }
 
 def runtimes():
@@ -44,7 +54,7 @@ def strings(path):
         out = subprocess.run(["plutil", "-convert", "xml1", "-o", "-", str(path)], capture_output=True)
         return plistlib.loads(out.stdout) if out.returncode == 0 else {}
 
-def read(root):
+def read(root, extra={}):
     root = Path(root)
     langs = sorted(p.name[:-6] for p in (root / "System/Library/PrivateFrameworks/Preferences.framework").glob("*.lproj"))
     table = {}
@@ -60,10 +70,31 @@ def read(root):
                     words[word] = cache[path][key]
                     break
         if len(words) == len(WORDS):
+            for word, (file, key) in extra.items():
+                for name in (l, l.split("_")[0], "en"):
+                    path = root / file.format(l=name)
+                    if path not in cache:
+                        cache[path] = strings(path) if path.exists() else {}
+                    if key in cache[path]:
+                        words[word] = cache[path][key]
+                        break
             table[l] = words
         else:
             print(f"  {l}: lacks {sorted(set(WORDS) - set(words))}, left out", file=sys.stderr)
     return table
+
+def indicators(root):
+    """Each iOS keyboard's own name (its UI-LanguageIndicator, "English (UK)", "Deutsch"), by keyboard identifier."""
+    names = {}
+    for plist in sorted((Path(root) / "System/Library/TextInput").glob("TextInput_*.bundle/Keyboard-*.plist")):
+        try:
+            with open(plist, "rb") as f:
+                name = plistlib.load(f).get("UI-LanguageIndicator")
+        except Exception:
+            continue
+        if name:
+            names[plist.stem[len("Keyboard-"):]] = name
+    return names
 
 def bold_runs(s):
     return re.findall(r"\*\*(.+?)\*\*", s)
@@ -93,12 +124,14 @@ def main():
     out = {}
     for name, (version, root) in found.items():
         print(f"{name}: iOS {'.'.join(map(str, version))}", file=sys.stderr)
-        out[name] = read(root)
+        out[name] = read(root, GLOBE_WORDS if name == "new" else {})
         print(f"  {len(out[name])} languages", file=sys.stderr)
-    for l in sorted(set(out["old"]) & set(out["new"])):
+    for l in sorted(set(out["old"]) & set(out["new"])):  # the Settings words only; the globe's are iOS 26's alone
         for w in WORDS:
             if out["old"][l][w] != out["new"][l][w]:
                 print(f"  differs {l} {w}: {out['old'][l][w]!r} -> {out['new'][l][w]!r}")
+    out["keyboardNames"] = {"all": indicators(found["new"][1])}
+    print(f"  {len(out['keyboardNames']['all'])} keyboard names", file=sys.stderr)
     with open(REPO / "Cutling/SettingsWords.plist", "wb") as f:
         plistlib.dump(out, f, fmt=plistlib.FMT_BINARY, sort_keys=True)
     print(f"wrote Cutling/SettingsWords.plist ({(REPO / 'Cutling/SettingsWords.plist').stat().st_size} bytes)", file=sys.stderr)

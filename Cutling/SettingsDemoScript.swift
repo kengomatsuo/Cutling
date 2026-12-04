@@ -27,6 +27,11 @@ struct SettingsWords: Equatable {
     /// The sentence under the keyboards, and the link that ends it.
     var footer = ""
     var footerLink = ""
+    /// The globe key's list (GlobeDemo): its first row, the Emoji keyboard's name, and the names of the letter layouts
+    /// iOS writes under a keyboard (QWERTY, AZERTY, QWERTZ). iOS 26 and later only; empty on the old system.
+    var keyboardSettings = ""
+    var emoji = ""
+    var layouts: [String: String] = [:]
 
     init() {}
 
@@ -39,6 +44,9 @@ struct SettingsWords: Equatable {
         cellularData = words["cellularData"] ?? ""
         footer = words["footer"] ?? ""
         footerLink = words["footerLink"] ?? ""
+        keyboardSettings = words["keyboardSettings"] ?? ""
+        emoji = words["emoji"] ?? ""
+        for layout in ["QWERTY", "AZERTY", "QWERTZ"] { if let name = words["layout" + layout] { layouts[layout] = name } }
     }
 
     var isComplete: Bool {

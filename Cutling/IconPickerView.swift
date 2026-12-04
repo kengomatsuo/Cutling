@@ -279,7 +279,7 @@ struct IconPickerView: View {
             #if os(iOS)
             // iOS's own search field: its magnifier, placeholder and clear button.
             // Shortcuts' field (iPhone 18 Pro Max, iOS 27.2): 32 to 408 at rest; searching, 32 to 350 with its x at 360 to 404.
-            HStack(spacing: 10) {
+            HStack(spacing: searchShown ? 10 : 0) {
                 SystemSearchField(text: $searchText, focused: $searchFocused, lift: $keyboardLift, placeholder: String(localized: "Search Symbols")) {
                     // From the press itself, before the keyboard comes: the colours go and the card rises as the sheet does.
                     withAnimation(Self.searchMotion) { searchShown = true }
@@ -290,24 +290,28 @@ struct IconPickerView: View {
                     DispatchQueue.main.async { endSearch() }
                 }
                 .frame(height: 44)
-                if searchShown {
-                    // Shortcuts' end-search button: a 44 pt circle of the field's fill with an x, which clears the words and
-                    // puts the keyboard away.
-                    Button {
-                        endSearch()
-                        // The keyboard goes on the next turn, once the layout's motion has begun.
-                        DispatchQueue.main.async { searchFocused = false }
-                    } label: {
-                        Image(systemName: "xmark").font(.system(size: 20, weight: .medium)).foregroundStyle(.primary)
-                            .frame(width: 44, height: 44)
-                            .background(Color(uiColor: Self.fieldFill), in: Circle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(Text("Cancel"))
-                    .accessibilityIdentifier("iconSearchCancel")
-                    // Fades in at full size as the field narrows, as Shortcuts' does.
-                    .transition(.opacity)
+                // The end-search button's place: the field narrows to make room as the search begins.
+                Color.clear.frame(width: searchShown ? 44 : 0, height: 44)
+            }
+            // Shortcuts' end-search button: a 44 pt circle of the field's fill with an x, which clears the words and puts the
+            // keyboard away. It is laid out with the field from the start and only fades, so it rises with the field as the
+            // card does (filmed, iOS 27.2); inserted, it stood at its end place while the field was still sliding up.
+            .overlay(alignment: .trailing) {
+                Button {
+                    endSearch()
+                    // The keyboard goes on the next turn, once the layout's motion has begun.
+                    DispatchQueue.main.async { searchFocused = false }
+                } label: {
+                    Image(systemName: "xmark").font(.system(size: 20, weight: .medium)).foregroundStyle(.primary)
+                        .frame(width: 44, height: 44)
+                        .background(Color(uiColor: Self.fieldFill), in: Circle())
                 }
+                .buttonStyle(.plain)
+                .opacity(searchShown ? 1 : 0)
+                .allowsHitTesting(searchShown)
+                .accessibilityHidden(!searchShown)
+                .accessibilityLabel(Text("Cancel"))
+                .accessibilityIdentifier("iconSearchCancel")
             }
             .padding(.leading, 4)
             .padding(.trailing, searchShown ? 8 : 4)
