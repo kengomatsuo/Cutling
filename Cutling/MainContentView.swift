@@ -43,24 +43,6 @@ enum MainContentMode: Equatable {
     case selecting
 }
 
-#if os(iOS)
-/// The More button shows the recover-where popover right after the walkthrough
-/// finishes, otherwise the usual contextual More tip. Only one popover can
-/// attach to a view, so this swaps between them.
-private struct MoreButtonTipModifier: ViewModifier {
-    let recoverActive: Bool
-    let moreTip: MoreMenuTip
-    let recoverTip: RecoverWhereTip
-    func body(content: Content) -> some View {
-        if recoverActive {
-            content.popoverTip(recoverTip, arrowEdge: .top)
-        } else {
-            content.popoverTip(moreTip, arrowEdge: .top)
-        }
-    }
-}
-#endif
-
 // MARK: - Main Content
 
 struct MainContentView: View {
@@ -133,12 +115,13 @@ struct MainContentView: View {
 
     // MARK: TipKit (iOS)
     private let moreMenuTip = MoreMenuTip()
-    private let recoverWhereTip = RecoverWhereTip()
 
-    // MARK: Interactive Tutorial (iOS)
-    private var tutorial: TutorialCoordinator { .shared }
-    @AppStorage("hasCompletedSetup") private var hasCompletedSetup = false
-    @AppStorage("hasSeenInteractiveTutorial") private var hasSeenInteractiveTutorial = false
+    // MARK: Lessons (iOS)
+    private var lessons: LessonProgress { .shared }
+    private var lessonsRouter: LessonsRouter { .shared }
+    private var editPractice: EditPractice { .shared }
+    private let lessonsWhereTip = LessonsWhereTip()
+    @State private var keyboardStatus = KeyboardStatus()
     #endif
 
     init(
@@ -463,129 +446,32 @@ struct MainContentView: View {
                 #endif
         }
         #if os(iOS)
-        .tutorialOverlay(.grid)
-        // After the overlay, so the bar draws above the dim.
-        .tutorialHUD(.grid)
-        .animation(.easeInOut(duration: 0.25), value: tutorial.isActive)
-        .animation(.easeInOut(duration: 0.25), value: tutorial.step)
-        // Auto-launch once for anyone who hasn't seen it: fresh setups (when
-        // hasCompletedSetup flips true) and existing users on update (caught on
-        // appear). Always skippable; never shown again once seen or skipped.
-        .onAppear { startTutorialIfUnseen() }
-        #if DEBUG && os(iOS)
+        .lessonStrip(on: .library)
+        .sheet(isPresented: Binding(get: { lessonsRouter.showList }, set: { lessonsRouter.showList = $0 })) {
+            LessonsSheet().environmentObject(store)
+        }
+        #if DEBUG
+        .onAppear {
+            // `-LESSONS_TRYME` adds Try Me as setup does, and `-OPEN_LESSONS` opens How to Use Cutling, for the lessons' walk.
+            let arguments = ProcessInfo.processInfo.arguments
+            if arguments.contains("-LESSONS_TRYME") { StarterCutling.addIfEmpty(to: store) }
+            if arguments.contains("-OPEN_LESSONS") { DispatchQueue.main.async { lessonsRouter.showList = true } }
+        }
         .onAppear {
             // `-OPEN_TRY_IT`: the keyboard journey starts on the setup guide's Try It page, with no taps through the toolbar and the guide.
             if ProcessInfo.processInfo.arguments.contains("-OPEN_TRY_IT") { DispatchQueue.main.async { activeSheet = .keyboardSetup } }
         }
         #endif
-        .onChange(of: hasCompletedSetup) { _, _ in startTutorialIfUnseen() }
-        // Search can filter the target card out of the grid, leaving the
-        // spotlight with nothing to resolve, so it stays shut for the duration.
-        .onChange(of: tutorial.isActive, initial: true) { _, active in
-            if active { closeSearchForTutorial() }
+        .onAppear { lessons.refresh(store: store); keyboardStatus.refresh() }
+        // The keyboard ran in another app while this one slept: what it did is read again on coming back.
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { lessons.refresh(store: store); keyboardStatus.refresh() }
         }
-        .onChange(of: searchIsPresented) { _, presented in
-            if presented, !tutorial.allowsSearch { closeSearchForTutorial() }
-        }
-        // Drive navigation for the steps the walkthrough performs itself.
-        .onChange(of: tutorial.step) { _, step in
-            switch step {
-            case .createdCelebrate, .recoveredCelebrate, .editOpen, .deleteOpen:
-                // Centre the relevant card (celebration / ⋯). The scroll must wait
-                // for the transition that precedes each of these steps to finish
-                // (the create sheet dismissing, the editor or Recently Deleted
-                // popping) and for the card to be laid out — firing it inline lands
-                // the card at the screen edge instead of centred.
-                guard let id = store.lastAddedCutlingID else { break }
-                Task { @MainActor in
-                    try? await Task.sleep(for: .seconds(0.5))
-                    guard tutorial.step == step else { return }
-                    withAnimation(.easeInOut(duration: 0.3)) {
-                        scrollGrid(toCard: id)
-                    }
-                }
-            case .recoverIntro:
-                // Wait for the edit editor to finish popping before pushing
-                // Recently Deleted, otherwise the navigation races and the
-                // pushed screen comes up blank.
-                Task { @MainActor in
-                    try? await Task.sleep(for: .seconds(0.6))
-                    if tutorial.step == .recoverIntro, !showRecentlyDeleted {
-                        showRecentlyDeleted = true
-                    }
-                }
-            default: break
-            }
-        }
-        // Forced advancement: react to the real action behind each step.
-        .onChange(of: activeSheet) { _, sheet in
-            if case .newCutling = sheet { tutorial.advance(from: .createAdd) }
-            // The create editor was dismissed without saving — restart create.
-            if sheet == nil {
-                switch tutorial.step {
-                case .createName, .createSave: tutorial.reset(to: .createAdd)
-                default: break
-                }
-            }
-        }
-        .onChange(of: store.cutlings.count) { oldValue, newValue in
-            if newValue > oldValue { tutorial.advance(from: .createSave) }
-            if newValue < oldValue { tutorial.advance(from: .deleteConfirm) }
-        }
-        .onChange(of: selectedItem) { _, item in
-            if item != nil {
-                // A tap on the card opens the editor for both the edit and delete steps.
-                tutorial.advance(from: .editOpen)
-                tutorial.advance(from: .deleteOpen)
-            } else {
-                tutorial.advance(from: .editSave)
-            }
-        }
-        .onChange(of: store.recentlyDeleted.count) { oldValue, newValue in
-            if newValue < oldValue {
-                let wasRecovering = tutorial.step == .recoverTap
-                tutorial.advance(from: .recoverTap)   // → recoveredCelebrate
-                if wasRecovering { showRecentlyDeleted = false }   // return home to celebrate
-            }
-        }
+        .onChange(of: store.cutlings.count) { _, _ in lessons.refresh(store: store) }
+        // Edit, Delete and Recover begins: the grid scrolls once so Try Me's card is in view.
+        .onChange(of: editPractice.beganToken) { _, _ in scrollGrid(toCard: editPractice.sampleID) }
         #endif
     }
-
-    #if os(iOS)
-    /// Launches the walkthrough exactly once for any user who hasn't seen it —
-    /// both fresh setups (after "Get Started") and existing users on update.
-    /// Always skippable. The short delay lets the setup / What's New sheet
-    /// dismiss and the grid settle so the spotlight lands on the real controls.
-    private func startTutorialIfUnseen() {
-        #if DEBUG
-        let args = ProcessInfo.processInfo.arguments
-        if args.contains("-SNAPSHOT_MODE") || CutlingApp.isKeyboardTestRun { return }
-        #endif
-        guard hasCompletedSetup, !hasSeenInteractiveTutorial, !tutorial.isActive else { return }
-        // The walkthrough's first act is creating a cutling; at the text limit
-        // the + only raises an alert and the flow could never proceed.
-        guard store.canAdd(.text).allowed else { return }
-        Task { @MainActor in
-            try? await Task.sleep(for: .seconds(0.8))
-            guard hasCompletedSetup, !hasSeenInteractiveTutorial, !tutorial.isActive else { return }
-            // Mark it seen the moment it starts, not when it ends: a force-quit
-            // (or a crash) part-way through otherwise replays the whole thing on
-            // every launch, creating another cutling each time. HIG: "don't
-            // present it again on subsequent launches." The contextual TipKit
-            // hints gated on this flag also test `!tutorial.isActive`, so they
-            // still stay quiet until the walkthrough is actually over.
-            hasSeenInteractiveTutorial = true
-            tutorial.start()
-        }
-    }
-
-    /// Force the search field shut while the walkthrough runs. `.searchable`
-    /// offers no `disabled`, so this is the only way to keep the grid unfiltered.
-    private func closeSearchForTutorial() {
-        searchText = ""
-        searchIsPresented = false
-    }
-    #endif
 
     // MARK: - Main Content View
     
@@ -624,7 +510,6 @@ struct MainContentView: View {
                 Button("Search") { searchIsPresented = true }.keyboardShortcut("f", modifiers: .command)
             }
             .opacity(0).frame(width: 0, height: 0).allowsHitTesting(false).accessibilityHidden(true)
-            .disabled(!tutorial.allowsAddButton)
         }
         #endif
         .toolbar {
@@ -653,7 +538,7 @@ struct MainContentView: View {
                             Image(systemName: "keyboard")
                         }
                         .accessibilityIdentifier("keyboardToolbarButton")
-                        .disabled(!tutorial.allowsUnrelatedControls)
+                        .popoverTip(lessonsWhereTip, arrowEdge: .top)
                         .id(toolbarWidthClass)
                     }
                     .matchedTransitionSource(id: keyboardButtonZoomID, in: zoomNamespace)
@@ -665,7 +550,7 @@ struct MainContentView: View {
                             Image(systemName: "keyboard")
                         }
                         .accessibilityIdentifier("keyboardToolbarButton")
-                        .disabled(!tutorial.allowsUnrelatedControls)
+                        .popoverTip(lessonsWhereTip, arrowEdge: .top)
                     }
                 }
                 #endif
@@ -785,6 +670,11 @@ struct MainContentView: View {
         let groups = shown
         if groups.pinned.isEmpty && groups.rest.isEmpty {
             ScrollView {
+                #if os(iOS)
+                if let info = lessonsCard {
+                    LessonsCard(info: info).padding(.horizontal, 16).padding(.top, 16)
+                }
+                #endif
                 Group {
                     if searchText.isEmpty {
                         ContentUnavailableView(
@@ -812,12 +702,7 @@ struct MainContentView: View {
                 showsTip: mode == .selecting,
                 copiedID: copiedID,
                 zoomNamespace: zoomNamespace,
-                tutorial: GridTutorial(
-                    isActive: tutorial.isActive,
-                    targetID: store.lastAddedCutlingID,
-                    targetMode: tutorial.cardMode(isTarget: true),
-                    otherMode: tutorial.cardMode(isTarget: false)
-                ),
+                lessons: lessonsCard,
                 scrollRequest: scrollRequest,
                 selectedIDs: $selectedCutlingIDs,
                 actions: cardActions,
@@ -837,6 +722,19 @@ struct MainContentView: View {
     }
 
     #if os(iOS)
+    /// The lessons card, while it is offered, not closed and a lesson is left; not while searching or selecting.
+    private var lessonsCard: LessonsCardInfo? {
+        guard lessons.offered, !lessons.cardClosed, lessons.remaining > 0, searchText.isEmpty, mode == .browsing else { return nil }
+        return LessonsCardInfo(
+            done: lessons.doneCount, total: lessons.visible.count,
+            next: lessons.next(keyboardAdded: keyboardStatus.keyboardAdded).map { String(localized: $0.title) },
+            open: { lessonsRouter.showList = true },
+            close: {
+                withAccessibleAnimation { lessons.cardClosed = true }
+                LessonsWhereTip.closed = true
+            })
+    }
+
     /// A group's cards were dropped in a new order: only the cutlings that moved are saved and synced.
     private func applyReorder(_ order: [UUID]) {
         store.setSortOrders(GridReorder.sortOrders(all: store.cutlings.map { ($0.id, $0.sortOrder) }, group: order))
@@ -853,52 +751,30 @@ struct MainContentView: View {
     #if os(iOS)
     @ViewBuilder
     private var addMenu: some View {
-        // During the walkthrough's first step, + opens a text cutling directly
-        // (no submenu) so the tutorial can spotlight a single concrete action.
-        if tutorial.isActive && tutorial.step == .createAdd {
+        Menu {
             Button {
-                let canAddText = store.canAdd(.text)
-                if canAddText.allowed {
-                    activeSheet = .newCutling(NewCutlingDraft(kind: .text))
+                newTextCutling()
+            } label: {
+                Label("Text Cutling", systemImage: "doc.text")
+                    .accessibilityIdentifier("newTextCutling")
+            }
+            Button {
+                let canAddImage = store.canAdd(.image)
+                if canAddImage.allowed {
+                    activeSheet = .newCutling(NewCutlingDraft(kind: .image))
                 } else {
-                    unlockDraft = NewCutlingDraft(kind: .text)
-                    limitAlertMessage = canAddText.reason ?? String(localized: "Cannot add text cutling")
+                    unlockDraft = NewCutlingDraft(kind: .image)
+                    limitAlertMessage = canAddImage.reason ?? String(localized: "Cannot add image cutling")
                 }
             } label: {
-                Image(systemName: "plus")
+                Label("Image Cutling", systemImage: "photo")
             }
-            .accessibilityLabel(String(localized: "Add cutling"))
-            .accessibilityIdentifier("addCutlingButton")
-            .tutorialFrame(.addButton)
-            .disabled(!tutorial.allowsAddButton)
-        } else {
-            Menu {
-                Button {
-                    newTextCutling()
-                } label: {
-                    Label("Text Cutling", systemImage: "doc.text")
-                        .accessibilityIdentifier("newTextCutling")
-                }
-                Button {
-                    let canAddImage = store.canAdd(.image)
-                    if canAddImage.allowed {
-                        activeSheet = .newCutling(NewCutlingDraft(kind: .image))
-                    } else {
-                        unlockDraft = NewCutlingDraft(kind: .image)
-                        limitAlertMessage = canAddImage.reason ?? String(localized: "Cannot add image cutling")
-                    }
-                } label: {
-                    Label("Image Cutling", systemImage: "photo")
-                }
-            } label: {
-                Image(systemName: "plus")
-            }
-            .menuIndicator(.hidden)
-            .accessibilityLabel(String(localized: "Add cutling"))
-            .accessibilityIdentifier("addCutlingButton")
-            .tutorialFrame(.addButton)
-            .disabled(!tutorial.allowsAddButton)
+        } label: {
+            Image(systemName: "plus")
         }
+        .menuIndicator(.hidden)
+        .accessibilityLabel(String(localized: "Add cutling"))
+        .accessibilityIdentifier("addCutlingButton")
     }
 
     /// A new text cutling's editor, or the unlock hand-off at the free limit: the + menu's Text Cutling and ⌘N.
@@ -1008,13 +884,7 @@ struct MainContentView: View {
         .menuIndicator(.hidden)
         .accessibilityLabel(String(localized: "More options"))
         #if os(iOS)
-        .tutorialFrame(.moreButton)
-        .disabled(!tutorial.allowsMoreButton)
-        .modifier(MoreButtonTipModifier(
-            recoverActive: tutorial.recoverWhereActive,
-            moreTip: moreMenuTip,
-            recoverTip: recoverWhereTip
-        ))
+        .popoverTip(moreMenuTip, arrowEdge: .top)
         #endif
     }
 

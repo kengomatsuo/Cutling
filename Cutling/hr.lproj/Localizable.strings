@@ -1042,3 +1042,30 @@
 "Off: cutlings stay on this device." = "Isključeno: cutlinzi ostaju na ovom uređaju.";
 "Sign in to iCloud in Settings to sync." = "Za sinkronizaciju se prijavi u iCloud u Postavkama.";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Puni pristup omogućuje tipkovnici da kopira spremljenu sliku, doda ono što si kopirao i u tome pronađe ime ili broj kad dodirneš Potraži u kopiranom tekstu.";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "%lld od %lld gotovo";
+"Next: %@" = "Sljedeće: %@";
+"Find the lessons here, under How to Use Cutling." = "Lekcije su ovdje, u odjeljku Kako koristiti Cutling.";
+"Use a Cutling" = "Upotrijebi Cutling";
+"Fill a Blank" = "Popuni prazninu";
+"One cutling, a different answer each time." = "Jedan Cutling, svaki put drukčiji odgovor.";
+"Make Your Own" = "Napravi svoj";
+"Save something you type again and again." = "Spremi ono što stalno ponovno tipkaš.";
+"Edit, Delete and Recover" = "Uredi, izbriši i vrati";
+"Change a cutling, remove it and bring it back." = "Promijeni Cutling, izbriši ga i vrati.";
+"Tap **%@** on the keyboard." = "Dodirni **%@** na tipkovnici.";
+"This lesson needs Cutling’s keyboard." = "Ova lekcija treba Cutlingovu tipkovnicu.";
+"Choose an answer for the blank, then tap **Insert**." = "Odaberi odgovor za prazninu pa dodirni **Umetni**.";
+"Filled in and typed." = "Popunjeno i upisano.";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "Praznina pita svaki put, pa jedan Cutling odgovara na mnogo odgovora. Dodaj je u svoj Cutling s **Pitaj svaki put** u uređivaču.";
+"On My Way" = "Na putu";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "Na putu sam! Vidimo se {Kada: uskoro | za 10 minuta | za sat vremena}.";
+"Start with one of these, or anything you like." = "Počni s jednim od ovih ili s bilo čime što želiš.";
+"Typed. It’s on your keyboard in every app." = "Upisano. Na tvojoj je tipkovnici u svakoj aplikaciji.";
+"To make another, tap %@ in your library." = "Za još jedan dodirni %@ u svojoj biblioteci.";
+"Practice in Your Library" = "Vježbaj u svojoj biblioteci";
+"Tap **%@** and change its text." = "Dodirni **%@** i promijeni mu tekst.";
+"Touch and hold **%@**, then choose **Delete**." = "Dodirni i zadrži **%@**, pa odaberi **Obriši**.";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Nije nestao. Dodirni %@ pri vrhu, pa **Nedavno izbrisano**.";
+"Clear" = "Očisti";

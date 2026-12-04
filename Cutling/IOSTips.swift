@@ -80,7 +80,7 @@ struct InputTypeMatchTip: Tip {
 
 /// Fill-ins and date stamps live behind the editor's Add Fill-in or Date row, which a person
 /// writing plain snippets never needs to open. Shown once, from the second time a text cutling's
-/// editor opens, so it never lands on top of the tutorial's first edit.
+/// editor opens.
 struct FillInTip: Tip {
     static let openedTextEditor = Event(id: "openedTextEditor")
 
@@ -90,74 +90,21 @@ struct FillInTip: Tip {
     }
     var image: Image? { Image(systemName: "curlybraces") }
 
-    /// Set while the interactive walkthrough runs, whose own step teaches blanks.
-    @Parameter(.transient) static var tutorialActive: Bool = false
+    /// Set while a lesson page or the lesson strip is up (`LessonQuiet`).
+    @Parameter(.transient) static var lessonActive: Bool = false
 
     var rules: [Rule] {
         #Rule(Self.openedTextEditor) { $0.donations.count >= 2 }
-        #Rule(Self.$tutorialActive) { $0 == false }
+        #Rule(Self.$lessonActive) { $0 == false }
     }
     var options: [Option] { MaxDisplayCount(1) }
 }
 
-// MARK: - Interactive tutorial: in-sheet steps (native popovers)
-//
-// The editor (create / edit) steps use TipKit popovers instead of the custom
-// overlay so the system handles anchoring, scrolling, and keyboard avoidance.
-// The coordinator drives `EditorTipAnchor` (with a 2s debounce and dismiss
-// while typing); each tip is eligible only when the anchor matches.
-// (#Rule can't read enum rawValue, so the raw ints are inlined.)
-//
-// The walkthrough's parameters are transient: TipKit keeps a parameter between launches, so one set when the app was
-// killed mid-walk left its tip on every later editor (TutorialLeftoverTipUITests).
-
-enum EditorTipAnchor: Int {
-    case none = -1, name = 0, text = 1, save = 2, back = 3, delete = 4
-}
-
-struct EditorNameTip: Tip {
-    @Parameter(.transient) static var anchor: Int = -1
-    var title: Text { Text("Give your cutling a name.") }
-    var rules: [Rule] { #Rule(Self.$anchor) { $0 == 0 } }
-    var options: [Option] { MaxDisplayCount(1000) }
-}
-
-struct EditorTextTip: Tip {
-    @Parameter(.transient) static var anchor: Int = -1
-    var title: Text { Text("Now type the text you want to save.") }
-    var rules: [Rule] { #Rule(Self.$anchor) { $0 == 1 } }
-    var options: [Option] { MaxDisplayCount(1000) }
-}
-
-struct EditorSaveTip: Tip {
-    @Parameter(.transient) static var anchor: Int = -1
-    var title: Text { Text("Tap here to save your cutling.") }
-    var rules: [Rule] { #Rule(Self.$anchor) { $0 == 2 } }
-    var options: [Option] { MaxDisplayCount(1000) }
-}
-
-struct EditorBackTip: Tip {
-    @Parameter(.transient) static var anchor: Int = -1
-    // Same wording as the step's own instruction, so the tip and the
-    // walkthrough never say the same thing two different ways.
-    var title: Text { Text("Edit the text, then tap Back. Your changes save automatically.") }
-    var rules: [Rule] { #Rule(Self.$anchor) { $0 == 3 } }
-    var options: [Option] { MaxDisplayCount(1000) }
-}
-
-struct EditorDeleteTip: Tip {
-    @Parameter(.transient) static var anchor: Int = -1
-    var title: Text { Text("Scroll down and tap Delete Cutling to remove it.") }
-    var rules: [Rule] { #Rule(Self.$anchor) { $0 == 4 } }
-    var options: [Option] { MaxDisplayCount(1000) }
-}
-
-/// Popover on the toolbar More button, shown once the walkthrough finishes via
-/// the recover step, to teach where Recently Deleted lives.
-struct RecoverWhereTip: Tip {
-    @Parameter static var active: Bool = false
-    var title: Text { Text("Open the More menu, then Recently Deleted, to restore anything you removed.") }
-    var rules: [Rule] { #Rule(Self.$active) { $0 == true } }
-    var options: [Option] { MaxDisplayCount(1000) }
+/// Says where the lessons live once the library's card is closed: How to Use Cutling in Keyboard settings.
+struct LessonsWhereTip: Tip {
+    @Parameter(.transient) static var closed: Bool = false
+    var title: Text { Text("Find the lessons here, under How to Use Cutling.") }
+    var rules: [Rule] { #Rule(Self.$closed) { $0 == true } }
+    var options: [Option] { MaxDisplayCount(1) }
 }
 #endif

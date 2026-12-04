@@ -46,7 +46,6 @@ struct TextDetailView: View {
     @State private var value: String
     @State private var icon: String
     @State private var showIconPicker = false
-    @State private var showLeaveTutorialAlert = false
     @State private var showLimitAlert = false
     @State private var limitAlertMessage = ""
     @State private var hasClipboardText = false
@@ -67,7 +66,6 @@ struct TextDetailView: View {
     /// Latched true the first time the Name field is focused. While false the
     /// walkthrough auto-focuses the title; once true nothing auto-focuses it
     /// again. Resets with the view (a new create sheet / relaunch starts fresh).
-    @State private var nameFocusedOnce = false
     @State private var userSetInputType: Bool
     @State private var userDidPickIcon = false
     @State private var sensitiveContentTypes: Set<SensitiveContentType> = []
@@ -115,16 +113,6 @@ struct TextDetailView: View {
     /// Cancel and Esc set this so closing the window writes nothing.
     @State private var discarding = false
     @State private var showSuggest = false
-    #endif
-
-    #if os(iOS)
-    private let editorNameTip = EditorNameTip()
-    private let editorTextTip = EditorTextTip()
-    #if os(iOS)
-    #endif
-    private let editorSaveTip = EditorSaveTip()
-    private let editorBackTip = EditorBackTip()
-    private let editorDeleteTip = EditorDeleteTip()
     #endif
 
     init(
@@ -197,7 +185,7 @@ struct TextDetailView: View {
             siriTips: showSiriTips, dismissed: saveTipDismissed,
             addRunCount: ShortcutTeaching.addFromClipboardRunCount(), sessions: saveTipSessionsAtOpen,
             textFromClipboard: textFromClipboard, isNewTextEditor: !isEditing,
-            walkthroughActive: TutorialCoordinator.shared.isActive)
+            walkthroughActive: LessonQuiet.shared.isActive)
     }
 
     /// `rules.copyTip`: on a saved cutling, Apple's tip with its own saved name in the phrase.
@@ -207,7 +195,7 @@ struct TextDetailView: View {
             siriTips: showSiriTips, dismissed: copyTipDismissed,
             copyRunCount: ShortcutTeaching.copyCutlingRunCount(), editorOpens: editorOpensAtOpen + 1,
             isSavedCutling: true, hasName: !item.name.isEmpty,
-            walkthroughActive: TutorialCoordinator.shared.isActive)
+            walkthroughActive: LessonQuiet.shared.isActive)
     }
 
     private var copyTipIntent: OpenCutlingByIDIntent? {
@@ -291,15 +279,11 @@ struct TextDetailView: View {
         if presentedAsSheet {
             NavigationStack {
                 formContent
-                    .newCutlingSheetGuard(holdsInput: holdsInput, holdsStill: tutorialGuardsDismiss || showTextPage,
+                    .newCutlingSheetGuard(holdsInput: holdsInput, holdsStill: showTextPage,
                                           canSave: canSave, save: saveAndDismiss, draft: unsentDraft)
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
-                            NewCutlingCloseButton(holdsInput: holdsInput, intercept: {
-                                guard tutorialGuardsDismiss else { return false }
-                                showLeaveTutorialAlert = true
-                                return true
-                            }, close: { dismiss() })
+                            NewCutlingCloseButton(holdsInput: holdsInput, close: { dismiss() })
                         }
                         compactUndoToolbarContent
                         ToolbarItem(placement: .confirmationAction) {
@@ -312,26 +296,18 @@ struct TextDetailView: View {
                                 .buttonStyle(.borderedProminent).tint(.brandGreen)
                                 .accessibilityLabel("Save")
                                 .disabled(!canSave)
-                                .popoverTip(editorSaveTip, arrowEdge: .top)
                             } else {
                                 Button("Done") {
                                     saveAndDismiss()
                                 }
                                 .disabled(!canSave)
-                                .popoverTip(editorSaveTip, arrowEdge: .top)
                             }
                         }
                     }
-                    .tutorialHUD(.editor)
             }
         } else {
             formContent
-                .navigationBarBackButtonHidden(tutorialInterceptsBack)
-                .toolbar {
-                    undoRedoToolbarContent
-                    tutorialBackToolbarContent
-                }
-                .tutorialHUD(.editor)
+                .toolbar { undoRedoToolbarContent }
                 .onWillDisappear {
                     undoHandler.closeAllGroups()
                     autoSave()
@@ -705,25 +681,13 @@ struct TextDetailView: View {
     // MARK: - Form Content
 
     private var formContent: some View {
-        ScrollViewReader { proxy in
         Form {
-            #if os(iOS)
-            // Edit step: the back tip is shown inline at the top (anchoring a
-            // popover to the system Back button isn't reliable).
-            if isEditing {
-                TipView(editorBackTip)
-                    .listRowBackground(Color.clear)
-            }
-            #endif
             Section {
                 TextField("", text: undoHandler.binding($name, actionName: String(localized: "Change Name")), prompt: namePrompt)
                     .accessibilityLabel("Name")
                     .focused($focusedField, equals: .name)
                     .submitLabel(.next)
                     .onSubmit { handleNameSubmit() }
-                    #if os(iOS)
-                    .popoverTip(editorNameTip, arrowEdge: .top)
-                    #endif
             } header: {
                 HStack(spacing: 6) {
                     Text("Name")
@@ -770,10 +734,6 @@ struct TextDetailView: View {
                     } message: {
                         Text("Separate choices with commas.")
                     }
-                    #if os(iOS)
-                    .id("tutorialTextSection")
-                    .popoverTip(editorTextTip, arrowEdge: .top)
-                    #endif
                     .onChange(of: value) { oldValue, newValue in valueChanged(from: oldValue, to: newValue) }
 
                 #if os(macOS)
@@ -885,10 +845,6 @@ struct TextDetailView: View {
                         dismiss()
                     }
                     .frame(maxWidth: .infinity, alignment: .center)
-                    .id("tutorialDeleteButton")
-                    #if os(iOS)
-                    .popoverTip(editorDeleteTip, arrowEdge: .bottom)
-                    #endif
                 }
             }
         }
@@ -937,166 +893,14 @@ struct TextDetailView: View {
             undoHandler.closeAllGroups()
             undoManager?.removeAllActions()
         }
-        #if os(iOS)
-        .alert("Leave Tutorial?", isPresented: $showLeaveTutorialAlert) {
-            Button("Leave", role: .destructive) {
-                TutorialCoordinator.shared.skip()
-                dismiss()
-            }
-            Button("Continue Tutorial", role: .cancel) {
-                TutorialCoordinator.shared.resumeEditorTips()
-            }
-        } message: {
-            Text("You can restart it anytime from How to Use Cutling in the keyboard settings.")
-        }
-        // Only reveal the tip once the zoom transition (and any scroll) settles.
-        .onAppear { revealEditorTip(proxy) }
-        // The walkthrough's bar rides above the keyboard; once the box has the keyboard the page lifts the box above the
-        // bar, which otherwise sat over it and hid what was typed (seen on the iPhone).
-        .onChange(of: boxEditing) { _, editing in
-            guard editing, TutorialCoordinator.shared.isActive else { return }
-            Task { @MainActor in
-                try? await Task.sleep(for: .milliseconds(350))   // the keyboard's rise
-                withAnimation(.smooth) { proxy.scrollTo("tutorialTextSection", anchor: .top) }
-            }
-        }
-        .onChange(of: TutorialCoordinator.shared.step) { oldStep, newStep in
-            focusForTutorialStep()
-            // The blank's sheet is still leaving when its Done moves the walkthrough to Save, and iOS before 26 drops a popover
-            // asked for then and never asks again: once the sheet has gone, the Save tip is shown afresh.
-            if oldStep == .createFillIn, newStep == .createSave, !isEditing {
-                if #unavailable(iOS 26) {
-                    Task { @MainActor in
-                        try? await Task.sleep(for: .seconds(0.7))
-                        TutorialCoordinator.shared.resumeEditorTips()
-                    }
-                }
-            }
-            // Same-sheet create transition (name → value) has no new appearance,
-            // so show the text tip right away — but only if nothing is focused.
-            // Presenting a popover while the user is in a field resigns first
-            // responder and eats their keystrokes; once they put the keyboard
-            // down, `editorFocusChanged` anchors it instead.
-            if newStep == .createSave, !isEditing, focusedField == nil {
-                TutorialCoordinator.shared.showEditorTipForCurrentStep()
-            }
-            // The fill-in step's instruction sits in the HUD above the keyboard, which then covers
-            // the text box; the keyboard goes down so the box shows, and a tap in it brings the
-            // keyboard back with Ask Each Time on its bar.
-            if newStep == .createFillIn, !isEditing { focusedField = nil }
-        }
-        // Advance the name step however the user leaves the field (Return, tap
-        // elsewhere, keyboard dismiss), not only on Return.
-        .onChange(of: focusedField) { oldValue, newValue in
-            let t = TutorialCoordinator.shared
-            // Popovers may only move while nothing is focused.
-            t.editorFocusChanged(focused: newValue != nil, nameEmpty: name.isEmpty, valueEmpty: value.isEmpty)
-            if oldValue == .name, newValue != .name, !name.isEmpty,
-               t.isActive, t.step == .createName {
-                t.advance(from: .createName)
-            }
-            // First time the title gets focused, latch it done so nothing ever
-            // auto-focuses it again.
-            if newValue == .name, t.isActive, !isEditing {
-                nameFocusedOnce = true
-            }
-        }
-        // Typing dismisses the current field's tip; it (or the next one) shows
-        // again after a 2s pause.
-        .onChange(of: name) { _, _ in
-            TutorialCoordinator.shared.editorTypingChanged(nameEmpty: name.isEmpty, valueEmpty: value.isEmpty)
-        }
-        .onChange(of: value) { _, _ in
-            TutorialCoordinator.shared.editorTypingChanged(nameEmpty: name.isEmpty, valueEmpty: value.isEmpty)
-        }
-        #endif
-        }
     }
 
-    #if os(iOS)
-    /// Focuses only the Name field at the start of create (so Return flows to
-    /// the text field). The value/edit steps just show the tip — no auto-focus.
-    private func focusForTutorialStep() {
-        guard TutorialCoordinator.shared.isActive else { return }
-        // Auto-focus the title only until it's been focused once.
-        if TutorialCoordinator.shared.step == .createName, !isEditing, !nameFocusedOnce {
-            focusedField = .name
-        }
-    }
-
-    /// While the walkthrough is creating a cutling, backing out of the sheet
-    /// asks for confirmation (and leaves the tutorial) instead of being blocked.
-    /// Interactive swipe-dismiss stays disabled so the deliberate Cancel button
-    /// is the single, explicit escape hatch.
-    private var tutorialGuardsDismiss: Bool {
-        !isEditing && TutorialCoordinator.shared.isActive
-    }
-
-    #if os(iOS)
-    /// During the walkthrough's delete step the pushed editor swaps its system
-    /// Back button for a custom one, so Back steps the walkthrough back to the ⋯
-    /// button instead of stranding it on an empty editor. The edit step keeps the
-    /// normal Back: the user may leave freely, edited or not.
-    private var tutorialInterceptsBack: Bool {
-        guard isEditing, TutorialCoordinator.shared.isActive else { return false }
-        return TutorialCoordinator.shared.step == .deleteConfirm
-    }
-
-    @ToolbarContentBuilder
-    private var tutorialBackToolbarContent: some ToolbarContent {
-        if tutorialInterceptsBack {
-            ToolbarItem(placement: .topBarLeading) {
-                Button {
-                    handleTutorialBack()
-                } label: {
-                    Label("Back", systemImage: "chevron.backward")
-                        .labelStyle(.titleAndIcon)
-                }
-            }
-        }
-    }
-
-    /// Handles the custom Back button during the walkthrough's delete step.
-    private func handleTutorialBack() {
-        // Backing out of delete without deleting: re-point at the card so the
-        // walkthrough can't get stuck on an empty editor screen.
-        if TutorialCoordinator.shared.step == .deleteConfirm {
-            TutorialCoordinator.shared.reset(to: .deleteOpen)
-        }
-        dismiss()
-    }
-    #endif
-
-    /// Reveal the editor tip only after the zoom transition (and, for the
-    /// delete step, the scroll to the button) has fully finished.
-    private func revealEditorTip(_ proxy: ScrollViewProxy) {
-        guard TutorialCoordinator.shared.isActive else { return }
-        Task { @MainActor in
-            try? await Task.sleep(for: .seconds(0.5))      // zoom / sheet transition
-            guard TutorialCoordinator.shared.isActive else { return }
-            focusForTutorialStep()
-            if TutorialCoordinator.shared.step == .deleteConfirm {
-                withAnimation(.easeInOut(duration: 0.3)) {
-                    proxy.scrollTo("tutorialDeleteButton", anchor: .center)
-                }
-                try? await Task.sleep(for: .seconds(0.45)) // wait for the scroll
-                guard TutorialCoordinator.shared.step == .deleteConfirm else { return }
-            }
-            TutorialCoordinator.shared.showEditorTipForCurrentStep()
-        }
-    }
-    #endif
-
-    /// Return on the Name field jumps to the Text field (rather than just
-    /// dismissing the keyboard), and advances the walkthrough's name step.
+    /// Return on the Name field jumps to the Text field (rather than just dismissing the keyboard).
     private func handleNameSubmit() {
         focusedField = .value
         #if os(iOS)
         // Nothing written yet: Return goes on to the text, which is its own page.
-        if value.isEmpty, !TutorialCoordinator.shared.isActive { showTextPage = true }
-        if !isEditing, !name.isEmpty {
-            TutorialCoordinator.shared.advance(from: .createName)
-        }
+        if value.isEmpty { showTextPage = true }
         #endif
     }
 
@@ -1384,7 +1188,7 @@ struct TextDetailView: View {
         let text = undoHandler.binding($value, actionName: String(localized: "Change Text"))
         // The native editor's own bar shows only while its text has focus; a SwiftUI keyboard toolbar showed on the
         // Name field too. The walkthrough types here, so it always gets the native editor and its variables bar.
-        if usesNativeEditor || format != .plain || walkthroughTypesHere {
+        if usesNativeEditor || format != .plain {
             FormattedTextEditor(text: text, format: $format, insertion: $placeholderInsertion,
                                 keyboardBar: format != .code && FillIns.isOn ? keyboardBarItems : [],
                                 onEditPill: { token, range in
@@ -1405,32 +1209,27 @@ struct TextDetailView: View {
     @ViewBuilder
     private var textBox: some View {
         #if os(iOS)
-        if TutorialCoordinator.shared.isActive {
-            textEditor
-                .frame(minHeight: 120, maxHeight: 450)
-        } else {
-            Button {
-                showTextPage = true
-            } label: {
-                HStack(spacing: 12) {
-                    Group {
-                        if value.isEmpty {
-                            Text("Text").foregroundStyle(.tertiary)
-                        } else {
-                            if format == .code { textPreview.lineLimit(8) } else { TextPreviewView(text: value, format: format) }
-                        }
+        Button {
+            showTextPage = true
+        } label: {
+            HStack(spacing: 12) {
+                Group {
+                    if value.isEmpty {
+                        Text("Text").foregroundStyle(.tertiary)
+                    } else {
+                        if format == .code { textPreview.lineLimit(8) } else { TextPreviewView(text: value, format: format) }
                     }
-                    .multilineTextAlignment(.leading)
-                    .frame(maxWidth: .infinity, minHeight: 66, alignment: .topLeading)
-                    Image(systemName: "chevron.right")
-                        .font(.caption)
-                        .foregroundStyle(.tertiary)
                 }
-                .contentShape(Rectangle())
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, minHeight: 66, alignment: .topLeading)
+                Image(systemName: "chevron.right")
+                    .font(.caption)
+                    .foregroundStyle(.tertiary)
             }
-            .foregroundStyle(.primary)
-            .accessibilityIdentifier("textPageRow")
+            .contentShape(Rectangle())
         }
+        .foregroundStyle(.primary)
+        .accessibilityIdentifier("textPageRow")
         #else
         textEditor
             .frame(minHeight: 120, maxHeight: 450)
@@ -1475,13 +1274,6 @@ struct TextDetailView: View {
         ]
     }
 
-    private var walkthroughTypesHere: Bool {
-        #if os(iOS)
-        TutorialCoordinator.shared.isActive
-        #else
-        false
-        #endif
-    }
 
     /// The keyboard bar's buttons for the native editor (CodeTextEditor.swift).
     private var keyboardBarItems: [EditorBarItem] {
@@ -1542,10 +1334,6 @@ struct TextDetailView: View {
     }
 
     private func insertPlaceholder(_ token: String) {
-        // A blank put in during the walkthrough's fill-in step is that step done (the walkthrough is iOS only).
-        #if os(iOS)
-        TutorialCoordinator.shared.advance(from: .createFillIn)
-        #endif
         // The native editor types at the cursor; the plain one hands over to it first.
         usesNativeEditor = true
         placeholderInsertion = token

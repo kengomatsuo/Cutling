@@ -52,14 +52,6 @@ let cardShape = RoundedRectangle(
     style: .continuous
 )
 
-/// How a grid card responds while the interactive tutorial is running.
-/// `.normal` is also the everyday (non-tutorial) behaviour.
-enum CardTutorialMode {
-    case normal        // full interaction
-    case disabled      // fully inert
-    case tapToOpen     // only a tap, which opens the editor, works (the Copy button and the menu are off)
-}
-
 // MARK: - Card View
 
 /// The grid every set of cards sits in (the main screen and Recently Deleted). A card is 140 pt tall at the default text
@@ -145,24 +137,21 @@ struct CardView: View {
     let isSelected: Bool
     /// The card shows its "Copied" confirmation.
     var isCopied = false
-    /// The copy glyph while it changes: the state it shows (`nil` follows `isCopied`) and whether it is between glyphs.
-    @State private var shownCopied: Bool?
-    @State private var glyphHidden = false
-    /// The check waits undrawn (`nil` follows `isCopied`) and draws itself on when it comes.
-    @State private var checkUndrawn: Bool?
+    /// What the copy button's circle holds: the copy glyph, nothing (the two frames before the check), or the check.
+    @State private var face = CopyFace.copy
+    /// The check waits undrawn and draws itself on when it comes.
+    @State private var checkUndrawn = true
+    /// The check and the circle's light going out together, before the copy glyph is back whole.
+    @State private var isFading = false
+    /// The steps from copied to the check, or from the check back; a newer change of `isCopied` ends the older one's.
+    @State private var faceSteps: Task<Void, Never>?
     /// The corner button copies the card, as Shortcuts' play button runs a shortcut; a tap on the card opens it.
     let onCopy: () -> Void
     let onTogglePin: () -> Void
-    /// Locks down interaction while the walkthrough runs; `.normal` otherwise.
-    var tutorialMode: CardTutorialMode = .normal
-
-    /// The Copy button and the long-press menu are live only in `.normal`. In `.tapToOpen` only a tap works, which opens
-    /// the editor; `.disabled` makes the whole card inert.
-    private var cardInteractive: Bool { tutorialMode == .normal }
-    private var cardFullyDisabled: Bool { tutorialMode == .disabled }
-
-    /// The ••• button's circle, 36 pt at the default text size, grows with the dots in it.
-    @ScaledMetric(relativeTo: .subheadline) private var buttonSize: CGFloat = 36
+    /// The copy button's circle, 29 pt at the default text size as Shortcuts' play button's, grows with the text.
+    @ScaledMetric(relativeTo: .subheadline) private var buttonSize: CGFloat = 29
+    /// The copy glyph's point size: 12 pt tall at the default text size, the height of Shortcuts' play glyph in its circle.
+    @ScaledMetric(relativeTo: .subheadline) private var copyGlyphSize: CGFloat = 9.5
 
     var body: some View {
         cardContent
@@ -176,7 +165,6 @@ struct CardView: View {
             .coordinateSpace(.named("cutlingCard"))
             .contentShape(cardShape)
             .clipShape(cardShape)
-            .animation(reduceMotion ? .easeOut(duration: 0.15) : .spring(), value: isCopied)
             .accessibilityIdentifier("cutlingCard")
             .accessibilityElement(children: .combine)
             .accessibilityLabel(item.shownName)
@@ -184,13 +172,11 @@ struct CardView: View {
             .accessibilityHint(isSelecting ? String(localized: "Double tap to toggle selection") : String(localized: "Double tap to open, long press for options"))
             .accessibilityAddTraits(isSelecting && isSelected ? .isSelected : [])
             .accessibilityActions {
-                if !isSelecting && cardInteractive {
+                if !isSelecting {
                     Button(action: onCopy) { Text("Copy") }
                     Button(action: onTogglePin) { item.isPinned ? Text("Unpin") : Text("Pin") }
                 }
             }
-            // Tutorial: a `.disabled` card ignores taps and its Copy button.
-            .disabled(cardFullyDisabled)
     }
 
     // MARK: - Card Content
@@ -299,51 +285,86 @@ struct CardView: View {
 
     // MARK: - Shared
 
-    /// The copy glyph; once copied, a check that draws itself on (iOS 26), else swaps in. The glyph going away shrinks
-    /// and fades first, and the next comes only after it (`glyphGap`), so the check and the copy glyph never show at
-    /// once. Both glyphs stay in place and only their scale and opacity change: inserted and removed, the leaving glyph
-    /// swelled to the circle's size for a frame before shrinking (filmed).
-    @ViewBuilder
+    /// The copy glyph, and once copied a check, as Shortcuts' play button shows one when a run ends (`CopyTiming`): the
+    /// copy glyph is gone in one frame, the circle stands empty for two, the check draws itself on from its left end
+    /// (iOS 26; before that it appears whole), and when the card is no longer copied the check and the circle's light go
+    /// out together and the copy glyph is back whole in the next frame. Never two glyphs at once. Both glyphs stay in
+    /// place and only their opacity changes: inserted and removed, the leaving glyph swelled to the circle's size for a
+    /// frame (filmed).
     private var copyGlyph: some View {
-        if #available(iOS 26, macOS 26, *) {
-            let copied = shownCopied ?? isCopied
-            let showCheck = !glyphHidden && copied
-            let showCopy = !glyphHidden && !copied
-            ZStack {
-                Image(systemName: "checkmark")
-                    .symbolEffect(.drawOn, isActive: checkUndrawn ?? !isCopied)
-                    .scaleEffect(showCheck ? 1 : 0.5)
-                    .opacity(showCheck ? 1 : 0)
-                Image(systemName: "doc.on.doc.fill")
-                    .scaleEffect(showCopy ? 1 : 0.5)
-                    .opacity(showCopy ? 1 : 0)
-            }
-            // The glyph holds the state it shows from the start, so the change itself never redraws it on the card's
-            // spring (the first copy swelled the glyph to the circle's size for a frame, filmed).
-            .onAppear { shownCopied = isCopied; checkUndrawn = !isCopied }
-            .onChange(of: isCopied) { old, new in
-                shownCopied = old
-                checkUndrawn = !old
-                withAnimation(.easeIn(duration: 0.15)) { glyphHidden = true }
-                Task { @MainActor in
-                    try? await Task.sleep(for: Self.glyphGap)
-                    shownCopied = new
-                    checkUndrawn = !new
-                    withAnimation(.easeOut(duration: 0.2)) { glyphHidden = false }
+        ZStack {
+            checkGlyph
+                .font(.subheadline.weight(.semibold))
+                .opacity(face == .check ? 1 : 0)
+            Image(systemName: "doc.on.doc.fill")
+                .font(.system(size: copyGlyphSize, weight: .semibold))
+                .opacity(face == .copy ? 1 : 0)
+        }
+        .opacity(isFading ? 0 : 1)
+        // A card that comes on screen already copied (scrolled back to) shows its check at once.
+        .onAppear { if isCopied { showFace(.check) } }
+        // A recycled cell shows another card: its button starts from that card's own state.
+        .onChange(of: item.id) {
+            faceSteps?.cancel()
+            showFace(isCopied ? .check : .copy)
+        }
+        .onChange(of: isCopied) { _, copied in
+            faceSteps?.cancel()
+            faceSteps = Task { @MainActor in
+                if copied {
+                    // A second copy during the fade starts from the copy glyph again.
+                    showFace(.copy)
+                    // The finger has just lifted: the held button eases back to full first, as Shortcuts' does.
+                    try? await Task.sleep(for: CopyTiming.release)
+                    guard !Task.isCancelled else { return }
+                    showFace(.empty)
+                    try? await Task.sleep(for: CopyTiming.empty)
+                    guard !Task.isCancelled else { return }
+                    showFace(.check)
+                } else if face != .copy {
+                    withAnimation(.linear(duration: CopyTiming.fadeSeconds)) { isFading = true }
+                    try? await Task.sleep(for: .seconds(CopyTiming.fadeSeconds))
+                    guard !Task.isCancelled else { return }
+                    showFace(.copy)
                 }
             }
-        } else {
-            Image(systemName: isCopied ? "checkmark" : "doc.on.doc.fill").contentTransition(.symbolEffect(.replace))
         }
     }
-    /// How long the leaving glyph has before the next one comes.
-    private static let glyphGap: Duration = .milliseconds(200)
 
-    /// The copy button in iOS's own colours, never one picked by hand: the secondary label on the tertiary fill, as its
-    /// neutral round buttons draw, and on a picture the primary label on a material that keeps it readable over any photo.
-    private var copyInk: AnyShapeStyle { AnyShapeStyle(item.kind == .image ? HierarchicalShapeStyle.primary : .secondary) }
-    private var copyCircle: AnyShapeStyle {
-        item.kind == .image ? AnyShapeStyle(.ultraThinMaterial) : AnyShapeStyle(.fill.tertiary)
+    @ViewBuilder
+    private var checkGlyph: some View {
+        if #available(iOS 26, macOS 26, *) {
+            Image(systemName: "checkmark").symbolEffect(.drawOn, isActive: checkUndrawn)
+        } else {
+            Image(systemName: "checkmark")
+        }
+    }
+
+    /// Puts one face in the circle in a single frame, with no animation of its own; a check then draws itself on.
+    private func showFace(_ new: CopyFace) {
+        var still = Transaction()
+        still.disablesAnimations = true
+        withTransaction(still) {
+            face = new
+            isFading = false
+            if new != .check { checkUndrawn = true }
+        }
+        if new == .check { checkUndrawn = false }
+    }
+
+    /// The copy button's colours are Shortcuts' play button's: a white glyph on the card's own colour, where a tile's
+    /// button stands on the tile's colour, with white laid lightly over it (`copyLight`) as the circle Shortcuts draws.
+    /// A picture has no colour of its own, so its button keeps the primary label on a material, readable over any photo.
+    private var copyInk: AnyShapeStyle {
+        item.kind == .image ? AnyShapeStyle(HierarchicalShapeStyle.primary) : AnyShapeStyle(Color.white)
+    }
+    private var copyGround: AnyShapeStyle {
+        item.kind == .image ? AnyShapeStyle(.ultraThinMaterial) : AnyShapeStyle(item.tintColor)
+    }
+    /// How much white lies over the circle's colour now: a little more under the check, none once the check has gone out.
+    private var copyLight: Double {
+        guard item.kind == .text, !isFading else { return 0 }
+        return face == .copy ? CopyTiming.light : CopyTiming.checkLight
     }
 
     private var topRightButton: some View {
@@ -362,16 +383,13 @@ struct CardView: View {
                     .frame(width: buttonSize, height: buttonSize)
             } else {
                 Button(action: onCopy) {
-                    // Copies the card, where Shortcuts' tile has its play button (a white glyph on a translucent white circle,
-                    // since its tiles are coloured); a card is light, so it takes iOS's neutral greys. Once copied it shows a
-                    // check, as Shortcuts' does when a run ends.
+                    // Copies the card, where Shortcuts' tile has its play button; once copied it shows a check, as
+                    // Shortcuts' does when a run ends.
                     copyGlyph
-                        .font(.subheadline.weight(.semibold))
                         .foregroundStyle(copyInk)
                         .frame(width: buttonSize, height: buttonSize)
                 }
-                .buttonStyle(CopyPressStyle(circle: copyCircle))
-                .disabled(!cardInteractive)
+                .buttonStyle(CopyPressStyle(ground: copyGround, light: copyLight, reach: max(0, (44 - buttonSize) / 2)))
                 .accessibilityLabel(isCopied ? Text("Copied") : Text("Copy"))
                 .accessibilityIdentifier("copyButton")
             }
@@ -379,18 +397,54 @@ struct CardView: View {
     }
 }
 
-/// Shortcuts' play button while held: its glyph fades to half, the circle stays (recorded on iOS 27.2).
+/// What the copy button's circle holds.
+private enum CopyFace { case copy, empty, check }
+
+/// Shortcuts' play button on a shortcut's tile, measured on iOS 27.2 from screenshots and from every changed frame of
+/// screen recordings (docs/plans/release-2.0/proof/shortcuts-cards.md). The card's copy button takes each value.
+enum CopyTiming {
+    /// The white over the tile's colour that makes the circle: 18.2 of 255 levels more on every channel, whatever the
+    /// colour, in light and dark.
+    static let light = 18.2 / 255
+    /// The same under the check: 20.3 levels.
+    static let checkLight = 20.3 / 255
+    /// Held: the glyph and the light at 0.75 of rest, from the first frame.
+    static let pressed = 0.75
+    /// Lifted: back to rest on an ease-out of 0.33 s.
+    static let releaseSeconds = 0.33
+    static let release: Duration = .seconds(releaseSeconds)
+    /// The circle stands empty for two frames before the check's first stroke.
+    static let empty: Duration = .milliseconds(33)
+    /// From the check's first stroke to the start of its fade: it is drawn within about 300 ms and stays 530 more.
+    static let check: Duration = .milliseconds(830)
+    /// The check and the light go out on a straight line over 190 ms; the glyph is back whole in the next frame.
+    static let fadeSeconds = 0.19
+    /// How long a card stays copied: until its check starts to go out.
+    static let copied: Duration = release + empty + check
+}
+
+/// Shortcuts' play button while held: in the first frame its glyph and the circle's light fall to 0.75 of rest, and on
+/// lifting they ease back over 0.33 s. The colour under them stays.
 private struct CopyPressStyle: ButtonStyle {
-    let circle: AnyShapeStyle
+    /// What the button stands on: the card's colour, or a material on a picture.
+    let ground: AnyShapeStyle
+    /// The white laid over the ground, which makes the circle lighter than the colour, as on a tile.
+    let light: Double
+    /// How far past the circle the button takes a tap: to 44 pt across, into the card's margin, without moving anything.
+    let reach: CGFloat
+
     func makeBody(configuration: Configuration) -> some View {
+        let strength = configuration.isPressed ? CopyTiming.pressed : 1
         configuration.label
-            .opacity(configuration.isPressed ? 0.5 : 1)
-            .background(Circle().fill(circle))
-            // The circle stays as drawn; the button takes a tap 4 pt past it on every side (44 pt at the default 36),
-            // into the card's margin, without moving anything.
-            .padding(4)
+            .opacity(strength)
+            .background {
+                Circle().fill(ground)
+                Circle().fill(.white).opacity(light * strength).blendMode(.plusLighter)
+            }
+            .animation(configuration.isPressed ? nil : .easeOut(duration: CopyTiming.releaseSeconds), value: configuration.isPressed)
+            .padding(reach)
             .contentShape(Rectangle())
-            .padding(-4)
+            .padding(-reach)
     }
 }
 
@@ -592,20 +646,20 @@ class CutlingActivityItemSource: NSObject, UIActivityItemSource {
 #endif
 
 #if os(iOS) && DEBUG
-/// One card copied at 1 s and back to its copy glyph 1.5 s later, as the grid shows it; the app shows it on launch with
+/// One card copied at 2 s and no longer copied `CopyTiming.copied` later, as the grid shows it; the app shows it on launch with
 /// `-COPY_DEMO`, to film the copy button frame by frame.
 struct CopyDemo: View {
     @State private var copied = false
     var body: some View {
         CardView(item: Cutling(name: "BCA Account", value: "7520230411", icon: "building.columns.fill", color: "38c554"),
-                 isSelecting: false, isSelected: false, isCopied: copied, onCopy: {}, onTogglePin: {}, tutorialMode: .normal)
+                 isSelecting: false, isSelected: false, isCopied: copied, onCopy: {}, onTogglePin: {})
             .frame(width: 200, height: 130)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Color(.systemGroupedBackground))
             .task {
                 try? await Task.sleep(for: .seconds(2))
                 copied = true
-                try? await Task.sleep(for: .seconds(1.5))
+                try? await Task.sleep(for: CopyTiming.copied)
                 copied = false
             }
     }
@@ -621,8 +675,8 @@ struct CopyDemo: View {
     VStack(spacing: 16) {
         ForEach([ColorScheme.light, .dark], id: \.self) { scheme in
             HStack(spacing: 12) {
-                CardView(item: cards[0], isSelecting: false, isSelected: false, isCopied: false, onCopy: {}, onTogglePin: {}, tutorialMode: .normal)
-                CardView(item: cards[1], isSelecting: false, isSelected: false, isCopied: true, onCopy: {}, onTogglePin: {}, tutorialMode: .normal)
+                CardView(item: cards[0], isSelecting: false, isSelected: false, isCopied: false, onCopy: {}, onTogglePin: {})
+                CardView(item: cards[1], isSelecting: false, isSelected: false, isCopied: true, onCopy: {}, onTogglePin: {})
             }
             .frame(height: 130)
             .padding(12)

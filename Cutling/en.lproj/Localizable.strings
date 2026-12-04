@@ -958,3 +958,30 @@
 "iCloud keeps your cutlings up to date on every device signed in to your Apple Account." = "iCloud keeps your cutlings up to date on every device signed in to your Apple Account.";
 "Off: cutlings stay on this device." = "Off: cutlings stay on this device.";
 "Sign in to iCloud in Settings to sync." = "Sign in to iCloud in Settings to sync.";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "%lld of %lld done";
+"Next: %@" = "Next: %@";
+"Find the lessons here, under How to Use Cutling." = "Find the lessons here, under How to Use Cutling.";
+"Use a Cutling" = "Use a Cutling";
+"Fill a Blank" = "Fill a Blank";
+"One cutling, a different answer each time." = "One cutling, a different answer each time.";
+"Make Your Own" = "Make Your Own";
+"Save something you type again and again." = "Save something you type again and again.";
+"Edit, Delete and Recover" = "Edit, Delete and Recover";
+"Change a cutling, remove it and bring it back." = "Change a cutling, remove it and bring it back.";
+"Tap **%@** on the keyboard." = "Tap **%@** on the keyboard.";
+"This lesson needs Cutling’s keyboard." = "This lesson needs Cutling’s keyboard.";
+"Choose an answer for the blank, then tap **Insert**." = "Choose an answer for the blank, then tap **Insert**.";
+"Filled in and typed." = "Filled in and typed.";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor.";
+"On My Way" = "On My Way";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "On my way! See you {When: soon | in 10 minutes | in an hour}.";
+"Start with one of these, or anything you like." = "Start with one of these, or anything you like.";
+"Typed. It’s on your keyboard in every app." = "Typed. It’s on your keyboard in every app.";
+"To make another, tap %@ in your library." = "To make another, tap %@ in your library.";
+"Practice in Your Library" = "Practice in Your Library";
+"Tap **%@** and change its text." = "Tap **%@** and change its text.";
+"Touch and hold **%@**, then choose **Delete**." = "Touch and hold **%@**, then choose **Delete**.";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "It’s not gone. Tap %@ at the top, then **Recently Deleted**.";
+"Clear" = "Clear";

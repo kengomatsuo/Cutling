@@ -1042,3 +1042,30 @@
 "Off: cutlings stay on this device." = "끔: 컷링은 이 기기에만 보관됩니다.";
 "Sign in to iCloud in Settings to sync." = "동기화하려면 설정에서 iCloud에 로그인하세요.";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "전체 접근 권한을(를) 허용하면 키보드가 저장된 이미지를 복사하고, 복사한 내용을 추가하고, 「복사한 텍스트 살펴보기」를 탭할 때 그 안에서 이름이나 번호를 찾을 수 있습니다.";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "%lld/%lld 완료";
+"Next: %@" = "다음: %@";
+"Find the lessons here, under How to Use Cutling." = "강의는 여기 ‘컷링 사용 방법’에 있습니다.";
+"Use a Cutling" = "컷링 사용하기";
+"Fill a Blank" = "빈칸 채우기";
+"One cutling, a different answer each time." = "컷링 하나로, 매번 다른 답을.";
+"Make Your Own" = "직접 만들기";
+"Save something you type again and again." = "자주 입력하는 문장을 저장하세요.";
+"Edit, Delete and Recover" = "편집, 삭제, 복원";
+"Change a cutling, remove it and bring it back." = "컷링을 바꾸고, 삭제하고, 되돌려 보세요.";
+"Tap **%@** on the keyboard." = "키보드에서 **%@**을(를) 탭하세요.";
+"This lesson needs Cutling’s keyboard." = "이 강의에는 컷링 키보드가 필요합니다.";
+"Choose an answer for the blank, then tap **Insert**." = "빈칸에 넣을 답을 고른 다음 **삽입**을 탭하세요.";
+"Filled in and typed." = "채워서 입력했어요.";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "빈칸은 쓸 때마다 물어보므로 컷링 하나로 여러 답장에 쓸 수 있어요. 편집기에서 **매번 묻기**로 내 컷링에 추가해 보세요.";
+"On My Way" = "가는 중";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "가는 중이에요! {언제: 곧 | 10분 뒤 | 한 시간 뒤}에 봐요.";
+"Start with one of these, or anything you like." = "이 중 하나로 시작하거나, 원하는 내용으로 시작하세요.";
+"Typed. It’s on your keyboard in every app." = "입력됐어요. 모든 앱의 키보드에 있어요.";
+"To make another, tap %@ in your library." = "하나 더 만들려면 보관함에서 %@을(를) 탭하세요.";
+"Practice in Your Library" = "내 보관함에서 연습하기";
+"Tap **%@** and change its text." = "**%@**을(를) 탭하고 텍스트를 바꿔 보세요.";
+"Touch and hold **%@**, then choose **Delete**." = "**%@**을(를) 길게 누른 다음 **삭제**를 선택하세요.";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "사라진 게 아니에요. 위쪽 %@을(를) 탭한 다음 **최근 삭제 항목**을 탭하세요.";
+"Clear" = "지우기";

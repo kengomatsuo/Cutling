@@ -1052,3 +1052,30 @@
 "Off: cutlings stay on this device." = "Tắt: cutling chỉ nằm trên thiết bị này.";
 "Sign in to iCloud in Settings to sync." = "Đăng nhập iCloud trong Cài đặt để đồng bộ.";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Toàn quyền truy cập cho phép bàn phím sao chép ảnh đã lưu, thêm nội dung bạn đã sao chép và tìm tên hoặc số trong đó khi bạn chạm vào Tìm trong văn bản đã sao chép.";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "Đã xong %lld/%lld";
+"Next: %@" = "Tiếp theo: %@";
+"Find the lessons here, under How to Use Cutling." = "Các bài học nằm ở đây, trong Cách sử dụng Cutling.";
+"Use a Cutling" = "Dùng một Cutling";
+"Fill a Blank" = "Điền vào chỗ trống";
+"One cutling, a different answer each time." = "Một Cutling, mỗi lần một câu trả lời khác.";
+"Make Your Own" = "Tự tạo Cutling của bạn";
+"Save something you type again and again." = "Lưu những gì bạn hay gõ đi gõ lại.";
+"Edit, Delete and Recover" = "Sửa, xóa và khôi phục";
+"Change a cutling, remove it and bring it back." = "Đổi một Cutling, xóa nó rồi khôi phục lại.";
+"Tap **%@** on the keyboard." = "Chạm vào **%@** trên bàn phím.";
+"This lesson needs Cutling’s keyboard." = "Bài học này cần bàn phím của Cutling.";
+"Choose an answer for the blank, then tap **Insert**." = "Chọn câu trả lời cho chỗ trống, rồi chạm **Chèn**.";
+"Filled in and typed." = "Đã điền và đã gõ.";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "Chỗ trống hỏi mỗi lần, nên một Cutling dùng được cho nhiều câu trả lời. Thêm chỗ trống vào Cutling của bạn bằng **Hỏi mỗi lần** trong trình chỉnh sửa.";
+"On My Way" = "Đang trên đường";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "Mình đang trên đường! Gặp nhau {Khi nào: lát nữa | sau 10 phút | sau một giờ}.";
+"Start with one of these, or anything you like." = "Bắt đầu với một trong những mục này, hoặc bất cứ gì bạn thích.";
+"Typed. It’s on your keyboard in every app." = "Đã gõ. Nó có trên bàn phím của bạn trong mọi ứng dụng.";
+"To make another, tap %@ in your library." = "Để tạo thêm, hãy chạm %@ trong thư viện của bạn.";
+"Practice in Your Library" = "Luyện tập trong thư viện của bạn";
+"Tap **%@** and change its text." = "Chạm vào **%@** và đổi nội dung của nó.";
+"Touch and hold **%@**, then choose **Delete**." = "Chạm và giữ **%@**, rồi chọn **Xóa**.";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Nó chưa mất. Chạm %@ ở trên cùng, rồi chọn **Đã xoá gần đây**.";
+"Clear" = "Xóa";

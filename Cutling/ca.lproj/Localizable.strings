@@ -1042,3 +1042,30 @@
 "Off: cutlings stay on this device." = "Desactivada: els cutlings es queden en aquest dispositiu.";
 "Sign in to iCloud in Settings to sync." = "Inicia la sessió a iCloud a Ajustos per sincronitzar.";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Accés complet permet que el teclat copiï una imatge desada i afegeixi el que has copiat, i que trobi un nom o un número al text quan toques Cerca al text copiat.";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "%lld de %lld fets";
+"Next: %@" = "Següent: %@";
+"Find the lessons here, under How to Use Cutling." = "Trobaràs les lliçons aquí, a «Com fer servir Cutling».";
+"Use a Cutling" = "Fes servir un Cutling";
+"Fill a Blank" = "Omple un espai en blanc";
+"One cutling, a different answer each time." = "Un Cutling, una resposta diferent cada vegada.";
+"Make Your Own" = "Crea el teu";
+"Save something you type again and again." = "Desa el que escrius una vegada i una altra.";
+"Edit, Delete and Recover" = "Edita, elimina i recupera";
+"Change a cutling, remove it and bring it back." = "Canvia un Cutling, elimina'l i torna'l a posar.";
+"Tap **%@** on the keyboard." = "Toca **%@** al teclat.";
+"This lesson needs Cutling’s keyboard." = "Aquesta lliçó necessita el teclat de Cutling.";
+"Choose an answer for the blank, then tap **Insert**." = "Tria una resposta per a l'espai en blanc i toca **Insereix**.";
+"Filled in and typed." = "Omplert i escrit.";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "Un espai en blanc pregunta cada vegada, de manera que un sol Cutling serveix per a moltes respostes. Afegeix-ne un al teu amb **Pregunta cada vegada** a l'editor.";
+"On My Way" = "Ja vinc";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "Ja vinc! Ens veiem {Quan: aviat | d'aquí a 10 minuts | d'aquí a una hora}.";
+"Start with one of these, or anything you like." = "Comença amb un d'aquests o amb el que vulguis.";
+"Typed. It’s on your keyboard in every app." = "Escrit. És al teu teclat a totes les apps.";
+"To make another, tap %@ in your library." = "Per crear-ne un altre, toca %@ a la biblioteca.";
+"Practice in Your Library" = "Practica a la teva biblioteca";
+"Tap **%@** and change its text." = "Toca **%@** i canvia'n el text.";
+"Touch and hold **%@**, then choose **Delete**." = "Mantén premut **%@** i tria **Elimina**.";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "No s'ha perdut. Toca %@ a dalt i després **Eliminats recentment**.";
+"Clear" = "Esborra";

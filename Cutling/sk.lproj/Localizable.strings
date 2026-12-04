@@ -1042,3 +1042,30 @@
 "Off: cutlings stay on this device." = "Vypnuté: cutlingy zostanú v tomto zariadení.";
 "Sign in to iCloud in Settings to sync." = "Na synchronizáciu sa prihlás do iCloudu v Nastaveniach.";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Plný prístup umožňuje klávesnici skopírovať uložený obrázok, pridať skopírované a nájsť v ňom meno alebo číslo, keď klepneš na Hľadať v skopírovanom texte.";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "Hotovo: %lld z %lld";
+"Next: %@" = "Ďalej: %@";
+"Find the lessons here, under How to Use Cutling." = "Lekcie nájdeš tu, v časti Ako používať Cutling.";
+"Use a Cutling" = "Použi Cutling";
+"Fill a Blank" = "Vyplň prázdne miesto";
+"One cutling, a different answer each time." = "Jeden Cutling, zakaždým iná odpoveď.";
+"Make Your Own" = "Vytvor si vlastný";
+"Save something you type again and again." = "Ulož si, čo píšeš stále dokola.";
+"Edit, Delete and Recover" = "Upraviť, vymazať a obnoviť";
+"Change a cutling, remove it and bring it back." = "Zmeň Cutling, vymaž ho a vráť ho späť.";
+"Tap **%@** on the keyboard." = "Ťukni na klávesnici na **%@**.";
+"This lesson needs Cutling’s keyboard." = "Táto lekcia potrebuje klávesnicu Cutlingu.";
+"Choose an answer for the blank, then tap **Insert**." = "Vyber odpoveď pre prázdne miesto a ťukni na **Vložiť**.";
+"Filled in and typed." = "Vyplnené a napísané.";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "Prázdne miesto sa opýta zakaždým, takže jeden Cutling sedí na mnoho odpovedí. Pridaj ho do vlastného Cutlingu cez **Opýtať sa vždy** v editore.";
+"On My Way" = "Už idem";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "Už idem! Uvidíme sa {Kedy: čoskoro | o 10 minút | o hodinu}.";
+"Start with one of these, or anything you like." = "Začni jedným z týchto alebo čímkoľvek, čo chceš.";
+"Typed. It’s on your keyboard in every app." = "Napísané. Je na tvojej klávesnici v každej aplikácii.";
+"To make another, tap %@ in your library." = "Ďalší vytvoríš ťuknutím na %@ vo svojej knižnici.";
+"Practice in Your Library" = "Precvič si to vo svojej knižnici";
+"Tap **%@** and change its text." = "Ťukni na **%@** a zmeň jeho text.";
+"Touch and hold **%@**, then choose **Delete**." = "Dotkni sa **%@** a podrž, potom vyber **Vymazať**.";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Nie je preč. Hore ťukni na %@, potom na **Nedávno vymazané**.";
+"Clear" = "Vymazať";

@@ -1047,3 +1047,30 @@
 "Off: cutlings stay on this device." = "Av: cutlings blir på denne enheten.";
 "Sign in to iCloud in Settings to sync." = "Logg på iCloud i Innstillinger for å synkronisere.";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Full tilgang lar tastaturet kopiere et lagret bilde og legge til det du har kopiert, og finne et navn eller nummer i det når du trykker på Se i kopiert tekst.";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "%lld av %lld fullført";
+"Next: %@" = "Neste: %@";
+"Find the lessons here, under How to Use Cutling." = "Leksjonene finner du her, under Slik bruker du Cutling.";
+"Use a Cutling" = "Bruk en Cutling";
+"Fill a Blank" = "Fyll ut et tomt felt";
+"One cutling, a different answer each time." = "Én Cutling, et nytt svar hver gang.";
+"Make Your Own" = "Lag din egen";
+"Save something you type again and again." = "Lagre det du skriver igjen og igjen.";
+"Edit, Delete and Recover" = "Rediger, slett og gjenopprett";
+"Change a cutling, remove it and bring it back." = "Endre en Cutling, slett den og få den tilbake.";
+"Tap **%@** on the keyboard." = "Trykk på **%@** på tastaturet.";
+"This lesson needs Cutling’s keyboard." = "Denne leksjonen trenger Cutling-tastaturet.";
+"Choose an answer for the blank, then tap **Insert**." = "Velg et svar til det tomme feltet, og trykk på **Sett inn**.";
+"Filled in and typed." = "Fylt ut og skrevet.";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "Et tomt felt spør hver gang, så én Cutling passer til mange svar. Legg til et i din egen med **Spør hver gang** i redigeringen.";
+"On My Way" = "På vei";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "Jeg er på vei! Vi ses {Når: snart | om 10 minutter | om en time}.";
+"Start with one of these, or anything you like." = "Begynn med en av disse, eller med hva du vil.";
+"Typed. It’s on your keyboard in every app." = "Skrevet. Den ligger på tastaturet ditt i alle apper.";
+"To make another, tap %@ in your library." = "Trykk på %@ i biblioteket ditt for å lage en til.";
+"Practice in Your Library" = "Øv deg i biblioteket ditt";
+"Tap **%@** and change its text." = "Trykk på **%@** og endre teksten.";
+"Touch and hold **%@**, then choose **Delete**." = "Trykk og hold på **%@**, og velg **Slett**.";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Den er ikke borte. Trykk på %@ øverst, og velg **Nylig slettet**.";
+"Clear" = "Fjern";

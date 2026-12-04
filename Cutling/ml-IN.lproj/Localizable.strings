@@ -1040,3 +1040,30 @@
 "Off: cutlings stay on this device." = "ഓഫ്: കട്ട്‌ലിംഗുകൾ ഈ ഉപകരണത്തിൽ തന്നെ നിൽക്കും.";
 "Sign in to iCloud in Settings to sync." = "സിൻക് ചെയ്യാൻ ക്രമീകരണത്തിൽ iCloud-ലേക്ക് സൈൻ ഇൻ ചെയ്യുക.";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "പൂർണ്ണ ആക്സസ് കീബോർഡിനെ സേവ് ചെയ്ത ചിത്രം പകർത്താനും നിങ്ങൾ പകർത്തിയത് ചേർക്കാനും, പകർത്തിയ വാചകത്തിൽ തിരയുക ടാപ്പ് ചെയ്യുമ്പോൾ അതിൽ പേരോ നമ്പറോ കണ്ടെത്താനും അനുവദിക്കുന്നു.";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "%lld-ൽ %lld പൂർത്തിയായി";
+"Next: %@" = "അടുത്തത്: %@";
+"Find the lessons here, under How to Use Cutling." = "പാഠങ്ങൾ ഇവിടെ, “കട്ട്‌ലിംഗ് എങ്ങനെ ഉപയോഗിക്കാം” എന്നതിൽ കാണാം.";
+"Use a Cutling" = "കട്ട്‌ലിംഗ് ഉപയോഗിക്കുക";
+"Fill a Blank" = "ശൂന്യസ്ഥലം പൂരിപ്പിക്കുക";
+"One cutling, a different answer each time." = "ഒരു കട്ട്‌ലിംഗ്, ഓരോ തവണയും വ്യത്യസ്ത ഉത്തരം.";
+"Make Your Own" = "സ്വന്തമായി ഉണ്ടാക്കുക";
+"Save something you type again and again." = "നിങ്ങൾ ആവർത്തിച്ച് ടൈപ്പ് ചെയ്യുന്നത് സംരക്ഷിക്കുക.";
+"Edit, Delete and Recover" = "എഡിറ്റ് ചെയ്യുക, ഇല്ലാതാക്കുക, വീണ്ടെടുക്കുക";
+"Change a cutling, remove it and bring it back." = "ഒരു കട്ട്‌ലിംഗ് മാറ്റുക, ഇല്ലാതാക്കുക, തിരികെ കൊണ്ടുവരിക.";
+"Tap **%@** on the keyboard." = "കീബോർഡിൽ **%@** ടാപ്പ് ചെയ്യുക.";
+"This lesson needs Cutling’s keyboard." = "ഈ പാഠത്തിന് കട്ട്‌ലിംഗിന്റെ കീബോർഡ് വേണം.";
+"Choose an answer for the blank, then tap **Insert**." = "ശൂന്യസ്ഥലത്തിന് ഒരു ഉത്തരം തിരഞ്ഞെടുത്ത് **ചേർക്കുക** ടാപ്പ് ചെയ്യുക.";
+"Filled in and typed." = "പൂരിപ്പിച്ച് ടൈപ്പ് ചെയ്തു.";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "ശൂന്യസ്ഥലം ഓരോ തവണയും ചോദിക്കും, അതിനാൽ ഒരു കട്ട്‌ലിംഗ് പല മറുപടികൾക്കും മതി. എഡിറ്ററിൽ **ഓരോ തവണയും ചോദിക്കുക** ഉപയോഗിച്ച് നിങ്ങളുടെ കട്ട്‌ലിംഗിൽ ചേർക്കുക.";
+"On My Way" = "വരുന്നുണ്ട്";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "ഞാൻ വരുന്നുണ്ട്! {എപ്പോൾ: ഉടൻ | 10 മിനിറ്റിൽ | ഒരു മണിക്കൂറിൽ} കാണാം.";
+"Start with one of these, or anything you like." = "ഇവയിലൊന്നിൽ നിന്ന്, അല്ലെങ്കിൽ ഇഷ്ടമുള്ളതിൽ നിന്ന് തുടങ്ങുക.";
+"Typed. It’s on your keyboard in every app." = "ടൈപ്പ് ചെയ്തു. എല്ലാ ആപ്പിലും ഇത് നിങ്ങളുടെ കീബോർഡിലുണ്ട്.";
+"To make another, tap %@ in your library." = "മറ്റൊന്ന് ഉണ്ടാക്കാൻ ലൈബ്രറിയിൽ %@ ടാപ്പ് ചെയ്യുക.";
+"Practice in Your Library" = "നിങ്ങളുടെ ലൈബ്രറിയിൽ പരിശീലിക്കുക";
+"Tap **%@** and change its text." = "**%@** ടാപ്പ് ചെയ്ത് അതിന്റെ ടെക്സ്റ്റ് മാറ്റുക.";
+"Touch and hold **%@**, then choose **Delete**." = "**%@** അമർത്തിപ്പിടിച്ച് **ഇല്ലാതാക്കുക** തിരഞ്ഞെടുക്കുക.";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "ഇത് നഷ്ടമായിട്ടില്ല. മുകളിൽ %@ ടാപ്പ് ചെയ്ത് **അടുത്തിടെ നീക്കം ചെയ്തവ** തുറക്കുക.";
+"Clear" = "മായ്ക്കുക";

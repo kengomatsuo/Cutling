@@ -745,6 +745,12 @@ struct Cutling: Identifiable, Codable, Hashable, Sendable {
 // MARK: - Recently Deleted Wrapper
 
 /// A cutling that was soft-deleted and kept for 30 days before permanent removal.
+extension Cutling {
+    /// "On My Way", the sample whose last words are a blank (Fill a Blank). One id for every device, so two devices that each
+    /// add it make one synced record, and every reader of the free count can leave it out.
+    nonisolated static let fillSampleID = UUID(uuidString: "6F1C2A4E-5B7D-4E2A-9C3B-0A1D2E3F4B5C")!
+}
+
 struct DeletedCutling: Identifiable, Codable, Hashable {
     var cutling: Cutling
     var deletedAt: Date

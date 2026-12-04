@@ -1042,3 +1042,30 @@
 "Off: cutlings stay on this device." = "Aus: Cutlings bleiben auf diesem Gerät.";
 "Sign in to iCloud in Settings to sync." = "Melde dich in den Einstellungen bei iCloud an, um zu synchronisieren.";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Vollständiger Zugriff erlaubt der Tastatur, ein gespeichertes Bild zu kopieren, Kopiertes hinzuzufügen und darin einen Namen oder eine Nummer zu finden, wenn du auf Im kopierten Text suchen tippst.";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "%lld von %lld erledigt";
+"Next: %@" = "Als Nächstes: %@";
+"Find the lessons here, under How to Use Cutling." = "Die Lektionen findest du hier unter „So verwendest du Cutling“.";
+"Use a Cutling" = "Ein Cutling verwenden";
+"Fill a Blank" = "Eine Lücke ausfüllen";
+"One cutling, a different answer each time." = "Ein Cutling, jedes Mal eine andere Antwort.";
+"Make Your Own" = "Eigenes erstellen";
+"Save something you type again and again." = "Speichere, was du immer wieder tippst.";
+"Edit, Delete and Recover" = "Bearbeiten, Löschen und Wiederherstellen";
+"Change a cutling, remove it and bring it back." = "Ändere ein Cutling, entferne es und hol es zurück.";
+"Tap **%@** on the keyboard." = "Tippe auf der Tastatur auf **%@**.";
+"This lesson needs Cutling’s keyboard." = "Diese Lektion braucht die Tastatur von Cutling.";
+"Choose an answer for the blank, then tap **Insert**." = "Wähle eine Antwort für die Lücke und tippe auf **Text einfügen**.";
+"Filled in and typed." = "Ausgefüllt und getippt.";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "Eine Lücke fragt jedes Mal nach, daher passt ein Cutling zu vielen Antworten. Füge eine zu deinem eigenen hinzu mit **Jedes Mal fragen** im Editor.";
+"On My Way" = "Unterwegs";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "Bin unterwegs! Bis {Wann: gleich | in 10 Minuten | in einer Stunde}.";
+"Start with one of these, or anything you like." = "Beginne mit einem davon oder mit etwas ganz anderem.";
+"Typed. It’s on your keyboard in every app." = "Getippt. Es liegt in jeder App auf deiner Tastatur.";
+"To make another, tap %@ in your library." = "Tippe in deiner Mediathek auf %@, um ein weiteres zu erstellen.";
+"Practice in Your Library" = "In deiner Mediathek üben";
+"Tap **%@** and change its text." = "Tippe auf **%@** und ändere den Text.";
+"Touch and hold **%@**, then choose **Delete**." = "Halte **%@** gedrückt und wähle **Löschen**.";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Es ist nicht weg. Tippe oben auf %@ und dann auf **Zuletzt gelöscht**.";
+"Clear" = "Löschen";

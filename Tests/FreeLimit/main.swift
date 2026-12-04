@@ -9,6 +9,8 @@ func check(_ ok: Bool, _ what: String, line: Int = #line) {
 check(FreeLimit.counted(total: 5, starterPresent: true) == 4, "Try Me does not count")
 check(FreeLimit.counted(total: 5, starterPresent: false) == 5, "no starter, all count")
 check(FreeLimit.counted(total: 0, starterPresent: true) == 0, "never negative")
+check(FreeLimit.counted(total: 5, samples: 2) == 3, "both samples are left out")
+check(FreeLimit.counted(total: 1, samples: 2) == 0, "samples never make the count negative")
 
 // Five counted cutlings block the sixth; four do not.
 check(FreeLimit.blocks(counted: 5, limit: 5, unlocked: false), "5 of 5 blocks")

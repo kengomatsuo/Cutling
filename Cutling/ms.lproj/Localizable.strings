@@ -1047,3 +1047,30 @@
 "Off: cutlings stay on this device." = "Mati: cutling kekal pada peranti ini.";
 "Sign in to iCloud in Settings to sync." = "Log masuk ke iCloud dalam Tetapan untuk menyegerak.";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Akses penuh membolehkan papan kekunci menyalin imej yang disimpan dan menambah apa yang anda salin, serta mencari nama atau nombor di dalamnya apabila anda mengetik Cari dalam Teks yang Disalin.";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "%lld daripada %lld selesai";
+"Next: %@" = "Seterusnya: %@";
+"Find the lessons here, under How to Use Cutling." = "Pelajaran ada di sini, di bawah Cara Menggunakan Cutling.";
+"Use a Cutling" = "Gunakan Cutling";
+"Fill a Blank" = "Isi Ruang Kosong";
+"One cutling, a different answer each time." = "Satu Cutling, jawapan berbeza setiap kali.";
+"Make Your Own" = "Buat Sendiri";
+"Save something you type again and again." = "Simpan apa yang anda taip berulang kali.";
+"Edit, Delete and Recover" = "Edit, Padam dan Pulihkan";
+"Change a cutling, remove it and bring it back." = "Ubah Cutling, padamkannya, kemudian pulihkannya.";
+"Tap **%@** on the keyboard." = "Ketik **%@** pada papan kekunci.";
+"This lesson needs Cutling’s keyboard." = "Pelajaran ini memerlukan papan kekunci Cutling.";
+"Choose an answer for the blank, then tap **Insert**." = "Pilih jawapan untuk ruang kosong, kemudian ketik **Sisipkan**.";
+"Filled in and typed." = "Telah diisi dan ditaip.";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "Ruang kosong bertanya setiap kali, jadi satu Cutling sesuai untuk banyak balasan. Tambahkannya pada Cutling anda dengan **Tanya Setiap Kali** dalam editor.";
+"On My Way" = "Dalam Perjalanan";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "Saya dalam perjalanan! Jumpa {Bila: sekejap lagi | 10 minit lagi | sejam lagi}.";
+"Start with one of these, or anything you like." = "Mulakan dengan salah satu ini, atau apa-apa sahaja yang anda mahu.";
+"Typed. It’s on your keyboard in every app." = "Telah ditaip. Ia ada pada papan kekunci anda dalam setiap app.";
+"To make another, tap %@ in your library." = "Untuk membuat satu lagi, ketik %@ dalam pustaka anda.";
+"Practice in Your Library" = "Berlatih dalam Pustaka Anda";
+"Tap **%@** and change its text." = "Ketik **%@** dan ubah teksnya.";
+"Touch and hold **%@**, then choose **Delete**." = "Sentuh dan tahan **%@**, kemudian pilih **Padam**.";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Ia tidak hilang. Ketik %@ di atas, kemudian **Baru dipadam**.";
+"Clear" = "Kosongkan";

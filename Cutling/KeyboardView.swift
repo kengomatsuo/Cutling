@@ -366,11 +366,11 @@ struct KeyboardView: View {
 
                     #if os(iOS)
                     Button {
-                        // Close this sheet, then run the walkthrough on the grid.
+                        // Close this sheet, then open the lessons over the library.
                         dismiss()
                         Task { @MainActor in
                             try? await Task.sleep(for: .seconds(0.45))
-                            TutorialCoordinator.shared.start()
+                            LessonsRouter.shared.showList = true
                         }
                     } label: {
                         Label("How to Use Cutling", systemImage: "questionmark.circle")

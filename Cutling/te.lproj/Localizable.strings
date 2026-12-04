@@ -1042,3 +1042,30 @@
 "Off: cutlings stay on this device." = "ఆఫ్: కట్లింగ్‌లు ఈ పరికరంలోనే ఉంటాయి.";
 "Sign in to iCloud in Settings to sync." = "సింక్ చేయడానికి సెట్టింగ్‌లలో iCloud కి సైన్ ఇన్ చేయండి.";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "పూర్తి యాక్సెస్ కీబోర్డ్‌కు సేవ్ చేసిన చిత్రాన్ని కాపీ చేయడానికి, మీరు కాపీ చేసినదాన్ని జోడించడానికి, మీరు కాపీ చేసిన వచనంలో వెతకండి ను నొక్కినప్పుడు అందులో పేరు లేదా నంబర్‌ను కనుగొనడానికి అనుమతిస్తుంది.";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "%lld లో %lld పూర్తయ్యాయి";
+"Next: %@" = "తదుపరి: %@";
+"Find the lessons here, under How to Use Cutling." = "పాఠాలు ఇక్కడ, “కట్లింగ్‌ను ఎలా ఉపయోగించాలి” కింద ఉన్నాయి.";
+"Use a Cutling" = "కట్లింగ్ వాడండి";
+"Fill a Blank" = "ఖాళీని పూరించండి";
+"One cutling, a different answer each time." = "ఒక కట్లింగ్, ప్రతిసారీ వేరే సమాధానం.";
+"Make Your Own" = "మీదే తయారు చేయండి";
+"Save something you type again and again." = "మీరు మళ్లీ మళ్లీ టైప్ చేసేదాన్ని సేవ్ చేయండి.";
+"Edit, Delete and Recover" = "సవరించు, తొలగించు, పునరుద్ధరించు";
+"Change a cutling, remove it and bring it back." = "కట్లింగ్‌ను మార్చండి, తొలగించండి, తిరిగి తెచ్చుకోండి.";
+"Tap **%@** on the keyboard." = "కీబోర్డ్‌లో **%@** నొక్కండి.";
+"This lesson needs Cutling’s keyboard." = "ఈ పాఠానికి కట్లింగ్ కీబోర్డ్ కావాలి.";
+"Choose an answer for the blank, then tap **Insert**." = "ఖాళీకి ఒక సమాధానం ఎంచుకుని, **టెక్స్ట్ చేర్చు** నొక్కండి.";
+"Filled in and typed." = "పూరించి టైప్ అయింది.";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "ఖాళీ ప్రతిసారీ అడుగుతుంది, కాబట్టి ఒక కట్లింగ్ చాలా సమాధానాలకు సరిపోతుంది. ఎడిటర్‌లో **ప్రతిసారీ అడుగు** తో మీ కట్లింగ్‌కు జోడించండి.";
+"On My Way" = "దారిలో ఉన్నా";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "నేను దారిలో ఉన్నా! {ఎప్పుడు: త్వరలో | 10 నిమిషాల్లో | ఒక గంటలో} కలుద్దాం.";
+"Start with one of these, or anything you like." = "వీటిలో ఒకదానితో లేదా మీకు నచ్చిన దేనితోనైనా మొదలుపెట్టండి.";
+"Typed. It’s on your keyboard in every app." = "టైప్ అయింది. ఇది ప్రతి యాప్‌లో మీ కీబోర్డ్‌లో ఉంది.";
+"To make another, tap %@ in your library." = "మరొకటి చేయడానికి, మీ లైబ్రరీలో %@ నొక్కండి.";
+"Practice in Your Library" = "మీ లైబ్రరీలో సాధన చేయండి";
+"Tap **%@** and change its text." = "**%@** నొక్కి దాని టెక్స్ట్ మార్చండి.";
+"Touch and hold **%@**, then choose **Delete**." = "**%@** ని నొక్కి పట్టుకుని, **తొలగించు** ఎంచుకోండి.";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "అది పోలేదు. పైన %@ నొక్కి, **ఇటీవల తొలగించబడ్డవి** తెరవండి.";
+"Clear" = "తుడిచివేయి";

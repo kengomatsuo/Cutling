@@ -1042,3 +1042,30 @@
 "Off: cutlings stay on this device." = "إيقاف: يبقى الكاتلينج على هذا الجهاز.";
 "Sign in to iCloud in Settings to sync." = "سجّل الدخول إلى iCloud في الإعدادات للمزامنة.";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "يتيح الوصول الكامل للوحة المفاتيح نسخ صورة محفوظة وإضافة ما نسخته، والعثور على اسم أو رقم فيه عند الضغط على البحث في النص المنسوخ.";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "%lld من %lld مكتمل";
+"Next: %@" = "التالي: %@";
+"Find the lessons here, under How to Use Cutling." = "ستجد الدروس هنا، ضمن «كيفية استخدام كاتلينج».";
+"Use a Cutling" = "استخدام كاتلينج";
+"Fill a Blank" = "املأ الفراغ";
+"One cutling, a different answer each time." = "كاتلينج واحد، وإجابة مختلفة في كل مرة.";
+"Make Your Own" = "أنشئ كاتلينج خاصًا بك";
+"Save something you type again and again." = "احفظ ما تكتبه مرارًا وتكرارًا.";
+"Edit, Delete and Recover" = "تعديل واسترجاع وحذف";
+"Change a cutling, remove it and bring it back." = "غيّر كاتلينج، ثم احذفه وأعده.";
+"Tap **%@** on the keyboard." = "اضغط على **%@** في لوحة المفاتيح.";
+"This lesson needs Cutling’s keyboard." = "يحتاج هذا الدرس إلى لوحة مفاتيح كاتلينج.";
+"Choose an answer for the blank, then tap **Insert**." = "اختر إجابة للفراغ، ثم اضغط على **إدراج**.";
+"Filled in and typed." = "تمت التعبئة والكتابة.";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "يسأل الفراغ في كل مرة، فيصلح كاتلينج واحد لردود كثيرة. أضف فراغًا إلى كاتلينج خاص بك عبر **اسأل في كل مرة** في المحرر.";
+"On My Way" = "في الطريق";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "أنا في الطريق! أراك {متى: قريبًا | بعد 10 دقائق | بعد ساعة}.";
+"Start with one of these, or anything you like." = "ابدأ بأحد هذه الأمثلة، أو بأي شيء تريده.";
+"Typed. It’s on your keyboard in every app." = "تمت الكتابة. إنه على لوحة المفاتيح في كل التطبيقات.";
+"To make another, tap %@ in your library." = "لإنشاء كاتلينج آخر، اضغط على %@ في مكتبتك.";
+"Practice in Your Library" = "تدرّب في مكتبتك";
+"Tap **%@** and change its text." = "اضغط على **%@** وغيّر نصه.";
+"Touch and hold **%@**, then choose **Delete**." = "اضغط مطولًا على **%@**، ثم اختر **حذف**.";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "لم يُفقد. اضغط على %@ في الأعلى، ثم **المحذوفة مؤخرًا**.";
+"Clear" = "مسح";

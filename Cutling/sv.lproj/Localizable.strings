@@ -1048,3 +1048,30 @@
 "Off: cutlings stay on this device." = "Av: cutlings stannar på den här enheten.";
 "Sign in to iCloud in Settings to sync." = "Logga in på iCloud i Inställningar för att synkronisera.";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Full åtkomst låter tangentbordet kopiera en sparad bild och lägga till det du har kopierat, och hitta ett namn eller nummer i det när du trycker på Titta i kopierad text.";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "%lld av %lld klara";
+"Next: %@" = "Nästa: %@";
+"Find the lessons here, under How to Use Cutling." = "Lektionerna finns här, under Så här använder du Cutling.";
+"Use a Cutling" = "Använd en Cutling";
+"Fill a Blank" = "Fyll i en lucka";
+"One cutling, a different answer each time." = "En Cutling, ett nytt svar varje gång.";
+"Make Your Own" = "Gör din egen";
+"Save something you type again and again." = "Spara det du skriver om och om igen.";
+"Edit, Delete and Recover" = "Redigera, radera och återställ";
+"Change a cutling, remove it and bring it back." = "Ändra en Cutling, radera den och få tillbaka den.";
+"Tap **%@** on the keyboard." = "Tryck på **%@** på tangentbordet.";
+"This lesson needs Cutling’s keyboard." = "Den här lektionen behöver Cutlings tangentbord.";
+"Choose an answer for the blank, then tap **Insert**." = "Välj ett svar till luckan och tryck på **Infoga**.";
+"Filled in and typed." = "Ifylld och skriven.";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "En lucka frågar varje gång, så en Cutling passar många svar. Lägg till en i din egen med **Fråga varje gång** i redigeraren.";
+"On My Way" = "På väg";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "Jag är på väg! Vi ses {När: snart | om 10 minuter | om en timme}.";
+"Start with one of these, or anything you like." = "Börja med en av dessa, eller med vad du vill.";
+"Typed. It’s on your keyboard in every app." = "Skrivet. Den finns på ditt tangentbord i alla appar.";
+"To make another, tap %@ in your library." = "Tryck på %@ i ditt bibliotek för att göra en till.";
+"Practice in Your Library" = "Öva i ditt bibliotek";
+"Tap **%@** and change its text." = "Tryck på **%@** och ändra texten.";
+"Touch and hold **%@**, then choose **Delete**." = "Tryck och håll på **%@** och välj **Radera**.";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Den är inte borta. Tryck på %@ högst upp och välj **Nyligen raderade**.";
+"Clear" = "Rensa";

@@ -1042,3 +1042,30 @@
 "Off: cutlings stay on this device." = "Disattivata: i cutling restano su questo dispositivo.";
 "Sign in to iCloud in Settings to sync." = "Accedi a iCloud in Impostazioni per sincronizzare.";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Accesso completo permette alla tastiera di copiare un’immagine salvata, aggiungere ciò che hai copiato e trovarvi un nome o un numero quando tocchi Cerca nel testo copiato.";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "%lld di %lld completate";
+"Next: %@" = "Poi: %@";
+"Find the lessons here, under How to Use Cutling." = "Trovi le lezioni qui, in «Come usare Cutling».";
+"Use a Cutling" = "Usa un Cutling";
+"Fill a Blank" = "Riempi uno spazio";
+"One cutling, a different answer each time." = "Un Cutling, una risposta diversa ogni volta.";
+"Make Your Own" = "Crea il tuo";
+"Save something you type again and again." = "Salva quello che scrivi di continuo.";
+"Edit, Delete and Recover" = "Modifica, elimina e recupera";
+"Change a cutling, remove it and bring it back." = "Cambia un Cutling, eliminalo e recuperalo.";
+"Tap **%@** on the keyboard." = "Tocca **%@** sulla tastiera.";
+"This lesson needs Cutling’s keyboard." = "Questa lezione richiede la tastiera di Cutling.";
+"Choose an answer for the blank, then tap **Insert**." = "Scegli una risposta per lo spazio, poi tocca **Inserisci**.";
+"Filled in and typed." = "Riempito e scritto.";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "Uno spazio chiede ogni volta, così un solo Cutling va bene per tante risposte. Aggiungine uno al tuo con **Chiedi ogni volta** nell’editor.";
+"On My Way" = "Sto arrivando";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "Sto arrivando! Ci vediamo {Quando: presto | tra 10 minuti | tra un’ora}.";
+"Start with one of these, or anything you like." = "Parti da uno di questi o da qualsiasi cosa tu voglia.";
+"Typed. It’s on your keyboard in every app." = "Scritto. È sulla tua tastiera in ogni app.";
+"To make another, tap %@ in your library." = "Per crearne un altro, tocca %@ nella libreria.";
+"Practice in Your Library" = "Fai pratica nella tua libreria";
+"Tap **%@** and change its text." = "Tocca **%@** e cambia il testo.";
+"Touch and hold **%@**, then choose **Delete**." = "Tieni premuto **%@**, poi scegli **Elimina**.";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Non è sparito. Tocca %@ in alto, poi **Eliminati di recente**.";
+"Clear" = "Cancella";

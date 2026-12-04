@@ -1048,3 +1048,30 @@
 "Off: cutlings stay on this device." = "Imezimwa: cutlings hubaki kwenye kifaa hiki.";
 "Sign in to iCloud in Settings to sync." = "Ingia kwenye iCloud katika Mipangilio ili kusawazisha.";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Ufikiaji kamili huruhusu kibodi kunakili picha iliyohifadhiwa na kuongeza ulichonakili, na kupata jina au nambari ndani yake unapogusa Tafuta kwenye Maandishi Yaliyonakiliwa.";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "%lld kati ya %lld zimekamilika";
+"Next: %@" = "Inayofuata: %@";
+"Find the lessons here, under How to Use Cutling." = "Masomo yako hapa, chini ya Jinsi ya Kutumia Cutling.";
+"Use a Cutling" = "Tumia Cutling";
+"Fill a Blank" = "Jaza Nafasi Wazi";
+"One cutling, a different answer each time." = "Cutling moja, jibu tofauti kila wakati.";
+"Make Your Own" = "Tengeneza Yako";
+"Save something you type again and again." = "Hifadhi unachoandika tena na tena.";
+"Edit, Delete and Recover" = "Hariri, Futa na Rejesha";
+"Change a cutling, remove it and bring it back." = "Badilisha Cutling, ifute, kisha uirejeshe.";
+"Tap **%@** on the keyboard." = "Gusa **%@** kwenye kibodi.";
+"This lesson needs Cutling’s keyboard." = "Somo hili linahitaji kibodi ya Cutling.";
+"Choose an answer for the blank, then tap **Insert**." = "Chagua jibu la nafasi wazi, kisha gusa **Ingiza**.";
+"Filled in and typed." = "Imejazwa na kuandikwa.";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "Nafasi wazi huuliza kila wakati, kwa hivyo Cutling moja inatosha majibu mengi. Ongeza moja kwenye Cutling yako kwa **Uliza kila mara** kwenye kihariri.";
+"On My Way" = "Niko njiani";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "Niko njiani! Tuonane {Lini: punde | baada ya dakika 10 | baada ya saa moja}.";
+"Start with one of these, or anything you like." = "Anza na mojawapo ya hizi, au chochote unachopenda.";
+"Typed. It’s on your keyboard in every app." = "Imeandikwa. Iko kwenye kibodi yako katika kila programu.";
+"To make another, tap %@ in your library." = "Ili kutengeneza nyingine, gusa %@ kwenye maktaba yako.";
+"Practice in Your Library" = "Jizoeze Katika Maktaba Yako";
+"Tap **%@** and change its text." = "Gusa **%@** na ubadilishe maandishi yake.";
+"Touch and hold **%@**, then choose **Delete**." = "Gusa na ushikilie **%@**, kisha chagua **Futa**.";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Haijapotea. Gusa %@ juu, kisha **Iliyofutwa hivi karibuni**.";
+"Clear" = "Futa";

@@ -1042,3 +1042,30 @@
 "Off: cutlings stay on this device." = "Väljas: cutlingid jäävad sellesse seadmesse.";
 "Sign in to iCloud in Settings to sync." = "Sünkroonimiseks logi Seadetes iCloudi sisse.";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Täielik juurdepääs lubab klaviatuuril kopeerida salvestatud pildi ja lisada kopeeritu ning leida sellest nime või numbri, kui puudutad valikut Otsi kopeeritud tekstist.";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "%lld/%lld tehtud";
+"Next: %@" = "Järgmine: %@";
+"Find the lessons here, under How to Use Cutling." = "Õppetunnid leiad siit, jaotisest „Kuidas Cutlingit kasutada“.";
+"Use a Cutling" = "Kasuta Cutlingit";
+"Fill a Blank" = "Täida lünk";
+"One cutling, a different answer each time." = "Üks Cutling, iga kord erinev vastus.";
+"Make Your Own" = "Tee oma";
+"Save something you type again and again." = "Salvesta see, mida kirjutad ikka ja jälle.";
+"Edit, Delete and Recover" = "Muuda, kustuta ja taasta";
+"Change a cutling, remove it and bring it back." = "Muuda Cutlingit, kustuta see ja too tagasi.";
+"Tap **%@** on the keyboard." = "Puuduta klaviatuuril **%@**.";
+"This lesson needs Cutling’s keyboard." = "See õppetund vajab Cutlingi klaviatuuri.";
+"Choose an answer for the blank, then tap **Insert**." = "Vali lünga jaoks vastus ja puuduta **Sisesta**.";
+"Filled in and typed." = "Täidetud ja kirjutatud.";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "Lünk küsib iga kord, nii sobib üks Cutling paljude vastuste jaoks. Lisa selline oma Cutlingule valikuga **Küsi iga kord** redaktoris.";
+"On My Way" = "Teel";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "Olen teel! Näeme {Millal: varsti | 10 minuti pärast | tunni pärast}.";
+"Start with one of these, or anything you like." = "Alusta ühega neist või millegi enda omaga.";
+"Typed. It’s on your keyboard in every app." = "Kirjutatud. See on sinu klaviatuuril igas rakenduses.";
+"To make another, tap %@ in your library." = "Teise tegemiseks puuduta oma teegis %@.";
+"Practice in Your Library" = "Harjuta oma teegis";
+"Tap **%@** and change its text." = "Puuduta **%@** ja muuda selle teksti.";
+"Touch and hold **%@**, then choose **Delete**." = "Puuduta **%@** ja hoia all, siis vali **Kustuta**.";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "See pole kadunud. Puuduta ülal %@ ja siis **Hiljuti kustutatud**.";
+"Clear" = "Tühjenda";

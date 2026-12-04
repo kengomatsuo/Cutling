@@ -1043,3 +1043,30 @@
 "Off: cutlings stay on this device." = "オフ：カットリングはこのデバイスにとどまります。";
 "Sign in to iCloud in Settings to sync." = "同期するには、設定でiCloudにサインインしてください。";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "フルアクセスを許可すると、キーボードは保存した画像をコピーしたり、コピーした内容を追加したり、「コピーしたテキストを調べる」をタップしたときにその中から名前や番号を見つけたりできます。";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "%lld/%lldが完了";
+"Next: %@" = "次へ：%@";
+"Find the lessons here, under How to Use Cutling." = "レッスンはここ、「カットリングの使い方」にあります。";
+"Use a Cutling" = "カットリングを使う";
+"Fill a Blank" = "空欄を埋める";
+"One cutling, a different answer each time." = "1つのカットリングで、毎回ちがう答え。";
+"Make Your Own" = "自分で作る";
+"Save something you type again and again." = "何度も入力する文章を保存します。";
+"Edit, Delete and Recover" = "編集・削除・復元";
+"Change a cutling, remove it and bring it back." = "カットリングを変更して、削除し、元に戻します。";
+"Tap **%@** on the keyboard." = "キーボードで**%@**をタップします。";
+"This lesson needs Cutling’s keyboard." = "このレッスンにはカットリングのキーボードが必要です。";
+"Choose an answer for the blank, then tap **Insert**." = "空欄の答えを選んで、**挿入**をタップします。";
+"Filled in and typed." = "入力できました。";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "空欄は使うたびに尋ねるので、1つのカットリングでいろいろな返信に使えます。自分のカットリングには、エディタの**毎回尋ねる**で追加できます。";
+"On My Way" = "向かってます";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "向かってます！{いつ: もうすぐ | 10分後 | 1時間後}に着きます。";
+"Start with one of these, or anything you like." = "このどれか、または好きな内容から始めましょう。";
+"Typed. It’s on your keyboard in every app." = "入力できました。どのアプリでもキーボードから使えます。";
+"To make another, tap %@ in your library." = "もう1つ作るには、ライブラリで%@をタップします。";
+"Practice in Your Library" = "ライブラリで練習";
+"Tap **%@** and change its text." = "**%@**をタップして、テキストを変更します。";
+"Touch and hold **%@**, then choose **Delete**." = "**%@**を長押しして、**削除**を選びます。";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "なくなったわけではありません。上の%@をタップして、**最近削除した項目**を開きます。";
+"Clear" = "消去";

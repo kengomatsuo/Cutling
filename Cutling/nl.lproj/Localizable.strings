@@ -1042,3 +1042,30 @@
 "Off: cutlings stay on this device." = "Uit: cutlings blijven op dit apparaat.";
 "Sign in to iCloud in Settings to sync." = "Meld je in Instellingen aan bij iCloud om te synchroniseren.";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Met Volledige toegang kan het toetsenbord een bewaarde afbeelding kopiëren en toevoegen wat je hebt gekopieerd, en daarin een naam of nummer vinden als je op Zoek in gekopieerde tekst tikt.";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "%lld van %lld klaar";
+"Next: %@" = "Hierna: %@";
+"Find the lessons here, under How to Use Cutling." = "De lessen vind je hier, onder Cutling gebruiken.";
+"Use a Cutling" = "Gebruik een Cutling";
+"Fill a Blank" = "Vul een lege plek in";
+"One cutling, a different answer each time." = "Eén Cutling, elke keer een ander antwoord.";
+"Make Your Own" = "Maak je eigen";
+"Save something you type again and again." = "Bewaar wat je steeds opnieuw typt.";
+"Edit, Delete and Recover" = "Bewerken, verwijderen en herstellen";
+"Change a cutling, remove it and bring it back." = "Wijzig een Cutling, verwijder hem en haal hem terug.";
+"Tap **%@** on the keyboard." = "Tik op het toetsenbord op **%@**.";
+"This lesson needs Cutling’s keyboard." = "Deze les heeft het Cutling-toetsenbord nodig.";
+"Choose an answer for the blank, then tap **Insert**." = "Kies een antwoord voor de lege plek en tik op **Invoegen**.";
+"Filled in and typed." = "Ingevuld en getypt.";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "Een lege plek vraagt het elke keer, dus één Cutling past bij veel antwoorden. Voeg er een toe aan je eigen met **Vraag elke keer** in de editor.";
+"On My Way" = "Onderweg";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "Ik ben onderweg! Tot {Wanneer: zo | over 10 minuten | over een uur}.";
+"Start with one of these, or anything you like." = "Begin met een van deze, of met wat je maar wilt.";
+"Typed. It’s on your keyboard in every app." = "Getypt. Het staat in elke app op je toetsenbord.";
+"To make another, tap %@ in your library." = "Tik in je bibliotheek op %@ om er nog een te maken.";
+"Practice in Your Library" = "Oefen in je bibliotheek";
+"Tap **%@** and change its text." = "Tik op **%@** en wijzig de tekst.";
+"Touch and hold **%@**, then choose **Delete**." = "Houd **%@** ingedrukt en kies **Verwijder**.";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Hij is niet weg. Tik bovenaan op %@ en kies **Recent verwijderd**.";
+"Clear" = "Wis";

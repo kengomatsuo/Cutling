@@ -1042,3 +1042,30 @@
 "Off: cutlings stay on this device." = "ปิด: คัตลิงจะอยู่บนอุปกรณ์เครื่องนี้เท่านั้น";
 "Sign in to iCloud in Settings to sync." = "ลงชื่อเข้าใช้ iCloud ในการตั้งค่าเพื่อซิงค์";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "การเข้าถึงเต็มรูปแบบช่วยให้คีย์บอร์ดคัดลอกรูปภาพที่บันทึกไว้ เพิ่มสิ่งที่คุณคัดลอก และค้นหาชื่อหรือหมายเลขในนั้นเมื่อคุณแตะ ค้นหาในข้อความที่คัดลอก";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "เสร็จ %lld จาก %lld";
+"Next: %@" = "ถัดไป: %@";
+"Find the lessons here, under How to Use Cutling." = "บทเรียนอยู่ที่นี่ ใต้หัวข้อวิธีใช้คัตลิง";
+"Use a Cutling" = "ใช้คัตลิง";
+"Fill a Blank" = "เติมช่องว่าง";
+"One cutling, a different answer each time." = "คัตลิงเดียว คำตอบต่างกันทุกครั้ง";
+"Make Your Own" = "สร้างของคุณเอง";
+"Save something you type again and again." = "บันทึกสิ่งที่คุณพิมพ์ซ้ำ ๆ";
+"Edit, Delete and Recover" = "แก้ไข ลบ และกู้คืน";
+"Change a cutling, remove it and bring it back." = "เปลี่ยนคัตลิง ลบทิ้ง แล้วนำกลับมา";
+"Tap **%@** on the keyboard." = "แตะ **%@** บนคีย์บอร์ด";
+"This lesson needs Cutling’s keyboard." = "บทเรียนนี้ต้องใช้คีย์บอร์ดของคัตลิง";
+"Choose an answer for the blank, then tap **Insert**." = "เลือกคำตอบสำหรับช่องว่าง แล้วแตะ **แทรก**";
+"Filled in and typed." = "เติมและพิมพ์แล้ว";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "ช่องว่างจะถามทุกครั้ง คัตลิงเดียวจึงใช้ได้กับคำตอบมากมาย เพิ่มช่องว่างให้คัตลิงของคุณด้วย **ถามทุกครั้ง** ในตัวแก้ไข";
+"On My Way" = "กำลังไป";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "กำลังไปแล้ว! เจอกัน{เมื่อไร: เร็ว ๆ นี้ | ใน 10 นาที | ในอีกชั่วโมง}";
+"Start with one of these, or anything you like." = "เริ่มจากอย่างใดอย่างหนึ่งนี้ หรืออะไรก็ได้ที่คุณชอบ";
+"Typed. It’s on your keyboard in every app." = "พิมพ์แล้ว มีอยู่บนคีย์บอร์ดของคุณในทุกแอป";
+"To make another, tap %@ in your library." = "หากต้องการสร้างอีกอัน ให้แตะ %@ ในคลังของคุณ";
+"Practice in Your Library" = "ฝึกในคลังของคุณ";
+"Tap **%@** and change its text." = "แตะ **%@** แล้วแก้ข้อความ";
+"Touch and hold **%@**, then choose **Delete**." = "แตะ **%@** ค้างไว้ แล้วเลือก **ลบ**";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "ไม่ได้หายไป แตะ %@ ด้านบน แล้วเลือก **ลบล่าสุด**";
+"Clear" = "ล้าง";

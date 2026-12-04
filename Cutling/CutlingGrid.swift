@@ -6,7 +6,7 @@
 //  (UIHostingConfiguration): a held card lifts and is carried by the collection view's drag and drop as a Shortcuts
 //  tile is, neighbours make room as it moves, Select mode is the collection view's own multiple selection (tap, and
 //  the two-finger slide of Photos, Files and Mail), and the card's menu is a UIContextMenu. The screen around it
-//  (title, search, toolbars, sheets, the tutorial) stays SwiftUI in MainContentView.
+//  (title, search, toolbars, sheets, the lessons) stays SwiftUI in MainContentView.
 //
 //  Copyright (c) 2026 Kenneth Johannes Fang. All rights reserved.
 //
@@ -43,21 +43,12 @@ struct GridCardActions {
     var delete: (Cutling) -> Void
 }
 
-/// How the walkthrough treats the cards: the card it points at, and what every card may do meanwhile.
-struct GridTutorial: Equatable {
-    var isActive = false
-    var targetID: UUID?
-    var targetMode: CardTutorialMode = .normal
-    var otherMode: CardTutorialMode = .normal
-
-    func mode(of id: UUID) -> CardTutorialMode { id == targetID ? targetMode : otherMode }
-}
-
 // MARK: - Sections and items
 
-nonisolated enum GridSection: Hashable, Sendable { case tip, pinnedHeader, pinned, restHeader, rest }
+nonisolated enum GridSection: Hashable, Sendable { case lessons, tip, pinnedHeader, pinned, restHeader, rest }
 
 nonisolated enum GridItemID: Hashable, Sendable {
+    case lessons
     case tip
     case pinnedHeader
     case restHeader
@@ -85,7 +76,8 @@ struct CutlingGridView: UIViewControllerRepresentable {
     let copiedID: UUID?
     /// The namespace the editor's zoom finds its card in: each card is its own zoom source, as in 1.6's SwiftUI grid.
     var zoomNamespace: Namespace.ID? = nil
-    let tutorial: GridTutorial
+    /// The lessons card above the cards, or nil (closed, done, searching, selecting).
+    var lessons: LessonsCardInfo? = nil
     let scrollRequest: GridScrollRequest?
     @Binding var selectedIDs: Set<UUID>
     let actions: GridCardActions
@@ -130,13 +122,23 @@ final class CutlingGridController: UIViewController {
         var showsGroups: Bool
         var pinnedFolded: Bool
         var showsTip: Bool
+        var showsLessons: Bool
     }
 
-    /// What a card shows beyond its cutling and its selection.
-    private struct CardState {
+    /// Everything a card's cell shows. A cell is built again only when this changes, so a render made for something else
+    /// (the editor opening, another card copied, a keystroke in the search that keeps the card) redraws no card: every
+    /// card on screen redrawn as its editor's zoom began cost the zoom its first frames.
+    private struct CardState: Equatable {
+        var cutling: Cutling
         var isSelecting: Bool
+        var isSelected: Bool
         var isCopied: Bool
-        var tutorialMode: CardTutorialMode
+        var isCarried: Bool
+    }
+
+    /// A cell that remembers what its card was last built from.
+    private final class GridCell: UICollectionViewCell {
+        var shown: CardState?
     }
 
     // MARK: Setup
@@ -168,12 +170,12 @@ final class CutlingGridController: UIViewController {
             collectionView.bottomAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor),
         ])
 
-        let cell = UICollectionView.CellRegistration<UICollectionViewCell, GridItemID> { [weak self] cell, _, item in
+        let cell = UICollectionView.CellRegistration<GridCell, GridItemID> { [weak self] cell, _, item in
             cell.backgroundConfiguration = .clear()
             cell.automaticallyUpdatesBackgroundConfiguration = false
             cell.configurationUpdateHandler = { [weak self] cell, state in
-                guard let self else { return }
-                cell.contentConfiguration = self.configuration(for: item, selected: state.isSelected)
+                guard let self, let cell = cell as? GridCell else { return }
+                self.fill(cell, with: item, selected: state.isSelected)
             }
         }
         dataSource = UICollectionViewDiffableDataSource(collectionView: collectionView) { collectionView, indexPath, item in
@@ -213,6 +215,8 @@ final class CutlingGridController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         restoreScroll()
+        // The editor's zoom back is about to carry the card: it is drawn as the store holds it now.
+        redrawChanged()
     }
 
     override func viewDidAppear(_ animated: Bool) {
@@ -239,7 +243,7 @@ final class CutlingGridController: UIViewController {
             guard let self, let section = self.dataSource.sectionIdentifier(for: index) else { return nil }
             let layout: NSCollectionLayoutSection
             switch section {
-            case .tip, .pinnedHeader, .restHeader:
+            case .lessons, .tip, .pinnedHeader, .restHeader:
                 let size = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1), heightDimension: .estimated(44))
                 let item = NSCollectionLayoutItem(layoutSize: size)
                 layout = NSCollectionLayoutSection(group: .horizontal(layoutSize: size, subitems: [item]))
@@ -263,7 +267,8 @@ final class CutlingGridController: UIViewController {
             // The rows sit 12 pt apart, 16 pt in from the edges; the tip above the cards pads itself, so an absent tip leaves no gap.
             let first = index == 0
             let last = index == self.collectionView.numberOfSections - 1
-            let top: CGFloat = section == .tip ? 0 : (first || self.dataSource.sectionIdentifier(for: index - 1) == .tip ? Self.inset : Self.gap)
+            let above = first ? nil : self.dataSource.sectionIdentifier(for: index - 1)
+            let top: CGFloat = section == .tip ? 0 : (first || above == .tip ? Self.inset : Self.gap)
             layout.contentInsets = NSDirectionalEdgeInsets(top: top, leading: Self.inset, bottom: last ? Self.inset : 0, trailing: Self.inset)
             return layout
         }
@@ -274,6 +279,31 @@ final class CutlingGridController: UIViewController {
     func update(_ new: CutlingGridView) {
         props = new
         if isViewLoaded { render() }
+    }
+
+    /// Redraws, in this same turn, each card on screen that the store now holds differently. The editor saves as its zoom
+    /// back begins (its `viewWillDisappear`, which UIKit calls before this screen's `viewWillAppear`) and the zoom carries
+    /// the card as it is drawn then; SwiftUI hands the grid the new cards only afterwards, so the zoom carried the card as
+    /// it was before the edit and a new icon showed only once the zoom had landed (filmed, REL-3).
+    private func redrawChanged() {
+        guard isViewLoaded, dataSource != nil else { return }
+        let stored = props.store.cutlings
+        let onScreen = collectionView.indexPathsForVisibleItems.compactMap { path in
+            dataSource.itemIdentifier(for: path)?.cardID.map { (path: path, id: $0) }
+        }
+        guard !onScreen.isEmpty else { return }
+        let ids = Set(onScreen.map(\.id))
+        var changed = Set<UUID>()
+        for cutling in stored where ids.contains(cutling.id) && cutlings[cutling.id] != cutling {
+            cutlings[cutling.id] = cutling
+            changed.insert(cutling.id)
+        }
+        for (path, id) in onScreen where changed.contains(id) {
+            guard let cell = collectionView.cellForItem(at: path) as? GridCell else { continue }
+            fill(cell, with: .card(id), selected: cell.isSelected)
+            // Drawn now, not at the next layout pass, which comes after the zoom has taken its picture of the card.
+            cell.layoutIfNeeded()
+        }
     }
 
     #if DEBUG
@@ -315,10 +345,14 @@ final class CutlingGridController: UIViewController {
 
         // The cards and headers are re-applied only when their order or the groups changed, which is the only part that
         // costs time with thousands of cards; what a card shows is read again by the cells on screen.
-        let layout = Layout(pinned: new.pinned.map(\.id), rest: new.rest.map(\.id), showsGroups: new.showsGroups, pinnedFolded: new.pinnedFolded, showsTip: new.showsTip)
+        let layout = Layout(pinned: new.pinned.map(\.id), rest: new.rest.map(\.id), showsGroups: new.showsGroups, pinnedFolded: new.pinnedFolded, showsTip: new.showsTip, showsLessons: new.lessons != nil)
         if layout != lastLayout {
             lastLayout = layout
             var snapshot = NSDiffableDataSourceSnapshot<GridSection, GridItemID>()
+            if new.lessons != nil {
+                snapshot.appendSections([.lessons])
+                snapshot.appendItems([.lessons])
+            }
             if new.showsTip {
                 snapshot.appendSections([.tip])
                 snapshot.appendItems([.tip])
@@ -339,7 +373,7 @@ final class CutlingGridController: UIViewController {
                 snapshot.appendItems((layout.pinned + layout.rest).map { .card($0) })
             }
             let animate = view.window != nil && !(unsafe UIAccessibility.isReduceMotionEnabled)
-            dataSource.apply(snapshot, animatingDifferences: animate) { [weak self] in self?.publishTutorialFrames() }
+            dataSource.apply(snapshot, animatingDifferences: animate)
         }
         for cell in collectionView.visibleCells { cell.setNeedsUpdateConfiguration() }
 
@@ -375,6 +409,20 @@ final class CutlingGridController: UIViewController {
 
     // MARK: Cell content
 
+    /// Gives a cell what it shows now; a card's cell is built again only when what it shows has changed.
+    private func fill(_ cell: GridCell, with item: GridItemID, selected: Bool) {
+        let state = cardState(of: item, selected: selected)
+        if let state, cell.shown == state { return }
+        cell.shown = state
+        cell.contentConfiguration = configuration(for: item, selected: selected)
+    }
+
+    private func cardState(of item: GridItemID, selected: Bool) -> CardState? {
+        guard let id = item.cardID, let cutling = cutlings[id] else { return nil }
+        return CardState(cutling: cutling, isSelecting: props.isSelecting, isSelected: selected,
+                         isCopied: props.copiedID == id, isCarried: carriedID == id)
+    }
+
     private func configuration(for item: GridItemID, selected: Bool) -> UIContentConfiguration {
         // The view is built here, so the cell's configuration holds no reference to the controller.
         let view = content(for: item, selected: selected)
@@ -384,6 +432,8 @@ final class CutlingGridController: UIViewController {
     @ViewBuilder
     private func content(for item: GridItemID, selected: Bool) -> some View {
         switch item {
+        case .lessons:
+            if let info = props.lessons { LessonsCard(info: info) }
         case .tip:
             TipView(DragToSelectTip())
                 .padding(.top, 8)
@@ -392,22 +442,16 @@ final class CutlingGridController: UIViewController {
         case .restHeader:
             GroupHeaderRow(title: "Cutlings")
         case .card(let id):
-            if let cutling = cutlings[id] {
-                let state = CardState(
-                    isSelecting: props.isSelecting,
-                    isCopied: props.copiedID == id,
-                    tutorialMode: props.tutorial.mode(of: id)
-                )
+            if let state = cardState(of: item, selected: selected) {
                 CardView(
-                    item: cutling,
+                    item: state.cutling,
                     isSelecting: state.isSelecting,
-                    isSelected: selected,
+                    isSelected: state.isSelected,
                     isCopied: state.isCopied,
                     onCopy: { [weak self] in self?.copy(id) },
-                    onTogglePin: { [weak self] in self?.togglePin(id) },
-                    tutorialMode: state.tutorialMode
+                    onTogglePin: { [weak self] in self?.togglePin(id) }
                 )
-                .opacity(carriedID == id ? 0 : 1)
+                .opacity(state.isCarried ? 0 : 1)
                 .environmentObject(props.store)
                 .modifier(CardZoomSource(id: id, namespace: props.zoomNamespace))
             }
@@ -422,17 +466,6 @@ final class CutlingGridController: UIViewController {
     private func edit(_ id: UUID) {
         guard let cutling = cutlings[id] else { return }
         props.actions.edit(cutling)
-    }
-
-    // MARK: Walkthrough frames
-
-    /// The walkthrough's spotlight reads window frames; the target card moves with every scroll.
-    private func publishTutorialFrames() {
-        guard props.tutorial.isActive, let id = props.tutorial.targetID,
-              let path = dataSource.indexPath(for: .card(id)), let cell = collectionView.cellForItem(at: path) else { return }
-        let card = cell.convert(cell.bounds, to: nil)
-        let tutorial = TutorialCoordinator.shared
-        tutorial.frames[.card] = card
     }
 
     // MARK: Card shape of the lift and the menu
@@ -465,14 +498,12 @@ extension CutlingGridController: UICollectionViewDelegate {
         guard !props.isSelecting else { return publishSelection() }
         collectionView.deselectItem(at: indexPath, animated: false)
         guard let id = dataSource.itemIdentifier(for: indexPath)?.cardID else { return }
-        let mode = props.tutorial.mode(of: id)
-        guard mode == .normal || mode == .tapToOpen else { return }
         edit(id)
     }
 
     /// The card's Copy button.
     private func copy(_ id: UUID) {
-        guard let cutling = cutlings[id], props.tutorial.mode(of: id) == .normal else { return }
+        guard let cutling = cutlings[id] else { return }
         Self.tapHaptic.impactOccurred()
         props.actions.tap(cutling)
     }
@@ -483,14 +514,11 @@ extension CutlingGridController: UICollectionViewDelegate {
         if ids != props.selectedIDs { props.selectedIDs = ids }
     }
 
-    func scrollViewDidScroll(_ scrollView: UIScrollView) { publishTutorialFrames() }
-
     // MARK: Context menu
 
     func collectionView(_ collectionView: UICollectionView, contextMenuConfigurationForItemsAt indexPaths: [IndexPath], point: CGPoint) -> UIContextMenuConfiguration? {
         guard indexPaths.count == 1, let indexPath = indexPaths.first else { return nil }
-        guard !props.isSelecting, let id = dataSource.itemIdentifier(for: indexPath)?.cardID, let cutling = cutlings[id],
-              props.tutorial.mode(of: id) == .normal else { return nil }
+        guard !props.isSelecting, let id = dataSource.itemIdentifier(for: indexPath)?.cardID, let cutling = cutlings[id] else { return nil }
         // No preview controller: the system lifts the card itself at its own size, as Shortcuts lifts a tile, so the menu
         // opens under it on iPhone and iPad alike (a wider preview of the whole text pushed the iPad's menu to its side).
         return UIContextMenuConfiguration(identifier: id as NSUUID, previewProvider: nil,
@@ -555,8 +583,7 @@ extension CutlingGridController: UICollectionViewDelegate {
 
 extension CutlingGridController: UICollectionViewDragDelegate {
     func collectionView(_ collectionView: UICollectionView, itemsForBeginning session: UIDragSession, at indexPath: IndexPath) -> [UIDragItem] {
-        guard !props.isSelecting, let id = dataSource.itemIdentifier(for: indexPath)?.cardID, let cutling = cutlings[id],
-              props.tutorial.mode(of: id) == .normal else { return [] }
+        guard !props.isSelecting, let id = dataSource.itemIdentifier(for: indexPath)?.cardID, let cutling = cutlings[id] else { return [] }
         let provider = NSItemProvider()
         let payload = props.store.dragPayload(for: cutling)
         provider.register(payload)

@@ -1042,3 +1042,30 @@
 "Off: cutlings stay on this device." = "خاموش: کاتلینگ‌ها روی همین دستگاه می‌مانند.";
 "Sign in to iCloud in Settings to sync." = "برای همگام‌سازی، در تنظیمات وارد iCloud شوید.";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "دسترسی کامل به صفحه‌کلید اجازه می‌دهد تصویر ذخیره‌شده را کپی کند، چیزی را که کپی کرده‌اید اضافه کند و وقتی روی جستجو در متن کپی‌شده ضربه می‌زنید، در آن نام یا شماره پیدا کند.";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "%lld از %lld انجام شد";
+"Next: %@" = "بعدی: %@";
+"Find the lessons here, under How to Use Cutling." = "درس‌ها را همین‌جا، زیر «نحوه استفاده از کاتلینگ» پیدا می‌کنید.";
+"Use a Cutling" = "استفاده از یک کاتلینگ";
+"Fill a Blank" = "پر کردن جای خالی";
+"One cutling, a different answer each time." = "یک کاتلینگ، هر بار یک پاسخ متفاوت.";
+"Make Your Own" = "کاتلینگ خودتان را بسازید";
+"Save something you type again and again." = "چیزی را که بارها تایپ می‌کنید ذخیره کنید.";
+"Edit, Delete and Recover" = "ویرایش، حذف و بازیابی";
+"Change a cutling, remove it and bring it back." = "یک کاتلینگ را تغییر دهید، حذفش کنید و برش گردانید.";
+"Tap **%@** on the keyboard." = "روی صفحه‌کلید روی **%@** بزنید.";
+"This lesson needs Cutling’s keyboard." = "این درس به صفحه‌کلید کاتلینگ نیاز دارد.";
+"Choose an answer for the blank, then tap **Insert**." = "برای جای خالی یک پاسخ انتخاب کنید و روی **درج** بزنید.";
+"Filled in and typed." = "پر شد و تایپ شد.";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "جای خالی هر بار می‌پرسد، پس یک کاتلینگ به کار پاسخ‌های بسیار می‌آید. در ویرایشگر با **هر بار بپرس** یکی به کاتلینگ خودتان اضافه کنید.";
+"On My Way" = "در راهم";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "در راهم! {کی: به‌زودی | ۱۰ دقیقه دیگر | یک ساعت دیگر} می‌بینمت.";
+"Start with one of these, or anything you like." = "با یکی از این‌ها یا هر چیز دلخواهتان شروع کنید.";
+"Typed. It’s on your keyboard in every app." = "تایپ شد. در همهٔ برنامه‌ها روی صفحه‌کلیدتان است.";
+"To make another, tap %@ in your library." = "برای ساختن یکی دیگر، در کتابخانه‌تان روی %@ بزنید.";
+"Practice in Your Library" = "در کتابخانه‌تان تمرین کنید";
+"Tap **%@** and change its text." = "روی **%@** بزنید و متنش را عوض کنید.";
+"Touch and hold **%@**, then choose **Delete**." = "**%@** را نگه دارید و **حذف** را انتخاب کنید.";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "گم نشده است. بالا روی %@ بزنید و سپس **اخیراً حذف‌شده**.";
+"Clear" = "پاک کردن";

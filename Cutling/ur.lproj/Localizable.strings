@@ -1042,3 +1042,30 @@
 "Off: cutlings stay on this device." = "آف: کٹلنگز اسی ڈیوائس پر رہتے ہیں۔";
 "Sign in to iCloud in Settings to sync." = "سنک کرنے کے لیے سیٹنگز میں iCloud میں سائن ان کریں۔";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "مکمل رسائی کی بورڈ کو محفوظ کی گئی تصویر کاپی کرنے، آپ کا کاپی کیا ہوا شامل کرنے اور آپ کے کاپی کیے گئے متن میں دیکھیں پر ٹیپ کرنے پر اس میں نام یا نمبر تلاش کرنے دیتا ہے۔";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "%lld میں سے %lld مکمل";
+"Next: %@" = "اگلا: %@";
+"Find the lessons here, under How to Use Cutling." = "اسباق یہاں، «کٹلنگ کیسے استعمال کریں» کے تحت ملیں گے۔";
+"Use a Cutling" = "کٹلنگ استعمال کریں";
+"Fill a Blank" = "خالی جگہ بھریں";
+"One cutling, a different answer each time." = "ایک کٹلنگ، ہر بار مختلف جواب۔";
+"Make Your Own" = "اپنی بنائیں";
+"Save something you type again and again." = "جو آپ بار بار ٹائپ کرتے ہیں اسے محفوظ کریں۔";
+"Edit, Delete and Recover" = "ترمیم، حذف اور بحال";
+"Change a cutling, remove it and bring it back." = "کٹلنگ بدلیں، اسے حذف کریں اور واپس لائیں۔";
+"Tap **%@** on the keyboard." = "کی بورڈ پر **%@** پر ٹیپ کریں۔";
+"This lesson needs Cutling’s keyboard." = "اس سبق کے لیے کٹلنگ کا کی بورڈ درکار ہے۔";
+"Choose an answer for the blank, then tap **Insert**." = "خالی جگہ کے لیے جواب چنیں، پھر **داخل کریں** پر ٹیپ کریں۔";
+"Filled in and typed." = "بھر گیا اور ٹائپ ہو گیا۔";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "خالی جگہ ہر بار پوچھتی ہے، اس لیے ایک کٹلنگ کئی جوابات کے کام آتی ہے۔ ایڈیٹر میں **ہر بار پوچھیں** سے اپنی کٹلنگ میں شامل کریں۔";
+"On My Way" = "راستے میں ہوں";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "میں راستے میں ہوں! {کب: جلد | 10 منٹ میں | ایک گھنٹے میں} ملتے ہیں۔";
+"Start with one of these, or anything you like." = "ان میں سے کسی ایک سے، یا اپنی پسند کی کسی بھی چیز سے شروع کریں۔";
+"Typed. It’s on your keyboard in every app." = "ٹائپ ہو گیا۔ یہ ہر ایپ میں آپ کے کی بورڈ پر ہے۔";
+"To make another, tap %@ in your library." = "ایک اور بنانے کے لیے اپنی لائبریری میں %@ پر ٹیپ کریں۔";
+"Practice in Your Library" = "اپنی لائبریری میں مشق کریں";
+"Tap **%@** and change its text." = "**%@** پر ٹیپ کریں اور اس کا متن بدلیں۔";
+"Touch and hold **%@**, then choose **Delete**." = "**%@** کو دبائے رکھیں، پھر **حذف کریں** چنیں۔";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "یہ گیا نہیں ہے۔ اوپر %@ پر ٹیپ کریں، پھر **حال ہی میں حذف**۔";
+"Clear" = "صاف کریں";

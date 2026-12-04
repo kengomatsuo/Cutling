@@ -110,8 +110,7 @@ struct CutlingApp: App {
 
     @AppStorage("iCloudSyncEnabled") private var iCloudSyncEnabled = false
     @AppStorage("hasCompletedSetup") private var hasCompletedSetup = false
-    // The contextual TipKit hints stay dormant until the interactive
-    // walkthrough has been completed or skipped (set by MainContentView).
+    // The contextual TipKit hints stay dormant until setup has finished (set by the setup guide).
     @AppStorage("hasSeenInteractiveTutorial") private var hasSeenInteractiveTutorial = false
 
     // Last app version the user opened. Drives migrations and the
@@ -216,6 +215,8 @@ struct CutlingApp: App {
                 .overlay {
                     if ProcessInfo.processInfo.arguments.contains("-KEYWORDS_DEMO") { KeywordsDemo() }
                     if ProcessInfo.processInfo.arguments.contains("-COPY_DEMO") { CopyDemo() }
+                    // `-SETTINGS_DEMO_GALLERY`: the setup guide's picture of Settings at Settings' own size, to lay over a shot of Settings.
+                    if ProcessInfo.processInfo.arguments.contains("-SETTINGS_DEMO_GALLERY") { SettingsDemoGallery() }
                 }
                 #endif
                 #endif
@@ -415,10 +416,8 @@ struct CutlingApp: App {
                 .onChange(of: hasSeenInteractiveTutorial) { _, _ in
                     syncTipSetupParameters()
                 }
-                // The "seen" flag is now set when the walkthrough STARTS, so the
-                // live `isActive` is what keeps the contextual tips quiet while
-                // it runs.
-                .onChange(of: TutorialCoordinator.shared.isActive) { _, _ in
+                // The tips wait while a lesson page or the lesson strip is up.
+                .onChange(of: LessonQuiet.shared.isActive) { _, _ in
                     syncTipSetupParameters()
                 }
                 .onChange(of: showOnboarding) { _, _ in
@@ -708,7 +707,7 @@ struct CutlingApp: App {
     private func syncTipSetupParameters() {
         let complete = hasCompletedSetup
             && hasSeenInteractiveTutorial
-            && !TutorialCoordinator.shared.isActive
+            && !LessonQuiet.shared.isActive
             && !keyboardNeedsSetup
             && !showOnboarding
             && !showWhatsNew

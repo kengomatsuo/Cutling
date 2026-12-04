@@ -1043,3 +1043,30 @@
 "Off: cutlings stay on this device." = "כבוי: הקאטלינגים נשארים במכשיר הזה.";
 "Sign in to iCloud in Settings to sync." = "היכנס ל-iCloud בהגדרות כדי לסנכרן.";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "גישה מלאה מאפשר למקלדת להעתיק תמונה שמורה, להוסיף את מה שהעתקת ולמצוא בו שם או מספר כשמקישים על חיפוש בטקסט שהועתק.";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "%lld מתוך %lld הושלמו";
+"Next: %@" = "הבא: %@";
+"Find the lessons here, under How to Use Cutling." = "השיעורים נמצאים כאן, תחת ״כיצד להשתמש בקאטלינג״.";
+"Use a Cutling" = "שימוש בקאטלינג";
+"Fill a Blank" = "מילוי חסר";
+"One cutling, a different answer each time." = "קאטלינג אחד, תשובה אחרת בכל פעם.";
+"Make Your Own" = "צרו משלכם";
+"Save something you type again and again." = "שמרו את מה שאתם מקלידים שוב ושוב.";
+"Edit, Delete and Recover" = "עריכה, מחיקה ושחזור";
+"Change a cutling, remove it and bring it back." = "שנו קאטלינג, מחקו אותו והחזירו אותו.";
+"Tap **%@** on the keyboard." = "הקישו על **%@** במקלדת.";
+"This lesson needs Cutling’s keyboard." = "השיעור הזה זקוק למקלדת של קאטלינג.";
+"Choose an answer for the blank, then tap **Insert**." = "בחרו תשובה לחסר, ואז הקישו על **הכנס את הטקסט**.";
+"Filled in and typed." = "מולא והוקלד.";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "חסר שואל בכל פעם, כך שקאטלינג אחד מתאים לתשובות רבות. הוסיפו חסר לקאטלינג שלכם עם **שאל בכל פעם** בעורך.";
+"On My Way" = "בדרך";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "אני בדרך! נתראה {מתי: עוד מעט | בעוד 10 דקות | בעוד שעה}.";
+"Start with one of these, or anything you like." = "התחילו באחד מאלה, או בכל דבר שתרצו.";
+"Typed. It’s on your keyboard in every app." = "הוקלד. הוא במקלדת שלכם בכל אפליקציה.";
+"To make another, tap %@ in your library." = "כדי ליצור עוד אחד, הקישו על %@ בספרייה שלכם.";
+"Practice in Your Library" = "תרגלו בספרייה שלכם";
+"Tap **%@** and change its text." = "הקישו על **%@** ושנו את הטקסט שלו.";
+"Touch and hold **%@**, then choose **Delete**." = "לחצו והחזיקו את **%@**, ואז בחרו **מחק**.";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "הוא לא אבד. הקישו על %@ למעלה, ואז על **נמחקו לאחרונה**.";
+"Clear" = "נקה";

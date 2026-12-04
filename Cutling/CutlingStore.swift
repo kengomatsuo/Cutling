@@ -701,11 +701,16 @@ class CutlingStore: ObservableObject {
     
     /// Check if adding a new cutling of the given type would exceed limits
     func canAdd(_ kind: CutlingKind) -> (allowed: Bool, reason: String?) {
+        canAdd(kind, ignoringFreeLimit: false)
+    }
+
+    /// `ignoringFreeLimit` is for the app's own samples, which never count toward the free five.
+    private func canAdd(_ kind: CutlingKind, ignoringFreeLimit: Bool) -> (allowed: Bool, reason: String?) {
         let totalCount = cutlings.count
         let imageCount = cutlings.filter { $0.kind == .image }.count
         let textCount = cutlings.filter { $0.kind == .text }.count
 
-        if needsUnlock {
+        if needsUnlock, !ignoringFreeLimit {
             return (false, String(localized: "Free Cutling holds \(Unlock.freeLimit) cutlings. Unlock Cutling once to save as many as you like."))
         }
 
@@ -733,7 +738,7 @@ class CutlingStore: ObservableObject {
     /// `canAdd(kind)` for this very cutling: its text must also fit what is left of the per-cutling and total character caps.
     /// Every path that adds a whole cutling it did not cut to fit (restore, duplicate, items waiting for unlock) asks this.
     func canAdd(_ cutling: Cutling) -> (allowed: Bool, reason: String?) {
-        let check = canAdd(cutling.kind)
+        let check = canAdd(cutling.kind, ignoringFreeLimit: isSample(cutling.id))
         guard check.allowed, cutling.kind == .text else { return check }
         let limit = textLimit(excluding: nil)
         let fits = cutling.textFormat == .rich
@@ -761,14 +766,19 @@ class CutlingStore: ObservableObject {
     /// The cutlings the free limit counts: the live list without the starter "Try Me" cutling, whose id the setup
     /// flow records. Never a stored number; history and Recently Deleted are separate lists.
     var countedCutlings: [Cutling] {
-        guard let starter = starterID else { return cutlings }
-        return cutlings.filter { $0.id != starter }
+        cutlings.filter { !isSample($0.id) }
     }
 
     var countedCount: Int {
-        let starterPresent = starterID.map { id in cutlings.contains { $0.id == id } } ?? false
-        return FreeLimit.counted(total: cutlings.count, starterPresent: starterPresent)
+        FreeLimit.counted(total: cutlings.count, samples: cutlings.filter { isSample($0.id) }.count)
     }
+
+    /// "Try Me" and "On My Way" are the app's, not the person's: neither counts toward the free five, and recovering either
+    /// never asks to unlock.
+    func isSample(_ id: UUID) -> Bool { id == starterID || id == Cutling.fillSampleID }
+
+    /// "Try Me", the cutling setup added, if it is still recorded.
+    var starterCutlingID: UUID? { starterID }
 
     nonisolated static let starterIDKey = "starterCutlingID"
 

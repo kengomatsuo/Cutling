@@ -601,12 +601,14 @@ class KeyboardViewController: UIInputViewController {
             || session.survivesHide(into: textDocumentProxy.documentIdentifier, before: textDocumentProxy.documentContextBeforeInput,
                                     hiddenFor: session.savedAt.map { Date().timeIntervalSince($0) } ?? .infinity) {
             keyboardState.fill = session
+            announceFillIn()
         }
         // The same keyboard process shown in another field or app: a session left open there goes, with its saved copy.
         if let session = keyboardState.fill,
            !session.survivesHide(into: textDocumentProxy.documentIdentifier, before: textDocumentProxy.documentContextBeforeInput,
                                  hiddenFor: hiddenAt.map { Date().timeIntervalSince($0) } ?? 0) {
             keyboardState.fill = nil
+            announceFillIn()
             FillSession.save(nil)
         }
         installKeyboardView()
@@ -671,6 +673,7 @@ class KeyboardViewController: UIInputViewController {
         super.viewWillDisappear(animated)
         // Told as the switch away begins, before the next keyboard's frame reaches the app.
         postKeyboardNotice(SystemKeyboardHeight.cutlingHiddenNotice)
+        fillInAnnounced = false
     }
 
     private func postKeyboardNotice(_ name: String) {
@@ -714,6 +717,7 @@ class KeyboardViewController: UIInputViewController {
             .map { "\($0 === heightConstraint ? "cutling" : "system") \($0.constant)@\(Int($0.priority.rawValue))" }
         let screen = (view.window?.windowScene?.screen ?? UIScreen.main).bounds.size
         launchLog.log("height constraints \(heights.joined(separator: ", "), privacy: .public) on \(Int(screen.width))x\(Int(screen.height))")
+        logGeometry("appeared")
         measureHeights(on: view.window?.windowScene?.screen ?? UIScreen.main)
         postKeyboardNotice(SystemKeyboardHeight.cutlingShownNotice)
         let needsSwitchKey = needsInputModeSwitchKey
@@ -805,6 +809,17 @@ class KeyboardViewController: UIInputViewController {
         }, SystemKeyboardHeight.changedNotice as CFString, nil, .deliverImmediately)
     }
 
+    /// What the keyboard can read of its own place, at debug level: the traits that pick its layout, the screen and window
+    /// it is in and the insets there (docs/research/keyboard-height.md, landscape).
+    private func logGeometry(_ place: String) {
+        func size(_ rect: CGRect) -> String { "\(rect.width)x\(rect.height)" }
+        let traits = view.traitCollection
+        let window = view.window
+        let screen = size((window?.windowScene?.screen ?? UIScreen.main).bounds)
+        let facts = "horizontal \(traits.horizontalSizeClass.rawValue) vertical \(traits.verticalSizeClass.rawValue) idiom \(traits.userInterfaceIdiom.rawValue) device idiom \(UIDevice.current.userInterfaceIdiom.rawValue) screen \(screen) window \(size(window?.bounds ?? .zero)) view \(size(view.frame)) superview \(size(view.superview?.frame ?? .zero)) view insets \(view.safeAreaInsets.bottom) window insets \(window?.safeAreaInsets.bottom ?? -1) current \(currentHeight)"
+        launchLog.log("traits \(place, privacy: .public): \(facts, privacy: .public)")
+    }
+
     /// Once the keyboard is on the screen: iOS's own height constraint the first time, before it takes Cutling's; and the
     /// app's records read again a moment later, in case the app has just recorded Apple's keyboard.
     private func measureHeights(on screen: UIScreen) {
@@ -821,6 +836,7 @@ class KeyboardViewController: UIInputViewController {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { [weak self] in
             guard let self, self.view.window != nil else { return }
             let before = KeyStyle.layoutHeight
+            self.logGeometry("after 0.8 s")
             self.loadMeasuredHeights(for: size)
             if KeyStyle.layoutHeight != before { launchLog.log("height now \(KeyStyle.layoutHeight ?? -1)") }
         }
@@ -1161,8 +1177,19 @@ class KeyboardViewController: UIInputViewController {
         refreshWordBeforeCursor()
     }
 
+    /// Whether the app was last told the fill-in screen is open (the Fill a Blank lesson's line follows it).
+    private var fillInAnnounced = false
+
+    private func announceFillIn() {
+        let up = keyboardState.fill != nil
+        guard up != fillInAnnounced else { return }
+        fillInAnnounced = up
+        postKeyboardNotice(up ? SystemKeyboardHeight.fillInShownNotice : SystemKeyboardHeight.fillInHiddenNotice)
+    }
+
     private func show(_ session: FillSession?) {
         keyboardState.fill = session
+        announceFillIn()
         FillSession.save(session)
         refreshWordBeforeCursor()
         if let field = session?.field, let session {
@@ -1222,6 +1249,8 @@ class KeyboardViewController: UIInputViewController {
         let rendered = Self.render(session.chunks, values: values)
         show(nil)
         insert(rendered.text, smartSpacing: session.smartSpacing, charactersAfterCursor: rendered.afterCursor)
+        let lists = store.listsDirectory
+        DispatchQueue.global(qos: .utility).async { LessonMarks.write(LessonMarks.filled, in: lists) }
         if let cutling = store.cutlings.first(where: { $0.id == session.cutlingID }) { FillInCounters.advance(after: cutling) }
         markApplied(session.cutlingID)
     }
@@ -1234,6 +1263,9 @@ class KeyboardViewController: UIInputViewController {
 
     /// Shows the Inserted mark on the key whose text was just typed, for a moment.
     private func markApplied(_ id: UUID) {
+        // The app reads this as Use a Cutling done, whichever app the person typed in.
+        let lists = store.listsDirectory
+        DispatchQueue.global(qos: .utility).async { LessonMarks.write(LessonMarks.tapped, in: lists) }
         keyboardState.applied = id
         keyboardState.handOff = false
         keyboardState.needsFullAccess = clipboardHintFor == id

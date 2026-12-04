@@ -1046,3 +1046,30 @@
 "Off: cutlings stay on this device." = "Pois: cutlingit pysyvät tällä laitteella.";
 "Sign in to iCloud in Settings to sync." = "Kirjaudu iCloudiin Asetuksissa, niin voit synkronoida.";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Täydet käyttöoikeudet antaa näppäimistön kopioida tallennetun kuvan ja lisätä kopioimasi sekä löytää siitä nimen tai numeron, kun napautat kohtaa Katso kopioidusta tekstistä.";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "%lld/%lld tehty";
+"Next: %@" = "Seuraavaksi: %@";
+"Find the lessons here, under How to Use Cutling." = "Oppitunnit löytyvät täältä kohdasta Cutlingin käyttöohje.";
+"Use a Cutling" = "Käytä Cutlingia";
+"Fill a Blank" = "Täytä tyhjä kohta";
+"One cutling, a different answer each time." = "Yksi Cutling, joka kerta eri vastaus.";
+"Make Your Own" = "Tee oma";
+"Save something you type again and again." = "Tallenna se, mitä kirjoitat yhä uudelleen.";
+"Edit, Delete and Recover" = "Muokkaa, poista ja palauta";
+"Change a cutling, remove it and bring it back." = "Muuta Cutlingia, poista se ja tuo se takaisin.";
+"Tap **%@** on the keyboard." = "Napauta näppäimistöllä **%@**.";
+"This lesson needs Cutling’s keyboard." = "Tämä oppitunti tarvitsee Cutlingin näppäimistön.";
+"Choose an answer for the blank, then tap **Insert**." = "Valitse vastaus tyhjään kohtaan ja napauta **Lisää teksti**.";
+"Filled in and typed." = "Täytetty ja kirjoitettu.";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "Tyhjä kohta kysyy joka kerta, joten yksi Cutling sopii monelle vastaukselle. Lisää sellainen omaan Cutlingiisi editorin valinnalla **Kysy joka kerta**.";
+"On My Way" = "Matkalla";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "Olen matkalla! Nähdään {Milloin: pian | 10 minuutin päästä | tunnin päästä}.";
+"Start with one of these, or anything you like." = "Aloita jollakin näistä tai millä tahansa.";
+"Typed. It’s on your keyboard in every app." = "Kirjoitettu. Se on näppäimistölläsi jokaisessa sovelluksessa.";
+"To make another, tap %@ in your library." = "Tee toinen napauttamalla kirjastossa %@.";
+"Practice in Your Library" = "Harjoittele kirjastossasi";
+"Tap **%@** and change its text." = "Napauta **%@** ja muuta sen tekstiä.";
+"Touch and hold **%@**, then choose **Delete**." = "Kosketa **%@** pitkään ja valitse **Poista**.";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Se ei ole kadonnut. Napauta ylhäällä %@ ja sitten **Äskettäin poistetut**.";
+"Clear" = "Tyhjennä";

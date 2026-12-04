@@ -100,6 +100,8 @@ extension MainContentView {
     func copyFilled(_ request: FillRequest, values: [String: String]) {
         fillRequest = nil
         CutlingPasteboard.copyFilled(request.item, values: values, plainOnly: request.plainOnly)
+        // Filling a blank here is Fill a Blank done.
+        LessonProgress.shared.complete(.fill)
         didCopy(request.item)
     }
 
@@ -107,7 +109,8 @@ extension MainContentView {
         copiedID = item.id
         unsafe UIAccessibility.post(notification: .announcement, argument: String(localized: "Copied"))
         Task {
-            try? await Task.sleep(for: .seconds(1.5))
+            // The card's check starts to go out when the card is no longer copied, after as long as Shortcuts' check stays.
+            try? await Task.sleep(for: CopyTiming.copied)
             if copiedID == item.id { copiedID = nil }
         }
     }

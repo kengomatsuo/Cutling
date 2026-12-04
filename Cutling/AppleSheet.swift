@@ -16,9 +16,20 @@ import SwiftUI
 
 struct AppleSheetRow: Identifiable {
     let symbol: String
-    let title: LocalizedStringKey
-    let detail: LocalizedStringKey
+    let title: Text
+    let detail: Text
     var id: String { symbol }
+
+    init(symbol: String, title: LocalizedStringKey, detail: LocalizedStringKey) {
+        self.init(symbol: symbol, title: Text(title), detail: Text(detail))
+    }
+
+    /// For a row whose words are built (the lessons' rows carry the sample's own name).
+    init(symbol: String, title: Text, detail: Text) {
+        self.symbol = symbol
+        self.title = title
+        self.detail = detail
+    }
 }
 
 /// One page in Apple's sheet layout: title (and grey subtitle) at the top left, the page's
@@ -185,8 +196,8 @@ struct AppleSheetRowView: View {
                 .frame(width: 48)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                Text(row.title).font(.headline)
-                Text(row.detail)
+                row.title.font(.headline)
+                row.detail
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }

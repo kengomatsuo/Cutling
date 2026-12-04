@@ -1042,3 +1042,30 @@
 "Off: cutlings stay on this device." = "ବନ୍ଦ: କଟ୍‌ଲିଂଗୁଡ଼ିକ ଏହି ଡିଭାଇସରେ ହିଁ ରହେ।";
 "Sign in to iCloud in Settings to sync." = "ସିଙ୍କ କରିବାକୁ ସେଟିଂସରେ iCloud ରେ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ।";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "ସମ୍ପୂର୍ଣ୍ଣ ପ୍ରବେଶ କୀବୋର୍ଡକୁ ସେଭ୍ ହୋଇଥିବା ଛବି କପି କରିବାକୁ, ଆପଣ କପି କରିଥିବା ଯୋଡ଼ିବାକୁ ଏବଂ ଆପଣ କପି କରାଯାଇଥିବା ଟେକ୍ସଟରେ ଖୋଜନ୍ତୁ ଟ୍ୟାପ୍ କଲେ ତାହାଭିତରେ ନାମ କିମ୍ବା ନମ୍ବର ଖୋଜିବାକୁ ଦିଏ।";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "%lld ମଧ୍ୟରୁ %lld ସମ୍ପୂର୍ଣ୍ଣ";
+"Next: %@" = "ପରବର୍ତ୍ତୀ: %@";
+"Find the lessons here, under How to Use Cutling." = "ପାଠଗୁଡ଼ିକ ଏଠାରେ, “କଟ୍‌ଲିଂ କିପରି ବ୍ୟବହାର କରିବେ” ଅଧୀନରେ ମିଳିବ।";
+"Use a Cutling" = "କଟ୍‌ଲିଂ ବ୍ୟବହାର କରନ୍ତୁ";
+"Fill a Blank" = "ଖାଲି ସ୍ଥାନ ପୂରଣ କରନ୍ତୁ";
+"One cutling, a different answer each time." = "ଗୋଟିଏ କଟ୍‌ଲିଂ, ପ୍ରତିଥର ଭିନ୍ନ ଉତ୍ତର।";
+"Make Your Own" = "ନିଜର ତିଆରି କରନ୍ତୁ";
+"Save something you type again and again." = "ଆପଣ ବାରମ୍ବାର ଯାହା ଟାଇପ୍ କରନ୍ତି ତାହା ସେଭ୍ କରନ୍ତୁ।";
+"Edit, Delete and Recover" = "ସମ୍ପାଦନା, ବିଲୋପ ଓ ପୁନରୁଦ୍ଧାର";
+"Change a cutling, remove it and bring it back." = "କଟ୍‌ଲିଂ ବଦଳାନ୍ତୁ, ବିଲୋପ କରନ୍ତୁ ଏବଂ ଫେରାଇ ଆଣନ୍ତୁ।";
+"Tap **%@** on the keyboard." = "କୀବୋର୍ଡରେ **%@** ଟାପ୍ କରନ୍ତୁ।";
+"This lesson needs Cutling’s keyboard." = "ଏହି ପାଠ ପାଇଁ କଟ୍‌ଲିଂର କୀବୋର୍ଡ ଦରକାର।";
+"Choose an answer for the blank, then tap **Insert**." = "ଖାଲି ସ୍ଥାନ ପାଇଁ ଉତ୍ତର ବାଛନ୍ତୁ, ତା’ପରେ **ସନ୍ନିବେଶ କରନ୍ତୁ** ଟାପ୍ କରନ୍ତୁ।";
+"Filled in and typed." = "ପୂରଣ ହେଲା ଏବଂ ଟାଇପ୍ ହେଲା।";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "ଖାଲି ସ୍ଥାନ ପ୍ରତିଥର ପଚାରେ, ତେଣୁ ଗୋଟିଏ କଟ୍‌ଲିଂ ଅନେକ ଉତ୍ତର ପାଇଁ ଚଳେ। ଏଡିଟରରେ **ପ୍ରତିଥର ପଚାରନ୍ତୁ** ଦ୍ୱାରା ନିଜ କଟ୍‌ଲିଂରେ ଯୋଡ଼ନ୍ତୁ।";
+"On My Way" = "ବାଟରେ ଅଛି";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "ମୁଁ ବାଟରେ ଅଛି! {କେବେ: ଶୀଘ୍ର | ୧୦ ମିନିଟରେ | ଏକ ଘଣ୍ଟାରେ} ଦେଖା ହେବ।";
+"Start with one of these, or anything you like." = "ଏଥିରୁ ଗୋଟିଏରୁ କିମ୍ବା ଆପଣଙ୍କୁ ଯାହା ଭଲ ଲାଗେ ତାହାରୁ ଆରମ୍ଭ କରନ୍ତୁ।";
+"Typed. It’s on your keyboard in every app." = "ଟାଇପ୍ ହେଲା। ଏହା ପ୍ରତ୍ୟେକ ଆପ୍‌ରେ ଆପଣଙ୍କ କୀବୋର୍ଡରେ ଅଛି।";
+"To make another, tap %@ in your library." = "ଆଉ ଗୋଟିଏ ତିଆରି କରିବାକୁ ଆପଣଙ୍କ ଲାଇବ୍ରେରୀରେ %@ ଟାପ୍ କରନ୍ତୁ।";
+"Practice in Your Library" = "ଆପଣଙ୍କ ଲାଇବ୍ରେରୀରେ ଅଭ୍ୟାସ କରନ୍ତୁ";
+"Tap **%@** and change its text." = "**%@** ଟାପ୍ କରି ଏହାର ଲେଖା ବଦଳାନ୍ତୁ।";
+"Touch and hold **%@**, then choose **Delete**." = "**%@** କୁ ଦବାଇ ଧରନ୍ତୁ, ତା’ପରେ **ବିଲୋପ କରନ୍ତୁ** ବାଛନ୍ତୁ।";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "ଏହା ହଜିନାହିଁ। ଉପରେ %@ ଟାପ୍ କରନ୍ତୁ, ତା’ପରେ **ସମ୍ପ୍ରତି ବିଲୋପିତ**।";
+"Clear" = "ସଫା କରନ୍ତୁ";

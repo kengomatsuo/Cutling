@@ -1042,3 +1042,30 @@
 "Off: cutlings stay on this device." = "Išjungta: cutling lieka šiame įrenginyje.";
 "Sign in to iCloud in Settings to sync." = "Norėdamas sinchronizuoti, prisijunk prie „iCloud“ nustatymuose.";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Visa prieiga leidžia klaviatūrai nukopijuoti išsaugotą vaizdą, pridėti tai, ką nukopijavai, ir joje rasti vardą ar numerį, kai bakstelėji Ieškoti nukopijuotame tekste.";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "Atlikta %lld iš %lld";
+"Next: %@" = "Toliau: %@";
+"Find the lessons here, under How to Use Cutling." = "Pamokas rasite čia, skiltyje „Kaip naudoti Cutling“.";
+"Use a Cutling" = "Naudokite Cutling";
+"Fill a Blank" = "Užpildykite tuščią vietą";
+"One cutling, a different answer each time." = "Vienas Cutling, kaskart kitas atsakymas.";
+"Make Your Own" = "Sukurkite savo";
+"Save something you type again and again." = "Išsaugokite tai, ką rašote vėl ir vėl.";
+"Edit, Delete and Recover" = "Redaguoti, ištrinti ir atkurti";
+"Change a cutling, remove it and bring it back." = "Pakeiskite Cutling, ištrinkite jį ir sugrąžinkite.";
+"Tap **%@** on the keyboard." = "Palieskite **%@** klaviatūroje.";
+"This lesson needs Cutling’s keyboard." = "Šiai pamokai reikia „Cutling“ klaviatūros.";
+"Choose an answer for the blank, then tap **Insert**." = "Pasirinkite atsakymą tuščiai vietai, tada palieskite **Įterpti**.";
+"Filled in and typed." = "Užpildyta ir įvesta.";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "Tuščia vieta klausia kaskart, todėl vienas Cutling tinka daugeliui atsakymų. Pridėkite ją prie savo Cutling su **Klausti kaskart** redaktoriuje.";
+"On My Way" = "Jau važiuoju";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "Jau važiuoju! Pasimatysime {Kada: netrukus | po 10 minučių | po valandos}.";
+"Start with one of these, or anything you like." = "Pradėkite nuo vieno iš šių arba nuo ko tik norite.";
+"Typed. It’s on your keyboard in every app." = "Įvesta. Jis yra jūsų klaviatūroje kiekvienoje programoje.";
+"To make another, tap %@ in your library." = "Norėdami sukurti dar vieną, palieskite %@ savo bibliotekoje.";
+"Practice in Your Library" = "Pasitreniruokite savo bibliotekoje";
+"Tap **%@** and change its text." = "Palieskite **%@** ir pakeiskite jo tekstą.";
+"Touch and hold **%@**, then choose **Delete**." = "Palieskite ir palaikykite **%@**, tada pasirinkite **Ištrinti**.";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Jis nedingo. Viršuje palieskite %@, tada **Neseniai pašalinti**.";
+"Clear" = "Išvalyti";

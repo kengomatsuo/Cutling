@@ -1042,3 +1042,30 @@
 "Off: cutlings stay on this device." = "बंद: कटलिंग इसी डिवाइस पर रहते हैं।";
 "Sign in to iCloud in Settings to sync." = "सिंक करने के लिए सेटिंग्ज़ में iCloud में साइन इन करें।";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "पूर्ण ऐक्सेस कीबोर्ड को सहेजी गई छवि कॉपी करने, आपके कॉपी किए को जोड़ने और कॉपी किए टेक्स्ट में देखें पर टैप करने पर उसमें नाम या नंबर ढूँढने देता है।";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "%lld में से %lld पूरे";
+"Next: %@" = "अगला: %@";
+"Find the lessons here, under How to Use Cutling." = "पाठ यहाँ “कटलिंग कैसे उपयोग करें” में मिलेंगे।";
+"Use a Cutling" = "कटलिंग इस्तेमाल करें";
+"Fill a Blank" = "खाली जगह भरें";
+"One cutling, a different answer each time." = "एक कटलिंग, हर बार अलग जवाब।";
+"Make Your Own" = "अपना बनाएँ";
+"Save something you type again and again." = "जो आप बार-बार टाइप करते हैं उसे सहेजें।";
+"Edit, Delete and Recover" = "संपादित करें, हटाएँ और पुनर्प्राप्त करें";
+"Change a cutling, remove it and bring it back." = "कटलिंग बदलें, उसे हटाएँ और वापस लाएँ।";
+"Tap **%@** on the keyboard." = "कीबोर्ड पर **%@** पर टैप करें।";
+"This lesson needs Cutling’s keyboard." = "इस पाठ के लिए कटलिंग का कीबोर्ड चाहिए।";
+"Choose an answer for the blank, then tap **Insert**." = "खाली जगह के लिए जवाब चुनें, फिर **डालें** पर टैप करें।";
+"Filled in and typed." = "भर गया और टाइप हो गया।";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "खाली जगह हर बार पूछती है, इसलिए एक कटलिंग कई जवाबों के काम आता है। संपादक में **हर बार पूछें** से अपने कटलिंग में जोड़ें।";
+"On My Way" = "रास्ते में हूँ";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "मैं रास्ते में हूँ! {कब: जल्द | 10 मिनट में | एक घंटे में} मिलते हैं।";
+"Start with one of these, or anything you like." = "इनमें से किसी एक से या अपनी पसंद की किसी भी चीज़ से शुरू करें।";
+"Typed. It’s on your keyboard in every app." = "टाइप हो गया। यह हर ऐप में आपके कीबोर्ड पर है।";
+"To make another, tap %@ in your library." = "दूसरा बनाने के लिए अपनी लाइब्रेरी में %@ पर टैप करें।";
+"Practice in Your Library" = "अपनी लाइब्रेरी में अभ्यास करें";
+"Tap **%@** and change its text." = "**%@** पर टैप करें और उसका टेक्स्ट बदलें।";
+"Touch and hold **%@**, then choose **Delete**." = "**%@** को दबाकर रखें, फिर **हटाएँ** चुनें।";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "यह गया नहीं है। ऊपर %@ पर टैप करें, फिर **हाल ही में हटाए गए**।";
+"Clear" = "साफ़ करें";

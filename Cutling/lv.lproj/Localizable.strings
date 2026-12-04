@@ -1042,3 +1042,30 @@
 "Off: cutlings stay on this device." = "Izslēgts: cutlings paliek šajā ierīcē.";
 "Sign in to iCloud in Settings to sync." = "Lai sinhronizētu, Iestatījumos pierakstieties iCloud.";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Pilna piekļuve ļauj tastatūrai nokopēt saglabātu attēlu un pievienot nokopēto, kā arī tajā atrast vārdu vai numuru, kad pieskaries Meklēt nokopētajā tekstā.";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "Pabeigts: %lld no %lld";
+"Next: %@" = "Tālāk: %@";
+"Find the lessons here, under How to Use Cutling." = "Nodarbības atradīsi šeit, sadaļā „Kā lietot Cutling“.";
+"Use a Cutling" = "Lieto Cutling";
+"Fill a Blank" = "Aizpildi tukšumu";
+"One cutling, a different answer each time." = "Viens Cutling, katru reizi cita atbilde.";
+"Make Your Own" = "Izveido savu";
+"Save something you type again and again." = "Saglabā to, ko raksti atkal un atkal.";
+"Edit, Delete and Recover" = "Rediģēt, dzēst un atjaunot";
+"Change a cutling, remove it and bring it back." = "Nomaini Cutling, izdzēs to un atjauno.";
+"Tap **%@** on the keyboard." = "Pieskaries **%@** tastatūrā.";
+"This lesson needs Cutling’s keyboard." = "Šai nodarbībai vajadzīga Cutling tastatūra.";
+"Choose an answer for the blank, then tap **Insert**." = "Izvēlies atbildi tukšumam un pieskaries **Ievietot**.";
+"Filled in and typed." = "Aizpildīts un ierakstīts.";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "Tukšums jautā katru reizi, tāpēc viens Cutling der daudzām atbildēm. Pievieno to savam Cutling ar **Jautāt katru reizi** redaktorā.";
+"On My Way" = "Jau braucu";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "Jau braucu! Tiekamies {Cikos: drīz | pēc 10 minūtēm | pēc stundas}.";
+"Start with one of these, or anything you like." = "Sāc ar vienu no šiem vai ar jebko, ko vēlies.";
+"Typed. It’s on your keyboard in every app." = "Ierakstīts. Tas ir tavā tastatūrā katrā lietotnē.";
+"To make another, tap %@ in your library." = "Lai izveidotu vēl vienu, pieskaries %@ savā bibliotēkā.";
+"Practice in Your Library" = "Vingrinies savā bibliotēkā";
+"Tap **%@** and change its text." = "Pieskaries **%@** un nomaini tā tekstu.";
+"Touch and hold **%@**, then choose **Delete**." = "Pieskaries **%@** un turi, pēc tam izvēlies **Dzēst**.";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Tas nav pazudis. Augšā pieskaries %@, tad **Nesen dzēsti**.";
+"Clear" = "Notīrīt";

@@ -13,7 +13,12 @@ import Foundation
 enum FreeLimit {
     /// Cutlings that count toward the free limit: the starter "Try Me" cutling is the app's, not the person's.
     nonisolated static func counted(total: Int, starterPresent: Bool) -> Int {
-        max(0, total - (starterPresent ? 1 : 0))
+        counted(total: total, samples: starterPresent ? 1 : 0)
+    }
+
+    /// The same with every sample of the app's that is present ("Try Me" and "On My Way") left out.
+    nonisolated static func counted(total: Int, samples: Int) -> Int {
+        max(0, total - samples)
     }
 
     /// True when saving `adding` more would pass the free limit for a person who has not unlocked.

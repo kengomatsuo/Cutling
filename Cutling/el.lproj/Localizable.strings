@@ -1042,3 +1042,30 @@
 "Off: cutlings stay on this device." = "Απενεργοποιημένος: τα cutling μένουν σε αυτή τη συσκευή.";
 "Sign in to iCloud in Settings to sync." = "Συνδέσου στο iCloud από τις Ρυθμίσεις για συγχρονισμό.";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Η Πλήρης πρόσβαση επιτρέπει στο πληκτρολόγιο να αντιγράψει μια αποθηκευμένη εικόνα και να προσθέσει ό,τι έχεις αντιγράψει, και να βρει ένα όνομα ή έναν αριθμό σε αυτό όταν πατάς Αναζήτηση στο αντιγραμμένο κείμενο.";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "%lld από %lld ολοκληρώθηκαν";
+"Next: %@" = "Επόμενο: %@";
+"Find the lessons here, under How to Use Cutling." = "Θα βρεις τα μαθήματα εδώ, στο «Πώς να χρησιμοποιήσετε το Cutling».";
+"Use a Cutling" = "Χρήση ενός Cutling";
+"Fill a Blank" = "Συμπλήρωση κενού";
+"One cutling, a different answer each time." = "Ένα Cutling, διαφορετική απάντηση κάθε φορά.";
+"Make Your Own" = "Φτιάξτε το δικό σας";
+"Save something you type again and again." = "Αποθηκεύστε ό,τι πληκτρολογείτε ξανά και ξανά.";
+"Edit, Delete and Recover" = "Επεξεργασία, διαγραφή και επαναφορά";
+"Change a cutling, remove it and bring it back." = "Αλλάξτε ένα Cutling, διαγράψτε το και φέρτε το πίσω.";
+"Tap **%@** on the keyboard." = "Πατήστε **%@** στο πληκτρολόγιο.";
+"This lesson needs Cutling’s keyboard." = "Αυτό το μάθημα χρειάζεται το πληκτρολόγιο του Cutling.";
+"Choose an answer for the blank, then tap **Insert**." = "Επιλέξτε μια απάντηση για το κενό και πατήστε **Εισαγωγή**.";
+"Filled in and typed." = "Συμπληρώθηκε και πληκτρολογήθηκε.";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "Ένα κενό ρωτά κάθε φορά, έτσι ένα Cutling κάνει για πολλές απαντήσεις. Προσθέστε κενό στο δικό σας με το **Ερώτηση κάθε φορά** στον επεξεργαστή.";
+"On My Way" = "Καθ' οδόν";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "Έρχομαι! Τα λέμε {Πότε: σύντομα | σε 10 λεπτά | σε μία ώρα}.";
+"Start with one of these, or anything you like." = "Ξεκινήστε με ένα από αυτά ή με ό,τι θέλετε.";
+"Typed. It’s on your keyboard in every app." = "Πληκτρολογήθηκε. Είναι στο πληκτρολόγιό σας σε κάθε εφαρμογή.";
+"To make another, tap %@ in your library." = "Για να φτιάξετε άλλο, πατήστε %@ στη βιβλιοθήκη σας.";
+"Practice in Your Library" = "Εξάσκηση στη βιβλιοθήκη σας";
+"Tap **%@** and change its text." = "Πατήστε **%@** και αλλάξτε το κείμενό του.";
+"Touch and hold **%@**, then choose **Delete**." = "Αγγίξτε παρατεταμένα το **%@** και επιλέξτε **Διαγραφή**.";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Δεν χάθηκε. Πατήστε %@ στο επάνω μέρος και μετά **Διαγραμμένα πρόσφατα**.";
+"Clear" = "Εκκαθάριση";

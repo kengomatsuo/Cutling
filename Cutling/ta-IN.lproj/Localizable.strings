@@ -1040,3 +1040,30 @@
 "Off: cutlings stay on this device." = "முடக்கத்தில்: கட்லிங்குகள் இந்தச் சாதனத்திலேயே இருக்கும்.";
 "Sign in to iCloud in Settings to sync." = "ஒத்திசைக்க, அமைப்புகளில் iCloud இல் உள்நுழையவும்.";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "முழு அணுகல் சேமித்த படத்தை நகலெடுக்கவும், நீங்கள் நகலெடுத்ததைச் சேர்க்கவும், நகலெடுத்த உரையில் தேடு ஐத் தட்டும்போது அதில் பெயர் அல்லது எண்ணைக் கண்டறியவும் விசைப்பலகையை அனுமதிக்கிறது.";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "%lld இல் %lld முடிந்தது";
+"Next: %@" = "அடுத்து: %@";
+"Find the lessons here, under How to Use Cutling." = "பாடங்கள் இங்கே, “கட்லிங்கை எப்படிப் பயன்படுத்துவது” என்பதில் உள்ளன.";
+"Use a Cutling" = "கட்லிங்கைப் பயன்படுத்துங்கள்";
+"Fill a Blank" = "காலி இடத்தை நிரப்புங்கள்";
+"One cutling, a different answer each time." = "ஒரு கட்லிங், ஒவ்வொரு முறையும் வேறு பதில்.";
+"Make Your Own" = "உங்களுடையதை உருவாக்குங்கள்";
+"Save something you type again and again." = "நீங்கள் திரும்பத் திரும்ப தட்டச்சு செய்வதைச் சேமியுங்கள்.";
+"Edit, Delete and Recover" = "திருத்து, நீக்கு, மீட்டெடு";
+"Change a cutling, remove it and bring it back." = "கட்லிங்கை மாற்றுங்கள், நீக்குங்கள், மீண்டும் கொண்டுவாருங்கள்.";
+"Tap **%@** on the keyboard." = "விசைப்பலகையில் **%@** ஐத் தட்டுங்கள்.";
+"This lesson needs Cutling’s keyboard." = "இந்தப் பாடத்துக்கு கட்லிங்கின் விசைப்பலகை தேவை.";
+"Choose an answer for the blank, then tap **Insert**." = "காலி இடத்துக்கு ஒரு பதிலைத் தேர்ந்தெடுத்து, **செருகு** என்பதைத் தட்டுங்கள்.";
+"Filled in and typed." = "நிரப்பப்பட்டு தட்டச்சானது.";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "காலி இடம் ஒவ்வொரு முறையும் கேட்கும், அதனால் ஒரு கட்லிங் பல பதில்களுக்குப் பொருந்தும். திருத்தியில் **ஒவ்வொரு முறையும் கேள்** மூலம் உங்கள் கட்லிங்கில் சேருங்கள்.";
+"On My Way" = "வந்துகொண்டிருக்கிறேன்";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "நான் வந்துகொண்டிருக்கிறேன்! {எப்போது: விரைவில் | 10 நிமிடத்தில் | ஒரு மணி நேரத்தில்} பார்க்கலாம்.";
+"Start with one of these, or anything you like." = "இவற்றில் ஒன்றிலிருந்து அல்லது உங்களுக்குப் பிடித்ததிலிருந்து தொடங்குங்கள்.";
+"Typed. It’s on your keyboard in every app." = "தட்டச்சானது. இது ஒவ்வொரு ஆப்ஸிலும் உங்கள் விசைப்பலகையில் உள்ளது.";
+"To make another, tap %@ in your library." = "இன்னொன்றை உருவாக்க, உங்கள் நூலகத்தில் %@ ஐத் தட்டுங்கள்.";
+"Practice in Your Library" = "உங்கள் நூலகத்தில் பயிற்சி செய்யுங்கள்";
+"Tap **%@** and change its text." = "**%@** ஐத் தட்டி அதன் உரையை மாற்றுங்கள்.";
+"Touch and hold **%@**, then choose **Delete**." = "**%@** ஐ அழுத்திப் பிடித்து, **நீக்கு** என்பதைத் தேர்ந்தெடுங்கள்.";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "அது போகவில்லை. மேலே %@ ஐத் தட்டி, **சமீபத்தில் நீக்கப்பட்டவை** என்பதைத் திறங்கள்.";
+"Clear" = "அழி";

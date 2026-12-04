@@ -1050,3 +1050,30 @@
 "Off: cutlings stay on this device." = "Naka-off: mananatili sa device na ito ang mga cutling.";
 "Sign in to iCloud in Settings to sync." = "Mag-sign in sa iCloud sa Settings para mag-sync.";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Pinapayagan ng Buong access ang keyboard na kumopya ng naka-save na larawan at magdagdag ng kinopya mo, at maghanap ng pangalan o numero rito kapag tinapik mo ang Hanapin sa Kinopyang Teksto.";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "%lld sa %lld tapos na";
+"Next: %@" = "Susunod: %@";
+"Find the lessons here, under How to Use Cutling." = "Nandito ang mga aralin, sa ilalim ng Paano Gamitin ang Cutling.";
+"Use a Cutling" = "Gumamit ng Cutling";
+"Fill a Blank" = "Punan ang Patlang";
+"One cutling, a different answer each time." = "Isang Cutling, ibang sagot sa bawat pagkakataon.";
+"Make Your Own" = "Gumawa ng Sarili Mo";
+"Save something you type again and again." = "I-save ang madalas mong i-type.";
+"Edit, Delete and Recover" = "I-edit, I-delete at Bawiin";
+"Change a cutling, remove it and bring it back." = "Baguhin ang isang Cutling, tanggalin ito, at ibalik.";
+"Tap **%@** on the keyboard." = "I-tap ang **%@** sa keyboard.";
+"This lesson needs Cutling’s keyboard." = "Kailangan ng araling ito ang keyboard ng Cutling.";
+"Choose an answer for the blank, then tap **Insert**." = "Pumili ng sagot para sa patlang, saka i-tap ang **Ipasok**.";
+"Filled in and typed." = "Napunan at na-type.";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "Nagtatanong ang patlang sa bawat pagkakataon, kaya sapat ang isang Cutling sa maraming sagot. Magdagdag nito sa sarili mong Cutling gamit ang **Itanong bawat beses** sa editor.";
+"On My Way" = "Papunta na";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "Papunta na ako! Kita tayo {Kailan: maya-maya | sa loob ng 10 minuto | sa loob ng isang oras}.";
+"Start with one of these, or anything you like." = "Magsimula sa isa sa mga ito, o sa anumang gusto mo.";
+"Typed. It’s on your keyboard in every app." = "Na-type. Nasa keyboard mo ito sa bawat app.";
+"To make another, tap %@ in your library." = "Para gumawa pa ng isa, i-tap ang %@ sa library mo.";
+"Practice in Your Library" = "Magsanay sa Library Mo";
+"Tap **%@** and change its text." = "I-tap ang **%@** at baguhin ang teksto nito.";
+"Touch and hold **%@**, then choose **Delete**." = "Pindutin nang matagal ang **%@**, saka piliin ang **I-delete**.";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Hindi ito nawala. I-tap ang %@ sa itaas, saka ang **Kamakailang tinanggal**.";
+"Clear" = "I-clear";

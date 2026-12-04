@@ -38,10 +38,28 @@ enum StarterCutling {
 
     @MainActor static func addIfEmpty(to store: CutlingStore) {
         guard store.cutlings.isEmpty else { return }
+        add(to: store)
+    }
+
+    @MainActor @discardableResult private static func add(to store: CutlingStore) -> UUID {
         let starter = Cutling(name: name, value: value, icon: "hand.wave.fill")
         // It is the app's, not the person's: it never counts toward the free five.
         store.markStarter(starter.id)
         store.add(starter)
+        return starter.id
+    }
+
+    /// A lesson that has the person tap a cutling needs one that types text: Try Me is added again when there is none.
+    @MainActor static func ensureTextCutling(in store: CutlingStore) {
+        guard !store.cutlings.contains(where: { $0.kind == .text && !$0.value.isEmpty }) else { return }
+        add(to: store)
+    }
+
+    /// Try Me for Edit, Delete and Recover: the id of the one in the library or in Recently Deleted, else a new one.
+    @MainActor static func ensure(in store: CutlingStore) -> UUID {
+        if let id = store.starterCutlingID,
+           store.cutlings.contains(where: { $0.id == id }) || store.recentlyDeleted.contains(where: { $0.id == id }) { return id }
+        return add(to: store)
     }
 }
 
@@ -141,9 +159,21 @@ struct TryField: View {
     @FocusState private var focused: Bool
 
     var body: some View {
-        TextField("Tap here", text: $text, axis: .vertical)
-            .focused($focused)
-            .lineLimit(1...4)
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            TextField("Tap here", text: $text, axis: .vertical)
+                .focused($focused)
+                .lineLimit(1...4)
+            if !text.isEmpty {
+                // Empties the field so the page returns to the line for the keyboard that is up; a lesson stays done.
+                Button { text = "" } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .font(.system(size: 17))
+                        .foregroundStyle(Color(.tertiaryLabel))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Clear")
+            }
+        }
             .padding(.horizontal, 16)
             .padding(.vertical, 11)
             // Apple's search field: tertiarySystemFill, 44 high on one line, a capsule that rounds its corners at 22 as it grows.
@@ -156,7 +186,7 @@ struct TryField: View {
     }
 }
 
-private func typedACutling(_ text: String, store: CutlingStore) -> Bool {
+func typedACutling(_ text: String, store: CutlingStore) -> Bool {
     guard !text.isEmpty else { return false }
     return store.cutlings.contains { $0.kind == .text && !$0.value.isEmpty && text.contains($0.value) }
 }
@@ -245,41 +275,13 @@ struct SwitchToCutlingPage: View {
     @EnvironmentObject private var store: CutlingStore
     private let recorder = SystemKeyboardRecorder.shared
     @AppStorage("setupTypedOnce") private var typedOnce = false
-    /// Where the line ends on the page, so the picture knows how much room is left above the keyboard.
-    @State private var pictureTop: CGFloat = 0
 
     private var worked: Bool { typedACutling(text, store: store) }
-    private static let space = "switchToCutlingPage"
-    /// Under this much room the picture is left out and the line teaches alone.
-    private static let minimumRoom: CGFloat = 120
 
     var body: some View {
-        GeometryReader { page in
-            AppleSheetPage(title: "Switch to Cutling", subtitle: "Step \(2) of \(2)", topPadding: setupPageTopPadding,
-                           buttonTitle: "Continue", buttonID: "continueButton", buttonHidden: !worked, action: onGoOn) {
-                VStack(alignment: .leading, spacing: 12) {
-                    TryField(text: $text)
-                    if worked {
-                        success
-                    } else if recorder.cutlingUp {
-                        SetupGlyphLine(symbol: "hand.tap", size: 20, font: .body) {
-                            Text("Tap a cutling and it's typed where you're writing.")
-                        }
-                    } else {
-                        SetupGlyphLine(symbol: "globe", size: 20, font: .body) {
-                            Text("Touch and hold the globe key on your keyboard, then choose Cutling.")
-                        }
-                        .background(GeometryReader { line in
-                            Color.clear
-                                .onAppear { pictureTop = line.frame(in: .named(Self.space)).maxY + 12 }
-                                .onChange(of: line.frame(in: .named(Self.space)).maxY) { _, bottom in pictureTop = bottom + 12 }
-                        })
-                        picture(in: page.size)
-                    }
-                }
-            }
-            .coordinateSpace(name: Self.space)
-        }
+        PracticeScreen(title: "Switch to Cutling", subtitle: "Step \(2) of \(2)", buttonTitle: "Continue", text: $text,
+                       line: recorder.cutlingUp ? .tap(Text("Tap a cutling and it's typed where you're writing.")) : .hold,
+                       success: worked ? .typed : nil, action: onGoOn)
         .toolbar {
             ToolbarItem(placement: .principal) {
                 HStack(spacing: 5) {
@@ -294,35 +296,6 @@ struct SwitchToCutlingPage: View {
             }
         }
         .onChange(of: worked) { _, nowWorked in if nowWorked { typedOnce = true } }
-    }
-
-    @ViewBuilder private func picture(in page: CGSize) -> some View {
-        let room = page.height - pictureTop - 16
-        if room >= Self.minimumRoom {
-            let inset: CGFloat = page.width >= 500 ? 88 : 38
-            GlobeDemoFitted(globeInRow: Self.globeIsInRow, room: CGSize(width: page.width - 2 * inset, height: room))
-        }
-    }
-
-    /// iPads and phones with a home button have the globe as the second key of the bottom row.
-    private static var globeIsInRow: Bool {
-        if UIDevice.current.userInterfaceIdiom == .pad { return true }
-        let window = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.flatMap(\.windows).first(where: \.isKeyWindow)
-        return (window?.safeAreaInsets.bottom ?? 1) == 0
-    }
-
-    private var success: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 6) {
-                Image(systemName: "checkmark.circle.fill").font(.system(size: 15))
-                Text("Cutling typed it. You're set.")
-            }
-            .font(.subheadline.weight(.semibold))
-            .foregroundStyle(.green)
-            Text("Cutling works this way in every app. To go back to your usual keyboard, touch and hold the globe key again.")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-        }
     }
 }
 
@@ -405,9 +378,11 @@ struct SetupGuide: View {
     }
 
     private func finish() {
+        let firstTime = !UserDefaults.standard.bool(forKey: "hasCompletedSetup")
         UserDefaults.standard.set(true, forKey: "hasCompletedSetup")
-        // The 12-step walkthrough no longer starts by itself after setup (owner, 2026-11-21);
-        // it stays under How to Use Cutling. This flag also lets the contextual tips show.
+        // The lessons are offered by a card in the library, once, on an install that began on 2.0; they stay under How to Use
+        // Cutling. The seen flag lets the contextual tips show.
+        if firstTime { LessonProgress.shared.offered = true }
         UserDefaults.standard.set(true, forKey: "hasSeenInteractiveTutorial")
         dismiss()
     }

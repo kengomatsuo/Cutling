@@ -1040,3 +1040,30 @@
 "Off: cutlings stay on this device." = "બંધ: કટલિંગ આ ઉપકરણ પર જ રહે છે.";
 "Sign in to iCloud in Settings to sync." = "સિંક કરવા માટે સેટિંગ્સમાં iCloud માં સાઇન ઇન કરો.";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "પૂર્ણ ઍક્સેસ કીબોર્ડને સાચવેલી છબી કૉપિ કરવા, તમે કૉપિ કરેલું ઉમેરવા અને તમે કૉપિ કરેલા લખાણમાં જુઓ પર ટૅપ કરો ત્યારે તેમાં નામ કે નંબર શોધવાની મંજૂરી આપે છે.";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "%lld માંથી %lld પૂર્ણ";
+"Next: %@" = "આગળ: %@";
+"Find the lessons here, under How to Use Cutling." = "પાઠ અહીં “કટલિંગ કેવી રીતે વાપરવું” હેઠળ મળશે.";
+"Use a Cutling" = "કટલિંગ વાપરો";
+"Fill a Blank" = "ખાલી જગ્યા ભરો";
+"One cutling, a different answer each time." = "એક કટલિંગ, દર વખતે અલગ જવાબ.";
+"Make Your Own" = "તમારું પોતાનું બનાવો";
+"Save something you type again and again." = "જે તમે વારંવાર ટાઇપ કરો છો તે સાચવો.";
+"Edit, Delete and Recover" = "ફેરફાર, કાઢી નાખો અને પુનઃપ્રાપ્ત કરો";
+"Change a cutling, remove it and bring it back." = "કટલિંગમાં ફેરફાર કરો, તેને કાઢી નાખો અને પાછું લાવો.";
+"Tap **%@** on the keyboard." = "કીબોર્ડ પર **%@** ટૅપ કરો.";
+"This lesson needs Cutling’s keyboard." = "આ પાઠ માટે કટલિંગનું કીબોર્ડ જોઈએ.";
+"Choose an answer for the blank, then tap **Insert**." = "ખાલી જગ્યા માટે જવાબ પસંદ કરો, પછી **દાખલ કરો** ટૅપ કરો.";
+"Filled in and typed." = "ભરાઈ ગયું અને ટાઇપ થયું.";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "ખાલી જગ્યા દર વખતે પૂછે છે, તેથી એક કટલિંગ ઘણા જવાબો માટે ચાલે છે. એડિટરમાં **દરેક વખતે પૂછો** વડે તમારા પોતાના કટલિંગમાં ઉમેરો.";
+"On My Way" = "રસ્તામાં છું";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "હું રસ્તામાં છું! {ક્યારે: જલદી | 10 મિનિટમાં | એક કલાકમાં} મળીએ.";
+"Start with one of these, or anything you like." = "આમાંથી કોઈ એકથી અથવા તમને ગમે તેનાથી શરૂ કરો.";
+"Typed. It’s on your keyboard in every app." = "ટાઇપ થયું. તે દરેક ઍપમાં તમારા કીબોર્ડ પર છે.";
+"To make another, tap %@ in your library." = "બીજું બનાવવા, તમારી લાઇબ્રેરીમાં %@ ટૅપ કરો.";
+"Practice in Your Library" = "તમારી લાઇબ્રેરીમાં અભ્યાસ કરો";
+"Tap **%@** and change its text." = "**%@** ટૅપ કરો અને તેનું લખાણ બદલો.";
+"Touch and hold **%@**, then choose **Delete**." = "**%@** ને દબાવી રાખો, પછી **કાઢી નાખો** પસંદ કરો.";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "તે ગયું નથી. ઉપર %@ ટૅપ કરો, પછી **તાજેતરમાં કાઢી નાખેલા**.";
+"Clear" = "સાફ કરો";

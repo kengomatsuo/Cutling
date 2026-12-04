@@ -102,7 +102,7 @@ shows it (N6 one number; N7 two numbers, written `%1$@` and `%2$@` when the orde
 globe icon). If the locale's `Localizable.strings` already holds a string that says exactly the same
 thing (N1 "What's New in Cutling", N15 "Save from Anywhere", the Settings app's name), reuse it.
 
-## Tutorial: the fill-in step (TU1)
+## Tutorial: the fill-in step (TU1) (retired: the 13-step walkthrough was replaced by the four lessons, REL-69; its strings stay until the unused-key check)
 
 The interactive tutorial (replayed from How to Use Cutling) is in the snippet editor, creating
 the first cutling. A tip bubble points at the text box. On iPhone, a bar above the keyboard holds

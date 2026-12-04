@@ -1042,3 +1042,30 @@
 "Off: cutlings stay on this device." = "關閉：剪切片段只會留在這部裝置上。";
 "Sign in to iCloud in Settings to sync." = "請在「設定」中登入 iCloud 以進行同步。";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "完整取用權限後，鍵盤可以拷貝已儲存的圖片、加入你拷貝的內容，並在你點一下「查看已拷貝的文字」時從中找出姓名或號碼。";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "已完成 %lld/%lld";
+"Next: %@" = "下一課：%@";
+"Find the lessons here, under How to Use Cutling." = "課程在這裡，位於「如何使用剪切片段」中。";
+"Use a Cutling" = "使用剪切片段";
+"Fill a Blank" = "填寫空白";
+"One cutling, a different answer each time." = "一個剪切片段，每次不同的答案。";
+"Make Your Own" = "製作你自己的";
+"Save something you type again and again." = "儲存你反覆輸入的內容。";
+"Edit, Delete and Recover" = "編輯、刪除與回復";
+"Change a cutling, remove it and bring it back." = "修改一個剪切片段，刪除它，再把它找回來。";
+"Tap **%@** on the keyboard." = "在鍵盤上點一下**%@**。";
+"This lesson needs Cutling’s keyboard." = "這堂課需要使用剪切片段的鍵盤。";
+"Choose an answer for the blank, then tap **Insert**." = "為空白選擇一個答案，然後點一下**插入**。";
+"Filled in and typed." = "已填寫並輸入。";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "空白每次都會詢問，所以一個剪切片段可以應付很多回覆。在編輯器中用**每次詢問**，把空白加到你自己的剪切片段裡。";
+"On My Way" = "在路上";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "我在路上！{何時: 很快 | 10 分鐘後 | 一小時後}見。";
+"Start with one of these, or anything you like." = "從這些中選一個開始，或寫任何你想寫的。";
+"Typed. It’s on your keyboard in every app." = "已輸入。它在每個 App 的鍵盤上。";
+"To make another, tap %@ in your library." = "要再製作一個，請點一下資料庫中的%@。";
+"Practice in Your Library" = "在你的資料庫中練習";
+"Tap **%@** and change its text." = "點一下**%@**並修改它的文字。";
+"Touch and hold **%@**, then choose **Delete**." = "長按**%@**，然後選擇**刪除**。";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "它並沒有消失。點一下頂部的%@，然後選擇**最近刪除**。";
+"Clear" = "清除";

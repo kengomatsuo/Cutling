@@ -1042,3 +1042,30 @@
 "Off: cutlings stay on this device." = "Kapalı: cutling’ler bu cihazda kalır.";
 "Sign in to iCloud in Settings to sync." = "Senkronize etmek için Ayarlar’da iCloud’da oturum aç.";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Tam erişim, klavyenin kayıtlı bir görseli kopyalamasına, kopyaladığın şeyi eklemesine ve Kopyalanan Metne Bak öğesine dokunduğunda içinde ad veya numara bulmasına olanak tanır.";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "%lld / %lld tamamlandı";
+"Next: %@" = "Sıradaki: %@";
+"Find the lessons here, under How to Use Cutling." = "Dersleri burada, Cutling Nasıl Kullanılır bölümünde bulursun.";
+"Use a Cutling" = "Bir Cutling Kullan";
+"Fill a Blank" = "Boşluğu Doldur";
+"One cutling, a different answer each time." = "Bir Cutling, her seferinde farklı bir yanıt.";
+"Make Your Own" = "Kendininkini Yap";
+"Save something you type again and again." = "Tekrar tekrar yazdığın şeyi kaydet.";
+"Edit, Delete and Recover" = "Düzenle, Sil ve Geri Al";
+"Change a cutling, remove it and bring it back." = "Bir Cutling’i değiştir, sil ve geri getir.";
+"Tap **%@** on the keyboard." = "Klavyede **%@** öğesine dokun.";
+"This lesson needs Cutling’s keyboard." = "Bu ders için Cutling klavyesi gerekir.";
+"Choose an answer for the blank, then tap **Insert**." = "Boşluk için bir yanıt seç, sonra **Ekle**’ye dokun.";
+"Filled in and typed." = "Dolduruldu ve yazıldı.";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "Boşluk her seferinde sorar; bu yüzden tek bir Cutling birçok yanıta uyar. Düzenleyicide **Her Seferinde Sor** ile kendi Cutling’ine ekle.";
+"On My Way" = "Yoldayım";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "Yoldayım! {Ne zaman: birazdan | 10 dakikaya | bir saate} görüşürüz.";
+"Start with one of these, or anything you like." = "Bunlardan biriyle ya da istediğin herhangi bir şeyle başla.";
+"Typed. It’s on your keyboard in every app." = "Yazıldı. Her uygulamada klavyende duruyor.";
+"To make another, tap %@ in your library." = "Bir tane daha yapmak için kitaplığında %@ öğesine dokun.";
+"Practice in Your Library" = "Kitaplığında Alıştırma Yap";
+"Tap **%@** and change its text." = "**%@** öğesine dokun ve metnini değiştir.";
+"Touch and hold **%@**, then choose **Delete**." = "**%@** öğesine dokunup basılı tut, sonra **Sil**’i seç.";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Kaybolmadı. Üstte %@ öğesine dokun, sonra **Son silinenler**’i seç.";
+"Clear" = "Temizle";

@@ -29,7 +29,6 @@ struct RecentlyDeletedView: View {
     @State private var showEmptyAllConfirmation = false
     @State private var itemToDelete: DeletedCutling?
     @State private var showDeleteConfirmation = false
-    @State private var showLeaveTutorialAlert = false
     @State private var disappearingIDs: Set<UUID> = []
     /// A recover waiting for the unlock sheet: the cutling stays here until the person unlocks.
     @State private var unlockWaiting: UnlockWaiting?
@@ -42,28 +41,6 @@ struct RecentlyDeletedView: View {
     private var grid = CardGrid()
     private var columns: [GridItem] { grid.columns }
     private var cardHeight: CGFloat { grid.cardHeight }
-
-    /// True while the interactive walkthrough is running, so the destructive
-    /// "Delete All" action stays locked during the recover step.
-    private var tutorialLocksControls: Bool {
-        #if os(iOS)
-        return TutorialCoordinator.shared.isActive
-        #else
-        return false
-        #endif
-    }
-
-    /// During the walkthrough's recover step the system Back button is hidden so
-    /// leaving can't silently strand the tutorial on the grid. The only ways out
-    /// stay Recover (which advances) or Skip (on the coach-mark overlay).
-    private var tutorialLocksBack: Bool {
-        #if os(iOS)
-        let t = TutorialCoordinator.shared
-        return t.isActive && (t.step == .recoverIntro || t.step == .recoverTap)
-        #else
-        return false
-        #endif
-    }
 
     var body: some View {
         ScrollView {
@@ -80,7 +57,6 @@ struct RecentlyDeletedView: View {
                     LazyVGrid(columns: columns, spacing: 12) {
                         ForEach(store.recentlyDeleted) { item in
                             let isDisappearing = disappearingIDs.contains(item.id)
-                            let isFirst = item.id == store.recentlyDeleted.first?.id
                             deletedCard(item)
                                 .frame(height: cardHeight)
                                 .opacity(isDisappearing ? 0 : 1)
@@ -89,12 +65,6 @@ struct RecentlyDeletedView: View {
                                     insertion: .scale(scale: 0.85).combined(with: .opacity),
                                     removal: .identity
                                 ))
-                                #if os(iOS)
-                                // During the recover step only the spotlighted
-                                // (first) card is actionable.
-                                .disabled(!TutorialCoordinator.shared.recoverRowEnabled(isFirst: isFirst))
-                                .tutorialFirstRecoverCard(isFirst)
-                                #endif
                         }
                     }
                     .padding()
@@ -117,32 +87,11 @@ struct RecentlyDeletedView: View {
         .limitAlert($blockedReason)
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
-        .navigationBarBackButtonHidden(tutorialLocksBack)
-        .tutorialOverlay(.recentlyDeleted)
-        // After the overlay, so the bar draws above the dim.
-        .tutorialHUD(.recentlyDeleted)
+        .lessonStrip(on: .recentlyDeleted)
         #endif
         .toolbar {
-            #if os(iOS)
-            // Mirror the create sheet: a visible Back that routes through the
-            // "Leave Tutorial?" confirmation (the system back + edge-swipe are
-            // hidden/disabled via navigationBarBackButtonHidden above).
-            if tutorialLocksBack {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button {
-                        showLeaveTutorialAlert = true
-                    } label: {
-                        Label("Back", systemImage: "chevron.backward")
-                            .labelStyle(.titleAndIcon)
-                    }
-                }
-            }
-            #endif
             ToolbarItem(placement: .primaryAction) {
-                // One condition drives both the colour and `disabled`: keyed off
-                // emptiness alone, the button stayed fully red while the
-                // walkthrough had it locked, so it read as tappable.
-                let deleteAllDisabled = store.recentlyDeleted.isEmpty || tutorialLocksControls
+                let deleteAllDisabled = store.recentlyDeleted.isEmpty
                 Button("Delete All", role: .destructive) {
                     showEmptyAllConfirmation = true
                 }
@@ -179,17 +128,6 @@ struct RecentlyDeletedView: View {
             } message: { item in
                 Text("\"\(item.cutling.name)\" will be deleted permanently.")
             }
-        #if os(iOS)
-        .alert("Leave Tutorial?", isPresented: $showLeaveTutorialAlert) {
-            Button("Leave", role: .destructive) {
-                TutorialCoordinator.shared.skip()
-                dismiss()
-            }
-            Button("Continue Tutorial", role: .cancel) {}
-        } message: {
-            Text("You can restart it anytime from How to Use Cutling in the keyboard settings.")
-        }
-        #endif
     }
 
     // MARK: - Empty State
@@ -237,16 +175,12 @@ struct RecentlyDeletedView: View {
             } label: {
                 Label("Recover", systemImage: "arrow.uturn.backward")
             }
-            // During the walkthrough only Recover is offered: a permanent delete
-            // also drops the count and would falsely "complete" the recover step.
-            if !tutorialLocksControls {
-                Divider()
-                Button(role: .destructive) {
-                    itemToDelete = item
-                    showDeleteConfirmation = true
-                } label: {
-                    Label("Delete Permanently", systemImage: "trash")
-                }
+            Divider()
+            Button(role: .destructive) {
+                itemToDelete = item
+                showDeleteConfirmation = true
+            } label: {
+                Label("Delete Permanently", systemImage: "trash")
             }
         } preview: {
             deletedPreviewContent(item)
@@ -277,7 +211,7 @@ struct RecentlyDeletedView: View {
     /// A recovered cutling takes a slot like any other, so at the free limit the unlock sheet opens first and the
     /// recover runs when it unlocks; closing the sheet leaves the cutling here.
     private func recover(_ item: DeletedCutling) {
-        guard store.needsUnlock else { recoverOrSayWhy(item); return }
+        guard store.needsUnlock, !store.isSample(item.id) else { recoverOrSayWhy(item); return }
         unlockWaiting = UnlockWaiting(icon: item.cutling.icon, onUnlocked: { recoverOrSayWhy(item) })
     }
 

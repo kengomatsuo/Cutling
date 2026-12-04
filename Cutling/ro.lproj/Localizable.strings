@@ -1042,3 +1042,30 @@
 "Off: cutlings stay on this device." = "Dezactivat: cutling-urile rămân pe acest dispozitiv.";
 "Sign in to iCloud in Settings to sync." = "Conectează-te la iCloud în Setări pentru a sincroniza.";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "Acces complet permite tastaturii să copieze o imagine salvată, să adauge ce ai copiat și să găsească în ea un nume sau un număr când atingi Caută în textul copiat.";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "%lld din %lld terminate";
+"Next: %@" = "Urmează: %@";
+"Find the lessons here, under How to Use Cutling." = "Lecțiile sunt aici, la „Cum să folosești Cutling”.";
+"Use a Cutling" = "Folosește un Cutling";
+"Fill a Blank" = "Completează un gol";
+"One cutling, a different answer each time." = "Un Cutling, un răspuns diferit de fiecare dată.";
+"Make Your Own" = "Fă-l pe al tău";
+"Save something you type again and again." = "Salvează ce scrii iar și iar.";
+"Edit, Delete and Recover" = "Editează, șterge și recuperează";
+"Change a cutling, remove it and bring it back." = "Schimbă un Cutling, șterge-l și adu-l înapoi.";
+"Tap **%@** on the keyboard." = "Atinge **%@** pe tastatură.";
+"This lesson needs Cutling’s keyboard." = "Această lecție are nevoie de tastatura Cutling.";
+"Choose an answer for the blank, then tap **Insert**." = "Alege un răspuns pentru gol, apoi atinge **Inserează**.";
+"Filled in and typed." = "Completat și scris.";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "Un gol întreabă de fiecare dată, așa că un singur Cutling se potrivește multor răspunsuri. Adaugă unul la al tău cu **Întreabă de fiecare dată** în editor.";
+"On My Way" = "Sunt pe drum";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "Sunt pe drum! Ne vedem {Când: curând | peste 10 minute | peste o oră}.";
+"Start with one of these, or anything you like." = "Începe cu unul dintre acestea sau cu orice vrei.";
+"Typed. It’s on your keyboard in every app." = "Scris. Este pe tastatura ta în toate aplicațiile.";
+"To make another, tap %@ in your library." = "Ca să faci altul, atinge %@ în biblioteca ta.";
+"Practice in Your Library" = "Exersează în biblioteca ta";
+"Tap **%@** and change its text." = "Atinge **%@** și schimbă-i textul.";
+"Touch and hold **%@**, then choose **Delete**." = "Ține apăsat pe **%@**, apoi alege **Șterge**.";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Nu a dispărut. Atinge %@ sus, apoi **Șterse recent**.";
+"Clear" = "Șterge";

@@ -1042,3 +1042,30 @@
 "Off: cutlings stay on this device." = "Ki: a cutlingok ezen az eszközön maradnak.";
 "Sign in to iCloud in Settings to sync." = "A szinkronizáláshoz jelentkezz be az iCloudba a Beállításokban.";
 "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text." = "A(z) Teljes hozzáférés lehetővé teszi, hogy a billentyűzet kimásoljon egy mentett képet, hozzáadja a másoltakat, és megtaláljon bennük egy nevet vagy számot, ha rákoppintasz a(z) Keresés a másolt szövegben elemre.";
+
+/* How to Use Cutling (REL-69) */
+"%lld of %lld done" = "%lld/%lld kész";
+"Next: %@" = "Következő: %@";
+"Find the lessons here, under How to Use Cutling." = "A leckéket itt találod, A Cutling használata alatt.";
+"Use a Cutling" = "Használj egy Cutlinget";
+"Fill a Blank" = "Töltsd ki az üres helyet";
+"One cutling, a different answer each time." = "Egy Cutling, minden alkalommal más válasz.";
+"Make Your Own" = "Készítsd el a sajátod";
+"Save something you type again and again." = "Mentsd el, amit újra és újra beírsz.";
+"Edit, Delete and Recover" = "Szerkesztés, törlés és visszaállítás";
+"Change a cutling, remove it and bring it back." = "Módosíts egy Cutlinget, töröld, majd állítsd vissza.";
+"Tap **%@** on the keyboard." = "Koppints a billentyűzeten a(z) **%@** elemre.";
+"This lesson needs Cutling’s keyboard." = "Ehhez a leckéhez a Cutling billentyűzete kell.";
+"Choose an answer for the blank, then tap **Insert**." = "Válassz választ az üres helyre, majd koppints a **Beszúrás** gombra.";
+"Filled in and typed." = "Kitöltve és beírva.";
+"A blank asks each time, so one cutling fits many replies. Add one to your own with **Ask Each Time** in the editor." = "Az üres hely minden alkalommal rákérdez, így egy Cutling sok válaszhoz jó. Adj hozzá egyet a sajátodhoz a szerkesztőben a **Mindig rákérdez** lehetőséggel.";
+"On My Way" = "Úton vagyok";
+"On my way! See you {When: soon | in 10 minutes | in an hour}." = "Úton vagyok! Találkozunk {Mikor: hamarosan | 10 perc múlva | egy óra múlva}.";
+"Start with one of these, or anything you like." = "Kezdd ezek egyikével, vagy bármivel, amit szeretnél.";
+"Typed. It’s on your keyboard in every app." = "Beírva. Minden appban ott van a billentyűzeteden.";
+"To make another, tap %@ in your library." = "Egy újabb létrehozásához koppints a(z) %@ gombra a könyvtárban.";
+"Practice in Your Library" = "Gyakorolj a könyvtáradban";
+"Tap **%@** and change its text." = "Koppints a(z) **%@** elemre, és módosítsd a szövegét.";
+"Touch and hold **%@**, then choose **Delete**." = "Tartsd lenyomva a(z) **%@** elemet, majd válaszd a **Törlés** lehetőséget.";
+"It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Nincs elveszve. Koppints felül a(z) %@ gombra, majd a **Nemrég törölt** elemre.";
+"Clear" = "Törlés";
