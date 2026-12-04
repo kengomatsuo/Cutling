@@ -1,4 +1,11 @@
-# How a custom keyboard should get its height
+# Keyboard height
+
+**Decision (4 Dec 2026, owner):** Cutling's keyboard stands at one fixed size on every iPhone in portrait (141 pt card grid,
+56 pt cards, 45 pt keys, 4 pt under the bottom row), as before the measured-height work, and no longer follows each phone
+or Apple's keyboard. iPad and landscape keep their fixed grids (174 and 120 pt); an iPhone on its side keeps phone keys.
+The app no longer records Apple's keyboard frame. What follows is the research that led to the measured rule, kept as a
+record.
+
 
 Question: how should Cutling's keyboard stand as tall as Apple's on every device (each iPhone, the iPhone Duo's two
 screens, iPad, landscape, phones not yet released) without a table of measured heights per screen size?
