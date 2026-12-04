@@ -22,7 +22,8 @@ struct GlobeDemo: View {
 
     /// The design size, in points on an iPhone 17; the picture shrinks from it and never grows.
     static let size = CGSize(width: 326, height: 180)
-    private static let name = SettingsWords.current.appName
+    /// The keyboard's own name, as iOS lists it under the globe.
+    private static let name = SettingsMiniatureContent.current().keyboardName
 
     init(globeInRow: Bool = false) {
         self.globeInRow = globeInRow

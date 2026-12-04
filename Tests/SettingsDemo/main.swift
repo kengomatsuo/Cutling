@@ -7,9 +7,36 @@ func check(_ name: String, _ ok: Bool, _ detail: @autoclosure () -> String = "")
     print(ok ? "ok  " : "FAIL", name, ok ? "" : detail()); if !ok { failed += 1 }
 }
 
-// MARK: Words, from the sentences of all 76 locales
+// MARK: Words: iOS's own, for the language Settings is in
 
 let root = CommandLine.arguments[1]
+let table = (NSDictionary(contentsOf: URL(fileURLWithPath: "\(root)/Cutling/SettingsWords.plist")) as? SettingsWords.Table) ?? [:]
+check("the table holds iOS 17's words and iOS 26's", table["old"]?.isEmpty == false && table["new"]?.isEmpty == false, "\(table.keys)")
+for system in ["old", "new"] {
+    let incomplete = (table[system] ?? [:]).filter { !SettingsWords($0.value).isComplete }.keys.sorted()
+    check("\(system): every language has every word", incomplete.isEmpty, "\(incomplete)")
+}
+func words(_ languages: [String], new: Bool = true) -> SettingsWords { SettingsWords.resolve(table, newSystem: new, languages: languages) }
+func name(_ languages: [String]) -> String { SettingsWords.language(among: Array((table["new"] ?? [:]).keys), for: languages) }
+
+let en = words(["en-US"])
+check("english words", en.keyboards == "Keyboards" && en.allowFullAccess == "Allow Full Access" && en.settings == "Settings"
+      && en.backgroundAppRefresh == "Background App Refresh" && en.cellularData == "Cellular Data"
+      && en.footer == "When using one of these keyboards, the keyboard can access all the data you type."
+      && en.footerLink == "About Third-Party Keyboards & Privacy…", "\(en)")
+check("the header carries the app's name", en.allowAccess(to: "Cutling") == "Allow Cutling to Access" && words(["en-US"], new: false).allowAccess(to: "Cutling") == "Allow Cutling To Access")
+check("a place written %[tt]@ takes the name too", { var w = SettingsWords(); w.allowAccess = "允許%[tt]@取用"; return w.allowAccess(to: "Cutling") == "允許Cutling取用" }())
+check("german words", words(["de-DE"]).keyboards == "Tastaturen" && words(["de-DE"]).allowFullAccess == "Vollen Zugriff erlauben")
+check("japanese words", words(["ja-JP"]).keyboards == "キーボード" && words(["ja-JP"]).allowFullAccess == "フルアクセスを許可")
+check("iOS 17 and iOS 26 name Allow Full Access differently in Hebrew", words(["he"], new: false).allowFullAccess != words(["he"]).allowFullAccess)
+check("a language iOS has no Settings in falls to the person's next one", name(["et-EE", "ru-RU", "en"]) == "ru" && name(["fa", "en-GB"]) == "en_GB")
+check("and to English with nothing else", name(["et"]) == "en" && name([]) == "en" && words(["sw"]).keyboards == "Keyboards")
+check("regional names", name(["zh-Hant-HK"]) == "zh_HK" && name(["zh-Hans-CN"]) == "zh_CN" && name(["zh-Hant-TW"]) == "zh_TW"
+      && name(["pt-PT"]) == "pt_PT" && name(["pt-BR"]) == "pt_BR" && name(["es-MX"]) == "es_419" && name(["fr-CA"]) == "fr_CA"
+      && name(["nb-NO"]) == "no" && name(["en-AU"]) == "en_AU",
+      "\(["zh-Hant-HK", "zh-Hans-CN", "zh-Hant-TW", "pt-PT", "pt-BR", "es-MX", "fr-CA", "nb-NO", "en-AU"].map { name([$0]) })")
+
+// The lines beside the picture name what it shows: each locale's two sentences carry iOS 26's words as their bold runs.
 let keyboardsKey = "Tap **Keyboards** and enable **Cutling**."
 let fullAccessKey = "Turn on **Allow Full Access** so the keyboard can copy images to your clipboard."
 
@@ -19,23 +46,19 @@ func value(_ key: String, in folder: String) -> String? {
     guard let dict = NSDictionary(contentsOf: url) as? [String: String] else { return nil }
     return dict[key]
 }
+func boldRuns(_ markup: String) -> [String] {
+    markup.components(separatedBy: "**").enumerated().filter { $0.offset % 2 == 1 }.map(\.element)
+}
 
 let folders = try FileManager.default.contentsOfDirectory(atPath: "\(root)/Cutling").filter { $0.hasSuffix(".lproj") }.sorted()
 check("76 locale folders", folders.count == 76, "\(folders.count)")
-var incomplete: [String] = []
+var differing: [String] = []
 for folder in folders {
-    let words = SettingsWords(keyboardsSentence: value(keyboardsKey, in: folder) ?? "",
-                              fullAccessSentence: value(fullAccessKey, in: folder) ?? "")
-    if !words.isComplete { incomplete.append(folder) }
+    let ios = words([String(folder.dropLast(6))])
+    let first = boldRuns(value(keyboardsKey, in: folder) ?? ""), second = boldRuns(value(fullAccessKey, in: folder) ?? "")
+    if first.first != ios.keyboards || second.first != ios.allowFullAccess || first.count != 2 { differing.append(folder) }
 }
-check("every locale's sentences carry the three words as bold runs", incomplete.isEmpty, "\(incomplete)")
-
-let de = SettingsWords(keyboardsSentence: value(keyboardsKey, in: "de.lproj") ?? "", fullAccessSentence: value(fullAccessKey, in: "de.lproj") ?? "")
-check("german words", de.keyboards == "Tastaturen" && de.allowFullAccess == "Vollen Zugriff erlauben" && de.appName == "Cutling", "\(de)")
-let ja = SettingsWords(keyboardsSentence: value(keyboardsKey, in: "ja.lproj") ?? "", fullAccessSentence: value(fullAccessKey, in: "ja.lproj") ?? "")
-check("japanese words", ja.keyboards == "キーボード" && ja.allowFullAccess == "フルアクセスを許可", "\(ja)")
-let none = SettingsWords(keyboardsSentence: "Tap Keyboards and enable Cutling.", fullAccessSentence: "")
-check("a sentence with no bold run gives no word and is incomplete", none.keyboards == "" && none.appName == "" && !none.isComplete)
+check("every locale's sentences name Keyboards and Allow Full Access as iOS 26 does", differing.isEmpty, "\(differing)")
 
 // MARK: The add loop (7 s)
 
