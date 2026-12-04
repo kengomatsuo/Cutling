@@ -27,6 +27,8 @@ struct SettingsMiniatureContent: Equatable {
     var keyboardName = "Cutling"
     var backgroundRefreshOn = true
     var cellularDataOn = true
+    /// A simulator has no cellular radio, and its Settings shows the Cellular Data switch off and dimmed.
+    var cellularDataEnabled = true
     var rightToLeft = false
     /// iOS 26 and later draw Settings in their own look and words.
     var newSystem = true
@@ -57,6 +59,9 @@ struct SettingsMiniatureContent: Equatable {
         content.keyboardName = keyboard.flatMap { displayName(of: $0, for: languages) } ?? content.appName
         content.backgroundRefreshOn = UIApplication.shared.backgroundRefreshStatus == .available
         content.cellularDataOn = CellularDataSwitch.shared.isOn
+        #if targetEnvironment(simulator)
+        content.cellularDataEnabled = false
+        #endif
         return content
     }
 
@@ -102,6 +107,8 @@ final class SettingsMiniaturePage: UITableViewController {
         var icon: SettingsMiniatureIcon?
         /// The switch's state; nil for a row that opens a page and so ends in a chevron.
         var isOn: Bool?
+        /// A switch Settings shows dimmed, as it can not be changed.
+        var isEnabled = true
     }
 
     private(set) var rows: [Row]
@@ -141,6 +148,7 @@ final class SettingsMiniaturePage: UITableViewController {
         if let isOn = row.isOn {
             let toggle = UISwitch()
             toggle.isOn = isOn
+            toggle.isEnabled = row.isEnabled
             cell.accessoryView = toggle
             cell.selectionStyle = .none
         } else {
@@ -202,6 +210,21 @@ final class SettingsMiniaturePage: UITableViewController {
         cells.indices.contains(index) ? cells[index].accessoryView as? UISwitch : nil
     }
 
+    /// The foot of what the page shows, in the table's space: under the footer's last line where there is a footer, else
+    /// the last row's foot.
+    var contentBottom: CGFloat {
+        tableView.layoutIfNeeded()
+        let row = tableView.rectForRow(at: IndexPath(row: rows.count - 1, section: 0)).maxY
+        guard footer != nil, let view = tableView.footerView(forSection: 0) else { return row }
+        let labels = Self.labels(in: view)
+        guard !labels.isEmpty else { return max(row, tableView.rectForFooter(inSection: 0).maxY) }
+        return labels.map { $0.convert($0.bounds, to: tableView).maxY }.max() ?? row
+    }
+
+    private static func labels(in view: UIView) -> [UIView] {
+        view.subviews.flatMap { ($0 is UILabel || $0 is UITextView) ? [$0] : labels(in: $0) }
+    }
+
     func setPressed(_ pressed: Bool, at index: Int, animated: Bool) {
         guard cells.indices.contains(index) else { return }
         cells[index].setHighlighted(pressed, animated: animated)
@@ -241,7 +264,7 @@ struct SettingsMiniatureList: View {
             Section {
                 ForEach(rows, id: \.title) { row in
                     if let isOn = row.isOn {
-                        Toggle(isOn: .constant(isOn)) { label(row) }
+                        Toggle(isOn: .constant(isOn)) { label(row) }.disabled(!row.isEnabled)
                     } else {
                         HStack {
                             label(row)
@@ -308,7 +331,7 @@ final class SettingsMiniatureController: UIViewController {
         let words = content.words
         appPage = SettingsMiniaturePage(title: content.appName, header: words.allowAccess(to: content.appName), rows: [
             .init(title: words.backgroundAppRefresh, icon: .backgroundAppRefresh, isOn: content.backgroundRefreshOn),
-            .init(title: words.cellularData, icon: .cellularData, isOn: content.cellularDataOn),
+            .init(title: words.cellularData, icon: .cellularData, isOn: content.cellularDataOn, isEnabled: content.cellularDataEnabled),
             .init(title: words.keyboards, icon: .keyboard),
         ])
         keyboardsPage = SettingsMiniaturePage(title: words.keyboards, rows: Self.keyboardRows(content, state),
@@ -460,36 +483,40 @@ final class SettingsMiniatureController: UIViewController {
     }
     private static var knownStatusBarHeight: CGFloat?
 
-    /// How tall Settings is from the top of its bar to `footMargin` under the last row of the page showing.
+    /// How tall Settings is from the top of its bar to `footMargin` under what the page showing shows: its last row, or
+    /// on the Keyboards page the footer's last line, which a picture that cut it would show cut through.
     private var measuredHeight: CGFloat {
         view.layoutIfNeeded()
         guard let page = stack.topViewController as? SettingsMiniaturePage else { return 0 }
-        page.tableView.layoutIfNeeded()
-        let last = page.tableView.rectForRow(at: IndexPath(row: page.rows.count - 1, section: 0))
-        return page.tableView.convert(last, to: view).maxY + Self.footMargin
+        let bottom = page.contentBottom
+        return page.tableView.convert(CGPoint(x: 0, y: bottom), to: view).y + Self.footMargin
     }
 
     private static var heights: [String: CGFloat] = [:]
 
-    /// The picture's height at `width`: its tallest moment, measured once on the real pages. Mode `add` is Cutling's page
-    /// (a header and three rows); mode `fullAccess` is the Keyboards page with both switches. The pages are laid out for
-    /// the measurement in a window of their own that is never seen, since a table outside a window does not size its
-    /// header and rows.
+    /// The picture's height at `width`: its tallest moment, measured once on the real pages. Mode `add` shows Cutling's
+    /// page (a header and three rows) and then the Keyboards page with both switches and its footer, whichever is taller
+    /// in this language; mode `fullAccess` is the Keyboards page alone. The pages are laid out for the measurement in a
+    /// window of their own that is never seen, since a table outside a window does not size its header, rows and footer.
     static func designHeight(mode: SettingsDemoMode, width: CGFloat, content: SettingsMiniatureContent) -> CGFloat {
         let key = "\(mode) \(width) \(content.words.keyboards) \(content.appName) \(SettingsMiniatureBuild.current)"
         if let known = heights[key] { return known }
         guard let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first else { return 260 }
-        let tallest = mode == .add ? SettingsDemoState() : SettingsDemoState(page: .keyboards, cutlingOn: true, fullAccessShown: true)
-        let controller = SettingsMiniatureController(mode: mode, content: content, state: tallest)
+        let keyboards = SettingsDemoState(page: .keyboards, cutlingOn: true, fullAccessShown: true)
+        let moments = mode == .add ? [SettingsDemoState(), keyboards] : [keyboards]
         let window = UIWindow(windowScene: scene)
-        window.frame = CGRect(x: 0, y: 0, width: width, height: 600)
+        window.frame = CGRect(x: 0, y: 0, width: width, height: 900)
         window.windowLevel = UIWindow.Level(rawValue: UIWindow.Level.normal.rawValue - 1)
         window.alpha = 0
         window.isUserInteractionEnabled = false
-        window.rootViewController = controller
-        window.isHidden = false
-        window.layoutIfNeeded()
-        let height = controller.measuredHeight.rounded(.up)
+        var height: CGFloat = 0
+        for moment in moments {
+            let controller = SettingsMiniatureController(mode: mode, content: content, state: moment)
+            window.rootViewController = controller
+            window.isHidden = false
+            window.layoutIfNeeded()
+            height = max(height, controller.measuredHeight.rounded(.up))
+        }
         window.isHidden = true
         window.rootViewController = nil
         guard height > footMargin else { return 260 }

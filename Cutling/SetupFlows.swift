@@ -20,8 +20,12 @@ import UIKit
 
 enum SetupLinks {
     /// Whether Open Settings lands on Settings' first page, not Cutling's, so the line for the lost is shown from the start
-    /// (keyboard-setup.md `rules.settingsLanding`); set from the check on a device.
-    static let settingsLandsOnFirstPage = false
+    /// (keyboard-setup.md `rules.settingsLanding`). Read off SetupGuideProofUITests' landing check on 2026-12-04: iOS 27.2
+    /// opens Settings at its first page (General, on the iPad), so from iOS 26 the line stands from the start.
+    static var settingsLandsOnFirstPage: Bool {
+        if #available(iOS 26, *) { return true }
+        return false
+    }
 
     static func openSettings() {
         if let url = URL(string: UIApplication.openSettingsURLString) {
@@ -217,15 +221,13 @@ struct AddKeyboardPage: View {
             VStack(alignment: .leading, spacing: 16) {
                 SettingsDemo(mode: .add)
                 VStack(alignment: .leading, spacing: 12) {
+                    // Where Settings opens on its first page, finding Cutling is the first thing to do, so the line leads.
+                    if SetupLinks.settingsLandsOnFirstPage { lostLine }
                     SetupGlyphLine(symbol: "keyboard") { Text("Tap **Keyboards** and enable **Cutling**.") }
                     SetupGlyphLine(symbol: "arrow.uturn.backward") {
                         Text("Tap \(Image(systemName: "arrowtriangle.backward.fill").renderingMode(.template)) **Cutling** at the top of the screen to come back.")
                     }
-                    if lost {
-                        SetupGlyphLine(symbol: "questionmark.circle") {
-                            Text("If you don’t see **Keyboards**, scroll to the bottom of Settings and find **Cutling** among your apps.")
-                        }
-                    }
+                    if lost, !SetupLinks.settingsLandsOnFirstPage { lostLine }
                     optional.padding(.top, 10)
                 }
             }
@@ -244,6 +246,12 @@ struct AddKeyboardPage: View {
             }
         }
         .onChange(of: scenePhase) { _, phase in if phase == .active, openedSettings { returned = true } }
+    }
+
+    private var lostLine: some View {
+        SetupGlyphLine(symbol: "questionmark.circle") {
+            Text("If you don’t see **Keyboards**, scroll to the bottom of Settings and find **Cutling** among your apps.")
+        }
     }
 
     /// Full Access, under its own word: what it is for, and the two sentences that answer Apple's alert.

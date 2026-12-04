@@ -37,11 +37,32 @@ final class SetupGuideProofUITests: XCTestCase {
         try? data.write(to: URL(fileURLWithPath: dir).appendingPathComponent(file))
     }
 
+    /// A system alert over the app (iOS 17's simulator asks to sign in with an Apple ID as CloudKit starts) is answered with
+    /// its first button, Cancel, before a shot: an alert never asks in the words of one language, so none is read.
+    /// Returns whether one was answered.
+    @MainActor @discardableResult private func clearSystemAlerts(waiting seconds: TimeInterval = 0) -> Bool {
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        var any = false
+        for _ in 0..<3 {
+            // iOS shows it over the app, in SpringBoard's tree or in the app's own.
+            let alerts = springboard.alerts.firstMatch.exists ? springboard.alerts : XCUIApplication().alerts
+            let alert = alerts.firstMatch
+            guard seconds > 0 ? alert.waitForExistence(timeout: seconds) : alert.exists else { break }
+            let first = alert.buttons.element(boundBy: 0)
+            guard first.exists else { break }
+            first.tap()
+            any = true
+            sleep(1)
+        }
+        return any
+    }
+
     /// The screen in light, then in dark.
     @MainActor private func shots(_ name: String) {
         for (look, appearance) in [("light", XCUIDevice.Appearance.light), ("dark", .dark)] {
             XCUIDevice.shared.appearance = appearance
             usleep(1_200_000)
+            clearSystemAlerts()
             write(XCUIScreen.main.screenshot().pngRepresentation, "\(name)-\(look).png")
         }
         XCUIDevice.shared.appearance = .light
@@ -64,12 +85,14 @@ final class SetupGuideProofUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments += ["-SETTINGS_DEMO_GALLERY", "-UITEST", "-hasCompletedSetup", "YES", "-hasSeenInteractiveTutorial", "YES"]
         app.launch()
+        clearSystemAlerts(waiting: 8)
         XCTAssertTrue(app.descendants(matching: .any)["settingsDemoGalleryMoment"].waitForExistence(timeout: 180), "The gallery did not open")
         let moments = ["app", "keyboards-off", "keyboards-on", "full-access-on", "app-pressed", "mark-on-switch"]
         for (look, appearance) in [("light", XCUIDevice.Appearance.light), ("dark", .dark)] {
             XCUIDevice.shared.appearance = appearance
             sleep(2)
             for moment in moments {
+                clearSystemAlerts()
                 write(XCUIScreen.main.screenshot().pngRepresentation, "gallery-\(moment)-\(look).png")
                 // A tap shows the next moment; the sixth tap is back at the first.
                 app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.8)).tap()
@@ -86,11 +109,13 @@ final class SetupGuideProofUITests: XCTestCase {
             app.launchArguments += ["-SETTINGS_DEMO_GALLERY", "-UITEST", "-hasCompletedSetup", "YES", "-hasSeenInteractiveTutorial", "YES",
                                     "-SETTINGS_DEMO_BUILD", build]
             app.launch()
+            clearSystemAlerts(waiting: 8)
             XCTAssertTrue(app.descendants(matching: .any)["settingsDemoGalleryMoment"].waitForExistence(timeout: 180), "The gallery did not open")
             for (look, appearance) in [("light", XCUIDevice.Appearance.light), ("dark", .dark)] {
                 XCUIDevice.shared.appearance = appearance
                 sleep(2)
                 for moment in ["app", "keyboards-off", "keyboards-on", "full-access-on", "app-pressed", "mark-on-switch"] {
+                    clearSystemAlerts()
                     if !moment.contains("pressed"), !moment.contains("mark") {
                         write(XCUIScreen.main.screenshot().pngRepresentation, "gallery-\(build)-\(moment)-\(look).png")
                     }
@@ -248,12 +273,15 @@ final class SetupGuideProofUITests: XCTestCase {
     @MainActor private func waitForGuide(_ app: XCUIApplication) {
         let page = app.buttons.matching(NSPredicate(format: "identifier IN {'continueButton', 'openSettingsButton', 'skipButton'}")).firstMatch
         XCTAssertTrue(page.waitForExistence(timeout: 180), "The setup guide did not open")
-        sleep(2)
+        clearSystemAlerts(waiting: 4)
+        sleep(1)
     }
 
+    /// Continue, once no system alert is up to take the tap.
     @MainActor private func tapContinue(_ app: XCUIApplication) {
         let cont = app.buttons["continueButton"].firstMatch
         XCTAssertTrue(cont.waitForExistence(timeout: 90), "Continue not found")
+        clearSystemAlerts(waiting: 2)
         cont.tap()
         sleep(2)
     }
