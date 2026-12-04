@@ -151,6 +151,8 @@ struct CutlingApp: App {
         KeyboardStatus.listenForLostFullAccess()
         SystemKeyboardRecorder.shared.start()
         #endif
+        // Siri learns the cutlings' names for the phrases that name one, also those saved by the keyboard or another device.
+        CutlingStore.refreshShortcutNames()
         // A new install syncs through iCloud from the start, as Notes and Reminders do; the setup's Sync page and Settings
         // turn it off. Someone who has used Cutling before keeps the choice they had.
         let defaults = UserDefaults.standard

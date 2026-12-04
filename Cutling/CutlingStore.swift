@@ -14,6 +14,9 @@ import Combine
 import CryptoKit
 import UniformTypeIdentifiers
 import os.log
+#if MAIN_APP
+import AppIntents
+#endif
 
 #if os(iOS)
 import UIKit
@@ -585,7 +588,23 @@ class CutlingStore: ObservableObject {
             nil,
             true
         )
+        #if MAIN_APP
+        Self.refreshShortcutNames()
+        #endif
     }
+
+    #if MAIN_APP
+    private static var shortcutNamesRefresh: DispatchWorkItem?
+    /// Tells iOS the cutlings' names again, a moment after the last save, so Siri and Spotlight know the phrases that name a
+    /// cutling ("Copy Home Address from Cutling"): App Shortcuts with an entity in the phrase learn its values only from
+    /// updateAppShortcutParameters().
+    static func refreshShortcutNames() {
+        shortcutNamesRefresh?.cancel()
+        let work = DispatchWorkItem { CutlingAppShortcutsProvider.updateAppShortcutParameters() }
+        shortcutNamesRefresh = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2, execute: work)
+    }
+    #endif
 
     func add(_ cutling: Cutling) {
         reloadIfChangedOnDisk()
