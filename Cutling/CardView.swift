@@ -370,20 +370,18 @@ struct CardView: View {
         if new == .check { checkUndrawn = false }
     }
 
-    /// The copy button's colours are Shortcuts' play button's: a white glyph on the card's own colour, where a tile's
-    /// button stands on the tile's colour, with white laid lightly over it (`copyLight`) as the circle Shortcuts draws.
-    /// A picture has no colour of its own, so its button keeps the primary label on a material, readable over any photo.
+    /// The copy button keeps iOS's own neutral colours, never the card's: the secondary label on the tertiary fill, as iOS's
+    /// round buttons on a light surface draw (Shortcuts draws white on its tile's colour only because its tiles are coloured;
+    /// a card is light). It takes Shortcuts' size, press and check timing. A picture's button keeps the primary label on a
+    /// material, readable over any photo.
     private var copyInk: AnyShapeStyle {
-        item.kind == .image ? AnyShapeStyle(HierarchicalShapeStyle.primary) : AnyShapeStyle(Color.white)
+        item.kind == .image ? AnyShapeStyle(HierarchicalShapeStyle.primary) : AnyShapeStyle(HierarchicalShapeStyle.secondary)
     }
     private var copyGround: AnyShapeStyle {
-        item.kind == .image ? AnyShapeStyle(.ultraThinMaterial) : AnyShapeStyle(item.tintColor)
+        item.kind == .image ? AnyShapeStyle(.ultraThinMaterial) : AnyShapeStyle(.fill.tertiary)
     }
-    /// How much white lies over the circle's colour now: a little more under the check, none once the check has gone out.
-    private var copyLight: Double {
-        guard item.kind == .text, !isFading else { return 0 }
-        return face == .copy ? CopyTiming.light : CopyTiming.checkLight
-    }
+    /// No white is laid over the neutral circle.
+    private var copyLight: Double { 0 }
 
     private var topRightButton: some View {
         ZStack {
