@@ -16,7 +16,7 @@ final class LessonsWalkUITests: SetupMockTestCase {
 
     private func args(extra: [String] = []) -> [String] {
         ["-hasCompletedSetup", "YES", "-hasSeenInteractiveTutorial", "YES", "-lessonsOffered", "YES", "-setupTypedOnce", "YES",
-         "-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-LESSONS_TRYME", "-UITEST"] + extra
+         "-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-EMPTY_STORE", "-LESSONS_TRYME", "-UITEST"] + extra
     }
 
     @MainActor private func any(_ app: XCUIApplication, _ id: String) -> XCUIElement {

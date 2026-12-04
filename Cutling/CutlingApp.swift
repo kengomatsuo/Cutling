@@ -143,6 +143,20 @@ struct CutlingApp: App {
     #endif
 
     init() {
+        #if DEBUG && os(iOS)
+        // `-EMPTY_STORE`: a walk starts from no cutlings and no lesson done, as a new install does (the walk's simulator keeps
+        // other tests' cutlings). Before anything reads the store or the lessons' progress.
+        if ProcessInfo.processInfo.arguments.contains("-EMPTY_STORE") {
+            let store = CutlingStore.shared
+            store.cutlings = []
+            store.save()
+            store.emptyRecentlyDeleted()
+            for mark in [LessonMarks.tapped, LessonMarks.filled] {
+                try? FileManager.default.removeItem(at: store.listsDirectory.appendingPathComponent(mark))
+            }
+            for lesson in Lesson.allCases { UserDefaults.standard.removeObject(forKey: lesson.key) }
+        }
+        #endif
         UserDefaults.standard.register(defaults: [
             "autoDetectInputTypes": true,
         ])
