@@ -558,6 +558,9 @@ class KeyboardViewController: UIInputViewController {
         super.viewWillAppear(animated)
         LaunchMarks.once("viewWillAppear")
         defer { LaunchMarks.once("viewWillAppear done") }
+        // Told before iOS shows the keyboard, so the app knows the frame change that follows is Cutling's (posted again on
+        // appearing, for a notice missed while the app was not listening).
+        postKeyboardNotice(SystemKeyboardHeight.cutlingShownNotice)
         // iOS keeps a keyboard suspended between uses, and a suspended keyboard misses the change notice: what the app or a
         // test saved meanwhile is read here, only when the file changed.
         store.reloadIfChangedOnDisk()
@@ -664,10 +667,18 @@ class KeyboardViewController: UIInputViewController {
         }
     }
 
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        // Told as the switch away begins, before the next keyboard's frame reaches the app.
+        postKeyboardNotice(SystemKeyboardHeight.cutlingHiddenNotice)
+    }
+
+    private func postKeyboardNotice(_ name: String) {
+        CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(), CFNotificationName(name as CFString), nil, nil, true)
+    }
+
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
-        CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(),
-            CFNotificationName(SystemKeyboardHeight.cutlingHiddenNotice as CFString), nil, nil, true)
         frameLink?.invalidate()
         frameLink = nil
         // The clip stays in Pending/ (the bar's link may have just opened the app); only the bar goes.
@@ -704,8 +715,7 @@ class KeyboardViewController: UIInputViewController {
         let screen = (view.window?.windowScene?.screen ?? UIScreen.main).bounds.size
         launchLog.log("height constraints \(heights.joined(separator: ", "), privacy: .public) on \(Int(screen.width))x\(Int(screen.height))")
         measureHeights(on: view.window?.windowScene?.screen ?? UIScreen.main)
-        CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(),
-            CFNotificationName(SystemKeyboardHeight.cutlingShownNotice as CFString), nil, nil, true)
+        postKeyboardNotice(SystemKeyboardHeight.cutlingShownNotice)
         let needsSwitchKey = needsInputModeSwitchKey
         keyboardState.needsInputModeSwitchKey = needsSwitchKey
         UserDefaults.standard.set(needsSwitchKey, forKey: "needsInputModeSwitchKey")

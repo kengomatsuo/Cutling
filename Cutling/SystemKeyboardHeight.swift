@@ -20,7 +20,7 @@ enum SystemKeyboardHeight {
     /// App Group defaults key, [screen key: Apple's keyboard frame height in points], its tallest seen in a field with
     /// autocorrection on (the predictive row showing its suggestions), its letters keyboard only (not emoji, which stands
     /// taller).
-    nonisolated static let appleKey = "appleTextKeyboardFrames"
+    nonisolated static let appleKey = "appleLetterKeyboardFrames"
     /// [screen key: what Cutling's frame holds below and above its own view], read by the app as Cutling's frame less the
     /// view height the keyboard stood at: the row iOS draws under a custom keyboard, which differs by device (92 pt on an
     /// iPhone 17, 37 on the iPhone Duo's outer screen, 17 on an SE, iOS 27.2).
@@ -126,6 +126,12 @@ enum SystemKeyboardHeight {
         }
         var all = defaults?.dictionary(forKey: SystemKeyboardHeight.appleKey) as? [String: Double] ?? [:]
         let height = Double(frame.height)
+        // Cutling's own frame, should its appeared notice come late, is never taken for Apple's: kept as Apple's, it would
+        // raise Cutling's height, and so its frame, again on the next showing.
+        if let apple = all[key], let inset = insets[key],
+           let around = (defaults?.dictionary(forKey: SystemKeyboardHeight.aroundKey) as? [String: Double])?[key],
+           abs(Double(SystemKeyboardHeight.viewHeight(appleFrame: CGFloat(apple), inset: CGFloat(inset), around: CGFloat(around))) + around - height) < 0.5,
+           height != apple { return }
         // The tallest: Apple's frame is 10 pt shorter while its predictive row has no suggestions to show.
         if let kept = all[key], kept >= height { return }
         all[key] = height
