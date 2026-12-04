@@ -998,3 +998,36 @@
 "Keep on This Device" = "保留在此设备上";
 "Delete from This Device" = "从此设备上删除";
 "Added · shortened to fit" = "已添加，已截短以符合上限";
+
+/* Shortcuts teaching (REL-66, docs/onboarding-strings-brief.md) */
+"Shortcuts" = "快捷指令";
+"Siri Tips" = "Siri 提示";
+"Save and copy by asking Siri or searching." = "问 Siri 或搜索，即可保存和拷贝。";
+"Nothing to set up." = "无需设置。";
+"Start with this one" = "从这个开始";
+"Copy something, then say this to Siri. Cutling opens with it, ready to save." = "先拷贝内容，再对 Siri 说这句话。Cutling 会带着它打开，随时可以保存。";
+"Not tried yet" = "尚未试过";
+"You ran it. You’re set." = "已运行，一切就绪。";
+"Ways to run it" = "运行方式";
+"Ask Siri" = "问 Siri";
+"Say the words above." = "说出上面的话。";
+"Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard." = "在主屏幕上向下轻扫，输入 Cutling，然后轻点“从剪贴板添加”。";
+"Action Button" = "操作按钮";
+"Press and hold it to save what you copied." = "按住它即可保存拷贝的内容。";
+"Set It Up" = "开始设置";
+"More shortcuts" = "更多快捷指令";
+"Find" = "查找";
+"In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on." = "在“快捷指令” App 中，每一个都可以运行、添加到主屏幕，或在此基础上搭建。";
+"Apple’s Shortcuts app isn’t installed." = "未安装 Apple 的“快捷指令” App。";
+"Get Shortcuts" = "获取“快捷指令”";
+"One press saves what you copied." = "按一下即可保存拷贝的内容。";
+"Open **Settings** and tap **Action Button**." = "打开**设置**，轻点**操作按钮**。";
+"Swipe to **Shortcut**." = "轻扫到**快捷指令**。";
+"Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**." = "轻点**选取快捷指令**，搜索 **Cutling**，然后轻点**从剪贴板添加**。";
+"It ran. You’re set." = "运行成功，一切就绪。";
+"Then copy some text and press and hold the Action button." = "现在拷贝一段文本，然后按住操作按钮。";
+"Or swipe down on the Home Screen and type Cutling." = "或在主屏幕上向下轻扫，输入 Cutling。";
+"Say %@ to save what you copied. For more, tap %@ in Cutling, then Shortcuts." = "说 %@ 即可保存拷贝的内容。想看更多，请在 Cutling 中轻点 %@，再轻点“快捷指令”。";
+"Nothing to save from the clipboard" = "剪贴板中没有可保存的内容";
+"Already saved" = "已保存过";
+"Or swipe down on the Home Screen and type its name." = "或在主屏幕上向下轻扫，输入它的名称。";

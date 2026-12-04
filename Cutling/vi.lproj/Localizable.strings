@@ -1008,3 +1008,36 @@
 "Keep on This Device" = "Giữ trên thiết bị này";
 "Delete from This Device" = "Xoá khỏi thiết bị này";
 "Added · shortened to fit" = "Đã thêm, cắt bớt cho vừa";
+
+/* Shortcuts teaching (REL-66, docs/onboarding-strings-brief.md) */
+"Shortcuts" = "Phím tắt";
+"Siri Tips" = "Gợi ý của Siri";
+"Save and copy by asking Siri or searching." = "Lưu và sao chép bằng cách nhờ Siri hoặc tìm kiếm.";
+"Nothing to set up." = "Không cần thiết lập gì.";
+"Start with this one" = "Bắt đầu với phím tắt này";
+"Copy something, then say this to Siri. Cutling opens with it, ready to save." = "Sao chép thứ gì đó, rồi nói câu này với Siri. Cutling sẽ mở ra cùng nội dung đó, sẵn sàng để lưu.";
+"Not tried yet" = "Chưa thử";
+"You ran it. You’re set." = "Bạn đã chạy. Mọi thứ đã sẵn sàng.";
+"Ways to run it" = "Cách chạy";
+"Ask Siri" = "Nhờ Siri";
+"Say the words above." = "Nói câu ở trên.";
+"Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard." = "Vuốt xuống trên Màn hình chính, nhập Cutling, rồi chạm vào Thêm từ Bộ Nhớ Tạm.";
+"Action Button" = "Nút Tác vụ";
+"Press and hold it to save what you copied." = "Nhấn và giữ để lưu nội dung bạn đã sao chép.";
+"Set It Up" = "Thiết lập";
+"More shortcuts" = "Phím tắt khác";
+"Find" = "Tìm";
+"In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on." = "Trong ứng dụng Phím tắt, mỗi phím tắt là một ô để chạy, thêm vào Màn hình chính hoặc phát triển thêm.";
+"Apple’s Shortcuts app isn’t installed." = "Ứng dụng Phím tắt của Apple chưa được cài đặt.";
+"Get Shortcuts" = "Tải Phím tắt";
+"One press saves what you copied." = "Một lần nhấn là lưu nội dung bạn đã sao chép.";
+"Open **Settings** and tap **Action Button**." = "Mở **Cài đặt** và chạm vào **Nút Tác vụ**.";
+"Swipe to **Shortcut**." = "Vuốt đến **Phím tắt**.";
+"Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**." = "Chạm vào **Chọn một phím tắt**, tìm **Cutling**, rồi chạm vào **Thêm từ Bộ Nhớ Tạm**.";
+"It ran. You’re set." = "Đã chạy. Mọi thứ đã sẵn sàng.";
+"Then copy some text and press and hold the Action button." = "Giờ hãy sao chép một đoạn văn bản rồi nhấn và giữ nút Tác vụ.";
+"Or swipe down on the Home Screen and type Cutling." = "Hoặc vuốt xuống trên Màn hình chính và nhập Cutling.";
+"Say %@ to save what you copied. For more, tap %@ in Cutling, then Shortcuts." = "Nói %@ để lưu nội dung bạn đã sao chép. Để xem thêm, chạm %@ trong Cutling, rồi Phím tắt.";
+"Nothing to save from the clipboard" = "Không có gì trong bộ nhớ tạm để lưu";
+"Already saved" = "Đã lưu rồi";
+"Or swipe down on the Home Screen and type its name." = "Hoặc vuốt xuống trên Màn hình chính và nhập tên của nó.";

@@ -998,3 +998,36 @@
 "Keep on This Device" = "이 기기에 유지";
 "Delete from This Device" = "이 기기에서 삭제";
 "Added · shortened to fit" = "추가됨 · 한도에 맞게 줄임";
+
+/* Shortcuts teaching (REL-66, docs/onboarding-strings-brief.md) */
+"Shortcuts" = "단축어";
+"Siri Tips" = "Siri 팁";
+"Save and copy by asking Siri or searching." = "Siri에게 요청하거나 검색해서 저장하고 복사하세요.";
+"Nothing to set up." = "설정할 것이 없습니다.";
+"Start with this one" = "이것부터 시작하세요";
+"Copy something, then say this to Siri. Cutling opens with it, ready to save." = "무언가를 복사한 다음 Siri에게 이렇게 말하세요. 컷링이 그 내용과 함께 열려 바로 저장할 수 있습니다.";
+"Not tried yet" = "아직 실행하지 않음";
+"You ran it. You’re set." = "실행했습니다. 준비됐습니다.";
+"Ways to run it" = "실행하는 방법";
+"Ask Siri" = "Siri에게 요청";
+"Say the words above." = "위의 문구를 말하세요.";
+"Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard." = "홈 화면에서 아래로 쓸어내리고 컷링을 입력한 다음 클립보드에서 추가를 탭하세요.";
+"Action Button" = "동작 버튼";
+"Press and hold it to save what you copied." = "길게 누르면 복사한 내용이 저장됩니다.";
+"Set It Up" = "설정하기";
+"More shortcuts" = "더 많은 단축어";
+"Find" = "찾기";
+"In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on." = "단축어 앱에서 각각을 실행하거나 홈 화면에 추가하거나 새 단축어의 바탕으로 쓸 수 있습니다.";
+"Apple’s Shortcuts app isn’t installed." = "Apple의 단축어 앱이 설치되어 있지 않습니다.";
+"Get Shortcuts" = "단축어 받기";
+"One press saves what you copied." = "한 번 누르면 복사한 내용이 저장됩니다.";
+"Open **Settings** and tap **Action Button**." = "**설정**을 열고 **동작 버튼**을 탭하세요.";
+"Swipe to **Shortcut**." = "**단축어**까지 쓸어넘기세요.";
+"Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**." = "**단축어 선택**을 탭하고 **컷링**을 검색한 다음 **클립보드에서 추가**를 탭하세요.";
+"It ran. You’re set." = "실행됐습니다. 준비됐습니다.";
+"Then copy some text and press and hold the Action button." = "이제 텍스트를 복사하고 동작 버튼을 길게 누르세요.";
+"Or swipe down on the Home Screen and type Cutling." = "또는 홈 화면에서 아래로 쓸어내리고 컷링을 입력하세요.";
+"Say %@ to save what you copied. For more, tap %@ in Cutling, then Shortcuts." = "%@라고 말하면 복사한 내용이 저장됩니다. 더 보려면 컷링에서 %@을(를) 탭한 다음 단축어를 탭하세요.";
+"Nothing to save from the clipboard" = "클립보드에 저장할 내용 없음";
+"Already saved" = "이미 저장됨";
+"Or swipe down on the Home Screen and type its name." = "또는 홈 화면에서 아래로 쓸어내리고 이름을 입력하세요.";

@@ -998,3 +998,36 @@
 "Keep on This Device" = "Bewaar op dit apparaat";
 "Delete from This Device" = "Verwijder van dit apparaat";
 "Added · shortened to fit" = "Toegevoegd · ingekort om te passen";
+
+/* Shortcuts teaching (REL-66, docs/onboarding-strings-brief.md) */
+"Shortcuts" = "Opdrachten";
+"Siri Tips" = "Siri-tips";
+"Save and copy by asking Siri or searching." = "Bewaar en kopieer door het aan Siri te vragen of te zoeken.";
+"Nothing to set up." = "Niets in te stellen.";
+"Start with this one" = "Begin met deze";
+"Copy something, then say this to Siri. Cutling opens with it, ready to save." = "Kopieer iets en zeg dit tegen Siri. Cutling opent ermee, klaar om te bewaren.";
+"Not tried yet" = "Nog niet geprobeerd";
+"You ran it. You’re set." = "Je hebt hem gebruikt. Klaar.";
+"Ways to run it" = "Zo start je hem";
+"Ask Siri" = "Vraag het Siri";
+"Say the words above." = "Zeg de woorden hierboven.";
+"Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard." = "Veeg omlaag op het beginscherm, typ Cutling en tik op Toevoegen vanuit klembord.";
+"Action Button" = "Actieknop";
+"Press and hold it to save what you copied." = "Houd hem ingedrukt om te bewaren wat je hebt gekopieerd.";
+"Set It Up" = "Stel in";
+"More shortcuts" = "Meer opdrachten";
+"Find" = "Zoek";
+"In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on." = "In de app Opdrachten kun je elk hiervan starten, aan je beginscherm toevoegen of uitbreiden.";
+"Apple’s Shortcuts app isn’t installed." = "De app Opdrachten van Apple is niet geïnstalleerd.";
+"Get Shortcuts" = "Download Opdrachten";
+"One press saves what you copied." = "Eén druk bewaart wat je hebt gekopieerd.";
+"Open **Settings** and tap **Action Button**." = "Open **Instellingen** en tik op **Actieknop**.";
+"Swipe to **Shortcut**." = "Veeg naar **Opdracht**.";
+"Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**." = "Tik op **Kies een opdracht**, zoek **Cutling** en tik op **Toevoegen vanuit klembord**.";
+"It ran. You’re set." = "Het werkte. Klaar.";
+"Then copy some text and press and hold the Action button." = "Kopieer nu wat tekst en houd de actieknop ingedrukt.";
+"Or swipe down on the Home Screen and type Cutling." = "Of veeg omlaag op het beginscherm en typ Cutling.";
+"Say %@ to save what you copied. For more, tap %@ in Cutling, then Shortcuts." = "Zeg %@ om te bewaren wat je hebt gekopieerd. Voor meer tik je in Cutling op %@ en dan Opdrachten.";
+"Nothing to save from the clipboard" = "Niets op het klembord om te bewaren";
+"Already saved" = "Al bewaard";
+"Or swipe down on the Home Screen and type its name." = "Of veeg omlaag op het beginscherm en typ de naam.";

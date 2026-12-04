@@ -999,3 +999,36 @@
 "Keep on This Device" = "שמור במכשיר הזה";
 "Delete from This Device" = "מחק מהמכשיר הזה";
 "Added · shortened to fit" = "נוסף. קוצר כדי שייכנס";
+
+/* Shortcuts teaching (REL-66, docs/onboarding-strings-brief.md) */
+"Shortcuts" = "קיצורים";
+"Siri Tips" = "טיפים של Siri";
+"Save and copy by asking Siri or searching." = "שמירה והעתקה בבקשה מ‑Siri או בחיפוש.";
+"Nothing to set up." = "אין מה להגדיר.";
+"Start with this one" = "כדאי להתחיל מזה";
+"Copy something, then say this to Siri. Cutling opens with it, ready to save." = "העתק משהו ואמור את זה ל‑Siri. קאטלינג נפתח עם מה שהעתקת, מוכן לשמירה.";
+"Not tried yet" = "עדיין לא נוסה";
+"You ran it. You’re set." = "הפעלת אותו. הכול מוכן.";
+"Ways to run it" = "דרכים להפעיל";
+"Ask Siri" = "לבקש מ‑Siri";
+"Say the words above." = "אמור את המילים שלמעלה.";
+"Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard." = "החלק כלפי מטה במסך הבית, הקלד קאטלינג ואז הקש על ״הוסף מלוח הגזירים״.";
+"Action Button" = "כפתור הפעולה";
+"Press and hold it to save what you copied." = "לחץ עליו לחיצה ממושכת כדי לשמור את מה שהעתקת.";
+"Set It Up" = "הגדרה";
+"More shortcuts" = "קיצורים נוספים";
+"Find" = "חיפוש";
+"In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on." = "ביישום ״קיצורים״ כל אחד מהם הוא אריח שאפשר להפעיל, להוסיף למסך הבית או להרחיב.";
+"Apple’s Shortcuts app isn’t installed." = "היישום ״קיצורים״ של Apple לא מותקן.";
+"Get Shortcuts" = "להשיג את ״קיצורים״";
+"One press saves what you copied." = "לחיצה אחת שומרת את מה שהעתקת.";
+"Open **Settings** and tap **Action Button**." = "פתח את **הגדרות** והקש על **כפתור הפעולה**.";
+"Swipe to **Shortcut**." = "החלק עד **קיצור**.";
+"Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**." = "הקש על **בחירת קיצור**, חפש **קאטלינג** ואז הקש על **הוסף מלוח הגזירים**.";
+"It ran. You’re set." = "זה עבד. הכול מוכן.";
+"Then copy some text and press and hold the Action button." = "עכשיו העתק טקסט ולחץ לחיצה ממושכת על כפתור הפעולה.";
+"Or swipe down on the Home Screen and type Cutling." = "או החלק כלפי מטה במסך הבית והקלד קאטלינג.";
+"Say %@ to save what you copied. For more, tap %@ in Cutling, then Shortcuts." = "אמור %@ כדי לשמור את מה שהעתקת. לעוד, הקש על %@ בקאטלינג ואז על ״קיצורים״.";
+"Nothing to save from the clipboard" = "אין מה לשמור מלוח הגזירים";
+"Already saved" = "כבר נשמר";
+"Or swipe down on the Home Screen and type its name." = "או החלק כלפי מטה במסך הבית והקלד את השם שלו.";

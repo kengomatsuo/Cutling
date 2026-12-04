@@ -145,3 +145,58 @@ own, laid out like Apple's Notes, with bold, underline, highlight and lists.
 
 TU1 said "the braces button", and the walkthrough's bar has no braces: its blank button is a small
 text box named Ask Each Time.
+
+## Shortcuts teaching (REL-66)
+
+Cutling's App Shortcuts need no setup: a person copies something and says a phrase to Siri, or
+swipes down on the Home Screen, types Cutling's name and taps the shortcut. These strings teach one
+shortcut first, Add from Clipboard (it opens Cutling with a new cutling holding what was copied,
+ready to save), on a Shortcuts page reached from Keyboard settings, with a three-step guide for
+putting it on the iPhone's Action button. The screens are `~/Downloads/Claude/cutling-shortcuts-teaching/`;
+where each appears is `docs/plans/release-2.0/shortcuts-teaching.md`.
+
+Apple's names come from iOS 27.2 itself, read from the simulator runtime's own string tables
+(`ActionButtonSettings.bundle` CFBundleDisplayName for the Settings row; `ActionButtonConfigurationUI.framework`
+`SHORTCUT`, `CHOOSE_A_SHORTCUT` and the in-sentence form in `ACTION_BUTTON_LOADING_TIMEOUT_MESSAGE`;
+SpringBoard `COMMAND_TAB_SPRINGBOARD_DISPLAY_NAME` for the Home Screen and `SYSTEM_SEARCH_TITLE` for
+Search; Shortcuts.app's display name). A language iOS does not ship (et, fa, fil, lv, sr, sw) names
+Apple's labels in English, as its existing strings do. "Cutling" where the person types or finds it
+is the app's display name in that language (`InfoPlist.strings`), since that is what Search and the
+Action button's list show. "Add from Clipboard" is the locale's existing string for that key, which
+is the shortcut's title in Search and in the list. Register: the locale's own, as in its setup guide.
+
+Budgets are Unicode code points, checked by `scripts/merge-shortcuts-strings.py`; every line but the titles, states and banners wraps.
+
+| Key | Where, and what it must say | Budget |
+|---|---|---|
+| S1 | Row in Keyboard settings and the page's title: the feature's name, Apple's own word for shortcuts in this language | 20 |
+| S2 | Switch in Keyboard settings: turns on the small hints that show a phrase to say to Siri | 24 |
+| S3 | Footer under those two rows: save and copy cutlings by asking Siri or by searching | 70 |
+| S4 | Grey subtitle under the page title: reassurance that these work already, nothing to set up | 34 |
+| S5 | Small grey line under the hero shortcut's name: of all ten, begin with this one | 30 |
+| S6 | Under the large phrase: copy something, then say this phrase to Siri; Cutling opens with what was copied, ready to save. Must not say the app stays closed | 110 |
+| S7 | State line, before any run: not tried yet (a state, not an instruction) | 24 |
+| S8 | State line after a run: you ran it, nothing more to do (same register as the setup guide's "it typed, you're set") | 34 |
+| S9 | Section header over the ways to run it | 28 |
+| S10 | Row title (and the setup guide's row title): ask Siri | 20 |
+| S11 | Row line: say the phrase shown above | 40 |
+| S12 | Search row line: swipe down on the Home Screen, type Cutling (display name), then tap Add from Clipboard | 120 |
+| S13 | Row title: the Action button, as iOS's Settings names it | 24 |
+| S14 | Row line: press and hold the button to save what you copied | 60 |
+| S15 | Link under that row that opens the three-step guide: set it up | 20 |
+| S16 | Section header over the other nine shortcuts | 28 |
+| S17 | Group header beside the existing "Save" and "Copy" headers: shortcuts that search or open. Same grammatical form as the locale's "Save" and "Copy" strings | 16 |
+| S18 | Line above Apple's own "Shortcuts" button: in the Shortcuts app, each of these is a tile you can run, add to your Home Screen, or build your own shortcut on | 110 |
+| S19 | When Apple's Shortcuts app is deleted: Apple's Shortcuts app is not installed | 60 |
+| S20 | Link to the App Store: get the Shortcuts app | 24 |
+| S21 | Guide subtitle: one press saves what you copied | 50 |
+| S22 | Step 1: open Settings and tap Action Button; both labels in `**bold**` as iOS shows them | 80 |
+| S23 | Step 2: swipe (through the button's features) to the one iOS names Shortcut, in bold | 50 |
+| S24 | Step 3: tap the button iOS names Choose a Shortcut (without its ellipsis), search for Cutling (display name), then tap Add from Clipboard; those three in bold | 120 |
+| S25 | Guide's try line after a run: it ran, you're set | 34 |
+| S26 | Guide's try line before a run: now copy some text and press and hold the Action button (iOS's in-sentence form) | 90 |
+| S27 | Footer under Apple's Siri tip in the new-cutling editor: or, without speaking, swipe down on the Home Screen and type Cutling | 80 |
+| S28 | Setup guide row line. First `%@` is the hero phrase in quotation marks, put in by the app; second `%@` is a keyboard symbol (the Keyboard settings button). Says: say the phrase to save what you copied; for more, tap the symbol in Cutling, then S1. Keep both `%@` in this order | 130 |
+| S29 | Library banner when the shortcut ran with an empty or unreadable clipboard: nothing on the clipboard to save. No full stop | 44 |
+| S30 | Library banner when what was copied is already a cutling: already saved. No full stop | 24 |
+| S31 | Footer under Apple's Siri tip in a saved cutling's editor: or swipe down on the Home Screen and type this cutling's name | 80 |

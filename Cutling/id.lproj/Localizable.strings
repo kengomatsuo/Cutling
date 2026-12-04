@@ -1005,3 +1005,36 @@
 "Keep on This Device" = "Simpan di Perangkat Ini";
 "Delete from This Device" = "Hapus dari Perangkat Ini";
 "Added · shortened to fit" = "Ditambahkan, dipotong agar muat";
+
+/* Shortcuts teaching (REL-66, docs/onboarding-strings-brief.md) */
+"Shortcuts" = "Pintasan";
+"Siri Tips" = "Tips Siri";
+"Save and copy by asking Siri or searching." = "Simpan dan salin dengan meminta Siri atau mencari.";
+"Nothing to set up." = "Tidak perlu diatur.";
+"Start with this one" = "Mulai dari yang ini";
+"Copy something, then say this to Siri. Cutling opens with it, ready to save." = "Salin sesuatu, lalu ucapkan ini ke Siri. Cutling terbuka dengan isinya, siap disimpan.";
+"Not tried yet" = "Belum dicoba";
+"You ran it. You’re set." = "Anda sudah menjalankannya. Siap.";
+"Ways to run it" = "Cara menjalankannya";
+"Ask Siri" = "Minta Siri";
+"Say the words above." = "Ucapkan kata-kata di atas.";
+"Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard." = "Gesek ke bawah di Layar Utama, ketik Cutling, lalu ketuk Tambah dari Papan Klip.";
+"Action Button" = "Tombol Tindakan";
+"Press and hold it to save what you copied." = "Tekan dan tahan untuk menyimpan yang Anda salin.";
+"Set It Up" = "Atur";
+"More shortcuts" = "Pintasan lainnya";
+"Find" = "Temukan";
+"In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on." = "Di app Pintasan, masing-masing adalah ubin untuk dijalankan, ditambahkan ke Layar Utama, atau dikembangkan.";
+"Apple’s Shortcuts app isn’t installed." = "App Pintasan dari Apple tidak terpasang.";
+"Get Shortcuts" = "Dapatkan Pintasan";
+"One press saves what you copied." = "Sekali tekan, yang Anda salin tersimpan.";
+"Open **Settings** and tap **Action Button**." = "Buka **Pengaturan** dan ketuk **Tombol Tindakan**.";
+"Swipe to **Shortcut**." = "Gesek ke **Pintasan**.";
+"Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**." = "Ketuk **Pilih Pintasan**, cari **Cutling**, lalu ketuk **Tambah dari Papan Klip**.";
+"It ran. You’re set." = "Berhasil. Siap.";
+"Then copy some text and press and hold the Action button." = "Sekarang salin teks lalu tekan dan tahan tombol Tindakan.";
+"Or swipe down on the Home Screen and type Cutling." = "Atau gesek ke bawah di Layar Utama dan ketik Cutling.";
+"Say %@ to save what you copied. For more, tap %@ in Cutling, then Shortcuts." = "Ucapkan %@ untuk menyimpan yang Anda salin. Untuk lainnya, ketuk %@ di Cutling, lalu Pintasan.";
+"Nothing to save from the clipboard" = "Tidak ada isi papan klip untuk disimpan";
+"Already saved" = "Sudah tersimpan";
+"Or swipe down on the Home Screen and type its name." = "Atau gesek ke bawah di Layar Utama dan ketik namanya.";

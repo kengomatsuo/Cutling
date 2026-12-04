@@ -996,3 +996,36 @@
 "Keep on This Device" = "இந்தச் சாதனத்தில் வை";
 "Delete from This Device" = "இந்தச் சாதனத்திலிருந்து நீக்கு";
 "Added · shortened to fit" = "சேர்க்கப்பட்டது. பொருந்தச் சுருக்கப்பட்டது";
+
+/* Shortcuts teaching (REL-66, docs/onboarding-strings-brief.md) */
+"Shortcuts" = "சுருக்கவழிகள்";
+"Siri Tips" = "Siri குறிப்புகள்";
+"Save and copy by asking Siri or searching." = "Siri-இடம் கேட்டோ தேடியோ சேமித்து நகலெடுங்கள்.";
+"Nothing to set up." = "அமைக்க எதுவும் இல்லை.";
+"Start with this one" = "இதிலிருந்து தொடங்குங்கள்";
+"Copy something, then say this to Siri. Cutling opens with it, ready to save." = "எதையாவது நகலெடுத்து, Siri-இடம் இதைச் சொல்லுங்கள். கட்லிங் அதனுடன் திறக்கும், சேமிக்கத் தயாராக.";
+"Not tried yet" = "இன்னும் முயலவில்லை";
+"You ran it. You’re set." = "இயக்கிவிட்டீர்கள். தயார்.";
+"Ways to run it" = "இதை இயக்கும் வழிகள்";
+"Ask Siri" = "Siri-இடம் கேளுங்கள்";
+"Say the words above." = "மேலே உள்ள சொற்களைச் சொல்லுங்கள்.";
+"Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard." = "முகப்புத் திரையில் கீழே ஸ்வைப் செய்து, கட்லிங் என டைப் செய்து, “கிளிப்போர்டிலிருந்து சேர்” ஐத் தட்டுங்கள்.";
+"Action Button" = "ஆக்‌ஷன் பட்டன்";
+"Press and hold it to save what you copied." = "நகலெடுத்ததைச் சேமிக்க இதை அழுத்திப் பிடியுங்கள்.";
+"Set It Up" = "அமையுங்கள்";
+"More shortcuts" = "மேலும் சுருக்கவழிகள்";
+"Find" = "கண்டறி";
+"In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on." = "சுருக்கவழிகள் ஆப்பில் ஒவ்வொன்றும் ஒரு டைல்: இயக்கலாம், முகப்புத் திரையில் சேர்க்கலாம், அல்லது விரிவாக்கலாம்.";
+"Apple’s Shortcuts app isn’t installed." = "Apple-இன் சுருக்கவழிகள் ஆப் நிறுவப்படவில்லை.";
+"Get Shortcuts" = "சுருக்கவழிகளைப் பெறுக";
+"One press saves what you copied." = "ஒருமுறை அழுத்தினால் நகலெடுத்தது சேமிக்கப்படும்.";
+"Open **Settings** and tap **Action Button**." = "**அமைப்புகள்** என்பதைத் திறந்து **ஆக்‌ஷன் பட்டன்** என்பதைத் தட்டுங்கள்.";
+"Swipe to **Shortcut**." = "**சுருக்கவழி** வரை ஸ்வைப் செய்யுங்கள்.";
+"Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**." = "**சுருக்கவழியைத் தேர்வுசெய்க** என்பதைத் தட்டி, **கட்லிங்** எனத் தேடி, **கிளிப்போர்டிலிருந்து சேர்** என்பதைத் தட்டுங்கள்.";
+"It ran. You’re set." = "இயங்கியது. எல்லாம் தயார்.";
+"Then copy some text and press and hold the Action button." = "இப்போது சிறிது உரையை நகலெடுத்து, ஆக்‌ஷன் பட்டனை அழுத்திப் பிடியுங்கள்.";
+"Or swipe down on the Home Screen and type Cutling." = "அல்லது முகப்புத் திரையில் கீழே ஸ்வைப் செய்து கட்லிங் என டைப் செய்யுங்கள்.";
+"Say %@ to save what you copied. For more, tap %@ in Cutling, then Shortcuts." = "நகலெடுத்ததைச் சேமிக்க %@ எனச் சொல்லுங்கள். மேலும் அறிய கட்லிங்கில் %@ ஐத் தட்டி, பிறகு சுருக்கவழிகள்.";
+"Nothing to save from the clipboard" = "கிளிப்போர்டில் சேமிக்க எதுவும் இல்லை";
+"Already saved" = "ஏற்கெனவே சேமிக்கப்பட்டது";
+"Or swipe down on the Home Screen and type its name." = "அல்லது முகப்புத் திரையில் கீழே ஸ்வைப் செய்து அதன் பெயரை டைப் செய்யுங்கள்.";

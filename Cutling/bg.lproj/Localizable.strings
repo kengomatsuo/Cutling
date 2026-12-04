@@ -999,3 +999,36 @@
 "Keep on This Device" = "Запази на това устройство";
 "Delete from This Device" = "Изтрий от това устройство";
 "Added · shortened to fit" = "Добавено. Съкратено, за да се побере";
+
+/* Shortcuts teaching (REL-66, docs/onboarding-strings-brief.md) */
+"Shortcuts" = "Бързи команди";
+"Siri Tips" = "Съвети за Siri";
+"Save and copy by asking Siri or searching." = "Запазвай и копирай, като питаш Siri или търсиш.";
+"Nothing to set up." = "Няма нищо за настройване.";
+"Start with this one" = "Започни с тази";
+"Copy something, then say this to Siri. Cutling opens with it, ready to save." = "Копирай нещо и кажи това на Siri. Кътлинг се отваря с него, готов за запазване.";
+"Not tried yet" = "Още не е изпробвана";
+"You ran it. You’re set." = "Пусна я. Всичко е готово.";
+"Ways to run it" = "Как да я пуснеш";
+"Ask Siri" = "Питай Siri";
+"Say the words above." = "Кажи думите по-горе.";
+"Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard." = "Плъзни надолу на Начален екран, въведи Кътлинг и докосни Добави от клипборда.";
+"Action Button" = "Бутон Действие";
+"Press and hold it to save what you copied." = "Задръж го, за да запазиш копираното.";
+"Set It Up" = "Настрой";
+"More shortcuts" = "Още команди";
+"Find" = "Намери";
+"In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on." = "В Команди всяка от тях е плочка, която да пуснеш, да добавиш на Начален екран или да надградиш.";
+"Apple’s Shortcuts app isn’t installed." = "Приложението Команди на Apple не е инсталирано.";
+"Get Shortcuts" = "Изтегли Команди";
+"One press saves what you copied." = "Едно натискане запазва копираното.";
+"Open **Settings** and tap **Action Button**." = "Отвори **Настройки** и докосни **Бутон Действие**.";
+"Swipe to **Shortcut**." = "Плъзни до **Бърза команда**.";
+"Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**." = "Докосни **Избери команда**, потърси **Кътлинг** и докосни **Добави от клипборда**.";
+"It ran. You’re set." = "Получи се. Всичко е готово.";
+"Then copy some text and press and hold the Action button." = "Сега копирай текст и задръж бутон Действие.";
+"Or swipe down on the Home Screen and type Cutling." = "Или плъзни надолу на Начален екран и въведи Кътлинг.";
+"Say %@ to save what you copied. For more, tap %@ in Cutling, then Shortcuts." = "Кажи %@, за да запазиш копираното. За още докосни %@ в Кътлинг, после Бързи команди.";
+"Nothing to save from the clipboard" = "Нищо за запазване в клипборда";
+"Already saved" = "Вече е запазено";
+"Or swipe down on the Home Screen and type its name." = "Или плъзни надолу на Начален екран и въведи името му.";

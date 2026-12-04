@@ -998,3 +998,36 @@
 "Keep on This Device" = "Bu Cihazda Sakla";
 "Delete from This Device" = "Bu Cihazdan Sil";
 "Added · shortened to fit" = "Eklendi, sığması için kısaltıldı";
+
+/* Shortcuts teaching (REL-66, docs/onboarding-strings-brief.md) */
+"Shortcuts" = "Kestirmeler";
+"Siri Tips" = "Siri İpuçları";
+"Save and copy by asking Siri or searching." = "Siri’ye sorarak ya da arayarak kaydet ve kopyala.";
+"Nothing to set up." = "Ayarlanacak bir şey yok.";
+"Start with this one" = "Bununla başla";
+"Copy something, then say this to Siri. Cutling opens with it, ready to save." = "Bir şey kopyala, sonra bunu Siri’ye söyle. Cutling kopyaladığınla açılır, kaydetmeye hazır.";
+"Not tried yet" = "Henüz denenmedi";
+"You ran it. You’re set." = "Çalıştırdın. Hazırsın.";
+"Ways to run it" = "Çalıştırma yolları";
+"Ask Siri" = "Siri’ye Sor";
+"Say the words above." = "Yukarıdaki sözleri söyle.";
+"Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard." = "Ana Ekran’da aşağı kaydır, Cutling yaz, sonra Panodan Ekle’ye dokun.";
+"Action Button" = "Eylem Düğmesi";
+"Press and hold it to save what you copied." = "Kopyaladığını kaydetmek için basılı tut.";
+"Set It Up" = "Ayarla";
+"More shortcuts" = "Diğer kestirmeler";
+"Find" = "Bul";
+"In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on." = "Kestirmeler uygulamasında her biri çalıştırılabilir, Ana Ekran’a eklenebilir ya da geliştirilebilir.";
+"Apple’s Shortcuts app isn’t installed." = "Apple’ın Kestirmeler uygulaması yüklü değil.";
+"Get Shortcuts" = "Kestirmeler’i Al";
+"One press saves what you copied." = "Tek basış kopyaladığını kaydeder.";
+"Open **Settings** and tap **Action Button**." = "**Ayarlar**’ı aç ve **Eylem Düğmesi**’ne dokun.";
+"Swipe to **Shortcut**." = "**Kestirme**’ye kaydır.";
+"Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**." = "**Kestirme Seç**’e dokun, **Cutling** ara, sonra **Panodan Ekle**’ye dokun.";
+"It ran. You’re set." = "Çalıştı. Hazırsın.";
+"Then copy some text and press and hold the Action button." = "Şimdi bir metin kopyala ve Eylem düğmesini basılı tut.";
+"Or swipe down on the Home Screen and type Cutling." = "Ya da Ana Ekran’da aşağı kaydır ve Cutling yaz.";
+"Say %@ to save what you copied. For more, tap %@ in Cutling, then Shortcuts." = "Kopyaladığını kaydetmek için %@ de. Fazlası için Cutling’de %@ simgesine, sonra Kestirmeler’e dokun.";
+"Nothing to save from the clipboard" = "Panoda kaydedilecek bir şey yok";
+"Already saved" = "Zaten kaydedildi";
+"Or swipe down on the Home Screen and type its name." = "Ya da Ana Ekran’da aşağı kaydır ve adını yaz.";

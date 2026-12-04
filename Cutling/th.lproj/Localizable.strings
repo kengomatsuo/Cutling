@@ -998,3 +998,36 @@
 "Keep on This Device" = "เก็บไว้ในอุปกรณ์นี้";
 "Delete from This Device" = "ลบออกจากอุปกรณ์นี้";
 "Added · shortened to fit" = "เพิ่มแล้ว ตัดท้ายให้พอดี";
+
+/* Shortcuts teaching (REL-66, docs/onboarding-strings-brief.md) */
+"Shortcuts" = "คำสั่งลัด";
+"Siri Tips" = "คำแนะนำของ Siri";
+"Save and copy by asking Siri or searching." = "บันทึกและคัดลอกได้ด้วยการขอ Siri หรือการค้นหา";
+"Nothing to set up." = "ไม่ต้องตั้งค่าอะไร";
+"Start with this one" = "เริ่มจากอันนี้";
+"Copy something, then say this to Siri. Cutling opens with it, ready to save." = "คัดลอกอะไรสักอย่าง แล้วพูดประโยคนี้กับ Siri คัตลิงจะเปิดขึ้นพร้อมสิ่งนั้น พร้อมให้บันทึก";
+"Not tried yet" = "ยังไม่ได้ลอง";
+"You ran it. You’re set." = "คุณเรียกใช้แล้ว พร้อมใช้งาน";
+"Ways to run it" = "วิธีเรียกใช้";
+"Ask Siri" = "ขอ Siri";
+"Say the words above." = "พูดคำด้านบน";
+"Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard." = "ปัดลงบนหน้าจอโฮม พิมพ์ คัตลิง แล้วแตะ เพิ่มจากคลิปบอร์ด";
+"Action Button" = "ปุ่มแอ็คชั่น";
+"Press and hold it to save what you copied." = "กดค้างไว้เพื่อบันทึกสิ่งที่คุณคัดลอก";
+"Set It Up" = "ตั้งค่า";
+"More shortcuts" = "คำสั่งลัดเพิ่มเติม";
+"Find" = "ค้นหา";
+"In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on." = "ในแอปคำสั่งลัด แต่ละอันคือไทล์ที่เรียกใช้ เพิ่มไปยังหน้าจอโฮม หรือต่อยอดได้";
+"Apple’s Shortcuts app isn’t installed." = "ไม่ได้ติดตั้งแอปคำสั่งลัดของ Apple";
+"Get Shortcuts" = "รับแอปคำสั่งลัด";
+"One press saves what you copied." = "กดครั้งเดียวก็บันทึกสิ่งที่คุณคัดลอก";
+"Open **Settings** and tap **Action Button**." = "เปิด**การตั้งค่า** แล้วแตะ**ปุ่มแอ็คชั่น**";
+"Swipe to **Shortcut**." = "ปัดไปที่**คำสั่งลัด**";
+"Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**." = "แตะ**เลือกคำสั่งลัด** ค้นหา**คัตลิง** แล้วแตะ**เพิ่มจากคลิปบอร์ด**";
+"It ran. You’re set." = "ใช้ได้แล้ว พร้อมใช้งาน";
+"Then copy some text and press and hold the Action button." = "จากนั้นคัดลอกข้อความ แล้วกดปุ่มแอ็คชั่นค้างไว้";
+"Or swipe down on the Home Screen and type Cutling." = "หรือปัดลงบนหน้าจอโฮม แล้วพิมพ์ คัตลิง";
+"Say %@ to save what you copied. For more, tap %@ in Cutling, then Shortcuts." = "พูดว่า %@ เพื่อบันทึกสิ่งที่คุณคัดลอก ดูเพิ่มเติมได้โดยแตะ %@ ในคัตลิง แล้วแตะคำสั่งลัด";
+"Nothing to save from the clipboard" = "ไม่มีอะไรในคลิปบอร์ดให้บันทึก";
+"Already saved" = "บันทึกไว้แล้ว";
+"Or swipe down on the Home Screen and type its name." = "หรือปัดลงบนหน้าจอโฮม แล้วพิมพ์ชื่อของมัน";

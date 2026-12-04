@@ -998,3 +998,36 @@
 "Keep on This Device" = "Conservar en aquest dispositiu";
 "Delete from This Device" = "Eliminar d’aquest dispositiu";
 "Added · shortened to fit" = "Afegit. Escurçat perquè hi càpiga";
+
+/* Shortcuts teaching (REL-66, docs/onboarding-strings-brief.md) */
+"Shortcuts" = "Dreceres";
+"Siri Tips" = "Consells de Siri";
+"Save and copy by asking Siri or searching." = "Desa i copia demanant-ho a Siri o cercant.";
+"Nothing to set up." = "No cal configurar res.";
+"Start with this one" = "Comença per aquesta";
+"Copy something, then say this to Siri. Cutling opens with it, ready to save." = "Copia alguna cosa i digues aquesta frase a Siri. Cutling s’obre amb el text, a punt per desar-lo.";
+"Not tried yet" = "Encara no l’has provat";
+"You ran it. You’re set." = "Ja l’has fet servir. Tot a punt.";
+"Ways to run it" = "Maneres d’executar-la";
+"Ask Siri" = "Demana-ho a Siri";
+"Say the words above." = "Digues la frase de dalt.";
+"Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard." = "Llisca cap avall a la pantalla d’inici, escriu Cutling i toca Afegeix del porta-retalls.";
+"Action Button" = "Botó d’acció";
+"Press and hold it to save what you copied." = "Mantén-lo premut per desar el que has copiat.";
+"Set It Up" = "Configura-ho";
+"More shortcuts" = "Més dreceres";
+"Find" = "Troba";
+"In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on." = "A l’app Dreceres, cadascuna és un bloc per executar, afegir a la pantalla d’inici o ampliar.";
+"Apple’s Shortcuts app isn’t installed." = "L’app Dreceres d’Apple no està instal·lada.";
+"Get Shortcuts" = "Obtén Dreceres";
+"One press saves what you copied." = "Una pulsació desa el que has copiat.";
+"Open **Settings** and tap **Action Button**." = "Obre **Configuració** i toca **Botó d’acció**.";
+"Swipe to **Shortcut**." = "Llisca fins a **Drecera**.";
+"Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**." = "Toca **Tria una drecera**, cerca **Cutling** i toca **Afegeix del porta-retalls**.";
+"It ran. You’re set." = "Ha funcionat. Tot a punt.";
+"Then copy some text and press and hold the Action button." = "Ara copia un text i mantén premut el botó d’acció.";
+"Or swipe down on the Home Screen and type Cutling." = "O llisca cap avall a la pantalla d’inici i escriu Cutling.";
+"Say %@ to save what you copied. For more, tap %@ in Cutling, then Shortcuts." = "Digues %@ per desar el que has copiat. Per a més, toca %@ a Cutling i després Dreceres.";
+"Nothing to save from the clipboard" = "No hi ha res per desar al porta-retalls";
+"Already saved" = "Ja està desat";
+"Or swipe down on the Home Screen and type its name." = "O llisca cap avall a la pantalla d’inici i escriu-ne el nom.";

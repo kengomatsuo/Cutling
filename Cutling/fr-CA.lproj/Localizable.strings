@@ -999,3 +999,36 @@
 "Keep on This Device" = "Garder sur cet appareil";
 "Delete from This Device" = "Supprimer de cet appareil";
 "Added · shortened to fit" = "Ajouté. Raccourci pour tenir";
+
+/* Shortcuts teaching (REL-66, docs/onboarding-strings-brief.md) */
+"Shortcuts" = "Raccourcis";
+"Siri Tips" = "Astuces Siri";
+"Save and copy by asking Siri or searching." = "Enregistre et copie en demandant à Siri ou en faisant une recherche.";
+"Nothing to set up." = "Rien à configurer.";
+"Start with this one" = "Commence par celui-ci";
+"Copy something, then say this to Siri. Cutling opens with it, ready to save." = "Copie quelque chose, puis dis cette phrase à Siri. Cutling s’ouvre avec, prêt à l’enregistrer.";
+"Not tried yet" = "Pas encore essayé";
+"You ran it. You’re set." = "Tu l’as lancé. Tout est prêt.";
+"Ways to run it" = "Pour le lancer";
+"Ask Siri" = "Demander à Siri";
+"Say the words above." = "Dis la phrase ci-dessus.";
+"Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard." = "Glisse vers le bas sur l’écran d’accueil, tape Cutling, puis touche Ajouter depuis le presse-papiers.";
+"Action Button" = "Bouton Action";
+"Press and hold it to save what you copied." = "Maintiens-le enfoncé pour enregistrer ce que tu as copié.";
+"Set It Up" = "Configurer";
+"More shortcuts" = "Autres raccourcis";
+"Find" = "Trouver";
+"In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on." = "Dans l’app Raccourcis, chacun est une tuile à lancer, à ajouter à l’écran d’accueil ou à enrichir.";
+"Apple’s Shortcuts app isn’t installed." = "L’app Raccourcis d’Apple n’est pas installée.";
+"Get Shortcuts" = "Obtenir Raccourcis";
+"One press saves what you copied." = "Une pression enregistre ce que tu as copié.";
+"Open **Settings** and tap **Action Button**." = "Ouvre **Réglages** et touche **Bouton Action**.";
+"Swipe to **Shortcut**." = "Glisse jusqu’à **Raccourci**.";
+"Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**." = "Touche **Choisir un raccourci**, cherche **Cutling**, puis touche **Ajouter depuis le presse-papiers**.";
+"It ran. You’re set." = "Ça a marché. Tout est prêt.";
+"Then copy some text and press and hold the Action button." = "Copie maintenant du texte et maintiens le bouton Action enfoncé.";
+"Or swipe down on the Home Screen and type Cutling." = "Ou glisse vers le bas sur l’écran d’accueil et tape Cutling.";
+"Say %@ to save what you copied. For more, tap %@ in Cutling, then Shortcuts." = "Dis %@ pour enregistrer ce que tu as copié. Pour plus, touche %@ dans Cutling, puis Raccourcis.";
+"Nothing to save from the clipboard" = "Rien de copié à enregistrer";
+"Already saved" = "Déjà enregistré";
+"Or swipe down on the Home Screen and type its name." = "Ou glisse vers le bas sur l’écran d’accueil et tape son nom.";

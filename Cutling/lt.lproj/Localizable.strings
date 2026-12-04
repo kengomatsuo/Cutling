@@ -998,3 +998,36 @@
 "Keep on This Device" = "Pasilikti šiame įrenginyje";
 "Delete from This Device" = "Ištrinti iš šio įrenginio";
 "Added · shortened to fit" = "Pridėta. Sutrumpinta, kad tilptų";
+
+/* Shortcuts teaching (REL-66, docs/onboarding-strings-brief.md) */
+"Shortcuts" = "Sparčiosios komandos";
+"Siri Tips" = "Siri patarimai";
+"Save and copy by asking Siri or searching." = "Išsaugok ir kopijuok paprašęs Siri arba ieškodamas.";
+"Nothing to set up." = "Nieko nereikia nustatyti.";
+"Start with this one" = "Pradėk nuo šios";
+"Copy something, then say this to Siri. Cutling opens with it, ready to save." = "Nukopijuok ką nors ir pasakyk tai Siri. Cutling atsidarys su tuo, paruoštas išsaugoti.";
+"Not tried yet" = "Dar neišbandyta";
+"You ran it. You’re set." = "Paleidai ją. Viskas paruošta.";
+"Ways to run it" = "Kaip ją paleisti";
+"Ask Siri" = "Paprašyk Siri";
+"Say the words above." = "Pasakyk žodžius aukščiau.";
+"Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard." = "Pradžios ekrane perbrauk žemyn, įvesk Cutling ir bakstelėk „Pridėti iš iškarpinės“.";
+"Action Button" = "Veiksmo mygtukas";
+"Press and hold it to save what you copied." = "Laikyk jį nuspaudęs, kad išsaugotum, ką nukopijavai.";
+"Set It Up" = "Nustatyti";
+"More shortcuts" = "Daugiau komandų";
+"Find" = "Rasti";
+"In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on." = "Programėlėje „Komandos“ kiekvieną jų gali paleisti, įdėti į pradžios ekraną arba papildyti.";
+"Apple’s Shortcuts app isn’t installed." = "„Apple“ programėlė „Komandos“ neįdiegta.";
+"Get Shortcuts" = "Gauti „Komandos“";
+"One press saves what you copied." = "Vienas paspaudimas išsaugo, ką nukopijavai.";
+"Open **Settings** and tap **Action Button**." = "Atidaryk **Nustatymai** ir bakstelėk **Veiksmo mygtukas**.";
+"Swipe to **Shortcut**." = "Perbrauk iki **Sparčioji komanda**.";
+"Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**." = "Bakstelėk **Pasirinkti sparčiąją komandą**, ieškok **Cutling** ir bakstelėk **Pridėti iš iškarpinės**.";
+"It ran. You’re set." = "Veikia. Viskas paruošta.";
+"Then copy some text and press and hold the Action button." = "Dabar nukopijuok tekstą ir palaikyk nuspaudęs veiksmo mygtuką.";
+"Or swipe down on the Home Screen and type Cutling." = "Arba pradžios ekrane perbrauk žemyn ir įvesk Cutling.";
+"Say %@ to save what you copied. For more, tap %@ in Cutling, then Shortcuts." = "Pasakyk %@, kad išsaugotum, ką nukopijavai. Daugiau: Cutling bakstelėk %@, tada Sparčiosios komandos.";
+"Nothing to save from the clipboard" = "Iškarpinėje nėra ką išsaugoti";
+"Already saved" = "Jau išsaugota";
+"Or swipe down on the Home Screen and type its name." = "Arba pradžios ekrane perbrauk žemyn ir įvesk jo pavadinimą.";

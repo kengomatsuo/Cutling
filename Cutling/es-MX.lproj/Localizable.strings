@@ -998,3 +998,36 @@
 "Keep on This Device" = "Conservar en este dispositivo";
 "Delete from This Device" = "Eliminar de este dispositivo";
 "Added · shortened to fit" = "Agregado. Recortado para que quepa";
+
+/* Shortcuts teaching (REL-66, docs/onboarding-strings-brief.md) */
+"Shortcuts" = "Atajos";
+"Siri Tips" = "Consejos de Siri";
+"Save and copy by asking Siri or searching." = "Guarda y copia pidiéndoselo a Siri o con la búsqueda.";
+"Nothing to set up." = "No hay nada que configurar.";
+"Start with this one" = "Empieza con este";
+"Copy something, then say this to Siri. Cutling opens with it, ready to save." = "Copia algo y dile esta frase a Siri. Cutling se abre con eso, listo para guardarlo.";
+"Not tried yet" = "Aún no lo pruebas";
+"You ran it. You’re set." = "Ya lo usaste. Todo listo.";
+"Ways to run it" = "Formas de usarlo";
+"Ask Siri" = "Pedírselo a Siri";
+"Say the words above." = "Di la frase de arriba.";
+"Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard." = "Desliza hacia abajo en la pantalla de inicio, escribe Cutling y toca Agregar del portapapeles.";
+"Action Button" = "Botón de acción";
+"Press and hold it to save what you copied." = "Mantenlo presionado para guardar lo que copiaste.";
+"Set It Up" = "Configurarlo";
+"More shortcuts" = "Más atajos";
+"Find" = "Buscar";
+"In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on." = "En la app Atajos, cada uno es un bloque que puedes ejecutar, agregar a tu pantalla de inicio o ampliar.";
+"Apple’s Shortcuts app isn’t installed." = "La app Atajos de Apple no está instalada.";
+"Get Shortcuts" = "Obtener Atajos";
+"One press saves what you copied." = "Una sola presión guarda lo que copiaste.";
+"Open **Settings** and tap **Action Button**." = "Abre **Configuración** y toca **Botón de acción**.";
+"Swipe to **Shortcut**." = "Desliza hasta **Atajo**.";
+"Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**." = "Toca **Seleccionar un atajo**, busca **Cutling** y toca **Agregar del portapapeles**.";
+"It ran. You’re set." = "Funcionó. Todo listo.";
+"Then copy some text and press and hold the Action button." = "Ahora copia un texto y mantén presionado el botón de acción.";
+"Or swipe down on the Home Screen and type Cutling." = "O desliza hacia abajo en la pantalla de inicio y escribe Cutling.";
+"Say %@ to save what you copied. For more, tap %@ in Cutling, then Shortcuts." = "Di %@ para guardar lo que copiaste. Para ver más, toca %@ en Cutling y luego Atajos.";
+"Nothing to save from the clipboard" = "Nada que guardar en el portapapeles";
+"Already saved" = "Ya está guardado";
+"Or swipe down on the Home Screen and type its name." = "O desliza hacia abajo en la pantalla de inicio y escribe su nombre.";

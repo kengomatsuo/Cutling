@@ -1004,3 +1004,36 @@
 "Keep on This Device" = "Hifadhi kwenye Kifaa Hiki";
 "Delete from This Device" = "Futa kwenye Kifaa Hiki";
 "Added · shortened to fit" = "Imeongezwa. Imefupishwa ili itoshe";
+
+/* Shortcuts teaching (REL-66, docs/onboarding-strings-brief.md) */
+"Shortcuts" = "Njia za Mkato";
+"Siri Tips" = "Vidokezo vya Siri";
+"Save and copy by asking Siri or searching." = "Hifadhi na unakili kwa kumwomba Siri au kwa kutafuta.";
+"Nothing to set up." = "Hakuna cha kuweka.";
+"Start with this one" = "Anza na hii";
+"Copy something, then say this to Siri. Cutling opens with it, ready to save." = "Nakili kitu, kisha mwambie Siri hivi. Cutling hufunguka nacho, tayari kuhifadhi.";
+"Not tried yet" = "Bado haijajaribiwa";
+"You ran it. You’re set." = "Umeiendesha. Uko tayari.";
+"Ways to run it" = "Njia za kuiendesha";
+"Ask Siri" = "Muulize Siri";
+"Say the words above." = "Sema maneno yaliyo hapo juu.";
+"Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard." = "Telezesha chini kwenye skrini ya mwanzo, andika Cutling, kisha gusa Add from Clipboard.";
+"Action Button" = "Action Button";
+"Press and hold it to save what you copied." = "Ibonyeze na uishikilie ili kuhifadhi ulichonakili.";
+"Set It Up" = "Iweke";
+"More shortcuts" = "Njia zaidi za mkato";
+"Find" = "Tafuta";
+"In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on." = "Katika programu ya Shortcuts, kila moja ni kigae cha kuendesha, kuweka kwenye skrini ya mwanzo au kuboresha.";
+"Apple’s Shortcuts app isn’t installed." = "Programu ya Shortcuts ya Apple haijasakinishwa.";
+"Get Shortcuts" = "Pata Shortcuts";
+"One press saves what you copied." = "Mbonyezo mmoja huhifadhi ulichonakili.";
+"Open **Settings** and tap **Action Button**." = "Fungua **Settings** kisha gusa **Action Button**.";
+"Swipe to **Shortcut**." = "Telezesha hadi **Shortcut**.";
+"Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**." = "Gusa **Choose a Shortcut**, tafuta **Cutling**, kisha gusa **Add from Clipboard**.";
+"It ran. You’re set." = "Imefanya kazi. Uko tayari.";
+"Then copy some text and press and hold the Action button." = "Sasa nakili maandishi kisha bonyeza na ushikilie Action Button.";
+"Or swipe down on the Home Screen and type Cutling." = "Au telezesha chini kwenye skrini ya mwanzo na uandike Cutling.";
+"Say %@ to save what you copied. For more, tap %@ in Cutling, then Shortcuts." = "Sema %@ ili kuhifadhi ulichonakili. Kwa zaidi, gusa %@ ndani ya Cutling, kisha Njia za Mkato.";
+"Nothing to save from the clipboard" = "Hakuna kilichonakiliwa cha kuhifadhi";
+"Already saved" = "Tayari imehifadhiwa";
+"Or swipe down on the Home Screen and type its name." = "Au telezesha chini kwenye skrini ya mwanzo na uandike jina lake.";

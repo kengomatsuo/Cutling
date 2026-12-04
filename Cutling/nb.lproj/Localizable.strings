@@ -1003,3 +1003,36 @@
 "Keep on This Device" = "Behold på denne enheten";
 "Delete from This Device" = "Slett fra denne enheten";
 "Added · shortened to fit" = "Lagt til. Forkortet så den får plass";
+
+/* Shortcuts teaching (REL-66, docs/onboarding-strings-brief.md) */
+"Shortcuts" = "Snarveier";
+"Siri Tips" = "Siri-tips";
+"Save and copy by asking Siri or searching." = "Lagre og kopier ved å spørre Siri eller søke.";
+"Nothing to set up." = "Ingenting å stille inn.";
+"Start with this one" = "Begynn med denne";
+"Copy something, then say this to Siri. Cutling opens with it, ready to save." = "Kopier noe, og si dette til Siri. Cutling åpnes med det, klart til å lagres.";
+"Not tried yet" = "Ikke prøvd ennå";
+"You ran it. You’re set." = "Du har kjørt den. Du er klar.";
+"Ways to run it" = "Slik kjører du den";
+"Ask Siri" = "Spør Siri";
+"Say the words above." = "Si ordene over.";
+"Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard." = "Sveip ned på Hjem-skjermen, skriv Cutling, og trykk på Legg til fra utklippstavle.";
+"Action Button" = "Handlingsknapp";
+"Press and hold it to save what you copied." = "Hold den inne for å lagre det du har kopiert.";
+"Set It Up" = "Still inn";
+"More shortcuts" = "Flere snarveier";
+"Find" = "Finn";
+"In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on." = "I appen Snarveier er hver av disse en rute du kan kjøre, legge på Hjem-skjermen eller bygge videre på.";
+"Apple’s Shortcuts app isn’t installed." = "Apples app Snarveier er ikke installert.";
+"Get Shortcuts" = "Hent Snarveier";
+"One press saves what you copied." = "Ett trykk lagrer det du har kopiert.";
+"Open **Settings** and tap **Action Button**." = "Åpne **Innstillinger**, og trykk på **Handlingsknapp**.";
+"Swipe to **Shortcut**." = "Sveip til **Snarvei**.";
+"Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**." = "Trykk på **Velg en snarvei**, søk etter **Cutling**, og trykk på **Legg til fra utklippstavle**.";
+"It ran. You’re set." = "Det virket. Du er klar.";
+"Then copy some text and press and hold the Action button." = "Kopier litt tekst nå, og hold inne handlingsknappen.";
+"Or swipe down on the Home Screen and type Cutling." = "Eller sveip ned på Hjem-skjermen, og skriv Cutling.";
+"Say %@ to save what you copied. For more, tap %@ in Cutling, then Shortcuts." = "Si %@ for å lagre det du har kopiert. Flere finner du under %@ i Cutling og deretter Snarveier.";
+"Nothing to save from the clipboard" = "Ingenting å lagre i utklippstavlen";
+"Already saved" = "Allerede lagret";
+"Or swipe down on the Home Screen and type its name." = "Eller sveip ned på Hjem-skjermen, og skriv navnet.";

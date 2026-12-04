@@ -998,3 +998,36 @@
 "Keep on This Device" = "ಈ ಸಾಧನದಲ್ಲಿ ಇರಿಸಿ";
 "Delete from This Device" = "ಈ ಸಾಧನದಿಂದ ಅಳಿಸಿ";
 "Added · shortened to fit" = "ಸೇರಿಸಲಾಗಿದೆ, ಹಿಡಿಸಲು ಚಿಕ್ಕದು ಮಾಡಲಾಗಿದೆ";
+
+/* Shortcuts teaching (REL-66, docs/onboarding-strings-brief.md) */
+"Shortcuts" = "ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು";
+"Siri Tips" = "Siri ಸಲಹೆಗಳು";
+"Save and copy by asking Siri or searching." = "Siri ಯನ್ನು ಕೇಳಿ ಅಥವಾ ಹುಡುಕಿ ಉಳಿಸಿ ಮತ್ತು ನಕಲಿಸಿ.";
+"Nothing to set up." = "ಸೆಟಪ್ ಮಾಡಲು ಏನೂ ಇಲ್ಲ.";
+"Start with this one" = "ಇದರಿಂದ ಪ್ರಾರಂಭಿಸಿ";
+"Copy something, then say this to Siri. Cutling opens with it, ready to save." = "ಏನನ್ನಾದರೂ ನಕಲಿಸಿ, ನಂತರ Siri ಗೆ ಇದನ್ನು ಹೇಳಿ. ಕಟ್ಲಿಂಗ್ ಅದರೊಂದಿಗೆ ತೆರೆಯುತ್ತದೆ, ಉಳಿಸಲು ಸಿದ್ಧ.";
+"Not tried yet" = "ಇನ್ನೂ ಪ್ರಯತ್ನಿಸಿಲ್ಲ";
+"You ran it. You’re set." = "ರನ್ ಆಯಿತು. ಎಲ್ಲವೂ ಸಿದ್ಧ.";
+"Ways to run it" = "ಇದನ್ನು ರನ್ ಮಾಡುವ ವಿಧಾನಗಳು";
+"Ask Siri" = "Siri ಯನ್ನು ಕೇಳಿ";
+"Say the words above." = "ಮೇಲಿನ ಪದಗಳನ್ನು ಹೇಳಿ.";
+"Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard." = "ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ಕೆಳಗೆ ಸ್ವೈಪ್ ಮಾಡಿ, ಕಟ್ಲಿಂಗ್ ಎಂದು ಟೈಪ್ ಮಾಡಿ, ನಂತರ “ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ನಿಂದ ಸೇರಿಸಿ” ಟ್ಯಾಪ್ ಮಾಡಿ.";
+"Action Button" = "ಆ್ಯಕ್ಷನ್ ಬಟನ್";
+"Press and hold it to save what you copied." = "ನಕಲಿಸಿದ್ದನ್ನು ಉಳಿಸಲು ಇದನ್ನು ಒತ್ತಿ ಹಿಡಿಯಿರಿ.";
+"Set It Up" = "ಸೆಟಪ್ ಮಾಡಿ";
+"More shortcuts" = "ಇನ್ನಷ್ಟು ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು";
+"Find" = "ಹುಡುಕಿ";
+"In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on." = "ಶಾರ್ಟ್‌ಕಟ್ಸ್‌ ಆ್ಯಪ್‌ನಲ್ಲಿ ಪ್ರತಿಯೊಂದೂ ಒಂದು ಟೈಲ್: ರನ್ ಮಾಡಬಹುದು, ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಸೇರಿಸಬಹುದು ಅಥವಾ ವಿಸ್ತರಿಸಬಹುದು.";
+"Apple’s Shortcuts app isn’t installed." = "Apple ನ ಶಾರ್ಟ್‌ಕಟ್ಸ್‌ ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಆಗಿಲ್ಲ.";
+"Get Shortcuts" = "ಶಾರ್ಟ್‌ಕಟ್ಸ್‌ ಪಡೆಯಿರಿ";
+"One press saves what you copied." = "ಒಮ್ಮೆ ಒತ್ತಿದರೆ ನಕಲಿಸಿದ್ದು ಉಳಿಯುತ್ತದೆ.";
+"Open **Settings** and tap **Action Button**." = "**ಸೆಟ್ಟಿಂಗ್ಸ್** ತೆರೆಯಿರಿ ಮತ್ತು **ಆ್ಯಕ್ಷನ್ ಬಟನ್** ಟ್ಯಾಪ್ ಮಾಡಿ.";
+"Swipe to **Shortcut**." = "**ಶಾರ್ಟ್‌ಕಟ್** ವರೆಗೆ ಸ್ವೈಪ್ ಮಾಡಿ.";
+"Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**." = "**ಶಾರ್ಟ್‌ಕಟ್ ಆಯ್ಕೆಮಾಡಿ** ಟ್ಯಾಪ್ ಮಾಡಿ, **ಕಟ್ಲಿಂಗ್** ಹುಡುಕಿ, ನಂತರ **ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ನಿಂದ ಸೇರಿಸಿ** ಟ್ಯಾಪ್ ಮಾಡಿ.";
+"It ran. You’re set." = "ಇದು ರನ್ ಆಯಿತು. ಎಲ್ಲವೂ ಸಿದ್ಧ.";
+"Then copy some text and press and hold the Action button." = "ಈಗ ಸ್ವಲ್ಪ ಪಠ್ಯ ನಕಲಿಸಿ ಮತ್ತು ಆ್ಯಕ್ಷನ್ ಬಟನ್ ಒತ್ತಿ ಹಿಡಿಯಿರಿ.";
+"Or swipe down on the Home Screen and type Cutling." = "ಅಥವಾ ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ಕೆಳಗೆ ಸ್ವೈಪ್ ಮಾಡಿ ಕಟ್ಲಿಂಗ್ ಎಂದು ಟೈಪ್ ಮಾಡಿ.";
+"Say %@ to save what you copied. For more, tap %@ in Cutling, then Shortcuts." = "ನಕಲಿಸಿದ್ದನ್ನು ಉಳಿಸಲು %@ ಎಂದು ಹೇಳಿ. ಇನ್ನಷ್ಟಕ್ಕೆ ಕಟ್ಲಿಂಗ್‌ನಲ್ಲಿ %@ ಟ್ಯಾಪ್ ಮಾಡಿ, ನಂತರ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು.";
+"Nothing to save from the clipboard" = "ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ನಲ್ಲಿ ಉಳಿಸಲು ಏನೂ ಇಲ್ಲ";
+"Already saved" = "ಈಗಾಗಲೇ ಉಳಿಸಲಾಗಿದೆ";
+"Or swipe down on the Home Screen and type its name." = "ಅಥವಾ ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ಕೆಳಗೆ ಸ್ವೈಪ್ ಮಾಡಿ ಅದರ ಹೆಸರನ್ನು ಟೈಪ್ ಮಾಡಿ.";

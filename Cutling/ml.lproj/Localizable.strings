@@ -998,3 +998,36 @@
 "Keep on This Device" = "ഈ ഉപകരണത്തിൽ സൂക്ഷിക്കുക";
 "Delete from This Device" = "ഈ ഉപകരണത്തിൽ നിന്ന് നീക്കം ചെയ്യുക";
 "Added · shortened to fit" = "ചേർത്തു. ഒതുങ്ങാൻ ചുരുക്കി";
+
+/* Shortcuts teaching (REL-66, docs/onboarding-strings-brief.md) */
+"Shortcuts" = "ഷോർട്ട്കട്ടുകൾ";
+"Siri Tips" = "Siri നുറുങ്ങുകൾ";
+"Save and copy by asking Siri or searching." = "Siri-യോട് പറഞ്ഞോ തിരഞ്ഞോ സേവ് ചെയ്യുക, പകർത്തുക.";
+"Nothing to set up." = "ഒന്നും സജ്ജീകരിക്കേണ്ടതില്ല.";
+"Start with this one" = "ഇതിൽ നിന്ന് തുടങ്ങുക";
+"Copy something, then say this to Siri. Cutling opens with it, ready to save." = "എന്തെങ്കിലും പകർത്തി, Siri-യോട് ഇത് പറയുക. കട്ട്‌ലിംഗ് അതുമായി തുറക്കും, സേവ് ചെയ്യാൻ തയ്യാറായി.";
+"Not tried yet" = "ഇതുവരെ ശ്രമിച്ചിട്ടില്ല";
+"You ran it. You’re set." = "റൺ ചെയ്തു. എല്ലാം തയ്യാർ.";
+"Ways to run it" = "ഇത് റൺ ചെയ്യാനുള്ള വഴികൾ";
+"Ask Siri" = "Siri-യോട് ചോദിക്കുക";
+"Say the words above." = "മുകളിലെ വാക്കുകൾ പറയുക.";
+"Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard." = "ഹോം സ്ക്രീനിൽ താഴേക്ക് സ്വൈപ്പ് ചെയ്ത്, കട്ട്‌ലിംഗ് ടൈപ്പ് ചെയ്ത്, “ക്ലിപ്ബോർഡിൽ നിന്ന് ചേർക്കുക” ടാപ്പ് ചെയ്യൂ.";
+"Action Button" = "ആക്ഷൻ ബട്ടൺ";
+"Press and hold it to save what you copied." = "പകർത്തിയത് സേവ് ചെയ്യാൻ ഇത് അമർത്തിപ്പിടിക്കുക.";
+"Set It Up" = "സജ്ജീകരിക്കുക";
+"More shortcuts" = "കൂടുതൽ ഷോർട്ട്കട്ടുകൾ";
+"Find" = "കണ്ടെത്തുക";
+"In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on." = "ഷോർട്ട്കട്ട്സ് ആപ്പിൽ ഓരോന്നും ഒരു ടൈൽ: റൺ ചെയ്യാം, ഹോം സ്ക്രീനിൽ ചേർക്കാം, അല്ലെങ്കിൽ വികസിപ്പിക്കാം.";
+"Apple’s Shortcuts app isn’t installed." = "Apple ഷോർട്ട്കട്ട്സ് ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല.";
+"Get Shortcuts" = "ഷോർട്ട്കട്ട്സ് നേടുക";
+"One press saves what you copied." = "ഒരു അമർത്തലിൽ പകർത്തിയത് സേവ് ആകും.";
+"Open **Settings** and tap **Action Button**." = "**ക്രമീകരണം** തുറന്ന് **ആക്ഷൻ ബട്ടൺ** ടാപ്പ് ചെയ്യുക.";
+"Swipe to **Shortcut**." = "**ഷോർട്ട്കട്ട്** വരെ സ്വൈപ്പ് ചെയ്യുക.";
+"Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**." = "**ഷോർട്ട്കട്ട് തിരഞ്ഞെടുക്കൂ** ടാപ്പ് ചെയ്ത്, **കട്ട്‌ലിംഗ്** തിരഞ്ഞ്, **ക്ലിപ്ബോർഡിൽ നിന്ന് ചേർക്കുക** ടാപ്പ് ചെയ്യുക.";
+"It ran. You’re set." = "ഇത് റൺ ആയി. എല്ലാം തയ്യാർ.";
+"Then copy some text and press and hold the Action button." = "ഇനി കുറച്ച് ടെക്സ്റ്റ് പകർത്തി ആക്ഷൻ ബട്ടൺ അമർത്തിപ്പിടിക്കുക.";
+"Or swipe down on the Home Screen and type Cutling." = "അല്ലെങ്കിൽ ഹോം സ്ക്രീനിൽ താഴേക്ക് സ്വൈപ്പ് ചെയ്ത് കട്ട്‌ലിംഗ് ടൈപ്പ് ചെയ്യൂ.";
+"Say %@ to save what you copied. For more, tap %@ in Cutling, then Shortcuts." = "പകർത്തിയത് സേവ് ചെയ്യാൻ %@ എന്ന് പറയുക. കൂടുതലിന്, കട്ട്‌ലിംഗിൽ %@ ടാപ്പ് ചെയ്ത് ഷോർട്ട്കട്ടുകൾ തുറക്കുക.";
+"Nothing to save from the clipboard" = "ക്ലിപ്ബോർഡിൽ സേവ് ചെയ്യാൻ ഒന്നുമില്ല";
+"Already saved" = "ഇതിനകം സേവ് ചെയ്തു";
+"Or swipe down on the Home Screen and type its name." = "അല്ലെങ്കിൽ ഹോം സ്ക്രീനിൽ താഴേക്ക് സ്വൈപ്പ് ചെയ്ത് അതിന്റെ പേര് ടൈപ്പ് ചെയ്യുക.";

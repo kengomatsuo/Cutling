@@ -998,3 +998,36 @@
 "Keep on This Device" = "Ponechat v tomto zařízení";
 "Delete from This Device" = "Smazat z tohoto zařízení";
 "Added · shortened to fit" = "Přidáno · Zkráceno, aby se vešlo";
+
+/* Shortcuts teaching (REL-66, docs/onboarding-strings-brief.md) */
+"Shortcuts" = "Zkratky";
+"Siri Tips" = "Tipy Siri";
+"Save and copy by asking Siri or searching." = "Ukládej a kopíruj tak, že požádáš Siri nebo vyhledáš.";
+"Nothing to set up." = "Není co nastavovat.";
+"Start with this one" = "Začni touhle";
+"Copy something, then say this to Siri. Cutling opens with it, ready to save." = "Něco zkopíruj a pak to řekni Siri. Cutling se otevře s tím, co máš zkopírované, připravený k uložení.";
+"Not tried yet" = "Zatím nevyzkoušeno";
+"You ran it. You’re set." = "Spustil jsi ji. Máš hotovo.";
+"Ways to run it" = "Jak ji spustit";
+"Ask Siri" = "Požádej Siri";
+"Say the words above." = "Řekni slova nahoře.";
+"Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard." = "Na ploše přejeď prstem dolů, napiš Cutling a klepni na Přidat ze schránky.";
+"Action Button" = "Akční tlačítko";
+"Press and hold it to save what you copied." = "Podrž ho a uložíš, co jsi zkopíroval.";
+"Set It Up" = "Nastavit";
+"More shortcuts" = "Další zkratky";
+"Find" = "Najít";
+"In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on." = "V aplikaci Zkratky je každá z nich dlaždice, kterou spustíš, přidáš na plochu nebo rozšíříš.";
+"Apple’s Shortcuts app isn’t installed." = "Aplikace Zkratky od Applu není nainstalovaná.";
+"Get Shortcuts" = "Stáhnout Zkratky";
+"One press saves what you copied." = "Jedno stisknutí uloží, co jsi zkopíroval.";
+"Open **Settings** and tap **Action Button**." = "Otevři **Nastavení** a klepni na **Akční tlačítko**.";
+"Swipe to **Shortcut**." = "Přejeď na **Zkratka**.";
+"Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**." = "Klepni na **Vybrat zkratku**, vyhledej **Cutling** a klepni na **Přidat ze schránky**.";
+"It ran. You’re set." = "Funguje to. Máš hotovo.";
+"Then copy some text and press and hold the Action button." = "Teď zkopíruj nějaký text a podrž akční tlačítko.";
+"Or swipe down on the Home Screen and type Cutling." = "Nebo na ploše přejeď prstem dolů a napiš Cutling.";
+"Say %@ to save what you copied. For more, tap %@ in Cutling, then Shortcuts." = "Řekni %@ a uložíš, co jsi zkopíroval. Další najdeš v Cutlingu pod %@ a pak Zkratky.";
+"Nothing to save from the clipboard" = "Ve schránce není nic k uložení";
+"Already saved" = "Už je uloženo";
+"Or swipe down on the Home Screen and type its name." = "Nebo na ploše přejeď prstem dolů a napiš jeho název.";

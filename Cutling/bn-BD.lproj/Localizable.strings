@@ -997,3 +997,36 @@
 "Keep on This Device" = "এই ডিভাইসে রাখুন";
 "Delete from This Device" = "এই ডিভাইস থেকে মুছুন";
 "Added · shortened to fit" = "যোগ হয়েছে। আঁটানোর জন্য ছোট করা হয়েছে";
+
+/* Shortcuts teaching (REL-66, docs/onboarding-strings-brief.md) */
+"Shortcuts" = "শর্টকাট";
+"Siri Tips" = "Siri টিপস";
+"Save and copy by asking Siri or searching." = "Siri-কে বলে বা সার্চ করে সংরক্ষণ ও কপি করুন।";
+"Nothing to set up." = "কিছুই সেট আপ করতে হবে না।";
+"Start with this one" = "এটি দিয়ে শুরু করুন";
+"Copy something, then say this to Siri. Cutling opens with it, ready to save." = "কিছু কপি করুন, তারপর Siri-কে এটি বলুন। কাটলিং সেটি নিয়ে খুলবে, সংরক্ষণের জন্য তৈরি।";
+"Not tried yet" = "এখনও চেষ্টা করা হয়নি";
+"You ran it. You’re set." = "আপনি এটি চালিয়েছেন। সব ঠিক আছে।";
+"Ways to run it" = "এটি চালানোর উপায়";
+"Ask Siri" = "Siri-কে বলুন";
+"Say the words above." = "উপরের কথাগুলো বলুন।";
+"Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard." = "হোম স্ক্রিনে নিচের দিকে সোয়াইপ করুন, কাটলিং টাইপ করুন, তারপর “ক্লিপবোর্ড থেকে যোগ করুন”-এ ট্যাপ করুন।";
+"Action Button" = "অ্যাকশন বাটন";
+"Press and hold it to save what you copied." = "কপি করা জিনিস সংরক্ষণ করতে এটি চেপে ধরে রাখুন।";
+"Set It Up" = "সেট আপ করুন";
+"More shortcuts" = "আরও শর্টকাট";
+"Find" = "খুঁজুন";
+"In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on." = "শর্টকাট অ্যাপে প্রতিটি একটি টাইল, যা চালানো, হোম স্ক্রিনে যোগ করা বা আরও বাড়ানো যায়।";
+"Apple’s Shortcuts app isn’t installed." = "Apple-এর শর্টকাট অ্যাপ ইনস্টল করা নেই।";
+"Get Shortcuts" = "শর্টকাট অ্যাপ পান";
+"One press saves what you copied." = "একবার চাপলেই কপি করা জিনিস সংরক্ষিত হয়।";
+"Open **Settings** and tap **Action Button**." = "**সেটিংস** খুলুন এবং **অ্যাকশন বাটন**-এ ট্যাপ করুন।";
+"Swipe to **Shortcut**." = "**শর্টকাট** পর্যন্ত সোয়াইপ করুন।";
+"Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**." = "**একটি শর্টকাট নির্বাচন করুন**-এ ট্যাপ করুন, **কাটলিং** সার্চ করুন, তারপর **ক্লিপবোর্ড থেকে যোগ করুন**-এ ট্যাপ করুন।";
+"It ran. You’re set." = "এটি চলেছে। সব ঠিক আছে।";
+"Then copy some text and press and hold the Action button." = "এবার কিছু টেক্সট কপি করুন এবং অ্যাকশন বাটন চেপে ধরে রাখুন।";
+"Or swipe down on the Home Screen and type Cutling." = "অথবা হোম স্ক্রিনে নিচের দিকে সোয়াইপ করে কাটলিং টাইপ করুন।";
+"Say %@ to save what you copied. For more, tap %@ in Cutling, then Shortcuts." = "কপি করা জিনিস সংরক্ষণ করতে %@ বলুন। আরও দেখতে কাটলিং-এ %@ ট্যাপ করুন, তারপর শর্টকাট।";
+"Nothing to save from the clipboard" = "ক্লিপবোর্ডে সংরক্ষণের মতো কিছু নেই";
+"Already saved" = "আগেই সংরক্ষিত";
+"Or swipe down on the Home Screen and type its name." = "অথবা হোম স্ক্রিনে নিচের দিকে সোয়াইপ করে এর নাম টাইপ করুন।";

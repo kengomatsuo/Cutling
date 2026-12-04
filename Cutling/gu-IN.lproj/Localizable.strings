@@ -996,3 +996,36 @@
 "Keep on This Device" = "આ ઉપકરણ પર રાખો";
 "Delete from This Device" = "આ ઉપકરણ પરથી કાઢી નાખો";
 "Added · shortened to fit" = "ઉમેરાયું, સમાય એ માટે ટૂંકું કર્યું";
+
+/* Shortcuts teaching (REL-66, docs/onboarding-strings-brief.md) */
+"Shortcuts" = "શૉર્ટકટ";
+"Siri Tips" = "Siri ટિપ્સ";
+"Save and copy by asking Siri or searching." = "Siriને કહીને કે સર્ચ કરીને સાચવો અને કૉપિ કરો.";
+"Nothing to set up." = "કંઈ સેટ અપ કરવાનું નથી.";
+"Start with this one" = "આનાથી શરૂ કરો";
+"Copy something, then say this to Siri. Cutling opens with it, ready to save." = "કંઈક કૉપિ કરો, પછી Siriને આ કહો. કટલિંગ તેની સાથે ખૂલે છે, સાચવવા માટે તૈયાર.";
+"Not tried yet" = "હજી અજમાવ્યું નથી";
+"You ran it. You’re set." = "તમે તે ચલાવ્યું. બધું તૈયાર છે.";
+"Ways to run it" = "તેને ચલાવવાની રીતો";
+"Ask Siri" = "Siriને કહો";
+"Say the words above." = "ઉપરના શબ્દો બોલો.";
+"Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard." = "હોમ સ્ક્રીન પર નીચે સ્વાઇપ કરો, કટલિંગ ટાઇપ કરો, પછી “ક્લિપબોર્ડમાંથી ઉમેરો” પર ટૅપ કરો.";
+"Action Button" = "ઍક્શન બટન";
+"Press and hold it to save what you copied." = "કૉપિ કરેલું સાચવવા માટે તેને દબાવી રાખો.";
+"Set It Up" = "સેટ અપ કરો";
+"More shortcuts" = "વધુ શૉર્ટકટ";
+"Find" = "શોધો";
+"In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on." = "શૉર્ટકટ ઍપમાં દરેક એક ટાઇલ છે, જેને ચલાવી, હોમ સ્ક્રીન પર ઉમેરી કે આગળ બનાવી શકાય.";
+"Apple’s Shortcuts app isn’t installed." = "Appleની શૉર્ટકટ ઍપ ઇન્સ્ટૉલ નથી.";
+"Get Shortcuts" = "શૉર્ટકટ ઍપ મેળવો";
+"One press saves what you copied." = "એક વાર દબાવતાં કૉપિ કરેલું સચવાઈ જાય છે.";
+"Open **Settings** and tap **Action Button**." = "**સેટિંગ્સ** ખોલો અને **ઍક્શન બટન** પર ટૅપ કરો.";
+"Swipe to **Shortcut**." = "**શૉર્ટકટ** સુધી સ્વાઇપ કરો.";
+"Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**." = "**શૉર્ટકટ પસંદ કરો** પર ટૅપ કરો, **કટલિંગ** સર્ચ કરો, પછી **ક્લિપબોર્ડમાંથી ઉમેરો** પર ટૅપ કરો.";
+"It ran. You’re set." = "તે ચાલ્યું. બધું તૈયાર છે.";
+"Then copy some text and press and hold the Action button." = "હવે થોડું ટેક્સ્ટ કૉપિ કરો અને ઍક્શન બટન દબાવી રાખો.";
+"Or swipe down on the Home Screen and type Cutling." = "અથવા હોમ સ્ક્રીન પર નીચે સ્વાઇપ કરો અને કટલિંગ ટાઇપ કરો.";
+"Say %@ to save what you copied. For more, tap %@ in Cutling, then Shortcuts." = "કૉપિ કરેલું સાચવવા %@ કહો. વધુ માટે કટલિંગમાં %@ પર, પછી શૉર્ટકટ પર ટૅપ કરો.";
+"Nothing to save from the clipboard" = "ક્લિપબોર્ડમાં સાચવવા જેવું કંઈ નથી";
+"Already saved" = "પહેલેથી સાચવેલું";
+"Or swipe down on the Home Screen and type its name." = "અથવા હોમ સ્ક્રીન પર નીચે સ્વાઇપ કરો અને તેનું નામ ટાઇપ કરો.";

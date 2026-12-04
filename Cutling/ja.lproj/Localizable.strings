@@ -999,3 +999,36 @@
 "Keep on This Device" = "このデバイスに残す";
 "Delete from This Device" = "このデバイスから削除";
 "Added · shortened to fit" = "追加しました。収まるよう短縮しました";
+
+/* Shortcuts teaching (REL-66, docs/onboarding-strings-brief.md) */
+"Shortcuts" = "ショートカット";
+"Siri Tips" = "Siriのヒント";
+"Save and copy by asking Siri or searching." = "Siriに頼むか検索するだけで、保存やコピーができます。";
+"Nothing to set up." = "設定は不要です。";
+"Start with this one" = "まずはこれから";
+"Copy something, then say this to Siri. Cutling opens with it, ready to save." = "何かをコピーしてから、Siriにこう話しかけます。カットリングが開き、そのまま保存できます。";
+"Not tried yet" = "まだ試していません";
+"You ran it. You’re set." = "実行できました。準備完了です";
+"Ways to run it" = "実行する方法";
+"Ask Siri" = "Siriに頼む";
+"Say the words above." = "上のフレーズを話します。";
+"Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard." = "ホーム画面で下にスワイプし、「カットリング」と入力して「クリップボードから追加」をタップします。";
+"Action Button" = "アクションボタン";
+"Press and hold it to save what you copied." = "長押しすると、コピーした内容を保存します。";
+"Set It Up" = "設定する";
+"More shortcuts" = "ほかのショートカット";
+"Find" = "探す";
+"In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on." = "ショートカットAppでは、どれも実行したり、ホーム画面に追加したり、元にして作ったりできます。";
+"Apple’s Shortcuts app isn’t installed." = "Appleのショートカット Appがインストールされていません。";
+"Get Shortcuts" = "ショートカットを入手";
+"One press saves what you copied." = "押すだけで、コピーした内容を保存します。";
+"Open **Settings** and tap **Action Button**." = "**設定**を開き、**アクションボタン**をタップします。";
+"Swipe to **Shortcut**." = "**ショートカット**までスワイプします。";
+"Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**." = "**ショートカットを選択**をタップし、**カットリング**を検索して、**クリップボードから追加**をタップします。";
+"It ran. You’re set." = "実行できました。準備完了です";
+"Then copy some text and press and hold the Action button." = "次に、テキストをコピーしてアクションボタンを長押しします。";
+"Or swipe down on the Home Screen and type Cutling." = "またはホーム画面で下にスワイプし、「カットリング」と入力します。";
+"Say %@ to save what you copied. For more, tap %@ in Cutling, then Shortcuts." = "%@と話しかけると、コピーした内容を保存できます。ほかのショートカットは、カットリングで%@をタップして「ショートカット」へ。";
+"Nothing to save from the clipboard" = "保存できるコピー内容がありません";
+"Already saved" = "保存済みです";
+"Or swipe down on the Home Screen and type its name." = "またはホーム画面で下にスワイプし、名前を入力します。";

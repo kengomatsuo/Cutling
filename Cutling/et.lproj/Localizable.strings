@@ -998,3 +998,36 @@
 "Keep on This Device" = "Jäta sellesse seadmesse";
 "Delete from This Device" = "Kustuta sellest seadmest";
 "Added · shortened to fit" = "Lisatud. Lühendatud, et ära mahuks";
+
+/* Shortcuts teaching (REL-66, docs/onboarding-strings-brief.md) */
+"Shortcuts" = "Otseteed";
+"Siri Tips" = "Siri vihjed";
+"Save and copy by asking Siri or searching." = "Salvesta ja kopeeri Sirilt küsides või otsides.";
+"Nothing to set up." = "Midagi pole vaja seadistada.";
+"Start with this one" = "Alusta sellest";
+"Copy something, then say this to Siri. Cutling opens with it, ready to save." = "Kopeeri midagi ja ütle see Sirile. Cutling avaneb sellega, valmis salvestama.";
+"Not tried yet" = "Veel proovimata";
+"You ran it. You’re set." = "Käivitasid selle. Oled valmis.";
+"Ways to run it" = "Kuidas seda käivitada";
+"Ask Siri" = "Küsi Sirilt";
+"Say the words above." = "Ütle ülal olevad sõnad.";
+"Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard." = "Libista avakuval alla, kirjuta Cutling ja puuduta Add from Clipboard.";
+"Action Button" = "Action Button";
+"Press and hold it to save what you copied." = "Hoia seda all, et kopeeritu salvestada.";
+"Set It Up" = "Seadista";
+"More shortcuts" = "Veel otseteid";
+"Find" = "Leia";
+"In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on." = "Rakenduses Shortcuts on igaüks paan, mida saad käivitada, avakuvale lisada või edasi arendada.";
+"Apple’s Shortcuts app isn’t installed." = "Apple’i rakendus Shortcuts pole installitud.";
+"Get Shortcuts" = "Hangi Shortcuts";
+"One press saves what you copied." = "Üks vajutus salvestab kopeeritu.";
+"Open **Settings** and tap **Action Button**." = "Ava **Settings** ja puuduta **Action Button**.";
+"Swipe to **Shortcut**." = "Libista valikuni **Shortcut**.";
+"Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**." = "Puuduta **Choose a Shortcut**, otsi **Cutling** ja puuduta **Add from Clipboard**.";
+"It ran. You’re set." = "Töötas. Oled valmis.";
+"Then copy some text and press and hold the Action button." = "Nüüd kopeeri natuke teksti ja hoia nuppu Action Button all.";
+"Or swipe down on the Home Screen and type Cutling." = "Või libista avakuval alla ja kirjuta Cutling.";
+"Say %@ to save what you copied. For more, tap %@ in Cutling, then Shortcuts." = "Ütle %@, et kopeeritu salvestada. Rohkem leiad Cutlingus: puuduta %@ ja siis Otseteed.";
+"Nothing to save from the clipboard" = "Lõikelaual pole midagi salvestada";
+"Already saved" = "Juba salvestatud";
+"Or swipe down on the Home Screen and type its name." = "Või libista avakuval alla ja kirjuta selle nimi.";

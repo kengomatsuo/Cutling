@@ -998,3 +998,36 @@
 "Keep on This Device" = "Zadrži na ovom uređaju";
 "Delete from This Device" = "Izbriši s ovog uređaja";
 "Added · shortened to fit" = "Dodano. Skraćeno da stane";
+
+/* Shortcuts teaching (REL-66, docs/onboarding-strings-brief.md) */
+"Shortcuts" = "Prečaci";
+"Siri Tips" = "Savjeti za Siri";
+"Save and copy by asking Siri or searching." = "Spremaj i kopiraj tako da pitaš Siri ili pretražiš.";
+"Nothing to set up." = "Ništa ne treba postavljati.";
+"Start with this one" = "Počni s ovim";
+"Copy something, then say this to Siri. Cutling opens with it, ready to save." = "Kopiraj nešto, a zatim to reci Siri. Cutling se otvara s tim, spreman za spremanje.";
+"Not tried yet" = "Još nije isprobano";
+"You ran it. You’re set." = "Pokrenuo si ga. Sve je spremno.";
+"Ways to run it" = "Kako ga pokrenuti";
+"Ask Siri" = "Pitaj Siri";
+"Say the words above." = "Izgovori riječi iznad.";
+"Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard." = "Na početnom zaslonu povuci prstom prema dolje, upiši Cutling i dodirni Dodaj iz međuspremnika.";
+"Action Button" = "Tipka postupka";
+"Press and hold it to save what you copied." = "Zadrži je da spremiš ono što si kopirao.";
+"Set It Up" = "Postavi";
+"More shortcuts" = "Još prečaca";
+"Find" = "Pronađi";
+"In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on." = "U aplikaciji Prečaci svaki je pločica koju pokrećeš, dodaješ na početni zaslon ili nadograđuješ.";
+"Apple’s Shortcuts app isn’t installed." = "Appleova aplikacija Prečaci nije instalirana.";
+"Get Shortcuts" = "Preuzmi Prečace";
+"One press saves what you copied." = "Jedan pritisak sprema ono što si kopirao.";
+"Open **Settings** and tap **Action Button**." = "Otvori **Postavke** i dodirni **Tipka postupka**.";
+"Swipe to **Shortcut**." = "Povuci do **Prečac**.";
+"Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**." = "Dodirni **Odaberi prečac**, potraži **Cutling** i dodirni **Dodaj iz međuspremnika**.";
+"It ran. You’re set." = "Radi. Sve je spremno.";
+"Then copy some text and press and hold the Action button." = "Sad kopiraj malo teksta i zadrži tipku postupka.";
+"Or swipe down on the Home Screen and type Cutling." = "Ili na početnom zaslonu povuci prstom prema dolje i upiši Cutling.";
+"Say %@ to save what you copied. For more, tap %@ in Cutling, then Shortcuts." = "Izgovori %@ da spremiš ono što si kopirao. Za više dodirni %@ u Cutlingu, zatim Prečaci.";
+"Nothing to save from the clipboard" = "Ništa za spremanje u međuspremniku";
+"Already saved" = "Već spremljeno";
+"Or swipe down on the Home Screen and type its name." = "Ili na početnom zaslonu povuci prstom prema dolje i upiši njegov naziv.";

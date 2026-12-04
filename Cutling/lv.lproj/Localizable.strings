@@ -998,3 +998,36 @@
 "Keep on This Device" = "Paturēt šajā ierīcē";
 "Delete from This Device" = "Dzēst no šīs ierīces";
 "Added · shortened to fit" = "Pievienots. Saīsināts, lai ietilptu";
+
+/* Shortcuts teaching (REL-66, docs/onboarding-strings-brief.md) */
+"Shortcuts" = "Saīsnes";
+"Siri Tips" = "Siri padomi";
+"Save and copy by asking Siri or searching." = "Saglabā un kopē, palūdzot Siri vai meklējot.";
+"Nothing to set up." = "Nekas nav jāiestata.";
+"Start with this one" = "Sāc ar šo";
+"Copy something, then say this to Siri. Cutling opens with it, ready to save." = "Nokopē kaut ko un pasaki šo Siri. Cutling atveras ar to, gatavs saglabāšanai.";
+"Not tried yet" = "Vēl nav izmēģināts";
+"You ran it. You’re set." = "Tu to palaidi. Viss gatavs.";
+"Ways to run it" = "Kā to palaist";
+"Ask Siri" = "Palūdz Siri";
+"Say the words above." = "Pasaki iepriekš redzamos vārdus.";
+"Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard." = "Sākuma ekrānā pavelc uz leju, ieraksti Cutling un pieskaries Add from Clipboard.";
+"Action Button" = "Action Button";
+"Press and hold it to save what you copied." = "Turi to nospiestu, lai saglabātu nokopēto.";
+"Set It Up" = "Iestatīt";
+"More shortcuts" = "Vairāk saīšņu";
+"Find" = "Atrast";
+"In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on." = "Lietotnē Shortcuts katra ir flīze, ko palaist, pievienot sākuma ekrānam vai papildināt.";
+"Apple’s Shortcuts app isn’t installed." = "Apple lietotne Shortcuts nav instalēta.";
+"Get Shortcuts" = "Iegūt Shortcuts";
+"One press saves what you copied." = "Viens spiediens saglabā nokopēto.";
+"Open **Settings** and tap **Action Button**." = "Atver **Settings** un pieskaries **Action Button**.";
+"Swipe to **Shortcut**." = "Pavelc līdz **Shortcut**.";
+"Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**." = "Pieskaries **Choose a Shortcut**, meklē **Cutling** un pieskaries **Add from Clipboard**.";
+"It ran. You’re set." = "Izdevās. Viss gatavs.";
+"Then copy some text and press and hold the Action button." = "Tagad nokopē tekstu un turi nospiestu pogu Action Button.";
+"Or swipe down on the Home Screen and type Cutling." = "Vai arī sākuma ekrānā pavelc uz leju un ieraksti Cutling.";
+"Say %@ to save what you copied. For more, tap %@ in Cutling, then Shortcuts." = "Pasaki %@, lai saglabātu nokopēto. Vairāk: lietotnē Cutling pieskaries %@, tad Saīsnes.";
+"Nothing to save from the clipboard" = "Starpliktuvē nav ko saglabāt";
+"Already saved" = "Jau saglabāts";
+"Or swipe down on the Home Screen and type its name." = "Vai arī sākuma ekrānā pavelc uz leju un ieraksti tā nosaukumu.";

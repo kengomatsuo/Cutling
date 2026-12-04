@@ -999,3 +999,36 @@
 "Keep on This Device" = "Оставить на этом устройстве";
 "Delete from This Device" = "Удалить с этого устройства";
 "Added · shortened to fit" = "Добавлено. Конец обрезан по лимиту";
+
+/* Shortcuts teaching (REL-66, docs/onboarding-strings-brief.md) */
+"Shortcuts" = "Быстрые команды";
+"Siri Tips" = "Подсказки Siri";
+"Save and copy by asking Siri or searching." = "Сохраняй и копируй, попросив Siri или через поиск.";
+"Nothing to set up." = "Ничего настраивать не нужно.";
+"Start with this one" = "Начни с этой";
+"Copy something, then say this to Siri. Cutling opens with it, ready to save." = "Скопируй что-нибудь и скажи это Siri. Катлинг откроется с этим текстом, готовый его сохранить.";
+"Not tried yet" = "Ещё не пробовали";
+"You ran it. You’re set." = "Ты её запустил. Готово.";
+"Ways to run it" = "Как запустить";
+"Ask Siri" = "Спросить Siri";
+"Say the words above." = "Скажи слова выше.";
+"Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard." = "Смахни вниз на экране «Домой», введи Катлинг и коснись «Добавить из буфера обмена».";
+"Action Button" = "Кнопка действия";
+"Press and hold it to save what you copied." = "Удерживай её, чтобы сохранить скопированное.";
+"Set It Up" = "Настроить";
+"More shortcuts" = "Другие команды";
+"Find" = "Найти";
+"In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on." = "В приложении «Команды» каждую из них можно запустить, добавить на экран «Домой» или доработать.";
+"Apple’s Shortcuts app isn’t installed." = "Приложение «Команды» от Apple не установлено.";
+"Get Shortcuts" = "Загрузить «Команды»";
+"One press saves what you copied." = "Одно нажатие сохраняет скопированное.";
+"Open **Settings** and tap **Action Button**." = "Открой **Настройки** и коснись **Кнопка действия**.";
+"Swipe to **Shortcut**." = "Смахни до **Быстрая команда**.";
+"Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**." = "Коснись **Выбрать команду**, найди **Катлинг** и коснись **Добавить из буфера обмена**.";
+"It ran. You’re set." = "Сработало. Готово.";
+"Then copy some text and press and hold the Action button." = "Теперь скопируй текст и удерживай кнопку действия.";
+"Or swipe down on the Home Screen and type Cutling." = "Или смахни вниз на экране «Домой» и введи Катлинг.";
+"Say %@ to save what you copied. For more, tap %@ in Cutling, then Shortcuts." = "Скажи %@, чтобы сохранить скопированное. Ещё больше: коснись %@ в Катлинге, затем «Быстрые команды».";
+"Nothing to save from the clipboard" = "В буфере обмена нечего сохранить";
+"Already saved" = "Уже сохранено";
+"Or swipe down on the Home Screen and type its name." = "Или смахни вниз на экране «Домой» и введи его название.";

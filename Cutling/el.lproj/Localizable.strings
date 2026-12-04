@@ -998,3 +998,36 @@
 "Keep on This Device" = "Διατήρηση σε αυτή τη συσκευή";
 "Delete from This Device" = "Διαγραφή από αυτή τη συσκευή";
 "Added · shortened to fit" = "Προστέθηκε. Περικόπηκε για να χωρέσει";
+
+/* Shortcuts teaching (REL-66, docs/onboarding-strings-brief.md) */
+"Shortcuts" = "Συντομεύσεις";
+"Siri Tips" = "Συμβουλές Siri";
+"Save and copy by asking Siri or searching." = "Αποθήκευσε και αντίγραψε ζητώντας το από τη Siri ή με αναζήτηση.";
+"Nothing to set up." = "Δεν χρειάζεται ρύθμιση.";
+"Start with this one" = "Ξεκίνα με αυτή";
+"Copy something, then say this to Siri. Cutling opens with it, ready to save." = "Αντίγραψε κάτι και πες αυτό στη Siri. Το Cutling ανοίγει με αυτό, έτοιμο για αποθήκευση.";
+"Not tried yet" = "Δεν δοκιμάστηκε ακόμα";
+"You ran it. You’re set." = "Την εκτέλεσες. Όλα έτοιμα.";
+"Ways to run it" = "Τρόποι εκτέλεσης";
+"Ask Siri" = "Ρώτα τη Siri";
+"Say the words above." = "Πες τις λέξεις παραπάνω.";
+"Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard." = "Σάρωσε προς τα κάτω στην Οθόνη Αφετηρίας, γράψε Cutling και πάτησε Προσθήκη από πρόχειρο.";
+"Action Button" = "Κουμπί ενέργειας";
+"Press and hold it to save what you copied." = "Κράτα το πατημένο για να αποθηκεύσεις ό,τι αντέγραψες.";
+"Set It Up" = "Ρύθμιση";
+"More shortcuts" = "Περισσότερες συντομεύσεις";
+"Find" = "Εύρεση";
+"In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on." = "Στην εφαρμογή Συντομεύσεις, καθεμία είναι ένα πλακίδιο για εκτέλεση, για την Οθόνη Αφετηρίας ή για επέκταση.";
+"Apple’s Shortcuts app isn’t installed." = "Η εφαρμογή Συντομεύσεις δεν είναι εγκατεστημένη.";
+"Get Shortcuts" = "Λήψη Συντομεύσεων";
+"One press saves what you copied." = "Ένα πάτημα αποθηκεύει ό,τι αντέγραψες.";
+"Open **Settings** and tap **Action Button**." = "Άνοιξε τις **Ρυθμίσεις** και πάτησε **Κουμπί ενέργειας**.";
+"Swipe to **Shortcut**." = "Σάρωσε έως το **Συντόμευση**.";
+"Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**." = "Πάτησε **Επιλογή συντόμευσης**, αναζήτησε **Cutling** και πάτησε **Προσθήκη από πρόχειρο**.";
+"It ran. You’re set." = "Λειτούργησε. Όλα έτοιμα.";
+"Then copy some text and press and hold the Action button." = "Τώρα αντίγραψε ένα κείμενο και κράτα πατημένο το κουμπί Ενέργειας.";
+"Or swipe down on the Home Screen and type Cutling." = "Ή σάρωσε προς τα κάτω στην Οθόνη Αφετηρίας και γράψε Cutling.";
+"Say %@ to save what you copied. For more, tap %@ in Cutling, then Shortcuts." = "Πες %@ για να αποθηκεύσεις ό,τι αντέγραψες. Για περισσότερα, πάτησε %@ στο Cutling και μετά Συντομεύσεις.";
+"Nothing to save from the clipboard" = "Τίποτα για αποθήκευση στο πρόχειρο";
+"Already saved" = "Έχει ήδη αποθηκευτεί";
+"Or swipe down on the Home Screen and type its name." = "Ή σάρωσε προς τα κάτω στην Οθόνη Αφετηρίας και γράψε το όνομά του.";

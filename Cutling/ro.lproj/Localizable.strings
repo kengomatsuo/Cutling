@@ -998,3 +998,36 @@
 "Keep on This Device" = "Păstrează pe acest dispozitiv";
 "Delete from This Device" = "Șterge de pe acest dispozitiv";
 "Added · shortened to fit" = "Adăugat. Scurtat ca să încapă.";
+
+/* Shortcuts teaching (REL-66, docs/onboarding-strings-brief.md) */
+"Shortcuts" = "Scurtături";
+"Siri Tips" = "Sfaturi Siri";
+"Save and copy by asking Siri or searching." = "Salvează și copiază cerându-i lui Siri sau căutând.";
+"Nothing to set up." = "Nimic de configurat.";
+"Start with this one" = "Începe cu aceasta";
+"Copy something, then say this to Siri. Cutling opens with it, ready to save." = "Copiază ceva, apoi spune-i asta lui Siri. Cutling se deschide cu textul, gata de salvat.";
+"Not tried yet" = "Încă neîncercată";
+"You ran it. You’re set." = "Ai rulat-o. Ești gata.";
+"Ways to run it" = "Cum o rulezi";
+"Ask Siri" = "Întreabă-l pe Siri";
+"Say the words above." = "Spune cuvintele de mai sus.";
+"Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard." = "Glisează în jos pe ecranul principal, scrie Cutling, apoi atinge Adaugă din clipboard.";
+"Action Button" = "Butonul Acțiune";
+"Press and hold it to save what you copied." = "Ține-l apăsat ca să salvezi ce ai copiat.";
+"Set It Up" = "Configurează";
+"More shortcuts" = "Mai multe scurtături";
+"Find" = "Găsește";
+"In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on." = "În aplicația Scurtături, fiecare e o dală de rulat, de adăugat pe ecranul principal sau de dezvoltat.";
+"Apple’s Shortcuts app isn’t installed." = "Aplicația Scurtături de la Apple nu e instalată.";
+"Get Shortcuts" = "Obține Scurtături";
+"One press saves what you copied." = "O apăsare salvează ce ai copiat.";
+"Open **Settings** and tap **Action Button**." = "Deschide **Configurări** și atinge **Butonul Acțiune**.";
+"Swipe to **Shortcut**." = "Glisează până la **Scurtătură**.";
+"Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**." = "Atinge **Alegeți o scurtătură**, caută **Cutling**, apoi atinge **Adaugă din clipboard**.";
+"It ran. You’re set." = "A mers. Ești gata.";
+"Then copy some text and press and hold the Action button." = "Acum copiază un text și ține apăsat butonul Acțiune.";
+"Or swipe down on the Home Screen and type Cutling." = "Sau glisează în jos pe ecranul principal și scrie Cutling.";
+"Say %@ to save what you copied. For more, tap %@ in Cutling, then Shortcuts." = "Spune %@ ca să salvezi ce ai copiat. Pentru mai multe, atinge %@ în Cutling, apoi Scurtături.";
+"Nothing to save from the clipboard" = "Nimic de salvat din clipboard";
+"Already saved" = "Deja salvat";
+"Or swipe down on the Home Screen and type its name." = "Sau glisează în jos pe ecranul principal și scrie-i numele.";

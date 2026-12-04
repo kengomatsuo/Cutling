@@ -998,3 +998,36 @@
 "Keep on This Device" = "نگه داشتن در این دستگاه";
 "Delete from This Device" = "حذف از این دستگاه";
 "Added · shortened to fit" = "اضافه شد؛ برای جا شدن کوتاه شد";
+
+/* Shortcuts teaching (REL-66, docs/onboarding-strings-brief.md) */
+"Shortcuts" = "میان‌برها";
+"Siri Tips" = "نکته‌های Siri";
+"Save and copy by asking Siri or searching." = "با درخواست از Siri یا جستجو، ذخیره و کپی کنید.";
+"Nothing to set up." = "چیزی برای تنظیم نیست.";
+"Start with this one" = "از این یکی شروع کنید";
+"Copy something, then say this to Siri. Cutling opens with it, ready to save." = "چیزی را کپی کنید، بعد این را به Siri بگویید. کاتلینگ با آن باز می‌شود، آمادهٔ ذخیره.";
+"Not tried yet" = "هنوز امتحان نشده";
+"You ran it. You’re set." = "اجرایش کردید. همه‌چیز آماده است.";
+"Ways to run it" = "راه‌های اجرا";
+"Ask Siri" = "از Siri بخواهید";
+"Say the words above." = "کلمه‌های بالا را بگویید.";
+"Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard." = "در صفحهٔ اصلی به پایین بکشید، Cutling را تایپ کنید و بعد Add from Clipboard را بزنید.";
+"Action Button" = "Action Button";
+"Press and hold it to save what you copied." = "آن را نگه دارید تا آنچه کپی کرده‌اید ذخیره شود.";
+"Set It Up" = "تنظیم کنید";
+"More shortcuts" = "میان‌برهای بیشتر";
+"Find" = "یافتن";
+"In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on." = "در اپ Shortcuts هر کدام کاشی‌ای است برای اجرا، افزودن به صفحهٔ اصلی یا ساختن روی آن.";
+"Apple’s Shortcuts app isn’t installed." = "اپ Shortcuts اپل نصب نیست.";
+"Get Shortcuts" = "دریافت Shortcuts";
+"One press saves what you copied." = "با یک فشار، آنچه کپی کرده‌اید ذخیره می‌شود.";
+"Open **Settings** and tap **Action Button**." = "**Settings** را باز کنید و **Action Button** را بزنید.";
+"Swipe to **Shortcut**." = "تا **Shortcut** بکشید.";
+"Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**." = "**Choose a Shortcut** را بزنید، **Cutling** را جستجو کنید و بعد **Add from Clipboard** را بزنید.";
+"It ran. You’re set." = "کار کرد. همه‌چیز آماده است.";
+"Then copy some text and press and hold the Action button." = "حالا متنی را کپی کنید و Action Button را نگه دارید.";
+"Or swipe down on the Home Screen and type Cutling." = "یا در صفحهٔ اصلی به پایین بکشید و Cutling را تایپ کنید.";
+"Say %@ to save what you copied. For more, tap %@ in Cutling, then Shortcuts." = "بگویید %@ تا آنچه کپی کرده‌اید ذخیره شود. برای بیشتر، در کاتلینگ %@ و بعد میان‌برها را بزنید.";
+"Nothing to save from the clipboard" = "چیزی در کلیپ‌بورد برای ذخیره نیست";
+"Already saved" = "قبلاً ذخیره شده";
+"Or swipe down on the Home Screen and type its name." = "یا در صفحهٔ اصلی به پایین بکشید و نامش را تایپ کنید.";

@@ -1006,3 +1006,36 @@
 "Keep on This Device" = "Itago sa Device na Ito";
 "Delete from This Device" = "Burahin sa Device na Ito";
 "Added · shortened to fit" = "Naidagdag. Pinaikli para magkasya.";
+
+/* Shortcuts teaching (REL-66, docs/onboarding-strings-brief.md) */
+"Shortcuts" = "Mga Shortcut";
+"Siri Tips" = "Mga Siri Tip";
+"Save and copy by asking Siri or searching." = "Mag-save at mag-copy sa pagtanong kay Siri o sa pag-search.";
+"Nothing to set up." = "Walang kailangang i-set up.";
+"Start with this one" = "Magsimula rito";
+"Copy something, then say this to Siri. Cutling opens with it, ready to save." = "Mag-copy ng kahit ano, saka sabihin ito kay Siri. Bubukas ang Cutling dala ito, handang i-save.";
+"Not tried yet" = "Hindi pa nasusubukan";
+"You ran it. You’re set." = "Napatakbo mo na. Handa ka na.";
+"Ways to run it" = "Paano ito patakbuhin";
+"Ask Siri" = "Tanungin si Siri";
+"Say the words above." = "Sabihin ang mga salita sa itaas.";
+"Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard." = "Mag-swipe pababa sa Home Screen, i-type ang Cutling, saka i-tap ang Add from Clipboard.";
+"Action Button" = "Action Button";
+"Press and hold it to save what you copied." = "Pindutin ito nang matagal para i-save ang kinopya mo.";
+"Set It Up" = "I-set Up";
+"More shortcuts" = "Iba pang shortcut";
+"Find" = "Hanapin";
+"In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on." = "Sa Shortcuts app, tile ang bawat isa na puwedeng patakbuhin, idagdag sa Home Screen, o dagdagan.";
+"Apple’s Shortcuts app isn’t installed." = "Hindi naka-install ang Shortcuts app ng Apple.";
+"Get Shortcuts" = "Kunin ang Shortcuts";
+"One press saves what you copied." = "Isang pindot lang, naka-save na ang kinopya mo.";
+"Open **Settings** and tap **Action Button**." = "Buksan ang **Settings** at i-tap ang **Action Button**.";
+"Swipe to **Shortcut**." = "Mag-swipe hanggang **Shortcut**.";
+"Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**." = "I-tap ang **Choose a Shortcut**, i-search ang **Cutling**, saka i-tap ang **Add from Clipboard**.";
+"It ran. You’re set." = "Gumana. Handa ka na.";
+"Then copy some text and press and hold the Action button." = "Ngayon, mag-copy ng text at pindutin nang matagal ang Action button.";
+"Or swipe down on the Home Screen and type Cutling." = "O mag-swipe pababa sa Home Screen at i-type ang Cutling.";
+"Say %@ to save what you copied. For more, tap %@ in Cutling, then Shortcuts." = "Sabihin ang %@ para i-save ang kinopya mo. Para sa iba pa, i-tap ang %@ sa Cutling, saka Mga Shortcut.";
+"Nothing to save from the clipboard" = "Walang mase-save mula sa clipboard";
+"Already saved" = "Naka-save na";
+"Or swipe down on the Home Screen and type its name." = "O mag-swipe pababa sa Home Screen at i-type ang pangalan nito.";

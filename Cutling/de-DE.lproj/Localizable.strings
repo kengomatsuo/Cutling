@@ -998,3 +998,36 @@
 "Keep on This Device" = "Auf diesem Gerät behalten";
 "Delete from This Device" = "Von diesem Gerät löschen";
 "Added · shortened to fit" = "Hinzugefügt · am Ende gekürzt";
+
+/* Shortcuts teaching (REL-66, docs/onboarding-strings-brief.md) */
+"Shortcuts" = "Kurzbefehle";
+"Siri Tips" = "Siri-Tipps";
+"Save and copy by asking Siri or searching." = "Sichere und kopiere mit Siri oder über die Suche.";
+"Nothing to set up." = "Nichts einzurichten.";
+"Start with this one" = "Fang mit diesem an";
+"Copy something, then say this to Siri. Cutling opens with it, ready to save." = "Kopiere etwas und sag das zu Siri. Cutling öffnet sich damit, bereit zum Sichern.";
+"Not tried yet" = "Noch nicht ausprobiert";
+"You ran it. You’re set." = "Hat geklappt. Du bist startklar.";
+"Ways to run it" = "So startest du ihn";
+"Ask Siri" = "Siri fragen";
+"Say the words above." = "Sag die Worte oben.";
+"Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard." = "Streich auf dem Home-Bildschirm nach unten, gib Cutling ein und tippe auf „Aus Zwischenablage hinzufügen“.";
+"Action Button" = "Aktionstaste";
+"Press and hold it to save what you copied." = "Halte sie gedrückt, um Kopiertes zu sichern.";
+"Set It Up" = "Einrichten";
+"More shortcuts" = "Weitere Kurzbefehle";
+"Find" = "Finden";
+"In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on." = "In der App Kurzbefehle kannst du jeden davon starten, zum Home-Bildschirm hinzufügen oder ausbauen.";
+"Apple’s Shortcuts app isn’t installed." = "Apples App Kurzbefehle ist nicht installiert.";
+"Get Shortcuts" = "Kurzbefehle laden";
+"One press saves what you copied." = "Ein Druck sichert, was du kopiert hast.";
+"Open **Settings** and tap **Action Button**." = "Öffne **Einstellungen** und tippe auf **Aktionstaste**.";
+"Swipe to **Shortcut**." = "Wische zu **Kurzbefehl**.";
+"Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**." = "Tippe auf **Kurzbefehl auswählen**, suche nach **Cutling** und tippe auf **Aus Zwischenablage hinzufügen**.";
+"It ran. You’re set." = "Hat geklappt. Du bist startklar.";
+"Then copy some text and press and hold the Action button." = "Kopiere jetzt einen Text und halte die Aktionstaste gedrückt.";
+"Or swipe down on the Home Screen and type Cutling." = "Oder streich auf dem Home-Bildschirm nach unten und gib Cutling ein.";
+"Say %@ to save what you copied. For more, tap %@ in Cutling, then Shortcuts." = "Sag %@, um Kopiertes zu sichern. Mehr findest du in Cutling unter %@ und dann Kurzbefehle.";
+"Nothing to save from the clipboard" = "Nichts zum Sichern kopiert";
+"Already saved" = "Schon gesichert";
+"Or swipe down on the Home Screen and type its name." = "Oder streich auf dem Home-Bildschirm nach unten und gib seinen Namen ein.";

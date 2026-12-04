@@ -843,3 +843,36 @@
 "Keep on This Device" = "Keep on This Device";
 "Delete from This Device" = "Delete from This Device";
 "Added · shortened to fit" = "Added. Shortened to fit.";
+
+/* Shortcuts teaching (REL-66, docs/onboarding-strings-brief.md) */
+"Shortcuts" = "Shortcuts";
+"Siri Tips" = "Siri Tips";
+"Save and copy by asking Siri or searching." = "Save and copy by asking Siri or searching.";
+"Nothing to set up." = "Nothing to set up.";
+"Start with this one" = "Start with this one";
+"Copy something, then say this to Siri. Cutling opens with it, ready to save." = "Copy something, then say this to Siri. Cutling opens with it, ready to save.";
+"Not tried yet" = "Not tried yet";
+"You ran it. You’re set." = "You ran it. You’re set.";
+"Ways to run it" = "Ways to run it";
+"Ask Siri" = "Ask Siri";
+"Say the words above." = "Say the words above.";
+"Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard." = "Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard.";
+"Action Button" = "Action Button";
+"Press and hold it to save what you copied." = "Press and hold it to save what you copied.";
+"Set It Up" = "Set It Up";
+"More shortcuts" = "More shortcuts";
+"Find" = "Find";
+"In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on." = "In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on.";
+"Apple’s Shortcuts app isn’t installed." = "Apple’s Shortcuts app isn’t installed.";
+"Get Shortcuts" = "Get Shortcuts";
+"One press saves what you copied." = "One press saves what you copied.";
+"Open **Settings** and tap **Action Button**." = "Open **Settings** and tap **Action Button**.";
+"Swipe to **Shortcut**." = "Swipe to **Shortcut**.";
+"Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**." = "Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**.";
+"It ran. You’re set." = "It ran. You’re set.";
+"Then copy some text and press and hold the Action button." = "Then copy some text and press and hold the Action button.";
+"Or swipe down on the Home Screen and type Cutling." = "Or swipe down on the Home Screen and type Cutling.";
+"Say %@ to save what you copied. For more, tap %@ in Cutling, then Shortcuts." = "Say %@ to save what you copied. For more, tap %@ in Cutling, then Shortcuts.";
+"Nothing to save from the clipboard" = "Nothing to save from the clipboard";
+"Already saved" = "Already saved";
+"Or swipe down on the Home Screen and type its name." = "Or swipe down on the Home Screen and type its name.";
