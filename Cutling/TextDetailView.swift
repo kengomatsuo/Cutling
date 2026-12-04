@@ -40,6 +40,9 @@ struct TextDetailView: View {
     @State private var saveTipCounted = false
     @AppStorage(ShortcutTeaching.Key.showSiriTips) private var showSiriTips = true
     @AppStorage(ShortcutTeaching.Key.saveTipDismissed) private var saveTipDismissed = false
+    @AppStorage(ShortcutTeaching.Key.copyTipDismissed) private var copyTipDismissed = false
+    /// Openings of a saved cutling's editor before this one (ShortcutTeaching.copyTipShows), counted as it appears.
+    @State private var editorOpensAtOpen = UserDefaults.standard.integer(forKey: ShortcutTeaching.Key.editorOpens)
     @State private var value: String
     @State private var icon: String
     @State private var showIconPicker = false
@@ -195,6 +198,23 @@ struct TextDetailView: View {
             addRunCount: ShortcutTeaching.addFromClipboardRunCount(), sessions: saveTipSessionsAtOpen,
             textFromClipboard: textFromClipboard, isNewTextEditor: !isEditing,
             walkthroughActive: TutorialCoordinator.shared.isActive)
+    }
+
+    /// `rules.copyTip`: on a saved cutling, Apple's tip with its own saved name in the phrase.
+    private var copyTipShows: Bool {
+        guard let item = existingItem else { return false }
+        return ShortcutTeaching.copyTipShows(
+            siriTips: showSiriTips, dismissed: copyTipDismissed,
+            copyRunCount: ShortcutTeaching.copyCutlingRunCount(), editorOpens: editorOpensAtOpen + 1,
+            isSavedCutling: true, hasName: !item.name.isEmpty,
+            walkthroughActive: TutorialCoordinator.shared.isActive)
+    }
+
+    private var copyTipIntent: OpenCutlingByIDIntent? {
+        guard let item = existingItem else { return nil }
+        let intent = OpenCutlingByIDIntent()
+        intent.target = CutlingAppEntity(id: item.id, name: item.name)
+        return intent
     }
 
     /// The tip counts once per editor session, the first time it is on screen.
@@ -462,6 +482,7 @@ struct TextDetailView: View {
             canPaste = hasClipboardText
             #if os(iOS)
             countSaveTipSession()
+            if isEditing { UserDefaults.standard.set(editorOpensAtOpen + 1, forKey: ShortcutTeaching.Key.editorOpens) }
             #endif
             if !value.isEmpty && !isEditing { scheduleAutoDetect() }
             scheduleBlankSuggestions()
@@ -814,6 +835,19 @@ struct TextDetailView: View {
                     .accessibilityIdentifier("saveSiriTip")
                 } footer: {
                     Text("Or swipe down on the Home Screen and type Cutling.")
+                }
+            }
+            if copyTipShows, let intent = copyTipIntent {
+                Section {
+                    SiriTipView(intent: intent, isVisible: Binding(
+                        get: { !copyTipDismissed },
+                        set: { if !$0 { copyTipDismissed = true } }
+                    ))
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
+                    .accessibilityIdentifier("copySiriTip")
+                } footer: {
+                    Text("Or swipe down on the Home Screen and type its name.")
                 }
             }
             #endif

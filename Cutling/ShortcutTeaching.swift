@@ -23,7 +23,12 @@ nonisolated enum ShortcutTeaching {
         static let saveTipDismissed = "siriTipDismissed.save"
         static let copyTipDismissed = "siriTipDismissed.copy"
         static let saveTipSessions = "siriTipSessions.save"
+        /// How many times a saved cutling's editor has opened, for the tip on a cutling.
+        static let editorOpens = "siriTipEditorOpens"
     }
+
+    /// The tip on a cutling waits for this many openings of a saved cutling's editor, so the fill-in tip (second) has gone.
+    static let copyTipFirstOpening = 4
 
     /// The save tip shows in at most this many editor sessions.
     static let saveTipSessionLimit = 3
@@ -42,6 +47,10 @@ nonisolated enum ShortcutTeaching {
     static func recordCopyCutlingRun(defaults: UserDefaults? = group) {
         guard let defaults else { return }
         defaults.set(defaults.integer(forKey: Key.copyRunCount) + 1, forKey: Key.copyRunCount)
+    }
+
+    static func copyCutlingRunCount(defaults: UserDefaults? = group) -> Int {
+        defaults?.integer(forKey: Key.copyRunCount) ?? 0
     }
 
     static func addFromClipboardRunCount(defaults: UserDefaults? = group) -> Int {
@@ -69,6 +78,13 @@ nonisolated enum ShortcutTeaching {
                              textFromClipboard: Bool, isNewTextEditor: Bool, walkthroughActive: Bool) -> Bool {
         siriTips && !dismissed && addRunCount == 0 && sessions < saveTipSessionLimit
             && textFromClipboard && isNewTextEditor && !walkthroughActive
+    }
+
+    /// `rules.copyTip`: a saved, named cutling's editor, opened at least four times, "Copy NAME from Cutling" never run.
+    static func copyTipShows(siriTips: Bool, dismissed: Bool, copyRunCount: Int, editorOpens: Int,
+                             isSavedCutling: Bool, hasName: Bool, walkthroughActive: Bool) -> Bool {
+        siriTips && !dismissed && copyRunCount == 0 && editorOpens >= copyTipFirstOpening
+            && isSavedCutling && hasName && !walkthroughActive
     }
 
     /// Turning Siri Tips on again clears both dismissals and the session count, so "on" means the tips can show.
