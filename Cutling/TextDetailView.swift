@@ -11,6 +11,7 @@
 
 import SwiftUI
 #if os(iOS)
+import AppIntents
 import TipKit
 #endif
 
@@ -32,6 +33,13 @@ struct TextDetailView: View {
     private let openedValue: String
 
     @State private var name: String
+    /// The text came from the clipboard (a draft the Control Center control opened, or Paste from Clipboard tapped here).
+    @State private var textFromClipboard: Bool
+    /// Editor sessions that showed the save tip, as of opening: the tip's own count must not switch it off mid-session.
+    @State private var saveTipSessionsAtOpen = UserDefaults.standard.integer(forKey: ShortcutTeaching.Key.saveTipSessions)
+    @State private var saveTipCounted = false
+    @AppStorage(ShortcutTeaching.Key.showSiriTips) private var showSiriTips = true
+    @AppStorage(ShortcutTeaching.Key.saveTipDismissed) private var saveTipDismissed = false
     @State private var value: String
     @State private var icon: String
     @State private var showIconPicker = false
@@ -126,8 +134,10 @@ struct TextDetailView: View {
         initialExpiresAt: Date? = nil,
         initialWasTruncated: Bool = false,
         initialFormat: TextFormat? = nil,
+        initialFromClipboard: Bool = false,
         presentedAsSheet: Bool = true
     ) {
+        _textFromClipboard = State(initialValue: initialFromClipboard)
         self.existingItem = item
         self.presentedAsSheet = presentedAsSheet
         _name = State(initialValue: item?.name ?? initialName)
@@ -173,6 +183,27 @@ struct TextDetailView: View {
     }
 
     var isEditing: Bool { existingItem != nil }
+
+    #if os(iOS)
+    /// `rules.saveTip` (ShortcutTeaching.saveTipShows): under the Text section once the text came from the clipboard.
+    private var saveTipShows: Bool {
+        #if DEBUG
+        if UserDefaults.standard.string(forKey: "SIRI_TIP") == "save", !isEditing { return !saveTipDismissed }
+        #endif
+        return ShortcutTeaching.saveTipShows(
+            siriTips: showSiriTips, dismissed: saveTipDismissed,
+            addRunCount: ShortcutTeaching.addFromClipboardRunCount(), sessions: saveTipSessionsAtOpen,
+            textFromClipboard: textFromClipboard, isNewTextEditor: !isEditing,
+            walkthroughActive: TutorialCoordinator.shared.isActive)
+    }
+
+    /// The tip counts once per editor session, the first time it is on screen.
+    private func countSaveTipSession() {
+        guard saveTipShows, !saveTipCounted else { return }
+        saveTipCounted = true
+        UserDefaults.standard.set(saveTipSessionsAtOpen + 1, forKey: ShortcutTeaching.Key.saveTipSessions)
+    }
+    #endif
 
     /// What Save keeps as the name: the person's, or the one Apple's model suggested.
     private var savedName: String { name.isEmpty ? (suggestedName ?? "") : name }
@@ -429,6 +460,9 @@ struct TextDetailView: View {
         .onAppear {
             checkClipboard()
             canPaste = hasClipboardText
+            #if os(iOS)
+            countSaveTipSession()
+            #endif
             if !value.isEmpty && !isEditing { scheduleAutoDetect() }
             scheduleBlankSuggestions()
             scheduleSuggestedName()
@@ -768,6 +802,21 @@ struct TextDetailView: View {
                 }
                 .font(.caption)
             }
+            #if os(iOS)
+            if saveTipShows {
+                Section {
+                    SiriTipView(intent: AddFromClipboardIntent(), isVisible: Binding(
+                        get: { !saveTipDismissed },
+                        set: { if !$0 { saveTipDismissed = true } }
+                    ))
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
+                    .accessibilityIdentifier("saveSiriTip")
+                } footer: {
+                    Text("Or swipe down on the Home Screen and type Cutling.")
+                }
+            }
+            #endif
             if CutlingWords.enabled {
                 // Keywords as tokens with one field, as Photos keeps a photo's keywords and Reminders a reminder's tags;
                 // what Apple's model suggests waits under them until kept.
@@ -1563,6 +1612,13 @@ struct TextDetailView: View {
         #endif
     }
     
+    private func markTextFromClipboard() {
+        #if os(iOS)
+        withAnimation(.smooth) { textFromClipboard = true }
+        countSaveTipSession()
+        #endif
+    }
+
     private func pasteFromClipboard() {
         let clipboard = CutlingPasteboard.readText(allowHTML: true)
         // Formatted sources become Formatted unless the user chose another format.
@@ -1572,6 +1628,7 @@ struct TextDetailView: View {
            markdown.count <= RichText.maxStoredLength {
             isPasting = true
             canPaste = false
+            markTextFromClipboard()
             let oldValue = value
             let oldFormat = format
             format = .rich
@@ -1586,6 +1643,7 @@ struct TextDetailView: View {
         if let newText = clipboard.plain, !newText.isEmpty {
             isPasting = true
             canPaste = false
+            markTextFromClipboard()
             let oldValue = value
             value = newText
             undoHandler.registerUndo(from: oldValue, to: newText, actionName: String(localized: "Paste")) { value = $0 }

@@ -22,6 +22,7 @@ struct AddFromClipboardIntent: AppIntent {
     func perform() async throws -> some IntentResult {
         let defaults = UserDefaults(suiteName: "group.com.matsuokengo.Cutling")
         defaults?.set(CutlingScreen.addFromClipboard.rawValue, forKey: "pendingControlAction")
+        ShortcutTeaching.recordAddFromClipboardRun()
         return .result()
     }
 }

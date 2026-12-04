@@ -35,6 +35,8 @@ struct SetupWhatYouCanDoPage: View {
                                   detail: "Tap an image cutling to copy it to your clipboard, then paste it into the app you're using (usually by tapping and holding, then selecting Paste). Apple currently does not support directly pasting an image on this app."),
                     AppleSheetRow(symbol: "doc.on.clipboard", title: "Add from Clipboard",
                                   detail: "Copy any text, then in the Cutling keyboard tap the add key next to delete and choose Add from Clipboard to save it as a new cutling"),
+                    AppleSheetRow(symbol: UIImage(systemName: "siri") == nil ? "mic.fill" : "siri", title: "Ask Siri",
+                                  detail: "Say \(ShortcutTeaching.phrase(ShortcutTeaching.hero, cutlingName: nil)) to save what you copied. For more, tap \(Image(systemName: "keyboard")) in Cutling, then Shortcuts."),
                     AppleSheetRow(symbol: "square.and.arrow.up", title: "Save from Anywhere",
                                   detail: "Send text, links, or images to Cutling straight from any app's Share Sheet or the Action extension."),
                 ])

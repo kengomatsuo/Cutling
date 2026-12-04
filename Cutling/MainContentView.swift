@@ -75,6 +75,8 @@ struct MainContentView: View {
     @Binding var pendingOpenCutlingID: UUID?
     @Binding var copiedCutlingName: String?
 
+    @State private var clipboardNotice: ClipboardNotice?
+
     // MARK: Navigation
     @State var selectedItem: Cutling? = nil
     @State private var showRecentlyDeleted = false
@@ -189,13 +191,29 @@ struct MainContentView: View {
 
     @ViewBuilder
     private func copiedBanner(name: String) -> some View {
+        banner(Text("Copied \"\(name)\""), symbol: "checkmark.circle.fill", tint: Cutling.defaultTint)
+    }
+
+    /// What Add from Clipboard says when no draft opens: nothing readable was copied, or it is already a cutling.
+    enum ClipboardNotice { case nothing, duplicate }
+
+    @ViewBuilder
+    private func noticeBanner(_ notice: ClipboardNotice) -> some View {
+        switch notice {
+        case .nothing: banner(Text("Nothing to save from the clipboard"), symbol: "clipboard", tint: .secondary)
+        case .duplicate: banner(Text("Already saved"), symbol: "checkmark.circle.fill", tint: Cutling.defaultTint)
+        }
+    }
+
+    @ViewBuilder
+    private func banner(_ text: Text, symbol: String, tint: Color) -> some View {
         let content = Label {
-            Text("Copied \"\(name)\"")
+            text
                 .font(.subheadline.weight(.medium))
                 .lineLimit(1)
         } icon: {
-            Image(systemName: "checkmark.circle.fill")
-                .foregroundStyle(Cutling.defaultTint)
+            Image(systemName: symbol)
+                .foregroundStyle(tint)
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 11)
@@ -311,6 +329,23 @@ struct MainContentView: View {
                     }
                 }
                 .animation(.spring(duration: 0.35, bounce: 0.2), value: copiedCutlingName)
+                .overlay(alignment: .bottom) {
+                    if let notice = clipboardNotice {
+                        noticeBanner(notice)
+                            .padding(.bottom, 12)
+                            .transition(.move(edge: .bottom).combined(with: .opacity))
+                            .allowsHitTesting(false)
+                            .accessibilityIdentifier("clipboardBanner")
+                    }
+                }
+                .animation(.spring(duration: 0.35, bounce: 0.2), value: clipboardNotice)
+                .onChange(of: clipboardNotice) { _, notice in
+                    guard notice != nil else { return }
+                    Task {
+                        try? await Task.sleep(for: .seconds(1.8))
+                        withAccessibleAnimation(.easeOut(duration: 0.25)) { clipboardNotice = nil }
+                    }
+                }
                 .onChange(of: copiedCutlingName) { _, name in
                     guard name != nil else { return }
                     #if os(iOS)
@@ -351,6 +386,7 @@ struct MainContentView: View {
                                     initialExpiresAt: draft.expiresAt,
                                     initialWasTruncated: draft.wasTruncated,
                                     initialFormat: draft.format,
+                                    initialFromClipboard: draft.fromClipboard,
                                     presentedAsSheet: true
                                 )
                             case .image:
@@ -406,11 +442,21 @@ struct MainContentView: View {
                     if let data = imageData {
                         if store.findDuplicateImage(data: data) == nil {
                             present(NewCutlingDraft(kind: .image, name: String(localized: "Shared Image"), imageData: data))
+                        } else {
+                            clipboardNotice = .duplicate
                         }
                     } else {
                         let clipboard = CutlingPasteboard.readText(allowHTML: true)
-                        if let string = clipboard.plain, !string.isEmpty, store.findDuplicateText(value: string) == nil {
-                            present(textDraft(plain: string, markdown: clipboard.markdown))
+                        if let string = clipboard.plain, !string.isEmpty {
+                            if store.findDuplicateText(value: string) == nil {
+                                var draft = textDraft(plain: string, markdown: clipboard.markdown)
+                                draft.fromClipboard = true
+                                present(draft)
+                            } else {
+                                clipboardNotice = .duplicate
+                            }
+                        } else {
+                            clipboardNotice = .nothing
                         }
                     }
                 }

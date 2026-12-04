@@ -37,6 +37,10 @@
 	</array>
 	<key>CoreSpotlightContinuation</key>
 	<true/>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>shortcuts</string>
+	</array>
 	<key>UIApplicationShortcutItems</key>
 	<array>
 		<dict>

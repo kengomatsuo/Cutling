@@ -32,6 +32,7 @@ struct OpenCutlingByIDIntent: OpenIntent {
     @MainActor
     func perform() async throws -> some IntentResult {
         try CutlingIntentCopy.copy(id: target.id)
+        ShortcutTeaching.recordCopyCutlingRun()
 
         // Flag for the main app to render a "Copied" banner on scene-active: only once something was copied.
         UserDefaults(suiteName: "group.com.matsuokengo.Cutling")?

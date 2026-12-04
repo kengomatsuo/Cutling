@@ -182,6 +182,8 @@ struct NewCutlingDraft: Identifiable, Equatable {
     var expiresAt: Date? = nil
     var wasTruncated: Bool = false
     var format: TextFormat? = nil
+    /// The text was read from the clipboard by Add from Clipboard (the Control Center control), so the editor may teach the Siri phrase.
+    var fromClipboard: Bool = false
 }
 
 // MARK: - Cutling Drag & Drop Payload

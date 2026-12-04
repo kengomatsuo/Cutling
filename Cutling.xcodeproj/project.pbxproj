@@ -284,6 +284,7 @@
 				Placeholders.swift,
 				RichText.swift,
 				ShortcutResults.swift,
+				ShortcutTeaching.swift,
 			);
 			target = CFC7CC9A2FA7AFD10046275C /* CutlingWidgetsExtension */;
 		};
