@@ -26,8 +26,6 @@ final class TrackpadFadeFilmUITests: XCTestCase {
         app.launchArguments += ["-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-FILLIN_TEST"]
         app.launch()
         sleep(2)
-        // FILM_LANDSCAPE=1 (TEST_RUNNER_FILM_LANDSCAPE) films both keyboards in landscape.
-        if ProcessInfo.processInfo.environment["FILM_LANDSCAPE"] == "1" { XCUIDevice.shared.orientation = .landscapeLeft; sleep(2) }
         let field = openKeyboardTestField(in: app)
         backToEnglish(app)
         app.typeText("The quick brown fox jumps over the lazy dog")
@@ -45,5 +43,33 @@ final class TrackpadFadeFilmUITests: XCTestCase {
         sleep(1)
         for round in 1...2 { mark("cutling hold \(round)"); hold(space) }
         _ = field
+    }
+
+    /// Both keyboards in landscape, in Safari's address field: Cutling's own app stands in portrait on an iPhone, so its
+    /// field cannot show a landscape keyboard.
+    @MainActor func testBothKeyboardsInSafariLandscape() throws {
+        addCutlingKeyboardInSettings()
+        let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        safari.launch()
+        XCUIDevice.shared.orientation = .landscapeLeft
+        sleep(2)
+        let address = safari.descendants(matching: .any).matching(NSPredicate(format: "identifier == 'TabBarItemTitle' OR label IN {'Address', 'Search or enter website name'}")).firstMatch
+        XCTAssertTrue(address.waitForExistence(timeout: 20), "No address field in Safari")
+        address.tap()
+        sleep(2)
+        backToEnglish(safari)
+        sleep(1)
+        let intro = safari.keyboards.buttons["Continue"].firstMatch
+        if intro.waitForExistence(timeout: 2) { intro.tap(); sleep(1) }
+        let apple = safari.keys["space"].firstMatch
+        XCTAssertTrue(apple.waitForExistence(timeout: 5), "No space key on Apple's keyboard")
+        for round in 1...2 { mark("apple hold \(round)"); hold(apple) }
+        switchToCutlingKeyboard(in: safari)
+        XCTAssertTrue(cutlingKeyboardIsUp(in: safari), "Cutling did not come up")
+        let space = safari.descendants(matching: .any).matching(NSPredicate(format: "label == 'Space'")).firstMatch
+        XCTAssertTrue(space.waitForExistence(timeout: 5), "No space key on Cutling's keyboard")
+        sleep(1)
+        for round in 1...2 { mark("cutling hold \(round)"); hold(space) }
+        XCUIDevice.shared.orientation = .portrait
     }
 }
