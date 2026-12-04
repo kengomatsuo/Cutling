@@ -8,6 +8,8 @@ Cutling is a SwiftUI-first iOS/macOS clipboard manager with **no third-party dep
 
 Open `Cutling.xcodeproj` (Xcode 16+, `fileSystemSynchronizedGroups`). Minimum deployment iOS 17.0 / macOS 14.0: the minimum is the oldest iOS the app and keyboard actually run on, proved by `scripts/walk-oldest-ios.sh` on that iOS's simulator through the device queue before a build ships. `CutlingUITests` (XCUITest + fastlane snapshot) automates screenshots; no unit test suite exists.
 
+One build at a time, made by the integration session only once no ask for a change is waiting, every builder and agent has finished, and every touched Swift file passes the Xcode agent check (`xcode-mcp.ts check`) and its static or logic tests; agents never build, because each build holds the shared Mac for many minutes and parallel builds stall every session and the simulator queue.
+
 Always use `./deploy.sh <command>` (bump, build, binary, snap, frame, screenshots, metadata, metadata_mac, upload, all, release_notes, release_notes_mac, web, dist, mas), never `fastlane` directly. Commands: [docs/deploy-commands.md](docs/deploy-commands.md). Release steps: [docs/release-workflow.md](docs/release-workflow.md).
 
 **No App Store binary contains Sparkle:** the `Cutling` target ships iOS and macOS App Store builds without it; only `Cutling (Direct)` links it (details in `.claude/rules/deploy.md`).
