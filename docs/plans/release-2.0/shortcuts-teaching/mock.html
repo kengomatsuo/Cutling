@@ -1,0 +1,351 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Cutling Shortcuts teaching mocks</title>
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  b { font-weight: inherit; }
+</style>
+<body>
+<script type="module">
+// Every size, colour and word below is read from spec.json. check.mjs fails this file on any other number or sentence.
+const S = await (await fetch('spec.json')).json();
+const q = new URLSearchParams(location.search);
+const THEME = q.get('theme') || 'light';
+const SCREEN = q.get('screen') || 'map';
+const N = S.chrome.allowed, TY = S.type, K = S.component, CH = S.chrome, A = CH.artboard;
+const copy = k => { if (!(k in S.copy)) throw new Error('copy key missing: ' + k); return S.copy[k]; };
+const old = k => { if (!(k in S.existingCopy)) throw new Error('existing key missing: ' + k); return S.existingCopy[k]; };
+const phrase = id => S.phrases.quoteOpen + S.phrases[id].en + S.phrases.quoteClose;
+const col = t => ({ ...S.color[t], brand: S.color.brandGreen.srgb, white: S.color.white });
+
+const UNITLESS = new Set(['fontWeight', 'opacity', 'flex', 'zIndex', 'flexGrow', 'flexShrink']);
+function h(tag, style, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(style || {})) {
+    // A value spec.json lacks arrives here as undefined or NaN: stop the render and name the property.
+    if (v === undefined || Number.isNaN(v) || /undefined|NaN/.test(String(v))) throw new Error(`no value in spec.json for the ${k} of a <${tag}>`);
+    e.style[k] = typeof v === 'number' && !UNITLESS.has(k) ? v + 'px' : v;
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) e.append(kid);
+  return e;
+}
+const col_ = (style, ...kids) => h('div', { display: 'flex', flexDirection: 'column', ...style }, ...kids);
+const row_ = (style, ...kids) => h('div', { display: 'flex', flexDirection: 'row', ...style }, ...kids);
+function text(str, type, color, extra) {
+  const e = h('div', { fontSize: TY[type].size, lineHeight: TY[type].line + 'px', fontWeight: TY[type].weight || TY.weight.regular, color, ...extra });
+  // **bold** marks a control's name, as SetupStepLine renders it.
+  String(str).split('**').forEach((part, i) => e.append(i % N.two ? h('span', { fontWeight: TY.weight.semibold }, part) : part));
+  return e;
+}
+function sym(name, size, color, extra) {
+  const box = size * CH.symbolScale;
+  const url = `url("sym/${name}.png")`;
+  return h('div', { width: box, height: box, flexShrink: N.zero, backgroundColor: color, webkitMaskImage: url, maskImage: url,
+    webkitMaskSize: 'contain', maskSize: 'contain', webkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', webkitMaskPosition: 'center', maskPosition: 'center', ...extra });
+}
+// Text of a built element: its style, weight and colour come from spec.text[key].
+function tx(key, str, c, extra) {
+  const t = S.text[key];
+  if (!t) throw new Error(`no text entry in spec.json for ${key}`);
+  return text(str, t.style, c[t.color], { ...(t.weight ? { fontWeight: TY.weight[t.weight] } : {}), ...extra });
+}
+const center = (w, hh, ...kids) => h('div', { width: w, height: hh, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: N.zero }, ...kids);
+
+// ---- device furniture (chrome: drawn, never built) ----
+function statusBar(c, p) {
+  return row_({ height: p.statusBar, alignItems: 'flex-end', justifyContent: 'space-between', padding: `${N.zero} ${p.statusInset}px`, position: 'absolute', left: N.zero, right: N.zero, top: N.zero },
+    text(S.sample.time, 'headline', c.white),
+    row_({ gap: p.statusGap, alignItems: 'center' }, sym('cellularbars', p.statusGlyph, c.white), sym('wifi', p.statusGlyph, c.white), sym('battery.100percent', p.statusGlyph, c.white)));
+}
+function glassButton(c, p, glyph, opts = {}) {
+  return h('div', { width: p.navButton, height: p.navButton, borderRadius: p.navButton, background: opts.fill || c.glass, border: `${N.one}px solid ${c.glassEdge}`,
+    display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: N.zero }, sym(glyph, p.navGlyph, opts.ink || c.label));
+}
+function navBar(c, p, { lead, title, trail }) {
+  return row_({ height: p.nav, alignItems: 'center', padding: `${N.zero} ${p.navInset}px`, flexShrink: N.zero, position: 'relative' },
+    lead ? glassButton(c, p, lead) : center(p.navButton, p.navButton),
+    h('div', { flex: N.one, display: 'flex', justifyContent: 'center' }, title ? text(title, 'headline', c.label) : null),
+    trail === 'save' ? glassButton(c, p, 'checkmark', { fill: c.brand, ink: c.white }) : center(p.navButton, p.navButton));
+}
+function phone(theme, { nav, body, bottom, surface = 'sheet', align = 'flex-start', overlay }) {
+  const c = col(theme), p = CH.phone;
+  const sheet = col_({ position: 'absolute', left: N.zero, right: N.zero, top: p.sheetTop, bottom: N.zero, background: c[surface],
+    borderTopLeftRadius: p.sheetRadius, borderTopRightRadius: p.sheetRadius, overflow: 'hidden' },
+    navBar(c, p, nav),
+    col_({ flex: N.one, overflow: 'hidden', justifyContent: align, minHeight: N.zero }, body),
+    bottom,
+    h('div', { position: 'absolute', left: `calc(${N.half}% - ${p.homeW / N.two}px)`, bottom: p.homeBottom, width: p.homeW, height: p.homeH, borderRadius: p.homeH, background: c.label }));
+  return h('div', { width: p.w, height: p.h, borderRadius: p.radius, overflow: 'hidden', position: 'relative', background: c.backdrop, flexShrink: N.zero },
+    statusBar(c, p), sheet, overlay);
+}
+
+// ---- AppleSheetPage and its parts (built: values under component.page, component.rows) ----
+function pageHeader(c, title, subtitle) {
+  return col_({ gap: K.page.headerGap, paddingBottom: K.page.headerBottom },
+    tx('page.title', title, c),
+    subtitle ? tx('page.subtitle', subtitle, c) : null);
+}
+function pageBody(c, inset, ...kids) {
+  return col_({ padding: `${K.page.topPadding}px ${inset}px ${K.page.contentBottom}px`, flexShrink: N.zero }, ...kids);
+}
+function pageButton(c, inset, label) {
+  return col_({ padding: `${N.zero} ${inset}px ${K.page.button.bottom}px`, background: c.sheet, flexShrink: N.zero },
+    h('div', { height: K.page.button.height, borderRadius: K.page.button.height, background: c.brand, display: 'flex', alignItems: 'center', justifyContent: 'center' },
+      tx('page.button', label, c)));
+}
+function sheetRow(c, symbol, title, detail, link) {
+  return row_({ gap: K.rows.gap, alignItems: 'flex-start' },
+    center(K.rows.symbolFrame, K.rows.symbol * CH.symbolScale, sym(symbol, K.rows.symbol, c.brand)),
+    col_({ gap: K.rows.titleDetailGap, flex: N.one },
+      tx('row.title', title, c),
+      detail,
+      link ? h('div', { minHeight: K.rows.linkMinHeight, paddingTop: K.rows.linkTop }, tx('row.link', link, c)) : null));
+}
+const detailText = (c, str) => tx('row.detail', str, c);
+const sectionHeader = (c, str) => tx('section.header', str, c, { paddingTop: K.sectionHeader.top, paddingBottom: K.sectionHeader.bottom });
+function stateLine(c, ran, idleKey, ranKey, top) {
+  const key = ran ? 'state.ran' : 'state.idle';
+  return row_({ gap: K.hero.stateGap, alignItems: 'center', paddingTop: top },
+    sym(S.symbols[key], K.hero.stateGlyph, c[S.text[key].color]),
+    tx(key, copy(ran ? ranKey : idleKey), c));
+}
+
+// ---- the Shortcuts page (C1, C2, C3, C4, G1) ----
+function heroCard(c, ran) {
+  const H = K.hero, hero = S.shortcutsList.hero;
+  return col_({ background: c[H.surface], borderRadius: H.radius, padding: H.padding },
+    row_({ gap: H.tileGap, alignItems: 'center' },
+      h('div', { width: H.tile, height: H.tile, borderRadius: H.tileRadius, background: c.brand, display: 'flex', alignItems: 'center', justifyContent: 'center' }, sym(hero.tileSymbol, H.tileGlyph, c.white)),
+      col_({}, tx('hero.name', old('shortTitle.' + hero.id), c), tx('hero.kicker', copy('hero.kicker'), c))),
+    tx('hero.phrase', phrase(hero.id), c, { paddingTop: H.phraseTop }),
+    tx('hero.explain', copy('hero.explain'), c, { paddingTop: H.explainTop }),
+    h('div', { height: H.divider, background: c.separator, marginTop: H.dividerTop }),
+    stateLine(c, ran, 'hero.state.idle', 'hero.state.ran', H.stateTop));
+}
+function waysRows(c, hasAction) {
+  return col_({ gap: K.rows.spacing },
+    sheetRow(c, S.symbols['ways.siri'], copy('ways.siri.title'), detailText(c, copy('ways.siri.detail'))),
+    sheetRow(c, S.symbols['ways.search'], copy('ways.search.title'), detailText(c, copy('ways.search.detail'))),
+    hasAction ? sheetRow(c, S.symbols['ways.action'], copy('ways.action.title'), detailText(c, copy('ways.action.detail')), copy('ways.action.link')) : null);
+}
+function moreList(c) {
+  const M = K.more;
+  return col_({}, S.shortcutsList.groups.map(g => col_({},
+    tx('more.group', copy(g.header), c, { paddingTop: M.groupTop, paddingBottom: M.groupBottom }),
+    g.rows.map((r, i) => col_({},
+      i ? h('div', { height: M.separator, background: c.separator, marginLeft: M.separatorLeading }) : null,
+      row_({ gap: M.gap, alignItems: 'center', padding: `${M.rowPadV}px ${N.zero}` },
+        center(M.iconFrame, M.iconFrame, sym(r.symbol, M.glyph, c.brand)),
+        col_({}, tx('more.title', old('shortTitle.' + r.id), c), tx('more.phrase', phrase(r.id), c))))))));
+}
+function linkBlock(c, missing) {
+  const L = K.linkBlock;
+  if (missing) return col_({ paddingTop: L.top, gap: L.gap, alignItems: 'flex-start' },
+    tx('link.text', copy('missing.text'), c), tx('missing.link', copy('missing.link'), c));
+  return col_({ paddingTop: L.top, gap: L.gap },
+    tx('link.text', copy('link.text'), c),
+    // Stand-in for Apple's ShortcutsLink: iOS draws it.
+    row_({ height: L.shortcutsLinkHeight, borderRadius: L.shortcutsLinkRadius, background: c.label, alignItems: 'center', justifyContent: 'center', gap: K.tip.standIn.gap },
+      sym(S.symbols['settings.row'], L.shortcutsLinkGlyph, c.sheet), text(S.sample.systemStandIn.shortcutsLink, 'headline', c.sheet), sym('arrow.up.forward', TY.footnote.size, c.sheet)));
+}
+function shortcutsPage(theme, { ran = false, hasAction = true, missing = false, end = false, inset = K.page.sideInset } = {}) {
+  const c = col(theme);
+  const top = [pageHeader(c, copy('page.title'), copy('page.subtitle')), heroCard(c, ran), sectionHeader(c, copy('ways.header')), waysRows(c, hasAction)];
+  const tail = [sectionHeader(c, copy('more.header')), moreList(c), linkBlock(c, missing)];
+  return { c, body: pageBody(c, inset, ...(end ? tail : [...top, ...tail])), bottom: pageButton(c, inset, copy('page.button')) };
+}
+
+// ---- Action Button guide (D1, D2) ----
+function settingsStandIn(c) {
+  // Stand-in for the recording of Settings, Action Button: Shortcut selected, a touch on Choose a Shortcut.
+  const V = K.video.standIn, X = S.color.settingsStandIn, W = S.sample.settingsStandIn;
+  const width = CH.phone.w - K.page.sideInset * N.two;
+  const dots = Array.from({ length: V.dots }, (_, i) => h('div', { width: V.dot, height: V.dot, borderRadius: V.dot, background: i === V.selectedDot ? X.text : X.dim }));
+  return h('div', { height: Math.min(K.video.maxHeight, width / K.video.aspect), borderRadius: K.video.radius, border: `${K.video.stroke}px solid ${c.separator}`, background: X.bg,
+    position: 'relative', overflow: 'hidden', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' },
+    h('div', { position: 'absolute', top: N.zero, bottom: N.zero, width: V.rail, background: X.rail }),
+    h('div', { width: V.pillW, height: V.pillH, borderRadius: V.pillRadius, background: X.pill, display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative' }, sym(S.symbols['settings.row'], V.pillGlyph, X.text)),
+    row_({ gap: V.dotGap, paddingTop: V.labelTop, position: 'relative' }, dots),
+    text(W.shortcut, 'headline', X.text, { paddingTop: V.labelTop, position: 'relative' }),
+    row_({ alignItems: 'center', gap: V.dotGap, paddingTop: V.chooseTop, position: 'relative' },
+      text(W.choose, 'subheadline', X.text),
+      h('div', { position: 'absolute', left: `calc(${N.half}% - ${V.touch / N.two}px)`, top: V.chooseTop - V.dot, width: V.touch, height: V.touch, borderRadius: V.touch, border: `${N.two}px solid ${X.touch}` })),
+    text(W.caption, 'caption', X.dim, { position: 'absolute', left: V.captionInset, bottom: V.captionInset }));
+}
+function stepLine(c, n, str) {
+  const P = K.steps;
+  return row_({ gap: P.gap, alignItems: 'flex-start' },
+    h('div', { width: P.disc, height: P.disc, borderRadius: P.disc, background: c.brand, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: N.zero },
+      tx('step.number', String(n), c)),
+    tx('step.text', str, c));
+}
+function guidePage(theme, ran) {
+  const c = col(theme), inset = K.page.sideInset;
+  const steps = ['guide.step1', 'guide.step2', 'guide.step3'].map((k, i) => stepLine(c, i + N.one, copy(k)));
+  const tryLine = ran ? stateLine(c, true, 'guide.try.idle', 'guide.try.ran', K.tryLine.top)
+                      : tx('try.idle', copy('guide.try.idle'), c, { paddingTop: K.tryLine.top });
+  return { c, body: pageBody(c, inset, pageHeader(c, copy('guide.title'), copy('guide.subtitle')), settingsStandIn(c),
+    col_({ gap: K.steps.spacing, paddingTop: K.steps.top }, steps), tryLine), bottom: pageButton(c, inset, copy('guide.button')) };
+}
+
+// ---- Form stand-ins (the real screens are SwiftUI Forms; only the added rows are built) ----
+const F = K.form;
+const formHeader = (c, str) => text(str, 'subheadline', c.secondary, { fontWeight: TY.weight.semibold, padding: `${F.headerTop}px ${F.margin + F.headerInset}px ${F.headerBottom}px` });
+const formFooter = (c, str) => text(str, 'footnote', c.secondary, { padding: `${F.footerTop}px ${F.margin + F.headerInset}px ${N.zero}` });
+function formCell(c, ...rows) {
+  return col_({ margin: `${N.zero} ${F.margin}px`, background: c.cell, borderRadius: F.cellRadius, overflow: 'hidden' },
+    rows.map((r, i) => col_({}, i ? h('div', { height: K.more.separator, background: c.separator, marginLeft: r.sepInset ?? F.pad }) : null, r.el)));
+}
+const cellRow = (extra, ...kids) => row_({ minHeight: F.row, alignItems: 'center', padding: `${N.zero} ${F.pad}px`, gap: F.labelGap, ...extra }, ...kids);
+const labelRow = (c, glyph, label, trailing, ink) => ({ sepInset: F.pad + F.labelFrame + F.labelGap, el: cellRow({},
+  center(F.labelFrame, F.labelFrame, sym(glyph, F.labelGlyph, ink || c.brand)), text(label, 'body', ink || c.label, { flex: N.one }), trailing) });
+const valueRow = (c, label, value) => ({ el: cellRow({ justifyContent: 'space-between' }, text(label, 'body', c.label), text(value, 'body', c.secondary)) });
+const chevron = c => sym('chevron.right', F.chevron, c.tertiary);
+function toggle(c, on) {
+  return h('div', { width: F.toggleW, height: F.toggleH, borderRadius: F.toggleH, background: on ? c.green : c.toggleOff, position: 'relative', flexShrink: N.zero },
+    h('div', { position: 'absolute', top: F.knobInset, [on ? 'right' : 'left']: F.knobInset, width: F.knob, height: F.knob, borderRadius: F.knob, background: c.white }));
+}
+function siriTip(c, phraseId, captionKey) {
+  // Stand-in for Apple's SiriTipView (iOS draws it) and, under it, the Section footer Cutling adds.
+  const P = K.tip.standIn, g = S.color.siriGradient;
+  return col_({ paddingTop: P.sectionTop },
+    row_({ margin: `${N.zero} ${F.margin}px`, height: P.height, borderRadius: P.radius, border: `${P.stroke}px solid ${c.separator}`, alignItems: 'center', padding: `${N.zero} ${P.pad}px`, gap: P.gap },
+      h('div', { width: P.orb, height: P.orb, borderRadius: P.orb, background: `linear-gradient(${S.color.siriGradientAngle}deg, ${g.join(', ')})`, flexShrink: N.zero }),
+      text(S.sample.systemStandIn.siriTipPrefix + phrase(phraseId), 'subheadline', c.label, { flex: N.one, fontWeight: TY.weight.medium }),
+      sym('xmark', P.close, c.secondary)),
+    tx('tip.caption', copy(captionKey), c, { padding: `${P.captionTop}px ${F.margin + P.captionInset}px ${N.zero}` }));
+}
+function editor(theme, isNew) {
+  const c = col(theme), m = isNew ? 'new' : 'edit';
+  const tile = h('div', { width: F.iconTile, height: F.iconTile, borderRadius: F.iconTileRadius, background: c.brand, display: 'flex', alignItems: 'center', justifyContent: 'center' },
+    sym(isNew ? 'doc.fill' : 'house.fill', F.iconTileGlyph, c.white));
+  const body = col_({ flexShrink: N.zero },
+    formHeader(c, old('editor.name')),
+    formCell(c, { el: cellRow({}, text(S.sample[m + '.name'], 'body', c.label)) }),
+    h('div', { height: F.headerTop }),
+    formCell(c, { el: cellRow({}, tile, text(old('editor.chooseIcon'), 'body', c.label, { flex: N.one }), chevron(c)) }),
+    formHeader(c, old('editor.text')),
+    formCell(c,
+      { el: h('div', { minHeight: F.textBox, padding: `${F.labelGap}px ${F.pad}px` }, text(S.sample[m + '.text'], 'body', c.label)) },
+      labelRow(c, 'doc.on.clipboard', old('editor.paste'), null, isNew ? c.tertiary : c.brand)),
+    formFooter(c, S.sample[m + '.count']),
+    siriTip(c, isNew ? 'addFromClipboard' : 'copyCutling', isNew ? 'tip.save.caption' : 'tip.copy.caption'));
+  return phone(theme, { nav: { lead: isNew ? 'xmark' : 'chevron.left', title: old(isNew ? 'editor.new' : 'editor.edit'), trail: isNew ? 'save' : null }, body, surface: 'grouped' });
+}
+function settings(theme) {
+  const c = col(theme);
+  const body = col_({ flexShrink: N.zero },
+    h('div', { height: F.headerTop }),
+    formCell(c, labelRow(c, 'textformat', old('settings.plainText'), toggle(c, false))),
+    formFooter(c, old('settings.plainText.footer')),
+    formHeader(c, old('settings.storage')),
+    formCell(c, valueRow(c, old('settings.textCutlings'), S.sample['storage.text']), valueRow(c, old('settings.imageCutlings'), S.sample['storage.image']), valueRow(c, old('settings.maxLength'), S.sample['storage.max'])),
+    h('div', { height: F.headerTop }),
+    formCell(c, labelRow(c, S.symbols['settings.row'], copy('settings.row'), chevron(c)), labelRow(c, S.symbols['settings.toggle'], copy('settings.toggle'), toggle(c, true))),
+    tx('settings.footer', copy('settings.footer'), c, { padding: `${F.footerTop}px ${F.margin + F.headerInset}px ${N.zero}` }),
+    formHeader(c, old('settings.icloud')),
+    formCell(c,
+      labelRow(c, 'icloud', old('settings.icloudSync'), row_({ gap: K.hero.stateGap, alignItems: 'center' }, sym('checkmark.circle.fill', F.checkGlyph, c.green), text(old('settings.upToDate'), 'body', c.secondary))),
+      labelRow(c, 'arrow.clockwise', old('settings.syncNow'), null, c.brand)));
+  return phone(theme, { nav: { lead: 'xmark', title: old('settings.title') }, body, surface: 'grouped' });
+}
+function setupGuide(theme) {
+  const c = col(theme), inset = K.page.sideInset;
+  const parts = copy('setup.siri.detail').split('{keyboard}');
+  const detail = h('div', { fontSize: TY.body.size, lineHeight: TY.body.line + 'px', color: c.secondary }, parts[N.zero],
+    sym('keyboard', TY.subheadline.size, c.secondary, { display: 'inline-block', verticalAlign: 'middle' }), parts[N.one]);
+  const body = pageBody(c, inset, pageHeader(c, old('setup.title')), col_({ gap: K.rows.spacing },
+    sheetRow(c, 'globe', old('setup.switch.title'), detailText(c, old('setup.switch.detail'))),
+    sheetRow(c, 'text.cursor', old('setup.insert.title'), detailText(c, old('setup.insert.detail'))),
+    sheetRow(c, 'photo', old('setup.images.title'), detailText(c, old('setup.images.detail'))),
+    sheetRow(c, 'doc.on.clipboard', old('setup.clipboard.title'), detailText(c, old('setup.clipboard.detail'))),
+    sheetRow(c, S.symbols['setup.siri'], copy('setup.siri.title'), detail),
+    sheetRow(c, 'square.and.arrow.up', old('setup.share.title'), detailText(c, old('setup.share.detail')))));
+  return phone(theme, { nav: { lead: 'chevron.left' }, body, bottom: pageButton(c, inset, old('setup.continue')), align: 'flex-end' });
+}
+function library(theme, bannerKey) {
+  const c = col(theme), p = CH.phone, L = CH.library, B = K.banner;
+  const tint = t => t === 'brand' ? c.brand : t;
+  const cards = S.sample.cards.map(card => col_({ height: L.card, borderRadius: L.cardRadius, background: c.cell, padding: L.cardPad },
+    row_({ justifyContent: 'space-between', alignItems: 'flex-start' }, sym(card.symbol, L.cardGlyph, tint(card.tint)),
+      h('div', { width: L.more, height: L.more, borderRadius: L.more, background: c.fill, display: 'flex', alignItems: 'center', justifyContent: 'center' }, sym('ellipsis', L.moreGlyph, c.label))),
+    text(card.name, 'headline', c.label, { paddingTop: L.cardNameTop, whiteSpace: 'nowrap', overflow: 'hidden' }),
+    text(card.value, 'subheadline', c.secondary, { paddingTop: L.cardValueTop, whiteSpace: 'nowrap', overflow: 'hidden' })));
+  const banner = (key, glyph, ink) => row_({ height: B.height, borderRadius: B.height, background: c.glass, border: `${N.one}px solid ${c.glassEdge}`, padding: `${N.zero} ${B.padH}px`, gap: B.gap, alignItems: 'center' },
+    sym(glyph, B.glyph, ink), tx('banner', copy(key), c));
+  return h('div', { width: p.w, height: p.h, borderRadius: p.radius, overflow: 'hidden', position: 'relative', background: c.grouped, flexShrink: N.zero },
+    row_({ position: 'absolute', left: L.titleInset, right: L.grid, top: L.titleTop, justifyContent: 'space-between', alignItems: 'center' },
+      col_({}, text(old('library.title'), 'headline', c.label), text(S.sample['library.count'], 'footnote', c.secondary)),
+      row_({ width: L.toolbarW, height: L.toolbarH, borderRadius: L.toolbarH, background: c.glass, border: `${N.one}px solid ${c.glassEdge}`, alignItems: 'center', justifyContent: 'space-around' },
+        sym('plus', L.toolbarGlyph, c.label), sym('keyboard', L.toolbarGlyph, c.label), sym('ellipsis', L.toolbarGlyph, c.label))),
+    h('div', { position: 'absolute', left: L.grid, right: L.grid, top: L.titleTop + L.toolbarH + L.grid, display: 'grid', gridTemplateColumns: 'repeat(' + N.two + ', minmax(' + N.zero + ', ' + N.one + 'fr))', gap: L.gridGap }, cards),
+    col_({ position: 'absolute', left: N.zero, right: N.zero, bottom: B.bottom, alignItems: 'center' },
+      banner(bannerKey, S.symbols[bannerKey], bannerKey === 'banner.duplicate' ? c.brand : c.secondary)),
+    row_({ position: 'absolute', left: L.searchInset, right: L.searchInset, bottom: L.searchBottom, height: L.search, borderRadius: L.search, background: c.glass, border: `${N.one}px solid ${c.glassEdge}`, alignItems: 'center', gap: L.searchGap, padding: `${N.zero} ${L.grid}px` },
+      sym('magnifyingglass', L.searchGlyph, c.label), text(old('library.search'), 'body', c.secondary)),
+    statusBarDark(c, p));
+}
+function statusBarDark(c, p) {
+  return row_({ height: p.statusBar, alignItems: 'flex-end', justifyContent: 'space-between', padding: `${N.zero} ${p.statusInset}px`, position: 'absolute', left: N.zero, right: N.zero, top: N.zero },
+    text(S.sample.time, 'headline', c.label),
+    row_({ gap: p.statusGap, alignItems: 'center' }, sym('cellularbars', p.statusGlyph, c.label), sym('wifi', p.statusGlyph, c.label), sym('battery.100percent', p.statusGlyph, c.label)));
+}
+function pad(theme) {
+  const c = col(theme), d = CH.pad, p = CH.phone;
+  const page = shortcutsPage(theme, { hasAction: false, inset: K.page.sideInsetWide });
+  const sheet = col_({ width: d.sheetW, height: d.sheetH, borderRadius: d.sheetRadius, background: c.sheet, overflow: 'hidden' },
+    navBar(c, p, { lead: 'chevron.left' }), col_({ flex: N.one, overflow: 'hidden', minHeight: N.zero }, page.body), page.bottom);
+  return h('div', { width: d.w, height: d.h, borderRadius: d.radius, background: c.backdrop, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: N.zero }, sheet);
+}
+
+const BUILD = {
+  A1: t => editor(t, true),
+  A2: t => editor(t, false),
+  B1: t => settings(t),
+  C1: t => { const g = shortcutsPage(t); return phone(t, { nav: { lead: 'chevron.left' }, body: g.body, bottom: g.bottom }); },
+  C2: t => { const g = shortcutsPage(t, { ran: true }); return phone(t, { nav: { lead: 'chevron.left' }, body: g.body, bottom: g.bottom }); },
+  C3: t => { const g = shortcutsPage(t, { end: true }); return phone(t, { nav: { lead: 'chevron.left' }, body: g.body, bottom: g.bottom, align: 'flex-end' }); },
+  C4: t => { const g = shortcutsPage(t, { end: true, missing: true }); return phone(t, { nav: { lead: 'chevron.left' }, body: g.body, bottom: g.bottom, align: 'flex-end' }); },
+  D1: t => { const g = guidePage(t, false); return phone(t, { nav: { lead: 'chevron.left' }, body: g.body, bottom: g.bottom }); },
+  D2: t => { const g = guidePage(t, true); return phone(t, { nav: { lead: 'chevron.left' }, body: g.body, bottom: g.bottom }); },
+  E1: t => setupGuide(t),
+  F1: t => library(t, 'banner.nothing'),
+  F2: t => library(t, 'banner.duplicate'),
+  G1: t => pad(t),
+};
+
+// ---- artboards ----
+const ink = A.ink[THEME], soft = A.inkSoft[THEME];
+function tag(str) {
+  return h('span', { fontSize: TY.caption.size, lineHeight: TY.caption.line + 'px', fontWeight: TY.weight.semibold, color: ink, border: `${N.one}px solid ${soft}`, borderRadius: A.tagRadius, padding: `${A.tagPadV}px ${A.tagPadH}px`, whiteSpace: 'nowrap' }, str);
+}
+function label(sc, width) {
+  return col_({ width, gap: A.noteGap, paddingBottom: A.labelBottom },
+    row_({ gap: A.tagGap, alignItems: 'center' }, tag(sc.id), text(sc.title, 'headline', ink)),
+    text(sc.where, 'footnote', soft),
+    text([(/^i/.test(sc.ios) ? '' : 'iOS ') + sc.ios, ...sc.controls].join(S.chrome.artboard.joiner), 'caption', soft));
+}
+document.body.style.background = A.bg[THEME];
+document.body.style.fontFamily = A.fontStack;
+let board;
+if (SCREEN === 'map') {
+  const M = S.map, sc = id => S.screens.find(s => s.id === id), p = CH.phone, w = p.w * A.mapScale, hh = p.h * A.mapScale;
+  board = col_({ padding: A.pad, width: 'max-content' },
+    text(M.title, 'title2', ink, { fontSize: A.mapTitle, lineHeight: A.mapTitleLine + 'px', fontWeight: TY.weight.bold, paddingBottom: A.mapBottom }),
+    h('div', { display: 'grid', gridTemplateColumns: `repeat(${A.mapCols}, ${w}px)`, columnGap: A.mapGap, rowGap: A.mapRowGap },
+      M.order.map(id => col_({ gap: A.labelGap },
+        h('div', { width: w, height: hh }, h('div', { transform: `scale(${A.mapScale})`, transformOrigin: 'top left', width: p.w, height: p.h }, BUILD[id](THEME))),
+        col_({ gap: A.noteGap }, text(M.captions[id], 'subheadline', ink, { fontWeight: TY.weight.semibold }), row_({ gap: A.tagGap, alignItems: 'center' }, tag(id), text(sc(id).title, 'footnote', soft)))))));
+} else {
+  const sc = S.screens.find(s => s.id === SCREEN);
+  const dev = BUILD[SCREEN](THEME);
+  board = col_({ padding: A.pad, width: 'max-content' }, label(sc, CH[sc.device].w), dev);
+}
+document.body.append(board);
+await document.fonts.ready;
+const r = board.getBoundingClientRect();
+document.documentElement.dataset.size = Math.ceil(r.width) + 'x' + Math.ceil(r.height);
+</script>
+</body>

@@ -1,0 +1,424 @@
+{
+  "meta": {
+    "name": "Cutling 2.0 Shortcuts teaching",
+    "card": "REL-66",
+    "written": "2026-12-04",
+    "units": "points; colours are sRGB hex or rgba unless a p3 triple is given",
+    "mock": "mock.html draws every artboard from this file; check.mjs prints any number or word the mock holds that this file lacks"
+  },
+
+  "phrases": {
+    "note": "Never new Localizable keys. Each is read from the AppShortcuts strings table by its English key with ${applicationName} filled with the app's display name, so a screen can never show words Siri does not know.",
+    "appName": "Cutling",
+    "sampleCutlingName": "Home Address",
+    "addFromClipboard": { "key": "Save clipboard to ${applicationName}", "en": "Save clipboard to Cutling" },
+    "copyCutling": { "key": "Copy ${target} from ${applicationName}", "en": "Copy Home Address from Cutling" },
+    "saveText": { "key": "Save text to ${applicationName}", "en": "Save text to Cutling" },
+    "getCutlingText": { "key": "Read ${target} from ${applicationName}", "en": "Read Home Address from Cutling" },
+    "latestCutling": { "key": "Get latest from ${applicationName}", "en": "Get latest from Cutling" },
+    "newText": { "key": "New text in ${applicationName}", "en": "New text in Cutling" },
+    "newImage": { "key": "New image in ${applicationName}", "en": "New image in Cutling" },
+    "saveImage": { "key": "Save image to ${applicationName}", "en": "Save image to Cutling" },
+    "search": { "key": "Search ${applicationName}", "en": "Search Cutling" },
+    "open": { "key": "Open ${applicationName}", "en": "Open Cutling" },
+    "quoteOpen": "“",
+    "quoteClose": "”"
+  },
+
+  "copy": {
+    "settings.row": "Shortcuts",
+    "settings.toggle": "Siri Tips",
+    "settings.footer": "Save and copy by asking Siri or searching.",
+
+    "page.title": "Shortcuts",
+    "page.subtitle": "Nothing to set up.",
+    "page.button": "Done",
+    "hero.kicker": "Start with this one",
+    "hero.explain": "Copy something, then say this to Siri. Cutling opens with it, ready to save.",
+    "hero.state.idle": "Not tried yet",
+    "hero.state.ran": "You ran it. You’re set.",
+    "ways.header": "Ways to run it",
+    "ways.siri.title": "Ask Siri",
+    "ways.siri.detail": "Say the words above.",
+    "ways.search.title": "Search",
+    "ways.search.detail": "Swipe down on the Home Screen, type Cutling, then tap Add from Clipboard.",
+    "ways.action.title": "Action Button",
+    "ways.action.detail": "Press and hold it to save what you copied.",
+    "ways.action.link": "Set It Up",
+    "more.header": "More shortcuts",
+    "more.group.save": "Save",
+    "more.group.copy": "Copy",
+    "more.group.find": "Find",
+    "link.text": "In the Shortcuts app, each of these is a tile to run, add to your Home Screen or build on.",
+    "missing.text": "Apple’s Shortcuts app isn’t installed.",
+    "missing.link": "Get Shortcuts",
+
+    "guide.title": "Action Button",
+    "guide.subtitle": "One press saves what you copied.",
+    "guide.step1": "Open **Settings** and tap **Action Button**.",
+    "guide.step2": "Swipe to **Shortcut**.",
+    "guide.step3": "Tap **Choose a Shortcut**, search for **Cutling**, then tap **Add from Clipboard**.",
+    "guide.try.idle": "Then copy some text and press and hold the Action button.",
+    "guide.try.ran": "It ran. You’re set.",
+    "guide.video.label": "Video of the Settings steps: tap Action Button, swipe to Shortcut, tap Choose a Shortcut, then Add from Clipboard.",
+    "guide.button": "Done",
+
+    "tip.save.caption": "Or swipe down on the Home Screen and type Cutling.",
+    "tip.copy.caption": "Or swipe down on the Home Screen and type its name.",
+
+    "setup.siri.title": "Ask Siri",
+    "setup.siri.detail": "Say “Save clipboard to Cutling” to save what you copied. For more, tap {keyboard} in Cutling, then Shortcuts.",
+
+    "banner.nothing": "Nothing to save from the clipboard",
+    "banner.duplicate": "Already saved"
+  },
+
+  "existingCopy": {
+    "note": "Words the mocks show that the app already ships; the builder reuses the existing keys and adds none. Listed so the check script can tell them from new copy.",
+    "shortTitle.addFromClipboard": "Add from Clipboard",
+    "shortTitle.copyCutling": "Copy Cutling",
+    "shortTitle.saveText": "Save Text",
+    "shortTitle.getCutlingText": "Get Cutling Text",
+    "shortTitle.latestCutling": "Latest Cutling",
+    "shortTitle.newText": "New Text Cutling",
+    "shortTitle.newImage": "New Image Cutling",
+    "shortTitle.saveImage": "Save Image",
+    "shortTitle.search": "Search Cutlings",
+    "shortTitle.open": "Open Cutling",
+    "editor.new": "New",
+    "editor.edit": "Edit",
+    "editor.name": "Name",
+    "editor.chooseIcon": "Choose Icon",
+    "editor.text": "Text",
+    "editor.paste": "Paste from Clipboard",
+    "settings.title": "Keyboard",
+    "settings.storage": "Storage",
+    "settings.textCutlings": "Text Cutlings",
+    "settings.imageCutlings": "Image Cutlings",
+    "settings.maxLength": "Max Text Length",
+    "settings.plainText": "Always Paste Plain Text",
+    "settings.plainText.footer": "Formatted text keeps bold, italic and links when copied.",
+    "settings.icloud": "iCloud",
+    "settings.icloudSync": "iCloud Sync",
+    "settings.upToDate": "Up to date",
+    "settings.syncNow": "Sync Now",
+    "setup.title": "What You Can Do",
+    "setup.clipboard.title": "Add from Clipboard",
+    "setup.clipboard.detail": "Copy any text, then in the Cutling keyboard tap the add key next to delete and choose Add from Clipboard to save it as a new cutling",
+    "setup.share.title": "Save from Anywhere",
+    "setup.share.detail": "Send text, links, or images to Cutling straight from any app's Share Sheet or the Action extension.",
+    "setup.switch.title": "Switch to Cutling Keyboard",
+    "setup.switch.detail": "While typing in any app, tap or hold the \ud83c\udf10 globe key at the bottom-left of your keyboard, then select Cutling",
+    "setup.insert.title": "Insert Text Instantly",
+    "setup.insert.detail": "Tap any text cutling and it will be typed into your current text field immediately",
+    "setup.images.title": "Copy Images",
+    "setup.images.detail": "Tap an image cutling to copy it to your clipboard, then paste it into the app you're using (usually by tapping and holding, then selecting Paste). Apple currently does not support directly pasting an image on this app.",
+    "setup.continue": "Continue",
+    "library.title": "Cutlings",
+    "library.search": "Search cutlings"
+  },
+
+  "sample": {
+    "note": "Stand-in data the mocks show. Not copy; nothing here is built.",
+    "time": "9:41",
+    "new.name": "Office door",
+    "new.text": "Code 4815, then push twice",
+    "new.count": "26 / 10,000",
+    "edit.name": "Home Address",
+    "edit.text": "123 Main Street, Apt 4B",
+    "edit.count": "23 / 10,000",
+    "storage.text": "8 / 5,000",
+    "storage.image": "0 / 500",
+    "storage.max": "10,000 chars",
+    "library.count": "8 Cutlings",
+    "cards": [
+      { "name": "Home Address", "value": "123 Main Street, Apt 4…", "symbol": "house.fill", "tint": "#0A84FF" },
+      { "name": "Email Signature", "value": "Best regards,…", "symbol": "envelope.fill", "tint": "#BF5AF2" },
+      { "name": "Office door", "value": "Code 4815, then push…", "symbol": "doc.fill", "tint": "brand" },
+      { "name": "Wi-Fi Password", "value": "c0ff33-Sh0p-2024!", "symbol": "wifi", "tint": "#FF9F0A" },
+      { "name": "Phone Number", "value": "+1 (555) 234-5678", "symbol": "phone.fill", "tint": "#30B0C7" },
+      { "name": "Try Me", "value": "Cutling typed this for me.", "symbol": "hand.tap.fill", "tint": "brand" }
+    ],
+    "settingsStandIn": {
+      "note": "Words on Apple's Settings screen as the recording will show them, drawn only as a stand-in until the recording exists.",
+      "shortcut": "Shortcut",
+      "choose": "Choose a Shortcut…",
+      "caption": "Stand-in for the recording"
+    },
+    "systemStandIn": {
+      "siriTipPrefix": "Say ",
+      "shortcutsLink": "Shortcuts",
+      "note": "SiriTipView and ShortcutsLink are drawn by iOS. The mock's versions mark their place and size only; their look is Apple's on each iOS."
+    }
+  },
+
+  "type": {
+    "note": "iOS text styles at the default size. Every text uses a style, never a fixed size, so Dynamic Type scales it.",
+    "title2": { "size": 22, "line": 28 },
+    "title3": { "size": 20, "line": 25 },
+    "headline": { "size": 17, "line": 22, "weight": 600 },
+    "body": { "size": 17, "line": 22 },
+    "subheadline": { "size": 15, "line": 20 },
+    "footnote": { "size": 13, "line": 18 },
+    "caption": { "size": 12, "line": 16 },
+    "weight": { "regular": 400, "medium": 500, "semibold": 600, "bold": 700 }
+  },
+
+  "text": {
+    "note": "Text style, weight and colour token of every built element. style and weight name entries of type; color names an entry of color.light and color.dark, or brand (brandGreen) or white.",
+    "page.title": { "style": "title2", "weight": "bold", "color": "label" },
+    "page.subtitle": { "style": "title2", "color": "secondary" },
+    "page.button": { "style": "headline", "color": "white" },
+    "hero.name": { "style": "headline", "color": "label" },
+    "hero.kicker": { "style": "footnote", "color": "secondary" },
+    "hero.phrase": { "style": "title2", "weight": "semibold", "color": "label" },
+    "hero.explain": { "style": "subheadline", "color": "secondary" },
+    "state.idle": { "style": "subheadline", "weight": "semibold", "color": "secondary" },
+    "state.ran": { "style": "subheadline", "weight": "semibold", "color": "green" },
+    "section.header": { "style": "subheadline", "weight": "semibold", "color": "secondary" },
+    "row.title": { "style": "headline", "color": "label" },
+    "row.detail": { "style": "body", "color": "secondary" },
+    "row.link": { "style": "subheadline", "color": "brand" },
+    "more.group": { "style": "subheadline", "weight": "semibold", "color": "secondary" },
+    "more.title": { "style": "body", "color": "label" },
+    "more.phrase": { "style": "subheadline", "color": "secondary" },
+    "link.text": { "style": "subheadline", "color": "secondary" },
+    "missing.link": { "style": "body", "color": "brand" },
+    "step.text": { "style": "subheadline", "color": "label" },
+    "step.number": { "style": "caption", "weight": "bold", "color": "white" },
+    "try.idle": { "style": "subheadline", "color": "secondary" },
+    "tip.caption": { "style": "footnote", "color": "secondary" },
+    "settings.row": { "style": "body", "color": "label" },
+    "settings.footer": { "style": "footnote", "color": "secondary" },
+    "banner": { "style": "subheadline", "weight": "medium", "color": "label" }
+  },
+
+  "color": {
+    "brandGreen": { "p3": [0.091, 0.732, 0.540], "srgb": "#00BC8A", "asset": "BrandGreen" },
+    "light": {
+      "sheet": "#FFFFFF", "sheetToken": "systemBackground",
+      "card": "#F2F2F7", "cardToken": "secondarySystemBackground",
+      "grouped": "#F2F2F7", "groupedToken": "systemGroupedBackground",
+      "cell": "#FFFFFF", "cellToken": "secondarySystemGroupedBackground",
+      "label": "#000000",
+      "secondary": "rgba(60,60,67,0.6)", "secondaryToken": "secondaryLabel",
+      "tertiary": "rgba(60,60,67,0.3)", "tertiaryToken": "tertiaryLabel",
+      "separator": "rgba(60,60,67,0.29)",
+      "fill": "rgba(118,118,128,0.12)", "fillToken": "tertiarySystemFill",
+      "green": "#34C759", "greenToken": "systemGreen",
+      "backdrop": "#8E8E93", "glass": "rgba(255,255,255,0.72)", "glassEdge": "rgba(0,0,0,0.08)",
+      "toggleOff": "rgba(120,120,128,0.16)"
+    },
+    "dark": {
+      "sheet": "#1C1C1E", "sheetToken": "systemBackground (elevated)",
+      "card": "#2C2C2E", "cardToken": "secondarySystemBackground (elevated)",
+      "grouped": "#1C1C1E", "groupedToken": "systemGroupedBackground (elevated)",
+      "cell": "#2C2C2E", "cellToken": "secondarySystemGroupedBackground (elevated)",
+      "label": "#FFFFFF",
+      "secondary": "rgba(235,235,245,0.6)", "secondaryToken": "secondaryLabel",
+      "tertiary": "rgba(235,235,245,0.3)", "tertiaryToken": "tertiaryLabel",
+      "separator": "rgba(84,84,88,0.6)",
+      "fill": "rgba(118,118,128,0.24)", "fillToken": "tertiarySystemFill",
+      "green": "#30D158", "greenToken": "systemGreen",
+      "backdrop": "#000000", "glass": "rgba(60,60,64,0.72)", "glassEdge": "rgba(255,255,255,0.12)",
+      "toggleOff": "rgba(120,120,128,0.32)"
+    },
+    "white": "#FFFFFF",
+    "settingsStandIn": { "bg": "#0B0B0D", "rail": "#2A2A2E", "pill": "#5E5CE6", "text": "#FFFFFF", "dim": "rgba(255,255,255,0.55)", "touch": "rgba(255,255,255,0.85)" },
+    "siriGradient": ["#FF2D8A", "#7A5CFF", "#22C7FF"], "siriGradientAngle": 135
+  },
+
+  "component": {
+    "page": {
+      "source": "AppleSheetPage, Cutling/AppleSheet.swift, unchanged",
+      "sideInset": 38, "sideInsetWide": 88, "wideFrom": 500,
+      "topPadding": 8, "headerGap": 2, "headerBottom": 25, "contentBottom": 24,
+      "button": { "height": 52, "bottom": 37.5, "footerGap": 12, "style": "ProminentCapsuleButton, tint brandGreen, title headline white" }
+    },
+    "rows": {
+      "source": "AppleSheetRows / AppleSheetRowView, unchanged",
+      "spacing": 22, "symbol": 34, "symbolFrame": 48, "gap": 11, "titleDetailGap": 2,
+      "linkTop": 6, "linkMinHeight": 44
+    },
+    "hero": {
+      "source": "new view ShortcutHeroCard",
+      "radius": 24, "padding": 20, "surface": "card",
+      "tile": 36, "tileRadius": 9, "tileGlyph": 18, "tileGap": 12,
+      "phraseTop": 16, "explainTop": 8, "dividerTop": 16, "divider": 0.5, "stateTop": 12,
+      "stateGlyph": 17, "stateGap": 6,
+      "bottom": 28
+    },
+    "sectionHeader": { "style": "subheadline semibold, secondary", "bottom": 14, "top": 28 },
+    "more": {
+      "source": "new view ShortcutListRow",
+      "groupTop": 18, "groupBottom": 4, "rowPadV": 10, "iconFrame": 28, "glyph": 20, "gap": 12,
+      "separator": 0.5, "separatorLeading": 40
+    },
+    "linkBlock": { "top": 28, "gap": 12, "shortcutsLinkHeight": 50, "shortcutsLinkRadius": 12, "shortcutsLinkGlyph": 22 },
+    "steps": {
+      "source": "SetupStepLine, Cutling/SetupFlows.swift, unchanged",
+      "disc": 24, "gap": 12, "spacing": 12, "top": 16
+    },
+    "video": {
+      "source": "SettingsDemoVideo's player with a file name parameter",
+      "maxHeight": 210, "radius": 24, "stroke": 1, "aspect": 1.6,
+      "file": "action-button-demo.mp4, one file for light and dark since Apple's Action Button screen is always dark",
+      "loop": { "seam": "cut after a rest; the loop is not meant to read as seamless", "holdLastSeconds": 1, "maxSeconds": 12 },
+      "storyboard": [
+        "Settings, a touch on Action Button",
+        "the Action Button screen, a swipe to Shortcut",
+        "a touch on Choose a Shortcut",
+        "the picker with Cutling typed in its search field, a touch on Add from Clipboard",
+        "the Action Button screen with Add from Clipboard under Shortcut, held"
+      ],
+      "standIn": { "rail": 14, "pillW": 34, "pillH": 76, "pillRadius": 17, "pillGlyph": 20, "dots": 13, "selectedDot": 9, "dot": 4, "dotGap": 5, "labelTop": 10, "chooseTop": 6, "touch": 30, "captionInset": 10 }
+    },
+    "tryLine": { "top": 16, "glyph": 17, "gap": 6, "reservedLines": 2 },
+    "tip": {
+      "source": "SiriTipView in a Form Section with zero row insets and a clear row background; the caption is the Section footer",
+      "standIn": { "height": 52, "radius": 14, "stroke": 1, "pad": 14, "orb": 26, "gap": 10, "close": 13, "sectionTop": 22, "captionTop": 8, "captionInset": 20 }
+    },
+    "form": {
+      "note": "Stand-in for SwiftUI's grouped Form on iOS 27; the builder adds rows to the real Form and measures nothing here.",
+      "margin": 16, "cellRadius": 26, "row": 52, "pad": 20, "headerInset": 20, "headerTop": 22, "headerBottom": 8,
+      "footerTop": 8, "labelGlyph": 20, "labelFrame": 28, "labelGap": 12, "chevron": 13, "textBox": 104,
+      "iconTile": 36, "iconTileRadius": 9, "iconTileGlyph": 18,
+      "toggleW": 51, "toggleH": 31, "knob": 27, "knobInset": 2,
+      "sectionGap": 0, "checkGlyph": 17
+    },
+    "banner": {
+      "source": "the Copied banner in MainContentView (copiedBanner), same capsule, with these words and glyph",
+      "height": 44, "padH": 16, "glyph": 17, "gap": 8, "bottom": 96
+    }
+  },
+
+  "chrome": {
+    "note": "Device and system furniture drawn only so each artboard reads as a whole screen. None of it is built.",
+    "allowed": { "note": "The only bare numbers the mock's code may hold: none, one, a pair, a half in percent.", "zero": 0, "one": 1, "two": 2, "half": 50 },
+    "symbolScale": 1.15,
+    "phone": { "w": 402, "h": 874, "radius": 55, "statusBar": 54, "statusInset": 34, "statusGlyph": 16, "statusGap": 6,
+               "sheetTop": 62, "sheetRadius": 38, "nav": 60, "navButton": 44, "navInset": 16, "navGlyph": 17, "navGap": 8,
+               "homeW": 139, "homeH": 5, "homeBottom": 8, "backdropScrim": 0.4 },
+    "pad": { "w": 820, "h": 1180, "radius": 24, "sheetW": 580, "sheetH": 760, "sheetRadius": 38, "statusBar": 24 },
+    "library": { "titleTop": 62, "titleInset": 20, "grid": 16, "gridGap": 12, "card": 126, "cardRadius": 24, "cardPad": 16,
+                 "cardGlyph": 24, "cardNameTop": 12, "cardValueTop": 4, "toolbarW": 148, "toolbarH": 44, "toolbarGlyph": 18,
+                 "search": 48, "searchBottom": 28, "searchInset": 24, "searchGlyph": 17, "searchGap": 8, "more": 32, "moreGlyph": 14 },
+    "artboard": { "fontStack": "-apple-system, \"SF Pro Text\", \"Helvetica Neue\", sans-serif", "joiner": " \u00b7 ", "pad": 40, "labelGap": 20, "labelBottom": 24, "noteGap": 6, "scale": 2, "labelWidth": 402,
+                  "mapGap": 36, "mapScale": 0.5, "mapCols": 6, "mapTitle": 34, "mapTitleLine": 41, "mapBottom": 48, "mapRowGap": 44,
+                  "bg": { "light": "#E9E9EE", "dark": "#101012" }, "ink": { "light": "#111114", "dark": "#F4F4F6" }, "inkSoft": { "light": "rgba(17,17,20,0.6)", "dark": "rgba(244,244,246,0.62)" },
+                  "tagRadius": 6, "tagPadH": 7, "tagPadV": 2, "tagGap": 8 }
+  },
+
+  "shortcutsList": {
+    "note": "Order within a group follows the provider's order. A row shows the shortcut's shortTitle and symbol exactly as CutlingAppShortcutsProvider registers them, then its first phrase in quotes. Rows that take a cutling's name are absent while the library is empty.",
+    "hero": { "id": "addFromClipboard", "symbol": "doc.on.clipboard", "tileSymbol": "doc.on.clipboard.fill" },
+    "groups": [
+      { "header": "more.group.save", "rows": [
+        { "id": "saveText", "symbol": "square.and.arrow.down" },
+        { "id": "saveImage", "symbol": "photo.on.rectangle.angled" },
+        { "id": "newText", "symbol": "square.and.pencil" },
+        { "id": "newImage", "symbol": "photo.badge.plus" } ] },
+      { "header": "more.group.copy", "rows": [
+        { "id": "copyCutling", "symbol": "doc.on.doc", "needsCutling": true },
+        { "id": "getCutlingText", "symbol": "text.quote", "needsCutling": true },
+        { "id": "latestCutling", "symbol": "clock.arrow.circlepath" } ] },
+      { "header": "more.group.find", "rows": [
+        { "id": "search", "symbol": "magnifyingglass" },
+        { "id": "open", "symbol": "arrow.up.forward.app" } ] }
+    ]
+  },
+
+  "symbols": {
+    "settings.row": "square.2.layers.3d.fill",
+    "settings.toggle": "siri",
+    "ways.siri": "siri",
+    "ways.search": "magnifyingglass",
+    "ways.action": "button.programmable",
+    "state.idle": "circle",
+    "state.ran": "checkmark.circle.fill",
+    "setup.siri": "siri",
+    "banner.nothing": "clipboard",
+    "banner.duplicate": "checkmark.circle.fill",
+    "fallback": { "siri": "mic.fill", "note": "used only where UIImage(systemName:) returns nil on the running iOS" }
+  },
+
+  "storage": {
+    "note": "New keys. Run counts live in the App Group because intents can run outside the app's process.",
+    "appGroup": {
+      "shortcutRunCount.addFromClipboard": "Int, +1 in AddFromClipboardIntent.perform",
+      "shortcutLastRun.addFromClipboard": "Date, set in AddFromClipboardIntent.perform",
+      "shortcutRunCount.copyCutling": "Int, +1 in OpenCutlingByIDIntent.perform after the copy succeeds"
+    },
+    "standard": {
+      "showSiriTips": "Bool, default true; the Siri Tips switch",
+      "siriTipDismissed.save": "Bool, set by the save tip's close button",
+      "siriTipDismissed.copy": "Bool, set by the copy tip's close button",
+      "siriTipSessions.save": "Int, +1 each editor session in which the save tip showed"
+    },
+    "retired": { "hasDismissedSiriTip": "no longer read; a true value does not turn Siri Tips off" },
+    "limits": { "saveTipSessions": 3, "copyTipEditorOpens": 4 }
+  },
+
+  "rules": {
+    "saveTip": [
+      "iOS or iPadOS",
+      "showSiriTips is true and siriTipDismissed.save is false",
+      "shortcutRunCount.addFromClipboard is 0",
+      "siriTipSessions.save is under limits.saveTipSessions",
+      "the editor is New Text Cutling and its text came from the clipboard: Paste from Clipboard was tapped in this editor, or the draft was opened by the Control Center control",
+      "the draft was not opened by AddFromClipboardIntent",
+      "the walkthrough is not running"
+    ],
+    "copyTip": [
+      "iOS or iPadOS",
+      "showSiriTips is true and siriTipDismissed.copy is false",
+      "shortcutRunCount.copyCutling is 0",
+      "the editor is Edit on a saved text cutling whose saved name is not empty",
+      "FillInTip.openedTextEditor has at least limits.copyTipEditorOpens donations",
+      "the walkthrough is not running"
+    ],
+    "actionButtonRow": [ "ScreenFillSetup.hasActionButton is true", "the device check in the build spec passed for the running iOS major version" ],
+    "nameRows": [ "the library holds at least one cutling when the page appears" ],
+    "heroRan": [ "shortcutRunCount.addFromClipboard is at least 1" ],
+    "guideRan": [ "shortcutLastRun.addFromClipboard is later than the moment the guide appeared" ],
+    "switchOn": [ "turning Siri Tips on clears siriTipDismissed.save, siriTipDismissed.copy and siriTipSessions.save" ]
+  },
+
+  "motion": {
+    "note": "No custom motion and no timings to build. The save tip's row enters with the Form's own insertion inside withAnimation(.smooth), as the editor's other rows do; hero and guide states change while the app is in the background and are read when the scene becomes active."
+  },
+
+  "screens": [
+    { "id": "A1", "file": "01-tip-at-save", "title": "Tip at the save", "where": "New Text Cutling editor, under the Text section, after Paste from Clipboard", "device": "phone", "ios": "17 to 27", "controls": ["SiriTipView(intent: AddFromClipboardIntent())", "Form Section footer"], "copy": ["tip.save.caption"], "phrases": ["addFromClipboard"] },
+    { "id": "A2", "file": "02-tip-on-a-cutling", "title": "Tip on a cutling", "where": "Edit editor of a saved text cutling, under the Text section", "device": "phone", "ios": "17 to 27", "controls": ["SiriTipView(intent: OpenCutlingByIDIntent(target:))", "Form Section footer"], "copy": ["tip.copy.caption"], "phrases": ["copyCutling"] },
+    { "id": "B1", "file": "03-settings-entry", "title": "Settings entry", "where": "Keyboard settings, a section between Storage and iCloud, where the old tip sat", "device": "phone", "ios": "17 to 27", "controls": ["NavigationLink", "Toggle", "Form Section footer"], "copy": ["settings.row", "settings.toggle", "settings.footer"], "phrases": [] },
+    { "id": "C1", "file": "04-shortcuts-page", "title": "Shortcuts page", "where": "Pushed from the Shortcuts row in Keyboard settings; top of the page, before a first run", "device": "phone", "ios": "17 to 27", "controls": ["AppleSheetPage", "AppleSheetRowView", "NavigationLink (Set It Up)"], "copy": ["page.title", "page.subtitle", "hero.kicker", "hero.explain", "hero.state.idle", "ways.header", "ways.siri.title", "ways.siri.detail", "ways.search.title", "ways.search.detail", "ways.action.title", "ways.action.detail", "ways.action.link", "page.button"], "phrases": ["addFromClipboard"] },
+    { "id": "C2", "file": "05-shortcuts-page-after-a-run", "title": "Shortcuts page, after a run", "where": "The same page once Add from Clipboard has run from Siri, Search, the Shortcuts app or the Action button", "device": "phone", "ios": "17 to 27", "controls": ["AppleSheetPage"], "copy": ["hero.state.ran"], "phrases": ["addFromClipboard"] },
+    { "id": "C3", "file": "06-shortcuts-page-end", "title": "Shortcuts page, scrolled to the end", "where": "The same page: the other nine shortcuts, then Apple's link to Cutling's page in the Shortcuts app", "device": "phone", "ios": "17 to 27", "controls": ["AppleSheetPage", "ShortcutsLink"], "copy": ["more.header", "more.group.save", "more.group.copy", "more.group.find", "link.text", "page.button"], "phrases": ["saveText", "saveImage", "newText", "newImage", "copyCutling", "getCutlingText", "latestCutling", "search", "open"] },
+    { "id": "C4", "file": "07-shortcuts-page-end-no-shortcuts-app", "title": "Shortcuts page, Shortcuts app deleted", "where": "The same page's end when Apple's Shortcuts app is not installed", "device": "phone", "ios": "17 to 27", "controls": ["AppleSheetPage", "Link to the App Store"], "copy": ["missing.text", "missing.link"], "phrases": [] },
+    { "id": "D1", "file": "08-action-button-guide", "title": "Action Button guide", "where": "Pushed from Set It Up on the Shortcuts page; iPhones with an Action button only", "device": "phone", "ios": "17 to 27, iPhone 15 Pro and later", "controls": ["AppleSheetPage", "SetupStepLine", "looping video player"], "copy": ["guide.title", "guide.subtitle", "guide.step1", "guide.step2", "guide.step3", "guide.try.idle", "guide.video.label", "guide.button"], "phrases": [] },
+    { "id": "D2", "file": "09-action-button-guide-after-a-run", "title": "Action Button guide, after a run", "where": "The same guide once the shortcut has run while it was open", "device": "phone", "ios": "17 to 27, iPhone 15 Pro and later", "controls": ["AppleSheetPage"], "copy": ["guide.try.ran"], "phrases": [] },
+    { "id": "E1", "file": "10-setup-guide-row", "title": "Setup guide row", "where": "Setup guide, What You Can Do, one new row after Add from Clipboard", "device": "phone", "ios": "17 to 27", "controls": ["AppleSheetRowView"], "copy": ["setup.siri.title", "setup.siri.detail"], "phrases": ["addFromClipboard"] },
+    { "id": "F1", "file": "11-nothing-to-save-banner", "title": "Nothing to save", "where": "Library, when Add from Clipboard runs and the clipboard is empty or cannot be read", "device": "phone", "ios": "17 to 27", "controls": ["the Copied banner's capsule"], "copy": ["banner.nothing"], "phrases": [] },
+    { "id": "F2", "file": "12-already-saved-banner", "title": "Already saved", "where": "Library, when Add from Clipboard runs and what was copied is already a cutling", "device": "phone", "ios": "17 to 27", "controls": ["the Copied banner's capsule"], "copy": ["banner.duplicate"], "phrases": [] },
+    { "id": "G1", "file": "13-shortcuts-page-ipad", "title": "Shortcuts page on iPad", "where": "The same page in the 580-point form sheet; no Action Button row", "device": "pad", "ios": "iPadOS 17 to 27", "controls": ["AppleSheetPage"], "copy": ["page.title", "page.subtitle"], "phrases": ["addFromClipboard"] }
+  ],
+
+  "map": {
+    "file": "00-where-each-piece-appears",
+    "title": "Where a person meets each piece",
+    "order": ["E1", "A1", "A2", "B1", "C1", "C3", "D1", "D2", "C2", "F1"],
+    "captions": {
+      "E1": "1. During setup: one row names the phrase.",
+      "A1": "2. The first times they paste by hand: the phrase, right under Paste.",
+      "A2": "3. On a cutling they open often: its own phrase.",
+      "B1": "4. Any time: a Shortcuts row in Keyboard settings.",
+      "C1": "5. The page: one shortcut to start with, and the ways to run it.",
+      "C3": "6. Further down: the other nine, then Apple's own link.",
+      "D1": "7. iPhones with the button: three steps to put it on a press.",
+      "D2": "8. They press it: the guide says it ran.",
+      "C2": "9. Back on the page: the shortcut is marked as run.",
+      "F1": "10. Run with nothing copied: Cutling says so."
+    }
+  }
+}
