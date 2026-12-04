@@ -13,8 +13,8 @@ apps of a pair were always filmed in the same run.
 
 | Card | Verdict | Sheet |
 |---|---|---|
-| REL-3 zoom opens and closes from and into the card | **differs**: after an icon change the closing zoom carries the card with its old icon (iPhone 17 and iPad). Against Shortcuts' own zoom: not compared, iPhone run queued | `REL-3.png` |
-| REL-17 zoom as smooth as Shortcuts' | **not proved**: Cutling's frames are measured, Shortcuts' zoom is not filmed yet (iPhone run queued) | `REL-17.png` |
+| REL-3 zoom opens and closes from and into the card | **not proved**: the fix (the grid redraws a changed card in `viewWillAppear`, before the zoom back) is in main since 302a26d; no film of the zoom back after an icon change has worked since (the XCUITest film tapped the copy button, the AXe film found no search field). Shortcuts' zoom is now filmed on iPhone 18 Pro Max and Duo | `REL-3.png` (interim) |
+| REL-17 zoom as smooth as Shortcuts' | **differs, not on one device yet**: Cutling's open on iPad drops frames at its start (gaps of 43, 45, 55 ms; Shortcuts' open on iPhone and Duo at most 20 to 32 ms); Cutling's close is smooth (at most 17 ms). Cutling on iPhone and Duo not filmed | `REL-17.png` (interim) |
 | REL-4 menu and Choose Icon on three devices | **differs** on iPad (ten differences below); iPhone 17 and Duo queued | `REL-4.png` |
 | REL-16 lifted preview's corners | **match** on iPad (measured in light; dark read by eye from REL-4's dark frames); iPhone 17 and Duo queued | `REL-16.png` |
 | REL-5 Shortcuts' symbols and sections | **differs**: 53 of Shortcuts' 972 symbols are not offered; wide symbols are drawn larger | `REL-5.png` |
@@ -22,8 +22,8 @@ apps of a pair were always filmed in the same run.
 | REL-58 every symbol Cutling ever offered | Documents and Layout are in the running app; **one duplicate drawing** in Math; the git-history claim is not something a screen proves | `REL-58.png` |
 | REL-59 search field's motion | **differs** on iPad: Cutling's rise takes 745 ms in three stages, Shortcuts' 408 ms in one; the fall 598 ms against 426 ms | `REL-59.png` |
 | REL-10 tap opens the editor, the button copies | **match** on iPad for what was filmed (tap opens with the zoom, the button copies and shows a check); the walkthrough was not run | `REL-10.png` |
-| REL-18 copy button's colour, pressed look, feedback | **differs**: size, colour, pressed strength, what happens on lifting | `REL-18.png` |
-| REL-21 copy glyph and check never together | **match** to its own done-when (57 of 57 changed frames show one glyph or none); its timing differs from Shortcuts' | `REL-21.png` |
+| REL-18 copy button's colour, pressed look, feedback | **match** at rest and pressed on iPad, light and dark (circle 29.0 pt, white glyph, light +18 levels, pressed glyph 0.80 to 0.84 and light 0.73 to 0.83 of rest); release within the noise (50 % at 88 to 125 ms, Shortcuts 103 to 145). iPhone and Duo pressed not filmed with the new build | `REL-18.png` (interim) |
+| REL-21 copy glyph and check never together | **match** to its done-when (one glyph or none in every frame); timing **differed** in the build filmed: the check stayed 862 to 1,030 ms from its first stroke to its fade against Shortcuts' 843 to 846. Fixed in code (the card times its own check), not yet filmed. Draw-on and fade match (fade 181 to 194 ms against 189) | `REL-21.png` (interim) |
 
 iPhone 17 and iPhone Duo are not on the sheets yet. Three tries failed for reasons outside the app: the first iPhone 17
 run filmed Shortcuts sideways (the seat had been left in landscape by `TrackpadFadeFilmUITests.swift:30`, which sets
@@ -34,29 +34,38 @@ recording land in the scratch folders `proof64/runs/iphone17-portrait` and `proo
 
 ## REL-3 and REL-17: the zoom
 
-Runs so far: `CardRevampShotsUITests` on iPhone 17 (t1796349518380-e0e1, Cutling's half; portrait) and iPad
-(t1796349518416-f687); the card tapped by hand on iPad (t1796350632243-44b0).
+Second pass, 4 December from 15:50: `CardProofFilmUITests` (XCUITest) on iPhone 18 Pro Max, iPad and Duo, light and dark,
+and `cards2/axe-job.sh` (the same steps with AXe's touches) on iPad, light and dark, all on the build of main at
+bd338a4 (`builds/cutling/cards-1796364781`). The queue keeps no iPhone 17 (`KEPT_SIMULATOR` in the queue's `queue.ts`), so
+the iPhone runs are on iPhone 18 Pro Max. The Mac's load average was 15 to 790 through these runs.
 
-Differed (REL-3, "the card as it now is after an edit"): the test changes the card's icon from a star to a heart in the
-editor and goes back. The editor's Choose Icon row shows the heart, but the card the editor closes into is drawn with
-the star in every frame of the zoom: iPhone 17, 17 frames over 180 ms (recording times 110.995 to 111.175 s), heart on
-the card at 111.250 s; iPad, frames 216.893 to 217.015 s, heart at 217.050 s. The zoom lands on the card as it was,
-then the icon swaps.
+The XCUITest film's Cutling half failed on all three devices: the card it found was the copy button's 44 pt frame, so
+"open the card" copied instead (fixed in `CardProofFilmUITests.swift`: the card is now the grid cell that holds the first
+copy button). Its Shortcuts half is good and is the reference below.
 
-Matched to the card's own words: the editor opens out of the card and closes into it with rounded corners on iPad
-(tapped) and iPhone 17 (Edit in the menu).
+Shortcuts' tile zoom (ms after the first moving frame: 90 %, still; longest gap between frames):
 
-Cutling's own numbers, no Shortcuts beside them yet:
-- iPad, card tapped: half of the change at 121 ms, 90 % at 216 ms, still at 300 ms; ms between frames 43, 40, 38, 32,
-  22, 16, 25, 17, 15, 15, 18, 19 (the first four frames come at about 25 a second).
-- iPad, Back: 90 % at 257 ms, still at 399 ms; 34 frames, none more than 23 ms after the one before.
-- iPhone 17, Edit in the menu: 90 % at 325 ms, still at 454 ms; ms between frames 32, 33, 34, 23, 23, 17, 20, 20, 22,
-  26, 24, 25, 26, 24, 25, 23, 23, 19, 15 (5 of 19 longer than 25 ms).
+| Device, look | Open 1 | Open 2 | Close 1 | Close 2 |
+|---|---|---|---|---|
+| iPhone 18 Pro Max, light | 177, 325; 32 | 268, 405; 18 | 232, 285; 17 | 231, 293; 23 |
+| iPhone 18 Pro Max, dark | 125, 345; 20 | 127, 348; 20 | 207, 284; 14 | 207, 292; 18 |
+| Duo, light | 275, 406; 31 | (too few frames) | (load spike: 49 ms gaps) | 188, 361; 28 |
 
-Against Shortcuts: not compared yet. Shortcuts has no zoom on iPad (a tile opens in a column). Its iPhone zoom was
-filmed sideways in the first run (the simulator had been left in landscape) and the frames of that stretch are too few
-to read (the Mac's load was above 100); the portrait run is queued as t1796361564122-5045, the Duo as
-t1796362388421-1204.
+Cutling's card zoom on iPad (AXe film):
+
+| Look | Open 1 | Open 2 | Close 2 |
+|---|---|---|---|
+| light | 286, 406; 55 | 78, 107; 30 | 203, 346; 17 |
+| dark | 110, 200; 45 | 155, 236; 19 | 200, 278; 17 |
+
+Differed (REL-17): Cutling's open drops frames as it starts, gaps of 43, 30, 28 ms (light) and 45, 42 ms (dark) in its
+first frames, where Shortcuts' first frames come 10 to 32 ms apart; the close does not (at most 17 ms). Not on one device:
+Shortcuts on iPad opens a tile in its detail column with no zoom, and Cutling on iPhone and Duo is not filmed yet. The
+first frames of the open are where the editor is built; the editor's files were outside this pass.
+
+Not proved (REL-3): the AXe film reached the editor and Choose Icon but found no search field by its identifier
+(`iconSearch`), so no icon was changed; `axe-job.sh` now also tries the field's label and the heart by `heart.fill`,
+`heart` and `Heart`, and keeps a shot of each step.
 
 ## REL-4 and REL-16: the menu, its lifted preview, Choose Icon
 
@@ -160,34 +169,34 @@ second run passed; the Mac's load was above 200 during the first.
 
 ## REL-10, REL-18, REL-21: the copy button
 
-Run: a hand-driven lease on iPad (t1796351023591-481d), one screen recording, the buttons pressed through the
-simulator's touch input. Shortcuts' tile ran a shortcut holding one action, Wait 1 second (an empty shortcut shows an
-alert instead of a check). Running a shortcut needs the simulator's Siri services, which the queue's slim simulator
-has off: they were switched on for this lease and the slim set put back after it.
+Second pass (the runs above). Presses by AXe's touch (`touch --down --up --delay 0.35`, then 0.06) on iPad, and by
+XCUITest on iPhone 18 Pro Max and Duo. On the loaded Mac neither tool's touch-down time can be tied to a frame (one AXe
+tap took 10.6 s to return and its frames came 3.8 s after that), so a press is read from its first dimmed frame and
+nothing below times finger-to-glyph. Shortcuts' shortcut did not run in these films (no check), so its check is the one
+from the first, hand-driven iPad film (frames kept in the session's `cards2/frames/s-run`).
 
-Matched:
-- A tap on the button acts (copies, runs); a tap elsewhere on the card or tile opens it (REL-10).
-- Finger down dims the glyph within one frame in both.
-- A long hold that starts on the button lifts the card or tile and opens its menu in both, and neither copies or runs.
-- The check draws on from its left end in both, 13.5 x 13.0 pt in Cutling and 13.5 x 12.5 pt in Shortcuts.
-- Never two glyphs in one frame, in either app (REL-21: 57 of Cutling's 57 changed frames show one glyph or none).
-- The circle's edge is 16 pt from the card's top and right edges, 15.5 pt in Shortcuts.
+Matched (REL-18), Shortcuts | Cutling:
+- At rest, iPad light: circle 29.0 | 29.0 pt; circle `#A570E4` on the tile's `#935ED2` | `#46D96B` on the card's own
+  `#34C759`, a lift of 18.2 | 18.0 levels on every channel; glyph `#FFFFFF` | `#FFFFFF`, 10.0 x 11.5 | 10.0 x 12.0 pt.
+  Dark: `#9866D3` on `#8654C1` | `#42E36A` on `#30D158`, 18.2 | 18.0. iPhone 18 Pro Max light: 28.8 | 29.0 pt, lift 18.1 |
+  18.0, glyph 10.3 x 11.7 | 10.0 x 12.0 pt.
+- Pressed: glyph at 0.83 | 0.80 (light) and 0.84 (dark) of its rest contrast, circle's lift at 0.73 | 0.76 and 0.83.
+- Lifted, back to rest: 50 % at 103 to 145 ms | 88 to 125 ms, 90 % at 220 to 298 | 177 to 243 ms after the last pressed
+  frame (six films of Cutling, four of Shortcuts); both fit an ease-out of about 0.3 s. The spread within each app is
+  wider than the gap between them.
 
-Differed:
-- Circle 36.0 pt across in Cutling, 29.0 pt in Shortcuts. Glyph 15.5 x 19.0 pt against 10.5 x 12.0 pt.
-- Colour: Shortcuts draws a white glyph on a circle of the tile's own colour lightened (#9D67DC on #935CD2). Cutling
-  draws a grey glyph (#838387) on a grey circle (#EEEDF1) on the white card; the card's colour is not used. The card's
-  plan line says "in the card's colour on a tinted circle"; the code comment in `CardView.swift` says neutral greys.
-- Pressed: Shortcuts' glyph drops to 0.80 of its rest contrast and its circle darkens with it (157,103,220 to
-  152,99,216). Cutling's glyph drops to 0.50 and its circle stays. `CardView.swift:382` says Shortcuts fades to half;
-  the frames say 0.80.
-- On lifting, Shortcuts eases the glyph back to full over about 380 ms before the run begins; Cutling's dimmed glyph
-  shrinks and fades straight into the check.
-- Check: draws on in about 215 ms in Cutling, 280 ms in Shortcuts; stays about 1,130 ms against 530 ms; fades in about
-  135 ms against 170 ms.
-- Return: Cutling leaves the circle empty for about 85 ms and grows the copy glyph back over about 165 ms; Shortcuts
-  shows play whole in the frame after the check is gone.
-- Shortcuts shows a stop square and a filling ring while the shortcut runs; a copy has no such state.
+Matched (REL-21): one glyph or none in every changed frame; the check draws on along the same curve (share drawn at
+200 ms: 0.87 | 0.79 to 0.84); it fades on a straight line in 189 | 181 to 194 ms; the glyph is back whole in the next
+frame in both.
+
+Differed (REL-21) in the build filmed: from the check's first stroke to its fade, 846 ms in Shortcuts, 862 to 1,030 ms in
+Cutling (eight films). The card's fade waited for the grid to say the card was no longer copied, which reaches the card a
+few frames after the card's own steps began. Fixed in `CardView.swift`: the card's own steps now hold the check
+`CopyTiming.check` (830 ms) from its first stroke and then fade; the grid's "copied" only feeds VoiceOver. Not filmed yet.
+
+Not matched yet in the sheets: the circle's edge sits 14.4 pt from the tile's top in Shortcuts and 16.0 pt from the
+card's top in Cutling (15.8 and 16.0 from the right); Shortcuts' figure is from the tile cell's frame, which may not be the
+tile's drawn edge, so this one is unread rather than a difference.
 
 ## Changed on the shared simulators, and put back
 

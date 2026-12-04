@@ -145,6 +145,10 @@ struct CardView: View {
     @State private var isFading = false
     /// The steps from copied to the check, or from the check back; a newer change of `isCopied` ends the older one's.
     @State private var faceSteps: Task<Void, Never>?
+    /// The check on the circle now was put there by this card's own copy steps, which also take it away: the grid hands
+    /// the card its "no longer copied" a few frames late, and waiting for it kept the check 862 to 1,030 ms from its
+    /// first stroke to its fade against Shortcuts' 846 ms (filmed on iOS 27.2).
+    @State private var checkTimedHere = false
     /// The corner button copies the card, as Shortcuts' play button runs a shortcut; a tap on the card opens it.
     let onCopy: () -> Void
     let onTogglePin: () -> Void
@@ -306,12 +310,14 @@ struct CardView: View {
         // A recycled cell shows another card: its button starts from that card's own state.
         .onChange(of: item.id) {
             faceSteps?.cancel()
+            checkTimedHere = false
             showFace(isCopied ? .check : .copy)
         }
         .onChange(of: isCopied) { _, copied in
-            faceSteps?.cancel()
-            faceSteps = Task { @MainActor in
-                if copied {
+            if copied {
+                faceSteps?.cancel()
+                checkTimedHere = true
+                faceSteps = Task { @MainActor in
                     // A second copy during the fade starts from the copy glyph again.
                     showFace(.copy)
                     // The finger has just lifted: the held button eases back to full first, as Shortcuts' does.
@@ -321,14 +327,26 @@ struct CardView: View {
                     try? await Task.sleep(for: CopyTiming.empty)
                     guard !Task.isCancelled else { return }
                     showFace(.check)
-                } else if face != .copy {
-                    withAnimation(.linear(duration: CopyTiming.fadeSeconds)) { isFading = true }
-                    try? await Task.sleep(for: .seconds(CopyTiming.fadeSeconds))
+                    // The check stays as long as Shortcuts', counted from its own first stroke, then goes out.
+                    try? await Task.sleep(for: CopyTiming.check)
                     guard !Task.isCancelled else { return }
-                    showFace(.copy)
+                    await fadeToCopy()
+                    if !Task.isCancelled { checkTimedHere = false }
                 }
+            } else if !checkTimedHere, face != .copy {
+                // A card that came on screen already copied shows a check no steps of its own will take away.
+                faceSteps?.cancel()
+                faceSteps = Task { @MainActor in await fadeToCopy() }
             }
         }
+    }
+
+    /// The check and the circle's light go out together on a straight line, and the copy glyph is back whole after.
+    private func fadeToCopy() async {
+        withAnimation(.linear(duration: CopyTiming.fadeSeconds)) { isFading = true }
+        try? await Task.sleep(for: .seconds(CopyTiming.fadeSeconds))
+        guard !Task.isCancelled else { return }
+        showFace(.copy)
     }
 
     @ViewBuilder
@@ -415,11 +433,13 @@ enum CopyTiming {
     static let release: Duration = .seconds(releaseSeconds)
     /// The circle stands empty for two frames before the check's first stroke.
     static let empty: Duration = .milliseconds(33)
-    /// From the check's first stroke to the start of its fade: it is drawn within about 300 ms and stays 530 more.
+    /// From the check's first stroke to the start of its fade: it is drawn within about 300 ms and stays 530 more
+    /// (846 ms filmed).
     static let check: Duration = .milliseconds(830)
     /// The check and the light go out on a straight line over 190 ms; the glyph is back whole in the next frame.
     static let fadeSeconds = 0.19
-    /// How long a card stays copied: until its check starts to go out.
+    /// How long a card stays copied, which its label says to VoiceOver: as long as its check takes to start going out.
+    /// The card times the check itself (`CardView.checkTimedHere`).
     static let copied: Duration = release + empty + check
 }
 

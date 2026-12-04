@@ -109,7 +109,7 @@ extension MainContentView {
         copiedID = item.id
         unsafe UIAccessibility.post(notification: .announcement, argument: String(localized: "Copied"))
         Task {
-            // The card's check starts to go out when the card is no longer copied, after as long as Shortcuts' check stays.
+            // No longer copied (VoiceOver hears Copy again) once the card's check, which the card times itself, goes out.
             try? await Task.sleep(for: CopyTiming.copied)
             if copiedID == item.id { copiedID = nil }
         }
