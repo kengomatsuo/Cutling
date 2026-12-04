@@ -627,7 +627,10 @@ final class KeyboardJourneyUITests: XCTestCase {
             let whole = restKeys.filter { $0.frame.minY >= top - 0.5 && $0.frame.maxY <= bottom + 0.5 }
             let columns = Set(restKeys.map { Int($0.frame.minX.rounded()) }).count
             print("JOURNEY whole=\(whole.count) columns=\(columns) top=\(top) bottom=\(bottom) keys=\(restKeys.count)")
-            XCTAssertEqual(whole.count, isPad ? columns * 3 : 4, "Whole keys at rest (4 on an iPhone, whose keyboard is Apple's height; three rows of the iPad's columns: 15 on a 13-inch iPad)")
+            // Whole rows only, as many as Apple's height leaves room for: two on an iPhone on iOS 26 and later, three under
+            // iOS 17's taller keyboard; three of the iPad's columns (15 on a 13-inch iPad).
+            if isPad { XCTAssertEqual(whole.count, columns * 3, "Whole keys at rest: three rows of the iPad's columns") }
+            else { XCTAssertTrue(whole.count >= 4 && whole.count % 2 == 0, "Whole keys at rest: whole rows of two, at least two rows (\(whole.count))") }
             // The next row peeks under the whole ones, so a person sees the grid goes on.
             let peeking = restKeys.filter { $0.frame.minY < bottom - 4 && $0.frame.maxY > bottom + 4 }
             XCTAssertFalse(peeking.isEmpty, "No row peeks under the whole ones")
