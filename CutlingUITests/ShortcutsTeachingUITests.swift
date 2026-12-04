@@ -33,8 +33,11 @@ final class ShortcutsTeachingUITests: SetupMockTestCase {
         let kb = element("keyboardToolbarButton", in: app)
         XCTAssertTrue(kb.waitForExistence(timeout: 30))
         kb.tap()
+        // Settings is a lazy list: the row joins the tree once scrolled to.
         let row = element("shortcutsRow", in: app)
-        XCTAssertTrue(row.waitForExistence(timeout: 10), "No Shortcuts row")
+        var tries = 0
+        while !row.waitForExistence(timeout: 2) && tries < 8 { app.swipeUp(); tries += 1 }
+        XCTAssertTrue(row.exists, "No Shortcuts row")
         scrollTo(row, in: app)
         shot("\(tag)_settings")
         row.tap()
@@ -42,7 +45,7 @@ final class ShortcutsTeachingUITests: SetupMockTestCase {
         sleep(1)
     }
 
-    @MainActor private func walkPage(dark: Bool, mock: String, actionButton: Bool = true) {
+    @MainActor private func walkPage(dark: Bool, mock: String, actionButton: Bool = UIDevice.current.userInterfaceIdiom == .phone) {
         let tag = (dark ? "dark" : "light") + "_" + mock
         let app = open(["-SHORTCUTS_MOCK", mock, "-ACTION_BUTTON", actionButton ? "yes" : "no"], dark: dark)
         openPage(app, tag: tag)
