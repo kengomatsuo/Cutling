@@ -130,6 +130,7 @@ struct StepBadge: View {
 /// its explainer from a step to a sheet after testers refused at Apple's alert.
 struct FullAccessSheet: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
         // In the guide's own frame (the same bar and title place as its pages), as it opens
@@ -139,7 +140,10 @@ struct FullAccessSheet: View {
                            topPadding: setupPageTopPadding, buttonTitle: "Done") { dismiss() } content: {
                 VStack(alignment: .leading, spacing: 22) {
                     // Which switch it is: Settings in miniature, tapping Allow Full Access.
+                    // In an iPad's form sheet the picture is held to a phone's width, so it, the three rows and Done all
+                    // fit the sheet with no row cut under the button.
                     SettingsDemo(mode: .fullAccess)
+                        .frame(maxWidth: sizeClass == .regular ? 300 : .infinity, alignment: .leading)
                     AppleSheetRows(rows: [
                         AppleSheetRow(symbol: "photo.on.rectangle", title: "Images and Clipboard",
                                       detail: "Full Access lets the keyboard copy a saved image and add what you copied, and find a name or number in it when you tap Look in Copied Text."),

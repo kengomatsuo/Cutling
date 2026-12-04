@@ -460,11 +460,15 @@ struct TextDetailView: View {
             #if os(iOS)
             if isEditing { UserDefaults.standard.set(editorOpensAtOpen + 1, forKey: ShortcutTeaching.Key.editorOpens) }
             #endif
-            if !value.isEmpty && !isEditing { scheduleAutoDetect() }
-            scheduleBlankSuggestions()
-            scheduleSuggestedName()
-            if !value.isEmpty { sensitiveContentTypes = SensitiveContentType.detect(in: visibleText) }
-            if !value.isEmpty, format == .code || (!userPickedFormat && format != .rich) { detectCodeFormat() }
+            // The reading of the text (data detectors, the sensitive-content and code checks, Apple's model) waits until the
+            // card's zoom into the editor has landed: done on the zoom's first frames it dropped frames as the editor opened.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) {
+                if !value.isEmpty && !isEditing { scheduleAutoDetect() }
+                scheduleBlankSuggestions()
+                scheduleSuggestedName()
+                if !value.isEmpty { sensitiveContentTypes = SensitiveContentType.detect(in: visibleText) }
+                if !value.isEmpty, format == .code || (!userPickedFormat && format != .rich) { detectCodeFormat() }
+            }
         }
         .onChange(of: undoManager, initial: true) { _, newValue in undoHandler.undoManager = newValue }
         .onDisappear {
