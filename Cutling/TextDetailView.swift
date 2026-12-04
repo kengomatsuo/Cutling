@@ -205,7 +205,8 @@ struct TextDetailView: View {
         return intent
     }
 
-    /// The tip counts once per editor session, the first time it is on screen.
+    /// The tip counts once per editor session, the first time iOS draws it (SiriTipSection.onDrawn): a tip iOS leaves empty
+    /// never uses up one of its three sessions.
     private func countSaveTipSession() {
         guard saveTipShows, !saveTipCounted else { return }
         saveTipCounted = true
@@ -457,7 +458,6 @@ struct TextDetailView: View {
             checkClipboard()
             canPaste = hasClipboardText
             #if os(iOS)
-            countSaveTipSession()
             if isEditing { UserDefaults.standard.set(editorOpensAtOpen + 1, forKey: ShortcutTeaching.Key.editorOpens) }
             #endif
             if !value.isEmpty && !isEditing { scheduleAutoDetect() }
@@ -785,29 +785,14 @@ struct TextDetailView: View {
             }
             #if os(iOS)
             if saveTipShows {
-                Section {
-                    SiriTipView(intent: AddFromClipboardIntent(), isVisible: Binding(
-                        get: { !saveTipDismissed },
-                        set: { if !$0 { saveTipDismissed = true } }
-                    ))
-                    .listRowInsets(EdgeInsets())
-                    .listRowBackground(Color.clear)
-                    .accessibilityIdentifier("saveSiriTip")
-                } footer: {
-                    Text("Or swipe down on the Home Screen and type Cutling.")
+                SiriTipSection(caption: "Or swipe down on the Home Screen and type Cutling.", identifier: "saveSiriTip",
+                               onDrawn: countSaveTipSession) {
+                    DismissibleSiriTip(intent: AddFromClipboardIntent(), dismissed: $saveTipDismissed)
                 }
             }
             if copyTipShows, let intent = copyTipIntent {
-                Section {
-                    SiriTipView(intent: intent, isVisible: Binding(
-                        get: { !copyTipDismissed },
-                        set: { if !$0 { copyTipDismissed = true } }
-                    ))
-                    .listRowInsets(EdgeInsets())
-                    .listRowBackground(Color.clear)
-                    .accessibilityIdentifier("copySiriTip")
-                } footer: {
-                    Text("Or swipe down on the Home Screen and type its name.")
+                SiriTipSection(caption: "Or swipe down on the Home Screen and type its name.", identifier: "copySiriTip") {
+                    DismissibleSiriTip(intent: intent, dismissed: $copyTipDismissed)
                 }
             }
             #endif
@@ -1437,7 +1422,6 @@ struct TextDetailView: View {
     private func markTextFromClipboard() {
         #if os(iOS)
         withAnimation(.smooth) { textFromClipboard = true }
-        countSaveTipSession()
         #endif
     }
 

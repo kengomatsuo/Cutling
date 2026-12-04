@@ -4,7 +4,7 @@
 //
 //  REL-66: the Shortcuts page and its Action Button guide, reached by the taps a person makes, the Siri tip under
 //  Paste from Clipboard, and the banner when Add from Clipboard has nothing to save. Launch arguments (DEBUG):
-//  -SHORTCUTS_MOCK idle|ran|missing, -ACTION_BUTTON yes|no, -SIRI_TIP save.
+//  -SHORTCUTS_MOCK idle|ran|missing, -ACTION_BUTTON yes|no, -SIRI_TIP save, -SIRI_TIP_STANDIN YES.
 //
 //  Copyright (c) 2026 Kenneth Johannes Fang. All rights reserved.
 //
@@ -87,8 +87,13 @@ final class ShortcutsTeachingUITests: SetupMockTestCase {
         sleep(1); shot("guide_ran")
     }
 
-    @MainActor func testSiriTipsToggleHidesTip() {
-        let app = open(["-SIRI_TIP", "save"])
+    /// The stand-in (DEBUG `-SIRI_TIP_STANDIN`) is a plain view of a tip's height: the simulators' iOS never draws Apple's tip
+    /// (17.2 registers no App Shortcut for the build, 27.2 has no Siri language), so what Cutling does around a drawn tip is
+    /// proved with it and Apple's own drawing only on a device.
+    private let caption = "Or swipe down on the Home Screen and type Cutling."
+
+    @MainActor func testSiriTipSlotAppearsInNewEditor() {
+        let app = open(["-SIRI_TIP", "save", "-SIRI_TIP_STANDIN", "YES"])
         let add = element("addCutlingButton", in: app)
         XCTAssertTrue(add.waitForExistence(timeout: 30))
         add.tap()
@@ -100,7 +105,7 @@ final class ShortcutsTeachingUITests: SetupMockTestCase {
     /// Pasting by hand raises the tip; before the paste there is none.
     @MainActor func testTipAppearsOnPaste() {
         UIPasteboard.general.string = "Code 4815, then push twice"
-        let app = open(["-siriTipSessions.save", "0", "-siriTipDismissed.save", "NO", "-showSiriTips", "YES"])
+        let app = open(["-siriTipSessions.save", "0", "-siriTipDismissed.save", "NO", "-showSiriTips", "YES", "-SIRI_TIP_STANDIN", "YES"])
         let add = element("addCutlingButton", in: app)
         XCTAssertTrue(add.waitForExistence(timeout: 30))
         add.tap()
@@ -110,6 +115,28 @@ final class ShortcutsTeachingUITests: SetupMockTestCase {
         XCTAssertFalse(element("saveSiriTip", in: app).exists, "Tip before the paste")
         paste.tap()
         XCTAssertTrue(element("saveSiriTip", in: app).waitForExistence(timeout: 10), "No tip after the paste")
+        XCTAssertTrue(app.staticTexts[caption].waitForExistence(timeout: 5), "No caption under a tip that has height")
         sleep(1); shot("tip_after_paste")
+    }
+
+    /// REL-66: with Apple's own SiriTipView, which these simulators' iOS leaves empty, the caption is not drawn either; where
+    /// a device draws the tip, the caption is there. Either way the caption shows exactly when the tip has height.
+    @MainActor func testCaptionNeverUnderNoTip() {
+        UIPasteboard.general.string = "Code 4815, then push twice"
+        let app = open(["-siriTipSessions.save", "0", "-siriTipDismissed.save", "NO", "-showSiriTips", "YES"])
+        let add = element("addCutlingButton", in: app)
+        XCTAssertTrue(add.waitForExistence(timeout: 30))
+        add.tap()
+        app.buttons["newTextCutling"].firstMatch.tap()
+        let paste = app.buttons["Paste from Clipboard"].firstMatch
+        XCTAssertTrue(paste.waitForExistence(timeout: 10))
+        paste.tap()
+        XCTAssertTrue(app.staticTexts["26 / 10,000"].waitForExistence(timeout: 10), "The paste did not land")
+        sleep(3)
+        let tip = element("saveSiriTip", in: app)
+        let tipDrawn = tip.exists && tip.frame.height > 0
+        shot("caption_vs_tip")
+        XCTAssertEqual(app.staticTexts[caption].exists, tipDrawn,
+                       "Caption \(app.staticTexts[caption].exists ? "shown" : "hidden") with a tip of height \(tip.exists ? tip.frame.height : 0)")
     }
 }
