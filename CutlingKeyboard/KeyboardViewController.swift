@@ -763,17 +763,38 @@ class KeyboardViewController: UIInputViewController {
     private var currentHeight: CGFloat {
         let traits = view.traitCollection
         let idiom = traits.userInterfaceIdiom == .unspecified ? UIDevice.current.userInterfaceIdiom : traits.userInterfaceIdiom
-        let regular: Bool = traits.horizontalSizeClass == .unspecified
-            ? idiom == .pad
-            : traits.horizontalSizeClass == .regular
         // The screen the keyboard is on: on an iPhone Duo UIScreen.main stays on the cover screen while the keyboard
         // can be on the inner one (Divvun's keyboard, github.com/divvun/giellakbd-ios PR #290, Apache-2.0). Before the
         // view is in a window there is no other screen to read.
         let screen = (view.window?.windowScene?.screen ?? UIScreen.main).bounds.size
+        // An iPhone in landscape reports the regular width class on wide phones, but its keyboard is a phone's: phone keys
+        // and rows, as Apple's keyboard keeps them (iPad metrics stood the keyboard 328 pt tall in iPhone landscape).
+        let regular: Bool = Self.usesPadMetrics(idiom: idiom, horizontal: traits.horizontalSizeClass, screen: screen)
         let landscape: Bool = traits.verticalSizeClass == .unspecified
             ? screen.width > screen.height
             : traits.verticalSizeClass == .compact
         return KeyStyle.keyboardHeight(for: regular ? .regular : .compact, isLandscape: landscape)
+    }
+
+    /// Whether the keyboard lays out with the iPad's keys and rows: an iPad, or a wide screen standing upright (the iPhone
+    /// Duo's inner screen); never an iPhone on its side.
+    static func usesPadMetrics(idiom: UIUserInterfaceIdiom, horizontal: UIUserInterfaceSizeClass, screen: CGSize) -> Bool {
+        if idiom == .pad { return true }
+        if screen.width > screen.height { return false }
+        return horizontal == .regular
+    }
+
+    /// The SwiftUI keys read the width class from their environment: on an iPhone on its side they are given the compact
+    /// class, so every key and card takes the phone's size there too.
+    private func applyWidthClass() {
+        guard let hc = hostingController else { return }
+        let idiom = traitCollection.userInterfaceIdiom == .unspecified ? UIDevice.current.userInterfaceIdiom : traitCollection.userInterfaceIdiom
+        let screen = (view.window?.windowScene?.screen ?? UIScreen.main).bounds.size
+        if idiom == .phone, screen.width > screen.height, traitCollection.horizontalSizeClass == .regular {
+            hc.traitOverrides.horizontalSizeClass = .compact
+        } else if hc.traitOverrides.contains(UITraitHorizontalSizeClass.self) {
+            hc.traitOverrides.remove(UITraitHorizontalSizeClass.self)
+        }
     }
 
     private func updateHeight() {
@@ -962,6 +983,10 @@ class KeyboardViewController: UIInputViewController {
             hostHeightConstraint = hostHeight
 
             hostingController = hc
+            applyWidthClass()
+            registerForTraitChanges([UITraitVerticalSizeClass.self, UITraitHorizontalSizeClass.self]) { (self: Self, _: UITraitCollection) in
+                self.applyWidthClass()
+            }
             
             // Listen for memory warnings and clear image cache
             memoryWarningObserver = NotificationCenter.default.addObserver(
