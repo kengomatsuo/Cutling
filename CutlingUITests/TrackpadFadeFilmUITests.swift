@@ -26,6 +26,8 @@ final class TrackpadFadeFilmUITests: XCTestCase {
         app.launchArguments += ["-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-FILLIN_TEST"]
         app.launch()
         sleep(2)
+        // FILM_LANDSCAPE=1 (TEST_RUNNER_FILM_LANDSCAPE) films both keyboards in landscape.
+        if ProcessInfo.processInfo.environment["FILM_LANDSCAPE"] == "1" { XCUIDevice.shared.orientation = .landscapeLeft; sleep(2) }
         let field = openKeyboardTestField(in: app)
         backToEnglish(app)
         app.typeText("The quick brown fox jumps over the lazy dog")
