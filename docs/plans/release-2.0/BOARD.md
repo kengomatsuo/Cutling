@@ -11,6 +11,7 @@
 - **REL-55** Brand-green text reaches the contrast ratio, or the owner keeps the brand green · source: audit, owner decision
 - **REL-56** The Apple feedback report asking to expose the field is filed from the owner's account · source: owner
 - **REL-61** With 5,000 cutlings Cutling's keyboard appears promptly: its main thread no longer stalls after the first frames, before viewWillAppear · source: speed walk
+- **REL-71** On iOS 17 Cutling's App Shortcuts register with the system, so Siri, Spotlight, the Shortcuts app and the Siri tip know them, as on iOS 27 · source: Siri tip investigation
 
 ## Ready
 - **REL-54** The trackpad fade's timing is confirmed on a phone recording beside Apple's · source: owner · plan: Prove the trackpad fade's timing beside Apple's from the simulator films, frame by frame · done when: The fade's frames and timing match Apple's on the proof sheet · verify: REL-34 proof sheet in ~/Downloads/Claude/cutling-2.0-proof (keyboard-cards.md) · Owner: no phone needed; proved on the simulator films with REL-34
