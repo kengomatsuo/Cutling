@@ -55,9 +55,11 @@ private enum StoredList: String {
 enum Unlock {
     nonisolated static let freeLimit = 5
     nonisolated static let productID = "com.matsuokengo.Cutling.unlock"
-    /// The day the App Store price becomes free: App Store Connect's price schedule must change on this same day,
-    /// or a buyer who paid between the two would be asked to pay again.
-    nonisolated static let freeSince = Date(timeIntervalSince1970: 1_796_860_800) // 2026-12-10T00:00:00Z
+    /// Just after the App Store price becomes free on 17 Dec 2026 (App Store Connect's price schedule, with the 2.0
+    /// in-app event): noon UTC is past that day's midnight in every storefront, so whoever paid, or redeemed a promo code,
+    /// before the change counts as a buyer. A copy taken free in the few hours between counts as one too, which favours
+    /// the person; a date before the change would ask a buyer to pay again.
+    nonisolated static let freeSince = Date(timeIntervalSince1970: 1_797_508_800) // 2026-12-17T12:00:00Z
     nonisolated static let defaultsKey = "unlocked"
     nonisolated static let changedNotification = "com.matsuokengo.Cutling.unlockChanged"
 
