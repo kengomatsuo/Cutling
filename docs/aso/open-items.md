@@ -21,11 +21,10 @@ each new session until they close.
    2026-11-07 and 2 on 2026-10-01. The earlier 403 came from parallel runs: about 20 requests
    a second draws an empty 403 from Apple's gateway for about a minute, and one process at
    1.2 s draws none. Data: [data/ranks-2026-11-12.json](data/ranks-2026-11-12.json).
-5. **Release state.** iOS and Mac 1.6.2 are live. 2.0.0 is prepared on both and scheduled for 2026-12-01 00:00 UTC,
-   with no build attached yet and not submitted (ASG151). `ruby fastlane/submit_release.rb <build>` attaches the
-   build and submits both; the iOS submission also carries every custom product page version still being prepared:
-   v2 of Personal details and Quick replies (both approved and live as v1) and v1 of Text expander, Clipboard
-   history and Notes you paste, all continuous sets (ASG250). Submitting waits for the owner's yes.
+5. **Release state (2026-12-05).** Mac 2.0.0 is live; Mac 2.0.1 (build 70, `Unlock.freeSince` 17 Dec) is waiting for
+   review and must be live before 10 Dec, the date build 68 on the live Mac 2.0 still uses. iOS 2.0.0 (build 70) is waiting
+   for review in one submission with the unlock purchase, the in-app event (17 Dec 2026 to 17 Jan 2027) and the five custom
+   product page versions; both release on approval. The price drops to Free on 17 Dec (scheduled in App Store Connect).
 6. **Closed 2026-12-02: every store picture shows Cutling 2.0's keyboard (board ASG298).** The main page's frame 3
    was reshot in all 50 languages on iPhone, iPad and iPhone Duo; Personal details, Notes you paste, Quick replies
    and Clipboard history and their banners draw the 2.0 keyboard. All of it is on App Store Connect and reads back
