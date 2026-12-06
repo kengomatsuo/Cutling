@@ -5,9 +5,9 @@ paths:
 
 # Website
 
-**The website is `cutling.matsuokengo.com`** (moved off `kengomatsuo.github.io/Cutling`). Pages serves `gh-pages` at the domain root, so `SITE_BASE` in `web/locale-router.js` + `web/fuzzy-redirect.js` is `''`, and `web/CNAME` must be copied into the built site (`$(./build-dir.sh)/site`) on every build: `deploy_web` rsyncs with `--delete` and would otherwise wipe it and silently unset the domain. Old github.io URLs 301 with the path preserved, which keeps installed Sparkle clients on the old `SUFeedURL` updating. Full account, with the DNS token: [docs/website-domain.md](../../docs/website-domain.md).
+**The website is `cutling.matsuokengo.com`,** served at the domain root by the Cloudflare Worker `cutling-site`; `./deploy.sh web` builds and deploys it. DNS records are added through the API with the token named in [docs/website-domain.md](../../docs/website-domain.md), never by asking the owner to click.
 
-**Website copy is composed per locale from a meaning brief, never translated.** `web/_generator/INTENT.md` states what each of the 181 keys must MEAN; each `web/_generator/translations/<locale>.json` is written from it without reading `en-US.json`. Gate every file on `python3 web/_generator/validate_translations.py`.
+**Website copy is composed per locale from a meaning brief, never translated.** `web/_generator/INTENT.md` states what each key must MEAN; each `web/_generator/translations/<locale>.json` is written from it without reading `en-US.json`. Gate every file on `python3 web/_generator/validate_translations.py`.
 
 **`web/_generator/ai_files.py` is one file kept identical in undirect and Cutling; each site says what it is in its own `ai_facts.py`.** A change to one copy is made to the other in the same turn, so both sites keep serving the same llms.txt, robots.txt and `.well-known` shapes.
 
