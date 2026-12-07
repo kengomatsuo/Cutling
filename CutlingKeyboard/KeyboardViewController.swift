@@ -2742,7 +2742,8 @@ struct CutlingKeyView: View {
 
     private var imageContent: some View {
         GeometryReader { geo in
-            ZStack(alignment: .bottomLeading) {
+            // The name sits at the top, where every text card has its title, so a row of cards reads as one line of names.
+            ZStack(alignment: .topLeading) {
                 if let filename = cutling.imageFilename,
                    let thumbnail = store.loadThumbnail(named: filename) {
                     // Use thumbnail instead of full-size image
@@ -2761,14 +2762,16 @@ struct CutlingKeyView: View {
                 }
 
                 Text(cutling.shownName)
-                    .font(.system(size: KeyStyle.titleSize(for: horizontalSizeClass) - 2, weight: .semibold))
+                    .font(.system(size: KeyStyle.titleSize(for: horizontalSizeClass), weight: .semibold))
+                    .lineLimit(1)
                     .foregroundStyle(.white)
                     .shadow(color: .black.opacity(0.4), radius: 2, y: 1)
-                    .padding(KeyStyle.cardPadding(for: horizontalSizeClass) - 2)
+                    .padding(KeyStyle.cardPadding(for: horizontalSizeClass))
+                    .padding(.trailing, cutling.isPinned ? KeyStyle.iconSize(for: horizontalSizeClass) + 4 : 0)
                     .frame(width: geo.size.width, alignment: .leading)
                     .background(
                         LinearGradient(
-                            colors: [.clear, .black.opacity(0.35)],
+                            colors: [.black.opacity(0.45), .clear],
                             startPoint: .top,
                             endPoint: .bottom
                         )
@@ -2779,7 +2782,7 @@ struct CutlingKeyView: View {
                 if cutling.isPinned {
                     pinMark(.white)
                         .shadow(color: .black.opacity(0.4), radius: 2, y: 1)
-                        .padding(KeyStyle.cardPadding(for: horizontalSizeClass) - 2)
+                        .padding(KeyStyle.cardPadding(for: horizontalSizeClass))
                 }
             }
         }
