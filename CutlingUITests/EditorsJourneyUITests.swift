@@ -7,8 +7,8 @@
 //  card's menu and the form, the format chip that detection shows, the image editor, the Text page (its bar, the Format panel, the
 //  styles on a variable by every route, a list, a link, the Variables list, a new blank, the pills' editors, Done), a date pill
 //  and its editor, the page's drags and edge swipe, a new text with its suggested blanks, and the caret staying put when a letter is
-//  typed mid-text (arrow keys, a tap, loaded text). Light and dark switch in the running app. Its last step is the only relaunch: the
-//  walkthrough's own text box exists only on a launch with the walkthrough unseen.
+//  typed mid-text (arrow keys, a tap, loaded text). Light and dark switch in the running app. (The caret in the old walkthrough's own
+//  text box went with that walkthrough: its four lessons are walked by LessonsWalkUITests.)
 //  It replaces TextPageUITests, TextPageGestureUITests, DateEditorUITests, FormatVariablesUITests, PreviewPillsUITests,
 //  CaretMidTextUITests, the editor tests of FillInUITests, FormattingUITests.testEditorDetectsFormat and OnDeviceMLUITests.testEditor.
 //  Screenshots go to $FORMAT_TEST_SHOTS as ej_<name>.png.
@@ -731,31 +731,6 @@ final class EditorsJourneyUITests: JourneyCase {
             app.typeText((1...30).map { "Line \($0)" }.joined(separator: "\n"))
             until("thirty lines typed") { self.text($0).hasSuffix("Line 30") }
             gestures(new: true)
-        }
-
-        // The walkthrough's own text box exists only while the walkthrough runs, and it starts only on a launch that finds it unseen.
-        step("relaunch: the caret in the walkthrough's box") {
-            app.terminate()
-            app = XCUIApplication()
-            app.launchArguments += ["-UITEST", "-hasSeenInteractiveTutorial", "NO", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"] + Self.common
-            app.launch()
-            @MainActor func next() {
-                let match: @MainActor (XCUIElementSnapshot) -> Bool = { $0.identifier == "tutorialNext" || ($0.label == "Next" && $0.identifier.isEmpty) }
-                tapWhenStill("the walkthrough's Next", timeout: 30) { page in page.button(match) }
-            }
-            next()
-            tapWhenStill("the + on the add step") { $0.button(label: "Add cutling") }
-            until("the name field", timeout: 20) { $0.nodes.contains { $0.elementType == .textField && $0.frame.width > 0 } }
-            app.typeText("Thanks")
-            until("the name typed") { page in page.nodes.contains { $0.elementType == .textField && ($0.value as? String) == "Thanks" } }
-            tapWalkthroughNextAboveKeyboard(in: app)
-            until("the walkthrough's text step", timeout: 20) { page in page.nodes.contains { $0.label.contains("As you type") } }
-            // The form holds several text views: the box is the tall one, tapped by its place.
-            let page = until("the text box") { page in page.nodes.contains { $0.elementType == .textView && $0.frame.height > 60 } }
-            let box = page.nodes.filter { $0.elementType == .textView }.max { $0.frame.height < $1.frame.height }!.frame
-            tap(box)
-            until("the keyboard") { self.keyboardUp($0) }
-            typeInTheMiddle(placing: .arrows, what: "Walkthrough box")
         }
     }
 

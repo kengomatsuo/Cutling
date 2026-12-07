@@ -170,6 +170,8 @@ class JourneyCase: XCTestCase {
         let end = Date().addingTimeInterval(timeout)
         while Date() < end {
             let page = read()
+            // A tip's popover that arrives while the screen settles hides the cards from the tree: it is closed, and the screen is read again.
+            if let close = obstacle(page) { tap(close); previous = read(); continue }
             if page.layoutSignature == previous.layoutSignature { return page }
             previous = page
         }
@@ -273,25 +275,6 @@ class JourneyCase: XCTestCase {
     }
 
     func note(_ text: String) { print("JOURNEY \(text)") }
-}
-
-extension XCTestCase {
-    /// Taps the walkthrough's Next on its name step, where the card rides up above whichever keyboard is up. Cutling's
-    /// keyboard is no .keyboard element, so its top is unknown to a snapshot; Next is tapped as an element once iOS calls
-    /// it hittable (nothing covers it) and its frame has stopped moving. A tap by an earlier place hit the keyboard.
-    @MainActor func tapWalkthroughNextAboveKeyboard(in app: XCUIApplication, timeout: TimeInterval = 20) {
-        let next = app.buttons["tutorialNext"].firstMatch
-        XCTAssertTrue(next.waitForExistence(timeout: timeout), "No walkthrough Next on the name step")
-        var last = CGRect.null
-        let deadline = Date().addingTimeInterval(timeout)
-        while Date() < deadline {
-            let frame = next.frame
-            if next.isHittable, frame == last { break }
-            last = frame
-            usleep(300_000)
-        }
-        next.tap()
-    }
 }
 
 extension XCUIElement {

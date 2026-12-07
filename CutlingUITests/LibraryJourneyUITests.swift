@@ -8,8 +8,8 @@
 //  round trip, pinning, drag (three places, across a row, a flick, in place, cancel, edge scroll, to the search field), search and
 //  its block on reordering, Select (the two-finger slide, the tip, delete) and Recently Deleted. Light and dark and the text size
 //  switch in the running app (the device's appearance; a Darwin notification the debug app listens for, JourneyHooks.swift).
-//  Its last step is the only relaunch: the order a drag saved can only be read from a store loaded again, and the walkthrough
-//  only starts on a launch with it unseen.
+//  Its last step is the only relaunch: the order a drag saved can only be read from a store loaded again. (The old walkthrough's grid
+//  steps went with the walkthrough: its four lessons are walked by LessonsWalkUITests.)
 //  It replaces GridStatesUITests, GridDragUITests (the Shortcuts reference tiles and the idle probe went with it), GridLayoutUITests,
 //  PinningUITests, TutorialGridUITests and the grid tests of StressUITests. Screenshots go to $FORMAT_TEST_SHOTS as lj_<name>.png.
 //
@@ -482,27 +482,15 @@ final class LibraryJourneyUITests: JourneyCase {
             order = settled().names
         }
 
-        // The store is read from disk again, and the walkthrough starts: neither can happen in a running app.
-        step("relaunch: the order survived, and the walkthrough's grid steps") {
+        // The store is read from disk again: the order a drag saved can only be read from a store loaded again.
+        step("relaunch: the order survived") {
             app.terminate()
             app = XCUIApplication()
-            app.launchArguments += ["-UITEST", "-RESET_TIPS", "-hasSeenInteractiveTutorial", "NO"] + Self.common
+            app.launchArguments += Self.seed
             app.launch()
             let page = until("the grid after the relaunch", timeout: 60) { $0.cards.count >= 6 }
             XCTAssertEqual(Array(page.names.prefix(order.count)), Array(order.prefix(page.names.count)), "The order did not survive a relaunch")
-            @MainActor func next() {
-                tapWhenStill("the walkthrough's Next") { page in
-                    page.button { $0.identifier == "tutorialNext" || ($0.label == "Next" && $0.identifier.isEmpty) }
-                }
-            }
-            next()
-            tapWhenStill("the + on the add step") { $0.button(label: "Add cutling") }
-            until("the new cutling's editor", timeout: 20) { $0.has(id: "detailView") || $0.nodes.contains { $0.elementType == .textField } }
-            app.typeText("Thanks")
-            until("the name typed") { page in page.nodes.contains { $0.elementType == .textField && ($0.value as? String) == "Thanks" } }
-            tapWalkthroughNextAboveKeyboard(in: app)
-            until("the text step", timeout: 20) { page in page.nodes.contains { $0.label.contains("As you type") } }
-            shot("33-tutorial-text-step")
+            shot("33-relaunched")
         }
     }
 }
