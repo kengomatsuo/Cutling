@@ -252,7 +252,7 @@ final class CutlingSenseRunner {
             if wantsName, let reading, let name = reading.name,
                var current = store.cutlings.first(where: { $0.id == cutling.id }), current.name == cutling.name {
                 current.name = name
-                if let icon = reading.icon, Self.defaultIcons.contains(where: { Cutling.sameSymbol($0, current.icon) }) { current.icon = icon }
+                if let icon = reading.icon, Self.defaultIcons.contains(where: { Cutling.sameSymbol($0, current.icon) }) { current.icon = Cutling.filledSymbolName(icon) }
                 store.update(current)
             }
         }

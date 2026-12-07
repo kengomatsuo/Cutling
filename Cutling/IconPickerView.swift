@@ -16,13 +16,16 @@
 import SwiftUI
 import os
 
-/// Where the scrolling content stands. Kept out of the view's own state so that a scroll re-evaluates the icon alone,
-/// never the 1,300 symbols under it.
-@MainActor @Observable
-final class IconPickerScroll {
-    /// The top of the icon's place in the content, measured from the top of the area under the bar; nil before layout.
-    var slotTop: CGFloat?
+#if os(iOS)
+/// The icon's place in the scrolling content, handed up to the layer the icon is drawn in. An anchor is resolved in the
+/// reader's own space in the same layout pass, so the icon stands on its place whatever lies between the two: two
+/// separately measured origins put it 45 pt low on one iPhone and at the sheet's top edge, clipped, on another.
+/// A scroll changes this preference alone, so it re-evaluates the icon, never the 1,300 symbols under it.
+private struct IconSlot: PreferenceKey {
+    static let defaultValue: Anchor<CGRect>? = nil
+    static func reduce(value: inout Anchor<CGRect>?, nextValue: () -> Anchor<CGRect>?) { value = value ?? nextValue() }
 }
+#endif
 
 struct IconPickerView: View {
     @Binding var selectedIcon: String
@@ -41,7 +44,6 @@ struct IconPickerView: View {
     @State private var swatchRowWidth: CGFloat = 364
     /// The symbol card's inner width, which sets how many symbols a row holds.
     @State private var symbolRowWidth: CGFloat = 384
-    @State private var scroll = IconPickerScroll()
     /// While the keyboard is up on a sheet the system lifts (the iPad's), how far the content was scrolled for it: the
     /// content is held that much taller than the sheet, so the scroll stays when a search leaves one row of results,
     /// as Shortcuts' does. Back to 0 as the keyboard goes, when a short page falls back to the top.
@@ -182,11 +184,16 @@ struct IconPickerView: View {
                 symbolRowWidth = max(50, width - 32 - 24)
             }
             }
-            .coordinateSpace(.named(Self.area))
             #if os(iOS)
             // The icon itself, over the content and over the bar's blur: it stays sharp as it shrinks into the bar.
-            .overlay(alignment: .top) {
-                CollapsingIcon(scroll: scroll, symbol: selectedIcon, tint: tint, restTop: iconTop, barCentre: topInset > 30 ? -Self.barIconLift : nil)
+            .overlayPreferenceValue(IconSlot.self) { slot in
+                GeometryReader { layer in
+                    if let slot {
+                        // The bar's lower edge in this layer: the top of its safe area, wherever the layer itself begins.
+                        CollapsingIcon(slot: layer[slot], barLine: layer.safeAreaInsets.top, symbol: selectedIcon, tint: tint,
+                                       restTop: iconTop, barCentre: topInset > 30 ? -Self.barIconLift : nil)
+                    }
+                }
             }
             #endif
             .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.top } action: { topInset = $0 }
@@ -220,8 +227,6 @@ struct IconPickerView: View {
         #endif
     }
 
-    fileprivate static let area = "iconPickerArea"
-
     /// The search ends in the same motion as the way in: Shortcuts slides its field back down over 0.4 s.
     private func endSearch() {
         withAnimation(Self.searchMotion) {
@@ -236,7 +241,7 @@ struct IconPickerView: View {
         #if os(iOS)
         Color.clear
             .frame(width: Self.iconSide, height: Self.iconSide)
-            .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Self.area)).minY } action: { scroll.slotTop = $0 }
+            .anchorPreference(key: IconSlot.self, value: .bounds) { $0 }
         #else
         IconTile(symbol: selectedIcon, tint: tint, side: Self.iconSide, corner: 22.5, glyph: 44)
             .shadow(color: tint.opacity(0.32), radius: 30, y: 11)
@@ -345,7 +350,8 @@ private struct IconTile: View {
         RoundedRectangle(cornerRadius: corner, style: .continuous)
             .fill(IconPickerView.fill(tint))
             .frame(width: side, height: side)
-            .overlay(Image(systemName: symbol).symbolVariant(.fill).font(.system(size: glyph, weight: .medium)).foregroundStyle(.white))
+            // The symbol as saved, as its card draws it: forcing the fill here showed a fill the card never drew.
+            .overlay(Image(systemName: symbol).font(.system(size: glyph, weight: .medium)).foregroundStyle(.white))
     }
 }
 
@@ -355,7 +361,10 @@ private struct IconTile: View {
 /// about 90 ms: filmed frame by frame, a critically damped spring of 0.35 s fits every frame). Pulled down, it goes with
 /// the content. Where no bar holds the close button it scrolls away with the content.
 private struct CollapsingIcon: View {
-    let scroll: IconPickerScroll
+    /// The icon's place, in this layer's space.
+    let slot: CGRect
+    /// The bar's lower edge, in the same space.
+    let barLine: CGFloat
     let symbol: String
     let tint: Color
     /// The icon's top at rest, from the top of the area under the bar.
@@ -363,38 +372,30 @@ private struct CollapsingIcon: View {
     /// The bar icon's middle from the same line (above it, so negative); nil where there is no bar.
     let barCentre: CGFloat?
 
-    /// Where this overlay's own top stands in the area the icon's place is measured in. 0 on the iPad; on the iPhone the
-    /// overlay was laid out 45 pt lower than that area's top, and the icon stood 45 pt under its place (filmed on
-    /// iPhone 18 Pro Max: icon at 189 pt, Shortcuts' and the colours' place for it at 144).
-    @State private var origin: CGFloat = 0
-
     var body: some View {
         let side = IconPickerView.iconSide
-        let scrolled = restTop - (scroll.slotTop ?? restTop)
+        // At rest, or pulled down, the icon's middle is its place's middle whatever `barLine` reads.
+        let scrolled = restTop - (slot.minY - barLine)
         let progress = barCentre == nil ? 0 : min(1, max(0, scrolled / IconPickerView.collapseDistance))
         let restCentre = restTop + side / 2
         // Scrolled up under a bar, it travels to the bar's middle; pulled down, or with no bar, it goes with the content.
         let centre = barCentre.flatMap { scrolled > 0 ? restCentre + ($0 - restCentre) * progress : nil } ?? restCentre - scrolled
-        ZStack(alignment: .top) {
-            Color.clear.frame(height: 0)
-                .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(IconPickerView.area)).minY } action: { origin = $0 }
-            tile(centre: centre, progress: progress)
-        }
+        tile(progress: progress, at: CGPoint(x: slot.midX, y: barLine + centre))
     }
 
-    private func tile(centre: CGFloat, progress: CGFloat) -> some View {
+    private func tile(progress: CGFloat, at middle: CGPoint) -> some View {
         let side = IconPickerView.iconSide
         return IconTile(symbol: symbol, tint: tint, side: side, corner: 22.5, glyph: 44)
             // A wide soft glow of the icon's colour, lower than the icon: 19 % of the colour 4 pt under it, 10 % 4 pt
             // above, gone by 45 pt (a 30 pt blur set 11 pt down fits Shortcuts' on every side).
             .shadow(color: tint.opacity(0.32), radius: 30, y: 11)
             .scaleEffect(1 + (IconPickerView.barIconSide / side - 1) * progress)
-            .offset(y: centre - side / 2 - origin)
-            .animation(.spring(response: 0.35, dampingFraction: 1), value: progress)
-            .allowsHitTesting(false)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text("Icon"))
             .accessibilityIdentifier("iconPreview")
+            .position(middle)
+            .animation(.spring(response: 0.35, dampingFraction: 1), value: progress)
+            .allowsHitTesting(false)
     }
 }
 #endif

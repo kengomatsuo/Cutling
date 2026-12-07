@@ -67,6 +67,17 @@ struct ShortcutsSymbol: Identifiable, Hashable {
     var scale: CGFloat = 1
     /// Offered by Cutling, not by Shortcuts.
     var added = false
+
+    /// Shortcuts' symbols keep the names it draws them under (some outline, as its watch and laptop are). Cutling's own,
+    /// many saved in outline by 1.6, are offered, drawn and saved filled where SF Symbols has a fill, as a new card's
+    /// icon is (`CutlingStore.add`): the picker showed them filled while the card drew the outline it saved.
+    init(id: Int, symbol: String, spokenName: String, scale: CGFloat = 1, added: Bool = false) {
+        self.id = id
+        self.symbol = added ? Cutling.filledSymbolName(symbol) : symbol
+        self.spokenName = spokenName
+        self.scale = scale
+        self.added = added
+    }
 }
 
 struct ShortcutsSymbolSection: Identifiable {

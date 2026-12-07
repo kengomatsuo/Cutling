@@ -108,6 +108,42 @@ final class SearchFieldFilmUITests: XCTestCase {
         collapse(app, "cutling", field: field)
     }
 
+    /// Choose Icon over the editor, a sheet on a sheet, as a person opens it from a card's Edit: the icon at rest on its
+    /// place under the close button, then shrinking into the bar; then a symbol of Cutling's own picked and the library
+    /// card that shows it, which must draw it as the picker did.
+    func testECutlingIconFromEditor() throws {
+        let app = XCUIApplication()
+        app.launchArguments += ["-SNAPSHOT_MODE", "-PROMO_MODE", "-PROMO_LANG", "en", "-hasSeenInteractiveTutorial", "YES",
+                                "-lastWhatsNewSeen", WhatsNewSkip.releaseID, "-UnlockAsPastBuyer", "-hasCompletedSetup", "YES"]
+        app.launch()
+        let card = app.descendants(matching: .any).matching(identifier: "cutlingCard").firstMatch
+        XCTAssertTrue(card.waitForExistence(timeout: 60), "No cards")
+        sleep(2)
+        let tipClose = app.buttons.matching(NSPredicate(format: "label == 'Close'")).firstMatch
+        if tipClose.waitForExistence(timeout: 3) { tipClose.tap(); sleep(1) }
+        card.press(forDuration: 1.2)
+        let edit = app.buttons.matching(NSPredicate(format: "identifier == 'editButton' OR label == 'Edit'")).firstMatch
+        XCTAssertTrue(edit.waitForExistence(timeout: 5), "No Edit in the card's menu")
+        edit.tap()
+        let row = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Choose Icon'")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5), "No Choose Icon row in the editor")
+        row.tap()
+        let field = app.descendants(matching: .any)["iconSearch"].firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 5), "No Search Symbols field")
+        collapse(app, "editor", field: field)
+        // Cutling's own Home symbol, saved in outline by 1.6, is offered filled.
+        field.tap(); field.typeText("house"); sleep(2)
+        shot("editor_search_house")
+        let house = app.buttons["house.fill"].firstMatch
+        if house.waitForExistence(timeout: 3) { house.tap(); sleep(1) }
+        shot("editor_picked")
+        app.buttons["iconPickerClose"].firstMatch.tap(); sleep(1)
+        shot("editor_after_pick")
+        let save = app.buttons.matching(NSPredicate(format: "label == 'Save' OR label == 'Done'")).firstMatch
+        if save.waitForExistence(timeout: 3) { save.tap(); sleep(2) }
+        shot("editor_library_card")
+    }
+
     func testAShortcuts() throws {
         let app = XCUIApplication(bundleIdentifier: "com.apple.shortcuts")
         app.launch()
