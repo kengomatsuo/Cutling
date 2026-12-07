@@ -131,16 +131,19 @@ final class SearchFieldFilmUITests: XCTestCase {
         let field = app.descendants(matching: .any)["iconSearch"].firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 5), "No Search Symbols field")
         collapse(app, "editor", field: field)
-        // Cutling's own Home symbol, saved in outline by 1.6, is offered filled.
-        field.tap(); field.typeText("house"); sleep(2)
-        shot("editor_search_house")
+        // Home, which the on-device naming gives in outline, is offered and saved filled; the card must draw it so.
+        field.tap(); field.typeText("home"); sleep(2)
+        shot("editor_search_home")
         let house = app.buttons["house.fill"].firstMatch
-        if house.waitForExistence(timeout: 3) { house.tap(); sleep(1) }
+        XCTAssertTrue(house.waitForExistence(timeout: 3), "No Home symbol in the results")
+        house.tap(); sleep(1)
         shot("editor_picked")
         app.buttons["iconPickerClose"].firstMatch.tap(); sleep(1)
         shot("editor_after_pick")
+        // A pushed editor saves as it goes and goes back; a sheet editor has Save.
         let save = app.buttons.matching(NSPredicate(format: "label == 'Save' OR label == 'Done'")).firstMatch
-        if save.waitForExistence(timeout: 3) { save.tap(); sleep(2) }
+        if save.waitForExistence(timeout: 2) { save.tap() } else { app.navigationBars.buttons.firstMatch.tap() }
+        sleep(2)
         shot("editor_library_card")
     }
 

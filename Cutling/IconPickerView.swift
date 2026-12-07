@@ -22,8 +22,18 @@ import os
 /// separately measured origins put it 45 pt low on one iPhone and at the sheet's top edge, clipped, on another.
 /// A scroll changes this preference alone, so it re-evaluates the icon, never the 1,300 symbols under it.
 private struct IconSlot: PreferenceKey {
-    static let defaultValue: Anchor<CGRect>? = nil
-    static func reduce(value: inout Anchor<CGRect>?, nextValue: () -> Anchor<CGRect>?) { value = value ?? nextValue() }
+    struct Places {
+        /// The icon's place in the content.
+        var slot: Anchor<CGRect>?
+        /// The sheet's area, whose safe area's top is the bar's lower edge.
+        var area: Anchor<CGRect>?
+    }
+    static let defaultValue = Places()
+    static func reduce(value: inout Places, nextValue: () -> Places) {
+        let next = nextValue()
+        value.slot = value.slot ?? next.slot
+        value.area = value.area ?? next.area
+    }
 }
 #endif
 
@@ -185,16 +195,8 @@ struct IconPickerView: View {
             }
             }
             #if os(iOS)
-            // The icon itself, over the content and over the bar's blur: it stays sharp as it shrinks into the bar.
-            .overlayPreferenceValue(IconSlot.self) { slot in
-                GeometryReader { layer in
-                    if let slot {
-                        // The bar's lower edge in this layer: the top of its safe area, wherever the layer itself begins.
-                        CollapsingIcon(slot: layer[slot], barLine: layer.safeAreaInsets.top, symbol: selectedIcon, tint: tint,
-                                       restTop: iconTop, barCentre: topInset > 30 ? -Self.barIconLift : nil)
-                    }
-                }
-            }
+            // The sheet's area, for the icon's layer over the stack.
+            .transformAnchorPreference(key: IconSlot.self, value: .bounds) { $0.area = $1 }
             #endif
             .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.top } action: { topInset = $0 }
             #if os(iOS)
@@ -220,6 +222,18 @@ struct IconPickerView: View {
             }
         }
         #if os(iOS)
+        // The icon itself, over the whole stack, the bar included: under the bar's soft edge it faded away as it shrank
+        // into the bar, where Shortcuts' stays sharp in the bar's middle.
+        .overlayPreferenceValue(IconSlot.self) { places in
+            GeometryReader { layer in
+                if let slot = places.slot, let area = places.area {
+                    // The bar's lower edge in this layer: the sheet area's top, which begins under the bar (the area's
+                    // safe area added to it counted the bar twice, 56 pt; filmed on iPhone 18 Pro, iOS 27.2).
+                    CollapsingIcon(slot: layer[slot], barLine: layer[area].minY, symbol: selectedIcon, tint: tint,
+                                   restTop: iconTop, barCentre: topInset > 30 ? -Self.barIconLift : nil)
+                }
+            }
+        }
         .presentationDragIndicator(.hidden)
         #endif
         #if os(macOS)
@@ -241,7 +255,7 @@ struct IconPickerView: View {
         #if os(iOS)
         Color.clear
             .frame(width: Self.iconSide, height: Self.iconSide)
-            .anchorPreference(key: IconSlot.self, value: .bounds) { $0 }
+            .anchorPreference(key: IconSlot.self, value: .bounds) { IconSlot.Places(slot: $0) }
         #else
         IconTile(symbol: selectedIcon, tint: tint, side: Self.iconSide, corner: 22.5, glyph: 44)
             .shadow(color: tint.opacity(0.32), radius: 30, y: 11)
