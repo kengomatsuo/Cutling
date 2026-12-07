@@ -228,7 +228,10 @@ struct PracticeScreen: View {
         let room = page.height - pictureTop - 16
         if room >= Self.minimumRoom {
             let inset: CGFloat = page.width >= 500 ? 88 : 38
+            // Centred in the text column: on a short screen the picture is shrunk to the height it is given and comes out narrower
+            // than the column, and left at the leading edge it hung off to one side under centred-looking content.
             GlobeDemoFitted(globeInRow: Self.globeIsInRow, room: CGSize(width: page.width - 2 * inset, height: room))
+                .frame(maxWidth: .infinity)
         }
     }
 
