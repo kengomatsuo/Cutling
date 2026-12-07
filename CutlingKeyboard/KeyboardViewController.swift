@@ -2769,13 +2769,18 @@ struct CutlingKeyView: View {
                     .padding(KeyStyle.cardPadding(for: horizontalSizeClass))
                     .padding(.trailing, cutling.isPinned ? KeyStyle.iconSize(for: horizontalSizeClass) + 4 : 0)
                     .frame(width: geo.size.width, alignment: .leading)
-                    .background(
-                        LinearGradient(
-                            colors: [.black.opacity(0.45), .clear],
-                            startPoint: .top,
-                            endPoint: .bottom
-                        )
-                    )
+                    // The picture under the name is blurred and darkened, fading out below it: a screenshot's own words sit right
+                    // where the name goes, and a clear gradient left both readable at once.
+                    .background {
+                        ZStack {
+                            Rectangle().fill(.ultraThinMaterial)
+                            Color.black.opacity(0.35)
+                        }
+                        .environment(\.colorScheme, .dark)
+                        .mask(LinearGradient(stops: [.init(color: .black, location: 0), .init(color: .black, location: 0.6),
+                                                     .init(color: .clear, location: 1)],
+                                             startPoint: .top, endPoint: .bottom))
+                    }
             }
             .frame(width: geo.size.width, height: geo.size.height)
             .overlay(alignment: .topTrailing) {
