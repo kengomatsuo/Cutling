@@ -247,8 +247,10 @@ struct IconPickerView: View {
                 if let slot = places.slot, let area = places.area {
                     // The bar's lower edge in this layer: the sheet area's top, which begins under the bar (the area's
                     // safe area added to it counted the bar twice, 56 pt; filmed on iPhone 18 Pro, iOS 27.2).
+                    // With no bar (the iPhone Duo's outer screen, its close button in the side column) Shortcuts still keeps
+                    // the small icon at the top, 53 pt above the large one's middle, over the symbols (iOS 27.2).
                     CollapsingIcon(slot: layer[slot], barLine: layer[area].minY, symbol: selectedIcon, tint: tint,
-                                   restTop: iconTop, barCentre: topInset > 30 ? -Self.barIconLift : nil)
+                                   restTop: iconTop, barCentre: topInset > 30 ? -Self.barIconLift : iconTop - 8)
                 }
             }
         }
@@ -400,17 +402,18 @@ private struct CollapsingIcon: View {
     let tint: Color
     /// The icon's top at rest, from the top of the area under the bar.
     let restTop: CGFloat
-    /// The bar icon's middle from the same line (above it, so negative); nil where there is no bar.
-    let barCentre: CGFloat?
+    /// The small icon's middle from the same line: in the bar's middle (above the line, so negative), or near the top where
+    /// there is no bar.
+    let barCentre: CGFloat
 
     var body: some View {
         let side = IconPickerView.iconSide
         // At rest, or pulled down, the icon's middle is its place's middle whatever `barLine` reads.
         let scrolled = restTop - (slot.minY - barLine)
-        let progress = barCentre == nil ? 0 : min(1, max(0, scrolled / IconPickerView.collapseDistance))
+        let progress = min(1, max(0, scrolled / IconPickerView.collapseDistance))
         let restCentre = restTop + side / 2
-        // Scrolled up under a bar, it travels to the bar's middle; pulled down, or with no bar, it goes with the content.
-        let centre = barCentre.flatMap { scrolled > 0 ? restCentre + ($0 - restCentre) * progress : nil } ?? restCentre - scrolled
+        // Scrolled up, it travels to its small place; pulled down, it goes with the content.
+        let centre = scrolled > 0 ? restCentre + (barCentre - restCentre) * progress : restCentre - scrolled
         tile(progress: progress, at: CGPoint(x: slot.midX, y: barLine + centre))
     }
 
