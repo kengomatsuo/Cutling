@@ -49,5 +49,9 @@ final class ChooseIconShotsUITests: XCTestCase {
         app.swipeUp(velocity: .slow)
         sleep(2)
         save("scrolled")
+        // Far into the symbols, past where a lazy stack lets go of the first rows: the small icon stays in the bar.
+        for _ in 0..<4 { app.swipeUp(velocity: .fast) }
+        sleep(2)
+        save("scrolled-far")
     }
 }

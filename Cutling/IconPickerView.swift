@@ -173,9 +173,10 @@ struct IconPickerView: View {
             // measured on the scroll view or the cards, the columns kept the screen's width the iPad's sheet first laid out at.
             GeometryReader { sheet in
             ScrollView {
-                // One lazy stack owned by the scroll view, the symbol card's rows its own children: only the rows on screen
-                // are made, where a stack of 32 grids made every one of 6,000 cells in an interactive preview.
-                LazyVStack(spacing: 0) {
+                // The icon's place and the colours stay made: the icon is drawn from the place's anchor, and a lazy stack let
+                // go of that row once scrolled far, taking the small icon out of the bar. The symbol card's rows are one
+                // lazy stack of their own, so only the rows on screen are made (a stack of 32 grids made all 6,000 cells).
+                VStack(spacing: 0) {
                     // 64 pt from the icon to the colours under a top bar, 34 pt where the close button sits in the side
                     // column (the iPhone Duo's outer screen), as Shortcuts measures on each; 16 pt between the cards.
                     preview.padding(.top, iconTop).padding(.bottom, (topInset > 30 ? 48 : 18) + 16)
@@ -183,17 +184,19 @@ struct IconPickerView: View {
                     if let color, !searchShown {
                         colorCard(color).padding(.bottom, 16).transition(.modifier(active: BlurFade(amount: 1), identity: BlurFade(amount: 0)))
                     }
-                    searchRow
-                    // The rows straight in the lazy stack: wrapped in a view of their own they were one child, made whole and
-                    // spaced by the stack's default.
-                    let rows = IconPickerSymbols.rows(query: searchText, rowWidth: symbolRowWidth)
-                    let lastRow = rows.last?.id
-                    // A card saved before Choose Icon held every symbol filled still marks its symbol's cell.
-                    let chosen = Cutling.filledSymbolName(ShortcutsSymbolCatalog.drawing(of: selectedIcon))
-                    ForEach(rows) { row in
-                        IconPickerSymbols.RowView(row: row, last: row.id == lastRow, chosen: chosen, query: searchText,
-                                                  rowWidth: symbolRowWidth, fill: cardFill) { selectedIcon = $0 }
-                            .equatable()
+                    LazyVStack(spacing: 0) {
+                        searchRow
+                        // The rows straight in the lazy stack: wrapped in a view of their own they were one child, made whole and
+                        // spaced by the stack's default.
+                        let rows = IconPickerSymbols.rows(query: searchText, rowWidth: symbolRowWidth)
+                        let lastRow = rows.last?.id
+                        // A card saved before Choose Icon held every symbol filled still marks its symbol's cell.
+                        let chosen = Cutling.filledSymbolName(ShortcutsSymbolCatalog.drawing(of: selectedIcon))
+                        ForEach(rows) { row in
+                            IconPickerSymbols.RowView(row: row, last: row.id == lastRow, chosen: chosen, query: searchText,
+                                                      rowWidth: symbolRowWidth, fill: cardFill) { selectedIcon = $0 }
+                                .equatable()
+                        }
                     }
                 }
                 .padding(.horizontal, 16)
