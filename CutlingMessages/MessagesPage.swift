@@ -323,7 +323,7 @@ struct MessagesTile: View {
     private var title: some View {
         HStack(spacing: 4) {
             if cutling.kind == .text {
-                Image(systemName: cutling.icon)
+                Image(systemName: cutling.icon).symbolRenderingMode(.hierarchical)
                     .font(.system(size: 13))
                     .foregroundStyle(cutling.tintColor)
             }

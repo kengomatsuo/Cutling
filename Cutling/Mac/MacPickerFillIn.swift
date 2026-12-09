@@ -106,7 +106,7 @@ struct MacPickerFillInBody: View {
 
     private var title: some View {
         HStack(spacing: Style.Search.gap) {
-            Image(systemName: session.cutling.icon)
+            Image(systemName: session.cutling.icon).symbolRenderingMode(.hierarchical)
                 .font(.system(size: Style.Trailing.keycapGlyph, weight: .semibold))
                 .foregroundStyle(Style.Palette.onTile)
                 .frame(width: Style.Fill.titleTile, height: Style.Fill.titleTile)

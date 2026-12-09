@@ -248,7 +248,7 @@ struct RecentlyDeletedView: View {
         let cutling = item.cutling
         return VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .center) {
-                Image(systemName: cutling.icon)
+                Image(systemName: cutling.icon).symbolRenderingMode(.hierarchical)
                     .font(.title2)
                     .foregroundStyle(cutling.tintColor)
                 Spacer()
@@ -271,7 +271,7 @@ struct RecentlyDeletedView: View {
                 if let filename = cutling.imageFilename {
                     thumbnailView(filename: filename, size: geo.size)
                 } else {
-                    Image(systemName: cutling.icon)
+                    Image(systemName: cutling.icon).symbolRenderingMode(.hierarchical)
                         .font(.largeTitle)
                         .foregroundStyle(.secondary)
                         .frame(width: geo.size.width, height: geo.size.height)
@@ -313,7 +313,7 @@ struct RecentlyDeletedView: View {
         case .text:
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
-                    Image(systemName: cutling.icon)
+                    Image(systemName: cutling.icon).symbolRenderingMode(.hierarchical)
                         .font(.title2)
                         .foregroundStyle(cutling.tintColor)
                     Text(cutling.shownName)
@@ -331,7 +331,7 @@ struct RecentlyDeletedView: View {
         case .image:
             VStack(spacing: 0) {
                 HStack {
-                    Image(systemName: cutling.icon)
+                    Image(systemName: cutling.icon).symbolRenderingMode(.hierarchical)
                         .foregroundStyle(cutling.tintColor)
                     Text(cutling.shownName)
                         .font(.headline)

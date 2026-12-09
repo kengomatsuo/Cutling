@@ -662,10 +662,11 @@ struct CutlingApp: App {
         }
         // 2.0: saved icons draw filled, as Shortcuts draws its icons. A flag of its own, not the version: testers had opened
         // 2.0 builds before this migration existed. Its second run catches outline icons that sync brought in after the
-        // first, before a fetch filled icons itself.
-        if !UserDefaults.standard.bool(forKey: "iconsFilledMigrated2") {
+        // first, before a fetch filled icons itself; its third, the outline icons picked from Shortcuts' own symbols (its
+        // ID card) before Choose Icon held every symbol filled.
+        if !UserDefaults.standard.bool(forKey: "iconsFilledMigrated3") {
             store.migrateIconsToFilled()
-            UserDefaults.standard.set(true, forKey: "iconsFilledMigrated2")
+            UserDefaults.standard.set(true, forKey: "iconsFilledMigrated3")
         }
     }
 

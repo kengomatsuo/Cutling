@@ -59,7 +59,7 @@ struct LatestCutlingSnippetView: View {
         if let item {
             VStack(alignment: .leading, spacing: 12) {
                 HStack(alignment: .top, spacing: 12) {
-                    Image(systemName: item.icon)
+                    Image(systemName: item.icon).symbolRenderingMode(.hierarchical)
                         .font(.title2)
                         .foregroundStyle(.tint)
                         .frame(width: 32, height: 32)

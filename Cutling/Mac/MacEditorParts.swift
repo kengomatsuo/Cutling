@@ -77,7 +77,7 @@ private struct MacIconColourPopover: View {
                 HStack(spacing: 2) {
                     ForEach(SFSymbolCatalog.Category.allCases) { item in
                         Button { category = item } label: {
-                            Image(systemName: item.icon).font(.system(size: 13))
+                            Image(systemName: item.icon).symbolRenderingMode(.hierarchical).font(.system(size: 13))
                                 .frame(maxWidth: .infinity).frame(height: 24)
                                 .background(category == item ? MacPickerStyle.Palette.thumb : .clear, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
                         }

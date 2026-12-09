@@ -95,7 +95,7 @@ struct UnlockStage: View {
                 #else
                 RoundedRectangle(cornerRadius: radius).fill(item.tintColor.opacity(0.12 + 0.88 * frame.dot))
                 #endif
-                Image(systemName: item.icon)
+                Image(systemName: item.icon).symbolRenderingMode(.hierarchical)
                     .font(.system(size: icon, weight: .medium))
                     .foregroundStyle(glyphColor(for: item))
                     .opacity(1 - frame.dot)

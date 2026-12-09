@@ -173,13 +173,28 @@ struct IconPickerView: View {
             // measured on the scroll view or the cards, the columns kept the screen's width the iPad's sheet first laid out at.
             GeometryReader { sheet in
             ScrollView {
-                VStack(spacing: 16) {
+                // One lazy stack owned by the scroll view, the symbol card's rows its own children: only the rows on screen
+                // are made, where a stack of 32 grids made every one of 6,000 cells in an interactive preview.
+                LazyVStack(spacing: 0) {
                     // 64 pt from the icon to the colours under a top bar, 34 pt where the close button sits in the side
-                    // column (the iPhone Duo's outer screen), as Shortcuts measures on each.
-                    preview.padding(.top, iconTop).padding(.bottom, topInset > 30 ? 48 : 18)
+                    // column (the iPhone Duo's outer screen), as Shortcuts measures on each; 16 pt between the cards.
+                    preview.padding(.top, iconTop).padding(.bottom, (topInset > 30 ? 48 : 18) + 16)
                     // Shortcuts blurs its colours away as the symbols rise into their place, with no scaling (filmed, iOS 27.2).
-                    if let color, !searchShown { colorCard(color).transition(.modifier(active: BlurFade(amount: 1), identity: BlurFade(amount: 0))) }
-                    symbolCard
+                    if let color, !searchShown {
+                        colorCard(color).padding(.bottom, 16).transition(.modifier(active: BlurFade(amount: 1), identity: BlurFade(amount: 0)))
+                    }
+                    searchRow
+                    // The rows straight in the lazy stack: wrapped in a view of their own they were one child, made whole and
+                    // spaced by the stack's default.
+                    let rows = IconPickerSymbols.rows(query: searchText, rowWidth: symbolRowWidth)
+                    let lastRow = rows.last?.id
+                    // A card saved before Choose Icon held every symbol filled still marks its symbol's cell.
+                    let chosen = Cutling.filledSymbolName(ShortcutsSymbolCatalog.drawing(of: selectedIcon))
+                    ForEach(rows) { row in
+                        IconPickerSymbols.RowView(row: row, last: row.id == lastRow, chosen: chosen, query: searchText,
+                                                  rowWidth: symbolRowWidth, fill: cardFill) { selectedIcon = $0 }
+                            .equatable()
+                    }
                 }
                 .padding(.horizontal, 16)
                 .padding(.bottom, 8)
@@ -293,7 +308,9 @@ struct IconPickerView: View {
 
     /// Gaps measured on Shortcuts: a section title's ink 26 pt under the field, its symbols' row 7 pt under the title;
     /// a search's results 9 pt under the field; 12 pt from the last row to the card's edge.
-    private var symbolCard: some View {
+    /// The symbol card's top: the search field. The card's rows follow it in the lazy stack (`IconPickerSymbols`), each
+    /// drawing its own piece of the card.
+    private var searchRow: some View {
         VStack(alignment: .leading, spacing: 0) {
             #if os(iOS)
             // iOS's own search field: its magnifier, placeholder and clear button.
@@ -341,14 +358,11 @@ struct IconPickerView: View {
                 .accessibilityIdentifier("iconSearch")
                 .padding(.bottom, 21)
             #endif
-
-            IconPickerSymbols(selected: selectedIcon, query: searchText, rowWidth: symbolRowWidth) { selectedIcon = $0 }
-                .equatable()
         }
         .padding(.top, 13)
-        .padding(.bottom, 12)
         .padding(.horizontal, 12)
-        .background(cardFill, in: RoundedRectangle(cornerRadius: Self.symbolCardCorner, style: .continuous))
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(cardFill, in: UnevenRoundedRectangle(topLeadingRadius: Self.symbolCardCorner, topTrailingRadius: Self.symbolCardCorner, style: .continuous))
     }
 }
 
@@ -365,7 +379,7 @@ private struct IconTile: View {
             .fill(IconPickerView.fill(tint))
             .frame(width: side, height: side)
             // The symbol as saved, as its card draws it: forcing the fill here showed a fill the card never drew.
-            .overlay(Image(systemName: symbol).font(.system(size: glyph, weight: .medium)).foregroundStyle(.white))
+            .overlay(Image(systemName: symbol).symbolRenderingMode(.hierarchical).font(.system(size: glyph, weight: .medium)).foregroundStyle(.white))
     }
 }
 
@@ -416,68 +430,123 @@ private struct CollapsingIcon: View {
 
 /// Every section of symbols, or a search's results. Its own view, equal while what it shows is equal, so that the
 /// search field's rise and fall re-evaluate none of it.
-private struct IconPickerSymbols: View, Equatable {
-    let selected: String
-    let query: String
-    /// The symbol card's inner width, which sets how many symbols a row holds.
-    let rowWidth: CGFloat
-    let pick: (String) -> Void
+private enum IconPickerSymbols {
+    /// One row of the symbol card: a section's title, a row of symbols, or a search that found nothing.
+    enum Row: Identifiable, Equatable {
+        case title(id: String, LocalizedStringResource, first: Bool)
+        case symbols(id: String, [ShortcutsSymbol], first: Bool)
+        case nothing
 
-    nonisolated static func == (a: Self, b: Self) -> Bool {
-        a.selected == b.selected && a.query == b.query && a.rowWidth == b.rowWidth
-    }
-
-    var body: some View {
-        if query.isEmpty {
-            // Not a lazy stack: each grid is lazy by itself and knows its height, so the content's height is exact from the start.
-            VStack(alignment: .leading, spacing: 0) {
-                ForEach(ShortcutsSymbolCatalog.sections) { section in
-                    // In line with the first symbol's glyph, 18 pt inside the card, as Shortcuts sets its section titles.
-                    Text(section.title).font(.title3.weight(.semibold)).padding(.leading, 6).padding(.bottom, 8)
-                        .padding(.top, section.id == ShortcutsSymbolCatalog.sections.first?.id ? 0 : 20)
-                    grid(section.symbols)
-                }
+        var id: String {
+            switch self {
+            case .title(let id, _, _), .symbols(let id, _, _): id
+            case .nothing: "nothing"
             }
-        } else {
-            let found = ShortcutsSymbolCatalog.search(query)
-            if found.isEmpty {
-                ContentUnavailableView.search(text: query).frame(maxWidth: .infinity)
-            } else {
-                grid(found)
+        }
+
+        nonisolated static func == (a: Row, b: Row) -> Bool {
+            switch (a, b) {
+            case (.title(let x, _, _), .title(let y, _, _)): x == y
+            case (.symbols(let x, let s, _), .symbols(let y, let t, _)): x == y && s.map(\.id) == t.map(\.id)
+            case (.nothing, .nothing): true
+            default: false
             }
         }
     }
 
-    /// Shortcuts' symbol grid: 50 pt cells, as many a row as leave 2 pt between them (seven on an iPhone, ten in the
-    /// iPad's sheet), spread to fill the row, rows 58 pt apart.
-    private func grid(_ entries: [ShortcutsSymbol]) -> some View {
-        let perRow = max(1, Int((rowWidth + 2) / 52))
-        let gap = perRow > 1 ? (rowWidth - CGFloat(perRow) * 50) / CGFloat(perRow - 1) : 0
-        let current = ShortcutsSymbolCatalog.drawing(of: selected)
-        return LazyVGrid(columns: Array(repeating: GridItem(.fixed(50), spacing: gap), count: perRow), spacing: 8) {
-            ForEach(entries) { entry in
-                let chosen = current == entry.symbol
-                Button { pick(entry.symbol) } label: {
-                    // The exact symbol Shortcuts shows, at its size and weight: 26 pt medium (the ink of every symbol on its
-                    // first page matches 26 pt medium within 1.5 %; 26.5 pt regular left the strokes 10 to 16 % lighter),
-                    // and a symbol too wide or tall for the cell's middle drawn smaller by the measure Shortcuts draws it
-                    // (`scale`). The names are Shortcuts' own (filled where its are), and SF Symbols draws a watch's or
-                    // laptop's screen lighter by itself.
-                    Image(systemName: entry.symbol)
-                        .font(.system(size: 26, weight: .medium))
-                        .scaleEffect(entry.scale)
-                        // The chosen one as Shortcuts marks it: system blue on a tenth of that blue, the whole cell, its
-                        // corners eased over 15 pt.
-                        .foregroundStyle(chosen ? Color.blue : IconPickerView.symbolGrey)
-                        .frame(width: 50, height: 50)
-                        .background(chosen ? Color.blue.opacity(0.1) : .clear, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                // VoiceOver reads iOS's own name for the symbol, in the reader's language; tests find it by its name.
-                .accessibilityIdentifier(entry.symbol)
-                .accessibilityAddTraits(chosen ? .isSelected : [])
+    /// Shortcuts' grid: 50 pt cells, as many a row as leave 2 pt between them (seven on an iPhone, ten in the iPad's
+    /// sheet), spread to fill the row.
+    static func perRow(_ rowWidth: CGFloat) -> Int { max(1, Int((rowWidth + 2) / 52)) }
+
+    @MainActor private static var memo: (query: String, perRow: Int, rows: [Row])?
+
+    /// The card's rows for a search and a width, made once and kept while neither changes.
+    @MainActor static func rows(query: String, rowWidth: CGFloat) -> [Row] {
+        let perRow = perRow(rowWidth)
+        if let memo, memo.query == query, memo.perRow == perRow { return memo.rows }
+        func chunks(_ symbols: [ShortcutsSymbol], _ key: String) -> [Row] {
+            stride(from: 0, to: symbols.count, by: perRow).map { start in
+                .symbols(id: "\(key)-\(start)", Array(symbols[start..<min(start + perRow, symbols.count)]), first: start == 0)
             }
+        }
+        let rows: [Row]
+        if query.isEmpty {
+            let sections = ShortcutsSymbolCatalog.sections
+            rows = sections.flatMap { section in
+                [Row.title(id: "title-" + section.id, section.title, first: section.id == sections.first?.id)] + chunks(section.symbols, section.id)
+            }
+        } else {
+            let found = ShortcutsSymbolCatalog.search(query)
+            rows = found.isEmpty ? [.nothing] : chunks(found, "found")
+        }
+        memo = (query, perRow, rows)
+        return rows
+    }
+
+    /// One row, drawing its own piece of the card under itself.
+    struct RowView: View, Equatable {
+        let row: Row
+        let last: Bool
+        let chosen: String
+        let query: String
+        let rowWidth: CGFloat
+        let fill: Color
+        let pick: (String) -> Void
+
+        nonisolated static func == (a: Self, b: Self) -> Bool {
+            a.row == b.row && a.last == b.last && a.chosen == b.chosen && a.rowWidth == b.rowWidth
+        }
+
+        var body: some View {
+            let perRow = IconPickerSymbols.perRow(rowWidth)
+            let gap = perRow > 1 ? (rowWidth - CGFloat(perRow) * 50) / CGFloat(perRow - 1) : 0
+            Group {
+                switch row {
+                case .title(_, let title, let first):
+                    // In line with the first symbol's glyph, 18 pt inside the card, as Shortcuts sets its section titles.
+                    Text(title).font(.title3.weight(.semibold)).padding(.leading, 6).padding(.bottom, 8)
+                        .padding(.top, first ? 0 : 20)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                case .symbols(_, let symbols, let first):
+                    // Rows 58 pt apart: 8 pt over every row but a section's first.
+                    // No trailing spacer: a full row is exactly the card's width, and a spacer added one gap more.
+                    HStack(spacing: gap) {
+                        ForEach(symbols) { cell($0, chosen: $0.symbol == chosen) }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.top, first ? 0 : 8)
+                case .nothing:
+                    ContentUnavailableView.search(text: query).frame(maxWidth: .infinity)
+                }
+            }
+            // 12 pt from the last row to the card's edge, where the card's bottom corners round.
+            .padding(.horizontal, 12)
+            .padding(.bottom, last ? 12 : 0)
+            .background(fill, in: UnevenRoundedRectangle(bottomLeadingRadius: last ? IconPickerView.symbolCardCorner : 0,
+                                                         bottomTrailingRadius: last ? IconPickerView.symbolCardCorner : 0,
+                                                         style: .continuous))
+        }
+
+        private func cell(_ entry: ShortcutsSymbol, chosen: Bool) -> some View {
+            Button { pick(entry.symbol) } label: {
+                // The exact symbol Shortcuts shows, at its size and weight: 26 pt medium (the ink of every symbol on its first
+                // page matches 26 pt medium within 1.5 %; 26.5 pt regular left the strokes 10 to 16 % lighter), and a symbol too
+                // wide or tall for the cell's middle drawn smaller by the measure Shortcuts draws it (`scale`). Hierarchical, so
+                // a symbol with no fill (a Mac, an iPhone) shows its screen lighter, as Shortcuts draws it.
+                Image(systemName: entry.symbol).symbolRenderingMode(.hierarchical)
+                    .font(.system(size: 26, weight: .medium))
+                    .scaleEffect(entry.scale)
+                    // The chosen one as Shortcuts marks it: system blue on a tenth of that blue, the whole cell, its corners
+                    // eased over 15 pt.
+                    .foregroundStyle(chosen ? Color.blue : IconPickerView.symbolGrey)
+                    .frame(width: 50, height: 50)
+                    .background(chosen ? Color.blue.opacity(0.1) : .clear, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            // VoiceOver reads iOS's own name for the symbol, in the reader's language; tests find it by its name.
+            .accessibilityIdentifier(entry.symbol)
+            .accessibilityAddTraits(chosen ? .isSelected : [])
         }
     }
 }
@@ -695,4 +764,19 @@ private struct SystemSearchField: UIViewRepresentable {
             IconPickerView(selectedIcon: .constant("square.stack.3d.up.fill"), color: .constant(Cutling.color(fromHex: "7e8994") ?? .gray))
         }
 }
+
+#if MAIN_APP
+/// Choose Icon opened from the editor, a sheet over the editor's sheet, where its icon was once clipped by the top edge.
+#Preview("Choose Icon over the editor") {
+    Color(uiColor: .systemGroupedBackground)
+        .ignoresSafeArea()
+        .sheet(isPresented: .constant(true)) {
+            TextDetailView(item: Cutling(name: "Address", value: "Citra 6 Blok H.11", icon: "house.fill", color: "1281ff"))
+                .sheet(isPresented: .constant(true)) {
+                    IconPickerView(selectedIcon: .constant("house.fill"), color: .constant(Cutling.color(fromHex: "1281ff") ?? .blue))
+                }
+        }
+        .environmentObject(CutlingStore.shared)
+}
+#endif
 #endif

@@ -29,7 +29,7 @@ struct InputTypeCutlingPicker: View {
                         toggleCutling(cutling, assigned: isAssigned)
                     } label: {
                         HStack {
-                            Image(systemName: cutling.icon)
+                            Image(systemName: cutling.icon).symbolRenderingMode(.hierarchical)
                                 .font(.body)
                                 .foregroundStyle(cutling.tintColor)
                                 .frame(width: 28)

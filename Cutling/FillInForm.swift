@@ -80,7 +80,7 @@ struct FillInForm: View {
         #else
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Image(systemName: cutling.icon)
+                Image(systemName: cutling.icon).symbolRenderingMode(.hierarchical)
                     .foregroundStyle(cutling.tintColor)
                 Text(cutling.name)
                     .font(.headline)

@@ -200,7 +200,7 @@ struct CardView: View {
     private var textCard: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .center) {
-                Image(systemName: item.icon)
+                Image(systemName: item.icon).symbolRenderingMode(.hierarchical)
                     .font(.title2)
                     .foregroundStyle(item.tintColor)
                 Spacer()
@@ -681,6 +681,24 @@ struct CopyDemo: View {
                 copied = false
             }
     }
+}
+
+/// Icons saved in outline (an ID card picked from Shortcuts' list, an airplane with no filled form) as cards draw them.
+#Preview("Cards, outline icons") {
+    let cards = [
+        Cutling(name: "ID Card Number", value: "3173 0412 9601 0002", icon: "person.number.sign.rectangle", color: "1281ff"),
+        Cutling(name: "Flight", value: "GA 410", icon: "airplane", color: "f7a33c"),
+        Cutling(name: "Watch", value: "Series 11", icon: "applewatch", color: "7e8994"),
+        Cutling(name: "Contact", value: "Card", icon: "person.text.rectangle", color: "b671e2"),
+    ]
+    LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
+        ForEach(cards) { card in
+            CardView(item: card, isSelecting: false, isSelected: false, isCopied: false, onCopy: {}, onTogglePin: {}).frame(height: 130)
+        }
+    }
+    .padding(12)
+    .background(Color(uiColor: .systemGroupedBackground))
+    .environmentObject(CutlingStore.shared)
 }
 
 #Preview("Cards, copy button") {

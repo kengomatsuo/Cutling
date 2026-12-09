@@ -301,7 +301,7 @@ struct GlobeDemo: View {
     private func card(_ cutling: Cutling) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 4) {
-                Image(systemName: cutling.icon).font(.system(size: 13)).foregroundStyle(cutling.tintColor)
+                Image(systemName: cutling.icon).symbolRenderingMode(.hierarchical).font(.system(size: 13)).foregroundStyle(cutling.tintColor)
                 Text(cutling.shownName).font(.system(size: 14, weight: .semibold)).lineLimit(1)
             }
             cutling.displayText(pillSize: 12).font(.system(size: 12)).foregroundStyle(.secondary)

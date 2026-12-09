@@ -326,7 +326,8 @@ struct ShareView: View {
             if let image = pictureImage { SelectTextPage(image: image) { words in addSelected(words) } }
         }
         .sheet(isPresented: $showIconPicker) {
-            IconPickerView(selectedIcon: $items[0].icon)
+            // Icon and colour in one sheet, as the app's editor opens Choose Icon.
+            IconPickerView(selectedIcon: $items[0].icon, color: $items[0].color)
         }
     }
 
@@ -336,7 +337,7 @@ struct ShareView: View {
                 showIconPicker = true
             } label: {
                 HStack {
-                    Image(systemName: items[index].icon)
+                    Image(systemName: items[index].icon).symbolRenderingMode(.hierarchical)
                         .font(.title2)
                         .foregroundStyle(items[index].color)
                         .frame(width: 36, height: 36)
@@ -348,24 +349,6 @@ struct ShareView: View {
                 }
             }
             .foregroundStyle(.primary)
-
-            HStack {
-                Text("Color")
-                Spacer()
-                if items[index].color != Cutling.defaultTint {
-                    Button {
-                        withAccessibleAnimation(.easeInOut(duration: 0.2)) {
-                            items[index].color = Cutling.defaultTint
-                        }
-                    } label: {
-                        Image(systemName: "arrow.counterclockwise")
-                            .font(.subheadline)
-                    }
-                    .buttonStyle(.borderless)
-                }
-                ColorPicker("", selection: $items[index].color, supportsOpacity: false)
-                    .labelsHidden()
-            }
         }
     }
 
@@ -1017,7 +1000,7 @@ struct SharedItemDetailView: View {
                         showIconPicker = true
                     } label: {
                         HStack {
-                            Image(systemName: item.icon)
+                            Image(systemName: item.icon).symbolRenderingMode(.hierarchical)
                                 .font(.title2)
                                 .foregroundStyle(item.color)
                                 .frame(width: 36, height: 36)
@@ -1099,7 +1082,7 @@ struct SharedItemDetailView: View {
         .formStyle(.grouped)
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $showIconPicker) {
-            IconPickerView(selectedIcon: $item.icon)
+            IconPickerView(selectedIcon: $item.icon, color: $item.color)
         }
     }
 }

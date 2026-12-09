@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Writes Cutling/ShortcutsSymbolCatalog.swift from the tables in docs/research/shortcuts-icons/.
 
-python3 scripts/gen-shortcuts-symbols.py > Cutling/ShortcutsSymbolCatalog.swift
+python3 scripts/gen-shortcuts-symbols.py > Cutling/ShortcutsSymbolCatalog.swift  (also writes Cutling/ShortcutsSymbols.json)
 
 choose-icon-iphone-27.2.tsv is Shortcuts' own list in its order (scripts/match-shortcuts-symbols.py's output, then
 checked by eye, drawing against drawing): section, Shortcuts' spoken name, SF Symbol name, score, runner-up, score, how
@@ -11,6 +11,8 @@ becomes a cell, also where Shortcuts shows one drawing under two names in a sect
 restored-symbols.tsv is every symbol Cutling offered before it took Shortcuts' list, not in that list: each goes to
 the end of its section; Documents and Layout are sections of Cutling's own. A symbol whose drawing the catalog already
 holds under a newer name (same-drawing.tsv, from iOS 27.2's own table of renamed symbols) is not added a second time.
+
+sf-symbols.json is the whole SF Symbols catalogue with Apple's categories (scripts/snapshot-sf-symbols.py).
 
 symbol-scales.tsv is how much smaller than its 26 pt medium Shortcuts draws the symbols too wide or tall for its cell:
 measured on its screen for its own symbols, fitted to the same box for Cutling's.
@@ -40,6 +42,51 @@ for sec, name in read('restored-symbols.tsv'):
     target[2].add(name)
     target[1].append((name, spoken(name), True))
 q = lambda x: json.dumps(x, ensure_ascii=False)
+
+# Then the whole SF Symbols catalogue (sf-symbols.json, snapshot-sf-symbols.py's copy of the Mac's own tables): each
+# symbol in every one of its SF Symbols categories, as the SF Symbols app files it, at the end of that section in
+# Apple's order. One form a drawing: the filled one where SF Symbols has it; no language variants (.ar, .hi, .rtl);
+# none Apple restricts to naming its own products. A symbol Apple files in no category takes its nearest parent's
+# ("app.badge" goes where "app" does).
+sf = json.load(open(DIR + 'sf-symbols.json'))
+releases = sf['releases']
+year = {s['name']: s['year'] for s in sf['symbols']}
+CATEGORY = {'communication': 'Communication', 'weather': 'Weather', 'maps': 'Maps', 'objectsandtools': 'Objects & Tools',
+            'devices': 'Devices', 'cameraandphotos': 'Camera & Photos', 'gaming': 'Gaming', 'connectivity': 'Connectivity',
+            'transportation': 'Transportation', 'automotive': 'Automotive', 'accessibility': 'Accessibility',
+            'privacyandsecurity': 'Privacy & Security', 'human': 'Human', 'home': 'Home', 'fitness': 'Fitness',
+            'nature': 'Nature', 'editing': 'Editing', 'textformatting': 'Text Formatting', 'media': 'Media',
+            'keyboard': 'Keyboard', 'commerce': 'Commerce', 'time': 'Time', 'health': 'Health', 'shapes': 'Shapes',
+            'arrows': 'Arrows', 'indices': 'Indices', 'math': 'Math', 'variable': 'Variable'}
+LANGUAGES = {'ar', 'hi', 'rtl', 'he', 'zh', 'ja', 'th', 'te', 'or', 'kn', 'gu', 'ml', 'pa', 'sat', 'mr', 'bn', 'mni', 'ko',
+             'si', 'ta', 'el', 'ru', 'my', 'km'}
+info = {s['name']: s for s in sf['symbols']}
+filed = lambda n: [CATEGORY[c] for c in info[n]['categories'] if c in CATEGORY] if n in info else []
+def categories(name):
+    parts = name.split('.')
+    for k in range(len(parts), 0, -1):
+        stem = '.'.join(parts[:k])
+        found = filed(stem) or filed(stem + '.fill')
+        if found: return found
+    return []
+plain = lambda n: n.replace('.fill', '')
+version = lambda v: tuple(int(x) for x in v.split('.'))
+newer = lambda y: version(releases[y]['iOS']) > (17, 0) or version(releases[y]['macOS']) > (14, 6)
+def filled(name):
+    """Its filled form where SF Symbols has one no newer than the symbol itself (or than the oldest OS), else the name."""
+    if '.fill' in name.split('.') or name + '.fill' not in year: return name
+    fill = name + '.fill'
+    return fill if not newer(year[fill]) or name not in year or year[fill] <= year[name] else name
+section_of = {t[0]: t for t in sections}
+for s in sf['symbols']:
+    name = s['name']
+    if s['restricted'] or name.rsplit('.', 1)[-1] in LANGUAGES: continue
+    if '.fill' not in name and name + '.fill' in info: continue
+    for sec in dict.fromkeys(categories(name)):
+        target = section_of[sec]
+        if name in target[2] or plain(name) in {plain(n) for n in target[2]}: continue
+        target[2].add(name)
+        target[1].append((name, spoken(name), True))
 print('''//
 //  ShortcutsSymbolCatalog.swift
 //  Cutling
@@ -48,7 +95,8 @@ print('''//
 //  Shortcuts speaks for it, read from its own screen by ChooseIconWalkUITests, matched to SF Symbol names by shape
 //  (scripts/match-shortcuts-symbols.py) and checked by eye, drawing against drawing. Shortcuts' own drawings that are
 //  no SF Symbol (its animals and faces, Apple's app marks, ports) are left out; docs/research/shortcuts-icons/ names
-//  them. After Shortcuts' symbols each section holds the symbols Cutling offered before it took this list.
+//  them. After Shortcuts' symbols each section holds the symbols Cutling offered before it took this list, then every
+//  other SF Symbol Apple files in that category (docs/research/shortcuts-icons/sf-symbols.json), filled where it can be.
 //  Generated by scripts/gen-shortcuts-symbols.py: change the tables, not this file.
 //
 //  Copyright (c) 2026 Kenneth Johannes Fang. All rights reserved.
@@ -67,16 +115,19 @@ struct ShortcutsSymbol: Identifiable, Hashable {
     var scale: CGFloat = 1
     /// Offered by Cutling, not by Shortcuts.
     var added = false
+    /// The SF Symbols release it came in, where that is newer than Cutling's oldest iOS or macOS; nil otherwise.
+    var since: String? = nil
 
-    /// Shortcuts' symbols keep the names it draws them under (some outline, as its watch and laptop are). Cutling's own,
-    /// many saved in outline by 1.6, are offered, drawn and saved filled where SF Symbols has a fill, as a new card's
-    /// icon is (`CutlingStore.add`): the picker showed them filled while the card drew the outline it saved.
-    init(id: Int, symbol: String, spokenName: String, scale: CGFloat = 1, added: Bool = false) {
+    /// Every symbol, Shortcuts' own and the rest, is held under its filled name where SF Symbols has a fill the oldest
+    /// OS draws (the generator picks it: Shortcuts' ID card is outline, its fill is not), and drawn hierarchical, so a
+    /// symbol with no fill (a Mac, an iPhone) shows its screen lighter as Shortcuts does.
+    init(id: Int, symbol: String, spokenName: String, scale: CGFloat = 1, added: Bool = false, since: String? = nil) {
         self.id = id
-        self.symbol = added ? Cutling.filledSymbolName(symbol) : symbol
+        self.symbol = symbol
         self.spokenName = spokenName
         self.scale = scale
         self.added = added
+        self.since = since
     }
 }
 
@@ -87,6 +138,13 @@ struct ShortcutsSymbolSection: Identifiable {
     /// words ("Time") mean other things in Localizable.strings.
     let title: LocalizedStringResource
     let symbols: [ShortcutsSymbol]
+
+    /// The symbols this system draws: one newer than the OS it runs on would show an empty cell.
+    init(id: String, title: LocalizedStringResource, symbols: [ShortcutsSymbol]) {
+        self.id = id
+        self.title = title
+        self.symbols = symbols.filter { $0.since.map(ShortcutsSymbolCatalog.drawn(since:)) ?? true }
+    }
 }
 
 extension Bundle {
@@ -117,6 +175,25 @@ enum ShortcutsSymbolCatalog {
         text.lowercased().split { !$0.isLetter && !$0.isNumber }
     }
 
+    /// Whether this OS draws the symbols of an SF Symbols release.
+    static func drawn(since release: String) -> Bool {
+        guard let os = releases[release] else { return true }
+        #if os(macOS)
+        let version = os.macOS
+        #else
+        let version = os.iOS
+        #endif
+        let parts = version.split(separator: ".").compactMap { Int($0) }
+        return ProcessInfo.processInfo.isOperatingSystemAtLeast(
+            OperatingSystemVersion(majorVersion: parts.first ?? 0, minorVersion: parts.dropFirst().first ?? 0, patchVersion: 0))
+    }
+
+    /// Each SF Symbols release newer than Cutling's oldest iOS or macOS, with the iOS and macOS that first drew it.
+    private static let releases: [String: (iOS: String, macOS: String)] = [''')
+for y, v in sorted(releases.items()):
+    if newer(y): print(f'        {q(y)}: ({q(v["iOS"])}, {q(v["macOS"])}),')
+print('''    ]
+
     /// The name the catalog holds a drawing under: iOS renamed some symbols, and a card can still carry the older name.
     static func drawing(of symbol: String) -> String { renamed[symbol] ?? symbol }
 
@@ -126,13 +203,46 @@ for old, new in sorted(same.items()):
     if new in shown and old not in shown: print(f'        {q(old)}: {q(new)},')
 print('''    ]
 
-    static let sections: [ShortcutsSymbolSection] = [''')
-place = 0
+    /// Every section, read once on first use from ShortcutsSymbols.json in the app's bundle (also from an extension): the
+    /// 6,000 symbols as a Swift literal cost the compiler gigabytes on every build and preview.
+    static let sections: [ShortcutsSymbolSection] = load()
+
+    private static func load() -> [ShortcutsSymbolSection] {
+        guard let url = Bundle.cutlingApp.url(forResource: "ShortcutsSymbols", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let raw = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] else { return [] }
+        var place = 0
+        return raw.map { section in
+            let key = section["id"] as? String ?? ""
+            // Each row: name, spoken name, then scale, added and release, each left out where it is the default.
+            let symbols = (section["symbols"] as? [[Any]] ?? []).map { row in
+                defer { place += 1 }
+                return ShortcutsSymbol(id: place, symbol: row[0] as? String ?? "", spokenName: row.count > 1 ? row[1] as? String ?? "" : "",
+                                       scale: CGFloat(row.count > 2 ? row[2] as? Double ?? 1 : 1),
+                                       added: row.count > 3 ? (row[3] as? Int ?? 0) == 1 : false,
+                                       since: row.count > 4 ? row[4] as? String : nil)
+            }
+            return ShortcutsSymbolSection(id: key, title: LocalizedStringResource(String.LocalizationValue(key), table: "SymbolSections",
+                                                                                  bundle: .atURL(Bundle.cutlingApp.bundleURL)), symbols: symbols)
+        }
+    }
+}''')
+
+catalog = []
 for sec, syms, _ in sections:
-    print(f'        ShortcutsSymbolSection(id: {q(sec)}, title: LocalizedStringResource({q(sec)}, table: "SymbolSections", bundle: .atURL(Bundle.cutlingApp.bundleURL)), symbols: [')
+    rows, held = [], set()
     for name, label, added in syms:
-        extra = (f', scale: {scales[name]}' if name in scales else '') + (', added: true' if added else '')
-        print(f'            ShortcutsSymbol(id: {place}, symbol: {q(name)}, spokenName: {q(label)}{extra}),')
-        place += 1
-    print('        ]),')
-print('    ]\n}')
+        shown_name = filled(name)
+        # One drawing once a section. Shortcuts' own repeats stay (its Wrench and Wrench Adjustable, one drawing under two
+        # names); only an outline of its own that filling turned into a neighbour's drawing (its TV, now its Television) goes.
+        if shown_name in held and (added or shown_name != name): continue
+        held.add(shown_name)
+        row = [shown_name, label, scales.get(name, scales.get(shown_name, 1)), 1 if added else 0,
+               year[shown_name] if shown_name in year and newer(year[shown_name]) else None]
+        while len(row) > 2 and row[-1] in (None, 0, 1) and (len(row) != 3 or row[-1] == 1) and (len(row) != 4 or row[-1] == 0) and (len(row) != 5 or row[-1] is None):
+            row.pop()
+        rows.append(row)
+    catalog.append({'id': sec, 'symbols': rows})
+with open('Cutling/ShortcutsSymbols.json', 'w') as f:
+    json.dump(catalog, f, ensure_ascii=False, separators=(',', ':'))
+print(sum(len(c['symbols']) for c in catalog), 'symbols in Cutling/ShortcutsSymbols.json', file=sys.stderr)

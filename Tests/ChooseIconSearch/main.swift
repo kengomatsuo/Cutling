@@ -1,4 +1,4 @@
-import Foundation
+import AppKit
 
 var failures = 0
 func check(_ ok: Bool, _ what: String, line: Int = #line) {
@@ -41,7 +41,19 @@ for section in sections {
     }
 }
 let added = Set(all.filter(\.added).map(\.symbol)), shortcuts = Set(all.filter { !$0.added }.map(\.symbol))
-check(added.isDisjoint(with: shortcuts), "Cutling adds no symbol Shortcuts' list holds: \(added.intersection(shortcuts).sorted())")
+// The whole SF Symbols catalogue, read from the bundled JSON: each symbol in every category Apple files it in, once a
+// section, filled where SF Symbols has a fill.
+check(all.count == 6157, "6,157 cells, got \(all.count)")
+check(Set(all.map(\.symbol)).count > 4100, "over 4,100 drawings, got \(Set(all.map(\.symbol)).count)")
+for section in sections { let own = section.symbols.filter(\.added).map(\.symbol); check(Set(own).count == own.count, "\(section.id): an added drawing twice") }
+check(sections.first { $0.id == "Objects & Tools" }?.symbols.filter { $0.symbol == "wrench.adjustable.fill" && !$0.added }.count == 2, "Shortcuts' Wrench and Wrench Adjustable both stay")
+check(all.contains { $0.symbol == "person.number.sign.rectangle.fill" } && !all.contains { $0.symbol == "person.number.sign.rectangle" }, "the ID card is offered filled only")
+check(all.contains { $0.symbol == "desktopcomputer" }, "a symbol with no fill keeps its name")
+for symbol in ["laptopcomputer", "ipad", "faceid", "touchid", "printer.fill", "tent.fill", "bold", "italic", "underline"] {
+    check(all.contains { $0.symbol == symbol }, "\(symbol), offered before Shortcuts' list, is back")
+}
+let unknown = Set(all.filter { $0.since == nil }.map(\.symbol)).filter { NSImage(systemSymbolName: $0, accessibilityDescription: nil) == nil }
+check(unknown.isEmpty, "every symbol drawn on the oldest OS exists: \(unknown.sorted().prefix(10))")
 // The square root of x: one drawing under two names in iOS, shown once, and a card carrying the older name still finds it.
 check(all.filter { $0.symbol == "radicand.squareroot" || $0.symbol == "x.squareroot" }.count == 1, "the square root of x is shown once")
 check(ShortcutsSymbolCatalog.drawing(of: "x.squareroot") == "radicand.squareroot", "the older name leads to the drawing shown")

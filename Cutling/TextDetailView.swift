@@ -710,7 +710,7 @@ struct TextDetailView: View {
                         RoundedRectangle(cornerRadius: 9, style: .continuous)
                             .fill(pickedColor.gradient)
                             .frame(width: 36, height: 36)
-                            .overlay(Image(systemName: icon).font(.system(size: 18, weight: .medium)).foregroundStyle(.white))
+                            .overlay(Image(systemName: icon).symbolRenderingMode(.hierarchical).font(.system(size: 18, weight: .medium)).foregroundStyle(.white))
                         Text("Choose Icon")
                         Spacer()
                         #if os(iOS)

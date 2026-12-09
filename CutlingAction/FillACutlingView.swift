@@ -119,7 +119,7 @@ struct FillACutlingView: View {
             if row.complete { copy(row.cutling, row.values) } else { opened = row.cutling }
         } label: {
             HStack(alignment: .top, spacing: 12) {
-                Image(systemName: row.cutling.icon).foregroundStyle(.white).frame(width: 28, height: 28)
+                Image(systemName: row.cutling.icon).symbolRenderingMode(.hierarchical).foregroundStyle(.white).frame(width: 28, height: 28)
                     .background(row.cutling.tintColor, in: RoundedRectangle(cornerRadius: 7))
                 VStack(alignment: .leading, spacing: 2) {
                     Text(row.cutling.name).font(.headline)

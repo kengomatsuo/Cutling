@@ -613,7 +613,7 @@ class CutlingStore: ObservableObject {
         var c = cutling
         c.sortOrder = cutlings.count
         c.lastModifiedDate = Date()
-        // A new cutling's icon is filled, as Shortcuts draws its icons; a pick in Choose Icon later is kept as picked.
+        // A cutling's icon is saved filled where SF Symbols has a fill, as Choose Icon offers every symbol.
         c.icon = Cutling.filledSymbolName(c.icon)
         applyInputTypeDetection(&c)
         cutlings.append(c)
@@ -855,6 +855,7 @@ class CutlingStore: ObservableObject {
         if let i = cutlings.firstIndex(where: { $0.id == cutling.id }) {
             var c = cutling
             c.lastModifiedDate = Date()
+            c.icon = Cutling.filledSymbolName(c.icon)
             applyInputTypeDetection(&c)
             cutlings[i] = c
             save()

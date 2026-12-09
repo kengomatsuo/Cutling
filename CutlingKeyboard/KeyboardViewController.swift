@@ -2708,7 +2708,7 @@ struct CutlingKeyView: View {
     private var textContent: some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 4) {
-                Image(systemName: cutling.icon)
+                Image(systemName: cutling.icon).symbolRenderingMode(.hierarchical)
                     .font(.system(size: KeyStyle.iconSize(for: horizontalSizeClass)))
                     .foregroundStyle(cutling.tintColor)
                 Text(cutling.shownName)
