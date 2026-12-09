@@ -1,23 +1,9 @@
-Tu écris une réponse une seule fois et elle sert pour toutes les personnes à qui tu l’envoies. Un cutling peut maintenant contenir un champ pour ce qui change, comme un nom ou un numéro de commande. Quand tu touches ce cutling, le clavier Cutling te demande le nom, te montre ceux que tu as déjà utilisés (un seul toucher suffit), puis écrit la réponse au complet. Tu peux aussi taper le nom en premier, puis toucher le cutling.
+« Choisir une icône » offre maintenant des milliers de symboles tirés de SF Symbols, la collection de symboles d’Apple. Dans chaque catégorie, les symboles offerts par Raccourcis viennent toujours en premier, suivis des autres qu’Apple range dans cette catégorie. Les derniers symboles que Cutling avait avant la version 2.0 sont aussi de retour, dont un ordinateur de bureau, un portable et Face ID.
 
-Tu peux maintenant remplir une réponse à partir de la conversation où tu es : Cutling lit à l’écran le nom de la personne, un numéro de commande, un numéro de téléphone et une adresse, et le clavier Cutling les met dans les champs du cutling. Il suffit d’ajouter le raccourci « Remplir depuis l’écran » offert dans l’app, de l’attribuer au bouton Action ou à « Contact arrière » dans Réglages, puis de t’en servir quand la conversation est ouverte; la capture d’écran est lue sur ton iPhone ou ton iPad, et elle n’est pas conservée. Tu peux aussi partager une image avec Cutling et choisir « Remplir ».
+Les icônes s’affichent maintenant pleines partout où le symbole a une version pleine, sur tes cartes comme dans le clavier Cutling. Ça vaut aussi pour les icônes que tu as déjà choisies : une carte d’identité choisie plus tôt ne s’affiche plus seulement en contour. Les symboles sans version pleine, comme un Mac ou un iPhone, sont dessinés en couches, les parties intérieures dans une teinte plus pâle de la même couleur, comme dans Raccourcis.
 
-Pour les dates, tu n’as rien à faire. Un cutling peut contenir la date du jour, celle du lendemain, celle d’une semaine plus tard ou l’heure, et c’est toujours la bonne qui s’écrit le jour où tu t’en sers. Il peut aussi offrir un choix (le forfait De base ou Pro, par exemple), insérer le dernier texte que tu as copié ou laisser le curseur à l’endroit où tu veux continuer d’écrire. Tout ça se trouve sous le bouton « Variables » quand tu modifies un cutling. Les accolades que tu as tapées toi-même restent du texte ordinaire, alors les cutlings que tu as déjà fonctionnent comme avant.
+Quand tu ouvres « Choisir une icône » en modifiant un cutling, la grande icône du haut n’est plus coupée sur certains iPhone. Quand tu fais défiler les symboles, elle rapetisse dans le haut de la fenêtre et y reste, peu importe jusqu’où tu fais défiler.
 
-Tu écris un cutling comme dans l’app Notes d’Apple : il n’y a rien de nouveau à apprendre. Son texte s’ouvre désormais dans sa propre page, avec le gras, l’italique, le souligné, le barré, le surlignage, le monospace, les liens et les listes à puces, avec tirets ou numérotées.
+Dans le clavier Cutling, le nom d’un cutling image s’affiche maintenant en haut de sa carte, sur une bande de l’image doucement assombrie, pour se lire clairement sur n’importe quelle image et s’aligner avec les noms de tes cutlings texte.
 
-Il y a aussi bien plus de place : 5 000 cutlings texte et 500 images, au lieu de 100 et 25. Un cutling peut contenir jusqu’à 10 000 caractères, assez pour un courriel entier.
-
-Tu peux ajouter des mots-clés à un cutling, sous « Mots-clés », et quand tu tapes un de ces mots, ce cutling arrive en premier dans le clavier. Sur un iPhone doté d’Apple Intelligence, Cutling te suggère des mots-clés pendant que tu écris.
-
-Dans l’app, un cutling s’ouvre maintenant quand tu le touches, comme un raccourci dans l’app Raccourcis d’Apple, et c’est le bouton dans son coin qui le copie. Les icônes offertes sont les mêmes que dans Raccourcis, et tu peux les chercher.
-
-Sur le clavier Cutling, garde le doigt sur la barre d’espacement pour déplacer le curseur, comme sur le clavier d’Apple.
-
-La synchronisation iCloud n’est plus à l’essai, et elle est activée dès que tu installes Cutling.
-
-Toutes les touches du clavier Cutling écrivent maintenant. Un cutling mis en forme s’écrit comme les autres quand tu le touches. Si tu maintiens le doigt dessus, il est copié avec sa mise en forme.
-
-Si tu n’as jamais fini d’ajouter le clavier Cutling, ouvre « Configuration du clavier » dans Cutling. Le nouveau guide te montre dans une courte vidéo les trois étapes à faire dans l’app Réglages.
-
-Sur l’iPhone Duo, Cutling remplit l’écran extérieur et l’écran intérieur, avec tes cutlings en deux colonnes quand l’iPhone est fermé et en quatre quand il est ouvert. Les boutons à côté de la grille restent maintenant à leur place quand tu l’ouvres. Et si tu plies ou déplies l’iPhone en pleine phrase, le clavier Cutling reste affiché pour que tu continues d’écrire, même à moitié ouvert.
+Quand tu partages quelque chose avec Cutling à partir d’une autre app, tu choisis maintenant sa couleur dans « Choisir une icône », en même temps que son icône, comme dans l’app.
