@@ -65,9 +65,17 @@ final class Host: UIViewController {
 }
 
 @main final class App: UIResponder, UIApplicationDelegate {
+    func application(_ a: UIApplication, configurationForConnecting s: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+        let c = UISceneConfiguration(name: nil, sessionRole: s.role); c.delegateClass = Scene.self; return c
+    }
+}
+
+// iOS 27 launches an app built with the iOS 26 SDK only through a scene.
+final class Scene: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
-    func application(_ a: UIApplication, didFinishLaunchingWithOptions o: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
-        window = UIWindow(frame: UIScreen.main.bounds)
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options: UIScene.ConnectionOptions) {
+        guard let ws = scene as? UIWindowScene else { return }
+        window = UIWindow(windowScene: ws)
         if variant.hasPrefix("S") {
             window?.rootViewController = UIHostingController(rootView: SUI(v: variant))
         } else if variant == "TAB" {
@@ -86,6 +94,5 @@ final class Host: UIViewController {
             window?.rootViewController = UINavigationController(rootViewController: Host())
         }
         window?.makeKeyAndVisible()
-        return true
     }
 }

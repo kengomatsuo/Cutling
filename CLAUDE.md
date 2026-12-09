@@ -1,33 +1,10 @@
-# CLAUDE.md
+# Cutling
 
-**Open ASO items: say them in the first reply of each session until they close.** Full account: [docs/aso/open-items.md](docs/aso/open-items.md)
+A SwiftUI clipboard manager for iOS and macOS, sold on the App Store, with no third-party dependencies (Apple frameworks only; Sparkle only in the `Cutling (Direct)` target).
 
-Cutling is a SwiftUI-first iOS/macOS clipboard manager with **no third-party dependencies** (Apple frameworks only; Sparkle only in the direct-download target).
-
-## Build
-
-Open `Cutling.xcodeproj` (Xcode 16+, `fileSystemSynchronizedGroups`). Minimum deployment iOS 17.0 / macOS 14.0: the minimum is the oldest iOS the app and keyboard actually run on, proved by `scripts/walk-oldest-ios.sh` on that iOS's simulator through the device queue before a build ships. `CutlingUITests` (XCUITest + fastlane snapshot) automates screenshots; no unit test suite exists.
-
-Always use `./deploy.sh <command>` (bump, build, binary, snap, frame, screenshots, metadata, metadata_mac, upload, all, release_notes, release_notes_mac, web, dist, mas), never `fastlane` directly. Commands: [docs/deploy-commands.md](docs/deploy-commands.md). Release steps: [docs/release-workflow.md](docs/release-workflow.md).
-
-**No App Store binary contains Sparkle:** the `Cutling` target ships iOS and macOS App Store builds without it; only `Cutling (Direct)` links it (details in `.claude/rules/deploy.md`).
-
-## Targets
-
-| Target | Type |
-|---|---|
-| `Cutling` | Main app, iOS + macOS, iCloud sync, background tasks; all App Store builds |
-| `Cutling (Direct)` | macOS direct-download build, same sources, links Sparkle |
-| `CutlingKeyboard` | Keyboard extension (UIKit + SwiftUI) |
-| `CutlingShare` | Share extension (SwiftUI) |
-| `CutlingAction` | Action extension, reuses `ShareView` |
-| `CutlingWidgetsExtension` | WidgetKit + App Intents |
-| `CutlingUITests` | Screenshot automation |
-
-Extensions share core files (`Cutling.swift`, `CutlingStore.swift`, UI components) via target membership.
-
-## Cross-process state
-
-All targets share the **`group.com.matsuokengo.Cutling`** App Group: the cutling lists as JSON files in its container's `Lists/` folder (single source of truth; they left `UserDefaults`, which iOS caps at about 4 MB), shared image files in `Images/`, and shared `UserDefaults` for settings. Any target that writes to the store posts the Darwin notification `"com.matsuokengo.Cutling.cutlingsChanged"`; the others reload on receipt.
-
-Website, localization, sync, deploy and store screenshots have path rules in `.claude/rules/`.
+- Swift errors arrive from the language server after each edit (`buildServer.json`, xcode-build-server, build root `~/Builds/dd/Cutling`).
+- `./deploy.sh <command>` wraps every fastlane lane (bump, build, binary, snap, frame, screenshots, metadata, metadata_mac, upload, release_notes, release_notes_mac, web, mas); fastlane is not called directly. Commands: `docs/deploy-commands.md`; release steps: `docs/release-workflow.md`.
+- No App Store binary contains Sparkle (guideline 2.4.5 bars a self-updater): the `Cutling` target builds iOS (`build`, `binary`) and macOS (`mas`) without it, and every Sparkle call is behind `#if canImport(Sparkle)`.
+- The minimum iOS is the oldest one the app and keyboard run on; `scripts/walk-oldest-ios.sh` walks them on that iOS's simulator.
+- No XCTest unit target: `Tests/<name>/run.sh` holds per-feature checks, and `CutlingUITests` (XCUITest + fastlane snapshot) makes the screenshots.
+- Every target shares the App Group `group.com.matsuokengo.Cutling`: cutling lists as JSON in its `Lists/` folder (UserDefaults caps near 4 MB), images in `Images/`, settings in shared UserDefaults. A target that writes the store posts the Darwin notification `com.matsuokengo.Cutling.cutlingsChanged`, and the others reload on it.

@@ -12,8 +12,7 @@
 	"argv": [
 		"/opt/homebrew/bin/xcode-build-server"
 	],
-	"workspace": "/Users/hafang/Repositories/Cutling/Cutling.xcodeproj/project.xcworkspace",
-	"build_root": "/Users/hafang/Library/Developer/Xcode/DerivedData/Cutling-fozvptslhfchoubqvvyxomgshbai",
+	"build_root": "/Users/hafang/Builds/dd/Cutling",
 	"scheme": "Cutling",
 	"kind": "xcode"
 }
