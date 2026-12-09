@@ -31,7 +31,12 @@ final class ChooseIconShotsUITests: XCTestCase {
         let card = app.descendants(matching: .any).matching(identifier: "cutlingCard").firstMatch
         XCTAssertTrue(card.waitForExistence(timeout: 60), "No cards")
         sleep(2)
-        card.tap()
+        // The card's menu, then Edit: a plain tap on iPad can land on the card's copy button.
+        card.press(forDuration: 1.2)
+        let edit = app.buttons["editButton"].firstMatch
+        XCTAssertTrue(edit.waitForExistence(timeout: 10), "No Edit in the card's menu")
+        edit.tap()
+        sleep(2)
         let row = app.buttons["chooseIconRow"].firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 10), "No Choose Icon row in the editor")
         if !row.isHittable { app.swipeUp() }
