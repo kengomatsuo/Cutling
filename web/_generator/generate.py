@@ -627,6 +627,7 @@ def head_tags(code, template_rel, translation, available_codes, locales, price):
 
     tags += [
         '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="Cutling">',
         f'<meta property="og:url" content="{page_url(code, template_rel)}">',
         f'<meta property="og:image" content="{SITE}/og.png">',
         '<meta property="og:image:width" content="1200">',
@@ -659,7 +660,12 @@ def head_tags(code, template_rel, translation, available_codes, locales, price):
             app["description"] = description
         if price[0]:
             app["offers"] = {"@type": "Offer", "price": price[0], "priceCurrency": price[1]}
-        tags.append('<script type="application/ld+json">' + json.dumps(app, ensure_ascii=False).replace("</", "<\\/") + "</script>")
+        # Google reads the site name from WebSite on the subdomain's root page and every copy of it
+        # (each locale home duplicates the root); without it the result shows "matsuokengo.com".
+        site = {"@type": "WebSite", "@id": f"{SITE}/#site", "name": "Cutling",
+                "alternateName": ["Cutling - Clipboard Keyboard", "cutling.matsuokengo.com"], "url": f"{SITE}/"}
+        ld = {"@context": "https://schema.org", "@graph": [site, {k: v for k, v in app.items() if k != "@context"}]}
+        tags.append('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>")
     elif template_rel in TITLE_KEYS:
         graph = [{"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Cutling", "item": page_url(code, "index.html")},
@@ -765,6 +771,7 @@ def write_guide_page(page, en_translation, locales, available_codes, price):
             f'<link rel="alternate" hreflang="x-default" href="{url}">',
             f'<meta name="description" content="{esc_attr(description)}">',
             '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="Cutling">',
             f'<meta property="og:title" content="{esc_attr(title)}">',
             f'<meta property="og:description" content="{esc_attr(description)}">',
             f'<meta property="og:url" content="{url}">',
