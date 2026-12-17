@@ -275,6 +275,7 @@ deploy_web() {
   cp "$WEB/locale-router.js" "$DIST/"
   cp "$WEB/fuzzy-redirect.js" "$DIST/"
   cp "$WEB/favicon.ico" "$DIST/"
+  cp "$WEB/favicon-192.png" "$DIST/"
   cp "$WEB/icon.png" "$DIST/"
   cp "$WEB/icon-192.webp" "$DIST/"
   cp "$WEB/cutling-app-icon.png" "$DIST/"  # the named icon the JSON-LD and llms.txt point at
