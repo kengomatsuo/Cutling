@@ -581,8 +581,11 @@ def hreflang(code):
 
 
 def page_url(code, template_rel):
+    # English is served at the site root and /en-us/ only duplicates it: Google reads the site name from the
+    # root home page, which it skips as long as the root's canonical points elsewhere.
     page_dir = os.path.dirname(template_rel)
-    return f"{SITE}/{web_code(code)}/" + (f"{page_dir}/" if page_dir else "")
+    base = f"{SITE}/" if code == DEFAULT_LOCALE else f"{SITE}/{web_code(code)}/"
+    return base + (f"{page_dir}/" if page_dir else "")
 
 
 def store_text(code, field):
@@ -981,7 +984,7 @@ def main():
                 f.write(html)
 
             # The site root carries the English pages themselves, so crawlers and
-            # first visitors get content. Their canonical points at /en-us/, and
+            # first visitors get content. They are the canonical English pages, and
             # lang-suggest.js offers the visitor's language instead of redirecting.
             if is_default and not specific_web_locales:
                 root_template = page_template
