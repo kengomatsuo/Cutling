@@ -107,6 +107,15 @@ nonisolated enum CutlingWords {
 
     // MARK: Words
 
+    /// The text before the cursor from the end of `typed`, the end of the last text the keyboard typed: a cutling's own words say
+    /// what it is, not what the person is writing, so ranking them put the cutling just typed (or its nearest twin) back on top.
+    static func personsWords(in before: String, after typed: String?) -> String {
+        guard let typed, !typed.isEmpty else { return before }
+        if let range = before.range(of: typed, options: .backwards) { return String(before[range.upperBound...]) }
+        // The field shows less than `typed` (a short window, or a new line inside the cutling): all of it is the cutling's.
+        return typed.hasSuffix(before) ? "" : before
+    }
+
     /// The last `contextWords` words of the text before the cursor.
     static func lastWords(of context: String) -> String {
         let tail = String(context.suffix(400))

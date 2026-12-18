@@ -67,6 +67,11 @@ check("learned capped at 24", (CutlingWords.load(from: dir)[ids[2]]?.learned.cou
 let many = (0..<5000).map { i in (id: UUID(), text: "Reply \(i) thanks for your order number we shipped parcel courier tracking delivery word\(i) another\(i % 97) sample\(i % 13)") }
 let t0 = Date(); let big = CutlingWordIndex(texts: many, entries: [:]); let build = Date().timeIntervalSince(t0)
 let t1 = Date(); for _ in 0..<100 { _ = big.rank("where is my parcel word123 another5", limit: 4) }; let per = Date().timeIntervalSince(t1) / 100
+let shipped = "it left our warehouse today."
+check("just typed: the cutling is not suggested back", index.rank(CutlingWords.personsWords(in: "Hi " + texts[0].text, after: String(texts[0].text.suffix(24))), limit: 2).isEmpty)
+check("just typed, window shorter than the tail", CutlingWords.personsWords(in: "today.", after: shipped) == "")
+check("words written after it count", CutlingWords.personsWords(in: "x " + shipped + " is it late", after: shipped) == " is it late")
+check("nothing typed by the keyboard: all words count", CutlingWords.personsWords(in: "is it late", after: nil) == "is it late")
 print(String(format: "5,000 cutlings: index %.0f ms, one look-up %.2f ms", build * 1000, per * 1000))
 check("look-up under 5 ms", per < 0.005)
 print(failed == 0 ? "all passed" : "\(failed) failed"); exit(failed == 0 ? 0 : 1)

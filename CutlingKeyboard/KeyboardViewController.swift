@@ -969,7 +969,8 @@ class KeyboardViewController: UIInputViewController {
 
     /// At most one row of cutlings whose words fit what is being written. The word being typed counts only once it is finished,
     /// so the row does not jump on every letter.
-    private func refreshWordSuggestions(_ before: String, force: Bool = false) {
+    private func refreshWordSuggestions(_ fullBefore: String, force: Bool = false) {
+        let before = personsWords(fullBefore)
         let finished = before.last.map { !($0.isLetter || $0.isNumber) } ?? true
         let context = CutlingWords.lastWords(of: finished ? before : String(before.dropLast(Self.trailingWord(in: before).count)))
         guard force || context != rankedContext else { return }
@@ -979,6 +980,11 @@ class KeyboardViewController: UIInputViewController {
     }
 
     static let wordSuggestionLimit = 2
+
+    /// The end of the last text this keyboard typed, up to where the cursor was left in it.
+    private var typedTail: String?
+
+    private func personsWords(_ before: String) -> String { CutlingWords.personsWords(in: before, after: typedTail) }
 
     private func watchWords() {
         wordsWatch = CutlingWordsLive.shared.$index.dropFirst().sink { [weak self] _ in
@@ -998,7 +1004,7 @@ class KeyboardViewController: UIInputViewController {
         // The words typed before it, less a name being completed, are what this cutling answers next time. Learned after
         // the text goes in and off the main thread: the coordinated write of words.json held the tap's text back.
         if cutling.kind == .text, let before = proxy.documentContextBeforeInput {
-            let context = String(before.dropLast(replacingCount)), id = cutling.id, lists = store.listsDirectory
+            let context = personsWords(String(before.dropLast(replacingCount))), id = cutling.id, lists = store.listsDirectory
             DispatchQueue.global(qos: .utility).async { CutlingWords.learn(context, for: id, in: lists) }
         }
         for _ in 0..<replacingCount { proxy.deleteBackward() }
@@ -1125,9 +1131,10 @@ class KeyboardViewController: UIInputViewController {
         let before = proxy.documentContextBeforeInput ?? ""
         let spaced = smartSpacing ? Self.spaced(text, after: before, keyboardType: proxy.keyboardType ?? .default, contentType: proxy.textContentType) : text
         proxy.insertText(spaced)
-        if let after = charactersAfterCursor, after > 0 {
-            proxy.adjustTextPosition(byCharacterOffset: -after)
-        }
+        let after = max(charactersAfterCursor ?? 0, 0)
+        if after > 0 { proxy.adjustTextPosition(byCharacterOffset: -after) }
+        let tail = String(spaced.dropLast(after).suffix(24))
+        typedTail = tail.isEmpty ? nil : tail
         refreshWordBeforeCursor()
     }
 
