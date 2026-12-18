@@ -581,10 +581,7 @@
 "Unlock Cutling…" = "Unlock Cutling…";
 "Free Cutlings" = "Free Cutlings";
 "%lld of %lld" = "%lld of %lld";
-"Cutling Unlocked" = "Cutling Unlocked";
 "One purchase unlocks Cutling on iPhone, iPad and Mac." = "One purchase unlocks Cutling on iPhone, iPad, and Mac.";
-"Unlocked on iPhone, iPad and Mac with this Apple Account." = "Unlocked on every iPhone, iPad, and Mac signed in to your Apple Account.";
-"You bought Cutling before it went free, so it stays unlocked. Thank you." = "You bought Cutling before it went free, so it stays unlocked. Thank you for being here early.";
 
 /* MARK: - Free limit and unlock (scripts/unlock-l10n, written blind per locale) */
 "%lld free" = "%lld free";
@@ -889,6 +886,7 @@
 /* Data layer: Shortcuts and limits */
 "You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more.";
 "Saved the first %lld characters." = "Saved the first %lld characters.";
+"Couldn't Read Image" = "Couldn’t Read Image";
 "The picture for this cutling is missing, so nothing was copied." = "The picture for this cutling is missing, so nothing was copied.";
 "That cutling is a picture, not text." = "That cutling is a picture, not text.";
 "No text cutlings yet." = "No text cutlings yet.";

@@ -191,6 +191,8 @@ struct MacPickerView: View {
                 .font(.system(size: Style.Circle.icon, weight: .medium))
                 .frame(width: Style.Circle.size, height: Style.Circle.size)
                 .glassEffect(.regular.interactive(), in: .circle)
+                // Glass takes no clicks: without the shape only the glyph's own pixels open the menu.
+                .contentShape(Circle())
         }
         .menuStyle(.button)
         .buttonStyle(.plain)
@@ -275,8 +277,11 @@ struct MacPickerView: View {
         if #available(macOS 26.0, *) {
             GlassSegmentedControl(
                 labels: [savedLabel, String(localized: "History")],
-                selection: Binding(get: { model.tab == .saved ? 0 : 1 }, set: { value in withAnimation(animation) { model.choose(value == 0 ? .saved : .history) } })
+                selection: Binding(get: { model.tab == .saved ? 0 : 1 }, set: { value in model.choose(value == 0 ? .saved : .history) })
             )
+            // Only the thumb moves: the list under it swaps at once, as a scope bar's content does, since a spring on the swap
+            // carried the new tab's rows up from the bottom of the panel.
+            .animation(animation, value: model.tab)
             .background {
                 HStack(spacing: 0) {
                     Color.clear
@@ -299,6 +304,7 @@ struct MacPickerView: View {
         .padding(Style.Scope.thumbInset)
         .frame(height: Style.Scope.h)
         .background(Style.Palette.control, in: Capsule())
+        .animation(animation, value: model.tab)
         .padding(.horizontal, Style.Panel.pad)
         .padding(.top, Style.Scope.top)
         .padding(.bottom, Style.Scope.bottom)
@@ -308,7 +314,7 @@ struct MacPickerView: View {
     private func segment(_ value: MacPickerTab, title: LocalizedStringKey, count: Int?) -> some View {
         let on = model.tab == value
         let button = Button {
-            withAnimation(animation) { model.choose(value) }
+            model.choose(value)
         } label: {
             HStack(spacing: Style.Trailing.gap) {
                 Text(title)

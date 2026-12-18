@@ -80,6 +80,7 @@ private struct MacIconColourPopover: View {
                             Image(systemName: item.icon).symbolRenderingMode(.hierarchical).font(.system(size: 13))
                                 .frame(maxWidth: .infinity).frame(height: 24)
                                 .background(category == item ? MacPickerStyle.Palette.thumb : .clear, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+                                .contentShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel(item.rawValue)

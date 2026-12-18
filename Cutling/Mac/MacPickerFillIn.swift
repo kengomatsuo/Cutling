@@ -25,6 +25,7 @@ struct MacPickerFillInBack: View {
                     .font(.system(size: Style.Circle.icon, weight: .semibold))
                     .frame(width: Style.Circle.size, height: Style.Circle.size)
                     .glassEffect(.regular.interactive(), in: .circle)
+                    .contentShape(Circle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Back")
@@ -279,6 +280,7 @@ struct MacPickerFillInBody: View {
                 }
                 .font(.system(size: Style.Trailing.font))
                 .foregroundStyle(Style.Palette.secondary)
+                .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .padding(.leading, Style.Fill.titlePadX)

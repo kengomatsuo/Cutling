@@ -456,19 +456,23 @@ struct MacPickerFillInCard: View {
             HStack(spacing: Style.Offer.buttonGap) {
                 Spacer(minLength: 0)
                 if asksQuestion {
-                    Button(action: onNotNow) { Text("Not Now").foregroundStyle(Style.Palette.label) }
-                        .buttonStyle(.plain)
+                    Button(action: onNotNow) {
+                        Text("Not Now").foregroundStyle(Style.Palette.label)
+                            .padding(.horizontal, Style.Offer.buttonPadX)
+                            .frame(height: Style.Offer.button)
+                            .background(Style.Palette.control, in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("fillInNotNow")
+                }
+                Button(action: onPrimary) {
+                    Text(asksQuestion ? "Turn On" : "Continue").foregroundStyle(Style.Palette.onAccent)
                         .padding(.horizontal, Style.Offer.buttonPadX)
                         .frame(height: Style.Offer.button)
-                        .background(Style.Palette.control, in: Capsule())
-                        .accessibilityIdentifier("fillInNotNow")
+                        .background(Style.Palette.accent, in: Capsule())
                 }
-                Button(action: onPrimary) { Text(asksQuestion ? "Turn On" : "Continue").foregroundStyle(Style.Palette.onAccent) }
-                    .buttonStyle(.plain)
-                    .padding(.horizontal, Style.Offer.buttonPadX)
-                    .frame(height: Style.Offer.button)
-                    .background(Style.Palette.accent, in: Capsule())
-                    .accessibilityIdentifier("fillInTurnOn")
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("fillInTurnOn")
             }
             .font(.system(size: Style.Offer.buttonFont, weight: .semibold))
         }

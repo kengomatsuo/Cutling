@@ -424,8 +424,8 @@ extension Color {
 
 // MARK: - Settings
 
-/// The "Cutling" section at the top of General: how many free cutlings are used and the way to unlock, or the thanks.
-/// Not built into the direct-download build, which is never gated.
+/// The "Cutling" section at the top of General: how many free cutlings are used and the way to unlock. An unlocked copy
+/// has nothing to act on here, so it shows no card. Not built into the direct-download build, which is never gated.
 struct MacUnlockSettingsSection: View {
     @ObservedObject private var purchases = PurchaseManager.shared
     @ObservedObject private var store = CutlingStore.shared
@@ -433,10 +433,8 @@ struct MacUnlockSettingsSection: View {
     private var used: Int { min(store.countedCount, Unlock.freeLimit) }
 
     var body: some View {
-        SettingsCard {
-            if purchases.isUnlocked {
-                SettingsRow(tile: ("checkmark.seal.fill", Color.brandGreen), title: "Cutling Unlocked", desc: Text(unlockedSentence))
-            } else {
+        if !purchases.isUnlocked {
+            SettingsCard {
                 SettingsRow(tile: ("square.stack.3d.up.fill", Color.brandGreen), title: "Free Cutlings",
                             desc: Text("One purchase unlocks Cutling on iPhone, iPad and Mac.")) {
                     Text("\(used) of \(Unlock.freeLimit)").font(.system(size: 13).monospacedDigit()).foregroundStyle(MacPickerStyle.Palette.secondary)
@@ -459,14 +457,8 @@ struct MacUnlockSettingsSection: View {
                         .macButton(prominent: true)
                 }
             }
+            .purchaseNoticeAlert(purchases)
         }
-        .purchaseNoticeAlert(purchases)
-    }
-
-    private var unlockedSentence: LocalizedStringKey {
-        purchases.boughtEarly
-            ? "You bought Cutling before it went free, so it stays unlocked. Thank you."
-            : "Unlocked on iPhone, iPad and Mac with this Apple Account."
     }
 }
 #endif

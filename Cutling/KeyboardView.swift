@@ -70,23 +70,10 @@ struct KeyboardView: View {
 
     #if os(iOS)
     /// The purchase, as the Mac's General settings carry it (MacUnlockSettingsSection): how many free cutlings are used,
-    /// Unlock and Restore Purchases for anyone at any count, or the thanks once unlocked.
+    /// Unlock and Restore Purchases; an unlocked copy shows no section.
     @ViewBuilder private var unlockSection: some View {
-        Section {
-            if purchases.isUnlocked {
-                Label {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Cutling Unlocked")
-                        Text(purchases.boughtEarly
-                             ? "You bought Cutling before it went free, so it stays unlocked. Thank you."
-                             : "Unlocked on iPhone, iPad and Mac with this Apple Account.")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                    }
-                } icon: {
-                    Image(systemName: "checkmark.seal.fill").foregroundStyle(Color.brandGreen)
-                }
-            } else {
+        if !purchases.isUnlocked {
+            Section {
                 LabeledContent {
                     Text("\(min(store.countedCount, Unlock.freeLimit)) of \(Unlock.freeLimit)").monospacedDigit()
                 } label: {
@@ -111,9 +98,7 @@ struct KeyboardView: View {
                 }
                 .disabled(purchases.isRestoring || purchases.isPurchasing)
                 .accessibilityIdentifier("settingsRestore")
-            }
-        } footer: {
-            if !purchases.isUnlocked {
+            } footer: {
                 Text("One purchase unlocks Cutling on iPhone, iPad and Mac.")
             }
         }
