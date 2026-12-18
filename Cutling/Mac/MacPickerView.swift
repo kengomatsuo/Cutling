@@ -182,20 +182,18 @@ struct MacPickerView: View {
         }
     }
 
-    /// The glass is on the label, not `.buttonStyle(.glass)`: inside the panel's own glass that style flattened to a grey disc with no
-    /// rim (measured), where `glassEffect` on the label keeps the rim and the lens (SwiftUICore.swiftinterface:3085).
+    /// The system's glass button, so the press, hover and lens are macOS's own and the whole circle takes the click.
     @available(macOS 26.0, *)
     private func standardGlassMenu<Items: View>(_ symbol: String, @ViewBuilder items: () -> Items) -> some View {
         Menu { items() } label: {
             Image(systemName: symbol)
                 .font(.system(size: Style.Circle.icon, weight: .medium))
-                .frame(width: Style.Circle.size, height: Style.Circle.size)
-                .glassEffect(.regular.interactive(), in: .circle)
-                // Glass takes no clicks: without the shape only the glyph's own pixels open the menu.
-                .contentShape(Circle())
+                .frame(width: Style.Circle.glyphBox, height: Style.Circle.glyphBox)
         }
         .menuStyle(.button)
-        .buttonStyle(.plain)
+        .buttonStyle(.glass)
+        .buttonBorderShape(.circle)
+        .controlSize(.large)
         .menuIndicator(.hidden)
         .fixedSize()
     }
