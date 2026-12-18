@@ -23,11 +23,11 @@ struct MacPickerFillInBack: View {
             Button { model.fillCancel() } label: {
                 Image(systemName: "chevron.backward")
                     .font(.system(size: Style.Circle.icon, weight: .semibold))
-                    .frame(width: Style.Circle.glyphBox, height: Style.Circle.glyphBox)
+                    .frame(width: Style.Circle.size, height: Style.Circle.size)
+                    .glassEffect(.regular.interactive(), in: .circle)
+                    .contentShape(Circle())
             }
-            .buttonStyle(.glass)
-            .buttonBorderShape(.circle)
-            .controlSize(.large)
+            .buttonStyle(.plain)
             .accessibilityLabel("Back")
         } else {
             Button { model.fillCancel() } label: {

@@ -172,53 +172,10 @@ struct MacPickerView: View {
         .frame(height: Style.Search.h)
     }
 
-    /// A round menu button: the system's glass button style on macOS 26 and later, a tinted circle below.
-    @ViewBuilder
-    private func roundMenu<Items: View>(_ symbol: String, @ViewBuilder items: () -> Items) -> some View {
-        if #available(macOS 26.0, *) {
-            standardGlassMenu(symbol, items: items)
-        } else {
-            legacyMenu(symbol, items: items)
-        }
-    }
-
-    /// The system's glass button, so the press, hover and lens are macOS's own and the whole circle takes the click.
-    @available(macOS 26.0, *)
-    private func standardGlassMenu<Items: View>(_ symbol: String, @ViewBuilder items: () -> Items) -> some View {
-        Menu { items() } label: {
-            Image(systemName: symbol)
-                .font(.system(size: Style.Circle.icon, weight: .medium))
-                .frame(width: Style.Circle.glyphBox, height: Style.Circle.glyphBox)
-        }
-        .menuStyle(.button)
-        .buttonStyle(.glass)
-        .buttonBorderShape(.circle)
-        .controlSize(.large)
-        .menuIndicator(.hidden)
-        .fixedSize()
-    }
-
-    private func legacyMenu<Items: View>(_ symbol: String, @ViewBuilder items: () -> Items) -> some View {
-        Menu { items() } label: {
-            Image(systemName: symbol)
-                .font(.system(size: Style.Circle.icon, weight: .medium))
-                .foregroundStyle(Style.Palette.label)
-                .frame(width: Style.Circle.size, height: Style.Circle.size)
-                .background(Style.Palette.control, in: Circle())
-                .contentShape(Circle())
-        }
-        .menuStyle(.button)
-        .menuIndicator(.hidden)
-        .buttonStyle(.plain)
-        .fixedSize()
-    }
-
     private var plusMenu: some View {
-        roundMenu("plus") {
-            Button("New Text Cutling") { model.openAddWindow(MacPickerModel.addTextWindow) }
-                .keyboardShortcut("n", modifiers: .command)
-            Button("New Image Cutling") { model.openAddWindow(MacPickerModel.addImageWindow) }
-                .keyboardShortcut("n", modifiers: [.command, .shift])
+        MacPickerMenuButton(symbol: "plus") {
+            [.action(String(localized: "New Text Cutling"), key: "n", modifiers: .command) { model.openAddWindow(MacPickerModel.addTextWindow) },
+             .action(String(localized: "New Image Cutling"), key: "n", modifiers: [.command, .shift]) { model.openAddWindow(MacPickerModel.addImageWindow) }]
         }
         .help("New Cutling")
         .accessibilityLabel("New Cutling")
@@ -235,27 +192,28 @@ struct MacPickerView: View {
     }
 
     private var moreMenu: some View {
-        roundMenu("ellipsis") {
+        MacPickerMenuButton(symbol: "ellipsis") {
+            var items: [MacPickerMenuItem] = []
             #if DEBUG
-            if !CutlingStore.isMacSnapshotMode {
-                Text(verbatim: "DEBUG")
-            }
+            if !CutlingStore.isMacSnapshotMode { items.append(.note("DEBUG")) }
             #endif
-            Button("Recently Deleted") { model.showRecentlyDeleted() }
-            Button("Clear History") { model.choose(.history); model.pressClearHistory() }
-                .disabled(store.historyCutlings.isEmpty)
-            Divider()
             #if DIRECT_BUILD
-            Button("Fill from Other Windows\u{2026}") { model.showSettings() }
+            let fill = String(localized: "Fill from Other Windows\u{2026}")
             #else
-            Button("Fill from a Screenshot of the Window\u{2026}") { model.showSettings() }
+            let fill = String(localized: "Fill from a Screenshot of the Window\u{2026}")
             #endif
-            Button("Settings\u{2026}") { model.showSettings() }
-                .keyboardShortcut(",", modifiers: .command)
-            Button("Help") { model.showHelp() }
-            Divider()
-            Button("Quit Cutling") { NSApp.terminate(nil) }
-                .keyboardShortcut("q", modifiers: .command)
+            return items + [
+                .action(String(localized: "Recently Deleted")) { model.showRecentlyDeleted() },
+                .action(String(localized: "Clear History"), enabled: !store.historyCutlings.isEmpty) {
+                    model.choose(.history); model.pressClearHistory()
+                },
+                .separator,
+                .action(fill) { model.showSettings() },
+                .action(String(localized: "Settings\u{2026}"), key: ",", modifiers: .command) { model.showSettings() },
+                .action(String(localized: "Help")) { model.showHelp() },
+                .separator,
+                .action(String(localized: "Quit Cutling"), key: "q", modifiers: .command) { NSApp.terminate(nil) },
+            ]
         }
         .help("More")
         .accessibilityLabel("More")
