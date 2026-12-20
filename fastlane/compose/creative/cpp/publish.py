@@ -25,7 +25,8 @@ def version(page):
         "appCustomProductPage": {"data": {"type": "appCustomProductPages", "id": page}}}}})["data"]["id"]
 
 
-def send(set_id, path):
+def send(set_id, path, delete=None):
+    if delete: api.call("DELETE", f"/v1/appScreenshots/{delete}")
     data = path.read_bytes()
     shot = api.call("POST", "/v1/appScreenshots", {"data": {"type": "appScreenshots", "attributes": {"fileName": path.name, "fileSize": len(data)},
         "relationships": {"appScreenshotSet": {"data": {"type": "appScreenshotSets", "id": set_id}}}}})["data"]
@@ -35,6 +36,7 @@ def send(set_id, path):
         urllib.request.urlopen(req, timeout=180).read()
     api.call("PATCH", f"/v1/appScreenshots/{shot['id']}", {"data": {"type": "appScreenshots", "id": shot["id"], "attributes": {
         "uploaded": True, "sourceFileChecksum": hashlib.md5(data).hexdigest()}}})
+    return shot["id"]
 
 
 def main():
