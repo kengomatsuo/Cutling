@@ -19,8 +19,9 @@ keyboard inside whatever app you are in, tap a saved item, and it is inserted. O
 it lives in the menu bar and answers a keyboard shortcut you press from anywhere; a
 small floating picker opens at your cursor and you choose an item.
 
-It costs money once. There are no ads, no subscription, no in-app purchases, no
-accounts, no analytics, no tracking, no third-party code. There is no server: the
+Cutling is free to download and keeps up to five saved text or image snippets for free. An optional
+one-time in-app purchase unlocks more on devices signed in to the same Apple Account.
+There are no ads, subscriptions, app accounts, analytics, tracking or third-party code. There is no server: the
 developer has literally no way to see your data. Your saved items live on your device
 and sync through your own iCloud.
 
@@ -171,8 +172,7 @@ stronger claim than described here.
 - `pain1_a` — save address, bank details, email signature and saved replies once; then
   switch to the Cutling keyboard in any app and tap the one you need.
 - `pain2_q` — paying every year for a clipboard app.
-- `pain2_a` — Cutling is paid once: no subscription, nothing to buy inside the app, and
-  the Mac app comes with the same purchase.
+- `pain2_a` — Cutling is free for five snippets, with one optional purchase for more and no subscription.
 - `pain3_q` — Text Replacement (iOS's name) that stops syncing.
 - `pain3_a` — cutlings sync between iPhone, iPad and Mac through the person's own iCloud,
   and each holds whole paragraphs, formatting or an image, not only a short phrase.
@@ -249,19 +249,12 @@ the files; nothing reads them. `step4_text` still has to be true: iCloud keeps c
 in sync across iPhone, iPad and Mac; sync is on from the start and can be switched off
 in settings.
 
-## Front page — why it costs money
+## Front page — pricing
 
-- `why_paid_title` — heading: why Cutling is a paid app.
-- `why_paid_emphasis` — a single emphasised line, four flat denials: no ads, no
-  tracking, no subscriptions, no in-app purchases. Keep it clipped in your language's
-  own idiom for such a list; it does not have to be four sentences.
-- `why_paid_p1` — you pay once and own it forever, full stop. Buying on iPhone or iPad
-  includes the Mac app at no extra cost through Apple's universal purchase.
-- `why_paid_p2` — there are no servers to run and no database holding your data, which
-  keeps costs low and makes the app sustainable and long-lived, with no need to make
-  money from your attention or your information.
-- `why_paid_p3` — no upselling, no "premium" tier, no nagging to upgrade; you get the
-  whole app from the first day. Put the word premium in quotation marks.
+- `why_paid_title` — heading: pricing.
+- `why_paid_emphasis` — no subscription, ads or app account.
+- `why_paid_p1` — five saved snippets free; one optional purchase unlocks more across iPhone, iPad and Mac.
+- `why_paid_p2` — explain that Cutling needs no servers or database holding your data.
 
 ## Front page — feature grid
 
@@ -334,8 +327,7 @@ calm and concrete.
   is optional and can be switched off in settings at any time. Name the sync as the
   subject of the first sentence.
 - `faq_q6` — are there limits on how many cutlings I can save?
-- `faq_a6` — up to `{{MAX_TEXT_CUTLINGS}}` text cutlings and `{{MAX_IMAGE_CUTLINGS}}` image cutlings; text cutlings hold up to
-  1,000 characters each.
+- `faq_a6` — five free snippets; once unlocked, up to `{{MAX_TEXT_CUTLINGS}}` text and `{{MAX_IMAGE_CUTLINGS}}` image cutlings. Each text snippet holds up to 10,000 characters.
 - `faq_q7` — does Cutling work on Mac?
 - `faq_a7` — yes. On Mac it lives in the menu bar and can be called up anywhere with a
   global keyboard shortcut. You pick a cutling and it is pasted straight into whichever
@@ -354,8 +346,7 @@ calm and concrete.
   Apple's localized name for the Accessibility privacy setting and for Command-V in your
   language.
 - `faq_q8` — is there a subscription or are there in-app purchases?
-- `faq_a8` — no. Cutling is a one-time purchase: no subscriptions, no in-app purchases,
-  no ads. Pay once, own it forever.
+- `faq_a8` — five saved snippets for free, an optional one-time in-app purchase for more, and no subscription or ads.
 - `faq_q9` — what happens to deleted cutlings?
 - `faq_a9` — they move to a "Recently Deleted" folder and are kept there for 30 days.
   You can restore them in that window or let them expire on their own. Use the app's own
@@ -558,9 +549,7 @@ Legal text again. Precise and plain.
   conflict with these, Apple's terms govern for App Store copies. Use Apple's official
   name for that agreement in your language if one exists.
 - `terms_payment_title` — heading: payment.
-- `terms_payment_text` — Cutling is a one-time purchase, with no subscriptions, no
-  in-app purchases and no recurring charges. Refunds for App Store purchases are handled
-  by Apple under Apple's policies.
+- `terms_payment_text` — free download, with an optional one-time purchase for more saved snippets on the same Apple Account. No subscription. Apple handles App Store refunds under its policies.
 - `terms_warranty_title` — heading: no warranty.
 - `terms_warranty_text` — the app is provided "as is" (in quotation marks), without
   warranties of any kind, express or implied. The developer does not warrant that it

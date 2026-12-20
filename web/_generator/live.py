@@ -5,11 +5,11 @@ A value changes on the day a release that has it is live, never before: the repo
 import re
 
 # The snippet caps, written into every locale's copy where it says {{MAX_TEXT_CUTLINGS}} or {{MAX_IMAGE_CUTLINGS}}.
-LIVE_CAPS = {"MAX_TEXT_CUTLINGS": 100, "MAX_IMAGE_CUTLINGS": 25}
+LIVE_CAPS = {"MAX_TEXT_CUTLINGS": 5000, "MAX_IMAGE_CUTLINGS": 500}
 
 # Features in the live version. While a feature is True, a page block between <!-- live:NAME --> and
 # <!-- /live:NAME --> shows, and each site string in LIVE_KEYS takes its `<key>_live` wording.
-LIVE_FEATURES = {"fill-ins": False}
+LIVE_FEATURES = {"fill-ins": True}
 LIVE_KEYS = {"faq_a15": "fill-ins"}
 
 

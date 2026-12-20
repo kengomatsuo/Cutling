@@ -134,8 +134,8 @@ def web_code(locale_code):
 
 
 def fill_caps(translation):
-    """Writes LIVE_CAPS into a locale's copy, grouped the way that locale writes 1,000 (1,000, 1.000, 1 000 or 1000)."""
-    written = re.search(r"1(\D?)000", translation.get("faq_a6", ""))
+    """Writes LIVE_CAPS into a locale's copy, grouped the way that locale writes 10,000 (10,000, 10.000, 10 000 or 10000)."""
+    written = re.search(r"10([.,\s٬]?)[0٠۰]{3}", translation.get("faq_a6", ""))
     separator = written.group(1) if written else ","
     filled = {}
     for key, value in translation.items():
@@ -404,8 +404,8 @@ GUIDE_PAGES = [
     {"slug": "paste-alternative", "link": "Paste alternative", "campaign": "web-paste-alt", "type": "Article",
      "published": "2026-11-20", "crumb": "Paste alternative",
      "title": "Paste alternative you pay for once: Cutling vs Paste",
-     "description": ("Paste costs $3.99 a month, $29.99 a year or $89.99 once. Cutling is a one-time purchase for "
-                     "iPhone, iPad and Mac that puts what you type every day in your keyboard. Side by side, with other one-time options.")},
+     "description": ("Paste starts at $3.99 a month. Cutling is free for five saved snippets; US $4.99 once unlocks more on "
+                     "iPhone, iPad, and Mac.")},
     {"slug": "iphone-keyboard-address-bank-details", "link": "Address and bank details keyboard",
      "campaign": "web-keyboard-howto", "type": "Article", "published": "2026-11-20",
      "crumb": "Address and bank details keyboard",
@@ -491,16 +491,6 @@ def guide_links(indent, locale=DEFAULT_LOCALE):
                      for p in GUIDE_PAGES if guide_locale(p) == locale)
 
 
-# Cutling is free to download from Unlock.freeSince (Cutling/CutlingStore.swift), read here so the site
-# and the app switch on the same instant. A page marks what differs with data-until-free / data-from-free:
-# the build hides the one that is not true yet, and FREE_SWITCH_JS flips them for a reader on the day.
-FREE_SINCE = datetime.datetime.fromtimestamp(int(re.search(
-    r"freeSince = Date\(timeIntervalSince1970: ([\d_]+)\)",
-    (REPO_ROOT / "Cutling" / "CutlingStore.swift").read_text(encoding="utf-8")).group(1).replace("_", "")),
-    datetime.timezone.utc)
-FREE_SWITCH_JS = ("<script>(function(){var f=Date.now()>=" + str(int(FREE_SINCE.timestamp() * 1000)) +
-                  ";document.querySelectorAll('[data-until-free],[data-from-free]').forEach(function(e)"
-                  "{e.hidden=f===e.hasAttribute('data-until-free')})})()</script>")
 # Each .phrase-copy button copies its .phrase-text, line breaks kept and source indentation dropped.
 PHRASE_COPY_JS = """<script>document.addEventListener('click',function(e){var b=e.target.closest('.phrase-copy');if(!b)return;
 var t=b.parentNode.querySelector('.phrase-text').textContent.split('\\n').map(function(l){return l.trim()}).join('\\n').trim(),
@@ -511,15 +501,6 @@ document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}ca
 navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).then(ok,old):old()})</script>"""
 
 
-def free_switch(html, now=None):
-    """Hides, in the built page, whichever side of the free-to-download switch is not true at build time,
-    and adds the script that re-decides it in the reader's browser."""
-    if "data-until-free" not in html and "data-from-free" not in html:
-        return html
-    free = (now or datetime.datetime.now(datetime.timezone.utc)) >= FREE_SINCE
-    stale = "data-until-free" if free else "data-from-free"
-    html = re.sub(r"<([a-z0-9]+)([^>]*\s" + stale + r")(?=[\s>])", r"<\1\2 hidden", html)
-    return html.replace("</body>", f"    {FREE_SWITCH_JS}\n</body>", 1)
 METADATA_DIR = REPO_ROOT / "fastlane" / "metadata"
 
 # hreflang takes ISO 639-1 language codes (Google: localized-versions). Filipino has
@@ -744,12 +725,6 @@ def guide_ld(page, url, template):
     return ld
 
 
-def write_guide_pages(en_translation, locales, available_codes, price):
-    """Every page in GUIDE_PAGES at /<locale>/<slug>/: written in one language, not part of the locale loop."""
-    for page in GUIDE_PAGES:
-        write_guide_page(page, en_translation, locales, available_codes, price)
-
-
 def write_guide_page(page, en_translation, locales, available_codes, price):
     """templates/<slug>/index.html holds the page's <main>; _guide_frame.html gives every such page
     the same head, nav and footer, in the page's own language."""
@@ -760,13 +735,8 @@ def write_guide_page(page, en_translation, locales, available_codes, price):
     template = template.replace('<html lang="en-US">', f'<html lang="{locale}">', 1)
     url = f"{SITE}/{web_code(locale)}/{page['slug']}/"
     title, description = page["title"], page["description"]
-    usd = price[0] and price[1] == "USD"
-    price_cell = (f"One-time purchase, ${price[0]} in the US store. No subscription or in-app purchases"
-                  if usd else "One-time purchase. No subscription or in-app purchases")
-    # From Unlock.freeSince the app is free with 5 cutlings and a one-time unlock: both sides go in, free_switch() shows the true one.
-    price_cell = (f"<span data-until-free>{price_cell}</span>"
-                  "<span data-from-free>Free to download with 5 cutlings. One-time unlock, US $4.99. No subscription</span>")
-    price_once = f"${price[0]}, paid once" if usd else "paid once"
+    unlock_price = ", US $4.99" if price[1] == "USD" else ""
+    price_cell = f"Free to download with five saved snippets. Optional one-time unlock{unlock_price}. No subscription."
     template = fill_caps({"faq_a6": translation.get("faq_a6", ""), "page": template})["page"].replace("{{SITE}}", SITE)
     ld = guide_ld(page, url, template)
     tags = [f'<link rel="canonical" href="{url}">',
@@ -786,13 +756,12 @@ def write_guide_page(page, en_translation, locales, available_codes, price):
     tags.append(GUIDE_CSS)
     template = (template.replace("</head>", "    " + "\n    ".join(tags) + "\n</head>", 1)
                 .replace("{{PAGE_TITLE}}", esc_attr(title))
-                .replace("{{CUTLING_PRICE_CELL}}", price_cell).replace("{{CUTLING_PRICE_ONCE}}", price_once)
+                .replace("{{CUTLING_PRICE_CELL}}", price_cell)
                 .replace("{{GUIDE_LINKS}}", guide_links("            ", locale).lstrip()))
     root, prefix = compute_root(1, False), compute_lang_prefix(1)
     html = generate_page(template, translation, en_translation, locale, False, root, prefix,
                          build_language_picker(locales, available_codes, locale, root, "index.html"),
                          f"{page['slug']}/index.html")
-    html = free_switch(html)
     if "phrase-copy" in html:
         html = html.replace("</body>", f"    {PHRASE_COPY_JS}\n</body>", 1)
     left = sorted(set(re.findall(r"\{\{[A-Za-z_]+\}\}", html)))
@@ -854,15 +823,6 @@ def write_sitemap_and_robots(locales, available_codes):
     lines.append("</urlset>")
     (DOCS_DIR / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"  Generated sitemap.xml ({len(codes) * len(TEMPLATES) + len(GUIDE_PAGES)} URLs)")
-
-
-def write_ai_files(en_translation, available_codes, price):
-    """llms.txt, llms-full.txt, robots.txt, the .well-known files and a markdown copy of each English page (ai_files.py)."""
-    fx = ai_facts.facts(SITE, en_translation, store_text(DEFAULT_LOCALE, "name"), store_text(DEFAULT_LOCALE, "promotional_text"),
-                        price, store_url("llms"), store_url("llms", mac=True), "kenneth@matsuokengo.com",
-                        len(available_codes), datetime.date.today().isoformat())
-    ai_files.write(DOCS_DIR, SITE, fx, lambda rel: (DOCS_DIR / rel / "index.html", f"{SITE}/{rel}"))
-    print("  Generated llms.txt, llms-full.txt, robots.txt, .well-known and English index.md pages")
 
 
 def write_store_source():
@@ -1009,8 +969,12 @@ def main():
         write_sitemap_and_robots(locales, available_codes)
         write_lang_suggest(locales, available_codes)
         write_store_source()
-        write_guide_pages(en_translation, locales, available_codes, price)
-        write_ai_files(en_translation, available_codes, price)
+        for page in GUIDE_PAGES:
+            write_guide_page(page, en_translation, locales, available_codes, price)
+        fx = ai_facts.facts(SITE, en_translation, store_text(DEFAULT_LOCALE, "name"), store_text(DEFAULT_LOCALE, "promotional_text"),
+                            store_url("llms"), store_url("llms", mac=True), "kenneth@matsuokengo.com", len(available_codes))
+        ai_files.write(DOCS_DIR, SITE, fx, lambda rel: (DOCS_DIR / rel / "index.html", f"{SITE}/{rel}"))
+        print("  Generated llms.txt, llms-full.txt, robots.txt, .well-known and English index.md pages")
         write_indexnow_key()
 
     print(f"\nDone! Generated {generated_count} pages.")
