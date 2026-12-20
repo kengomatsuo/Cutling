@@ -1,0 +1,42 @@
+{
+ "folders": {
+  "text": "You can now keep your cutlings in folders. Tap + and choose New Folder, then touch and hold the folder to give it an icon and a colour in Choose Icon. Drag cards onto a folder, or select several and use Move to Folder. A folder opens right there in your library, and searching from the top still finds the cutlings inside it. Delete a folder and its cutlings stay in your library.",
+  "back": "You can now keep your cutlings in folders. Tap + and choose New Folder, then touch and hold the folder to give it an icon and a colour in Choose Icon. Drag cards onto a folder, or select several and use Move to Folder. A folder opens right there in your library, and searching from the top still finds the cutlings inside it. Delete a folder and its cutlings stay in your library."
+ },
+ "keyboard_folders": {
+  "text": "Your folders are in the Cutling keyboard as well. Tap one and its cutlings open in the same spot, with a Back key to take you out again. Folders sync through iCloud, so they match on all your devices.",
+  "back": "Your folders are in the Cutling keyboard as well. Tap one and its cutlings open in the same spot, with a Back key to take you out again. Folders sync through iCloud, so they match on all your devices."
+ },
+ "sidebar": {
+  "text": "On iPad, and on iPhone Duo while it's open, the library has a sidebar with Cutlings, Recently Deleted and your folders. There, Choose Icon opens in the middle of the screen, and its small icon stays in the bar at the top however far you scroll.",
+  "back": "On iPad, and on iPhone Duo while it's open, the library has a sidebar with Cutlings, Recently Deleted and your folders. There, Choose Icon opens in the middle of the screen, and its small icon stays in the bar at the top however far you scroll."
+ },
+ "icon_pictures": {
+  "text": "A card's icon can now be one of your photos or an app's icon. In Choose Icon, pick a photo under Image, or type an app's name and tap its icon under Apps. App icons come from the App Store, so finding one needs a connection. Once chosen, the picture is kept on your device, shows in the Cutling keyboard, works offline and syncs through iCloud with the card.",
+  "back": "A card's icon can now be one of your photos or an app's icon. In Choose Icon, pick a photo under Image, or type an app's name and tap its icon under Apps. App icons come from the App Store, so finding one needs a connection. Once chosen, the picture is kept on your device, shows in the Cutling keyboard, works offline and syncs through iCloud with the card."
+ },
+ "voice_search": {
+  "text": "You can now search by speaking. The search fields in your library, in Choose Icon and in Variables have a microphone. What you say is recognised on the iPhone or iPad itself, so the microphone appears wherever your device can do that in your language.",
+  "back": "You can now search by speaking. The search fields in your library, in Choose Icon and in Variables have a microphone. What you say is recognised on the iPhone or iPad itself, so the microphone appears wherever your device can do that in your language."
+ },
+ "keyboard": {
+  "text": "The Cutling keyboard opens faster when you have thousands of cutlings. Once you've typed a cutling from the keyboard, it no longer offers that cutling, or one nearly the same, straight back to you.",
+  "back": "The Cutling keyboard opens faster when you have thousands of cutlings. Once you've typed a cutling from the keyboard, it no longer offers that cutling, or one nearly the same, straight back to you."
+ },
+ "fixes": {
+  "text": "Pinned cutlings now stay pinned across all your devices. On iOS 17, Choose Icon no longer shows empty squares for symbols that only later versions of iOS have. And once Cutling is unlocked, Settings no longer shows a card saying so.",
+  "back": "Pinned cutlings now stay pinned across all your devices. On iOS 17, Choose Icon no longer shows empty squares for symbols that only later versions of iOS have. And once Cutling is unlocked, Settings no longer shows a card saying so."
+ },
+ "mac_folders": {
+  "text": "You can now keep your cutlings in folders. Click + in the picker and choose New Folder, then Control-click a cutling and choose Move to Folder. Your folders sit at the top of Saved and open in place: Return opens the selected one, and Esc or the Back button takes you out again. Searching from the top still finds the cutlings inside, and if you delete a folder, its cutlings stay in your library. Folders sync through iCloud, so they match on all your devices.",
+  "back": "You can now keep your cutlings in folders. Click + in the picker and choose New Folder, then Control-click a cutling and choose Move to Folder. Your folders sit at the top of Saved and open in place: Return opens the selected one, and Esc or the Back button takes you out again. Searching from the top still finds the cutlings inside, and if you delete a folder, its cutlings stay in your library. Folders sync through iCloud, so they match on all your devices."
+ },
+ "mac_pictures": {
+  "text": "A cutling given a photo or an app's icon on another of your devices now shows that picture in the picker.",
+  "back": "A cutling given a photo or an app's icon on another of your devices now shows that picture in the picker."
+ },
+ "mac_fixes": {
+  "text": "The +, More and Back buttons in the picker now respond anywhere on their circle, and switching between Saved and History no longer makes the list slide. Pinned cutlings now stay pinned across all your devices. And once Cutling is unlocked, Settings no longer shows a card saying so.",
+  "back": "The +, More and Back buttons in the picker now respond anywhere on their circle, and switching between Saved and History no longer makes the list slide. Pinned cutlings now stay pinned across all your devices. And once Cutling is unlocked, Settings no longer shows a card saying so."
+ }
+}

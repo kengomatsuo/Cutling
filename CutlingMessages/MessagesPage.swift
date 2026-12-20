@@ -203,15 +203,16 @@ private struct MessagesGrid: View {
                 let width = geo.size.width - MessagesStyle.side * 2
                 let columns = max(1, Int((width + MessagesStyle.gap) / (MessagesStyle.squareMinWidth + MessagesStyle.gap)))
                 let side = (width - MessagesStyle.gap * CGFloat(columns - 1)) / CGFloat(columns)
-                CutlingKeyGrid(sections: [CutlingKeySection(cutlings: shown)], cardHeight: side, cardMinWidth: MessagesStyle.squareMinWidth,
-                               spacing: MessagesStyle.gap, horizontalPadding: MessagesStyle.side) { cutling in
-                    ImageSquare(model: model, cutling: cutling)
+                CutlingKeyGrid(sections: [CutlingKeySection(entries: shown.map(KeyGridEntry.cutling))], cardHeight: side,
+                               cardMinWidth: MessagesStyle.squareMinWidth,
+                               spacing: MessagesStyle.gap, horizontalPadding: MessagesStyle.side) { entry in
+                    if case .cutling(let cutling) = entry { ImageSquare(model: model, cutling: cutling) }
                 }
             } else {
-                CutlingKeyGrid(sections: [CutlingKeySection(cutlings: shown)], cardHeight: MessagesStyle.tileHeight,
+                CutlingKeyGrid(sections: [CutlingKeySection(entries: shown.map(KeyGridEntry.cutling))], cardHeight: MessagesStyle.tileHeight,
                                cardMinWidth: MessagesStyle.tileMinWidth, spacing: MessagesStyle.gap,
-                               horizontalPadding: MessagesStyle.side) { cutling in
-                    MessagesTile(model: model, cutling: cutling)
+                               horizontalPadding: MessagesStyle.side) { entry in
+                    if case .cutling(let cutling) = entry { MessagesTile(model: model, cutling: cutling) }
                 }
             }
         }
@@ -323,7 +324,7 @@ struct MessagesTile: View {
     private var title: some View {
         HStack(spacing: 4) {
             if cutling.kind == .text {
-                Image(systemName: cutling.icon).symbolRenderingMode(.hierarchical)
+                CutlingIconImage(cutling.icon).symbolRenderingMode(.hierarchical)
                     .font(.system(size: 13))
                     .foregroundStyle(cutling.tintColor)
             }

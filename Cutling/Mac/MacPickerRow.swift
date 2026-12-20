@@ -73,13 +73,7 @@ struct MacPickerRow: View, Equatable {
         .accessibilityActions { menuItems }
     }
 
-    /// Concentric with the panel's corners where a row meets them, 12 pt elsewhere (SwiftUICore.swiftinterface:17279, :17398, :17426).
-    private var rowShape: AnyShape {
-        if #available(macOS 26.0, *) {
-            return AnyShape(ConcentricRectangle(corners: .concentric(minimum: .fixed(Style.Row.radius)), isUniform: true))
-        }
-        return AnyShape(RoundedRectangle(cornerRadius: Style.Row.radius, style: .continuous))
-    }
+    private var rowShape: AnyShape { pickerRowShape }
 
     // MARK: Text
 
@@ -269,11 +263,100 @@ struct MacPickerRow: View, Equatable {
                 .keyboardShortcut("e", modifiers: .command)
             Button("Duplicate") { model.duplicate(cutling) }
                 .keyboardShortcut("d", modifiers: .command)
+            moveMenu
             Divider()
             Button("Delete", role: .destructive) { model.remove(cutling, isHistory: false) }
                 .keyboardShortcut(.delete, modifiers: .command)
         }
     }
+}
+
+extension MacPickerRow {
+    /// Shortcuts' Move: the top of Saved, each folder, and a new one; where the cutling is now is greyed.
+    fileprivate var moveMenu: some View {
+        let place = store.folderID(of: cutling)
+        return Menu("Move to Folder") {
+            Button("Cutlings") { model.move(cutling, to: nil) }
+                .disabled(place == nil)
+            ForEach(store.folders) { folder in
+                Button(folder.name) { model.move(cutling, to: folder.id) }
+                    .disabled(place == folder.id)
+            }
+            Divider()
+            Button("New Folder") { model.newFolder(moving: cutling) }
+        }
+    }
+}
+
+/// A folder's row in Saved: a cutling row's tile in the folder's colour and icon, its name, how many cutlings it holds, and a
+/// chevron, since choosing it opens it in place. Right-click renames or deletes it.
+struct MacPickerFolderRow: View {
+    let model: MacPickerModel
+    let entry: PickerFolder
+    let isSelected: Bool
+    @State private var hovered = false
+
+    private var folder: CutlingFolder { entry.folder }
+
+    var body: some View {
+        Button { model.open(folder) } label: {
+            HStack(spacing: Style.Row.gap) {
+                MacTile(symbol: folder.icon, tint: folder.tintColor, size: .row,
+                        darkGlyph: folder.color.map(MacPickerStyle.darkGlyphColors.contains) ?? false)
+                    .frame(width: Style.Row.tile, height: Style.Row.tile)
+                VStack(alignment: .leading, spacing: Style.Row.lineGap) {
+                    Text(verbatim: folder.name)
+                        .font(.system(size: Style.Row.title, weight: .medium))
+                        .lineLimit(1)
+                        .frame(height: 16)
+                        .containingGlyphs()
+                    Text("\(entry.count) Cutlings")
+                        .font(.system(size: Style.Row.sub))
+                        .foregroundStyle(isSelected ? AnyShapeStyle(Style.Selection.secondaryInk) : AnyShapeStyle(.secondary))
+                        .lineLimit(1)
+                        .frame(height: 14, alignment: .leading)
+                }
+                .foregroundStyle(.primary)
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.forward")
+                    .font(.system(size: Style.Row.sub, weight: .semibold))
+                    .foregroundStyle(isSelected ? AnyShapeStyle(Style.Selection.secondaryInk) : AnyShapeStyle(.tertiary))
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, Style.Row.padX)
+        .frame(height: Style.Row.h)
+        .background { rowShape.fill(isSelected ? Style.Selection.fill : (hovered ? Style.Palette.hover : .clear)) }
+        .contentShape(rowShape)
+        .environment(\.backgroundProminence, isSelected ? .increased : .standard)
+        .onHover { hovered = $0 }
+        .contextMenu { menuItems }
+        .accessibilityActions { menuItems }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+    }
+
+    @ViewBuilder
+    private var menuItems: some View {
+        Button("Open") { model.open(folder) }
+            .keyboardShortcut(.return, modifiers: [])
+        Divider()
+        Button("Rename") { model.rename(folder) }
+        Divider()
+        Button("Delete Folder", role: .destructive) { model.deleteFolder(folder) }
+    }
+
+    private var rowShape: AnyShape { pickerRowShape }
+}
+
+/// A row's shape, a cutling's or a folder's: concentric with the panel's corners where a row meets them, 12 pt elsewhere
+/// (SwiftUICore.swiftinterface:17279, :17398, :17426).
+private var pickerRowShape: AnyShape {
+    if #available(macOS 26.0, *) {
+        return AnyShape(ConcentricRectangle(corners: .concentric(minimum: .fixed(Style.Row.radius)), isUniform: true))
+    }
+    return AnyShape(RoundedRectangle(cornerRadius: Style.Row.radius, style: .continuous))
 }
 
 /// The 30 pt tile at the left of a row: the cutling's colour with its symbol in white, a picture, or a neutral tile for history.

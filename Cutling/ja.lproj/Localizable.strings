@@ -1067,3 +1067,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "**%@**を長押しして、**削除**を選びます。";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "なくなったわけではありません。上の%@をタップして、**最近削除した項目**を開きます。";
 "Clear" = "消去";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "App";
+"Symbols" = "記号";
+"Choose Photo" = "写真を選択";
+"Photo" = "写真";
+"Type an app’s name in Search to use its icon." = "検索にAppの名前を入力すると、そのアイコンを使えます。";
+"No apps found" = "Appが見つかりません";
+"The App Store can’t be reached." = "App Storeに接続できません。";
+"Dictate" = "音声入力";
+"Stop Dictation" = "音声入力を停止";
+"Allow Dictation" = "音声入力を許可";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "話して検索するには、“設定”でCutlingのマイクと音声認識を許可してください。";
+/* MARK: - Folders */
+"Folders" = "フォルダ";
+"New Folder" = "新規フォルダ";
+"Move to Folder" = "フォルダへ移動";
+"Delete Folder" = "フォルダを削除";
+"Delete “%@”?" = "「%@」を削除しますか？";
+"The cutlings in it stay in your library, outside any folder." = "中のカットリングはフォルダの外に出て、ライブラリに残ります。";
+"Touch and hold a card, then choose Move to Folder to put it here." = "カードを長押しして、「フォルダへ移動」を選ぶとここに入れられます。";
+"Fill-In Suggestions" = "空欄の入力候補";
+"Suggest Dates" = "日付の候補を表示";
+"Look in Copied Text Automatically" = "コピーしたテキストを自動的に調べる";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "オフの場合は、「コピーしたテキストを調べる」をタップしたときだけ調べます。フルアクセスが必要です。";
+"Offer Shared Values in the Keyboard" = "共有内容からの候補をキーボードに表示";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "「Cutlingを入力」を使ってから10分間表示されます。保存されるのは見つかった情報だけで、テキストや画像そのものは保存されません。";

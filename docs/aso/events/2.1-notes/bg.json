@@ -1,0 +1,42 @@
+{
+ "folders": {
+  "text": "Вече можете да подреждате кътлингите си в папки. Докоснете + и изберете „Нова папка“, а след това задръжте пръст върху папката, за да ѝ дадете икона и цвят в „Избери икона“. Плъзнете карти върху папка или изберете няколко и използвайте „Премести в папка“. Папката се отваря направо в библиотеката ви, а търсенето най-горе пак намира кътлингите в нея. Ако изтриете папка, кътлингите ѝ остават в библиотеката ви.",
+  "back": "You can now arrange your cutlings in folders. Touch + and choose “New Folder”, and after that hold a finger on the folder to give it an icon and a color in “Choose Icon”. Drag cards onto a folder or select several and use “Move to Folder”. The folder opens right in your library, and the search at the very top still finds the cutlings in it. If you delete a folder, its cutlings stay in your library."
+ },
+ "keyboard_folders": {
+  "text": "Папките ви са и в Cutling клавиатурата. Докоснете една и кътлингите ѝ се отварят на същото място, с клавиш „Назад“ за връщане. Папките се синхронизират през iCloud, така че са еднакви на всичките ви устройства.",
+  "back": "Your folders are also in the Cutling keyboard. Touch one and its cutlings open in the same place, with a “Back” key for returning. The folders sync through iCloud, so they are the same on all your devices."
+ },
+ "sidebar": {
+  "text": "На iPad, както и на iPhone Duo, когато е разгънат, библиотеката има странична лента с „Кътлинги“, „Скоро изтрити“ и папките ви. Там „Избери икона“ се отваря в средата на екрана, а малката ѝ икона остава в лентата най-горе, колкото и надолу да превъртите.",
+  "back": "On iPad, as well as on iPhone Duo when it is unfolded, the library has a sidebar with “Cutlings”, “Recently Deleted” and your folders. There “Choose Icon” opens in the middle of the screen, and its small icon stays in the bar at the very top, however far down you scroll."
+ },
+ "icon_pictures": {
+  "text": "Иконата на карта вече може да бъде ваша снимка или иконата на приложение. В „Избери икона“ изберете снимка под „Изображение“ или напишете името на приложение и докоснете иконата му под „Приложения“. Иконите на приложения идват от App Store, затова за търсенето им е нужна връзка с интернет. Веднъж избрана, картинката се пази на устройството ви, показва се в Cutling клавиатурата, работи без интернет и се синхронизира с картата през iCloud.",
+  "back": "A card's icon can now be your photo or the icon of an app. In “Choose Icon” choose a photo under “Image” or type the name of an app and touch its icon under “Apps”. App icons come from the App Store, so searching for them needs an internet connection. Once chosen, the picture is kept on your device, shows in the Cutling keyboard, works without internet and syncs with the card through iCloud."
+ },
+ "voice_search": {
+  "text": "Търсете с глас. Полетата за търсене в библиотеката ви, в „Избери икона“ и в „Променливи“ вече имат микрофон. Казаното се разпознава на самия iPhone или iPad, затова микрофонът се появява там, където устройството ви може да го прави на вашия език.",
+  "back": "Search with voice. The search fields in your library, in “Choose Icon” and in “Variables” now have a microphone. What is said is recognized on the iPhone or iPad itself, so the microphone appears where your device can do it in your language."
+ },
+ "keyboard": {
+  "text": "Cutling клавиатурата се отваря по-бързо, когато имате хиляди кътлинги. След като въведете кътлинг от клавиатурата, тя вече не ви го предлага веднага обратно, нито друг почти същия.",
+  "back": "The Cutling keyboard opens faster when you have thousands of cutlings. After you enter a cutling from the keyboard, it no longer offers it straight back to you, nor another almost the same one."
+ },
+ "fixes": {
+  "text": "Закачените кътлинги вече остават закачени на всичките ви устройства. На iOS 17 „Избери икона“ вече не показва празни квадратчета за символи, които има само в по-късни версии на iOS. А след като Cutling е отключен, „Настройки“ вече не показва карта, която да го съобщава.",
+  "back": "Pinned cutlings now stay pinned on all your devices. On iOS 17 “Choose Icon” no longer shows empty squares for symbols that exist only in later versions of iOS. And once Cutling is unlocked, “Settings” no longer shows a card announcing it."
+ },
+ "mac_folders": {
+  "text": "Вече можете да подреждате кътлингите си в папки. Щракнете + в прозореца за избор и изберете „Нова папка“, после щракнете върху кътлинг с натиснат клавиш Control и изберете „Премести в папка“. Папките ви стоят най-горе в „Запазени“ и се отварят на място: Return отваря избраната, а Esc или бутонът „Назад“ ви връща обратно. Търсенето най-горе пак намира кътлингите в тях, а ако изтриете папка, кътлингите ѝ остават в библиотеката ви. Папките се синхронизират през iCloud, така че са еднакви на всичките ви устройства.",
+  "back": "You can now arrange your cutlings in folders. Click + in the picker window and choose “New Folder”, then click a cutling with the Control key held down and choose “Move to Folder”. Your folders sit at the very top of “Saved” and open in place: Return opens the selected one, and Esc or the “Back” button takes you back. The search at the very top still finds the cutlings in them, and if you delete a folder, its cutlings stay in your library. The folders sync through iCloud, so they are the same on all your devices."
+ },
+ "mac_pictures": {
+  "text": "Кътлинг, чиято икона е снимка или иконата на приложение, избрана на друго ваше устройство, вече показва тази картинка в прозореца за избор.",
+  "back": "A cutling whose icon is a photo or the icon of an app, chosen on another device of yours, now shows that picture in the picker window."
+ },
+ "mac_fixes": {
+  "text": "Бутоните +, „Още“ и „Назад“ в прозореца за избор вече реагират навсякъде в кръга си, а при превключване между „Запазени“ и „История“ списъкът вече не се плъзга. Закачените кътлинги вече остават закачени на всичките ви устройства. А след като Cutling е отключен, „Настройки“ вече не показва карта, която да го съобщава.",
+  "back": "The +, “More” and “Back” buttons in the picker window now react anywhere in their circle, and when switching between “Saved” and “History” the list no longer slides. Pinned cutlings now stay pinned on all your devices. And once Cutling is unlocked, “Settings” no longer shows a card announcing it."
+ }
+}

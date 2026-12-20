@@ -1,0 +1,42 @@
+{
+ "folders": {
+  "text": "ಈಗ ನಿಮ್ಮ ಕಟ್ಲಿಂಗ್‌ಗಳನ್ನು ಫೋಲ್ಡರ್‌ಗಳಲ್ಲಿ ಇಡಬಹುದು, ಹಾಗಾಗಿ ಲೈಬ್ರರಿ ಎಷ್ಟೇ ದೊಡ್ಡದಾದರೂ ಬೇಕಾದ್ದನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಬಹುದು. + ಟ್ಯಾಪ್ ಮಾಡಿ “ಹೊಸ ಫೋಲ್ಡರ್” ಆರಿಸಿ, ನಂತರ ಫೋಲ್ಡರ್ ಅನ್ನು ಒತ್ತಿಹಿಡಿದು “ಚಿಹ್ನೆಯನ್ನು ಆರಿಸಿ” ಯಲ್ಲಿ ಅದಕ್ಕೆ ಐಕಾನ್ ಮತ್ತು ಬಣ್ಣ ನೀಡಿ. ಕಾರ್ಡ್‌ಗಳನ್ನು ಫೋಲ್ಡರ್ ಮೇಲೆ ಎಳೆದು ಬಿಡಿ, ಅಥವಾ ಹಲವನ್ನು ಒಟ್ಟಿಗೆ ಆಯ್ಕೆ ಮಾಡಿ “ಫೋಲ್ಡರ್‌ಗೆ ಸರಿಸಿ” ಬಳಸಿ. ಫೋಲ್ಡರ್ ನಿಮ್ಮ ಲೈಬ್ರರಿಯಲ್ಲೇ ತೆರೆಯುತ್ತದೆ, ಮತ್ತು ಮೇಲಿನಿಂದ ಮಾಡುವ ಹುಡುಕಾಟ ಅದರೊಳಗಿನ ಕಟ್ಲಿಂಗ್‌ಗಳನ್ನೂ ಹಿಂದಿನಂತೆಯೇ ಕಂಡುಹಿಡಿಯುತ್ತದೆ. ಫೋಲ್ಡರ್ ಅಳಿಸಿದರೂ ಅದರಲ್ಲಿದ್ದ ಕಟ್ಲಿಂಗ್‌ಗಳು ನಿಮ್ಮ ಲೈಬ್ರರಿಯಲ್ಲೇ ಉಳಿಯುತ್ತವೆ.",
+  "back": "Now you can keep your cutlings in folders, so however big the library becomes you can easily find what you need. Tap + and choose \"New Folder\", then press and hold the folder and in \"Choose Icon\" give it an icon and a color. Drag the cards onto a folder and drop them, or select several together and use \"Move to Folder\". The folder opens in your library itself, and the search made from the top finds the cutlings inside it too, just as before. Even if you delete a folder, the cutlings that were in it stay in your library itself."
+ },
+ "keyboard_folders": {
+  "text": "ನಿಮ್ಮ ಫೋಲ್ಡರ್‌ಗಳು Cutling ಕೀಬೋರ್ಡ್‌ನಲ್ಲೂ ಇವೆ. ಒಂದನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿದರೆ ಅದರ ಕಟ್ಲಿಂಗ್‌ಗಳು ಅದೇ ಜಾಗದಲ್ಲಿ ತೆರೆದುಕೊಳ್ಳುತ್ತವೆ, ಮರಳಲು ಮುಂದೆ “ಹಿಂದೆ” ಕೀ ಇರುತ್ತದೆ. ಫೋಲ್ಡರ್‌ಗಳು iCloud ಮೂಲಕ ಸಿಂಕ್ ಆಗುವುದರಿಂದ ನಿಮ್ಮ ಎಲ್ಲಾ ಸಾಧನಗಳಲ್ಲೂ ಒಂದೇ ರೀತಿ ಇರುತ್ತವೆ.",
+  "back": "Your folders are in the Cutling keyboard too. If you tap one, its cutlings open in the same place, and to go back there is a \"Back\" key in front. Because folders sync through iCloud, they are the same on all your devices."
+ },
+ "sidebar": {
+  "text": "iPad ನಲ್ಲಿ, ಮತ್ತು ತೆರೆದಿರುವಾಗ iPhone Duo ನಲ್ಲಿ, ಲೈಬ್ರರಿಗೆ “ಕಟ್ಲಿಂಗ್‌ಗಳು”, “ಇತ್ತೀಚೆಗೆ ಅಳಿಸಲಾಗಿದೆ” ಮತ್ತು ನಿಮ್ಮ ಫೋಲ್ಡರ್‌ಗಳಿರುವ ಸೈಡ್‌ಬಾರ್ ಇದೆ. ಅಲ್ಲಿ “ಚಿಹ್ನೆಯನ್ನು ಆರಿಸಿ” ಪರದೆಯ ಮಧ್ಯದಲ್ಲಿ ತೆರೆಯುತ್ತದೆ, ಮತ್ತು ಎಷ್ಟೇ ದೂರ ಸ್ಕ್ರಾಲ್ ಮಾಡಿದರೂ ಅದರ ಚಿಕ್ಕ ಐಕಾನ್ ಮೇಲಿನ ಪಟ್ಟಿಯಲ್ಲೇ ಇರುತ್ತದೆ.",
+  "back": "On iPad, and on iPhone Duo when it is open, the library has a sidebar with \"Cutlings\", \"Recently Deleted\" and your folders. There \"Choose Icon\" opens in the middle of the screen, and however far you scroll its small icon stays in the top bar itself."
+ },
+ "icon_pictures": {
+  "text": "ಕಾರ್ಡ್‌ನ ಐಕಾನ್ ಈಗ ನಿಮ್ಮ ಫೋಟೋ ಅಥವಾ ಯಾವುದಾದರೂ ಆ್ಯಪ್‌ನ ಐಕಾನ್ ಆಗಿರಬಹುದು. “ಚಿಹ್ನೆಯನ್ನು ಆರಿಸಿ” ಯಲ್ಲಿ “ಚಿತ್ರ” ಅಡಿಯಲ್ಲಿ ಫೋಟೋ ಆರಿಸಿ, ಅಥವಾ ಆ್ಯಪ್‌ನ ಹೆಸರನ್ನು ಟೈಪ್ ಮಾಡಿ “ಆ್ಯಪ್‌ಗಳು” ಅಡಿಯಲ್ಲಿ ಅದರ ಐಕಾನ್ ಟ್ಯಾಪ್ ಮಾಡಿ. ಆ್ಯಪ್ ಐಕಾನ್‌ಗಳು App Store ನಿಂದ ಬರುತ್ತವೆ, ಹಾಗಾಗಿ ಒಂದನ್ನು ಹುಡುಕಲು ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಬೇಕು. ಆರಿಸಿದ ಚಿತ್ರವನ್ನು ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಇರಿಸಲಾಗುತ್ತದೆ, ಅದು Cutling ಕೀಬೋರ್ಡ್‌ನಲ್ಲೂ ಕಾಣುತ್ತದೆ, ಆಫ್‌ಲೈನ್‌ನಲ್ಲೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ ಮತ್ತು ಕಾರ್ಡ್‌ನೊಂದಿಗೆ iCloud ಮೂಲಕ ಸಿಂಕ್ ಆಗುತ್ತದೆ.",
+  "back": "A card's icon can now be your photo or the icon of some app. In \"Choose Icon\" choose a photo under \"Image\", or type an app's name and tap its icon under \"Apps\". App icons come from the App Store, so to find one an internet connection is needed. The chosen picture is kept on your device itself, it shows in the Cutling keyboard too, works offline too and syncs through iCloud with the card."
+ },
+ "voice_search": {
+  "text": "ಈಗ ಮಾತನಾಡಿ ಹುಡುಕಬಹುದು. ನಿಮ್ಮ ಲೈಬ್ರರಿ, “ಚಿಹ್ನೆಯನ್ನು ಆರಿಸಿ” ಮತ್ತು “ವೇರಿಯಬಲ್‌ಗಳು” ಇವುಗಳ ಹುಡುಕಾಟ ಕ್ಷೇತ್ರಗಳಲ್ಲಿ ಮೈಕ್ರೊಫೋನ್ ಇದೆ. ನೀವು ಹೇಳಿದ್ದನ್ನು ನಿಮ್ಮ iPhone ಅಥವಾ iPad ನಲ್ಲೇ ಗುರುತಿಸಲಾಗುತ್ತದೆ, ಹಾಗಾಗಿ ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ ಇದನ್ನು ಮಾಡಲು ನಿಮ್ಮ ಸಾಧನಕ್ಕೆ ಸಾಧ್ಯವಿರುವಲ್ಲೆಲ್ಲ ಮೈಕ್ರೊಫೋನ್ ಕಾಣಿಸುತ್ತದೆ.",
+  "back": "Now you can search by speaking. The search fields of your library, \"Choose Icon\" and \"Variables\" have a microphone. What you said is recognized on your iPhone or iPad itself, so wherever your device is able to do this in your language, the microphone appears."
+ },
+ "keyboard": {
+  "text": "ಸಾವಿರಾರು ಕಟ್ಲಿಂಗ್‌ಗಳಿದ್ದಾಗ Cutling ಕೀಬೋರ್ಡ್ ಈಗ ಬೇಗನೆ ತೆರೆಯುತ್ತದೆ. ಕೀಬೋರ್ಡ್‌ನಿಂದ ಒಂದು ಕಟ್ಲಿಂಗ್ ಟೈಪ್ ಮಾಡಿದ ನಂತರ, ಅದೇ ಕಟ್ಲಿಂಗ್ ಅನ್ನಾಗಲಿ ಬಹುತೇಕ ಅದರಂತೆಯೇ ಇರುವ ಇನ್ನೊಂದನ್ನಾಗಲಿ ಅದು ತಕ್ಷಣ ಮತ್ತೆ ಸೂಚಿಸುವುದಿಲ್ಲ.",
+  "back": "When there are thousands of cutlings, the Cutling keyboard now opens quickly. After you type a cutling from the keyboard, it does not immediately suggest again either that same cutling or another almost like it."
+ },
+ "fixes": {
+  "text": "ಪಿನ್ ಮಾಡಿದ ಕಟ್ಲಿಂಗ್‌ಗಳು ಈಗ ನಿಮ್ಮ ಎಲ್ಲಾ ಸಾಧನಗಳಲ್ಲೂ ಪಿನ್ ಆಗಿಯೇ ಇರುತ್ತವೆ. iOS 17 ನಲ್ಲಿ, iOS ನ ನಂತರದ ಆವೃತ್ತಿಗಳಲ್ಲಿ ಮಾತ್ರ ಇರುವ ಚಿಹ್ನೆಗಳ ಜಾಗದಲ್ಲಿ “ಚಿಹ್ನೆಯನ್ನು ಆರಿಸಿ” ಇನ್ನು ಖಾಲಿ ಚೌಕಗಳನ್ನು ತೋರಿಸುವುದಿಲ್ಲ. ಮತ್ತು Cutling ಅನ್‌ಲಾಕ್ ಆದ ನಂತರ, ಅದನ್ನು ತಿಳಿಸುವ ಕಾರ್ಡ್ “ಸೆಟ್ಟಿಂಗ್ಸ್” ನಲ್ಲಿ ಇನ್ನು ಕಾಣುವುದಿಲ್ಲ.",
+  "back": "Pinned cutlings now stay pinned on all your devices. On iOS 17, in the place of symbols that exist only in later versions of iOS, \"Choose Icon\" no longer shows empty squares. And after Cutling is unlocked, the card telling so no longer appears in \"Settings\"."
+ },
+ "mac_folders": {
+  "text": "ಈಗ ನಿಮ್ಮ ಕಟ್ಲಿಂಗ್‌ಗಳನ್ನು ಫೋಲ್ಡರ್‌ಗಳಲ್ಲಿ ಇಡಬಹುದು. ಪಿಕರ್‌ನಲ್ಲಿ + ಕ್ಲಿಕ್ ಮಾಡಿ “ಹೊಸ ಫೋಲ್ಡರ್” ಆರಿಸಿ, ನಂತರ Control ಕೀ ಒತ್ತಿಹಿಡಿದು ಒಂದು ಕಟ್ಲಿಂಗ್ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ “ಫೋಲ್ಡರ್‌ಗೆ ಸರಿಸಿ” ಆರಿಸಿ. ನಿಮ್ಮ ಫೋಲ್ಡರ್‌ಗಳು “ಉಳಿಸಲಾಗಿದೆ” ಯ ಮೇಲ್ಭಾಗದಲ್ಲಿರುತ್ತವೆ ಮತ್ತು ಅಲ್ಲೇ ತೆರೆಯುತ್ತವೆ: Return ಕೀ ಆಯ್ಕೆ ಮಾಡಿದ ಫೋಲ್ಡರ್ ಅನ್ನು ತೆರೆಯುತ್ತದೆ, ಮತ್ತು Esc ಕೀ ಅಥವಾ “ಹಿಂದೆ” ಬಟನ್ ನಿಮ್ಮನ್ನು ಮತ್ತೆ ಹೊರಗೆ ತರುತ್ತದೆ. ಮೇಲಿನಿಂದ ಮಾಡುವ ಹುಡುಕಾಟ ಅವುಗಳೊಳಗಿನ ಕಟ್ಲಿಂಗ್‌ಗಳನ್ನೂ ಹಿಂದಿನಂತೆಯೇ ಕಂಡುಹಿಡಿಯುತ್ತದೆ, ಮತ್ತು ಫೋಲ್ಡರ್ ಅಳಿಸಿದರೂ ಅದರಲ್ಲಿದ್ದ ಕಟ್ಲಿಂಗ್‌ಗಳು ನಿಮ್ಮ ಲೈಬ್ರರಿಯಲ್ಲೇ ಉಳಿಯುತ್ತವೆ. ಫೋಲ್ಡರ್‌ಗಳು iCloud ಮೂಲಕ ಸಿಂಕ್ ಆಗುವುದರಿಂದ ನಿಮ್ಮ ಎಲ್ಲಾ ಸಾಧನಗಳಲ್ಲೂ ಒಂದೇ ರೀತಿ ಇರುತ್ತವೆ.",
+  "back": "Now you can keep your cutlings in folders. In the picker click + and choose \"New Folder\", then holding the Control key click on a cutling and choose \"Move to Folder\". Your folders are at the top of \"Saved\" and open right there: the Return key opens the selected folder, and the Esc key or the \"Back\" button brings you out again. The search made from the top finds the cutlings inside them too, just as before, and even if you delete a folder, the cutlings that were in it stay in your library itself. Because folders sync through iCloud, they are the same on all your devices."
+ },
+ "mac_pictures": {
+  "text": "ನಿಮ್ಮ ಬೇರೊಂದು ಸಾಧನದಲ್ಲಿ ಫೋಟೋವನ್ನೋ ಆ್ಯಪ್ ಐಕಾನ್ ಅನ್ನೋ ಐಕಾನ್ ಆಗಿ ಆರಿಸಿದ ಕಟ್ಲಿಂಗ್ ಈಗ ಪಿಕರ್‌ನಲ್ಲೂ ಅದೇ ಚಿತ್ರದೊಂದಿಗೆ ಕಾಣುತ್ತದೆ.",
+  "back": "A cutling for which a photo or an app icon was chosen as the icon on another device of yours now appears with that same picture in the picker too."
+ },
+ "mac_fixes": {
+  "text": "ಪಿಕರ್‌ನಲ್ಲಿನ +, “ಇನ್ನಷ್ಟು” ಮತ್ತು “ಹಿಂದೆ” ಬಟನ್‌ಗಳು ಈಗ ತಮ್ಮ ವೃತ್ತದ ಯಾವ ಭಾಗದಲ್ಲಿ ಕ್ಲಿಕ್ ಮಾಡಿದರೂ ಸ್ಪಂದಿಸುತ್ತವೆ, ಮತ್ತು “ಉಳಿಸಲಾಗಿದೆ” ಹಾಗೂ “ಇತಿಹಾಸ” ನಡುವೆ ಬದಲಾಯಿಸುವಾಗ ಪಟ್ಟಿ ಇನ್ನು ಜಾರುವುದಿಲ್ಲ. ಪಿನ್ ಮಾಡಿದ ಕಟ್ಲಿಂಗ್‌ಗಳು ಈಗ ನಿಮ್ಮ ಎಲ್ಲಾ ಸಾಧನಗಳಲ್ಲೂ ಪಿನ್ ಆಗಿಯೇ ಇರುತ್ತವೆ. ಮತ್ತು Cutling ಅನ್‌ಲಾಕ್ ಆದ ನಂತರ, ಅದನ್ನು ತಿಳಿಸುವ ಕಾರ್ಡ್ “ಸೆಟ್ಟಿಂಗ್ಸ್” ನಲ್ಲಿ ಇನ್ನು ಕಾಣುವುದಿಲ್ಲ.",
+  "back": "The +, \"More\" and \"Back\" buttons in the picker now respond wherever on their circle you click, and when switching between \"Saved\" and \"History\" the list no longer slides. Pinned cutlings now stay pinned on all your devices. And after Cutling is unlocked, the card telling so no longer appears in \"Settings\"."
+ }
+}

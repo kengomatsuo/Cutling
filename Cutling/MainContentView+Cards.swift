@@ -33,7 +33,19 @@ extension MainContentView {
             rename: { item in renameDraft = item.name; renameItem = item },
             chooseIcon: { iconItem = $0 },
             info: { infoItem = $0 },
+            moveToFolder: { folderSheet = .move([$0.id]) },
             delete: { item in withAccessibleAnimation(.spring(duration: 0.35, bounce: 0.2)) { store.delete(item) } }
+        )
+    }
+
+    var folderActions: GridFolderActions {
+        GridFolderActions(
+            open: { openFolderID = $0.id },
+            rename: { folder in folderNameDraft = folder.name; folderPrompt = .rename(folder) },
+            chooseIcon: { folderSheet = .icon($0) },
+            delete: { folderPrompt = .delete($0) },
+            moveInto: { cutling, folder in store.move([cutling], to: folder) },
+            reorder: { store.setFolderOrder($0) }
         )
     }
 

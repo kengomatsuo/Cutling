@@ -1066,3 +1066,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "Mantén premut **%@** i tria **Elimina**.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "No s'ha perdut. Toca %@ a dalt i després **Eliminats recentment**.";
 "Clear" = "Esborra";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Apps";
+"Symbols" = "Símbols";
+"Choose Photo" = "Triar una foto";
+"Photo" = "Foto";
+"Type an app’s name in Search to use its icon." = "Escriu el nom d’una app a Cerca per fer servir la seva icona.";
+"No apps found" = "No s’ha trobat cap app";
+"The App Store can’t be reached." = "No es pot accedir a l’App Store.";
+"Dictate" = "Dictar";
+"Stop Dictation" = "Aturar el dictat";
+"Allow Dictation" = "Permetre el dictat";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "Per cercar parlant, permet el Micròfon i el Reconeixement de veu per a Cutling a Configuració.";
+/* MARK: - Folders */
+"Folders" = "Carpetes";
+"New Folder" = "Carpeta nova";
+"Move to Folder" = "Mou a una carpeta";
+"Delete Folder" = "Elimina la carpeta";
+"Delete “%@”?" = "Vols eliminar «%@»?";
+"The cutlings in it stay in your library, outside any folder." = "Els Cutlings que hi ha es queden a la teva biblioteca, fora de qualsevol carpeta.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "Mantén premuda una targeta i tria Mou a una carpeta per posar-la aquí.";
+"Fill-In Suggestions" = "Suggeriments per omplir";
+"Suggest Dates" = "Suggereix dates";
+"Look in Copied Text Automatically" = "Cerca automàticament al text copiat";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "Desactivat: només quan toques «Cerca al text copiat». Cal Accés complet en tots dos casos.";
+"Offer Shared Values in the Keyboard" = "Ofereix al teclat els valors compartits";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "Durant 10 minuts després d’«Omple un Cutling». Només es desen els valors trobats, no el text ni la imatge.";

@@ -237,12 +237,13 @@ struct ScreenFillCard: View {
 
     private func rowView(_ row: ScreenFillResult.Row) -> some View {
         HStack(alignment: .top, spacing: 12) {
-            Image(systemName: row.icon)
+            CutlingIconImage(row.icon, fillsTile: true)
                 .font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(.white)
                 .frame(width: 30, height: 30)
                 .background(Cutling.color(fromHex: row.color ?? "") ?? Cutling.palette[row.color ?? ""] ?? Cutling.defaultTint,
                             in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
             VStack(alignment: .leading, spacing: 2) {
                 Text(row.name).font(.system(size: 17, weight: .semibold)).lineLimit(1)
                 filled(row).font(.system(size: 13)).foregroundStyle(.secondary).lineLimit(2)

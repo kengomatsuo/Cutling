@@ -121,8 +121,8 @@ final actor CloudKitSyncManager {
         guard !sideStateLoaded else { return }
         sideStateLoaded = true
         heldByAccount = Self.read([String: HeldAccount].self, from: heldURL) ?? [:]
-        let heldCount = heldByAccount.values.reduce(into: Set<UUID>()) { $0.formUnion($1.ids) }.count
-        Task { @MainActor [store] in store.previousAccountCount = heldCount }
+        let held = heldByAccount.values.reduce(into: Set<UUID>()) { $0.formUnion($1.ids) }
+        Task { @MainActor [store] in store.setPreviousAccount(held) }
         uploadedImageDates = Self.read([String: Date].self, from: imageDatesURL) ?? [:]
         heldSaves = Self.read(Set<String>.self, from: heldSavesURL) ?? []
     }
@@ -154,10 +154,10 @@ final actor CloudKitSyncManager {
 
     /// Merges records from iCloud through the store's one merge, then queues what it says must go up again and drops the
     /// waiting delete of a card a newer remote edit brought back.
-    private func merge(_ remote: [Cutling], deletedIDs: Set<UUID> = []) async {
+    private func merge(_ remote: [Cutling], folders: [CutlingFolder] = [], deletedIDs: Set<UUID> = []) async {
         let pending = pendingIDs()
         let outcome = await MainActor.run {
-            store.mergeRemote(remote, deletedIDs: deletedIDs, pendingSaves: pending.saves, pendingDeletes: pending.deletes)
+            store.mergeRemote(remote, folders: folders, deletedIDs: deletedIDs, pendingSaves: pending.saves, pendingDeletes: pending.deletes)
         }
         let zoneID = CKRecordZone.ID(zoneName: Self.zoneName)
         if !outcome.revived.isEmpty {
@@ -166,6 +166,7 @@ final actor CloudKitSyncManager {
             })
         }
         for cutling in outcome.reupload { enqueueSave(cutling) }
+        for id in outcome.reuploadFolders { enqueueSave(id: id) }
     }
 
     /// Offers again the saves iCloud refused for room.
@@ -299,19 +300,19 @@ final actor CloudKitSyncManager {
     /// path instead (see `start()`).
     private func uploadUnsyncedCutlings() async {
         ensureMetadataLoaded()
-        let localCutlings = await MainActor.run { store.cutlings }
+        let localIDs = await MainActor.run { store.cutlings.map(\.id) + store.folders.map(\.id) }
         let syncedIDs = Set(lastKnownRecordMetadata.keys)
         let held = heldIDs
-        let unsynced = localCutlings.filter { !syncedIDs.contains($0.id.uuidString) && !held.contains($0.id) }
+        let unsynced = localIDs.filter { !syncedIDs.contains($0.uuidString) && !held.contains($0) }
 
         guard !unsynced.isEmpty else { return }
-        Self.log.log("Found \(unsynced.count) unsynced cutlings — enqueuing upload")
+        Self.log.log("Found \(unsynced.count) unsynced cutlings and folders — enqueuing upload")
 
         syncEngine.state.add(pendingDatabaseChanges: [
             .saveZone(CKRecordZone(zoneName: Self.zoneName))
         ])
-        for c in unsynced {
-            enqueueSave(c)
+        for id in unsynced {
+            enqueueSave(id: id)
         }
     }
 
@@ -352,9 +353,12 @@ final actor CloudKitSyncManager {
 
     // MARK: - Public: Enqueue Local Changes
 
-    func enqueueSave(_ cutling: Cutling) {
+    func enqueueSave(_ cutling: Cutling) { enqueueSave(id: cutling.id) }
+
+    /// Queues the record of a cutling or a folder for upload, by its id.
+    func enqueueSave(id: UUID) {
         let recordID = CKRecord.ID(
-            recordName: cutling.id.uuidString,
+            recordName: id.uuidString,
             zoneID: CKRecordZone.ID(zoneName: Self.zoneName)
         )
         syncEngine.state.add(pendingDatabaseChanges: [
@@ -367,8 +371,8 @@ final actor CloudKitSyncManager {
         // also noted for that account and sent when it signs back in (`resume`).
         ensureMetadataLoaded()
         var noted = false
-        for (account, entry) in heldByAccount where entry.ids.contains(cutling.id) && entry.touched?.contains(cutling.id) != true {
-            heldByAccount[account]?.touched = (entry.touched ?? []).union([cutling.id])
+        for (account, entry) in heldByAccount where entry.ids.contains(id) && entry.touched?.contains(id) != true {
+            heldByAccount[account]?.touched = (entry.touched ?? []).union([id])
             noted = true
         }
         if noted { saveHeld() }
@@ -383,13 +387,14 @@ final actor CloudKitSyncManager {
         syncEngine.state.add(pendingRecordZoneChanges: [.deleteRecord(recordID)])
     }
 
-    func enqueueAllCutlings(_ cutlings: [Cutling]) {
+    /// Queues the records of these cutlings and folders, by id.
+    func enqueueAll(_ ids: [UUID]) {
         let zoneID = CKRecordZone.ID(zoneName: Self.zoneName)
         syncEngine.state.add(pendingDatabaseChanges: [
             .saveZone(CKRecordZone(zoneName: Self.zoneName))
         ])
-        let saves: [CKSyncEngine.PendingRecordZoneChange] = cutlings.map {
-            .saveRecord(CKRecord.ID(recordName: $0.id.uuidString, zoneID: zoneID))
+        let saves: [CKSyncEngine.PendingRecordZoneChange] = ids.map {
+            .saveRecord(CKRecord.ID(recordName: $0.uuidString, zoneID: zoneID))
         }
         syncEngine.state.add(pendingRecordZoneChanges: saves)
     }
@@ -412,10 +417,13 @@ final actor CloudKitSyncManager {
             )
             
             var remoteCutlings: [Cutling] = []
+            var remoteFolders: [CutlingFolder] = []
             for (_, result) in results {
                 if case .success(let record) = result {
                     setLastKnownRecord(record, for: record.recordID.recordName)
-                    if let c = await cutling(from: record) {
+                    if let f = folder(from: record) {
+                        remoteFolders.append(f)
+                    } else if let c = await cutling(from: record) {
                         remoteCutlings.append(c)
                     }
                 }
@@ -424,7 +432,7 @@ final actor CloudKitSyncManager {
             
             // Merge remote into local: add missing, update existing, never delete (a query can return part of the zone),
             // and never bring back what this device deleted.
-            await merge(remoteCutlings)
+            await merge(remoteCutlings, folders: remoteFolders)
         } catch {
             Self.log.error("directFetchFromCloudKit failed: \(error)")
         }
@@ -492,7 +500,7 @@ final actor CloudKitSyncManager {
 
         record["name"] = cutling.name as CKRecordValue
         record["value"] = cutling.value as CKRecordValue
-        record["icon"] = cutling.icon as CKRecordValue
+        CutlingIcon.write(cutling.icon, into: record, imagesDirectory: imagesDirectory)
         record["kind"] = cutling.kind.rawValue as CKRecordValue
         record["sortOrder"] = cutling.sortOrder as CKRecordValue
         record["lastModifiedDate"] = cutling.lastModifiedDate as CKRecordValue
@@ -519,6 +527,9 @@ final actor CloudKitSyncManager {
         if CloudKitSchema.writesPinnedField {
             record["pinned"] = (cutling.isPinned ? 1 : 0) as CKRecordValue
         }
+        if CloudKitSchema.writesFolders {
+            record["folder"] = cutling.folder?.uuidString as CKRecordValue?
+        }
 
         // Image asset: sent with a new record or a changed picture only; otherwise the field is left unset and the server
         // keeps the picture it has, so sorting 500 photos does not upload 500 photos.
@@ -535,6 +546,34 @@ final actor CloudKitSyncManager {
         }
 
         return record
+    }
+
+    /// A folder's record: the `Cutling` record type with kind "folder", its name, icon, colour, place and date in the fields a
+    /// cutling uses, and an empty value (a 2.0 client reads name, value, icon and kind, fails on the kind and skips it).
+    private func record(for folder: CutlingFolder) -> CKRecord {
+        let recordID = CKRecord.ID(recordName: folder.id.uuidString, zoneID: CKRecordZone.ID(zoneName: Self.zoneName))
+        let record = lastKnownRecord(for: folder.id.uuidString) ?? CKRecord(recordType: Self.cutlingRecordType, recordID: recordID)
+        record["name"] = folder.name as CKRecordValue
+        record["value"] = "" as CKRecordValue
+        CutlingIcon.write(folder.icon, into: record, imagesDirectory: imagesDirectory)
+        record["kind"] = CutlingFolder.recordKind as CKRecordValue
+        record["sortOrder"] = folder.sortOrder as CKRecordValue
+        record["lastModifiedDate"] = folder.lastModifiedDate as CKRecordValue
+        record["color"] = folder.color as CKRecordValue?
+        return record
+    }
+
+    /// The folder a record holds, or nil for a cutling's record.
+    private func folder(from record: CKRecord) -> CutlingFolder? {
+        guard record["kind"] as? String == CutlingFolder.recordKind, let id = UUID(uuidString: record.recordID.recordName) else { return nil }
+        return CutlingFolder(
+            id: id,
+            name: record["name"] as? String ?? "",
+            icon: CutlingIcon.read(from: record, symbol: record["icon"] as? String ?? CutlingFolder.defaultIcon, imagesDirectory: imagesDirectory),
+            color: record["color"] as? String,
+            sortOrder: record["sortOrder"] as? Int ?? 0,
+            lastModifiedDate: record["lastModifiedDate"] as? Date ?? (record.modificationDate ?? Date())
+        )
     }
 
     private func cutling(from record: CKRecord) async -> Cutling? {
@@ -562,14 +601,17 @@ final actor CloudKitSyncManager {
         let userSetInputType = (record["userSetInputType"] as? Int ?? 0) != 0
         let format = (record["format"] as? String).flatMap(TextFormat.init(rawValue:))
         let pinned = (record["pinned"] as? Int).map { $0 != 0 }
+        let folder = (record["folder"] as? String).flatMap(UUID.init(uuidString:))
 
+        // A picture icon's file is stored before the cutling that names it.
+        let storedIcon = CutlingIcon.read(from: record, symbol: icon, imagesDirectory: imagesDirectory)
         var imageFilename: String? = nil
         // A newer copy here keeps its own picture: the merge keeps the local cutling, whose file is named by its id, so
         // copying an older remote asset over that file first would hand the old picture back under the newer date.
         // Icons are drawn filled as Shortcuts draws them, whatever an older build saved; no device restamps a card to do it.
         let (localIsNewer, filledIcon) = await MainActor.run {
             (store.cutlings.first { $0.id == id }.map { Cutling.isNewer($0.lastModifiedDate, than: lastModified) } ?? false,
-             Cutling.filledSymbolName(icon))
+             Cutling.filledSymbolName(storedIcon))
         }
         if kind == .image, localIsNewer {
             imageFilename = id.uuidString + ".png"
@@ -594,7 +636,8 @@ final actor CloudKitSyncManager {
             inputTypeTriggers: inputTypeTriggers,
             userSetInputType: userSetInputType,
             format: format,
-            pinned: pinned
+            pinned: pinned,
+            folder: folder
         )
     }
 
@@ -608,11 +651,14 @@ final actor CloudKitSyncManager {
 
         // Process modifications: decode records and update metadata (actor-isolated work)
         var modifiedCutlings: [(String, Cutling)] = []
+        var modifiedFolders: [CutlingFolder] = []
         for modification in modifications {
             let record = modification.record
             let id = record.recordID.recordName
             setLastKnownRecord(record, for: id)
-            if let c = await cutling(from: record) {
+            if let f = folder(from: record) {
+                modifiedFolders.append(f)
+            } else if let c = await cutling(from: record) {
                 modifiedCutlings.append((id, c))
             }
         }
@@ -623,7 +669,7 @@ final actor CloudKitSyncManager {
             removeLastKnownRecord(for: id)
         }
 
-        await merge(modifiedCutlings.map(\.1), deletedIDs: Set(deletedIDs.compactMap(UUID.init(uuidString:))))
+        await merge(modifiedCutlings.map(\.1), folders: modifiedFolders, deletedIDs: Set(deletedIDs.compactMap(UUID.init(uuidString:))))
     }
 
     // MARK: - Sync Status
@@ -701,10 +747,15 @@ extension CloudKitSyncManager: CKSyncEngineDelegate {
 
     private func recordForPendingChange(_ recordID: CKRecord.ID) async -> CKRecord? {
         let id = recordID.recordName
-        let cutlings = await MainActor.run { store.cutlings }
-        // The one gate every upload passes: a card held for another iCloud account never goes up to this one.
-        if let cutling = cutlings.first(where: { $0.id.uuidString == id }), !heldIDs.contains(cutling.id) {
+        let (cutling, folder) = await MainActor.run {
+            (store.cutlings.first { $0.id.uuidString == id }, store.folders.first { $0.id.uuidString == id })
+        }
+        // The one gate every upload passes: a card held for another iCloud account never goes up to this one, and a folder
+        // goes up only once the schema has its cutlings' field.
+        if let cutling, !heldIDs.contains(cutling.id) {
             return record(for: cutling)
+        } else if let folder, CloudKitSchema.writesFolders, !heldIDs.contains(folder.id) {
+            return record(for: folder)
         } else {
             syncEngine.state.remove(pendingRecordZoneChanges: [.saveRecord(recordID)])
             return nil
@@ -742,7 +793,7 @@ extension CloudKitSyncManager: CKSyncEngineDelegate {
     /// Every card here not already held for an account is held for `account`, the one that just left this device, with
     /// what this device knew of that account's records.
     private func holdCards(for account: String) async {
-        let local = await MainActor.run { store.cutlings.map(\.id) }
+        let local = await MainActor.run { store.cutlings.map(\.id) + store.folders.map(\.id) }
         let heldElsewhere = heldByAccount.filter { $0.key != account }.values.reduce(into: Set<UUID>()) { $0.formUnion($1.ids) }
         var entry = heldByAccount[account] ?? HeldAccount()
         entry.ids.formUnion(local.filter { !heldElsewhere.contains($0) })
@@ -762,16 +813,18 @@ extension CloudKitSyncManager: CKSyncEngineDelegate {
         Self.write(uploadedImageDates, to: imageDatesURL)
         let editedSince = await MainActor.run {
             store.cutlings.filter { entry.ids.contains($0.id)
-                && (Cutling.isNewer($0.lastModifiedDate, than: entry.leftAt) || entry.touched?.contains($0.id) == true) }
+                && (Cutling.isNewer($0.lastModifiedDate, than: entry.leftAt) || entry.touched?.contains($0.id) == true) }.map(\.id)
+            + store.folders.filter { entry.ids.contains($0.id)
+                && (Cutling.isNewer($0.lastModifiedDate, than: entry.leftAt) || entry.touched?.contains($0.id) == true) }.map(\.id)
         }
-        for cutling in editedSince { enqueueSave(cutling) }
+        for id in editedSince { enqueueSave(id: id) }
         return true
     }
 
     private func saveHeld() {
         Self.write(heldByAccount, to: heldURL)
-        let count = heldIDs.count
-        Task { @MainActor [store] in if store.previousAccountCount != count { store.previousAccountCount = count } }
+        let held = heldIDs
+        Task { @MainActor [store] in store.setPreviousAccount(held) }
     }
 
     /// The person's answer to "keep the previous account's cutlings?". Keep: they become this device's own and go up to the
@@ -808,9 +861,9 @@ extension CloudKitSyncManager: CKSyncEngineDelegate {
                 saveRecordMetadata()
                 // Re-upload all local cutlings to recreate the zone
                 Task {
-                    let cutlings = await MainActor.run { self.store.cutlings }
-                    if !cutlings.isEmpty {
-                        self.enqueueAllCutlings(cutlings)
+                    let ids = await MainActor.run { self.store.cutlings.map(\.id) + self.store.folders.map(\.id) }
+                    if !ids.isEmpty {
+                        self.enqueueAll(ids)
                     }
                 }
             }
@@ -866,6 +919,13 @@ extension CloudKitSyncManager: CKSyncEngineDelegate {
                 }
                 setLastKnownRecord(serverRecord, for: id)
                 attachingImageDates[id] = nil
+                if let remoteFolder = folder(from: serverRecord) {
+                    // With the deletes still waiting: a folder deleted here since this save was sent stays deleted.
+                    let deletes = pendingIDs().deletes
+                    let outcome = await MainActor.run { store.mergeRemote([], folders: [remoteFolder], pendingDeletes: deletes) }
+                    if outcome.reuploadFolders.contains(remoteFolder.id) { newPendingZoneChanges.append(.saveRecord(failedRecord.recordID)) }
+                    continue
+                }
                 guard let remoteCutling = await cutling(from: serverRecord), let uuid = UUID(uuidString: id) else { continue }
                 let outcome = await MainActor.run {
                     store.mergeRemote([remoteCutling], pendingSaves: [uuid])

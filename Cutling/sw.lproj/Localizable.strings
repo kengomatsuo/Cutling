@@ -1072,3 +1072,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "Gusa na ushikilie **%@**, kisha chagua **Futa**.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Haijapotea. Gusa %@ juu, kisha **Iliyofutwa hivi karibuni**.";
 "Clear" = "Futa";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Programu";
+"Symbols" = "Alama";
+"Choose Photo" = "Chagua Picha";
+"Photo" = "Picha";
+"Type an app’s name in Search to use its icon." = "Andika jina la programu kwenye Tafuta ili kutumia aikoni yake.";
+"No apps found" = "Hakuna programu zilizopatikana";
+"The App Store can’t be reached." = "App Store haifikiki.";
+"Dictate" = "Amuru kwa sauti";
+"Stop Dictation" = "Acha kuamuru";
+"Allow Dictation" = "Ruhusu kuamuru kwa sauti";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "Ili kutafuta kwa kuongea, ruhusu Maikrofoni na Utambuzi wa Matamshi kwa Cutling katika Mipangilio.";
+/* MARK: - Folders */
+"Folders" = "Folda";
+"New Folder" = "Folda Mpya";
+"Move to Folder" = "Hamishia kwenye Folda";
+"Delete Folder" = "Futa Folda";
+"Delete “%@”?" = "Ungependa kufuta “%@”?";
+"The cutlings in it stay in your library, outside any folder." = "Cutling zilizomo zinabaki kwenye maktaba yako, nje ya folda yoyote.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "Gusa na ushikilie kadi, kisha uchague Hamishia kwenye Folda ili kuiweka hapa.";
+"Fill-In Suggestions" = "Mapendekezo ya Kujaza";
+"Suggest Dates" = "Pendekeza Tarehe";
+"Look in Copied Text Automatically" = "Tafuta Kiotomatiki kwenye Ulichonakili";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "Ikizimwa, hutafuta tu unapogusa “Tafuta kwenye Maandishi Yaliyonakiliwa”. Inahitaji Ufikiaji Kamili.";
+"Offer Shared Values in the Keyboard" = "Pendekeza Data Iliyoshirikiwa kwenye Kibodi";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "Kwa dakika 10 baada ya kutumia “Jaza Cutling”. Huhifadhi data iliyopatikana tu, si maandishi wala picha yenyewe.";

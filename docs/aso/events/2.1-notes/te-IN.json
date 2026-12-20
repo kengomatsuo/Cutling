@@ -1,0 +1,42 @@
+{
+ "folders": {
+  "text": "ఇప్పుడు మీ కట్లింగ్‌లను ఫోల్డర్‌లలో ఉంచుకోవచ్చు. + నొక్కి “కొత్త ఫోల్డర్” ఎంచుకోండి, తర్వాత ఆ ఫోల్డర్‌ను తాకి పట్టుకుని “చిహ్నాన్ని ఎంచుకో”లో దానికి ఐకాన్, రంగు ఇవ్వండి. కార్డ్‌లను ఫోల్డర్ మీదకు లాగి వదలండి, లేదా కొన్నింటిని ఎంచుకుని “ఫోల్డర్‌కు తరలించు” వాడండి. ఫోల్డర్ మీ లైబ్రరీలోనే తెరుచుకుంటుంది, పైన ఉన్న శోధన ఇప్పటికీ దానిలోని కట్లింగ్‌లను కూడా కనుగొంటుంది. ఫోల్డర్‌ను తొలగిస్తే, అందులోని కట్లింగ్‌లు మీ లైబ్రరీలోనే ఉంటాయి.",
+  "back": "Now you can keep your cutlings in folders. Press + and choose \"New Folder\", then touch and hold that folder and in \"Choose Icon\" give it an icon, a color. Drag cards onto a folder and drop them, or select some and use \"Move to Folder\". The folder opens in your library itself, and the search at the top still finds the cutlings in it too. If you delete a folder, the cutlings in it stay in your library itself."
+ },
+ "keyboard_folders": {
+  "text": "మీ ఫోల్డర్‌లు Cutling కీబోర్డ్‌లో కూడా ఉంటాయి. ఒకదాన్ని నొక్కితే దాని కట్లింగ్‌లు అదే చోట తెరుచుకుంటాయి, తిరిగి రావడానికి ముందు “వెనుకకు” కీ ఉంటుంది. ఫోల్డర్‌లు iCloud ద్వారా సింక్ అవుతాయి, కాబట్టి మీ అన్ని పరికరాల్లోనూ అవి ఒకేలా ఉంటాయి.",
+  "back": "Your folders are in the Cutling keyboard too. If you press one, its cutlings open in the same place, and for coming back there is a \"Back\" key first. Folders sync via iCloud, so on all your devices they are the same."
+ },
+ "sidebar": {
+  "text": "iPadలో, అలాగే తెరిచి ఉన్న iPhone Duoలో, లైబ్రరీకి “కట్లింగ్‌లు”, “ఇటీవల తొలగించబడ్డవి”, మీ ఫోల్డర్‌లు ఉండే సైడ్‌బార్ ఉంటుంది. అక్కడ “చిహ్నాన్ని ఎంచుకో” స్క్రీన్ మధ్యలో తెరుచుకుంటుంది, ఎంత దూరం స్క్రోల్ చేసినా దాని చిన్న ఐకాన్ పైన ఉన్న బార్‌లోనే ఉంటుంది.",
+  "back": "On iPad, and likewise on iPhone Duo when open, the library has a sidebar holding \"Cutlings\", \"Recently Deleted\" and your folders. There \"Choose Icon\" opens in the middle of the screen, and however far you scroll, its small icon stays in the bar at the top."
+ },
+ "icon_pictures": {
+  "text": "కార్డ్ ఐకాన్ ఇప్పుడు మీ ఫోటోల్లో ఒకటి గానీ ఒక యాప్ ఐకాన్ గానీ కావచ్చు. “చిహ్నాన్ని ఎంచుకో”లో “చిత్రం” కింద ఒక ఫోటోను ఎంచుకోండి, లేదా యాప్ పేరు టైప్ చేసి “యాప్‌లు” కింద దాని ఐకాన్‌ను నొక్కండి. యాప్ ఐకాన్‌లు App Store నుంచి వస్తాయి, కాబట్టి వాటిని వెతకడానికి ఇంటర్నెట్ కనెక్షన్ కావాలి. ఎంచుకున్న తర్వాత ఆ చిత్రం మీ పరికరంలోనే సేవ్ అవుతుంది, Cutling కీబోర్డ్‌లోనూ కనిపిస్తుంది, ఇంటర్నెట్ లేకపోయినా పనిచేస్తుంది, కార్డ్‌తో పాటు iCloud ద్వారా సింక్ అవుతుంది.",
+  "back": "A card icon can now be either one of your photos or an app icon. In \"Choose Icon\" choose a photo under \"Image\", or type the app name and press its icon under \"Apps\". App icons come from the App Store, so to search for them you need an internet connection. After choosing, that picture is saved on your device itself, also appears in the Cutling keyboard, works even without internet, and syncs via iCloud along with the card."
+ },
+ "voice_search": {
+  "text": "మాట్లాడి వెతకండి. మీ లైబ్రరీలో, “చిహ్నాన్ని ఎంచుకో”లో, “వేరియబుల్స్”లో ఉన్న శోధన ఫీల్డ్‌లకు ఇప్పుడు మైక్రోఫోన్ ఉంది. మీరు చెప్పేది మీ iPhone లేదా iPadలోనే గుర్తించబడుతుంది, కాబట్టి మీ భాషలో అలా చేయగల పరికరాల్లోనే మైక్రోఫోన్ కనిపిస్తుంది.",
+  "back": "Search by speaking. The search fields in your library, in \"Choose Icon\", in \"Variables\" now have a microphone. What you say is recognized on your iPhone or iPad itself, so the microphone appears only on devices that can do so in your language."
+ },
+ "keyboard": {
+  "text": "వేలాది కట్లింగ్‌లు ఉన్నప్పుడు Cutling కీబోర్డ్ ఇప్పుడు మరింత వేగంగా తెరుచుకుంటుంది. కీబోర్డ్ నుంచి ఒక కట్లింగ్‌ను టైప్ చేసిన తర్వాత, అదే కట్లింగ్‌ను గానీ దాదాపు అలాంటిదే మరొకదాన్ని గానీ అది వెంటనే మళ్లీ సూచించదు.",
+  "back": "When there are thousands of cutlings, the Cutling keyboard now opens faster. After typing a cutling from the keyboard, it does not immediately suggest again either the same cutling or another almost like it."
+ },
+ "fixes": {
+  "text": "పిన్ చేసిన కట్లింగ్‌లు ఇప్పుడు మీ అన్ని పరికరాల్లోనూ పిన్ చేసినట్టే ఉంటాయి. iOS 17లో, iOS తర్వాతి వెర్షన్‌లలో మాత్రమే ఉండే సింబల్స్‌కు “చిహ్నాన్ని ఎంచుకో” ఇక ఖాళీ గడులను చూపించదు. అలాగే Cutling అన్‌లాక్ అయ్యాక, ఆ విషయం చెప్పే కార్డ్‌ను సెట్టింగ్స్ ఇక చూపించదు.",
+  "back": "Pinned cutlings now stay pinned on all your devices. On iOS 17, \"Choose Icon\" no longer shows empty boxes for symbols that exist only in later versions of iOS. Likewise, after Cutling is unlocked, Settings no longer shows the card telling that."
+ },
+ "mac_folders": {
+  "text": "ఇప్పుడు మీ కట్లింగ్‌లను ఫోల్డర్‌లలో ఉంచుకోవచ్చు. పికర్‌లో + క్లిక్ చేసి “కొత్త ఫోల్డర్” ఎంచుకోండి, తర్వాత Control కీని నొక్కి పట్టుకుని ఒక కట్లింగ్‌ను క్లిక్ చేసి “ఫోల్డర్‌కు తరలించు” ఎంచుకోండి. మీ ఫోల్డర్‌లు “సేవ్ చేసినవి” పైభాగంలో ఉంటాయి, అక్కడే తెరుచుకుంటాయి: Return ఎంచుకున్న ఫోల్డర్‌ను తెరుస్తుంది, Esc గానీ “వెనుకకు” బటన్ గానీ మిమ్మల్ని మళ్లీ బయటకు తీసుకొస్తుంది. పైన ఉన్న శోధన ఇప్పటికీ ఫోల్డర్‌లలోని కట్లింగ్‌లను కూడా కనుగొంటుంది, ఫోల్డర్‌ను తొలగిస్తే అందులోని కట్లింగ్‌లు మీ లైబ్రరీలోనే ఉంటాయి. ఫోల్డర్‌లు iCloud ద్వారా సింక్ అవుతాయి, కాబట్టి మీ అన్ని పరికరాల్లోనూ అవి ఒకేలా ఉంటాయి.",
+  "back": "Now you can keep your cutlings in folders. In the picker click + and choose \"New Folder\", then holding down the Control key click a cutling and choose \"Move to Folder\". Your folders are at the top of \"Saved\" and open right there: Return opens the selected folder, and either Esc or the \"Back\" button brings you out again. The search at the top still finds the cutlings in folders too, and if you delete a folder the cutlings in it stay in your library itself. Folders sync via iCloud, so on all your devices they are the same."
+ },
+ "mac_pictures": {
+  "text": "మీ మరో పరికరంలో ఫోటోను గానీ యాప్ ఐకాన్‌ను గానీ ఐకాన్‌గా ఎంచుకున్న కట్లింగ్, ఇప్పుడు పికర్‌లో ఆ చిత్రాన్నే చూపిస్తుంది.",
+  "back": "A cutling for which a photo or an app icon was chosen as the icon on your other device now shows that very picture in the picker."
+ },
+ "mac_fixes": {
+  "text": "పికర్‌లోని +, “మరిన్ని”, “వెనుకకు” బటన్‌లు ఇప్పుడు వాటి వృత్తంలో ఎక్కడ క్లిక్ చేసినా స్పందిస్తాయి, “సేవ్ చేసినవి”, “చరిత్ర” మధ్య మారేటప్పుడు జాబితా ఇక జారదు. పిన్ చేసిన కట్లింగ్‌లు ఇప్పుడు మీ అన్ని పరికరాల్లోనూ పిన్ చేసినట్టే ఉంటాయి. అలాగే Cutling అన్‌లాక్ అయ్యాక, ఆ విషయం చెప్పే కార్డ్‌ను సెట్టింగ్స్ ఇక చూపించదు.",
+  "back": "The +, \"More\", \"Back\" buttons in the picker now respond wherever you click on their circle, and when switching between \"Saved\" and \"History\" the list no longer slides. Pinned cutlings now stay pinned on all your devices. Likewise, after Cutling is unlocked, Settings no longer shows the card telling that."
+ }
+}

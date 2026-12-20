@@ -88,5 +88,9 @@
 	</array>
 	<key>NSAppleEventsUsageDescription</key>
 	<string>Cutling runs the shortcuts your cutlings name and types what they return.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Cutling listens while you dictate a search. What you say is recognized on this device and never leaves it.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Cutling turns what you say into search words, on this device only.</string>
 </dict>
 </plist>

@@ -1064,3 +1064,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "**%@** ಅನ್ನು ಒತ್ತಿ ಹಿಡಿದು, ನಂತರ **ಅಳಿಸಿ** ಆರಿಸಿ.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "ಅದು ಕಳೆದುಹೋಗಿಲ್ಲ. ಮೇಲೆ %@ ಟ್ಯಾಪ್ ಮಾಡಿ, ನಂತರ **ಇತ್ತೀಚೆಗೆ ಅಳಿಸಲಾಗಿದೆ**.";
 "Clear" = "ತೆರವುಗೊಳಿಸಿ";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "ಆ್ಯಪ್‌ಗಳು";
+"Symbols" = "ಚಿಹ್ನೆಗಳು";
+"Choose Photo" = "ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ";
+"Photo" = "ಫೋಟೋ";
+"Type an app’s name in Search to use its icon." = "ಆ್ಯಪ್‌ನ ಐಕಾನ್ ಬಳಸಲು ಹುಡುಕಾಟದಲ್ಲಿ ಅದರ ಹೆಸರನ್ನು ಟೈಪ್ ಮಾಡಿ.";
+"No apps found" = "ಯಾವುದೇ ಆ್ಯಪ್‌ಗಳು ಸಿಗಲಿಲ್ಲ";
+"The App Store can’t be reached." = "App Store ತಲುಪಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ.";
+"Dictate" = "ಡಿಕ್ಟೇಟ್ ಮಾಡಿ";
+"Stop Dictation" = "ಡಿಕ್ಟೇಶನ್ ನಿಲ್ಲಿಸಿ";
+"Allow Dictation" = "ಡಿಕ್ಟೇಶನ್ ಅನುಮತಿಸಿ";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "ಮಾತನಾಡಿ ಹುಡುಕಲು, ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಕಟ್ಲಿಂಗ್‌ಗೆ ಮೈಕ್ರೋಫೋನ್ ಮತ್ತು ಸ್ಪೀಚ್ ರೆಕಗ್ನಿಷನ್ ಅನುಮತಿಸಿ.";
+/* MARK: - Folders */
+"Folders" = "ಫೋಲ್ಡರ್‌ಗಳು";
+"New Folder" = "ಹೊಸ ಫೋಲ್ಡರ್";
+"Move to Folder" = "ಫೋಲ್ಡರ್‌ಗೆ ಸರಿಸಿ";
+"Delete Folder" = "ಫೋಲ್ಡರ್ ಅಳಿಸಿ";
+"Delete “%@”?" = "“%@” ಅಳಿಸಬೇಕೆ?";
+"The cutlings in it stay in your library, outside any folder." = "ಇದರೊಳಗಿನ ಕಟ್ಲಿಂಗ್‌ಗಳು ಯಾವುದೇ ಫೋಲ್ಡರ್‌ನ ಹೊರಗೆ ನಿಮ್ಮ ಲೈಬ್ರರಿಯಲ್ಲೇ ಉಳಿಯುತ್ತವೆ.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "ಒಂದು ಕಾರ್ಡ್ ಅನ್ನು ಒತ್ತಿಹಿಡಿಯಿರಿ, ನಂತರ ಅದನ್ನು ಇಲ್ಲಿ ಇರಿಸಲು ಫೋಲ್ಡರ್‌ಗೆ ಸರಿಸಿ ಆಯ್ಕೆಮಾಡಿ.";
+"Fill-In Suggestions" = "ಖಾಲಿ ಜಾಗಗಳಿಗೆ ಸಲಹೆಗಳು";
+"Suggest Dates" = "ದಿನಾಂಕಗಳ ಸಲಹೆ";
+"Look in Copied Text Automatically" = "ನಕಲಿಸಿದ ಪಠ್ಯದಲ್ಲಿ ಸ್ವಯಂಚಾಲಿತ ಹುಡುಕಾಟ";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "ಆಫ್ ಇದ್ದಾಗ, ನೀವು “ನಕಲಿಸಿದ ಪಠ್ಯದಲ್ಲಿ ಹುಡುಕಿ” ಟ್ಯಾಪ್ ಮಾಡಿದಾಗ ಮಾತ್ರ ಹುಡುಕಲಾಗುತ್ತದೆ. ಆನ್ ಇದ್ದರೂ ಆಫ್ ಇದ್ದರೂ ಪೂರ್ಣ ಪ್ರವೇಶ ಬೇಕು.";
+"Offer Shared Values in the Keyboard" = "ಹಂಚಿಕೊಂಡ ಮಾಹಿತಿಯನ್ನು ಕೀಬೋರ್ಡ್‌ನಲ್ಲಿ ಸೂಚಿಸಿ";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "“ಕಟ್ಲಿಂಗ್ ತುಂಬಿ” ಬಳಸಿದ ನಂತರ 10 ನಿಮಿಷ ಸೂಚಿಸಲಾಗುತ್ತದೆ. ಸಿಕ್ಕ ಮಾಹಿತಿಯನ್ನು ಮಾತ್ರ ಉಳಿಸಲಾಗುತ್ತದೆ, ಹಂಚಿಕೊಂಡ ಪಠ್ಯ ಅಥವಾ ಚಿತ್ರವನ್ನು ಅಲ್ಲ.";

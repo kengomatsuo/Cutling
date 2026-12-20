@@ -13,8 +13,8 @@
          "s": "Câte o atingere pe tastatura Cutling, în\u00a0orice\u00a0aplicație."},
    "5": {"k": "Ai loc pentru tot.", "h": "[5.000] de|Cutling-uri.",
          "s": "Până acum erau doar 100, iar în fiecare încape un e-mail întreg."},
-   "6": {"k": "iPhone, iPad și Mac.", "h": "Plătești [o dată].",
-         "s": "O singură achiziție pentru toate trei, fără cont și\u00a0fără abonament."}
+   "6": {"k": "iPhone, iPad și Mac.", "h": "Fără [abonament].",
+         "s": "Nu creezi nici cont, iar ce salvezi ajunge pe toate trei prin iCloud-ul tău."}
   },
   "mac": {
    "1": {"k": "Scrii o dată, trimiți tuturor.", "s": "Alegi răspunsul cu {cmd}, completezi spațiile și Cutling îl lipește."},
@@ -22,8 +22,8 @@
    "3": {"k": "Istoricul de copiere nu păstrează", "s": "Tot ce marchează un manager de parole ca ascuns nu ajunge niciodată în istoric."},
    "4": {"k": "Schimbi ceva pe Mac?", "h": "Se schimbă și pe [iPhone].",
          "s": "Prin iCloud-ul tău, fără să creezi vreun cont."},
-   "5": {"k": "iPhone, iPad și Mac.", "h": "Plătești [o dată].",
-         "s": "O singură achiziție pentru toate trei, fără cont și\u00a0fără abonament."}
+   "5": {"k": "iPhone, iPad și Mac.", "h": "Fără [abonament].",
+         "s": "Nu creezi nici cont, iar ce salvezi ajunge pe toate trei prin iCloud-ul tău."}
   }
  }
 }

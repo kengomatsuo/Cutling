@@ -1066,3 +1066,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "Pridrži **%@** in izberi **Izbriši**.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Ni izginil. Zgoraj tapni %@ in nato **Nedavno izbrisano**.";
 "Clear" = "Počisti";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Aplikacije";
+"Symbols" = "Simboli";
+"Choose Photo" = "Izberi fotografijo";
+"Photo" = "Fotografija";
+"Type an app’s name in Search to use its icon." = "V Iskanje vnesite ime aplikacije, da uporabite njeno ikono.";
+"No apps found" = "Ni najdenih aplikacij";
+"The App Store can’t be reached." = "App Store ni dosegljiv.";
+"Dictate" = "Nareki";
+"Stop Dictation" = "Ustavi narekovanje";
+"Allow Dictation" = "Dovoli narekovanje";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "Za iskanje z govorom v Nastavitvah dovolite Cutlingu Mikrofon in Prepoznavanje govora.";
+/* MARK: - Folders */
+"Folders" = "Mape";
+"New Folder" = "Nova mapa";
+"Move to Folder" = "Premakni v mapo";
+"Delete Folder" = "Izbriši mapo";
+"Delete “%@”?" = "Želiš izbrisati »%@«?";
+"The cutlings in it stay in your library, outside any folder." = "Cutlingi v njej ostanejo v tvoji knjižnici, zunaj map.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "Pridrži kartico, nato izberi Premakni v mapo, da jo postaviš sem.";
+"Fill-In Suggestions" = "Predlogi za izpolnjevanje";
+"Suggest Dates" = "Predlagaj datume";
+"Look in Copied Text Automatically" = "Samodejno išči v kopiranem besedilu";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "Ko je izklopljeno, išče samo po dotiku gumba „Poišči v kopiranem besedilu“. Potreben je polni dostop.";
+"Offer Shared Values in the Keyboard" = "Ponujaj na tipkovnici podatke iz deljenja";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "10 minut po uporabi „Izpolni Cutling“. Shranijo se samo najdeni podatki, ne pa tudi besedilo ali slika.";

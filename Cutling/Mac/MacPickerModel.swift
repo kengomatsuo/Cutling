@@ -61,13 +61,31 @@ struct FillSession {
 enum PickerEntry: Identifiable {
     case header(PickerHeader)
     case row(PickerRow)
+    /// A folder of Saved, which opens in place.
+    case folder(PickerFolder)
 
     var id: String {
         switch self {
         case .header(let header): "header-\(header.id)"
         case .row(let row): row.cutling.id.uuidString
+        case .folder(let folder): folder.folder.id.uuidString
         }
     }
+
+    /// What the arrow keys walk: a cutling's row or a folder's.
+    var selectableID: UUID? {
+        switch self {
+        case .header: nil
+        case .row(let row): row.cutling.id
+        case .folder(let folder): folder.folder.id
+        }
+    }
+}
+
+/// A folder's row: the folder and how many cutlings it holds.
+struct PickerFolder: Equatable {
+    let folder: CutlingFolder
+    let count: Int
 }
 
 struct PickerHeader {
@@ -109,6 +127,9 @@ final class MacPickerModel {
     /// The row that says Copied for a moment (menu bar popover only).
     var copied: UUID?
     var fill: FillSession?
+    /// The folder open in Saved, as the library opens one in place: its cutlings fill the list under its name, and the
+    /// toolbar's Back leaves it. nil is the top of Saved.
+    var openFolder: UUID?
     /// The app that was in front at the shortcut; nothing of its window was read.
     var frontTarget: FrontTarget?
     var accessTrusted = PasteService.shared.isTrusted
@@ -175,6 +196,7 @@ final class MacPickerModel {
         clearArmed = false
         copied = nil
         fill = nil
+        openFolder = nil
     }
 
     // MARK: The list
@@ -183,6 +205,8 @@ final class MacPickerModel {
     /// again only when one changes, not on every arrow key or redraw.
     private struct ListKey: Equatable {
         var cutlings: [Cutling]
+        var folders: [CutlingFolder]
+        var openFolder: UUID?
         var history: [Cutling]
         var search: String
         var tab: MacPickerTab
@@ -212,7 +236,7 @@ final class MacPickerModel {
     var isSearching: Bool { !searchText.isEmpty }
 
     private var derived: (entries: [PickerEntry], savedCount: Int) {
-        let key = ListKey(cutlings: store.cutlings, history: store.historyCutlings, search: searchText, tab: tab,
+        let key = ListKey(cutlings: store.cutlings, folders: store.folders, openFolder: openFolder, history: store.historyCutlings, search: searchText, tab: tab,
                           words: CutlingWordsLive.shared.version, copied: copiedText?.id)
         if let cached, cached.key == key { return (cached.entries, cached.savedCount) }
         let made = derive()
@@ -242,16 +266,35 @@ final class MacPickerModel {
             .compactMap { byID[$0] }.filter { !excluding.contains($0.id) }.prefix(limit).map { $0 }
     }
 
+    /// The open folder while it exists; one deleted meanwhile leaves Saved at its top.
+    var shownFolder: CutlingFolder? { store.folder(openFolder) }
+
+    /// The folders at the top of Saved, under their header, or nothing when there are none.
+    private func folderEntries() -> [PickerEntry] {
+        guard !store.folders.isEmpty else { return [] }
+        let counts = store.folderCounts
+        return [.header(PickerHeader(id: "folders", title: .key("Folders"), count: store.folders.count))]
+            + store.folders.map { .folder(PickerFolder(folder: $0, count: counts[$0.id] ?? 0)) }
+    }
+
     private func derive() -> (entries: [PickerEntry], savedCount: Int) {
-        let groups = Cutling.pinnedFirst(store.cutlings)
+        let open = shownFolder
+        // Saved shows the open folder's cutlings, or those outside any folder; a search at the top looks through every one.
+        let groups = Cutling.pinnedFirst(isSearching && open == nil ? store.cutlings : store.contents(of: open?.id))
         var pinned = filter(groups.pinned)
         var rest = filter(groups.rest)
-        if isSearching {
+        if isSearching, open == nil {
             // A cutling whose words answer the search follows those that hold it.
             rest += about(searchText, limit: 12, excluding: Set((pinned + rest).map(\.id)))
         }
         let saved = pinned + rest
+        // Saved's count is every saved cutling's, wherever it sits, until a search narrows it.
+        let savedCount = isSearching ? saved.count : store.cutlings.count
         let history = filter(store.historyCutlings)
+        if !isSearching, tab == .saved, let open {
+            return ([.header(PickerHeader(id: "folder", title: .text(open.name), count: saved.count))]
+                + saved.map { .row(PickerRow(cutling: $0, isHistory: false, showsPin: $0.isPinned)) }, savedCount)
+        }
         if !isSearching, tab == .saved, let copied = copiedText {
             let copiedValue = copied.plainValue.trimmingCharacters(in: .whitespacesAndNewlines)
             let suggested = about(String(copiedValue.prefix(2_000)), limit: 3, excluding: [], minWords: 2)
@@ -263,13 +306,14 @@ final class MacPickerModel {
                 var entries: [PickerEntry] = [.header(PickerHeader(id: "suggestions", title: .key("Suggestions"), count: suggested.count,
                                                                     source: "From copied text"))]
                 entries += suggested.map { .row(PickerRow(cutling: $0, isHistory: false)) }
+                entries += folderEntries()
                 if !pinned.isEmpty {
                     entries += [.header(PickerHeader(id: "pinned", title: .key("Pinned"), count: pinned.count))]
                         + pinned.map { .row(PickerRow(cutling: $0, isHistory: false)) }
                 }
                 entries += [.header(PickerHeader(id: "cutlings", title: .key("Cutlings"), count: rest.count))]
                     + rest.map { .row(PickerRow(cutling: $0, isHistory: false)) }
-                return (entries, saved.count)
+                return (entries, savedCount)
             }
         }
         if isSearching {
@@ -283,26 +327,28 @@ final class MacPickerModel {
                                  history.map { PickerRow(cutling: $0, isHistory: true) }))
             }
             if tab == .history { sections.reverse() }
-            return (sections.flatMap { [PickerEntry.header($0.0)] + $0.1.map(PickerEntry.row) }, saved.count)
+            return (sections.flatMap { [PickerEntry.header($0.0)] + $0.1.map(PickerEntry.row) }, savedCount)
         }
         switch tab {
         case .saved:
-            guard !pinned.isEmpty else { return (saved.map { .row(PickerRow(cutling: $0, isHistory: false)) }, saved.count) }
-            return ([.header(PickerHeader(id: "pinned", title: .key("Pinned"), count: pinned.count))]
+            let folders = folderEntries()
+            guard !pinned.isEmpty || !folders.isEmpty else { return (saved.map { .row(PickerRow(cutling: $0, isHistory: false)) }, savedCount) }
+            let pinnedEntries: [PickerEntry] = pinned.isEmpty ? [] : [.header(PickerHeader(id: "pinned", title: .key("Pinned"), count: pinned.count))]
                 + pinned.map { .row(PickerRow(cutling: $0, isHistory: false)) }
-                + [.header(PickerHeader(id: "cutlings", title: .key("Cutlings"), count: rest.count))]
-                + rest.map { .row(PickerRow(cutling: $0, isHistory: false)) }, saved.count)
+            let restEntries: [PickerEntry] = rest.isEmpty ? [] : [.header(PickerHeader(id: "cutlings", title: .key("Cutlings"), count: rest.count))]
+                + rest.map { .row(PickerRow(cutling: $0, isHistory: false)) }
+            return (folders + pinnedEntries + restEntries, savedCount)
         case .history:
             return (MacPickerLogic.groupedByDay(history, date: \.createdDate).enumerated().flatMap { index, group in
                 [PickerEntry.header(PickerHeader(id: "day-\(group.day.timeIntervalSince1970)", title: .text(Self.dayName(group.day)),
                                                  hasClear: index == 0))]
                     + group.items.map { PickerEntry.row(PickerRow(cutling: $0, isHistory: true)) }
-            }, saved.count)
+            }, savedCount)
         }
     }
 
     func rowIDs(in entries: [PickerEntry]) -> [UUID] {
-        entries.compactMap { if case .row(let row) = $0 { row.cutling.id } else { nil } }
+        entries.compactMap(\.selectableID)
     }
 
     func selectedID(in entries: [PickerEntry]) -> UUID? {
@@ -318,6 +364,86 @@ final class MacPickerModel {
         guard let id = selectedID(in: entries) else { return nil }
         for case .row(let row) in entries where row.cutling.id == id { return row }
         return nil
+    }
+
+    private var selectedFolder: CutlingFolder? {
+        let entries = entries
+        guard let id = selectedID(in: entries) else { return nil }
+        for case .folder(let folder) in entries where folder.folder.id == id { return folder.folder }
+        return nil
+    }
+
+    // MARK: Folders
+
+    /// Opens a folder in place, its first row selected.
+    func open(_ folder: CutlingFolder) {
+        openFolder = folder.id
+        chosen = nil
+        previewing = nil
+    }
+
+    /// Leaves the open folder for the top of Saved, with the folder's row selected.
+    func closeFolder() {
+        chosen = openFolder
+        openFolder = nil
+        previewing = nil
+    }
+
+    /// The toolbar's Back: out of a form first, then out of a folder.
+    func back() {
+        if fill != nil { fillCancel() } else { closeFolder() }
+    }
+
+    /// A new folder, named in the system's alert; from a row's Move to Folder, that cutling goes in it.
+    func newFolder(moving cutling: Cutling? = nil) {
+        guard let name = askName(title: String(localized: "New Folder"), name: "") else { return }
+        let folder = store.addFolder(named: name)
+        if let cutling { store.move([cutling.id], to: folder.id) }
+    }
+
+    func rename(_ folder: CutlingFolder) {
+        guard let name = askName(title: String(localized: "Rename"), name: folder.name), var current = store.folder(folder.id) else { return }
+        current.name = name
+        store.updateFolder(current)
+    }
+
+    func deleteFolder(_ folder: CutlingFolder) {
+        let alert = NSAlert()
+        alert.messageText = String(localized: "Delete “\(folder.name)”?")
+        alert.informativeText = String(localized: "The cutlings in it stay in your library, outside any folder.")
+        alert.addButton(withTitle: String(localized: "Delete Folder")).hasDestructiveAction = true
+        alert.addButton(withTitle: String(localized: "Cancel"))
+        guard run(alert) == .alertFirstButtonReturn else { return }
+        if openFolder == folder.id { openFolder = nil }
+        store.deleteFolder(folder.id)
+    }
+
+    func move(_ cutling: Cutling, to folder: UUID?) {
+        store.move([cutling.id], to: folder)
+    }
+
+    /// Runs an alert from the picker, whose app is not the active one: without the panel's own style the alert would stand there
+    /// while the keys still went to the app behind it.
+    @discardableResult
+    private func run(_ alert: NSAlert) -> NSApplication.ModalResponse {
+        alert.window.styleMask.insert(.nonactivatingPanel)
+        return alert.runModal()
+    }
+
+    /// A name typed in the system's own alert, trimmed; nil when cancelled or left empty.
+    private func askName(title: String, name: String) -> String? {
+        let alert = NSAlert()
+        alert.messageText = title
+        let field = NSTextField(frame: NSRect(x: 0, y: 0, width: 240, height: 24))
+        field.stringValue = name
+        field.placeholderString = String(localized: "Name")
+        alert.accessoryView = field
+        alert.addButton(withTitle: String(localized: "Done"))
+        alert.addButton(withTitle: String(localized: "Cancel"))
+        alert.window.initialFirstResponder = field
+        guard run(alert) == .alertFirstButtonReturn else { return nil }
+        let typed = field.stringValue.trimmingCharacters(in: .whitespacesAndNewlines)
+        return typed.isEmpty ? nil : typed
     }
 
     private static let dayFormatter: DateFormatter = {
@@ -461,7 +587,7 @@ final class MacPickerModel {
     }
 
     func duplicate(_ cutling: Cutling) {
-        unlockFirst(icon: cutling.icon) { [store] in
+        unlockFirst(icon: cutling.icon) { [self, store] in
             guard !store.duplicate(cutling) else { return }
             // Refused: a count or character cap, or a picture whose file is gone. The panel has no alert of its own.
             let alert = NSAlert()
@@ -472,24 +598,24 @@ final class MacPickerModel {
                 alert.messageText = String(localized: "Couldn't Read Image")
                 alert.informativeText = String(localized: "The picture for this cutling is missing, so nothing was copied.")
             }
-            alert.runModal()
+            run(alert)
         }
     }
 
     func saveFromHistory(_ cutling: Cutling) {
-        unlockFirst(icon: cutling.icon) { [store] in
+        unlockFirst(icon: cutling.icon) { [self, store] in
             switch store.promoteHistoryToSaved(cutling.id) {
             case .saved: break
             case .shortened:
                 // A copy longer than a cutling holds was saved cut to fit: the panel has no toast, so an alert says so.
                 let alert = NSAlert()
                 alert.messageText = String(localized: "Added · shortened to fit")
-                alert.runModal()
+                run(alert)
             case .refused:
                 let alert = NSAlert()
                 alert.messageText = String(localized: "Limit Reached")
                 alert.informativeText = store.canAdd(cutling).reason ?? ""
-                alert.runModal()
+                run(alert)
             }
         }
     }
@@ -674,6 +800,7 @@ final class MacPickerModel {
         case 53: return escape()
         case 36, 76:
             if fill != nil { command ? fillFinish() : fillAdvance(); return true }
+            if let folder = selectedFolder { open(folder); return true }
             guard let row = selectedRow else { return true }
             activate(row.cutling, plainOnly: flags.contains(.option))
             return true
@@ -700,6 +827,8 @@ final class MacPickerModel {
         default: break
         }
         guard fill == nil else { return false }
+        // ⌘[ leaves an open folder, as Back does in Finder.
+        if key == "[", !shift, shownFolder != nil { closeFolder(); return true }
         // ⌘1 to ⌘9 act on the first nine rows, as in Raycast and Maccy; ⌥⌘1 and ⌥⌘2 change scope.
         if !shift, !flags.contains(.option), let at = MacPickerLogic.rowIndex(forDigit: key) {
             let rows = rowsInOrder
@@ -733,6 +862,7 @@ final class MacPickerModel {
         if previewing != nil { previewing = nil; return true }
         if clearArmed { clearArmed = false; return true }
         if !searchText.isEmpty { searchText = ""; return true }
+        if shownFolder != nil { closeFolder(); return true }
         return false
     }
 
@@ -765,12 +895,13 @@ final class MacPickerModel {
 
     #if DEBUG
     /// `-SNAPSHOT_QUERY <text>`, `-SNAPSHOT_SELECT <n>`, `-SNAPSHOT_PREVIEW`, `-SNAPSHOT_ACCESS_BAR`, `-SNAPSHOT_CLEAR_ARMED`,
-    /// `-SNAPSHOT_COPIED`, `-SNAPSHOT_PICKER_TAB history`: the state a capture shows, with no pointer or key from the owner.
+    /// `-SNAPSHOT_COPIED`, `-SNAPSHOT_PICKER_TAB history`, `-SNAPSHOT_OPEN_FOLDER YES` (with `-SNAPSHOT_FOLDERS`): the state a capture shows, with no pointer or key from the owner.
     private func applyDebugSwitches() {
         guard CutlingStore.isMacSnapshotMode else { return }
         let args = ProcessInfo.processInfo.arguments
         let defaults = UserDefaults.standard
         if defaults.string(forKey: "SNAPSHOT_PICKER_TAB") == "history" { tab = .history }
+        if defaults.bool(forKey: "SNAPSHOT_OPEN_FOLDER"), let first = store.folders.first { open(first) }
         if let query = defaults.string(forKey: "SNAPSHOT_QUERY") { searchText = query }
         forcesAccessBar = args.contains("-SNAPSHOT_ACCESS_BAR")
         clearArmed = args.contains("-SNAPSHOT_CLEAR_ARMED")

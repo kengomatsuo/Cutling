@@ -1066,3 +1066,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "Halte **%@** gedrückt und wähle **Löschen**.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Es ist nicht weg. Tippe oben auf %@ und dann auf **Zuletzt gelöscht**.";
 "Clear" = "Löschen";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Apps";
+"Symbols" = "Symbole";
+"Choose Photo" = "Foto auswählen";
+"Photo" = "Foto";
+"Type an app’s name in Search to use its icon." = "Gib in der Suche den Namen einer App ein, um ihr Symbol zu verwenden.";
+"No apps found" = "Keine Apps gefunden";
+"The App Store can’t be reached." = "Der App Store ist nicht erreichbar.";
+"Dictate" = "Diktieren";
+"Stop Dictation" = "Diktieren beenden";
+"Allow Dictation" = "Diktieren erlauben";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "Um per Sprache zu suchen, erlaube Cutling in den Einstellungen Mikrofon und Spracherkennung.";
+/* MARK: - Folders */
+"Folders" = "Ordner";
+"New Folder" = "Neuer Ordner";
+"Move to Folder" = "In Ordner bewegen";
+"Delete Folder" = "Ordner löschen";
+"Delete “%@”?" = "„%@“ löschen?";
+"The cutlings in it stay in your library, outside any folder." = "Die Cutlings darin bleiben in deiner Mediathek, außerhalb jedes Ordners.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "Halte eine Karte gedrückt und wähle dann In Ordner bewegen, um sie hierher zu legen.";
+"Fill-In Suggestions" = "Vorschläge beim Ausfüllen";
+"Suggest Dates" = "Datumsangaben vorschlagen";
+"Look in Copied Text Automatically" = "Automatisch im kopierten Text suchen";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "Aus: nur, wenn du auf „Im kopierten Text suchen“ tippst. Vollständiger Zugriff ist in beiden Fällen nötig.";
+"Offer Shared Values in the Keyboard" = "Werte aus Geteiltem in der Tastatur anbieten";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "10 Minuten lang nach „Cutling ausfüllen“. Gespeichert werden nur die gefundenen Werte, nie der Text oder das Bild.";

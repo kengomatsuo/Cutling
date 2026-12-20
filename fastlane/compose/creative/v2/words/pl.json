@@ -19,8 +19,8 @@
          "h": "[5000] cutlingów",
          "s": "Wcześniej było ich 100, a\u00a0każdy zmieści cały\u00a0e-mail."},
    "6": {"k": "iPhone, iPad i\u00a0Mac",
-         "h": "Płacisz [raz].",
-         "s": "Jeden zakup na wszystkie trzy, bez konta i\u00a0bez abonamentu."}
+         "h": "Bez [subskrypcji].",
+         "s": "Konta też nie zakładasz. Twój iCloud synchronizuje na nich wszystko, co zapiszesz."}
   },
   "mac": {
    "1": {"k": "Napisz raz, wysyłaj wszystkim",
@@ -34,8 +34,8 @@
          "h": "Zmieni się też na\u00a0[iPhonie].",
          "s": "Synchronizuje się przez Twój własny iCloud, bez\u00a0zakładania konta."},
    "5": {"k": "iPhone, iPad i\u00a0Mac",
-         "h": "Płacisz [raz].",
-         "s": "Jeden zakup na wszystkie trzy, bez konta i\u00a0bez abonamentu."}
+         "h": "Bez [subskrypcji].",
+         "s": "Konta też nie zakładasz. Twój iCloud synchronizuje na nich wszystko, co zapiszesz."}
   }
  }
 }

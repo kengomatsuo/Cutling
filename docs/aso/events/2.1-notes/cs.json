@@ -1,0 +1,42 @@
+{
+ "folders": {
+  "text": "Cutlingy si teď můžeš ukládat do složek. Klepni na + a vyber „Nová složka“, potom na složce podrž prst a v okně „Vybrat ikonu“ jí dej ikonu a barvu. Přetáhni karty na složku, nebo jich vyber víc a použij „Přesunout do složky“. Složka se otevře přímo v knihovně a hledání nahoře dál najde i cutlingy v ní. Když složku smažeš, její cutlingy zůstanou v knihovně.",
+  "back": "Cutlings you can now save into folders. Tap + and choose “New Folder”, then hold a finger on the folder and in the “Choose Icon” window give it an icon and a color. Drag cards onto a folder, or select more of them and use “Move to Folder”. The folder opens right in the library and the search at the top still finds the cutlings in it too. When you delete a folder, its cutlings stay in the library."
+ },
+ "keyboard_folders": {
+  "text": "Tvoje složky jsou i na klávesnici Cutling. Klepni na jednu a její cutlingy se otevřou na stejném místě, s klávesou „Zpět“ pro návrat. Složky se synchronizují přes iCloud, takže je máš stejné na všech zařízeních.",
+  "back": "Your folders are also on the Cutling keyboard. Tap one and its cutlings open in the same place, with a “Back” key for returning. The folders sync through iCloud, so you have them the same on all devices."
+ },
+ "sidebar": {
+  "text": "Na iPadu a na rozloženém iPhonu Duo má knihovna postranní panel s položkami „Cutlingy“, „Nedávno smazané“ a tvými složkami. Tam se okno „Vybrat ikonu“ otevírá uprostřed obrazovky a jeho malá ikona zůstává na liště nahoře, ať posuneš jakkoli daleko.",
+  "back": "On iPad and on an unfolded iPhone Duo the library has a sidebar with the items “Cutlings”, “Recently Deleted” and your folders. There the “Choose Icon” window opens in the middle of the screen and its small icon stays on the bar at the top, however far you scroll."
+ },
+ "icon_pictures": {
+  "text": "Ikonou karty teď může být i tvoje fotka nebo ikona aplikace. V okně „Vybrat ikonu“ vyber fotku v části „Obrázek“, nebo napiš název aplikace a v části „Aplikace“ klepni na její ikonu. Ikony aplikací pocházejí z App Storu, takže k jejich hledání potřebuješ připojení. Vybraný obrázek se uloží v zařízení, ukáže se na klávesnici Cutling, funguje offline a přes iCloud se synchronizuje spolu s kartou.",
+  "back": "The icon of a card can now also be your photo or an app's icon. In the “Choose Icon” window choose a photo in the “Image” part, or type an app's name and in the “Apps” part tap its icon. App icons come from the App Store, so to search for them you need a connection. The chosen picture is saved on the device, shows on the Cutling keyboard, works offline and syncs through iCloud together with the card."
+ },
+ "voice_search": {
+  "text": "Hledat můžeš i hlasem. Vyhledávací pole v knihovně, v okně „Vybrat ikonu“ a v okně „Proměnné“ teď mají mikrofon. Co řekneš, se rozpozná přímo v iPhonu nebo iPadu, a proto se mikrofon objeví všude, kde to tvoje zařízení ve tvém jazyce umí.",
+  "back": "You can search by voice too. The search fields in the library, in the “Choose Icon” window and in the “Variables” window now have a microphone. What you say is recognized right in the iPhone or iPad, and so the microphone appears everywhere your device can do it in your language."
+ },
+ "keyboard": {
+  "text": "Klávesnice Cutling se otevírá rychleji, když máš tisíce cutlingů. Když z klávesnice napíšeš cutling, už ti ho hned znovu nenabídne, a ani žádný skoro stejný.",
+  "back": "The Cutling keyboard opens faster when you have thousands of cutlings. When you type a cutling from the keyboard, it no longer offers it to you again right away, and not any nearly identical one either."
+ },
+ "fixes": {
+  "text": "Připnuté cutlingy teď zůstávají připnuté na všech tvých zařízeních. V iOS 17 už okno „Vybrat ikonu“ neukazuje prázdná pole u symbolů, které mají jen pozdější verze iOS. A když je Cutling odemčený, Nastavení už neukazuje kartu, která to oznamuje.",
+  "back": "Pinned cutlings now stay pinned on all your devices. In iOS 17 the “Choose Icon” window no longer shows empty fields for symbols that only later versions of iOS have. And when Cutling is unlocked, Settings no longer shows a card announcing it."
+ },
+ "mac_folders": {
+  "text": "Cutlingy si teď můžeš ukládat do složek. Ve výběru klikni na + a vyber „Nová složka“, potom klikni na cutling s podrženou klávesou Control a vyber „Přesunout do složky“. Složky jsou nahoře v „Uložené“ a otevírají se na místě: klávesa Return otevře vybranou složku, klávesa Esc nebo tlačítko „Zpět“ tě z ní zase vyvede. Hledání nahoře dál najde i cutlingy uvnitř, a když složku smažeš, její cutlingy zůstanou v knihovně. Složky se synchronizují přes iCloud, takže je máš stejné na všech zařízeních.",
+  "back": "Cutlings you can now save into folders. In the picker click + and choose “New Folder”, then click a cutling with the Control key held and choose “Move to Folder”. The folders are at the top of “Saved” and open in place: the Return key opens the selected folder, the Esc key or the “Back” button leads you out of it again. The search at the top still finds the cutlings inside too, and when you delete a folder, its cutlings stay in the library. The folders sync through iCloud, so you have them the same on all devices."
+ },
+ "mac_pictures": {
+  "text": "Cutling, jehož ikonou je fotka nebo ikona aplikace vybraná na jiném tvém zařízení, teď ten obrázek ukazuje i ve výběru.",
+  "back": "A cutling whose icon is a photo or an app's icon chosen on another device of yours now shows that picture in the picker too."
+ },
+ "mac_fixes": {
+  "text": "Tlačítka +, „Více“ a „Zpět“ ve výběru teď reagují kdekoli na svém kruhu a přepnutí mezi „Uložené“ a „Historie“ už seznam neposouvá. Připnuté cutlingy teď zůstávají připnuté na všech tvých zařízeních. A když je Cutling odemčený, Nastavení už neukazuje kartu, která to oznamuje.",
+  "back": "The +, “More” and “Back” buttons in the picker now react anywhere on their circle and switching between “Saved” and “History” no longer shifts the list. Pinned cutlings now stay pinned on all your devices. And when Cutling is unlocked, Settings no longer shows a card announcing it."
+ }
+}

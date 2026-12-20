@@ -29,7 +29,7 @@ sentence, at most about 32 characters on iPhone; `f` is a fine line in frame 8.
 | 7.s | | Today's date, typed on whatever day you paste. |
 | 8.h | An iPad, an iPhone and a Mac showing the same saved texts | On every device. |
 | 8.s | | iPhone, iPad and Mac, kept in sync. |
-| 8.f | | You pay once. No account, no subscription. |
+| 8.f | | No account, no subscription. |
 
 Demo data inside the drawn screens (written as the person in the picture would write them):
 

@@ -1,0 +1,10 @@
+{
+  "free": {
+    "text": "5 szövegrészlet örökre ingyenes, egyetlen vásárlással pedig bármennyit menthetsz iPhone-on, iPaden és Macen",
+    "back": "5 text snippets are free forever, and with a single purchase you can save any number on iPhone, iPad and Mac"
+  },
+  "mac": {
+    "text": "Macen a vágólap-előzményekből kimarad minden, amit a jelszókezelő rejtettnek jelöl, így a másolt jelszavak is",
+    "back": "On the Mac, everything the password manager marks as hidden is left out of the clipboard history, and so are copied passwords"
+  }
+}

@@ -1066,3 +1066,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "Mantenha **%@** pressionado e escolha **Excluir**.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Não sumiu. Toque em %@ no alto e depois em **Excluídos recentemente**.";
 "Clear" = "Limpar";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Apps";
+"Symbols" = "Símbolos";
+"Choose Photo" = "Escolher fotografia";
+"Photo" = "Fotografia";
+"Type an app’s name in Search to use its icon." = "Escreva o nome de uma app em Pesquisar para usar o respetivo ícone.";
+"No apps found" = "Nenhuma app encontrada";
+"The App Store can’t be reached." = "Não é possível aceder à App Store.";
+"Dictate" = "Ditar";
+"Stop Dictation" = "Parar ditado";
+"Allow Dictation" = "Permitir ditado";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "Para pesquisar a falar, permita o Microfone e o Reconhecimento de fala para o Cutling em Definições.";
+/* MARK: - Folders */
+"Folders" = "Pastas";
+"New Folder" = "Nova pasta";
+"Move to Folder" = "Mover para pasta";
+"Delete Folder" = "Apagar pasta";
+"Delete “%@”?" = "Apagar “%@”?";
+"The cutlings in it stay in your library, outside any folder." = "Os Cutlings que contém ficam na sua biblioteca, fora de qualquer pasta.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "Mantenha premido um cartão e escolha Mover para pasta para o colocar aqui.";
+"Fill-In Suggestions" = "Sugestões de preenchimento";
+"Suggest Dates" = "Sugerir datas";
+"Look in Copied Text Automatically" = "Procurar automaticamente no texto copiado";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "Desativado: só quando toca em “Procurar no texto copiado”. O Acesso total é necessário em ambos os casos.";
+"Offer Shared Values in the Keyboard" = "Oferecer no teclado os valores partilhados";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "Durante 10 minutos após “Preencher um Cutling”. Só são guardados os valores encontrados, não o texto nem a imagem.";

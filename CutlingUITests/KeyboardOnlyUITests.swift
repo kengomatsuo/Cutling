@@ -60,10 +60,12 @@ final class KeyboardOnlyUITests: XCTestCase {
     /// What holds keyboard focus now, as "type|identifier|label", or "none".
     @MainActor
     private func focused(_ app: XCUIApplication) -> String {
-        let hit = app.descendants(matching: .any).matching(NSPredicate(format: "hasFocus == 1")).allElementsBoundByIndex
-        let named = hit.filter { $0.elementType != .application && $0.elementType != .window }
-        let pick = named.last
-        guard let e = pick else { return "none" }
+        // One snapshot of the tree: elements bound from a query are resolved again when read, and focus that moved in between
+        // recorded "Failed to get matching snapshot: No matches found for hasFocus == 1".
+        let root: XCUIElementSnapshot
+        do { root = try app.snapshot() } catch { XCTFail("No snapshot of the app to read focus from: \(error)"); return "none" }
+        func all(_ s: XCUIElementSnapshot) -> [XCUIElementSnapshot] { [s] + s.children.flatMap(all) }
+        guard let e = all(root).last(where: { $0.hasFocus && $0.elementType != .application && $0.elementType != .window }) else { return "none" }
         return "\(e.elementType.rawValue)|\(e.identifier)|\(e.label)|\(e.frame.integral)"
     }
 
@@ -308,7 +310,7 @@ final class KeyboardOnlyUITests: XCTestCase {
         // 7. Use it from the app's Copy flow: the card, then the fill-in sheet by keys.
         let filled = app.staticTexts["Order reply"].firstMatch
         note("w1 the new cutling is on the grid: \(filled.waitForExistence(timeout: 10))")
-        note("w1 copy: TOUCH needed to tap the card (no key reaches a card, or Tab/Space did?)")
+        note("w1 copy: a key reaches the card, or its corner button takes a touch")
         var viaKey = false
         for i in 1...25 where !viaKey {
             key(app, .tab, wait: 0)
@@ -316,7 +318,8 @@ final class KeyboardOnlyUITests: XCTestCase {
             if f.contains("Order reply") { note("w1 copy: Tab \(i) focused the card: \(f)"); key(app, .space, wait: 2); viaKey = any(app, "fillInField").exists; break }
         }
         note("w1 copy: Tab+Space on the card opened the fill-in sheet: \(viaKey)")
-        if !viaKey { filled.tap(); sleep(2) }
+        // A tap on the card opens its editor since 2.0: its corner button copies it, which asks for the blank.
+        if !viaKey { filled.tapCardCopyButton(); sleep(2) }
         let field = any(app, "fillInField")
         XCTAssertTrue(field.waitForExistence(timeout: 10), "No fill-in sheet")
         shot("w1_12_fill_in_sheet")

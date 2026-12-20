@@ -1066,3 +1066,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "**%@** दाबून धरा, मग **हटवा** निवडा.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "ते गेलेले नाही. वर %@ वर टॅप करा, मग **अलीकडे हटवलेले**.";
 "Clear" = "साफ करा";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "ॲप्स";
+"Symbols" = "चिन्हे";
+"Choose Photo" = "फोटो निवडा";
+"Photo" = "फोटो";
+"Type an app’s name in Search to use its icon." = "एखाद्या ॲपचा आयकॉन वापरण्यासाठी शोधामध्ये त्याचे नाव टाइप करा.";
+"No apps found" = "कोणतेही ॲप सापडले नाही";
+"The App Store can’t be reached." = "App Store पर्यंत पोहोचता येत नाही.";
+"Dictate" = "डिक्टेट करा";
+"Stop Dictation" = "डिक्टेशन थांबवा";
+"Allow Dictation" = "डिक्टेशनला परवानगी द्या";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "बोलून शोधण्यासाठी, सेटिंग्जमध्ये कटलिंगला मायक्रोफोन आणि स्पीच रेकग्निशनची परवानगी द्या.";
+/* MARK: - Folders */
+"Folders" = "फोल्डर";
+"New Folder" = "नवीन फोल्डर";
+"Move to Folder" = "फोल्डरमध्ये हलवा";
+"Delete Folder" = "फोल्डर हटवा";
+"Delete “%@”?" = "“%@” हटवायचे?";
+"The cutlings in it stay in your library, outside any folder." = "त्यातील कटलिंग तुमच्या लायब्ररीतच राहतात, कोणत्याही फोल्डरच्या बाहेर.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "एखादे कार्ड धरून ठेवा, नंतर ते इथे ठेवण्यासाठी फोल्डरमध्ये हलवा निवडा.";
+"Fill-In Suggestions" = "रिकाम्या जागांसाठी सूचना";
+"Suggest Dates" = "तारखा सुचवा";
+"Look in Copied Text Automatically" = "कॉपी केलेल्या मजकुरात आपोआप पहा";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "बंद असताना, तुम्ही “कॉपी केलेल्या मजकुरात पहा” वर टॅप केल्यावरच पाहिले जाते. चालू असो वा बंद, पूर्ण प्रवेश आवश्यक आहे.";
+"Offer Shared Values in the Keyboard" = "शेअरमधून मिळालेली माहिती कीबोर्डवर दाखवा";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "“कटलिंग भरा” वापरल्यानंतर १० मिनिटे दाखवली जाते. फक्त सापडलेली माहिती साठवली जाते, शेअर केलेला मजकूर किंवा चित्र नाही.";

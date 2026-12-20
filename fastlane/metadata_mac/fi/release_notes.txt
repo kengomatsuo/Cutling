@@ -1,1 +1,5 @@
-Kuvakkeet näkyvät nyt täytettyinä aina, kun symbolista on täytetty muoto. Tämä koskee myös jo valitsemiasi kuvakkeita, joten aiemmin valitsemasi henkilökortti ei enää näy pelkkänä ääriviivana.
+Pidä cutlingisi kansioissa. Osoita valitsimessa + ja valitse ”Uusi kansio”, sitten Ctrl-osoita cutlingia ja valitse ”Siirrä kansioon”. Kansiosi ovat ”Tallennetut”-luettelon yläosassa ja avautuvat paikallaan: rivinvaihtonäppäin avaa valitun kansion, ja Esc-näppäin tai ”Takaisin”-painike vie sinut taas ulos. Yläreunan haku löytää edelleen myös kansioissa olevat cutlingit, ja jos poistat kansion, sen cutlingit jäävät kirjastoosi. Kansiot synkronoituvat iCloudin kautta, joten ne ovat samat kaikilla laitteillasi.
+
+Jos cutlingin kuvake on valokuva tai apin kuvake, jonka valitsit toisella laitteellasi, valitsin näyttää nyt sen kuvan.
+
+Valitsimen +-, ”Lisää”- ja ”Takaisin”-painikkeet reagoivat nyt osoitukseen missä kohtaa ympyrää tahansa, eikä luettelo enää liu'u, kun vaihdat ”Tallennetut”- ja ”Historia”-luettelon välillä. Kiinnitetyt cutlingit pysyvät nyt kiinnitettyinä kaikilla laitteillasi. Ja kun Cutlingin lukitus on avattu, ”Asetukset” ei enää näytä korttia, joka kertoo siitä.

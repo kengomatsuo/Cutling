@@ -26,8 +26,8 @@
          "h": "[5,000] Cutling",
          "s": "Dulu hanya 100, dan setiap satu boleh memuatkan e-mel penuh."},
    "6": {"k": "Untuk iPhone, iPad dan Mac",
-         "h": "Hanya bayar [sekali]",
-         "s": "Satu pembelian untuk ketiga-tiganya, tanpa akaun atau langganan."}
+         "h": "Tanpa [langganan]",
+         "s": "Akaun pun tidak perlu. iCloud anda sendiri menyegerakkan cutling pada ketiga-tiganya."}
   },
   "mac": {
    "1": {"k": "Tulis sekali, hantar kepada semua",
@@ -41,8 +41,8 @@
          "h": "Ia turut berubah pada [iPhone]",
          "s": "Disegerakkan melalui iCloud anda sendiri, tanpa perlu mendaftar akaun."},
    "5": {"k": "Untuk iPhone, iPad dan Mac",
-         "h": "Hanya bayar [sekali]",
-         "s": "Satu pembelian untuk ketiga-tiganya, tanpa akaun atau langganan."}
+         "h": "Tanpa [langganan]",
+         "s": "Akaun pun tidak perlu. iCloud anda sendiri menyegerakkan cutling pada ketiga-tiganya."}
   }
  }
 }

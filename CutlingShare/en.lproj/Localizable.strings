@@ -162,3 +162,12 @@
 
 /* Data layer: Shortcuts and limits */
 "You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Apps";
+"Symbols" = "Symbols";
+"Choose Photo" = "Choose Photo";
+"Photo" = "Photo";
+"Type an app’s name in Search to use its icon." = "Type an app’s name in Search to use its icon.";
+"No apps found" = "No apps found";
+"The App Store can’t be reached." = "The App Store can’t be reached.";

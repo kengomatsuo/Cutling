@@ -149,3 +149,12 @@
 
 /* Data layer: Shortcuts and limits */
 "You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Dosegel si največ — %lld znakov v vseh besedilnih cutlingih skupaj. Izbriši nekaj besedila, da boš lahko dodal novo.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Aplikacije";
+"Symbols" = "Simboli";
+"Choose Photo" = "Izberi fotografijo";
+"Photo" = "Fotografija";
+"Type an app’s name in Search to use its icon." = "V Iskanje vnesite ime aplikacije, da uporabite njeno ikono.";
+"No apps found" = "Ni najdenih aplikacij";
+"The App Store can’t be reached." = "App Store ni dosegljiv.";

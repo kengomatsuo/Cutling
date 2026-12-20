@@ -3,3 +3,7 @@ CFBundleDisplayName = "कटलिंग";
 "New Text Cutling" = "नया टेक्स्ट कटलिंग";
 "New Image Cutling" = "नया इमेज कटलिंग";
 NSAppleEventsUsageDescription = "कटलिंग उन शॉर्टकट को चलाता है जिनका नाम आपके कटलिंग में है, और जो वे लौटाते हैं उसे टाइप करता है।";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+NSMicrophoneUsageDescription = "जब आप खोज डिक्टेट करते हैं तो कटलिंग सुनता है। आप जो कहते हैं वह इसी डिवाइस पर पहचाना जाता है और कभी बाहर नहीं जाता।";
+NSSpeechRecognitionUsageDescription = "कटलिंग आपकी कही बात को खोज के शब्दों में बदलता है, सिर्फ़ इसी डिवाइस पर।";

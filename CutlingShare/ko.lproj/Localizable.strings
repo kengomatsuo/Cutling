@@ -163,3 +163,12 @@
 
 /* Data layer: Shortcuts and limits */
 "You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "모든 텍스트 컷링을 합친 글자 수가 한도인 %lld자에 도달했습니다. 더 추가하려면 텍스트를 일부 삭제하세요.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "앱";
+"Symbols" = "기호";
+"Choose Photo" = "사진 선택";
+"Photo" = "사진";
+"Type an app’s name in Search to use its icon." = "앱 아이콘을 사용하려면 검색에 앱 이름을 입력하십시오.";
+"No apps found" = "앱을 찾을 수 없음";
+"The App Store can’t be reached." = "App Store에 연결할 수 없습니다.";

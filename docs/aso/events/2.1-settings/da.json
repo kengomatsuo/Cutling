@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "Forslag til udfyldning",
+    "back": "Suggestions for filling in"
+  },
+  "Suggest Dates": {
+    "text": "Foreslå datoer",
+    "back": "Suggest dates"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "Kig automatisk i kopieret tekst",
+    "back": "Look automatically in copied text"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "Fra: kun når du trykker på ”Kig i kopieret tekst”. Fuld adgang er nødvendig i begge tilfælde.",
+    "back": "Off: only when you tap \"Look in copied text\". Full access is necessary in both cases."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "Tilbyd delte værdier i tastaturet",
+    "back": "Offer shared values in the keyboard"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "I 10 minutter efter ”Udfyld en Cutling”. Kun de fundne værdier gemmes, ikke teksten eller billedet.",
+    "back": "For 10 minutes after \"Fill in a Cutling\". Only the found values are saved, not the text or the picture."
+  }
+}

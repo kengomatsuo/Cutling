@@ -149,3 +149,12 @@
 
 /* Data layer: Shortcuts and limits */
 "You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "మీ అన్ని వచనం కట్లింగ్‌లలో కలిపి %lld అక్షరాల గరిష్ఠ పరిమితిని చేరుకున్నారు. మరిన్ని జోడించడానికి కొంత వచనాన్ని తొలగించండి.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "యాప్‌లు";
+"Symbols" = "చిహ్నాలు";
+"Choose Photo" = "ఫోటోను ఎంచుకోండి";
+"Photo" = "ఫోటో";
+"Type an app’s name in Search to use its icon." = "యాప్ ఐకాన్‌ను ఉపయోగించడానికి శోధనలో దాని పేరు టైప్ చేయండి.";
+"No apps found" = "యాప్‌లు ఏవీ కనుగొనబడలేదు";
+"The App Store can’t be reached." = "App Storeను చేరుకోలేకపోతున్నాము.";

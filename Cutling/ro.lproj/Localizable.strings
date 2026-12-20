@@ -1066,3 +1066,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "Ține apăsat pe **%@**, apoi alege **Șterge**.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Nu a dispărut. Atinge %@ sus, apoi **Șterse recent**.";
 "Clear" = "Șterge";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Aplicații";
+"Symbols" = "Simboluri";
+"Choose Photo" = "Alege o poză";
+"Photo" = "Poză";
+"Type an app’s name in Search to use its icon." = "Scrie numele unei aplicații în Căutare pentru a-i folosi pictograma.";
+"No apps found" = "Nu s-au găsit aplicații";
+"The App Store can’t be reached." = "App Store nu poate fi accesat.";
+"Dictate" = "Dictează";
+"Stop Dictation" = "Oprește dictarea";
+"Allow Dictation" = "Permite dictarea";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "Pentru a căuta vorbind, permite Microfonul și Recunoașterea vorbirii pentru Cutling în Configurări.";
+/* MARK: - Folders */
+"Folders" = "Dosare";
+"New Folder" = "Dosar nou";
+"Move to Folder" = "Mută în dosar";
+"Delete Folder" = "Șterge dosarul";
+"Delete “%@”?" = "Ștergi „%@”?";
+"The cutlings in it stay in your library, outside any folder." = "Cutling-urile din el rămân în biblioteca ta, în afara oricărui dosar.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "Ține apăsat un card, apoi alege Mută în dosar pentru a-l pune aici.";
+"Fill-In Suggestions" = "Sugestii de completare";
+"Suggest Dates" = "Sugerează date calendaristice";
+"Look in Copied Text Automatically" = "Caută automat în textul copiat";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "Dezactivat: doar când atingi „Caută în textul copiat”. Acces complet este necesar în ambele cazuri.";
+"Offer Shared Values in the Keyboard" = "Oferă în tastatură valorile partajate";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "Timp de 10 minute după „Completează Cutling”. Se salvează doar valorile găsite, nu și textul sau imaginea.";

@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "শূন্যস্থানের জন্য পরামর্শ",
+    "back": "Suggestions for blanks"
+  },
+  "Suggest Dates": {
+    "text": "তারিখের পরামর্শ",
+    "back": "Date suggestions"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "কপি করা লেখায় স্বয়ংক্রিয়ভাবে খুঁজুন",
+    "back": "Search in copied text automatically"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "বন্ধ থাকলে, শুধু আপনি “কপি করা লেখায় খুঁজুন” ট্যাপ করলেই খোঁজা হয়। চালু বা বন্ধ, দুই ক্ষেত্রেই সম্পূর্ণ অ্যাক্সেস দরকার।",
+    "back": "When off, it searches only when you tap “Look in Copied Text”. On or off, Full Access is needed in both cases."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "শেয়ার থেকে পাওয়া তথ্য কীবোর্ডে দেখান",
+    "back": "Show information found from sharing in the keyboard"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "“কাটলিং পূরণ করুন” ব্যবহারের পর ১০ মিনিট দেখানো হয়। শুধু পাওয়া তথ্যই সংরক্ষণ করা হয়, শেয়ার করা লেখা বা ছবি নয়।",
+    "back": "Shown for 10 minutes after using “Fill a Cutling”. Only the information found is stored, not the shared text or picture."
+  }
+}

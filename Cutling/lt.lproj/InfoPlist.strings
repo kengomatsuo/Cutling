@@ -3,3 +3,7 @@ CFBundleDisplayName = "Cutling";
 "New Text Cutling" = "Naujas teksto Cutling";
 "New Image Cutling" = "Naujas vaizdo Cutling";
 NSAppleEventsUsageDescription = "„Cutling“ vykdo tavo cutlinguose nurodytas sparčiąsias komandas ir įveda tai, ką jos grąžina.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+NSMicrophoneUsageDescription = "„Cutling“ klauso, kol diktuoji paiešką. Ką sakai, atpažįstama šiame įrenginyje ir niekada jo nepalieka.";
+NSSpeechRecognitionUsageDescription = "„Cutling“ tavo žodžius paverčia paieškos žodžiais tik šiame įrenginyje.";

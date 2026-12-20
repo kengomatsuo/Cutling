@@ -1,0 +1,42 @@
+{
+ "folders": {
+  "text": "Deine Cutlings lassen sich jetzt in Ordnern sammeln. Tippe auf + und wähle „Neuer Ordner“; halte den Ordner danach gedrückt, um ihm in „Symbol wählen“ ein Symbol und eine Farbe zu geben. Zieh Karten auf einen Ordner, oder wähle mehrere aus und nutze „In Ordner bewegen“. Ein Ordner öffnet sich direkt in deiner Mediathek, und die Suche ganz oben findet die Cutlings darin weiterhin. Löschst du einen Ordner, bleiben seine Cutlings in deiner Mediathek.",
+  "back": "Your Cutlings can now be collected in folders. Tap + and choose “New Folder”; afterwards hold the folder pressed to give it a symbol and a color in “Choose Icon”. Drag cards onto a folder, or select several and use “Move to Folder”. A folder opens directly in your library, and the search at the very top still finds the Cutlings in it. If you delete a folder, its Cutlings stay in your library."
+ },
+ "keyboard_folders": {
+  "text": "Deine Ordner sind auch in der Cutling-Tastatur. Tippst du auf einen, öffnen sich seine Cutlings an derselben Stelle, mit einer Taste „Zurück“, die dich wieder hinausbringt. Ordner werden über iCloud synchronisiert, sodass sie auf all deinen Geräten gleich sind.",
+  "back": "Your folders are also in the Cutling keyboard. If you tap one, its Cutlings open in the same place, with a key “Back” that brings you out again. Folders are synced via iCloud, so that they are the same on all your devices."
+ },
+ "sidebar": {
+  "text": "Auf dem iPad und auf dem aufgeklappten iPhone Duo hat die Mediathek eine Seitenleiste mit „Cutlings“, „Zuletzt gelöscht“ und deinen Ordnern. Dort öffnet sich „Symbol wählen“ in der Mitte des Bildschirms, und sein kleines Symbol bleibt oben in der Leiste, egal wie weit du scrollst.",
+  "back": "On the iPad and on the unfolded iPhone Duo the library has a sidebar with “Cutlings”, “Recently Deleted” and your folders. There “Choose Icon” opens in the middle of the screen, and its small symbol stays at the top in the bar, no matter how far you scroll."
+ },
+ "icon_pictures": {
+  "text": "Statt eines Symbols kann eine Karte jetzt auch eines deiner Fotos oder das Icon einer App zeigen. Wähle in „Symbol wählen“ unter „Bild“ ein Foto aus, oder gib den Namen einer App ein und tippe unter „Apps“ auf ihr Icon. App-Icons kommen aus dem App Store, zum Finden brauchst du also eine Internetverbindung. Einmal gewählt, wird das Bild auf deinem Gerät gespeichert, erscheint in der Cutling-Tastatur, funktioniert offline und wird mit der Karte über iCloud synchronisiert.",
+  "back": "Instead of a symbol a card can now also show one of your photos or the icon of an app. In “Choose Icon” choose a photo under “Image”, or enter the name of an app and tap its icon under “Apps”. App icons come from the App Store, so to find them you need an internet connection. Once chosen, the picture is saved on your device, appears in the Cutling keyboard, works offline and is synced with the card via iCloud."
+ },
+ "voice_search": {
+  "text": "Suchen geht jetzt auch per Sprache. Die Suchfelder in deiner Mediathek, in „Symbol wählen“ und in „Variablen“ haben jetzt ein Mikrofon. Was du sagst, wird direkt auf deinem iPhone oder iPad erkannt, darum erscheint das Mikrofon überall dort, wo dein Gerät das in deiner Sprache kann.",
+  "back": "Searching now also works by speech. The search fields in your library, in “Choose Icon” and in “Variables” now have a microphone. What you say is recognized directly on your iPhone or iPad, therefore the microphone appears everywhere your device can do that in your language."
+ },
+ "keyboard": {
+  "text": "Die Cutling-Tastatur öffnet sich schneller, wenn du Tausende Cutlings hast. Hast du einen Cutling über die Tastatur eingegeben, schlägt sie dir diesen oder einen fast gleichen nicht mehr sofort wieder vor.",
+  "back": "The Cutling keyboard opens faster when you have thousands of Cutlings. Once you have entered a Cutling via the keyboard, it no longer immediately suggests this one or an almost identical one back to you."
+ },
+ "fixes": {
+  "text": "Angeheftete Cutlings bleiben jetzt auf all deinen Geräten angeheftet. Unter iOS 17 zeigt „Symbol wählen“ keine leeren Felder mehr für Symbole, die es erst in späteren iOS-Versionen gibt. Und ist Cutling freigeschaltet, zeigen die Einstellungen keine Karte mehr, die das meldet.",
+  "back": "Pinned Cutlings now stay pinned on all your devices. Under iOS 17 “Choose Icon” no longer shows empty fields for symbols that only exist in later iOS versions. And when Cutling is unlocked, Settings no longer show a card reporting it."
+ },
+ "mac_folders": {
+  "text": "Deine Cutlings lassen sich jetzt in Ordnern sammeln. Klicke in der Auswahl auf + und wähle „Neuer Ordner“, dann klicke bei gedrückter Taste „ctrl“ auf einen Cutling und wähle „In Ordner bewegen“. Deine Ordner stehen oben in „Gesichert“ und öffnen sich an Ort und Stelle: Der Zeilenschalter öffnet den ausgewählten, und die Taste „esc“ oder die Schaltfläche „Zurück“ führt dich wieder hinaus. Die Suche ganz oben findet die Cutlings darin weiterhin, und löschst du einen Ordner, bleiben seine Cutlings in deiner Mediathek. Ordner werden über iCloud synchronisiert, sodass sie auf all deinen Geräten gleich sind.",
+  "back": "Your Cutlings can now be collected in folders. In the picker click + and choose “New Folder”, then click a Cutling while holding the “ctrl” key and choose “Move to Folder”. Your folders stand at the top of “Saved” and open in place: the Return key opens the selected one, and the “esc” key or the “Back” button leads you out again. The search at the very top still finds the Cutlings in them, and if you delete a folder, its Cutlings stay in your library. Folders are synced via iCloud, so that they are the same on all your devices."
+ },
+ "mac_pictures": {
+  "text": "Ein Cutling, dem du auf einem deiner anderen Geräte ein Foto oder ein App-Icon als Bild gegeben hast, zeigt dieses Bild jetzt auch in der Auswahl.",
+  "back": "A Cutling to which you gave a photo or an app icon as its picture on one of your other devices now shows this picture in the picker too."
+ },
+ "mac_fixes": {
+  "text": "Die Schaltflächen +, „Mehr“ und „Zurück“ in der Auswahl reagieren jetzt überall auf ihrem Kreis, und beim Wechsel zwischen „Gesichert“ und „Verlauf“ rutscht die Liste nicht mehr. Angeheftete Cutlings bleiben jetzt auf all deinen Geräten angeheftet. Und ist Cutling freigeschaltet, zeigen die Einstellungen keine Karte mehr, die das meldet.",
+  "back": "The buttons +, “More” and “Back” in the picker now react everywhere on their circle, and when switching between “Saved” and “History” the list no longer slides. Pinned Cutlings now stay pinned on all your devices. And when Cutling is unlocked, Settings no longer show a card reporting it."
+ }
+}

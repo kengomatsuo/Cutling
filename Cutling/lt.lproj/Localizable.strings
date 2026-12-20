@@ -1066,3 +1066,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "Palieskite ir palaikykite **%@**, tada pasirinkite **Ištrinti**.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Jis nedingo. Viršuje palieskite %@, tada **Neseniai pašalinti**.";
 "Clear" = "Išvalyti";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Programos";
+"Symbols" = "Simboliai";
+"Choose Photo" = "Pasirinkti nuotrauką";
+"Photo" = "Nuotrauka";
+"Type an app’s name in Search to use its icon." = "Paieškoje įvesk programos pavadinimą, kad naudotum jos piktogramą.";
+"No apps found" = "Programų nerasta";
+"The App Store can’t be reached." = "Nepavyksta pasiekti „App Store“.";
+"Dictate" = "Diktuoti";
+"Stop Dictation" = "Stabdyti diktavimą";
+"Allow Dictation" = "Leisti diktuoti";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "Kad ieškotum balsu, nustatymuose leisk „Cutling“ naudoti mikrofoną ir kalbos atpažinimą.";
+/* MARK: - Folders */
+"Folders" = "Aplankai";
+"New Folder" = "Naujas aplankas";
+"Move to Folder" = "Perkelti į aplanką";
+"Delete Folder" = "Ištrinti aplanką";
+"Delete “%@”?" = "Ištrinti „%@“?";
+"The cutlings in it stay in your library, outside any folder." = "Jame esantys Cutlingai lieka tavo bibliotekoje, už aplankų ribų.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "Palaikyk kortelę ir pasirink Perkelti į aplanką, kad ją čia įdėtum.";
+"Fill-In Suggestions" = "Pildymo pasiūlymai";
+"Suggest Dates" = "Siūlyti datas";
+"Look in Copied Text Automatically" = "Automatiškai ieškoti nukopijuotame tekste";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "Kai išjungta, ieškoma tik bakstelėjus „Ieškoti nukopijuotame tekste“. Reikia visos prieigos.";
+"Offer Shared Values in the Keyboard" = "Siūlyti klaviatūroje duomenis iš bendrinimo";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "10 minučių po veiksmo Užpildyti „Cutling“. Saugomi tik rasti duomenys, o ne pats tekstas ar vaizdas.";

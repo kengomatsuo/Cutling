@@ -1,0 +1,42 @@
+{
+ "folders": {
+  "text": "Dabar cutlingus gali laikyti aplankuose, tad net didelėje bibliotekoje lengva susigaudyti. Bakstelėk + ir pasirink „Naujas aplankas“, tada palaikyk aplanką ir lange „Pasirinkti piktogramą“ suteik jam piktogramą ir spalvą. Korteles nutempk ant aplanko arba pažymėk kelias iš karto ir naudok „Perkelti į aplanką“. Aplankas atsidaro čia pat, tavo bibliotekoje, o paieška viršuje, kaip ir anksčiau, randa jame esančius cutlingus. Jei ištrinsi aplanką, jo cutlingai liks tavo bibliotekoje.",
+  "back": "Now cutlings you-can keep in folders, so even in a big library it is easy to find your way. Tap + and choose \"New Folder\", then hold the folder and in the window \"Choose Icon\" give it an icon and a color. Drag cards onto a folder or mark several at once and use \"Move to Folder\". A folder opens right here, in your library, and the search at the top, as before, finds the cutlings in it. If you delete a folder, its cutlings will stay in your library."
+ },
+ "keyboard_folders": {
+  "text": "Tavo aplankai yra ir Cutling klaviatūroje. Bakstelėk vieną, ir jo cutlingai atsidarys toje pačioje vietoje, o priekyje esančiu klavišu „Atgal“ grįši. Aplankai sinchronizuojami per iCloud, todėl visuose tavo įrenginiuose jie tokie patys.",
+  "back": "Your folders are also in the Cutling keyboard. Tap one, and its cutlings will open in the same place, and with the key \"Back\" in front you will return. Folders are synced via iCloud, so on all your devices they are the same."
+ },
+ "sidebar": {
+  "text": "Įrenginyje iPad, taip pat atverstame iPhone Duo, bibliotekoje yra šoninė juosta su „Cutlingai“, „Neseniai pašalinti“ ir tavo aplankais. Ten „Pasirinkti piktogramą“ atsidaro ekrano viduryje, o maža piktograma lieka viršutinėje juostoje, kad ir kaip toli slinktum.",
+  "back": "On the device iPad, also on an unfolded iPhone Duo, the library has a side bar with \"Cutlings\", \"Recently Deleted\" and your folders. There \"Choose Icon\" opens in the middle of the screen, and the small icon stays in the top bar, however far you scroll."
+ },
+ "icon_pictures": {
+  "text": "Kortelės piktograma dabar gali būti tavo nuotrauka arba programėlės piktograma. Lange „Pasirinkti piktogramą“ pasirink nuotrauką skiltyje „Vaizdas“ arba įvesk programėlės pavadinimą ir bakstelėk jos piktogramą skiltyje „Programos“. Programėlių piktogramos gaunamos iš App Store, todėl norint jų ieškoti reikia interneto ryšio. Pasirinktas vaizdas saugomas tavo įrenginyje, rodomas Cutling klaviatūroje, veikia be ryšio ir kartu su kortele sinchronizuojamas per iCloud.",
+  "back": "A card's icon now can be your photo or an app's icon. In the window \"Choose Icon\" choose a photo in the section \"Image\" or enter an app's name and tap its icon in the section \"Apps\". App icons are obtained from the App Store, so to search for them an internet connection is needed. The chosen image is kept on your device, shown in the Cutling keyboard, works without a connection and together with the card is synced via iCloud."
+ },
+ "voice_search": {
+  "text": "Ieškoti dabar gali ir balsu. Paieškos laukeliai tavo bibliotekoje, lange „Pasirinkti piktogramą“ ir lange „Kintamieji“ turi mikrofoną. Tai, ką pasakai, atpažįstama pačiame iPhone ar iPad, todėl mikrofonas rodomas visur, kur tavo įrenginys gali tai daryti tavo kalba.",
+  "back": "Search now you-can also by voice. The search fields in your library, in the window \"Choose Icon\" and in the window \"Variables\" have a microphone. What you say is recognized on the iPhone or iPad itself, so the microphone is shown everywhere your device can do that in your language."
+ },
+ "keyboard": {
+  "text": "Cutling klaviatūra atsidaro greičiau, kai turi tūkstančius cutlingų. Kai įvedi cutlingą iš klaviatūros, ji nebesiūlo tau iš karto to paties cutlingo ar beveik tokio pat.",
+  "back": "The Cutling keyboard opens faster when you have thousands of cutlings. When you enter a cutling from the keyboard, it no longer suggests to you right away the same cutling or an almost identical one."
+ },
+ "fixes": {
+  "text": "Prisegti cutlingai dabar lieka prisegti visuose tavo įrenginiuose. Sistemoje iOS 17 „Pasirinkti piktogramą“ neberodo tuščių langelių vietoj simbolių, kuriuos turi tik naujesnės iOS versijos. O kai Cutling atrakintas, „Nustatymai“ neberodo kortelės, kuri apie tai praneša.",
+  "back": "Pinned cutlings now stay pinned on all your devices. In the system iOS 17 \"Choose Icon\" no longer shows empty cells in place of symbols that only newer iOS versions have. And when Cutling is unlocked, \"Settings\" no longer shows a card that reports it."
+ },
+ "mac_folders": {
+  "text": "Dabar cutlingus gali laikyti aplankuose. Rinkiklyje spustelėk + ir pasirink „Naujas aplankas“, tada spustelėk cutlingą laikydamas nuspaudęs Control ir pasirink „Perkelti į aplanką“. Aplankai yra „Įrašyti“ viršuje ir atsidaro toje pačioje vietoje: klavišas Return atidaro pažymėtą aplanką, o Esc arba mygtukas „Atgal“ vėl išveda iš jo. Paieška viršuje, kaip ir anksčiau, randa juose esančius cutlingus, o jei ištrinsi aplanką, jo cutlingai liks tavo bibliotekoje. Aplankai sinchronizuojami per iCloud, todėl visuose tavo įrenginiuose jie tokie patys.",
+  "back": "Now cutlings you-can keep in folders. In the picker click + and choose \"New Folder\", then click a cutling holding down Control and choose \"Move to Folder\". Folders are at the top of \"Saved\" and open in the same place: the Return key opens the marked folder, and Esc or the button \"Back\" leads out of it again. The search at the top, as before, finds the cutlings in them, and if you delete a folder, its cutlings will stay in your library. Folders are synced via iCloud, so on all your devices they are the same."
+ },
+ "mac_pictures": {
+  "text": "Cutlingas, kurio piktograma yra nuotrauka ar programėlės piktograma, pasirinkta kitame tavo įrenginyje, dabar ir rinkiklyje rodomas su tuo vaizdu.",
+  "back": "A cutling whose icon is a photo or an app's icon, chosen on another device of yours, now also in the picker is shown with that image."
+ },
+ "mac_fixes": {
+  "text": "Rinkiklio mygtukai +, „Daugiau“ ir „Atgal“ dabar reaguoja spustelėjus bet kurioje jų apskritimo vietoje, o perjungiant „Įrašyti“ ir „Istorija“ sąrašas nebeslysta. Prisegti cutlingai dabar lieka prisegti visuose tavo įrenginiuose. O kai Cutling atrakintas, „Nustatymai“ neberodo kortelės, kuri apie tai praneša.",
+  "back": "The picker's buttons +, \"More\" and \"Back\" now react when clicked at any place of their circle, and when switching \"Saved\" and \"History\" the list no longer slides. Pinned cutlings now stay pinned on all your devices. And when Cutling is unlocked, \"Settings\" no longer shows a card that reports it."
+ }
+}

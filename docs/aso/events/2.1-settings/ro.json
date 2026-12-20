@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "Sugestii de completare",
+    "back": "Filling-in suggestions"
+  },
+  "Suggest Dates": {
+    "text": "Sugerează date calendaristice",
+    "back": "Suggest calendar dates"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "Caută automat în textul copiat",
+    "back": "Search automatically in the copied text"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "Dezactivat: doar când atingi „Caută în textul copiat”. Acces complet este necesar în ambele cazuri.",
+    "back": "Off: only when you tap \"Search in the copied text\". Full access is necessary in both cases."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "Oferă în tastatură valorile partajate",
+    "back": "Offer the shared values in the keyboard"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "Timp de 10 minute după „Completează Cutling”. Se salvează doar valorile găsite, nu și textul sau imaginea.",
+    "back": "For 10 minutes after \"Fill in Cutling\". Only the values found are saved, not also the text or the picture."
+  }
+}

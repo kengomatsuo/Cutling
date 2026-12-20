@@ -1066,3 +1066,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "**%@** ஐ அழுத்திப் பிடித்து, **நீக்கு** என்பதைத் தேர்ந்தெடுங்கள்.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "அது போகவில்லை. மேலே %@ ஐத் தட்டி, **சமீபத்தில் நீக்கப்பட்டவை** என்பதைத் திறங்கள்.";
 "Clear" = "அழி";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "ஆப்ஸ்";
+"Symbols" = "குறியீடுகள்";
+"Choose Photo" = "படத்தைத் தேர்ந்தெடு";
+"Photo" = "படம்";
+"Type an app’s name in Search to use its icon." = "ஓர் ஆப்பின் ஐகானைப் பயன்படுத்த, தேடலில் அதன் பெயரை டைப் செய்யவும்.";
+"No apps found" = "ஆப்ஸ் எதுவும் கிடைக்கவில்லை";
+"The App Store can’t be reached." = "App Store-ஐ அணுக முடியவில்லை.";
+"Dictate" = "டிக்டேட் செய்";
+"Stop Dictation" = "டிக்டேஷனை நிறுத்து";
+"Allow Dictation" = "டிக்டேஷனை அனுமதி";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "பேசித் தேட, அமைப்புகளில் கட்லிங்கிற்கு மைக்ரோஃபோன் மற்றும் பேச்சு அறிதலை அனுமதிக்கவும்.";
+/* MARK: - Folders */
+"Folders" = "கோப்புறைகள்";
+"New Folder" = "புதிய கோப்புறை";
+"Move to Folder" = "கோப்புறைக்கு நகர்த்து";
+"Delete Folder" = "கோப்புறையை நீக்கு";
+"Delete “%@”?" = "“%@” ஐ நீக்கவா?";
+"The cutlings in it stay in your library, outside any folder." = "இதிலுள்ள கட்லிங்குகள் எந்தக் கோப்புறைக்கும் வெளியே உங்கள் நூலகத்திலேயே இருக்கும்.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "ஒரு கார்டைத் தொட்டு அழுத்திப் பிடி, பின்னர் அதை இங்கே வைக்க கோப்புறைக்கு நகர்த்து என்பதைத் தேர்வுசெய்.";
+"Fill-In Suggestions" = "காலியிடப் பரிந்துரைகள்";
+"Suggest Dates" = "தேதிகளைப் பரிந்துரை";
+"Look in Copied Text Automatically" = "நகலெடுத்த உரையில் தானாகத் தேடு";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "முடக்கத்தில் இருந்தால், நீங்கள் “நகலெடுத்த உரையில் தேடு” என்பதைத் தட்டும்போது மட்டுமே தேடும். இயக்கத்திலும் முடக்கத்திலும் முழு அணுகல் தேவை.";
+"Offer Shared Values in the Keyboard" = "பகிர்ந்த தகவலை விசைப்பலகையில் பரிந்துரை";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "“கட்லிங்கை நிரப்பு” பயன்படுத்திய பின் 10 நிமிடம் பரிந்துரைக்கப்படும். கிடைத்த தகவல் மட்டுமே சேமிக்கப்படும், பகிர்ந்த உரையோ படமோ அல்ல.";

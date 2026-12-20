@@ -1066,3 +1066,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "**%@** ને દબાવી રાખો, પછી **કાઢી નાખો** પસંદ કરો.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "તે ગયું નથી. ઉપર %@ ટૅપ કરો, પછી **તાજેતરમાં કાઢી નાખેલા**.";
 "Clear" = "સાફ કરો";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "ઍપ્સ";
+"Symbols" = "પ્રતીકો";
+"Choose Photo" = "ફોટો પસંદ કરો";
+"Photo" = "ફોટો";
+"Type an app’s name in Search to use its icon." = "કોઈ ઍપનો આઇકન વાપરવા માટે શોધમાં તેનું નામ લખો.";
+"No apps found" = "કોઈ ઍપ મળી નથી";
+"The App Store can’t be reached." = "App Store સુધી પહોંચી શકાતું નથી.";
+"Dictate" = "ડિક્ટેટ કરો";
+"Stop Dictation" = "ડિક્ટેશન બંધ કરો";
+"Allow Dictation" = "ડિક્ટેશનની મંજૂરી આપો";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "બોલીને શોધવા માટે, સેટિંગ્સમાં કટલિંગ માટે માઇક્રોફોન અને સ્પીચ રેકગ્નિશનની મંજૂરી આપો.";
+/* MARK: - Folders */
+"Folders" = "ફોલ્ડર";
+"New Folder" = "નવું ફોલ્ડર";
+"Move to Folder" = "ફોલ્ડરમાં ખસેડો";
+"Delete Folder" = "ફોલ્ડર કાઢી નાખો";
+"Delete “%@”?" = "“%@” કાઢી નાખીએ?";
+"The cutlings in it stay in your library, outside any folder." = "તેની અંદરના કટલિંગ તમારી લાઇબ્રેરીમાં જ રહે છે, કોઈ ફોલ્ડરની બહાર.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "કાર્ડ દબાવી રાખો, પછી તેને અહીં મૂકવા માટે ફોલ્ડરમાં ખસેડો પસંદ કરો.";
+"Fill-In Suggestions" = "ખાલી જગ્યા માટે સૂચનો";
+"Suggest Dates" = "તારીખોનાં સૂચન";
+"Look in Copied Text Automatically" = "કૉપિ કરેલા લખાણમાં આપમેળે જુઓ";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "બંધ હોય ત્યારે, તમે “કૉપિ કરેલા લખાણમાં જુઓ” પર ટૅપ કરો તો જ જોવાય છે. ચાલુ હોય કે બંધ, પૂર્ણ ઍક્સેસ જરૂરી છે.";
+"Offer Shared Values in the Keyboard" = "શેરમાંથી મળેલી વિગતો કીબોર્ડમાં બતાવો";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "“કટલિંગ ભરો” વાપર્યા પછી ૧૦ મિનિટ સુધી બતાવાય છે. ફક્ત મળેલી વિગતો સચવાય છે, શેર કરેલું લખાણ કે છબી નહીં.";

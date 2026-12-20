@@ -1,0 +1,42 @@
+{
+ "folders": {
+  "text": "Тепер катлінги можна тримати в папках. Торкніться + і виберіть «Нова папка», а потім торкніться папки й утримуйте, щоб задати їй піктограму й колір у вікні «Вибрати піктограму». Перетягуйте картки на папку або виберіть кілька й скористайтеся пунктом «Перемістити в папку». Папка відкривається просто у вашій бібліотеці, а пошук угорі, як і раніше, знаходить катлінги в ній. Якщо ви видалите папку, її катлінги залишаться у вашій бібліотеці.",
+  "back": "Now catlings can be kept in folders. Touch + and choose \"New Folder\", and then touch the folder and hold, to give it an icon and color in the window \"Choose Icon\". Drag cards onto a folder or select several and use the item \"Move to Folder\". A folder opens right in your library, and the search at the top, as before, finds the cutlings in it. If you delete a folder, its cutlings will remain in your library."
+ },
+ "keyboard_folders": {
+  "text": "Ваші папки є й на клавіатурі Cutling. Торкніться однієї, і її катлінги відкриються на тому самому місці, а першою буде клавіша «Назад», щоб повернутися. Папки синхронізуються через iCloud, тож на всіх ваших пристроях вони однакові.",
+  "back": "Your folders are on the Cutling keyboard too. Touch one, and its cutlings will open in the very same place, and first will be the key \"Back\", to return. Folders sync via iCloud, so on all your devices they are the same."
+ },
+ "sidebar": {
+  "text": "На iPad, а також на розкладеному iPhone Duo, бібліотека має бічну панель із розділами «Катлінги», «Нещодавно видалені» і вашими папками. Там вікно «Вибрати піктограму» відкривається посередині екрана, а його маленька піктограма лишається на панелі вгорі, хоч як далеко ви гортаєте.",
+  "back": "On iPad, and also on an unfolded iPhone Duo, the library has a side panel with the sections \"Cutlings\", \"Recently Deleted\" and your folders. There the window \"Choose Icon\" opens in the middle of the screen, and its small icon stays on the panel at the top, however far you scroll."
+ },
+ "icon_pictures": {
+  "text": "Піктограмою картки тепер може бути ваше фото або піктограма застосунку. У вікні «Вибрати піктограму» виберіть фото в розділі «Зображення» або введіть назву застосунку й торкніться його піктограми в розділі «Програми». Піктограми застосунків надходять з App Store, тож щоб знайти їх, потрібне з’єднання з інтернетом. Вибране зображення зберігається на вашому пристрої, показується на клавіатурі Cutling, працює без інтернету й синхронізується через iCloud разом із карткою.",
+  "back": "A card's icon can now be your photo or an app's icon. In the window \"Choose Icon\" choose a photo in the section \"Image\" or enter an app's name and touch its icon in the section \"Apps\". App icons come from the App Store, so to find them, a connection to the internet is needed. The chosen picture is stored on your device, is shown on the Cutling keyboard, works without internet and syncs via iCloud together with the card."
+ },
+ "voice_search": {
+  "text": "Шукайте голосом. Поля пошуку у вашій бібліотеці, у вікні «Вибрати піктограму» та у вікні «Змінні» тепер мають мікрофон. Сказане розпізнається просто на вашому iPhone чи iPad, тож мікрофон з’являється там, де ваш пристрій уміє це робити вашою мовою.",
+  "back": "Search by voice. The search fields in your library, in the window \"Choose Icon\" and in the window \"Variables\" now have a microphone. What is said is recognized right on your iPhone or iPad, so the microphone appears where your device can do that in your language."
+ },
+ "keyboard": {
+  "text": "Клавіатура Cutling тепер відкривається швидше, коли у вас тисячі катлінгів. Після того як ви ввели катлінг із клавіатури, вона більше не пропонує вам одразу той самий катлінг або майже такий самий.",
+  "back": "The Cutling keyboard now opens faster when you have thousands of cutlings. After you have entered a cutling from the keyboard, it no longer offers you at once the same cutling or almost the same one."
+ },
+ "fixes": {
+  "text": "Закріплені катлінги тепер лишаються закріпленими на всіх ваших пристроях. На iOS 17 вікно «Вибрати піктограму» більше не показує порожніх клітинок для символів, які є лише в пізніших версіях iOS. А коли Cutling розблоковано, у параметрах більше не з’являється картка про це.",
+  "back": "Pinned cutlings now stay pinned on all your devices. On iOS 17 the window \"Choose Icon\" no longer shows empty cells for symbols that exist only in later versions of iOS. And when Cutling is unlocked, in the settings a card about it no longer appears."
+ },
+ "mac_folders": {
+  "text": "Тепер катлінги можна тримати в папках. Клацніть + у селекторі й виберіть «Нова папка», а потім клацніть катлінг, утримуючи клавішу Control, і виберіть «Перемістити в папку». Ваші папки стоять угорі списку «Збережені» й відкриваються на місці: клавіша Return відкриває вибрану, а Esc або кнопка «Назад» виводить вас із неї. Пошук угорі, як і раніше, знаходить катлінги в папках, а якщо ви видалите папку, її катлінги залишаться у вашій бібліотеці. Папки синхронізуються через iCloud, тож на всіх ваших пристроях вони однакові.",
+  "back": "Now cutlings can be kept in folders. Click + in the picker and choose \"New Folder\", and then click a cutling while holding the Control key, and choose \"Move to Folder\". Your folders stand at the top of the list \"Saved\" and open in place: the Return key opens the selected one, and Esc or the button \"Back\" leads you out of it. The search at the top, as before, finds cutlings in folders, and if you delete a folder, its cutlings will remain in your library. Folders sync via iCloud, so on all your devices they are the same."
+ },
+ "mac_pictures": {
+  "text": "Катлінг, піктограму якого ви зробили з фото або з піктограми застосунку на іншому своєму пристрої, тепер показує це зображення в селекторі.",
+  "back": "A cutling whose icon you made from a photo or from an app's icon on another of your devices now shows this picture in the picker."
+ },
+ "mac_fixes": {
+  "text": "Кнопки +, «Більше» і «Назад» у селекторі тепер реагують на клацання будь-де на своєму колі, а під час перемикання між списками «Збережені» та «Історія» список більше не з’їжджає. Закріплені катлінги тепер лишаються закріпленими на всіх ваших пристроях. А коли Cutling розблоковано, у параметрах більше не з’являється картка про це.",
+  "back": "The buttons +, \"More\" and \"Back\" in the picker now react to a click anywhere on their circle, and while switching between the lists \"Saved\" and \"History\" the list no longer slides away. Pinned cutlings now stay pinned on all your devices. And when Cutling is unlocked, in the settings a card about it no longer appears."
+ }
+}

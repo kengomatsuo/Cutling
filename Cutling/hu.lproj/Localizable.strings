@@ -1066,3 +1066,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "Tartsd lenyomva a(z) **%@** elemet, majd válaszd a **Törlés** lehetőséget.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Nincs elveszve. Koppints felül a(z) %@ gombra, majd a **Nemrég törölt** elemre.";
 "Clear" = "Törlés";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Appok";
+"Symbols" = "Szimbólumok";
+"Choose Photo" = "Fotó kiválasztása";
+"Photo" = "Fotó";
+"Type an app’s name in Search to use its icon." = "Írja be egy app nevét a Keresésbe, hogy az ikonját használja.";
+"No apps found" = "Nincs találat az appok között";
+"The App Store can’t be reached." = "Az App Store nem érhető el.";
+"Dictate" = "Diktálás";
+"Stop Dictation" = "Diktálás leállítása";
+"Allow Dictation" = "Diktálás engedélyezése";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "A hanggal való kereséshez engedélyezze a Cutling számára a Mikrofont és a Beszédfelismerést a Beállításokban.";
+/* MARK: - Folders */
+"Folders" = "Mappák";
+"New Folder" = "Új mappa";
+"Move to Folder" = "Áthelyezés mappába";
+"Delete Folder" = "Mappa törlése";
+"Delete “%@”?" = "Törlöd ezt: „%@”?";
+"The cutlings in it stay in your library, outside any folder." = "A benne lévő Cutlingok a könyvtáradban maradnak, mappán kívül.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "Tartsd nyomva egy kártyát, majd válaszd az Áthelyezés mappába lehetőséget, hogy ide kerüljön.";
+"Fill-In Suggestions" = "Kitöltési javaslatok";
+"Suggest Dates" = "Dátumjavaslatok";
+"Look in Copied Text Automatically" = "Automatikus keresés a másolt szövegben";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "Kikapcsolva csak a „Keresés a másolt szövegben” gombra koppintva keres. Teljes hozzáférés kell hozzá.";
+"Offer Shared Values in the Keyboard" = "Megosztásból kapott adatok a billentyűzeten";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "A „Cutling kitöltése” használata után 10 percig. Csak a talált adatokat tárolja, magát a szöveget vagy a képet nem.";

@@ -1,1 +1,5 @@
-Az ikonok mostantól kitöltve jelennek meg, ahol a szimbólumnak van kitöltött változata. Ez a korábban választott ikonokra is érvényes, így a régebben kiválasztott személyi igazolvány sem látszik többé csak körvonalként.
+A cutlingjaidat mostantól mappákban tarthatod. Kattints a + gombra a választóban, és válaszd az „Új mappa” lehetőséget, majd a Control billentyűt lenyomva tartva kattints egy cutlingra, és válaszd az „Áthelyezés mappába” parancsot. A mappák a „Mentett” lista tetején vannak, és helyben nyílnak meg: a Return megnyitja a kijelöltet, az Esc vagy a „Vissza” gomb pedig kivisz belőle. A felül indított keresés továbbra is megtalálja a bennük lévő cutlingokat, és ha törölsz egy mappát, a cutlingjai a könyvtáradban maradnak. A mappák az iCloudon keresztül szinkronizálódnak, így minden eszközödön ugyanazok.
+
+Ha egy cutling ikonja egy másik eszközödön kiválasztott fotó vagy appikon, a választó mostantól ezt a képet mutatja.
+
+A választó +, „Továbbiak” és „Vissza” gombja mostantól a köre bármely pontján reagál a kattintásra, és a „Mentett” és az „Előzmények” közti váltáskor a lista már nem csúszik el. A kitűzött cutlingok mostantól minden eszközödön kitűzve maradnak. Ha pedig a Cutling fel van oldva, a „Beállítások” már nem mutat erről szóló kártyát.

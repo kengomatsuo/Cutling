@@ -89,17 +89,7 @@ nonisolated enum FillInFinder {
             add(.email, ns.substring(with: match.range), match.range)
         }
 
-        var hits = await detect(text, now: now, locale: locale, timeZone: timeZone, modern: modern)
-        // A detector reads "due 3 Dec 2026" as today: a lead word before a number is taken off and the rest read again.
-        for (i, hit) in hits.enumerated() where hit.kind == .date {
-            let parts = hit.text.split(separator: " ", maxSplits: 1)
-            guard parts.count == 2, parts[0].allSatisfy(\.isLetter), parts[1].first?.isNumber == true else { continue }
-            let rest = String(parts[1])
-            if let again = await detect(rest, now: now, locale: locale, timeZone: timeZone, modern: modern).first(where: { $0.kind == .date }) {
-                hits[i] = Hit(kind: .date, range: NSRange(location: hit.range.location + (hit.text as NSString).length - (rest as NSString).length,
-                                                          length: (rest as NSString).length), text: rest, date: again.date)
-            }
-        }
+        let hits = await detect(text, now: now, locale: locale, timeZone: timeZone, modern: modern)
         for hit in hits {
             guard !claimed.contains(where: { NSIntersectionRange($0, hit.range).length > 0 }) else { continue }
             switch hit.kind {
@@ -143,7 +133,7 @@ nonisolated enum FillInFinder {
                 switch match.details {
                 case .phoneNumber: hits.append(Hit(kind: .phone, range: range, text: words, date: nil))
                 case .postalAddress: hits.append(Hit(kind: .address, range: range, text: words, date: nil))
-                case .calendarEvent(let event): hits.append(Hit(kind: .date, range: range, text: words, date: event.startDate))
+                case .calendarEvent(let event): hits.append(Hit(kind: .date, range: range, text: words, date: namedDay(event.startDate, event.endDate, today: now, timeZone: timeZone)))
                 default: break
                 }
             }
@@ -157,10 +147,19 @@ nonisolated enum FillInFinder {
             switch match.resultType {
             case .phoneNumber: return Hit(kind: .phone, range: match.range, text: words, date: nil)
             case .address: return Hit(kind: .address, range: match.range, text: words, date: nil)
-            case .date: return Hit(kind: .date, range: match.range, text: words, date: match.date)
+            case .date: return Hit(kind: .date, range: match.range, text: words,
+                                  date: namedDay(match.date, match.date?.addingTimeInterval(match.duration), today: Date(), timeZone: timeZone))
             default: return nil
             }
         }
+    }
+
+    /// The day the words name. "before Friday, Jan 8" and "due 3 Jan" are read as a span from today, or from no start, to that day.
+    private static func namedDay(_ start: Date?, _ end: Date?, today: Date, timeZone: TimeZone) -> Date? {
+        guard let start else { return end }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = timeZone
+        return calendar.isDate(start, inSameDayAs: today) ? end ?? start : start
     }
 
     /// `text` cut at `maxCharacters`, back to the last space so no word is split.

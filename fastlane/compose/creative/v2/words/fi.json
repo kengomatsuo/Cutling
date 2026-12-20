@@ -44,8 +44,8 @@
    },
    "6": {
     "k": "iPhone, iPad ja Mac.",
-    "h": "Maksat [kerran].",
-    "s": "Yksi ostos kattaa kaikki kolme ilman tiliä ja kuukausimaksuja."
+    "h": "Ilman [tilausta].",
+    "s": "Tiliäkään ei tarvitse luoda, ja oma iCloudisi pitää cutlingit ajan tasalla kaikissa."
    }
   },
   "mac": {
@@ -69,8 +69,8 @@
    },
    "5": {
     "k": "iPhone, iPad ja Mac.",
-    "h": "Maksat [kerran].",
-    "s": "Yksi ostos kattaa kaikki kolme ilman tiliä ja kuukausimaksuja."
+    "h": "Ilman [tilausta].",
+    "s": "Tiliäkään ei tarvitse luoda, ja oma iCloudisi pitää cutlingit ajan tasalla kaikissa."
    }
   }
  }

@@ -1066,3 +1066,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "Tieni premuto **%@**, poi scegli **Elimina**.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Non è sparito. Tocca %@ in alto, poi **Eliminati di recente**.";
 "Clear" = "Cancella";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "App";
+"Symbols" = "Simboli";
+"Choose Photo" = "Scegli foto";
+"Photo" = "Foto";
+"Type an app’s name in Search to use its icon." = "Scrivi il nome di un’app in Cerca per usarne l’icona.";
+"No apps found" = "Nessuna app trovata";
+"The App Store can’t be reached." = "Impossibile raggiungere l’App Store.";
+"Dictate" = "Detta";
+"Stop Dictation" = "Interrompi dettatura";
+"Allow Dictation" = "Consenti dettatura";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "Per cercare parlando, consenti Microfono e Riconoscimento vocale per Cutling in Impostazioni.";
+/* MARK: - Folders */
+"Folders" = "Cartelle";
+"New Folder" = "Nuova cartella";
+"Move to Folder" = "Sposta in una cartella";
+"Delete Folder" = "Elimina cartella";
+"Delete “%@”?" = "Eliminare “%@”?";
+"The cutlings in it stay in your library, outside any folder." = "I Cutling al suo interno restano nella tua libreria, fuori da ogni cartella.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "Tieni premuta una scheda e scegli Sposta in una cartella per metterla qui.";
+"Fill-In Suggestions" = "Suggerimenti di compilazione";
+"Suggest Dates" = "Suggerisci date";
+"Look in Copied Text Automatically" = "Cerca automaticamente nel testo copiato";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "Disattivato: solo quando tocchi «Cerca nel testo copiato». Accesso completo serve in entrambi i casi.";
+"Offer Shared Values in the Keyboard" = "Offri nella tastiera i valori condivisi";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "Per 10 minuti dopo «Compila un Cutling». Vengono salvati solo i valori trovati, non il testo o l’immagine.";

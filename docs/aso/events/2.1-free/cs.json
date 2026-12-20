@@ -1,0 +1,10 @@
+{
+  "free": {
+    "text": "5 úryvků máte zdarma natrvalo a jeden nákup zruší tento limit na iPhonu, iPadu i Macu",
+    "back": "You have 5 snippets free permanently, and one purchase removes this limit on iPhone, iPad and Mac alike"
+  },
+  "mac": {
+    "text": "Historie schránky na Macu vynechává, co správce hesel označí jako skryté, tedy i zkopírovaná hesla",
+    "back": "The clipboard history on the Mac leaves out what the password manager marks as hidden, so copied passwords too"
+  }
+}

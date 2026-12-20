@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "Mapendekezo ya Kujaza",
+    "back": "Suggestions for filling in"
+  },
+  "Suggest Dates": {
+    "text": "Pendekeza Tarehe",
+    "back": "Suggest dates"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "Tafuta Kiotomatiki kwenye Ulichonakili",
+    "back": "Search automatically in what you copied"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "Ikizimwa, hutafuta tu unapogusa “Tafuta kwenye Maandishi Yaliyonakiliwa”. Inahitaji Ufikiaji Kamili.",
+    "back": "When turned off, it searches only when you tap \"Search in Copied Text\". It needs Full Access."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "Pendekeza Data Iliyoshirikiwa kwenye Kibodi",
+    "back": "Suggest shared data on the keyboard"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "Kwa dakika 10 baada ya kutumia “Jaza Cutling”. Huhifadhi data iliyopatikana tu, si maandishi wala picha yenyewe.",
+    "back": "For 10 minutes after using \"Fill Cutling\". It stores only the data found, not the text or the picture itself."
+  }
+}

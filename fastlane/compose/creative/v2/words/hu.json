@@ -19,8 +19,8 @@
          "h": "[5000] Cutling",
          "s": "Eddig csak 100 volt, és mindegyikbe belefér egy teljes e-mail."},
    "6": {"k": "iPhone, iPad és Mac",
-         "h": "[Egyszer] fizetsz",
-         "s": "Egy vásárlás mindhárom eszközre, fiók és előfizetés nélkül."}
+         "h": "Nincs [előfizetés]",
+         "s": "Fiók sem kell. Amit mentesz, azt a saját iCloudod szinkronizálja mindhárom eszközön."}
   },
   "mac": {
    "1": {"k": "Egyszer megírod, mindenki megkapja",
@@ -34,8 +34,8 @@
          "h": "Az [iPhone-odon] is átíródik",
          "s": "A saját iCloudodon át szinkronizál, regisztrálnod sem kell."},
    "5": {"k": "iPhone, iPad és Mac",
-         "h": "[Egyszer] fizetsz",
-         "s": "Egy vásárlás mindhárom eszközre, fiók és előfizetés nélkül."}
+         "h": "Nincs [előfizetés]",
+         "s": "Fiók sem kell. Amit mentesz, azt a saját iCloudod szinkronizálja mindhárom eszközön."}
   }
  }
 }

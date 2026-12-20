@@ -119,7 +119,7 @@ def locale_css(loc):
         # subline, note and bubble take the spacing Urdu print uses; headline and subline balance their lines, since
         # at that spacing a lone last word stands out; the drawn Mac form keeps a compact line box, so each label sits
         # above its field instead of behind it.
-        css += (" .h{line-height:2;text-wrap:balance} .h .chip{padding:.22em .16em .38em}"
+        css += (" .h{line-height:2;text-wrap:balance} .h .chip{padding:.5em .16em .38em}"
                 " .s{line-height:1.9;text-wrap:balance} .note,.bubble{line-height:1.9} .win div{line-height:1.2}")
     return css
 

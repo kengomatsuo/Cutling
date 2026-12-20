@@ -84,3 +84,5 @@
 /* MARK: - Adding from the clipboard at the text limit */
 "Text storage full" = "Metin alanı dolu";
 "Added · shortened to fit" = "Eklendi, sığması için kısaltıldı";
+/* MARK: - Folders: the back key inside an open folder */
+"Back" = "Geri";

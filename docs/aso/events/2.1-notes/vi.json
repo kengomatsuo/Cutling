@@ -1,0 +1,42 @@
+{
+ "folders": {
+  "text": "Giờ bạn có thể xếp cutling vào thư mục. Chạm vào + rồi chọn “Thư mục mới”, sau đó chạm và giữ thư mục để đặt biểu tượng và màu cho nó trong “Chọn biểu tượng”. Kéo thẻ thả vào một thư mục, hoặc chọn nhiều thẻ rồi dùng “Di chuyển vào thư mục”. Thư mục mở ngay trong thư viện của bạn, và ô tìm kiếm ở trên cùng vẫn tìm thấy các cutling bên trong. Nếu bạn xoá một thư mục, các cutling trong đó vẫn ở lại trong thư viện.",
+  "back": "Now you can arrange cutlings into folders. Touch + then choose \"New Folder\", after that touch and hold the folder to set an icon and color for it in \"Choose Icon\". Drag cards and drop into a folder, or choose many cards then use \"Move to Folder\". The folder opens right in your library, and the search box at the very top still finds the cutlings inside. If you delete a folder, the cutlings in it still stay in the library."
+ },
+ "keyboard_folders": {
+  "text": "Các thư mục của bạn cũng có trong bàn phím Cutling. Chạm vào một thư mục là các cutling của nó mở ra ngay tại chỗ, với phím “Quay lại” ở đầu để trở ra. Thư mục được đồng bộ qua iCloud nên giống nhau trên mọi thiết bị của bạn.",
+  "back": "Your folders are also in the Cutling keyboard. Touch a folder and its cutlings open right in place, with the \"Back\" key at the start to go back out. Folders are synced via iCloud so they are the same on every device of yours."
+ },
+ "sidebar": {
+  "text": "Trên iPad, và trên iPhone Duo khi mở ra, thư viện có thanh bên gồm “Cutling”, “Đã xoá gần đây” và các thư mục của bạn. Ở đó, “Chọn biểu tượng” mở ở giữa màn hình, và biểu tượng nhỏ của nó luôn nằm trên thanh ở trên cùng dù bạn cuộn xa đến đâu.",
+  "back": "On iPad, and on iPhone Duo when opened out, the library has a sidebar with \"Cutlings\", \"Recently Deleted\" and your folders. There, \"Choose Icon\" opens in the middle of the screen, and its small icon always stays on the bar at the very top however far you scroll."
+ },
+ "icon_pictures": {
+  "text": "Biểu tượng của thẻ giờ có thể là một ảnh của bạn hoặc biểu tượng của một ứng dụng. Trong “Chọn biểu tượng”, hãy chọn ảnh trong mục “Hình Ảnh”, hoặc gõ tên ứng dụng rồi chạm vào biểu tượng của nó trong mục “Ứng dụng”. Biểu tượng ứng dụng lấy từ App Store, nên cần có kết nối mạng để tìm. Sau khi chọn, hình được lưu trên thiết bị của bạn, hiện trong bàn phím Cutling, dùng được khi ngoại tuyến và đồng bộ qua iCloud cùng với thẻ.",
+  "back": "A card's icon now can be a photo of yours or an app's icon. In \"Choose Icon\", choose a photo in the section \"Image\", or type the app's name then touch its icon in the section \"Apps\". App icons are taken from the App Store, so a network connection is needed to find them. After choosing, the picture is saved on your device, shows in the Cutling keyboard, is usable when offline and syncs via iCloud together with the card."
+ },
+ "voice_search": {
+  "text": "Tìm kiếm bằng giọng nói. Các ô tìm kiếm trong thư viện, trong “Chọn biểu tượng” và trong “Biến” giờ có micrô. Lời bạn nói được nhận dạng ngay trên iPhone hoặc iPad của bạn, nên micrô chỉ xuất hiện ở nơi thiết bị làm được việc đó bằng ngôn ngữ của bạn.",
+  "back": "Search by voice. The search boxes in the library, in \"Choose Icon\" and in \"Variables\" now have a microphone. What you say is recognized right on your iPhone or iPad, so the microphone only appears where the device can do that in your language."
+ },
+ "keyboard": {
+  "text": "Bàn phím Cutling mở nhanh hơn khi bạn có hàng nghìn cutling. Sau khi bạn gõ một cutling từ bàn phím, bàn phím không còn gợi ý lại ngay cutling đó, hay một cutling gần như giống hệt, cho bạn nữa.",
+  "back": "The Cutling keyboard opens faster when you have thousands of cutlings. After you type a cutling from the keyboard, the keyboard no longer suggests back right away that cutling, or a nearly identical cutling, to you anymore."
+ },
+ "fixes": {
+  "text": "Cutling đã ghim giờ luôn được ghim trên mọi thiết bị của bạn. Trên iOS 17, “Chọn biểu tượng” không còn hiện ô trống cho những ký hiệu chỉ có ở các phiên bản iOS về sau. Và khi Cutling đã được mở khoá, Cài đặt không còn hiện thẻ báo điều đó nữa.",
+  "back": "Pinned cutlings now always stay pinned on every device of yours. On iOS 17, \"Choose Icon\" no longer shows empty boxes for the symbols that only exist in later iOS versions. And when Cutling has been unlocked, Settings no longer shows a card announcing that."
+ },
+ "mac_folders": {
+  "text": "Giờ bạn có thể xếp cutling vào thư mục. Bấm vào + trong bộ chọn rồi chọn “Thư mục mới”, sau đó giữ Control khi bấm vào một cutling và chọn “Di chuyển vào thư mục”. Thư mục của bạn nằm ở đầu “Đã lưu” và mở ngay tại chỗ: phím Return mở thư mục đang chọn, còn Esc hoặc nút “Quay lại” đưa bạn ra ngoài. Ô tìm kiếm ở trên cùng vẫn tìm thấy các cutling bên trong, và nếu bạn xoá một thư mục, các cutling trong đó vẫn ở lại trong thư viện. Thư mục được đồng bộ qua iCloud nên giống nhau trên mọi thiết bị của bạn.",
+  "back": "Now you can arrange cutlings into folders. Click + in the picker then choose \"New Folder\", after that hold Control while clicking a cutling and choose \"Move to Folder\". Your folders sit at the top of \"Saved\" and open right in place: the Return key opens the selected folder, while Esc or the \"Back\" button takes you out. The search box at the very top still finds the cutlings inside, and if you delete a folder, the cutlings in it still stay in the library. Folders are synced via iCloud so they are the same on every device of yours."
+ },
+ "mac_pictures": {
+  "text": "Một cutling có biểu tượng là ảnh hoặc biểu tượng ứng dụng, được chọn trên một thiết bị khác của bạn, giờ hiện đúng hình đó trong bộ chọn.",
+  "back": "A cutling whose icon is a photo or an app icon, chosen on another device of yours, now shows exactly that picture in the picker."
+ },
+ "mac_fixes": {
+  "text": "Các nút +, “Thêm” và “Quay lại” trong bộ chọn giờ phản hồi khi bạn bấm vào bất kỳ chỗ nào trên vòng tròn của nút, và khi chuyển giữa “Đã lưu” và “Lịch sử”, danh sách không còn trượt nữa. Cutling đã ghim giờ luôn được ghim trên mọi thiết bị của bạn. Và khi Cutling đã được mở khoá, Cài đặt không còn hiện thẻ báo điều đó nữa.",
+  "back": "The +, \"More\" and \"Back\" buttons in the picker now respond when you click anywhere on the button's circle, and when switching between \"Saved\" and \"History\", the list no longer slides. Pinned cutlings now always stay pinned on every device of yours. And when Cutling has been unlocked, Settings no longer shows a card announcing that."
+ }
+}

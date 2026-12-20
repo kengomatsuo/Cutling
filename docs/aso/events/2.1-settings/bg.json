@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "Предложения за попълване",
+    "back": "Suggestions for filling in"
+  },
+  "Suggest Dates": {
+    "text": "Предлагай дати",
+    "back": "Suggest dates"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "Автоматично търси в копирания текст",
+    "back": "Automatically search in the copied text"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "Когато е изключено, търси само след докосване на „Потърси в копирания текст“. Нужен е пълен достъп.",
+    "back": "When off, it searches only after a tap on \"Search in the copied text\". Full access is needed."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "Предлагай в клавиатурата данни от споделяне",
+    "back": "Offer in the keyboard data from sharing"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "10 минути след използване на „Попълни Кътлинг“. Запазват се само намерените данни, не и самият текст или изображение.",
+    "back": "For 10 minutes after using \"Fill Cutling\". Only the data found is saved, not the text or image itself."
+  }
+}

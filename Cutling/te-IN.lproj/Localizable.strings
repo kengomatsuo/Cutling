@@ -1064,3 +1064,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "**%@** ని నొక్కి పట్టుకుని, **తొలగించు** ఎంచుకోండి.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "అది పోలేదు. పైన %@ నొక్కి, **ఇటీవల తొలగించబడ్డవి** తెరవండి.";
 "Clear" = "తుడిచివేయి";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "యాప్‌లు";
+"Symbols" = "చిహ్నాలు";
+"Choose Photo" = "ఫోటోను ఎంచుకోండి";
+"Photo" = "ఫోటో";
+"Type an app’s name in Search to use its icon." = "యాప్ ఐకాన్‌ను ఉపయోగించడానికి శోధనలో దాని పేరు టైప్ చేయండి.";
+"No apps found" = "యాప్‌లు ఏవీ కనుగొనబడలేదు";
+"The App Store can’t be reached." = "App Storeను చేరుకోలేకపోతున్నాము.";
+"Dictate" = "డిక్టేట్ చేయండి";
+"Stop Dictation" = "డిక్టేషన్ ఆపండి";
+"Allow Dictation" = "డిక్టేషన్‌ను అనుమతించండి";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "మాట్లాడి శోధించడానికి, సెట్టింగ్‌లలో కట్లింగ్‌కు మైక్రోఫోన్ మరియు స్పీచ్ రికగ్నిషన్‌ను అనుమతించండి.";
+/* MARK: - Folders */
+"Folders" = "ఫోల్డర్‌లు";
+"New Folder" = "కొత్త ఫోల్డర్";
+"Move to Folder" = "ఫోల్డర్‌కు తరలించు";
+"Delete Folder" = "ఫోల్డర్‌ను తొలగించు";
+"Delete “%@”?" = "“%@”ను తొలగించాలా?";
+"The cutlings in it stay in your library, outside any folder." = "దీనిలోని కట్లింగ్‌లు ఏ ఫోల్డర్‌కూ వెలుపల మీ లైబ్రరీలోనే ఉంటాయి.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "ఒక కార్డ్‌ను నొక్కి పట్టుకోండి, ఆ తర్వాత దాన్ని ఇక్కడ ఉంచడానికి ఫోల్డర్‌కు తరలించు ఎంచుకోండి.";
+"Fill-In Suggestions" = "ఖాళీలకు సూచనలు";
+"Suggest Dates" = "తేదీల సూచన";
+"Look in Copied Text Automatically" = "కాపీ చేసిన వచనంలో ఆటోమేటిక్‌గా వెతకండి";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "ఆఫ్‌లో ఉంటే, మీరు “కాపీ చేసిన వచనంలో వెతకండి” నొక్కినప్పుడు మాత్రమే వెతుకుతుంది. ఆన్‌లో ఉన్నా ఆఫ్‌లో ఉన్నా పూర్తి యాక్సెస్ కావాలి.";
+"Offer Shared Values in the Keyboard" = "షేర్ చేసిన వివరాలను కీబోర్డ్‌లో సూచించు";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "“కట్లింగ్ నింపండి” వాడిన తర్వాత 10 నిమిషాలు సూచిస్తుంది. దొరికిన వివరాలు మాత్రమే సేవ్ అవుతాయి, షేర్ చేసిన వచనం లేదా చిత్రం కాదు.";

@@ -163,3 +163,12 @@
 
 /* Data layer: Shortcuts and limits */
 "You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Umefikia upeo wa herufi %lld katika Cutling zako zote za maandishi kwa pamoja. Futa baadhi ya maandishi ili kuongeza zaidi.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Programu";
+"Symbols" = "Alama";
+"Choose Photo" = "Chagua Picha";
+"Photo" = "Picha";
+"Type an app’s name in Search to use its icon." = "Andika jina la programu kwenye Tafuta ili kutumia aikoni yake.";
+"No apps found" = "Hakuna programu zilizopatikana";
+"The App Store can’t be reached." = "App Store haifikiki.";

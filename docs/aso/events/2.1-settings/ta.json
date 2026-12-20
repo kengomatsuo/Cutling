@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "காலியிடப் பரிந்துரைகள்",
+    "back": "Blank suggestions"
+  },
+  "Suggest Dates": {
+    "text": "தேதிகளைப் பரிந்துரை",
+    "back": "Suggest dates"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "நகலெடுத்த உரையில் தானாகத் தேடு",
+    "back": "Search in copied text automatically"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "முடக்கத்தில் இருந்தால், நீங்கள் “நகலெடுத்த உரையில் தேடு” என்பதைத் தட்டும்போது மட்டுமே தேடும். இயக்கத்திலும் முடக்கத்திலும் முழு அணுகல் தேவை.",
+    "back": "If off, it searches only when you tap “Look in Copied Text”. Both on and off, Full Access is needed."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "பகிர்ந்த தகவலை விசைப்பலகையில் பரிந்துரை",
+    "back": "Suggest shared information in the keyboard"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "“கட்லிங்கை நிரப்பு” பயன்படுத்திய பின் 10 நிமிடம் பரிந்துரைக்கப்படும். கிடைத்த தகவல் மட்டுமே சேமிக்கப்படும், பகிர்ந்த உரையோ படமோ அல்ல.",
+    "back": "Suggested for 10 minutes after using “Fill a Cutling”. Only the information found is saved, not the shared text or picture."
+  }
+}

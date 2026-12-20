@@ -149,3 +149,12 @@
 
 /* Data layer: Shortcuts and limits */
 "You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Oled saavutanud ülempiiri: %lld märki kõigis teksti-cutlingites kokku. Kustuta veidi teksti, et juurde lisada.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Rakendused";
+"Symbols" = "Sümbolid";
+"Choose Photo" = "Vali foto";
+"Photo" = "Foto";
+"Type an app’s name in Search to use its icon." = "Rakenduse ikooni kasutamiseks sisesta otsingusse selle nimi.";
+"No apps found" = "Rakendusi ei leitud";
+"The App Store can’t be reached." = "App Store ei ole kättesaadav.";

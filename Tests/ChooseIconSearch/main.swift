@@ -52,8 +52,7 @@ check(all.contains { $0.symbol == "desktopcomputer" }, "a symbol with no fill ke
 for symbol in ["laptopcomputer", "ipad", "faceid", "touchid", "printer.fill", "tent.fill", "bold", "italic", "underline"] {
     check(all.contains { $0.symbol == symbol }, "\(symbol), offered before Shortcuts' list, is back")
 }
-let unknown = Set(all.filter { $0.since == nil }.map(\.symbol)).filter { NSImage(systemSymbolName: $0, accessibilityDescription: nil) == nil }
-check(unknown.isEmpty, "every symbol drawn on the oldest OS exists: \(unknown.sorted().prefix(10))")
+check(all.allSatisfy { NSImage(systemSymbolName: $0.symbol, accessibilityDescription: nil) != nil }, "every cell is a symbol this OS draws")
 // The square root of x: one drawing under two names in iOS, shown once, and a card carrying the older name still finds it.
 check(all.filter { $0.symbol == "radicand.squareroot" || $0.symbol == "x.squareroot" }.count == 1, "the square root of x is shown once")
 check(ShortcutsSymbolCatalog.drawing(of: "x.squareroot") == "radicand.squareroot", "the older name leads to the drawing shown")

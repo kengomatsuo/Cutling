@@ -1066,3 +1066,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "Dotkněte se **%@** a podržte, pak vyberte **Smazat**.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Není pryč. Nahoře klepněte na %@ a pak na **Nedávno smazané**.";
 "Clear" = "Vymazat";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Aplikace";
+"Symbols" = "Symboly";
+"Choose Photo" = "Vybrat fotku";
+"Photo" = "Fotka";
+"Type an app’s name in Search to use its icon." = "Napište do Hledání název aplikace a použijte její ikonu.";
+"No apps found" = "Nenalezeny žádné aplikace";
+"The App Store can’t be reached." = "App Store není dostupný.";
+"Dictate" = "Diktovat";
+"Stop Dictation" = "Zastavit diktování";
+"Allow Dictation" = "Povolit diktování";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "Chcete‑li hledat hlasem, povolte v Nastavení pro Cutling Mikrofon a Rozpoznávání řeči.";
+/* MARK: - Folders */
+"Folders" = "Složky";
+"New Folder" = "Nová složka";
+"Move to Folder" = "Přesunout do složky";
+"Delete Folder" = "Smazat složku";
+"Delete “%@”?" = "Smazat „%@“?";
+"The cutlings in it stay in your library, outside any folder." = "Cutlingy v ní zůstanou ve tvé knihovně, mimo jakoukoli složku.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "Dlouze stiskni kartu a poté zvol Přesunout do složky, abys ji sem dal.";
+"Fill-In Suggestions" = "Návrhy k vyplnění";
+"Suggest Dates" = "Navrhovat datum";
+"Look in Copied Text Automatically" = "Automaticky hledat ve zkopírovaném textu";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "Když je vypnuto, hledá se jen po klepnutí na „Hledat ve zkopírovaném textu“. Je potřeba plný přístup.";
+"Offer Shared Values in the Keyboard" = "Nabízet na klávesnici údaje ze sdílení";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "10 minut po použití „Vyplnit Cutling“. Ukládají se jen nalezené údaje, ne samotný text ani obrázek.";

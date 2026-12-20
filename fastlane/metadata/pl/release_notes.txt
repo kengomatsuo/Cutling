@@ -1,9 +1,13 @@
-Ekran „Wybierz ikonę” ma teraz tysiące symboli z SF Symbols, zestawu symboli od Apple. W każdej kategorii najpierw są, jak dotąd, symbole ze Skrótów, a po nich pozostałe, które Apple przypisuje do tej kategorii. Wróciła też reszta symboli, które Cutling miał przed wersją 2.0, a wśród nich komputer stacjonarny, laptop i Face ID.
+Cutlingi możesz teraz trzymać w folderach, co przydaje się, gdy biblioteka robi się długa. Stuknij + i wybierz „Nowy folder”, a potem naciśnij i przytrzymaj folder, aby w „Wybierz ikonę” nadać mu ikonę i kolor. Przeciągaj karty na folder albo zaznacz kilka i użyj „Przenieś do folderu”. Folder otwiera się w samej bibliotece, a wyszukiwanie u góry biblioteki nadal znajduje cutlingi, które są w środku. Gdy usuniesz folder, jego cutlingi zostają w bibliotece.
 
-Ikony są teraz wypełnione wszędzie tam, gdzie symbol ma wersję wypełnioną, zarówno na kartach, jak i na klawiaturze Cutling. Dotyczy to także ikon wybranych wcześniej, więc wybrana kiedyś ikona dowodu osobistego nie jest już samym konturem. Symbole bez wersji wypełnionej, takie jak Mac czy iPhone, są rysowane warstwami: części wewnętrzne mają jaśniejszy odcień tego samego koloru, tak jak w Skrótach.
+Twoje foldery są też na klawiaturze Cutling. Stuknij jeden, a jego cutlingi otworzą się w tym samym miejscu, z klawiszem „Wstecz”, który prowadzi z powrotem. Foldery synchronizują się przez iCloud, więc na wszystkich twoich urządzeniach są takie same.
 
-Gdy otworzysz ekran „Wybierz ikonę” podczas edycji cutlinga, duża ikona u góry nie jest już ucięta na niektórych iPhone’ach. Gdy przewijasz symbole, ikona zmniejsza się, chowa na górze ekranu i zostaje tam bez względu na to, jak daleko przewiniesz.
+Na iPadzie, a także na rozłożonym iPhonie Duo, biblioteka ma pasek boczny z pozycjami „Cutlingi”, „Ostatnio usunięte” i twoimi folderami. Tam „Wybierz ikonę” otwiera się na środku ekranu, a mała ikona zostaje na pasku u góry bez względu na to, jak daleko przewiniesz.
 
-Na klawiaturze Cutling nazwa cutlinga z obrazem jest teraz u góry karty, na delikatnie przyciemnionym pasku obrazu, więc dobrze ją widać na każdym obrazie, a do tego stoi w jednej linii z nazwami cutlingów tekstowych.
+Ikoną karty może teraz być jedno z twoich zdjęć albo ikona aplikacji. W „Wybierz ikonę” wybierz zdjęcie w sekcji „Obraz” albo wpisz nazwę aplikacji i stuknij jej ikonę w sekcji „Aplikacje”. Ikony aplikacji pochodzą z App Store, więc aby je wyszukać, potrzebne jest połączenie z internetem. Wybrany obraz zostaje zapisany na urządzeniu, pojawia się na klawiaturze Cutling, działa bez internetu i synchronizuje się przez iCloud razem z kartą.
 
-Gdy udostępniasz coś do aplikacji Cutling z innej aplikacji, kolor wybierasz teraz na ekranie „Wybierz ikonę” razem z ikoną, tak jak w samej aplikacji.
+Możesz też szukać głosem. Pola wyszukiwania w bibliotece, w „Wybierz ikonę” i w „Zmienne” mają teraz mikrofon. To, co mówisz, jest rozpoznawane na samym iPhonie lub iPadzie, więc mikrofon pojawia się wszędzie tam, gdzie urządzenie potrafi to zrobić w twoim języku.
+
+Klawiatura Cutling otwiera się szybciej, gdy masz tysiące cutlingów. Gdy wpiszesz cutling z klawiatury, nie podsuwa ona już od razu tego samego cutlinga ani prawie identycznego.
+
+Przypięte cutlingi zostają teraz przypięte na wszystkich twoich urządzeniach. W iOS 17 „Wybierz ikonę” nie pokazuje już pustych kratek w miejscu symboli, które mają tylko późniejsze wersje iOS. A gdy Cutling jest odblokowany, Ustawienia nie pokazują już karty, która o tym informuje.

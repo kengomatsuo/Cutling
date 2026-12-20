@@ -84,3 +84,5 @@
 /* MARK: - Adding from the clipboard at the text limit */
 "Text storage full" = "Ο χώρος κειμένου γέμισε";
 "Added · shortened to fit" = "Προστέθηκε. Περικόπηκε για να χωρέσει";
+/* MARK: - Folders: the back key inside an open folder */
+"Back" = "Πίσω";

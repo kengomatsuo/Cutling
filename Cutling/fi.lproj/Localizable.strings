@@ -1070,3 +1070,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "Kosketa **%@** pitkään ja valitse **Poista**.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Se ei ole kadonnut. Napauta ylhäällä %@ ja sitten **Äskettäin poistetut**.";
 "Clear" = "Tyhjennä";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Apit";
+"Symbols" = "Symbolit";
+"Choose Photo" = "Valitse kuva";
+"Photo" = "Kuva";
+"Type an app’s name in Search to use its icon." = "Kirjoita apin nimi hakuun, niin voit käyttää sen kuvaketta.";
+"No apps found" = "Appeja ei löytynyt";
+"The App Store can’t be reached." = "App Storeen ei saada yhteyttä.";
+"Dictate" = "Sanele";
+"Stop Dictation" = "Lopeta sanelu";
+"Allow Dictation" = "Salli sanelu";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "Jos haluat hakea puhumalla, salli Cutlingille Mikrofoni ja Puheentunnistus Asetuksissa.";
+/* MARK: - Folders */
+"Folders" = "Kansiot";
+"New Folder" = "Uusi kansio";
+"Move to Folder" = "Siirrä kansioon";
+"Delete Folder" = "Poista kansio";
+"Delete “%@”?" = "Poistetaanko ”%@”?";
+"The cutlings in it stay in your library, outside any folder." = "Sen Cutlingit jäävät kirjastoosi kansioiden ulkopuolelle.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "Pidä korttia painettuna ja valitse sitten Siirrä kansioon tuodaksesi sen tänne.";
+"Fill-In Suggestions" = "Täyttöehdotukset";
+"Suggest Dates" = "Ehdota päivämääriä";
+"Look in Copied Text Automatically" = "Katso kopioidusta tekstistä automaattisesti";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "Pois: vain, kun napautat ”Katso kopioidusta tekstistä”. Täydet käyttöoikeudet tarvitaan kummassakin tapauksessa.";
+"Offer Shared Values in the Keyboard" = "Tarjoa jaettuja arvoja näppäimistössä";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "10 minuutin ajan ”Täytä Cutling” -toiminnon käytön jälkeen. Vain löydetyt arvot tallennetaan, ei tekstiä eikä kuvaa.";

@@ -3,3 +3,7 @@ CFBundleDisplayName = "କଟ୍‌ଲିଂ";
 "New Text Cutling" = "ନୂଆ ଟେକ୍ସଟ କଟ୍‌ଲିଂ";
 "New Image Cutling" = "ନୂଆ ଛବି କଟ୍‌ଲିଂ";
 NSAppleEventsUsageDescription = "ଆପଣଙ୍କ କଟ୍‌ଲିଂଗୁଡ଼ିକରେ ଯେଉଁ ଶର୍ଟ୍‌କଟ୍‌ର ନାମ ଅଛି କଟ୍‌ଲିଂ ସେଗୁଡ଼ିକୁ ଚଲାଏ ଏବଂ ସେମାନେ ଯାହା ଫେରାନ୍ତି ତାହା ଟାଇପ୍ କରେ।";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+NSMicrophoneUsageDescription = "ଆପଣ ସନ୍ଧାନ ଡିକ୍ଟେଟ କରୁଥିବା ବେଳେ କଟ୍‌ଲିଂ ଶୁଣେ। ଆପଣ ଯାହା କୁହନ୍ତି ତାହା ଏହି ଡିଭାଇସରେ ଚିହ୍ନଟ ହୁଏ ଏବଂ କେବେ ବାହାରକୁ ଯାଏ ନାହିଁ।";
+NSSpeechRecognitionUsageDescription = "କଟ୍‌ଲିଂ ଆପଣ ଯାହା କୁହନ୍ତି ତାହାକୁ କେବଳ ଏହି ଡିଭାଇସରେ ସନ୍ଧାନ ଶବ୍ଦରେ ପରିଣତ କରେ।";

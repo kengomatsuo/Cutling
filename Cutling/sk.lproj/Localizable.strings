@@ -1066,3 +1066,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "Dotkni sa **%@** a podrž, potom vyber **Vymazať**.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Nie je preč. Hore ťukni na %@, potom na **Nedávno vymazané**.";
 "Clear" = "Vymazať";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Aplikácie";
+"Symbols" = "Symboly";
+"Choose Photo" = "Vybrať fotku";
+"Photo" = "Fotka";
+"Type an app’s name in Search to use its icon." = "Napíšte do Hľadania názov aplikácie a použite jej ikonu.";
+"No apps found" = "Nenašli sa žiadne aplikácie";
+"The App Store can’t be reached." = "App Store nie je dostupný.";
+"Dictate" = "Diktovať";
+"Stop Dictation" = "Zastaviť diktovanie";
+"Allow Dictation" = "Povoliť diktovanie";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "Ak chcete hľadať hlasom, povoľte v Nastaveniach pre Cutling Mikrofón a Rozpoznávanie reči.";
+/* MARK: - Folders */
+"Folders" = "Priečinky";
+"New Folder" = "Nový priečinok";
+"Move to Folder" = "Presunúť do priečinka";
+"Delete Folder" = "Vymazať priečinok";
+"Delete “%@”?" = "Vymazať „%@“?";
+"The cutlings in it stay in your library, outside any folder." = "Cutlingy v ňom zostanú v tvojej knižnici, mimo priečinkov.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "Dlho stlač kartu a potom zvoľ Presunúť do priečinka, aby si ju sem dal.";
+"Fill-In Suggestions" = "Návrhy na vyplnenie";
+"Suggest Dates" = "Navrhovať dátumy";
+"Look in Copied Text Automatically" = "Automaticky hľadať v skopírovanom texte";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "Keď je vypnuté, hľadá sa len po klepnutí na „Hľadať v skopírovanom texte“. Potrebný je plný prístup.";
+"Offer Shared Values in the Keyboard" = "Ponúkať na klávesnici údaje zo zdieľania";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "10 minút po použití „Vyplniť Cutling“. Ukladajú sa len nájdené údaje, nie samotný text ani obrázok.";

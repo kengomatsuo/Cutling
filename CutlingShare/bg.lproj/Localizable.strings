@@ -163,3 +163,12 @@
 
 /* Data layer: Shortcuts and limits */
 "You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Достигна максимума — %lld знака общо в текстовите ти кътлинги. Изтрий малко текст, за да добавиш още.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Приложения";
+"Symbols" = "Символи";
+"Choose Photo" = "Избор на снимка";
+"Photo" = "Снимка";
+"Type an app’s name in Search to use its icon." = "Въведете име на приложение в Търсене, за да използвате иконката му.";
+"No apps found" = "Няма намерени приложения";
+"The App Store can’t be reached." = "Няма връзка с App Store.";

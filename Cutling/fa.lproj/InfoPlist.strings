@@ -3,3 +3,7 @@ CFBundleDisplayName = "کاتلینگ";
 "New Text Cutling" = "کاتلینگ متنی جدید";
 "New Image Cutling" = "کاتلینگ تصویری جدید";
 NSAppleEventsUsageDescription = "کاتلینگ میان‌برهایی را که در کاتلینگ‌های شما نام برده شده‌اند اجرا می‌کند و آنچه برمی‌گردانند را تایپ می‌کند.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+NSMicrophoneUsageDescription = "کاتلینگ هنگام دیکتهٔ جستجو گوش می‌دهد. آنچه می‌گویید روی همین دستگاه تشخیص داده می‌شود و هرگز از آن خارج نمی‌شود.";
+NSSpeechRecognitionUsageDescription = "کاتلینگ گفته‌های شما را فقط روی همین دستگاه به واژه‌های جستجو تبدیل می‌کند.";

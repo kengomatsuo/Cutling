@@ -149,3 +149,12 @@
 
 /* Data layer: Shortcuts and limits */
 "You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "你的所有文字剪切片段合計已達到 %lld 個字元的上限。請刪除一些文字以新增更多。";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "App";
+"Symbols" = "符號";
+"Choose Photo" = "選擇照片";
+"Photo" = "照片";
+"Type an app’s name in Search to use its icon." = "在搜尋中輸入 App 的名稱即可使用其圖像。";
+"No apps found" = "找不到 App";
+"The App Store can’t be reached." = "無法連線至 App Store。";

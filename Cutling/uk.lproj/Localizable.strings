@@ -1066,3 +1066,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "Торкніться **%@** і втримуйте, потім виберіть **Видалити**.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Він не зник. Угорі торкніться %@, потім **Нещодавно видалені**.";
 "Clear" = "Очистити";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Програми";
+"Symbols" = "Символи";
+"Choose Photo" = "Вибрати фото";
+"Photo" = "Фото";
+"Type an app’s name in Search to use its icon." = "Введіть назву програми в Пошуку, щоб використати її значок.";
+"No apps found" = "Програм не знайдено";
+"The App Store can’t be reached." = "Немає зʼєднання з App Store.";
+"Dictate" = "Диктувати";
+"Stop Dictation" = "Зупинити диктування";
+"Allow Dictation" = "Дозволити диктування";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "Щоб шукати голосом, дозвольте Катлінгу доступ до Мікрофона й Розпізнавання мовлення в Параметрах.";
+/* MARK: - Folders */
+"Folders" = "Папки";
+"New Folder" = "Нова папка";
+"Move to Folder" = "Перемістити в папку";
+"Delete Folder" = "Видалити папку";
+"Delete “%@”?" = "Видалити «%@»?";
+"The cutlings in it stay in your library, outside any folder." = "Катлінги з неї залишаться у твоїй бібліотеці, поза папками.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "Натисни й утримуй картку, потім вибери «Перемістити в папку», щоб покласти її сюди.";
+"Fill-In Suggestions" = "Пропозиції для заповнення";
+"Suggest Dates" = "Пропонувати дати";
+"Look in Copied Text Automatically" = "Автоматично шукати у скопійованому тексті";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "Якщо вимкнено, пошук починається лише після натискання «Шукати у скопійованому тексті». Потрібен повний доступ.";
+"Offer Shared Values in the Keyboard" = "Дані з «Поділитися» на клавіатурі";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "Доступні 10 хвилин після «Заповнити Катлінг». Зберігаються лише знайдені дані, без самого тексту чи зображення.";

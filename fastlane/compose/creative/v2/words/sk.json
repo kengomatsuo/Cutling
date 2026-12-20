@@ -44,8 +44,8 @@
    },
    "6": {
     "k": "iPhone, iPad a Mac",
-    "h": "Zaplatíš len [raz]",
-    "s": "Jeden nákup na všetky tri. Účet ani predplatné netreba."
+    "h": "Bez [predplatného]",
+    "s": "Netreba ani účet. Čo si uložíš, synchronizuje sa na všetkých troch cez tvoj iCloud."
    }
   },
   "mac": {
@@ -69,8 +69,8 @@
    },
    "5": {
     "k": "iPhone, iPad a Mac",
-    "h": "Zaplatíš len [raz]",
-    "s": "Jeden nákup na všetky tri. Účet ani predplatné netreba."
+    "h": "Bez [predplatného]",
+    "s": "Netreba ani účet. Čo si uložíš, synchronizuje sa na všetkých troch cez tvoj iCloud."
    }
   }
  }

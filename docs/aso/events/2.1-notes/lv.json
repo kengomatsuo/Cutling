@@ -1,0 +1,42 @@
+{
+ "folders": {
+  "text": "Tagad cutlingus vari glabāt mapēs, tāpēc pat lielā bibliotēkā ir viegli orientēties. Pieskaries + un izvēlies „Jauna mape“, tad turi nospiestu mapi un sadaļā „Izvēlies ikonu“ piešķir tai ikonu un krāsu. Kartītes velc uz mapi vai atlasi vairākas uzreiz un izmanto „Pārvietot uz mapi“. Mape atveras turpat tavā bibliotēkā, un meklēšana augšā joprojām atrod tajā esošos cutlingus. Ja izdzēsīsi mapi, tās cutlingi paliks tavā bibliotēkā.",
+  "back": "Now cutlings you-can keep in folders, so even in a big library it is easy to find your way. Tap + and choose \"New Folder\", then hold the folder pressed and in the section \"Choose Icon\" give it an icon and a color. Drag cards onto a folder or select several at once and use \"Move to Folder\". A folder opens right there in your library, and the search at the top still finds the cutlings in it. If you delete a folder, its cutlings will stay in your library."
+ },
+ "keyboard_folders": {
+  "text": "Tavas mapes ir arī Cutling tastatūrā. Pieskaries kādai, un tās cutlingi atveras tajā pašā vietā, ar taustiņu „Atpakaļ“ priekšā, lai atgrieztos. Mapes tiek sinhronizētas ar iCloud, tāpēc visās tavās ierīcēs tās ir vienādas.",
+  "back": "Your folders are also in the Cutling keyboard. Tap one, and its cutlings open in the same place, with the key \"Back\" in front, to return. Folders are synced with iCloud, so on all your devices they are the same."
+ },
+ "sidebar": {
+  "text": "iPad ierīcē un atvērtā iPhone Duo bibliotēkai ir sānjosla ar „Cutlings“, „Nesen dzēsti“ un tavām mapēm. Tur „Izvēlies ikonu“ atveras ekrāna vidū, un mazā ikona paliek joslā augšā, lai cik tālu ritinātu.",
+  "back": "On the iPad device and on an opened iPhone Duo the library has a sidebar with \"Cutlings\", \"Recently Deleted\" and your folders. There \"Choose Icon\" opens in the middle of the screen, and the small icon stays in the bar at the top, however far you scroll."
+ },
+ "icon_pictures": {
+  "text": "Kartītes ikona tagad var būt tavs fotoattēls vai kādas lietotnes ikona. Sadaļā „Izvēlies ikonu“ izvēlies fotoattēlu daļā „Attēls“ vai ieraksti lietotnes nosaukumu un pieskaries tās ikonai daļā „Lietotnes“. Lietotņu ikonas nāk no App Store, tāpēc, lai tās atrastu, vajag interneta savienojumu. Izvēlētais attēls tiek saglabāts tavā ierīcē, ir redzams Cutling tastatūrā, darbojas arī bez savienojuma un kopā ar kartīti tiek sinhronizēts ar iCloud.",
+  "back": "A card's icon now can be your photo or some app's icon. In the section \"Choose Icon\" choose a photo in the part \"Image\" or type an app's name and tap its icon in the part \"Apps\". App icons come from the App Store, so, to find them, an internet connection is needed. The chosen image is saved on your device, is visible in the Cutling keyboard, works also without a connection and together with the card is synced with iCloud."
+ },
+ "voice_search": {
+  "text": "Tagad vari meklēt arī ar balsi. Meklēšanas laukos tavā bibliotēkā, sadaļā „Izvēlies ikonu“ un sadaļā „Mainīgie“ ir mikrofons. Tas, ko saki, tiek atpazīts pašā iPhone vai iPad, tāpēc mikrofons parādās visur, kur tava ierīce to spēj tavā valodā.",
+  "back": "Now you can search also with your voice. In the search fields in your library, in the section \"Choose Icon\" and in the section \"Variables\" there is a microphone. What you say is recognized on the iPhone or iPad itself, so the microphone appears everywhere your device is able to do it in your language."
+ },
+ "keyboard": {
+  "text": "Cutling tastatūra atveras ātrāk, ja tev ir tūkstošiem cutlingu. Kad esi ievadījis cutlingu no tastatūras, tā vairs uzreiz neiesaka tev to pašu cutlingu vai gandrīz tādu pašu.",
+  "back": "The Cutling keyboard opens faster if you have thousands of cutlings. When you have entered a cutling from the keyboard, it no longer right away suggests to you the same cutling or almost the same one."
+ },
+ "fixes": {
+  "text": "Piespraustie cutlingi tagad paliek piesprausti visās tavās ierīcēs. Operētājsistēmā iOS 17 „Izvēlies ikonu“ vairs nerāda tukšus lauciņus simbolu vietā, kas ir tikai jaunākās iOS versijās. Un, kad Cutling ir atbloķēts, „Iestatījumi“ vairs nerāda kartīti, kas to paziņo.",
+  "back": "Pinned cutlings now stay pinned on all your devices. In the operating system iOS 17 \"Choose Icon\" no longer shows empty cells in place of symbols that exist only in newer iOS versions. And, when Cutling is unlocked, \"Settings\" no longer shows a card announcing it."
+ },
+ "mac_folders": {
+  "text": "Tagad cutlingus vari glabāt mapēs. Atlasītājā noklikšķini uz + un izvēlies „Jauna mape“, tad, turot nospiestu taustiņu Control, noklikšķini uz cutlinga un izvēlies „Pārvietot uz mapi“. Mapes ir „Saglabātie“ augšā un atveras turpat: taustiņš Return atver atlasīto mapi, bet Esc vai poga „Atpakaļ“ ved atkal ārā. Meklēšana augšā joprojām atrod tajās esošos cutlingus, un, ja izdzēsīsi mapi, tās cutlingi paliks tavā bibliotēkā. Mapes tiek sinhronizētas ar iCloud, tāpēc visās tavās ierīcēs tās ir vienādas.",
+  "back": "Now cutlings you-can keep in folders. In the picker click + and choose \"New Folder\", then, holding pressed the key Control, click a cutling and choose \"Move to Folder\". Folders are at the top of \"Saved\" and open right there: the key Return opens the selected folder, but Esc or the button \"Back\" leads out again. The search at the top still finds the cutlings in them, and, if you delete a folder, its cutlings will stay in your library. Folders are synced with iCloud, so on all your devices they are the same."
+ },
+ "mac_pictures": {
+  "text": "Cutlings, kura ikona ir fotoattēls vai lietotnes ikona, kas izvēlēta citā tavā ierīcē, tagad arī atlasītājā rāda šo attēlu.",
+  "back": "A cutling whose icon is a photo or an app's icon that was chosen on another device of yours now also in the picker shows this image."
+ },
+ "mac_fixes": {
+  "text": "Atlasītāja pogas +, „Vairāk“ un „Atpakaļ“ tagad reaģē uz klikšķi jebkurā to apļa vietā, un, pārslēdzoties starp „Saglabātie“ un „Vēsture“, saraksts vairs neslīd. Piespraustie cutlingi tagad paliek piesprausti visās tavās ierīcēs. Un, kad Cutling ir atbloķēts, „Iestatījumi“ vairs nerāda kartīti, kas to paziņo.",
+  "back": "The picker's buttons +, \"More\" and \"Back\" now react to a click at any place of their circle, and, when switching between \"Saved\" and \"History\", the list no longer slides. Pinned cutlings now stay pinned on all your devices. And, when Cutling is unlocked, \"Settings\" no longer shows a card announcing it."
+ }
+}

@@ -1066,3 +1066,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "Mantén pulsado **%@** y elige **Eliminar**.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "No se ha perdido. Toca %@ arriba y luego **Eliminados recientemente**.";
 "Clear" = "Borrar";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Apps";
+"Symbols" = "Símbolos";
+"Choose Photo" = "Elegir foto";
+"Photo" = "Foto";
+"Type an app’s name in Search to use its icon." = "Escribe el nombre de una app en Buscar para usar su icono.";
+"No apps found" = "No se han encontrado apps";
+"The App Store can’t be reached." = "No se puede acceder al App Store.";
+"Dictate" = "Dictar";
+"Stop Dictation" = "Detener dictado";
+"Allow Dictation" = "Permitir dictado";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "Para buscar hablando, permite Micrófono y Reconocimiento de voz para Cutling en Ajustes.";
+/* MARK: - Folders */
+"Folders" = "Carpetas";
+"New Folder" = "Nueva carpeta";
+"Move to Folder" = "Mover a carpeta";
+"Delete Folder" = "Eliminar carpeta";
+"Delete “%@”?" = "¿Eliminar «%@»?";
+"The cutlings in it stay in your library, outside any folder." = "Los Cutlings que contiene se quedan en tu biblioteca, fuera de cualquier carpeta.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "Mantén pulsada una tarjeta y elige Mover a carpeta para ponerla aquí.";
+"Fill-In Suggestions" = "Sugerencias para rellenar";
+"Suggest Dates" = "Sugerir fechas";
+"Look in Copied Text Automatically" = "Buscar automáticamente en el texto copiado";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "Desactivado: solo si tocas «Buscar en el texto copiado». En ambos casos se necesita Acceso completo.";
+"Offer Shared Values in the Keyboard" = "Ofrecer en el teclado valores compartidos";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "Por 10 minutos después de usar «Rellenar un Cutling». Se guardan solo los valores encontrados, nunca el texto ni la imagen.";

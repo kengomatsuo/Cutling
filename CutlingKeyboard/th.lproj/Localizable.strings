@@ -84,3 +84,5 @@
 /* MARK: - Adding from the clipboard at the text limit */
 "Text storage full" = "พื้นที่ข้อความเต็ม";
 "Added · shortened to fit" = "เพิ่มแล้ว ตัดท้ายให้พอดี";
+/* MARK: - Folders: the back key inside an open folder */
+"Back" = "ย้อนกลับ";

@@ -63,6 +63,14 @@ case " $* " in *KeyboardJourneyUITests*)
   export TEST_RUNNER_FIXTURE_PORT="$port" ;;
 esac
 trap '[ -n "$server" ] && kill "$server" 2>/dev/null' EXIT
+# PromoFilmUITests plays its stories in the promo's stand-in host app (com.matsuokengo.promo.chat), which cutling-promo's takes-app
+# builds into a temp folder macOS clears after three days: built again when gone, and installed, as its filming job does.
+case " $* " in *PromoFilmUITests*)
+  takes="$repo/../cutling-promo/takes-app"
+  prop="$("$takes/../tools/build-dir.sh")/prop/Prop.app"
+  [ -d "$prop" ] || bash "$takes/build.sh" >/dev/null || { echo "Prop.app did not build"; exit 1; }
+  xcrun simctl install "$DEVICE_QUEUE_UDID" "$prop" ;;
+esac
 # UI_APPEARANCE=light|dark pins the look, since the shared simulator keeps whatever the last job left.
 [ -n "${UI_APPEARANCE:-}" ] && xcrun simctl ui "$DEVICE_QUEUE_UDID" appearance "$UI_APPEARANCE"
 # UI_TEST_WORKERS=N runs the classes on N clones of the job's simulator at once, which Xcode makes from it after the setup

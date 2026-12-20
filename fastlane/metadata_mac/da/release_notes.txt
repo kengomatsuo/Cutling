@@ -1,1 +1,5 @@
-Ikoner vises nu udfyldt, hvor symbolet findes i en udfyldt udgave. Det gælder også ikoner, du har valgt før, så et ID-kort, du valgte tidligere, ikke længere vises som omrids.
+Nu kan du samle dine cutlings i mapper. Klik på + i vælgeren og vælg ”Ny mappe”, og Ctrl-klik derefter på en cutling og vælg ”Flyt til mappe”. Dine mapper ligger øverst i ”Arkiverede” og åbner på stedet: Retur åbner den valgte, og Esc eller knappen ”Tilbage” fører dig ud igen. Søgningen øverst finder stadig de cutlings, der ligger i dem, og sletter du en mappe, bliver dens cutlings i dit bibliotek. Mapperne synkroniseres via iCloud, så de er ens på alle dine enheder.
+
+En cutling, hvis ikon er et foto eller en apps ikon valgt på en af dine andre enheder, viser nu det billede i vælgeren.
+
+Knapperne +, ”Mere” og ”Tilbage” i vælgeren reagerer nu overalt på deres cirkel, og når du skifter mellem ”Arkiverede” og ”Historik”, glider listen ikke længere. Fastgjorte cutlings forbliver nu fastgjort på alle dine enheder. Og når Cutling er låst op, viser Indstillinger ikke længere et kort, der fortæller det.

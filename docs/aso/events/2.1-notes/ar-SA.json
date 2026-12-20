@@ -1,0 +1,42 @@
+{
+ "folders": {
+  "text": "صار بإمكانك الآن ترتيب الكاتلينج في مجلدات. اضغط على + واختر «مجلد جديد»، ثم المس المجلد مطولًا لتمنحه أيقونة ولونًا في «اختر أيقونة». اسحب البطاقات إلى مجلد، أو حدّد عدة بطاقات واستخدم «نقل إلى مجلد». يُفتح المجلد في مكانه داخل مكتبتك، والبحث في الأعلى يجد الكاتلينج التي بداخله أيضًا. وإذا حذفت مجلدًا، يبقى ما فيه من كاتلينج في مكتبتك.",
+  "back": "It has become possible for you now to arrange the cutlings in folders. Press + and choose «New Folder», then touch the folder long to give it an icon and a color in «Choose Icon». Drag the cards to a folder, or select several cards and use «Move to Folder». The folder opens in its place inside your library, and the search at the top finds the cutlings inside it too. And if you deleted a folder, whatever cutlings are in it stay in your library."
+ },
+ "keyboard_folders": {
+  "text": "مجلداتك موجودة في لوحة مفاتيح Cutling أيضًا. اضغط على أحدها فتظهر الكاتلينج التي فيه في المكان نفسه، ومعها مفتاح «رجوع» للعودة. تتزامن المجلدات عبر iCloud، فتبقى هي نفسها على كل أجهزتك.",
+  "back": "Your folders are present in the Cutling keyboard too. Press one of them and the cutlings in it appear in the same place, and with them a «Back» key to return. The folders sync via iCloud, so they stay the same on all your devices."
+ },
+ "sidebar": {
+  "text": "على iPad، وعلى iPhone Duo حين يكون مفتوحًا، صار للمكتبة شريط جانبي فيه «كاتلينج» و«المحذوفة مؤخرًا» ومجلداتك. وهناك تُفتح «اختر أيقونة» في وسط الشاشة، وتبقى أيقونتها الصغيرة في الشريط العلوي مهما مرّرت.",
+  "back": "On iPad, and on iPhone Duo when it is open, the library now has a sidebar with «Cutlings» and «Recently Deleted» and your folders. And there «Choose Icon» opens in the middle of the screen, and its small icon stays in the top bar however much you scroll."
+ },
+ "icon_pictures": {
+  "text": "يمكن الآن أن تكون أيقونة البطاقة صورة من صورك أو أيقونة تطبيق. في «اختر أيقونة»، اختر صورة من قسم «صورة»، أو اكتب اسم تطبيق واضغط على أيقونته في قسم «التطبيقات». تأتي أيقونات التطبيقات من App Store، لذا يحتاج البحث عنها إلى اتصال بالإنترنت. وبعد اختيارها، تُحفظ الصورة على جهازك، وتظهر في لوحة مفاتيح Cutling، وتعمل دون اتصال، وتتزامن مع البطاقة عبر iCloud.",
+  "back": "The card's icon can now be a photo from your photos or an app's icon. In «Choose Icon», pick a photo from the «Image» section, or type an app's name and press its icon in the «Apps» section. App icons come from the App Store, so searching for them needs an internet connection. And after choosing it, the picture is saved on your device, appears in the Cutling keyboard, works without a connection, and syncs with the card via iCloud."
+ },
+ "voice_search": {
+  "text": "ابحث بصوتك. صار في حقول البحث في مكتبتك وفي «اختر أيقونة» وفي «المتغيّرات» ميكروفون. يُتعرَّف على كلامك على iPhone أو iPad نفسه، لذا يظهر الميكروفون حيثما يستطيع جهازك ذلك بلغتك.",
+  "back": "Search with your voice. The search fields in your library and in «Choose Icon» and in «Variables» now have a microphone. Your speech is recognized on the iPhone or iPad itself, so the microphone appears wherever your device can do that in your language."
+ },
+ "keyboard": {
+  "text": "صارت لوحة مفاتيح Cutling تُفتح أسرع حين يكون لديك آلاف الكاتلينج. وبعد أن تكتب كاتلينج من لوحة المفاتيح، لم تعد تقترحه عليك مرة أخرى فورًا، ولا كاتلينج يكاد يطابقه.",
+  "back": "The Cutling keyboard now opens faster when you have thousands of cutlings. And after you type a cutling from the keyboard, it no longer suggests it to you again right away, nor a cutling that almost matches it."
+ },
+ "fixes": {
+  "text": "الكاتلينج المثبّتة تبقى الآن مثبّتة على كل أجهزتك. على iOS 17، لم تعد «اختر أيقونة» تعرض مربعات فارغة لرموز لا توجد إلا في إصدارات لاحقة من iOS. وبعد تفعيل النسخة الكاملة من Cutling، لم تعد الإعدادات تعرض بطاقة تخبرك بذلك.",
+  "back": "Pinned cutlings now stay pinned on all your devices. On iOS 17, «Choose Icon» no longer shows empty squares for symbols that exist only in later versions of iOS. And after the full version of Cutling is activated, Settings no longer shows a card telling you so."
+ },
+ "mac_folders": {
+  "text": "صار بإمكانك الآن ترتيب الكاتلينج في مجلدات. انقر على + في المنتقي واختر «مجلد جديد»، ثم انقر على كاتلينج مع الضغط على مفتاح Control واختر «نقل إلى مجلد». تظهر مجلداتك في أعلى «محفوظات» وتُفتح في مكانها: مفتاح Return يفتح المجلد المحدد، ومفتاح Esc أو زر «رجوع» يعيدك إلى الخارج. والبحث في الأعلى يجد الكاتلينج التي بداخلها أيضًا، وإذا حذفت مجلدًا يبقى ما فيه من كاتلينج في مكتبتك. تتزامن المجلدات عبر iCloud، فتبقى هي نفسها على كل أجهزتك.",
+  "back": "It has become possible for you now to arrange the cutlings in folders. Click + in the picker and choose «New Folder», then click a cutling while pressing the Control key and choose «Move to Folder». Your folders appear at the top of «Saved» and open in their place: the Return key opens the selected folder, and the Esc key or the «Back» button takes you back outside. And the search at the top finds the cutlings inside them too, and if you deleted a folder, whatever cutlings are in it stay in your library. The folders sync via iCloud, so they stay the same on all your devices."
+ },
+ "mac_pictures": {
+  "text": "الكاتلينج الذي اخترت له صورة أو أيقونة تطبيق على جهاز آخر من أجهزتك صار يعرض تلك الصورة في المنتقي.",
+  "back": "The cutling for which you chose a photo or an app icon on another of your devices now shows that picture in the picker."
+ },
+ "mac_fixes": {
+  "text": "صارت أزرار + و«المزيد» و«رجوع» في المنتقي تستجيب للنقر في أي مكان من دائرتها، ولم تعد القائمة تنزلق عند التبديل بين «محفوظات» و«السجل». الكاتلينج المثبّتة تبقى الآن مثبّتة على كل أجهزتك. وبعد تفعيل النسخة الكاملة من Cutling، لم تعد الإعدادات تعرض بطاقة تخبرك بذلك.",
+  "back": "The +, «More» and «Back» buttons in the picker now respond to a click anywhere on their circle, and the list no longer slides when switching between «Saved» and «History». Pinned cutlings now stay pinned on all your devices. And after the full version of Cutling is activated, Settings no longer shows a card telling you so."
+ }
+}

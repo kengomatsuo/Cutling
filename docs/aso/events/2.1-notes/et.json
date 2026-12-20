@@ -1,0 +1,42 @@
+{
+ "folders": {
+  "text": "Hoia oma cutlinge kaustades, et ka pikk teek püsiks ülevaatlik. Puuduta + ja vali „Uus kaust“, seejärel puuduta ja hoia kausta ning anna sellele lehel „Vali ikoon“ ikoon ja värv. Lohista kaarte kausta peale või vali mitu korraga ja kasuta käsku „Teisalda kausta“. Kaust avaneb otse sinu teegis ja ülaosa otsing leiab endiselt ka kaustades olevad cutlingid. Kui kausta kustutad, jäävad selle cutlingid sinu teeki alles.",
+  "back": "Keep your cutlings in folders, so that even a long library stays easy to survey. Tap + and choose „New folder“, then touch and hold the folder and give it on the page „Choose icon“ an icon and a colour. Drag cards onto a folder or choose several at once and use the command „Move to folder“. The folder opens right in your library and the search at the top still finds also the cutlings that are in folders. If you delete a folder, its cutlings remain in your library."
+ },
+ "keyboard_folders": {
+  "text": "Sinu kaustad on ka Cutlingi klaviatuuril. Puuduta kausta ja selle cutlingid avanevad samas kohas, tagasi viib klahv „Tagasi“. Kaustad sünkroonitakse iCloudi kaudu, nii et need on kõigis sinu seadmetes ühesugused.",
+  "back": "Your folders are also on the Cutling keyboard. Tap a folder and its cutlings open in the same place, the key „Back“ takes you back. Folders are synced via iCloud, so they are the same on all your devices."
+ },
+ "sidebar": {
+  "text": "iPadis ja avatud iPhone Duol on teegil külgriba, kus on „Cutlingid“, „Hiljuti kustutatud“ ja sinu kaustad. Seal avaneb „Vali ikoon“ ekraani keskel ja selle väike ikoon püsib ülaribal, ükskõik kui kaugele kerid.",
+  "back": "On iPad and on an open iPhone Duo the library has a sidebar, where there are „Cutlings“, „Recently deleted“ and your folders. There „Choose icon“ opens in the middle of the screen and its small icon stays in the top bar, no matter how far you scroll."
+ },
+ "icon_pictures": {
+  "text": "Kaardi ikooniks võib nüüd olla mõni sinu foto või mõne rakenduse ikoon. Lehel „Vali ikoon“ vali foto jaotisest „Pilt“ või kirjuta rakenduse nimi ja puuduta selle ikooni jaotises „Rakendused“. Rakenduste ikoonid tulevad App Store'ist, nii et nende leidmiseks on vaja internetiühendust. Valitud pilti hoitakse sinu seadmes, see on näha Cutlingi klaviatuuril, töötab ka võrguühenduseta ja sünkroonitakse iCloudi kaudu koos kaardiga.",
+  "back": "The card's icon can now be one of your photos or some app's icon. On the page „Choose icon“ pick a photo from the section „Image“ or write an app's name and tap its icon in the section „Apps“. App icons come from the App Store, so finding them needs an internet connection. The chosen picture is kept on your device, it is visible on the Cutling keyboard, works also without a network connection and is synced via iCloud together with the card."
+ },
+ "voice_search": {
+  "text": "Otsi rääkides. Sinu teegi, lehe „Vali ikoon“ ja lehe „Muutujad“ otsinguväljadel on nüüd mikrofon. Sinu kõne tuvastab iPhone või iPad ise, seega on mikrofon olemas seal, kus sinu seade suudab seda sinu keeles teha.",
+  "back": "Search by speaking. The search fields of your library, of the page „Choose icon“ and of the page „Variables“ now have a microphone. Your speech is recognised by the iPhone or iPad itself, so the microphone is there where your device can do this in your language."
+ },
+ "keyboard": {
+  "text": "Cutlingi klaviatuur avaneb kiiremini, kui sul on tuhandeid cutlinge. Kui oled klaviatuurilt cutlingi sisestanud, ei paku see sulle enam kohe sama cutlingi ega peaaegu samasugust soovituseks tagasi.",
+  "back": "The Cutling keyboard opens faster when you have thousands of cutlings. When you have entered a cutling from the keyboard, it no longer offers you right away the same cutling nor an almost identical one back as a suggestion."
+ },
+ "fixes": {
+  "text": "Kinnitatud cutlingid jäävad nüüd kinnitatuks kõigis sinu seadmetes. iOS 17-s ei näita „Vali ikoon“ enam tühje ruute nende sümbolite asemel, mis on olemas ainult iOS-i hilisemates versioonides. Ja kui Cutling on lukust avatud, ei näita „Sätted“ enam kaarti, mis seda ütleb.",
+  "back": "Pinned cutlings now stay pinned on all your devices. In iOS 17 „Choose icon“ no longer shows empty squares in place of those symbols that exist only in later versions of iOS. And when Cutling is unlocked, „Settings“ no longer shows a card that says so."
+ },
+ "mac_folders": {
+  "text": "Hoia oma cutlinge kaustades. Klõpsa valijas + ja vali „Uus kaust“, seejärel Control-klõpsa cutlingil ja vali „Teisalda kausta“. Sinu kaustad on loendi „Salvestatud“ ülaosas ja avanevad samas kohas: Return-klahv avab valitud kausta ning Esc-klahv või nupp „Tagasi“ viib sind jälle välja. Ülaosa otsing leiab endiselt ka kaustades olevad cutlingid ja kui kausta kustutad, jäävad selle cutlingid sinu teeki alles. Kaustad sünkroonitakse iCloudi kaudu, nii et need on kõigis sinu seadmetes ühesugused.",
+  "back": "Keep your cutlings in folders. Click + in the picker and choose „New folder“, then Control-click a cutling and choose „Move to folder“. Your folders are at the top of the list „Saved“ and open in the same place: the Return key opens the selected folder and the Esc key or the button „Back“ takes you out again. The search at the top still finds also the cutlings in folders and if you delete a folder, its cutlings remain in your library. Folders are synced via iCloud, so they are the same on all your devices."
+ },
+ "mac_pictures": {
+  "text": "Kui cutlingi ikoon on foto või rakenduse ikoon, mille valisid mõnes teises oma seadmes, näitab valija nüüd seda pilti.",
+  "back": "If a cutling's icon is a photo or an app's icon that you chose on some other device of yours, the picker now shows that picture."
+ },
+ "mac_fixes": {
+  "text": "Valija nupud +, „Rohkem“ ja „Tagasi“ reageerivad nüüd klõpsule kõikjal oma ringil ning loend ei libise enam, kui vahetad „Salvestatud“ ja „Ajalugu“ vahel. Kinnitatud cutlingid jäävad nüüd kinnitatuks kõigis sinu seadmetes. Ja kui Cutling on lukust avatud, ei näita „Sätted“ enam kaarti, mis seda ütleb.",
+  "back": "The picker's buttons +, „More“ and „Back“ now react to a click anywhere on their circle and the list no longer slides when you switch between „Saved“ and „History“. Pinned cutlings now stay pinned on all your devices. And when Cutling is unlocked, „Settings“ no longer shows a card that says so."
+ }
+}

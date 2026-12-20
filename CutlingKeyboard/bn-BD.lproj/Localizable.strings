@@ -84,3 +84,5 @@
 /* MARK: - Adding from the clipboard at the text limit */
 "Text storage full" = "টেক্সটের জায়গা ভরে গেছে";
 "Added · shortened to fit" = "যোগ হয়েছে। আঁটানোর জন্য ছোট করা হয়েছে";
+/* MARK: - Folders: the back key inside an open folder */
+"Back" = "পিছনে";

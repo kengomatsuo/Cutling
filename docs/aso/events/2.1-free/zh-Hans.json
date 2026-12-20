@@ -1,0 +1,10 @@
+{
+  "free": {
+    "text": "5 条片段一直免费，购买一次，就能在 iPhone、iPad 和 Mac 上想存多少存多少",
+    "back": "5 snippets are always free; buy once and you can save as many as you want on iPhone, iPad and Mac"
+  },
+  "mac": {
+    "text": "Mac 上的剪贴板历史不会记录密码管理器标记为机密的内容，复制的密码不会留在里面",
+    "back": "The clipboard history on the Mac does not record content the password manager marks as confidential; copied passwords do not stay in it"
+  }
+}

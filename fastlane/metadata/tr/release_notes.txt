@@ -1,9 +1,13 @@
-“Simge seç” artık Apple'ın kendi sembol seti SF Symbols'tan binlerce sembol sunuyor. Her kategoride Kestirmeler'in sunduğu semboller yine en başta geliyor, ardından Apple'ın o kategoriye koyduğu diğer semboller sıralanıyor. Cutling'in 2.0'dan önce sunduğu sembollerin geri kalanı da döndü; aralarında masaüstü bilgisayar, dizüstü bilgisayar ve Face ID var.
+Artık cutling'lerini klasörlerde tutabilirsin. + düğmesine dokunup “Yeni Klasör”ü seç, sonra klasöre dokunup basılı tutarak “Simge seç”te ona bir simge ve renk ver. Kartları bir klasörün üzerine sürükle ya da birkaçını seçip “Klasöre Taşı”yı kullan. Klasör doğrudan kitaplığının içinde açılır ve en üstteki arama, içindeki cutling'leri de bulmaya devam eder. Bir klasörü silersen içindeki cutling'ler kitaplığında kalır.
 
-Kartlarında ve Cutling klavyesinde simgeler artık, sembolün dolu bir hâli olan her yerde dolu görünüyor. Bu, daha önce seçtiğin simgeler için de geçerli; yani önceden seçtiğin kimlik kartı simgesi artık yalnızca dış çizgi olarak görünmüyor. Mac ya da iPhone gibi dolu hâli olmayan semboller Kestirmeler'deki gibi katmanlı çiziliyor: iç kısımlar aynı rengin daha açık bir tonunda.
+Klasörlerin Cutling klavyesinde de var. Birine dokunduğunda cutling'leri aynı yerde açılır, geri dönmek için de en başta bir “Geri” tuşu olur. Klasörler iCloud üzerinden eşzamanlanır, böylece tüm aygıtlarında aynıdır.
 
-Bir cutling'i düzenlerken “Simge seç”i açtığında, üstteki büyük simge artık bazı iPhone'larda kesik görünmüyor. Semboller arasında kaydırdıkça simge küçülüp ekranın üst kısmına yerleşiyor ve ne kadar kaydırırsan kaydır orada kalıyor.
+iPad'de ve açıkken iPhone Duo'da kitaplıkta “Cutling’ler”, “Son silinenler” ve klasörlerinin bulunduğu bir kenar çubuğu var. Orada “Simge seç” ekranın ortasında açılır ve küçük simgesi, ne kadar kaydırırsan kaydır, üstteki çubukta kalır.
 
-Cutling klavyesinde bir görsel cutling'inin adı artık kartının üstünde, görselin üzerindeki hafifçe koyulaştırılmış bir şeritte duruyor; böylece her görselin üzerinde rahatça okunuyor ve metin cutling'lerinin adlarıyla aynı hizaya geliyor.
+Bir kartın simgesi artık fotoğraflarından biri ya da bir uygulamanın simgesi olabilir. “Simge seç”te “Görsel” altında bir fotoğraf seç ya da bir uygulamanın adını yazıp “Uygulamalar” altında simgesine dokun. Uygulama simgeleri App Store'dan gelir, bu yüzden birini bulmak için internet bağlantısı gerekir. Seçtiğin resim aygıtında saklanır, Cutling klavyesinde görünür, çevrimdışı da çalışır ve kartla birlikte iCloud üzerinden eşzamanlanır.
 
-Başka bir uygulamadan Cutling ile bir şey paylaştığında, rengini artık simgesiyle birlikte “Simge seç”te seçiyorsun, tıpkı uygulamada olduğu gibi.
+Konuşarak ara. Kitaplığındaki, “Simge seç”teki ve “Değişkenler”deki arama alanlarında artık bir mikrofon var. Söylediklerin doğrudan iPhone'unda ya da iPad'inde tanınır, bu yüzden mikrofon, aygıtının bunu senin dilinde yapabildiği yerlerde görünür.
+
+Binlerce cutling'in olduğunda Cutling klavyesi artık daha hızlı açılıyor. Klavyeden bir cutling yazdıktan sonra klavye artık o cutling'i ya da neredeyse aynısını hemen sana geri önermiyor.
+
+Sabitlenen cutling'ler artık tüm aygıtlarında sabitli kalıyor. iOS 17'de “Simge seç”, yalnızca iOS'un daha sonraki sürümlerinde bulunan semboller için artık boş kareler göstermiyor. Ve Cutling'in kilidi açıldıktan sonra Ayarlar artık bunu söyleyen bir kart göstermiyor.

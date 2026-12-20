@@ -3,3 +3,7 @@ CFBundleDisplayName = "Cutling";
 "New Text Cutling" = "Nov besedilni Cutling";
 "New Image Cutling" = "Nov slikovni Cutling";
 NSAppleEventsUsageDescription = "Cutling zaganja bližnjice, ki jih navajajo vaši cutlingi, in vtipka, kar vrnejo.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+NSMicrophoneUsageDescription = "Cutling posluša, medtem ko narekujete iskanje. Kar rečete, se prepozna v tej napravi in je nikoli ne zapusti.";
+NSSpeechRecognitionUsageDescription = "Cutling spremeni, kar rečete, v iskalne besede, samo v tej napravi.";

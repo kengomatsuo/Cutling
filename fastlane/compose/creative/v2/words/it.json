@@ -19,8 +19,8 @@
          "h": "[5000] cutling.",
          "s": "Prima erano 100, e ognuno può contenere un’email intera."},
    "6": {"k": "iPhone, iPad e Mac",
-         "h": "Paghi [una volta].",
-         "s": "Per tutti e tre, senza account né abbonamento."}
+         "h": "Senza [abbonamento].",
+         "s": "Non devi creare alcun account, e il tuo iCloud porta ciò che salvi su tutti e tre."}
   },
   "mac": {
    "1": {"k": "La scrivi una volta, la mandi a tutti",
@@ -34,8 +34,8 @@
          "h": "E lo ritrovi aggiornato su [iPhone].",
          "s": "Si sincronizza con il tuo iCloud e non devi registrarti da nessuna parte."},
    "5": {"k": "iPhone, iPad e Mac",
-         "h": "Paghi [una volta].",
-         "s": "Per tutti e tre, senza account né abbonamento."}
+         "h": "Senza [abbonamento].",
+         "s": "Non devi creare alcun account, e il tuo iCloud porta ciò che salvi su tutti e tre."}
   }
  }
 }

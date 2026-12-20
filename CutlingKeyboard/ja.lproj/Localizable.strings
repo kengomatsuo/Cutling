@@ -84,3 +84,5 @@
 /* MARK: - Adding from the clipboard at the text limit */
 "Text storage full" = "テキストの保存容量がいっぱいです";
 "Added · shortened to fit" = "追加しました。収まるよう短縮しました";
+/* MARK: - Folders: the back key inside an open folder */
+"Back" = "戻る";

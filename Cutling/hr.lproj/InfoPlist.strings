@@ -3,3 +3,7 @@ CFBundleDisplayName = "Cutling";
 "New Text Cutling" = "Novi tekstualni Cutling";
 "New Image Cutling" = "Novi slikovni Cutling";
 NSAppleEventsUsageDescription = "Cutling pokreće prečace koje navode vaši cutlinzi i upisuje ono što vrate.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+NSMicrophoneUsageDescription = "Cutling sluša dok diktirate pretraživanje. Ono što kažete prepoznaje se na ovom uređaju i nikad ga ne napušta.";
+NSSpeechRecognitionUsageDescription = "Cutling pretvara ono što kažete u riječi za pretraživanje, samo na ovom uređaju.";

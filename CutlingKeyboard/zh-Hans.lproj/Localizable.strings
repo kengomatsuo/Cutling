@@ -84,3 +84,5 @@
 /* MARK: - Adding from the clipboard at the text limit */
 "Text storage full" = "文本存储空间已满";
 "Added · shortened to fit" = "已添加，已截短以符合上限";
+/* MARK: - Folders: the back key inside an open folder */
+"Back" = "返回";

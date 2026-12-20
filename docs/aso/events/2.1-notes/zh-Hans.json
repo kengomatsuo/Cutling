@@ -1,0 +1,42 @@
+{
+ "folders": {
+  "text": "现在可以把剪切片段放进文件夹了。轻点 + 并选择“新建文件夹”，然后按住这个文件夹，在“选择图标”里给它设一个图标和颜色。把卡片拖到文件夹上，或者选中几张后使用“移到文件夹”。文件夹直接在你的资料库里打开，从顶部搜索仍然能找到里面的剪切片段。删除文件夹时，里面的剪切片段会留在你的资料库里。",
+  "back": "Now you can put cutlings into folders. Tap + and choose \"New Folder\", then press and hold this folder, and in \"Choose Icon\" give it an icon and a color. Drag cards onto a folder, or after selecting several use \"Move to Folder\". A folder opens directly in your library, and searching from the top can still find the cutlings inside. When you delete a folder, the cutlings inside stay in your library."
+ },
+ "keyboard_folders": {
+  "text": "Cutling 键盘里也有你的文件夹。轻点一个，里面的剪切片段就在原处展开，最前面有一个“返回”键可以回去。文件夹通过 iCloud 同步，所以在你的所有设备上都一样。",
+  "back": "The Cutling keyboard also has your folders. Tap one, and the cutlings inside unfold in the same place, with a \"Back\" key at the very front to go back. Folders sync through iCloud, so they are the same on all your devices."
+ },
+ "sidebar": {
+  "text": "在 iPad 上，以及展开的 iPhone Duo 上，资料库有一个边栏，里面是“剪切片段”“最近删除”和你的文件夹。在这些设备上，“选择图标”会在屏幕中间打开，无论滚多远，它的小图标都留在顶部的栏里。",
+  "back": "On iPad, and on an unfolded iPhone Duo, the library has a sidebar holding \"Cutlings\", \"Recently Deleted\" and your folders. On these devices, \"Choose Icon\" opens in the middle of the screen, and however far you scroll, its small icon stays in the bar at the top."
+ },
+ "icon_pictures": {
+  "text": "卡片的图标现在可以是你的一张照片，或者某个 App 的图标。在“选择图标”里，从“图片”中选一张照片，或者输入 App 的名称，然后在“App”里轻点它的图标。App 图标来自 App Store，所以查找时需要联网。选好之后，这张图会保存在你的设备上，也会显示在 Cutling 键盘里，离线也能用，并随卡片通过 iCloud 同步。",
+  "back": "A card's icon can now be one of your photos, or some App's icon. In \"Choose Icon\", pick a photo from \"Image\", or type an App's name, then tap its icon in \"Apps\". App icons come from the App Store, so finding them needs a network connection. Once chosen, this picture is saved on your device, also shows in the Cutling keyboard, works offline too, and syncs through iCloud along with the card."
+ },
+ "voice_search": {
+  "text": "开口就能搜索。资料库、“选择图标”和“变量”里的搜索栏现在都有麦克风。你说的话直接在你的 iPhone 或 iPad 上识别，所以只要你的设备能用你的语言做到这一点，就会出现麦克风。",
+  "back": "Just open your mouth to search. The search bars in the library, \"Choose Icon\" and \"Variables\" now all have a microphone. What you say is recognized directly on your iPhone or iPad, so as long as your device can do this in your language, the microphone appears."
+ },
+ "keyboard": {
+  "text": "剪切片段多达数千个时，Cutling 键盘现在打开得更快。用键盘输入一个剪切片段后，它不会再马上把这个剪切片段，或者几乎一样的另一个，推荐回给你。",
+  "back": "When cutlings number in the thousands, the Cutling keyboard now opens faster. After typing a cutling with the keyboard, it will no longer right away recommend this cutling, or another almost the same, back to you."
+ },
+ "fixes": {
+  "text": "已置顶的剪切片段现在在你的所有设备上都会保持置顶。在 iOS 17 上，“选择图标”不再为只有较新版本 iOS 才有的符号显示空白格子。另外，Cutling 解锁后，设置里不再显示一张说明已解锁的卡片。",
+  "back": "Pinned cutlings now stay pinned on all your devices. On iOS 17, \"Choose Icon\" no longer shows blank squares for symbols that only later versions of iOS have. Also, after Cutling is unlocked, Settings no longer shows a card saying it is unlocked."
+ },
+ "mac_folders": {
+  "text": "现在可以把剪切片段放进文件夹了。在选择器里点按 + 并选择“新建文件夹”，然后按住 Control 键点按一个剪切片段，选择“移到文件夹”。文件夹位于“已存储”的最上方，并在原处打开：按 Return 键打开选中的文件夹，按 Esc 键或点按“返回”按钮即可退出。从顶部搜索仍然能找到文件夹里的剪切片段；删除文件夹时，里面的剪切片段会留在你的资料库里。文件夹通过 iCloud 同步，所以在你的所有设备上都一样。",
+  "back": "Now you can put cutlings into folders. In the picker click + and choose \"New Folder\", then Control-click a cutling and choose \"Move to Folder\". Folders sit at the very top of \"Saved\" and open in place: press the Return key to open the selected folder, press the Esc key or click the \"Back\" button to leave. Searching from the top can still find cutlings in folders; when you delete a folder, the cutlings inside stay in your library. Folders sync through iCloud, so they are the same on all your devices."
+ },
+ "mac_pictures": {
+  "text": "在你的其他设备上把图标设为照片或 App 图标的剪切片段，现在在选择器里也会显示那张图。",
+  "back": "A cutling whose icon was set to a photo or an App icon on your other device now also shows that picture in the picker."
+ },
+ "mac_fixes": {
+  "text": "选择器里的 +、“更多”和“返回”按钮现在点按圆圈上任何位置都会响应，在“已存储”和“历史”之间切换时，列表也不再滑动。已置顶的剪切片段现在在你的所有设备上都会保持置顶。另外，Cutling 解锁后，设置里不再显示一张说明已解锁的卡片。",
+  "back": "The +, \"More\" and \"Back\" buttons in the picker now respond when clicked anywhere on the circle, and when switching between \"Saved\" and \"History\", the list also no longer slides. Pinned cutlings now stay pinned on all your devices. Also, after Cutling is unlocked, Settings no longer shows a card saying it is unlocked."
+ }
+}

@@ -3,3 +3,7 @@ CFBundleDisplayName = "కట్లింగ్";
 "New Text Cutling" = "కొత్త టెక్స్ట్ కట్లింగ్";
 "New Image Cutling" = "కొత్త చిత్రం కట్లింగ్";
 NSAppleEventsUsageDescription = "కట్లింగ్ మీ కట్లింగ్‌లలో పేరున్న షార్ట్‌కట్‌లను రన్ చేసి, అవి తిరిగి ఇచ్చేదాన్ని టైప్ చేస్తుంది.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+NSMicrophoneUsageDescription = "మీరు శోధనను డిక్టేట్ చేస్తున్నప్పుడు కట్లింగ్ వింటుంది. మీరు చెప్పేది ఈ పరికరంలోనే గుర్తించబడుతుంది, ఎప్పటికీ బయటికి వెళ్లదు.";
+NSSpeechRecognitionUsageDescription = "కట్లింగ్ మీరు చెప్పేదాన్ని ఈ పరికరంలో మాత్రమే శోధన పదాలుగా మారుస్తుంది.";

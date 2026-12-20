@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "Cadangan untuk Ruang Kosong",
+    "back": "Suggestions for blanks"
+  },
+  "Suggest Dates": {
+    "text": "Cadangkan Tarikh",
+    "back": "Suggest dates"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "Cari Automatik dalam Teks yang Disalin",
+    "back": "Search automatically in copied text"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "Apabila mati, Cutling hanya mencari ketika anda mengetik “Cari dalam Teks yang Disalin”. Hidup atau mati, papan kekunci tetap memerlukan Akses penuh.",
+    "back": "When off, Cutling searches only when you tap “Look in Copied Text”. On or off, the keyboard still needs Full Access."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "Tawarkan Data Dikongsi dalam Papan Kekunci",
+    "back": "Offer shared data in the keyboard"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "Ditawarkan selama 10 minit selepas anda menggunakan “Isi Cutling”. Yang disimpan hanya data yang ditemui, bukan teks atau imejnya.",
+    "back": "Offered for 10 minutes after you use “Fill a Cutling”. Only the data found is stored, not the text or picture."
+  }
+}

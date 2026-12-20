@@ -3,3 +3,7 @@ CFBundleDisplayName = "Катлинг";
 "New Text Cutling" = "Нови текстуални Катлинг";
 "New Image Cutling" = "Нови Катлинг са сликом";
 NSAppleEventsUsageDescription = "Катлинг покреће пречице које наводе ваши катлинзи и куца оно што врате.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+NSMicrophoneUsageDescription = "Катлинг слуша док диктирате претрагу. Оно што кажете препознаје се на овом уређају и никада га не напушта.";
+NSSpeechRecognitionUsageDescription = "Катлинг претвара оно што кажете у речи за претрагу, само на овом уређају.";

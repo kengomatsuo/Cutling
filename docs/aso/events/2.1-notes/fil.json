@@ -1,0 +1,42 @@
+{
+ "folders": {
+  "text": "Puwede mo nang ilagay sa mga folder ang mga cutling mo, para maayos pa rin kahit mahaba na ang library mo. I-tap ang + at piliin ang “Bagong Folder”, pagkatapos ay pindutin nang matagal ang folder at gamitin ang “Pumili ng icon” para bigyan ito ng icon at kulay. I-drag ang mga card papunta sa isang folder, o pumili ng ilan at gamitin ang “Ilipat sa Folder”. Bumubukas ang folder mismo sa library mo, at nahahanap pa rin ng search sa itaas ang mga cutling na nasa loob ng mga folder. Kapag nag-delete ka ng folder, mananatili sa library mo ang mga cutling nito.",
+  "back": "You can now put your cutlings in folders, so it stays tidy even when your library is long. Tap + and pick “New Folder”, after that press the folder long and use “Choose icon” to give it an icon and a color. Drag the cards onto a folder, or pick some and use “Move to Folder”. The folder opens right in your library, and the search at the top still finds the cutlings that are inside folders. When you delete a folder, its cutlings will remain in your library."
+ },
+ "keyboard_folders": {
+  "text": "Nasa Cutling keyboard din ang mga folder mo. I-tap ang isa at bubukas ang mga cutling nito sa parehong lugar, may key na “Bumalik” para makabalik. Nagsi-sync ang mga folder sa iCloud, kaya pareho ang mga ito sa lahat ng device mo.",
+  "back": "Your folders are in the Cutling keyboard too. Tap one and its cutlings will open in the same place, with a key “Back” to get back. The folders sync over iCloud, so they are the same on all your devices."
+ },
+ "sidebar": {
+  "text": "Sa iPad, at sa iPhone Duo kapag nakabukas ito, may sidebar ang library na may “Mga Cutling”, “Kamakailang tinanggal” at ang mga folder mo. Doon, bumubukas ang “Pumili ng icon” sa gitna ng screen, at nananatili ang maliit na icon nito sa bar sa itaas gaano man kalayo ang i-scroll mo.",
+  "back": "On iPad, and on iPhone Duo when it is open, the library has a sidebar with “Cutlings”, “Recently deleted” and your folders. There, “Choose icon” opens in the middle of the screen, and its small icon stays in the bar at the top however far you scroll."
+ },
+ "icon_pictures": {
+  "text": "Puwede na ngayong maging isa sa mga litrato mo o icon ng isang app ang icon ng card. Sa “Pumili ng icon”, pumili ng litrato sa “Larawan”, o i-type ang pangalan ng app at i-tap ang icon nito sa “Mga App”. Galing sa App Store ang mga icon ng app, kaya kailangan ng koneksyon para makahanap ng isa. Kapag napili na, nakatabi ang larawan sa device mo, lumalabas sa Cutling keyboard, gumagana kahit offline at nagsi-sync sa iCloud kasama ng card.",
+  "back": "The card's icon can now be one of your photos or the icon of an app. In “Choose icon”, pick a photo in “Image”, or type the app's name and tap its icon in “Apps”. App icons come from the App Store, so a connection is needed to find one. Once chosen, the picture is kept on your device, appears in the Cutling keyboard, works even offline and syncs over iCloud along with the card."
+ },
+ "voice_search": {
+  "text": "Maghanap gamit ang boses. May mikropono na ang mga search field sa library mo, sa “Pumili ng icon” at sa “Mga variable”. Kinikilala ang sinasabi mo sa iPhone o iPad mo mismo, kaya lumalabas ang mikropono kung saan kaya iyon ng device mo sa wika mo.",
+  "back": "Search using your voice. The search fields in your library, in “Choose icon” and in “Variables” now have a microphone. What you say is recognized on your iPhone or iPad itself, so the microphone appears where your device can do that in your language."
+ },
+ "keyboard": {
+  "text": "Mas mabilis nang bumubukas ang Cutling keyboard kapag libu-libo ang cutling mo. Pagkatapos mong mag-type ng cutling mula sa keyboard, hindi na nito agad imumungkahi pabalik sa iyo ang cutling na iyon, o isang halos kapareho nito.",
+  "back": "The Cutling keyboard now opens faster when your cutlings are in the thousands. After you type a cutling from the keyboard, it will no longer right away suggest back to you that cutling, or one almost the same as it."
+ },
+ "fixes": {
+  "text": "Nananatili nang naka-pin ang mga naka-pin na cutling sa lahat ng device mo. Sa iOS 17, hindi na nagpapakita ang “Pumili ng icon” ng mga bakanteng kahon para sa mga simbolong nasa mas huling bersyon lang ng iOS. At kapag naka-unlock na ang Cutling, hindi na nagpapakita ang “Mga setting” ng card na nagsasabi nito.",
+  "back": "Pinned cutlings now stay pinned on all your devices. On iOS 17, “Choose icon” no longer shows empty boxes for symbols that are only in later versions of iOS. And when Cutling is already unlocked, “Settings” no longer shows a card saying so."
+ },
+ "mac_folders": {
+  "text": "Puwede mo nang ilagay sa mga folder ang mga cutling mo. I-click ang + sa picker at piliin ang “Bagong Folder”, pagkatapos ay i-Control-click ang isang cutling at piliin ang “Ilipat sa Folder”. Nasa itaas ng “Nai-save” ang mga folder mo at doon mismo bumubukas: binubuksan ng Return ang napiling folder, at inilalabas ka ulit ng Esc o ng button na “Bumalik”. Nahahanap pa rin ng search sa itaas ang mga cutling na nasa loob, at kapag nag-delete ka ng folder, mananatili sa library mo ang mga cutling nito. Nagsi-sync ang mga folder sa iCloud, kaya pareho ang mga ito sa lahat ng device mo.",
+  "back": "You can now put your cutlings in folders. Click + in the picker and pick “New Folder”, after that Control-click a cutling and pick “Move to Folder”. Your folders are at the top of “Saved” and open right there: Return opens the selected folder, and Esc or the button “Back” takes you out again. The search at the top still finds the cutlings that are inside, and when you delete a folder, its cutlings will remain in your library. The folders sync over iCloud, so they are the same on all your devices."
+ },
+ "mac_pictures": {
+  "text": "Kapag litrato o icon ng app ang icon ng isang cutling na pinili mo sa iba mo pang device, ipinapakita na ngayon ng picker ang larawang iyon.",
+  "back": "When a cutling's icon is a photo or an app icon that you chose on another of your devices, the picker now shows that picture."
+ },
+ "mac_fixes": {
+  "text": "Tumutugon na ngayon ang mga button na +, “Higit pa” at “Bumalik” sa picker saanman sa bilog nito i-click, at hindi na dumudulas ang listahan kapag nagpapalit sa pagitan ng “Nai-save” at “Kasaysayan”. Nananatili nang naka-pin ang mga naka-pin na cutling sa lahat ng device mo. At kapag naka-unlock na ang Cutling, hindi na nagpapakita ang “Mga setting” ng card na nagsasabi nito.",
+  "back": "The buttons +, “More” and “Back” in the picker now respond wherever on their circle you click, and the list no longer slides when switching between “Saved” and “History”. Pinned cutlings now stay pinned on all your devices. And when Cutling is already unlocked, “Settings” no longer shows a card saying so."
+ }
+}

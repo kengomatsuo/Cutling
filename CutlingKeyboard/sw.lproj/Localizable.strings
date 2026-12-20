@@ -83,3 +83,5 @@
 /* MARK: - Adding from the clipboard at the text limit */
 "Text storage full" = "Nafasi ya maandishi imejaa";
 "Added · shortened to fit" = "Imeongezwa. Imefupishwa ili itoshe";
+/* MARK: - Folders: the back key inside an open folder */
+"Back" = "Rudi";

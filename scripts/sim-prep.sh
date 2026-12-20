@@ -40,6 +40,14 @@ kb_id=$kb
 # of Apple's own keyboards as the reference for switching to Cutling's.
 extra="${EXTRA_KEYBOARD:-}"
 keyboards="$(xcrun simctl spawn "$DEVICE_QUEUE_UDID" defaults read -g AppleKeyboards 2>/dev/null | tr -d '()", \n')"
+# The globe switches through KeyboardsCurrentAndNext, not AppleKeyboards: a film job's list (id_ID twice, no Cutling) outlived a correct
+# AppleKeyboards on the iOS 17.2 iPhone, whose Apple keyboard then showed the emoji key instead of the globe. iOS builds it again from the list.
+for k in $(xcrun simctl spawn "$DEVICE_QUEUE_UDID" defaults read com.apple.keyboard.preferences KeyboardsCurrentAndNext 2>/dev/null | tr -d '()",'); do
+  case " $want_keyboard $extra $kb " in *" $k "*) ;; *)
+    xcrun simctl spawn "$DEVICE_QUEUE_UDID" defaults delete com.apple.keyboard.preferences KeyboardsCurrentAndNext
+    keyboards=""; break ;;
+  esac
+done
 # iOS drops a keyboard from the list it reads when that keyboard's app is not installed yet (a new simulator, whose app the
 # test run installs later): the app goes in first from the build ($build, set by the caller), and the list is written again.
 app="$(ls -d "${build:-/nonexistent}"/DerivedData/Build/Products/Debug-iphonesimulator/Cutling.app 2>/dev/null | head -1)"

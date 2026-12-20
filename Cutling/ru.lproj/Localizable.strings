@@ -1067,3 +1067,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "Нажмите и удерживайте **%@**, затем выберите **Удалить**.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Он не пропал. Нажмите %@ вверху, затем **Недавно удалённые**.";
 "Clear" = "Очистить";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Приложения";
+"Symbols" = "Символы";
+"Choose Photo" = "Выбрать фото";
+"Photo" = "Фото";
+"Type an app’s name in Search to use its icon." = "Введите название приложения в поиске, чтобы использовать его значок.";
+"No apps found" = "Приложения не найдены";
+"The App Store can’t be reached." = "Нет связи с App Store.";
+"Dictate" = "Диктовать";
+"Stop Dictation" = "Остановить диктовку";
+"Allow Dictation" = "Разрешить диктовку";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "Чтобы искать голосом, разрешите Cutling доступ к микрофону и распознаванию речи в Настройках.";
+/* MARK: - Folders */
+"Folders" = "Папки";
+"New Folder" = "Новая папка";
+"Move to Folder" = "Переместить в папку";
+"Delete Folder" = "Удалить папку";
+"Delete “%@”?" = "Удалить «%@»?";
+"The cutlings in it stay in your library, outside any folder." = "Катлинги из неё останутся в твоей библиотеке, вне папок.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "Нажми и удерживай карточку, затем выбери «Переместить в папку», чтобы положить её сюда.";
+"Fill-In Suggestions" = "Предложения для заполнения";
+"Suggest Dates" = "Предлагать даты";
+"Look in Copied Text Automatically" = "Автопоиск в скопированном тексте";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "Если выключено, поиск начинается только после нажатия «Посмотреть в скопированном тексте». Нужен полный доступ.";
+"Offer Shared Values in the Keyboard" = "Данные из «Поделиться» на клавиатуре";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "Доступны 10 минут после «Заполнить Cutling». Хранятся только найденные данные, без самого текста и изображения.";

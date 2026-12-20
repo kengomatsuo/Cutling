@@ -20,21 +20,23 @@ for modern in [true, false] {
     check("en order and tracking, tracking weaker (\(tag))", en.filter { $0.kind == .order }.map { [$0.value, String($0.rank)] }, [["INV-2026-0042", "0"], ["0012345678901", "1"]])
     check("en tracking number is no phone (\(tag))", values(en, .phone).contains("0012345678901"), false)
     check("en amount (\(tag))", values(en, .amount), ["Rp 1.500.000"])
-    check("en dated 3 Dec (\(tag))", values(en, .date).first, "Dec 3, 2026")
+    // The older detector reads against the clock, not the document date, and finds no "due" day already gone: the dated letters are for the newer.
     if modern {
-        check("en next Friday read on Sunday 29 Nov 2026 is 4 Dec (\(tag))", values(en, .date), ["Dec 3, 2026", "Dec 4, 2026"])
-    } else {
-        // Below macOS and iOS 26 the detector reads "next Friday" against the clock, not the document date: only the weekday is pinned.
-        let parsed = DateFormatter(); parsed.locale = Locale(identifier: "en_US"); parsed.dateStyle = .medium; parsed.timeStyle = .none; parsed.timeZone = jakarta
-        var calendar = Calendar(identifier: .gregorian); calendar.timeZone = jakarta
-        check("en next Friday is a Friday (\(tag))", values(en, .date).dropFirst().first.flatMap(parsed.date).map { calendar.component(.weekday, from: $0) }, 6)
+        check("en dated 3 Dec, next Friday read on Sunday 29 Nov 2026 is 4 Dec (\(tag))", values(en, .date), ["Dec 3, 2026", "Dec 4, 2026"])
+    }
+    // "before" and "due" name the end of a span that starts today: the day offered is the one written.
+    let day = DateFormatter(); day.locale = Locale(identifier: "en_US"); day.timeZone = jakarta; day.dateFormat = "MMM d, yyyy"
+    let soon = day.string(from: Date().addingTimeInterval(12 * 86_400))
+    for words in ["Could you send it before \(soon)?", "The invoice is due \(soon).", "See you on \(soon)."] {
+        let found = await FillInFinder.find(in: words, route: .shared, locale: Locale(identifier: "en_US"), timeZone: jakarta, modern: modern)
+        check("the day written: \(words) (\(tag))", values(found, .date), [soon])
     }
     let id = await FillInFinder.find(in: read("id.txt"), route: .shared, now: sunday, locale: Locale(identifier: "id_ID"), timeZone: jakarta, modern: modern)
     check("id order (\(tag))", values(id, .order), ["PO-77821"])
     check("id phone (\(tag))", values(id, .phone), ["0812-9988-7766"])
     check("id email (\(tag))", values(id, .email), ["rina.k@example.com"])
     check("id gap: the address stops at 'RT' (\(tag))", values(id, .address), ["Jl. Melati 5 RT"])
-    check("id dates, besok is 30 Nov (\(tag))", values(id, .date), ["5 Des 2026", "30 Nov 2026"])
+    if modern { check("id dates, besok is 30 Nov (\(tag))", values(id, .date), ["5 Des 2026", "30 Nov 2026"]) }
     let ja = await FillInFinder.find(in: read("ja.txt"), route: .shared, now: sunday, locale: Locale(identifier: "ja_JP"), timeZone: tokyo, modern: modern)
     check("ja order glued to Japanese (\(tag))", values(ja, .order), ["A-20481"])
     check("ja email (\(tag))", values(ja, .email), ["kenji@example.jp"])

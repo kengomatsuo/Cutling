@@ -149,3 +149,12 @@
 
 /* Data layer: Shortcuts and limits */
 "You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Pasiekei didžiausią ribą — %lld simbolių visuose teksto cutlinguose kartu. Pašalink dalį teksto, kad galėtum pridėti daugiau.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Programos";
+"Symbols" = "Simboliai";
+"Choose Photo" = "Pasirinkti nuotrauką";
+"Photo" = "Nuotrauka";
+"Type an app’s name in Search to use its icon." = "Paieškoje įvesk programos pavadinimą, kad naudotum jos piktogramą.";
+"No apps found" = "Programų nerasta";
+"The App Store can’t be reached." = "Nepavyksta pasiekti „App Store“.";

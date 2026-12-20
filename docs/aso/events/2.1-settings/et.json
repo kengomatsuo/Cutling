@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "Täitmissoovitused",
+    "back": "Fill-in suggestions"
+  },
+  "Suggest Dates": {
+    "text": "Soovita kuupäevi",
+    "back": "Suggest dates"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "Otsi kopeeritud tekstist automaatselt",
+    "back": "Search the copied text automatically"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "Kui see on väljas, otsitakse ainult siis, kui puudutad nuppu „Otsi kopeeritud tekstist”. Vaja on täielikku juurdepääsu.",
+    "back": "When this is off, it searches only when you tap the \"Search the copied text\" button. Full access is needed."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "Paku klaviatuuril jagatud sisust leitut",
+    "back": "Offer on the keyboard what was found in shared content"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "10 minutit pärast valiku „Täida Cutling” kasutamist. Salvestatakse ainult leitud andmed, mitte tekst ega pilt.",
+    "back": "For 10 minutes after using the option \"Fill Cutling\". Only the data found is saved, not the text or picture."
+  }
+}

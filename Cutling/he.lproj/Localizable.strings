@@ -1067,3 +1067,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "לחצו והחזיקו את **%@**, ואז בחרו **מחק**.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "הוא לא אבד. הקישו על %@ למעלה, ואז על **נמחקו לאחרונה**.";
 "Clear" = "נקה";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "יישומים";
+"Symbols" = "סמלים";
+"Choose Photo" = "בחירת תמונה";
+"Photo" = "תמונה";
+"Type an app’s name in Search to use its icon." = "יש להקליד שם של יישום בחיפוש כדי להשתמש בצלמית שלו.";
+"No apps found" = "לא נמצאו יישומים";
+"The App Store can’t be reached." = "אין גישה ל‑App Store.";
+"Dictate" = "הכתבה";
+"Stop Dictation" = "הפסקת הכתבה";
+"Allow Dictation" = "התרת הכתבה";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "כדי לחפש בדיבור, יש להתיר לקאטלינג גישה למיקרופון ולזיהוי דיבור בהגדרות.";
+/* MARK: - Folders */
+"Folders" = "תיקיות";
+"New Folder" = "תיקייה חדשה";
+"Move to Folder" = "העבר לתיקייה";
+"Delete Folder" = "מחק תיקייה";
+"Delete “%@”?" = "למחוק את ״%@״?";
+"The cutlings in it stay in your library, outside any folder." = "הקאטלינג שבתוכה נשארים בספרייה שלך, מחוץ לכל תיקייה.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "גע והחזק כרטיס, ואז בחר העבר לתיקייה כדי לשים אותו כאן.";
+"Fill-In Suggestions" = "הצעות למילוי";
+"Suggest Dates" = "הצעת תאריכים";
+"Look in Copied Text Automatically" = "חיפוש אוטומטי בטקסט שהועתק";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "כבוי: רק בהקשה על ״חיפוש בטקסט שהועתק״. גישה מלאה נדרשת בשני המקרים.";
+"Offer Shared Values in the Keyboard" = "הצעה במקלדת של ערכים ששותפו";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "למשך 10 דקות אחרי ״מילוי קאטלינג״. נשמרים רק הערכים שנמצאו, לא הטקסט ולא התמונה.";

@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "Gợi ý điền chỗ trống",
+    "back": "Suggestions for filling blanks"
+  },
+  "Suggest Dates": {
+    "text": "Gợi ý ngày",
+    "back": "Suggest dates"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "Tự động tìm trong văn bản đã sao chép",
+    "back": "Automatically search in copied text"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "Khi tắt, Cutling chỉ tìm khi bạn chạm vào “Tìm trong văn bản đã sao chép”. Dù bật hay tắt, bàn phím đều cần Toàn quyền truy cập.",
+    "back": "When off, Cutling searches only when you tap “Look in Copied Text”. Whether on or off, the keyboard needs Full Access."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "Bàn phím gợi ý thông tin từ mục chia sẻ",
+    "back": "The keyboard suggests information from the shared item"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "Gợi ý trong 10 phút sau khi dùng “Điền Cutling”. Chỉ lưu thông tin tìm thấy, không lưu văn bản hay hình ảnh được chia sẻ.",
+    "back": "Suggested for 10 minutes after using “Fill a Cutling”. Saves only the information found, not the shared text or picture."
+  }
+}

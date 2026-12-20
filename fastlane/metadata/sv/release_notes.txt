@@ -1,9 +1,13 @@
-I ”Välj symbol” väljer du nu cutlingens ikon bland tusentals symboler från SF Symbols, Apples egen samling symboler. I varje kategori kommer symbolerna från Genvägar fortfarande först, följda av de andra som Apple placerar i den kategorin. Resten av symbolerna som Cutling hade före version 2.0 är också tillbaka, bland dem en stationär dator, en bärbar dator och Face ID.
+Nu kan du samla dina cutlings i mappar. Tryck på + och välj ”Ny mapp”, och håll sedan fingret på mappen för att ge den en ikon och en färg i ”Välj symbol”. Dra kort till en mapp, eller markera flera och välj ”Flytta till mapp”. En mapp öppnas direkt i biblioteket, och en sökning högst upp hittar fortfarande de cutlings som ligger i den. Om du raderar en mapp finns dess cutlings kvar i biblioteket.
 
-Ikonerna visas nu ifyllda överallt där symbolen har en ifylld variant, på korten och i Cutling-tangentbordet. Det gäller även ikoner du valt tidigare, så ett id-kort som du valde förut visas inte längre bara som en kontur. Symboler utan ifylld variant, som en Mac eller en iPhone, ritas i lager, med de inre delarna i en ljusare nyans av samma färg, precis som i Genvägar.
+Dina mappar finns även i Cutling-tangentbordet. Tryck på en mapp så visas dess cutlings på samma plats, med tangenten ”Tillbaka” för att komma ut igen. Mapparna synkas via iCloud, så de är likadana på alla dina enheter.
 
-När du öppnar ”Välj symbol” medan du redigerar en cutling är den stora ikonen högst upp inte längre avskuren på vissa iPhone-modeller. När du bläddrar bland symbolerna krymper ikonen upp mot skärmens överkant och stannar där, hur långt du än bläddrar.
+På iPad, och på iPhone Duo när den är uppfälld, har biblioteket ett sidofält med ”Cutlings”, ”Nyligen raderade” och dina mappar. Där öppnas ”Välj symbol” mitt på skärmen, och dess lilla ikon stannar kvar i fältet överst hur långt du än bläddrar.
 
-I Cutling-tangentbordet står namnet på en bild-cutling nu överst på kortet, på en mjukt mörkad remsa av bilden, så att det syns tydligt mot vilken bild som helst och ligger i linje med namnen på dina text-cutlings.
+Ett korts ikon kan nu vara ett av dina foton eller en apps ikon. I ”Välj symbol” väljer du ett foto under ”Bild”, eller skriver en apps namn och trycker på dess ikon under ”Appar”. Appikonerna hämtas från App Store, så du behöver en internetanslutning för att hitta dem. När du har valt bilden sparas den på din enhet, visas i Cutling-tangentbordet, fungerar offline och synkas via iCloud tillsammans med kortet.
 
-När du delar något till Cutling från en annan app väljer du nu färgen i ”Välj symbol” tillsammans med ikonen, precis som i appen.
+Sök genom att tala. Sökfälten i biblioteket, i ”Välj symbol” och i ”Variabler” har nu en mikrofon. Det du säger tolkas på själva din iPhone eller iPad, så mikrofonen visas där enheten klarar det på ditt språk.
+
+Cutling-tangentbordet öppnas snabbare när du har tusentals cutlings. När du har skrivit en cutling från tangentbordet föreslår det inte längre samma cutling, eller en nästan likadan, direkt tillbaka till dig.
+
+Fästa cutlings förblir nu fästa på alla dina enheter. På iOS 17 visar ”Välj symbol” inte längre tomma rutor för symboler som bara finns i senare versioner av iOS. Och när Cutling är upplåst visas inte längre något kort om det i inställningarna.

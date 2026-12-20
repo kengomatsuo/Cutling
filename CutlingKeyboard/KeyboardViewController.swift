@@ -1841,6 +1841,8 @@ struct KeyboardView: View {
     @State private var showEmptyClipboardToast = false
     @State private var showLimitToast = false
     @State private var limitToastMessage = ""
+    /// The folder whose cutlings fill the grid, opened from its key; nil shows the top of the library.
+    @State private var openFolderID: UUID?
     
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.verticalSizeClass) private var verticalSizeClass
@@ -2099,20 +2101,43 @@ struct KeyboardView: View {
 
     // MARK: - Cutling Grid
 
-    private var cutlingGrid: some View {
-        let liveCutlings = store.cutlings.filter { !$0.isExpired }
-        let matches = wordMatches(from: liveCutlings)
+    /// The keys the grid shows: at the top, Suggestions (from every cutling, in a folder or not), then the folders, then the
+    /// cutlings outside them; in an open folder, its back key first, then its cutlings.
+    private func gridSections(live liveCutlings: [Cutling], openFolder: CutlingFolder?, matches: [Cutling]) -> [CutlingKeySection] {
+        let known = Set(store.folders.map(\.id))
+        let placed = { (cutling: Cutling) in cutling.folder.flatMap { known.contains($0) ? $0 : nil } }
+        if let openFolder {
+            let inside = Cutling.pinnedOrdered(liveCutlings.filter { placed($0) == openFolder.id })
+            return [CutlingKeySection(entries: [.back(openFolder)] + inside.map(KeyGridEntry.cutling))]
+        }
         let matchIDs = Set(matches.map(\.id))
-        let byID = Dictionary(liveCutlings.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
-        let about = state.wordSuggested.compactMap { byID[$0] }.filter { !matchIDs.contains($0.id) }
+        // The two cutlings the words suggest, found where they are: a look-up table of every cutling cost more than it saved.
+        let about = state.wordSuggested.compactMap { id in liveCutlings.first { $0.id == id } }.filter { !matchIDs.contains($0.id) }
         let aboutIDs = matchIDs.union(about.map(\.id))
         let suggested = matches + about + suggestedCutlings(from: liveCutlings).filter { !aboutIDs.contains($0.id) }
         let suggestedIDs = Set(suggested.map(\.id))
-        let remaining = Cutling.pinnedOrdered(liveCutlings.filter { !suggestedIDs.contains($0.id) })
+        let remaining = Cutling.pinnedOrdered(liveCutlings.filter { placed($0) == nil && !suggestedIDs.contains($0.id) })
+        let byFolder = Dictionary(grouping: liveCutlings.filter { placed($0) != nil }) { placed($0)! }
+        let folderKeys = store.folders.map { folder in
+            KeyGridEntry.folder(folder, contents: Cutling.pinnedOrdered(byFolder[folder.id] ?? [])
+                .prefix(4).map(\.shownName).joined(separator: ", "))
+        }
+        return [
+            CutlingKeySection(title: Text("Suggestions", bundle: snapshotBundle), entries: suggested.map(KeyGridEntry.cutling), dividerAfter: true),
+            CutlingKeySection(entries: folderKeys + remaining.map(KeyGridEntry.cutling))
+        ]
+    }
+
+    private var cutlingGrid: some View {
+        let liveCutlings = store.cutlings.filter { !$0.isExpired }
+        // A folder deleted while it was open (in the app, or on another device) leaves the keyboard at the top.
+        let openFolder = store.folder(openFolderID)
+        let matches = openFolder == nil ? wordMatches(from: liveCutlings) : []
+        let matchIDs = Set(matches.map(\.id))
 
         // Reused cells, not a lazy stack: a lazy stack keeps every key it has built, and the keyboard has 77 MB.
         return Group {
-            if liveCutlings.isEmpty {
+            if liveCutlings.isEmpty && store.folders.isEmpty {
                 Link(destination: URL(string: "cutling://open")!) {
                 VStack(spacing: 8) {
                     Image(systemName: "rectangle.on.rectangle.slash")
@@ -2137,32 +2162,48 @@ struct KeyboardView: View {
                 CutlingKeyGrid(
                     isBlank: state.trackpad,
                     blankAnimation: KeyStyle.blankAnimation(state.trackpad),
-                    sections: [
-                        CutlingKeySection(title: Text("Suggestions", bundle: snapshotBundle), cutlings: suggested, dividerAfter: true),
-                        CutlingKeySection(cutlings: remaining)
-                    ],
+                    sections: gridSections(live: liveCutlings, openFolder: openFolder, matches: matches),
                     cardHeight: KeyStyle.cardHeight(for: horizontalSizeClass, isLandscape: isLandscape),
                     cardMinWidth: KeyStyle.cardMinWidth(for: horizontalSizeClass),
                     spacing: keySpacing,
                     horizontalPadding: sidePadding,
                     scrollTarget: existedID ?? newlyAddedID,
-                    onSelect: { cutling in
-                        guard !isBlockedByASCIIField(cutling) else { return }
-                        KeyboardButtonStyle.feedback()
-                        handleTap(cutling, replacesWord: matchIDs.contains(cutling.id))
+                    page: openFolder?.id,
+                    onSelect: { entry in
+                        switch entry {
+                        case .cutling(let cutling):
+                            guard !isBlockedByASCIIField(cutling) else { return }
+                            KeyboardButtonStyle.feedback()
+                            handleTap(cutling, replacesWord: matchIDs.contains(cutling.id))
+                        case .folder(let folder, _):
+                            KeyboardButtonStyle.feedback()
+                            openFolderID = folder.id
+                        case .back:
+                            KeyboardButtonStyle.feedback()
+                            openFolderID = nil
+                        }
                     }
-                ) { cutling in
-                    CutlingKeyView(
-                        cutling: cutling,
-                        isBlank: state.trackpad,
-                        store: store,
-                        isCopied: copiedID == cutling.id || state.applied == cutling.id,
-                        isExisted: existedID == cutling.id,
-                        isBlocked: isBlockedByASCIIField(cutling),
-                        copiedStyled: copiedStyledID == cutling.id,
-                        onCopyStyled: copyStyledAction(for: cutling),
-                        onTap: { handleTap(cutling, replacesWord: matchIDs.contains(cutling.id)) }
-                    )
+                ) { entry in
+                    switch entry {
+                    case .cutling(let cutling):
+                        CutlingKeyView(
+                            cutling: cutling,
+                            isBlank: state.trackpad,
+                            store: store,
+                            isCopied: copiedID == cutling.id || state.applied == cutling.id,
+                            isExisted: existedID == cutling.id,
+                            isBlocked: isBlockedByASCIIField(cutling),
+                            copiedStyled: copiedStyledID == cutling.id,
+                            onCopyStyled: copyStyledAction(for: cutling),
+                            onTap: { handleTap(cutling, replacesWord: matchIDs.contains(cutling.id)) }
+                        )
+                    case .folder(let folder, let contents):
+                        FolderKeyView(icon: folder.icon, tint: folder.tintColor, title: Text(folder.name), detail: contents,
+                                      trailing: "chevron.forward", isBlank: state.trackpad) { openFolderID = folder.id }
+                    case .back(let folder):
+                        FolderKeyView(icon: "chevron.backward", tint: Color(hex: 0x00be86), title: Text("Back", bundle: snapshotBundle),
+                                      detail: folder.name, trailing: nil, isBlank: state.trackpad) { openFolderID = nil }
+                    }
                 }
             }
         }
@@ -2420,7 +2461,9 @@ struct KeyboardView: View {
             value: "",
             icon: "photo",
             kind: .image,
-            imageFilename: nil
+            imageFilename: nil,
+            // Added inside an open folder, it goes in that folder, where it then shows.
+            folder: store.folder(openFolderID)?.id
         )
 
         // Check image limit
@@ -2485,7 +2528,8 @@ struct KeyboardView: View {
             name: clipName,
             value: value,
             icon: "doc.on.clipboard",
-            format: format == .plain ? nil : format
+            format: format == .plain ? nil : format,
+            folder: store.folder(openFolderID)?.id
         )
 
         // Check text limit
@@ -2635,7 +2679,6 @@ struct CutlingKeyView: View {
     }
 
     @Environment(\.keyPressed) private var pressed
-    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         // The tap, its click and its haptic come from the grid's own selection (CutlingKeyGrid.onSelect), which a scroll
@@ -2681,13 +2724,7 @@ struct CutlingKeyView: View {
             }
             .scaleEffect(isExisted ? 1.025 : 1.0)
             .animation(.spring(duration: 0.4, bounce: 0.5), value: isExisted)
-            // On and off at once, as Apple's keys, the colour KeyboardButtonStyle gave the card.
-            .overlay(
-                RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous)
-                    .fill(colorScheme == .dark ? Color.white.opacity(0.18) : Color.black.opacity(0.12))
-                    .opacity(pressed && !isBlocked ? 1 : 0)
-                    .transaction { $0.animation = nil }
-            )
+            .keyPressShade(pressed && !isBlocked)
         }
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isButton)
@@ -2715,7 +2752,7 @@ struct CutlingKeyView: View {
     private var textContent: some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 4) {
-                Image(systemName: cutling.icon).symbolRenderingMode(.hierarchical)
+                CutlingIconImage(cutling.icon).symbolRenderingMode(.hierarchical)
                     .font(.system(size: KeyStyle.iconSize(for: horizontalSizeClass)))
                     .foregroundStyle(cutling.tintColor)
                 Text(cutling.shownName)
@@ -2801,7 +2838,83 @@ struct CutlingKeyView: View {
     }
 }
 
+/// A folder's key, and the back key that opens an open folder's grid: a cutling key's plate, icon and two lines. A folder's
+/// second line names its first cutlings where a cutling's shows its text, with the system's chevron at the title's end;
+/// the back key's names the open folder.
+struct FolderKeyView: View {
+    let icon: String
+    let tint: Color
+    let title: Text
+    let detail: String
+    /// The symbol at the title's end, or none.
+    let trailing: String?
+    /// The space bar is held as a trackpad: the key shows its blank plate.
+    var isBlank = false
+    /// VoiceOver's activation; a touch comes through the grid's selection, as for a cutling key.
+    let onTap: () -> Void
+
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.keyPressed) private var pressed
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 4) {
+                CutlingIconImage(icon).symbolRenderingMode(.hierarchical)
+                    .font(.system(size: KeyStyle.iconSize(for: horizontalSizeClass)))
+                    .foregroundStyle(tint)
+                title
+                    .font(.system(size: KeyStyle.titleSize(for: horizontalSizeClass), weight: .semibold))
+                    .lineLimit(1)
+                    .containingGlyphs()
+                if let trailing {
+                    Spacer(minLength: 0)
+                    Image(systemName: trailing)
+                        .font(.system(size: KeyStyle.bodySize(for: horizontalSizeClass), weight: .semibold))
+                        .foregroundStyle(.secondary)
+                }
+            }
+            Text(detail)
+                .font(.system(size: KeyStyle.bodySize(for: horizontalSizeClass)))
+                .foregroundStyle(.secondary)
+                .lineLimit(2)
+                .multilineTextAlignment(.leading)
+                .containingGlyphs()
+        }
+        .padding(KeyStyle.cardPadding(for: horizontalSizeClass))
+        .frame(maxWidth: .infinity, minHeight: cardHeight, maxHeight: cardHeight, alignment: .topLeading)
+        .keyCap(blank: isBlank)
+        .contentShape(RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous))
+        .keyPressShade(pressed)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityAction { KeyboardButtonStyle.feedback(); onTap() }
+    }
+
+    private var cardHeight: CGFloat {
+        KeyStyle.cardHeight(for: horizontalSizeClass, isLandscape: verticalSizeClass == .compact)
+    }
+}
+
+/// A key's shade while a finger is on it: on and off at once, as Apple's keys, the colour KeyboardButtonStyle gives a key.
+private struct KeyPressShade: ViewModifier {
+    let shown: Bool
+    @Environment(\.colorScheme) private var colorScheme
+
+    func body(content: Content) -> some View {
+        content.overlay(
+            RoundedRectangle(cornerRadius: KeyStyle.cornerRadius, style: .continuous)
+                .fill(colorScheme == .dark ? Color.white.opacity(0.18) : Color.black.opacity(0.12))
+                .opacity(shown ? 1 : 0)
+                .transaction { $0.animation = nil }
+        )
+    }
+}
+
 extension View {
+    fileprivate func keyPressShade(_ shown: Bool) -> some View { modifier(KeyPressShade(shown: shown)) }
+
     /// An accessibility label only when there is one; otherwise the view keeps the label it derives.
     @ViewBuilder
     func accessibilityLabel(ifPresent label: Text?) -> some View {

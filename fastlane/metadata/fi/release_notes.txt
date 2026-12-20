@@ -1,9 +1,13 @@
-”Valitse kuvake” tarjoaa nyt tuhansia symboleita Applen omasta SF Symbols -kokoelmasta. Kussakin luokassa ovat edelleen ensimmäisinä ne symbolit, joita Pikakomennot tarjoaa, ja niiden jälkeen muut, jotka Apple on sijoittanut samaan luokkaan. Myös viimeiset symbolit, jotka Cutlingissa oli ennen versiota 2.0, ovat palanneet, muiden muassa pöytäkone, kannettava tietokone ja Face ID.
+Pidä cutlingisi kansioissa, niin pitkäkin kirjasto pysyy järjestyksessä. Napauta + ja valitse ”Uusi kansio”, sitten paina kansiota pitkään ja anna sille kuvake ja väri ”Valitse kuvake” -näkymässä. Vedä kortteja kansion päälle tai valitse useita ja käytä ”Siirrä kansioon” -toimintoa. Kansio avautuu suoraan kirjastossasi, ja yläreunan haku löytää edelleen myös kansioissa olevat cutlingit. Jos poistat kansion, sen cutlingit jäävät kirjastoosi.
 
-Kuvakkeet näkyvät nyt täytettyinä aina, kun symbolista on täytetty muoto, niin korteillasi kuin Cutling-näppäimistössäkin. Tämä koskee myös jo valitsemiasi kuvakkeita, joten aiemmin valitsemasi henkilökortti ei enää näy pelkkänä ääriviivana. Symbolit, joista ei ole täytettyä muotoa, kuten Mac tai iPhone, piirretään kerroksina niin, että sisäosat ovat saman värin vaaleampaa sävyä, samaan tapaan kuin Pikakomennoissa.
+Kansiosi ovat myös Cutling-näppäimistössä. Napauta kansiota, niin sen cutlingit avautuvat samaan paikkaan, ja ”Takaisin”-näppäin vie sinut pois kansiosta. Kansiot synkronoituvat iCloudin kautta, joten ne ovat samat kaikilla laitteillasi.
 
-Kun avaat ”Valitse kuvake” -näkymän cutlingia muokatessasi, yläreunan suuri kuvake ei enää leikkaudu joissakin iPhoneissa. Kun vierität symboleita, kuvake pienenee näkymän yläreunaan ja pysyy siellä, vaikka vierittäisit kuinka pitkälle.
+iPadilla ja avatulla iPhone Duolla kirjastossa on sivupalkki, jossa ovat ”Cutlingit”, ”Äskettäin poistetut” ja kansiosi. Siellä ”Valitse kuvake” avautuu näytön keskelle, ja sen pieni kuvake pysyy yläpalkissa, vaikka vierittäisit kuinka pitkälle.
 
-Cutling-näppäimistössä kuvacutlingin nimi on nyt kortin yläosassa, kuvan pehmeästi tummennetun raidan päällä, joten se erottuu selvästi minkä tahansa kuvan päältä ja asettuu samaan linjaan teksticutlingiesi nimien kanssa.
+Kortin kuvake voi nyt olla jokin valokuvistasi tai jonkin apin kuvake. Valitse ”Valitse kuvake” -näkymässä valokuva kohdasta ”Kuva” tai kirjoita apin nimi ja napauta sen kuvaketta kohdassa ”Apit”. Appien kuvakkeet tulevat App Storesta, joten niiden löytämiseen tarvitaan verkkoyhteys. Valittu kuva säilytetään laitteellasi, se näkyy Cutling-näppäimistössä, toimii ilman verkkoyhteyttä ja synkronoituu iCloudin kautta kortin mukana.
 
-Kun jaat jotain Cutlingiin toisesta sovelluksesta, valitset nyt sen värin kuvakkeen ohella ”Valitse kuvake” -näkymässä, samalla tavalla kuin itse sovelluksessa.
+Hae puhumalla. Kirjastosi, ”Valitse kuvake” -näkymän ja ”Muuttujat”-näkymän hakukentissä on nyt mikrofoni. Puheesi tunnistetaan iPhonessa tai iPadissa itsessään, joten mikrofoni näkyy siellä, missä laitteesi pystyy siihen sinun kielelläsi.
+
+Cutling-näppäimistö avautuu nopeammin, kun cutlingeja on tuhansia. Kun olet kirjoittanut cutlingin näppäimistöllä, se ei enää heti ehdota sinulle samaa cutlingia tai lähes samanlaista.
+
+Kiinnitetyt cutlingit pysyvät nyt kiinnitettyinä kaikilla laitteillasi. iOS 17:ssä ”Valitse kuvake” ei enää näytä tyhjiä ruutuja symboleille, jotka ovat vain iOS:n myöhemmissä versioissa. Ja kun Cutlingin lukitus on avattu, ”Asetukset” ei enää näytä korttia, joka kertoo siitä.

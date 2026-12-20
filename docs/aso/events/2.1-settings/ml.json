@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "ശൂന്യസ്ഥല നിർദ്ദേശങ്ങൾ",
+    "back": "Blank suggestions"
+  },
+  "Suggest Dates": {
+    "text": "തീയതികൾ നിർദ്ദേശിക്കുക",
+    "back": "Suggest dates"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "പകർത്തിയ വാചകത്തിൽ സ്വയം തിരയുക",
+    "back": "Search in copied text by itself"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "ഓഫാണെങ്കിൽ, നിങ്ങൾ “പകർത്തിയ വാചകത്തിൽ തിരയുക” ടാപ്പ് ചെയ്യുമ്പോൾ മാത്രമേ തിരയൂ. ഓണായാലും ഓഫായാലും പൂർണ്ണ ആക്സസ് വേണം.",
+    "back": "If off, it searches only when you tap “Look in Copied Text”. Whether on or off, Full Access is needed."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "പങ്കിട്ട വിവരങ്ങൾ കീബോർഡിൽ നിർദ്ദേശിക്കുക",
+    "back": "Suggest shared information in the keyboard"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "“കട്ട്‌ലിംഗ് പൂരിപ്പിക്കുക” ഉപയോഗിച്ച ശേഷം 10 മിനിറ്റ് നിർദ്ദേശിക്കും. കണ്ടെത്തിയ വിവരങ്ങൾ മാത്രമേ സേവ് ചെയ്യൂ, പങ്കിട്ട വാചകമോ ചിത്രമോ സേവ് ചെയ്യില്ല.",
+    "back": "Suggested for 10 minutes after using “Fill a Cutling”. Only the information found is saved; the shared text or picture is not saved."
+  }
+}

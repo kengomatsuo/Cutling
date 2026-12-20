@@ -77,7 +77,7 @@ enum KeyboardSyncHelper {
 
         record["name"] = cutling.name as CKRecordValue
         record["value"] = cutling.value as CKRecordValue
-        record["icon"] = cutling.icon as CKRecordValue
+        CutlingIcon.write(cutling.icon, into: record, imagesDirectory: imagesDirectory)
         record["kind"] = cutling.kind.rawValue as CKRecordValue
         record["sortOrder"] = cutling.sortOrder as CKRecordValue
         record["lastModifiedDate"] = cutling.lastModifiedDate as CKRecordValue
@@ -98,6 +98,9 @@ enum KeyboardSyncHelper {
         }
         if CloudKitSchema.writesPinnedField {
             record["pinned"] = (cutling.isPinned ? 1 : 0) as CKRecordValue
+        }
+        if CloudKitSchema.writesFolders, let folder = cutling.folder {
+            record["folder"] = folder.uuidString as CKRecordValue
         }
 
         // Image asset

@@ -1,0 +1,42 @@
+{
+ "folders": {
+  "text": "カットリングをフォルダに分けて入れておけるようになりました。数が多くても目当てのカットリングにすぐたどり着けます。+ をタップして「新規フォルダ」を選び、フォルダを長押しすると「アイコンを選択」でアイコンと色を付けられます。カードはフォルダの上にドラッグするか、複数を選択して「フォルダへ移動」を使えば入ります。フォルダはライブラリの中でその場で開き、上部の検索ではフォルダ内のカットリングもこれまでどおり見つかります。フォルダを削除しても、中のカットリングはライブラリに残ります。",
+  "back": "Cutlings can now be put into folders and kept. Even if there are many, you reach the cutling you want quickly. Tap + and choose \"New Folder\", and when you long-press the folder you can give it an icon and a color in \"Choose Icon\". Cards go in if you drag them onto the folder, or select several and use \"Move to Folder\". A folder opens on the spot inside the library, and the search at the top finds the cutlings in folders too, as before. Even if you delete a folder, the cutlings inside remain in the library."
+ },
+ "keyboard_folders": {
+  "text": "フォルダは Cutling キーボードにも表示されます。フォルダをタップすると同じ場所にその中のカットリングが並び、先頭の「戻る」キーで元に戻れます。フォルダは iCloud で同期されるので、どのデバイスでも同じです。",
+  "back": "Folders also appear on the Cutling keyboard. When you tap a folder, the cutlings in it line up in the same place, and with the \"Back\" key at the front you can go back. Folders are synced with iCloud, so they are the same on any device."
+ },
+ "sidebar": {
+  "text": "iPad と、開いた状態の iPhone Duo では、ライブラリに「カットリング」「最近削除した項目」とフォルダが並ぶサイドバーが表示されます。そこでは「アイコンを選択」が画面の中央に開き、小さなアイコンはどれだけスクロールしても上部のバーに表示されたままです。",
+  "back": "On iPad and on iPhone Duo in the opened state, the library shows a sidebar lined with \"Cutlings\", \"Recently Deleted\" and folders. There, \"Choose Icon\" opens in the center of the screen, and the small icon stays shown in the top bar however much you scroll."
+ },
+ "icon_pictures": {
+  "text": "カードのアイコンに、自分の写真や App のアイコンを使えるようになりました。「アイコンを選択」の「画像」で写真を選ぶか、App の名前を入力して「App」でそのアイコンをタップします。App のアイコンは App Store から取得するため、探すにはインターネット接続が必要です。選んだ画像はデバイスに保存され、Cutling キーボードにも表示され、オフラインでも使え、カードと一緒に iCloud で同期されます。",
+  "back": "You can now use your own photo or an App's icon as a card's icon. Choose a photo under \"Image\" in \"Choose Icon\", or type an App's name and tap its icon under \"App\". App icons are fetched from the App Store, so an internet connection is needed to search. The chosen picture is saved on the device, shows on the Cutling keyboard too, can be used offline, and is synced with iCloud together with the card."
+ },
+ "voice_search": {
+  "text": "話して検索できるようになりました。ライブラリ、「アイコンを選択」、「変数」の検索フィールドにマイクが付きました。話した言葉は iPhone や iPad 本体で認識されるため、マイクはお使いのデバイスがお使いの言語でそれを行える場所に表示されます。",
+  "back": "You can now search by speaking. A microphone has been added to the search fields of the library, \"Choose Icon\" and \"Variables\". Spoken words are recognized on the iPhone or iPad itself, so the microphone appears where your device can do that in your language."
+ },
+ "keyboard": {
+  "text": "カットリングが数千件あるときも、Cutling キーボードが以前より速く開くようになりました。キーボードからカットリングを入力したあと、そのカットリングやほとんど同じカットリングがすぐにまた候補に出ることはなくなりました。",
+  "back": "Even when there are thousands of cutlings, the Cutling keyboard now opens faster than before. After you enter a cutling from the keyboard, that cutling or an almost identical cutling no longer comes up again right away as a suggestion."
+ },
+ "fixes": {
+  "text": "ピン留めしたカットリングが、すべてのデバイスでピン留めされたままになりました。iOS 17 では、それより後のバージョンの iOS にしかないシンボルが、「アイコンを選択」で空白のマスとして表示されなくなりました。また、Cutling をアンロックしたあとは、そのことを知らせるカードが「設定」に表示されなくなりました。",
+  "back": "Pinned cutlings now stay pinned on all devices. On iOS 17, symbols that exist only in later versions of iOS no longer show as blank squares in \"Choose Icon\". Also, after you unlock Cutling, a card telling you so no longer appears in \"Settings\"."
+ },
+ "mac_folders": {
+  "text": "カットリングをフォルダに分けて入れておけるようになりました。ピッカーで + をクリックして「新規フォルダ」を選び、カットリングを Control キーを押しながらクリックして「フォルダへ移動」を選びます。フォルダは「保存済み」の上部に並び、その場で開きます。選択したフォルダは return キーで開き、esc キーか「戻る」ボタンで外に出られます。上部の検索ではフォルダ内のカットリングもこれまでどおり見つかり、フォルダを削除しても中のカットリングはライブラリに残ります。フォルダは iCloud で同期されるので、どのデバイスでも同じです。",
+  "back": "Cutlings can now be put into folders and kept. In the picker, click + and choose \"New Folder\", then click a cutling while pressing the Control key and choose \"Move to Folder\". Folders line up at the top of \"Saved\" and open on the spot. The selected folder opens with the return key, and you can go out with the esc key or the \"Back\" button. The search at the top finds the cutlings in folders too, as before, and even if you delete a folder, the cutlings inside remain in the library. Folders are synced with iCloud, so they are the same on any device."
+ },
+ "mac_pictures": {
+  "text": "ほかのデバイスで写真や App のアイコンをアイコンに選んだカットリングが、ピッカーでもその画像で表示されるようになりました。",
+  "back": "A cutling for which a photo or an App's icon was chosen as its icon on another device now shows with that picture in the picker too."
+ },
+ "mac_fixes": {
+  "text": "ピッカーの +、「その他」、「戻る」の各ボタンは円のどこをクリックしても反応するようになり、「保存済み」と「履歴」を切り替えてもリストがスライドしなくなりました。ピン留めしたカットリングが、すべてのデバイスでピン留めされたままになりました。また、Cutling をアンロックしたあとは、そのことを知らせるカードが「設定」に表示されなくなりました。",
+  "back": "The picker's +, \"More\" and \"Back\" buttons now respond wherever on the circle you click, and switching between \"Saved\" and \"History\" no longer slides the list. Pinned cutlings now stay pinned on all devices. Also, after you unlock Cutling, a card telling you so no longer appears in \"Settings\"."
+ }
+}

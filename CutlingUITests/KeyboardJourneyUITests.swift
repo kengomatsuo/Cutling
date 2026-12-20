@@ -76,7 +76,7 @@ final class Screen {
                 for ancestor in ancestors.reversed() {
                     if ancestor.frame.origin == .zero { rootSize = ancestor.frame.size; continue }
                     guard let known = rootSize else { continue }
-                    if ancestor.frame.size == known { host = ancestor }
+                    if ancestor.frame.size.matches(known) { host = ancestor }
                     break
                 }
                 frames.append((host ?? ancestors.last ?? node).frame)
@@ -159,7 +159,7 @@ final class Screen {
                 for ancestor in ancestors.reversed() {
                     if ancestor.frame.origin == .zero, ancestor.frame.size != size { rootSize = ancestor.frame.size; continue }
                     guard let known = rootSize else { continue }
-                    if ancestor.frame.size == known { offset = ancestor.frame.origin }
+                    if ancestor.frame.size.matches(known) { offset = ancestor.frame.origin }
                     break
                 }
                 if !inKeyboardProcess || rootSize != nil { found.append(node.frame.offsetBy(dx: offset.x, dy: offset.y)) }
@@ -328,21 +328,28 @@ final class KeyboardJourneyUITests: XCTestCase {
     @discardableResult
     private func tap(_ name: String, prefix: Bool = false, host: XCUIApplication? = nil, timeout: TimeInterval = 15,
                      file: StaticString = #filePath, line: UInt = #line, then: ((Screen) -> Bool)? = nil) -> Screen? {
-        guard let f = frameOfKey(name, prefix: prefix, host: host) else {
-            XCTFail("No \(name) key (keys: \(read(host).keyLabels))", file: file, line: line)
-            return nil
-        }
-        // A grid still moving (a Suggestions row sliding in after a typed cutling) is tapped once two reads agree on the key's place.
-        var place = f
-        var now = read(host)
-        for _ in 0..<8 {
-            guard let again = now.keys?.first(where: { Self.matches($0.label, name, prefix: prefix) })?.frame else { break }
-            let moved = abs(again.minY - place.minY) > 0.5 || abs(again.minX - place.minX) > 0.5
-            place = again
-            if !moved { break }
-            now = read(host)
-        }
         let grid = Self.names.contains { Self.matches(name, $0) }
+        var place = CGRect.zero
+        var now = read(host)
+        // A grid still moving (a Suggestions row sliding in after a typed cutling) is tapped once two reads agree on the key's place; a key
+        // the move left under the bottom bar (Rich, after the grid grew) is brought into view again first.
+        for _ in 0..<3 {
+            guard let f = frameOfKey(name, prefix: prefix, host: host) else {
+                let last = read(host)
+                XCTFail("No \(name) key (keys: \((last.keys ?? []).map { "\($0.label.prefix(16))@\(Int($0.frame.minX)),\(Int($0.frame.minY))" }), keyboard \(String(describing: last.keyboardFrame)), grid top \(String(describing: gridTop)), bar \(String(describing: last.barTop)), hosts \(last.hostChains()))", file: file, line: line)
+                return nil
+            }
+            place = f
+            now = read(host)
+            for _ in 0..<8 {
+                guard let again = now.keys?.first(where: { Self.matches($0.label, name, prefix: prefix) })?.frame else { break }
+                let moved = abs(again.minY - place.minY) > 0.5 || abs(again.minX - place.minX) > 0.5
+                place = again
+                if !moved { break }
+                now = read(host)
+            }
+            if now.shows(place, grid: grid) { break }
+        }
         let point = CGPoint(x: place.midX, y: grid ? now.gridTapY(place) : place.midY)
         lastTap = "\(name) at \(point) key frame \(place)"
         screenPoint(point.x, point.y, in: host ?? app).tap()
@@ -947,8 +954,10 @@ final class KeyboardJourneyUITests: XCTestCase {
 
         step("Full Access off, the last step") {
             turnFullAccessOff()
-            // iOS restarts the keyboard when the switch changes; Cutling keeps running and its field takes the keyboard again.
+            // iOS ends the app and its keyboard when the switch changes (tccd: "Terminating com.matsuokengo.Cutling because access to the
+            // kTCCServiceKeyboardNetwork service changed"), so Cutling opens on its library and the field is opened again from there.
             app.activate()
+            openField()
             toCutling()
             shot("26-rest-no-full-access")
             // The keys leave the tree while the menu is open: the grid's first row is read before it.
@@ -1030,6 +1039,9 @@ final class KeyboardJourneyUITests: XCTestCase {
     /// to its end (What You Can Do) keeps its Continue disabled until it is scrolled to the bottom, so that page is scrolled until the
     /// button is enabled. A page is reached when the stack of Continue buttons has one more (the last page's Continue closes the guide).
     private func closeGuide() {
+            // Switch to Cutling shows Skip instead of Continue while its field holds no typed cutling: Skip goes on as Continue does.
+            let opened = read()
+            if opened.count(id: "continueButton") == 0, let skip = opened.frame(id: "skipButton") { tap(at: skip) }
             // Continue is tapped where it has come to rest under the keyboard (the sheet moves up with it).
             var pages = until("the guide's Continue", timeout: 20) { $0.count(id: "continueButton") > 0 }.count(id: "continueButton")
             while pages > 0 {
@@ -1062,7 +1074,7 @@ final class KeyboardJourneyUITests: XCTestCase {
             let s = read()
             if s.has(id: "fillInSuggestionsSettings") || wanted.keys.contains(where: { s.switchState(id: $0) != nil }) { break }
             print("SETTINGS-NAV keys \(s.keys != nil) system \(s.systemKeys) continue \(s.count(id: "continueButton")) link \(String(describing: s.frame(id: "fillInSuggestionsLink"))) keyboardView \(s.has(id: "keyboardView")) toolbar \(String(describing: s.frame(id: "keyboardToolbarButton"))) size \(s.size)")
-            if s.count(id: "continueButton") > 0 { closeGuide(); continue }
+            if s.count(id: "continueButton") > 0 || s.has(id: "skipButton") { closeGuide(); continue }
             // A slide that ends on the sheet's Unlock Cutling row opens the unlock sheet: it is closed and the way goes on.
             if s.has(id: "unlockButton"), let close = s.nodes.last(where: { $0.elementType == .button && $0.label == "Close" && $0.frame.width > 0 })?.frame { tap(at: close); continue }
             if s.keys != nil || s.systemKeys > 0 { tap(at: CGRect(x: s.size.width / 2, y: s.size.height * 0.15, width: 0, height: 0)); continue }
@@ -1094,13 +1106,8 @@ final class KeyboardJourneyUITests: XCTestCase {
         if let back = page.frame(id: "BackButton") ?? page.nodes.first(where: { $0.elementType == .navigationBar })?.children.first(where: { $0.elementType == .button })?.frame {
             tap(at: back)
         }
-        // The sheet's list builds its rows as they scroll into view, and the unlock rows above put the link below the
-        // screen's edge: the list is slid up until it shows.
-        var again = wait(timeout: 6, { $0.has(id: "fillInSuggestionsLink") && !$0.has(id: "fillInSuggestionsSettings") })
-        for _ in 0..<5 where again == nil {
-            app.swipeUp()
-            again = wait(timeout: 3, { $0.has(id: "fillInSuggestionsLink") && !$0.has(id: "fillInSuggestionsSettings") })
-        }
+        // The sheet by its own form, wherever its list stands: its rows leave the tree out of view, and the link can lie above or below.
+        let again = wait(timeout: 10, { $0.has(id: "keyboardView") && !$0.has(id: "fillInSuggestionsSettings") })
         XCTAssertNotNil(again, "Not back on the Keyboard sheet")
         openField()
     }

@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "Ifyllnadsförslag",
+    "back": "Fill-in suggestions"
+  },
+  "Suggest Dates": {
+    "text": "Föreslå datum",
+    "back": "Suggest dates"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "Titta i kopierad text automatiskt",
+    "back": "Look in copied text automatically"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "Av: bara när du trycker på ”Titta i kopierad text”. Full åtkomst behövs i båda fallen.",
+    "back": "Off: only when you tap \"Look in copied text\". Full access is needed in both cases."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "Erbjud delade värden på tangentbordet",
+    "back": "Offer shared values on the keyboard"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "I 10 minuter efter ”Fyll i en Cutling”. Bara värdena som hittas sparas, inte texten eller bilden.",
+    "back": "For 10 minutes after \"Fill in a Cutling\". Only the values that are found are saved, not the text or the picture."
+  }
+}

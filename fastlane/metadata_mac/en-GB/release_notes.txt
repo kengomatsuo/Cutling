@@ -1,1 +1,5 @@
-Icons now show filled wherever the symbol has a filled form. That includes icons you picked before, so an ID card you chose earlier no longer shows as an outline.
+You can now keep your cutlings in folders. Click + in the picker and choose New Folder, then Control-click a cutling and choose Move to Folder. Your folders sit at the top of Saved and open in place: Return opens the selected one, and Esc or the Back button takes you out again. Searching from the top still finds the cutlings inside, and if you delete a folder, its cutlings stay in your library. Folders sync through iCloud, so they match on all your devices.
+
+A cutling given a photo or an app's icon on another of your devices now shows that picture in the picker.
+
+The +, More and Back buttons in the picker now respond anywhere on their circle, and switching between Saved and History no longer makes the list slide. Pinned cutlings now stay pinned across all your devices. And once Cutling is unlocked, Settings no longer shows a card saying so.

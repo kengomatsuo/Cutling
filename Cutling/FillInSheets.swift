@@ -63,6 +63,10 @@ struct FillInPicker: View {
     @State private var dismiss = StableDismiss()
     let onInsert: (String) -> Void
     @State private var query = ""
+    #if os(iOS)
+    /// The search's mic.
+    @State private var dictation = SearchDictation()
+    #endif
     @State private var pushed: FillInEdit?
     /// Read once when the sheet opens, so samples hold still while it is up.
     /// Only kinds Cutling can fill today; the rest of the catalogue (FillInKinds.swift) waits for its engine.
@@ -100,6 +104,9 @@ struct FillInPicker: View {
                 if matches.isEmpty { ContentUnavailableView.search(text: query) }
             }
             .searchable(text: $query)
+            #if os(iOS)
+            .searchFieldMic(text: $query, dictation: dictation)
+            #endif
             .navigationTitle("Variables")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)

@@ -37,8 +37,8 @@
       },
       "6": {
         "k": "iPhone, iPad ve Mac",
-        "h": "[Bir kez] ödersin.",
-        "s": "Tek satın alma üçünde de geçerli, hesap da abonelik de gerekmez."
+        "h": "[Abonelik] yok.",
+        "s": "Hesap açman da gerekmez. Kaydettiklerin kendi iCloud’unla üç cihazda da güncel kalır."
       }
     },
     "mac": {
@@ -62,8 +62,8 @@
       },
       "5": {
         "k": "iPhone, iPad ve Mac",
-        "h": "[Bir kez] ödersin.",
-        "s": "Tek satın alma üçünde de geçerli, hesap da abonelik de gerekmez."
+        "h": "[Abonelik] yok.",
+        "s": "Hesap açman da gerekmez. Kaydettiklerin kendi iCloud’unla üç cihazda da güncel kalır."
       }
     }
   }

@@ -1066,3 +1066,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "Pieskaries **%@** un turi, pēc tam izvēlies **Dzēst**.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Tas nav pazudis. Augšā pieskaries %@, tad **Nesen dzēsti**.";
 "Clear" = "Notīrīt";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Lietotnes";
+"Symbols" = "Simboli";
+"Choose Photo" = "Izvēlēties fotoattēlu";
+"Photo" = "Fotoattēls";
+"Type an app’s name in Search to use its icon." = "Ieraksti meklēšanā lietotnes nosaukumu, lai izmantotu tās ikonu.";
+"No apps found" = "Lietotnes nav atrastas";
+"The App Store can’t be reached." = "App Store nav sasniedzams.";
+"Dictate" = "Diktēt";
+"Stop Dictation" = "Apturēt diktēšanu";
+"Allow Dictation" = "Atļaut diktēšanu";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "Lai meklētu runājot, iestatījumos atļauj Cutling izmantot mikrofonu un runas atpazīšanu.";
+/* MARK: - Folders */
+"Folders" = "Mapes";
+"New Folder" = "Jauna mape";
+"Move to Folder" = "Pārvietot uz mapi";
+"Delete Folder" = "Dzēst mapi";
+"Delete “%@”?" = "Vai dzēst “%@”?";
+"The cutlings in it stay in your library, outside any folder." = "Tajā esošie Cutlings paliek tavā bibliotēkā, ārpus mapēm.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "Turi nospiestu kartīti un pēc tam izvēlies Pārvietot uz mapi, lai to ieliktu šeit.";
+"Fill-In Suggestions" = "Aizpildīšanas ieteikumi";
+"Suggest Dates" = "Ieteikt datumus";
+"Look in Copied Text Automatically" = "Automātiski meklēt nokopētajā tekstā";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "Ja izslēgts, meklē tikai pēc pieskāriena pogai „Meklēt nokopētajā tekstā”. Nepieciešama pilna piekļuve.";
+"Offer Shared Values in the Keyboard" = "Piedāvāt tastatūrā datus no koplietošanas";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "10 minūtes pēc darbības „Aizpildīt Cutling”. Tiek glabāti tikai atrastie dati, nevis pats teksts vai attēls.";

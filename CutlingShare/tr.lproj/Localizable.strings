@@ -163,3 +163,12 @@
 
 /* Data layer: Shortcuts and limits */
 "You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Tüm metin cutling’lerinde toplam %lld karakter üst sınırına ulaştın. Daha fazla eklemek için biraz metin sil.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Uygulamalar";
+"Symbols" = "Simgeler";
+"Choose Photo" = "Fotoğraf Seç";
+"Photo" = "Fotoğraf";
+"Type an app’s name in Search to use its icon." = "Bir uygulamanın simgesini kullanmak için Ara’ya adını yazın.";
+"No apps found" = "Uygulama bulunamadı";
+"The App Store can’t be reached." = "App Store’a ulaşılamıyor.";

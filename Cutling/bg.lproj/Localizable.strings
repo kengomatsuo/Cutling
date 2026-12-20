@@ -1067,3 +1067,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "Докоснете и задръжте **%@**, после изберете **Изтрий**.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Не е загубен. Докоснете %@ най-горе, после **Скоро изтрити**.";
 "Clear" = "Изчисти";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Приложения";
+"Symbols" = "Символи";
+"Choose Photo" = "Избор на снимка";
+"Photo" = "Снимка";
+"Type an app’s name in Search to use its icon." = "Въведете име на приложение в Търсене, за да използвате иконката му.";
+"No apps found" = "Няма намерени приложения";
+"The App Store can’t be reached." = "Няма връзка с App Store.";
+"Dictate" = "Диктуване";
+"Stop Dictation" = "Спиране на диктуването";
+"Allow Dictation" = "Разрешаване на диктуването";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "За да търсите с глас, разрешете Микрофон и Разпознаване на реч за Кътлинг в Настройки.";
+/* MARK: - Folders */
+"Folders" = "Папки";
+"New Folder" = "Нова папка";
+"Move to Folder" = "Премести в папка";
+"Delete Folder" = "Изтрий папката";
+"Delete “%@”?" = "Да се изтрие ли „%@“?";
+"The cutlings in it stay in your library, outside any folder." = "Кътлингите в нея остават в библиотеката ви, извън папка.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "Докоснете и задръжте карта, после изберете Премести в папка, за да я сложите тук.";
+"Fill-In Suggestions" = "Предложения за попълване";
+"Suggest Dates" = "Предлагай дати";
+"Look in Copied Text Automatically" = "Автоматично търси в копирания текст";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "Когато е изключено, търси само след докосване на „Потърси в копирания текст“. Нужен е пълен достъп.";
+"Offer Shared Values in the Keyboard" = "Предлагай в клавиатурата данни от споделяне";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "10 минути след използване на „Попълни Кътлинг“. Запазват се само намерените данни, не и самият текст или изображение.";

@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "空欄の入力候補",
+    "back": "Suggestions for filling blanks"
+  },
+  "Suggest Dates": {
+    "text": "日付の候補を表示",
+    "back": "Show date suggestions"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "コピーしたテキストを自動的に調べる",
+    "back": "Look through copied text automatically"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "オフの場合は、「コピーしたテキストを調べる」をタップしたときだけ調べます。フルアクセスが必要です。",
+    "back": "When off, it looks only when \"Look through copied text\" is tapped. Full Access is required."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "共有内容からの候補をキーボードに表示",
+    "back": "Show suggestions from shared content on the keyboard"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "「Cutlingを入力」を使ってから10分間表示されます。保存されるのは見つかった情報だけで、テキストや画像そのものは保存されません。",
+    "back": "Shown for 10 minutes after using \"Fill Cutling\". Only the information found is saved; the text or image itself is not."
+  }
+}

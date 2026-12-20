@@ -3,3 +3,7 @@ CFBundleDisplayName = "Cutling";
 "New Text Cutling" = "Új szöveges Cutling";
 "New Image Cutling" = "Új képes Cutling";
 NSAppleEventsUsageDescription = "A Cutling futtatja a cutlingokban megnevezett parancsokat, és beírja, amit visszaadnak.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+NSMicrophoneUsageDescription = "A Cutling figyel, amíg keresést diktál. Amit mond, azt ez az eszköz ismeri fel, és sosem hagyja el.";
+NSSpeechRecognitionUsageDescription = "A Cutling a kimondott szavakat keresőszavakká alakítja, csak ezen az eszközön.";

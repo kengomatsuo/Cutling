@@ -1076,3 +1076,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "Chạm và giữ **%@**, rồi chọn **Xóa**.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Nó chưa mất. Chạm %@ ở trên cùng, rồi chọn **Đã xoá gần đây**.";
 "Clear" = "Xóa";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Ứng dụng";
+"Symbols" = "Biểu tượng";
+"Choose Photo" = "Chọn ảnh";
+"Photo" = "Ảnh";
+"Type an app’s name in Search to use its icon." = "Nhập tên ứng dụng vào Tìm kiếm để dùng biểu tượng của ứng dụng đó.";
+"No apps found" = "Không tìm thấy ứng dụng";
+"The App Store can’t be reached." = "Không thể kết nối với App Store.";
+"Dictate" = "Đọc chính tả";
+"Stop Dictation" = "Dừng đọc chính tả";
+"Allow Dictation" = "Cho phép đọc chính tả";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "Để tìm kiếm bằng giọng nói, hãy cho phép Micrô và Nhận dạng lời nói cho Cutling trong Cài đặt.";
+/* MARK: - Folders */
+"Folders" = "Thư mục";
+"New Folder" = "Thư mục mới";
+"Move to Folder" = "Di chuyển vào thư mục";
+"Delete Folder" = "Xóa thư mục";
+"Delete “%@”?" = "Xóa “%@”?";
+"The cutlings in it stay in your library, outside any folder." = "Các Cutling bên trong vẫn ở trong thư viện của bạn, nằm ngoài mọi thư mục.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "Nhấn giữ một thẻ, rồi chọn Di chuyển vào thư mục để đặt vào đây.";
+"Fill-In Suggestions" = "Gợi ý điền chỗ trống";
+"Suggest Dates" = "Gợi ý ngày";
+"Look in Copied Text Automatically" = "Tự động tìm trong văn bản đã sao chép";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "Khi tắt, Cutling chỉ tìm khi bạn chạm vào “Tìm trong văn bản đã sao chép”. Dù bật hay tắt, bàn phím đều cần Toàn quyền truy cập.";
+"Offer Shared Values in the Keyboard" = "Bàn phím gợi ý thông tin từ mục chia sẻ";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "Gợi ý trong 10 phút sau khi dùng “Điền Cutling”. Chỉ lưu thông tin tìm thấy, không lưu văn bản hay hình ảnh được chia sẻ.";

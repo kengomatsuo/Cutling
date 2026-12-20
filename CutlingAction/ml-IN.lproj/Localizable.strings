@@ -149,3 +149,12 @@
 
 /* Data layer: Shortcuts and limits */
 "You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "നിങ്ങളുടെ എല്ലാ വാചക കട്ട്‌ലിംഗുകളിലുമായി %lld അക്ഷരങ്ങളുടെ പരമാവധിയിലെത്തി. കൂടുതൽ ചേർക്കാൻ കുറച്ച് വാചകം നീക്കം ചെയ്യുക.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "ആപ്പുകൾ";
+"Symbols" = "ചിഹ്നങ്ങൾ";
+"Choose Photo" = "ഫോട്ടോ തിരഞ്ഞെടുക്കുക";
+"Photo" = "ഫോട്ടോ";
+"Type an app’s name in Search to use its icon." = "ഒരു ആപ്പിന്റെ ഐക്കൺ ഉപയോഗിക്കാൻ തിരയലിൽ അതിന്റെ പേര് ടൈപ്പ് ചെയ്യുക.";
+"No apps found" = "ആപ്പുകളൊന്നും കണ്ടെത്തിയില്ല";
+"The App Store can’t be reached." = "App Store-ൽ എത്താനാകുന്നില്ല.";

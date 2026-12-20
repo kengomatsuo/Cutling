@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "Návrhy na vyplnenie",
+    "back": "Suggestions for filling in"
+  },
+  "Suggest Dates": {
+    "text": "Navrhovať dátumy",
+    "back": "Suggest dates"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "Automaticky hľadať v skopírovanom texte",
+    "back": "Automatically search in copied text"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "Keď je vypnuté, hľadá sa len po klepnutí na „Hľadať v skopírovanom texte“. Potrebný je plný prístup.",
+    "back": "When off, it searches only after a tap on \"Search in copied text\". Full access is needed."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "Ponúkať na klávesnici údaje zo zdieľania",
+    "back": "Offer on the keyboard the details from sharing"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "10 minút po použití „Vyplniť Cutling“. Ukladajú sa len nájdené údaje, nie samotný text ani obrázok.",
+    "back": "For 10 minutes after using \"Fill Cutling\". Only the details found are saved, not the text or picture itself."
+  }
+}

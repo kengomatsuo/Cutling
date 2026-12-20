@@ -3,3 +3,7 @@ CFBundleDisplayName = "Cutling";
 "New Text Cutling" = "Cutling Teks Baharu";
 "New Image Cutling" = "Cutling Imej Baharu";
 NSAppleEventsUsageDescription = "Cutling menjalankan pintasan yang dinamakan oleh cutling anda dan menaip apa yang dikembalikan.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+NSMicrophoneUsageDescription = "Cutling mendengar semasa anda mengimlak carian. Apa yang anda katakan dicam pada peranti ini dan tidak pernah meninggalkannya.";
+NSSpeechRecognitionUsageDescription = "Cutling menukar apa yang anda katakan kepada perkataan carian, pada peranti ini sahaja.";

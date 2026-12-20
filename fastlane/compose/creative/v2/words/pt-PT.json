@@ -18,8 +18,8 @@
                    "h": "[5000] cutlings",
                    "s": "Antes eram só 100, e cada um leva um e‑mail inteiro."},
              "6": {"k": "iPhone, iPad e Mac",
-                   "h": "Paga-se [uma vez].",
-                   "s": "Uma compra vale para os três, sem conta nem mensalidades."}},
+                   "h": "Sem [subscrição].",
+                   "s": "Nem é preciso criar conta: o seu próprio iCloud mantém o que guarda igual nos três."}},
   "mac": {"1": {"k": "Escreva uma vez e envie a todos",
                 "s": "Escolha a resposta com {cmd} e preencha os espaços antes de colar."},
           "2": {"k": "Onde quer que esteja a escrever",
@@ -31,7 +31,7 @@
                 "h": "muda no seu [iPhone].",
                 "s": "Tudo sincroniza pelo seu próprio iCloud, sem criar conta."},
           "5": {"k": "iPhone, iPad e Mac",
-                "h": "Paga-se [uma vez].",
-                "s": "Uma compra vale para os três, sem conta nem mensalidades."}}
+                "h": "Sem [subscrição].",
+                "s": "Nem é preciso criar conta: o seu próprio iCloud mantém o que guarda igual nos três."}}
  }
 }

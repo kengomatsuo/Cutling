@@ -3,3 +3,7 @@ CFBundleDisplayName = "คัตลิง";
 "New Text Cutling" = "คัตลิง ข้อความใหม่";
 "New Image Cutling" = "คัตลิง รูปภาพใหม่";
 NSAppleEventsUsageDescription = "คัตลิงสั่งทำงานคำสั่งลัดที่ระบุไว้ในคัตลิงของคุณ แล้วพิมพ์สิ่งที่ส่งกลับมา";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+NSMicrophoneUsageDescription = "คัตลิงจะฟังขณะที่คุณพูดคำค้นหา สิ่งที่คุณพูดจะได้รับการรู้จำบนอุปกรณ์นี้และไม่ถูกส่งออกไปไหน";
+NSSpeechRecognitionUsageDescription = "คัตลิงเปลี่ยนสิ่งที่คุณพูดเป็นคำค้นหาบนอุปกรณ์นี้เท่านั้น";

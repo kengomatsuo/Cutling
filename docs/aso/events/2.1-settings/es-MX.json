@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "Sugerencias para rellenar",
+    "back": "Suggestions for filling in"
+  },
+  "Suggest Dates": {
+    "text": "Sugerir fechas",
+    "back": "Suggest dates"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "Buscar automáticamente en el texto copiado",
+    "back": "Search automatically in the copied text"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "Desactivado: solo si tocas «Buscar en el texto copiado». En ambos casos se necesita Acceso completo.",
+    "back": "Off: only if you tap \"Search in the copied text\". In both cases Full access is needed."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "Ofrecer en el teclado valores compartidos",
+    "back": "Offer shared values in the keyboard"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "Por 10 minutos después de usar «Rellenar un Cutling». Se guardan solo los valores encontrados, nunca el texto ni la imagen.",
+    "back": "For 10 minutes after using \"Fill in a Cutling\". Only the values found are saved, never the text nor the picture."
+  }
+}

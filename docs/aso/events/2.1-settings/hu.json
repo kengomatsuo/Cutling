@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "Kitöltési javaslatok",
+    "back": "Fill-in suggestions"
+  },
+  "Suggest Dates": {
+    "text": "Dátumjavaslatok",
+    "back": "Date suggestions"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "Automatikus keresés a másolt szövegben",
+    "back": "Automatic search in the copied text"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "Kikapcsolva csak a „Keresés a másolt szövegben” gombra koppintva keres. Teljes hozzáférés kell hozzá.",
+    "back": "When off, it searches only on a tap on the \"Search in the copied text\" button. It needs full access."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "Megosztásból kapott adatok a billentyűzeten",
+    "back": "Data received from sharing, on the keyboard"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "A „Cutling kitöltése” használata után 10 percig. Csak a talált adatokat tárolja, magát a szöveget vagy a képet nem.",
+    "back": "For 10 minutes after using \"Fill Cutling\". It stores only the data found, not the text or the picture itself."
+  }
+}

@@ -84,3 +84,5 @@
 /* MARK: - Adding from the clipboard at the text limit */
 "Text storage full" = "உரைக்கான இடம் நிரம்பியது";
 "Added · shortened to fit" = "சேர்க்கப்பட்டது. பொருந்தச் சுருக்கப்பட்டது";
+/* MARK: - Folders: the back key inside an open folder */
+"Back" = "பின்";

@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "پیشنهادهای پر کردن جای خالی",
+    "back": "Suggestions for filling the blank"
+  },
+  "Suggest Dates": {
+    "text": "پیشنهاد تاریخ",
+    "back": "Suggesting dates"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "جستجوی خودکار در متن کپی‌شده",
+    "back": "Automatic search in copied text"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "وقتی خاموش است، فقط با ضربه زدن روی «جستجو در متن کپی‌شده» جستجو می‌شود. به دسترسی کامل نیاز دارد.",
+    "back": "When off, it searches only on a tap on \"Search in copied text\". It needs full access."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "نمایش اطلاعات اشتراک‌گذاری‌شده در صفحه‌کلید",
+    "back": "Showing shared information in the keyboard"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "تا ۱۰ دقیقه پس از «پر کردن یک کاتلینگ». فقط اطلاعات پیداشده نگه داشته می‌شود، نه خود متن یا تصویر.",
+    "back": "Up to 10 minutes after \"Filling a Cutling\". Only the information found is kept, not the text or image itself."
+  }
+}

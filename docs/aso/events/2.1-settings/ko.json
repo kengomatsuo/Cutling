@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "빈칸 채우기 제안",
+    "back": "Suggestions for filling blanks"
+  },
+  "Suggest Dates": {
+    "text": "날짜 제안",
+    "back": "Suggest dates"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "복사한 텍스트 자동으로 살펴보기",
+    "back": "Look through copied text automatically"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "끄면 ‘복사한 텍스트 살펴보기’를 탭할 때만 살펴봅니다. 전체 접근 권한이 필요합니다.",
+    "back": "When off, it looks only when \"Look through copied text\" is tapped. Full access permission is required."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "공유한 내용에서 찾은 값을 키보드에 표시",
+    "back": "Show on the keyboard the values found in shared content"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "‘Cutling 채우기’를 사용한 후 10분 동안 표시됩니다. 찾은 값만 저장하며 텍스트나 이미지 자체는 저장하지 않습니다.",
+    "back": "Shown for 10 minutes after using \"Fill Cutling\". Only the values found are stored; the text or image itself is not."
+  }
+}

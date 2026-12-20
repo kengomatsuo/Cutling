@@ -3,3 +3,7 @@ CFBundleDisplayName = "Катлинг";
 "New Text Cutling" = "Новый текстовый Катлинг";
 "New Image Cutling" = "Новый Катлинг с изображением";
 NSAppleEventsUsageDescription = "Cutling запускает быстрые команды, указанные в ваших катлингах, и вводит то, что они возвращают.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+NSMicrophoneUsageDescription = "Cutling слушает, пока вы диктуете поиск. Сказанное распознаётся на этом устройстве и никогда его не покидает.";
+NSSpeechRecognitionUsageDescription = "Cutling превращает сказанное в слова для поиска — только на этом устройстве.";

@@ -149,3 +149,12 @@
 
 /* Data layer: Shortcuts and limits */
 "You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Elérted a maximumot: az összes szöveges cutlingod együtt legfeljebb %lld karaktert tartalmazhat. Törölj valamennyi szöveget, hogy újat adhass hozzá.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Appok";
+"Symbols" = "Szimbólumok";
+"Choose Photo" = "Fotó kiválasztása";
+"Photo" = "Fotó";
+"Type an app’s name in Search to use its icon." = "Írja be egy app nevét a Keresésbe, hogy az ikonját használja.";
+"No apps found" = "Nincs találat az appok között";
+"The App Store can’t be reached." = "Az App Store nem érhető el.";

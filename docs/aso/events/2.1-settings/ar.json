@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "اقتراحات التعبئة",
+    "back": "Filling-in suggestions"
+  },
+  "Suggest Dates": {
+    "text": "اقتراح التواريخ",
+    "back": "Suggesting dates"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "البحث في النص المنسوخ تلقائيًا",
+    "back": "Searching in the copied text automatically"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "عند الإيقاف: فقط عند الضغط على «البحث في النص المنسوخ». يلزم الوصول الكامل في الحالتين.",
+    "back": "When off: only on pressing \"Searching in the copied text\". Full access is required in both cases."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "عرض القيم المُشارَكة في لوحة المفاتيح",
+    "back": "Showing the shared values in the keyboard"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "لمدة 10 دقائق بعد استخدام «تعبئة كاتلينج». تُحفظ القيم التي عُثر عليها فقط، لا النص ولا الصورة.",
+    "back": "For 10 minutes after using \"Filling a cutling\". Only the values that were found are saved, not the text and not the picture."
+  }
+}

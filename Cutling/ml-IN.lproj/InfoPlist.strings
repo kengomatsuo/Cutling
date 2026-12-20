@@ -3,3 +3,7 @@ CFBundleDisplayName = "കട്ട്‌ലിംഗ്";
 "New Text Cutling" = "പുതിയ ടെക്സ്റ്റ് കട്ട്‌ലിംഗ്";
 "New Image Cutling" = "പുതിയ ചിത്രം കട്ട്‌ലിംഗ്";
 NSAppleEventsUsageDescription = "നിങ്ങളുടെ കട്ട്‌ലിംഗുകളിൽ പേരുള്ള ഷോർട്ട്കട്ടുകൾ കട്ട്‌ലിംഗ് പ്രവർത്തിപ്പിക്കുകയും അവ തിരികെ നൽകുന്നത് ടൈപ്പ് ചെയ്യുകയും ചെയ്യുന്നു.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+NSMicrophoneUsageDescription = "നിങ്ങൾ തിരയൽ ഡിക്റ്റേറ്റ് ചെയ്യുമ്പോൾ കട്ട്‌ലിംഗ് കേൾക്കുന്നു. നിങ്ങൾ പറയുന്നത് ഈ ഉപകരണത്തിൽ തന്നെ തിരിച്ചറിയുന്നു, അത് ഒരിക്കലും പുറത്തുപോകുന്നില്ല.";
+NSSpeechRecognitionUsageDescription = "കട്ട്‌ലിംഗ് നിങ്ങൾ പറയുന്നത് ഈ ഉപകരണത്തിൽ മാത്രം തിരയൽ വാക്കുകളാക്കുന്നു.";

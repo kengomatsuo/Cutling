@@ -31,7 +31,7 @@
   "8": {
    "h": "Minden|eszközön.",
    "s": "iPhone, iPad és Mac, szinkronban.",
-   "f": "Egyszer fizetsz. Nincs fiók, nincs előfizetés."
+   "f": "Nincs fiók, nincs előfizetés."
   }
  },
  "demo": {
@@ -67,7 +67,7 @@
   },
   "6": {
    "h": "iPhone, iPad|*és Mac*",
-   "f": "Egyszer fizetsz. Nincs fiók, nincs előfizetés."
+   "f": "Nincs fiók, nincs előfizetés."
   }
  },
  "night_qr": {
@@ -88,7 +88,7 @@
   },
   "6": {
    "h": "iPhone-on,|iPaden és|*a Maceden.*",
-   "f": "Egyszer fizetsz. Nincs fiók, nincs előfizetés."
+   "f": "Nincs fiók, nincs előfizetés."
   }
  }
 }

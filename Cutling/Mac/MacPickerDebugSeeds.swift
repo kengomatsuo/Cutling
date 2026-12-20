@@ -48,6 +48,15 @@ extension CutlingStore {
             }
             recentlyDeleted = made
         }
+        // `-SNAPSHOT_FOLDERS`: the second and third cutlings in a folder Work, and an empty folder Travel.
+        if args.contains("-SNAPSHOT_FOLDERS") {
+            let order = cutlings.sorted { $0.sortOrder < $1.sortOrder }.map(\.id)
+            move(Set(order.dropFirst().prefix(2)), to: addFolder(named: "Work").id)
+            var travel = addFolder(named: "Travel")
+            travel.icon = "airplane"
+            travel.color = "orange"
+            updateFolder(travel)
+        }
         // `-SNAPSHOT_SYNCING`: the iCloud status row says Syncing…
         if args.contains("-SNAPSHOT_SYNCING") { isSyncing = true }
         // `-SNAPSHOT_ORPHAN`: a stray file in the image folder, for the Storage pane's orphaned segment.

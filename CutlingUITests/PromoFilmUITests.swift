@@ -22,7 +22,9 @@ final class PromoFilmUITests: XCTestCase {
     private let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
 
     private var language: String { env["PROMO_LANG"] ?? "en" }
-    private var dir: String { env["PROMO_DIR"] ?? "/tmp" }
+    /// The camera host's folder (takes-app/job.sh). Without one (scripts/ui-test.sh, which records the whole run) the takes run as a walk.
+    private var camera: String? { env["PROMO_DIR"] }
+    private var dir: String { camera ?? NSTemporaryDirectory() }
     private var isPad: Bool { UIDevice.current.userInterfaceIdiom == .pad }
     private var takePrefix: String { isPad ? "ipad" : "iphone" }
 
@@ -82,6 +84,7 @@ final class PromoFilmUITests: XCTestCase {
         addTeardownBlock { [self] in
             if !takeName.isEmpty { endTake(hold: 0) }
         }
+        guard camera != nil else { return }
         FileManager.default.createFile(atPath: "\(dir)/\(takeName).request", contents: skipSettleGate ? Data("skip".utf8) : Data())
         let started = waitForFile("\(dir)/\(takeName).recording", timeout: 240)
         XCTAssertTrue(started, "The camera did not start for \(takeName)")
@@ -91,6 +94,7 @@ final class PromoFilmUITests: XCTestCase {
     /// Ends the take after `hold` seconds and writes the press log beside it.
     private func endTake(hold: TimeInterval = 2.5) {
         Thread.sleep(forTimeInterval: hold)
+        guard camera != nil else { takeName = ""; return }
         let json = "[\n" + pressLog.joined(separator: ",\n") + "\n]\n"
         try? json.write(toFile: "\(dir)/\(takeName).presses.json", atomically: true, encoding: .utf8)
         FileManager.default.createFile(atPath: "\(dir)/\(takeName).stop", contents: Data())
@@ -109,6 +113,7 @@ final class PromoFilmUITests: XCTestCase {
 
     /// Waits until the host says the machine is quiet, without filming.
     private func waitForQuietMachine(_ name: String) {
+        guard camera != nil else { return }
         let marker = "\(dir)/\(name).settled"
         try? FileManager.default.removeItem(atPath: marker)
         FileManager.default.createFile(atPath: "\(dir)/\(name).settle-request", contents: Data())

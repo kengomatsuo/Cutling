@@ -1066,3 +1066,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "**%@** را نگه دارید و **حذف** را انتخاب کنید.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "گم نشده است. بالا روی %@ بزنید و سپس **اخیراً حذف‌شده**.";
 "Clear" = "پاک کردن";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "برنامه‌ها";
+"Symbols" = "نمادها";
+"Choose Photo" = "انتخاب عکس";
+"Photo" = "عکس";
+"Type an app’s name in Search to use its icon." = "برای استفاده از نماد یک برنامه، نامش را در جستجو بنویسید.";
+"No apps found" = "برنامه‌ای پیدا نشد";
+"The App Store can’t be reached." = "دسترسی به App Store ممکن نیست.";
+"Dictate" = "دیکته";
+"Stop Dictation" = "توقف دیکته";
+"Allow Dictation" = "اجازهٔ دیکته";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "برای جستجو با صحبت، در تنظیمات به کاتلینگ اجازهٔ میکروفون و تشخیص گفتار بدهید.";
+/* MARK: - Folders */
+"Folders" = "پوشه‌ها";
+"New Folder" = "پوشه جدید";
+"Move to Folder" = "انتقال به پوشه";
+"Delete Folder" = "حذف پوشه";
+"Delete “%@”?" = "«%@» حذف شود؟";
+"The cutlings in it stay in your library, outside any folder." = "کاتلینگ‌های داخل آن در کتابخانه شما می‌مانند، بیرون از هر پوشه.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "یک کارت را لمس کرده و نگه دارید، سپس برای گذاشتن آن در اینجا انتقال به پوشه را انتخاب کنید.";
+"Fill-In Suggestions" = "پیشنهادهای پر کردن جای خالی";
+"Suggest Dates" = "پیشنهاد تاریخ";
+"Look in Copied Text Automatically" = "جستجوی خودکار در متن کپی‌شده";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "وقتی خاموش است، فقط با ضربه زدن روی «جستجو در متن کپی‌شده» جستجو می‌شود. به دسترسی کامل نیاز دارد.";
+"Offer Shared Values in the Keyboard" = "نمایش اطلاعات اشتراک‌گذاری‌شده در صفحه‌کلید";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "تا ۱۰ دقیقه پس از «پر کردن یک کاتلینگ». فقط اطلاعات پیداشده نگه داشته می‌شود، نه خود متن یا تصویر.";

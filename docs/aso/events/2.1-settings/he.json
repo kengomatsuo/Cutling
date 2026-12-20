@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "הצעות למילוי",
+    "back": "Suggestions for filling in"
+  },
+  "Suggest Dates": {
+    "text": "הצעת תאריכים",
+    "back": "Suggesting dates"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "חיפוש אוטומטי בטקסט שהועתק",
+    "back": "Automatic search in text that was copied"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "כבוי: רק בהקשה על ״חיפוש בטקסט שהועתק״. גישה מלאה נדרשת בשני המקרים.",
+    "back": "Off: only on tapping \"Search in text that was copied\". Full access is required in both cases."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "הצעה במקלדת של ערכים ששותפו",
+    "back": "Offering in the keyboard of values that were shared"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "למשך 10 דקות אחרי ״מילוי קאטלינג״. נשמרים רק הערכים שנמצאו, לא הטקסט ולא התמונה.",
+    "back": "For 10 minutes after \"Filling a cutling\". Only the values that were found are saved, not the text and not the picture."
+  }
+}

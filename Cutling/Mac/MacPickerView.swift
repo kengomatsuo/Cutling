@@ -68,6 +68,7 @@ struct MacPickerView: View {
         .modifier(PanelContainerShape())
         .clipped()
         .animation(animation, value: model.fill != nil)
+        .animation(animation, value: model.openFolder)
         .background(PickerWindowReader(model: model))
         .onAppear {
             model.doors = PickerDoors(
@@ -101,7 +102,7 @@ struct MacPickerView: View {
             if #available(macOS 26.0, *) {
                 GlassEffectContainer(spacing: Style.Circle.gap) {
                     HStack(spacing: Style.Circle.gap) {
-                        if model.fill != nil {
+                        if showsBack {
                             MacPickerFillInBack(model: model)
                                 .glassEffectID("back", in: glassNamespace)
                                 .glassEffectTransition(.materialize)
@@ -118,7 +119,7 @@ struct MacPickerView: View {
                 }
             } else {
                 HStack(spacing: Style.Circle.gap) {
-                    if model.fill != nil { MacPickerFillInBack(model: model).transition(.opacity) }
+                    if showsBack { MacPickerFillInBack(model: model).transition(.opacity) }
                     barField.background(Style.Palette.control, in: Capsule())
                     if model.fill == nil {
                         plusMenu.transition(.opacity)
@@ -129,6 +130,11 @@ struct MacPickerView: View {
         }
         .padding(.horizontal, Style.Panel.pad)
         .padding(.top, Style.Panel.pad)
+    }
+
+    /// Back leads the toolbar during a form, and in an open folder of Saved.
+    private var showsBack: Bool {
+        model.fill != nil || (model.tab == .saved && model.shownFolder != nil)
     }
 
     /// The toolbar's one field: it holds the search, or the fill-in's blank. It stays the same view, so when a form opens it
@@ -176,6 +182,8 @@ struct MacPickerView: View {
         MacPickerMenuButton(symbol: "plus") {
             [.action(String(localized: "New Text Cutling"), key: "n", modifiers: .command) { model.openAddWindow(MacPickerModel.addTextWindow) },
              .action(String(localized: "New Image Cutling"), key: "n", modifiers: [.command, .shift]) { model.openAddWindow(MacPickerModel.addImageWindow) }]
+                // Folders sit at the top of Saved, one level deep, as in the library.
+                + (model.shownFolder == nil ? [.separator, .action(String(localized: "New Folder")) { model.newFolder() }] : [])
         }
         .help("New Cutling")
         .accessibilityLabel("New Cutling")
@@ -334,6 +342,8 @@ struct MacPickerView: View {
                                     tourActive: model.tourActive
                                 )
                                 .equatable()
+                            case .folder(let folder):
+                                MacPickerFolderRow(model: model, entry: folder, isSelected: folder.folder.id == selected)
                             }
                         }
                     }

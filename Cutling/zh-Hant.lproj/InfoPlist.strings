@@ -3,3 +3,7 @@ CFBundleDisplayName = "Cutling";
 "New Text Cutling" = "新增文字剪貼";
 "New Image Cutling" = "新增圖片剪貼";
 NSAppleEventsUsageDescription = "Cutling 會執行你的剪切片段中指定的捷徑，並輸入回傳的內容。";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+NSMicrophoneUsageDescription = "你聽寫搜尋內容時，Cutling 會聆聽。你說的話會在這部裝置上辨識，絕不會離開裝置。";
+NSSpeechRecognitionUsageDescription = "Cutling 只在這部裝置上將你說的話轉換成搜尋字詞。";

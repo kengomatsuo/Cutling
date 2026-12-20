@@ -83,3 +83,5 @@
 /* MARK: - Adding from the clipboard at the text limit */
 "Text storage full" = "فضای متن پر است";
 "Added · shortened to fit" = "اضافه شد؛ برای جا شدن کوتاه شد";
+/* MARK: - Folders: the back key inside an open folder */
+"Back" = "بازگشت";

@@ -84,3 +84,5 @@
 /* MARK: - Adding from the clipboard at the text limit */
 "Text storage full" = "Tekstruimte vol";
 "Added · shortened to fit" = "Toegevoegd · ingekort om te passen";
+/* MARK: - Folders: the back key inside an open folder */
+"Back" = "Terug";

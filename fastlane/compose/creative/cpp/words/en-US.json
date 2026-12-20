@@ -32,7 +32,7 @@
   "8": {
    "h": "Every|device.",
    "s": "iPhone, iPad and Mac, in sync.",
-   "f": "Paid once. No account, no subscription."
+   "f": "No account, no subscription."
   }
  },
  "demo": {
@@ -64,7 +64,7 @@
   },
   "6": {
    "h": "iPhone, iPad|*and Mac*",
-   "f": "Paid once. No account, no subscription."
+   "f": "No account, no subscription."
   }
  },
  "keys_np": {
@@ -85,7 +85,7 @@
   },
   "6": {
    "h": "iPhone, iPad|*and Mac*",
-   "f": "Paid once. No account, no subscription."
+   "f": "No account, no subscription."
   }
  },
  "night_qr": {
@@ -106,7 +106,7 @@
   },
   "6": {
    "h": "On iPhone,|iPad and|*your Mac.*",
-   "f": "Paid once. No account, no subscription."
+   "f": "No account, no subscription."
   }
  },
  "night_ch": {
@@ -127,7 +127,7 @@
   },
   "6": {
    "h": "On iPhone,|iPad and|*your Mac.*",
-   "f": "Paid once. No account, no subscription."
+   "f": "No account, no subscription."
   }
  }
 }

@@ -36,12 +36,15 @@ private enum StoredList: String {
     case cutlings = "cutlings.json"
     case recentlyDeleted = "recently-deleted.json"
     case history = "history.json"
+    case folders = "folders.json"
 
-    var legacyKey: String {
+    /// Where the list lived in UserDefaults before it had a file; folders never did.
+    var legacyKey: String? {
         switch self {
         case .cutlings: "savedCutlings"
         case .recentlyDeleted: "recentlyDeletedCutlings"
         case .history: "cutlingHistory"
+        case .folders: nil
         }
     }
 }
@@ -267,6 +270,8 @@ class CutlingStore: ObservableObject {
         return max(0, min(Self.maxTextLength, Self.maxTotalTextCharacters - (totalTextCharacters - own)))
     }
     @Published var lastAddedCutlingID: UUID?
+    /// The library's folders in their order (`CutlingFolder.ordered`), kept in `folders.json` beside the cutlings.
+    @Published private(set) var folders: [CutlingFolder] = []
     /// Auto-captured clipboard history (Mac only). Device-local, not synced via CloudKit.
     @Published var historyCutlings: [Cutling] = []
     #if MAIN_APP
@@ -425,12 +430,12 @@ class CutlingStore: ObservableObject {
         let url = listsDirectory.appendingPathComponent(list.rawValue)
         // Mapped: the file's pages stay clean and outside the process's footprint.
         if let data = try? Data(contentsOf: url, options: .alwaysMapped) { return data }
-        guard let legacy = defaults.data(forKey: list.legacyKey) else { return nil }
+        guard let legacyKey = list.legacyKey, let legacy = defaults.data(forKey: legacyKey) else { return nil }
         do {
             try legacy.write(to: url, options: .atomic)
-            defaults.removeObject(forKey: list.legacyKey)
+            defaults.removeObject(forKey: legacyKey)
         } catch {
-            print("❌ Failed to move \(list.legacyKey) to \(list.rawValue): \(error)")
+            print("❌ Failed to move \(legacyKey) to \(list.rawValue): \(error)")
         }
         return legacy
     }
@@ -452,6 +457,7 @@ class CutlingStore: ObservableObject {
     /// Every change the store makes starts here, in any process: a Shortcut or the app woken in the background may have
     /// slept through the notice of the keyboard's save, and a change made on that stale list and saved whole would drop it.
     func reloadIfChangedOnDisk() {
+        loadFolders()
         let date = Self.modificationDate(of: listsDirectory.appendingPathComponent(StoredList.cutlings.rawValue))
         guard date != listFileDate else { return }
         listFileDate = date
@@ -459,6 +465,7 @@ class CutlingStore: ObservableObject {
     }
 
     private func loadIfChanged() {
+        loadFolders()
         guard let data = read(.cutlings) else {
             // No file — do NOT clear in-memory cutlings.
             // This can happen transiently if the app group container is
@@ -520,6 +527,7 @@ class CutlingStore: ObservableObject {
         }
         lastLoadedDigest = SHA256.hash(data: data)
         listFileDate = fileDate
+        loadFolders()
         let deduped = Self.deduplicatedByID(decoded)
         cutlings = deduped
         purgeExpired()
@@ -1283,6 +1291,8 @@ class CutlingStore: ObservableObject {
     struct RemoteMerge {
         var reupload: [Cutling] = []
         var revived: [UUID] = []
+        /// Folders whose copy here is newer than the record.
+        var reuploadFolders: [UUID] = []
     }
 
     /// The one way records from iCloud reach the list (the engine's fetch, the quick query after another device's poke, a
@@ -1292,8 +1302,10 @@ class CutlingStore: ObservableObject {
     /// - A record for a cutling here merges by `Cutling.merging`; `pendingSaves` are the cards with a change not uploaded yet.
     /// - A record for a cutling this device deleted (Recently Deleted, or a delete still waiting to upload) does not bring it
     ///   back, unless the record was changed after the delete: another device recovered or edited it since.
-    /// - `deletedIDs` (deletions from iCloud) move their cutlings to Recently Deleted.
-    func mergeRemote(_ remote: [Cutling], deletedIDs: Set<UUID> = [], pendingSaves: Set<UUID> = [], pendingDeletes: Set<UUID> = []) -> RemoteMerge {
+    /// - `deletedIDs` (deletions from iCloud) move their cutlings to Recently Deleted, and take their folders away.
+    /// - A folder merges by its date; one this device deleted, its delete still waiting, stays deleted.
+    func mergeRemote(_ remote: [Cutling], folders remoteFolders: [CutlingFolder] = [], deletedIDs: Set<UUID> = [],
+                     pendingSaves: Set<UUID> = [], pendingDeletes: Set<UUID> = []) -> RemoteMerge {
         reloadIfChangedOnDisk()
         // The keyboard's deletions count before any record is merged, whether or not the list file changed since.
         adoptDeletionsFromElsewhere()
@@ -1324,6 +1336,22 @@ class CutlingStore: ObservableObject {
             guard deletedIDs.contains(cutling.id) else { return false }
             deletedNow.append(DeletedCutling(cutling: cutling, deletedAt: Date()))
             return true
+        }
+
+        var currentFolders = folders
+        for incoming in remoteFolders {
+            if let index = currentFolders.firstIndex(where: { $0.id == incoming.id }) {
+                let merged = CutlingFolder.merging(remote: incoming, onto: currentFolders[index])
+                if merged != incoming { result.reuploadFolders.append(merged.id) }
+                currentFolders[index] = merged
+            } else if !pendingDeletes.contains(incoming.id) {
+                currentFolders.append(incoming)
+            }
+        }
+        currentFolders.removeAll { deletedIDs.contains($0.id) }
+        if currentFolders != folders {
+            folders = currentFolders
+            saveFolders()
         }
 
         // Ties keep their order, so cards saved without a sortOrder stay where they are.
@@ -1360,12 +1388,23 @@ class CutlingStore: ObservableObject {
         }
         cutlings.removeAll { ids.contains($0.id) }
         save()
+        if folders.contains(where: { ids.contains($0.id) }) {
+            folders.removeAll { ids.contains($0.id) }
+            saveFolders()
+        }
         SpotlightIndexer.shared.reindexAll(from: self)
+    }
+
+    /// How many of the cutlings here a previous iCloud account holds: the number its question names (folders not counted).
+    func setPreviousAccount(_ held: Set<UUID>) {
+        let count = cutlings.filter { held.contains($0.id) }.count
+        if previousAccountCount != count { previousAccountCount = count }
     }
 
     /// Enqueue all cutlings for sync (used after reorder).
     private func enqueueAllForSync() {
-        if let sm = syncManager { Task { await sm.enqueueAllCutlings(cutlings) } }
+        let ids = cutlings.map(\.id)
+        if let sm = syncManager { Task { await sm.enqueueAll(ids) } }
     }
     #else
     private func enqueueAllForSync() {}
@@ -1567,6 +1606,138 @@ class CutlingStore: ObservableObject {
         saveHistory()
     }
     #endif
+}
+
+// MARK: - Folders
+
+extension CutlingStore {
+    /// Reads `folders.json` again; the file is a few hundred bytes, so it is read whole whenever the cutlings are looked at.
+    fileprivate func loadFolders() {
+        guard let data = read(.folders), let decoded = try? JSONDecoder().decode([CutlingFolder].self, from: data) else { return }
+        let ordered = CutlingFolder.ordered(decoded)
+        if ordered != folders { folders = ordered }
+    }
+
+    private func saveFolders() {
+        folders = CutlingFolder.ordered(folders)
+        guard let encoded = try? JSONEncoder().encode(folders) else { return }
+        write(encoded, to: .folders)
+        CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(),
+            CFNotificationName("com.matsuokengo.Cutling.cutlingsChanged" as CFString), nil, nil, true)
+    }
+
+    /// The folder a cutling shows in: its own while that folder exists, else none (the top of the library).
+    func folderID(of cutling: Cutling) -> UUID? {
+        guard let id = cutling.folder, folders.contains(where: { $0.id == id }) else { return nil }
+        return id
+    }
+
+    /// The cutlings shown in a folder, or at the top of the library for nil, in the store's order.
+    func contents(of folder: UUID?) -> [Cutling] {
+        let known = Set(folders.map(\.id))
+        return cutlings.filter { cutling in
+            let placed = cutling.folder.flatMap { known.contains($0) ? $0 : nil }
+            return placed == folder
+        }
+    }
+
+    /// How many cutlings each folder holds.
+    var folderCounts: [UUID: Int] {
+        let known = Set(folders.map(\.id))
+        var counts: [UUID: Int] = [:]
+        for cutling in cutlings { if let id = cutling.folder, known.contains(id) { counts[id, default: 0] += 1 } }
+        return counts
+    }
+
+    func folder(_ id: UUID?) -> CutlingFolder? {
+        id.flatMap { id in folders.first { $0.id == id } }
+    }
+
+    /// A new folder after the others, with the folder symbol and the app's colour until the person picks theirs.
+    @discardableResult
+    func addFolder(named name: String) -> CutlingFolder {
+        reloadIfChangedOnDisk()
+        let folder = CutlingFolder(name: name, sortOrder: (folders.map(\.sortOrder).max() ?? -1) + 1)
+        folders.append(folder)
+        saveFolders()
+        syncFolders([folder.id])
+        return folder
+    }
+
+    /// Saves a folder's name, icon or colour.
+    func updateFolder(_ folder: CutlingFolder) {
+        reloadIfChangedOnDisk()
+        guard let index = folders.firstIndex(where: { $0.id == folder.id }) else { return }
+        var changed = folder
+        changed.icon = Cutling.filledSymbolName(changed.icon)
+        changed.lastModifiedDate = Date()
+        folders[index] = changed
+        saveFolders()
+        syncFolders([folder.id])
+    }
+
+    /// The folders in the order a drag left them; only those whose place changed are saved and synced.
+    func setFolderOrder(_ order: [UUID]) {
+        reloadIfChangedOnDisk()
+        var changed: [UUID] = []
+        for (place, id) in order.enumerated() {
+            guard let index = folders.firstIndex(where: { $0.id == id }), folders[index].sortOrder != place else { continue }
+            folders[index].sortOrder = place
+            folders[index].lastModifiedDate = Date()
+            changed.append(id)
+        }
+        guard !changed.isEmpty else { return }
+        saveFolders()
+        syncFolders(changed)
+    }
+
+    /// Puts cutlings in a folder, or at the top for nil. A move keeps the content's date, as a pin does; only the cutlings
+    /// that moved are saved and synced.
+    func move(_ ids: Set<UUID>, to folder: UUID?) {
+        reloadIfChangedOnDisk()
+        var changed: [Cutling] = []
+        for i in cutlings.indices where ids.contains(cutlings[i].id) && folderID(of: cutlings[i]) != folder {
+            cutlings[i].folder = folder
+            changed.append(cutlings[i])
+        }
+        guard !changed.isEmpty else { return }
+        save()
+        #if MAIN_APP
+        if let sm = syncManager { Task { for c in changed { await sm.enqueueSave(c) }; await sm.flushPendingChanges() } }
+        #endif
+    }
+
+    /// Deletes a folder; its cutlings stay, at the top of the library.
+    func deleteFolder(_ id: UUID) {
+        reloadIfChangedOnDisk()
+        folders.removeAll { $0.id == id }
+        var changed: [Cutling] = []
+        for i in cutlings.indices where cutlings[i].folder == id {
+            cutlings[i].folder = nil
+            changed.append(cutlings[i])
+        }
+        saveFolders()
+        if !changed.isEmpty { save() }
+        #if MAIN_APP
+        if let sm = syncManager {
+            Task { await sm.enqueueDelete(id); for c in changed { await sm.enqueueSave(c) }; await sm.flushPendingChanges() }
+        }
+        #endif
+    }
+
+    #if DEBUG
+    /// A test seed replaces the folders with the cutlings: one an earlier run made would stand in the next run's grid.
+    func removeAllFolders() {
+        folders = []
+        saveFolders()
+    }
+    #endif
+
+    private func syncFolders(_ ids: [UUID]) {
+        #if MAIN_APP
+        if let sm = syncManager { Task { for id in ids { await sm.enqueueSave(id: id) }; await sm.flushPendingChanges() } }
+        #endif
+    }
 }
 
 // MARK: - Data Hashing Extension

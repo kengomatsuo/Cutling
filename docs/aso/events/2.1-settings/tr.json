@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "Doldurma önerileri",
+    "back": "Fill-in suggestions"
+  },
+  "Suggest Dates": {
+    "text": "Tarih öner",
+    "back": "Suggest dates"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "Kopyalanan metne otomatik bak",
+    "back": "Look at the copied text automatically"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "Kapalıyken yalnızca “Kopyalanan Metne Bak” düğmesine dokunulduğunda bakılır. Tam erişim gerekir.",
+    "back": "When off, it looks only when the \"Look at Copied Text\" button is tapped. Full access is required."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "Paylaşılan içerikte bulunanları klavyede sun",
+    "back": "Offer on the keyboard what is found in shared content"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "“Cutling Doldur” kullanıldıktan sonra 10 dakika boyunca. Metnin veya görselin kendisi değil, yalnızca bulunan bilgiler saklanır.",
+    "back": "For 10 minutes after \"Fill Cutling\" is used. Only the information found is kept, not the text or image itself."
+  }
+}

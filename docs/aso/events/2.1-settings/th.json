@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "คำแนะนำสำหรับช่องว่าง",
+    "back": "Suggestions for blanks"
+  },
+  "Suggest Dates": {
+    "text": "แนะนำวันที่",
+    "back": "Suggest dates"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "ค้นหาอัตโนมัติในข้อความที่คัดลอก",
+    "back": "Search automatically in copied text"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "เมื่อปิด จะค้นหาเฉพาะตอนที่คุณแตะ “ค้นหาในข้อความที่คัดลอก” ไม่ว่าจะเปิดหรือปิดก็ต้องใช้การเข้าถึงเต็มรูปแบบ",
+    "back": "When off, it searches only when you tap “Look in Copied Text”. Whether on or off, Full Access is needed."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "ให้คีย์บอร์ดแนะนำข้อมูลที่พบจากการแชร์",
+    "back": "Let the keyboard suggest information found from sharing"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "แนะนำเป็นเวลา 10 นาทีหลังจากใช้ “เติมคัตลิง” เก็บเฉพาะข้อมูลที่พบ ไม่เก็บข้อความหรือรูปภาพที่แชร์",
+    "back": "Suggested for 10 minutes after using “Fill a Cutling”. Keeps only the information found, not the shared text or picture."
+  }
+}

@@ -14,6 +14,11 @@
 //
 
 import Foundation
+#if canImport(UIKit)
+import UIKit
+#else
+import AppKit
+#endif
 
 struct ShortcutsSymbol: Identifiable, Hashable {
     /// Its place in the catalog: Shortcuts shows some drawings in more than one section, and one twice in a section.
@@ -26,19 +31,16 @@ struct ShortcutsSymbol: Identifiable, Hashable {
     var scale: CGFloat = 1
     /// Offered by Cutling, not by Shortcuts.
     var added = false
-    /// The SF Symbols release it came in, where that is newer than Cutling's oldest iOS or macOS; nil otherwise.
-    var since: String? = nil
 
     /// Every symbol, Shortcuts' own and the rest, is held under its filled name where SF Symbols has a fill the oldest
     /// OS draws (the generator picks it: Shortcuts' ID card is outline, its fill is not), and drawn hierarchical, so a
     /// symbol with no fill (a Mac, an iPhone) shows its screen lighter as Shortcuts does.
-    init(id: Int, symbol: String, spokenName: String, scale: CGFloat = 1, added: Bool = false, since: String? = nil) {
+    init(id: Int, symbol: String, spokenName: String, scale: CGFloat = 1, added: Bool = false) {
         self.id = id
         self.symbol = symbol
         self.spokenName = spokenName
         self.scale = scale
         self.added = added
-        self.since = since
     }
 }
 
@@ -49,13 +51,6 @@ struct ShortcutsSymbolSection: Identifiable {
     /// words ("Time") mean other things in Localizable.strings.
     let title: LocalizedStringResource
     let symbols: [ShortcutsSymbol]
-
-    /// The symbols this system draws: one newer than the OS it runs on would show an empty cell.
-    init(id: String, title: LocalizedStringResource, symbols: [ShortcutsSymbol]) {
-        self.id = id
-        self.title = title
-        self.symbols = symbols.filter { $0.since.map(ShortcutsSymbolCatalog.drawn(since:)) ?? true }
-    }
 }
 
 extension Bundle {
@@ -86,37 +81,6 @@ enum ShortcutsSymbolCatalog {
         text.lowercased().split { !$0.isLetter && !$0.isNumber }
     }
 
-    /// Whether this OS draws the symbols of an SF Symbols release.
-    static func drawn(since release: String) -> Bool {
-        guard let os = releases[release] else { return true }
-        #if os(macOS)
-        let version = os.macOS
-        #else
-        let version = os.iOS
-        #endif
-        let parts = version.split(separator: ".").compactMap { Int($0) }
-        return ProcessInfo.processInfo.isOperatingSystemAtLeast(
-            OperatingSystemVersion(majorVersion: parts.first ?? 0, minorVersion: parts.dropFirst().first ?? 0, patchVersion: 0))
-    }
-
-    /// Each SF Symbols release newer than Cutling's oldest iOS or macOS, with the iOS and macOS that first drew it.
-    private static let releases: [String: (iOS: String, macOS: String)] = [
-        "2023.1": ("17.1", "14.1"),
-        "2023.2": ("17.2", "14.2"),
-        "2023.3": ("17.4", "14.4"),
-        "2023.4": ("17.6", "14.6"),
-        "2024": ("18.0", "15.0"),
-        "2024.1": ("18.1", "15.1"),
-        "2024.2": ("18.2", "15.2"),
-        "2024.3": ("18.4", "15.4"),
-        "2024.4": ("18.5", "15.5"),
-        "2025": ("26.0", "26.0"),
-        "2025.1": ("26.1", "26.1"),
-        "2026": ("27.0", "27.0"),
-        "2026.1": ("27.1", "27.2"),
-        "2026.2": ("27.2", "27.2"),
-    ]
-
     /// The name the catalog holds a drawing under: iOS renamed some symbols, and a card can still carry the older name.
     static func drawing(of symbol: String) -> String { renamed[symbol] ?? symbol }
 
@@ -139,23 +103,53 @@ enum ShortcutsSymbolCatalog {
     ]
 
     /// Every section, read once on first use from ShortcutsSymbols.json in the app's bundle (also from an extension): the
-    /// 6,000 symbols as a Swift literal cost the compiler gigabytes on every build and preview.
+    /// 6,000 symbols as a Swift literal cost the compiler gigabytes on every build and preview. Only the symbols this OS
+    /// draws: one it lacks would be an empty cell.
     static let sections: [ShortcutsSymbolSection] = load()
+
+    /// Loads the sections on a background thread, so Choose Icon's first frame finds them made (`undrawn` asks the OS
+    /// about every symbol the first time on each OS version).
+    static func prepare() async {
+        await Task.detached(priority: .utility) { _ = sections }.value
+    }
+
+    /// The names this OS draws no symbol for, as the OS answers (a release table missed some on iOS 17.2). At 1.3 s for
+    /// the catalog the answer is kept per OS version in the App Group, so the app and its extensions ask once.
+    private static func undrawn(_ names: [String]) -> Set<String> {
+        let os = ProcessInfo.processInfo.operatingSystemVersionString
+        let defaults = UserDefaults(suiteName: "group.com.matsuokengo.Cutling") ?? .standard
+        if defaults.string(forKey: "symbolsAskedOn") == os, let kept = defaults.stringArray(forKey: "symbolsUndrawn") { return Set(kept) }
+        nonisolated(unsafe) let drawn = UnsafeMutableBufferPointer<Bool>.allocate(capacity: names.count)
+        defer { drawn.deallocate() }
+        DispatchQueue.concurrentPerform(iterations: names.count) { place in
+            #if canImport(UIKit)
+            drawn[place] = UIImage(systemName: names[place]) != nil
+            #else
+            drawn[place] = NSImage(systemSymbolName: names[place], accessibilityDescription: nil) != nil
+            #endif
+        }
+        let undrawn = names.indices.filter { !drawn[$0] }.map { names[$0] }
+        defaults.set(undrawn, forKey: "symbolsUndrawn")
+        defaults.set(os, forKey: "symbolsAskedOn")
+        return Set(undrawn)
+    }
 
     private static func load() -> [ShortcutsSymbolSection] {
         guard let url = Bundle.cutlingApp.url(forResource: "ShortcutsSymbols", withExtension: "json"),
               let data = try? Data(contentsOf: url),
               let raw = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] else { return [] }
+        let rows = raw.map { $0["symbols"] as? [[Any]] ?? [] }
+        let undrawn = undrawn(Array(Set(rows.joined().compactMap { $0.first as? String })))
         var place = 0
-        return raw.map { section in
+        return zip(raw, rows).map { section, rows in
             let key = section["id"] as? String ?? ""
-            // Each row: name, spoken name, then scale, added and release, each left out where it is the default.
-            let symbols = (section["symbols"] as? [[Any]] ?? []).map { row in
+            // Each row: name, spoken name, then scale and added, each left out where it is the default.
+            let symbols = rows.compactMap { row -> ShortcutsSymbol? in
                 defer { place += 1 }
-                return ShortcutsSymbol(id: place, symbol: row[0] as? String ?? "", spokenName: row.count > 1 ? row[1] as? String ?? "" : "",
+                guard let name = row.first as? String, !undrawn.contains(name) else { return nil }
+                return ShortcutsSymbol(id: place, symbol: name, spokenName: row.count > 1 ? row[1] as? String ?? "" : "",
                                        scale: CGFloat(row.count > 2 ? row[2] as? Double ?? 1 : 1),
-                                       added: row.count > 3 ? (row[3] as? Int ?? 0) == 1 : false,
-                                       since: row.count > 4 ? row[4] as? String : nil)
+                                       added: row.count > 3 ? (row[3] as? Int ?? 0) == 1 : false)
             }
             return ShortcutsSymbolSection(id: key, title: LocalizedStringResource(String.LocalizationValue(key), table: "SymbolSections",
                                                                                   bundle: .atURL(Bundle.cutlingApp.bundleURL)), symbols: symbols)

@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "填写建议",
+    "back": "Fill-in suggestions"
+  },
+  "Suggest Dates": {
+    "text": "建议日期",
+    "back": "Suggest dates"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "自动查看已拷贝的文本",
+    "back": "Automatically look at copied text"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "关闭时，只有轻点“查看已拷贝的文本”才会查看。无论打开还是关闭，都需要完全访问权限。",
+    "back": "When off, it looks only if you tap “Look in Copied Text”. Whether on or off, Full Access is needed."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "在键盘中提供共享时找到的内容",
+    "back": "Offer in the keyboard what was found when sharing"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "使用“填写 Cutling”后的 10 分钟内提供。只存储找到的内容，不存储共享的文本或图片。",
+    "back": "Offered within 10 minutes after using “Fill a Cutling”. Stores only what was found, not the shared text or picture."
+  }
+}

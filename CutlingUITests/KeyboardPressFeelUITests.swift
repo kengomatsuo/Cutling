@@ -173,7 +173,7 @@ final class KeyboardPressFeelUITests: XCTestCase {
                 for ancestor in ancestors.reversed() {
                     if ancestor.frame.origin == .zero { rootSize = ancestor.frame.size; continue }
                     guard let size = rootSize else { continue }
-                    return ancestor.frame.size == size ? ancestor.frame : nil
+                    return ancestor.frame.size.matches(size) ? ancestor.frame : nil
                 }
                 return nil
             }

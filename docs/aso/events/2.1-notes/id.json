@@ -1,0 +1,42 @@
+{
+ "folders": {
+  "text": "Sekarang kamu bisa menyimpan cutling di dalam folder, jadi perpustakaan yang panjang tetap mudah ditelusuri. Ketuk + lalu pilih “Folder Baru”, kemudian sentuh dan tahan foldernya untuk memberinya ikon dan warna di “Pilih ikon”. Seret kartu ke sebuah folder, atau pilih beberapa sekaligus lalu gunakan “Pindahkan ke Folder”. Folder terbuka langsung di perpustakaan kamu, dan pencarian dari bagian atas tetap menemukan cutling di dalamnya. Jika kamu menghapus folder, cutling di dalamnya tetap ada di perpustakaan kamu.",
+  "back": "Now you can keep cutlings inside folders, so a long library stays easy to browse. Tap + then choose \"New Folder\", then touch and hold the folder to give it an icon and color in \"Choose Icon\". Drag cards onto a folder, or choose several at once then use \"Move to Folder\". A folder opens directly in your library, and searching from the top still finds the cutlings inside it. If you delete a folder, the cutlings inside it stay in your library."
+ },
+ "keyboard_folders": {
+  "text": "Folder kamu juga ada di keyboard Cutling. Ketuk salah satunya dan cutling di dalamnya terbuka di tempat yang sama, dengan tombol “Kembali” di depan untuk keluar lagi. Folder disinkronkan lewat iCloud, jadi isinya sama di semua perangkat kamu.",
+  "back": "Your folders are also on the Cutling keyboard. Tap one of them and the cutlings inside open in the same place, with a \"Back\" key in front to exit again. Folders are synced through iCloud, so their contents are the same on all your devices."
+ },
+ "sidebar": {
+  "text": "Di iPad, dan di iPhone Duo saat terbuka, perpustakaan kamu punya bar samping berisi “Cutling”, “Baru-baru ini dihapus”, dan folder kamu. Di sana, “Pilih ikon” terbuka di tengah layar, dan ikon kecilnya tetap di bar atas sejauh apa pun kamu menggulir.",
+  "back": "On iPad, and on iPhone Duo when open, your library has a side bar containing \"Cutlings\", \"Recently Deleted\", and your folders. There, \"Choose Icon\" opens in the middle of the screen, and its small icon stays in the top bar however far you scroll."
+ },
+ "icon_pictures": {
+  "text": "Ikon kartu sekarang bisa berupa foto kamu atau ikon sebuah aplikasi. Di “Pilih ikon”, pilih foto di bagian “Gambar”, atau ketik nama aplikasi lalu ketuk ikonnya di bagian “App”. Ikon aplikasi diambil dari App Store, jadi untuk mencarinya perlu koneksi internet. Setelah dipilih, gambarnya disimpan di perangkat kamu, tampil di keyboard Cutling, bisa dipakai tanpa koneksi, dan ikut disinkronkan lewat iCloud bersama kartunya.",
+  "back": "A card's icon can now be your photo or an app's icon. In \"Choose Icon\", choose a photo in the \"Image\" section, or type an app's name then tap its icon in the \"Apps\" section. App icons are taken from the App Store, so to search for them an internet connection is needed. Once chosen, the picture is stored on your device, shows on the Cutling keyboard, can be used without a connection, and is synced through iCloud along with its card."
+ },
+ "voice_search": {
+  "text": "Kamu kini bisa mencari dengan suara. Kolom pencarian di perpustakaan kamu, di “Pilih ikon”, dan di “Variabel” punya mikrofon. Ucapan kamu dikenali langsung di iPhone atau iPad itu sendiri, jadi mikrofon muncul di mana pun perangkat kamu bisa melakukannya dalam bahasa kamu.",
+  "back": "You can now search by voice. The search fields in your library, in \"Choose Icon\", and in \"Variables\" have a microphone. Your speech is recognized right on the iPhone or iPad itself, so the microphone appears wherever your device can do that in your language."
+ },
+ "keyboard": {
+  "text": "Keyboard Cutling terbuka lebih cepat saat kamu punya ribuan cutling. Setelah kamu mengetik cutling dari keyboard, cutling itu, atau yang hampir sama, tidak lagi langsung disarankan kembali kepadamu.",
+  "back": "The Cutling keyboard opens faster when you have thousands of cutlings. After you type a cutling from the keyboard, that cutling, or one almost the same, is no longer immediately suggested back to you."
+ },
+ "fixes": {
+  "text": "Cutling yang disematkan sekarang tetap tersemat di semua perangkat kamu. Di iOS 17, “Pilih ikon” tidak lagi menampilkan kotak kosong untuk simbol yang hanya ada di versi iOS yang lebih baru. Dan setelah versi lengkap Cutling aktif, “Pengaturan” tidak lagi menampilkan kartu yang memberitahukannya.",
+  "back": "Pinned cutlings now stay pinned on all your devices. On iOS 17, \"Choose Icon\" no longer shows empty boxes for symbols that exist only in newer versions of iOS. And once the full version of Cutling is active, \"Settings\" no longer shows a card announcing it."
+ },
+ "mac_folders": {
+  "text": "Sekarang kamu bisa menyimpan cutling di dalam folder. Klik + di pemilih lalu pilih “Folder Baru”, kemudian klik sebuah cutling sambil menekan Control dan pilih “Pindahkan ke Folder”. Folder kamu ada di bagian atas “Tersimpan” dan terbuka di tempat: Return membuka folder yang dipilih, dan Esc atau tombol “Kembali” membawamu keluar lagi. Pencarian dari bagian atas tetap menemukan cutling di dalamnya, dan jika kamu menghapus folder, cutling di dalamnya tetap ada di perpustakaan kamu. Folder disinkronkan lewat iCloud, jadi isinya sama di semua perangkat kamu.",
+  "back": "Now you can keep cutlings inside folders. Click + in the picker then choose \"New Folder\", then click a cutling while pressing Control and choose \"Move to Folder\". Your folders are at the top of \"Saved\" and open in place: Return opens the selected folder, and Esc or the \"Back\" button takes you out again. Searching from the top still finds the cutlings inside, and if you delete a folder, the cutlings inside it stay in your library. Folders are synced through iCloud, so their contents are the same on all your devices."
+ },
+ "mac_pictures": {
+  "text": "Cutling yang ikonnya berupa foto atau ikon aplikasi, yang dipilih di perangkat kamu yang lain, sekarang menampilkan gambar itu di pemilih.",
+  "back": "A cutling whose icon is a photo or an app icon, chosen on your other device, now shows that picture in the picker."
+ },
+ "mac_fixes": {
+  "text": "Tombol +, “Lainnya”, dan “Kembali” di pemilih sekarang merespons klik di mana pun pada lingkarannya, dan berpindah antara “Tersimpan” dan “Riwayat” tidak lagi membuat daftarnya bergeser. Cutling yang disematkan sekarang tetap tersemat di semua perangkat kamu. Dan setelah versi lengkap Cutling aktif, “Pengaturan” tidak lagi menampilkan kartu yang memberitahukannya.",
+  "back": "The +, \"More\", and \"Back\" buttons in the picker now respond to a click anywhere on their circle, and switching between \"Saved\" and \"History\" no longer makes the list shift. Pinned cutlings now stay pinned on all your devices. And once the full version of Cutling is active, \"Settings\" no longer shows a card announcing it."
+ }
+}

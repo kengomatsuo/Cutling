@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "ఖాళీలకు సూచనలు",
+    "back": "Suggestions for blanks"
+  },
+  "Suggest Dates": {
+    "text": "తేదీల సూచన",
+    "back": "Date suggestion"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "కాపీ చేసిన వచనంలో ఆటోమేటిక్‌గా వెతకండి",
+    "back": "Search in copied text automatically"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "ఆఫ్‌లో ఉంటే, మీరు “కాపీ చేసిన వచనంలో వెతకండి” నొక్కినప్పుడు మాత్రమే వెతుకుతుంది. ఆన్‌లో ఉన్నా ఆఫ్‌లో ఉన్నా పూర్తి యాక్సెస్ కావాలి.",
+    "back": "If off, it searches only when you tap “Look in Copied Text”. Whether on or off, Full Access is needed."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "షేర్ చేసిన వివరాలను కీబోర్డ్‌లో సూచించు",
+    "back": "Suggest shared details in the keyboard"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "“కట్లింగ్ నింపండి” వాడిన తర్వాత 10 నిమిషాలు సూచిస్తుంది. దొరికిన వివరాలు మాత్రమే సేవ్ అవుతాయి, షేర్ చేసిన వచనం లేదా చిత్రం కాదు.",
+    "back": "Suggests for 10 minutes after using “Fill a Cutling”. Only the details found are saved, not the shared text or picture."
+  }
+}

@@ -84,3 +84,5 @@
 /* MARK: - Adding from the clipboard at the text limit */
 "Text storage full" = "Textspeicher voll";
 "Added · shortened to fit" = "Hinzugefügt · am Ende gekürzt";
+/* MARK: - Folders: the back key inside an open folder */
+"Back" = "Zurück";

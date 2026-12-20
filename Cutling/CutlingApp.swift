@@ -243,6 +243,12 @@ struct CutlingApp: App {
                     await Task.detached(priority: .utility) { _ = UnlockMetal.shared }.value
                 }
                 #endif
+                // Choose Icon's symbols, asked of this iOS once per version, made before anyone opens it; then the picture
+                // icons no cutling wears any more go.
+                .task(priority: .utility) {
+                    await ShortcutsSymbolCatalog.prepare()
+                    CutlingIcon.removeUnusedPictures(from: store)
+                }
                 .onAppear {
                     #if DEBUG
                     #if os(iOS)
@@ -263,6 +269,7 @@ struct CutlingApp: App {
                     if !ProcessInfo.processInfo.arguments.contains("-SNAPSHOT_MODE") {
                         UserDefaults(suiteName: "group.com.matsuokengo.Cutling")?.removeObject(forKey: "snapshotLanguage")
                     }
+                    if ProcessInfo.processInfo.arguments.contains(where: Self.storeSeeds.contains) { store.removeAllFolders() }
                     if ProcessInfo.processInfo.arguments.contains("-PROMO_SEED"), store.seedFromPromoArgument() {
                         UserDefaults(suiteName: "group.com.matsuokengo.Cutling")?.set(true, forKey: "hasFullAccess")
                         UserDefaults.standard.removeObject(forKey: "setupWelcomeSeen")

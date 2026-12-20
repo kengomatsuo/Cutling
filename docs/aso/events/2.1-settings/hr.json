@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "Prijedlozi za popunjavanje",
+    "back": "Suggestions for filling in"
+  },
+  "Suggest Dates": {
+    "text": "Predloži datume",
+    "back": "Suggest dates"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "Automatski traži u kopiranom tekstu",
+    "back": "Automatically search in copied text"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "Kad je isključeno, traži samo nakon dodira gumba „Potraži u kopiranom tekstu“. Potreban je puni pristup.",
+    "back": "When off, it searches only after a tap on the \"Search in copied text\" button. Full access is needed."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "Ponudi na tipkovnici podatke iz dijeljenja",
+    "back": "Offer on the keyboard data from sharing"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "10 minuta nakon „Popuni Cutling“. Spremaju se samo pronađeni podaci, ne i sam tekst ili slika.",
+    "back": "For 10 minutes after \"Fill Cutling\". Only the data found is saved, not the text or picture itself."
+  }
+}

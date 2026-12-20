@@ -275,7 +275,10 @@ final class CutlingWordsLive: ObservableObject {
     init(store: CutlingStore) {
         self.store = store
         listsDirectory = store.listsDirectory
+        // The list's later changes only: a published value is sent once on subscribing, and that one arrived 250 ms after the
+        // build below, building every text's words a second time on the keyboard's main thread while it was appearing.
         watch = store.$cutlings
+            .dropFirst()
             .debounce(for: .milliseconds(250), scheduler: DispatchQueue.main)
             .sink { [weak self] _ in self?.rebuild() }
         let observer = unsafe UnsafeRawPointer(Unmanaged.passUnretained(self).toOpaque())
@@ -287,15 +290,22 @@ final class CutlingWordsLive: ObservableObject {
                 DispatchQueue.main.async { live.rebuild() }
             },
             CutlingWords.changedNotification as CFString, nil, .deliverImmediately)
+        wordsFileDate = wordsFileDateOnDisk
         rebuild()
     }
 
+    /// The words file's date when the index was last built from it, so the keyboard's appearing does not build again what
+    /// its start has just built.
     private var wordsFileDate: Date?
+
+    private var wordsFileDateOnDisk: Date? {
+        (try? CutlingWords.url(in: listsDirectory).resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate
+    }
 
     /// Builds again when the words file changed on disk since the last build here: a keyboard woken from suspension missed the
     /// notice another process posted.
     func rebuildIfChangedOnDisk() {
-        let date = (try? CutlingWords.url(in: listsDirectory).resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate
+        let date = wordsFileDateOnDisk
         guard date != wordsFileDate else { return }
         wordsFileDate = date
         rebuild()
@@ -310,12 +320,15 @@ final class CutlingWordsLive: ObservableObject {
     func rebuild() {
         generation += 1
         let mine = generation
-        let texts = store.cutlings.filter { $0.kind == .text && !$0.isExpired }
-            .map { (id: $0.id, text: $0.name + " " + $0.wordsSource) }
+        // The list is handed over as it is (a copy costs nothing until written) and its texts are read on the queue: reading
+        // 5,000 of them here held the keyboard's main thread for tens of milliseconds as it appeared, each time it built.
+        let cutlings = store.cutlings
         let directory = listsDirectory
         // One build at a time: rebuilds queued by a burst of changes would otherwise run side by side, each holding every text's
         // working copies (the keyboard has 77 MB).
         Self.rebuildQueue.async { [weak self] in
+            let texts = cutlings.filter { $0.kind == .text && !$0.isExpired }
+                .map { (id: $0.id, text: $0.name + " " + $0.wordsSource) }
             let entries = CutlingWords.load(from: directory)
             // A card number, a key or a recovery phrase is never offered by its words. Each text's Foundation work is autoreleased:
             // without a pool per text, 5,000 of them hold their copies until the whole loop ends.
@@ -339,7 +352,7 @@ final class CutlingWordsLive: ObservableObject {
 extension Cutling {
     /// The start of the text the words are read from: 2,000 characters, cut before any formatting is parsed (a long formatted
     /// value parsed whole costs milliseconds, once for each of thousands of cutlings).
-    var wordsSource: String {
+    nonisolated var wordsSource: String {
         let head = String(value.prefix(2_000))
         return textFormat == .rich ? RichText.plainText(head) : head
     }

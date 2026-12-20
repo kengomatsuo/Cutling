@@ -1071,3 +1071,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "Tryk og hold på **%@**, og vælg **Slet**.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Den er ikke væk. Tryk på %@ øverst, og vælg **Slettet for nylig**.";
 "Clear" = "Ryd";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Apps";
+"Symbols" = "Symboler";
+"Choose Photo" = "Vælg foto";
+"Photo" = "Foto";
+"Type an app’s name in Search to use its icon." = "Skriv en apps navn i Søg for at bruge dens symbol.";
+"No apps found" = "Ingen apps fundet";
+"The App Store can’t be reached." = "Der er ikke forbindelse til App Store.";
+"Dictate" = "Diktér";
+"Stop Dictation" = "Stop diktering";
+"Allow Dictation" = "Tillad diktering";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "Hvis du vil søge ved at tale, skal du give Cutling adgang til Mikrofon og Talegenkendelse i Indstillinger.";
+/* MARK: - Folders */
+"Folders" = "Mapper";
+"New Folder" = "Ny mappe";
+"Move to Folder" = "Flyt til mappe";
+"Delete Folder" = "Slet mappe";
+"Delete “%@”?" = "Slet “%@”?";
+"The cutlings in it stay in your library, outside any folder." = "Cutlings i den bliver i dit bibliotek, uden for en mappe.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "Hold på et kort, og vælg derefter Flyt til mappe for at lægge det her.";
+"Fill-In Suggestions" = "Forslag til udfyldning";
+"Suggest Dates" = "Foreslå datoer";
+"Look in Copied Text Automatically" = "Kig automatisk i kopieret tekst";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "Fra: kun når du trykker på ”Kig i kopieret tekst”. Fuld adgang er nødvendig i begge tilfælde.";
+"Offer Shared Values in the Keyboard" = "Tilbyd delte værdier i tastaturet";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "I 10 minutter efter ”Udfyld en Cutling”. Kun de fundne værdier gemmes, ikke teksten eller billedet.";

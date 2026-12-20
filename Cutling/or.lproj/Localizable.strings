@@ -1066,3 +1066,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "**%@** କୁ ଦବାଇ ଧରନ୍ତୁ, ତା’ପରେ **ବିଲୋପ କରନ୍ତୁ** ବାଛନ୍ତୁ।";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "ଏହା ହଜିନାହିଁ। ଉପରେ %@ ଟାପ୍ କରନ୍ତୁ, ତା’ପରେ **ସମ୍ପ୍ରତି ବିଲୋପିତ**।";
 "Clear" = "ସଫା କରନ୍ତୁ";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "ଆପ୍ସ";
+"Symbols" = "ପ୍ରତୀକ";
+"Choose Photo" = "ଫଟୋ ବାଛନ୍ତୁ";
+"Photo" = "ଫଟୋ";
+"Type an app’s name in Search to use its icon." = "କୌଣସି ଆପର ଆଇକନ ବ୍ୟବହାର କରିବାକୁ ସନ୍ଧାନରେ ଏହାର ନାମ ଟାଇପ କରନ୍ତୁ।";
+"No apps found" = "କୌଣସି ଆପ ମିଳିଲା ନାହିଁ";
+"The App Store can’t be reached." = "App Store ପର୍ଯ୍ୟନ୍ତ ପହଞ୍ଚି ହେଉନାହିଁ।";
+"Dictate" = "ଡିକ୍ଟେଟ କରନ୍ତୁ";
+"Stop Dictation" = "ଡିକ୍ଟେସନ ବନ୍ଦ କରନ୍ତୁ";
+"Allow Dictation" = "ଡିକ୍ଟେସନକୁ ଅନୁମତି ଦିଅନ୍ତୁ";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "କହି ସନ୍ଧାନ କରିବାକୁ, ସେଟିଂସରେ କଟ୍‌ଲିଂକୁ ମାଇକ୍ରୋଫୋନ ଓ ସ୍ପିଚ ରିକଗ୍ନିସନର ଅନୁମତି ଦିଅନ୍ତୁ।";
+/* MARK: - Folders */
+"Folders" = "ଫୋଲ୍ଡରଗୁଡ଼ିକ";
+"New Folder" = "ନୂଆ ଫୋଲ୍ଡର";
+"Move to Folder" = "ଫୋଲ୍ଡରକୁ ଘୁଞ୍ଚାନ୍ତୁ";
+"Delete Folder" = "ଫୋଲ୍ଡର ବିଲୋପ କରନ୍ତୁ";
+"Delete “%@”?" = "“%@” ବିଲୋପ କରିବେ?";
+"The cutlings in it stay in your library, outside any folder." = "ଏଥିରେ ଥିବା କଟ୍‌ଲିଂଗୁଡ଼ିକ କୌଣସି ଫୋଲ୍ଡର ବାହାରେ ଆପଣଙ୍କ ଲାଇବ୍ରେରୀରେ ରହିବ।";
+"Touch and hold a card, then choose Move to Folder to put it here." = "ଏକ କାର୍ଡକୁ ଚାପି ଧରନ୍ତୁ, ତାପରେ ଏହାକୁ ଏଠାରେ ରଖିବାକୁ ଫୋଲ୍ଡରକୁ ଘୁଞ୍ଚାନ୍ତୁ ଚୟନ କରନ୍ତୁ।";
+"Fill-In Suggestions" = "ଖାଲି ସ୍ଥାନ ପାଇଁ ପରାମର୍ଶ";
+"Suggest Dates" = "ତାରିଖର ପରାମର୍ଶ";
+"Look in Copied Text Automatically" = "କପି କରାଯାଇଥିବା ଟେକ୍ସଟରେ ସ୍ୱତଃ ଖୋଜନ୍ତୁ";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "ବନ୍ଦ ଥିଲେ, ଆପଣ “କପି କରାଯାଇଥିବା ଟେକ୍ସଟରେ ଖୋଜନ୍ତୁ” ଟ୍ୟାପ୍ କଲେ ହିଁ ଖୋଜାଯାଏ। ଚାଲୁ ଥାଉ କି ବନ୍ଦ, ସମ୍ପୂର୍ଣ୍ଣ ପ୍ରବେଶ ଦରକାର।";
+"Offer Shared Values in the Keyboard" = "ସେୟାରରୁ ମିଳିଥିବା ତଥ୍ୟ କୀବୋର୍ଡରେ ଦେଖାନ୍ତୁ";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "“କଟ୍‌ଲିଂ ପୂରଣ କରନ୍ତୁ” ବ୍ୟବହାର ପରେ 10 ମିନିଟ୍ ଦେଖାଯାଏ। କେବଳ ମିଳିଥିବା ତଥ୍ୟ ସେଭ୍ ହୁଏ, ସେୟାର ହୋଇଥିବା ଟେକ୍ସଟ କିମ୍ବା ଛବି ନୁହେଁ।";

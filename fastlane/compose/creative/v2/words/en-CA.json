@@ -44,8 +44,8 @@
       },
       "6": {
         "k": "iPhone, iPad and Mac.",
-        "h": "[One-time] payment.",
-        "s": "That covers all three, with no account and nothing to renew."
+        "h": "No [subscription].",
+        "s": "No account to create either. Your own iCloud keeps what you save synced on all three."
       }
     },
     "mac": {
@@ -69,8 +69,8 @@
       },
       "5": {
         "k": "iPhone, iPad and Mac.",
-        "h": "[One-time] payment.",
-        "s": "That covers all three, with no account and nothing to renew."
+        "h": "No [subscription].",
+        "s": "No account to create either. Your own iCloud keeps what you save synced on all three."
       }
     }
   }

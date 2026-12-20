@@ -1067,3 +1067,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "Додирните и задржите **%@**, па изаберите **Обриши**.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Није нестао. Додирните %@ при врху, па **Недавно обрисано**.";
 "Clear" = "Обриши";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Апликације";
+"Symbols" = "Симболи";
+"Choose Photo" = "Изабери фотографију";
+"Photo" = "Фотографија";
+"Type an app’s name in Search to use its icon." = "Унесите назив апликације у Претрагу да бисте користили њену иконицу.";
+"No apps found" = "Нема пронађених апликација";
+"The App Store can’t be reached." = "App Store није доступан.";
+"Dictate" = "Диктирај";
+"Stop Dictation" = "Заустави диктирање";
+"Allow Dictation" = "Дозволи диктирање";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "Да бисте претраживали говором, дозволите Катлингу Микрофон и Препознавање говора у Подешавањима.";
+/* MARK: - Folders */
+"Folders" = "Фасцикле";
+"New Folder" = "Нова фасцикла";
+"Move to Folder" = "Премести у фасциклу";
+"Delete Folder" = "Обриши фасциклу";
+"Delete “%@”?" = "Обрисати „%@“?";
+"The cutlings in it stay in your library, outside any folder." = "Катлинзи у њој остају у твојој библиотеци, ван фасцикли.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "Додирни и задржи картицу, затим изабери Премести у фасциклу да је ставиш овде.";
+"Fill-In Suggestions" = "Предлози за попуњавање";
+"Suggest Dates" = "Предложи датуме";
+"Look in Copied Text Automatically" = "Аутоматски тражи у копираном тексту";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "Када је искључено, тражи само након додира дугмета „Потражи у копираном тексту”. Потребан је пуни приступ.";
+"Offer Shared Values in the Keyboard" = "Понуди на тастатури податке из дељења";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "10 минута након „Попуни Катлинг”. Чувају се само пронађени подаци, не и сам текст или слика.";

@@ -19,8 +19,8 @@
          "h": "[5000] cutlingov",
          "s": "Prej jih je bilo največ 100. V\u00a0vsakega gre celo e\u2011poštno sporočilo."},
    "6": {"k": "Za iPhone, iPad in Mac",
-         "h": "Plačate le [enkrat].",
-         "s": "En nakup velja za vse tri, brez registracije in naročnine."}
+         "h": "Brez [naročnine].",
+         "s": "Tudi registracije ni, vaš lastni iCloud pa sinhronizira cutlinge med vsemi tremi."}
   },
   "mac": {
    "1": {"k": "Napišete enkrat, pošljete vsem.",
@@ -34,8 +34,8 @@
          "h": "Spremeni se tudi na [iPhonu].",
          "s": "Cutlingi se sinhronizirajo prek vašega iClouda, brez registracije."},
    "5": {"k": "Za iPhone, iPad in Mac",
-         "h": "Plačate le [enkrat].",
-         "s": "En nakup velja za vse tri, brez registracije in naročnine."}
+         "h": "Brez [naročnine].",
+         "s": "Tudi registracije ni, vaš lastni iCloud pa sinhronizira cutlinge med vsemi tremi."}
   }
  }
 }

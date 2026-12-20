@@ -1066,3 +1066,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "**%@** öğesine dokunup basılı tut, sonra **Sil**’i seç.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Kaybolmadı. Üstte %@ öğesine dokun, sonra **Son silinenler**’i seç.";
 "Clear" = "Temizle";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Uygulamalar";
+"Symbols" = "Simgeler";
+"Choose Photo" = "Fotoğraf Seç";
+"Photo" = "Fotoğraf";
+"Type an app’s name in Search to use its icon." = "Bir uygulamanın simgesini kullanmak için Ara’ya adını yazın.";
+"No apps found" = "Uygulama bulunamadı";
+"The App Store can’t be reached." = "App Store’a ulaşılamıyor.";
+"Dictate" = "Dikte Et";
+"Stop Dictation" = "Dikteyi Durdur";
+"Allow Dictation" = "Dikteye İzin Ver";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "Konuşarak aramak için Ayarlar’da Cutling’e Mikrofon ve Konuşma Tanıma izni verin.";
+/* MARK: - Folders */
+"Folders" = "Klasörler";
+"New Folder" = "Yeni Klasör";
+"Move to Folder" = "Klasöre Taşı";
+"Delete Folder" = "Klasörü Sil";
+"Delete “%@”?" = "“%@” silinsin mi?";
+"The cutlings in it stay in your library, outside any folder." = "İçindeki Cutling’ler, herhangi bir klasörün dışında arşivinde kalır.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "Bir karta dokunup basılı tut, ardından buraya koymak için Klasöre Taşı’yı seç.";
+"Fill-In Suggestions" = "Doldurma önerileri";
+"Suggest Dates" = "Tarih öner";
+"Look in Copied Text Automatically" = "Kopyalanan metne otomatik bak";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "Kapalıyken yalnızca “Kopyalanan Metne Bak” düğmesine dokunulduğunda bakılır. Tam erişim gerekir.";
+"Offer Shared Values in the Keyboard" = "Paylaşılan içerikte bulunanları klavyede sun";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "“Cutling Doldur” kullanıldıktan sonra 10 dakika boyunca. Metnin veya görselin kendisi değil, yalnızca bulunan bilgiler saklanır.";

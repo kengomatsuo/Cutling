@@ -84,3 +84,5 @@
 /* MARK: - Adding from the clipboard at the text limit */
 "Text storage full" = "ടെക്സ്റ്റിനുള്ള ഇടം നിറഞ്ഞു";
 "Added · shortened to fit" = "ചേർത്തു. ഒതുങ്ങാൻ ചുരുക്കി";
+/* MARK: - Folders: the back key inside an open folder */
+"Back" = "പിന്നിലേക്ക്";

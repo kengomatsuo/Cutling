@@ -15,10 +15,29 @@
 import SwiftUI
 import UIKit
 
+/// One key of the grid: a cutling, a folder that opens in place, or the open folder's back key, the first key inside it.
+enum KeyGridEntry {
+    case cutling(Cutling)
+    /// A folder, with the names of the first cutlings in it, which its key shows where a cutling's key shows its text.
+    case folder(CutlingFolder, contents: String)
+    case back(CutlingFolder)
+
+    /// One id for the back key, whichever folder is open: only one folder is open at a time.
+    static let backID = UUID(uuidString: "5B1D0C2A-0000-4000-8000-00000000BAC0")!
+
+    var id: UUID {
+        switch self {
+        case .cutling(let cutling): cutling.id
+        case .folder(let folder, _): folder.id
+        case .back: Self.backID
+        }
+    }
+}
+
 /// One section of keys, with an optional title row and a hairline after it.
 struct CutlingKeySection {
     var title: Text?
-    var cutlings: [Cutling]
+    var entries: [KeyGridEntry]
     var dividerAfter = false
 }
 
@@ -34,11 +53,14 @@ struct CutlingKeyGrid<Key: View>: UIViewRepresentable {
     var horizontalPadding: CGFloat
     /// Scrolls to this key when it changes, centred.
     var scrollTarget: UUID?
+    /// Which page of keys this is (the open folder, or nil for the top): a new page replaces the keys at once, scrolled to
+    /// its start, as Apple's keyboard swaps its layouts.
+    var page: UUID?
     /// A key's tap, from UIKit's own selection: `collectionView(_:didSelectItemAt:)` fires only for a tap that lands, and a
     /// scroll that starts on a key cancels it, where a SwiftUI button in the cell could still fire (and click) as a real
     /// finger's scroll ended.
-    var onSelect: (Cutling) -> Void = { _ in }
-    @ViewBuilder var key: (Cutling) -> Key
+    var onSelect: (KeyGridEntry) -> Void = { _ in }
+    @ViewBuilder var key: (KeyGridEntry) -> Key
 
     func makeCoordinator() -> Coordinator { Coordinator() }
 
@@ -93,8 +115,9 @@ struct CutlingKeyGrid<Key: View>: UIViewRepresentable {
         var grid: CutlingKeyGrid?
         var dataSource: UICollectionViewDiffableDataSource<Int, Item>?
         var lastScrollTarget: UUID?
-        private var cutlingsByID: [UUID: Cutling] = [:]
+        private var entriesByID: [UUID: KeyGridEntry] = [:]
         private var appliedOrder: [[Item]] = []
+        private var appliedPage: UUID?
         private var hasApplied = false
 
         /// Each section is a title row, a grid of keys, then a hairline, as the SwiftUI grid laid them out.
@@ -172,9 +195,9 @@ struct CutlingKeyGrid<Key: View>: UIViewRepresentable {
                 // Keyed by the cutling, so a reused cell starts its key's own state (the Inserted mark) afresh. The cell's
                 // highlight (touch-down, dropped by UIKit when a scroll starts) lights the key.
                 cell.configurationUpdateHandler = { [weak self] cell, state in
-                    guard let grid = self?.grid, let cutling = self?.cutlingsByID[id] else { return }
+                    guard let grid = self?.grid, let entry = self?.entriesByID[id] else { return }
                     cell.contentConfiguration = UIHostingConfiguration {
-                        grid.key(cutling).id(cutling.id).environment(\.keyPressed, state.isHighlighted)
+                        grid.key(entry).id(entry.id).environment(\.keyPressed, state.isHighlighted)
                     }.margins(.all, 0)
                 }
                 cell.setNeedsUpdateConfiguration()
@@ -214,26 +237,28 @@ struct CutlingKeyGrid<Key: View>: UIViewRepresentable {
 
         func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
             collectionView.deselectItem(at: indexPath, animated: false)
-            guard case .key(let id) = dataSource?.itemIdentifier(for: indexPath), let cutling = cutlingsByID[id] else { return }
-            grid?.onSelect(cutling)
+            guard case .key(let id) = dataSource?.itemIdentifier(for: indexPath), let entry = entriesByID[id] else { return }
+            grid?.onSelect(entry)
         }
 
         /// Applies new sections; keys already on screen are reconfigured so a copied or highlighted key redraws.
         func apply(to collection: UICollectionView) {
             guard let grid, let dataSource else { return }
-            var byID: [UUID: Cutling] = [:]
+            var byID: [UUID: KeyGridEntry] = [:]
             var order: [[Item]] = []
             for (index, section) in grid.sections.enumerated() {
                 var rows: [Item] = []
-                if section.title != nil, !section.cutlings.isEmpty { rows.append(.title(index)) }
-                for cutling in section.cutlings where byID[cutling.id] == nil {
-                    byID[cutling.id] = cutling
-                    rows.append(.key(cutling.id))
+                if section.title != nil, !section.entries.isEmpty { rows.append(.title(index)) }
+                for entry in section.entries where byID[entry.id] == nil {
+                    byID[entry.id] = entry
+                    rows.append(.key(entry.id))
                 }
-                if section.dividerAfter, !section.cutlings.isEmpty { rows.append(.divider(index)) }
+                if section.dividerAfter, !section.entries.isEmpty { rows.append(.divider(index)) }
                 order.append(rows)
             }
-            cutlingsByID = byID
+            entriesByID = byID
+            let turnedPage = hasApplied && grid.page != appliedPage
+            appliedPage = grid.page
             if order != appliedOrder {
                 appliedOrder = order
                 var snapshot = NSDiffableDataSourceSnapshot<Int, Item>()
@@ -252,13 +277,14 @@ struct CutlingKeyGrid<Key: View>: UIViewRepresentable {
                     now.reconfigureItems(shown)
                     dataSource.apply(now, animatingDifferences: false)
                 }
-                if hasApplied, collection.window != nil {
+                if hasApplied, collection.window != nil, !turnedPage {
                     UIView.animate(springDuration: 0.4, bounce: 0.2) {
                         dataSource.apply(snapshot, animatingDifferences: true, completion: redrawShown)
                     }
                 } else {
                     dataSource.apply(snapshot, animatingDifferences: false, completion: redrawShown)
                 }
+                if turnedPage { collection.setContentOffset(.zero, animated: false) }
                 hasApplied = true
             } else {
                 var snapshot = dataSource.snapshot()

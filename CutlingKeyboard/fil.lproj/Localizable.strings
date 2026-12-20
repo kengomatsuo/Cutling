@@ -83,3 +83,5 @@
 /* MARK: - Adding from the clipboard at the text limit */
 "Text storage full" = "Puno na ang espasyo para sa text";
 "Added · shortened to fit" = "Naidagdag. Pinaikli para magkasya.";
+/* MARK: - Folders: the back key inside an open folder */
+"Back" = "Bumalik";

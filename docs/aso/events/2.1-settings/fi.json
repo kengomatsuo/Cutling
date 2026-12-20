@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "Täyttöehdotukset",
+    "back": "Filling suggestions"
+  },
+  "Suggest Dates": {
+    "text": "Ehdota päivämääriä",
+    "back": "Suggest dates"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "Katso kopioidusta tekstistä automaattisesti",
+    "back": "Look in the copied text automatically"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "Pois: vain, kun napautat ”Katso kopioidusta tekstistä”. Täydet käyttöoikeudet tarvitaan kummassakin tapauksessa.",
+    "back": "Off: only when you tap \"Look in the copied text\". Full access rights are needed in either case."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "Tarjoa jaettuja arvoja näppäimistössä",
+    "back": "Offer shared values in the keyboard"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "10 minuutin ajan ”Täytä Cutling” -toiminnon käytön jälkeen. Vain löydetyt arvot tallennetaan, ei tekstiä eikä kuvaa.",
+    "back": "For 10 minutes after using the \"Fill a Cutling\" action. Only the values found are stored, not the text nor the picture."
+  }
+}

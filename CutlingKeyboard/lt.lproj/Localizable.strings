@@ -84,3 +84,5 @@
 /* MARK: - Adding from the clipboard at the text limit */
 "Text storage full" = "Vieta tekstui užpildyta";
 "Added · shortened to fit" = "Pridėta. Sutrumpinta, kad tilptų";
+/* MARK: - Folders: the back key inside an open folder */
+"Back" = "Atgal";

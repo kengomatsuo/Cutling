@@ -121,7 +121,7 @@ final class SpotlightIndexer {
             }
         }
 
-        var keywords: [String] = [cutling.icon, cutling.kind.rawValue]
+        var keywords: [String] = [CutlingIcon(cutling.icon).symbol, cutling.kind.rawValue]
         keywords.append(contentsOf: cutling.assignedCategories.map(\.displayName))
         attributes.keywords = keywords
 

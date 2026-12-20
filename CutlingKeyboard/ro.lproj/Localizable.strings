@@ -84,3 +84,5 @@
 /* MARK: - Adding from the clipboard at the text limit */
 "Text storage full" = "Spațiul pentru text e plin";
 "Added · shortened to fit" = "Adăugat. Scurtat ca să încapă.";
+/* MARK: - Folders: the back key inside an open folder */
+"Back" = "Înapoi";

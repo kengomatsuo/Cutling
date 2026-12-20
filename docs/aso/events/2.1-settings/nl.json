@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "Suggesties bij het invullen",
+    "back": "Suggestions when filling in"
+  },
+  "Suggest Dates": {
+    "text": "Datums voorstellen",
+    "back": "Suggest dates"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "Automatisch zoeken in gekopieerde tekst",
+    "back": "Search automatically in copied text"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "Uit: alleen als je op ‘Zoek in gekopieerde tekst’ tikt. Volledige toegang is in beide gevallen nodig.",
+    "back": "Off: only when you tap 'Search in copied text'. Full access is needed in both cases."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "Gedeelde waarden op toetsenbord aanbieden",
+    "back": "Offer shared values on keyboard"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "Tot 10 minuten na ‘Cutling invullen’. Alleen de gevonden waarden worden bewaard, niet de tekst of de afbeelding.",
+    "back": "Until 10 minutes after 'Fill in cutling'. Only the values found are kept, not the text or the picture."
+  }
+}

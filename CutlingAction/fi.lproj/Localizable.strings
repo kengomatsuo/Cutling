@@ -149,3 +149,12 @@
 
 /* Data layer: Shortcuts and limits */
 "You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Olet saavuttanut enimmäismäärän: %lld merkkiä kaikissa teksti-cutlingeissa yhteensä. Poista tekstiä lisätäksesi uutta.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Apit";
+"Symbols" = "Symbolit";
+"Choose Photo" = "Valitse kuva";
+"Photo" = "Kuva";
+"Type an app’s name in Search to use its icon." = "Kirjoita apin nimi hakuun, niin voit käyttää sen kuvaketta.";
+"No apps found" = "Appeja ei löytynyt";
+"The App Store can’t be reached." = "App Storeen ei saada yhteyttä.";

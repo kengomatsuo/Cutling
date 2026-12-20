@@ -31,7 +31,7 @@
   "8": {
    "h": "Na svim|uređajima.",
    "s": "iPhone, iPad i Mac, usklađeni.",
-   "f": "Plaćaš jednom. Bez računa i pretplate."
+   "f": "Bez računa i pretplate."
   }
  },
  "demo": {
@@ -67,7 +67,7 @@
   },
   "6": {
    "h": "iPhone, iPad|*i Mac*",
-   "f": "Plaćaš jednom. Bez računa i pretplate."
+   "f": "Bez računa i pretplate."
   }
  },
  "night_qr": {
@@ -88,7 +88,7 @@
   },
   "6": {
    "h": "Na iPhoneu,|iPadu i|*tvom Macu.*",
-   "f": "Plaćaš jednom. Bez računa i pretplate."
+   "f": "Bez računa i pretplate."
   }
  }
 }

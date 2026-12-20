@@ -31,7 +31,7 @@
   "8": {
    "h": "Alle|enheter.",
    "s": "iPhone, iPad og Mac, synkronisert.",
-   "f": "Betal én gang. Ingen konto, ikke abonnement."
+   "f": "Ingen konto, ikke abonnement."
   }
  },
  "demo": {
@@ -67,7 +67,7 @@
   },
   "6": {
    "h": "iPhone, iPad|*og Mac*",
-   "f": "Betal én gang. Ingen konto, ikke abonnement."
+   "f": "Ingen konto, ikke abonnement."
   }
  },
  "night_qr": {
@@ -88,7 +88,7 @@
   },
   "6": {
    "h": "På iPhone,|iPad og|*din Mac.*",
-   "f": "Betal én gang. Ingen konto, ikke abonnement."
+   "f": "Ingen konto, ikke abonnement."
   }
  }
 }

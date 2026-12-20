@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "Aizpildīšanas ieteikumi",
+    "back": "Fill-in suggestions"
+  },
+  "Suggest Dates": {
+    "text": "Ieteikt datumus",
+    "back": "Suggest dates"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "Automātiski meklēt nokopētajā tekstā",
+    "back": "Automatically search in the copied text"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "Ja izslēgts, meklē tikai pēc pieskāriena pogai „Meklēt nokopētajā tekstā”. Nepieciešama pilna piekļuve.",
+    "back": "If off, it searches only after a tap on the button \"Search in the copied text\". Full access is needed."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "Piedāvāt tastatūrā datus no koplietošanas",
+    "back": "Offer in the keyboard data from sharing"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "10 minūtes pēc darbības „Aizpildīt Cutling”. Tiek glabāti tikai atrastie dati, nevis pats teksts vai attēls.",
+    "back": "For 10 minutes after the action \"Fill Cutling\". Only the data found is kept, not the text or image itself."
+  }
+}

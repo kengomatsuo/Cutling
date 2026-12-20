@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "Προτάσεις συμπλήρωσης",
+    "back": "Filling-in suggestions"
+  },
+  "Suggest Dates": {
+    "text": "Πρόταση ημερομηνιών",
+    "back": "Suggesting of dates"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "Αυτόματη αναζήτηση στο αντιγραμμένο κείμενο",
+    "back": "Automatic search in the copied text"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "Απενεργοποιημένη: μόνο με πάτημα στο «Αναζήτηση στο αντιγραμμένο κείμενο». Η Πλήρης πρόσβαση χρειάζεται και στις δύο περιπτώσεις.",
+    "back": "Off: only with a tap on \"Search in the copied text\". Full access is needed in both cases."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "Εμφάνιση κοινόχρηστων τιμών στο πληκτρολόγιο",
+    "back": "Showing of shared values in the keyboard"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "Για 10 λεπτά μετά τη χρήση της ενέργειας «Συμπλήρωση Cutling». Αποθηκεύονται μόνο οι τιμές που βρέθηκαν, όχι το κείμενο ή η εικόνα.",
+    "back": "For 10 minutes after using the action \"Filling in Cutling\". Only the values that were found are stored, not the text or the picture."
+  }
+}

@@ -84,3 +84,5 @@
 /* MARK: - Adding from the clipboard at the text limit */
 "Text storage full" = "ಪಠ್ಯದ ಜಾಗ ತುಂಬಿದೆ";
 "Added · shortened to fit" = "ಸೇರಿಸಲಾಗಿದೆ, ಹಿಡಿಸಲು ಚಿಕ್ಕದು ಮಾಡಲಾಗಿದೆ";
+/* MARK: - Folders: the back key inside an open folder */
+"Back" = "ಹಿಂದೆ";

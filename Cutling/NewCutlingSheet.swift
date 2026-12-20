@@ -4,9 +4,8 @@
 //
 //  What the new-cutling sheet does around either editor (TextDetailView, ImageDetailView) on iPhone and iPad, built once:
 //  the X (and Esc) asks before it throws away what the sheet holds, as Reminders and Calendar ask with Discard Changes;
-//  a swipe down asks too on iOS 27 (SwiftUI's dismissalConfirmationDialog) and is held on earlier systems; ⌘S and
-//  ⌘Return save, as the check does; and a sheet left in the background keeps its draft, which opens again on the next
-//  launch if iOS ends Cutling meanwhile.
+//  a swipe down is held while it holds something; ⌘S and ⌘Return save, as the check does; and a sheet left in the
+//  background keeps its draft, which opens again on the next launch if iOS ends Cutling meanwhile.
 //
 //  Copyright (c) 2026 Kenneth Johannes Fang. All rights reserved.
 //
@@ -55,7 +54,9 @@ private struct NewCutlingSheetGuard: ViewModifier {
     @Environment(\.scenePhase) private var scenePhase
 
     func body(content: Content) -> some View {
-        guarded(content)
+        content
+            // iOS 27's `dismissalConfirmationDialog` lets a swipe on a sheet through unasked (iOS 27.2), so the sheet holds and the X asks.
+            .interactiveDismissDisabled(holdsStill || holdsInput)
             // ⌘S as every editor saves, ⌘Return as Mail sends; both show in the list a held ⌘ brings up.
             .background {
                 Group {
@@ -74,21 +75,6 @@ private struct NewCutlingSheetGuard: ViewModifier {
             }
             // Saved or discarded: nothing waits for the next launch.
             .onDisappear { UnsentNewCutling.clear() }
-    }
-
-    @ViewBuilder private func guarded(_ content: Content) -> some View {
-        if #available(iOS 27, *) {
-            content
-                .interactiveDismissDisabled(holdsStill)
-                .dismissalConfirmationDialog(Text("Discard Changes"), shouldPresent: holdsInput && !holdsStill) {
-                    Button("Discard Changes", role: .destructive) {}
-                        .accessibilityIdentifier("discardChanges")
-                    Button("Keep Editing", role: .cancel) {}
-                }
-        } else {
-            // No way to ask on a swipe before iOS 27: the sheet holds, and the X asks.
-            content.interactiveDismissDisabled(holdsStill || holdsInput)
-        }
     }
 }
 

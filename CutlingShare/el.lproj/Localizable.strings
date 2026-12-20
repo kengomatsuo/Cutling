@@ -163,3 +163,12 @@
 
 /* Data layer: Shortcuts and limits */
 "You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Έφτασες το ανώτατο όριο των %lld χαρακτήρων σε όλα τα cutling κειμένου μαζί. Διέγραψε λίγο κείμενο για να προσθέσεις κι άλλο.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Εφαρμογές";
+"Symbols" = "Σύμβολα";
+"Choose Photo" = "Επιλογή φωτογραφίας";
+"Photo" = "Φωτογραφία";
+"Type an app’s name in Search to use its icon." = "Πληκτρολογήστε το όνομα μιας εφαρμογής στην Αναζήτηση για να χρησιμοποιήσετε το εικονίδιό της.";
+"No apps found" = "Δεν βρέθηκαν εφαρμογές";
+"The App Store can’t be reached." = "Δεν είναι δυνατή η σύνδεση με το App Store.";

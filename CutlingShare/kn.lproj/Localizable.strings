@@ -163,3 +163,12 @@
 
 /* Data layer: Shortcuts and limits */
 "You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "ನಿಮ್ಮ ಎಲ್ಲಾ ಪಠ್ಯ ಕಟ್ಲಿಂಗ್‌ಗಳಲ್ಲಿ ಒಟ್ಟು %lld ಅಕ್ಷರಗಳ ಗರಿಷ್ಠ ಮಿತಿಯನ್ನು ತಲುಪಿದ್ದೀರಿ. ಹೆಚ್ಚು ಸೇರಿಸಲು ಸ್ವಲ್ಪ ಪಠ್ಯವನ್ನು ಅಳಿಸಿ.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "ಆ್ಯಪ್‌ಗಳು";
+"Symbols" = "ಚಿಹ್ನೆಗಳು";
+"Choose Photo" = "ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ";
+"Photo" = "ಫೋಟೋ";
+"Type an app’s name in Search to use its icon." = "ಆ್ಯಪ್‌ನ ಐಕಾನ್ ಬಳಸಲು ಹುಡುಕಾಟದಲ್ಲಿ ಅದರ ಹೆಸರನ್ನು ಟೈಪ್ ಮಾಡಿ.";
+"No apps found" = "ಯಾವುದೇ ಆ್ಯಪ್‌ಗಳು ಸಿಗಲಿಲ್ಲ";
+"The App Store can’t be reached." = "App Store ತಲುಪಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ.";

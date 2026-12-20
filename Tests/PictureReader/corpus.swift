@@ -63,13 +63,21 @@ enum Corpus {
     }
 
     static var budi: Data {
-        chat(name: "Budi Santoso", messages: [["Hi, good afternoon"], ["My order A-20517 still hasn’t", "arrived. Could you send it before", "Friday, Dec 4?"]])
+        chat(name: "Budi Santoso", messages: [["Hi, good afternoon"], ["My order A-20517 still hasn’t", "arrived. Could you send it before", "\(friday)?"]])
     }
+    /// The Friday of next week, as the messages name it: a day already gone this year is no date to the system's detector.
+    static let fridayDay = Calendar(identifier: .gregorian).nextDate(after: Date().addingTimeInterval(7 * 86_400), matching: DateComponents(weekday: 6), matchingPolicy: .nextTime)!
+    static let friday: String = {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US")
+        formatter.dateFormat = "EEEE, MMM d"
+        return formatter.string(from: fridayDay)
+    }()
     static var group: Data {
-        chat(name: "Budi, Sari & Lia", messages: [["Hi, good afternoon"], ["My order A-20517 still hasn’t", "arrived. Could you send it before", "Friday, Dec 4?"]])
+        chat(name: "Budi, Sari & Lia", messages: [["Hi, good afternoon"], ["My order A-20517 still hasn’t", "arrived. Could you send it before", "\(friday)?"]])
     }
     static var numberBar: Data {
-        chat(name: "+62 812-5550-142", messages: [["Hi, good afternoon"], ["My order A-20517 still hasn’t", "arrived. Could you send it before", "Friday, Dec 4?"]])
+        chat(name: "+62 812-5550-142", messages: [["Hi, good afternoon"], ["My order A-20517 still hasn’t", "arrived. Could you send it before", "\(friday)?"]])
     }
     static var tamil: Data {
         chat(name: "ரவி குமார்", messages: [["வணக்கம், என் ஆர்டர் எங்கே?"], ["முகவரி: 12, காந்தி சாலை, சென்னை 600001"], ["+91 98400 12345"]])

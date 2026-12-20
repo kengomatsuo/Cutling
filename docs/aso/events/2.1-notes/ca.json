@@ -1,0 +1,42 @@
+{
+ "folders": {
+  "text": "Ara pots desar els teus cutlings en carpetes. Toca + i tria “Carpeta nova”; després mantén premuda la carpeta per donar-li una icona i un color a “Tria una icona”. Arrossega targetes damunt d’una carpeta, o selecciona’n unes quantes i fes servir “Mou a una carpeta”. Una carpeta s’obre allà mateix, a la biblioteca, i la cerca de dalt continua trobant els cutlings que hi ha a dins. Si elimines una carpeta, els seus cutlings es queden a la biblioteca.",
+  "back": "Now you can keep your cutlings in folders. Tap + and choose “New Folder”; then keep the folder pressed to give it an icon and a color in “Choose Icon”. Drag cards on top of a folder, or select a few of them and use “Move to Folder”. A folder opens right there, in the library, and the search at the top keeps finding the cutlings that are inside. If you delete a folder, its cutlings stay in the library."
+ },
+ "keyboard_folders": {
+  "text": "Les carpetes també són al teclat de Cutling. Toca’n una i els seus cutlings s’obren al mateix lloc, amb una tecla “Enrere” per tornar. Les carpetes se sincronitzen amb iCloud, així que són iguals a tots els teus dispositius.",
+  "back": "The folders are also in the Cutling keyboard. Tap one of them and its cutlings open in the same place, with a “Back” key to return. The folders sync with iCloud, so they are the same on all your devices."
+ },
+ "sidebar": {
+  "text": "A l’iPad, i a l’iPhone Duo quan està obert, la biblioteca té una barra lateral amb “Cutlings”, “Eliminats recentment” i les teves carpetes. Allà, “Tria una icona” s’obre al mig de la pantalla, i la seva icona petita es queda a la barra de dalt per molt que et desplacis.",
+  "back": "On the iPad, and on the iPhone Duo when it is open, the library has a sidebar with “Cutlings”, “Recently Deleted” and your folders. There, “Choose Icon” opens in the middle of the screen, and its small icon stays in the bar at the top however much you scroll."
+ },
+ "icon_pictures": {
+  "text": "La icona d’una targeta ara pot ser una de les teves fotos o la icona d’una app. A “Tria una icona”, tria una foto a “Imatge”, o escriu el nom d’una app i toca’n la icona a “Apps”. Les icones de les apps venen de l’App Store, així que per trobar-ne una cal connexió. Un cop triada, la imatge es desa al dispositiu, es veu al teclat de Cutling, funciona sense connexió i se sincronitza amb la targeta per iCloud.",
+  "back": "A card's icon can now be one of your photos or an app's icon. In “Choose Icon”, choose a photo in “Image”, or type an app's name and tap its icon in “Apps”. App icons come from the App Store, so to find one a connection is needed. Once chosen, the picture is saved on the device, shows in the Cutling keyboard, works without a connection and syncs with the card over iCloud."
+ },
+ "voice_search": {
+  "text": "Cerca parlant. Els camps de cerca de la biblioteca, de “Tria una icona” i de “Variables” ara tenen un micròfon. El que dius es reconeix al mateix iPhone o iPad, per això el micròfon apareix allà on el teu dispositiu ho pot fer en el teu idioma.",
+  "back": "Search by speaking. The search fields of the library, of “Choose Icon” and of “Variables” now have a microphone. What you say is recognized on the iPhone or iPad itself, which is why the microphone appears wherever your device can do it in your language."
+ },
+ "keyboard": {
+  "text": "El teclat de Cutling s’obre més de pressa quan tens milers de cutlings. Després d’escriure un cutling des del teclat, ja no te’l torna a suggerir de seguida, ni tampoc un de gairebé igual.",
+  "back": "The Cutling keyboard opens faster when you have thousands of cutlings. After typing a cutling from the keyboard, it no longer suggests it to you again right away, nor one that is almost the same."
+ },
+ "fixes": {
+  "text": "Els cutlings fixats ara es queden fixats a tots els teus dispositius. A l’iOS 17, “Tria una icona” ja no mostra quadres buits per als símbols que només tenen les versions posteriors de l’iOS. I quan Cutling està desbloquejat, Configuració ja no mostra cap targeta que t’ho digui.",
+  "back": "Pinned cutlings now stay pinned on all your devices. On iOS 17, “Choose Icon” no longer shows empty squares for the symbols that only later versions of iOS have. And when Cutling is unlocked, Settings no longer shows any card telling you so."
+ },
+ "mac_folders": {
+  "text": "Ara pots desar els teus cutlings en carpetes. Fes clic a + al selector i tria “Carpeta nova”; després fes clic en un cutling amb la tecla Control premuda i tria “Mou a una carpeta”. Les carpetes queden a dalt de tot de “Desats” i s’obren allà mateix: la tecla Retorn obre la que tens seleccionada, i la tecla Esc o el botó “Enrere” te’n tornen a treure. La cerca de dalt continua trobant els cutlings que hi ha a dins, i si elimines una carpeta, els seus cutlings es queden a la biblioteca. Les carpetes se sincronitzen amb iCloud, així que són iguals a tots els teus dispositius.",
+  "back": "Now you can keep your cutlings in folders. Click + in the picker and choose “New Folder”; then click a cutling with the Control key pressed and choose “Move to Folder”. The folders sit at the very top of “Saved” and open right there: the Return key opens the one you have selected, and the Esc key or the “Back” button take you out of it again. The search at the top keeps finding the cutlings inside, and if you delete a folder, its cutlings stay in the library. The folders sync with iCloud, so they are the same on all your devices."
+ },
+ "mac_pictures": {
+  "text": "Un cutling que té com a icona una foto o la icona d’una app, triada en un altre dels teus dispositius, ara mostra aquesta imatge al selector.",
+  "back": "A cutling that has as its icon a photo or an app's icon, chosen on another of your devices, now shows that picture in the picker."
+ },
+ "mac_fixes": {
+  "text": "Els botons +, “Més” i “Enrere” del selector ara responen a qualsevol punt del seu cercle, i canviar entre “Desats” i “Historial” ja no fa lliscar la llista. Els cutlings fixats ara es queden fixats a tots els teus dispositius. I quan Cutling està desbloquejat, Configuració ja no mostra cap targeta que t’ho digui.",
+  "back": "The picker's +, “More” and “Back” buttons now respond at any point of their circle, and switching between “Saved” and “History” no longer makes the list slide. Pinned cutlings now stay pinned on all your devices. And when Cutling is unlocked, Settings no longer shows any card telling you so."
+ }
+}

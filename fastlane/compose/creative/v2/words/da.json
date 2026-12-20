@@ -12,8 +12,8 @@
          "s": "Ét tryk hver på Cutling-tastaturet i alle apps."},
    "5": {"k": "Der er plads til det hele.", "h": "[5.000] cutlings",
          "s": "Før var grænsen 100, og hver enkelt kan rumme en hel e-mail."},
-   "6": {"k": "Til iPhone, iPad og Mac.", "h": "Betal [én gang].",
-         "s": "Ét køb til alle tre, uden konto og abonnement."}
+   "6": {"k": "Til iPhone, iPad og Mac.", "h": "Uden [abonnement].",
+         "s": "Du opretter heller ingen konto. Det, du gemmer, er på alle tre via din egen iCloud."}
   },
   "mac": {
    "1": {"k": "Skriv det én gang og send det til alle.",
@@ -24,8 +24,8 @@
          "s": "Det, en adgangskodeadministrator markerer som skjult, gemmes aldrig."},
    "4": {"k": "Ret noget på din Mac,", "h": "så er det rettet på din [iPhone].",
          "s": "Alt synkroniseres med din egen iCloud, uden at du skal oprette en konto."},
-   "5": {"k": "Til iPhone, iPad og Mac.", "h": "Betal [én gang].",
-         "s": "Ét køb til alle tre, uden konto og abonnement."}
+   "5": {"k": "Til iPhone, iPad og Mac.", "h": "Uden [abonnement].",
+         "s": "Du opretter heller ingen konto. Det, du gemmer, er på alle tre via din egen iCloud."}
   }
  }
 }

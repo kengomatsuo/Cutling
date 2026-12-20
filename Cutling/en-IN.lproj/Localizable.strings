@@ -911,3 +911,24 @@
 "Touch and hold **%@**, then choose **Delete**." = "Touch and hold **%@**, then choose **Delete**.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "It’s not gone. Tap %@ at the top, then **Recently Deleted**.";
 "Clear" = "Clear";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Apps";
+"Symbols" = "Symbols";
+"Choose Photo" = "Choose Photo";
+"Photo" = "Photo";
+"Type an app’s name in Search to use its icon." = "Type an app’s name in Search to use its icon.";
+"No apps found" = "No apps found";
+"The App Store can’t be reached." = "The App Store can’t be reached.";
+"Dictate" = "Dictate";
+"Stop Dictation" = "Stop Dictation";
+"Allow Dictation" = "Allow Dictation";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings.";
+/* MARK: - Folders */
+"Folders" = "Folders";
+"New Folder" = "New Folder";
+"Move to Folder" = "Move to Folder";
+"Delete Folder" = "Delete Folder";
+"Delete “%@”?" = "Delete “%@”?";
+"The cutlings in it stay in your library, outside any folder." = "The cutlings in it stay in your library, outside any folder.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "Touch and hold a card, then choose Move to Folder to put it here.";

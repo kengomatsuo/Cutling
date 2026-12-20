@@ -1,0 +1,10 @@
+{
+  "free": {
+    "text": "احفظ 5 قصاصات مجانًا بدون حد زمني، وبشراء مرة وحدة تحفظ قد ما تبي على iPhone وiPad وMac",
+    "back": "Save 5 snippets free with no time limit, and by buying one time you save as many as you want on iPhone, iPad and Mac"
+  },
+  "mac": {
+    "text": "في كاتلينج لـ Mac، سجل الحافظة يتجاهل أي شيء يعلّمه مدير كلمات المرور كمخفي، فما تنحفظ فيه كلمات المرور اللي تنسخها",
+    "back": "In Cutling for Mac, the clipboard history ignores anything a password manager marks as hidden, so the passwords you copy are not saved in it"
+  }
+}

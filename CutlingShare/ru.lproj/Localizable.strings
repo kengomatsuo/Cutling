@@ -163,3 +163,12 @@
 
 /* Data layer: Shortcuts and limits */
 "You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Достигнут максимум — %lld символов во всех текстовых катлингах вместе. Удали часть текста, чтобы добавить ещё.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Приложения";
+"Symbols" = "Символы";
+"Choose Photo" = "Выбрать фото";
+"Photo" = "Фото";
+"Type an app’s name in Search to use its icon." = "Введите название приложения в поиске, чтобы использовать его значок.";
+"No apps found" = "Приложения не найдены";
+"The App Store can’t be reached." = "Нет связи с App Store.";

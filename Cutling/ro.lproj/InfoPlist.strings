@@ -3,3 +3,7 @@ CFBundleDisplayName = "Cutling";
 "New Text Cutling" = "Cutling text nou";
 "New Image Cutling" = "Cutling imagine nou";
 NSAppleEventsUsageDescription = "Cutling execută scurtăturile numite în cutling-urile tale și scrie ce returnează ele.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+NSMicrophoneUsageDescription = "Cutling ascultă cât timp dictezi o căutare. Ce spui este recunoscut pe acest dispozitiv și nu îl părăsește niciodată.";
+NSSpeechRecognitionUsageDescription = "Cutling transformă ce spui în cuvinte de căutare, doar pe acest dispozitiv.";

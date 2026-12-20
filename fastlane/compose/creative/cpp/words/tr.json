@@ -31,7 +31,7 @@
   "8": {
    "h": "Her|cihazda.",
    "s": "iPhone, iPad ve Mac, eşzamanlı.",
-   "f": "Bir kez öde. Hesap yok, abonelik yok."
+   "f": "Hesap yok, abonelik yok."
   }
  },
  "demo": {
@@ -67,7 +67,7 @@
   },
   "6": {
    "h": "iPhone, iPad|*ve Mac*",
-   "f": "Bir kez öde. Hesap yok, abonelik yok."
+   "f": "Hesap yok, abonelik yok."
   }
  },
  "night_qr": {
@@ -88,7 +88,7 @@
   },
   "6": {
    "h": "iPhone’da,|iPad’de ve|*Mac’inde.*",
-   "f": "Bir kez öde. Hesap yok, abonelik yok."
+   "f": "Hesap yok, abonelik yok."
   }
  }
 }

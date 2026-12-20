@@ -3,3 +3,7 @@ CFBundleDisplayName = "Cutling";
 "New Text Cutling" = "Novo Cutling de texto";
 "New Image Cutling" = "Novo Cutling de imagem";
 NSAppleEventsUsageDescription = "O Cutling executa os atalhos que seus cutlings indicam e digita o que eles retornam.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+NSMicrophoneUsageDescription = "O Cutling escuta enquanto você dita uma busca. O que você diz é reconhecido neste dispositivo e nunca sai dele.";
+NSSpeechRecognitionUsageDescription = "O Cutling transforma o que você diz em palavras de busca, só neste dispositivo.";

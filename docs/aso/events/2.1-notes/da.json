@@ -1,0 +1,42 @@
+{
+ "folders": {
+  "text": "Nu kan du samle dine cutlings i mapper. Tryk på + og vælg ”Ny mappe”, og hold derefter fingeren på mappen for at give den et ikon og en farve i ”Vælg symbol”. Træk kort over på en mappe, eller vælg flere og brug ”Flyt til mappe”. En mappe åbner lige der i dit bibliotek, og søgningen øverst finder stadig de cutlings, der ligger i den. Sletter du en mappe, bliver dens cutlings i dit bibliotek.",
+  "back": "Now you can gather your cutlings in folders. Tap + and choose “New Folder”, and then hold your finger on the folder to give it an icon and a color in “Choose Icon”. Drag cards over onto a folder, or choose several and use “Move to Folder”. A folder opens right there in your library, and the search at the top still finds the cutlings that lie in it. If you delete a folder, its cutlings stay in your library."
+ },
+ "keyboard_folders": {
+  "text": "Dine mapper er også på Cutling-tastaturet. Tryk på en, så åbner dens cutlings samme sted, med en ”Tilbage”-tast til at gå tilbage. Mapperne synkroniseres via iCloud, så de er ens på alle dine enheder.",
+  "back": "Your folders are also on the Cutling keyboard. Tap one, and its cutlings open in the same place, with a “Back” key to go back. The folders are synced via iCloud, so they are alike on all your devices."
+ },
+ "sidebar": {
+  "text": "På iPad, og på iPhone Duo når den er foldet ud, har biblioteket en indholdsoversigt med ”Cutlings”, ”Slettet for nylig” og dine mapper. Her åbner ”Vælg symbol” midt på skærmen, og dens lille ikon bliver i bjælken øverst, uanset hvor langt du ruller.",
+  "back": "On iPad, and on iPhone Duo when it is unfolded, the library has a sidebar with “Cutlings”, “Recently Deleted” and your folders. Here “Choose Icon” opens in the middle of the screen, and its small icon stays in the bar at the top, no matter how far you scroll."
+ },
+ "icon_pictures": {
+  "text": "Ikonet på et kort kan nu være et af dine fotos eller en apps ikon. I ”Vælg symbol” vælger du et foto under ”Billede”, eller du skriver navnet på en app og trykker på dens ikon under ”Apps”. Appikoner kommer fra App Store, så du skal have internetforbindelse for at finde dem. Når billedet er valgt, gemmes det på din enhed, vises på Cutling-tastaturet, virker uden internet og synkroniseres via iCloud sammen med kortet.",
+  "back": "The icon on a card can now be one of your photos or an app's icon. In “Choose Icon” you choose a photo under “Image”, or you type the name of an app and tap its icon under “Apps”. App icons come from the App Store, so you must have an internet connection to find them. When the picture is chosen, it is saved on your device, shown on the Cutling keyboard, works without internet and is synced via iCloud together with the card."
+ },
+ "voice_search": {
+  "text": "Søg med stemmen. Søgefelterne i dit bibliotek, i ”Vælg symbol” og i ”Variabler” har nu en mikrofon. Det, du siger, genkendes på selve din iPhone eller iPad, så mikrofonen vises der, hvor din enhed kan klare det på dit sprog.",
+  "back": "Search with your voice. The search fields in your library, in “Choose Icon” and in “Variables” now have a microphone. What you say is recognized on your iPhone or iPad itself, so the microphone is shown where your device can manage it in your language."
+ },
+ "keyboard": {
+  "text": "Cutling-tastaturet åbner hurtigere, når du har tusindvis af cutlings. Når du har skrevet en cutling fra tastaturet, foreslår det ikke længere den samme cutling, eller en næsten magen til, lige bagefter.",
+  "back": "The Cutling keyboard opens faster when you have thousands of cutlings. When you have typed a cutling from the keyboard, it no longer suggests the same cutling, or one almost like it, right afterwards."
+ },
+ "fixes": {
+  "text": "Fastgjorte cutlings forbliver nu fastgjort på alle dine enheder. På iOS 17 viser ”Vælg symbol” ikke længere tomme felter for symboler, som kun findes i senere versioner af iOS. Og når Cutling er låst op, viser Indstillinger ikke længere et kort, der fortæller det.",
+  "back": "Pinned cutlings now remain pinned on all your devices. On iOS 17 “Choose Icon” no longer shows empty fields for symbols that only exist in later versions of iOS. And when Cutling is unlocked, Settings no longer shows a card that tells it."
+ },
+ "mac_folders": {
+  "text": "Nu kan du samle dine cutlings i mapper. Klik på + i vælgeren og vælg ”Ny mappe”, og Ctrl-klik derefter på en cutling og vælg ”Flyt til mappe”. Dine mapper ligger øverst i ”Arkiverede” og åbner på stedet: Retur åbner den valgte, og Esc eller knappen ”Tilbage” fører dig ud igen. Søgningen øverst finder stadig de cutlings, der ligger i dem, og sletter du en mappe, bliver dens cutlings i dit bibliotek. Mapperne synkroniseres via iCloud, så de er ens på alle dine enheder.",
+  "back": "Now you can gather your cutlings in folders. Click + in the picker and choose “New Folder”, and then Control-click a cutling and choose “Move to Folder”. Your folders lie at the top of “Saved” and open on the spot: Return opens the selected one, and Esc or the “Back” button leads you out again. The search at the top still finds the cutlings that lie in them, and if you delete a folder, its cutlings stay in your library. The folders are synced via iCloud, so they are alike on all your devices."
+ },
+ "mac_pictures": {
+  "text": "En cutling, hvis ikon er et foto eller en apps ikon valgt på en af dine andre enheder, viser nu det billede i vælgeren.",
+  "back": "A cutling whose icon is a photo or an app's icon chosen on one of your other devices now shows that picture in the picker."
+ },
+ "mac_fixes": {
+  "text": "Knapperne +, ”Mere” og ”Tilbage” i vælgeren reagerer nu overalt på deres cirkel, og når du skifter mellem ”Arkiverede” og ”Historik”, glider listen ikke længere. Fastgjorte cutlings forbliver nu fastgjort på alle dine enheder. Og når Cutling er låst op, viser Indstillinger ikke længere et kort, der fortæller det.",
+  "back": "The buttons +, “More” and “Back” in the picker now react everywhere on their circle, and when you switch between “Saved” and “History”, the list no longer slides. Pinned cutlings now remain pinned on all your devices. And when Cutling is unlocked, Settings no longer shows a card that tells it."
+ }
+}

@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "Pildymo pasiūlymai",
+    "back": "Fill-in suggestions"
+  },
+  "Suggest Dates": {
+    "text": "Siūlyti datas",
+    "back": "Suggest dates"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "Automatiškai ieškoti nukopijuotame tekste",
+    "back": "Automatically search in copied text"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "Kai išjungta, ieškoma tik bakstelėjus „Ieškoti nukopijuotame tekste“. Reikia visos prieigos.",
+    "back": "When off, it searches only on a tap on \"Search in copied text\". Full access is needed."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "Siūlyti klaviatūroje duomenis iš bendrinimo",
+    "back": "Offer in the keyboard data from sharing"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "10 minučių po veiksmo Užpildyti „Cutling“. Saugomi tik rasti duomenys, o ne pats tekstas ar vaizdas.",
+    "back": "For 10 minutes after the action Fill \"Cutling\". Only the data found is kept, not the text or image itself."
+  }
+}

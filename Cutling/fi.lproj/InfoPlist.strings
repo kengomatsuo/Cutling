@@ -3,3 +3,7 @@ CFBundleDisplayName = "Cutling";
 "New Text Cutling" = "Uusi tekstileike";
 "New Image Cutling" = "Uusi kuvaleike";
 NSAppleEventsUsageDescription = "Cutling suorittaa cutlingeissasi nimetyt pikakomennot ja kirjoittaa sen, mitä ne palauttavat.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+NSMicrophoneUsageDescription = "Cutling kuuntelee, kun sanelet haun. Sanomasi tunnistetaan tällä laitteella eikä se koskaan poistu siltä.";
+NSSpeechRecognitionUsageDescription = "Cutling muuttaa sanomasi hakusanoiksi vain tällä laitteella.";

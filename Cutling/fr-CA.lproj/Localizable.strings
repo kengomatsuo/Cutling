@@ -1067,3 +1067,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "Touche **%@** de manière prolongée, puis choisis **Supprimer**.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Il n’a pas disparu. Touche %@ en haut, puis **Supprimés récemment**.";
 "Clear" = "Effacer";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Apps";
+"Symbols" = "Symboles";
+"Choose Photo" = "Choisir une photo";
+"Photo" = "Photo";
+"Type an app’s name in Search to use its icon." = "Saisissez le nom d’une app dans Rechercher pour utiliser son icône.";
+"No apps found" = "Aucune app trouvée";
+"The App Store can’t be reached." = "Impossible de joindre l’App Store.";
+"Dictate" = "Dicter";
+"Stop Dictation" = "Arrêter la dictée";
+"Allow Dictation" = "Autoriser la dictée";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "Pour rechercher à la voix, autorisez Micro et Reconnaissance vocale pour Cutling dans Réglages.";
+/* MARK: - Folders */
+"Folders" = "Dossiers";
+"New Folder" = "Nouveau dossier";
+"Move to Folder" = "Déplacer vers un dossier";
+"Delete Folder" = "Supprimer le dossier";
+"Delete “%@”?" = "Supprimer « %@ » ?";
+"The cutlings in it stay in your library, outside any folder." = "Les Cutlings qu’il contient restent dans ta bibliothèque, hors de tout dossier.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "Maintiens la pression sur une carte, puis choisis Déplacer vers un dossier pour la mettre ici.";
+"Fill-In Suggestions" = "Suggestions de remplissage";
+"Suggest Dates" = "Suggérer des dates";
+"Look in Copied Text Automatically" = "Chercher automatiquement dans le texte copié";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "Désactivé : uniquement en touchant « Chercher dans le texte copié ». L’accès complet est requis dans les deux cas.";
+"Offer Shared Values in the Keyboard" = "Valeurs partagées proposées dans le clavier";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "Pendant 10 minutes après « Remplir un Cutling ». On conserve seulement les valeurs trouvées, jamais le texte ni l’image.";

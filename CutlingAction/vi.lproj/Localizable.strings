@@ -149,3 +149,12 @@
 
 /* Data layer: Shortcuts and limits */
 "You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Bạn đã đạt tối đa %lld ký tự trên tất cả cutling văn bản. Hãy xoá bớt văn bản để thêm.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Ứng dụng";
+"Symbols" = "Biểu tượng";
+"Choose Photo" = "Chọn ảnh";
+"Photo" = "Ảnh";
+"Type an app’s name in Search to use its icon." = "Nhập tên ứng dụng vào Tìm kiếm để dùng biểu tượng của ứng dụng đó.";
+"No apps found" = "Không tìm thấy ứng dụng";
+"The App Store can’t be reached." = "Không thể kết nối với App Store.";

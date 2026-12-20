@@ -68,9 +68,14 @@ final class EditorsJourneyUITests: JourneyCase {
 
     /// A card by name, scrolled into view.
     private func reveal(_ name: String, file: StaticString = #filePath, line: UInt = #line) -> (page: Page, card: Page.Card) {
+        var last: CGRect?
         for _ in 0..<8 {
             let page = read()
-            if let card = page.cards.first(where: { $0.label == name && $0.frame.midY < page.size.height * 0.85 && $0.frame.minY > 60 }) { return (page, card) }
+            // Clear of the bottom, or as far up as the grid's end lets it come (the last card on a small iPhone).
+            if let card = page.cards.first(where: { $0.label == name && $0.frame.minY > 60 }) {
+                if card.frame.midY < page.size.height * 0.85 || card.frame == last { return (page, card) }
+                last = card.frame
+            }
             if page.cards.first(where: { $0.label == name }) != nil, page.cards.first(where: { $0.label == name })!.frame.minY <= 60 { app.swipeDown(); settled() }
             else { app.swipeUp(); settled() }
         }
@@ -203,6 +208,13 @@ final class EditorsJourneyUITests: JourneyCase {
         barNode(read(), label, id)?.isSelected ?? false
     }
 
+    /// The phone's Format panel rises in the keyboard's place: its close button is tapped once it stands still.
+    private func tapPanelClose() {
+        guard let close = read().button(id: "formatPanelClose") else { return XCTFail("The Format panel has no close button") }
+        untilStill(close, "the Format panel")
+        tap(close)
+    }
+
     /// A popover (the wide page's Format card) is closed by a tap beside it; the next place and the Escape key are tried when it stays.
     private func closePopover() {
         let size = read().size
@@ -218,11 +230,7 @@ final class EditorsJourneyUITests: JourneyCase {
     /// The first line of the page's text as drawn, where the "Name" pill sits.
     private func firstLine() -> Data {
         guard let frame = read().node(id: "textPage")?.frame else { return Data() }
-        let full = XCUIScreen.main.screenshot().image
-        let scale = full.scale
-        let rect = CGRect(x: frame.minX * scale, y: frame.minY * scale, width: frame.width * scale, height: 30 * scale)
-        guard let cg = full.cgImage?.cropping(to: rect) else { return Data() }
-        return UIImage(cgImage: cg).pngData() ?? Data()
+        return drawn(CGRect(x: frame.minX, y: frame.minY, width: frame.width, height: 30))
     }
 
     /// The share of pixels that differ between two crops of the same size (1 when they can't be compared).
@@ -385,7 +393,7 @@ final class EditorsJourneyUITests: JourneyCase {
                 until("the panel closed") { !$0.has(id: "formatPanel") }
             } else {
                 XCTAssertFalse(page.has(id: "fillInKeyboardBar"), "The bar still stands above the Format panel")
-                tap(page.button(id: "formatPanelClose")!)
+                tapPanelClose()
                 page = until("the bar back after the panel") { $0.has(id: "fillInKeyboardBar") && !$0.has(id: "formatPanel") }
             }
         }
@@ -397,10 +405,20 @@ final class EditorsJourneyUITests: JourneyCase {
                 for _ in 0..<3 { field.typeKey(.rightArrow, modifierFlags: []) }
                 field.typeKey(.rightArrow, modifierFlags: .shift)
             }
-            @MainActor func selected() { for _ in 0..<3 { selectPill(); if self.difference(self.firstLine(), unselectedLine) > 0.002 { return } } }
+            // The pill alone, as it looked when first selected: iOS 17 can lose the ⌘↑ while its keyboard slides away, and the arrows then
+            // select the letter after the pill.
+            var plain = Data()
+            @MainActor func selected() {
+                for _ in 0..<3 {
+                    selectPill()
+                    let line = self.firstLine()
+                    if plain.isEmpty ? self.difference(line, unselectedLine) > 0.002 : self.difference(line, plain) < 0.002 { return }
+                }
+                XCTFail("The pill could not be selected")
+            }
             selected()
             note("text after the pill selected: \(text(read()).debugDescription)")
-            let plain = firstLine()
+            plain = firstLine()
             shot("07-pill-selected")
             @MainActor func styled(_ what: String) { XCTAssertGreaterThan(difference(firstLine(), plain), 0.002, "\(what) left the selected pill looking the same") }
             @MainActor func plainAgain(_ what: String) { XCTAssertLessThan(difference(firstLine(), plain), 0.002, "\(what): the pill did not go back to plain with its selection kept") }
@@ -436,7 +454,7 @@ final class EditorsJourneyUITests: JourneyCase {
             }
             @MainActor func closePanel() {
                 let page = read()
-                if wide { closePopover() } else { tap(page.button(id: "formatPanelClose")!) }
+                if wide { closePopover() } else { tapPanelClose() }
                 until("the panel closed") { !$0.has(id: "formatPanel") }
             }
             @MainActor func panelBold(_ on: Bool, last: Bool) {
@@ -501,7 +519,9 @@ final class EditorsJourneyUITests: JourneyCase {
         }
 
         step("Variables: a new blank is typed once; the pills open their editors") {
-            let before = pills(read())
+            // Read once the text is back in the tree: it leaves while the Add Link sheet closes, and an empty read counted 0 pills (iOS 17.2).
+            let shown = until("the text before Variables", timeout: 10) { !self.text($0).isEmpty }
+            let before = pills(shown)
             tapBar("Variables", id: "editorBar.curlybraces") { $0.has(id: "fillInPicker") }
             var page = read()
             shot("15-picker")
@@ -547,11 +567,12 @@ final class EditorsJourneyUITests: JourneyCase {
             // The bar's Today's Date button types the same date pill as the Variables list's Date row (which the list is checked to hold).
             tapBar("", id: "editorBar.calendar") { !self.text($0).isEmpty }
             shot("22-date-inserted")
-            @MainActor func row(_ page: Page, _ title: String) -> CGRect? {
+            @MainActor func row(_ page: Page, _ title: String) -> CGRect? { rowNode(page, title)?.frame }
+            @MainActor func rowNode(_ page: Page, _ title: String) -> XCUIElementSnapshot? {
                 let escaped = NSRegularExpression.escapedPattern(for: title)
                 let regex = try! NSRegularExpression(pattern: "^(.*, )?\(escaped)(, .*)?$")
                 return page.nodes.first { ($0.elementType == .button || $0.elementType == .cell) && $0.frame.width > 0
-                    && regex.firstMatch(in: $0.label, range: NSRange($0.label.startIndex..., in: $0.label)) != nil }?.frame
+                    && regex.firstMatch(in: $0.label, range: NSRange($0.label.startIndex..., in: $0.label)) != nil }
             }
             /// A row of the sheet's list scrolled into reach: found in the tree wherever it is, the list is dragged toward it (a drag that
             /// is held before it lifts has no momentum, so one never carries a row past the screen), and read again once it has come to rest.
@@ -570,11 +591,13 @@ final class EditorsJourneyUITests: JourneyCase {
             @MainActor func openPill() {
                 let box = textBox()
                 point(box.minX + 28, box.minY + 14).tap()
-                until("the date pill's editor", timeout: 10) { $0.has(id: "fillInEditorDone") }
+                let page = until("the date pill's editor", timeout: 10) { $0.has(id: "fillInEditorDone") }
+                if let done = page.frame(id: "fillInEditorDone") { untilStill(done, "the date editor") }
             }
             @MainActor func choose(_ title: String, as name: String) {
                 guard let option = reach(title) else { return XCTFail("No \(title) row in the date editor") }
                 tap(option)
+                until("\(title) ticked", timeout: 5) { rowNode($0, title)?.isSelected == true }
                 shot("23-editor-\(name)")
                 tapID("fillInEditorDone")
                 until("the date editor closed") { !$0.has(id: "fillInEditorDone") }
@@ -636,12 +659,12 @@ final class EditorsJourneyUITests: JourneyCase {
             tapBar("Format")
             until("the Format panel in dark") { $0.has(id: "formatPanel") }
             shot("30-dark-format")
-            if wide { closePopover() } else { tap(read().button(id: "formatPanelClose")!) }
+            if wide { closePopover() } else { tapPanelClose() }
             until("the panel closed") { !$0.has(id: "formatPanel") }
             tapBar("Variables", id: "editorBar.curlybraces")
             until("the Variables list in dark") { $0.has(id: "fillInPicker") }
             shot("31-dark-picker")
-            if let close = read().button(id: "xmark") { tap(close) } else { point(read().size.width / 2, read().size.height * 0.1).tap() }
+            if let close = read().button(id: "xmark") ?? read().button(label: "Cancel") { tap(close) } else { point(read().size.width / 2, read().size.height * 0.1).tap() }
             until("the picker closed") { !$0.has(id: "fillInPicker") }
             setLook(dark: false)
         }
@@ -725,7 +748,7 @@ final class EditorsJourneyUITests: JourneyCase {
             shot("40-chip-tapped")
         }
 
-        step("drags in a new cutling's text; the New sheet still closes by a drag down on its form") {
+        step("drags in a new cutling's text; a New sheet that holds text closes only when asked") {
             openPage()
             clearText()
             app.typeText((1...30).map { "Line \($0)" }.joined(separator: "\n"))
@@ -737,7 +760,7 @@ final class EditorsJourneyUITests: JourneyCase {
     // MARK: Gestures
 
     /// A drag in the text scrolls it and pulls the keyboard down as Notes does, and never closes the editor around the page; the
-    /// edge swipe and the back button go back to the form, and a drag down on the New sheet's form still closes the sheet.
+    /// edge swipe and the back button go back to the form, and a New sheet that holds text closes only by its X, which asks.
     private func gestures(new: Bool) {
         let kind = new ? "new" : "edit"
         func dragDown(slow: Bool) {
@@ -769,10 +792,12 @@ final class EditorsJourneyUITests: JourneyCase {
         openPage()
         backToForm()
         if new {
-            // Back on the form, a drag down closes the New sheet again, as before the page was opened.
+            // Back on the form, a drag down leaves the sheet that holds text where it is; its X asks, and Discard Changes closes it.
             point(app.frame.width / 2, app.frame.height * 0.2)
                 .press(forDuration: 0.05, thenDragTo: point(app.frame.width / 2, app.frame.height * 0.95), withVelocity: 1500, thenHoldForDuration: 0.05)
-            until("the New sheet closed by a drag down", timeout: 10) { !$0.has(id: "textPageRow") && !$0.cards.isEmpty }
+            XCTAssertTrue(settled().has(id: "textPageRow"), "A drag down threw away a new cutling's text unasked")
+            discardNewCutlingSheet(in: app)
+            until("the New sheet closed by its X and Discard Changes", timeout: 10) { !$0.has(id: "textPageRow") && !$0.cards.isEmpty }
         } else {
             closeEditor()
         }

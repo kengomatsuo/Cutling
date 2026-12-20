@@ -163,3 +163,12 @@
 
 /* Data layer: Shortcuts and limits */
 "You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Dosiahol si maximum — %lld znakov vo všetkých textových cutlingoch spolu. Vymaž časť textu, aby si mohol pridať ďalší.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Aplikácie";
+"Symbols" = "Symboly";
+"Choose Photo" = "Vybrať fotku";
+"Photo" = "Fotka";
+"Type an app’s name in Search to use its icon." = "Napíšte do Hľadania názov aplikácie a použite jej ikonu.";
+"No apps found" = "Nenašli sa žiadne aplikácie";
+"The App Store can’t be reached." = "App Store nie je dostupný.";

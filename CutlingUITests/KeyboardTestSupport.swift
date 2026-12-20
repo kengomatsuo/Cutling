@@ -81,7 +81,7 @@ extension XCTestCase {
     /// Changes or Keep Editing first (NewCutlingSheet.swift), an untouched one closes at once.
     @MainActor
     func discardNewCutlingSheet(in app: XCUIApplication) {
-        sheetCloseButton(in: app).tap()
+        app.navigationBars.buttons.matching(NSPredicate(format: "identifier == 'xmark' OR label IN {'Close', 'Cancel'}")).firstMatch.tap()
         let discard = app.buttons.matching(NSPredicate(
             format: "identifier == 'discardChanges' OR label IN {'Discard Changes', 'Buang Perubahan', '変更内容を破棄'}")).firstMatch
         if discard.waitForExistence(timeout: 3) { discard.tap() }
@@ -265,7 +265,7 @@ extension XCTestCase {
                 for ancestor in ancestors.reversed() {
                     if ancestor.frame.origin == .zero { rootSize = ancestor.frame.size; continue }
                     guard let size = rootSize else { continue }
-                    if ancestor.frame.size == size { host = ancestor }
+                    if ancestor.frame.size.matches(size) { host = ancestor }
                     break
                 }
                 let scope = host ?? ancestors.last ?? node
@@ -481,7 +481,7 @@ extension XCTestCase {
                 for ancestor in ancestors.reversed() {
                     if ancestor.frame.origin == .zero, ancestor.frame.size != app.frame.size { rootSize = ancestor.frame.size; continue }
                     guard let size = rootSize else { continue }
-                    if ancestor.frame.size == size { offset = ancestor.frame.origin }
+                    if ancestor.frame.size.matches(size) { offset = ancestor.frame.origin }
                     break
                 }
                 return node.frame.offsetBy(dx: offset.x, dy: offset.y)
@@ -593,4 +593,9 @@ extension XCTestCase {
         cut.tap()
         sleep(1)
     }
+}
+
+extension CGSize {
+    /// The same size to the point: iOS 17 gives the keyboard's host in Safari 274 pt for a root of 275.
+    nonisolated func matches(_ other: CGSize) -> Bool { abs(width - other.width) <= 1 && abs(height - other.height) <= 1 }
 }

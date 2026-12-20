@@ -1,0 +1,42 @@
+{
+ "folders": {
+  "text": "A cutlingjaidat mostantól mappákban tarthatod, így a hosszú könyvtárban is könnyen eligazodsz. Koppints a + gombra, és válaszd az „Új mappa” lehetőséget, majd tartsd nyomva a mappát, és az „Ikon kiválasztása” lapon adj neki ikont és színt. A kártyákat húzd rá egy mappára, vagy jelölj ki egyszerre többet, és használd az „Áthelyezés mappába” parancsot. A mappa közvetlenül a könyvtáradban nyílik meg, a felül indított keresés pedig továbbra is megtalálja a benne lévő cutlingokat. Ha törölsz egy mappát, a benne lévő cutlingok a könyvtáradban maradnak.",
+  "back": "Your cutlings from now on you-can keep in folders, so even in a long library you find your way easily. Tap the + button and choose the \"New Folder\" option, then hold the folder pressed, and on the \"Choose Icon\" sheet give it an icon and a color. Drag the cards onto a folder, or select several at once, and use the \"Move to Folder\" command. The folder opens directly in your library, and the search started at the top still finds the cutlings in it. If you delete a folder, the cutlings in it stay in your library."
+ },
+ "keyboard_folders": {
+  "text": "A mappáid a Cutling billentyűzeten is ott vannak. Koppints az egyikre, és a cutlingjai ugyanott nyílnak meg, elöl egy „Vissza” billentyűvel, amellyel visszaléphetsz. A mappák az iCloudon keresztül szinkronizálódnak, így minden eszközödön ugyanazok.",
+  "back": "Your folders are there on the Cutling keyboard too. Tap one of them, and its cutlings open in the same place, with a \"Back\" key in front, with which you can step back. The folders sync through iCloud, so on every device of yours they are the same."
+ },
+ "sidebar": {
+  "text": "iPaden, valamint kinyitott iPhone Duo készüléken a könyvtárnak oldalsávja van a „Cutlingok” és a „Nemrég törölt” sorral, alattuk a mappáiddal. Itt az „Ikon kiválasztása” a képernyő közepén nyílik meg, a kis ikon pedig a felső sávban marad, akármeddig görgetsz.",
+  "back": "On iPad, and on an opened iPhone Duo device, the library has a sidebar with the \"Cutlings\" and the \"Recently Deleted\" row, under them your folders. Here \"Choose Icon\" opens in the middle of the screen, and the small icon stays in the top bar, however far you scroll."
+ },
+ "icon_pictures": {
+  "text": "Egy kártya ikonja mostantól lehet a saját fotód vagy egy app ikonja is. Az „Ikon kiválasztása” lapon válassz fotót a „Kép” részben, vagy írd be egy app nevét, és koppints az ikonjára az „Appok” részben. Az appikonok az App Store-ból érkeznek, ezért a kereséshez internetkapcsolat kell. A kiválasztott kép az eszközödön tárolódik, megjelenik a Cutling billentyűzeten, kapcsolat nélkül is működik, és a kártyával együtt szinkronizálódik az iCloudon keresztül.",
+  "back": "A card's icon from now on can be your own photo or an app's icon too. On the \"Choose Icon\" sheet choose a photo in the \"Image\" part, or type an app's name, and tap its icon in the \"Apps\" part. App icons arrive from the App Store, so for searching an internet connection is needed. The chosen picture is stored on your device, appears on the Cutling keyboard, works without a connection too, and syncs together with the card through iCloud."
+ },
+ "voice_search": {
+  "text": "Mostantól hanggal is kereshetsz. A könyvtárad, az „Ikon kiválasztása” és a „Változók” keresőmezőjében is ott a mikrofon. A kimondott szavakat maga az iPhone vagy iPad ismeri fel, ezért a mikrofon ott jelenik meg, ahol az eszközöd erre a te nyelveden képes.",
+  "back": "From now on you can search by voice too. In the search field of your library, of \"Choose Icon\" and of \"Variables\" there is the microphone. The spoken words are recognized by the iPhone or iPad itself, so the microphone appears where your device is capable of this in your language."
+ },
+ "keyboard": {
+  "text": "A Cutling billentyűzet gyorsabban nyílik meg, ha több ezer cutlingod van. Ha a billentyűzetről beírsz egy cutlingot, utána már nem ajánlja fel rögtön újra ugyanazt, sem egy szinte ugyanolyat.",
+  "back": "The Cutling keyboard opens faster if you have several thousand cutlings. If you type in a cutling from the keyboard, afterwards it no longer offers right away the same again, nor an almost identical one."
+ },
+ "fixes": {
+  "text": "A kitűzött cutlingok mostantól minden eszközödön kitűzve maradnak. iOS 17 alatt az „Ikon kiválasztása” már nem mutat üres négyzeteket azoknak a szimbólumoknak a helyén, amelyek csak az iOS újabb verzióiban vannak meg. Ha pedig a Cutling fel van oldva, a „Beállítások” már nem mutat erről szóló kártyát.",
+  "back": "Pinned cutlings from now on stay pinned on every device of yours. Under iOS 17 \"Choose Icon\" no longer shows empty squares in the place of those symbols that exist only in newer versions of iOS. And if Cutling is unlocked, \"Settings\" no longer shows a card about it."
+ },
+ "mac_folders": {
+  "text": "A cutlingjaidat mostantól mappákban tarthatod. Kattints a + gombra a választóban, és válaszd az „Új mappa” lehetőséget, majd a Control billentyűt lenyomva tartva kattints egy cutlingra, és válaszd az „Áthelyezés mappába” parancsot. A mappák a „Mentett” lista tetején vannak, és helyben nyílnak meg: a Return megnyitja a kijelöltet, az Esc vagy a „Vissza” gomb pedig kivisz belőle. A felül indított keresés továbbra is megtalálja a bennük lévő cutlingokat, és ha törölsz egy mappát, a cutlingjai a könyvtáradban maradnak. A mappák az iCloudon keresztül szinkronizálódnak, így minden eszközödön ugyanazok.",
+  "back": "Your cutlings from now on you-can keep in folders. Click the + button in the picker, and choose the \"New Folder\" option, then holding down the Control key click a cutling, and choose the \"Move to Folder\" command. The folders are at the top of the \"Saved\" list, and open in place: Return opens the selected one, and Esc or the \"Back\" button takes you out of it. The search started at the top still finds the cutlings in them, and if you delete a folder, its cutlings stay in your library. The folders sync through iCloud, so on every device of yours they are the same."
+ },
+ "mac_pictures": {
+  "text": "Ha egy cutling ikonja egy másik eszközödön kiválasztott fotó vagy appikon, a választó mostantól ezt a képet mutatja.",
+  "back": "If a cutling's icon is a photo or app icon chosen on another device of yours, the picker from now on shows this picture."
+ },
+ "mac_fixes": {
+  "text": "A választó +, „Továbbiak” és „Vissza” gombja mostantól a köre bármely pontján reagál a kattintásra, és a „Mentett” és az „Előzmények” közti váltáskor a lista már nem csúszik el. A kitűzött cutlingok mostantól minden eszközödön kitűzve maradnak. Ha pedig a Cutling fel van oldva, a „Beállítások” már nem mutat erről szóló kártyát.",
+  "back": "The picker's +, \"More\" and \"Back\" button from now on reacts to the click at any point of its circle, and when switching between \"Saved\" and \"History\" the list no longer slides away. Pinned cutlings from now on stay pinned on every device of yours. And if Cutling is unlocked, \"Settings\" no longer shows a card about it."
+ }
+}

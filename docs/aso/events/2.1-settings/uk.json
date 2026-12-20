@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "Пропозиції для заповнення",
+    "back": "Suggestions for filling in"
+  },
+  "Suggest Dates": {
+    "text": "Пропонувати дати",
+    "back": "Suggest dates"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "Автоматично шукати у скопійованому тексті",
+    "back": "Automatically search in copied text"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "Якщо вимкнено, пошук починається лише після натискання «Шукати у скопійованому тексті». Потрібен повний доступ.",
+    "back": "If off, the search starts only after a tap on \"Search in copied text\". Full access is needed."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "Дані з «Поділитися» на клавіатурі",
+    "back": "Data from \"Share\" on the keyboard"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "Доступні 10 хвилин після «Заповнити Катлінг». Зберігаються лише знайдені дані, без самого тексту чи зображення.",
+    "back": "Available for 10 minutes after \"Fill Cutling\". Only the data found is kept, without the text or image itself."
+  }
+}

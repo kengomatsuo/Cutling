@@ -1,0 +1,42 @@
+{
+ "folders": {
+  "text": "Μπορείς τώρα να βάζεις τα cutling σου σε φακέλους. Πάτησε + και διάλεξε «Νέος φάκελος» και μετά άγγιξε παρατεταμένα τον φάκελο για να του δώσεις εικονίδιο και χρώμα στην «Επιλογή εικονιδίου». Σύρε κάρτες πάνω σε έναν φάκελο ή επίλεξε πολλές και χρησιμοποίησε τη «Μετακίνηση σε φάκελο». Ο φάκελος ανοίγει μέσα στη βιβλιοθήκη σου και η αναζήτηση στην κορυφή βρίσκει ακόμα τα cutling που περιέχει. Αν διαγράψεις έναν φάκελο, τα cutling του μένουν στη βιβλιοθήκη σου.",
+  "back": "You can now put your cutlings in folders. Tap + and pick “New Folder” and then touch and hold the folder to give it an icon and color in “Choose Icon”. Drag cards onto a folder or select several and use “Move to Folder”. The folder opens inside your library and the search at the top still finds the cutlings it contains. If you delete a folder, its cutlings stay in your library."
+ },
+ "keyboard_folders": {
+  "text": "Οι φάκελοί σου υπάρχουν και στο πληκτρολόγιο Cutling. Πάτησε έναν και τα cutling του ανοίγουν στο ίδιο σημείο, με ένα πλήκτρο «Πίσω» για να επιστρέψεις. Οι φάκελοι συγχρονίζονται μέσω iCloud, οπότε είναι ίδιοι σε όλες τις συσκευές σου.",
+  "back": "Your folders exist in the Cutling keyboard too. Tap one and its cutlings open in the same spot, with a “Back” key to return. The folders sync through iCloud, so they are the same on all your devices."
+ },
+ "sidebar": {
+  "text": "Στο iPad, και στο iPhone Duo όταν είναι ανοιχτό, η βιβλιοθήκη έχει πλαϊνή στήλη με «Cutling», «Διαγραμμένα πρόσφατα» και τους φακέλους σου. Εκεί η «Επιλογή εικονιδίου» ανοίγει στη μέση της οθόνης και το μικρό της εικονίδιο μένει στη γραμμή στην κορυφή όσο κι αν κυλήσεις.",
+  "back": "On iPad, and on iPhone Duo when it is open, the library has a sidebar with “Cutlings”, “Recently Deleted” and your folders. There “Choose Icon” opens in the middle of the screen and its small icon stays in the bar at the top however far you scroll."
+ },
+ "icon_pictures": {
+  "text": "Το εικονίδιο μιας κάρτας μπορεί τώρα να είναι μια φωτογραφία σου ή το εικονίδιο μιας εφαρμογής. Στην «Επιλογή εικονιδίου», διάλεξε φωτογραφία στην ενότητα «Εικόνα» ή γράψε το όνομα μιας εφαρμογής και πάτησε το εικονίδιό της στην ενότητα «Εφαρμογές». Τα εικονίδια εφαρμογών έρχονται από το App Store, οπότε για να βρεις ένα χρειάζεσαι σύνδεση. Μόλις το διαλέξεις, η εικόνα φυλάγεται στη συσκευή σου, εμφανίζεται στο πληκτρολόγιο Cutling, λειτουργεί χωρίς σύνδεση και συγχρονίζεται μέσω iCloud μαζί με την κάρτα.",
+  "back": "A card's icon can now be a photo of yours or an app's icon. In “Choose Icon”, pick a photo in the “Image” section or type an app's name and tap its icon in the “Apps” section. App icons come from the App Store, so to find one you need a connection. Once you pick it, the picture is kept on your device, appears in the Cutling keyboard, works without a connection and syncs through iCloud together with the card."
+ },
+ "voice_search": {
+  "text": "Αναζήτησε μιλώντας. Τα πεδία αναζήτησης στη βιβλιοθήκη σου, στην «Επιλογή εικονιδίου» και στις «Μεταβλητές» έχουν τώρα μικρόφωνο. Ό,τι λες αναγνωρίζεται στο ίδιο το iPhone ή iPad σου, γι’ αυτό το μικρόφωνο εμφανίζεται όπου η συσκευή σου μπορεί να το κάνει στη γλώσσα σου.",
+  "back": "Search by speaking. The search fields in your library, in “Choose Icon” and in “Variables” now have a microphone. Whatever you say is recognized on your iPhone or iPad itself, which is why the microphone appears wherever your device can do it in your language."
+ },
+ "keyboard": {
+  "text": "Το πληκτρολόγιο Cutling ανοίγει πιο γρήγορα όταν έχεις χιλιάδες cutling. Αφού πληκτρολογήσεις ένα cutling από το πληκτρολόγιο, δεν σου το προτείνει πια αμέσως ξανά, ούτε κάποιο σχεδόν ίδιο.",
+  "back": "The Cutling keyboard opens faster when you have thousands of cutlings. After you type a cutling from the keyboard, it no longer suggests it to you again right away, nor some almost identical one."
+ },
+ "fixes": {
+  "text": "Τα καρφιτσωμένα cutling μένουν τώρα καρφιτσωμένα σε όλες τις συσκευές σου. Στο iOS 17, η «Επιλογή εικονιδίου» δεν δείχνει πια κενά τετράγωνα για σύμβολα που έχουν μόνο μεταγενέστερες εκδόσεις του iOS. Και όταν το Cutling έχει ξεκλειδωθεί, οι Ρυθμίσεις δεν δείχνουν πια κάρτα που να το λέει.",
+  "back": "Pinned cutlings now stay pinned on all your devices. On iOS 17, “Choose Icon” no longer shows empty squares for symbols that only later versions of iOS have. And when Cutling has been unlocked, Settings no longer show a card saying so."
+ },
+ "mac_folders": {
+  "text": "Μπορείς τώρα να βάζεις τα cutling σου σε φακέλους. Κάνε κλικ στο + στον επιλογέα και διάλεξε «Νέος φάκελος» και μετά κάνε Control-κλικ σε ένα cutling και διάλεξε «Μετακίνηση σε φάκελο». Οι φάκελοί σου βρίσκονται στην κορυφή των «Αποθηκευμένα» και ανοίγουν επί τόπου: το Return ανοίγει τον επιλεγμένο και το Esc ή το κουμπί «Πίσω» σε βγάζει ξανά έξω. Η αναζήτηση στην κορυφή βρίσκει ακόμα τα cutling που περιέχουν και, αν διαγράψεις έναν φάκελο, τα cutling του μένουν στη βιβλιοθήκη σου. Οι φάκελοι συγχρονίζονται μέσω iCloud, οπότε είναι ίδιοι σε όλες τις συσκευές σου.",
+  "back": "You can now put your cutlings in folders. Click + in the picker and pick “New Folder” and then Control-click a cutling and pick “Move to Folder”. Your folders are at the top of “Saved” and open on the spot: Return opens the selected one and Esc or the “Back” button takes you out again. The search at the top still finds the cutlings they contain and, if you delete a folder, its cutlings stay in your library. The folders sync through iCloud, so they are the same on all your devices."
+ },
+ "mac_pictures": {
+  "text": "Ένα cutling που έχει για εικονίδιο μια φωτογραφία ή το εικονίδιο μιας εφαρμογής, το οποίο διάλεξες σε άλλη συσκευή σου, δείχνει τώρα αυτή την εικόνα στον επιλογέα.",
+  "back": "A cutling that has as its icon a photo or an app's icon, which you picked on another device of yours, now shows that picture in the picker."
+ },
+ "mac_fixes": {
+  "text": "Τα κουμπιά +, «Περισσότερα» και «Πίσω» στον επιλογέα ανταποκρίνονται τώρα οπουδήποτε στον κύκλο τους, και η εναλλαγή ανάμεσα σε «Αποθηκευμένα» και «Ιστορικό» δεν κάνει πια τη λίστα να γλιστράει. Τα καρφιτσωμένα cutling μένουν τώρα καρφιτσωμένα σε όλες τις συσκευές σου. Και όταν το Cutling έχει ξεκλειδωθεί, οι Ρυθμίσεις δεν δείχνουν πια κάρτα που να το λέει.",
+  "back": "The +, “More” and “Back” buttons in the picker now respond anywhere on their circle, and switching between “Saved” and “History” no longer makes the list slide. Pinned cutlings now stay pinned on all your devices. And when Cutling has been unlocked, Settings no longer show a card saying so."
+ }
+}

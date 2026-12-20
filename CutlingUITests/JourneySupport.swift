@@ -178,6 +178,26 @@ class JourneyCase: XCTestCase {
         return previous
     }
 
+    /// A part of the screen as drawn, in points.
+    func drawn(_ place: CGRect) -> Data {
+        let full = XCUIScreen.main.screenshot().image
+        let scale = full.scale
+        let rect = CGRect(x: place.minX * scale, y: place.minY * scale, width: place.width * scale, height: place.height * scale)
+        guard let cg = full.cgImage?.cropping(to: rect) else { return Data() }
+        return UIImage(cgImage: cg).pngData() ?? Data()
+    }
+
+    /// Waits until a part of the screen is drawn the same twice. A sheet's elements stand at their last places in the tree while it is still
+    /// sliding up, and a tap then is lost.
+    func untilStill(_ place: CGRect, _ what: String) {
+        var last = drawn(place)
+        until("\(what) at rest", timeout: 5) { _ in
+            let now = self.drawn(place)
+            defer { last = now }
+            return now == last
+        }
+    }
+
     // MARK: Acting
 
     func point(_ x: CGFloat, _ y: CGFloat) -> XCUICoordinate { screenPoint(x, y, in: app) }

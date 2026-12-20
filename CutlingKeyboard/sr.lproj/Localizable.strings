@@ -83,3 +83,5 @@
 /* MARK: - Adding from the clipboard at the text limit */
 "Text storage full" = "Простор за текст је пун";
 "Added · shortened to fit" = "Додато. Скраћено да стане";
+/* MARK: - Folders: the back key inside an open folder */
+"Back" = "Назад";

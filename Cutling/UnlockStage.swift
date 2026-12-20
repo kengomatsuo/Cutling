@@ -77,7 +77,7 @@ struct UnlockStage: View {
                 RoundedRectangle(cornerRadius: radius)
                     .strokeBorder(Color.brandGreen, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
                     .opacity(frame.sixthDash)
-                Image(systemName: sixthSymbol)
+                CutlingIconImage(sixthSymbol)
                     .font(.system(size: icon, weight: .semibold))
                     .foregroundStyle(Color.brandGreen)
                     .opacity(1 - frame.dot)
@@ -95,9 +95,11 @@ struct UnlockStage: View {
                 #else
                 RoundedRectangle(cornerRadius: radius).fill(item.tintColor.opacity(0.12 + 0.88 * frame.dot))
                 #endif
-                Image(systemName: item.icon).symbolRenderingMode(.hierarchical)
+                CutlingIconImage(item.icon, fillsTile: true).symbolRenderingMode(.hierarchical)
                     .font(.system(size: icon, weight: .medium))
                     .foregroundStyle(glyphColor(for: item))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .clipShape(RoundedRectangle(cornerRadius: radius))
                     .opacity(1 - frame.dot)
             }
         } else {

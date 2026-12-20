@@ -1,0 +1,42 @@
+{
+ "folders": {
+  "text": "אפשר עכשיו לשמור קאטלינג בתיקיות, כדי שגם ספרייה ארוכה תישאר מסודרת. הקישו על + ובחרו ״תיקייה חדשה״, ואחר כך לחצו לחיצה ארוכה על התיקייה ובחרו ״בחר סמל״ כדי לתת לה סמל וצבע. גררו כרטיסים אל תיקייה, או בחרו כמה יחד והשתמשו ב״העבר לתיקייה״. התיקייה נפתחת ישר בתוך הספרייה, והחיפוש שבראש המסך עדיין מוצא גם את הקאטלינג שבתוך התיקיות. אם מוחקים תיקייה, הקאטלינג שבה נשארים בספרייה.",
+  "back": "It is now possible to keep cutlings in folders, so that even a long library stays organised. Tap + and choose ״New folder״, and afterwards long-press the folder and choose ״Choose icon״ to give it an icon and a colour. Drag cards to a folder, or select several together and use ״Move to folder״. The folder opens right inside the library, and the search at the top of the screen still finds also the cutlings inside the folders. If one deletes a folder, the cutlings in it stay in the library."
+ },
+ "keyboard_folders": {
+  "text": "התיקיות שלכם נמצאות גם במקלדת Cutling. מקישים על תיקייה והקאטלינג שבה נפתחים באותו מקום, עם מקש ״חזרה״ כדי לחזור. התיקיות מסתנכרנות דרך iCloud, כך שהן זהות בכל המכשירים שלכם.",
+  "back": "Your folders are also in the Cutling keyboard. One taps a folder and the cutlings in it open in the same place, with a key ״Back״ to go back. The folders sync through iCloud, so they are identical on all your devices."
+ },
+ "sidebar": {
+  "text": "ב-iPad, וב-iPhone Duo כשהוא פתוח, יש לספרייה סרגל צד עם ״קאטלינג״, ״נמחקו לאחרונה״ והתיקיות שלכם. שם, ״בחר סמל״ נפתח במרכז המסך, והסמל הקטן שלו נשאר בסרגל העליון לא משנה כמה רחוק גוללים.",
+  "back": "On iPad, and on iPhone Duo when it is open, the library has a sidebar with ״Cutlings״, ״Recently deleted״ and your folders. There, ״Choose icon״ opens in the centre of the screen, and its small icon stays in the top bar no matter how far one scrolls."
+ },
+ "icon_pictures": {
+  "text": "הסמל של כרטיס יכול להיות עכשיו אחד מהצילומים שלכם או הסמל של אפליקציה. ב״בחר סמל״ בוחרים צילום תחת ״תמונה״, או מקלידים שם של אפליקציה ומקישים על הסמל שלה תחת ״יישומים״. סמלי האפליקציות מגיעים מה-App Store, ולכן כדי למצוא אחד צריך חיבור לאינטרנט. אחרי הבחירה, התמונה נשמרת במכשיר, מופיעה במקלדת Cutling, עובדת גם בלי חיבור ומסתנכרנת דרך iCloud יחד עם הכרטיס.",
+  "back": "A card's icon can now be one of your photos or an app's icon. In ״Choose icon״ one picks a photo under ״Image״, or types an app's name and taps its icon under ״Apps״. The apps' icons come from the App Store, so to find one an internet connection is needed. After choosing, the picture is saved on the device, appears in the Cutling keyboard, works also without a connection and syncs through iCloud together with the card."
+ },
+ "voice_search": {
+  "text": "אפשר לחפש בדיבור. בשדות החיפוש בספרייה, ב״בחר סמל״ וב״משתנים״ יש עכשיו מיקרופון. מה שאומרים מזוהה ב-iPhone או ב-iPad עצמו, ולכן המיקרופון מופיע בכל מקום שבו המכשיר שלכם יכול לעשות זאת בשפה שלכם.",
+  "back": "It is possible to search by speech. In the search fields in the library, in ״Choose icon״ and in ״Variables״ there is now a microphone. What one says is recognised on the iPhone or iPad itself, so the microphone appears wherever your device can do this in your language."
+ },
+ "keyboard": {
+  "text": "מקלדת Cutling נפתחת מהר יותר כשיש לכם אלפי קאטלינג. אחרי שמקלידים קאטלינג מהמקלדת, היא כבר לא מציעה מיד בחזרה את אותו קאטלינג, או אחד כמעט זהה לו.",
+  "back": "The Cutling keyboard opens faster when you have thousands of cutlings. After one types a cutling from the keyboard, it no longer immediately offers back the same cutling, or one almost identical to it."
+ },
+ "fixes": {
+  "text": "קאטלינג מוצמדים נשארים עכשיו מוצמדים בכל המכשירים שלכם. ב-iOS 17, ״בחר סמל״ כבר לא מציג ריבועים ריקים במקום סמלים שקיימים רק בגרסאות מאוחרות יותר של iOS. ואחרי שפתחתם את הנעילה של Cutling, ״הגדרות״ כבר לא מציג כרטיס שאומר זאת.",
+  "back": "Pinned cutlings now stay pinned on all your devices. On iOS 17, ״Choose icon״ no longer shows empty squares in place of symbols that exist only in later versions of iOS. And after you unlocked Cutling, ״Settings״ no longer shows a card that says so."
+ },
+ "mac_folders": {
+  "text": "אפשר עכשיו לשמור קאטלינג בתיקיות. לחצו על + בבורר ובחרו ״תיקייה חדשה״, ואז לחצו על קאטלינג תוך החזקת מקש Control ובחרו ״העבר לתיקייה״. התיקיות שלכם נמצאות בראש ״שמורים״ ונפתחות באותו מקום: מקש Return פותח את התיקייה שנבחרה, ומקש Esc או הכפתור ״חזרה״ מוציאים אתכם ממנה. החיפוש שבראש החלון עדיין מוצא את הקאטלינג שבתוך התיקיות, ואם מוחקים תיקייה, הקאטלינג שבה נשארים בספרייה. התיקיות מסתנכרנות דרך iCloud, כך שהן זהות בכל המכשירים שלכם.",
+  "back": "It is now possible to keep cutlings in folders. Click + in the picker and choose ״New folder״, then click a cutling while holding the Control key and choose ״Move to folder״. Your folders are at the top of ״Saved״ and open in the same place: the Return key opens the selected folder, and the Esc key or the ״Back״ button take you out of it. The search at the top of the window still finds the cutlings inside the folders, and if one deletes a folder, the cutlings in it stay in the library. The folders sync through iCloud, so they are identical on all your devices."
+ },
+ "mac_pictures": {
+  "text": "קאטלינג שהסמל שלו הוא צילום או סמל של אפליקציה, שנבחר באחד המכשירים האחרים שלכם, מציג עכשיו את התמונה הזאת בבורר.",
+  "back": "A cutling whose icon is a photo or an app's icon, chosen on one of your other devices, now shows that picture in the picker."
+ },
+ "mac_fixes": {
+  "text": "הכפתורים +, ״עוד״ ו״חזרה״ בבורר מגיבים עכשיו ללחיצה בכל מקום בעיגול שלהם, והמעבר בין ״שמורים״ ל״היסטוריה״ כבר לא מחליק את הרשימה. קאטלינג מוצמדים נשארים עכשיו מוצמדים בכל המכשירים שלכם. ואחרי שפתחתם את הנעילה של Cutling, ״הגדרות״ כבר לא מציג כרטיס שאומר זאת.",
+  "back": "The buttons +, ״More״ and ״Back״ in the picker now respond to a click anywhere on their circle, and switching between ״Saved״ and ״History״ no longer slides the list. Pinned cutlings now stay pinned on all your devices. And after you unlocked Cutling, ״Settings״ no longer shows a card that says so."
+ }
+}

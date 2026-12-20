@@ -1066,3 +1066,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "Puuduta **%@** ja hoia all, siis vali **Kustuta**.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "See pole kadunud. Puuduta ülal %@ ja siis **Hiljuti kustutatud**.";
 "Clear" = "Tühjenda";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Rakendused";
+"Symbols" = "Sümbolid";
+"Choose Photo" = "Vali foto";
+"Photo" = "Foto";
+"Type an app’s name in Search to use its icon." = "Rakenduse ikooni kasutamiseks sisesta otsingusse selle nimi.";
+"No apps found" = "Rakendusi ei leitud";
+"The App Store can’t be reached." = "App Store ei ole kättesaadav.";
+"Dictate" = "Dikteeri";
+"Stop Dictation" = "Lõpeta dikteerimine";
+"Allow Dictation" = "Luba dikteerimine";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "Rääkides otsimiseks luba seadetes Cutlingule Mikrofon ja Kõnetuvastus.";
+/* MARK: - Folders */
+"Folders" = "Kaustad";
+"New Folder" = "Uus kaust";
+"Move to Folder" = "Teisalda kausta";
+"Delete Folder" = "Kustuta kaust";
+"Delete “%@”?" = "Kas kustutada „%@“?";
+"The cutlings in it stay in your library, outside any folder." = "Selles olevad Cutlingid jäävad sinu kogusse, väljapoole kaustu.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "Hoia kaarti all ja vali seejärel Teisalda kausta, et see siia panna.";
+"Fill-In Suggestions" = "Täitmissoovitused";
+"Suggest Dates" = "Soovita kuupäevi";
+"Look in Copied Text Automatically" = "Otsi kopeeritud tekstist automaatselt";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "Kui see on väljas, otsitakse ainult siis, kui puudutad nuppu „Otsi kopeeritud tekstist”. Vaja on täielikku juurdepääsu.";
+"Offer Shared Values in the Keyboard" = "Paku klaviatuuril jagatud sisust leitut";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "10 minutit pärast valiku „Täida Cutling” kasutamist. Salvestatakse ainult leitud andmed, mitte tekst ega pilt.";

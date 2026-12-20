@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "रिकाम्या जागांसाठी सूचना",
+    "back": "Suggestions for blanks"
+  },
+  "Suggest Dates": {
+    "text": "तारखा सुचवा",
+    "back": "Suggest dates"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "कॉपी केलेल्या मजकुरात आपोआप पहा",
+    "back": "Look in copied text automatically"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "बंद असताना, तुम्ही “कॉपी केलेल्या मजकुरात पहा” वर टॅप केल्यावरच पाहिले जाते. चालू असो वा बंद, पूर्ण प्रवेश आवश्यक आहे.",
+    "back": "When off, it looks only when you tap “Look in Copied Text”. On or off, Full Access is necessary."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "शेअरमधून मिळालेली माहिती कीबोर्डवर दाखवा",
+    "back": "Show information found from sharing on the keyboard"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "“कटलिंग भरा” वापरल्यानंतर १० मिनिटे दाखवली जाते. फक्त सापडलेली माहिती साठवली जाते, शेअर केलेला मजकूर किंवा चित्र नाही.",
+    "back": "Shown for 10 minutes after using “Fill a Cutling”. Only the information found is stored, not the shared text or picture."
+  }
+}

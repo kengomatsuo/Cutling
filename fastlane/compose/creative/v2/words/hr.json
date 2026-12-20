@@ -12,11 +12,11 @@
              "4": {"k": "I ono što se nikad ne mijenja:", "h": "tvoj [IBAN], tvoja [adresa], tvoj [potpis].",
                    "s": "Po jedan dodir na Cutling tipkovnici u svakoj aplikaciji."},
              "5": {"k": "Ima mjesta za sve.", "h": "[5.000] cutlinga", "s": "Dosad ih je stalo 100, a u svaki stane cijeli e-mail."},
-             "6": {"k": "iPhone, iPad i Mac.", "h": "Plaćaš [jednom].", "s": "Jedna kupnja za sva tri, bez registracije i bez pretplate."}},
+             "6": {"k": "iPhone, iPad i Mac.", "h": "Bez [pretplate].", "s": "Nema ni registracije, a tvoj iCloud drži cutlinge usklađenima na sva tri uređaja."}},
   "mac": {"1": {"k": "Napišeš jednom, šalješ svima.", "s": "Odgovor odabereš s {cmd} i prije lijepljenja popuniš kratki obrazac."},
           "2": {"k": "Gdje god tipkaš.", "h": "{cmd}", "s": "Tvoji cutlinzi i nedavno kopirano otvaraju se iznad bilo koje aplikacije."},
           "3": {"k": "Povijest kopiranja preskače", "s": "Sve što upravitelj zaporki označi kao skriveno nikad ne uđe u povijest."},
           "4": {"k": "Promijeniš nešto na Macu,", "h": "promijeni se i na [iPhoneu].", "s": "Cutlinzi se sinkroniziraju preko tvog iClouda, bez registracije."},
-          "5": {"k": "iPhone, iPad i Mac.", "h": "Plaćaš [jednom].", "s": "Jedna kupnja za sva tri, bez registracije i bez pretplate."}}
+          "5": {"k": "iPhone, iPad i Mac.", "h": "Bez [pretplate].", "s": "Nema ni registracije, a tvoj iCloud drži cutlinge usklađenima na sva tri uređaja."}}
  }
 }

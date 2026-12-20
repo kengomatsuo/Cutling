@@ -44,7 +44,7 @@ enum TextHighlight {
     }
 }
 
-enum TextFormat: String, Codable, CaseIterable, Sendable {
+nonisolated enum TextFormat: String, Codable, CaseIterable, Sendable {
     case plain, rich, code
 
     /// Suggests Code for text that looks like source.
@@ -530,7 +530,7 @@ enum RichText {
 
 extension Cutling {
     /// The stored format; undecided cutlings are read by the code rules.
-    var textFormat: TextFormat {
+    nonisolated var textFormat: TextFormat {
         get { format ?? preview?.format ?? (kind == .text && TextFormat.looksLikeCode(value) ? .code : .plain) }
         set { format = newValue }
     }

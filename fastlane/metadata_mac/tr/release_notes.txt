@@ -1,1 +1,5 @@
-Simgeler artık, sembolün dolu bir hâli olan her yerde dolu görünüyor. Bu, daha önce seçtiğin simgeler için de geçerli; yani önceden seçtiğin kimlik kartı simgesi artık yalnızca dış çizgi olarak görünmüyor.
+Artık cutling'lerini klasörlerde tutabilirsin. Seçicide + düğmesine tıklayıp “Yeni Klasör”ü seç, sonra bir cutling'e Control tuşuna basarak tıklayıp “Klasöre Taşı”yı seç. Klasörlerin “Kaydedildi” listesinin en üstünde durur ve olduğu yerde açılır: Return seçili klasörü açar, Esc ya da “Geri” düğmesi seni yeniden dışarı çıkarır. En üstteki arama klasörlerin içindeki cutling'leri de bulmaya devam eder ve bir klasörü silersen içindeki cutling'ler kitaplığında kalır. Klasörler iCloud üzerinden eşzamanlanır, böylece tüm aygıtlarında aynıdır.
+
+Simgesi bir fotoğraf ya da bir uygulamanın simgesi olan ve başka bir aygıtında seçilmiş bir cutling, artık seçicide o resmi gösteriyor.
+
+Seçicideki +, “Daha Fazla” ve “Geri” düğmeleri artık dairelerinin her yerinde tıklamaya yanıt veriyor ve “Kaydedildi” ile “Geçmiş” arasında geçiş yapınca liste artık kaymıyor. Sabitlenen cutling'ler artık tüm aygıtlarında sabitli kalıyor. Ve Cutling'in kilidi açıldıktan sonra Ayarlar bunu söyleyen bir kart göstermiyor.

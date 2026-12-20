@@ -3,3 +3,7 @@ CFBundleDisplayName = "Cutling";
 "New Text Cutling" = "Nový textový Cutling";
 "New Image Cutling" = "Nový obrázkový Cutling";
 NSAppleEventsUsageDescription = "Cutling spúšťa skratky, ktoré uvádzajú vaše cutlingy, a píše to, čo vrátia.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+NSMicrophoneUsageDescription = "Cutling počúva, kým diktujete hľadanie. Čo poviete, sa rozpozná v tomto zariadení a nikdy ho neopustí.";
+NSSpeechRecognitionUsageDescription = "Cutling premieňa, čo poviete, na slová na hľadanie, len v tomto zariadení.";

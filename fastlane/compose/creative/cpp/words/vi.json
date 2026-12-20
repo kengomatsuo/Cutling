@@ -31,7 +31,7 @@
   "8": {
    "h": "Mọi|thiết bị.",
    "s": "iPhone, iPad và Mac, đồng bộ.",
-   "f": "Trả một lần. Không tài khoản, không thuê bao."
+   "f": "Không tài khoản, không thuê bao."
   }
  },
  "demo": {
@@ -67,7 +67,7 @@
   },
   "6": {
    "h": "iPhone, iPad|*và Mac*",
-   "f": "Trả một lần. Không tài khoản, không thuê bao."
+   "f": "Không tài khoản, không thuê bao."
   }
  },
  "night_qr": {
@@ -88,7 +88,7 @@
   },
   "6": {
    "h": "Trên iPhone,|iPad và|*Mac của bạn.*",
-   "f": "Trả một lần. Không tài khoản, không thuê bao."
+   "f": "Không tài khoản, không thuê bao."
   }
  }
 }

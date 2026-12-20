@@ -1066,3 +1066,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "長按**%@**，然後選擇**刪除**。";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "它並沒有消失。點一下頂部的%@，然後選擇**最近刪除**。";
 "Clear" = "清除";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "App";
+"Symbols" = "符號";
+"Choose Photo" = "選擇照片";
+"Photo" = "照片";
+"Type an app’s name in Search to use its icon." = "在搜尋中輸入 App 的名稱即可使用其圖像。";
+"No apps found" = "找不到 App";
+"The App Store can’t be reached." = "無法連線至 App Store。";
+"Dictate" = "聽寫";
+"Stop Dictation" = "停止聽寫";
+"Allow Dictation" = "允許聽寫";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "若要用說話來搜尋，請在「設定」中允許 Cutling 使用麥克風和語音辨識。";
+/* MARK: - Folders */
+"Folders" = "檔案夾";
+"New Folder" = "新增檔案夾";
+"Move to Folder" = "移至檔案夾";
+"Delete Folder" = "刪除檔案夾";
+"Delete “%@”?" = "刪除「%@」？";
+"The cutlings in it stay in your library, outside any folder." = "其中的剪切片段會留在你的資料庫中，不在任何檔案夾內。";
+"Touch and hold a card, then choose Move to Folder to put it here." = "按住卡片，然後選擇「移至檔案夾」即可放到這裡。";
+"Fill-In Suggestions" = "填寫建議";
+"Suggest Dates" = "建議日期";
+"Look in Copied Text Automatically" = "自動查看已拷貝的文字";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "關閉時，只有在你點一下「查看已拷貝的文字」時才會查看。無論開啟或關閉，都需要完整取用權限。";
+"Offer Shared Values in the Keyboard" = "在鍵盤中提供分享時找到的內容";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "使用「填寫 Cutling」後的 10 分鐘內提供。只儲存找到的內容，不儲存分享的文字或圖片。";

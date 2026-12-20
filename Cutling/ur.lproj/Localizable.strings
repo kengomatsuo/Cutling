@@ -1066,3 +1066,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "**%@** کو دبائے رکھیں، پھر **حذف کریں** چنیں۔";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "یہ گیا نہیں ہے۔ اوپر %@ پر ٹیپ کریں، پھر **حال ہی میں حذف**۔";
 "Clear" = "صاف کریں";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "ایپس";
+"Symbols" = "علامات";
+"Choose Photo" = "تصویر منتخب کریں";
+"Photo" = "تصویر";
+"Type an app’s name in Search to use its icon." = "کسی ایپ کا آئیکن استعمال کرنے کے لیے تلاش میں اس کا نام لکھیں۔";
+"No apps found" = "کوئی ایپ نہیں ملی";
+"The App Store can’t be reached." = "App Store تک رسائی نہیں ہو سکی۔";
+"Dictate" = "ڈکٹیٹ کریں";
+"Stop Dictation" = "ڈکٹیشن روکیں";
+"Allow Dictation" = "ڈکٹیشن کی اجازت دیں";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "بول کر تلاش کرنے کے لیے، سیٹنگز میں کٹلنگ کو مائیکروفون اور اسپیچ ریکگنیشن کی اجازت دیں۔";
+/* MARK: - Folders */
+"Folders" = "فولڈرز";
+"New Folder" = "نیا فولڈر";
+"Move to Folder" = "فولڈر میں منتقل کریں";
+"Delete Folder" = "فولڈر حذف کریں";
+"Delete “%@”?" = "“%@” حذف کریں؟";
+"The cutlings in it stay in your library, outside any folder." = "اس میں موجود کٹلنگ آپ کی لائبریری میں ہی رہتے ہیں، کسی فولڈر سے باہر۔";
+"Touch and hold a card, then choose Move to Folder to put it here." = "کارڈ کو دبا کر رکھیں، پھر اسے یہاں رکھنے کے لیے فولڈر میں منتقل کریں منتخب کریں۔";
+"Fill-In Suggestions" = "خانوں کے لیے تجاویز";
+"Suggest Dates" = "تاریخیں تجویز کریں";
+"Look in Copied Text Automatically" = "کاپی کیے گئے متن میں خود بخود دیکھیں";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "آف ہونے پر صرف تب دیکھا جاتا ہے جب آپ “کاپی کیے گئے متن میں دیکھیں” پر ٹیپ کریں۔ آن ہو یا آف، مکمل رسائی درکار ہے۔";
+"Offer Shared Values in the Keyboard" = "شیئر سے ملی معلومات کی بورڈ میں پیش کریں";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "“کٹلنگ بھریں” استعمال کرنے کے بعد ۱۰ منٹ تک پیش کی جاتی ہیں۔ صرف ملی ہوئی معلومات محفوظ ہوتی ہیں، شیئر کیا گیا متن یا تصویر نہیں۔";

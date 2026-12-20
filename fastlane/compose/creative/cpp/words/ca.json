@@ -31,7 +31,7 @@
   "8": {
    "h": "Tots els|aparells.",
    "s": "iPhone, iPad i Mac, sincronitzats.",
-   "f": "Pagues un cop. Sense compte ni subscripció."
+   "f": "Sense compte ni subscripció."
   }
  },
  "demo": {
@@ -67,7 +67,7 @@
   },
   "6": {
    "h": "iPhone, iPad|*i Mac*",
-   "f": "Pagues un cop. Sense compte ni subscripció."
+   "f": "Sense compte ni subscripció."
   }
  },
  "night_qr": {
@@ -88,7 +88,7 @@
   },
   "6": {
    "h": "A l’iPhone,|l’iPad i|*el teu Mac.*",
-   "f": "Pagues un cop. Sense compte ni subscripció."
+   "f": "Sense compte ni subscripció."
   }
  }
 }

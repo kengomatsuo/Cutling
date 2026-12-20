@@ -1,0 +1,42 @@
+{
+ "folders": {
+  "text": "現在可以把剪切片段放進檔案夾了。點一下 + 並選擇「新增檔案夾」，然後按住這個檔案夾，在「選擇圖像」裡幫它設定圖像和顏色。把卡片拖到檔案夾上，或選取幾張後使用「移至檔案夾」。檔案夾會直接在你的資料庫裡打開，從頂端搜尋仍然找得到裡面的剪切片段。刪除檔案夾時，裡面的剪切片段會留在你的資料庫裡。",
+  "back": "Now you can put cutlings into folders. Tap + and choose \"New Folder\", then press and hold this folder, and in \"Choose Icon\" set an icon and color for it. Drag cards onto a folder, or after selecting several use \"Move to Folder\". A folder opens directly in your library, and searching from the top still finds the cutlings inside. When you delete a folder, the cutlings inside stay in your library."
+ },
+ "keyboard_folders": {
+  "text": "Cutling 鍵盤裡也有你的檔案夾。點一下其中一個，裡面的剪切片段就會在原處展開，最前面有一個「返回」鍵可以回去。檔案夾透過 iCloud 同步，所以在你所有的裝置上都一樣。",
+  "back": "The Cutling keyboard also has your folders. Tap one of them, and the cutlings inside unfold in the same place, with a \"Back\" key at the very front to go back. Folders sync through iCloud, so they are the same on all your devices."
+ },
+ "sidebar": {
+  "text": "在 iPad 上，以及打開的 iPhone Duo 上，資料庫有一個側邊欄，裡面是「剪切片段」「最近刪除」和你的檔案夾。在這些裝置上，「選擇圖像」會在螢幕中間打開，不管捲多遠，它的小圖像都會留在頂端的列上。",
+  "back": "On iPad, and on an opened iPhone Duo, the library has a sidebar holding \"Cutlings\", \"Recently Deleted\" and your folders. On these devices, \"Choose Icon\" opens in the middle of the screen, and however far you scroll, its small icon stays on the bar at the top."
+ },
+ "icon_pictures": {
+  "text": "卡片的圖像現在可以是你的一張照片，或某個 App 的圖示。在「選擇圖像」裡，從「圖片」選一張照片，或輸入 App 的名稱，然後在「App」裡點一下它的圖示。App 圖示來自 App Store，所以搜尋時需要連上網路。選好之後，這張圖會儲存在你的裝置上，也會顯示在 Cutling 鍵盤裡，離線也能用，並隨卡片透過 iCloud 同步。",
+  "back": "A card's icon can now be one of your photos, or some App's icon. In \"Choose Icon\", pick a photo from \"Image\", or type an App's name, then tap its icon in \"Apps\". App icons come from the App Store, so searching needs a network connection. Once chosen, this picture is stored on your device, also shows in the Cutling keyboard, works offline too, and syncs through iCloud along with the card."
+ },
+ "voice_search": {
+  "text": "開口就能搜尋。資料庫、「選擇圖像」和「變數」裡的搜尋欄位現在都有麥克風。你說的話會直接在你的 iPhone 或 iPad 上辨識，所以只要你的裝置能用你的語言做到這件事，就會出現麥克風。",
+  "back": "Just open your mouth to search. The search fields in the library, \"Choose Icon\" and \"Variables\" now all have a microphone. What you say is recognized directly on your iPhone or iPad, so as long as your device can do this in your language, the microphone appears."
+ },
+ "keyboard": {
+  "text": "剪切片段多達數千個時，Cutling 鍵盤現在會開得更快。用鍵盤輸入一個剪切片段後，它不會再馬上把這個剪切片段，或幾乎一樣的另一個，建議回給你。",
+  "back": "When cutlings number in the thousands, the Cutling keyboard now opens faster. After typing a cutling with the keyboard, it will no longer right away suggest this cutling, or another almost the same, back to you."
+ },
+ "fixes": {
+  "text": "已釘選的剪切片段現在在你所有的裝置上都會保持釘選。在 iOS 17 上，「選擇圖像」不再為只有較新版本 iOS 才有的符號顯示空白格子。另外，Cutling 解鎖後，設定裡不再顯示一張說明已解鎖的卡片。",
+  "back": "Pinned cutlings now stay pinned on all your devices. On iOS 17, \"Choose Icon\" no longer shows blank squares for symbols that only later versions of iOS have. Also, after Cutling is unlocked, Settings no longer shows a card saying it is unlocked."
+ },
+ "mac_folders": {
+  "text": "現在可以把剪切片段放進檔案夾了。在選擇器裡按一下 + 並選擇「新增檔案夾」，然後按住 Control 鍵並按一下剪切片段，選擇「移至檔案夾」。檔案夾位於「已儲存」的最上方，並在原處打開：按 Return 鍵打開選取的檔案夾，按 Esc 鍵或按一下「返回」按鈕就能回到外面。從頂端搜尋仍然找得到檔案夾裡的剪切片段；刪除檔案夾時，裡面的剪切片段會留在你的資料庫裡。檔案夾透過 iCloud 同步，所以在你所有的裝置上都一樣。",
+  "back": "Now you can put cutlings into folders. In the picker click + and choose \"New Folder\", then Control-click a cutling and choose \"Move to Folder\". Folders sit at the very top of \"Saved\" and open in place: press the Return key to open the selected folder, press the Esc key or click the \"Back\" button to get back outside. Searching from the top still finds the cutlings in folders; when you delete a folder, the cutlings inside stay in your library. Folders sync through iCloud, so they are the same on all your devices."
+ },
+ "mac_pictures": {
+  "text": "在你的其他裝置上把圖像設為照片或 App 圖示的剪切片段，現在在選擇器裡也會顯示那張圖。",
+  "back": "A cutling whose icon was set to a photo or an App icon on your other device now also shows that picture in the picker."
+ },
+ "mac_fixes": {
+  "text": "選擇器裡的 +、「更多」和「返回」按鈕現在按一下圓圈上任何位置都會回應，在「已儲存」和「歷史」之間切換時，列表也不再滑動。已釘選的剪切片段現在在你所有的裝置上都會保持釘選。另外，Cutling 解鎖後，設定裡不再顯示一張說明已解鎖的卡片。",
+  "back": "The +, \"More\" and \"Back\" buttons in the picker now respond when clicked anywhere on the circle, and when switching between \"Saved\" and \"History\", the list also no longer slides. Pinned cutlings now stay pinned on all your devices. Also, after Cutling is unlocked, Settings no longer shows a card saying it is unlocked."
+ }
+}

@@ -1071,3 +1071,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "Sentuh dan tahan **%@**, kemudian pilih **Padam**.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Ia tidak hilang. Ketik %@ di atas, kemudian **Baru dipadam**.";
 "Clear" = "Kosongkan";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Apl";
+"Symbols" = "Simbol";
+"Choose Photo" = "Pilih Foto";
+"Photo" = "Foto";
+"Type an app’s name in Search to use its icon." = "Taipkan nama apl dalam Cari untuk menggunakan ikonnya.";
+"No apps found" = "Tiada apl ditemui";
+"The App Store can’t be reached." = "App Store tidak dapat dicapai.";
+"Dictate" = "Imlak";
+"Stop Dictation" = "Hentikan Imlak";
+"Allow Dictation" = "Benarkan Imlak";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "Untuk mencari dengan bercakap, benarkan Mikrofon dan Pengecaman Pertuturan untuk Cutling dalam Seting.";
+/* MARK: - Folders */
+"Folders" = "Folder";
+"New Folder" = "Folder Baharu";
+"Move to Folder" = "Alih ke Folder";
+"Delete Folder" = "Padam Folder";
+"Delete “%@”?" = "Padam “%@”?";
+"The cutlings in it stay in your library, outside any folder." = "Cutling di dalamnya kekal dalam pustaka anda, di luar mana-mana folder.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "Sentuh dan tahan kad, kemudian pilih Alih ke Folder untuk meletakkannya di sini.";
+"Fill-In Suggestions" = "Cadangan untuk Ruang Kosong";
+"Suggest Dates" = "Cadangkan Tarikh";
+"Look in Copied Text Automatically" = "Cari Automatik dalam Teks yang Disalin";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "Apabila mati, Cutling hanya mencari ketika anda mengetik “Cari dalam Teks yang Disalin”. Hidup atau mati, papan kekunci tetap memerlukan Akses penuh.";
+"Offer Shared Values in the Keyboard" = "Tawarkan Data Dikongsi dalam Papan Kekunci";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "Ditawarkan selama 10 minit selepas anda menggunakan “Isi Cutling”. Yang disimpan hanya data yang ditemui, bukan teks atau imejnya.";

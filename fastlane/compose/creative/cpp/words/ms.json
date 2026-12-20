@@ -31,7 +31,7 @@
   "8": {
    "h": "Semua|peranti.",
    "s": "iPhone, iPad dan Mac, segerak.",
-   "f": "Bayar sekali. Tiada akaun, tiada langganan."
+   "f": "Tiada akaun, tiada langganan."
   }
  },
  "demo": {
@@ -67,7 +67,7 @@
   },
   "6": {
    "h": "iPhone, iPad|*dan Mac*",
-   "f": "Bayar sekali. Tiada akaun, tiada langganan."
+   "f": "Tiada akaun, tiada langganan."
   }
  },
  "night_qr": {
@@ -88,7 +88,7 @@
   },
   "6": {
    "h": "Pada iPhone,|iPad dan|*Mac anda.*",
-   "f": "Bayar sekali. Tiada akaun, tiada langganan."
+   "f": "Tiada akaun, tiada langganan."
   }
  }
 }

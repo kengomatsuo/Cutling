@@ -74,6 +74,10 @@ struct MainContentView: View {
     /// Whether the Pinned group is folded, kept per device.
     @AppStorage("pinnedGroupFolded") private var pinnedFolded = false
     @State private var searchIsPresented = false
+    #if os(iOS)
+    /// Search cutlings' mic.
+    @State private var searchDictation = SearchDictation()
+    #endif
 
     // MARK: Mode & Selection
     @State private var mode: MainContentMode = .browsing
@@ -88,6 +92,11 @@ struct MainContentView: View {
     /// The card whose icon and colour its menu's Choose Icon is changing.
     @State var iconItem: Cutling?
     @State var fillRequest: FillRequest?
+    /// The folder open in place: its cutlings fill the grid, under its name and a back button.
+    @State var openFolderID: UUID?
+    @State var folderSheet: FolderSheet?
+    @State var folderPrompt: FolderPrompt?
+    @State var folderNameDraft = ""
     @State private var scrollRequest: GridScrollRequest?
     /// The cards Select mode has selected, which the grid's collection view keeps and tells the screen.
     @State private var selectedCutlingIDs: Set<UUID> = []
@@ -99,10 +108,11 @@ struct MainContentView: View {
     #if os(iOS)
     /// The window this grid sits in, for the share sheet it and its cards present.
     @State var hostWindow = HostWindow()
-    /// The window's width class, which keys the toolbar's items: an iPhone Duo unfolding moves the bar's items from the
+    /// The window's width class. It keys the toolbar's items: an iPhone Duo unfolding moves the bar's items from the
     /// outer screen's side bar to the inner one's, and items that are zoom transition sources came back as an empty capsule
     /// until the app relaunched (iOS 27.2). Items rebuilt for the new width class keep their buttons and their zoom.
-    @Environment(\.horizontalSizeClass) private var toolbarWidthClass
+    /// Compact, the split view is folded to the library alone, which then shows no way back to the hidden sidebar.
+    @Environment(\.horizontalSizeClass) private var widthClass
     #endif
     @State private var hasScrolledToNew = false
 
@@ -154,11 +164,45 @@ struct MainContentView: View {
     }
     #endif
 
-    /// What the grid shows, in pinned-first order (`Cutling.pinnedFirst`, the rule every list shares).
+    /// The open folder while it exists: one deleted meanwhile (here, or on another device) leaves the library at its top.
+    var openFolder: CutlingFolder? { store.folder(openFolderID) }
+
+    /// What the grid shows, in pinned-first order (`Cutling.pinnedFirst`, the rule every list shares): the open folder's
+    /// cutlings, or those outside any folder; a search at the top looks through every cutling, in a folder or not.
     private var shown: (pinned: [Cutling], rest: [Cutling]) {
-        let live = store.cutlings.filter { !$0.isExpired }
+        let scope = searchText.isEmpty || openFolder != nil ? store.contents(of: openFolder?.id) : store.cutlings
+        let live = scope.filter { !$0.isExpired }
         return searchText.isEmpty ? Cutling.pinnedFirst(live) : Cutling.pinnedFirst(live.filter { $0.matchesSearch(searchText) })
     }
+
+    #if os(iOS)
+    /// The sidebar's selection, read from what the library shows: Recently Deleted while it is open, else the open folder,
+    /// else the library's top. Picking a folder does what a tap on its card does; picking Cutlings leaves the folder.
+    private var sidebarPlace: Binding<LibraryPlace?> {
+        Binding<LibraryPlace?> {
+            if showRecentlyDeleted { return .recentlyDeleted }
+            return openFolder.map { LibraryPlace.folder($0.id) } ?? .cutlings
+        } set: { place in
+            switch place {
+            case .recentlyDeleted:
+                showRecentlyDeleted = true
+            case .folder(let id):
+                showRecentlyDeleted = false
+                openFolderID = id
+            case .cutlings, nil:
+                showRecentlyDeleted = false
+                openFolderID = nil
+            }
+        }
+    }
+
+    /// The folder cards, at the top of the library while nothing is searched.
+    private var gridFolders: [GridFolder] {
+        guard openFolder == nil, searchText.isEmpty else { return [] }
+        let counts = store.folderCounts
+        return store.folders.map { GridFolder(folder: $0, count: counts[$0.id] ?? 0) }
+    }
+    #endif
 
     /// Cross-platform accessor for the current selected IDs.
     private var selectedIDs: Set<UUID> { selectedCutlingIDs }
@@ -235,6 +279,12 @@ struct MainContentView: View {
     // MARK: - Body
 
     var body: some View {
+        // One split view at every width, as Shortcuts keeps its library: the sidebar of the library's places and folders
+        // beside the cards where the width is regular (iPad, the open iPhone Duo), folded to the cards alone where it is
+        // compact. iOS folds and unfolds it in place, so an editor pushed or presented stays open with its edits.
+        NavigationSplitView(preferredCompactColumn: .constant(.detail)) {
+            LibrarySidebar(store: store, place: sidebarPlace, isSelecting: mode == .selecting)
+        } detail: {
         NavigationStack {
             mainContent
                 .modifier(SheetsModifier(
@@ -252,6 +302,8 @@ struct MainContentView: View {
                         .environmentObject(store)
                 }
                 .background(cardMenuPresenters)
+                .modifier(FolderPresenters(store: store, sheet: $folderSheet, prompt: $folderPrompt, nameDraft: $folderNameDraft,
+                                           moved: { mode = .browsing }))
                 .sheet(item: $fillRequest) { request in
                     FillInForm(cutling: request.item, actionTitle: "Copy",
                                runShortcut: { await ShortcutRunner.shared.run($0, input: $1) }) { values in
@@ -370,6 +422,7 @@ struct MainContentView: View {
                                     initialWasTruncated: draft.wasTruncated,
                                     initialFormat: draft.format,
                                     initialFromClipboard: draft.fromClipboard,
+                                    initialFolder: draft.folder,
                                     presentedAsSheet: true
                                 )
                             case .image:
@@ -378,6 +431,7 @@ struct MainContentView: View {
                                     initialName: draft.name,
                                     initialImageData: draft.imageData,
                                     initialExpiresAt: draft.expiresAt,
+                                    initialFolder: draft.folder,
                                     presentedAsSheet: true
                                 )
                             }
@@ -445,6 +499,7 @@ struct MainContentView: View {
                 }
                 #endif
         }
+        }
         #if os(iOS)
         .lessonStrip(on: .library)
         .sheet(isPresented: Binding(get: { lessonsRouter.showList }, set: { lessonsRouter.showList = $0 })) {
@@ -492,13 +547,17 @@ struct MainContentView: View {
             handleDroppedItem(first)
             return true
         }
-        .navigationTitle("Cutlings")
+        .navigationTitle(openFolder.map { Text(verbatim: $0.name) } ?? Text("Cutlings"))
         #if os(iOS)
         .navigationBarTitleDisplayMode(.large)
+        // Folded, the sidebar lies under the cards with nothing to go back to, as before the split view: no back button,
+        // and with it no edge swipe.
+        .navigationBarBackButtonHidden(widthClass == .compact)
         #endif
-        .modifier(SubtitleModifier(count: store.cutlings.count, counted: store.countedCount))
+        .modifier(SubtitleModifier(count: openFolder.map { store.contents(of: $0.id).count } ?? store.cutlings.count, counted: store.countedCount))
         .searchable(text: $searchText, isPresented: $searchIsPresented, prompt: "Search cutlings")
         #if os(iOS)
+        .searchFieldMic(text: $searchText, dictation: searchDictation)
         .toolbar(showBottomBar ? .visible : .hidden, for: .bottomBar)
         // An iPad keyboard's ⌘N and ⌘F, as Notes and Shortcuts have them (shown in the list a held ⌘ brings up); with a
         // keyboard attached no key reached the + button or the search field.
@@ -508,17 +567,27 @@ struct MainContentView: View {
                 Button("New Text Cutling") { newTextCutling() }.keyboardShortcut("n", modifiers: .command)
                     .disabled(mode != .browsing)
                 Button("Search") { searchIsPresented = true }.keyboardShortcut("f", modifiers: .command)
+                // ⌘[ leaves an open folder, as it goes back in Files and Shortcuts.
+                Button("Back") { openFolderID = nil }.keyboardShortcut("[", modifiers: .command)
+                    .disabled(openFolder == nil || mode != .browsing)
             }
             .opacity(0).frame(width: 0, height: 0).allowsHitTesting(false).accessibilityHidden(true)
         }
         #endif
         .toolbar {
             #if os(iOS)
+            if mode == .browsing, openFolder != nil {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button { openFolderID = nil } label: { Image(systemName: "chevron.backward") }
+                        .accessibilityLabel(Text("Back"))
+                        .accessibilityIdentifier("folderBackButton")
+                }
+            }
             if mode == .browsing {
                 if #available(iOS 26, *) {
                     ToolbarItem(placement: .primaryAction) {
                         addMenu
-                            .id(toolbarWidthClass)
+                            .id(widthClass)
                     }
                     .matchedTransitionSource(id: addButtonZoomID, in: zoomNamespace)
                 } else {
@@ -539,7 +608,7 @@ struct MainContentView: View {
                         }
                         .accessibilityIdentifier("keyboardToolbarButton")
                         .popoverTip(lessonsWhereTip, arrowEdge: .top)
-                        .id(toolbarWidthClass)
+                        .id(widthClass)
                     }
                     .matchedTransitionSource(id: keyboardButtonZoomID, in: zoomNamespace)
                 } else {
@@ -568,7 +637,7 @@ struct MainContentView: View {
             ToolbarItemGroup(placement: .primaryAction) {
                 #if os(iOS)
                 primaryToolbarContent
-                    .id(toolbarWidthClass)
+                    .id(widthClass)
                 #else
                 primaryToolbarContent
                 #endif
@@ -577,7 +646,7 @@ struct MainContentView: View {
             #if os(iOS)
             ToolbarItemGroup(placement: .bottomBar) {
                 bottomToolbarContent
-                    .id(toolbarWidthClass)
+                    .id(widthClass)
             }
             #endif
             #if os(macOS)
@@ -668,7 +737,12 @@ struct MainContentView: View {
     @ViewBuilder
     private var gridScrollView: some View {
         let groups = shown
-        if groups.pinned.isEmpty && groups.rest.isEmpty {
+        #if os(iOS)
+        let folders = gridFolders
+        #else
+        let folders: [CutlingFolder] = []
+        #endif
+        if groups.pinned.isEmpty && groups.rest.isEmpty && folders.isEmpty {
             ScrollView {
                 #if os(iOS)
                 if let info = lessonsCard {
@@ -676,7 +750,13 @@ struct MainContentView: View {
                 }
                 #endif
                 Group {
-                    if searchText.isEmpty {
+                    if searchText.isEmpty, openFolder != nil {
+                        ContentUnavailableView(
+                            "No Cutlings Yet",
+                            systemImage: "folder",
+                            description: Text("Touch and hold a card, then choose Move to Folder to put it here.")
+                        )
+                    } else if searchText.isEmpty {
                         ContentUnavailableView(
                             "No Cutlings Yet",
                             systemImage: "tray",
@@ -693,9 +773,11 @@ struct MainContentView: View {
             #if os(iOS)
             CutlingGridView(
                 store: store,
+                folders: folders,
+                page: openFolder?.id,
                 pinned: groups.pinned,
                 rest: groups.rest,
-                showsGroups: searchText.isEmpty && !groups.pinned.isEmpty,
+                showsGroups: searchText.isEmpty && (!groups.pinned.isEmpty || !folders.isEmpty),
                 pinnedFolded: pinnedFolded,
                 isSelecting: mode == .selecting,
                 canReorder: mode == .browsing && searchText.isEmpty,
@@ -706,6 +788,7 @@ struct MainContentView: View {
                 scrollRequest: scrollRequest,
                 selectedIDs: $selectedCutlingIDs,
                 actions: cardActions,
+                folderActions: folderActions,
                 toggleFold: {
                     pinnedFolded.toggle()
                     // A folded card can't be seen or tapped, so it leaves the selection, as Delete and Share act on what shows.
@@ -724,7 +807,8 @@ struct MainContentView: View {
     #if os(iOS)
     /// The lessons card, while it is offered, not closed and a lesson is left; not while searching or selecting.
     private var lessonsCard: LessonsCardInfo? {
-        guard lessons.offered, !lessons.cardClosed, lessons.remaining > 0, searchText.isEmpty, mode == .browsing else { return nil }
+        guard lessons.offered, !lessons.cardClosed, lessons.remaining > 0, searchText.isEmpty, mode == .browsing,
+              openFolder == nil else { return nil }
         return LessonsCardInfo(
             done: lessons.doneCount, total: lessons.visible.count,
             next: lessons.next(keyboardAdded: keyboardStatus.keyboardAdded).map { String(localized: $0.title) },
@@ -761,13 +845,24 @@ struct MainContentView: View {
             Button {
                 let canAddImage = store.canAdd(.image)
                 if canAddImage.allowed {
-                    activeSheet = .newCutling(NewCutlingDraft(kind: .image))
+                    activeSheet = .newCutling(NewCutlingDraft(kind: .image, folder: openFolder?.id))
                 } else {
-                    unlockDraft = NewCutlingDraft(kind: .image)
+                    unlockDraft = NewCutlingDraft(kind: .image, folder: openFolder?.id)
                     limitAlertMessage = canAddImage.reason ?? String(localized: "Cannot add image cutling")
                 }
             } label: {
                 Label("Image Cutling", systemImage: "photo")
+            }
+            // Folders sit at the top of the library, one level deep, as in Shortcuts.
+            if openFolder == nil {
+                Divider()
+                Button {
+                    folderNameDraft = ""
+                    folderPrompt = .new(moving: [])
+                } label: {
+                    Label("New Folder", systemImage: "folder.badge.plus")
+                        .accessibilityIdentifier("newFolder")
+                }
             }
         } label: {
             Image(systemName: "plus")
@@ -781,9 +876,9 @@ struct MainContentView: View {
     private func newTextCutling() {
         let canAddText = store.canAdd(.text)
         if canAddText.allowed {
-            activeSheet = .newCutling(NewCutlingDraft(kind: .text))
+            activeSheet = .newCutling(NewCutlingDraft(kind: .text, folder: openFolder?.id))
         } else {
-            unlockDraft = NewCutlingDraft(kind: .text)
+            unlockDraft = NewCutlingDraft(kind: .text, folder: openFolder?.id)
             limitAlertMessage = canAddText.reason ?? String(localized: "Cannot add text cutling")
         }
     }
@@ -910,6 +1005,17 @@ struct MainContentView: View {
         }
         .disabled(selectedIDs.isEmpty)
         Spacer()
+        #if os(iOS)
+        // Shortcuts' Move, for the cards selected.
+        Button {
+            folderSheet = .move(selectedIDs)
+        } label: {
+            Image(systemName: "folder")
+        }
+        .disabled(selectedIDs.isEmpty)
+        .accessibilityLabel(Text("Move to Folder"))
+        Spacer()
+        #endif
         Button(role: .destructive) {
             if !selectedIDs.isEmpty {
                 showDeleteConfirmation = true
@@ -1133,6 +1239,8 @@ struct MainContentView: View {
         copy.id = UUID()
         copy.imageFilename = nil
         copy.createdDate = Date()
+        // Dropped here, it goes where the library is open, never into a folder of the place it came from.
+        copy.folder = openFolder?.id
         let check = store.canAdd(copy)
         guard check.allowed else {
             if store.needsUnlock {
@@ -1203,6 +1311,8 @@ struct MainContentView: View {
     /// Continue brings the editor back with the item in it, so nothing they were adding is lost.
     @MainActor
     private func present(_ draft: NewCutlingDraft) {
+        var draft = draft
+        draft.folder = openFolder?.id
         let check = store.canAdd(draft.kind)
         if check.allowed {
             activeSheet = .newCutling(draft)

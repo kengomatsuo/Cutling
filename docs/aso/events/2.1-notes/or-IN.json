@@ -1,0 +1,42 @@
+{
+ "folders": {
+  "text": "ଏବେ ଆପଣ ନିଜ କଟ୍‌ଲିଂଗୁଡ଼ିକୁ ଫୋଲ୍ଡରରେ ରଖିପାରିବେ, ଲାଇବ୍ରେରୀ ଲମ୍ବା ହୋଇଗଲେ ଏହା କାମରେ ଆସେ। + ଟାପ୍ କରି “ନୂଆ ଫୋଲ୍ଡର” ବାଛନ୍ତୁ; ତା’ପରେ ଫୋଲ୍ଡରଟିକୁ ଚାପି ଧରି “ଆଇକନ୍ ଚୟନ କରନ୍ତୁ”ରେ ତାକୁ ଏକ ଆଇକନ୍ ଓ ରଙ୍ଗ ଦିଅନ୍ତୁ। କାର୍ଡଗୁଡ଼ିକୁ ଟାଣି ଏକ ଫୋଲ୍ଡର ଉପରେ ଛାଡ଼ନ୍ତୁ, କିମ୍ବା କେତୋଟି ବାଛି “ଫୋଲ୍ଡରକୁ ଘୁଞ୍ଚାନ୍ତୁ” ବ୍ୟବହାର କରନ୍ତୁ। ଫୋଲ୍ଡର ଆପଣଙ୍କ ଲାଇବ୍ରେରୀ ଭିତରେ ହିଁ ଖୋଲେ, ଆଉ ଲାଇବ୍ରେରୀର ଉପରୁ କରାଯାଇଥିବା ସନ୍ଧାନ ଭିତରେ ଥିବା କଟ୍‌ଲିଂଗୁଡ଼ିକୁ ମଧ୍ୟ ଖୋଜି ପାଏ। ଏକ ଫୋଲ୍ଡର ବିଲୋପ କଲେ, ତାହାର କଟ୍‌ଲିଂଗୁଡ଼ିକ ଆପଣଙ୍କ ଲାଇବ୍ରେରୀରେ ହିଁ ରହେ।",
+  "back": "Now you can keep your own cutlings in folders, if the library becomes long this comes in handy. Tapping + choose “New Folder”; then pressing and holding the folder, in “Choose Icon” give it an icon and color. Drag the cards and drop them on a folder, or choosing a few use “Move to Folder”. The folder opens inside your library itself, and a search done from the top of the library also finds the cutlings that are inside. If you delete a folder, its cutlings stay in your library itself."
+ },
+ "keyboard_folders": {
+  "text": "ଆପଣଙ୍କ ଫୋଲ୍ଡରଗୁଡ଼ିକ Cutling କୀବୋର୍ଡରେ ମଧ୍ୟ ଅଛି। ଗୋଟିଏ ଟାପ୍ କଲେ ତାହାର କଟ୍‌ଲିଂଗୁଡ଼ିକ ସେହି ସ୍ଥାନରେ ଖୋଲେ, ଫେରିବା ପାଇଁ ଏକ “ପଛକୁ” କୀ ସହିତ। ଫୋଲ୍ଡରଗୁଡ଼ିକ iCloud ମାଧ୍ୟମରେ ସିଙ୍କ ହୁଏ, ତେଣୁ ଆପଣଙ୍କ ସବୁ ଡିଭାଇସରେ ସେଗୁଡ଼ିକ ସମାନ ରହେ।",
+  "back": "Your folders are also on the Cutling keyboard. If you tap one, its cutlings open in the same place, with a “Back” key for returning. The folders sync through iCloud, so on all your devices they stay the same."
+ },
+ "sidebar": {
+  "text": "iPad ରେ, ଓ iPhone Duo ଖୋଲା ଥିଲେ ସେଥିରେ, ଲାଇବ୍ରେରୀରେ ଏକ ସାଇଡବାର୍ ଅଛି, ଯେଉଁଥିରେ “କଟ୍‌ଲିଂଗୁଡ଼ିକ”, “ସମ୍ପ୍ରତି ବିଲୋପିତ” ଓ ଆପଣଙ୍କ ଫୋଲ୍ଡରଗୁଡ଼ିକ ଥାଏ। ସେଠାରେ “ଆଇକନ୍ ଚୟନ କରନ୍ତୁ” ସ୍କ୍ରିନର ମଝିରେ ଖୋଲେ, ଆଉ ଯେତେ ଦୂର ସ୍କ୍ରୋଲ୍ କଲେ ବି ଛୋଟ ଆଇକନ୍‌ଟି ଉପର ବାରରେ ରହେ।",
+  "back": "On iPad, and on iPhone Duo if it is open, the library has a sidebar, in which there are “Cutlings”, “Recently Deleted” and your folders. There “Choose Icon” opens in the middle of the screen, and however far you scroll, the small icon stays in the top bar."
+ },
+ "icon_pictures": {
+  "text": "ଏବେ ଏକ କାର୍ଡର ଆଇକନ୍ ଆପଣଙ୍କ ଗୋଟିଏ ଫଟୋ କିମ୍ବା କୌଣସି ଆପର ଆଇକନ୍ ହୋଇପାରେ। “ଆଇକନ୍ ଚୟନ କରନ୍ତୁ”ରେ “ଛବି” ତଳେ ଏକ ଫଟୋ ବାଛନ୍ତୁ, କିମ୍ବା ଏକ ଆପର ନାମ ଟାଇପ୍ କରି “ଆପ୍ସ” ତଳେ ତାର ଆଇକନ୍ ଟାପ୍ କରନ୍ତୁ। ଆପ୍ ଆଇକନ୍ App Store ରୁ ଆସେ, ତେଣୁ ଗୋଟିଏ ଖୋଜିବା ପାଇଁ ଇଣ୍ଟରନେଟ୍ ସଂଯୋଗ ଦରକାର। ଥରେ ବାଛିଲେ, ଛବିଟି ଆପଣଙ୍କ ଡିଭାଇସରେ ସଞ୍ଚିତ ରହେ, Cutling କୀବୋର୍ଡରେ ଦେଖାଯାଏ, ଅଫଲାଇନରେ କାମ କରେ ଓ କାର୍ଡ ସହ iCloud ମାଧ୍ୟମରେ ସିଙ୍କ ହୁଏ।",
+  "back": "Now a card's icon can be one photo of yours or some app's icon. In “Choose Icon” choose a photo under “Image”, or typing an app's name tap its icon under “Apps”. App icons come from the App Store, so to find one an internet connection is needed. Once chosen, the picture stays stored on your device, is seen on the Cutling keyboard, works offline and syncs through iCloud with the card."
+ },
+ "voice_search": {
+  "text": "କହି ସନ୍ଧାନ କରନ୍ତୁ। ଆପଣଙ୍କ ଲାଇବ୍ରେରୀ, “ଆଇକନ୍ ଚୟନ କରନ୍ତୁ” ଓ “ଭେରିଏବଲ୍”ର ସନ୍ଧାନ ଫିଲ୍ଡରେ ଏବେ ଏକ ମାଇକ୍ରୋଫୋନ ଅଛି। ଆପଣ ଯାହା କୁହନ୍ତି ତାହା ଆପଣଙ୍କ iPhone ବା iPad ରେ ହିଁ ଚିହ୍ନଟ ହୁଏ, ତେଣୁ ଯେଉଁଠି ଆପଣଙ୍କ ଡିଭାଇସ୍ ଆପଣଙ୍କ ଭାଷାରେ ଏହା କରିପାରେ, ସେଠି ମାଇକ୍ରୋଫୋନ ଦେଖାଯାଏ।",
+  "back": "Search by speaking. In the search fields of your library, of “Choose Icon” and of “Variables” there is now a microphone. What you say is recognized on your iPhone or iPad itself, so wherever your device can do this in your language, there the microphone is seen."
+ },
+ "keyboard": {
+  "text": "ଆପଣଙ୍କ ପାଖରେ ହଜାର ହଜାର କଟ୍‌ଲିଂ ଥିଲେ Cutling କୀବୋର୍ଡ ଏବେ ଶୀଘ୍ର ଖୋଲେ। କୀବୋର୍ଡରୁ ଏକ କଟ୍‌ଲିଂ ଟାଇପ୍ କରିବା ପରେ, ତାହା ଆଉ ସେହି କଟ୍‌ଲିଂ କିମ୍ବା ପ୍ରାୟ ସେହିପରି ଗୋଟିଏକୁ ତୁରନ୍ତ ଆପଣଙ୍କୁ ପରାମର୍ଶ ଦିଏ ନାହିଁ।",
+  "back": "If you have thousands of cutlings, the Cutling keyboard now opens quickly. After typing a cutling from the keyboard, it no longer suggests to you right away that cutling or one almost like it."
+ },
+ "fixes": {
+  "text": "ପିନ୍ କରାଯାଇଥିବା କଟ୍‌ଲିଂଗୁଡ଼ିକ ଏବେ ଆପଣଙ୍କ ସବୁ ଡିଭାଇସରେ ପିନ୍ ହୋଇ ରହେ। iOS 17 ରେ “ଆଇକନ୍ ଚୟନ କରନ୍ତୁ” କେବଳ iOS ର ପରବର୍ତ୍ତୀ ସଂସ୍କରଣରେ ଥିବା ସିମ୍ବଲ୍ ପାଇଁ ଆଉ ଖାଲି ଘର ଦେଖାଏ ନାହିଁ। ଆଉ Cutling ଅନଲକ୍ ହେବା ପରେ, ସେଟିଂସ୍‌ରେ ଏହା କହୁଥିବା କାର୍ଡ ଆଉ ଦେଖାଯାଏ ନାହିଁ।",
+  "back": "Pinned cutlings now stay pinned on all your devices. On iOS 17 “Choose Icon” no longer shows empty boxes for symbols that are only in later versions of iOS. And after Cutling is unlocked, a card saying this is no longer seen in Settings."
+ },
+ "mac_folders": {
+  "text": "ଏବେ ଆପଣ ନିଜ କଟ୍‌ଲିଂଗୁଡ଼ିକୁ ଫୋଲ୍ଡରରେ ରଖିପାରିବେ। ପିକର୍‌ରେ + କ୍ଲିକ୍ କରି “ନୂଆ ଫୋଲ୍ଡର” ବାଛନ୍ତୁ, ତା’ପରେ Control କୀ ଦବାଇ ଧରି ଏକ କଟ୍‌ଲିଂରେ କ୍ଲିକ୍ କରନ୍ତୁ ଓ “ଫୋଲ୍ଡରକୁ ଘୁଞ୍ଚାନ୍ତୁ” ବାଛନ୍ତୁ। ଆପଣଙ୍କ ଫୋଲ୍ଡରଗୁଡ଼ିକ “ସଞ୍ଚୟ ହୋଇଥିବା”ର ଉପରେ ରହେ ଓ ସେଇଠି ହିଁ ଖୋଲେ: Return ବଛାଯାଇଥିବା ଫୋଲ୍ଡରଟି ଖୋଲେ, ଆଉ Esc କିମ୍ବା “ପଛକୁ” ବଟନ୍ ଆପଣଙ୍କୁ ପୁଣି ବାହାରକୁ ଆଣେ। ଉପରୁ କରାଯାଇଥିବା ସନ୍ଧାନ ଫୋଲ୍ଡର ଭିତରର କଟ୍‌ଲିଂଗୁଡ଼ିକୁ ମଧ୍ୟ ଖୋଜି ପାଏ, ଆଉ ଏକ ଫୋଲ୍ଡର ବିଲୋପ କଲେ, ତାହାର କଟ୍‌ଲିଂଗୁଡ଼ିକ ଆପଣଙ୍କ ଲାଇବ୍ରେରୀରେ ହିଁ ରହେ। ଫୋଲ୍ଡରଗୁଡ଼ିକ iCloud ମାଧ୍ୟମରେ ସିଙ୍କ ହୁଏ, ତେଣୁ ଆପଣଙ୍କ ସବୁ ଡିଭାଇସରେ ସେଗୁଡ଼ିକ ସମାନ ରହେ।",
+  "back": "Now you can keep your own cutlings in folders. Clicking + in the picker choose “New Folder”, then holding down the Control key click on a cutling and choose “Move to Folder”. Your folders stay at the top of “Saved” and open right there: Return opens the selected folder, and Esc or the “Back” button brings you out again. A search done from the top also finds the cutlings inside the folders, and if you delete a folder, its cutlings stay in your library itself. The folders sync through iCloud, so on all your devices they stay the same."
+ },
+ "mac_pictures": {
+  "text": "ଆପଣଙ୍କ ଅନ୍ୟ ଏକ ଡିଭାଇସରେ ବଛାଯାଇଥିବା ଫଟୋ କିମ୍ବା ଆପ୍ ଆଇକନ୍ ଯେଉଁ କଟ୍‌ଲିଂର ଆଇକନ୍, ସେହି କଟ୍‌ଲିଂ ଏବେ ପିକର୍‌ରେ ସେହି ଛବି ଦେଖାଏ।",
+  "back": "The cutling whose icon is a photo or app icon chosen on another device of yours, that cutling now shows that picture in the picker."
+ },
+ "mac_fixes": {
+  "text": "ପିକର୍‌ର +, “ଅଧିକ” ଓ “ପଛକୁ” ବଟନ୍ ଏବେ ସେମାନଙ୍କ ବୃତ୍ତର ଯେକୌଣସି ସ୍ଥାନରେ କ୍ଲିକ୍ ନିଏ, ଆଉ “ସଞ୍ଚୟ ହୋଇଥିବା” ଓ “ଇତିହାସ” ମଧ୍ୟରେ ବଦଳାଇଲେ ତାଲିକା ଆଉ ଖସେ ନାହିଁ। ପିନ୍ କରାଯାଇଥିବା କଟ୍‌ଲିଂଗୁଡ଼ିକ ଏବେ ଆପଣଙ୍କ ସବୁ ଡିଭାଇସରେ ପିନ୍ ହୋଇ ରହେ। ଆଉ Cutling ଅନଲକ୍ ହେବା ପରେ, ସେଟିଂସ୍‌ରେ ଏହା କହୁଥିବା କାର୍ଡ ଆଉ ଦେଖାଯାଏ ନାହିଁ।",
+  "back": "The picker's +, “More” and “Back” buttons now take the click at any place on their circle, and when switching between “Saved” and “History” the list no longer slips. Pinned cutlings now stay pinned on all your devices. And after Cutling is unlocked, a card saying this is no longer seen in Settings."
+ }
+}

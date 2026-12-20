@@ -31,15 +31,18 @@ PATHS = {
     "app + (text editor save)":        ("Cutling/TextDetailView.swift", "private func saveAndDismiss", GUARD),
     "app + (image editor save)":       ("Cutling/ImageDetailView.swift", "private func saveCutling", GUARD),
     "drop and paste into the grid":    ("Cutling/MainContentView.swift", "private func present(_ draft", GUARD),
-    "iPhone Duplicate":                ("Cutling/CardView.swift", "private func duplicate()", GUARD),
+    "a cutling dropped from elsewhere": ("Cutling/MainContentView.swift", "private func handleDroppedCutling", GUARD),
+    "iPhone Duplicate":                ("Cutling/MainContentView+Cards.swift", "private func duplicateCard(", GUARD),
     "store.duplicate":                 ("Cutling/CutlingStore.swift", "func duplicate(", GUARD),
-    "Recently Deleted restore (store)": ("Cutling/CutlingStore.swift", "func restore(", GUARD),
+    "Recently Deleted restore (store)": ("Cutling/CutlingStore.swift", "func restore(", ("restoreBlockReason(",)),
+    "Recently Deleted restore (its limit)": ("Cutling/CutlingStore.swift", "func restoreBlockReason(", GUARD),
     "Recently Deleted restore (iPhone)": ("Cutling/RecentlyDeletedView.swift", "private func recover(", GUARD),
-    "Recently Deleted restore (Mac)":  ("Cutling/Mac/MacSettingsView.swift", "private func restore(", GUARD),
+    "Recently Deleted restore (Mac)":  ("Cutling/Mac/RecentlyDeletedWindow.swift", "private func recover(", GUARD + ("restoreBlockReason(",)),
     "import text replacements (store)": ("Cutling/CutlingStore.swift", "func importTextReplacements(", GUARD),
     "import text replacements (screen)": ("Cutling/KeyboardView.swift", "store.importTextReplacements()", GUARD),
     "Mac Save as Cutling":             ("Cutling/CutlingStore.swift", "func promoteHistoryToSaved(", GUARD),
-    "Mac + and Duplicate":             ("Cutling/Mac/MacPickerView.swift", "private func unlockFirst(", GUARD),
+    "Mac +":                           ("Cutling/Mac/MacPickerModel.swift", "func openAddWindow(", GUARD),
+    "Mac Duplicate and Save":          ("Cutling/Mac/MacPickerModel.swift", "private func unlockFirst(", GUARD),
     "pending items (store)":           ("Cutling/CutlingStore.swift", "func savePending(", GUARD),
     "keyboard clip, image":            ("CutlingKeyboard/KeyboardViewController.swift", "private func addImageFromClipboard", GUARD),
     "keyboard clip, text":             ("CutlingKeyboard/KeyboardViewController.swift", "private func addTextFromClipboard", GUARD),
@@ -62,6 +65,8 @@ KNOWN = {
     "Cutling/TextDetailView.swift", "Cutling/ImageDetailView.swift", "Cutling/SaveTextToCutlingIntent.swift",
     "Cutling/SaveImageToCutlingIntent.swift", "CutlingKeyboard/KeyboardViewController.swift", "CutlingShare/ShareView.swift",
     "Cutling/SetupFlows.swift",  # the starter "Try Me", added once to an empty store, never counted
+    "Cutling/Lessons.swift",  # the lessons' "On My Way" sample, never counted
+    "Cutling/MainContentView.swift",
 }
 for folder in ("Cutling", "CutlingKeyboard", "CutlingShare", "CutlingAction", "CutlingWidgets"):
     for f in (root / folder).rglob("*.swift"):

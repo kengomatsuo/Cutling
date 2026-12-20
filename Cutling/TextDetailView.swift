@@ -28,6 +28,8 @@ struct TextDetailView: View {
 
     let existingItem: Cutling?
     let presentedAsSheet: Bool
+    /// The folder a new cutling goes in: the one open in the library when + was pressed.
+    let newFolder: UUID?
     /// What the sheet opened with, so the Discard prompt asks only about what the person changed.
     private let openedName: String
     private let openedValue: String
@@ -126,9 +128,11 @@ struct TextDetailView: View {
         initialWasTruncated: Bool = false,
         initialFormat: TextFormat? = nil,
         initialFromClipboard: Bool = false,
+        initialFolder: UUID? = nil,
         presentedAsSheet: Bool = true
     ) {
         _textFromClipboard = State(initialValue: initialFromClipboard)
+        newFolder = initialFolder
         self.existingItem = item
         self.presentedAsSheet = presentedAsSheet
         _name = State(initialValue: item?.name ?? initialName)
@@ -710,7 +714,8 @@ struct TextDetailView: View {
                         RoundedRectangle(cornerRadius: 9, style: .continuous)
                             .fill(pickedColor.gradient)
                             .frame(width: 36, height: 36)
-                            .overlay(Image(systemName: icon).symbolRenderingMode(.hierarchical).font(.system(size: 18, weight: .medium)).foregroundStyle(.white))
+                            .overlay(CutlingIconImage(icon, fillsTile: true).symbolRenderingMode(.hierarchical).font(.system(size: 18, weight: .medium)).foregroundStyle(.white))
+                            .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
                         Text("Choose Icon")
                         Spacer()
                         #if os(iOS)
@@ -921,7 +926,8 @@ struct TextDetailView: View {
                     color: Cutling.hexString(from: pickedColor),
                     inputTypeTriggers: inputTypeTriggers.isEmpty ? nil : Array(inputTypeTriggers),
                     userSetInputType: userSetInputType,
-                    format: formatToSave
+                    format: formatToSave,
+                    folder: newFolder
                 )
                 store.add(new)
                 writeWordEntry(for: new.id)
@@ -974,7 +980,8 @@ struct TextDetailView: View {
                 color: Cutling.hexString(from: pickedColor),
                 inputTypeTriggers: inputTypeTriggers.isEmpty ? nil : Array(inputTypeTriggers),
                 userSetInputType: userSetInputType,
-                format: formatToSave
+                format: formatToSave,
+                folder: newFolder
             )
             store.add(new)
             writeWordEntry(for: new.id)

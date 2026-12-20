@@ -1066,3 +1066,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "Dodirni i zadrži **%@**, pa odaberi **Obriši**.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Nije nestao. Dodirni %@ pri vrhu, pa **Nedavno izbrisano**.";
 "Clear" = "Očisti";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Aplikacije";
+"Symbols" = "Simboli";
+"Choose Photo" = "Odaberi fotografiju";
+"Photo" = "Fotografija";
+"Type an app’s name in Search to use its icon." = "Upišite naziv aplikacije u Pretraživanje da biste koristili njezinu ikonu.";
+"No apps found" = "Nema pronađenih aplikacija";
+"The App Store can’t be reached." = "App Store nije dostupan.";
+"Dictate" = "Diktiraj";
+"Stop Dictation" = "Zaustavi diktiranje";
+"Allow Dictation" = "Dopusti diktiranje";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "Za pretraživanje govorom dopustite Cutlingu Mikrofon i Prepoznavanje govora u Postavkama.";
+/* MARK: - Folders */
+"Folders" = "Mape";
+"New Folder" = "Nova mapa";
+"Move to Folder" = "Premjesti u mapu";
+"Delete Folder" = "Obriši mapu";
+"Delete “%@”?" = "Obrisati „%@”?";
+"The cutlings in it stay in your library, outside any folder." = "Cutlinzi u njoj ostaju u tvojoj knjižnici, izvan svih mapa.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "Dodirni i drži karticu, zatim odaberi Premjesti u mapu da je staviš ovdje.";
+"Fill-In Suggestions" = "Prijedlozi za popunjavanje";
+"Suggest Dates" = "Predloži datume";
+"Look in Copied Text Automatically" = "Automatski traži u kopiranom tekstu";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "Kad je isključeno, traži samo nakon dodira gumba „Potraži u kopiranom tekstu“. Potreban je puni pristup.";
+"Offer Shared Values in the Keyboard" = "Ponudi na tipkovnici podatke iz dijeljenja";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "10 minuta nakon „Popuni Cutling“. Spremaju se samo pronađeni podaci, ne i sam tekst ili slika.";

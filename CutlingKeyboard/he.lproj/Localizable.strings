@@ -84,3 +84,5 @@
 /* MARK: - Adding from the clipboard at the text limit */
 "Text storage full" = "אין יותר מקום לטקסט";
 "Added · shortened to fit" = "נוסף. קוצר כדי שייכנס";
+/* MARK: - Folders: the back key inside an open folder */
+"Back" = "חזרה";

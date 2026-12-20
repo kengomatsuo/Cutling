@@ -1074,3 +1074,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "Pindutin nang matagal ang **%@**, saka piliin ang **I-delete**.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Hindi ito nawala. I-tap ang %@ sa itaas, saka ang **Kamakailang tinanggal**.";
 "Clear" = "I-clear";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Mga App";
+"Symbols" = "Mga Simbolo";
+"Choose Photo" = "Pumili ng Larawan";
+"Photo" = "Larawan";
+"Type an app’s name in Search to use its icon." = "I-type ang pangalan ng app sa Search para magamit ang icon nito.";
+"No apps found" = "Walang nakitang app";
+"The App Store can’t be reached." = "Hindi maabot ang App Store.";
+"Dictate" = "Mag-dictate";
+"Stop Dictation" = "Ihinto ang Pag-dictate";
+"Allow Dictation" = "Payagan ang Pag-dictate";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "Para maghanap sa pagsasalita, payagan ang Mikropono at Speech Recognition para sa Cutling sa Settings.";
+/* MARK: - Folders */
+"Folders" = "Mga Folder";
+"New Folder" = "Bagong Folder";
+"Move to Folder" = "Ilipat sa Folder";
+"Delete Folder" = "I-delete ang Folder";
+"Delete “%@”?" = "I-delete ang “%@”?";
+"The cutlings in it stay in your library, outside any folder." = "Mananatili sa library mo ang mga Cutling sa loob nito, sa labas ng anumang folder.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "Pindutin at hawakan ang isang card, pagkatapos piliin ang Ilipat sa Folder para ilagay ito rito.";
+"Fill-In Suggestions" = "Mga Mungkahi sa Patlang";
+"Suggest Dates" = "Magmungkahi ng Petsa";
+"Look in Copied Text Automatically" = "Awtomatikong Maghanap sa Kinopyang Teksto";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "Kapag naka-off, maghahanap lang ang Cutling kapag tinapik mo ang “Hanapin sa Kinopyang Teksto”. Naka-on man o naka-off, kailangan ng keyboard ang Buong access.";
+"Offer Shared Values in the Keyboard" = "I-alok sa Keyboard ang Nakita sa Ibinahagi";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "Iniaalok sa loob ng 10 minuto pagkatapos gamitin ang “Punan ang Cutling”. Ang mga nakita lang ang sine-save, hindi ang teksto o larawan.";

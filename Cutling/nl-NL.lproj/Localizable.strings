@@ -1066,3 +1066,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "Houd **%@** ingedrukt en kies **Verwijder**.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Hij is niet weg. Tik bovenaan op %@ en kies **Recent verwijderd**.";
 "Clear" = "Wis";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Apps";
+"Symbols" = "Symbolen";
+"Choose Photo" = "Kies foto";
+"Photo" = "Foto";
+"Type an app’s name in Search to use its icon." = "Typ de naam van een app in Zoek om het symbool ervan te gebruiken.";
+"No apps found" = "Geen apps gevonden";
+"The App Store can’t be reached." = "De App Store is niet bereikbaar.";
+"Dictate" = "Dicteer";
+"Stop Dictation" = "Stop dicteren";
+"Allow Dictation" = "Sta dicteren toe";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "Om met je stem te zoeken, sta je in Instellingen Microfoon en Spraakherkenning toe voor Cutling.";
+/* MARK: - Folders */
+"Folders" = "Mappen";
+"New Folder" = "Nieuwe map";
+"Move to Folder" = "Verplaats naar map";
+"Delete Folder" = "Verwijder map";
+"Delete “%@”?" = "‘%@’ verwijderen?";
+"The cutlings in it stay in your library, outside any folder." = "De Cutlings erin blijven in je bibliotheek, buiten elke map.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "Houd een kaart ingedrukt en kies Verplaats naar map om hem hier te zetten.";
+"Fill-In Suggestions" = "Suggesties bij het invullen";
+"Suggest Dates" = "Datums voorstellen";
+"Look in Copied Text Automatically" = "Automatisch zoeken in gekopieerde tekst";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "Uit: alleen als je op ‘Zoek in gekopieerde tekst’ tikt. Volledige toegang is in beide gevallen nodig.";
+"Offer Shared Values in the Keyboard" = "Gedeelde waarden op toetsenbord aanbieden";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "Tot 10 minuten na ‘Cutling invullen’. Alleen de gevonden waarden worden bewaard, niet de tekst of de afbeelding.";

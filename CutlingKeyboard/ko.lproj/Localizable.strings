@@ -84,3 +84,5 @@
 /* MARK: - Adding from the clipboard at the text limit */
 "Text storage full" = "텍스트 저장 공간 가득 참";
 "Added · shortened to fit" = "추가됨 · 한도에 맞게 줄임";
+/* MARK: - Folders: the back key inside an open folder */
+"Back" = "뒤로";

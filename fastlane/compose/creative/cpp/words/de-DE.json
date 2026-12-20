@@ -31,7 +31,7 @@
   "8": {
    "h": "Auf jedem|Gerät.",
    "s": "iPhone, iPad und Mac, synchron.",
-   "f": "Einmal zahlen. Kein Konto, kein Abo."
+   "f": "Kein Konto, kein Abo."
   }
  },
  "demo": {
@@ -67,7 +67,7 @@
   },
   "6": {
    "h": "iPhone, iPad|*und Mac*",
-   "f": "Einmal zahlen. Kein Konto, kein Abo."
+   "f": "Kein Konto, kein Abo."
   }
  },
  "night_qr": {
@@ -88,7 +88,7 @@
   },
   "6": {
    "h": "Auf iPhone,|iPad und|*deinem Mac.*",
-   "f": "Einmal zahlen. Kein Konto, kein Abo."
+   "f": "Kein Konto, kein Abo."
   }
  }
 }

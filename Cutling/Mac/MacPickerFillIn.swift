@@ -15,12 +15,13 @@ private typealias Style = MacPickerStyle
 
 /// The top bar of a fill-in: Back, and the field holding the blank's name, what is typed, and "1 of 2".
 /// The fill-in's Back button: a glass circle that grows in at the toolbar's leading edge when a form opens.
+/// It also leads the toolbar in an open folder, and leaves it (`MacPickerModel.back`).
 struct MacPickerFillInBack: View {
     let model: MacPickerModel
 
     var body: some View {
         if #available(macOS 26.0, *) {
-            Button { model.fillCancel() } label: {
+            Button { model.back() } label: {
                 Image(systemName: "chevron.backward")
                     .font(.system(size: Style.Circle.icon, weight: .semibold))
                     .frame(width: Style.Circle.size, height: Style.Circle.size)
@@ -30,7 +31,7 @@ struct MacPickerFillInBack: View {
             .buttonStyle(.plain)
             .accessibilityLabel("Back")
         } else {
-            Button { model.fillCancel() } label: {
+            Button { model.back() } label: {
                 Image(systemName: "chevron.backward")
                     .font(.system(size: Style.Circle.icon, weight: .semibold))
                     .foregroundStyle(Style.Palette.label)
@@ -107,11 +108,12 @@ struct MacPickerFillInBody: View {
 
     private var title: some View {
         HStack(spacing: Style.Search.gap) {
-            Image(systemName: session.cutling.icon).symbolRenderingMode(.hierarchical)
+            CutlingIconImage(session.cutling.icon, fillsTile: true).symbolRenderingMode(.hierarchical)
                 .font(.system(size: Style.Trailing.keycapGlyph, weight: .semibold))
                 .foregroundStyle(Style.Palette.onTile)
                 .frame(width: Style.Fill.titleTile, height: Style.Fill.titleTile)
                 .background(session.cutling.tintColor, in: RoundedRectangle(cornerRadius: Style.Fill.pillRadius, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: Style.Fill.pillRadius, style: .continuous))
             Text(verbatim: session.cutling.name)
                 .font(.system(size: Style.Fill.titleFont, weight: .semibold))
                 .lineLimit(1)

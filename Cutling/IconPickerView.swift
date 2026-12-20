@@ -13,6 +13,7 @@
 //  Copyright (c) 2026 Kenneth Johannes Fang. All rights reserved.
 //
 
+import PhotosUI
 import SwiftUI
 import os
 
@@ -58,6 +59,10 @@ struct IconPickerView: View {
     /// content is held that much taller than the sheet, so the scroll stays when a search leaves one row of results,
     /// as Shortcuts' does. Back to 0 as the keyboard goes, when a short page falls back to the top.
     @State private var keyboardLift: CGFloat = 0
+    #if os(iOS) && MAIN_APP
+    /// Search Symbols' mic (the extensions that show Choose Icon do not record).
+    @State private var dictation = SearchDictation()
+    #endif
     #if os(macOS)
     /// The large icon has scrolled under the top bar: the Mac then shows it small in the bar's middle.
     @State private var iconInBar = false
@@ -188,7 +193,7 @@ struct IconPickerView: View {
                         searchRow
                         // The rows straight in the lazy stack: wrapped in a view of their own they were one child, made whole and
                         // spaced by the stack's default.
-                        let rows = IconPickerSymbols.rows(query: searchText, rowWidth: symbolRowWidth)
+                        let rows = IconPickerSymbols.rows(query: searchText, rowWidth: symbolRowWidth, pictures: pictureIcons)
                         let lastRow = rows.last?.id
                         // A card saved before Choose Icon held every symbol filled still marks its symbol's cell.
                         let chosen = Cutling.filledSymbolName(ShortcutsSymbolCatalog.drawing(of: selectedIcon))
@@ -255,14 +260,35 @@ struct IconPickerView: View {
             }
         }
         .presentationDragIndicator(.hidden)
+        .modifier(FormSheet())
         #endif
         #if os(macOS)
         .frame(minWidth: 360, idealWidth: 420, minHeight: 400, idealHeight: 560)
         #endif
     }
 
+    /// The pictures offered under Image: the one chosen, then every other picture a cutling wears, in the list's order.
+    private var pictureIcons: [String] {
+        var seen = Set<String>()
+        return ([selectedIcon] + CutlingStore.shared.cutlings.map(\.icon)).filter {
+            if case .picture = CutlingIcon($0) { seen.insert($0).inserted } else { false }
+        }
+    }
+
+    /// Search Symbols' mic is listening.
+    private var isDictating: Bool {
+        #if os(iOS) && MAIN_APP
+        dictation.phase == .listening
+        #else
+        false
+        #endif
+    }
+
     /// The search ends in the same motion as the way in: Shortcuts slides its field back down over 0.4 s.
     private func endSearch() {
+        #if os(iOS) && MAIN_APP
+        dictation.stop()
+        #endif
         withAnimation(Self.searchMotion) {
             searchText = ""
             searchShown = false
@@ -321,7 +347,8 @@ struct IconPickerView: View {
             // iOS's own search field: its magnifier, placeholder and clear button.
             // Shortcuts' field (iPhone 18 Pro Max, iOS 27.2): 32 to 408 at rest; searching, 32 to 350 with its x at 360 to 404.
             HStack(spacing: searchShown ? 10 : 0) {
-                SystemSearchField(text: $searchText, focused: $searchFocused, lift: $keyboardLift, placeholder: String(localized: "Search Symbols")) {
+                SystemSearchField(text: $searchText, focused: $searchFocused, lift: $keyboardLift, placeholder: String(localized: "Search Symbols"),
+                                  hidesClear: isDictating) {
                     // From the press itself, before the keyboard comes: the colours go and the card rises as the sheet does.
                     withAnimation(Self.searchMotion) { searchShown = true }
                 } cleared: {
@@ -331,6 +358,20 @@ struct IconPickerView: View {
                     DispatchQueue.main.async { endSearch() }
                 }
                 .frame(height: 44)
+                #if MAIN_APP
+                // The mic where the clear button sits, while the field is empty and while it listens, as iOS's own
+                // search fields offer it.
+                .overlay(alignment: .trailing) {
+                    let shown = searchText.isEmpty || isDictating
+                    DictationMicButton(text: $searchText, dictation: dictation)
+                        .font(.system(size: 17, weight: .medium))
+                        .frame(width: 44, height: 44)
+                        .padding(.trailing, 3)
+                        .opacity(shown ? 1 : 0)
+                        .allowsHitTesting(shown)
+                        .accessibilityHidden(!shown)
+                }
+                #endif
                 // The end-search button's place: the field narrows to make room as the search begins.
                 Color.clear.frame(width: searchShown ? 44 : 0, height: 44)
             }
@@ -350,9 +391,10 @@ struct IconPickerView: View {
                 .buttonStyle(.plain)
                 .opacity(searchShown ? 1 : 0)
                 .allowsHitTesting(searchShown)
-                .accessibilityHidden(!searchShown)
                 .accessibilityLabel(Text("Cancel"))
                 .accessibilityIdentifier("iconSearchCancel")
+                // Last: a label or an identifier set after it puts the hidden button back for VoiceOver, over the mic.
+                .accessibilityHidden(!searchShown)
             }
             .padding(.leading, 4)
             .padding(.trailing, searchShown ? 8 : 4)
@@ -384,7 +426,8 @@ private struct IconTile: View {
             .fill(IconPickerView.fill(tint))
             .frame(width: side, height: side)
             // The symbol as saved, as its card draws it: forcing the fill here showed a fill the card never drew.
-            .overlay(Image(systemName: symbol).symbolRenderingMode(.hierarchical).font(.system(size: glyph, weight: .medium)).foregroundStyle(.white))
+            .overlay(CutlingIconImage(symbol, fillsTile: true).symbolRenderingMode(.hierarchical).font(.system(size: glyph, weight: .medium)).foregroundStyle(.white))
+            .clipShape(RoundedRectangle(cornerRadius: corner, style: .continuous))
     }
 }
 
@@ -441,11 +484,17 @@ private enum IconPickerSymbols {
     enum Row: Identifiable, Equatable {
         case title(id: String, LocalizedStringResource, first: Bool)
         case symbols(id: String, [ShortcutsSymbol], first: Bool)
+        /// Choose Photo, then the pictures cutlings wear.
+        case pictures([String])
+        /// The App Store's apps for a search; at rest, how to find one.
+        case apps(query: String)
         case nothing
 
         var id: String {
             switch self {
             case .title(let id, _, _), .symbols(let id, _, _): id
+            case .pictures: "pictures"
+            case .apps: "apps"
             case .nothing: "nothing"
             }
         }
@@ -454,6 +503,8 @@ private enum IconPickerSymbols {
             switch (a, b) {
             case (.title(let x, _, _), .title(let y, _, _)): x == y
             case (.symbols(let x, let s, _), .symbols(let y, let t, _)): x == y && s.map(\.id) == t.map(\.id)
+            case (.pictures(let x), .pictures(let y)): x == y
+            case (.apps(let x), .apps(let y)): x == y
             case (.nothing, .nothing): true
             default: false
             }
@@ -464,12 +515,14 @@ private enum IconPickerSymbols {
     /// sheet), spread to fill the row.
     static func perRow(_ rowWidth: CGFloat) -> Int { max(1, Int((rowWidth + 2) / 52)) }
 
-    @MainActor private static var memo: (query: String, perRow: Int, rows: [Row])?
+    @MainActor private static var memo: (query: String, perRow: Int, pictures: [String], rows: [Row])?
 
-    /// The card's rows for a search and a width, made once and kept while neither changes.
-    @MainActor static func rows(query: String, rowWidth: CGFloat) -> [Row] {
+    /// The card's rows for a search, a width and the pictures on offer, made once and kept while none changes. Above the
+    /// symbols, as Shortcuts puts its Apps above Maps: Image (a photo of one's own, or a picture already worn) and Apps
+    /// (an App Store app's icon, found by name); while searching, the apps found lead and the symbols follow.
+    @MainActor static func rows(query: String, rowWidth: CGFloat, pictures: [String]) -> [Row] {
         let perRow = perRow(rowWidth)
-        if let memo, memo.query == query, memo.perRow == perRow { return memo.rows }
+        if let memo, memo.query == query, memo.perRow == perRow, memo.pictures == pictures { return memo.rows }
         func chunks(_ symbols: [ShortcutsSymbol], _ key: String) -> [Row] {
             stride(from: 0, to: symbols.count, by: perRow).map { start in
                 .symbols(id: "\(key)-\(start)", Array(symbols[start..<min(start + perRow, symbols.count)]), first: start == 0)
@@ -478,14 +531,17 @@ private enum IconPickerSymbols {
         let rows: [Row]
         if query.isEmpty {
             let sections = ShortcutsSymbolCatalog.sections
-            rows = sections.flatMap { section in
-                [Row.title(id: "title-" + section.id, section.title, first: section.id == sections.first?.id)] + chunks(section.symbols, section.id)
-            }
+            rows = [.title(id: "title-image", "Image", first: true), .pictures(pictures),
+                    .title(id: "title-apps", "Apps", first: false), .apps(query: "")]
+                + sections.flatMap { section in
+                    [Row.title(id: "title-" + section.id, section.title, first: false)] + chunks(section.symbols, section.id)
+                }
         } else {
             let found = ShortcutsSymbolCatalog.search(query)
-            rows = found.isEmpty ? [.nothing] : chunks(found, "found")
+            rows = [.title(id: "title-apps", "Apps", first: true), .apps(query: query), .title(id: "title-symbols", "Symbols", first: false)]
+                + (found.isEmpty ? [.nothing] : chunks(found, "found"))
         }
-        memo = (query, perRow, rows)
+        memo = (query, perRow, pictures, rows)
         return rows
     }
 
@@ -521,6 +577,16 @@ private enum IconPickerSymbols {
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.top, first ? 0 : 8)
+                case .pictures(let pictures):
+                    HStack(spacing: gap) {
+                        PhotoCell(pick: pick)
+                        ForEach(pictures.prefix(max(0, perRow - 1)), id: \.self) { picture in
+                            pictureCell(picture, chosen: picture == chosen)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                case .apps(let query):
+                    AppStoreRow(query: query, perRow: perRow, gap: gap, pick: pick)
                 case .nothing:
                     ContentUnavailableView.search(text: query).frame(maxWidth: .infinity)
                 }
@@ -531,6 +597,19 @@ private enum IconPickerSymbols {
             .background(fill, in: UnevenRoundedRectangle(bottomLeadingRadius: last ? IconPickerView.symbolCardCorner : 0,
                                                          bottomTrailingRadius: last ? IconPickerView.symbolCardCorner : 0,
                                                          style: .continuous))
+        }
+
+        /// A picture a cutling wears, drawn where a symbol would be, at the size a symbol takes in its cell.
+        private func pictureCell(_ picture: String, chosen: Bool) -> some View {
+            Button { pick(picture) } label: {
+                CutlingIconImage(picture).font(.system(size: 26, weight: .medium))
+                    .frame(width: 50, height: 50)
+                    .background(chosen ? Color.blue.opacity(0.1) : .clear, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(Text("Photo"))
+            .accessibilityAddTraits(chosen ? .isSelected : [])
         }
 
         private func cell(_ entry: ShortcutsSymbol, chosen: Bool) -> some View {
@@ -557,6 +636,181 @@ private enum IconPickerSymbols {
     }
 }
 
+/// Choose Photo: the system's photo picker, its photo made the icon (its centre square, `CutlingIcon.makePicture`).
+private struct PhotoCell: View {
+    let pick: (String) -> Void
+    /// The photo being made into the icon; nil once it is.
+    @State private var item: PhotosPickerItem?
+
+    var body: some View {
+        PhotosPicker(selection: $item, matching: .images, preferredItemEncoding: .compatible) {
+            ZStack {
+                if item != nil {
+                    ProgressView()
+                } else {
+                    Image(systemName: "photo.badge.plus").symbolRenderingMode(.hierarchical)
+                        .font(.system(size: 26, weight: .medium))
+                        .foregroundStyle(IconPickerView.symbolGrey)
+                }
+            }
+            .frame(width: 50, height: 50)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(item != nil)
+        .accessibilityLabel(Text("Choose Photo"))
+        .accessibilityIdentifier("iconChoosePhoto")
+        .onChange(of: item) { _, chosen in
+            guard let chosen else { return }
+            Task {
+                // A photo that will not load leaves the icon as it was.
+                if let data = try? await chosen.loadTransferable(type: Data.self), let icon = await CutlingIcon.makePicture(from: data) {
+                    pick(icon)
+                }
+                item = nil
+            }
+        }
+    }
+}
+
+/// Apps, as Shortcuts lists them above Maps: here the App Store's apps for the words searched (Apple's public iTunes
+/// Search API), each drawn by its artwork; a press makes that artwork the icon. One row of cells, its height the same from
+/// the first frame to the answer, so nothing under it moves when the App Store answers.
+private struct AppStoreRow: View {
+    let query: String
+    let perRow: Int
+    let gap: CGFloat
+    let pick: (String) -> Void
+
+    @State private var found: Found = .waiting
+    /// The app whose icon is being fetched.
+    @State private var fetching: Int?
+
+    private enum Found {
+        case waiting
+        case apps([AppStoreApp])
+        case failed
+    }
+
+    var body: some View {
+        Group {
+            if query.isEmpty {
+                note("Type an app’s name in Search to use its icon.")
+            } else {
+                switch found {
+                case .waiting:
+                    HStack(spacing: gap) {
+                        ForEach(0..<perRow, id: \.self) { _ in
+                            IconSquircle().fill(.quaternary).frame(width: 30, height: 30).frame(width: 50, height: 50)
+                        }
+                    }
+                    .accessibilityHidden(true)
+                case .apps(let apps) where apps.isEmpty:
+                    note("No apps found")
+                case .apps(let apps):
+                    HStack(spacing: gap) { ForEach(apps) { cell($0) } }
+                case .failed:
+                    note("The App Store can’t be reached.")
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, minHeight: 50, maxHeight: 50, alignment: .leading)
+        .task(id: query) {
+            found = .waiting
+            guard !query.isEmpty else { return }
+            // The API answers about 20 searches a minute from one device: it is asked once typing pauses, not per letter.
+            try? await Task.sleep(for: .milliseconds(350))
+            guard !Task.isCancelled else { return }
+            do {
+                found = .apps(try await AppStoreSearch.apps(matching: query, limit: perRow))
+            } catch is CancellationError {
+            } catch {
+                if !Task.isCancelled { found = .failed }
+            }
+        }
+    }
+
+    private func note(_ text: LocalizedStringKey) -> some View {
+        Text(text).font(.subheadline).foregroundStyle(.secondary).padding(.leading, 6).lineLimit(2).minimumScaleFactor(0.8)
+    }
+
+    private func cell(_ app: AppStoreApp) -> some View {
+        Button {
+            fetching = app.id
+            Task {
+                if let icon = await AppStoreSearch.icon(of: app) { pick(icon) }
+                fetching = nil
+            }
+        } label: {
+            AsyncImage(url: app.thumbnail) { image in
+                image.resizable().scaledToFill()
+            } placeholder: {
+                Rectangle().fill(.quaternary)
+            }
+            .frame(width: 30, height: 30)
+            .clipShape(IconSquircle())
+            .overlay { if fetching == app.id { ProgressView() } }
+            .frame(width: 50, height: 50)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(fetching != nil)
+        .accessibilityLabel(Text(verbatim: app.name))
+    }
+}
+
+/// An app as Apple's iTunes Search API describes it.
+struct AppStoreApp: Identifiable, Decodable, Sendable {
+    let id: Int
+    let name: String
+    /// 100 px, for the row.
+    let thumbnail: URL?
+    /// 512 px, for the icon.
+    let artwork: URL?
+
+    private enum CodingKeys: String, CodingKey {
+        case id = "trackId", name = "trackName", thumbnail = "artworkUrl100", artwork = "artworkUrl512"
+    }
+}
+
+/// Apple's public iTunes Search API, the only place Cutling asks the network for an icon: the words searched go to
+/// Apple, in the App Store of the person's region, and nothing else does.
+enum AppStoreSearch {
+    private struct Answer: Decodable { let results: [AppStoreApp] }
+
+    static func apps(matching query: String, limit: Int, country: String? = Locale.current.region?.identifier) async throws -> [AppStoreApp] {
+        var url = URLComponents(string: "https://itunes.apple.com/search")!
+        url.queryItems = [
+            URLQueryItem(name: "term", value: query),
+            URLQueryItem(name: "entity", value: "software"),
+            URLQueryItem(name: "limit", value: String(limit)),
+        ] + (country.map { [URLQueryItem(name: "country", value: $0)] } ?? [])
+        guard let request = url.url else { return [] }
+        let (data, response) = try await URLSession.shared.data(from: request)
+        // A region with no App Store of its own (Cuba, Antarctica) is refused: the API's default store answers for it.
+        if country != nil, (response as? HTTPURLResponse)?.statusCode == 400 {
+            return try await apps(matching: query, limit: limit, country: nil)
+        }
+        return try JSONDecoder().decode(Answer.self, from: data).results
+    }
+
+    /// The app's 512 px artwork as a picture icon, or nil when it could not be fetched.
+    @MainActor static func icon(of app: AppStoreApp) async -> String? {
+        guard let url = app.artwork ?? app.thumbnail, let fetched = try? await URLSession.shared.data(from: url) else { return nil }
+        return await CutlingIcon.makePicture(from: fetched.0)
+    }
+}
+
+#if os(iOS)
+/// A form sheet, as Shortcuts', keeps its close button in a top bar on the open iPhone Duo, where a page sheet's bar goes
+/// to a side column and leaves the small icon no bar to shrink into.
+private struct FormSheet: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(iOS 18, *) { content.presentationSizing(.form) } else { content }
+    }
+}
+#endif
+
 /// iOS 26's soft scroll edge at the top; earlier systems keep their own bar.
 private struct SoftTopEdge: ViewModifier {
     func body(content: Content) -> some View {
@@ -581,6 +835,8 @@ private struct SystemSearchField: UIViewRepresentable {
     /// How far the content was scrolled for the keyboard (see `IconPickerView.keyboardLift`).
     @Binding var lift: CGFloat
     let placeholder: String
+    /// The mic stands in the clear button's place while it listens.
+    var hidesClear = false
     /// The field was pressed and takes the keyboard.
     let began: () -> Void
     /// The clear button was pressed on a sheet that floats, where it ends the search.
@@ -655,7 +911,7 @@ private struct SystemSearchField: UIViewRepresentable {
     func updateUIView(_ field: Field, context: Context) {
         context.coordinator.parent = self
         if field.text != text { field.text = text }
-        field.rightView?.isHidden = text.isEmpty
+        field.rightView?.isHidden = text.isEmpty || hidesClear
         if !focused, field.isFirstResponder { field.resignFirstResponder() }
     }
 
@@ -686,7 +942,7 @@ private struct SystemSearchField: UIViewRepresentable {
             parent.focused = false
         }
         @objc func changed(_ field: UITextField) {
-            field.rightView?.isHidden = (field.text ?? "").isEmpty
+            field.rightView?.isHidden = (field.text ?? "").isEmpty || parent.hidesClear
             parent.text = field.text ?? ""
         }
         /// The clear button as Shortcuts' acts. On a sheet that floats (the iPad's) it ends the search: the keyboard goes,

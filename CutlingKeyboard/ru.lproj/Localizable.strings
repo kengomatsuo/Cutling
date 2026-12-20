@@ -84,3 +84,5 @@
 /* MARK: - Adding from the clipboard at the text limit */
 "Text storage full" = "Место для текста закончилось";
 "Added · shortened to fit" = "Добавлено. Конец обрезан по лимиту";
+/* MARK: - Folders: the back key inside an open folder */
+"Back" = "Назад";

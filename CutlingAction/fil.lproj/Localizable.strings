@@ -149,3 +149,12 @@
 
 /* Data layer: Shortcuts and limits */
 "You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Naabot mo na ang maximum na %lld karakter sa lahat ng tekstong cutling mo. Magtanggal ng ilang teksto para makapagdagdag pa.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Mga App";
+"Symbols" = "Mga Simbolo";
+"Choose Photo" = "Pumili ng Larawan";
+"Photo" = "Larawan";
+"Type an app’s name in Search to use its icon." = "I-type ang pangalan ng app sa Search para magamit ang icon nito.";
+"No apps found" = "Walang nakitang app";
+"The App Store can’t be reached." = "Hindi maabot ang App Store.";

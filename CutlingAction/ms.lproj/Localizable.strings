@@ -149,3 +149,12 @@
 
 /* Data layer: Shortcuts and limits */
 "You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "Anda telah mencapai maksimum %lld aksara merentas semua cutling teks anda. Padam sebahagian teks untuk menambah lagi.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Apl";
+"Symbols" = "Simbol";
+"Choose Photo" = "Pilih Foto";
+"Photo" = "Foto";
+"Type an app’s name in Search to use its icon." = "Taipkan nama apl dalam Cari untuk menggunakan ikonnya.";
+"No apps found" = "Tiada apl ditemui";
+"The App Store can’t be reached." = "App Store tidak dapat dicapai.";

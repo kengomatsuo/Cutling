@@ -149,3 +149,12 @@
 
 /* Data layer: Shortcuts and limits */
 "You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "ଆପଣଙ୍କ ସମସ୍ତ ଟେକ୍ସଟ କଟ୍‌ଲିଂ ମିଶି %lld ଅକ୍ଷରର ସର୍ବାଧିକ ସୀମାରେ ପହଞ୍ଚିଛନ୍ତି। ଅଧିକ ଯୋଡ଼ିବାକୁ କିଛି ଟେକ୍ସଟ ବିଲୋପ କରନ୍ତୁ।";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "ଆପ୍ସ";
+"Symbols" = "ପ୍ରତୀକ";
+"Choose Photo" = "ଫଟୋ ବାଛନ୍ତୁ";
+"Photo" = "ଫଟୋ";
+"Type an app’s name in Search to use its icon." = "କୌଣସି ଆପର ଆଇକନ ବ୍ୟବହାର କରିବାକୁ ସନ୍ଧାନରେ ଏହାର ନାମ ଟାଇପ କରନ୍ତୁ।";
+"No apps found" = "କୌଣସି ଆପ ମିଳିଲା ନାହିଁ";
+"The App Store can’t be reached." = "App Store ପର୍ଯ୍ୟନ୍ତ ପହଞ୍ଚି ହେଉନାହିଁ।";

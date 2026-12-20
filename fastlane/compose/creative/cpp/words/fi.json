@@ -31,7 +31,7 @@
   "8": {
    "h": "Kaikilla|laitteilla.",
    "s": "iPhone, iPad ja Mac, synkassa.",
-   "f": "Maksat kerran. Ei tiliä, ei tilausta."
+   "f": "Ei tiliä, ei tilausta."
   }
  },
  "demo": {
@@ -67,7 +67,7 @@
   },
   "6": {
    "h": "iPhone, iPad|*ja Mac*",
-   "f": "Maksat kerran. Ei tiliä, ei tilausta."
+   "f": "Ei tiliä, ei tilausta."
   }
  },
  "night_qr": {
@@ -88,7 +88,7 @@
   },
   "6": {
    "h": "iPhonessa,|iPadissa ja|*Macissasi.*",
-   "f": "Maksat kerran. Ei tiliä, ei tilausta."
+   "f": "Ei tiliä, ei tilausta."
   }
  }
 }

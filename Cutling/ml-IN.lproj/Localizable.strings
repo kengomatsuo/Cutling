@@ -1064,3 +1064,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "**%@** അമർത്തിപ്പിടിച്ച് **ഇല്ലാതാക്കുക** തിരഞ്ഞെടുക്കുക.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "ഇത് നഷ്ടമായിട്ടില്ല. മുകളിൽ %@ ടാപ്പ് ചെയ്ത് **അടുത്തിടെ നീക്കം ചെയ്തവ** തുറക്കുക.";
 "Clear" = "മായ്ക്കുക";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "ആപ്പുകൾ";
+"Symbols" = "ചിഹ്നങ്ങൾ";
+"Choose Photo" = "ഫോട്ടോ തിരഞ്ഞെടുക്കുക";
+"Photo" = "ഫോട്ടോ";
+"Type an app’s name in Search to use its icon." = "ഒരു ആപ്പിന്റെ ഐക്കൺ ഉപയോഗിക്കാൻ തിരയലിൽ അതിന്റെ പേര് ടൈപ്പ് ചെയ്യുക.";
+"No apps found" = "ആപ്പുകളൊന്നും കണ്ടെത്തിയില്ല";
+"The App Store can’t be reached." = "App Store-ൽ എത്താനാകുന്നില്ല.";
+"Dictate" = "ഡിക്റ്റേറ്റ് ചെയ്യുക";
+"Stop Dictation" = "ഡിക്റ്റേഷൻ നിർത്തുക";
+"Allow Dictation" = "ഡിക്റ്റേഷൻ അനുവദിക്കുക";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "സംസാരിച്ച് തിരയാൻ, ക്രമീകരണങ്ങളിൽ കട്ട്‌ലിംഗിന് മൈക്രോഫോണും സ്പീച്ച് റെക്കഗ്നിഷനും അനുവദിക്കുക.";
+/* MARK: - Folders */
+"Folders" = "ഫോൾഡറുകൾ";
+"New Folder" = "പുതിയ ഫോൾഡർ";
+"Move to Folder" = "ഫോൾഡറിലേക്ക് നീക്കുക";
+"Delete Folder" = "ഫോൾഡർ ഇല്ലാതാക്കുക";
+"Delete “%@”?" = "“%@” ഇല്ലാതാക്കണോ?";
+"The cutlings in it stay in your library, outside any folder." = "ഇതിലെ കട്ട്‌ലിംഗുകൾ ഒരു ഫോൾഡറിനും പുറത്ത് നിങ്ങളുടെ ലൈബ്രറിയിൽ തുടരും.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "ഒരു കാർഡ് അമർത്തിപ്പിടിക്കുക, തുടർന്ന് അത് ഇവിടെ വയ്ക്കാൻ ഫോൾഡറിലേക്ക് നീക്കുക തിരഞ്ഞെടുക്കുക.";
+"Fill-In Suggestions" = "ശൂന്യസ്ഥല നിർദ്ദേശങ്ങൾ";
+"Suggest Dates" = "തീയതികൾ നിർദ്ദേശിക്കുക";
+"Look in Copied Text Automatically" = "പകർത്തിയ വാചകത്തിൽ സ്വയം തിരയുക";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "ഓഫാണെങ്കിൽ, നിങ്ങൾ “പകർത്തിയ വാചകത്തിൽ തിരയുക” ടാപ്പ് ചെയ്യുമ്പോൾ മാത്രമേ തിരയൂ. ഓണായാലും ഓഫായാലും പൂർണ്ണ ആക്സസ് വേണം.";
+"Offer Shared Values in the Keyboard" = "പങ്കിട്ട വിവരങ്ങൾ കീബോർഡിൽ നിർദ്ദേശിക്കുക";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "“കട്ട്‌ലിംഗ് പൂരിപ്പിക്കുക” ഉപയോഗിച്ച ശേഷം 10 മിനിറ്റ് നിർദ്ദേശിക്കും. കണ്ടെത്തിയ വിവരങ്ങൾ മാത്രമേ സേവ് ചെയ്യൂ, പങ്കിട്ട വാചകമോ ചിത്രമോ സേവ് ചെയ്യില്ല.";

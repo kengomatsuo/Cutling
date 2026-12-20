@@ -200,7 +200,7 @@ struct CardView: View {
     private var textCard: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .center) {
-                Image(systemName: item.icon).symbolRenderingMode(.hierarchical)
+                CutlingIconImage(item.icon).symbolRenderingMode(.hierarchical)
                     .font(.title2)
                     .foregroundStyle(item.tintColor)
                 Spacer()

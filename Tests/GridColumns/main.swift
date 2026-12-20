@@ -19,8 +19,14 @@ check(GridColumns.count(width: 358, minimum: 320, spacing: 12) == 1, "accessibil
 check(GridColumns.count(width: 1148, minimum: 320, spacing: 12) == 3, "accessibility iPad: three columns")
 
 // A card's width: the row shared out, never wider than the maximum.
-check(GridColumns.itemWidth(width: 358, count: 2, maximum: 240, spacing: 12) == 173, "phone card width")
-check(GridColumns.itemWidth(width: 1000, count: 2, maximum: 240, spacing: 12) == 240, "capped at the maximum")
+check(GridColumns.itemWidth(width: 358, count: 2, maximum: 240, spacing: 12, scale: 3) == 173, "phone card width")
+check(GridColumns.itemWidth(width: 1000, count: 2, maximum: 240, spacing: 12, scale: 3) == 240, "capped at the maximum")
+// Every width a window can have, in pixels: the row's cards and gaps never come out wider than the row once drawn in whole pixels.
+for pixels in 600...4200 {
+    let width = CGFloat(pixels) / 3, count = GridColumns.count(width: width, minimum: 160, spacing: 12)
+    let card = (GridColumns.itemWidth(width: width, count: count, maximum: 240, spacing: 12, scale: 3) * 3).rounded(.up)
+    check(card * CGFloat(count) + 36 * CGFloat(count - 1) <= CGFloat(pixels), "\(pixels) px: \(count) cards wrap")
+}
 
 if failures == 0 { print("GridColumns: all pass") }
 exit(failures == 0 ? 0 : 1)

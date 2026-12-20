@@ -149,3 +149,12 @@
 
 /* Data layer: Shortcuts and limits */
 "You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "テキストカットリング全体の文字数が上限の %lld 文字に達しました。追加するにはテキストをいくつか削除してください。";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "App";
+"Symbols" = "記号";
+"Choose Photo" = "写真を選択";
+"Photo" = "写真";
+"Type an app’s name in Search to use its icon." = "検索にAppの名前を入力すると、そのアイコンを使えます。";
+"No apps found" = "Appが見つかりません";
+"The App Store can’t be reached." = "App Storeに接続できません。";

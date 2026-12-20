@@ -163,3 +163,12 @@
 
 /* Data layer: Shortcuts and limits */
 "You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "உன் எல்லா உரை கட்லிங்குகளிலும் சேர்த்து %lld எழுத்துகள் என்ற அதிகபட்ச வரம்பை எட்டிவிட்டாய். மேலும் சேர்க்க சிறிது உரையை நீக்கு.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "ஆப்ஸ்";
+"Symbols" = "குறியீடுகள்";
+"Choose Photo" = "படத்தைத் தேர்ந்தெடு";
+"Photo" = "படம்";
+"Type an app’s name in Search to use its icon." = "ஓர் ஆப்பின் ஐகானைப் பயன்படுத்த, தேடலில் அதன் பெயரை டைப் செய்யவும்.";
+"No apps found" = "ஆப்ஸ் எதுவும் கிடைக்கவில்லை";
+"The App Store can’t be reached." = "App Store-ஐ அணுக முடியவில்லை.";

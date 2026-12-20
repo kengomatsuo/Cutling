@@ -1073,3 +1073,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "Sentuh dan tahan **%@**, lalu pilih **Hapus**.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Tidak hilang. Ketuk %@ di atas, lalu **Baru-baru ini dihapus**.";
 "Clear" = "Bersihkan";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "App";
+"Symbols" = "Simbol";
+"Choose Photo" = "Pilih Foto";
+"Photo" = "Foto";
+"Type an app’s name in Search to use its icon." = "Ketik nama app di Cari untuk menggunakan ikonnya.";
+"No apps found" = "Tidak ada app yang ditemukan";
+"The App Store can’t be reached." = "App Store tidak dapat dijangkau.";
+"Dictate" = "Dikte";
+"Stop Dictation" = "Hentikan Dikte";
+"Allow Dictation" = "Izinkan Dikte";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "Untuk mencari dengan berbicara, izinkan Mikrofon dan Pengenalan Ucapan untuk Cutling di Pengaturan.";
+/* MARK: - Folders */
+"Folders" = "Folder";
+"New Folder" = "Folder Baru";
+"Move to Folder" = "Pindahkan ke Folder";
+"Delete Folder" = "Hapus Folder";
+"Delete “%@”?" = "Hapus “%@”?";
+"The cutlings in it stay in your library, outside any folder." = "Cutling di dalamnya tetap ada di perpustakaanmu, di luar folder mana pun.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "Sentuh dan tahan kartu, lalu pilih Pindahkan ke Folder untuk menaruhnya di sini.";
+"Fill-In Suggestions" = "Saran Isian";
+"Suggest Dates" = "Sarankan Tanggal";
+"Look in Copied Text Automatically" = "Cari Otomatis di Teks yang Disalin";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "Saat mati, Cutling hanya mencari ketika Anda mengetuk “Cari di Teks yang Disalin”. Nyala atau mati, keyboard tetap memerlukan Akses penuh.";
+"Offer Shared Values in the Keyboard" = "Tawarkan Data yang Dibagikan di Keyboard";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "Ditawarkan selama 10 menit setelah Anda memakai “Isi Cutling”. Yang disimpan hanya data yang ditemukan, bukan teks atau gambarnya.";

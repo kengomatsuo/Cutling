@@ -1067,3 +1067,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "**%@** চেপে ধরে রাখুন, তারপর **মুছুন** বেছে নিন।";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "এটি হারায়নি। ওপরে %@ ট্যাপ করুন, তারপর **সম্প্রতি মোছা হয়েছে**।";
 "Clear" = "মুছুন";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "অ্যাপ";
+"Symbols" = "প্রতীক";
+"Choose Photo" = "ছবি বেছে নিন";
+"Photo" = "ছবি";
+"Type an app’s name in Search to use its icon." = "কোনো অ্যাপের আইকন ব্যবহার করতে সার্চে তার নাম লিখুন।";
+"No apps found" = "কোনো অ্যাপ পাওয়া যায়নি";
+"The App Store can’t be reached." = "App Store-এ পৌঁছানো যাচ্ছে না।";
+"Dictate" = "ডিক্টেট করুন";
+"Stop Dictation" = "ডিক্টেশন থামান";
+"Allow Dictation" = "ডিক্টেশনের অনুমতি দিন";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "বলে বলে সার্চ করতে, সেটিংসে কাটলিং-এর জন্য মাইক্রোফোন ও স্পিচ রিকগনিশনের অনুমতি দিন।";
+/* MARK: - Folders */
+"Folders" = "ফোল্ডার";
+"New Folder" = "নতুন ফোল্ডার";
+"Move to Folder" = "ফোল্ডারে সরান";
+"Delete Folder" = "ফোল্ডার মুছুন";
+"Delete “%@”?" = "“%@” মুছবেন?";
+"The cutlings in it stay in your library, outside any folder." = "এর ভেতরের কাটলিংগুলো আপনার লাইব্রেরিতেই থাকবে, কোনো ফোল্ডারের বাইরে।";
+"Touch and hold a card, then choose Move to Folder to put it here." = "একটি কার্ড চেপে ধরুন, তারপর এটি এখানে রাখতে ফোল্ডারে সরান বেছে নিন।";
+"Fill-In Suggestions" = "শূন্যস্থানের জন্য পরামর্শ";
+"Suggest Dates" = "তারিখের পরামর্শ";
+"Look in Copied Text Automatically" = "কপি করা লেখায় স্বয়ংক্রিয়ভাবে খুঁজুন";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "বন্ধ থাকলে, শুধু আপনি “কপি করা লেখায় খুঁজুন” ট্যাপ করলেই খোঁজা হয়। চালু বা বন্ধ, দুই ক্ষেত্রেই সম্পূর্ণ অ্যাক্সেস দরকার।";
+"Offer Shared Values in the Keyboard" = "শেয়ার থেকে পাওয়া তথ্য কীবোর্ডে দেখান";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "“কাটলিং পূরণ করুন” ব্যবহারের পর ১০ মিনিট দেখানো হয়। শুধু পাওয়া তথ্যই সংরক্ষণ করা হয়, শেয়ার করা লেখা বা ছবি নয়।";

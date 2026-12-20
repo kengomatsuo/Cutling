@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "Suggeriments per omplir",
+    "back": "Suggestions for filling in"
+  },
+  "Suggest Dates": {
+    "text": "Suggereix dates",
+    "back": "Suggest dates"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "Cerca automàticament al text copiat",
+    "back": "Search automatically in the copied text"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "Desactivat: només quan toques «Cerca al text copiat». Cal Accés complet en tots dos casos.",
+    "back": "Off: only when you tap \"Search in the copied text\". Full access is needed in both cases."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "Ofereix al teclat els valors compartits",
+    "back": "Offer the shared values on the keyboard"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "Durant 10 minuts després d’«Omple un Cutling». Només es desen els valors trobats, no el text ni la imatge.",
+    "back": "For 10 minutes after \"Fill a Cutling\". Only the values found are saved, not the text nor the picture."
+  }
+}

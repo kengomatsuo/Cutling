@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "ಖಾಲಿ ಜಾಗಗಳಿಗೆ ಸಲಹೆಗಳು",
+    "back": "Suggestions for blanks"
+  },
+  "Suggest Dates": {
+    "text": "ದಿನಾಂಕಗಳ ಸಲಹೆ",
+    "back": "Date suggestions"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "ನಕಲಿಸಿದ ಪಠ್ಯದಲ್ಲಿ ಸ್ವಯಂಚಾಲಿತ ಹುಡುಕಾಟ",
+    "back": "Automatic search in copied text"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "ಆಫ್ ಇದ್ದಾಗ, ನೀವು “ನಕಲಿಸಿದ ಪಠ್ಯದಲ್ಲಿ ಹುಡುಕಿ” ಟ್ಯಾಪ್ ಮಾಡಿದಾಗ ಮಾತ್ರ ಹುಡುಕಲಾಗುತ್ತದೆ. ಆನ್ ಇದ್ದರೂ ಆಫ್ ಇದ್ದರೂ ಪೂರ್ಣ ಪ್ರವೇಶ ಬೇಕು.",
+    "back": "When off, it searches only when you tap “Look in Copied Text”. Whether on or off, Full Access is needed."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "ಹಂಚಿಕೊಂಡ ಮಾಹಿತಿಯನ್ನು ಕೀಬೋರ್ಡ್‌ನಲ್ಲಿ ಸೂಚಿಸಿ",
+    "back": "Suggest shared information in the keyboard"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "“ಕಟ್ಲಿಂಗ್ ತುಂಬಿ” ಬಳಸಿದ ನಂತರ 10 ನಿಮಿಷ ಸೂಚಿಸಲಾಗುತ್ತದೆ. ಸಿಕ್ಕ ಮಾಹಿತಿಯನ್ನು ಮಾತ್ರ ಉಳಿಸಲಾಗುತ್ತದೆ, ಹಂಚಿಕೊಂಡ ಪಠ್ಯ ಅಥವಾ ಚಿತ್ರವನ್ನು ಅಲ್ಲ.",
+    "back": "Suggested for 10 minutes after using “Fill a Cutling”. Only the information found is saved, not the shared text or picture."
+  }
+}

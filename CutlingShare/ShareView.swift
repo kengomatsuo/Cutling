@@ -178,6 +178,8 @@ struct ShareView: View {
         .task {
             await extractSharedContent()
         }
+        // Choose Icon's symbols, made before the icon is pressed (asked of this iOS once per version, shared with the app).
+        .task(priority: .utility) { await ShortcutsSymbolCatalog.prepare() }
         .alert("Limit Reached", isPresented: $showLimitAlert) {
             Button("OK", role: .cancel) {}
         } message: {
@@ -337,7 +339,7 @@ struct ShareView: View {
                 showIconPicker = true
             } label: {
                 HStack {
-                    Image(systemName: items[index].icon).symbolRenderingMode(.hierarchical)
+                    CutlingIconImage(items[index].icon).symbolRenderingMode(.hierarchical)
                         .font(.title2)
                         .foregroundStyle(items[index].color)
                         .frame(width: 36, height: 36)
@@ -945,7 +947,7 @@ enum ShareCloudKitUpload {
         let record = CKRecord(recordType: recordType, recordID: recordID)
         record["name"] = cutling.name as CKRecordValue
         record["value"] = cutling.value as CKRecordValue
-        record["icon"] = cutling.icon as CKRecordValue
+        CutlingIcon.write(cutling.icon, into: record, imagesDirectory: imagesDirectory)
         record["kind"] = cutling.kind.rawValue as CKRecordValue
         record["sortOrder"] = cutling.sortOrder as CKRecordValue
         record["lastModifiedDate"] = cutling.lastModifiedDate as CKRecordValue
@@ -965,6 +967,9 @@ enum ShareCloudKitUpload {
         }
         if CloudKitSchema.writesPinnedField {
             record["pinned"] = (cutling.isPinned ? 1 : 0) as CKRecordValue
+        }
+        if CloudKitSchema.writesFolders, let folder = cutling.folder {
+            record["folder"] = folder.uuidString as CKRecordValue
         }
         if cutling.kind == .image, let filename = cutling.imageFilename {
             let imageURL = imagesDirectory.appendingPathComponent(filename)
@@ -1000,7 +1005,7 @@ struct SharedItemDetailView: View {
                         showIconPicker = true
                     } label: {
                         HStack {
-                            Image(systemName: item.icon).symbolRenderingMode(.hierarchical)
+                            CutlingIconImage(item.icon).symbolRenderingMode(.hierarchical)
                                 .font(.title2)
                                 .foregroundStyle(item.color)
                                 .frame(width: 36, height: 36)
@@ -1139,7 +1144,7 @@ private struct SharedItemRow: View {
     }
 
     private func iconPlaceholder(systemName: String, color: Color) -> some View {
-        Image(systemName: systemName)
+        CutlingIconImage(systemName)
             .font(.title2)
             .foregroundStyle(color)
             .frame(width: 44, height: 44)

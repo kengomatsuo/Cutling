@@ -120,7 +120,7 @@ private struct SearchResultRow: View {
         HStack(spacing: 12) {
             Button(intent: ViewCutlingIntent(target: item.entity)) {
                 HStack(spacing: 12) {
-                    Image(systemName: item.kind == .image ? "photo" : item.icon)
+                    CutlingIconImage(item.kind == .image ? "photo" : item.icon)
                         .frame(width: 24)
                         .foregroundStyle(.tint)
                     VStack(alignment: .leading, spacing: 2) {

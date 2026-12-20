@@ -1066,3 +1066,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "แตะ **%@** ค้างไว้ แล้วเลือก **ลบ**";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "ไม่ได้หายไป แตะ %@ ด้านบน แล้วเลือก **ลบล่าสุด**";
 "Clear" = "ล้าง";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "แอป";
+"Symbols" = "สัญลักษณ์";
+"Choose Photo" = "เลือกรูปภาพ";
+"Photo" = "รูปภาพ";
+"Type an app’s name in Search to use its icon." = "ป้อนชื่อแอปในช่องค้นหาเพื่อใช้ไอคอนของแอปนั้น";
+"No apps found" = "ไม่พบแอป";
+"The App Store can’t be reached." = "ไม่สามารถเชื่อมต่อ App Store ได้";
+"Dictate" = "ป้อนตามคำบอก";
+"Stop Dictation" = "หยุดป้อนตามคำบอก";
+"Allow Dictation" = "อนุญาตการป้อนตามคำบอก";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "หากต้องการค้นหาด้วยเสียง ให้อนุญาตไมโครโฟนและการรู้จำคำพูดสำหรับคัตลิงในการตั้งค่า";
+/* MARK: - Folders */
+"Folders" = "โฟลเดอร์";
+"New Folder" = "โฟลเดอร์ใหม่";
+"Move to Folder" = "ย้ายไปยังโฟลเดอร์";
+"Delete Folder" = "ลบโฟลเดอร์";
+"Delete “%@”?" = "ลบ “%@” ใช่ไหม";
+"The cutlings in it stay in your library, outside any folder." = "คัตลิงที่อยู่ข้างในจะยังอยู่ในคลังของคุณ นอกโฟลเดอร์";
+"Touch and hold a card, then choose Move to Folder to put it here." = "กดค้างที่การ์ด แล้วเลือก ย้ายไปยังโฟลเดอร์ เพื่อนำมาไว้ที่นี่";
+"Fill-In Suggestions" = "คำแนะนำสำหรับช่องว่าง";
+"Suggest Dates" = "แนะนำวันที่";
+"Look in Copied Text Automatically" = "ค้นหาอัตโนมัติในข้อความที่คัดลอก";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "เมื่อปิด จะค้นหาเฉพาะตอนที่คุณแตะ “ค้นหาในข้อความที่คัดลอก” ไม่ว่าจะเปิดหรือปิดก็ต้องใช้การเข้าถึงเต็มรูปแบบ";
+"Offer Shared Values in the Keyboard" = "ให้คีย์บอร์ดแนะนำข้อมูลที่พบจากการแชร์";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "แนะนำเป็นเวลา 10 นาทีหลังจากใช้ “เติมคัตลิง” เก็บเฉพาะข้อมูลที่พบ ไม่เก็บข้อความหรือรูปภาพที่แชร์";

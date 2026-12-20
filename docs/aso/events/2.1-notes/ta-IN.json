@@ -1,0 +1,42 @@
+{
+ "folders": {
+  "text": "உங்கள் கட்லிங்குகளை இப்போது கோப்புறைகளில் வைத்துக்கொள்ளலாம். + பொத்தானைத் தட்டி “புதிய கோப்புறை” என்பதைத் தேர்ந்தெடுங்கள், பிறகு அந்தக் கோப்புறையைத் தொட்டுப் பிடித்து “ஐகானைத் தேர்வுசெய்” என்பதில் அதற்கு ஒரு ஐகானையும் நிறத்தையும் கொடுங்கள். அட்டைகளை ஒரு கோப்புறையின் மேல் இழுத்து விடுங்கள், அல்லது பலவற்றைத் தேர்ந்தெடுத்து “கோப்புறைக்கு நகர்த்து” என்பதைப் பயன்படுத்துங்கள். கோப்புறை உங்கள் நூலகத்திலேயே திறக்கும், மேலே உள்ள தேடல் இப்போதும் அதற்குள் இருக்கும் கட்லிங்குகளையும் கண்டுபிடிக்கும். ஒரு கோப்புறையை நீக்கினால், அதிலுள்ள கட்லிங்குகள் உங்கள் நூலகத்திலேயே இருக்கும்.",
+  "back": "Your cutlings can now be kept in folders. Tap the + button and choose \"New Folder\", then touch and hold that folder and in \"Choose Icon\" give it an icon and a color. Drag cards onto a folder and drop them, or select several and use \"Move to Folder\". The folder opens in your library itself, and the search at the top still finds the cutlings that are inside it too. If you delete a folder, the cutlings in it stay in your library itself."
+ },
+ "keyboard_folders": {
+  "text": "உங்கள் கோப்புறைகள் Cutling விசைப்பலகையிலும் இருக்கின்றன. ஒன்றைத் தட்டினால் அதன் கட்லிங்குகள் அதே இடத்தில் திறக்கும், திரும்பிச் செல்ல முதலில் “பின்” விசையும் இருக்கும். கோப்புறைகள் iCloud வழியாக ஒத்திசைகின்றன, அதனால் உங்கள் எல்லாச் சாதனங்களிலும் அவை ஒன்றாகவே இருக்கும்.",
+  "back": "Your folders are in the Cutling keyboard too. If you tap one, its cutlings open in the same place, and to go back there is also a \"Back\" key first. Folders sync via iCloud, so on all your devices they stay the same."
+ },
+ "sidebar": {
+  "text": "iPad-இலும், திறந்த நிலையில் உள்ள iPhone Duo-விலும், நூலகத்தில் “கட்லிங்குகள்”, “சமீபத்தில் நீக்கப்பட்டவை”, உங்கள் கோப்புறைகள் ஆகியவை உள்ள ஒரு பக்கப்பட்டி இருக்கிறது. அங்கே “ஐகானைத் தேர்வுசெய்” திரையின் நடுவில் திறக்கும், எவ்வளவு தூரம் ஸ்க்ரோல் செய்தாலும் அதன் சிறிய ஐகான் மேலே உள்ள பட்டையிலேயே இருக்கும்.",
+  "back": "On iPad, and on iPhone Duo in the open state, the library has a sidebar with \"Cutlings\", \"Recently Deleted\" and your folders. There \"Choose Icon\" opens in the middle of the screen, and however far you scroll, its small icon stays in the bar at the top."
+ },
+ "icon_pictures": {
+  "text": "அட்டையின் ஐகான் இப்போது உங்கள் புகைப்படங்களில் ஒன்றாகவோ ஒரு ஆப்பின் ஐகானாகவோ இருக்கலாம். “ஐகானைத் தேர்வுசெய்” என்பதில் “படம்” பிரிவில் ஒரு புகைப்படத்தைத் தேர்ந்தெடுங்கள், அல்லது ஒரு ஆப்பின் பெயரைத் தட்டச்சு செய்து “ஆப்ஸ்” பிரிவில் அதன் ஐகானைத் தட்டுங்கள். ஆப் ஐகான்கள் App Store-இலிருந்து வருகின்றன, அதனால் ஒன்றைக் கண்டுபிடிக்க இணைய இணைப்பு தேவை. தேர்ந்தெடுத்த பிறகு அந்தப் படம் உங்கள் சாதனத்திலேயே சேமிக்கப்படும், Cutling விசைப்பலகையிலும் தெரியும், இணையம் இல்லாமலும் வேலை செய்யும், அட்டையுடன் சேர்ந்து iCloud வழியாக ஒத்திசைக்கும்.",
+  "back": "A card's icon can now be one of your photos or an app's icon. In \"Choose Icon\", choose a photo in the \"Image\" section, or type an app's name and tap its icon in the \"Apps\" section. App icons come from the App Store, so finding one needs an internet connection. After choosing, that picture is saved on your device itself, also shows in the Cutling keyboard, works without internet too, and syncs via iCloud together with the card."
+ },
+ "voice_search": {
+  "text": "பேசியே தேடுங்கள். உங்கள் நூலகம், “ஐகானைத் தேர்வுசெய்”, “மாறிகள்” ஆகியவற்றில் உள்ள தேடல் புலங்களில் இப்போது ஒரு மைக்ரோஃபோன் இருக்கிறது. நீங்கள் சொல்வது உங்கள் iPhone அல்லது iPad-இலேயே அடையாளம் காணப்படுகிறது, அதனால் உங்கள் மொழியில் அதைச் செய்யக்கூடிய சாதனங்களில்தான் மைக்ரோஃபோன் தோன்றும்.",
+  "back": "Search just by speaking. The search fields in your library, \"Choose Icon\" and \"Variables\" now have a microphone. What you say is recognized on your iPhone or iPad itself, so the microphone appears only on devices that can do that in your language."
+ },
+ "keyboard": {
+  "text": "ஆயிரக்கணக்கான கட்லிங்குகள் இருக்கும்போது Cutling விசைப்பலகை இப்போது இன்னும் வேகமாகத் திறக்கும். விசைப்பலகையிலிருந்து ஒரு கட்லிங்குவைத் தட்டச்சு செய்த பிறகு, அதே கட்லிங்குவையோ கிட்டத்தட்ட அதைப் போன்ற ஒன்றையோ அது உடனே திரும்பப் பரிந்துரைக்காது.",
+  "back": "When there are thousands of cutlings, the Cutling keyboard now opens faster. After you type a cutling from the keyboard, it does not immediately suggest back that same cutling or one almost like it."
+ },
+ "fixes": {
+  "text": "பின் செய்யப்பட்ட கட்லிங்குகள் இப்போது உங்கள் எல்லாச் சாதனங்களிலும் பின் செய்யப்பட்டபடியே இருக்கும். iOS 17-இல், iOS-இன் பிந்தைய பதிப்புகளில் மட்டுமே உள்ள சின்னங்களுக்கு “ஐகானைத் தேர்வுசெய்” இனி வெற்றுக் கட்டங்களைக் காட்டாது. மேலும், Cutling அன்லாக் ஆன பிறகு, அதைச் சொல்லும் அட்டையை அமைப்புகள் இனி காட்டாது.",
+  "back": "Pinned cutlings now stay pinned on all your devices. On iOS 17, \"Choose Icon\" no longer shows empty squares for symbols that exist only in later versions of iOS. Also, after Cutling is unlocked, Settings no longer shows the card that says so."
+ },
+ "mac_folders": {
+  "text": "உங்கள் கட்லிங்குகளை இப்போது கோப்புறைகளில் வைத்துக்கொள்ளலாம். தேர்வியில் + பொத்தானைக் கிளிக் செய்து “புதிய கோப்புறை” என்பதைத் தேர்ந்தெடுங்கள், பிறகு Control விசையை அழுத்தியபடி ஒரு கட்லிங்குவைக் கிளிக் செய்து “கோப்புறைக்கு நகர்த்து” என்பதைத் தேர்ந்தெடுங்கள். உங்கள் கோப்புறைகள் “சேமிக்கப்பட்டவை” பகுதியின் மேலே இருக்கும், அங்கேயே திறக்கும்: தேர்ந்தெடுத்த கோப்புறையை Return விசை திறக்கும், Esc விசை அல்லது “பின்” பொத்தான் உங்களை மீண்டும் வெளியே கொண்டுவரும். மேலே உள்ள தேடல் இப்போதும் கோப்புறைகளுக்குள் இருக்கும் கட்லிங்குகளையும் கண்டுபிடிக்கும், ஒரு கோப்புறையை நீக்கினால் அதிலுள்ள கட்லிங்குகள் உங்கள் நூலகத்திலேயே இருக்கும். கோப்புறைகள் iCloud வழியாக ஒத்திசைகின்றன, அதனால் உங்கள் எல்லாச் சாதனங்களிலும் அவை ஒன்றாகவே இருக்கும்.",
+  "back": "Your cutlings can now be kept in folders. In the picker click the + button and choose \"New Folder\", then click a cutling while pressing the Control key and choose \"Move to Folder\". Your folders are at the top of the \"Saved\" section and open right there: the Return key opens the selected folder, and the Esc key or the \"Back\" button brings you out again. The search at the top still finds the cutlings inside folders too, and if you delete a folder the cutlings in it stay in your library itself. Folders sync via iCloud, so on all your devices they stay the same."
+ },
+ "mac_pictures": {
+  "text": "உங்கள் வேறொரு சாதனத்தில் புகைப்படத்தையோ ஆப் ஐகானையோ ஐகானாகத் தேர்ந்தெடுத்த கட்லிங்கு, இப்போது தேர்வியிலும் அந்தப் படத்தையே காட்டும்.",
+  "back": "A cutling for which a photo or an app icon was chosen as its icon on another device of yours now shows that same picture in the picker too."
+ },
+ "mac_fixes": {
+  "text": "தேர்வியில் உள்ள +, “மேலும்”, “பின்” பொத்தான்கள் இப்போது அவற்றின் வட்டத்தில் எங்கே கிளிக் செய்தாலும் இயங்கும், “சேமிக்கப்பட்டவை”, “வரலாறு” இடையே மாறும்போது பட்டியல் இனி சறுக்கிச் செல்லாது. பின் செய்யப்பட்ட கட்லிங்குகள் இப்போது உங்கள் எல்லாச் சாதனங்களிலும் பின் செய்யப்பட்டபடியே இருக்கும். மேலும், Cutling அன்லாக் ஆன பிறகு, அதைச் சொல்லும் அட்டையை அமைப்புகள் இனி காட்டாது.",
+  "back": "The +, \"More\" and \"Back\" buttons in the picker now work wherever you click on their circle, and when switching between \"Saved\" and \"History\" the list no longer slides. Pinned cutlings now stay pinned on all your devices. Also, after Cutling is unlocked, Settings no longer shows the card that says so."
+ }
+}

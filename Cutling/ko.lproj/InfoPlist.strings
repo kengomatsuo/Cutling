@@ -3,3 +3,7 @@ CFBundleDisplayName = "컷링";
 "New Text Cutling" = "새 텍스트 컷링";
 "New Image Cutling" = "새 이미지 컷링";
 NSAppleEventsUsageDescription = "Cutling은 컷링에 지정된 단축어를 실행하고 그 결과를 입력합니다.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+NSMicrophoneUsageDescription = "검색어를 받아쓰는 동안 Cutling이 듣습니다. 말한 내용은 이 기기에서 인식되며 기기 밖으로 나가지 않습니다.";
+NSSpeechRecognitionUsageDescription = "Cutling은 말한 내용을 이 기기에서만 검색어로 바꿉니다.";

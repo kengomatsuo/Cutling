@@ -3,3 +3,7 @@ CFBundleDisplayName = "קאטלינג";
 "New Text Cutling" = "קאטלינג טקסט חדש";
 "New Image Cutling" = "קאטלינג תמונה חדש";
 NSAppleEventsUsageDescription = "קאטלינג מפעיל את הקיצורים שהקאטלינגים שלך מציינים ומקליד את מה שהם מחזירים.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+NSMicrophoneUsageDescription = "קאטלינג מקשיב בזמן שמכתיבים חיפוש. מה שנאמר מזוהה במכשיר הזה ולעולם אינו יוצא ממנו.";
+NSSpeechRecognitionUsageDescription = "קאטלינג הופך את מה שנאמר למילות חיפוש, במכשיר הזה בלבד.";

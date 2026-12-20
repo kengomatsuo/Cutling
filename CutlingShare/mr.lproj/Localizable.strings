@@ -163,3 +163,12 @@
 
 /* Data layer: Shortcuts and limits */
 "You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "तुमच्या सर्व मजकूर कटलिंगमध्ये मिळून %lld अक्षरांची कमाल मर्यादा तुम्ही गाठली आहे. आणखी जोडण्यासाठी थोडा मजकूर हटवा.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "ॲप्स";
+"Symbols" = "चिन्हे";
+"Choose Photo" = "फोटो निवडा";
+"Photo" = "फोटो";
+"Type an app’s name in Search to use its icon." = "एखाद्या ॲपचा आयकॉन वापरण्यासाठी शोधामध्ये त्याचे नाव टाइप करा.";
+"No apps found" = "कोणतेही ॲप सापडले नाही";
+"The App Store can’t be reached." = "App Store पर्यंत पोहोचता येत नाही.";

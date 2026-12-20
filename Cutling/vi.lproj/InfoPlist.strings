@@ -3,3 +3,7 @@ CFBundleDisplayName = "Cutling";
 "New Text Cutling" = "Cutling Văn bản Mới";
 "New Image Cutling" = "Cutling Hình ảnh Mới";
 NSAppleEventsUsageDescription = "Cutling chạy các phím tắt có tên trong cutling của bạn và gõ kết quả trả về.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+NSMicrophoneUsageDescription = "Cutling lắng nghe khi bạn đọc nội dung tìm kiếm. Những gì bạn nói được nhận dạng trên thiết bị này và không bao giờ rời khỏi thiết bị.";
+NSSpeechRecognitionUsageDescription = "Cutling chuyển những gì bạn nói thành từ tìm kiếm, chỉ trên thiết bị này.";

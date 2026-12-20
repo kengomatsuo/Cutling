@@ -163,3 +163,12 @@
 
 /* Data layer: Shortcuts and limits */
 "You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "הגעת למקסימום של %lld תווים בכל קאטלינג הטקסט יחד. מחק קצת טקסט כדי להוסיף עוד.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "יישומים";
+"Symbols" = "סמלים";
+"Choose Photo" = "בחירת תמונה";
+"Photo" = "תמונה";
+"Type an app’s name in Search to use its icon." = "יש להקליד שם של יישום בחיפוש כדי להשתמש בצלמית שלו.";
+"No apps found" = "לא נמצאו יישומים";
+"The App Store can’t be reached." = "אין גישה ל‑App Store.";

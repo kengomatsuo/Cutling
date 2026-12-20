@@ -84,3 +84,5 @@
 /* MARK: - Adding from the clipboard at the text limit */
 "Text storage full" = "टेक्स्ट की जगह भर गई";
 "Added · shortened to fit" = "जोड़ा गया, समाने के लिए छोटा किया";
+/* MARK: - Folders: the back key inside an open folder */
+"Back" = "वापस";

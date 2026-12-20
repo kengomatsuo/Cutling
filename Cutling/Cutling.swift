@@ -184,6 +184,8 @@ struct NewCutlingDraft: Identifiable, Equatable {
     var format: TextFormat? = nil
     /// The text was read from the clipboard by Add from Clipboard (the Control Center control), so the editor may teach the Siri phrase.
     var fromClipboard: Bool = false
+    /// The folder open in the library when + was pressed, where the new cutling goes.
+    var folder: UUID? = nil
 }
 
 // MARK: - Cutling Drag & Drop Payload
@@ -522,6 +524,9 @@ struct Cutling: Identifiable, Codable, Hashable, Sendable {
     private(set) var preview: CutlingPreview?
     /// nil on cutlings saved before pinning existed; read via `isPinned`.
     var pinned: Bool?
+    /// The folder the cutling sits in, or nil at the top of the library. A folder that is gone (deleted on another device
+    /// before this one heard) leaves its cutlings at the top: every list reads this through `CutlingStore.folderID(of:)`.
+    var folder: UUID?
 
     nonisolated var isPinned: Bool { pinned == true }
 
@@ -532,7 +537,7 @@ struct Cutling: Identifiable, Codable, Hashable, Sendable {
     }
 
     /// Whether this cutling has expired and should be purged.
-    var isExpired: Bool {
+    nonisolated var isExpired: Bool {
         guard let expiresAt else { return false }
         return expiresAt <= Date()
     }
@@ -547,11 +552,14 @@ struct Cutling: Identifiable, Codable, Hashable, Sendable {
     )
 
     /// Resolves the stored color key to a SwiftUI Color, falling back to the app tint.
-    var tintColor: Color {
-        guard let color else { return Self.defaultTint }
-        if let paletteColor = Self.palette[color] { return paletteColor }
+    var tintColor: Color { Self.tint(for: color) }
+
+    /// A stored colour key (a palette name or a hex value) as a colour, for a cutling or a folder; the app tint without one.
+    static func tint(for color: String?) -> Color {
+        guard let color else { return defaultTint }
+        if let paletteColor = palette[color] { return paletteColor }
         if let hexColor = Self.color(fromHex: color) { return hexColor }
-        return Self.defaultTint
+        return defaultTint
     }
 
     static func color(fromHex hex: String) -> Color? {
@@ -630,7 +638,8 @@ struct Cutling: Identifiable, Codable, Hashable, Sendable {
         inputTypeTriggers: [String]? = nil,
         userSetInputType: Bool = false,
         format: TextFormat? = nil,
-        pinned: Bool? = nil
+        pinned: Bool? = nil,
+        folder: UUID? = nil
     ) {
         self.id = id
         self.name = name
@@ -647,6 +656,7 @@ struct Cutling: Identifiable, Codable, Hashable, Sendable {
         self.userSetInputType = userSetInputType
         self.format = format
         self.pinned = pinned
+        self.folder = folder
         refreshPreview()
     }
     
@@ -669,6 +679,7 @@ struct Cutling: Identifiable, Codable, Hashable, Sendable {
         userSetInputType = try container.decodeIfPresent(Bool.self, forKey: .userSetInputType) ?? false
         format = try container.decodeIfPresent(TextFormat.self, forKey: .format)
         pinned = try container.decodeIfPresent(Bool.self, forKey: .pinned)
+        folder = try container.decodeIfPresent(UUID.self, forKey: .folder)
         preview = try container.decodeIfPresent(CutlingPreview.self, forKey: .preview)
         if preview == nil { refreshPreview() }
     }
@@ -698,18 +709,23 @@ struct Cutling: Identifiable, Codable, Hashable, Sendable {
         merged.userSetInputType = remote.userSetInputType || local.userSetInputType
         merged.format = remote.format ?? local.format
         merged.pinned = remote.pinned ?? local.pinned
+        // A record from a build that writes no folder field keeps the folder known here.
+        if !CloudKitSchema.writesFolders { merged.folder = local.folder }
         if localPending {
             merged.pinned = local.pinned
             merged.sortOrder = local.sortOrder
+            merged.folder = local.folder
         }
         return merged
     }
 
     /// Whether this copy carries something the remote record lacks, so it must go up again: a newer edit, another
-    /// place in the list, or another pin (a record from a build or schema without the pin field says nothing about it).
+    /// place in the list, another pin (a record from a build or schema without the pin field says nothing about it), or
+    /// another folder (moving keeps the content's date, as pinning does).
     nonisolated func needsUpload(over remote: Cutling) -> Bool {
         lastModifiedDate != remote.lastModifiedDate || sortOrder != remote.sortOrder
             || (remote.pinned != nil && isPinned != remote.isPinned)
+            || (CloudKitSchema.writesFolders && folder != remote.folder)
     }
 
     /// Whether a copy changed at `date` is newer than one changed at `other`. A date past this device's clock by more
@@ -723,11 +739,15 @@ struct Cutling: Identifiable, Codable, Hashable, Sendable {
     /// The one ordering rule for every list (grid, keyboard, Mac picker, Shortcuts):
     /// pinned cutlings first, each group in `sortOrder`.
     nonisolated static func pinnedFirst(_ cutlings: [Cutling]) -> (pinned: [Cutling], rest: [Cutling]) {
-        // Ties keep their input order, so cutlings saved without a sortOrder stay where they are.
-        let sorted = cutlings.enumerated()
-            .sorted { ($0.element.sortOrder, $0.offset) < ($1.element.sortOrder, $1.offset) }
-            .map(\.element)
-        return (sorted.filter(\.isPinned), sorted.filter { !$0.isPinned })
+        // Ties keep their input order, so cutlings saved without a sortOrder stay where they are. The positions are sorted, not
+        // the cutlings: moving thousands of whole cutlings while sorting cost the keyboard every time it drew its keys.
+        let order = cutlings.indices.sorted { (cutlings[$0].sortOrder, $0) < (cutlings[$1].sortOrder, $1) }
+        var pinned: [Cutling] = [], rest: [Cutling] = []
+        rest.reserveCapacity(cutlings.count)
+        for index in order {
+            if cutlings[index].isPinned { pinned.append(cutlings[index]) } else { rest.append(cutlings[index]) }
+        }
+        return (pinned, rest)
     }
 
     /// `pinnedFirst` as one list, for surfaces with no group headers.
@@ -776,6 +796,46 @@ struct DeletedCutling: Identifiable, Codable, Hashable {
     }
 }
 
+// MARK: - Folders
+
+/// A folder of the library, as Shortcuts keeps folders: a name, an icon and a colour like a cutling's, and its place among
+/// the folders. What is in it is told by each cutling (`Cutling.folder`); deleting a folder moves its cutlings to the top.
+nonisolated struct CutlingFolder: Identifiable, Codable, Hashable, Sendable {
+    var id: UUID
+    var name: String
+    var icon: String
+    var color: String?
+    var sortOrder: Int
+    var lastModifiedDate: Date
+
+    /// The kind a folder's CloudKit record carries, beside a cutling's text and image; a 2.0 client cannot decode it and
+    /// skips the record.
+    static let recordKind = "folder"
+    static let defaultIcon = "folder.fill"
+
+    init(id: UUID = UUID(), name: String, icon: String = defaultIcon, color: String? = nil,
+                     sortOrder: Int = 0, lastModifiedDate: Date = Date()) {
+        self.id = id
+        self.name = name
+        self.icon = icon
+        self.color = color
+        self.sortOrder = sortOrder
+        self.lastModifiedDate = lastModifiedDate
+    }
+
+    @MainActor var tintColor: Color { Cutling.tint(for: color) }
+
+    /// The copy changed last wins, as for a cutling.
+    static func merging(remote: CutlingFolder, onto local: CutlingFolder) -> CutlingFolder {
+        Cutling.isNewer(local.lastModifiedDate, than: remote.lastModifiedDate) ? local : remote
+    }
+
+    /// The folders in their order: `sortOrder`, ties in the order given.
+    static func ordered(_ folders: [CutlingFolder]) -> [CutlingFolder] {
+        folders.enumerated().sorted { ($0.element.sortOrder, $0.offset) < ($1.element.sortOrder, $1.offset) }.map(\.element)
+    }
+}
+
 // MARK: - CloudKit Schema
 
 enum CloudKitSchema {
@@ -791,6 +851,31 @@ enum CloudKitSchema {
         true
         #else
         productionHasPinnedField
+        #endif
+    }
+
+    /// Flip once the `folder` field (String) is deployed to production; until then a release build keeps folders on the
+    /// device. A 2.0 client skips kind "folder" records and never clears `folder`, so it shows those cutlings at its top.
+    nonisolated static let productionHasFolderField = true
+
+    nonisolated static var writesFolders: Bool {
+        #if DEBUG
+        true
+        #else
+        productionHasFolderField
+        #endif
+    }
+
+    /// Flip once `iconPictureName` (String) and `iconPicture` (Asset) are deployed in the CloudKit Console's production
+    /// schema (`CutlingIcon.write`). Until then a release build sends a picture icon as `CutlingIcon.pictureFallback` only,
+    /// and the picture stays on its device.
+    nonisolated static let productionHasIconPictureFields = true
+
+    nonisolated static var writesIconPictureFields: Bool {
+        #if DEBUG
+        true
+        #else
+        productionHasIconPictureFields
         #endif
     }
 

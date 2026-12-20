@@ -3,3 +3,7 @@ CFBundleDisplayName = "کٹلنگ";
 "New Text Cutling" = "نیا ٹیکسٹ کٹلنگ";
 "New Image Cutling" = "نئی تصویر کٹلنگ";
 NSAppleEventsUsageDescription = "کٹلنگ وہ شارٹ کٹس چلاتا ہے جن کا نام آپ کے کٹلنگ میں ہے اور جو کچھ وہ واپس دیں اسے ٹائپ کرتا ہے۔";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+NSMicrophoneUsageDescription = "جب آپ تلاش ڈکٹیٹ کرتے ہیں تو کٹلنگ سنتا ہے۔ آپ جو کہتے ہیں وہ اسی ڈیوائس پر پہچانا جاتا ہے اور کبھی باہر نہیں جاتا۔";
+NSSpeechRecognitionUsageDescription = "کٹلنگ آپ کی کہی بات کو صرف اسی ڈیوائس پر تلاش کے الفاظ میں بدلتا ہے۔";

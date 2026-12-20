@@ -3,3 +3,7 @@ CFBundleDisplayName = "Cutling";
 "New Text Cutling" = "Cutling Mpya ya Maandishi";
 "New Image Cutling" = "Cutling Mpya ya Picha";
 NSAppleEventsUsageDescription = "Cutling huendesha njia za mkato zinazotajwa na cutling zako na kuandika kile zinachorudisha.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+NSMicrophoneUsageDescription = "Cutling husikiliza unapoamuru utafutaji kwa sauti. Unachosema hutambuliwa kwenye kifaa hiki na kamwe hakitoki.";
+NSSpeechRecognitionUsageDescription = "Cutling hugeuza unachosema kuwa maneno ya kutafuta, kwenye kifaa hiki pekee.";

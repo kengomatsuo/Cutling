@@ -3,3 +3,7 @@ CFBundleDisplayName = "કટલિંગ";
 "New Text Cutling" = "નવું ટેક્સ્ટ કટલિંગ";
 "New Image Cutling" = "નવું છબી કટલિંગ";
 NSAppleEventsUsageDescription = "કટલિંગ તમારા કટલિંગમાં જેનાં નામ છે તે શૉર્ટકટ ચલાવે છે અને તેઓ જે પાછું આપે તે ટાઇપ કરે છે.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+NSMicrophoneUsageDescription = "તમે શોધ ડિક્ટેટ કરો ત્યારે કટલિંગ સાંભળે છે. તમે જે કહો છો તે આ ડિવાઇસ પર જ ઓળખાય છે અને ક્યારેય બહાર જતું નથી.";
+NSSpeechRecognitionUsageDescription = "કટલિંગ તમે જે કહો છો તેને શોધના શબ્દોમાં ફેરવે છે, ફક્ત આ ડિવાઇસ પર.";

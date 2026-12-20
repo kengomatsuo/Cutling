@@ -122,6 +122,8 @@ struct ImageDetailView: View {
 
     let existingItem: Cutling?
     let presentedAsSheet: Bool
+    /// The folder a new cutling goes in: the one open in the library when + was pressed.
+    let newFolder: UUID?
     /// What the sheet opened with, so the Discard prompt asks only about what the person changed.
     private let openedName: String
     private let openedImageData: Data?
@@ -148,8 +150,10 @@ struct ImageDetailView: View {
         initialName: String = "",
         initialImageData: Data? = nil,
         initialExpiresAt: Date? = nil,
+        initialFolder: UUID? = nil,
         presentedAsSheet: Bool = true
     ) {
+        newFolder = initialFolder
         self.existingItem = item
         self.presentedAsSheet = presentedAsSheet
         _name = State(initialValue: item?.name ?? initialName)
@@ -581,7 +585,8 @@ struct ImageDetailView: View {
                 icon: "photo",
                 kind: .image,
                 imageFilename: nil,
-                expiresAt: autoDeleteEnabled ? deleteAt : nil
+                expiresAt: autoDeleteEnabled ? deleteAt : nil,
+                folder: newFolder
             )
 
             if let imageData {
@@ -712,7 +717,8 @@ struct ImageDetailView: View {
                 icon: "photo",
                 kind: .image,
                 imageFilename: nil,
-                expiresAt: autoDeleteEnabled ? deleteAt : nil
+                expiresAt: autoDeleteEnabled ? deleteAt : nil,
+                folder: newFolder
             )
 
             if let imageData {

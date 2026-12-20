@@ -1066,3 +1066,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "Αγγίξτε παρατεταμένα το **%@** και επιλέξτε **Διαγραφή**.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Δεν χάθηκε. Πατήστε %@ στο επάνω μέρος και μετά **Διαγραμμένα πρόσφατα**.";
 "Clear" = "Εκκαθάριση";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Εφαρμογές";
+"Symbols" = "Σύμβολα";
+"Choose Photo" = "Επιλογή φωτογραφίας";
+"Photo" = "Φωτογραφία";
+"Type an app’s name in Search to use its icon." = "Πληκτρολογήστε το όνομα μιας εφαρμογής στην Αναζήτηση για να χρησιμοποιήσετε το εικονίδιό της.";
+"No apps found" = "Δεν βρέθηκαν εφαρμογές";
+"The App Store can’t be reached." = "Δεν είναι δυνατή η σύνδεση με το App Store.";
+"Dictate" = "Υπαγόρευση";
+"Stop Dictation" = "Διακοπή υπαγόρευσης";
+"Allow Dictation" = "Να επιτρέπεται η υπαγόρευση";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "Για αναζήτηση με φωνή, επιτρέψτε στο Cutling το Μικρόφωνο και την Αναγνώριση ομιλίας στις Ρυθμίσεις.";
+/* MARK: - Folders */
+"Folders" = "Φάκελοι";
+"New Folder" = "Νέος φάκελος";
+"Move to Folder" = "Μετακίνηση σε φάκελο";
+"Delete Folder" = "Διαγραφή φακέλου";
+"Delete “%@”?" = "Διαγραφή του «%@»;";
+"The cutlings in it stay in your library, outside any folder." = "Τα Cutling που περιέχει μένουν στη βιβλιοθήκη σου, εκτός φακέλου.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "Άγγιξε παρατεταμένα μια κάρτα και μετά επίλεξε Μετακίνηση σε φάκελο για να τη βάλεις εδώ.";
+"Fill-In Suggestions" = "Προτάσεις συμπλήρωσης";
+"Suggest Dates" = "Πρόταση ημερομηνιών";
+"Look in Copied Text Automatically" = "Αυτόματη αναζήτηση στο αντιγραμμένο κείμενο";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "Απενεργοποιημένη: μόνο με πάτημα στο «Αναζήτηση στο αντιγραμμένο κείμενο». Η Πλήρης πρόσβαση χρειάζεται και στις δύο περιπτώσεις.";
+"Offer Shared Values in the Keyboard" = "Εμφάνιση κοινόχρηστων τιμών στο πληκτρολόγιο";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "Για 10 λεπτά μετά τη χρήση της ενέργειας «Συμπλήρωση Cutling». Αποθηκεύονται μόνο οι τιμές που βρέθηκαν, όχι το κείμενο ή η εικόνα.";

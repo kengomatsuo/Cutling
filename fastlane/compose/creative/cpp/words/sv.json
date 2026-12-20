@@ -31,7 +31,7 @@
   "8": {
    "h": "Alla|enheter.",
    "s": "iPhone, iPad och Mac, synkade.",
-   "f": "Betala en gång. Inget konto, ingen prenumeration."
+   "f": "Inget konto, ingen prenumeration."
   }
  },
  "demo": {
@@ -67,7 +67,7 @@
   },
   "6": {
    "h": "iPhone, iPad|*och Mac*",
-   "f": "Betala en gång. Inget konto, ingen prenumeration."
+   "f": "Inget konto, ingen prenumeration."
   }
  },
  "night_qr": {
@@ -88,7 +88,7 @@
   },
   "6": {
    "h": "På iPhone,|iPad och|*din Mac.*",
-   "f": "Betala en gång. Inget konto, ingen prenumeration."
+   "f": "Inget konto, ingen prenumeration."
   }
  }
 }

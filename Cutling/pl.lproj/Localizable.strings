@@ -1066,3 +1066,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "Dotknij **%@** i przytrzymaj, potem wybierz **Usuń**.";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "Nie zniknął. Stuknij u góry %@, potem **Ostatnio usunięte**.";
 "Clear" = "Wyczyść";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "Aplikacje";
+"Symbols" = "Symbole";
+"Choose Photo" = "Wybierz zdjęcie";
+"Photo" = "Zdjęcie";
+"Type an app’s name in Search to use its icon." = "Wpisz nazwę aplikacji w polu Szukaj, aby użyć jej ikony.";
+"No apps found" = "Nie znaleziono aplikacji";
+"The App Store can’t be reached." = "Brak połączenia z App Store.";
+"Dictate" = "Dyktuj";
+"Stop Dictation" = "Zatrzymaj dyktowanie";
+"Allow Dictation" = "Zezwól na dyktowanie";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "Aby szukać głosem, zezwól aplikacji Cutling na dostęp do Mikrofonu i Rozpoznawania mowy w Ustawieniach.";
+/* MARK: - Folders */
+"Folders" = "Foldery";
+"New Folder" = "Nowy folder";
+"Move to Folder" = "Przenieś do folderu";
+"Delete Folder" = "Usuń folder";
+"Delete “%@”?" = "Usunąć „%@”?";
+"The cutlings in it stay in your library, outside any folder." = "Cutlingi z niego zostają w twojej bibliotece, poza folderami.";
+"Touch and hold a card, then choose Move to Folder to put it here." = "Naciśnij i przytrzymaj kartę, a następnie wybierz Przenieś do folderu, aby ją tu umieścić.";
+"Fill-In Suggestions" = "Sugestie do uzupełniania";
+"Suggest Dates" = "Sugeruj daty";
+"Look in Copied Text Automatically" = "Automatycznie szukaj w skopiowanym tekście";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "Gdy ta opcja jest wyłączona, Cutling szuka tylko po stuknięciu „Szukaj w skopiowanym tekście”. Potrzebny jest pełny dostęp.";
+"Offer Shared Values in the Keyboard" = "Pokazuj na klawiaturze dane z „Udostępnij”";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "Przez 10 minut po użyciu „Uzupełnij Cutling”. Zapisywane są tylko znalezione dane, bez samego tekstu ani obrazu.";

@@ -84,3 +84,5 @@
 /* MARK: - Adding from the clipboard at the text limit */
 "Text storage full" = "Tekstpladsen er fuld";
 "Added · shortened to fit" = "Tilføjet. Forkortet, så den passer";
+/* MARK: - Folders: the back key inside an open folder */
+"Back" = "Tilbage";

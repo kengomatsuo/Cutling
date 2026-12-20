@@ -58,11 +58,13 @@ struct MacTile: View {
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: size.radius, style: .continuous)
-        Image(systemName: symbol)
+        // A cutling's picture icon fills the tile.
+        CutlingIconImage(symbol, fillsTile: true)
             .font(.system(size: size.glyph, weight: .semibold))
             .foregroundStyle(darkGlyph ? MacPickerStyle.Palette.onTileDark : MacPickerStyle.Palette.onTile)
             .frame(width: size.side, height: size.side)
             .background(LinearGradient(colors: [tint.mix(with: .white, by: MacPickerStyle.Row.sheen), tint], startPoint: .top, endPoint: .bottom), in: shape)
+            .clipShape(shape)
     }
 }
 

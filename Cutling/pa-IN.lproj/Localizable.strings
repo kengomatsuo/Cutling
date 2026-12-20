@@ -1064,3 +1064,30 @@
 "Touch and hold **%@**, then choose **Delete**." = "**%@** ਨੂੰ ਦਬਾ ਕੇ ਰੱਖੋ, ਫਿਰ **ਮਿਟਾਓ** ਚੁਣੋ।";
 "It’s not gone. Tap %@ at the top, then **Recently Deleted**." = "ਇਹ ਗਿਆ ਨਹੀਂ। ਉੱਪਰ %@ ਟੈਪ ਕਰੋ, ਫਿਰ **ਹਾਲ ਹੀ ਵਿੱਚ ਮਿਟਾਏ ਗਏ**।";
 "Clear" = "ਸਾਫ਼ ਕਰੋ";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "ਐਪਾਂ";
+"Symbols" = "ਚਿੰਨ੍ਹ";
+"Choose Photo" = "ਫ਼ੋਟੋ ਚੁਣੋ";
+"Photo" = "ਫ਼ੋਟੋ";
+"Type an app’s name in Search to use its icon." = "ਕਿਸੇ ਐਪ ਦਾ ਆਈਕਨ ਵਰਤਣ ਲਈ ਖੋਜ ਵਿੱਚ ਉਸਦਾ ਨਾਂ ਲਿਖੋ।";
+"No apps found" = "ਕੋਈ ਐਪ ਨਹੀਂ ਮਿਲੀ";
+"The App Store can’t be reached." = "App Store ਤੱਕ ਨਹੀਂ ਪਹੁੰਚਿਆ ਜਾ ਸਕਦਾ।";
+"Dictate" = "ਡਿਕਟੇਟ ਕਰੋ";
+"Stop Dictation" = "ਡਿਕਟੇਸ਼ਨ ਰੋਕੋ";
+"Allow Dictation" = "ਡਿਕਟੇਸ਼ਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ";
+"To search by speaking, allow Microphone and Speech Recognition for Cutling in Settings." = "ਬੋਲ ਕੇ ਖੋਜਣ ਲਈ, ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਕਟਲਿੰਗ ਨੂੰ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਅਤੇ ਸਪੀਚ ਰਿਕੌਗਨੀਸ਼ਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ।";
+/* MARK: - Folders */
+"Folders" = "ਫੋਲਡਰ";
+"New Folder" = "ਨਵਾਂ ਫੋਲਡਰ";
+"Move to Folder" = "ਫੋਲਡਰ ਵਿੱਚ ਭੇਜੋ";
+"Delete Folder" = "ਫੋਲਡਰ ਮਿਟਾਓ";
+"Delete “%@”?" = "“%@” ਮਿਟਾਉਣਾ ਹੈ?";
+"The cutlings in it stay in your library, outside any folder." = "ਇਸ ਵਿਚਲੇ ਕਟਲਿੰਗ ਤੁਹਾਡੀ ਲਾਇਬ੍ਰੇਰੀ ਵਿੱਚ ਹੀ ਰਹਿੰਦੇ ਹਨ, ਕਿਸੇ ਫੋਲਡਰ ਤੋਂ ਬਾਹਰ।";
+"Touch and hold a card, then choose Move to Folder to put it here." = "ਕਾਰਡ ਨੂੰ ਦਬਾ ਕੇ ਰੱਖੋ, ਫਿਰ ਇਸਨੂੰ ਇੱਥੇ ਰੱਖਣ ਲਈ ਫੋਲਡਰ ਵਿੱਚ ਭੇਜੋ ਚੁਣੋ।";
+"Fill-In Suggestions" = "ਖਾਲੀ ਥਾਵਾਂ ਲਈ ਸੁਝਾਅ";
+"Suggest Dates" = "ਤਾਰੀਖ਼ਾਂ ਦੇ ਸੁਝਾਅ";
+"Look in Copied Text Automatically" = "ਕਾਪੀ ਕੀਤੇ ਟੈਕਸਟ ਵਿੱਚ ਆਪਣੇ ਆਪ ਦੇਖੋ";
+"Off: only when you tap Look in Copied Text. Needs Full Access." = "ਬੰਦ ਹੋਣ ’ਤੇ, ਸਿਰਫ਼ ਉਦੋਂ ਦੇਖਿਆ ਜਾਂਦਾ ਹੈ ਜਦੋਂ ਤੁਸੀਂ “ਕਾਪੀ ਕੀਤੇ ਟੈਕਸਟ ਵਿੱਚ ਦੇਖੋ” ’ਤੇ ਟੈਪ ਕਰਦੇ ਹੋ। ਚਾਲੂ ਹੋਵੇ ਜਾਂ ਬੰਦ, ਪੂਰੀ ਪਹੁੰਚ ਚਾਹੀਦੀ ਹੈ।";
+"Offer Shared Values in the Keyboard" = "ਸਾਂਝੀ ਕੀਤੀ ਜਾਣਕਾਰੀ ਕੀਬੋਰਡ ਵਿੱਚ ਦਿਖਾਓ";
+"For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture." = "“ਕਟਲਿੰਗ ਭਰੋ” ਵਰਤਣ ਤੋਂ ਬਾਅਦ 10 ਮਿੰਟ ਤੱਕ ਦਿਖਾਈ ਜਾਂਦੀ ਹੈ। ਸਿਰਫ਼ ਮਿਲੀ ਜਾਣਕਾਰੀ ਸੇਵ ਹੁੰਦੀ ਹੈ, ਸਾਂਝਾ ਕੀਤਾ ਟੈਕਸਟ ਜਾਂ ਤਸਵੀਰ ਨਹੀਂ।";

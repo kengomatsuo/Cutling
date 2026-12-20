@@ -1,0 +1,26 @@
+{
+  "Fill-In Suggestions": {
+    "text": "Mga Mungkahi sa Patlang",
+    "back": "Suggestions for blanks"
+  },
+  "Suggest Dates": {
+    "text": "Magmungkahi ng Petsa",
+    "back": "Suggest dates"
+  },
+  "Look in Copied Text Automatically": {
+    "text": "Awtomatikong Maghanap sa Kinopyang Teksto",
+    "back": "Automatically search in copied text"
+  },
+  "Off: only when you tap Look in Copied Text. Needs Full Access.": {
+    "text": "Kapag naka-off, maghahanap lang ang Cutling kapag tinapik mo ang “Hanapin sa Kinopyang Teksto”. Naka-on man o naka-off, kailangan ng keyboard ang Buong access.",
+    "back": "When off, Cutling will search only when you tap “Look in Copied Text”. Whether on or off, the keyboard needs Full Access."
+  },
+  "Offer Shared Values in the Keyboard": {
+    "text": "I-alok sa Keyboard ang Nakita sa Ibinahagi",
+    "back": "Offer in the keyboard what was found in what you shared"
+  },
+  "For 10 minutes after Fill a Cutling. Stores the values found, not the text or picture.": {
+    "text": "Iniaalok sa loob ng 10 minuto pagkatapos gamitin ang “Punan ang Cutling”. Ang mga nakita lang ang sine-save, hindi ang teksto o larawan.",
+    "back": "Offered for 10 minutes after using “Fill a Cutling”. Only what was found is saved, not the text or picture."
+  }
+}

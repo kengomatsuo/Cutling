@@ -3,3 +3,7 @@ CFBundleDisplayName = "Cutling";
 "New Text Cutling" = "Bagong Text Cutling";
 "New Image Cutling" = "Bagong Image Cutling";
 NSAppleEventsUsageDescription = "Pinapatakbo ng Cutling ang mga shortcut na nakapangalan sa mga cutling mo at tina-type ang ibinabalik ng mga iyon.";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+NSMicrophoneUsageDescription = "Nakikinig ang Cutling habang nagdi-dictate ka ng hahanapin. Kinikilala sa device na ito ang sinasabi mo at hindi ito kailanman umaalis dito.";
+NSSpeechRecognitionUsageDescription = "Ginagawa ng Cutling na mga salitang hahanapin ang sinasabi mo, sa device na ito lang.";

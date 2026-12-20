@@ -1,1 +1,5 @@
-Ikonerna visas nu ifyllda överallt där symbolen har en ifylld variant. Det gäller även ikoner du valt tidigare, så ett id-kort som du valde förut visas inte längre bara som en kontur.
+Nu kan du samla dina cutlings i mappar. Klicka på + i väljaren och välj ”Ny mapp”, och Kontroll-klicka sedan på en cutling och välj ”Flytta till mapp”. Mapparna ligger överst under ”Sparade” och öppnas på plats: returtangenten öppnar den markerade, och Esc eller knappen ”Tillbaka” tar dig ut igen. En sökning högst upp hittar fortfarande de cutlings som ligger i mapparna, och om du raderar en mapp finns dess cutlings kvar i biblioteket. Mapparna synkas via iCloud, så de är likadana på alla dina enheter.
+
+En cutling vars ikon är ett foto eller en apps ikon, vald på en annan av dina enheter, visar nu den bilden i väljaren.
+
+Knapparna +, ”Mer” och ”Tillbaka” i väljaren reagerar nu var du än klickar på deras cirkel, och när du växlar mellan ”Sparade” och ”Historik” glider listan inte längre. Fästa cutlings förblir nu fästa på alla dina enheter. Och när Cutling är upplåst visas inte längre något kort om det i inställningarna.

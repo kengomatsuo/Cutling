@@ -151,11 +151,16 @@ final class CutlingAppDelegate: NSObject, NSApplicationDelegate {
         store.backfillPreviewsIfNeeded()
         CutlingSenseRunner.shared.start(store: store)
         PurchaseManager.shared.start()
+        // Choose Icon's symbols, asked of this macOS once per version, made before anyone opens it; the picture icons no
+        // cutling wears any more go.
+        Task(priority: .utility) { await ShortcutsSymbolCatalog.prepare() }
+        CutlingIcon.removeUnusedPictures(from: store)
 
         #if DEBUG
         // Screenshot runs: throwaway store, no sync, hotkey or clipboard capture
         if CutlingStore.isMacSnapshotMode {
             SnapshotActiveWindows.install()
+            store.removeAllFolders()
             store.seedForSnapshots()
             store.seedHistoryForSnapshots()
             // Promo sync shot: the cutling just saved on iPhone, at the top.

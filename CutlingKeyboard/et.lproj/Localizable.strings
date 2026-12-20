@@ -83,3 +83,5 @@
 /* MARK: - Adding from the clipboard at the text limit */
 "Text storage full" = "Tekstiruum on täis";
 "Added · shortened to fit" = "Lisatud. Lühendatud, et ära mahuks";
+/* MARK: - Folders: the back key inside an open folder */
+"Back" = "Tagasi";

@@ -163,3 +163,12 @@
 
 /* Data layer: Shortcuts and limits */
 "You've reached the maximum of %lld characters across your text cutlings. Delete some text to add more." = "คัตลิงข้อความทั้งหมดของคุณรวมกันถึงขีดสูงสุด %lld อักขระแล้ว ลบข้อความบางส่วนเพื่อเพิ่มได้อีก";
+
+/* MARK: - Choose Icon's Image and Apps, the search fields' mic (REL-12, REL-15) */
+"Apps" = "แอป";
+"Symbols" = "สัญลักษณ์";
+"Choose Photo" = "เลือกรูปภาพ";
+"Photo" = "รูปภาพ";
+"Type an app’s name in Search to use its icon." = "ป้อนชื่อแอปในช่องค้นหาเพื่อใช้ไอคอนของแอปนั้น";
+"No apps found" = "ไม่พบแอป";
+"The App Store can’t be reached." = "ไม่สามารถเชื่อมต่อ App Store ได้";

@@ -6,7 +6,7 @@ languages gain translations. Usage: scripts/apply-action-strings.py [--check]"""
 import os, re, sys, glob
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXC = ['ColorPaletteSection','Cutling','CutlingStore','FreeLimit','FillInPills','Placeholders','FillInValueKind','FillIn','FillInEdit','FillInForm',
-       'FillInFinder','FillInSuggestions','FillInShared','FillInNameModel','RichText','ExpirationPicker','IconPickerView','InputTypePickerSection','SfSymbolCatalog']
+       'FillInFinder','FillInSuggestions','FillInShared','FillInNameModel','RichText','ExpirationPicker','IconPickerView','InputTypePickerSection']
 sources = glob.glob(root + '/CutlingAction/*.swift') + [root + '/Cutling/%s.swift' % n for n in EXC] + [root + '/CutlingShare/ShareView.swift']
 literals = []
 for p in sources:
