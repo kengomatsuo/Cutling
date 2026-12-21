@@ -410,7 +410,7 @@ GUIDE_PAGES = [
      "campaign": "web-keyboard-howto", "type": "Article", "published": "2026-11-20",
      "crumb": "Address and bank details keyboard",
      "title": "Paste your address and bank details from the iPhone keyboard",
-     "description": ("How to put your address, bank details and email signature one tap away in any iPhone app: "
+     "description": ("How to paste an address or signature from the iPhone keyboard, and which apps and fields can use it: "
                      "what Safari AutoFill and text replacement cover, and a keyboard set up in four steps.")},
     {"slug": "best-snippet-keyboards-iphone", "link": "Snippet keyboards compared",
      "campaign": "web-snippet-keyboards", "type": "Article", "published": "2026-11-20",
