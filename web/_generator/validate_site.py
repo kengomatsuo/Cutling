@@ -6,6 +6,7 @@ import unittest
 from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
 
 SITE = "https://cutling.matsuokengo.com"
@@ -13,9 +14,10 @@ SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 ALTERNATE_NS = "{http://www.w3.org/1999/xhtml}"
 
 
-class PageHead(HTMLParser):
+class PageMarkup(HTMLParser):
     def __init__(self):
         super().__init__()
+        self.links = []
         self.canonicals = []
         self.alternates = []
         self.robots = []
@@ -24,6 +26,8 @@ class PageHead(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
+        if tag == "a" and "href" in attributes:
+            self.links.append(attributes["href"])
         if tag == "link" and attributes.get("rel") == "canonical":
             self.canonicals.append(attributes["href"])
         if tag == "link" and attributes.get("rel") == "alternate" and "hreflang" in attributes:
@@ -57,17 +61,21 @@ class PublishedPages(unittest.TestCase):
         alternate_targets = {url: {target for _, target in links} for url, links in alternate_links.items()}
 
         pages = set()
+        alias_paths = set()
+        page_links = {}
         for file in self.site_dir.rglob("index.html"):
             relative = file.relative_to(self.site_dir).as_posix().removesuffix("index.html")
             url = f"{SITE}/{relative}"
             with self.subTest(url=url):
-                page = PageHead()
-                page.feed(file.read_text(encoding="utf-8").partition("</head>")[0])
+                page = PageMarkup()
+                page.feed(file.read_text(encoding="utf-8"))
+                page_links[url] = page.links
                 if relative.startswith("en-us/"):
                     root_url = SITE + "/" + relative.removeprefix("en-us/")
                     if root_url in sitemap:
                         self.assertEqual(page.canonicals, [root_url])
                         self.assertNotIn(url, sitemap)
+                        alias_paths.add(urlsplit(url).path)
                         continue
                 pages.add(url)
                 self.assertEqual(page.canonicals, [url])
@@ -97,6 +105,12 @@ class PublishedPages(unittest.TestCase):
                         for item in items:
                             self.assertIn(item["item"], sitemap, "Breadcrumb needs a canonical sitemap URL")
         self.assertSetEqual(pages, set(sitemap))
+        host = urlsplit(SITE).netloc
+        for url, hrefs in page_links.items():
+            targets = (urlsplit(urljoin(url, href)) for href in hrefs)
+            with self.subTest(url=url):
+                self.assertFalse({target.path for target in targets if target.netloc == host} & alias_paths,
+                                 "Link to a noncanonical English alias")
 
 
 if __name__ == "__main__":

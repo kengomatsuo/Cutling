@@ -193,9 +193,8 @@ def compute_lang_prefix(template_depth):
     return "/".join([".."] * template_depth) if template_depth > 0 else "."
 
 
-def build_language_picker(locales, available_codes, current_code, root, template_rel):
+def build_language_picker(locales, available_codes, current_code, template_rel):
     """Generate the <li> HTML for the language picker dropdown."""
-    page_dir = os.path.dirname(template_rel)
 
     current_name = current_code
     for loc in locales:
@@ -209,13 +208,7 @@ def build_language_picker(locales, available_codes, current_code, root, template
         if code not in available_codes:
             continue
         name = loc["name"]
-        wc = web_code(code)
-        is_default = code == DEFAULT_LOCALE
-
-        if page_dir:
-            href = f"{root}/{wc}/{page_dir}/"
-        else:
-            href = f"{root}/{wc}/"
+        href = page_url(code, template_rel).removeprefix(SITE)
 
         active = ' class="active"' if code == current_code else ""
         links.append(f'                        <li><a href="{href}"{active}>{name}</a></li>')
@@ -319,7 +312,7 @@ def generate_page(template_content, translation, en_translation, locale_code, is
             continue
         placeholder = "{{" + key + "}}"
         if placeholder in html:
-            value = translation.get(key, en_translation[key])
+            value = translation.get(key, en_translation[key]).replace('href="../', f'href="{lang_prefix}/')
             html = html.replace(placeholder, value)
 
     return speed_up(html, root)
@@ -736,6 +729,8 @@ def write_guide_page(page, en_translation, locales, available_codes, price):
     unlock_price = ", US $4.99" if price[1] == "USD" else ""
     price_cell = f"Free to download with five saved snippets. Optional one-time unlock{unlock_price}. No subscription."
     template = fill_caps({"faq_a6": translation.get("faq_a6", ""), "page": template})["page"].replace("{{SITE}}", SITE)
+    core_prefix = page_url(locale, "index.html").removeprefix(SITE).rstrip("/")
+    template = template.replace("{{CORE_PREFIX}}", core_prefix)
     ld = guide_ld(page, url, template)
     tags = [f'<link rel="canonical" href="{url}">',
             f'<link rel="alternate" hreflang="{hreflang(locale).split("-")[0]}" href="{url}">',
@@ -758,7 +753,7 @@ def write_guide_page(page, en_translation, locales, available_codes, price):
                 .replace("{{GUIDE_LINKS}}", guide_links("            ", locale).lstrip()))
     root, prefix = compute_root(1, False), compute_lang_prefix(1)
     html = generate_page(template, translation, en_translation, locale, False, root, prefix,
-                         build_language_picker(locales, available_codes, locale, root, "index.html"),
+                         build_language_picker(locales, available_codes, locale, "index.html"),
                          f"{page['slug']}/index.html")
     if "phrase-copy" in html:
         html = html.replace("</body>", f"    {PHRASE_COPY_JS}\n</body>", 1)
@@ -897,10 +892,10 @@ def main():
 
             # All locales now go into their own folders
             root = compute_root(template_depth, False)
-            lang_prefix = compute_lang_prefix(template_depth)
+            lang_prefix = root if is_default else compute_lang_prefix(template_depth)
 
             picker_html = build_language_picker(
-                locales, available_codes, code, root, template_rel
+                locales, available_codes, code, template_rel
             )
 
             page_template = template_content
@@ -944,8 +939,7 @@ def main():
                 root_html = generate_page(
                     root_template, translation, en_translation, code, is_rtl,
                     compute_root(template_depth, True), compute_lang_prefix(template_depth),
-                    build_language_picker(locales, available_codes, code,
-                                          compute_root(template_depth, True), template_rel),
+                    build_language_picker(locales, available_codes, code, template_rel),
                     template_rel)
                 root_html = root_html.replace(
                     f'<script src="{compute_root(template_depth, True)}/locale-router.js"></script>',
