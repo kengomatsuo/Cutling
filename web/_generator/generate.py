@@ -580,7 +580,7 @@ def esc_attr(value):
             .replace("<", "&lt;").replace(">", "&gt;"))
 
 
-def head_tags(code, template_rel, translation, available_codes, locales, price):
+def head_tags(code, template_rel, translation, available_codes, locales, price, title):
     """Canonical, hreflang set, description, Open Graph and, on home pages, JSON-LD."""
     tags = [f'<link rel="canonical" href="{page_url(code, template_rel)}">']
     for loc in locales:
@@ -599,6 +599,7 @@ def head_tags(code, template_rel, translation, available_codes, locales, price):
 
     tags += [
         '<meta property="og:type" content="website">',
+        f'<meta property="og:title" content="{esc_attr(title)}">',
         '<meta property="og:site_name" content="Cutling">',
         f'<meta property="og:url" content="{page_url(code, template_rel)}">',
         f'<meta property="og:image" content="{SITE}/og.png">',
@@ -899,16 +900,16 @@ def main():
                     '</ul>\n        <p class="copyright">',
                     "    " + links.lstrip() + '\n        </ul>\n        <p class="copyright">')
             if template_rel == "index.html":
-                page_template = page_template.replace("{{page_title_home}}", esc_attr(home_title(code, translation)))
+                title, title_key = home_title(code, translation), "page_title_home"
                 # Every home page carries the directory badges: a directory's checker may land on
                 # /en-us/ through the root's canonical or open any language's home, and a check that
                 # misses the badge unlists the app.
                 page_template = page_template.replace("{{DIRECTORY_BADGES}}", lazy(BADGE_STRIP))
-            elif template_rel in TITLE_KEYS:
-                page_template = page_template.replace("{{" + TITLE_KEYS[template_rel] + "}}",
-                                                      esc_attr(sub_page_title(code, template_rel, translation)))
+            else:
+                title, title_key = sub_page_title(code, template_rel, translation), TITLE_KEYS[template_rel]
+            page_template = page_template.replace("{{" + title_key + "}}", esc_attr(title))
             page_template = page_template.replace(
-                "</head>", "    " + head_tags(code, template_rel, translation, available_codes, locales, price) + "\n</head>", 1)
+                "</head>", "    " + head_tags(code, template_rel, translation, available_codes, locales, price, title) + "\n</head>", 1)
 
             html = generate_page(
                 page_template, translation, en_translation,
