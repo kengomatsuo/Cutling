@@ -60,8 +60,21 @@ class PublishedPages(unittest.TestCase):
         }
         alternate_targets = {url: {target for _, target in links} for url, links in alternate_links.items()}
 
+        redirects = []
+        for url, links in alternate_links.items():
+            if dict(links).get("en-US") == url:
+                destination = urlsplit(url).path
+                alias = f"/en-us{destination}"
+                redirects.extend(f"{source} {destination} 301"
+                                 for source in (alias.rstrip("/"), alias, alias + "index.html"))
+                redirects.append(f"{alias}index.md {destination}index.md 301")
+                self.assertTrue((self.site_dir / destination.lstrip("/") / "index.md").is_file())
+        rules = (self.site_dir / "_redirects").read_text(encoding="utf-8").splitlines()
+        self.assertTrue(redirects, "Missing canonical US English pages")
+        self.assertCountEqual(rules, redirects)
+        alias_paths = {rule.split()[0] for rule in rules}
+
         pages = set()
-        alias_paths = set()
         page_links = {}
         for file in self.site_dir.rglob("index.html"):
             relative = file.relative_to(self.site_dir).as_posix().removesuffix("index.html")
@@ -70,13 +83,6 @@ class PublishedPages(unittest.TestCase):
                 page = PageMarkup()
                 page.feed(file.read_text(encoding="utf-8"))
                 page_links[url] = page.links
-                if relative.startswith("en-us/"):
-                    root_url = SITE + "/" + relative.removeprefix("en-us/")
-                    if root_url in sitemap:
-                        self.assertEqual(page.canonicals, [root_url])
-                        self.assertNotIn(url, sitemap)
-                        alias_paths.add(urlsplit(url).path)
-                        continue
                 pages.add(url)
                 self.assertEqual(page.canonicals, [url])
                 self.assertFalse({"noindex", "none"}.intersection(page.robots))

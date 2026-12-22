@@ -3,9 +3,8 @@
 Static site generator for Cutling docs.
 
 Generates localized HTML pages from templates + JSON translation files.
-All locales (including en-US) go into subdirectories named by their
-lowercased locale code. The docs root contains only blank redirect pages
-that invoke locale-router.js to send users to their preferred language.
+Localized pages use their lowercased locale codes. The canonical US
+English pages live at the root, with redirects for their old locale paths.
 
 Uses the repo-root locales.json as the single source of truth for all
 supported locales.
@@ -321,13 +320,10 @@ def generate_page(template_content, translation, en_translation, locale_code, is
 def clean_generated(locales):
     """Remove previously generated language subdirectories."""
     for loc in locales:
-        code = loc["code"]
-        if code == DEFAULT_LOCALE:
-            continue
-        lang_dir = DOCS_DIR / web_code(code)
+        lang_dir = DOCS_DIR / web_code(loc["code"])
         if lang_dir.exists():
             shutil.rmtree(lang_dir)
-            print(f"  Cleaned: {web_code(code)}/")
+            print(f"  Cleaned: {lang_dir.name}/")
 
     # Folders that should never be deleted
     protected_names = {
@@ -556,8 +552,7 @@ def hreflang(code):
 
 
 def page_url(code, template_rel):
-    # English is served at the site root and /en-us/ only duplicates it: Google reads the site name from the
-    # root home page, which it skips as long as the root's canonical points elsewhere.
+    # The primary US English pages are canonical at the site root.
     page_dir = os.path.dirname(template_rel)
     base = f"{SITE}/" if code == DEFAULT_LOCALE else f"{SITE}/{web_code(code)}/"
     return base + (f"{page_dir}/" if page_dir else "")
@@ -890,9 +885,9 @@ def main():
             template_content = templates[template_rel]
             template_depth = template_rel.count("/")
 
-            # All locales now go into their own folders
-            root = compute_root(template_depth, False)
-            lang_prefix = root if is_default else compute_lang_prefix(template_depth)
+            at_root = is_default and not specific_web_locales
+            root = compute_root(template_depth, at_root)
+            lang_prefix = root if is_default and not at_root else compute_lang_prefix(template_depth)
 
             picker_html = build_language_picker(
                 locales, available_codes, code, template_rel
@@ -921,32 +916,17 @@ def main():
                 code, is_rtl, root, lang_prefix, picker_html, template_rel
             )
 
-            # On a locale path locale-router.js only records the language: that one line runs inline
-            # instead of a render-blocking script request.
-            html = html.replace(f'<script src="{root}/locale-router.js"></script>',
-                                f"<script>try{{localStorage.setItem('cutling_lang_preference','{web_code(code)}')}}catch(e){{}}</script>")
-            out_path = DOCS_DIR / web_code(code) / template_rel
+            router = f'<script src="{root}/locale-router.js"></script>'
+            if at_root:
+                html = html.replace(router, f'<script src="{root}/lang-suggest.js" defer></script>')
+                out_path = DOCS_DIR / template_rel
+            else:
+                html = html.replace(router,
+                                    f"<script>try{{localStorage.setItem('cutling_lang_preference','{web_code(code)}')}}catch(e){{}}</script>")
+                out_path = DOCS_DIR / web_code(code) / template_rel
 
             out_path.parent.mkdir(parents=True, exist_ok=True)
-            with open(out_path, "w", encoding="utf-8") as f:
-                f.write(html)
-
-            # The site root carries the English pages themselves, so crawlers and
-            # first visitors get content. They are the canonical English pages, and
-            # lang-suggest.js offers the visitor's language instead of redirecting.
-            if is_default and not specific_web_locales:
-                root_template = page_template
-                root_html = generate_page(
-                    root_template, translation, en_translation, code, is_rtl,
-                    compute_root(template_depth, True), compute_lang_prefix(template_depth),
-                    build_language_picker(locales, available_codes, code, template_rel),
-                    template_rel)
-                root_html = root_html.replace(
-                    f'<script src="{compute_root(template_depth, True)}/locale-router.js"></script>',
-                    f'<script src="{compute_root(template_depth, True)}/lang-suggest.js" defer></script>')
-                root_out = DOCS_DIR / template_rel
-                root_out.parent.mkdir(parents=True, exist_ok=True)
-                root_out.write_text(root_html, encoding="utf-8")
+            out_path.write_text(html, encoding="utf-8")
 
             generated_count += 1
 
@@ -954,6 +934,14 @@ def main():
         print("Generating 404, sitemap, robots.txt and lang-suggest.js...")
         generate_root_redirect_pages()
         write_sitemap_and_robots(locales, available_codes)
+        redirects = []
+        for template_rel in TEMPLATES:
+            destination = page_url(DEFAULT_LOCALE, template_rel).removeprefix(SITE)
+            alias = f"/{web_code(DEFAULT_LOCALE)}{destination}"
+            redirects.extend(f"{source} {destination} 301"
+                             for source in (alias.rstrip("/"), alias, alias + "index.html"))
+            redirects.append(f"{alias}index.md {destination}index.md 301")
+        (DOCS_DIR / "_redirects").write_text("\n".join(redirects) + "\n", encoding="utf-8")
         write_lang_suggest(locales, available_codes)
         write_store_source()
         for page in GUIDE_PAGES:
