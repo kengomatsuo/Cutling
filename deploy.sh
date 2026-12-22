@@ -270,9 +270,6 @@ deploy_web() {
   echo "==> Building website into $DIST..."
   python3 "$WEB/_generator/generate.py" --output-dir "$DIST"
 
-  echo "==> Checking generated search metadata..."
-  python3 "$WEB/_generator/validate_site.py" "$DIST"
-
   echo "==> Copying static assets..."
   cp "$WEB/style.css" "$DIST/"
   cp "$WEB/locale-router.js" "$DIST/"
@@ -294,6 +291,9 @@ deploy_web() {
   # Sparkle appcast (written by `./deploy.sh dist`). Served at
   # https://cutling.matsuokengo.com/appcast.xml (matches SUFeedURL).
   [ -f "$WEB/appcast.xml" ] && cp "$WEB/appcast.xml" "$DIST/"
+
+  echo "==> Checking generated search metadata and captions..."
+  python3 "$WEB/_generator/validate_site.py" "$DIST"
 
   echo "==> Deploying to Cloudflare (Worker cutling-site, static assets, web-host/wrangler.jsonc)..."
   # GitHub Pages served the site until GitHub suspended the account on 2026-11-29; the domain

@@ -20,6 +20,8 @@ class PageMarkup(HTMLParser):
         super().__init__()
         self.links = []
         self.assets = []
+        self.videos = []
+        self.captions = []
         self.canonicals = []
         self.alternates = []
         self.robots = []
@@ -38,6 +40,10 @@ class PageMarkup(HTMLParser):
             self.links.append(attributes["href"])
         if tag in ("script", "img", "video", "source"):
             self.assets.extend(attributes[name] for name in ("src", "poster") if attributes.get(name))
+        if tag == "video":
+            self.videos.append(attributes)
+        if tag == "track" and attributes.get("kind") == "captions":
+            self.captions.append(attributes)
         if tag == "link" and attributes.get("rel") == "canonical":
             self.canonicals.append(attributes["href"])
         if tag == "link" and attributes.get("rel") == "alternate" and "hreflang" in attributes:
@@ -99,6 +105,7 @@ class PublishedPages(unittest.TestCase):
         pages = set()
         page_links = {}
         metadata_urls = {}
+        watch_url = f"{SITE}/watch/"
         for file in self.site_dir.rglob("index.html"):
             relative = file.relative_to(self.site_dir).as_posix().removesuffix("index.html")
             url = f"{SITE}/{relative}"
@@ -149,7 +156,28 @@ class PublishedPages(unittest.TestCase):
                         self.assertEqual(items[-1]["item"], url)
                         for item in items:
                             self.assertIn(item["item"], sitemap, "Breadcrumb needs a canonical sitemap URL")
+                if url == watch_url:
+                    self.assertEqual(len(page.videos), 1, "Watch page needs one native video player")
+                    player = page.videos[0]
+                    self.assertIn("controls", player)
+                    videos = [node for node in page.structured_data if node.get("@type") == "VideoObject"]
+                    self.assertEqual(len(videos), 1, "Watch page needs one VideoObject")
+                    video = videos[0]
+                    self.assertEqual(video["url"], url)
+                    for field, asset in (("contentUrl", "src"), ("thumbnailUrl", "poster")):
+                        self.assertTrue(player.get(asset), f"Video player missing {asset}")
+                        self.assertEqual(video[field], urljoin(url, player[asset]))
+                    self.assertTrue(all(video.get(key) for key in ("name", "description", "uploadDate", "duration")))
+                    self.assertEqual(len(page.captions), 1, "Watch page needs English captions")
+                    self.assertEqual(page.captions[0]["srclang"], "en")
+                    caption = urlsplit(urljoin(url, page.captions[0]["src"]))
+                    self.assertEqual(caption.netloc, urlsplit(SITE).netloc)
+                    caption_file = self.site_dir / caption.path.lstrip("/")
+                    self.assertTrue(caption_file.is_file(), "Missing staged captions")
+                    self.assertTrue(caption_file.read_text(encoding="utf-8").startswith("WEBVTT\n"))
         self.assertSetEqual(pages, set(sitemap))
+        self.assertIn(watch_url, sitemap, "Sitemap needs the watch page")
+        self.assertIn(watch_url, {urljoin(f"{SITE}/", link) for link in page_links[f"{SITE}/"]})
         host = urlsplit(SITE).netloc
         for url, hrefs in page_links.items():
             targets = (urlsplit(urljoin(url, href)) for href in hrefs)
