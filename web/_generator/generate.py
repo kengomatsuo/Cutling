@@ -509,6 +509,7 @@ HREFLANG_OVERRIDES = {"fil": "tl"}
 # Each page's description is built from that page's own translated text, so every
 # language gets a unique one (Google's snippet guidelines; Bing flags pages without).
 DESCRIPTION_KEYS = {
+    "index.html": ["pain1_a"],
     "mac/index.html": ["mac_hero_subtitle"],
     "support/index.html": ["support_subtitle", "faq_q2", "faq_q3", "faq_q5"],
     "faq/index.html": ["faq_a1", "faq_q7", "faq_q8", "faq_q6"],
@@ -599,11 +600,7 @@ def head_tags(code, template_rel, translation, available_codes, locales, price, 
     tags.append(f'<link rel="alternate" hreflang="x-default" href="{page_url(DEFAULT_LOCALE, template_rel)}">')
 
     is_home = template_rel == "index.html"
-    if is_home:
-        description = store_text(code, "promotional_text") or store_text(DEFAULT_LOCALE, "promotional_text")
-    else:
-        keys = DESCRIPTION_KEYS.get(template_rel)
-        description = page_description(translation, keys) if keys else ""
+    description = page_description(translation, DESCRIPTION_KEYS.get(template_rel, ()))
     if description:
         tags.append(f'<meta name="description" content="{esc_attr(description)}">')
 
@@ -971,7 +968,8 @@ def main():
         write_store_source()
         for page in GUIDE_PAGES:
             write_guide_page(page, en_translation, locales, available_codes, price)
-        fx = ai_facts.facts(SITE, en_translation, store_text(DEFAULT_LOCALE, "name"), store_text(DEFAULT_LOCALE, "promotional_text"),
+        summary = page_description(en_translation, DESCRIPTION_KEYS["index.html"])
+        fx = ai_facts.facts(SITE, en_translation, store_text(DEFAULT_LOCALE, "name"), summary,
                             store_url("llms"), store_url("llms", mac=True), "kenneth@matsuokengo.com", len(available_codes))
         ai_files.write(DOCS_DIR, SITE, fx, lambda rel: (DOCS_DIR / rel / "index.html", f"{SITE}/{rel}"))
         print("  Generated llms.txt, llms-full.txt, robots.txt, .well-known and English index.md pages")

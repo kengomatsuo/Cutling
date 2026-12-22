@@ -17,7 +17,7 @@ def plain(value):
     return html.unescape(re.sub(r"<[^>]+>", "", value)).strip()
 
 
-def facts(site, t, store_name, promo, store_ios, store_mac, email, languages):
+def facts(site, t, store_name, summary, store_ios, store_mac, email, languages):
     s = {k: plain(v) for k, v in t.items() if isinstance(v, str)}
     macos = re.search(r"macOS (\d+)", s["download_mac_meta"]).group(1)
     price_line = "Free to download with five text or image snippets. An optional one-time in-app purchase (US $4.99) unlocks more on iPhone, iPad, and Mac"
@@ -80,7 +80,7 @@ When something does not work:
 - {s['support_ts_mac_paste_title']}: {s['support_ts_mac_paste_text']}"""
     return {
         "name": "Cutling",
-        "summary": promo,
+        "summary": summary,
         "body": body,
         "email": email,
         # What a person asks an assistant when Cutling is the answer; ARD registries index these (2 to 5).
