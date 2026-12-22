@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone &amp; iPad",
   "download_ios_desc": "Desa fragments i imatges i insereix-los des de qualsevol app amb el teclat personalitzat.",
   "download_ios_button": "Baixa-la a l’App Store",
-  "download_ios_meta": "Requereix iOS 18 o posterior",
+  "download_ios_meta": "Requereix iOS {{IOS_MINIMUM}} o posterior",
   "download_mac_title": "Mac",
   "download_mac_desc": "Una app a la barra de menús, amb drecera de teclat global i enganxament directe opcional.",
   "download_mac_appstore_button": "Baixa-la al Mac App Store",

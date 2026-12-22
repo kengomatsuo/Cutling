@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone e iPad",
   "download_ios_desc": "Salva frammenti e immagini e inseriscili da qualsiasi app con la tastiera dedicata.",
   "download_ios_button": "Scarica su App Store",
-  "download_ios_meta": "Richiede iOS 18 o versioni successive",
+  "download_ios_meta": "Richiede iOS {{IOS_MINIMUM}} o versioni successive",
   "download_mac_title": "Mac",
   "download_mac_desc": "Un’app nella barra dei menu, con scorciatoia globale e incollaggio diretto facoltativo.",
   "download_mac_appstore_button": "Scarica sul Mac App Store",

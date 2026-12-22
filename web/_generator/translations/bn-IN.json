@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone ও iPad",
   "download_ios_desc": "স্নিপেট আর ছবি সংরক্ষণ করুন, আর কাস্টম কীবোর্ড দিয়ে যেকোনো অ্যাপ থেকে সেগুলি বসিয়ে দিন।",
   "download_ios_button": "App Store-এ ডাউনলোড করুন",
-  "download_ios_meta": "iOS 18 বা তার পরের সংস্করণ প্রয়োজন",
+  "download_ios_meta": "iOS {{IOS_MINIMUM}} বা তার পরের সংস্করণ প্রয়োজন",
   "download_mac_title": "Mac",
   "download_mac_desc": "গ্লোবাল কীবোর্ড শর্টকাট আর ঐচ্ছিক সরাসরি পেস্ট সহ একটি মেনু বার অ্যাপ।",
   "download_mac_appstore_button": "Mac App Store-এ ডাউনলোড করুন",

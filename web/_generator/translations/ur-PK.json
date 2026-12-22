@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone اور iPad",
   "download_ios_desc": "ٹکڑے اور تصاویر محفوظ کریں اور اپنے کی بورڈ سے کسی بھی ایپ میں داخل کر دیں۔",
   "download_ios_button": "App Store سے ڈاؤن لوڈ کریں",
-  "download_ios_meta": "iOS 18 یا اس کے بعد کا ورژن درکار ہے",
+  "download_ios_meta": "iOS {{IOS_MINIMUM}} یا اس کے بعد کا ورژن درکار ہے",
   "download_mac_title": "Mac",
   "download_mac_desc": "مینو بار ایپ، گلوبل شارٹ کٹ اور اختیاری براہ راست پیسٹ کے ساتھ۔",
   "download_mac_appstore_button": "Mac App Store سے ڈاؤن لوڈ کریں",

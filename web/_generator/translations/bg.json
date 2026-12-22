@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone и iPad",
   "download_ios_desc": "Запазвайте фрагменти и изображения и ги вмъквайте от което и да е приложение чрез собствената клавиатура.",
   "download_ios_button": "Изтеглете от App Store",
-  "download_ios_meta": "Изисква iOS 18 или по-нова версия",
+  "download_ios_meta": "Изисква iOS {{IOS_MINIMUM}} или по-нова версия",
   "download_mac_title": "Mac",
   "download_mac_desc": "Приложение в лентата с менюта с глобална клавишна комбинация и директно поставяне по желание.",
   "download_mac_appstore_button": "Изтеглете от Mac App Store",

@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone και iPad",
   "download_ios_desc": "Αποθηκεύστε αποσπάσματα και εικόνες και εισαγάγετέ τα από οποιαδήποτε εφαρμογή με το πληκτρολόγιο του Cutling.",
   "download_ios_button": "Λήψη στο App Store",
-  "download_ios_meta": "Απαιτείται iOS 18 ή νεότερο",
+  "download_ios_meta": "Απαιτείται iOS {{IOS_MINIMUM}} ή νεότερο",
   "download_mac_title": "Mac",
   "download_mac_desc": "Μια εφαρμογή στη γραμμή μενού, με καθολική συντόμευση πληκτρολογίου και προαιρετική άμεση επικόλληση.",
   "download_mac_appstore_button": "Λήψη στο Mac App Store",

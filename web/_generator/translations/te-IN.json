@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone, iPad",
   "download_ios_desc": "స్నిప్పెట్‌లను, చిత్రాలను సేవ్ చేసుకుని కస్టమ్ కీబోర్డ్‌తో ఏ యాప్‌లోకైనా చేర్చుకోండి.",
   "download_ios_button": "App Store నుండి డౌన్‌లోడ్ చేయండి",
-  "download_ios_meta": "iOS 18 లేదా ఆ తర్వాతి వెర్షన్ కావాలి",
+  "download_ios_meta": "iOS {{IOS_MINIMUM}} లేదా ఆ తర్వాతి వెర్షన్ కావాలి",
   "download_mac_title": "Mac",
   "download_mac_desc": "గ్లోబల్ కీబోర్డ్ షార్ట్‌కట్‌తో పనిచేసే మెనూ బార్ యాప్, కావాలంటే నేరుగా పేస్ట్ కూడా.",
   "download_mac_appstore_button": "Mac App Store నుండి డౌన్‌లోడ్ చేయండి",

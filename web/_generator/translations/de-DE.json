@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone und iPad",
   "download_ios_desc": "Sichere Texte und Bilder und füge sie über die eigene Tastatur aus jeder App heraus ein.",
   "download_ios_button": "Laden im App Store",
-  "download_ios_meta": "Erfordert iOS 18 oder neuer",
+  "download_ios_meta": "Erfordert iOS {{IOS_MINIMUM}} oder neuer",
   "download_mac_title": "Mac",
   "download_mac_desc": "Eine App in der Menüleiste, mit globalem Tastenkürzel und optionalem direktem Einfügen.",
   "download_mac_appstore_button": "Laden im Mac App Store",

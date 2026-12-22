@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone ಮತ್ತು iPad",
   "download_ios_desc": "ತುಣುಕುಗಳನ್ನೂ ಚಿತ್ರಗಳನ್ನೂ ಉಳಿಸಿ, ಕಸ್ಟಮ್ ಕೀಬೋರ್ಡ್ ಬಳಸಿ ಯಾವುದೇ ಆ್ಯಪ್‌ನಿಂದ ಅವನ್ನು ಸೇರಿಸಿ.",
   "download_ios_button": "App Store ನಲ್ಲಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
-  "download_ios_meta": "iOS 18 ಅಥವಾ ನಂತರದ ಆವೃತ್ತಿ ಬೇಕು",
+  "download_ios_meta": "iOS {{IOS_MINIMUM}} ಅಥವಾ ನಂತರದ ಆವೃತ್ತಿ ಬೇಕು",
   "download_mac_title": "Mac",
   "download_mac_desc": "ಗ್ಲೋಬಲ್ ಕೀಬೋರ್ಡ್ ಶಾರ್ಟ್‌ಕಟ್ ಮತ್ತು ಐಚ್ಛಿಕ ನೇರ ಪೇಸ್ಟ್ ಇರುವ ಮೆನು ಬಾರ್ ಆ್ಯಪ್.",
   "download_mac_appstore_button": "Mac App Store ನಲ್ಲಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",

@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone ir iPad",
   "download_ios_desc": "Išsaugokite iškarpas bei vaizdus ir įterpkite juos iš bet kurios programėlės naudodami atskirą klaviatūrą.",
   "download_ios_button": "Atsisiųsti iš App Store",
-  "download_ios_meta": "Reikia iOS 18 ar naujesnės versijos",
+  "download_ios_meta": "Reikia iOS {{IOS_MINIMUM}} ar naujesnės versijos",
   "download_mac_title": "Mac",
   "download_mac_desc": "Meniu juostos programa su bendruoju sparčiuoju klavišu ir pasirenkamu tiesioginiu įklijavimu.",
   "download_mac_appstore_button": "Atsisiųsti iš Mac App Store",

@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone ଓ iPad",
   "download_ios_desc": "ସ୍ନିପେଟ ଓ ଛବି ସଞ୍ଚୟ କରନ୍ତୁ ଏବଂ ନିଜସ୍ୱ କୀବୋର୍ଡ ବ୍ୟବହାର କରି ଯେକୌଣସି ଆପରେ ସେଗୁଡ଼ିକ ଭରନ୍ତୁ।",
   "download_ios_button": "App Store ରୁ ଡାଉନଲୋଡ କରନ୍ତୁ",
-  "download_ios_meta": "iOS 18 କିମ୍ବା ତା'ପରର ସଂସ୍କରଣ ଆବଶ୍ୟକ",
+  "download_ios_meta": "iOS {{IOS_MINIMUM}} କିମ୍ବା ତା'ପରର ସଂସ୍କରଣ ଆବଶ୍ୟକ",
   "download_mac_title": "Mac",
   "download_mac_desc": "ଏକ ମେନୁ ବାର ଆପ, ସାଙ୍ଗରେ ଗ୍ଲୋବାଲ କୀବୋର୍ଡ ସର୍ଟକଟ ଓ ବୈକଳ୍ପିକ ସିଧାସଳଖ ପେଷ୍ଟ।",
   "download_mac_appstore_button": "Mac App Store ରୁ ଡାଉନଲୋଡ କରନ୍ତୁ",

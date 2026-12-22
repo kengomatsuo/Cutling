@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone și iPad",
   "download_ios_desc": "Salvezi fragmente și imagini și le inserezi din orice aplicație, cu tastatura personalizată.",
   "download_ios_button": "Descarcă din App Store",
-  "download_ios_meta": "Necesită iOS 18 sau mai nou",
+  "download_ios_meta": "Necesită iOS {{IOS_MINIMUM}} sau mai nou",
   "download_mac_title": "Mac",
   "download_mac_desc": "O aplicație în bara de meniu, cu scurtătură globală de la tastatură și lipire directă opțională.",
   "download_mac_appstore_button": "Descarcă din Mac App Store",

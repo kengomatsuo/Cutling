@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone och iPad",
   "download_ios_desc": "Spara snuttar och bilder och infoga dem i vilken app som helst med det egna tangentbordet.",
   "download_ios_button": "Ladda ned i App Store",
-  "download_ios_meta": "Kräver iOS 18 eller senare",
+  "download_ios_meta": "Kräver iOS {{IOS_MINIMUM}} eller senare",
   "download_mac_title": "Mac",
   "download_mac_desc": "En app i menyraden med globalt kortkommando och valfri direkt inklistring.",
   "download_mac_appstore_button": "Ladda ned i Mac App Store",

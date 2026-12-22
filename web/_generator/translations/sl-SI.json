@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone in iPad",
   "download_ios_desc": "Shranite odlomke in slike ter jih s prilagojeno tipkovnico vstavite v katero koli aplikacijo.",
   "download_ios_button": "Prenesite iz App Storea",
-  "download_ios_meta": "Zahteva iOS 18 ali novejši",
+  "download_ios_meta": "Zahteva iOS {{IOS_MINIMUM}} ali novejši",
   "download_mac_title": "Mac",
   "download_mac_desc": "Aplikacija v menijski vrstici z globalno bližnjico na tipkovnici in neobveznim neposrednim lepljenjem.",
   "download_mac_appstore_button": "Prenesite iz Mac App Storea",

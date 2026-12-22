@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone i iPad",
   "download_ios_desc": "Spremajte isječke i slike te ih prilagođenom tipkovnicom umećite iz bilo koje aplikacije.",
   "download_ios_button": "Preuzmite na App Storeu",
-  "download_ios_meta": "Potreban iOS 18 ili noviji",
+  "download_ios_meta": "Potreban iOS {{IOS_MINIMUM}} ili noviji",
   "download_mac_title": "Mac",
   "download_mac_desc": "Aplikacija u traci izbornika s globalnim prečacem i neobaveznim izravnim lijepljenjem.",
   "download_mac_appstore_button": "Preuzmite na Mac App Storeu",

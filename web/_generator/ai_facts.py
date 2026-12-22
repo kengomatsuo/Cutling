@@ -19,7 +19,6 @@ def plain(value):
 
 def facts(site, t, store_name, promo, store_ios, store_mac, email, languages):
     s = {k: plain(v) for k, v in t.items() if isinstance(v, str)}
-    ios = re.search(r"iOS (\d+)", s["download_ios_meta"]).group(1)
     macos = re.search(r"macOS (\d+)", s["download_mac_meta"]).group(1)
     price_line = "Free to download with five text or image snippets. An optional one-time in-app purchase (US $4.99) unlocks more on iPhone, iPad, and Mac"
     # Fill-ins and date stamps: said as done only once the version that has them is live (live.py).
@@ -42,7 +41,7 @@ Key facts:
 - Organizing: 590+ icons and any color, an expiry date that clears a temporary cutling by itself, and Recently Deleted, which keeps a deleted cutling for 30 days.
 - Sync: optional, through your own iCloud (Apple's private CloudKit database). The developer has no access to it.
 - Price: {price_line}. No subscription, no ads.
-- Requirements: iOS {ios} or later on iPhone and iPad; macOS {macos} or later on a Mac, Apple silicon or Intel.
+- Requirements: iOS and iPadOS {live.IOS_MINIMUM} or later; macOS {macos} or later on a Mac, Apple silicon or Intel.
 - Privacy: the App Store privacy label says Data Not Collected. No account, analytics, crash reports or third-party code. {s['faq_a3']}
 - The site comes in {languages} languages; pages other than English live under /<language code>/, for example {site}/ja/ and {site}/de-de/.
 - Get it for iPhone and iPad: {store_ios}
@@ -92,7 +91,7 @@ When something does not work:
                     "clipboard manager for Mac that skips passwords and syncs with my iPhone",
                     "help me set up or fix the Cutling keyboard"],
         "pages": [  # (label, what it holds, path under the site)
-            ("Home", "what Cutling does on iPhone, iPad and Mac, features, price and privacy", "en-us/"),
+            ("Home", "what Cutling does on iPhone, iPad and Mac, features, price and privacy", ""),
             ("Cutling for Mac", "the menu bar app, the ⌘⇧V picker, direct paste and the clipboard history", "en-us/mac/"),
             ("Compared", "Cutling beside Paste, Clipboard++, iOS text replacement and Universal Clipboard, compared on saved snippets, sync and price", "en-us/compare/"),
             ("FAQ", "setup, Full Access, privacy, sync, limits, the Mac version and price", "en-us/faq/"),
@@ -100,12 +99,13 @@ When something does not work:
             ("Support", "fixes for the keyboard, sync, images and direct paste, and how to reach the developer", "en-us/support/"),
             ("Privacy", "what Cutling stores, where, and what it never collects", "en-us/privacy/"),
             ("Terms", "the licence and purchases", "en-us/terms/"),
+            ("Use the iPhone keyboard", "a worked fill-in example, setup and supported fields", "en-us/iphone-keyboard-address-bank-details/"),
             ("Back up text replacements", "how to keep a copy of iPhone text replacements without a Mac", "en-us/back-up-iphone-text-replacements/"),
             ("Android to iPhone clipboard", "where the Android clipboard history went on iPhone and how to keep pinned clips", "en-us/android-to-iphone-clipboard/"),
         ],
         "skill": {
             "name": "cutling",
-            "description": ("Answers questions about Cutling, a paid-once snippet keyboard for iPhone and iPad and a menu bar "
+            "description": ("Answers questions about Cutling, a free-to-download snippet keyboard for iPhone and iPad and a menu bar "
                             "snippet and clipboard app for Mac. Use when someone wants to paste saved text or images such as "
                             "an address, bank details, a signature or canned replies using the Cutling keyboard, compares "
                             "snippet or clipboard apps, or needs help setting up or fixing Cutling."),

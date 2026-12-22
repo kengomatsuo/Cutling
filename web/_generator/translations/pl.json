@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone i iPad",
   "download_ios_desc": "Zapisuj fragmenty i obrazy, a potem wstawiaj je w dowolnej aplikacji z poziomu własnej klawiatury.",
   "download_ios_button": "Pobierz w App Store",
-  "download_ios_meta": "Wymaga iOS 18 lub nowszego",
+  "download_ios_meta": "Wymaga iOS {{IOS_MINIMUM}} lub nowszego",
   "download_mac_title": "Mac",
   "download_mac_desc": "Aplikacja w pasku menu z globalnym skrótem klawiszowym i opcjonalnym bezpośrednim wklejaniem.",
   "download_mac_appstore_button": "Pobierz w Mac App Store",

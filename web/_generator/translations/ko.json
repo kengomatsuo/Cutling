@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone과 iPad",
   "download_ios_desc": "스니펫과 이미지를 저장해 두고, 커스텀 키보드로 어떤 앱에서든 꺼내 넣으세요.",
   "download_ios_button": "App Store에서 다운로드하기",
-  "download_ios_meta": "iOS 18 이상 필요",
+  "download_ios_meta": "iOS {{IOS_MINIMUM}} 이상 필요",
   "download_mac_title": "Mac",
   "download_mac_desc": "전역 단축키와 선택 사항인 바로 붙여넣기를 갖춘 메뉴 막대 앱입니다.",
   "download_mac_appstore_button": "Mac App Store에서 다운로드하기",

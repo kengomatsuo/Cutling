@@ -140,6 +140,7 @@ def fill_caps(translation):
     filled = {}
     for key, value in translation.items():
         if isinstance(value, str):
+            value = value.replace("{{IOS_MINIMUM}}", live.IOS_MINIMUM)
             for token, cap in LIVE_CAPS.items():
                 value = value.replace("{{" + token + "}}", f"{cap:,}".replace(",", separator))
         filled[key] = value

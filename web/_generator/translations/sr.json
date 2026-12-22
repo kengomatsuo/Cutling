@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone и iPad",
   "download_ios_desc": "Сачувајте исечке и слике и убаците их из било које апликације помоћу сопствене тастатуре.",
   "download_ios_button": "Преузмите на App Store-у",
-  "download_ios_meta": "Захтева iOS 18 или новији",
+  "download_ios_meta": "Захтева iOS {{IOS_MINIMUM}} или новији",
   "download_mac_title": "Mac",
   "download_mac_desc": "Апликација у траци менија, са глобалном пречицом и опционим директним лепљењем.",
   "download_mac_appstore_button": "Преузмите на Mac App Store-у",

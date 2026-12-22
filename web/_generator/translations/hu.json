@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone és iPad",
   "download_ios_desc": "Mentsd el a szövegrészleteket és képeket, és szúrd be őket bármelyik appból az egyéni billentyűzettel.",
   "download_ios_button": "Letöltés az App Store-ból",
-  "download_ios_meta": "iOS 18 vagy újabb szükséges",
+  "download_ios_meta": "iOS {{IOS_MINIMUM}} vagy újabb szükséges",
   "download_mac_title": "Mac",
   "download_mac_desc": "Menüsori app globális gyorsbillentyűvel és választható közvetlen beillesztéssel.",
   "download_mac_appstore_button": "Letöltés a Mac App Store-ból",

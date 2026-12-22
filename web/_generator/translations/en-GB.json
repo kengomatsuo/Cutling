@@ -150,7 +150,7 @@
     "download_ios_title": "iPhone &amp; iPad",
     "download_ios_desc": "Save snippets and images and insert them from any app with the custom keyboard.",
     "download_ios_button": "Download on the App Store",
-    "download_ios_meta": "Requires iOS 18 or later.",
+    "download_ios_meta": "Requires iOS {{IOS_MINIMUM}} or later.",
     "download_mac_title": "Mac",
     "download_mac_desc": "Menu-bar app with a global hotkey and optional direct paste.",
     "download_mac_appstore_button": "Download on the Mac App Store",

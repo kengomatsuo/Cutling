@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone e iPad",
   "download_ios_desc": "Guarde excertos e imagens e insira-os a partir de qualquer app com o teclado personalizado.",
   "download_ios_button": "Descarregar na App Store",
-  "download_ios_meta": "Requer iOS 18 ou posterior",
+  "download_ios_meta": "Requer iOS {{IOS_MINIMUM}} ou posterior",
   "download_mac_title": "Mac",
   "download_mac_desc": "Uma app na barra de menus, com atalho de teclado global e colagem direta opcional.",
   "download_mac_appstore_button": "Descarregar na Mac App Store",

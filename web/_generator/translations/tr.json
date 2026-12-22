@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone ve iPad",
   "download_ios_desc": "Metin parçalarını ve görselleri kaydedin, özel klavyeyle istediğiniz uygulamadan ekleyin.",
   "download_ios_button": "App Store’dan indirin",
-  "download_ios_meta": "iOS 18 veya üzeri gerekir",
+  "download_ios_meta": "iOS {{IOS_MINIMUM}} veya üzeri gerekir",
   "download_mac_title": "Mac",
   "download_mac_desc": "Genel klavye kısayolu ve isteğe bağlı doğrudan yapıştırma sunan bir menü çubuğu uygulaması.",
   "download_mac_appstore_button": "Mac App Store’dan indirin",

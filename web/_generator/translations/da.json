@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone og iPad",
   "download_ios_desc": "Gem tekststykker og billeder, og sæt dem ind fra enhver app med det brugerdefinerede tastatur.",
   "download_ios_button": "Hent i App Store",
-  "download_ios_meta": "Kræver iOS 18 eller nyere",
+  "download_ios_meta": "Kræver iOS {{IOS_MINIMUM}} eller nyere",
   "download_mac_title": "Mac",
   "download_mac_desc": "En app i menulinjen med global tastaturgenvej og valgfri direkte indsætning.",
   "download_mac_appstore_button": "Hent i Mac App Store",

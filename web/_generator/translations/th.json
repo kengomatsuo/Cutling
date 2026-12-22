@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone และ iPad",
   "download_ios_desc": "บันทึกข้อความและรูปภาพ แล้วแทรกลงในแอปไหนก็ได้ผ่านคีย์บอร์ดของคัตลิง",
   "download_ios_button": "ดาวน์โหลดได้ที่ App Store",
-  "download_ios_meta": "ต้องใช้ iOS 18 ขึ้นไป",
+  "download_ios_meta": "ต้องใช้ iOS {{IOS_MINIMUM}} ขึ้นไป",
   "download_mac_title": "Mac",
   "download_mac_desc": "แอปบนแถบเมนู พร้อมปุ่มลัดทั่วระบบและการวางโดยตรงที่เลือกเปิดได้",
   "download_mac_appstore_button": "ดาวน์โหลดได้ที่ Mac App Store",

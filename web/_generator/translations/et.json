@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone ja iPad",
   "download_ios_desc": "Salvesta katkeid ja pilte ning sisesta need oma klaviatuurilt mis tahes rakenduses.",
   "download_ios_button": "Lae alla App Store'ist",
-  "download_ios_meta": "Vajab iOS 18 või uuemat",
+  "download_ios_meta": "Vajab iOS {{IOS_MINIMUM}} või uuemat",
   "download_mac_title": "Mac",
   "download_mac_desc": "Menüüriba rakendus globaalse kiirklahvi ja valikulise otsese asetamisega.",
   "download_mac_appstore_button": "Lae alla Mac App Store'ist",

@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone og iPad",
   "download_ios_desc": "Lagre utdrag og bilder, og sett dem inn fra hvilken som helst app med det egne tastaturet.",
   "download_ios_button": "Last ned fra App Store",
-  "download_ios_meta": "Krever iOS 18 eller nyere",
+  "download_ios_meta": "Krever iOS {{IOS_MINIMUM}} eller nyere",
   "download_mac_title": "Mac",
   "download_mac_desc": "En app i menylinjen med global hurtigtast og frivillig direkte innliming.",
   "download_mac_appstore_button": "Last ned fra Mac App Store",

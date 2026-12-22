@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone dan iPad",
   "download_ios_desc": "Simpan teks dan gambar, lalu sisipkan dari aplikasi mana pun lewat keyboard khusus.",
   "download_ios_button": "Unduh di App Store",
-  "download_ios_meta": "Memerlukan iOS 18 atau versi lebih baru",
+  "download_ios_meta": "Memerlukan iOS {{IOS_MINIMUM}} atau versi lebih baru",
   "download_mac_title": "Mac",
   "download_mac_desc": "Aplikasi bilah menu dengan pintasan tombol global dan tempel langsung opsional.",
   "download_mac_appstore_button": "Unduh di Mac App Store",

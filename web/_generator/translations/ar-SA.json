@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone وiPad",
   "download_ios_desc": "احفظ المقتطفات والصور، وأدرجها من أي تطبيق عبر لوحة المفاتيح المخصصة.",
   "download_ios_button": "نزّله من App Store",
-  "download_ios_meta": "يتطلب iOS 18 أو أحدث",
+  "download_ios_meta": "يتطلب iOS {{IOS_MINIMUM}} أو أحدث",
   "download_mac_title": "Mac",
   "download_mac_desc": "تطبيق في شريط القوائم مع اختصار عام ولصق مباشر اختياري.",
   "download_mac_appstore_button": "نزّله من Mac App Store",

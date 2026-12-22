@@ -46,7 +46,7 @@ MUST_CONTAIN = {
     "privacy_contact_text": ["kenneth@matsuokengo.com"],
     "terms_contact_text": ["kenneth@matsuokengo.com"],
     "footer_copyright": ["Kenneth Johannes Fang", "2026"],
-    "download_ios_meta": ["18"],
+    "download_ios_meta": ["{{IOS_MINIMUM}}"],
     "download_mac_meta": ["15"],
     # Placeholder codes the app reads exactly as written (docs/fill-ins.md).
     "pain6_a": ["{date}"],
@@ -97,7 +97,7 @@ def check(locale, en):
             errors.append(f"{locale}.{key}: not a string")
             continue
         bare = value
-        for token in CAP_TOKENS:
+        for token in (*CAP_TOKENS, "{{IOS_MINIMUM}}"):
             bare = bare.replace(token, "")
         if "{{" in bare or "}}" in bare:
             errors.append(f"{locale}.{key}: leftover template placeholder")

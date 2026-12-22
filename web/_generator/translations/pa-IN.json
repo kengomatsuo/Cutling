@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone ਅਤੇ iPad",
   "download_ios_desc": "ਸਨਿੱਪਟ ਅਤੇ ਤਸਵੀਰਾਂ ਸੰਭਾਲੋ ਅਤੇ ਕਸਟਮ ਕੀਬੋਰਡ ਨਾਲ ਕਿਸੇ ਵੀ ਐਪ ਵਿੱਚ ਪਾ ਦਿਓ।",
   "download_ios_button": "App Store ਤੋਂ ਡਾਊਨਲੋਡ ਕਰੋ",
-  "download_ios_meta": "iOS 18 ਜਾਂ ਨਵਾਂ ਚਾਹੀਦਾ ਹੈ",
+  "download_ios_meta": "iOS {{IOS_MINIMUM}} ਜਾਂ ਨਵਾਂ ਚਾਹੀਦਾ ਹੈ",
   "download_mac_title": "Mac",
   "download_mac_desc": "ਗਲੋਬਲ ਕੀਬੋਰਡ ਸ਼ਾਰਟਕੱਟ ਅਤੇ ਮਰਜ਼ੀ ਦੇ ਸਿੱਧੇ ਪੇਸਟ ਵਾਲੀ ਮੀਨੂ ਬਾਰ ਐਪ।",
   "download_mac_appstore_button": "Mac App Store ਤੋਂ ਡਾਊਨਲੋਡ ਕਰੋ",

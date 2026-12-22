@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone un iPad",
   "download_ios_desc": "Saglabājiet fragmentus un attēlus un ievietojiet tos jebkurā lietotnē ar pielāgoto tastatūru.",
   "download_ios_button": "Lejupielādēt no App Store",
-  "download_ios_meta": "Nepieciešams iOS 18 vai jaunāks",
+  "download_ios_meta": "Nepieciešams iOS {{IOS_MINIMUM}} vai jaunāks",
   "download_mac_title": "Mac",
   "download_mac_desc": "Izvēļņu joslas lietotne ar globālu īsinājumtaustiņu un neobligātu tiešo ielīmēšanu.",
   "download_mac_appstore_button": "Lejupielādēt no Mac App Store",

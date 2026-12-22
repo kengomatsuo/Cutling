@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone a iPad",
   "download_ios_desc": "Ukládejte si úryvky a obrázky a vkládejte je z jakékoli aplikace pomocí vlastní klávesnice.",
   "download_ios_button": "Stáhnout v App Store",
-  "download_ios_meta": "Vyžaduje iOS 18 nebo novější",
+  "download_ios_meta": "Vyžaduje iOS {{IOS_MINIMUM}} nebo novější",
   "download_mac_title": "Mac",
   "download_mac_desc": "Aplikace v řádku nabídek s globální klávesovou zkratkou a volitelným přímým vkládáním.",
   "download_mac_appstore_button": "Stáhnout v Mac App Store",

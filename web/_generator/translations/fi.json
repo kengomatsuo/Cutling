@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone ja iPad",
   "download_ios_desc": "Tallenna pätkiä ja kuvia ja liitä ne mistä tahansa sovelluksesta oman näppäimistön avulla.",
   "download_ios_button": "Lataa App Storesta",
-  "download_ios_meta": "Vaatii iOS 18:n tai uudemman.",
+  "download_ios_meta": "Vaatii iOS {{IOS_MINIMUM}}:n tai uudemman.",
   "download_mac_title": "Mac",
   "download_mac_desc": "Valikkorivin sovellus, jossa on globaali pikanäppäin ja vapaaehtoinen suora liittäminen.",
   "download_mac_appstore_button": "Lataa Mac App Storesta",

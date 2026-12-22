@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone et iPad",
   "download_ios_desc": "Enregistrez vos extraits et vos images, et insérez-les dans n’importe quelle app grâce au clavier personnalisé.",
   "download_ios_button": "Télécharger dans l’App Store",
-  "download_ios_meta": "Nécessite iOS 18 ou une version ultérieure",
+  "download_ios_meta": "Nécessite iOS {{IOS_MINIMUM}} ou une version ultérieure",
   "download_mac_title": "Mac",
   "download_mac_desc": "Une app de barre des menus, avec raccourci clavier global et collage direct facultatif.",
   "download_mac_appstore_button": "Télécharger dans le Mac App Store",

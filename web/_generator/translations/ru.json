@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone и iPad",
   "download_ios_desc": "Сохраняйте фрагменты и изображения и вставляйте их в любом приложении с помощью собственной клавиатуры.",
   "download_ios_button": "Загрузить в App Store",
-  "download_ios_meta": "Требуется iOS 18 или новее",
+  "download_ios_meta": "Требуется iOS {{IOS_MINIMUM}} или новее",
   "download_mac_title": "Mac",
   "download_mac_desc": "Приложение в строке меню с глобальным сочетанием клавиш и необязательной прямой вставкой.",
   "download_mac_appstore_button": "Загрузить в Mac App Store",

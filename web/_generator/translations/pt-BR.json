@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone e iPad",
   "download_ios_desc": "Salve trechos e imagens e insira em qualquer app pelo teclado personalizado.",
   "download_ios_button": "Baixar na App Store",
-  "download_ios_meta": "Requer iOS 18 ou posterior",
+  "download_ios_meta": "Requer iOS {{IOS_MINIMUM}} ou posterior",
   "download_mac_title": "Mac",
   "download_mac_desc": "Um app na barra de menus, com atalho de teclado global e colagem direta opcional.",
   "download_mac_appstore_button": "Baixar na Mac App Store",

@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone و iPad",
   "download_ios_desc": "قطعه‌های متن و تصویرها را ذخیره کنید و با صفحه‌کلید اختصاصی از هر برنامه‌ای درجشان کنید.",
   "download_ios_button": "دانلود از App Store",
-  "download_ios_meta": "به iOS 18 یا بالاتر نیاز دارد",
+  "download_ios_meta": "به iOS {{IOS_MINIMUM}} یا بالاتر نیاز دارد",
   "download_mac_title": "Mac",
   "download_mac_desc": "یک برنامهٔ نوار منو با کلید میان‌بر سراسری و چسباندن مستقیم اختیاری.",
   "download_mac_appstore_button": "دانلود از Mac App Store",

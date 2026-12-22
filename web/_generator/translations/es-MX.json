@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone y iPad",
   "download_ios_desc": "Guarda fragmentos e imágenes e insértalos desde cualquier app con el teclado de Cutling.",
   "download_ios_button": "Descargar en el App Store",
-  "download_ios_meta": "Requiere iOS 18 o posterior",
+  "download_ios_meta": "Requiere iOS {{IOS_MINIMUM}} o posterior",
   "download_mac_title": "Mac",
   "download_mac_desc": "Una app en la barra de menús, con atajo de teclado global y pegado directo opcional.",
   "download_mac_appstore_button": "Descargar en el Mac App Store",

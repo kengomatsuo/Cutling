@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone &amp; iPad",
   "download_ios_desc": "存下文字片段和圖片，用自訂鍵盤在任何 App 裡插入。",
   "download_ios_button": "從 App Store 下載",
-  "download_ios_meta": "需要 iOS 18 或以上版本",
+  "download_ios_meta": "需要 iOS {{IOS_MINIMUM}} 或以上版本",
   "download_mac_title": "Mac",
   "download_mac_desc": "選單列 App，搭配全域快捷鍵和選用的直接貼上。",
   "download_mac_appstore_button": "從 Mac App Store 下載",

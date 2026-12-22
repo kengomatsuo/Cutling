@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone, iPad",
   "download_ios_desc": "ശകലങ്ങളും ചിത്രങ്ങളും സേവ് ചെയ്ത്, ഇഷ്ടാനുസൃത കീബോർഡ് വഴി ഏത് ആപ്പിലും ചേർക്കുക.",
   "download_ios_button": "App Store-ൽ നിന്ന് ഡൗൺലോഡ് ചെയ്യുക",
-  "download_ios_meta": "iOS 18 അല്ലെങ്കിൽ അതിന് ശേഷമുള്ള പതിപ്പ് വേണം",
+  "download_ios_meta": "iOS {{IOS_MINIMUM}} അല്ലെങ്കിൽ അതിന് ശേഷമുള്ള പതിപ്പ് വേണം",
   "download_mac_title": "Mac",
   "download_mac_desc": "ഗ്ലോബൽ കീബോർഡ് ഷോർട്ട്കട്ടും ഐച്ഛികമായ നേരിട്ടുള്ള പേസ്റ്റുമുള്ള ഒരു മെനു ബാർ ആപ്പ്.",
   "download_mac_appstore_button": "Mac App Store-ൽ നിന്ന് ഡൗൺലോഡ് ചെയ്യുക",

@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone na iPad",
   "download_ios_desc": "Hifadhi vipande vya maandishi na picha, kisha uviingize kutoka programu yoyote kwa kutumia kibodi maalum.",
   "download_ios_button": "Pakua kwenye App Store",
-  "download_ios_meta": "Inahitaji iOS 18 au toleo jipya zaidi",
+  "download_ios_meta": "Inahitaji iOS {{IOS_MINIMUM}} au toleo jipya zaidi",
   "download_mac_title": "Mac",
   "download_mac_desc": "Programu ya upau wa menyu yenye njia ya mkato ya kibodi ya kila mahali na kubandika moja kwa moja kwa hiari.",
   "download_mac_appstore_button": "Pakua kwenye Mac App Store",

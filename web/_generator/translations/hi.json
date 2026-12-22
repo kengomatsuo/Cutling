@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone और iPad",
   "download_ios_desc": "स्निपेट और छवियाँ सहेजें और कस्टम कीबोर्ड से उन्हें किसी भी ऐप में डालें।",
   "download_ios_button": "App Store से डाउनलोड करें",
-  "download_ios_meta": "iOS 18 या उसके बाद का संस्करण चाहिए",
+  "download_ios_meta": "iOS {{IOS_MINIMUM}} या उसके बाद का संस्करण चाहिए",
   "download_mac_title": "Mac",
   "download_mac_desc": "मेनू बार में रहने वाला ऐप, ग्लोबल कीबोर्ड शॉर्टकट और वैकल्पिक सीधा पेस्ट।",
   "download_mac_appstore_button": "Mac App Store से डाउनलोड करें",

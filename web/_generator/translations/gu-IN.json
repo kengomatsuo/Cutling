@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone અને iPad",
   "download_ios_desc": "સ્નિપેટ અને છબીઓ સાચવો, અને કસ્ટમ કીબોર્ડની મદદથી કોઈપણ ઍપમાંથી દાખલ કરો.",
   "download_ios_button": "App Store પર ડાઉનલોડ કરો",
-  "download_ios_meta": "iOS 18 કે તેથી નવું જરૂરી",
+  "download_ios_meta": "iOS {{IOS_MINIMUM}} કે તેથી નવું જરૂરી",
   "download_mac_title": "Mac",
   "download_mac_desc": "ગ્લોબલ કીબોર્ડ શૉર્ટકટ અને વૈકલ્પિક સીધા પેસ્ટ સાથેની મેનુ બાર ઍપ.",
   "download_mac_appstore_button": "Mac App Store પર ડાઉનલોડ કરો",

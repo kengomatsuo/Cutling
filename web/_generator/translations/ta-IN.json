@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone மற்றும் iPad",
   "download_ios_desc": "துணுக்குகளையும் படங்களையும் சேமித்து, தனிப்பயன் விசைப்பலகை மூலம் எந்த ஆப்பிலிருந்தும் அவற்றைச் செருகுங்கள்.",
   "download_ios_button": "App Store-இல் பதிவிறக்குங்கள்",
-  "download_ios_meta": "iOS 18 அல்லது அதற்குப் பிந்தைய பதிப்பு தேவை",
+  "download_ios_meta": "iOS {{IOS_MINIMUM}} அல்லது அதற்குப் பிந்தைய பதிப்பு தேவை",
   "download_mac_title": "Mac",
   "download_mac_desc": "குளோபல் விசைப்பலகை குறுக்குவழியும் விருப்பத்தேர்வான நேரடி ஒட்டும் கொண்ட மெனு பட்டி ஆப்.",
   "download_mac_appstore_button": "Mac App Store-இல் பதிவிறக்குங்கள்",

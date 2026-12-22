@@ -150,7 +150,7 @@
   "download_ios_title": "iPhoneとiPad",
   "download_ios_desc": "テキストや画像を保存して、カスタムキーボードからどのAppにも挿入できます。",
   "download_ios_button": "App Storeからダウンロード",
-  "download_ios_meta": "iOS 18以降が必要です",
+  "download_ios_meta": "iOS {{IOS_MINIMUM}}以降が必要です",
   "download_mac_title": "Mac",
   "download_mac_desc": "グローバルホットキーと、任意の直接ペーストに対応したメニューバーAppです。",
   "download_mac_appstore_button": "Mac App Storeからダウンロード",

@@ -5,7 +5,8 @@ A value changes on the day a release that has it is live, never before: the repo
 import re
 
 # The snippet caps, written into every locale's copy where it says {{MAX_TEXT_CUTLINGS}} or {{MAX_IMAGE_CUTLINGS}}.
-LIVE_CAPS = {"MAX_TEXT_CUTLINGS": 5000, "MAX_IMAGE_CUTLINGS": 500}
+LIVE_CAPS = {"MAX_TEXT_CUTLINGS": 5000, "MAX_IMAGE_CUTLINGS": 500, "MAX_TEXT_LENGTH": 10000}
+IOS_MINIMUM = "17.2"
 
 # Features in the live version. While a feature is True, a page block between <!-- live:NAME --> and
 # <!-- /live:NAME --> shows, and each site string in LIVE_KEYS takes its `<key>_live` wording.

@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone आणि iPad",
   "download_ios_desc": "मजकूर आणि प्रतिमा जतन करा आणि स्वतःच्या कीबोर्डमधून त्या कोणत्याही ॲपमध्ये घाला.",
   "download_ios_button": "App Store वरून डाउनलोड करा",
-  "download_ios_meta": "iOS 18 किंवा नंतरची आवृत्ती आवश्यक",
+  "download_ios_meta": "iOS {{IOS_MINIMUM}} किंवा नंतरची आवृत्ती आवश्यक",
   "download_mac_title": "Mac",
   "download_mac_desc": "ग्लोबल कीबोर्ड शॉर्टकट आणि ऐच्छिक थेट पेस्ट असलेले मेनू बार ॲप.",
   "download_mac_appstore_button": "Mac App Store वरून डाउनलोड करा",

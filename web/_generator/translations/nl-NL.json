@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone en iPad",
   "download_ios_desc": "Bewaar fragmenten en afbeeldingen en voeg ze met het eigen toetsenbord in vanuit elke app.",
   "download_ios_button": "Download in de App Store",
-  "download_ios_meta": "Vereist iOS 18 of nieuwer",
+  "download_ios_meta": "Vereist iOS {{IOS_MINIMUM}} of nieuwer",
   "download_mac_title": "Mac",
   "download_mac_desc": "Een app in de menubalk, met een sneltoets die overal werkt en optioneel direct plakken.",
   "download_mac_appstore_button": "Download in de Mac App Store",

@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone và iPad",
   "download_ios_desc": "Lưu các đoạn văn bản và hình ảnh, rồi chèn chúng từ bất kỳ ứng dụng nào bằng bàn phím tùy chỉnh.",
   "download_ios_button": "Tải về trên App Store",
-  "download_ios_meta": "Cần iOS 18 trở lên",
+  "download_ios_meta": "Cần iOS {{IOS_MINIMUM}} trở lên",
   "download_mac_title": "Mac",
   "download_mac_desc": "Ứng dụng trên thanh menu với phím tắt toàn cục và tùy chọn dán trực tiếp.",
   "download_mac_appstore_button": "Tải về trên Mac App Store",

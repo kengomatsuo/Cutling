@@ -150,7 +150,7 @@
   "download_ios_title": "iPhone ו-iPad",
   "download_ios_desc": "שמרו קטעי טקסט ותמונות והכניסו אותם מכל אפליקציה בעזרת המקלדת המותאמת.",
   "download_ios_button": "הורד ב-App Store",
-  "download_ios_meta": "דורש iOS 18 ומעלה",
+  "download_ios_meta": "דורש iOS {{IOS_MINIMUM}} ומעלה",
   "download_mac_title": "Mac",
   "download_mac_desc": "אפליקציה בשורת התפריטים עם קיצור מקלדת גלובלי והדבקה ישירה אופציונלית.",
   "download_mac_appstore_button": "הורד ב-Mac App Store",
