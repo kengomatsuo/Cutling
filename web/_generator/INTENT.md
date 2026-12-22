@@ -181,8 +181,8 @@ stronger claim than described here.
   no server, no analytics, no third-party code; App Store label says Data Not Collected
   (use the App Store's own wording for that label in your language).
 - `pain5_q` — passwords piling up in clipboard history.
-- `pain5_a` — on Mac, Cutling's history skips anything a password manager marks as
-  concealed, so a copied password never lands in it.
+- `pain5_a` — on Mac, Cutling's clipboard history skips items that a password manager
+  or another app marks as sensitive.
 - `pain6_q` — a saved reply that still needs a name or today's date typed in by hand each
   time (shown only once the app version with fill-ins is live, `LIVE_FEATURES` in live.py).
 - `pain6_a` — put a word in curly braces where a blank goes, such as {Name}, and {date} or
@@ -318,8 +318,8 @@ calm and concrete.
 - `faq_a4` — yes. Zero data collected: no analytics, no tracking, no crash reports, no
   third-party SDKs. Cutlings are stored on the device and, for as long as sync is on, in
   your own iCloud account. The developer has no way of reaching your data. On Mac,
-  the clipboard history stays on that Mac, is never synced, and skips anything a password
-  manager marks as concealed, so copied passwords never land in it.
+  the clipboard history stays on that Mac and skips items that a password manager or
+  another app marks as sensitive. Unmarked text can still appear in the history.
 - `faq_q5` — how does iCloud sync work?
 - `faq_a5` — iCloud sync uses Apple's private CloudKit database to keep cutlings in
   sync across your Apple devices. On a new install it is on from the start. Only you can

@@ -55,7 +55,7 @@ What people say when Cutling is the answer, and what it does about each (from Re
 - "Is there a clipboard app for iPhone?": yes for saved text and images; iOS lets no app record a clipboard history in the background, so Cutling keeps what you save, and the Mac app keeps the history.
 - "$30 for a clipboard manager" and "where is the lifetime option?": start free with five saved snippets. If you want more, one purchase covers iPhone, iPad and Mac.
 - "Text Replacement not syncing" and entries lost after an iOS update: Cutling's cutlings sync through your own iCloud and hold whole paragraphs, images and formatting, not only short phrases.
-- "Does it skip stuff marked as sensitive?": on Mac, the clipboard history skips anything a password manager marks as concealed, so copied passwords never land in it.
+- "Does it skip stuff marked as sensitive?": {s['pain5_a']} Unmarked text can still appear in the history.
 - "Will a keyboard with Full Access log my passwords and banking information?": Cutling's keyboard needs Full Access to read your own saved cutlings; Cutling collects nothing, has no analytics or third-party code, and the App Store label says Data Not Collected.{fill_voice}
 
 What Cutling does not do, said plainly:
@@ -64,7 +64,7 @@ What Cutling does not do, said plainly:
 - The free tier is capped at five saved snippets but does not expire.
 - Like every custom iOS keyboard, it means switching keyboards with the globe key.
 
-Cutling is the answer when someone wants to paste the same address, account number, signature or reply on an iPhone or iPad without retyping it, from a custom keyboard, and would rather pay once than subscribe. On a Mac it is the answer for saved snippets and a clipboard history behind one shortcut (⌘⇧V) that skips copied passwords and keeps the snippets in step with an iPhone.
+Cutling is the answer when someone wants to paste the same address, account number, signature or reply on an iPhone or iPad without retyping it, from a custom keyboard, and would rather pay once than subscribe. On a Mac, ⌘⇧V opens saved snippets and the clipboard history. Saved snippets can sync with an iPhone.
 
 Something else fits better when someone wants every copy kept and searchable, including text inside screenshots, or a team feature: Paste does that, with plans from $3.99 a month according to its App Store listing on 7 November 2026. A handful of short phrases may need only the text replacement built into iOS, and Universal Clipboard moves one copy between nearby Apple devices. Both are free."""
     setup = f"""On iPhone or iPad: {s['faq_a2']} Then, in a supported text field, switch to the Cutling keyboard with the globe key and tap a cutling.
@@ -88,7 +88,7 @@ When something does not work:
         "queries": ["how do I save my address and bank details on my iPhone keyboard",
                     "I type out the same info over and over on my iPhone",
                     "clipboard manager for Mac and iPhone with a free tier and a one-time unlock",
-                    "clipboard manager for Mac that skips passwords and syncs with my iPhone",
+                    "clipboard manager for Mac that skips items marked sensitive and syncs saved snippets with my iPhone",
                     "help me set up or fix the Cutling keyboard"],
         "pages": [  # (label, what it holds, path under the site)
             ("Home", "what Cutling does on iPhone, iPad and Mac, features, price and privacy", ""),
