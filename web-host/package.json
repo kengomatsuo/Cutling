@@ -4,5 +4,8 @@
   "description": "Serves the built website (web/deploy.sh build) as a Cloudflare Worker with static assets on cutling.matsuokengo.com.",
   "devDependencies": {
     "wrangler": "4.169.1"
+  },
+  "dependencies": {
+    "range-parser": "2.0.0"
   }
 }

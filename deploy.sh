@@ -284,8 +284,10 @@ deploy_web() {
   cp "$WEB/cutling-app-icon.png" "$DIST/"  # the named icon the JSON-LD and llms.txt point at
   # The link preview: Mac frame 01 at 1200x630, written by fastlane/compose/render_all.py.
   cp "$WEB/og.png" "$DIST/"
-  # The explainer film and its poster in en, id and ja.
-  cp -R "$WEB/film" "$DIST/"
+  # Posters are static assets. The MP4s are published to R2 for byte-range playback.
+  rm -f "$DIST"/film/*.mp4
+  mkdir -p "$DIST/film"
+  cp "$WEB"/film/*.avif "$DIST/film/"
   # Per-locale screenshots from the App Store captures, as WebP.
   python3 "$WEB/_generator/build_images.py" --output-dir "$DIST"
   cp "$REPO_ROOT/locales.json" "$DIST/"
@@ -297,7 +299,14 @@ deploy_web() {
   # GitHub Pages served the site until GitHub suspended the account on 2026-11-29; the domain
   # is now a Custom Domain of the Worker. Piped through cat so wrangler runs non-interactive.
   [ -d "$REPO_ROOT/web-host/node_modules" ] || bun install --cwd "$REPO_ROOT/web-host" >/dev/null
-  ( cd "$REPO_ROOT/web-host" && bunx --no-install wrangler deploy --assets "$DIST" | cat )
+  (
+    cd "$REPO_ROOT/web-host"
+    for language in en id ja; do
+      file="film/cutling-$language.mp4"
+      bunx --no-install wrangler r2 object put "product-site-films/$file" --remote --file "$WEB/$file" --content-type video/mp4
+    done
+    bunx --no-install wrangler deploy --assets "$DIST" | cat
+  )
   echo "==> Deployed!"
   # IndexNow: a failed ping is printed, never fatal. The key file ships in the site.
   python3 "$WEB/_generator/generate.py" --output-dir "$DIST" --indexnow || echo "WARNING: IndexNow step failed"
