@@ -34,7 +34,7 @@
   bar.className = 'lang-suggest';
   bar.setAttribute('lang', lang);
   var link = document.createElement('a');
-  link.href = '/' + lang + '/' + page;
+  link.href = '/' + lang + '/' + page + location.search + location.hash;
   link.textContent = NAMES[lang] + ' →';
   link.addEventListener('click', function () { write(PREF_KEY, lang); });
   var close = document.createElement('button');

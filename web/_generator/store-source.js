@@ -35,20 +35,21 @@
 
   function fromVisit() {
     var q;
-    try { q = new URLSearchParams(location.search); } catch (e) { return ""; }
+    try { q = new URLSearchParams(location.search); } catch (e) { return null; }
     var v = fromParam(q.get("ct") || q.get("ref") || q.get("utm_source") || q.get("source"));
     if (v) return v;
     var host;
-    try { host = new URL(document.referrer).hostname; } catch (e) { return ""; }
-    if (!host || host === location.hostname) return "";
+    try { host = new URL(document.referrer).hostname; } catch (e) { return null; }
+    if (!host || host === location.hostname) return null;
     var t = fromHost(host);
     return SEARCH.test(t) ? "" : t;
   }
 
   var source = fromVisit();
   try {
-    if (source) sessionStorage.setItem(KEY, source);
-    else source = sessionStorage.getItem(KEY) || "";
+    if (source === null) source = sessionStorage.getItem(KEY) || "";
+    else if (source) sessionStorage.setItem(KEY, source);
+    else sessionStorage.removeItem(KEY);
   } catch (e) {}
   if (!source) return;
 
