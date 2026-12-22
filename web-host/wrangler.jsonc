@@ -13,7 +13,6 @@
   },
   // Custom Domain: wrangler creates the DNS record for it and replaces the old GitHub Pages CNAME.
   "routes": [{ "pattern": "cutling.matsuokengo.com", "custom_domain": true }],
-  // Kept on so the site can be checked at cutling-site.<account>.workers.dev while DNS moves.
-  "workers_dev": true,
+  "workers_dev": false,
   "preview_urls": false
 }
