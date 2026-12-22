@@ -270,6 +270,9 @@ deploy_web() {
   echo "==> Building website into $DIST..."
   python3 "$WEB/_generator/generate.py" --output-dir "$DIST"
 
+  echo "==> Checking generated search metadata..."
+  python3 "$WEB/_generator/validate_site.py" "$DIST"
+
   echo "==> Copying static assets..."
   cp "$WEB/style.css" "$DIST/"
   cp "$WEB/locale-router.js" "$DIST/"
