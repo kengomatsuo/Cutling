@@ -879,13 +879,14 @@ a:hover { text-decoration: underline; }
 .shot {
     display: block;
     height: auto;
+    object-fit: contain;
     border-radius: 28px;
     box-shadow: var(--shadow);
     background: var(--surface);
 }
 
-.shot-phone { width: min(320px, 72vw); }
-.shot-panel { width: min(320px, 72vw); border-radius: 16px; }
+.shot-phone { width: min(320px, 72vw); aspect-ratio: 332 / 720; }
+.shot-panel { width: min(320px, 72vw); aspect-ratio: 504 / 720; border-radius: 16px; }
 
 .hero-media {
     position: relative;
