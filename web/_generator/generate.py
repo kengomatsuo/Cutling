@@ -10,8 +10,8 @@ Uses the repo-root locales.json as the single source of truth for all
 supported locales.
 
 Usage:
-    python3 docs/_generator/generate.py            # Build all languages
-    python3 docs/_generator/generate.py ja de-DE   # Build specific locales only
+    python3 web/_generator/generate.py            # Build all languages
+    python3 web/_generator/generate.py ja de-DE   # Build specific locales only
 """
 
 import argparse
@@ -31,7 +31,7 @@ import live
 from live import LIVE_CAPS
 
 SCRIPT_DIR = Path(__file__).parent
-DOCS_DIR = SCRIPT_DIR.parent
+DOCS_DIR: Path
 TEMPLATES_DIR = SCRIPT_DIR / "templates"
 # Cloudflare Web Analytics for *.matsuokengo.com (one site, split by host); traffic.ts in claude-house-rules reads it.
 CF_BEACON = '<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "ca9784aea0cc4bf699f79f2ac42e5e31"}\'></script>'
@@ -255,7 +255,7 @@ def report_translation_status(locale_code, translation, source):
 
 # The stylesheet is inlined into every page's head: at about 5 KB gzipped it costs less than the round
 # trip a <link> makes the first paint wait for. style.css still ships for 404.html and older caches.
-INLINE_CSS = re.sub(r"\s*\n\s*", "\n", re.sub(r"/\*.*?\*/", "", (DOCS_DIR / "style.css").read_text(encoding="utf-8"), flags=re.S)).strip()
+INLINE_CSS = re.sub(r"\s*\n\s*", "\n", re.sub(r"/\*.*?\*/", "", (SCRIPT_DIR.parent / "style.css").read_text(encoding="utf-8"), flags=re.S)).strip()
 
 
 def speed_up(html, root):
@@ -822,15 +822,15 @@ def write_lang_suggest(locales, available_codes):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--output-dir", default=None, help="Output directory (default: parent of _generator/)")
+    parser.add_argument("--output-dir", type=Path, help="Output directory (default: ./build-dir.sh output / site)")
     parser.add_argument("locales", nargs="*", help="Specific locale codes to build")
     parser.add_argument("--indexnow", action="store_true", help="submit the built sitemap URLs to IndexNow and exit")
     args = parser.parse_args()
 
     global DOCS_DIR
-    if args.output_dir:
-        DOCS_DIR = Path(args.output_dir).resolve()
-        DOCS_DIR.mkdir(parents=True, exist_ok=True)
+    DOCS_DIR = args.output_dir or Path(subprocess.check_output([str(REPO_ROOT / "build-dir.sh")], text=True).strip()) / "site"
+    DOCS_DIR = DOCS_DIR.resolve()
+    DOCS_DIR.mkdir(parents=True, exist_ok=True)
 
     if args.indexnow:
         submit_indexnow()
