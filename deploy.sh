@@ -294,6 +294,14 @@ deploy_web() {
 
   echo "==> Checking generated search metadata and captions..."
   python3 "$WEB/_generator/validate_site.py" "$DIST"
+  python3 "$WEB/_generator/test_indexnow.py"
+
+  local indexnow_ready=0
+  if python3 "$WEB/_generator/generate.py" --output-dir "$DIST" --prepare-indexnow; then
+    indexnow_ready=1
+  else
+    echo "WARNING: could not prepare changed IndexNow URLs"
+  fi
 
   echo "==> Deploying to Cloudflare (Worker cutling-site, static assets, web-host/wrangler.jsonc)..."
   # GitHub Pages served the site until GitHub suspended the account on 2026-11-29; the domain
@@ -308,8 +316,9 @@ deploy_web() {
     bunx --no-install wrangler deploy --assets "$DIST" | cat
   )
   echo "==> Deployed!"
-  # IndexNow: a failed ping is printed, never fatal. The key file ships in the site.
-  python3 "$WEB/_generator/generate.py" --output-dir "$DIST" --indexnow || echo "WARNING: IndexNow step failed"
+  if [ "$indexnow_ready" -eq 1 ]; then
+    python3 "$WEB/_generator/generate.py" --output-dir "$DIST" --indexnow || echo "WARNING: retry IndexNow with the retained release plan"
+  fi
 }
 
 # A UI literal with no key ships English in every locale

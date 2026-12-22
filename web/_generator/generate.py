@@ -27,6 +27,7 @@ from pathlib import Path
 
 import ai_facts
 import ai_files
+import indexnow
 import live
 from live import LIVE_CAPS
 
@@ -380,7 +381,6 @@ def generate_root_redirect_pages():
 SITE = "https://cutling.matsuokengo.com"
 # IndexNow keys are public by design: <key>.txt at the site root proves ownership.
 INDEXNOW_KEY = "c27785c94a2066218caa0af8c11655f9"
-INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow"
 # English-only pages: not translated, hreflang "en" and x-default only, each linked from every English
 # footer. One per search intent; each template is templates/<slug>/index.html, and every rival fact in
 # it names the page it was read from and the date (the HTML comment at the top of the template).
@@ -786,27 +786,6 @@ def write_indexnow_key():
     (DOCS_DIR / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
 
 
-def submit_indexnow():
-    """Tell IndexNow about every sitemap URL. Prints the HTTP status and never raises."""
-    import re
-    import urllib.error
-    import urllib.request
-    urls = re.findall(r"<loc>([^<]+)</loc>", (DOCS_DIR / "sitemap.xml").read_text(encoding="utf-8"))
-    body = json.dumps({"host": SITE.split("//", 1)[1], "key": INDEXNOW_KEY,
-                       "keyLocation": f"{SITE}/{INDEXNOW_KEY}.txt", "urlList": urls}).encode()
-    req = urllib.request.Request(INDEXNOW_ENDPOINT, data=body, method="POST",
-                                 headers={"Content-Type": "application/json; charset=utf-8"})
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            status = r.status
-    except urllib.error.HTTPError as e:
-        status = e.code
-    except Exception as e:
-        print(f"WARNING: IndexNow not reached ({e})")
-        return
-    print(f"IndexNow: HTTP {status} for {len(urls)} URLs" + ("" if status in (200, 202) else " (WARNING: not 200/202)"))
-
-
 def write_sitemap_and_robots(locales, available_codes):
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
@@ -847,7 +826,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output-dir", type=Path, help="Output directory (default: ./build-dir.sh output / site)")
     parser.add_argument("locales", nargs="*", help="Specific locale codes to build")
-    parser.add_argument("--indexnow", action="store_true", help="submit the built sitemap URLs to IndexNow and exit")
+    indexnow_phase = parser.add_mutually_exclusive_group()
+    indexnow_phase.add_argument("--prepare-indexnow", action="store_true", help="prepare changed sitemap URLs for deployment")
+    indexnow_phase.add_argument("--indexnow", action="store_true", help="send the prepared URLs after deployment")
     args = parser.parse_args()
 
     global DOCS_DIR
@@ -855,8 +836,11 @@ def main():
     DOCS_DIR = DOCS_DIR.resolve()
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
 
+    if args.prepare_indexnow:
+        indexnow.prepare(SITE, DOCS_DIR, DOCS_DIR.parent / "indexnow-plan.json")
+        return
     if args.indexnow:
-        submit_indexnow()
+        indexnow.notify(SITE, INDEXNOW_KEY, DOCS_DIR.parent / "indexnow-plan.json")
         return
 
     specific_web_locales = {web_code(arg) for arg in args.locales} if args.locales else None
