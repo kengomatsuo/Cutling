@@ -390,7 +390,7 @@ GUIDE_PAGES = [
      "published": "2026-12-22", "crumb": "Video walkthrough", "title": "Paste saved text with Cutling",
      "description": ("Watch how to save an address once and paste it from the Cutling keyboard on iPhone or iPad. "
                      "The walkthrough also shows how to find saved snippets on Mac."),
-     "video_date": "2026-11-10", "video_duration": "PT1M49S"},
+     "video_date": "2026-11-10T01:29:35Z", "video_duration": "PT1M49S"},
     {"slug": "compare", "link": "Compare", "campaign": "web-compare", "type": "WebPage",
      "published": "2026-11-07", "crumb": "Compare",
      "title": "Cutling vs Paste, Clipboard++ and iOS text replacement",
