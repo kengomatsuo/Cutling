@@ -697,7 +697,7 @@ def item_list(page_html):
 def guide_ld(page, url, template):
     """The page's own schema.org nodes: WebPage or Article, its breadcrumb, and an ItemList or FAQPage
     when the page carries ranked items or questions."""
-    home = f"{SITE}/{web_code(guide_locale(page))}/"
+    home = page_url(guide_locale(page), "index.html")
     main = {"@context": "https://schema.org", "@type": page["type"], "url": url,
             "inLanguage": hreflang(guide_locale(page)).split("-")[0],
             "datePublished": page["published"], "dateModified": guide_date(page)}
