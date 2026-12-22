@@ -516,7 +516,7 @@ Six cards, short title plus two sentences.
 ## Download page
 
 - `download_title` — heading: download Cutling.
-- `download_subtitle` — one app, feeling native on every Apple device.
+- The subtitle reuses `feature_devices_title` to name iPhone, iPad and Mac.
 - `download_ios_title` — iPhone and iPad.
 - `download_ios_desc` — save snippets and images and reuse them through the custom keyboard in compatible apps.
 - `download_ios_button` — button: download on the App Store.
