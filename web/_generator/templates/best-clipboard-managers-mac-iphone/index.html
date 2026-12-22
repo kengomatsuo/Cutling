@@ -2,11 +2,11 @@
   English only. Facts checked on 2026-12-22 from:
   Paste:     https://apps.apple.com/us/app/id967805235 and https://pasteapp.io/pricing
   PastePal:  https://apps.apple.com/us/app/id1503446680 and https://indiegoodies.com/pastepal
-  Raycast:   https://www.raycast.com/core-features/clipboard-history, https://www.raycast.com/pricing (Pro $10/month, $96/year;
-             history 3 months free, unlimited Pro; Cloud Sync Pro only), https://www.raycast.com/ios (Snippets sync with Pro, keyboard),
-             https://www.raycast.com/ (macOS Tahoe and Apple silicon required; V1 download offered)
-  Maccy:     https://maccy.app/ and https://apps.apple.com/us/app/id1527619437
-  ClipBook:  https://clipbook.app/, https://clipbook.app/pricing/, https://clipbook.app/compare/paste-alternative/
+  Raycast:   https://manual.raycast.com/clipboard-history, https://manual.raycast.com/cloud-sync, https://www.raycast.com/pricing,
+             https://www.raycast.com/changelog/ios/1-5-10, https://www.raycast.com/changelog/ios,
+             https://apps.apple.com/us/app/id6503428327 and https://www.raycast.com/
+  Maccy:     https://maccy.app/ and https://apps.apple.com/us/app/maccy/id1527619437?mt=12
+  ClipBook:  https://clipbook.app/, https://clipbook.app/pricing/, https://clipbook.app/compare/maccy-alternative/
   Universal Clipboard: https://support.apple.com/en-us/102430
   Spotlight clipboard history: https://support.apple.com/guide/mac-help/search-your-clipboard-history-mchl40d5b86b/mac (macOS Tahoe 26)
   Cutling:   the English site strings (translations/en-US.json); price filled in at build time.
@@ -18,7 +18,7 @@
         </div>
 
         <div class="summary-box">
-            <p>Cutling gives you a clipboard history on the Mac and puts the snippets you save in a keyboard on your iPhone and iPad, with five saved snippets free on all three. Paste and PastePal sync your whole history to the iPhone instead; Maccy, ClipBook and Raycast keep that history on the Mac. I make Cutling.</p>
+            <p>Cutling gives you a clipboard history on the Mac and puts the snippets you save in a keyboard on your iPhone and iPad, with five saved snippets free on all three. Paste and PastePal can sync clipboard history to the iPhone. Raycast keeps separate histories on each device and syncs saved snippets with Pro. Maccy and ClipBook are Mac-only.</p>
         </div>
 
         <div class="table-wrap">
@@ -30,14 +30,14 @@
                     <th scope="col">History on iPhone</th>
                     <th scope="col">Saved snippets on iPhone</th>
                     <th scope="col">Copied passwords</th>
-                    <th scope="col">Needs</th>
+                    <th scope="col">Minimum systems</th>
                 </tr>
             </thead>
             <tbody>
-                <tr><th scope="row">Cutling</th><td>{{CUTLING_PRICE_CELL}}</td><td>No, the Mac history stays on the Mac</td><td>Yes, through your iCloud, in the Cutling keyboard</td><td>Skips anything a password manager marks as concealed</td><td>macOS 15</td></tr>
-                <tr><th scope="row">Paste</th><td>$3.99 a month, $29.99 a year or $89.99 once, after a one-week trial</td><td>Yes, through iCloud, in the app and the Paste Keyboard</td><td>Pinboards</td><td>Rules skip passwords and other sensitive content</td><td>macOS 14</td></tr>
-                <tr><th scope="row">PastePal</th><td>Free download. Pasting needs Pro, $14.99 once</td><td>Yes, through iCloud if you turn it on, with a keyboard extension</td><td>Collections and items you add</td><td>You choose whether passwords and sensitive data are saved</td><td>macOS 14</td></tr>
-                <tr><th scope="row">Raycast</th><td>Free. Cloud Sync needs Pro, $10 a month or $96 a year</td><td>No, copied content never leaves the Mac</td><td>Raycast Snippets, with Pro, in its iPhone keyboard</td><td>Ignored by default</td><td>macOS Tahoe on Apple silicon</td></tr>
+                <tr><th scope="row">Cutling</th><td>{{CUTLING_PRICE_CELL}}</td><td>No, the Mac history stays on the Mac</td><td>Yes, through your iCloud, in the Cutling keyboard</td><td>Skips anything a password manager marks as concealed</td><td>macOS 15, iOS and iPadOS 17.2</td></tr>
+                <tr><th scope="row">Paste</th><td>$3.99 a month, $29.99 a year or $89.99 once, after a one-week trial</td><td>Yes, through iCloud, in the app and the Paste Keyboard</td><td>Pinboards</td><td>Rules skip passwords and other sensitive content</td><td>macOS 14, iOS and iPadOS 26</td></tr>
+                <tr><th scope="row">PastePal</th><td>Free download. Pasting needs Pro, $14.99 once</td><td>Yes, through iCloud if you turn it on, with a keyboard extension</td><td>Collections and items you add</td><td>You choose whether passwords and sensitive data are saved</td><td>macOS 14, iOS and iPadOS 17</td></tr>
+                <tr><th scope="row">Raycast</th><td>Free. Cloud Sync needs Pro, $10 a month or $96 a year</td><td>Local iPhone history. Mac history stays separate.</td><td>Saved snippets sync with Pro and can be pasted from the iPhone keyboard</td><td>Mac ignores password-manager copies by default. iPhone has sensitive-item exclusions.</td><td>macOS 26 on Apple silicon, iOS and iPadOS 18</td></tr>
                 <tr><th scope="row">Maccy</th><td>Free and open source, or $9.99 on the Mac App Store</td><td>No</td><td>No iPhone app</td><td>Respects password-manager clipboard clearing</td><td>macOS 14</td></tr>
                 <tr><th scope="row">ClipBook</th><td>$14.99 once for one Mac, after a 5-day trial</td><td>No</td><td>No iPhone app</td><td>Can skip confidential copies or mask saved secrets</td><td>macOS 13</td></tr>
             </tbody>
@@ -60,7 +60,7 @@
             <p>Your history syncs through your own iCloud if you turn it on, and on iPhone there is a keyboard extension, an iMessage extension and widgets. On the Mac it has a side window with ⌘1 to 9, a paste queue, and text recognition from any part of the screen. The app is free to download, but pasting needs the $14.99 Pro purchase, which covers Mac, iPhone and iPad and works with Family Sharing. Its privacy label says Data Not Collected.</p>
 
             <h2 data-item="https://www.raycast.com/core-features/clipboard-history">Raycast</h2>
-            <p>A launcher for the Mac whose Clipboard History is free: text, images, colors and links, encrypted on your Mac, kept for up to 3 months on the free plan, with an unlimited retention option on Pro. The history never leaves the Mac. Raycast for iOS needs a free account, and with Pro, at $10 a month or $96 a year, it syncs your Raycast Snippets to the iPhone, where its keyboard can insert them. The current Mac version needs macOS Tahoe on Apple silicon, and an older version is still offered for download.</p>
+            <p>Raycast’s free Mac history can retain clips for up to three months, and Pro adds an unlimited retention option. On iPhone, version 1.5.10 added local history you can search from the Raycast keyboard. You can start on iPhone without signing in. A signed-in Pro account can sync saved snippets to the iPhone keyboard. Clipboard history is stored separately on each device. Raycast still offers its older Mac version for download. See the <a href="https://manual.raycast.com/cloud-sync">Cloud Sync manual</a> and <a href="https://www.raycast.com/changelog/ios/1-5-10">iPhone release notes</a>.</p>
 
             <h2 data-item="https://maccy.app/">Maccy</h2>
             <p>Free, open source under the MIT license, and Mac only. It keeps your copy history, searches it as you type, and stores it all on your Mac. The same app is $9.99 on the Mac App Store, sold to support its development. There is no iPhone app and no sync.</p>
