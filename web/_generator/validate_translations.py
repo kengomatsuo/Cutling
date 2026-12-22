@@ -36,6 +36,9 @@ REQUIRED_HREFS = {
 # The live app's snippet caps, filled in by generate.py (LIVE_CAPS), so release day changes one number.
 CAP_TOKENS = ("{{MAX_TEXT_CUTLINGS}}", "{{MAX_IMAGE_CUTLINGS}}")
 
+KEYBOARD_COPY = {"feature_custom_keyboard_desc", "download_ios_desc", "pain1_a", "faq_a12"}
+ANY_APP = re.compile(r"\b(?:any|every|all) apps?\b", re.I)
+
 # Substrings that must survive untranslated.
 MUST_CONTAIN = {
     "sec_save_text": list(CAP_TOKENS),
@@ -121,6 +124,9 @@ def check(locale, en):
         if locale.startswith("en-") and ("&mdash;" in value or "\u2014" in value or "&middot;" in value or " \u00b7 " in value):
             errors.append(f"{locale}.{key}: em dash or middot in English copy")
 
+        if locale.startswith("en-") and key in KEYBOARD_COPY and ANY_APP.search(value):
+            errors.append(f"{locale}.{key}: custom keyboards only work in supported fields and apps")
+
         for needle in MUST_CONTAIN.get(key, []):
             if needle not in value:
                 errors.append(f"{locale}.{key}: lost {needle!r}")
@@ -143,15 +149,9 @@ def main():
         loc["code"] for loc in json.loads((REPO_ROOT / "locales.json").read_text())
     ]
 
+    locales = list(dict.fromkeys(["en-US", *locales]))
     all_errors, all_warnings = [], []
-    for key, value in en.items():
-        if isinstance(value, str) and ("&mdash;" in value or "\u2014" in value or "&middot;" in value):
-            all_errors.append(f"en-US.{key}: em dash or middot in English copy")
-    checked = 0
     for locale in locales:
-        if locale == "en-US":
-            continue
-        checked += 1
         errors, warnings = check(locale, en)
         all_errors += errors
         all_warnings += warnings
@@ -161,7 +161,7 @@ def main():
     for error in all_errors:
         print(f"ERROR {error}")
 
-    print(f"\n{checked} locales checked, {len(all_errors)} errors, "
+    print(f"\n{len(locales)} locales checked, {len(all_errors)} errors, "
           f"{len(all_warnings)} warnings.")
     sys.exit(1 if all_errors else 0)
 

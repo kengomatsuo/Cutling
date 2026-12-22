@@ -20,12 +20,12 @@
 
 **Your clipboard, organized.**
 
-Cutling is a native iOS and macOS clipboard manager that puts your most-used text and images one tap away. Save snippets and access them instantly from any app via a custom keyboard extension — no accounts, no tracking, just your stuff.
+Cutling is a native iOS and macOS clipboard manager that puts your most-used text and images one tap away. On iPhone and iPad, save snippets and insert them in fields that support custom keyboards.
 
 [![Download on the App Store](https://img.shields.io/badge/Download-App%20Store-blue?style=for-the-badge&logo=apple)](https://apps.apple.com/app/apple-store/id6759476314?pt=127609326&ct=github-readme&mt=8)
-[![Free Mac download](https://img.shields.io/badge/Mac-Free%20download-green?style=for-the-badge&logo=apple)](https://cutling.matsuokengo.com/download/)
+[![Cutling for Mac](https://img.shields.io/badge/Mac-Download-green?style=for-the-badge&logo=apple)](https://cutling.matsuokengo.com/download/)
 
-The Mac app is free as a notarized direct download, and it syncs with the iPhone and iPad keyboard through iCloud.
+The Mac app is free to download from the App Store and syncs saved cutlings with iPhone and iPad through iCloud.
 
 ![Cutling demo](assets/demo.gif)
 
@@ -35,10 +35,10 @@ The Mac app is free as a notarized direct download, and it syncs with the iPhone
 
 ### Core Functionality
 
-- **Text Snippets** — Save up to 5,000 text cutlings, each up to 1,000 characters
+- **Text Snippets** — Save up to 5,000 text cutlings, each up to 10,000 characters
 - **Image Cutlings** — Save up to 500 images for quick access (QR codes, signatures, diagrams)
-- **Custom Keyboard Extension** — Insert cutlings from any app without switching. One tap to paste
-- **Icons & Colors** — Choose from 750+ SF Symbols and 12 colors to organize your collection
+- **Custom Keyboard Extension** — Insert saved cutlings with one tap in fields that support custom keyboards
+- **Icons & Colors** — Choose an icon and color to organize each cutling
 - **Expiration Dates** — Set auto-delete dates for temporary snippets
 - **iCloud Sync** — Keep cutlings in sync across iPhone, iPad, and Mac (optional)
 - **Recently Deleted** — Recover accidentally deleted cutlings within 30 days
@@ -71,7 +71,7 @@ Your cutlings stay on your device and sync through your personal iCloud account.
 
 | Platform | Minimum Version |
 |----------|-----------------|
-| iOS      | iOS 18.0+       |
+| iOS and iPadOS | 17.2 or later |
 | macOS    | macOS 15.0+     |
 
 ---
@@ -82,9 +82,9 @@ Your cutlings stay on your device and sync through your personal iCloud account.
 
 Download Cutling from the [App Store](https://apps.apple.com/app/apple-store/id6759476314?pt=127609326&ct=github-readme&mt=8).
 
-### Mac, free
+### Mac
 
-Download the notarized Mac app from [cutling.matsuokengo.com/download](https://cutling.matsuokengo.com/download/) or the [latest GitHub release](https://github.com/kengomatsuo/Cutling/releases/latest).
+Get the current Mac app from the [download page](https://cutling.matsuokengo.com/download/). Earlier direct builds are available in [GitHub Releases](https://github.com/kengomatsuo/Cutling/releases).
 
 ### Building from Source
 
@@ -192,7 +192,7 @@ See [locales.json](locales.json) for the complete list.
 2. Go to Settings > General > Keyboard > Keyboards
 3. Tap "Add New Keyboard..." and select "Cutling"
 4. Tap "Cutling" and enable "Allow Full Access" (required for paste functionality)
-5. Return to any app and long-press the globe key to switch to Cutling
+5. In a supported text field, hold the globe key and select Cutling. iOS uses its own keyboard for secure fields and phone-number pads. Some apps disable custom keyboards.
 
 ---
 
@@ -209,7 +209,7 @@ Cutling uses an App Group (`group.com.matsuokengo.Cutling`) to share data betwee
 | Text cutlings   | 5,000          |
 | Image cutlings  | 500            |
 | Total cutlings  | 5,500          |
-| Text length     | 1,000 chars    |
+| Text length     | 10,000 chars   |
 
 ---
 

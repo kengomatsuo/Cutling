@@ -12,10 +12,10 @@ Nobody reading your output should be able to tell it came from English.
 
 Cutling is a clipboard manager for iPhone, iPad and Mac. You save pieces of text and
 images you reuse a lot — your address, an email signature, a QR code, a bank account
-number — and then you can drop any of them into any app without hunting for them.
+number — and then you can reuse them without hunting for them.
 
 On iPhone and iPad it does this through a custom keyboard: you switch to the Cutling
-keyboard inside whatever app you are in, tap a saved item, and it is inserted. On Mac
+keyboard in a supported text field, then tap a saved item. iOS uses its own keyboard in secure fields and phone-number pads. Apps can disable custom keyboards. On Mac
 it lives in the menu bar and answers a keyboard shortcut you press from anywhere; a
 small floating picker opens at your cursor and you choose an item.
 
@@ -170,7 +170,7 @@ stronger claim than described here.
 - `pains_title` — heading: what Cutling fixes.
 - `pain1_q` — retyping your address and bank details.
 - `pain1_a` — save address, bank details, email signature and saved replies once; then
-  switch to the Cutling keyboard in any app and tap the one you need.
+  switch to the Cutling keyboard in a supported text field and tap the one you need.
 - `pain2_q` — paying every year for a clipboard app.
 - `pain2_a` — Cutling is free for five snippets, with one optional purchase for more and no subscription.
 - `pain3_q` — Text Replacement (iOS's name) that stops syncing.
@@ -264,11 +264,11 @@ Eight cards, each a short title and one or two sentences. Titles are noun phrase
 must stay short enough for a card heading.
 
 - `feature_text_snippets_title` / `_desc` — text snippets. Up to `{{MAX_TEXT_CUTLINGS}}` text cutlings, each
-  up to 1,000 characters.
+  up to 10,000 characters.
 - `feature_image_cutlings_title` / `_desc` — image cutlings. Up to `{{MAX_IMAGE_CUTLINGS}}` images for quick
   access: QR codes, signatures, diagrams.
 - `feature_custom_keyboard_title` / `_desc` — the custom keyboard. Insert cutlings from
-  inside any app without switching apps; one tap pastes.
+  a supported field without switching apps. One tap inserts the text.
 - `feature_icons_colors_title` / `_desc` — icons and colours. More than 590 icons and
   any colour you like to organise your collection. The title joins the two nouns.
   (Rewritten 2026-10-03: the editor has a full colour picker, not 12 fixed colours.)
@@ -354,7 +354,7 @@ calm and concrete.
 
 - `faq_q12` — how do I save my address and bank details on my iPhone keyboard?
 - `faq_a12` — add each as a cutling in the app, turn on the Cutling keyboard in Settings,
-  then in any app switch to it with the globe key and tap the one you want.
+  then use the globe key in a supported text field and tap the one you want.
 - `faq_q13` — can Cutling keep a clipboard history on iPhone?
 - `faq_a13` — no: iOS lets no app read what you copy while it runs in the background, so
   no iPhone app can build a full history. On iPhone Cutling keeps what you save; the Mac
@@ -518,10 +518,9 @@ Six cards, short title plus two sentences.
 - `download_title` — heading: download Cutling.
 - `download_subtitle` — one app, feeling native on every Apple device.
 - `download_ios_title` — iPhone and iPad.
-- `download_ios_desc` — save snippets and images and insert them from any app using the
-  custom keyboard.
+- `download_ios_desc` — save snippets and images and reuse them through the custom keyboard in compatible apps.
 - `download_ios_button` — button: download on the App Store.
-- `download_ios_meta` — small print: needs iOS 18 or later.
+- `download_ios_meta` — small print: use the current iOS minimum through the `{{IOS_MINIMUM}}` placeholder.
 - `download_mac_title` — Mac.
 - `download_mac_desc` — a menu-bar app with a global keyboard shortcut and optional
   direct paste.
