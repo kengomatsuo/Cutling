@@ -180,10 +180,9 @@ def load_translation(locale_code):
     return translation
 
 
-def compute_root(template_depth, is_default):
-    """Path from output file to docs root (for CSS, images)."""
-    depth = template_depth if is_default else template_depth + 1
-    return "/".join([".."] * depth) if depth > 0 else "."
+def compute_root(template_depth):
+    """Path from a localized page to the site root."""
+    return "/".join([".."] * (template_depth + 1))
 
 
 def compute_lang_prefix(template_depth):
@@ -746,7 +745,7 @@ def write_guide_page(page, en_translation, locales, available_codes, price):
                 .replace("{{PAGE_TITLE}}", esc_attr(title))
                 .replace("{{CUTLING_PRICE_CELL}}", price_cell)
                 .replace("{{GUIDE_LINKS}}", guide_links("            ", locale).lstrip()))
-    root, prefix = compute_root(1, False), compute_lang_prefix(1)
+    root, prefix = compute_root(1), compute_lang_prefix(1)
     html = generate_page(template, translation, en_translation, locale, False, root, prefix,
                          build_language_picker(locales, available_codes, locale, "index.html"),
                          f"{page['slug']}/index.html")
@@ -886,8 +885,8 @@ def main():
             template_depth = template_rel.count("/")
 
             at_root = is_default and not specific_web_locales
-            root = compute_root(template_depth, at_root)
-            lang_prefix = root if is_default and not at_root else compute_lang_prefix(template_depth)
+            root = "" if at_root else compute_root(template_depth)
+            lang_prefix = root if is_default else compute_lang_prefix(template_depth)
 
             picker_html = build_language_picker(
                 locales, available_codes, code, template_rel

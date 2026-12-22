@@ -19,6 +19,7 @@ class PageMarkup(HTMLParser):
     def __init__(self):
         super().__init__()
         self.links = []
+        self.assets = []
         self.canonicals = []
         self.alternates = []
         self.robots = []
@@ -35,6 +36,8 @@ class PageMarkup(HTMLParser):
             self.language = attributes.get("lang", "")
         if tag == "a" and "href" in attributes:
             self.links.append(attributes["href"])
+        if tag in ("script", "img", "video", "source"):
+            self.assets.extend(attributes[name] for name in ("src", "poster") if attributes.get(name))
         if tag == "link" and attributes.get("rel") == "canonical":
             self.canonicals.append(attributes["href"])
         if tag == "link" and attributes.get("rel") == "alternate" and "hreflang" in attributes:
@@ -78,10 +81,12 @@ class PublishedPages(unittest.TestCase):
         alternate_targets = {url: {target for _, target in links} for url, links in alternate_links.items()}
 
         redirects = []
+        english_aliases = {}
         for url, links in alternate_links.items():
             if dict(links).get("en-US") == url:
                 destination = urlsplit(url).path
                 alias = f"/en-us{destination}"
+                english_aliases[url] = SITE + alias
                 redirects.extend(f"{source} {destination} 301"
                                  for source in (alias.rstrip("/"), alias, alias + "index.html"))
                 redirects.append(f"{alias}index.md {destination}index.md 301")
@@ -101,6 +106,10 @@ class PublishedPages(unittest.TestCase):
                 page = PageMarkup()
                 page.feed(file.read_text(encoding="utf-8"))
                 page_links[url] = page.links
+                if url in english_aliases:
+                    for asset in page.assets:
+                        self.assertEqual(urljoin(english_aliases[url], asset), urljoin(url, asset),
+                                         f"Asset resolves differently from a redirected English URL: {asset}")
                 pages.add(url)
                 self.assertEqual(page.canonicals, [url])
                 for field in PREVIEW_FIELDS:
