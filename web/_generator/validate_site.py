@@ -22,29 +22,41 @@ class PageMarkup(HTMLParser):
         self.alternates = []
         self.robots = []
         self.structured_data = []
-        self.in_json_ld = False
+        self.language = ""
+        self.title = ""
+        self.description = ""
+        self.text_content = None
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
+        if tag == "html":
+            self.language = attributes.get("lang", "")
         if tag == "a" and "href" in attributes:
             self.links.append(attributes["href"])
         if tag == "link" and attributes.get("rel") == "canonical":
             self.canonicals.append(attributes["href"])
         if tag == "link" and attributes.get("rel") == "alternate" and "hreflang" in attributes:
             self.alternates.append((attributes["hreflang"], attributes["href"]))
-        if tag == "meta" and attributes.get("name", "").lower() in ("robots", "googlebot", "bingbot"):
-            self.robots.extend(attributes.get("content", "").lower().replace(",", " ").split())
-        if tag == "script":
-            self.in_json_ld = attributes.get("type") == "application/ld+json"
+        if tag == "meta":
+            name = attributes.get("name", "").lower()
+            content = attributes.get("content", "")
+            if name in ("robots", "googlebot", "bingbot"):
+                self.robots.extend(content.lower().replace(",", " ").split())
+            elif name == "description":
+                self.description = content
+        if tag == "title" or (tag == "script" and attributes.get("type") == "application/ld+json"):
+            self.text_content = tag
 
     def handle_data(self, data):
-        if self.in_json_ld:
+        if self.text_content == "title":
+            self.title += data
+        elif self.text_content == "script":
             node = json.loads(data)
             self.structured_data.extend(node.get("@graph", [node]))
 
     def handle_endtag(self, tag):
-        if tag == "script":
-            self.in_json_ld = False
+        if tag == self.text_content:
+            self.text_content = None
 
 
 class PublishedPages(unittest.TestCase):
@@ -76,6 +88,7 @@ class PublishedPages(unittest.TestCase):
 
         pages = set()
         page_links = {}
+        metadata_urls = {}
         for file in self.site_dir.rglob("index.html"):
             relative = file.relative_to(self.site_dir).as_posix().removesuffix("index.html")
             url = f"{SITE}/{relative}"
@@ -87,6 +100,14 @@ class PublishedPages(unittest.TestCase):
                 self.assertEqual(page.canonicals, [url])
                 self.assertFalse({"noindex", "none"}.intersection(page.robots))
                 self.assertIn(url, sitemap)
+                language = page.language.strip().casefold()
+                self.assertTrue(language, "Missing page language")
+                for label, value in (("title", page.title), ("description", page.description)):
+                    normalized = " ".join(value.split()).casefold()
+                    self.assertTrue(normalized, f"Missing page {label}")
+                    key = (language, label, normalized)
+                    self.assertNotIn(key, metadata_urls, f"Duplicate {label} for {language}: {metadata_urls.get(key)}")
+                    metadata_urls[key] = url
 
                 entry = sitemap[url]
                 alternates = alternate_links[url]
