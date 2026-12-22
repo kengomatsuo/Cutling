@@ -16,14 +16,14 @@ Usage:
 """
 
 import argparse
-import datetime
 import html as html_lib
 import json
 import os
 import re
 import shutil
-import unicodedata
+import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 
 import ai_facts
@@ -672,15 +672,13 @@ def home_title(code, translation):
     return f"{name} | {subtitle}" if name and subtitle else translation.get("page_title_home")
 
 
-def git_date(*paths):
-    import subprocess
-    dates = []
-    for p in paths:
-        out = subprocess.run(["git", "-C", str(REPO_ROOT), "log", "-1", "--format=%cs", "--", str(p)],
-                             capture_output=True, text=True).stdout.strip()
-        if out:
-            dates.append(out)
-    return max(dates) if dates else None
+def guide_date(page):
+    source = TEMPLATES_DIR / page["slug"] / "index.html"
+    last_edit = subprocess.run(
+        ["git", "-C", str(REPO_ROOT), "log", "-1", "--format=%cs", "--", str(source)],
+        capture_output=True, text=True, check=False,
+    ).stdout.strip()
+    return max(page["published"], last_edit)
 
 
 def faq_pairs(page_html):
@@ -699,11 +697,10 @@ def item_list(page_html):
 def guide_ld(page, url, template):
     """The page's own schema.org nodes: WebPage or Article, its breadcrumb, and an ItemList or FAQPage
     when the page carries ranked items or questions."""
-    modified = git_date(TEMPLATES_DIR / page["slug"] / "index.html") or datetime.date.today().isoformat()
     home = f"{SITE}/{web_code(guide_locale(page))}/"
     main = {"@context": "https://schema.org", "@type": page["type"], "url": url,
             "inLanguage": hreflang(guide_locale(page)).split("-")[0],
-            "datePublished": page["published"], "dateModified": max(modified, page["published"])}
+            "datePublished": page["published"], "dateModified": guide_date(page)}
     if page["type"] == "Article":
         main.update({"headline": page["title"], "description": page["description"],
                      "image": f"{SITE}/og.png", "mainEntityOfPage": url,
@@ -799,26 +796,21 @@ def submit_indexnow():
 
 
 def write_sitemap_and_robots(locales, available_codes):
-    template_dates = {t: git_date(TEMPLATES_DIR / t) for t in TEMPLATES}
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     codes = [l["code"] for l in locales if l["code"] in available_codes]
+    # Shared translation and App Store metadata files do not record individual page edits.
     for code in codes:
-        trans_date = git_date(TRANSLATIONS_DIR / f"{code}.json", METADATA_DIR / code)
         for t in TEMPLATES:
             lines.append("  <url>")
             lines.append(f"    <loc>{page_url(code, t)}</loc>")
-            lastmod = max(d for d in (template_dates[t], trans_date) if d) if (template_dates[t] or trans_date) else None
-            if lastmod:
-                lines.append(f"    <lastmod>{lastmod}</lastmod>")
             for alt in codes:
                 lines.append(f'    <xhtml:link rel="alternate" hreflang="{hreflang(alt)}" href="{page_url(alt, t)}"/>')
             lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{page_url(DEFAULT_LOCALE, t)}"/>')
             lines.append("  </url>")
-    today = datetime.date.today().isoformat()
     for page in GUIDE_PAGES:
         url = f"{SITE}/{web_code(guide_locale(page))}/{page['slug']}/"
-        lines += ["  <url>", f"    <loc>{url}</loc>", f"    <lastmod>{git_date(TEMPLATES_DIR / page['slug']) or today}</lastmod>",
+        lines += ["  <url>", f"    <loc>{url}</loc>", f"    <lastmod>{guide_date(page)}</lastmod>",
                   f'    <xhtml:link rel="alternate" hreflang="{hreflang(guide_locale(page)).split("-")[0]}" href="{url}"/>',
                   f'    <xhtml:link rel="alternate" hreflang="x-default" href="{url}"/>', "  </url>"]
     lines.append("</urlset>")
