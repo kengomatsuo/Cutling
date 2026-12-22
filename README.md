@@ -24,7 +24,7 @@ Cutling is a native iOS and macOS clipboard manager that puts your most-used tex
 [![Download on the App Store](https://img.shields.io/badge/Download-App%20Store-blue?style=for-the-badge&logo=apple)](https://apps.apple.com/app/apple-store/id6759476314?pt=127609326&ct=github-readme&mt=8)
 [![Cutling for Mac](https://img.shields.io/badge/Mac-Download-green?style=for-the-badge&logo=apple)](https://cutling.matsuokengo.com/download/)
 
-The Mac app is free to download from the App Store and syncs saved cutlings with iPhone and iPad through iCloud.
+Cutling is free to download from the App Store on iPhone, iPad and Mac. You can save five text or image cutlings for free. An optional one-time purchase unlocks the full library across your devices. Cutling has no subscription and can sync your saved cutlings through iCloud.
 
 ![Cutling demo](assets/demo.gif)
 
@@ -60,7 +60,6 @@ Cutling is built with privacy at its core:
 - **No crash reports**
 - **No third-party SDKs**
 - **Local storage** with optional iCloud sync
-- **No subscription** — paid once
 
 Your cutlings stay on your device and sync through your personal iCloud account. Sync is on from the start on a new install, and you can turn it off in Settings. The developer cannot access your data, period.
 
@@ -135,7 +134,7 @@ Cutling/
 │   ├── Fastfile
 │   ├── Snapfile
 │   └── metadata/
-├── docs/                       # Marketing website (GitHub Pages)
+├── web/                        # Marketing website source for Cloudflare Workers
 └── ...
 ```
 
