@@ -12,6 +12,7 @@ from xml.etree import ElementTree
 SITE = "https://cutling.matsuokengo.com"
 SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 ALTERNATE_NS = "{http://www.w3.org/1999/xhtml}"
+PREVIEW_FIELDS = ("og:title", "og:type", "og:description", "og:url", "og:image", "twitter:card")
 
 
 class PageMarkup(HTMLParser):
@@ -25,6 +26,7 @@ class PageMarkup(HTMLParser):
         self.language = ""
         self.title = ""
         self.description = ""
+        self.preview = {}
         self.text_content = None
 
     def handle_starttag(self, tag, attrs):
@@ -44,6 +46,9 @@ class PageMarkup(HTMLParser):
                 self.robots.extend(content.lower().replace(",", " ").split())
             elif name == "description":
                 self.description = content
+            field = attributes.get("property") or name
+            if field in PREVIEW_FIELDS:
+                self.preview.setdefault(field, []).append(content.strip())
         if tag == "title" or (tag == "script" and attributes.get("type") == "application/ld+json"):
             self.text_content = tag
 
@@ -98,6 +103,10 @@ class PublishedPages(unittest.TestCase):
                 page_links[url] = page.links
                 pages.add(url)
                 self.assertEqual(page.canonicals, [url])
+                for field in PREVIEW_FIELDS:
+                    values = page.preview.get(field, [])
+                    self.assertTrue(len(values) == 1 and values[0], f"Expected one nonempty {field}")
+                self.assertEqual(page.preview["og:url"], [url], "Share preview URL differs from canonical")
                 self.assertFalse({"noindex", "none"}.intersection(page.robots))
                 self.assertIn(url, sitemap)
                 language = page.language.strip().casefold()
