@@ -287,7 +287,7 @@ deploy_web() {
   # Posters are static assets. The MP4s are published to R2 for byte-range playback.
   rm -f "$DIST"/film/*.mp4
   mkdir -p "$DIST/film"
-  cp "$WEB"/film/*.avif "$DIST/film/"
+  cp "$WEB"/film/*.avif "$WEB"/film/*.vtt "$DIST/film/"
   # Per-locale screenshots from the App Store captures, as WebP.
   python3 "$WEB/_generator/build_images.py" --output-dir "$DIST"
   cp "$REPO_ROOT/locales.json" "$DIST/"

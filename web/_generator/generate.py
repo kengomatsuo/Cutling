@@ -43,6 +43,9 @@ REPO_ROOT = next((p for p in _repo_root_candidates if (p / "locales.json").exist
 LOCALES_FILE = REPO_ROOT / "locales.json"
 
 DEFAULT_LOCALE = "en-US"
+FILM_POSTER = "/film/poster-{language}.avif"
+FILM_SOURCE = "/film/cutling-{language}.mp4"
+FILM_CAPTIONS = "/film/cutling-en.vtt"
 
 # Directory badges in every page footer. Each listing site checks for its own badge on the live site
 # to keep a free listing or launch, so one is never dropped without checking that site's rules.
@@ -270,19 +273,12 @@ def lazy(markup):
     return markup.replace("<img ", '<img loading="lazy" decoding="async" ')
 
 
-def film_html(locale_code, translation, root):
-    """The explainer film for a locale whose language has its own voice read, else nothing."""
-    language = locale_code.split("-")[0]
-    if language not in ("en", "id", "ja"):
-        return ""
-    label = esc_attr(translation["hero_title"])
-    return (
-        '    <section class="film">\n'
-        f'        <video class="film-video" controls playsinline preload="none" aria-label="{label}" '
-        f'poster="{root}/film/poster-{language}.avif" width="1920" height="1080" '
-        f'src="{root}/film/cutling-{language}.mp4"></video>\n'
-        "    </section>\n"
-    )
+def film_player(language, title):
+    poster = FILM_POSTER.format(language=language)
+    source = FILM_SOURCE.format(language=language)
+    captions = f'<track kind="captions" src="{FILM_CAPTIONS}" srclang="en" label="English">' if language == "en" else ""
+    return (f'<video class="film-video" controls playsinline preload="none" aria-label="{esc_attr(title)}" '
+            f'poster="{poster}" width="1920" height="1080" src="{source}">{captions}</video>')
 
 
 def generate_page(template_content, translation, en_translation, locale_code, is_rtl, root, lang_prefix, picker_html, template_rel):
@@ -299,7 +295,13 @@ def generate_page(template_content, translation, en_translation, locale_code, is
     html = html.replace("{{LANG_CODE}}", locale_code)
     html = html.replace("{{DIR_ATTR}}", ' dir="rtl"' if is_rtl else "")
     html = html.replace("{{LANGUAGE_PICKER}}", picker_html)
-    html = html.replace("{{FILM}}", film_html(locale_code, translation, root))
+    if "{{FILM}}" in html:
+        language = locale_code.split("-")[0]
+        film = ""
+        if language in ("en", "id", "ja"):
+            link = '<p><a href="/watch/">Watch with a transcript</a></p>' if language == "en" else ""
+            film = f'<section class="film">{film_player(language, translation["hero_title"])}{link}</section>'
+        html = html.replace("{{FILM}}", film)
     html = html.replace("</head>", f'    <script src="{root}/store-source.js" defer></script>\n</head>', 1)
     html = html.replace("</head>", f"    {CF_BEACON}\n</head>", 1)
     html = html.replace("{{DIRECTORY_BADGES}}", "")
@@ -384,6 +386,11 @@ INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow"
 # it names the page it was read from and the date (the HTML comment at the top of the template).
 # campaign is the App Store ct= of the page's buttons (30 characters at most, "-mac" added for the Mac).
 GUIDE_PAGES = [
+    {"slug": "watch", "path": "watch/", "link": "Video walkthrough", "campaign": "web-watch", "type": "WebPage",
+     "published": "2026-12-22", "crumb": "Video walkthrough", "title": "Paste saved text with Cutling",
+     "description": ("Watch how to save an address once and paste it from the Cutling keyboard on iPhone or iPad. "
+                     "The walkthrough also shows how to find saved snippets on Mac."),
+     "video_date": "2026-11-10", "video_duration": "PT1M49S"},
     {"slug": "compare", "link": "Compare", "campaign": "web-compare", "type": "WebPage",
      "published": "2026-11-07", "crumb": "Compare",
      "title": "Cutling vs Paste, Clipboard++ and iOS text replacement",
@@ -473,9 +480,13 @@ def guide_locale(page):
     return page.get("locale", DEFAULT_LOCALE)
 
 
+def guide_path(page):
+    return page.get("path", f"{web_code(guide_locale(page))}/{page['slug']}/")
+
+
 def guide_links(indent, locale=DEFAULT_LOCALE):
     """The footer links to every guide page written in this locale, one <li> each."""
-    return "\n".join(f'{indent}<li><a href="/{web_code(locale)}/{p["slug"]}/">{p["link"]}</a></li>'
+    return "\n".join(f'{indent}<li><a href="/{guide_path(p)}">{p["link"]}</a></li>'
                      for p in GUIDE_PAGES if guide_locale(p) == locale)
 
 
@@ -707,6 +718,12 @@ def guide_ld(page, url, template):
     if faqs:
         ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]})
+    if "video_date" in page:
+        ld.append({"@context": "https://schema.org", "@type": "VideoObject", "url": url,
+                   "name": page["title"], "description": page["description"], "inLanguage": "en",
+                   "uploadDate": page["video_date"], "duration": page["video_duration"],
+                   "thumbnailUrl": SITE + FILM_POSTER.format(language="en"),
+                   "contentUrl": SITE + FILM_SOURCE.format(language="en")})
     return ld
 
 
@@ -718,8 +735,16 @@ def write_guide_page(page, en_translation, locales, available_codes, price):
     template = (TEMPLATES_DIR / "_guide_frame.html").read_text(encoding="utf-8").replace(
         "{{PAGE_MAIN}}", (TEMPLATES_DIR / page["slug"] / "index.html").read_text(encoding="utf-8").rstrip())
     template = template.replace('<html lang="en-US">', f'<html lang="{locale}">', 1)
-    url = f"{SITE}/{web_code(locale)}/{page['slug']}/"
+    path = guide_path(page)
+    url = f"{SITE}/{path}"
     title, description = page["title"], page["description"]
+    if "video_date" in page:
+        captions = (SCRIPT_DIR.parent / FILM_CAPTIONS.lstrip("/")).read_text(encoding="utf-8")
+        transcript = " ".join(line for block in captions.strip().split("\n\n")[1:]
+                              for line in block.splitlines()[1:])
+        template = (template.replace("{{WATCH_PLAYER}}", film_player("en", title))
+                    .replace("{{WATCH_TITLE}}", esc_attr(title))
+                    .replace("{{WATCH_TRANSCRIPT}}", html_lib.escape(transcript)))
     unlock_price = ", US $4.99" if price[1] == "USD" else ""
     price_cell = f"Free to download with five saved snippets. Optional one-time unlock{unlock_price}. No subscription."
     template = fill_caps({"faq_a6": translation.get("faq_a6", ""), "page": template})["page"].replace("{{SITE}}", SITE)
@@ -745,7 +770,8 @@ def write_guide_page(page, en_translation, locales, available_codes, price):
                 .replace("{{PAGE_TITLE}}", esc_attr(title))
                 .replace("{{CUTLING_PRICE_CELL}}", price_cell)
                 .replace("{{GUIDE_LINKS}}", guide_links("            ", locale).lstrip()))
-    root, prefix = compute_root(1), compute_lang_prefix(1)
+    depth = len(Path(path).parts) - 1
+    root, prefix = compute_root(depth), compute_lang_prefix(depth)
     html = generate_page(template, translation, en_translation, locale, False, root, prefix,
                          build_language_picker(locales, available_codes, locale, "index.html"),
                          f"{page['slug']}/index.html")
@@ -753,10 +779,10 @@ def write_guide_page(page, en_translation, locales, available_codes, price):
         html = html.replace("</body>", f"    {PHRASE_COPY_JS}\n</body>", 1)
     left = sorted(set(re.findall(r"\{\{[A-Za-z_]+\}\}", html)))
     assert not left, f"{page['slug']}: placeholders left unfilled: {left}"
-    out = DOCS_DIR / web_code(locale) / page["slug"] / "index.html"
+    out = DOCS_DIR / path / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
-    print(f"  Generated {web_code(locale)}/{page['slug']}/")
+    print(f"  Generated {path}")
 
 
 def write_indexnow_key():
@@ -798,7 +824,7 @@ def write_sitemap_and_robots(locales, available_codes):
             lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{page_url(DEFAULT_LOCALE, t)}"/>')
             lines.append("  </url>")
     for page in GUIDE_PAGES:
-        url = f"{SITE}/{web_code(guide_locale(page))}/{page['slug']}/"
+        url = f"{SITE}/{guide_path(page)}"
         lines += ["  <url>", f"    <loc>{url}</loc>", f"    <lastmod>{guide_date(page)}</lastmod>",
                   f'    <xhtml:link rel="alternate" hreflang="{hreflang(guide_locale(page)).split("-")[0]}" href="{url}"/>',
                   f'    <xhtml:link rel="alternate" hreflang="x-default" href="{url}"/>', "  </url>"]
