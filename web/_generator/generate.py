@@ -518,7 +518,7 @@ DESCRIPTION_KEYS = {
     "index.html": ["pain1_a"],
     "mac/index.html": ["mac_hero_subtitle"],
     "support/index.html": ["support_subtitle", "faq_q2", "faq_q3", "faq_q5"],
-    "faq/index.html": ["faq_a1", "faq_q7", "faq_q8", "faq_q6"],
+    "faq/index.html": ["faq_q1", "faq_q7", "faq_q13", "faq_q15", "faq_q8", "faq_q6"],
     "download/index.html": ["download_ios_desc", "download_mac_desc"],
     "privacy/index.html": ["privacy_summary", "privacy_collection_text"],
     "terms/index.html": ["terms_intro", "terms_payment_text"],
