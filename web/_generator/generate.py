@@ -53,7 +53,7 @@ FILM_CAPTIONS = "/film/cutling-en.vtt"
 DIRECTORY_BADGES = [
     '<a href="https://www.producthunt.com/products/cutling?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-cutling" target="_blank" rel="noopener noreferrer"><img alt="Cutling on Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1310871&amp;theme=light"></a>',
     '<a href="https://nativeshelf.com/cutling?ref=badge" target="_blank" title="Featured on NativeShelf.com"><img src="https://nativeshelf.com/badge/dark.png?v=6" alt="Featured on NativeShelf.com" width="232" height="68" /></a>',
-    '<a href="https://macpip.com/apps/cutling?ref=badge"><img src="https://macpip.com/badge/cutling.svg" width="214" height="58" alt="Listed on MacPip"></a>',
+    '<a href="https://macpip.com/apps/cutling?ref=badge"><img src="https://macpip.com/badge/cutling.svg" width="214" height="58" alt="Cutling, Best Utility winner at the MacPip Awards 2026"></a>',
     '<a href="https://macbase.app/apps/cutling?ref=badge" target="_blank" rel="noopener"><img src="https://macbase.app/badge/featured-on-macbase.svg" width="313" height="100" alt="Cutling is featured on MacBase" style="height:44px;width:auto"></a>',
     '<a href="https://macbrowse.com"><img src="https://macbrowse.com/badge/listed-light.svg" width="220" height="48" alt="Listed on Mac Browse"></a>',
     '<a href="https://macappindex.com/apps/cutling?ref=badge" target="_blank" title="Cutling on Mac App Index"><img src="https://macappindex.com/apps/cutling/badge.svg?theme=light&height=56" alt="Cutling on Mac App Index" width="224" height="56" /></a>',
