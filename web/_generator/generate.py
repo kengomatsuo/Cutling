@@ -405,8 +405,8 @@ GUIDE_PAGES = [
      "campaign": "web-keyboard-howto", "type": "Article", "published": "2026-11-20",
      "crumb": "Address and bank details keyboard",
      "title": "Paste your address and bank details from the iPhone keyboard",
-     "description": ("Paste addresses and bank details from the iPhone keyboard. See where Cutling works, how to set it up, "
-                     "and when to use Safari AutoFill.")},
+     "description": ("Use the iPhone keyboard for addresses, bank details, and saved replies. Set up Cutling and learn "
+                     "when to use Text Replacement or paste a formatted signature.")},
     {"slug": "best-snippet-keyboards-iphone", "link": "Snippet keyboards compared",
      "campaign": "web-snippet-keyboards", "type": "Article", "published": "2026-11-20",
      "crumb": "Snippet keyboards compared",
