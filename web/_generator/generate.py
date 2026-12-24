@@ -522,7 +522,7 @@ DESCRIPTION_KEYS = {
     "privacy/index.html": ["privacy_summary", "privacy_collection_text"],
     "terms/index.html": ["terms_intro", "terms_payment_text"],
 }
-TITLE_KEYS = {  # sub-page titles carry the store subtitle, so they say what Cutling is
+TITLE_KEYS = {
     "mac/index.html": "page_title_mac", "support/index.html": "page_title_support",
     "faq/index.html": "page_title_faq", "download/index.html": "page_title_download",
     "privacy/index.html": "page_title_privacy", "terms/index.html": "page_title_terms",
@@ -558,7 +558,10 @@ def page_description(translation, keys, limit=160, most=200):
 
 def sub_page_title(code, template_rel, translation):
     title = plain(translation.get(TITLE_KEYS[template_rel], ""))
-    subtitle = store_text(code, "subtitle") or store_text(DEFAULT_LOCALE, "subtitle")
+    if template_rel == "mac/index.html":
+        subtitle = plain(translation["mac_history_title"])
+    else:
+        subtitle = store_text(code, "subtitle") or store_text(DEFAULT_LOCALE, "subtitle")
     return f"{title} - {subtitle}" if subtitle and subtitle not in title else title
 
 
