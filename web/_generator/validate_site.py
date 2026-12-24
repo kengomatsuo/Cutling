@@ -151,6 +151,9 @@ class PublishedPages(unittest.TestCase):
                     self.assertEqual(date.fromisoformat(modified).isoformat(), modified)
 
                 for node in page.structured_data:
+                    if node.get("@type") == "Article" and isinstance(node.get("about"), dict):
+                        self.assertNotEqual(node["about"].get("@type"), "SoftwareApplication",
+                                            "Cutling software application markup belongs on the app homepage")
                     if node.get("@type") == "BreadcrumbList":
                         items = node["itemListElement"]
                         self.assertEqual(items[-1]["item"], url)

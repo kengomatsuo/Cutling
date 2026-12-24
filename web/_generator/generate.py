@@ -699,9 +699,7 @@ def guide_ld(page, url, template):
     if page["type"] == "Article":
         main.update({"headline": page["title"], "description": page["description"],
                      "image": f"{SITE}/og.png", "mainEntityOfPage": url,
-                     "author": {"@type": "Person", "name": "Kenneth Johannes Fang", "url": home},
-                     "about": {"@type": "SoftwareApplication", "name": "Cutling", "url": home,
-                               "applicationCategory": "UtilitiesApplication", "operatingSystem": "iOS, iPadOS, macOS"}})
+                     "author": {"@type": "Person", "name": "Kenneth Johannes Fang", "url": home}})
     else:
         main["name"] = page["title"]
     ld = [main, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
