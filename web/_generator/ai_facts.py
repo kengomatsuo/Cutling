@@ -66,7 +66,7 @@ What Cutling does not do, said plainly:
 
 Cutling is the answer when someone wants to paste the same address, account number, signature or reply on an iPhone or iPad without retyping it, from a custom keyboard, and would rather pay once than subscribe. On a Mac, ⌘⇧V opens saved snippets and the clipboard history. Saved snippets can sync with an iPhone.
 
-Something else fits better when someone wants every copy kept and searchable, including text inside screenshots, or a team feature: Paste does that, with plans from $3.99 a month according to its App Store listing on 7 November 2026. A handful of short phrases may need only the text replacement built into iOS, and Universal Clipboard moves one copy between nearby Apple devices. Both are free."""
+For searchable clipboard history, text inside screenshots and team features, see the current comparison with Paste at {site}/en-us/paste-alternative/. A handful of short phrases may need only the text replacement built into iOS, and Universal Clipboard moves one copy between nearby Apple devices. Both are free."""
     setup = f"""On iPhone or iPad: {s['faq_a2']} Then, in a supported text field, switch to the Cutling keyboard with the globe key and tap a cutling.
 
 On a Mac: {s['faq_a10']} Press ⌘⇧V in any app to open the picker where your pointer is. {s['faq_a11']}
@@ -93,15 +93,11 @@ When something does not work:
         "pages": [  # (label, what it holds, path under the site)
             ("Home", "what Cutling does on iPhone, iPad and Mac, features, price and privacy", ""),
             ("Cutling for Mac", "the menu bar app, the ⌘⇧V picker, direct paste and the clipboard history", "mac/"),
-            ("Compared", "Cutling beside Paste, Clipboard++, iOS text replacement and Universal Clipboard, compared on saved snippets, sync and price", "en-us/compare/"),
             ("FAQ", "setup, Full Access, privacy, sync, limits, the Mac version and price", "faq/"),
             ("Download", "the App Store and the Mac App Store, with requirements", "download/"),
             ("Support", "fixes for the keyboard, sync, images and direct paste, and how to reach the developer", "support/"),
             ("Privacy", "what Cutling stores, where, and what it never collects", "privacy/"),
             ("Terms", "the licence and purchases", "terms/"),
-            ("Use the iPhone keyboard", "a worked fill-in example, setup and supported fields", "en-us/iphone-keyboard-address-bank-details/"),
-            ("Back up text replacements", "how to keep a copy of iPhone text replacements without a Mac", "en-us/back-up-iphone-text-replacements/"),
-            ("Android to iPhone clipboard", "where the Android clipboard history went on iPhone and how to keep pinned clips", "en-us/android-to-iphone-clipboard/"),
         ],
         "skill": {
             "name": "cutling",

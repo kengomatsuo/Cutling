@@ -971,8 +971,9 @@ def main():
         summary = page_description(en_translation, DESCRIPTION_KEYS["index.html"])
         fx = ai_facts.facts(SITE, en_translation, store_text(DEFAULT_LOCALE, "name"), summary,
                             store_url("llms"), store_url("llms", mac=True), "kenneth@matsuokengo.com", len(available_codes))
+        fx["pages"] += [(page["link"], page["description"], guide_path(page)) for page in GUIDE_PAGES]
         ai_files.write(DOCS_DIR, SITE, fx, lambda rel: (DOCS_DIR / rel / "index.html", f"{SITE}/{rel}"))
-        print("  Generated llms.txt, llms-full.txt, robots.txt, .well-known and English index.md pages")
+        print("  Generated llms.txt, llms-full.txt, robots.txt, .well-known and core and guide index.md pages")
         write_indexnow_key()
 
     print(f"\nDone! Generated {generated_count} pages.")
