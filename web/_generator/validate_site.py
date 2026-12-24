@@ -12,6 +12,7 @@ from xml.etree import ElementTree
 SITE = "https://cutling.matsuokengo.com"
 SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 ALTERNATE_NS = "{http://www.w3.org/1999/xhtml}"
+CANONICAL_PATHS = json.loads(Path(__file__).with_name("canonical-locales.json").read_text(encoding="utf-8"))
 PREVIEW_FIELDS = ("og:title", "og:type", "og:description", "og:url", "og:image", "twitter:card")
 
 
@@ -31,9 +32,13 @@ class PageMarkup(HTMLParser):
         self.description = ""
         self.preview = {}
         self.text_content = None
+        self.in_main = False
+        self.primary_text = []
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
+        if tag == "main":
+            self.in_main = True
         if tag == "html":
             self.language = attributes.get("lang", "")
         if tag == "a" and "href" in attributes:
@@ -62,6 +67,8 @@ class PageMarkup(HTMLParser):
             self.text_content = tag
 
     def handle_data(self, data):
+        if self.in_main and data.strip():
+            self.primary_text.append(" ".join(data.split()))
         if self.text_content == "title":
             self.title += data
         elif self.text_content == "script":
@@ -69,6 +76,8 @@ class PageMarkup(HTMLParser):
             self.structured_data.extend(node.get("@graph", [node]))
 
     def handle_endtag(self, tag):
+        if tag == "main":
+            self.in_main = False
         if tag == self.text_content:
             self.text_content = None
 
@@ -84,7 +93,6 @@ class PublishedPages(unittest.TestCase):
             url: [(link.attrib["hreflang"], link.attrib["href"]) for link in entry.findall(f"{ALTERNATE_NS}link")]
             for url, entry in sitemap.items()
         }
-        alternate_targets = {url: {target for _, target in links} for url, links in alternate_links.items()}
 
         redirects = []
         english_aliases = {}
@@ -102,29 +110,43 @@ class PublishedPages(unittest.TestCase):
         self.assertCountEqual(rules, redirects)
         alias_paths = {rule.split()[0] for rule in rules}
 
-        pages = set()
+        pages = {}
+        canonical_pages = set()
         page_links = {}
         metadata_urls = {}
         watch_url = f"{SITE}/watch/"
         for file in self.site_dir.rglob("index.html"):
             relative = file.relative_to(self.site_dir).as_posix().removesuffix("index.html")
             url = f"{SITE}/{relative}"
+            page = PageMarkup()
+            page.feed(file.read_text(encoding="utf-8"))
+            pages[url] = page
+        for url, page in pages.items():
             with self.subTest(url=url):
-                page = PageMarkup()
-                page.feed(file.read_text(encoding="utf-8"))
                 page_links[url] = page.links
                 if url in english_aliases:
                     for asset in page.assets:
                         self.assertEqual(urljoin(english_aliases[url], asset), urljoin(url, asset),
                                          f"Asset resolves differently from a redirected English URL: {asset}")
-                pages.add(url)
-                self.assertEqual(page.canonicals, [url])
+                path = urlsplit(url).path
+                canonical = SITE + CANONICAL_PATHS.get(path, path)
+                self.assertEqual(page.canonicals, [canonical])
+                if canonical == url:
+                    canonical_pages.add(url)
+                else:
+                    self.assertIn(canonical, pages)
+                    preferred = pages[canonical]
+                    self.assertEqual(preferred.canonicals, [canonical])
+                    self.assertTrue(page.language.startswith("en-") and preferred.language.startswith("en-"))
+                    self.assertEqual((page.title, page.description, page.primary_text),
+                                     (preferred.title, preferred.description, preferred.primary_text),
+                                     "Regional canonical requires identical primary content")
                 for field in PREVIEW_FIELDS:
                     values = page.preview.get(field, [])
                     self.assertTrue(len(values) == 1 and values[0], f"Expected one nonempty {field}")
-                self.assertEqual(page.preview["og:url"], [url], "Share preview URL differs from canonical")
+                self.assertEqual(page.preview["og:url"], [canonical], "Share preview URL differs from canonical")
                 self.assertFalse({"noindex", "none"}.intersection(page.robots))
-                self.assertIn(url, sitemap)
+                self.assertEqual(url in sitemap, url == canonical)
                 language = page.language.strip().casefold()
                 self.assertTrue(language, "Missing page language")
                 for label, value in (("title", page.title), ("description", page.description)):
@@ -134,18 +156,18 @@ class PublishedPages(unittest.TestCase):
                     self.assertNotIn(key, metadata_urls, f"Duplicate {label} for {language}: {metadata_urls.get(key)}")
                     metadata_urls[key] = url
 
-                entry = sitemap[url]
-                alternates = alternate_links[url]
+                entry = sitemap[canonical]
+                alternates = alternate_links[canonical]
                 self.assertCountEqual(page.alternates, alternates)
                 self.assertIn("x-default", dict(alternates))
-                self.assertIn(url, alternate_targets[url])
-                for target in alternate_targets[url]:
-                    self.assertIn(target, sitemap, "Alternate needs a canonical sitemap URL")
-                    self.assertIn(url, alternate_targets[target], "Unreciprocated alternate")
+                self.assertIn(url, {target for _, target in alternates})
+                for _, target in alternates:
+                    self.assertIn(target, pages, "Alternate needs a published page")
+                    self.assertIn(url, {href for _, href in pages[target].alternates}, "Unreciprocated alternate")
 
                 modified = entry.findtext(f"{SITEMAP_NS}lastmod")
                 dates = [node["dateModified"] for node in page.structured_data
-                         if node.get("url") == url and "dateModified" in node]
+                         if node.get("url") == canonical and "dateModified" in node]
                 self.assertEqual(dates, [modified] if modified else [])
                 if modified:
                     self.assertEqual(date.fromisoformat(modified).isoformat(), modified)
@@ -156,7 +178,7 @@ class PublishedPages(unittest.TestCase):
                                             "Cutling software application markup belongs on the app homepage")
                     if node.get("@type") == "BreadcrumbList":
                         items = node["itemListElement"]
-                        self.assertEqual(items[-1]["item"], url)
+                        self.assertEqual(items[-1]["item"], canonical)
                         for item in items:
                             self.assertIn(item["item"], sitemap, "Breadcrumb needs a canonical sitemap URL")
                 if url == watch_url:
@@ -178,7 +200,8 @@ class PublishedPages(unittest.TestCase):
                     caption_file = self.site_dir / caption.path.lstrip("/")
                     self.assertTrue(caption_file.is_file(), "Missing staged captions")
                     self.assertTrue(caption_file.read_text(encoding="utf-8").startswith("WEBVTT\n"))
-        self.assertSetEqual(pages, set(sitemap))
+        self.assertSetEqual(canonical_pages, set(sitemap))
+        self.assertTrue({SITE + path for path in CANONICAL_PATHS} <= set(pages), "Missing configured regional alternate")
         self.assertIn(watch_url, sitemap, "Sitemap needs the watch page")
         self.assertIn(watch_url, {urljoin(f"{SITE}/", link) for link in page_links[f"{SITE}/"]})
         host = urlsplit(SITE).netloc

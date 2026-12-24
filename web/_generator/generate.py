@@ -44,6 +44,7 @@ REPO_ROOT = next((p for p in _repo_root_candidates if (p / "locales.json").exist
 LOCALES_FILE = REPO_ROOT / "locales.json"
 
 DEFAULT_LOCALE = "en-US"
+CANONICAL_PATHS = json.loads((SCRIPT_DIR / "canonical-locales.json").read_text(encoding="utf-8"))
 FILM_POSTER = "/film/poster-{language}.avif"
 FILM_SOURCE = "/film/cutling-{language}.mp4"
 FILM_CAPTIONS = "/film/cutling-en.vtt"
@@ -576,6 +577,11 @@ def page_url(code, template_rel):
     return base + (f"{page_dir}/" if page_dir else "")
 
 
+def canonical_url(code, template_rel):
+    path = page_url(code, template_rel).removeprefix(SITE)
+    return SITE + CANONICAL_PATHS.get(path, path)
+
+
 def store_text(code, field):
     """A field of the App Store listing for this locale, already written per language."""
     path = METADATA_DIR / code / f"{field}.txt"
@@ -601,7 +607,8 @@ def esc_attr(value):
 
 def head_tags(code, template_rel, translation, available_codes, locales, price, title):
     """Canonical, hreflang set, description, Open Graph and, on home pages, JSON-LD."""
-    tags = [f'<link rel="canonical" href="{page_url(code, template_rel)}">']
+    canonical = canonical_url(code, template_rel)
+    tags = [f'<link rel="canonical" href="{canonical}">']
     for loc in locales:
         if loc["code"] in available_codes:
             tags.append(f'<link rel="alternate" hreflang="{hreflang(loc["code"])}" href="{page_url(loc["code"], template_rel)}">')
@@ -616,7 +623,7 @@ def head_tags(code, template_rel, translation, available_codes, locales, price, 
         '<meta property="og:type" content="website">',
         f'<meta property="og:title" content="{esc_attr(title)}">',
         '<meta property="og:site_name" content="Cutling">',
-        f'<meta property="og:url" content="{page_url(code, template_rel)}">',
+        f'<meta property="og:url" content="{canonical}">',
         f'<meta property="og:image" content="{SITE}/og.png">',
         '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
@@ -636,7 +643,7 @@ def head_tags(code, template_rel, translation, available_codes, locales, price, 
             "applicationCategory": "UtilitiesApplication",
             "applicationSubCategory": "Keyboard and clipboard manager",
             "operatingSystem": "iOS, iPadOS, macOS",
-            "url": page_url(code, template_rel),
+            "url": canonical,
             "image": {"@type": "ImageObject", "url": f"{SITE}/cutling-app-icon.png", "width": 512, "height": 512,
                       "caption": "Cutling app icon"},
             "sameAs": [f"https://apps.apple.com/app/id{APP_ID}"],
@@ -656,9 +663,9 @@ def head_tags(code, template_rel, translation, available_codes, locales, price, 
         tags.append('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>")
     elif template_rel in TITLE_KEYS:
         graph = [{"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Cutling", "item": page_url(code, "index.html")},
+            {"@type": "ListItem", "position": 1, "name": "Cutling", "item": canonical_url(code, "index.html")},
             {"@type": "ListItem", "position": 2, "name": plain(translation.get(TITLE_KEYS[template_rel], "")),
-             "item": page_url(code, template_rel)}]}]
+             "item": canonical}]}]
         if template_rel == "faq/index.html":
             graph.append({"@type": "FAQPage", "mainEntity": [
                 {"@type": "Question", "name": plain(translation[f"faq_q{k[4:]}"]),
@@ -799,8 +806,11 @@ def write_sitemap_and_robots(locales, available_codes):
     # Shared translation and App Store metadata files do not record individual page edits.
     for code in codes:
         for t in TEMPLATES:
+            url = page_url(code, t)
+            if url != canonical_url(code, t):
+                continue
             lines.append("  <url>")
-            lines.append(f"    <loc>{page_url(code, t)}</loc>")
+            lines.append(f"    <loc>{url}</loc>")
             for alt in codes:
                 lines.append(f'    <xhtml:link rel="alternate" hreflang="{hreflang(alt)}" href="{page_url(alt, t)}"/>')
             lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{page_url(DEFAULT_LOCALE, t)}"/>')
@@ -812,7 +822,7 @@ def write_sitemap_and_robots(locales, available_codes):
                   f'    <xhtml:link rel="alternate" hreflang="x-default" href="{url}"/>', "  </url>"]
     lines.append("</urlset>")
     (DOCS_DIR / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"  Generated sitemap.xml ({len(codes) * len(TEMPLATES) + len(GUIDE_PAGES)} URLs)")
+    print(f"  Generated sitemap.xml ({lines.count('  <url>')} URLs)")
 
 
 def write_store_source():
