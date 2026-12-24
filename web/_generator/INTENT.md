@@ -329,10 +329,9 @@ calm and concrete.
 - `faq_q6` — are there limits on how many cutlings I can save?
 - `faq_a6` — five free snippets; once unlocked, up to `{{MAX_TEXT_CUTLINGS}}` text and `{{MAX_IMAGE_CUTLINGS}}` image cutlings. Each text snippet holds up to 10,000 characters.
 - `faq_q7` — does Cutling work on Mac?
-- `faq_a7` — yes. On Mac it lives in the menu bar and can be called up anywhere with a
-  global keyboard shortcut. You pick a cutling and it is pasted straight into whichever
-  app you were using. With iCloud sync on, your cutlings stay consistent across iPhone,
-  iPad and Mac.
+- `faq_a7` — yes. Open Cutling from the Mac menu bar or with a keyboard shortcut. Picking
+  a snippet copies it by default. Direct Paste is optional and requires Accessibility
+  permission. With iCloud sync on, saved snippets stay in sync across iPhone, iPad and Mac.
 - `faq_q10` — how do I install the Mac version?
 - `faq_a10` — get it from the Mac App Store, linked on the download page (this phrase is
   the link, href `../download/`); it installs like any other app. If you already bought
@@ -482,9 +481,8 @@ Legal text. Precise, plain, no flourish. Keep every factual claim exactly as sta
 ## Mac page
 
 - `mac_hero_title` — headline: Cutling for Mac.
-- `mac_hero_subtitle` — your clipboard is one keyboard shortcut away. Cutling lives in
-  the menu bar and appears wherever your cursor is, so you can drop a saved snippet into
-  any app without breaking your flow.
+- `mac_hero_subtitle` — open Cutling with a shortcut to copy saved snippets on Mac.
+  Direct Paste requires turning it on and granting Accessibility access.
 - `mac_appstore_button` — button: download on the Mac App Store. Apple's own localized
   wording where it exists.
 - `mac_features_title` — section heading: built for the desktop.
