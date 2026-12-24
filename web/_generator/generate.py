@@ -425,6 +425,11 @@ GUIDE_PAGES = [
      "title": "Back up iPhone text replacements, with or without a Mac",
      "description": ("An iPhone has no export for Text Replacement. How to keep a copy from a Mac, in a note, or in "
                      "one tap on the iPhone, and what to do if yours vanished.")},
+    {"slug": "iphone-clipboard-history", "link": "iPhone clipboard history",
+     "campaign": "web-iphone-clipboard", "type": "Article", "published": "2026-12-24",
+     "crumb": "iPhone clipboard history", "title": "Where is the clipboard on iPhone?",
+     "description": ("See what you just copied on iPhone, find text after the next copy replaces it, "
+                     "and save addresses or replies you want to paste again.")},
     {"slug": "android-to-iphone-clipboard", "link": "Clipboard after Android",
      "campaign": "web-android-switch", "type": "Article", "published": "2026-11-29",
      "crumb": "Android to iPhone clipboard",
