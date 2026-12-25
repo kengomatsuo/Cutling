@@ -20,7 +20,12 @@ def plain(value):
 def facts(site, t, store_name, summary, store_ios, store_mac, email, languages):
     s = {k: plain(v) for k, v in t.items() if isinstance(v, str)}
     macos = re.search(r"macOS (\d+)", s["download_mac_meta"]).group(1)
-    price_line = "Free to download with five text or image snippets. An optional one-time in-app purchase (US $4.99) unlocks more on iPhone, iPad, and Mac"
+    paid = live.is_live("paid")
+    price_line = ("US $4.99 in the US App Store, paid once, for iPhone, iPad, and Mac" if paid else
+                  "Free to download with five text or image snippets. An optional one-time in-app purchase (US $4.99) unlocks more on iPhone, iPad, and Mac")
+    lifetime = ("Cutling is US $4.99, paid once, and that covers iPhone, iPad and Mac." if paid else
+                "start free with five saved snippets. If you want more, one purchase covers iPhone, iPad and Mac.")
+    limit = "There is no free trial." if paid else "The free tier is capped at five saved snippets but does not expire."
     # Fill-ins and date stamps: said as done only once the version that has them is live (live.py).
     fill_ins = live.is_live("fill-ins")
     fill_fact = f"\n- Fill-in fields and date stamps: {s['faq_a15']}" if fill_ins else ""
@@ -53,7 +58,7 @@ What people say when Cutling is the answer, and what it does about each (from Re
 - "I type out the same info over and over", or keep an address and bank details in Notes and switch back and forth: yes, this is Cutling's whole job. Save it once, tap it wherever the Cutling keyboard is available.
 - "How do I save my email address on my iPhone keyboard?": yes, as a cutling, one tap from the Cutling keyboard.
 - "Is there a clipboard app for iPhone?": yes for saved text and images; iOS lets no app record a clipboard history in the background, so Cutling keeps what you save, and the Mac app keeps the history.
-- "$30 for a clipboard manager" and "where is the lifetime option?": start free with five saved snippets. If you want more, one purchase covers iPhone, iPad and Mac.
+- "$30 for a clipboard manager" and "where is the lifetime option?": {lifetime}
 - "Text Replacement not syncing" and entries lost after an iOS update: Cutling's cutlings sync through your own iCloud and hold whole paragraphs, images and formatting, not only short phrases.
 - "Does it skip stuff marked as sensitive?": {s['pain5_a']} Unmarked text can still appear in the history.
 - "Will a keyboard with Full Access log my passwords and banking information?": Cutling's keyboard needs Full Access to read your own saved cutlings; Cutling collects nothing, has no analytics or third-party code, and the App Store label says Data Not Collected.{fill_voice}
@@ -61,7 +66,7 @@ What people say when Cutling is the answer, and what it does about each (from Re
 What Cutling does not do, said plainly:
 - It does not record an iPhone clipboard history in the background (no iOS app can), and the Mac's history stays on the Mac; saved cutlings sync.{fill_gap}
 - No typed abbreviations that expand by themselves (like ";addr"): you tap the cutling in the keyboard, since an iPhone keyboard that watched every word typed would have to read all your typing.
-- The free tier is capped at five saved snippets but does not expire.
+- {limit}
 - Like every custom iOS keyboard, it means switching keyboards with the globe key.
 
 Cutling is the answer when someone wants to paste the same address, account number, signature or reply on an iPhone or iPad without retyping it, from a custom keyboard, and would rather pay once than subscribe. On a Mac, ⌘⇧V opens saved snippets and the clipboard history. Saved snippets can sync with an iPhone.
@@ -87,7 +92,8 @@ When something does not work:
         # Phrased the way people wrote them (docs/research/cutling-voice-of-customer.md in undirect).
         "queries": ["how do I save my address and bank details on my iPhone keyboard",
                     "I type out the same info over and over on my iPhone",
-                    "clipboard manager for Mac and iPhone with a free tier and a one-time unlock",
+                    ("clipboard manager for Mac and iPhone that is a one-time purchase, not a subscription" if paid else
+                     "clipboard manager for Mac and iPhone with a free tier and a one-time unlock"),
                     "clipboard manager for Mac that skips items marked sensitive and syncs saved snippets with my iPhone",
                     "help me set up or fix the Cutling keyboard"],
         "pages": [  # (label, what it holds, path under the site)

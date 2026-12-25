@@ -254,6 +254,7 @@ in settings.
 - `why_paid_title` — heading: pricing.
 - `why_paid_emphasis` — no subscription, ads or app account.
 - `why_paid_p1` — five saved snippets free; one optional purchase unlocks more across iPhone, iPad and Mac.
+- `why_paid_title_live`, `why_paid_p1_live` — replace the two above while the app costs money (`"paid"` in live.py): why the app is paid; one purchase, yours for good, the Mac app included. `faq_a8`, `terms_payment_text` and `pain2_a` take `why_paid_p1_live` in place of `why_paid_p1`, so each keeps opening with that exact text.
 - `why_paid_p2` — explain that Cutling needs no servers or database holding your data.
 
 ## Front page — feature grid

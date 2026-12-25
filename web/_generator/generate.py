@@ -400,7 +400,8 @@ GUIDE_PAGES = [
     {"slug": "paste-alternative", "link": "Paste alternative", "campaign": "web-paste-alt", "type": "Article",
      "published": "2026-11-20", "crumb": "Paste alternative",
      "title": "Paste alternative you pay for once: Cutling vs Paste",
-     "description": ("Paste starts at $3.99 a month. Cutling is free for five saved snippets; US $4.99 once unlocks more on "
+     "description": ("Paste starts at $3.99 a month. Cutling is US $4.99 once for iPhone, iPad, and Mac." if live.is_live("paid") else
+                     "Paste starts at $3.99 a month. Cutling is free for five saved snippets; US $4.99 once unlocks more on "
                      "iPhone, iPad, and Mac.")},
     {"slug": "iphone-keyboard-address-bank-details", "link": "Address and bank details keyboard",
      "campaign": "web-keyboard-howto", "type": "Article", "published": "2026-11-20",
@@ -756,7 +757,8 @@ def write_guide_page(page, en_translation, locales, available_codes, price):
                     .replace("{{WATCH_TITLE}}", esc_attr(title))
                     .replace("{{WATCH_TRANSCRIPT}}", html_lib.escape(transcript)))
     unlock_price = ", US $4.99" if price[1] == "USD" else ""
-    price_cell = f"Free to download with five saved snippets. Optional one-time unlock{unlock_price}. No subscription."
+    price_cell = ("US $4.99 once, for iPhone, iPad and Mac. No subscription." if live.is_live("paid") else
+                  f"Free to download with five saved snippets. Optional one-time unlock{unlock_price}. No subscription.")
     template = fill_caps({"faq_a6": translation.get("faq_a6", ""), "page": template})["page"].replace("{{SITE}}", SITE)
     core_prefix = page_url(locale, "index.html").removeprefix(SITE).rstrip("/")
     template = template.replace("{{CORE_PREFIX}}", core_prefix)
