@@ -11,14 +11,6 @@
 import Foundation
 
 enum FreeLimit {
-    /// Noon UTC is past 17 Dec's midnight in every storefront, so nobody who paid before the price became free is asked again.
-    nonisolated static let freeSince = Date(timeIntervalSince1970: 1_797_508_800) // 2026-12-17T12:00:00Z
-    /// The App Store price goes up only after this, and only once this version is live, or a buyer would meet the free limit.
-    nonisolated static let paidAgainSince = Date(timeIntervalSince1970: 1_798_761_600) // 2027-01-01T00:00:00Z
-
-    /// True when the app itself cost money on the day this copy was first acquired.
-    nonisolated static func wasBought(on day: Date) -> Bool { day < freeSince || day >= paidAgainSince }
-
     /// Cutlings that count toward the free limit: the starter "Try Me" cutling is the app's, not the person's.
     nonisolated static func counted(total: Int, starterPresent: Bool) -> Int {
         counted(total: total, samples: starterPresent ? 1 : 0)

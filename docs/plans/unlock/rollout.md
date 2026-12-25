@@ -1,9 +1,11 @@
-# Cutling goes back to paid: rollout
+# If Cutling goes back to paid: rollout
 
-The free test ran from 17 Dec 2026. By 23 Dec it had 103 downloads and no unlocks, and 25 ad installs had cost $13.27 and earned nothing. At $4.99, four
-ad installs cost $2.67 and earned $14.27 (18 to 21 Nov). So the app costs US $4.99 again.
+**Not decided.** On 25 Dec 2026 the owner said to test the ad in other countries first, so Cutling stays free with the unlock.
+The paid cutoff is out of the app again: commit a93655b5c holds it (`FreeLimit.paidAgainSince`), with a date that must be set
+anew, because while the app is free that date would unlock every free copy taken after it. Cloud build 73 contains it and must
+not be submitted.
 
-Version 2.1 unlocks every copy acquired outside the free window (`FreeLimit.freeSince` to `FreeLimit.paidAgainSince`,
+With that change, the app unlocks every copy acquired outside the free window (`FreeLimit.freeSince` to `FreeLimit.paidAgainSince`,
 2026-12-17T12:00Z to 2027-01-01T00:00Z, in `Cutling/FreeLimit.swift`). A copy taken inside it keeps its 5 free cutlings and can
 still buy the unlock, so the in-app purchase stays on sale.
 
@@ -11,8 +13,8 @@ The order matters. Version 2.0.1 asks everyone who arrived after 17 Dec to unloc
 
 | Step | How |
 |---|---|
-| 1. Build 73 or later of 2.1, iOS and Mac | `docs/release-workflow.md` step 4; build 72 has the old cutoff and must not be submitted |
-| 2. Store text | `./deploy.sh metadata`, `./deploy.sh metadata_mac`; 2.1's descriptions no longer name the free limit, so they are true before and after the price changes |
+| 1. A new build with the cutoff at its new date, iOS and Mac | `docs/release-workflow.md` step 4 |
+| 2. Store text | `./deploy.sh metadata`, `./deploy.sh metadata_mac`; with the free-limit line taken out again (a93655b5c) |
 | 3. Submit 2.1 | the owner's yes |
 | 4. Both platforms' 2.1 live | `asc versions list --app 6759476314 --version 2.1.0` says READY_FOR_DISTRIBUTION twice |
 | 5. iPhone 2.0.0 withdrawn, on the price day, just before the price | `asc versions update --version-id 571874b5-db30-408f-b7b3-77b0df238476 --downloadable false --confirm` |

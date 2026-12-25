@@ -51,12 +51,18 @@ private enum StoredList: String {
 
 // MARK: - Free Limit
 
-/// A copy taken while Cutling was free (`FreeLimit.wasBought`) holds `freeLimit` cutlings until the one-time purchase
-/// (`productID`). The main app works out the answer (PurchaseManager) and keeps it in the App Group's defaults, where
+/// Cutling is free to download from `freeSince`, holds `freeLimit` cutlings for free, and a one-time purchase
+/// (`productID`) unlocks the rest. Every copy acquired before `freeSince` was bought at full price, so it stays
+/// unlocked. The main app works out the answer (PurchaseManager) and keeps it in the App Group's defaults, where
 /// the extensions, which cannot run StoreKit purchases, read it.
 enum Unlock {
     nonisolated static let freeLimit = 5
     nonisolated static let productID = "com.matsuokengo.Cutling.unlock"
+    /// Just after the App Store price becomes free on 17 Dec 2026 (App Store Connect's price schedule, with the 2.0
+    /// in-app event): noon UTC is past that day's midnight in every storefront, so whoever paid, or redeemed a promo code,
+    /// before the change counts as a buyer. A copy taken free in the few hours between counts as one too, which favours
+    /// the person; a date before the change would ask a buyer to pay again.
+    nonisolated static let freeSince = Date(timeIntervalSince1970: 1_797_508_800) // 2026-12-17T12:00:00Z
     nonisolated static let defaultsKey = "unlocked"
     nonisolated static let changedNotification = "com.matsuokengo.Cutling.unlockChanged"
 

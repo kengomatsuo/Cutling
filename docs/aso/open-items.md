@@ -22,7 +22,7 @@ each new session until they close.
    a second draws an empty 403 from Apple's gateway for about a minute, and one process at
    1.2 s draws none. Data: [data/ranks-2026-11-12.json](data/ranks-2026-11-12.json).
 5. **Release state (2026-12-25).** iOS 2.0.1 and Mac 2.0.2 are live and free. 2.1.0 is in PREPARE_FOR_SUBMISSION on both and
-   needs a build newer than 72. The app then goes back to US $4.99: [rollout](../plans/unlock/rollout.md).
+   needs a build other than 73 (its cutoff would unlock free copies from 1 Jan). Cutling stays free: [paid rollout, not decided](../plans/unlock/rollout.md).
 6. **Closed 2026-12-02: every store picture shows Cutling 2.0's keyboard (board ASG298).** The main page's frame 3
    was reshot in all 50 languages on iPhone, iPad and iPhone Duo; Personal details, Notes you paste, Quick replies
    and Clipboard history and their banners draw the 2.0 keyboard. All of it is on App Store Connect and reads back

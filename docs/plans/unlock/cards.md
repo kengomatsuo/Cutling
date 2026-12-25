@@ -19,7 +19,7 @@ Cutling ships on Apple platforms only, so every Android keyboard line is "n/a: n
 
 The built `Unlock` enum and `CutlingStore.needsUnlock` (commit 67fe38881) hold the rule; every add
 path calls them and no screen keeps its own copy. Two changes to what is built: the starter "Try Me"
-cutling stops counting, and an answer not known yet allows the save after `FreeLimit.freeSince` too
+cutling stops counting, and an answer not known yet allows the save after `Unlock.freeSince` too
 (today `Unlock.isUnlocked` falls back to locked once the free day has passed).
 
 - **Contexts:** bought the unlock on this device / on another device with the same Apple Account /
@@ -42,7 +42,7 @@ Acceptance criteria:
 - [ ] A person whose AppTransaction shows a purchase before the free date is unlocked with no StoreKit purchase.
 - [ ] A verified purchase on device A unlocks device B with the same Apple Account after `Transaction.updates` or a restore, with no other step.
 - [ ] A revoked transaction returns the person to free and leaves every cutling in place.
-- [ ] When `PurchaseManager` has not answered yet (no recorded `Unlock.defaultsKey`), `canAdd` returns true, before and after `FreeLimit.freeSince`.
+- [ ] When `PurchaseManager` has not answered yet (no recorded `Unlock.defaultsKey`), `canAdd` returns true, before and after `Unlock.freeSince`.
 - [ ] The direct-download build (`canImport(Sparkle)`) is always unlocked.
 - [ ] The App Group key the extensions read changes only from the app, after verification.
 - [ ] Every add path (app +, Duplicate, restore from Recently Deleted, keyboard, Share, Action, each save intent, Mac +, Mac Save as Cutling, Mac drop) calls `CutlingStore.canAdd`; a test lists them and fails if one is missing.
