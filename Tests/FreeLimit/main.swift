@@ -5,6 +5,18 @@ func check(_ ok: Bool, _ what: String, line: Int = #line) {
     if !ok { failures += 1; print("FAIL line \(line): \(what)") }
 }
 
+// Who paid for the app itself: everyone but those who took it while it was free.
+func day(_ iso: String) -> Date { ISO8601DateFormatter().date(from: iso)! }
+check(FreeLimit.wasBought(on: day("2026-12-07T09:00:00Z")), "a buyer before the free window is unlocked")
+check(FreeLimit.wasBought(on: day("2026-12-17T11:59:59Z")), "the last second before the free window counts as bought")
+check(!FreeLimit.wasBought(on: day("2026-12-17T12:00:00Z")), "the free window opens at noon UTC on 17 Dec")
+check(!FreeLimit.wasBought(on: day("2026-12-25T00:00:00Z")), "a free copy meets the limit")
+check(!FreeLimit.wasBought(on: day("2026-12-31T23:59:59Z")), "the free window's last second is free")
+check(FreeLimit.wasBought(on: day("2027-01-01T00:00:00Z")), "the window closes at midnight UTC on 1 Jan")
+// The price goes up on 2 Jan at the earliest; that day starts first at UTC+14, 10:00 UTC on 1 Jan.
+check(FreeLimit.wasBought(on: day("2027-01-01T10:00:00Z")), "the first storefront's buyer on 2 Jan is unlocked")
+check(FreeLimit.wasBought(on: day("2013-08-01T07:00:00Z")), "a sandbox copy counts as bought")
+
 // The count leaves out the starter.
 check(FreeLimit.counted(total: 5, starterPresent: true) == 4, "Try Me does not count")
 check(FreeLimit.counted(total: 5, starterPresent: false) == 5, "no starter, all count")

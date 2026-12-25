@@ -1,24 +1,25 @@
-# Free to download, unlock once: rollout
+# Cutling goes back to paid: rollout
 
-Card ASG240. Cutling becomes free to download on **2026-12-17**, with the 2.0 in-app event (17 Dec to 17 Jan) (`Unlock.freeSince` in `Cutling/CutlingStore.swift`).
-A free copy holds 5 cutlings; the one-time purchase `com.matsuokengo.Cutling.unlock` (US $4.99) unlocks the rest on
-iPhone, iPad and Mac. A copy acquired before then (bought, or redeemed from a promo code) counts as bought (`freeSince` is noon UTC that day, past midnight in every storefront), so `AppTransaction.originalPurchaseDate` keeps it
-unlocked for good.
+The free test ran from 17 Dec 2026. By 23 Dec it had 103 downloads and no unlocks, and 25 ad installs had cost $13.27 and earned nothing. At $4.99, four
+ad installs cost $2.67 and earned $14.27 (18 to 21 Nov). So the app costs US $4.99 again.
 
-The order matters: the app version that knows about the unlock must be live **before** the price drops, and the price
-must drop **on** `freeSince`. Until that day the binary unlocks everyone, so it can ship early with no change for buyers.
+Version 2.1 unlocks every copy acquired outside the free window (`FreeLimit.freeSince` to `FreeLimit.paidAgainSince`,
+2026-12-17T12:00Z to 2027-01-01T00:00Z, in `Cutling/FreeLimit.swift`). A copy taken inside it keeps its 5 free cutlings and can
+still buy the unlock, so the in-app purchase stays on sale.
 
-| When | Step | Who |
-|---|---|---|
-| Now | App code: free limit, purchase, restore, unlock screen, keyboard and share hand-off | this card |
-| Now | Create the in-app purchase `com.matsuokengo.Cutling.unlock`, non-consumable, US $4.99, with its review screenshot | App Store Connect, owner's yes |
-| After 2.0 is out (Nov 30) | Submit the next version (2.1) with the in-app purchase attached | owner's yes |
-| Before Dec 17 | Schedule the app price to Free from 2026-12-17 | App Store Connect, owner's yes |
-| Dec 17 | Store descriptions, promotional text and the website switch to the free-download wording (`docs/plans/unlock/public-copy.md`) | site deploy + metadata upload |
-| Dec 17 | Directory listings that show a price (MacPip, Mac Browse, Mac App Index, Get Indie Apps, AlternativeTo, MacBase, NativeShelf, Indie App Catalog, MacNative, LaunchIgniter) say "Free, one-time unlock" instead of "$4.99 once" | per site; MacPip has a maker MCP |
-| Dec 17 | Social posts from then on can say "free to try"; earlier posts name no price, so none needs changing | posts |
+The order matters. Version 2.0.1 asks everyone who arrived after 17 Dec to unlock, so a buyer on it would pay twice.
 
-## If the date moves
+| Step | How |
+|---|---|
+| 1. Build 73 or later of 2.1, iOS and Mac | `docs/release-workflow.md` step 4; build 72 has the old cutoff and must not be submitted |
+| 2. Store text | `./deploy.sh metadata`, `./deploy.sh metadata_mac`; 2.1's descriptions no longer name the free limit, so they are true before and after the price changes |
+| 3. Submit 2.1 | the owner's yes |
+| 4. Both platforms' 2.1 live | `asc versions list --app 6759476314 --version 2.1.0` says READY_FOR_DISTRIBUTION twice |
+| 5. Price, run on 2 Jan 2027 or later, never ahead of time | `asc pricing schedule create --app 6759476314 --price 4.99 --base-territory US` (starts the same day and replaces the whole schedule, which today is one free price) |
+| 6. The store page shows $4.99 | `asc apps public prices --app 6759476314 --country us`, then id, jp |
+| 7. Worldwide ads, only after step 6 | Apple Ads, Basic, Cutling: Edit countries (0 of 91 now), select all; status Running; maximum cost per install $1.20, monthly budget $100 as they stand |
+| 8. Website, same day | the pages and the AI facts say "free to download" in every language (`why_paid_*`, `faq_a6`, `faq_a8`, `terms_payment_text`, `pain2_a`, `generate.py`, `ai_facts.py`, the page templates); new wording is not written yet; the paid wording of every language stands in `git show 158b2ceda^:web/_generator/translations/<locale>.json`, to be corrected where it says there are no in-app purchases |
 
-Move `Unlock.freeSince` and the price schedule together. A buyer who pays the old price after `freeSince` would be
-asked to pay again; a copy acquired before `freeSince` while the price is already free would stay unlocked for nothing.
+Step 5 before 2 Jan would sell copies inside the free window. A later date is safe: a copy taken free after 1 Jan is unlocked.
+
+An iPhone on iOS 17.0 or 17.1 is offered 2.0.1, since 2.1 needs iOS 17.2, so a buyer there would still meet the limit.

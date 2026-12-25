@@ -223,7 +223,7 @@ final class UnlockUITests: XCTestCase {
         page.tap()
         page.typeText("sunflower-garden-42")
         sleep(1)
-        (app.navigationBars.allElementsBoundByIndex.last ?? app.navigationBars.firstMatch).buttons.firstMatch.tap() // the Text page's Back: the sheet's bar is the topmost, the library's lies behind it
+        app.buttons["BackButton"].firstMatch.tap()
         sleep(1)
         shot("04_sixth_cutling")
         let save = app.buttons.matching(NSPredicate(format: "label == 'Save' OR label == 'Done' OR identifier == 'saveButton'")).firstMatch

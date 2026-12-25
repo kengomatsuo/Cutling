@@ -20,7 +20,7 @@ struct PurchaseNotice: Identifiable, Equatable {
 
 /// Works out whether this copy is unlocked (Unlock in CutlingStore.swift) and sells the one-time unlock.
 /// Unlocked means the unlock was bought on any device signed in to the same Apple Account, or the app itself was
-/// acquired before `Unlock.freeSince`, when it still cost money. App Store's AppTransaction carries that original
+/// acquired on a day it cost money (`FreeLimit.wasBought`). App Store's AppTransaction carries that original
 /// purchase date, which survives deletes and reinstalls. In the sandbox it is always 2013-08-01, so TestFlight
 /// copies count as bought; the `-UnlockAsNewUser` launch argument (debug builds) shows the free state instead.
 @MainActor
@@ -76,8 +76,8 @@ final class PurchaseManager: ObservableObject {
 
     func refresh() async {
         if await ownsUnlock() { return apply(true) }
-        guard let early = await boughtBeforeFree() else { return } // offline: keep what is stored
-        apply(early)
+        guard let bought = await boughtApp() else { return } // offline: keep what is stored
+        apply(bought)
     }
 
     private func ownsUnlock() async -> Bool {
@@ -88,7 +88,7 @@ final class PurchaseManager: ObservableObject {
     }
 
     /// nil when the App Store could not be asked (offline on first launch); the stored answer then stands.
-    private func boughtBeforeFree() async -> Bool? {
+    private func boughtApp() async -> Bool? {
         #if DEBUG
         if UserDefaults.standard.bool(forKey: Self.debugFreeLimitKey) { return false }
         if ProcessInfo.processInfo.arguments.contains("-UnlockAsNewUser") { return false }
@@ -98,7 +98,7 @@ final class PurchaseManager: ObservableObject {
         #endif
         guard let result = try? await AppTransaction.shared else { return nil }
         guard case .verified(let app) = result else { return false }
-        return app.originalPurchaseDate < Unlock.freeSince
+        return FreeLimit.wasBought(on: app.originalPurchaseDate)
     }
 
     private func apply(_ unlocked: Bool) {
