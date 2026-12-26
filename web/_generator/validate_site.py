@@ -1,6 +1,7 @@
 """Certify the generated website before its assets are published."""
 
 import json
+import re
 import sys
 import unittest
 from datetime import date
@@ -13,6 +14,10 @@ SITE = "https://cutling.matsuokengo.com"
 SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 ALTERNATE_NS = "{http://www.w3.org/1999/xhtml}"
 CANONICAL_PATHS = json.loads(Path(__file__).with_name("canonical-locales.json").read_text(encoding="utf-8"))
+# Every language's home carries the Listed-on strip with exactly these directories, each a plain
+# link: a directory whose checker finds its badge missing or nofollow unlists the app.
+LISTED_ON = {"producthunt.com", "nativeshelf.com", "macpip.com", "macbase.app", "macbrowse.com", "macappindex.com",
+             "macnative.io", "ipip.fyi", "alternativeto.net", "indieappcatalog.com"}
 PREVIEW_FIELDS = ("og:title", "og:type", "og:description", "og:url", "og:image", "twitter:card")
 
 
@@ -211,6 +216,22 @@ class PublishedPages(unittest.TestCase):
                 self.assertFalse({target.path for target in targets if target.netloc == host} & alias_paths,
                                  "Link to a noncanonical English alias")
 
+
+    def test_every_home_lists_the_kept_directories_as_plain_links(self):
+        root = PageMarkup()
+        root.feed((self.site_dir / "index.html").read_text(encoding="utf-8"))
+        homes = {urlsplit(href).path for _, href in root.alternates} | {"/"}
+        self.assertGreater(len(homes), 1, "Homes come from the root's hreflang alternates")
+        for path in sorted(homes):
+            with self.subTest(home=path):
+                html = (self.site_dir / path.lstrip("/") / "index.html").read_text(encoding="utf-8")
+                strip = re.search(r'<div class="directory-badges">(.*?)</div></div>', html, re.S)
+                self.assertTrue(strip, "Missing Listed-on strip")
+                anchors = re.findall(r"<a [^>]*>", strip.group(1))
+                hosts = [urlsplit(re.search(r'href="([^"]+)"', a).group(1)).hostname.removeprefix("www.") for a in anchors]
+                self.assertCountEqual(hosts, LISTED_ON)
+                for a in anchors:
+                    self.assertNotRegex(a, r'rel="[^"]*\b(nofollow|sponsored|ugc)\b', "Listed-on link must be plain")
 
 if __name__ == "__main__":
     PublishedPages.site_dir = Path(sys.argv.pop(1))
