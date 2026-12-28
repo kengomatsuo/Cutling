@@ -14,10 +14,9 @@ SITE = "https://cutling.matsuokengo.com"
 SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 ALTERNATE_NS = "{http://www.w3.org/1999/xhtml}"
 CANONICAL_PATHS = json.loads(Path(__file__).with_name("canonical-locales.json").read_text(encoding="utf-8"))
-# Every language's home carries the Listed-on strip with exactly these directories, each a plain
-# link: a directory whose checker finds its badge missing or nofollow unlists the app.
+# Every language's home carries the same approved directory links. The Findly badge exchange is qualified.
 LISTED_ON = {"producthunt.com", "nativeshelf.com", "macbase.app", "macbrowse.com", "macappindex.com",
-             "macnative.io", "ipip.fyi", "alternativeto.net", "indieappcatalog.com"}
+             "macnative.io", "ipip.fyi", "alternativeto.net", "indieappcatalog.com", "findly.tools"}
 PREVIEW_FIELDS = ("og:title", "og:type", "og:description", "og:url", "og:image", "twitter:card")
 
 
@@ -241,8 +240,14 @@ class PublishedPages(unittest.TestCase):
                 anchors = re.findall(r"<a [^>]*>", strip.group(1))
                 hosts = [urlsplit(re.search(r'href="([^"]+)"', a).group(1)).hostname.removeprefix("www.") for a in anchors]
                 self.assertCountEqual(hosts, LISTED_ON)
-                for a in anchors:
-                    self.assertNotRegex(a, r'rel="[^"]*\b(nofollow|sponsored|ugc)\b', "Listed-on link must be plain")
+                for a, host in zip(anchors, hosts):
+                    if host == "findly.tools":
+                        self.assertIn('href="https://findly.tools/cutling?utm_source=cutling"', a)
+                        rel = re.search(r'rel="([^"]+)"', a)
+                        self.assertTrue(rel, "Findly badge link must be qualified")
+                        self.assertTrue({"sponsored", "nofollow"} <= set(rel.group(1).split()))
+                    else:
+                        self.assertNotRegex(a, r'rel="[^"]*\b(nofollow|sponsored|ugc)\b', "Existing badge links must stay plain")
 
 if __name__ == "__main__":
     PublishedPages.site_dir = Path(sys.argv.pop(1))

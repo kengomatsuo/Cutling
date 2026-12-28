@@ -50,8 +50,9 @@ FILM_SOURCE = "/film/cutling-{language}.mp4"
 FILM_CAPTIONS = "/film/cutling-en.vtt"
 
 # Directory badges appear on each localized homepage for publisher verification.
-# Plain links, as each directory supplies them: a directory reads a nofollow or sponsored badge as missing.
+# Findly's reciprocal badge is qualified; the other approved badges keep their existing markup.
 DIRECTORY_BADGES = [
+    '<a href="https://findly.tools/cutling?utm_source=cutling" target="_blank" rel="noopener noreferrer sponsored nofollow"><img src="https://findly.tools/badges/findly-tools-badge-light.svg" alt="Featured on Findly.tools" width="139" height="44" /></a>',
     '<a href="https://www.producthunt.com/products/cutling?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-cutling" target="_blank" rel="noopener noreferrer"><img alt="Cutling on Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1310871&amp;theme=light"></a>',
     '<a href="https://nativeshelf.com/cutling?ref=badge" target="_blank" title="Featured on NativeShelf.com"><img src="https://nativeshelf.com/badge/dark.png?v=6" alt="Featured on NativeShelf.com" width="232" height="68" /></a>',
     '<a href="https://macbase.app/apps/cutling?ref=badge" target="_blank" rel="noopener"><img src="https://macbase.app/badge/featured-on-macbase.svg" width="313" height="100" alt="Cutling is featured on MacBase" style="height:44px;width:auto"></a>',
