@@ -16,7 +16,7 @@ ALTERNATE_NS = "{http://www.w3.org/1999/xhtml}"
 CANONICAL_PATHS = json.loads(Path(__file__).with_name("canonical-locales.json").read_text(encoding="utf-8"))
 # Every language's home carries the Listed-on strip with exactly these directories, each a plain
 # link: a directory whose checker finds its badge missing or nofollow unlists the app.
-LISTED_ON = {"producthunt.com", "nativeshelf.com", "macpip.com", "macbase.app", "macbrowse.com", "macappindex.com",
+LISTED_ON = {"producthunt.com", "nativeshelf.com", "macbase.app", "macbrowse.com", "macappindex.com",
              "macnative.io", "ipip.fyi", "alternativeto.net", "indieappcatalog.com"}
 PREVIEW_FIELDS = ("og:title", "og:type", "og:description", "og:url", "og:image", "twitter:card")
 
@@ -225,6 +225,17 @@ class PublishedPages(unittest.TestCase):
         for path in sorted(homes):
             with self.subTest(home=path):
                 html = (self.site_dir / path.lstrip("/") / "index.html").read_text(encoding="utf-8")
+                award_url = "https://macpip.com/awards/2026#aw-utilities"
+                award_badge = "https://macpip.com/badge/cutling.svg"
+                self.assertEqual(html.count(award_badge), 1, "Use one official MacPip award badge")
+                self.assertRegex(
+                    html,
+                    r'<a class="hero-award" href="' + re.escape(award_url)
+                    + r'"[^>]*>\s*<img src="' + re.escape(award_badge) + r'"[^>]*>'
+                    + r'\s*<span>Best Utility · MacPip Awards 2026</span>\s*</a>',
+                )
+                self.assertLess(html.index('class="cta-row"'), html.index('class="hero-award"'))
+                self.assertLess(html.index('class="hero-award"'), html.index('class="hero-media"'))
                 strip = re.search(r'<div class="directory-badges">(.*?)</div></div>', html, re.S)
                 self.assertTrue(strip, "Missing Listed-on strip")
                 anchors = re.findall(r"<a [^>]*>", strip.group(1))
