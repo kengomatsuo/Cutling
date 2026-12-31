@@ -13,7 +13,7 @@ originSessionId: 7b3b13ec-cea4-497f-8624-63751b64c94b
 - `KeyboardState` (Observable) bridges UIKit ↔ SwiftUI (return key type, full access, keyboard/content type)
 
 **Layout (3 parts):**
-1. Top row — only while it has something to say: the unlock bar at the free limit, or the Full Access line
+1. Top row — only while it has something to say: a fill-in's bar, the unlock bar at the free limit, or the Full Access line
 2. Cutling grid — a UICollectionView that reuses its cells (`CutlingKeyGrid.swift`), filtered by input type
 3. Bottom row — backspace (with repeat), the globe where iOS asks for one, the add key (a menu: Add from Clipboard, Open Cutling), space, return
 
@@ -40,7 +40,7 @@ originSessionId: 7b3b13ec-cea4-497f-8624-63751b64c94b
 **ShareView (SwiftUI Form):**
 - Extracts shared content from `NSExtensionContext.inputItems` via `NSItemProvider`
 - Supports 3 types: `.text(String)`, `.url(URL)`, `.image(Data)`
-- Priority order: image → URL → plain text
+- Priority order: Cutling's own type → image → URL → RTF → the iOS 17 fallback (`SharedFallback`) → plain text
 - Full editing: name, icon picker, color palette, input type suggestions (for text/URL), expiration
 - Limit enforcement via `store.canAdd()`, duplicate image detection
 - Image data conversion: URL → Data, UIImage → pngData, raw Data
