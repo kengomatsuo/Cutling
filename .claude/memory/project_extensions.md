@@ -6,20 +6,20 @@ originSessionId: 7b3b13ec-cea4-497f-8624-63751b64c94b
 ---
 ## CutlingKeyboard (Keyboard Extension)
 
-**Files:** `KeyboardViewController.swift`, `KeyboardSyncHelper.swift`
+**Files:** `CutlingKeyboard/`
 
 **Architecture:**
 - `KeyboardViewController` (UIInputViewController) hosts SwiftUI `KeyboardView` via UIHostingController
 - `KeyboardState` (Observable) bridges UIKit ↔ SwiftUI (return key type, full access, keyboard/content type)
 
 **Layout (3 parts):**
-1. Suggestion bar — clipboard button + "Open Cutling" link
-2. Cutling grid — LazyVGrid of CutlingKeyView cards, filtered by input type
-3. Bottom row — backspace (with repeat), space, return keys
+1. Top row — only while it has something to say: the unlock bar at the free limit, or the Full Access line
+2. Cutling grid — a UICollectionView that reuses its cells (`CutlingKeyGrid.swift`), filtered by input type
+3. Bottom row — backspace (with repeat), the globe where iOS asks for one, the add key (a menu: Add from Clipboard, Open Cutling), space, return
 
 **Text vs Image handling:**
 - Text: `textDocumentProxy.insertText()` (instant)
-- Image: `UIPasteboard.general.image = ...` (requires full access, shows lock icon otherwise)
+- Image: `UIPasteboard.general.setData(...)` with the file's own bytes, never a decoded `UIImage`, which runs the extension out of memory (requires full access, shows lock icon otherwise)
 
 **Special features:**
 - InstantPress modifier (lights on touch-down, read from UIKit in `KeyTouchSurface.swift`)
@@ -29,11 +29,11 @@ originSessionId: 7b3b13ec-cea4-497f-8624-63751b64c94b
 - Memory-constrained: thumbnails only (200px), NSCache eviction
 - Lightweight CloudKit sync via `KeyboardSyncHelper` (direct CKRecord saves, no CKSyncEngine)
 
-**Sizing:** iPad 64pt keys / iPhone 44pt / landscape 32pt; grid height scales with size class.
+**Sizing:** `KeyStyle.keyHeight`; grid height scales with size class.
 
 ## CutlingShare (Share Extension)
 
-**Files:** `ShareViewController.swift`, `ShareView.swift`
+**Files:** `CutlingShare/`
 
 **ShareViewController:** UIViewController hosting SwiftUI ShareView via UIHostingController. Passes `extensionContext` and dismiss callback.
 
@@ -49,9 +49,9 @@ originSessionId: 7b3b13ec-cea4-497f-8624-63751b64c94b
 
 ## CutlingAction (Action Extension)
 
-**Files:** `ActionViewController.swift`
+**Files:** `CutlingAction/`
 
-Reuses `ShareView` identically to CutlingShare. Appears in the "Actions" row of the share sheet instead of the "Share" row. Same `NSExtensionActivationRule` configuration.
+Shows `FillACutlingView`: reads the shared text or screenshot on the device and lists the cutlings whose blanks the found values fill, each with Copy. Appears in the "Actions" row of the share sheet instead of the "Share" row. Same `NSExtensionActivationRule` configuration.
 
 ## CutlingWidgetsExtension (Widget Extension)
 

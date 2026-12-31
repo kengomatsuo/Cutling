@@ -27,18 +27,7 @@ Cutling is a clipboard/snippet manager for iOS and macOS. Users save text and im
 
 ## Shared Code (Target Membership)
 
-| File | Main | Keyboard | Share | Action | Widgets | Messages |
-|------|------|----------|-------|--------|---------|----------|
-| `Cutling.swift` | Yes | Yes | Yes | Yes | Yes | Yes |
-| `CutlingStore.swift` | Yes | Yes | Yes | Yes | Yes | Yes |
-| `AddFromClipboardIntent.swift` | Yes | — | — | — | Yes | — |
-| `OpenCutlingIntent.swift` | Yes | — | — | — | Yes | — |
-| `ShareView.swift` | — | — | Yes | Yes | — | — |
-| `ColorPaletteSection.swift` | Yes | — | Yes | Yes | — | — |
-| `ExpirationPicker.swift` | Yes | — | Yes | Yes | — | — |
-| `IconPickerView.swift` | Yes | — | Yes | Yes | — | — |
-| `InputTypePickerSection.swift` | Yes | — | Yes | Yes | — | — |
-| `ShortcutsSymbolCatalog.swift` | Yes | — | Yes | Yes | — | — |
+Which files of another target's folder a target compiles is in the `membershipExceptions` lists of `Cutling.xcodeproj/project.pbxproj`, one per folder and target.
 
 ## Conditional Compilation Pattern
 
@@ -54,6 +43,6 @@ Main-app-only code (iCloud sync, recently deleted, background tasks) is gated wi
 
 Uses `fileSystemSynchronizedGroups` — .lproj directories and new files are auto-discovered by Xcode from the filesystem. No manual "Add Files" needed.
 
-## No External Dependencies
+## External Dependencies
 
-Built entirely with Apple frameworks: SwiftUI, UIKit, CloudKit, WidgetKit, AppIntents, CryptoKit, NaturalLanguage, UniformTypeIdentifiers.
+None but Sparkle, in the `Cutling (Direct)` target; the rest is Apple frameworks: SwiftUI, UIKit, CloudKit, WidgetKit, AppIntents, CryptoKit, NaturalLanguage, UniformTypeIdentifiers.

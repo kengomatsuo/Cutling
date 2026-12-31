@@ -192,7 +192,6 @@
 		CFA9313C2FA65F9500A4ABB6 /* Exceptions for "Cutling" folder in "CutlingShare" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				ColorPaletteSection.swift,
 				Cutling.swift,
 				CutlingIcon.swift,
 				CutlingStore.swift,
@@ -229,7 +228,6 @@
 		CFA931762FA66D1500A4ABB6 /* Exceptions for "Cutling" folder in "CutlingAction" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				ColorPaletteSection.swift,
 				Cutling.swift,
 				CutlingIcon.swift,
 				CutlingStore.swift,

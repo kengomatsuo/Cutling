@@ -8,24 +8,16 @@ originSessionId: 7b3b13ec-cea4-497f-8624-63751b64c94b
 
 **CutlingKind:** `.text` | `.image`
 
-**Cutling struct** (Codable, Identifiable, Hashable):
-- `id: UUID`, `name: String`, `value: String` (text content or empty for images)
-- `icon: String` (SF Symbol name), `kind: CutlingKind`
-- `imageFilename: String?` (UUID.png in shared Images directory)
-- `sortOrder: Int`, `createdDate: Date`, `lastModifiedDate: Date`
-- `expiresAt: Date?`, `color: String?`, `inputTypeTriggers: [String]?`
-- Computed: `assignedCategories`, `isExpired`, `tintColor` (defaults to brand teal #00BE86)
+**`Cutling` and `CutlingFolder`** (Codable, Identifiable, Hashable): the stored fields are in the structs themselves
+- An image cutling's `value` is empty; `imageFilename` is a UUID.png in the shared Images directory
+- A cutling names its folder by id (`folder`); deleting a folder moves its cutlings to the top
+- `tintColor` defaults to brand teal #00BE86
 
 **DeletedCutling** (soft-delete, 30-day retention):
 - `cutling: Cutling`, `deletedAt: Date`
 - `isPermanentlyExpired`, `daysRemaining`, `permanentDeletionDate`
 
-**InputTypeCategory** (5 categories with NSDataDetector + NLTagger auto-detection):
-- `.email` → emailAddress content/keyboard types
-- `.url` → URL, webSearch types
-- `.phoneNumber` → telephoneNumber, phonePad, numberPad, decimalPad
-- `.name` → name, givenName, familyName, nickname
-- `.address` → streetAddress, city, state, postalCode
+**InputTypeCategory** (5 categories with NSDataDetector + NLTagger auto-detection): each one's content and keyboard types are in its `triggerKeys`
 
 **Color palette:** 12 colors (red, orange, yellow, green, mint, teal, cyan, blue, indigo, purple, pink, brown)
 

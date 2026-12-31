@@ -15,9 +15,10 @@ When asked to write or update release notes, Claude should:
    grep MARKETING_VERSION Cutling.xcodeproj/project.pbxproj | head -1
    ```
 
-2. **Find the relevant commits** — look for the previous "New version release notes X.Y.Z" or "Bump version" commit, then list all commits since then:
+2. **Find the relevant commits** — take the commit that set the last released version, then list all commits since then:
    ```
-   git log --oneline <prev-bump-hash>..HEAD
+   git log --oneline -S'MARKETING_VERSION = <last released version>;' -- Cutling.xcodeproj/project.pbxproj   # the oldest line set it
+   git log --oneline <that-hash>..HEAD
    ```
 
 3. **Inspect each commit** for user-facing changes (skip pure metadata, localization-only, or internal tooling commits). Check diffs with `git show <hash> -- "*.swift"`.

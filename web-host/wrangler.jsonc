@@ -5,6 +5,7 @@
   "main": "src/index.ts",
   "r2_buckets": [{ "binding": "FILMS", "bucket_name": "product-site-films" }],
   "compatibility_date": "2026-11-29",
+  "observability": { "enabled": true, "logs": { "enabled": true, "head_sampling_rate": 1 }, "traces": { "enabled": true, "head_sampling_rate": 0.01 } },
   "assets": {
     // Replaced on every deploy by --assets <the built site>; the build lives outside the repo (build-dir.sh).
     "directory": "./empty",
