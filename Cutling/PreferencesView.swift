@@ -2,7 +2,7 @@
 //  PreferencesView.swift
 //  Cutling
 //
-//  macOS-only preferences view shown in the Settings scene (Cmd+,).
+//  The iPhone and iPad preferences view; the Mac has MacSettingsView.
 //
 //
 //  Copyright (c) 2026 Kenneth Johannes Fang. All rights reserved.

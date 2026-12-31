@@ -18,7 +18,6 @@ Total indexed surface: 160 characters per locale. Every character counts.
 1. **No word repetition** between name, subtitle, and keywords — Apple cross-references all three fields
 2. **Name format**: `{Brand} - {Keyword1} {Keyword2}` (dash separator)
    - Brand uses locale-specific form (see `reference_cutling_translations.md`)
-   - Some locales keep Latin "Cutling", others transliterate (Arabic, Hindi, Japanese, Korean, Thai, Hebrew)
 3. **Subtitle**: Complementary action keywords (copy, paste, save, snippets, text)
 4. **Keywords**: Fill remaining 100-char budget with unique terms not in name/subtitle
 5. For non-English markets, include BOTH native language terms AND English loanwords

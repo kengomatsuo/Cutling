@@ -1,8 +1,8 @@
 #!/bin/sh
 # Walks Cutling on the queue's iPhone, which must run the app's minimum iOS, from a clone already built for testing:
 # a fresh install's first run with Settings and the keyboard, the keyboard typing formatted cutlings, and the text page.
-# walk-oldest-ios.sh <clone> <iOS, e.g. 17.0>; submit it through the device queue with --model naming an iPhone on that iOS.
-OUT=${1:?clone built for testing}; OS=${2:-17.0}
+# walk-oldest-ios.sh <clone> <iOS, e.g. 17.2>; submit it through the device queue with --model naming an iPhone on that iOS.
+OUT=${1:?clone built for testing}; OS=${2:-17.2}
 cd $OUT || exit 1
 UDID=${DEVICE_QUEUE_UDID:?no queue simulator}
 RT=$(xcrun simctl list devices -j | jq -r --arg u "$UDID" '.devices | to_entries[] | select(.value[] | .udid == $u) | .key')

@@ -6,7 +6,7 @@ originSessionId: 7b3b13ec-cea4-497f-8624-63751b64c94b
 ---
 ## What is Cutling
 
-Cutling is a clipboard/snippet manager for iOS and macOS. Users save text and images as "cutlings" and access them via a custom keyboard, share extension, action extension, or Control Center widgets. iCloud sync (experimental) keeps cutlings in sync across devices.
+Cutling is a clipboard/snippet manager for iOS and macOS. Users save text and images as "cutlings" and access them via a custom keyboard, share extension, action extension, or Control Center widgets. iCloud sync keeps cutlings in sync across devices.
 
 **Developer:** Kenneth Johannes Fang (kennethfang1000@gmail.com)
 **Team ID:** PM3K35YS39
@@ -27,18 +27,18 @@ Cutling is a clipboard/snippet manager for iOS and macOS. Users save text and im
 
 ## Shared Code (Target Membership)
 
-| File | Main | Keyboard | Share | Action | Widgets |
-|------|------|----------|-------|--------|---------|
-| `Cutling.swift` | Yes | Yes | Yes | Yes | Yes |
-| `CutlingStore.swift` | Yes | Yes | Yes | Yes | Yes |
-| `AddFromClipboardIntent.swift` | Yes | — | — | — | Yes |
-| `OpenCutlingIntent.swift` | Yes | — | — | — | Yes |
-| `ShareView.swift` | — | — | Yes | Yes | — |
-| `ColorPaletteSection.swift` | Yes | — | Yes | Yes | — |
-| `ExpirationPicker.swift` | Yes | — | Yes | Yes | — |
-| `IconPickerView.swift` | Yes | — | Yes | Yes | — |
-| `InputTypePickerSection.swift` | Yes | — | Yes | Yes | — |
-| `SfSymbolCatalog.swift` | Yes | — | Yes | Yes | — |
+| File | Main | Keyboard | Share | Action | Widgets | Messages |
+|------|------|----------|-------|--------|---------|----------|
+| `Cutling.swift` | Yes | Yes | Yes | Yes | Yes | Yes |
+| `CutlingStore.swift` | Yes | Yes | Yes | Yes | Yes | Yes |
+| `AddFromClipboardIntent.swift` | Yes | — | — | — | Yes | — |
+| `OpenCutlingIntent.swift` | Yes | — | — | — | Yes | — |
+| `ShareView.swift` | — | — | Yes | Yes | — | — |
+| `ColorPaletteSection.swift` | Yes | — | Yes | Yes | — | — |
+| `ExpirationPicker.swift` | Yes | — | Yes | Yes | — | — |
+| `IconPickerView.swift` | Yes | — | Yes | Yes | — | — |
+| `InputTypePickerSection.swift` | Yes | — | Yes | Yes | — | — |
+| `ShortcutsSymbolCatalog.swift` | Yes | — | Yes | Yes | — | — |
 
 ## Conditional Compilation Pattern
 
@@ -47,8 +47,8 @@ Main-app-only code (iCloud sync, recently deleted, background tasks) is gated wi
 ## Entitlements
 
 - **Main app:** CloudKit, iCloud Key-Value Store, App Groups, APS (push)
-- **Keyboard:** CloudKit, App Groups, iCloud container
-- **Share / Action / Widgets:** App Groups only
+- **Keyboard / Share / Action:** CloudKit, App Groups, iCloud container
+- **Widgets / Messages:** App Groups only
 
 ## Project Structure (Xcode 16 filesystem-synced groups)
 
@@ -56,4 +56,4 @@ Uses `fileSystemSynchronizedGroups` — .lproj directories and new files are aut
 
 ## No External Dependencies
 
-Built entirely with Apple frameworks: SwiftUI, UIKit, CloudKit, WidgetKit, AppIntents, CryptoKit, NaturalLanguage, AudioToolbox, UniformTypeIdentifiers.
+Built entirely with Apple frameworks: SwiftUI, UIKit, CloudKit, WidgetKit, AppIntents, CryptoKit, NaturalLanguage, UniformTypeIdentifiers.

@@ -6,7 +6,8 @@ Reads locales.json as the single source of truth for supported languages,
 translates the English release notes via Google Translate, and writes
 each translation to fastlane/metadata/<locale>/release_notes.txt.
 
-Requires: source docs/_generator/.venv/bin/activate && pip install deep-translator
+Run by `./deploy.sh release_notes` and `release_notes_mac`, where uv brings deep-translator:
+uv run --no-project --with deep-translator python3 translate_release_notes.py
 
 Usage:
     python3 translate_release_notes.py            # iOS notes, all languages

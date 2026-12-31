@@ -9,6 +9,7 @@
 ./deploy.sh frame          # Render the store frames (every language) into fastlane/frames: iPhone and iPad Don't type it (fastlane/compose/creative/cpp), Mac and iPhone Duo direction C (fastlane/compose/creative/v2)
 ./deploy.sh frame_cpp      # Caption the site's link preview and the old plain green page shots (fastlane/compose, CoreText); the custom product pages on the store are built by fastlane/compose/creative/cpp
 ./deploy.sh screenshots    # Upload the iPhone and iPad store frames to App Store Connect
+./deploy.sh screenshots_mac # Upload the Mac store frames to the editable macOS version
 ./deploy.sh metadata       # Upload iOS metadata/release notes to App Store Connect
 ./deploy.sh metadata_mac   # Upload macOS metadata (fastlane/metadata_mac: release notes, promo text, description, keywords, support URL) to App Store Connect (platform osx)
 ./deploy.sh upload         # Upload metadata + framed screenshots together

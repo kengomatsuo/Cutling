@@ -53,7 +53,6 @@ originSessionId: 7b3b13ec-cea4-497f-8624-63751b64c94b
 - `@Published var isSyncing`, `@Published var recentlyDeleted`
 - `var syncManager: CloudKitSyncManager?`
 - `restore()`, `permanentlyDelete()`, `emptyRecentlyDeleted()`, `purgeExpiredDeletions()`
-- `applyRemoteChanges([Cutling])`
 
 **Darwin Notifications:**
 - `"com.matsuokengo.Cutling.cutlingsChanged"` — posted on every `save()`, observed by all targets

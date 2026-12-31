@@ -459,13 +459,6 @@ struct CutlingApp: App {
                     UnlockView(waiting: linkWaiting)
                 }
         }
-        #if os(macOS)
-        .defaultSize(width: 700, height: 550)
-        .commands {
-            CutlingCommands()
-        }
-        #endif
-
         #if os(iOS)
         // A card's editor in a window of its own (its menu's Edit in New Window, on iPad and the iPhone Duo).
         WindowGroup("Edit Cutling", id: "editCutling", for: Cutling.ID.self) { $cutlingID in

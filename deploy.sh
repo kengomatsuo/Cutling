@@ -25,9 +25,9 @@ Commands:
   metadata          Upload iOS metadata to App Store Connect (all languages)
   metadata_mac      Upload macOS release notes to App Store Connect (platform osx)
   snap [--all]      Capture screenshots (missing only, or --all from scratch)
-  frame             Render the store frames, iPhone, iPad and Mac, every language, into fastlane/frames
-                    (fastlane/compose/creative/v2, direction C "The blank")
-  frame_cpp         Caption the custom product page screenshots and the site's link preview (fastlane/compose)
+  frame             Render the store frames, every language, into fastlane/frames: iPhone and iPad from
+                    fastlane/compose/creative/cpp, Mac and iPhone Duo from fastlane/compose/creative/v2
+  frame_cpp         Caption the site's link preview (fastlane/compose)
   screenshots       Upload the iPhone and iPad store frames to App Store Connect
   screenshots_mac   Upload the Mac store frames to the editable macOS version
   event <name> [--readback|--submit]
