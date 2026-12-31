@@ -42,9 +42,8 @@ Commands:
   binary            Upload the already-built IPA to App Store Connect (binary
                     only; run 'build' first; does not submit for review);
                     deletes the IPA and its archive once uploaded
-  dist              Build, notarize & publish the macOS Developer ID app to a
-                    GitHub Release (direct download; "Cutling (Direct)" target,
-                    the only one that links Sparkle)
+  resubmit_notes    Correct notes on a version already in review
+  dist              Retired 2026-12-04, not run: the macOS direct download
   mas               Build the clean "Cutling" target for the Mac App Store
                     (no Sparkle) and upload the signed .pkg to App Store
                     Connect via fastlane (build_mac_app + deliver, platform osx)
@@ -57,13 +56,6 @@ Individual steps (run in order for a full deploy):
   4. ./deploy.sh frame
   5. ./deploy.sh screenshots
   6. ./deploy.sh build
-
-Direct-download (Developer ID) release:
-  ./deploy.sh dist
-  One-time setup, store the notary credential in the keychain first:
-    xcrun notarytool store-credentials "$NOTARY_PROFILE" \\
-      --apple-id "kennethfang1000@gmail.com" --team-id "$TEAM_ID" \\
-      --password "<app-specific-password from appleid.apple.com>"
 EOF
 }
 

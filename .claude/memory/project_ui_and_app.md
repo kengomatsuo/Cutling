@@ -16,7 +16,7 @@ originSessionId: 7b3b13ec-cea4-497f-8624-63751b64c94b
 **Quick Actions (3D Touch / long press):**
 - `com.matsuokengo.Cutling.addText` → new text cutling
 - `com.matsuokengo.Cutling.addImage` → new image cutling
-- Routed through `AppDelegate.pendingShortcutType` → `handlePendingShortcut()`
+- A launch goes through `AppDelegate.pendingShortcutType` → `handlePendingShortcut()`; a running app through `SceneDelegate`, which opens the `cutling://` link
 
 **Scene Phase:**
 - `.active`: sync prefs to app group, reload store, CloudKit fetch, handle pending shortcuts/control actions
