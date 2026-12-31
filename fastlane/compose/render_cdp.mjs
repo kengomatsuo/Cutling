@@ -3,7 +3,7 @@
 //   node render_cdp.mjs jobs.json results.json [concurrency]
 // jobs.json: [{page, png, w, h, scale}]. results.json: [{page, ok, boxes, wfail, error}]
 import { spawn } from "node:child_process";
-import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -11,11 +11,13 @@ const [jobsPath, resultsPath, conc = "4"] = process.argv.slice(2);
 const jobs = JSON.parse(readFileSync(jobsPath, "utf8"));
 const CHROME = process.env.CHROME || `${process.env.HOME}/.claude/scripts/headless-chrome`;
 const port = 9400 + Math.floor(Math.random() * 400);
+const profile = mkdtempSync(join(tmpdir(), "cutling-cdp-"));
 const chrome = spawn(CHROME, [
   "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-sandbox",
   "--force-color-profile=srgb", `--remote-debugging-port=${port}`,
-  `--user-data-dir=${mkdtempSync(join(tmpdir(), "cutling-cdp-"))}`, "about:blank",
+  `--user-data-dir=${profile}`, "about:blank",
 ], { stdio: "ignore" });
+const gone = new Promise((r) => chrome.once("exit", r));
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let ws, nextId = 1;
@@ -94,4 +96,6 @@ await Promise.all(Array.from({ length: Number(conc) }, async () => {
 }));
 writeFileSync(resultsPath, JSON.stringify(results));
 chrome.kill();
+await gone;
+rmSync(profile, { recursive: true, force: true });
 process.exit(0);

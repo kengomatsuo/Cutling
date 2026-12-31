@@ -20,6 +20,7 @@ const chrome = spawn(CHROME, [
   "--force-color-profile=srgb", "--allow-file-access-from-files", `--remote-debugging-port=${port}`,
   `--user-data-dir=${profile}`, "about:blank",
 ], { stdio: "ignore" });
+const gone = new Promise((r) => chrome.once("exit", r));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 let ws, nextId = 1, pageError = null;
@@ -79,7 +80,7 @@ try {
   console.log(`${out} ${((Date.now() - t0) / 1000).toFixed(1)}s ${await ev("window.__note || ''")}`);
 } finally {
   chrome.kill();
-  await sleep(300);
-  try { rmSync(profile, { recursive: true, force: true }); } catch (e) {}   // Windows holds the profile a moment after Chrome exits
+  await gone;   // Windows locks the profile until Chrome has exited
+  try { rmSync(profile, { recursive: true, force: true }); } catch (e) { console.error(`profile left behind: ${profile}: ${e.message}`); }
 }
 process.exit(0);
