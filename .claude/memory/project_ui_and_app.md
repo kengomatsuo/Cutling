@@ -89,10 +89,10 @@ originSessionId: 7b3b13ec-cea4-497f-8624-63751b64c94b
 
 ## Localization
 
-- **59 locales** (60 including Base) across all targets
+- 76 `.lproj` folders in the app target, region variants included
 - Each target has its own `.lproj/Localizable.strings` and `.lproj/InfoPlist.strings`
 - "Cutling" brand name is transliterated per-language (see reference_cutling_translations.md)
-- Website has 62 locale JSON translation files generated separately
+- Website translations are the locale JSON files in `web/_generator/translations/`
 
 ## Settings.bundle (iOS)
 

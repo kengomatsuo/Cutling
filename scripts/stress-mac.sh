@@ -12,10 +12,11 @@ mkdir -p "$out"
 # and as soon as its capture is done.
 # Matched by path, never by name: a simulator's Cutling is a process of the same name, and a queue job is driving it.
 mac_app="Cutling.app/Contents/MacOS/Cutling"
+quit() { for p in $(pgrep -f "$mac_app"); do kill "$p"; bun ~/.claude/scripts/wait-for.ts exit "$p"; done; }
 run() {
-  pkill -f "$mac_app"; while pgrep -f "$mac_app" >/dev/null; do sleep 0.5; done
+  quit
   "$@"
-  pkill -f "$mac_app"; while pgrep -f "$mac_app" >/dev/null; do sleep 0.5; done
+  quit
 }
 # The owner's clipboard is never written (a snapshot run picks onto a private pasteboard); say so if it changed during the run.
 clip_before="$(pbpaste | shasum)"

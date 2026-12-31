@@ -8,7 +8,7 @@ device-queue film jobs (docs/release-workflow.md, step 4):
 UI_TEST_BUILD=<folder> expects. A run whose tests failed still carries its test products, so only a run that built
 nothing fails here. Signs with Undirect's Support/AppStore/asc_api.py, the key the Release and Proof workflows use.
 """
-import glob, os, shutil, subprocess, sys, tempfile, time, urllib.request
+import glob, json, os, shutil, subprocess, sys, tempfile, urllib.request
 
 sys.path.insert(0, os.path.expanduser("~/Repositories/undirect/Support/AppStore"))
 import asc_api  # noqa: E402
@@ -16,16 +16,14 @@ import asc_api  # noqa: E402
 PRODUCT = "F7610AA8-F110-4FB9-9DC6-543266C2B62E"
 number, folder = int(sys.argv[1]), os.path.abspath(sys.argv[2])
 
-while True:
-    runs = asc_api.call("GET", f"/v1/ciProducts/{PRODUCT}/buildRuns?limit=20&sort=-number")["data"]
-    run = next((r for r in runs if r["attributes"]["number"] == number), None)
-    if not run:
-        sys.exit(f"no run {number}")
-    a = run["attributes"]
-    print(time.strftime("%H:%M"), number, a["executionProgress"], a.get("completionStatus") or "", flush=True)
-    if a["executionProgress"] == "COMPLETE":
-        break
-    time.sleep(60)
+runs = asc_api.call("GET", f"/v1/ciProducts/{PRODUCT}/buildRuns?limit=20&sort=-number")["data"]
+run = next((r for r in runs if r["attributes"]["number"] == number), None)
+if not run:
+    sys.exit(f"no run {number}")
+# A failed run makes asc exit 1 and still prints its status.
+ended = subprocess.run(["asc", "xcode-cloud", "status", "--run-id", run["id"], "--wait", "--timeout", "3h"], stdout=subprocess.PIPE, text=True).stdout
+if not ended:
+    sys.exit(f"run {number} did not end")
 
 artifact = None
 for action in asc_api.call("GET", f"/v1/ciBuildRuns/{run['id']}/actions")["data"]:
@@ -49,4 +47,4 @@ with tempfile.TemporaryDirectory() as tmp:
     os.makedirs(products)
     shutil.copy2(runfile[0], products)
     shutil.copytree(binaries[0], os.path.join(products, "Debug-iphonesimulator"), symlinks=True)
-print(f"run {number} ({a.get('completionStatus')}): {products}")
+print(f"run {number} ({json.loads(ended)['completionStatus']}): {products}")

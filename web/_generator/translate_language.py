@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
 Generate translations for a specific language code using DeepL API.
-Usage: python3 docs/_generator/translate_language.py <lang_code>
-Example: python3 docs/_generator/translate_language.py es fr de
+Usage: python3 web/_generator/translate_language.py <lang_code>
+Example: python3 web/_generator/translate_language.py es fr de
 
-Requires: source docs/_generator/.venv/bin/activate && pip install -r docs/_generator/requirements.txt
+Requires: source docs/_generator/.venv/bin/activate && pip install -r web/_generator/requirements.txt
 """
 
 import json

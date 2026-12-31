@@ -15,15 +15,9 @@ app = Spaceship::ConnectAPI::App.find("com.matsuokengo.Cutling")
 client = Spaceship::ConnectAPI.tunes_request_client
 
 def wait_for_build(app, platform, number)
-  120.times do
-    build = app.get_builds(filter: { version: number, "preReleaseVersion.platform" => platform }).first
-    state = build&.processing_state
-    puts "#{platform} build #{number}: #{state || 'not visible yet'}"
-    return build if state == "VALID"
-    abort "#{platform} build #{number} failed processing: #{state}" if %w[FAILED INVALID].include?(state)
-    sleep 30
-  end
-  abort "#{platform} build #{number} did not finish processing within an hour"
+  system("asc", "builds", "wait", "--app", app.id, "--build-number", number, "--platform", platform, "--timeout", "1h", "--fail-on-invalid", out: File::NULL) ||
+    abort("#{platform} build #{number} failed processing, or did not finish within an hour")
+  app.get_builds(filter: { version: number, "preReleaseVersion.platform" => platform }).first
 end
 
 { "IOS" => "IOS", "MAC_OS" => "MAC_OS" }.each do |platform, build_platform|

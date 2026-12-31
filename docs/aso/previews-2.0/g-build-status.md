@@ -40,8 +40,6 @@ made. What it left:
 ## Machine and queue
 
 - 08:00-11:05 load was 60-300 on 8 cores and swap 85-91 % from other sessions; at 12:30 load was 14.
-- The device-queue pool is still the store sizes (iPhone 18 Pro Max, iPad Air 13-inch M4). When the takes are done,
-  hand it back the way `scripts/frame04-store.sh` ends (a no-op ticket naming the usual pool).
 - Contacts added to the store simulators by the takes stay there (Maya Brooks, Lea Hart, the en contacts of
   g-words.json).
 

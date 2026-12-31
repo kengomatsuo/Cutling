@@ -7,7 +7,7 @@
 #     --cap 30 --cmd 'scripts/ui-test.sh FillInUITests'
 #
 # Results, log, screenshots and a screen recording (run.mp4) land in $DEVICE_QUEUE_OUT/<class>/.
-# Prints every 20 s, since the queue ends a job whose log stays quiet for a minute.
+# Prints each step of a test, since the queue ends a job whose log stays quiet for a minute.
 set -u
 name="${1:?UI test class, e.g. FillInUITests}"; name="${name%%/*}"
 only=(); for t in "$@"; do only+=(-only-testing:"CutlingUITests/$t"); done
@@ -17,11 +17,8 @@ build="${UI_TEST_BUILD:-$("$repo/build-dir.sh")/keyboard-memory}"
 # The newest build's run file; an older one for another architecture set can sit beside it.
 xctestrun="$(ls -t "$build"/DerivedData/Build/Products/*.xctestrun | head -1)"
 out="${DEVICE_QUEUE_OUT:?run as a device-queue job}/$name"; mkdir -p "$out/shots"
-# The queue ends a job whose log stays quiet for a minute, and the setup below (SpringBoard restarts, keyboard settings) can
-# take longer than that, so the setup says it is alive until the run loop takes over.
-setup_start=$SECONDS
-( while sleep 20; do echo "$name: setting up $((SECONDS - setup_start)) s"; done ) & heartbeat=$!
-trap 'kill $heartbeat 2>/dev/null' EXIT
+# The setup prints its commands as it runs them, so the queue's log grows here too.
+set -x
 source "$repo/scripts/sim-prep.sh"
 export TEST_RUNNER_CUTLING_KEYBOARD_READY=$ready
 # The keyboard journey's fields open on Cutling, as they do for a person who used it last, so no test holds the globe to reach it.
@@ -68,34 +65,33 @@ trap '[ -n "$server" ] && kill "$server" 2>/dev/null' EXIT
 case " $* " in *PromoFilmUITests*)
   takes="$repo/../cutling-promo/takes-app"
   prop="$("$takes/../tools/build-dir.sh")/prop/Prop.app"
-  [ -d "$prop" ] || bash "$takes/build.sh" >/dev/null || { echo "Prop.app did not build"; exit 1; }
+  [ -d "$prop" ] || bash "$takes/build.sh" || { echo "Prop.app did not build"; exit 1; }
   xcrun simctl install "$DEVICE_QUEUE_UDID" "$prop" ;;
 esac
 # UI_APPEARANCE=light|dark pins the look, since the shared simulator keeps whatever the last job left.
 [ -n "${UI_APPEARANCE:-}" ] && xcrun simctl ui "$DEVICE_QUEUE_UDID" appearance "$UI_APPEARANCE"
+{ set +x; } 2>/dev/null
 # UI_TEST_WORKERS=N runs the classes on N clones of the job's simulator at once, which Xcode makes from it after the setup
 # above (so each clone has the keyboard, Full Access and paste) and deletes afterwards; Xcode hands each clone whole classes.
 # The job's own simulator is not recorded then, since the tests run on the clones. Default 1: serial, recorded.
 workers="${UI_TEST_WORKERS:-1}"
 if [ "$workers" -gt 1 ]; then parallel=(-parallel-testing-enabled YES -parallel-testing-worker-count "$workers"); else parallel=(-parallel-testing-enabled NO); fi
-TEST_RUNNER_FORMAT_TEST_SHOTS="$out/shots" xcodebuild test-without-building -xctestrun "$xctestrun" -destination "id=${DEVICE_QUEUE_UDID:?}" \
-  "${parallel[@]}" "${only[@]}" -resultBundlePath "$out/result.xcresult" >"$out/test.log" 2>&1 &
-pid=$!; start=$SECONDS
 # The simulator's screen for the whole run, for a clip of what the test did.
 # A device with two screens (iPhone Duo) refuses without --display and lists them; take its primary.
-record() { xcrun simctl io "$DEVICE_QUEUE_UDID" recordVideo $display --codec h264 --force "$out/run.mp4" >"$out/record.log" 2>&1 & rec=$!; }
+record() {
+  xcrun simctl io "$DEVICE_QUEUE_UDID" recordVideo $display --codec h264 --force "$out/run.mp4" >"$out/record.log" 2>&1 & rec=$!
+  bun ~/.claude/scripts/wait-for.ts line "$out/record.log" "Recording started" --pid $rec >/dev/null
+}
 display=""; rec=""
-[ "$workers" -gt 1 ] || { record; sleep 2; }
-if [ -n "$rec" ] && ! kill -0 $rec 2>/dev/null; then
+if [ "$workers" -le 1 ] && ! record; then
   display="$(grep -E -- '--display=[0-9]+ +[A-Za-z]+ \(primary\)' "$out/record.log" | grep -oE -- '--display=[0-9]+' | head -1)"
   [ -n "$display" ] && record
 fi
 # The wall clock of the recording's first frame, so a test's MARK lines map to times in run.mp4.
-[ -n "$rec" ] && for _ in $(seq 50); do grep -q "Recording started" "$out/record.log" 2>/dev/null && break; sleep 0.1; done
 python3 -c 'import time; print(time.time())' > "$out/record-start"
-kill $heartbeat 2>/dev/null
-while kill -0 $pid 2>/dev/null; do sleep 20; echo "$name: $((SECONDS - start)) s"; done
-wait $pid; status=$?
+TEST_RUNNER_FORMAT_TEST_SHOTS="$out/shots" xcodebuild test-without-building -xctestrun "$xctestrun" -destination "id=${DEVICE_QUEUE_UDID:?}" \
+  "${parallel[@]}" "${only[@]}" -resultBundlePath "$out/result.xcresult" 2>&1 | tee "$out/test.log" \
+  | grep -E --line-buffered "Test Case .*(passed|failed)|error:|^ +t = " | cut -c1-240; status=${PIPESTATUS[0]}
 [ -n "$rec" ] && { kill -INT $rec 2>/dev/null; wait $rec 2>/dev/null; }
 grep -E "Test Case|error:|failed|passed" "$out/test.log" | tail -20
 echo "$name exit $status"

@@ -8,9 +8,6 @@ UDID=${DEVICE_QUEUE_UDID:?no queue simulator}
 RT=$(xcrun simctl list devices -j | jq -r --arg u "$UDID" '.devices | to_entries[] | select(.value[] | .udid == $u) | .key')
 echo "device $UDID on $RT"
 case "$RT" in *iOS-$(echo $OS | tr . -)) ;; *) echo "not iOS $OS"; exit 2 ;; esac
-( while sleep 30; do echo "  . $(date +%H:%M:%S)"; done ) &
-BEAT=$!
-trap 'kill $BEAT 2>/dev/null' EXIT
 xcrun simctl ui $UDID appearance light
 defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
 xcrun simctl uninstall $UDID com.matsuokengo.Cutling 2>/dev/null
@@ -19,7 +16,7 @@ rm -rf walk-*.xcresult shots; mkdir -p shots
 run() { N=$1; shift
   FORMAT_TEST_SHOTS=$OUT/shots xcodebuild test-without-building -project Cutling.xcodeproj -scheme Cutling \
     -destination id=$UDID -derivedDataPath build/dd -resultBundlePath walk-$N.xcresult "$@" 2>&1 | tee walk-$N.log \
-    | grep -E --line-buffered "Test Case .*(passed|failed)|error:|Executed .* tests|TEST (SUCCEEDED|FAILED)|crash" | cut -c1-300
+    | grep -E --line-buffered "Test Case .*(passed|failed)|error:|Executed .* tests|TEST (SUCCEEDED|FAILED)|crash|^ +t = " | cut -c1-300
 }
 run 1 -only-testing:CutlingUITests/OnboardingCaptureUITests/testFirstRun
 run 2 -only-testing:CutlingUITests/KeyboardJourneyUITests \

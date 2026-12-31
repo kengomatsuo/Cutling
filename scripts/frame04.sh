@@ -8,7 +8,7 @@
 # Shots land in $DEVICE_QUEUE_OUT/<locale>.png; copy them to fastlane/screenshots/<locale>/<Device>-04_KeyboardGuide.png
 # and run ./deploy.sh frame. FRAME_TEST=testMainGridFrame shoots capture 02_MainGrid instead (no keyboard needed);
 # copy those to fastlane/screenshots/<locale>/<Device>-02_MainGrid.png. Store sizes need a 6.9-inch iPhone and a 13-inch iPad in the pool
-# (docs/aso/frame04.md). Prints every 20 s, since the queue ends a job whose log stays quiet for a minute.
+# (docs/aso/frame04.md). Prints each step of a test, since the queue ends a job whose log stays quiet for a minute.
 set -u
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 build="${UI_TEST_BUILD:?build-for-testing folder}"
@@ -32,9 +32,9 @@ xcrun simctl uninstall "$udid" com.matsuokengo.Cutling 2>/dev/null
 keep=($(xcrun simctl spawn "$udid" defaults read -g AppleKeyboards 2>/dev/null | sed -n 's/^ *"\{0,1\}\([^",()]*\)"\{0,1\},\{0,1\}$/\1/p' | grep -v '^$' | grep -v "^$kb"))
 [ ${#keep[@]} -gt 0 ] && xcrun simctl spawn "$udid" defaults write -g AppleKeyboards -array "${keep[@]}"
 TEST_RUNNER_FORMAT_TEST_SHOTS="$out" xcodebuild test-without-building -xctestrun "$xctestrun" -destination "id=$udid" -parallel-testing-enabled NO \
-  -only-testing:CutlingUITests/TryItFrameUITests/testAddKeyboard >"$out/add-keyboard.log" 2>&1 &
-pid=$!; while kill -0 $pid 2>/dev/null; do sleep 20; echo "adding keyboard: $(grep -c 't = ' "$out/add-keyboard.log") steps"; done
-wait $pid && echo "keyboard added" || { echo "adding the keyboard FAILED"; grep -E 'error:' "$out/add-keyboard.log" | grep -v debugger | head -3; }
+  -only-testing:CutlingUITests/TryItFrameUITests/testAddKeyboard 2>&1 | tee "$out/add-keyboard.log" \
+  | grep -E --line-buffered "Test Case .*(passed|failed)|error:|^ +t = " | cut -c1-240; status=${PIPESTATUS[0]}
+[ $status -eq 0 ] && echo "keyboard added" || { echo "adding the keyboard FAILED"; grep -E 'error:' "$out/add-keyboard.log" | grep -v debugger | head -3; }
 # Other keyboards put Cutling beyond the globe test's taps (kana, romaji, Indonesian on the iPad; English variants and Emoji
 # still on the iPhone, 2026-11-22): keep US English and Cutling, so each globe tap flips between the two.
 xcrun simctl spawn "$udid" defaults write -g AppleKeyboards -array "en_US@sw=QWERTY;hw=Automatic" "$kb"
@@ -62,12 +62,11 @@ for loc in "${locales[@]}"; do
     xcrun simctl spawn "$udid" defaults write com.apple.keyboard.preferences KeyboardLastUsed -string "$us"
     xcrun simctl spawn "$udid" defaults write com.apple.keyboard.preferences KeyboardLastUsedForLanguage -dict-add en_US "$us" ASCIICapable "$us"
   fi
+  start=$SECONDS
   TEST_RUNNER_FRAME_LANGUAGE="$loc" TEST_RUNNER_FRAME_SHOTS="$out" xcodebuild test-without-building -xctestrun "$xctestrun" \
     -destination "id=$udid" -parallel-testing-enabled NO -only-testing:CutlingUITests/TryItFrameUITests/$test \
-    >"$log" 2>&1 &
-  pid=$!; start=$SECONDS
-  while kill -0 $pid 2>/dev/null; do sleep 20; echo "$loc: $((SECONDS - start)) s"; done
-  wait $pid; status=$?
+    2>&1 | tee "$log" \
+    | grep -E --line-buffered "Test Case .*(passed|failed)|error:|^ +t = " | cut -c1-240; status=${PIPESTATUS[0]}
   if [ $status -eq 0 ] && [ -f "$out/$loc.png" ]; then
     # The queue keeps only a device's two newest runs' folders, so each shot is copied out at once.
     [ -n "${FRAME_KEEP:-}" ] && mkdir -p "$FRAME_KEEP" && cp "$out/$loc.png" "$FRAME_KEEP/"

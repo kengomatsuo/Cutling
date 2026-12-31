@@ -12,15 +12,11 @@ keyboard="Devices/$DEVICE_QUEUE_UDID/.*CutlingKeyboard.appex/CutlingKeyboard"
 # Once the walk switches to Cutling's keyboard (its phases file says so): a keyboard process from before the walk is ended
 # by it, so one found earlier is the wrong one.
 size="${1:-5000x0}"
-for _ in $(seq 1 1500); do
-  grep -q switch_start "$out/$size/phases.txt" 2>/dev/null && break
-  sleep 1
-done
-for _ in $(seq 1 120); do
-  pid="$(pgrep -f "$keyboard" | tail -1)"
-  [ -n "$pid" ] && break
-  sleep 1
-done
+bun ~/.claude/scripts/wait-for.ts line "$out/$size/phases.txt" switch_start --pid $walk >/dev/null
+# The keyboard logs its first line as it starts. A function, since a pattern in the wait's own arguments would match itself.
+export keyboard; started() { pgrep -f "$keyboard" >/dev/null; }; export -f started
+bun ~/.claude/scripts/wait-for.ts change "$out/speed.log" --pid $walk --within 120 -- started
+pid="$(pgrep -f "$keyboard" | tail -1)"
 if [ -n "$pid" ]; then
   sleep 12
   echo "sampling keyboard pid $pid"

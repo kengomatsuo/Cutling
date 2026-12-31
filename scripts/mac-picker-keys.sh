@@ -7,7 +7,8 @@ bin="$app/Contents/MacOS/$(defaults read "$app/Contents/Info" CFBundleExecutable
 out="$(mktemp)"
 "$bin" -SNAPSHOT_MODE -SNAPSHOT_STORE "mp$$" -SNAPSHOT_SCREEN picker -SNAPSHOT_KEYS "$keys" "$@" >/dev/null 2>"$out" &
 pid=$!
-n=$(echo "$keys" | wc -w)
-sleep $(( 6 + n ))
+# The app writes one line per key once it has acted on it; a `wait` writes none.
+n=$(tr ' ' '\n' <<<"$keys" | grep -cvE '^(wait)?$')
+bun ~/.claude/scripts/wait-for.ts change "$out" --pid $pid -- "[ \$(grep -cE '^PICKERKEYS (.* \| tab=|(pace|gap|pause):)' '$out') -ge $n ]"
 kill $pid 2>/dev/null; wait $pid 2>/dev/null
 grep PICKERKEYS "$out" | sed 's/^PICKERKEYS //' || echo "no log"

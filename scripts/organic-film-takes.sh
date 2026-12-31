@@ -73,15 +73,13 @@ for film in "${films[@]}"; do
   for pid in $(pgrep -f "Devices/$udid/data/Containers/Bundle/.*CutlingKeyboard.appex"); do kill "$pid" 2>/dev/null; done
   xcrun simctl io "$udid" recordVideo --codec=h264 --force "$stem.mov" 2>"$stem.reclog" &
   rec=$!
-  for _ in $(seq 1 100); do grep -q "Recording started" "$stem.reclog" 2>/dev/null && break; sleep 0.1; done
+  bun ~/.claude/scripts/wait-for.ts line "$stem.reclog" "Recording started" --pid $rec >/dev/null
   python3 -c 'import time; print("%.3f" % time.time())' >"$stem.t0"
   TEST_RUNNER_ORGANIC_LANG="$lang" TEST_RUNNER_ORGANIC_DIR="$sd" TEST_RUNNER_ORGANIC_WORDS="$words" TEST_RUNNER_ORGANIC_FILM="cutling-$film" \
     TEST_RUNNER_ORGANIC_PORT="$port" \
     xcodebuild test-without-building -xctestrun "$xctestrun" -destination "id=$udid" -parallel-testing-enabled NO \
-    -test-timeouts-enabled NO -only-testing:"CutlingUITests/PromoOrganicFilmsUITests/$test" >"$stem.log" 2>&1 &
-  pid=$!; start=$SECONDS
-  while kill -0 $pid 2>/dev/null; do sleep 20; echo "$lang $film: $((SECONDS - start)) s"; done
-  wait $pid; status=$?
+    -test-timeouts-enabled NO -only-testing:"CutlingUITests/PromoOrganicFilmsUITests/$test" 2>&1 | tee "$stem.log" \
+    | grep -E --line-buffered "Test Case .*(passed|failed)|error:|^ +t = " | cut -c1-240; status=${PIPESTATUS[0]}
   kill -INT "$rec" 2>/dev/null; wait "$rec" 2>/dev/null; rec=""
   grep -E "error:|Test Case .* (passed|failed)" "$stem.log" | grep -v debugger | head -6
   echo "$lang $film exit $status"

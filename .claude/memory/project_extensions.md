@@ -6,7 +6,7 @@ originSessionId: 7b3b13ec-cea4-497f-8624-63751b64c94b
 ---
 ## CutlingKeyboard (Keyboard Extension)
 
-**Files:** `KeyboardViewController.swift` (1266 lines), `KeyboardSyncHelper.swift` (209 lines)
+**Files:** `KeyboardViewController.swift`, `KeyboardSyncHelper.swift`
 
 **Architecture:**
 - `KeyboardViewController` (UIInputViewController) hosts SwiftUI `KeyboardView` via UIHostingController

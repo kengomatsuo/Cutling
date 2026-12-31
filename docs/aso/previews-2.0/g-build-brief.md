@@ -41,10 +41,9 @@ passing the product-video skill's check loops, saved as
   directions.md's music table gives where G starts the track.
 - Simulators: shared through the device queue (`~/claude-house-rules/docs/device-queue.md`). Store sizes are iPhone
   18 Pro Max (626CECA3-66AF-4284-921F-C7A8FD05FA08) and iPad Air 13-inch M4 (178ED08A-840F-43D6-8261-D3C4D641E295);
-  `scripts/frame04-store.sh` shows how the pool is switched to them and handed back, and `scripts/frame04.sh` how the
+  `scripts/frame04-store.sh` shows how a ticket names one (`--model`), and `scripts/frame04.sh` how the
   Cutling keyboard is added the buyer's way and the keyboard list kept to one system keyboard plus Cutling.
-  `scripts/ui-test.sh` runs UI tests in the queue and records the screen. On 2026-11-22 the pool was the store sizes
-  (another session's frame-04 run).
+  `scripts/ui-test.sh` runs UI tests in the queue and records the screen.
 - A build-for-testing of HEAD 1fc0d326 (iOS simulator) sits in `$(./build-dir.sh)/previews2/DerivedData`, built from
   `git archive HEAD` into `previews2/src`, because the main tree can be mid-edit by other sessions.
 - Existing promo UI tests: `CutlingUITests/PromoTakesUITests.swift`, `PromoFilmUITests.swift`, `FillInUITests.swift`;

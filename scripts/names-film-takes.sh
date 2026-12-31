@@ -9,7 +9,7 @@
 # The first argument is the language (en or ja), the rest are the tests (default: all three). Each test's screen recording
 # ($DEVICE_QUEUE_OUT/<lang>-<test>.mov), the wall clock its recording started (.t0, seconds) and its log with the MARK lines
 # (.log) land in $DEVICE_QUEUE_OUT, shots in $DEVICE_QUEUE_OUT/shots/<test>. The contacts are the ones every-app-takes.sh saved
-# (Messages names a thread from them), plus the Japanese guest of Five taps. Prints every 20 s for the queue.
+# (Messages names a thread from them), plus the Japanese guest of Five taps. Prints each step of a test for the queue.
 set -u
 build="${UI_TEST_BUILD:?build-for-testing folder}"
 xctestrun="$(ls -t "$build"/DerivedData/Build/Products/*.xctestrun | head -1)"
@@ -62,16 +62,14 @@ for test in "${tests[@]}"; do
   xcrun simctl terminate "$udid" com.apple.MobileSMS >/dev/null 2>&1
   xcrun simctl io "$udid" recordVideo --codec=h264 --force "$stem.mov" 2>"$stem.reclog" &
   rec=$!
-  for _ in $(seq 1 100); do grep -q "Recording started" "$stem.reclog" 2>/dev/null && break; sleep 0.1; done
+  bun ~/.claude/scripts/wait-for.ts line "$stem.reclog" "Recording started" --pid $rec >/dev/null
   python3 -c 'import time; print("%.3f" % time.time())' >"$stem.t0"
   python3 "$(dirname "$0")/names-type-helper.py" "$sd/type-request-$lang.json" "$sd/type-done-$lang" "$udid" >"$stem.keys.log" 2>&1 &
   helper=$!
   TEST_RUNNER_NAMES_LANG="$lang" TEST_RUNNER_NAMES_DIR="$sd" TEST_RUNNER_NAMES_TODAY="${NAMES_TODAY:-}" \
     xcodebuild test-without-building -xctestrun "$xctestrun" -destination "id=$udid" -parallel-testing-enabled NO \
-    -test-timeouts-enabled NO -only-testing:"CutlingUITests/PromoNamesFilmsUITests/$test" >"$stem.log" 2>&1 &
-  pid=$!; start=$SECONDS
-  while kill -0 $pid 2>/dev/null; do sleep 20; echo "$lang $test: $((SECONDS - start)) s"; done
-  wait $pid; status=$?
+    -test-timeouts-enabled NO -only-testing:"CutlingUITests/PromoNamesFilmsUITests/$test" 2>&1 | tee "$stem.log" \
+    | grep -E --line-buffered "Test Case .*(passed|failed)|error:|^ +t = " | cut -c1-240; status=${PIPESTATUS[0]}
   kill "$helper" 2>/dev/null; cat "$stem.keys.log" >>"$stem.log"
   kill -INT "$rec" 2>/dev/null; wait "$rec" 2>/dev/null; rec=""
   grep -E "error:|Test Case .* (passed|failed)" "$stem.log" | grep -v debugger | head -6

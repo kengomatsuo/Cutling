@@ -33,11 +33,11 @@ originSessionId: 7b3b13ec-cea4-497f-8624-63751b64c94b
 
 **Limits (nonisolated static let):**
 - `maxTextCutlings = 5000`, `maxImageCutlings = 500`, `maxTotalCutlings = 5500`
-- `maxTextLength = 2000` characters
+- `maxTextLength = 10_000` characters
 
 **Persistence:**
-- `UserDefaults(suiteName: "group.com.matsuokengo.Cutling")`
-- Keys: `savedCutlings` (JSON [Cutling]), `recentlyDeletedCutlings` (JSON [DeletedCutling])
+- JSON files in the app group's `Lists/`: `cutlings.json`, `recently-deleted.json`, `history.json`, `folders.json`
+- Settings in `UserDefaults(suiteName: "group.com.matsuokengo.Cutling")`
 - Images directory in app group container (`containerURL/.../Images/`)
 
 **Public API:**
@@ -66,11 +66,11 @@ originSessionId: 7b3b13ec-cea4-497f-8624-63751b64c94b
 ## App Group Storage Map
 
 UserDefaults keys:
-- `savedCutlings`, `recentlyDeletedCutlings`
 - `iCloudSyncEnabled`, `autoDetectInputTypes` (mirrored from Settings.bundle)
 - `hasFullAccess` (keyboard), `keyboardPasteCount` (keyboard)
 - `pendingControlAction` (widget intents → main app)
 
 File system:
+- `Lists/` — the cutling lists as JSON
 - `Images/` — UUID-named .png files
 - `CloudKitSync/SyncEngineState.json`, `RecordMetadata.json` (main app only)

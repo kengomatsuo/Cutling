@@ -7,7 +7,7 @@
 #     --cap 30 --cmd 'scripts/ui-test.sh FillInUITests'
 #
 # Results, log, screenshots and a screen recording (run.mp4) land in $DEVICE_QUEUE_OUT/<class>/.
-# Prints every 20 s, since the queue ends a job whose log stays quiet for a minute.
+# Prints each step of a test, since the queue ends a job whose log stays quiet for a minute.
 set -u
 name="${1:?UI test class, e.g. FillInUITests}"; name="${name%%/*}"
 only=(); for t in "$@"; do only+=(-only-testing:"CutlingUITests/$t"); done
@@ -67,19 +67,20 @@ trap '[ -n "$server" ] && kill "$server" 2>/dev/null' EXIT
 # UI_APPEARANCE=light|dark pins the look, since the shared simulator keeps whatever the last job left.
 [ -n "${UI_APPEARANCE:-}" ] && xcrun simctl ui "$DEVICE_QUEUE_UDID" appearance "$UI_APPEARANCE"
 # Serial: parallel testing runs on clones of the queue's simulator, and the device queue allows no clones.
-TEST_RUNNER_FORMAT_TEST_SHOTS="$out/shots" xcodebuild test-without-building -xctestrun "$xctestrun" -destination "id=${DEVICE_QUEUE_UDID:?}" \
-  -parallel-testing-enabled NO "${only[@]}" -resultBundlePath "$out/result.xcresult" >"$out/test.log" 2>&1 &
-pid=$!; start=$SECONDS
 # The simulator's screen for the whole run, for a clip of what the test did.
 # A device with two screens (iPhone Duo) refuses without --display and lists them; take its primary.
-record() { xcrun simctl io "$DEVICE_QUEUE_UDID" recordVideo $display --codec h264 --force "$out/run.mp4" >"$out/record.log" 2>&1 & rec=$!; }
-display=""; record; sleep 2
-if ! kill -0 $rec 2>/dev/null; then
+record() {
+  xcrun simctl io "$DEVICE_QUEUE_UDID" recordVideo $display --codec h264 --force "$out/run.mp4" >"$out/record.log" 2>&1 & rec=$!
+  bun ~/.claude/scripts/wait-for.ts line "$out/record.log" "Recording started" --pid $rec >/dev/null
+}
+display=""
+if ! record; then
   display="$(grep -E -- '--display=[0-9]+ +[A-Za-z]+ \(primary\)' "$out/record.log" | grep -oE -- '--display=[0-9]+' | head -1)"
   [ -n "$display" ] && record
 fi
-while kill -0 $pid 2>/dev/null; do sleep 20; echo "$name: $((SECONDS - start)) s"; done
-wait $pid; status=$?
+TEST_RUNNER_FORMAT_TEST_SHOTS="$out/shots" xcodebuild test-without-building -xctestrun "$xctestrun" -destination "id=${DEVICE_QUEUE_UDID:?}" \
+  -parallel-testing-enabled NO "${only[@]}" -resultBundlePath "$out/result.xcresult" 2>&1 | tee "$out/test.log" \
+  | grep -E --line-buffered "Test Case .*(passed|failed)|error:|^ +t = " | cut -c1-240; status=${PIPESTATUS[0]}
 kill -INT $rec 2>/dev/null; wait $rec 2>/dev/null
 grep -E "Test Case|error:|failed|passed" "$out/test.log" | tail -20
 echo "$name exit $status"

@@ -105,26 +105,23 @@ for lang in "${langs[@]}"; do
   TEST_RUNNER_EVERY_LANG="$lang" TEST_RUNNER_EVERY_DIR="$out" TEST_RUNNER_EVERY_PORT="$port" TEST_RUNNER_EVERY_BEATS="${EVERY_BEATS:-}" \
     xcodebuild test-without-building -xctestrun "$xctestrun" -destination "id=$udid" -parallel-testing-enabled NO \
     -test-timeouts-enabled NO -only-testing:"CutlingUITests/PromoEveryAppUITests/$test" >"$log" 2>&1 &
-  pid=$!; start=$SECONDS; last=$SECONDS
+  pid=$!
+  # The queue ends a job whose log stays quiet for a minute, so the test's own steps are passed on to it.
+  tail -n +1 -F "$log" 2>/dev/null | grep -E --line-buffered "^ +t = " & steps=$!
   # The camera: the test's .film file starts simctl's recording, its .cut file stops it.
-  while kill -0 $pid 2>/dev/null; do
-    if [ -f "$stem.film" ] && [ -z "$rec" ]; then
-      rm -f "$stem.film"
-      xcrun simctl io "$udid" recordVideo --codec=h264 --force "$stem.mov" 2>"$stem.reclog" &
-      rec=$!
-      for _ in $(seq 1 100); do grep -q "Recording started" "$stem.reclog" 2>/dev/null && break; sleep 0.1; done
-      python3 -c 'import time; print("%.3f" % time.time())' >"$stem.t0"
-      touch "$stem.rolling"; echo "$lang: camera on"
-    fi
-    if [ -f "$stem.cut" ] && [ -n "$rec" ]; then
-      rm -f "$stem.cut"
-      kill -INT "$rec" 2>/dev/null; wait "$rec" 2>/dev/null; rec=""
-      touch "$stem.stopped"; echo "$lang: camera off"
-    fi
-    if [ $((SECONDS - last)) -ge 20 ]; then last=$SECONDS; echo "$lang: $((SECONDS - start)) s"; fi
-    sleep 0.1
+  asked() { bun ~/.claude/scripts/wait-for.ts change "$out" --pid $pid -- "test -f '$stem.$1'" >/dev/null && rm -f "$stem.$1"; }
+  while asked film; do
+    xcrun simctl io "$udid" recordVideo --codec=h264 --force "$stem.mov" 2>"$stem.reclog" &
+    rec=$!
+    bun ~/.claude/scripts/wait-for.ts line "$stem.reclog" "Recording started" --pid $rec >/dev/null
+    python3 -c 'import time; print("%.3f" % time.time())' >"$stem.t0"
+    touch "$stem.rolling"; echo "$lang: camera on"
+    asked cut || break
+    kill -INT "$rec" 2>/dev/null; wait "$rec" 2>/dev/null; rec=""
+    touch "$stem.stopped"; echo "$lang: camera off"
   done
   wait $pid; status=$?
+  pkill -P $$ -x tail; wait $steps 2>/dev/null
   [ -n "$rec" ] && { kill -INT "$rec" 2>/dev/null; wait "$rec" 2>/dev/null; rec=""; }
   grep -E "error:|Test Case .* (passed|failed)" "$log" | grep -v debugger | head -8
   echo "$lang exit $status"

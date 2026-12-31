@@ -9,8 +9,9 @@ import json, os, subprocess, sys, time
 req, done, udid = sys.argv[1:4]
 # One request after another until the job ends: a take that types several names asks once per name.
 while True:
-    while not os.path.exists(req): time.sleep(0.05)
-    time.sleep(0.2)
+    # Whole once it parses; the wait ends with this process.
+    subprocess.run(["bun", os.path.expanduser("~/.claude/scripts/wait-for.ts"), "change", os.path.dirname(req), "--pid", str(os.getpid()),
+                    "--", f"python3 -m json.tool '{req}' >/dev/null 2>&1"], check=True)
     plan = json.load(open(req)); os.remove(req)
     start = time.time() + 0.3
     for i, k in enumerate(plan["keys"]):

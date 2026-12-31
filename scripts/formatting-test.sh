@@ -5,7 +5,7 @@
 #   bun ~/.claude/scripts/device-queue/device-queue.ts submit ios-sim --form iphone --tree "$PWD" \
 #     --cap 30 --cmd scripts/formatting-test.sh
 #
-# Prints every 20 s, since the queue ends a job whose log stays quiet for a minute.
+# Prints each step of a test, since the queue ends a job whose log stays quiet for a minute.
 set -u
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 build="$("$repo/build-dir.sh")/keyboard-memory"
@@ -19,10 +19,8 @@ defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
 xcrun simctl spawn "${DEVICE_QUEUE_UDID:?}" defaults write com.apple.Preferences AutomaticMinimizationEnabled -bool NO
 # Serial: parallel testing runs on clones of the queue's simulator, and the device queue allows no clones.
 xcodebuild test-without-building -xctestrun "$xctestrun" -destination "id=${DEVICE_QUEUE_UDID:?}" \
-  -parallel-testing-enabled NO -only-testing:CutlingUITests/FormattingUITests -resultBundlePath "$out/result.xcresult" >"$out/test.log" 2>&1 &
-pid=$!; start=$SECONDS
-while kill -0 $pid 2>/dev/null; do sleep 20; echo "formatting: $((SECONDS - start)) s"; done
-wait $pid; status=$?
+  -parallel-testing-enabled NO -only-testing:CutlingUITests/FormattingUITests -resultBundlePath "$out/result.xcresult" 2>&1 | tee "$out/test.log" \
+  | grep -E --line-buffered "Test Case .*(passed|failed)|error:|^ +t = " | cut -c1-240; status=${PIPESTATUS[0]}
 grep -E "Test Case|error:|failed|passed" "$out/test.log" | tail -20
 echo "formatting exit $status"
 exit $status

@@ -7,8 +7,6 @@ export LC_ALL=en_US.UTF-8
 
 FASTLANE="${FASTLANE:-$(command -v fastlane || echo /Users/hafang/.rbenv/shims/fastlane)}"
 
-VENV="docs/_generator/.venv/bin/activate"
-
 REPO_ROOT="$(cd "$(dirname "$0")" && pwd)"
 # Every archive, export, DMG, site and tool build goes here, in the temp folder, never in the repo.
 BUILD_DIR="$("$REPO_ROOT/build-dir.sh")"
@@ -319,10 +317,15 @@ check_strings() {
   python3 check_mac_ui_strings.py && python3 check_localizations.py --summary >/dev/null
 }
 
+check_closures() {
+  bun "$HOME/.claude/scripts/swift-thread-closures.ts" Cutling CutlingAction CutlingDirect CutlingKeyboard CutlingMessages CutlingShare CutlingWidgets \
+    || { echo "not built: a callback Apple calls off the main thread is a plain closure (swift.md)"; exit 1; }
+}
+
 case "${1:-help}" in
   bump)             bump_version "${2:-patch}" ;;
   web)              deploy_web ;;
-  all)              $FASTLANE ios deploy ;;
+  all)              check_closures && $FASTLANE ios deploy ;;
   # uv brings deep-translator itself; the old docs/_generator venv no longer has it.
   release_notes)    uv run --no-project --with deep-translator python3 translate_release_notes.py ;;
   release_notes_mac) uv run --no-project --with deep-translator python3 translate_release_notes.py --mac ;;
@@ -352,10 +355,10 @@ case "${1:-help}" in
   screenshots)      $FASTLANE ios upload_screenshots ;;
   screenshots_mac)  $FASTLANE mac upload_screenshots_mac ;;
   upload)           $FASTLANE ios upload ;;
-  build)            check_strings && $FASTLANE ios build ;;
+  build)            check_strings && check_closures && $FASTLANE ios build ;;
   binary)           $FASTLANE ios upload_binary && rm -rf "$BUILD_DIR/ios" ;;
   resubmit_notes)   $FASTLANE ios resubmit_notes ;;
-  dist)             check_strings && dist_release ;;
-  mas)              check_strings && $FASTLANE mac upload_mas ;;
+  dist)             check_strings && check_closures && dist_release ;;
+  mas)              check_strings && check_closures && $FASTLANE mac upload_mas ;;
   help|*)           usage ;;
 esac

@@ -1,6 +1,6 @@
 ---
 name: Cutling project architecture and targets
-description: Complete project structure — 6 targets, shared code strategy, compilation conditions, bundle IDs, entitlements, app group
+description: Complete project structure — 8 targets, shared code strategy, compilation conditions, bundle IDs, entitlements, app group
 type: project
 originSessionId: 7b3b13ec-cea4-497f-8624-63751b64c94b
 ---
@@ -8,21 +8,22 @@ originSessionId: 7b3b13ec-cea4-497f-8624-63751b64c94b
 
 Cutling is a clipboard/snippet manager for iOS and macOS. Users save text and images as "cutlings" and access them via a custom keyboard, share extension, action extension, or Control Center widgets. iCloud sync (experimental) keeps cutlings in sync across devices.
 
-**Current version:** 1.3
 **Developer:** Kenneth Johannes Fang (kennethfang1000@gmail.com)
 **Team ID:** PM3K35YS39
 **App Group:** `group.com.matsuokengo.Cutling`
 
-## Targets (6 total)
+## Targets (8 total)
 
-| Target | Type | Bundle ID | Deployment | Compilation Flag |
-|--------|------|-----------|------------|------------------|
-| Cutling | Main App | `com.matsuokengo.Cutling` | iOS 18.0 / macOS 14.0 | `MAIN_APP` |
-| CutlingKeyboard | Keyboard Extension | `com.matsuokengo.Cutling.CutlingKeyboard` | iOS 18.0 | `KEYBOARD_EXTENSION` |
-| CutlingShare | Share Extension | `com.matsuokengo.Cutling.CutlingShare` | iOS 18.0 | `SHARE_EXTENSION` |
-| CutlingAction | Action Extension | `com.matsuokengo.Cutling.CutlingAction` | iOS 18.0 | `ACTION_EXTENSION` |
-| CutlingWidgetsExtension | Widget Extension | `com.matsuokengo.Cutling.CutlingWidgets` | iOS 18.0 | `WIDGET_EXTENSION` |
-| CutlingUITests | UI Tests | `com.matsuokengo.CutlingUITests` | — | — |
+| Target | Type | Bundle ID | Compilation Flag |
+|--------|------|-----------|------------------|
+| Cutling | Main App | `com.matsuokengo.Cutling` | `MAIN_APP` |
+| Cutling (Direct) | Mac app with Sparkle | `com.matsuokengo.Cutling` | `MAIN_APP DIRECT_BUILD` |
+| CutlingKeyboard | Keyboard Extension | `com.matsuokengo.Cutling.CutlingKeyboard` | `KEYBOARD_EXTENSION` |
+| CutlingShare | Share Extension | `com.matsuokengo.Cutling.CutlingShare` | `SHARE_EXTENSION` |
+| CutlingAction | Action Extension | `com.matsuokengo.Cutling.CutlingAction` | `ACTION_EXTENSION` |
+| CutlingWidgetsExtension | Widget Extension | `com.matsuokengo.Cutling.CutlingWidgets` | `WIDGET_EXTENSION` |
+| CutlingMessages | iMessage Extension | `com.matsuokengo.Cutling.CutlingMessagesExtension` | `MESSAGES_EXTENSION` |
+| CutlingUITests | UI Tests | `com.matsuokengo.CutlingUITests` | — |
 
 ## Shared Code (Target Membership)
 
