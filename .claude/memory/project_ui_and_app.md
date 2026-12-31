@@ -36,7 +36,7 @@ originSessionId: 7b3b13ec-cea4-497f-8624-63751b64c94b
 
 **Preference Syncing:** `syncPreferencesToAppGroup()` copies `iCloudSyncEnabled` and `autoDetectInputTypes` from standard UserDefaults → app group UserDefaults so keyboard can read them.
 
-**Migrations:** v1.2 auto-detects input type triggers for existing cutlings.
+**Migrations:** v1.2 auto-detects input type triggers for existing cutlings; 2.0 draws saved icons filled, once per its own flag `iconsFilledMigrated3`.
 
 ## Main Views
 
@@ -44,8 +44,7 @@ originSessionId: 7b3b13ec-cea4-497f-8624-63751b64c94b
 - Grid browsing on a UICollectionView (`CutlingGrid.swift`, iOS)
 - 2 modes: browsing (drag a card to reorder), selecting
 - Search, sorting (name A-Z/Z-A, text/images first, shortest/longest, reverse)
-- Pan gesture selection on iOS (drag to select multiple)
-- Auto-scroll at edges, shift+tap for individual toggle
+- Select mode is the collection view's own: tap toggles one, a two-finger slide selects many
 - Card view with copy/share/edit/delete context menu
 
 **TextDetailView** — Text cutling create/edit:

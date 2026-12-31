@@ -207,7 +207,7 @@ enum DeletedElsewhere {
 /// phys_footprint on every supported iPhone (com.apple.keyboard-service in the jetsam
 /// properties of iOS 18.0 and 27.2.1, docs/research/keyboard-memory-limits.md). The keyboard
 /// holds every text cutling in memory, about 2.3 MB per 1,000 at full length; photos cost
-/// almost nothing, since its grid reuses cells and draws 300 px thumbnails kept on disk.
+/// almost nothing, since its grid reuses cells and draws 200 px thumbnails kept on disk.
 /// Measured in the iOS 27.2 simulator with every text at full length and 12 MP photos,
 /// scrolling the whole grid and copying a photo (scripts/keyboard-memory.sh): 1,000 text with
 /// 500 photos peaks at 51 MB, 10,000 text at 65 MB, 10,000 text with 500 photos at 72 MB,

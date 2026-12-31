@@ -25,7 +25,8 @@ originSessionId: 7b3b13ec-cea4-497f-8624-63751b64c94b
 
 **Limits (nonisolated static let):**
 - `maxTextCutlings = 5000`, `maxImageCutlings = 500`, `maxTotalCutlings = 5500`
-- `maxTextLength = 10_000` characters
+- `maxTextLength = 10_000` characters, `maxTotalTextCharacters = 5_000_000` across every text cutling
+- `maxHistoryCutlings = 50`
 
 **Persistence:**
 - JSON files in the app group's `Lists/`: `cutlings.json`, `recently-deleted.json`, `history.json`, `folders.json`
