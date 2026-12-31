@@ -33,9 +33,25 @@ class IndexNowReleaseTest(unittest.TestCase):
             )
             with patch.object(indexnow, "published_manifest", return_value=None):
                 indexnow.prepare(site, dist, plan)
-                with patch.object(indexnow, "urlopen", side_effect=AssertionError("nothing to submit")):
-                    indexnow.notify(site, "key", plan)
+                with patch.object(indexnow, "urlopen", side_effect=AssertionError("nothing to submit before deployment")):
+                    with self.assertRaisesRegex(ValueError, "does not match"):
+                        indexnow.notify(site, "key", plan)
             previous = json.loads((dist / indexnow.MANIFEST).read_text())
+            with patch.object(indexnow, "published_manifest", return_value=previous):
+                with patch.object(indexnow, "published_sitemap", return_value={home}):
+                    with patch.object(indexnow, "urlopen", side_effect=AssertionError("nothing to submit for stale sitemap")):
+                        with self.assertRaisesRegex(ValueError, "sitemap does not match"):
+                            indexnow.notify(site, "key", plan)
+                with patch.object(indexnow, "published_sitemap", return_value=set(previous)):
+                    with patch.object(indexnow, "urlopen", side_effect=[Response(b"wrong-key")]):
+                        with self.assertRaisesRegex(ValueError, "key does not match"):
+                            indexnow.notify(site, "key", plan)
+                    self.assertTrue(plan.exists())
+                    with patch.object(indexnow, "urlopen", side_effect=[Response(b"key"), Response()]) as responses:
+                        indexnow.notify(site, "key", plan)
+                        payload = json.loads(responses.call_args.args[0].data)
+                        self.assertEqual(payload["urlList"], sorted(previous))
+                    self.assertFalse(plan.exists())
             (dist / "index.html").write_text("after", encoding="utf-8")
             sitemap.write_text(
                 f"<urlset><url><loc>{home}</loc></url><url><loc>{unchanged}</loc></url>"
@@ -46,7 +62,8 @@ class IndexNowReleaseTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "does not match"):
                     indexnow.notify(site, "key", plan)
             current = json.loads((dist / indexnow.MANIFEST).read_text())
-            with patch.object(indexnow, "published_manifest", return_value=current):
+            with patch.object(indexnow, "published_manifest", return_value=current), patch.object(
+                    indexnow, "published_sitemap", return_value=set(current)):
                 error = HTTPError(indexnow.ENDPOINT, 429, "rate limited", None, None)
                 with patch.object(indexnow, "urlopen", side_effect=[Response(b"key"), error]):
                     with self.assertRaises(HTTPError):
@@ -61,6 +78,9 @@ class IndexNowReleaseTest(unittest.TestCase):
                 indexnow.prepare(site, dist, plan)
                 with patch.object(indexnow, "urlopen", side_effect=AssertionError("nothing to submit")):
                     indexnow.notify(site, "key", plan)
+            with patch.object(indexnow, "published_manifest", side_effect=TimeoutError("transient read failure")):
+                indexnow.prepare(site, dist, plan)
+            self.assertEqual(json.loads(plan.read_text())["urls"], sorted(current))
             with self.assertRaisesRegex(ValueError, "unexpected sitemap URL"):
                 indexnow.page_path(site, "https://other.example/")
 

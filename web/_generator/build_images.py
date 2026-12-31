@@ -67,8 +67,7 @@ def main():
         for site_name, (folder, file_name, width) in SHOTS.items():
             src = source_for(folder, locale, file_name)
             if src is None:
-                print(f"  MISSING {site_name} for {locale}")
-                continue
+                raise FileNotFoundError(f"Missing screenshot {file_name} for {locale} (including base and English fallbacks)")
             dest = dest_dir / f"{site_name}.webp"
             if src in cache:
                 shutil.copyfile(cache[src], dest)

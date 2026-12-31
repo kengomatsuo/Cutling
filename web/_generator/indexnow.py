@@ -46,15 +46,33 @@ def published_manifest(site):
         raise
 
 
+def published_sitemap(site):
+    request = Request(f"{site}/sitemap.xml", headers={"User-Agent": "site-release"})
+    with urlopen(request, timeout=15) as response:
+        nodes = ET.parse(response).findall("{*}url/{*}loc")
+    urls = {node.text for node in nodes}
+    if not urls or len(urls) != len(nodes):
+        raise ValueError("invalid published sitemap")
+    for url in urls:
+        page_path(site, url)
+    return urls
+
+
 def prepare(site, dist, plan_file):
     current = manifest(site, dist)
     snapshot = dist / MANIFEST
     snapshot.parent.mkdir(parents=True, exist_ok=True)
     snapshot.write_text(json.dumps(current, sort_keys=True) + "\n", encoding="utf-8")
-    previous = published_manifest(site)
+    try:
+        previous = published_manifest(site)
+    except (OSError, ValueError) as error:
+        print(f"IndexNow: no usable prior manifest ({error}); preparing the current canonical URLs")
+        previous = None
     baseline = hashlib.sha256(json.dumps(previous, sort_keys=True).encode()).hexdigest()
     retry = []
-    urls = []
+    # A missing first/previous manifest must not silently lose the URL notifications.
+    # Without a trusted prior list, submit only the current canonical URLs after live verification.
+    urls = sorted(current) if previous is None else []
     if previous is not None:
         for url in previous:
             page_path(site, url)
@@ -71,7 +89,7 @@ def prepare(site, dist, plan_file):
     temporary_plan.write_text(json.dumps(plan) + "\n", encoding="utf-8")
     temporary_plan.replace(plan_file)
     if previous is None:
-        print(f"IndexNow: preparing the first baseline for {len(current)} pages")
+        print(f"IndexNow: prepared {len(urls)} current canonical URLs (no prior baseline)")
     else:
         print(f"IndexNow: prepared {len(urls)} changed URLs")
 
@@ -87,6 +105,8 @@ def notify(site, key, plan_file):
         page_path(site, url)
     if published_manifest(site) != plan["pages"]:
         raise ValueError("the live page manifest does not match this deployment")
+    if published_sitemap(site) != set(plan["pages"]):
+        raise ValueError("the live canonical sitemap does not match this deployment")
     key_url = f"{site}/{key}.txt"
     with urlopen(Request(key_url, headers={"User-Agent": "site-release"}), timeout=15) as response:
         if response.read().decode().strip() != key:

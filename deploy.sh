@@ -296,12 +296,7 @@ deploy_web() {
   python3 "$WEB/_generator/validate_site.py" "$DIST"
   python3 "$WEB/_generator/test_indexnow.py"
 
-  local indexnow_ready=0
-  if python3 "$WEB/_generator/generate.py" --output-dir "$DIST" --prepare-indexnow; then
-    indexnow_ready=1
-  else
-    echo "WARNING: could not prepare changed IndexNow URLs"
-  fi
+  python3 "$WEB/_generator/generate.py" --output-dir "$DIST" --prepare-indexnow
 
   echo "==> Deploying to Cloudflare (Worker cutling-site, static assets, web-host/wrangler.jsonc)..."
   # GitHub Pages served the site until GitHub suspended the account on 2026-11-29; the domain
@@ -316,9 +311,7 @@ deploy_web() {
     bunx --no-install wrangler deploy --assets "$DIST" | cat
   )
   echo "==> Deployed!"
-  if [ "$indexnow_ready" -eq 1 ]; then
-    python3 "$WEB/_generator/generate.py" --output-dir "$DIST" --indexnow || echo "WARNING: retry IndexNow with the retained release plan"
-  fi
+  python3 "$WEB/_generator/generate.py" --output-dir "$DIST" --indexnow
 }
 
 # A UI literal with no key ships English in every locale

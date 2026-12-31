@@ -128,10 +128,17 @@ class PublishedPages(unittest.TestCase):
         for url, page in pages.items():
             with self.subTest(url=url):
                 page_links[url] = page.links
-                if url in english_aliases:
-                    for asset in page.assets:
+                for asset in page.assets:
+                    if url in english_aliases:
                         self.assertEqual(urljoin(english_aliases[url], asset), urljoin(url, asset),
                                          f"Asset resolves differently from a redirected English URL: {asset}")
+                    address = urlsplit(urljoin(url, asset))
+                    if address.netloc == urlsplit(SITE).netloc and address.path.startswith("/img/"):
+                        image = self.site_dir / address.path.lstrip("/")
+                        self.assertTrue(image.is_file(), f"Missing screenshot: {asset}")
+                        with image.open("rb") as source:
+                            header = source.read(12)
+                        self.assertEqual((header[:4], header[8:12]), (b"RIFF", b"WEBP"), f"Invalid WebP: {asset}")
                 path = urlsplit(url).path
                 canonical = SITE + CANONICAL_PATHS.get(path, path)
                 self.assertEqual(page.canonicals, [canonical])
@@ -163,11 +170,13 @@ class PublishedPages(unittest.TestCase):
                 entry = sitemap[canonical]
                 alternates = alternate_links[canonical]
                 self.assertCountEqual(page.alternates, alternates)
+                self.assertEqual(len(alternates), len(dict(alternates)), "Duplicate hreflang code")
                 self.assertIn("x-default", dict(alternates))
-                self.assertIn(url, {target for _, target in alternates})
+                self.assertIn(canonical, {target for _, target in alternates})
                 for _, target in alternates:
-                    self.assertIn(target, pages, "Alternate needs a published page")
-                    self.assertIn(url, {href for _, href in pages[target].alternates}, "Unreciprocated alternate")
+                    self.assertIn(target, sitemap, "Hreflang must target a canonical sitemap URL")
+                    self.assertEqual(pages[target].canonicals, [target], "Hreflang target must be self-canonical")
+                    self.assertCountEqual(pages[target].alternates, alternates, "Unreciprocated alternate group")
 
                 modified = entry.findtext(f"{SITEMAP_NS}lastmod")
                 dates = [node["dateModified"] for node in page.structured_data
@@ -219,8 +228,9 @@ class PublishedPages(unittest.TestCase):
     def test_every_home_lists_the_kept_directories_as_plain_links(self):
         root = PageMarkup()
         root.feed((self.site_dir / "index.html").read_text(encoding="utf-8"))
-        homes = {urlsplit(href).path for _, href in root.alternates} | {"/"}
-        self.assertGreater(len(homes), 1, "Homes come from the root's hreflang alternates")
+        homes = ({urlsplit(href).path for _, href in root.alternates} | {"/"}
+                 | {path for path in CANONICAL_PATHS if path.count("/") == 2})
+        self.assertGreater(len(homes), 1, "Homes include canonical hreflang targets and regional aliases")
         for path in sorted(homes):
             with self.subTest(home=path):
                 html = (self.site_dir / path.lstrip("/") / "index.html").read_text(encoding="utf-8")

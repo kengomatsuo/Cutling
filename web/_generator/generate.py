@@ -573,8 +573,8 @@ def head_tags(code, template_rel, translation, available_codes, locales, price, 
     tags = [f'<link rel="canonical" href="{canonical}">']
     for loc in locales:
         if loc["code"] in available_codes:
-            tags.append(f'<link rel="alternate" hreflang="{hreflang(loc["code"])}" href="{page_url(loc["code"], template_rel)}">')
-    tags.append(f'<link rel="alternate" hreflang="x-default" href="{page_url(DEFAULT_LOCALE, template_rel)}">')
+            tags.append(f'<link rel="alternate" hreflang="{hreflang(loc["code"])}" href="{canonical_url(loc["code"], template_rel)}">')
+    tags.append(f'<link rel="alternate" hreflang="x-default" href="{canonical_url(DEFAULT_LOCALE, template_rel)}">')
 
     is_home = template_rel == "index.html"
     description = page_description(translation, DESCRIPTION_KEYS.get(template_rel, ()))
@@ -775,8 +775,8 @@ def write_sitemap_and_robots(locales, available_codes):
             lines.append("  <url>")
             lines.append(f"    <loc>{url}</loc>")
             for alt in codes:
-                lines.append(f'    <xhtml:link rel="alternate" hreflang="{hreflang(alt)}" href="{page_url(alt, t)}"/>')
-            lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{page_url(DEFAULT_LOCALE, t)}"/>')
+                lines.append(f'    <xhtml:link rel="alternate" hreflang="{hreflang(alt)}" href="{canonical_url(alt, t)}"/>')
+            lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{canonical_url(DEFAULT_LOCALE, t)}"/>')
             lines.append("  </url>")
     for page in GUIDE_PAGES:
         url = f"{SITE}/{guide_path(page)}"
