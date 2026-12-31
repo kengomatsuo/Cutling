@@ -8,7 +8,6 @@
 #
 # Idempotent: finds pages by name, edits the version still in
 # PREPARE_FOR_SUBMISSION, replaces screenshot sets. Never submits for review.
-# Calls follow docs/aso/custom-product-pages.md ("API recipe").
 
 require 'spaceship'
 require 'json'

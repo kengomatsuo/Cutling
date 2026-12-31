@@ -1,19 +1,10 @@
 # Website domain
 
-The website and docs moved from `kengomatsuo.github.io/Cutling` to
-`cutling.matsuokengo.com` on 2026-08-15: GitHub Pages serving the `gh-pages` branch, a
-Cloudflare DNS-only CNAME to `kengomatsuo.github.io`. The App Store listing URLs and the
-Sparkle appcast sit on a domain that survives any move off GitHub Pages.
+The website and docs are at `cutling.matsuokengo.com`, which the App Store listing URLs and the
+Sparkle appcast use.
 
-Three things break the site if forgotten:
-
-1. `web/CNAME` must be copied into the built site by `deploy_web`. gh-pages becomes exactly the built site, so a
-   CNAME that lives only on `gh-pages` is wiped and the custom domain unsets without a
-   message.
-2. The site is served at the domain root, so `SITE_BASE` in `web/locale-router.js` and
-   `web/fuzzy-redirect.js` stays `''`, never `'/Cutling'`.
-3. The Cloudflare record stays DNS-only (grey cloud) unless SSL/TLS mode is Full (Strict).
-   The proxy blocks GitHub's certificate issuance.
+The site is served at the domain root, so `SITE_BASE` in `web/locale-router.js` and
+`web/fuzzy-redirect.js` stays `''`, never `'/Cutling'`.
 
 ## DNS records
 
@@ -40,7 +31,7 @@ GitHub suspended the `kengomatsuo` account on 2026-11-29 and GitHub Pages stoppe
 site. `cutling.matsuokengo.com` is now the Custom Domain of the Cloudflare Worker `cutling-site`,
 which serves the built site as static assets (`web-host/wrangler.jsonc`, wrangler pinned in
 `web-host/package.json`). `./deploy.sh web` builds, then runs `wrangler deploy --assets <the built
-site>`; `web/CNAME` is no longer copied. A static file must stay under 25 MiB, Cloudflare's limit
+site>`. A static file must stay under 25 MiB, Cloudflare's limit
 per asset, so the three explainer films in `web/film/` were re-encoded to 20.6 to 23.0 MB
 (H.264 1.4 Mb/s, AAC 128 kb/s). The Sparkle appcast still names a DMG on GitHub Releases
 (`v1.5.4-mac`), which the suspension also took down.

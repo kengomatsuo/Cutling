@@ -19,7 +19,7 @@ originSessionId: 7b3b13ec-cea4-497f-8624-63751b64c94b
 
 **InputTypeCategory** (5 categories with NSDataDetector + NLTagger auto-detection): each one's content and keyboard types are in its `triggerKeys`
 
-**Color palette:** 12 colors (red, orange, yellow, green, mint, teal, cyan, blue, indigo, purple, pink, brown)
+**Color palette:** the fifteen colors in `IconPickerView`; the Mac editor offers the twelve named in `Cutling.paletteKeys` (`Cutling/Mac/MacEditorParts.swift`)
 
 ## CutlingStore (@MainActor, ObservableObject)
 
@@ -51,7 +51,8 @@ originSessionId: 7b3b13ec-cea4-497f-8624-63751b64c94b
 - Enables cross-process sync between main app and keyboard extension
 
 **Image Thumbnails (memory-efficient):**
-- `loadThumbnail()`: CGImageSourceCreateThumbnailAtIndex, 200px max, NSCache (30 items / 10MB)
+- `loadThumbnail()` only reads the thumbnail file already made (NSCache, 30 items / 10MB); until it exists the result is nil and a placeholder shows
+- `makeThumbnail()` and `writeThumbnail()` make it, 200px max, when the picture is stored
 - Critical for keyboard extension memory limits
 
 ## App Group Storage Map

@@ -89,7 +89,7 @@ originSessionId: 7b3b13ec-cea4-497f-8624-63751b64c94b
 ## Localization
 
 - 76 `.lproj` folders in the app target, region variants included
-- Each target has its own `.lproj/Localizable.strings` and `.lproj/InfoPlist.strings`
+- Each target has its own `.lproj/Localizable.strings`, and every one but the keyboard its own `.lproj/InfoPlist.strings`
 - "Cutling" brand name is transliterated per-language (see reference_cutling_translations.md)
 - Website translations are the locale JSON files in `web/_generator/translations/`
 
