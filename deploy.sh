@@ -51,7 +51,7 @@ Commands:
   help              Show this help
 
 Individual steps (run in order for a full deploy):
-  1. ./deploy.sh release_notes
+  1. Write every locale's release notes (docs/release-workflow.md, steps 2 and 3)
   2. ./deploy.sh metadata
   3. ./deploy.sh snap [--all]
   4. ./deploy.sh frame
@@ -259,7 +259,7 @@ bump_version() {
   fi
   echo "    Next: edit fastlane/metadata/en-US/release_notes.txt (iOS) and"
   echo "          fastlane/metadata_mac/en-US/release_notes.txt (macOS), then"
-  echo "          ./deploy.sh release_notes && ./deploy.sh release_notes_mac"
+  echo "          write the other locales as docs/release-workflow.md step 3 says."
 }
 
 deploy_web() {

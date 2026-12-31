@@ -5,7 +5,7 @@ Usage: render_all.py <compose-binary> [--mac-only] [locale ...]
 
 Captions come from docs/aso/data/writers/*.json and writers-en.json.
 - iPhone and iPad: fastlane/screenshots/<loc>/<Device>-0N_<frame>.png becomes
-  <Device>-0N_<frame>_framed.png beside it, which the upload lanes already read.
+  <Device>-0N_<frame>_framed.png beside it.
 - Mac: the pages in fastlane/compose/mac (direction B, the app on a desktop) are filled
   with fastlane/screenshots_mac/raw/<loc>/0N_*.png and that locale's iPhone grid, and
   headless Chrome renders them to fastlane/screenshots_mac/<loc>/0N_*.png at 2880x1800.
