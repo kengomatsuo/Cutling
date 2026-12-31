@@ -9,7 +9,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const [page, out, w, h, mode = "canvas", scale = "1"] = process.argv.slice(2);
-const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const CHROME = process.env.CHROME || `${process.env.HOME}/.claude/scripts/headless-chrome`;
 const port = 9800 + Math.floor(Math.random() * 150);
 const profile = mkdtempSync(join(tmpdir(), "event-art-"));
 const chrome = spawn(CHROME, [

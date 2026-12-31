@@ -166,7 +166,7 @@ ${chart()}
 </body></html>`;
 
 writeFileSync(join(here, "mock.html"), html);
-const chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const chrome = `${process.env.HOME}/.claude/scripts/headless-chrome`;
 execFileSync(chrome, ["--headless=new", "--disable-gpu", "--hide-scrollbars", `--force-device-scale-factor=${M.scale}`,
   `--window-size=${M.sheetWidth},${M.sheetHeight}`, `--screenshot=${join(here, "mock.png")}`, `file://${join(here, "mock.html")}`], { stdio: "ignore" });
 console.log("wrote", join(here, "mock.html"), "and", join(here, "mock.png"));

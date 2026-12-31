@@ -9,7 +9,7 @@ import { join, resolve } from "node:path";
 
 const [page, out, w, h, a5 = "30", a6 = "1"] = process.argv.slice(2);
 const strip = a5 === "strip", fps = strip ? 0 : +a5, loops = strip ? 1 : +a6, count = strip ? +a6 : 0;
-const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const CHROME = process.env.CHROME || `${process.env.HOME}/.claude/scripts/headless-chrome`;
 const port = 20000 + Math.floor(Math.random() * 20000);
 const profile = mkdtempSync(join(tmpdir(), "event-art-"));
 const chrome = spawn(CHROME, ["--headless=new", "--enable-unsafe-swiftshader", "--disable-background-timer-throttling", "--disable-renderer-backgrounding",

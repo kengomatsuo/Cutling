@@ -9,7 +9,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const [page, out, w, h, mode = "canvas", scale = "1"] = process.argv.slice(2);
-const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const CHROME = process.env.CHROME || `${process.env.HOME}/.claude/scripts/headless-chrome`;
 // A wide port range: two sessions rendering at once that drew the same port shared one browser, and the
 // second one's tab put the first in the background, where Chrome slows its timers to one a minute.
 const port = 20000 + Math.floor(Math.random() * 20000);

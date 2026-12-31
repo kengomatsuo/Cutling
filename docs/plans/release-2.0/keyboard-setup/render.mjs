@@ -35,7 +35,7 @@ const jobs = [
   ...spec.screens.map(s => ({ id: s.id, query: `screen=${s.id}`, file: join('screens', s.id) })),
 ].filter(j => !only.length || only.includes(j.id));
 
-const browser = await pw.chromium.launch({ channel: 'chrome', headless: true });
+const browser = await pw.chromium.launch({ executablePath: `${process.env.HOME}/.claude/scripts/headless-chrome`, headless: true });
 let failed = 0;
 for (const job of jobs) for (const theme of ['light', 'dark']) {
   // Measured on one page, shot on a second opened at that exact size: resizing a drawn page left tiles in the shot.

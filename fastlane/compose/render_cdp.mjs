@@ -9,7 +9,7 @@ import { join } from "node:path";
 
 const [jobsPath, resultsPath, conc = "4"] = process.argv.slice(2);
 const jobs = JSON.parse(readFileSync(jobsPath, "utf8"));
-const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const CHROME = process.env.CHROME || `${process.env.HOME}/.claude/scripts/headless-chrome`;
 const port = 9400 + Math.floor(Math.random() * 400);
 const chrome = spawn(CHROME, [
   "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-sandbox",

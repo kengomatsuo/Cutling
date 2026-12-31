@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const jobs = JSON.parse(readFileSync(process.argv[2], "utf8"));
-const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const CHROME = process.env.CHROME || `${process.env.HOME}/.claude/scripts/headless-chrome`;
 const port = 9400 + Math.floor(Math.random() * 300);
 const profile = mkdtempSync(join(tmpdir(), "frames-"));
 const chrome = spawn(CHROME, ["--headless=new", "--enable-unsafe-swiftshader", "--hide-scrollbars", "--no-sandbox",

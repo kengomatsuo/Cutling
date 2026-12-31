@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const [cmd, dir, dev = 'iphone', a4, a5] = process.argv.slice(2);
-const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const CHROME = process.env.CHROME || `${process.env.HOME}/.claude/scripts/headless-chrome`;
 const port = 20000 + Math.floor(Math.random() * 20000);
 const profile = mkdtempSync(join(tmpdir(), 'cutling-previews-'));
 const chrome = spawn(CHROME, ['--headless=new', '--disable-background-timer-throttling', '--disable-renderer-backgrounding',

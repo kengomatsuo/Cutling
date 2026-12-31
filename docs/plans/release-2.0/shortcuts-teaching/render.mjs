@@ -27,7 +27,7 @@ const server = createServer((req, res) => {
 await new Promise(done => server.listen(0, '127.0.0.1', done));
 const base = `http://127.0.0.1:${server.address().port}/mock.html`;
 
-const browser = await pw.chromium.launch({ channel: 'chrome', headless: true });
+const browser = await pw.chromium.launch({ executablePath: `${process.env.HOME}/.claude/scripts/headless-chrome`, headless: true });
 const jobs = [{ id: 'map', file: spec.map.file }, ...spec.screens.map(s => ({ id: s.id, file: s.file }))].filter(j => !only.length || only.includes(j.id));
 let failed = 0;
 for (const job of jobs) for (const theme of ['light', 'dark']) {
